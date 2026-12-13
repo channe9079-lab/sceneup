@@ -29,3 +29,20 @@ create policy "notification_hides_all_own"
 
 create index if not exists idx_notification_hides_user
   on public.notification_hides (user_id);
+
+-- 가입 전에 발송된 전체 알림은 신규 회원에게 보이지 않게 합니다.
+-- (개인 알림인 환영 알림은 user_id = 본인 정책으로 그대로 보입니다.
+--  프로필이 없는 경우 기존처럼 전체 발송분을 보여줍니다.)
+drop policy if exists "notifications_select_broadcast" on public.notifications;
+create policy "notifications_select_broadcast"
+  on public.notifications for select to authenticated
+  using (
+    user_id is null
+    and target in ('all_members', 'all_actors')
+    and created_at >= coalesce(
+      (select created_at from public.profiles where id = auth.uid()),
+      '-infinity'::timestamptz
+    )
+  );
+
+notify pgrst, 'reload schema';
