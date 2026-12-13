@@ -3277,3 +3277,56 @@ body.home-reveal-ready[data-page="home"] .home-reveal-section.is-revealing.is-re
     :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
     opacity:1;transform:none;transition:none;will-change:auto}
 }
+
+/* 홈 섹션 등장 재수정: 아이패드·모바일에서 확실히 보이게 (2026-12-13)
+   transition 시작 타이밍에 기대지 않고 keyframes로 재생합니다.
+   JS가 터치 가능 기기에 home-reveal-touch를 붙이므로, 아이패드 가로
+   1180px 초과 화면이나 트랙패드 연결 상태에서도 같은 모션이 적용됩니다. */
+@keyframes homeRevealSectionRise{
+  from{opacity:0;transform:translate3d(0,34px,0) scale(.99)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes homeRevealCardRise{
+  from{opacity:0;transform:translate3d(0,46px,0) scale(.985)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section{
+  transition:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section:not(.is-revealed){
+  opacity:0;transform:translate3d(0,34px,0) scale(.99);will-change:opacity,transform}
+body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.is-revealing{
+  animation:homeRevealSectionRise 1.15s cubic-bezier(.22,.61,.36,1) both}
+body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section:not(.is-revealed)
+  :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+  opacity:0;transform:translate3d(0,46px,0) scale(.985);
+  -webkit-backface-visibility:hidden;backface-visibility:hidden}
+body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.is-revealing
+  :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+  transition:none;
+  animation:homeRevealCardRise 1s cubic-bezier(.22,.61,.36,1) var(--home-reveal-delay,0ms) both}
+body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.is-revealed:not(.is-revealing),
+body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.is-revealed:not(.is-revealing)
+  :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+  opacity:1;transform:none;animation:none;will-change:auto}
+@media(max-width:560px){
+  @keyframes homeRevealSectionRise{
+    from{opacity:0;transform:translate3d(0,28px,0) scale(.99)}
+    to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  }
+  @keyframes homeRevealCardRise{
+    from{opacity:0;transform:translate3d(0,38px,0) scale(.985)}
+    to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  }
+  body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section:not(.is-revealed){
+    transform:translate3d(0,28px,0) scale(.99)}
+  body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section:not(.is-revealed)
+    :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+    transform:translate3d(0,38px,0) scale(.985)}
+}
+@media (prefers-reduced-motion:reduce){
+  body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section,
+  body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section:not(.is-revealed),
+  body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section
+    :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+    opacity:1;transform:none;transition:none;animation:none;will-change:auto}
+}
