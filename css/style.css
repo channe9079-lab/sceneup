@@ -3127,13 +3127,11 @@ input[type="search"]::-webkit-search-results-decoration{
   mask-image:radial-gradient(72% 72% at 50% 42%,#000 30%,transparent 100%)}
 .about-hero::after{content:"";position:absolute;z-index:-1;width:340px;height:340px;border-radius:50%;
   left:50%;top:-210px;transform:translateX(-50%);background:rgba(162,89,230,.42);filter:blur(72px)}
-.about-logo{display:inline-flex;align-items:center;justify-content:center;gap:16px;max-width:100%;
-  padding:10px 22px 10px 10px;border:1px solid rgba(255,255,255,.16);border-radius:999px;
+.about-logo{display:inline-flex;align-items:center;justify-content:center;max-width:100%;
+  padding:16px 30px;border:1px solid rgba(255,255,255,.16);border-radius:999px;
   background:rgba(10,10,18,.42);box-shadow:0 18px 48px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.14);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.about-logo img{display:block;width:64px;height:64px;max-width:100%;border-radius:20px;object-fit:cover;
-  box-shadow:0 0 0 1px rgba(255,255,255,.14),0 12px 32px rgba(162,89,230,.42)}
-.about-logo span{font-size:clamp(34px,5vw,48px);line-height:1;font-weight:950;letter-spacing:-.055em;white-space:nowrap}
+.about-logo span{font-size:clamp(38px,5.5vw,56px);line-height:1;font-weight:950;letter-spacing:-.055em;white-space:nowrap}
 .about-logo em{font-style:normal;background:linear-gradient(92deg,#e9d5ff,#bf5af2 58%,#7dd3fc);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .about-hero h1{margin:38px auto 18px;max-width:820px;font-size:clamp(42px,7vw,76px);line-height:1.08}
@@ -3154,9 +3152,8 @@ input[type="search"]::-webkit-search-results-decoration{
 }
 @media(max-width:560px){
   .about-hero{padding:42px 20px 46px;border-radius:28px}
-  .about-logo{gap:12px;padding:8px 18px 8px 8px}
-  .about-logo img{width:52px;height:52px;border-radius:16px}
-  .about-logo span{font-size:34px}
+  .about-logo{padding:13px 24px}
+  .about-logo span{font-size:38px}
   .about-hero h1{margin-top:30px;font-size:clamp(36px,11vw,46px)}
   .about-hero .lead{font-size:15.5px;line-height:1.75}
   .about-value{padding:24px}
@@ -3164,9 +3161,8 @@ input[type="search"]::-webkit-search-results-decoration{
 }
 @media(max-width:380px){
   .about-hero{padding-inline:16px}
-  .about-logo{gap:10px;padding-right:14px}
-  .about-logo img{width:46px;height:46px;border-radius:14px}
-  .about-logo span{font-size:30px}
+  .about-logo{padding:12px 20px}
+  .about-logo span{font-size:33px}
   .about-hero h1{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -3177,3 +3173,58 @@ input[type="search"]::-webkit-search-results-decoration{
 
 /* 보안: 이미지 드래그 복제 억제 (텍스트 선택과 접근성은 유지) */
 img { -webkit-user-drag: none; user-select: none; }
+
+/* 푸터 버전 표기 (2026-12-13): 맨 아래 왼쪽 */
+.footer-version{flex:0 0 100%;min-width:0;margin-top:8px;color:#8e8e93;font-size:12px;line-height:1.5;letter-spacing:.02em;text-align:left}
+
+
+/* 홈 섹션 스크롤 등장 (2026-12-13)
+   랭킹·최근 뮤지컬·영화·배우 등 히어로 아래 섹션이 화면에 들어올 때
+   한 번만 부드럽게 올라오고, 제목과 카드가 짧은 간격으로 이어집니다.
+   JS가 home-reveal-ready를 붙인 뒤에만 숨기므로 스크립트 실패 시에도
+   콘텐츠가 사라지지 않습니다. */
+body[data-page="home"] .section.home-reveal-section{animation:none}
+body.home-reveal-ready[data-page="home"] .home-reveal-section{
+  transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1)}
+body.home-reveal-ready[data-page="home"] .home-reveal-section:not(.is-revealed){
+  opacity:0;transform:translate3d(0,18px,0);will-change:opacity,transform}
+body.home-reveal-ready[data-page="home"] .home-reveal-section.is-revealed{
+  opacity:1;transform:translate3d(0,0,0)}
+body.home-reveal-ready[data-page="home"] .home-reveal-section:not(.is-revealed)
+  :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+  opacity:0;transform:translate3d(0,26px,0)}
+body.home-reveal-ready[data-page="home"] .home-reveal-section.is-revealing
+  :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+  transition:opacity .75s cubic-bezier(.22,1,.36,1) var(--home-reveal-delay,0ms),
+    transform .9s cubic-bezier(.22,1,.36,1) var(--home-reveal-delay,0ms)}
+body.home-reveal-ready[data-page="home"] .home-reveal-section.is-revealing.is-revealed
+  :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+  opacity:1;transform:translate3d(0,0,0)}
+@media(max-width:560px){
+  body.home-reveal-ready[data-page="home"] .home-reveal-section{
+    transition-duration:.7s,.82s}
+  body.home-reveal-ready[data-page="home"] .home-reveal-section:not(.is-revealed){
+    transform:translate3d(0,12px,0)}
+  body.home-reveal-ready[data-page="home"] .home-reveal-section:not(.is-revealed)
+    :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+    transform:translate3d(0,18px,0)}
+  body.home-reveal-ready[data-page="home"] .home-reveal-section.is-revealing
+    :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+    transition-duration:.68s,.8s}
+}
+@media (prefers-reduced-motion:reduce){
+  body.home-reveal-ready[data-page="home"] .home-reveal-section,
+  body.home-reveal-ready[data-page="home"] .home-reveal-section:not(.is-revealed),
+  body.home-reveal-ready[data-page="home"] .home-reveal-section
+    :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+    opacity:1;transform:none;transition:none;will-change:auto}
+}
+
+/* 포스터 잘림 방지: 원본 전체를 보여주고 남는 공간은 같은 포스터 블러로 채움 */
+.poster{background:#0b0b10}
+.poster img.poster-bg{object-fit:cover;object-position:center;filter:blur(26px) saturate(1.25) brightness(.72);transform:scale(1.18)}
+.poster img.poster-main{object-fit:contain;object-position:center;z-index:1}
+.show-card:hover .poster img.poster-main{transform:none;filter:brightness(1.06)}
+.show-card:hover .poster img.poster-bg{transform:scale(1.22)}
+.poster .work-badge{z-index:2}
+.taste-work img,.ticket-poster,.ai-similar-card img,.result-item .r-poster,.admin-work-card>img,.upload-poster-preview,.producer-show-item>img,.story-pick img,.work-picker-item img,.work-picker-selected img{object-fit:contain;background:#0b0b10}
