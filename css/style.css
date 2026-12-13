@@ -3049,3 +3049,10 @@ fieldset.actor-customize-field{border:0;padding:0}
   .unregistered-work-notice .detail-actions{flex-direction:column}
   .unregistered-work-notice .detail-actions .btn{width:100%}
 }
+
+/* 검색창 브라우저 기본 지우기(파란 X) 숨김 — 우리 닫기 X 하나만 (2026-12-13) */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration{
+  -webkit-appearance:none;appearance:none;display:none}
