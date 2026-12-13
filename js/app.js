@@ -794,7 +794,7 @@
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
       script.referrerPolicy = 'strict-origin-when-cross-origin';
-      script.src = `${base}js/i18n-content.js?v=202612132340`;
+      script.src = `${base}js/i18n-content.js?v=202612132145`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -6387,55 +6387,68 @@
       return;
     }
 
-    const touchLike = window.matchMedia
-      && window.matchMedia('(hover: none), (pointer: coarse)').matches;
-    const pending = new Set(sections);
+    // 아이패드에 트랙패드가 연결돼 hover/pointer 값이 데스크톱처럼 나와도
+    // 터치 가능한 기기에서는 전용 모션을 쓰도록 maxTouchPoints까지 확인합니다.
+    const touchLike = Boolean(
+      (window.matchMedia
+        && window.matchMedia('(hover: none), (pointer: coarse)').matches)
+      || navigator.maxTouchPoints > 0
+      || window.innerWidth <= 1180
+    );
+    if (touchLike) document.body.classList.add('home-reveal-touch');
+
     let observer = null;
     let checkQueued = false;
     let splashRetryQueued = false;
+    const targetSelector = '.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor';
+    const revealTargets = section => $$(targetSelector, section);
 
-    const cleanup = () => {
-      if (pending.size) return;
-      if (observer) observer.disconnect();
-      window.removeEventListener('scroll', queueCheck);
-      window.removeEventListener('resize', queueCheck);
-      window.removeEventListener('orientationchange', queueCheck);
-      window.removeEventListener('pageshow', queueCheck);
-      if (window.visualViewport) {
-        window.visualViewport.removeEventListener('resize', queueCheck);
-        window.visualViewport.removeEventListener('scroll', queueCheck);
-      }
+    const reset = section => {
+      if (!section.classList.contains('is-revealed')
+          && !section.classList.contains('is-revealing')) return;
+      section._homeRevealToken = (section._homeRevealToken || 0) + 1;
+      section.classList.remove('is-revealed', 'is-revealing');
+      revealTargets(section).forEach(target =>
+        target.style.removeProperty('--home-reveal-delay'));
     };
 
     const reveal = section => {
-      if (!pending.has(section)) return;
-      pending.delete(section);
-      if (observer) observer.unobserve(section);
-
-      const targets = $$(':scope :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor)', section);
-      const step = touchLike ? 70 : 55;
-      const maxDelay = touchLike ? 490 : 440;
+      if (section.classList.contains('is-revealed')
+          || section.classList.contains('is-revealing')) return;
+      const token = (section._homeRevealToken || 0) + 1;
+      section._homeRevealToken = token;
+      const targets = revealTargets(section);
+      const step = touchLike ? 65 : 55;
+      const maxDelay = touchLike ? 455 : 440;
       targets.forEach((target, index) => {
-        target.style.setProperty('--home-reveal-delay', `${Math.min(index * step, maxDelay)}ms`);
+        target.style.setProperty('--home-reveal-delay',
+          `${Math.min(index * step, maxDelay)}ms`);
       });
 
+      // 터치 기기에서는 CSS transition 타이밍에 기대지 않고
+      // is-revealing이 붙는 순간 keyframes 애니메이션이 바로 시작됩니다.
       section.classList.add('is-revealing');
-      // iOS/iPadOS Safari에서도 숨김 상태가 한 번 그려진 뒤 전환이 시작되게 합니다.
+      void section.offsetWidth;
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => section.classList.add('is-revealed'));
+        if (section._homeRevealToken === token) {
+          section.classList.add('is-revealed');
+        }
       });
-      // requestAnimationFrame이 지연되는 환경에서도 섹션이 숨은 채 남지 않게 합니다.
-      window.setTimeout(() => section.classList.add('is-revealed'), 120);
       window.setTimeout(() => {
+        if (section._homeRevealToken === token) {
+          section.classList.add('is-revealed');
+        }
+      }, 180);
+      window.setTimeout(() => {
+        if (section._homeRevealToken !== token) return;
         section.classList.remove('is-revealing');
-        targets.forEach(target => target.style.removeProperty('--home-reveal-delay'));
-      }, 1800);
-      cleanup();
+        targets.forEach(target =>
+          target.style.removeProperty('--home-reveal-delay'));
+      }, 2100);
     };
 
     const checkVisibleSections = () => {
       checkQueued = false;
-      if (!pending.size) return;
 
       // 인트로 스플래시 뒤에서 모션이 먼저 끝나버리지 않게 잠시 기다립니다.
       if (document.body.classList.contains('splash-active')) {
@@ -6452,32 +6465,32 @@
       const viewportHeight = (window.visualViewport && window.visualViewport.height)
         || window.innerHeight
         || document.documentElement.clientHeight;
-      const triggerLine = viewportHeight * (touchLike ? 0.88 : 0.92);
+      // 기존 88%보다 조금 더 들어온 뒤 시작해야 스크롤 중에도
+      // 섹션이 눈앞에 있을 때 모션이 진행되는 모습을 볼 수 있습니다.
+      const triggerLine = viewportHeight * (touchLike ? 0.86 : 0.92);
 
-      [...pending].forEach(section => {
+      sections.forEach(section => {
         const rect = section.getBoundingClientRect();
-        // 섹션이 화면 아래쪽에 충분히 들어왔거나, 빠르게 스크롤해 이미 지나친 경우
+        // 완전히 화면 밖으로 나간 섹션은 초기화해, 다시 들어올 때
+        // 모션이 재생됩니다. 처음 한 번만 재생돼 놓치는 일을 막습니다.
+        if (rect.bottom < -90 || rect.top > viewportHeight + 90) {
+          reset(section);
+          return;
+        }
         if (rect.top <= triggerLine && rect.bottom > 0) reveal(section);
       });
     };
 
     function queueCheck() {
-      if (checkQueued || !pending.size) return;
+      if (checkQueued) return;
       checkQueued = true;
       requestAnimationFrame(checkVisibleSections);
     }
 
     if ('IntersectionObserver' in window) {
-      observer = new IntersectionObserver(entries => {
-        let shouldCheck = false;
-        entries.forEach(entry => {
-          if (entry.isIntersecting || entry.boundingClientRect.top < 0) shouldCheck = true;
-        });
-        // 스플래시·주소창 변화까지 함께 처리하도록 위치 검사를 한 번 더 거칩니다.
-        if (shouldCheck) queueCheck();
-      }, {
-        threshold: [0, 0.01],
-        rootMargin: touchLike ? '0px 0px -12% 0px' : '0px 0px -8% 0px'
+      observer = new IntersectionObserver(queueCheck, {
+        threshold: [0, 0.01, 0.08],
+        rootMargin: touchLike ? '90px 0px -14% 0px' : '90px 0px -8% 0px'
       });
       sections.forEach(section => observer.observe(section));
     }
@@ -6485,6 +6498,7 @@
     // IntersectionObserver가 없거나 터치 관성 스크롤 중 콜백이 늦어져도
     // 스크롤·회전·주소창 높이 변화에 맞춰 섹션이 반드시 등장하게 합니다.
     window.addEventListener('scroll', queueCheck, { passive: true });
+    window.addEventListener('touchend', queueCheck, { passive: true });
     window.addEventListener('resize', queueCheck, { passive: true });
     window.addEventListener('orientationchange', queueCheck, { passive: true });
     window.addEventListener('pageshow', queueCheck);
@@ -6495,6 +6509,7 @@
 
     queueCheck();
     window.setTimeout(queueCheck, 450);
+    window.setTimeout(queueCheck, 1400);
   }
 
   function renderHome() {
