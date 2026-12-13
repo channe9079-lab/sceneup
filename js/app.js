@@ -321,6 +321,10 @@
     '배우 프로필과 출연작을 확인할 수 있습니다. 대학생 배우와 신인 배우도 직접 등록할 수 있게 열어뒀어요.':['Check actor profiles and credits. Student and rookie actors can also register themselves.','俳優のプロフィールと出演作を確認できます。大学生俳優や新人俳優も直接登録できるように開いています。'],
     '기록 남기기':['Keep records','記録を残す'],
     '본 공연을 티켓처럼 남겨둘 수 있습니다. 기록이 쌓일수록 추천도 취향에 맞게 달라져요.':['Keep shows you have seen like tickets. As your records grow, recommendations adapt to your taste.','見た公演をチケットのように残せます。記録が増えるほど、おすすめも好みに合わせて変わります。'],
+    '작품과 배우 정보를 한곳에 모아, 공연 고르는 일을 조금 쉽게 만들었습니다.':['We gathered show and actor information in one place to make choosing a show a little easier.','作品と俳優の情報を一か所に集め、公演選びを少し楽にしました。'],
+    '관객의 연극 선택지를 다양화하고, 참여율을 높입니다.':['We diversify what audiences can choose and raise participation.','観客の演劇の選択肢を多様化し、参加率を高めます。'],
+    '숨겨진 명작과 소극장 공연의 활성화를 지원합니다.':['We support hidden masterpieces and small-theatre productions.','隠れた名作と小劇場公演の活性化を支援します。'],
+    '배우들의 프로필과 출연작을 모아둡니다.':['We collect actor profiles and credits.','俳優のプロフィールと出演作を集めています。'],
     '궁금한 게 있으면 물어보세요.':['Ask us anything.','気になることがあれば聞いてください。'],
     '배우 등록이나 공연 등록, 그 외 어떤 문의든 괜찮습니다. 확인하고 답장드릴게요.':['Actor registration, show registration, or anything else — we will check and reply.','俳優登録や公演登録、その他どんなお問い合わせでも大丈夫です。確認して返信します。'],
     '궁금한 점, 전하고 싶은 이야기, 제휴·제작 제안까지 편하게 남겨주세요. 접수된 문의는 관리자페이지에서 확인하고 답변드립니다.':['Questions, stories you want to share, or partnership and production proposals — leave them here. We check inquiries on the admin page and reply.','気になる点、伝えたい話、提携・制作の提案まで気軽に残してください。受け付けたお問い合わせは管理者ページで確認して回答します。'],
@@ -755,7 +759,7 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132100`;
+      script.src = `${base}js/i18n-content.js?v=202612132115`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -10434,6 +10438,209 @@ ${parts}
     const user = getUser();
     return user ? (user.nickname || user.name || '') : '';
   };
+  // ---------- AI 강화: 씬업 자체 · 내 정보/마이페이지 질문 ----------
+  // 작품 추천으로 흘려보내지 않고, 씬업 안내와 로그인한 본인의 실제 데이터로 답합니다.
+  function aiSceneUpAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const answer = (text, chips = []) => ({text, cards: [], chips});
+    const aboutSceneUp = /씬업|scene\s*up|이\s*사이트|이\s*서비스|여기/.test(q);
+
+    if (/누가\s*만들|만든\s*사람|제작자|개발자|운영자|주인/.test(q)
+        && (/너|씬업|scene|사이트|서비스|여기/.test(q) || compact.length <= 12)) {
+      return answer('씬업은 오병찬님이 만들었어요. 저도 그 안에서 작품이랑 배우를 찾아드리는 안내 역할이에요. 공연 정보나 배우 프로필을 흩어지지 않게 한곳에 모아보려고 만든 플랫폼이에요.',
+        ['씬업이 뭐야?', '왜 만들었어?', '어떻게 써?']);
+    }
+    if (/너는\s*누구|넌\s*누구|너\s*뭐야|ai가\s*뭐|ai는\s*뭐|인공지능/.test(q)
+        || /어떻게\s*(답|알아|추천)/.test(q) && /너|ai|씬업/.test(q)) {
+      return answer('저는 씬업 AI예요. 씬업에 등록된 작품·배우 데이터와, 로그인하시면 본인의 찜·관람·취향 기록을 바탕으로 답해요. 없는 정보는 지어내지 않고 모른다고 말할게요. 날짜, 기분, 배우 이름처럼 편하게 말해줘도 돼요.',
+        ['씬업이 뭐야?', '내 취향 알려줘', '이번 주말 공연']);
+    }
+    if (/이름.*뜻|scene\s*up.*뜻|씬업.*뜻/.test(q)) {
+      return answer('scene up은 “장면이 올라간다”는 뜻으로 지은 이름이에요. 무대 위 한 장면이 관객에게 닿는 순간을 생각한 이름이에요.',
+        ['왜 만들었어?', '씬업이 뭐야?']);
+    }
+    if (/씬업이\s*뭐|씬업.*뭐야|scene\s*up.*뭐|어떤\s*(사이트|서비스|플랫폼)|씬업\s*소개|사이트\s*소개/.test(q)) {
+      return answer(`씬업(scene up)은 뮤지컬·연극·영화와 한국 배우 프로필을 한곳에 모은 공연 플랫폼이에요. 지금 배우 ${allActors().length}명과 작품 ${aiAllWorks().length}개가 등록돼 있어요. 작품 찾기, 배우 알아보기, 찜·관람 기록 남기기, 취향 추천까지 할 수 있어요.`,
+        ['어떻게 써?', '왜 만들었어?', '인기 배우 보여줘']);
+    }
+    if (/왜\s*만들|만든\s*이유|목적|가치|어떤\s*생각/.test(q)
+        && (aboutSceneUp || compact.length <= 14)) {
+      return answer('공연 정보를 찾으려면 여기저기 흩어진 걸 일일이 뒤져야 하고, 소극장 공연이나 덜 알려진 작품은 아는 사람만 아는 경우가 많잖아요. 그래서 작품과 배우를 한곳에 모으고, 관객의 선택지를 넓히고, 숨겨진 명작과 소극장 공연이 더 많은 사람에게 닿게 하려고 만들었어요.',
+        ['씬업이 뭐야?', '배우 등록 어떻게 해?', '공연 업로드 어떻게 해?']);
+    }
+    if (/회원가입|가입해야|가입하면|가입\s*혜택|비회원/.test(q)) {
+      return answer('둘러보기와 검색은 비회원도 할 수 있어요. 회원가입은 오른쪽 위 로그인 버튼에서 시작하면 되고, 이메일 인증 없이 바로 로그인돼요. 가입하면 찜·최애 배우·관람 기록·취향 추천·포인트와 쿠폰을 쓸 수 있고, 배우 등록과 공연 업로드도 신청할 수 있어요.',
+        ['내 정보 알려줘', '배우 등록 어떻게 해?', '공연 업로드 어떻게 해?']);
+    }
+    if (/배우\s*등록|배우로\s*등록|프로필\s*등록|내\s*배우\s*페이지|배우\s*본인\s*확인/.test(q)) {
+      return answer('배우 등록은 회원만 신청할 수 있어요. 위쪽 “＋ 배우 등록하기”에서 프로 배우·대학생 배우·신인 배우 중 골라 프로필을 적으면, 관리자 검토 후 검색과 프로필에 공개돼요. 이미 등록된 배우 본인이라면 회원가입 정보가 맞을 때 “혹시 ○○ 배우님이신가요?”라고 물어보고, 본인 확인이 되면 그 배우 페이지 편집 권한을 넘겨드려요. 관리자 권한은 드리지 않아요.',
+        ['내 배우 등록 상태 알려줘', '회원가입 어떻게 해?', '문의 어떻게 해?']);
+    }
+    if (/공연\s*(업로드|등록|올리)|업로드.*공연|upload/.test(q)) {
+      return answer('공연 업로드는 로그인한 누구나 신청할 수 있어요. 마이페이지 옆 Upload에서 공연 일시·장소·출연 배우·제작진·포스터를 입력하면 관리자 승인 후 공개돼요. 제작사 회원으로 가입하면 소속 제작사 정보도 함께 표시할 수 있어요.',
+        ['내 공연 신청 상태 알려줘', '회원가입 어떻게 해?', '문의 어떻게 해?']);
+    }
+    if (/후원/.test(q)) {
+      return answer('배우 후원 기능은 아직 준비 중이라 지금은 실제 돈이 오가지 않아요. 배우 프로필의 “♡ 후원하기”에서 흐름을 미리 볼 수 있고, 열리면 후원금은 씬업 운영 계좌로 받은 뒤 수수료 1%를 제외한 99%가 배우 정산 계좌로 정산될 예정이에요. 정산 계좌를 등록하지 않은 배우는 후원받을 수 없다고 안내돼요.',
+        ['문의 어떻게 해?', '배우 등록 어떻게 해?']);
+    }
+    if (/문의|연락|고객센터|제휴|오류\s*신고/.test(q)) {
+      return answer('문의는 아래쪽이나 About 옆 문의하기 페이지에서 남길 수 있어요. 비회원도 문의할 수 있고, 로그인하면 내 문의 내역에서 답변을 확인할 수 있어요. 배우 등록, 공연 정보, 계정, 제휴·제작, 오류 신고까지 편하게 남겨주세요.',
+        ['씬업이 뭐야?', '배우 등록 어떻게 해?']);
+    }
+    if (/언어|영어|일본어|english|日本語|번역/.test(q)
+        && (/바꾸|변경|설정|지원|되|가능|어디/.test(q) || compact.length <= 12)) {
+      return answer('오른쪽 위 언어 선택에서 한국어, English, 日本語로 바꿀 수 있어요. 고른 언어는 다음에 와도 유지돼요. 작품명과 배우 이름 같은 고유명사는 원래 이름 그대로 보여드려요.',
+        ['씬업이 뭐야?', '어떻게 써?']);
+    }
+    if (/예매/.test(q) && /어떻게|방법|어디|직접|씬업에서/.test(q)) {
+      return answer('작품 상세에서 기간·가격·캐스팅을 확인하고, 예매 버튼을 누르면 NOL 티켓 같은 외부 예매처로 이동해요. 실시간 잔여석은 예매처에서 확인해야 정확해요. 씬업에서는 찜해두고 관람 기록과 후기를 남길 수 있어요.',
+        ['이번 주말 공연', '내 찜 알려줘']);
+    }
+    if (/개인정보|보안|비밀번호.*안전|내\s*정보.*안전/.test(q)) {
+      return answer('비밀번호는 원문 그대로 저장하지 않고 인증 시스템에서 안전하게 관리해요. 찜·관람·취향 같은 개인 기록은 로그인한 본인 계정 기준으로만 보여주고, 비회원 화면에는 다른 회원의 기록이 남지 않게 분리해뒀어요. 배우 정산 계좌도 후원자에게 공개되지 않아요.',
+        ['내 정보 알려줘', '문의 어떻게 해?']);
+    }
+    if (/무료|돈\s*내|이용료|요금/.test(q) && (aboutSceneUp || compact.length <= 12)) {
+      return answer('씬업 둘러보기와 회원가입은 무료예요. 공연 티켓값은 작품마다 다르고 외부 예매처에서 결제해요. 배우 후원 기능은 아직 준비 중이라 지금은 실제 결제가 일어나지 않아요.',
+        ['회원가입 어떻게 해?', '이번 주말 공연']);
+    }
+    if (/앱|모바일|휴대폰|핸드폰|아이패드|태블릿/.test(q)
+        && /있|되|가능|어떻게|써/.test(q)) {
+      return answer('따로 앱을 깔지 않아도 브라우저에서 바로 쓸 수 있어요. 모바일, 아이패드, 갤럭시 탭 화면에도 맞게 조정해뒀고, AI 버튼은 모든 페이지 오른쪽 아래에 떠 있어요.',
+        ['어떻게 써?', '씬업이 뭐야?']);
+    }
+    if ((/어떻게\s*써|사용법|뭐\s*할\s*수|무엇을\s*할|기능|도움말/.test(q)
+        && (aboutSceneUp || /너|ai/.test(q) || compact.length <= 16))
+        || /^뭐\s*할\s*수\s*있/.test(q)) {
+      return answer('이렇게 써보세요. 홈과 장르에서 작품을 찾고, 배우 페이지에서 프로필과 출연작을 보고, 마음에 드는 작품은 찜하고 배우는 최애로 등록해요. 본 공연은 마이페이지에 티켓처럼 기록할 수 있고, 저한테 “데이트할 때 볼 거”, “내 취향 알려줘”, “씬업이 뭐야?”처럼 편하게 물어봐도 돼요.',
+        ['이번 주말 공연', '내 취향 알려줘', '인기 배우 보여줘']);
+    }
+    return null;
+  }
+  function aiMyProfileAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const answer = (text, chips = [], cards = []) => ({text, cards, chips});
+    const wantsMyPageGuide = /마이페이지/.test(q) && /어디|어떻게\s*가|가는\s*법|들어가/.test(q);
+    const wantsEditGuide = /내\s*정보/.test(q) && /수정|바꾸|변경/.test(q);
+    const wantsTaste = /내\s*취향|취향.*(알려|뭐|분석|어때)|취향이\s*뭐/.test(q);
+    const wantsWallet = /내\s*(포인트|쿠폰)|포인트\s*(몇|얼마|알려)|쿠폰\s*(몇|얼마|알려|보유)|보유\s*쿠폰/.test(q);
+    const wantsNotifications = /내\s*알림|안\s*읽은\s*알림|알림\s*(몇|알려|있어)/.test(q);
+    const wantsApplications = /내\s*(배우\s*등록|공연\s*신청|신청\s*상태|업로드한\s*공연)|배우\s*등록\s*상태|공연\s*신청\s*상태/.test(q);
+    const wantsDonations = /내\s*후원|후원\s*내역|보낸\s*후원|받은\s*후원/.test(q);
+    const wantsSummary = /마이페이지|내\s*기록|내\s*현황|내\s*활동|내\s*정보\s*(알려|보여|요약)?$|내정보|내\s*계정|내\s*프로필/.test(q)
+      || /^(내\s*정보|마이페이지|내\s*기록)\s*(알려줘|보여줘)?$/.test(q.trim());
+    const wantsField = /내\s*(이름|닉네임|이메일|지역|회원\s*유형|가입일|전화번호|휴대폰|생일|생년월일|관심\s*분야|관심\s*장르)/.test(q)
+      || /나는\s*(누구|어떤\s*회원)|내가\s*누구/.test(q);
+    if (!wantsMyPageGuide && !wantsEditGuide && !wantsTaste && !wantsWallet
+        && !wantsNotifications && !wantsApplications && !wantsDonations && !wantsSummary && !wantsField) return null;
+
+    if (wantsMyPageGuide) {
+      return answer('마이페이지는 위쪽 메뉴의 Mypage를 누르거나, 오른쪽 위 내 계정 이름을 누르면 들어가요. 로그인하지 않았으면 먼저 로그인 안내가 떠요.',
+        ['내 정보 알려줘', '내 취향 알려줘']);
+    }
+    if (wantsEditGuide) {
+      return answer('내 정보 수정은 마이페이지에서 “내 정보 수정”을 누르면 돼요. 닉네임, 프로필 이미지, 관심 분야, 알림 설정과 비밀번호를 바꿀 수 있어요.',
+        ['내 정보 알려줘', '마이페이지 어디 있어?']);
+    }
+    const user = getUser();
+    if (!user) {
+      return answer('그건 로그인해야 볼 수 있어요. 로그인하시면 마이페이지 기록이랑 취향, 포인트와 쿠폰을 제가 바로 알려드릴게요. 새 회원은 기록이 없는 상태로 시작해요.',
+        ['회원가입 어떻게 해?', '씬업이 뭐야?']);
+    }
+    const account = normalizeAccount(storage.get('accounts', {})[user.email] || user);
+    const displayName = displayNameOf(account);
+    const wallet = getWallet(user.email);
+    const activeCoupons = (wallet.coupons || []).filter(c => !c.used);
+    const watchedCount = watchedRecords().length
+      + reservations().filter(r => r.status === '관람 완료').length;
+
+    if (wantsTaste) {
+      const profile = tasteProfile();
+      if (!hasTasteSignal(profile)) {
+        return answer(`${displayName}님은 아직 취향 데이터가 없어요. 가입 취향을 건너뛰었거나 찜·최애·관람 기록이 아직 없는 상태예요. 좋아하는 작품을 고르거나 하트를 눌러두면, 그때부터 취향을 분석해드릴게요.`,
+          ['이번 주말 공연', '인기 배우 보여줘']);
+      }
+      const total = profile.genreWeightTotal || 0;
+      const genres = total >= 2 ? profile.topGenres.slice(0, 3)
+        .map(([id, w]) => `${genreById(id).name} ${Math.round((w / total) * 100)}%`) : [];
+      const types = profile.topTypes.slice(0, 2).map(([type]) => type);
+      const actors = profile.topActors.filter(([, w]) => w >= 2).slice(0, 4).map(([name]) => name);
+      const pickedWorks = (profile.taste.works || []).map(id => workById(id)?.title).filter(Boolean).slice(0, 4);
+      const parts = [];
+      if (genres.length) parts.push(`장르는 ${genres.join(', ')} 쪽이에요`);
+      if (types.length) parts.push(`주로 ${types.join('·')}을 보시는 편이고요`);
+      if (actors.length) parts.push(`좋아하는 배우로는 ${actors.join(', ')}가 보여요`);
+      if (pickedWorks.length) parts.push(`고른 작품은 ${pickedWorks.join(', ')}예요`);
+      return answer(`${displayName}님 취향은 ${parts.join('. ')}. 이 기록으로 홈 추천 순서도 맞춰드리고 있어요.`,
+        ['내 취향 추천해줘', '내 기록 알려줘']);
+    }
+    if (wantsWallet) {
+      const couponNames = activeCoupons.slice(0, 3).map(c => c.title).filter(Boolean);
+      return answer(`${displayName}님 포인트는 ${(wallet.points || 0).toLocaleString('ko-KR')}P, 쓸 수 있는 쿠폰은 ${activeCoupons.length}장이에요${couponNames.length ? `. 쿠폰은 ${couponNames.join(', ')}${activeCoupons.length > 3 ? ' 등이에요' : '예요'}` : ''}. 포인트와 쿠폰은 가입 때 주는 게 아니라 예매와 후기 같은 활동으로 쌓여요.`,
+        ['내 기록 알려줘', '이번 주말 공연']);
+    }
+    if (wantsNotifications) {
+      const list = myNotifications();
+      const unread = unreadNotificationCount();
+      const titles = list.slice(0, 3).map(n => n.title).filter(Boolean);
+      return answer(list.length
+        ? `${displayName}님 알림은 전체 ${list.length}개, 안 읽은 건 ${unread}개예요${titles.length ? `. 최근 알림은 ${titles.join(', ')}예요` : ''}. 위쪽 종 버튼이나 마이페이지 알림함에서 볼 수 있어요.`
+        : `${displayName}님은 아직 받은 알림이 없어요. 새 소식이 오면 위쪽 종 버튼에 표시돼요.`,
+        ['내 정보 알려줘']);
+    }
+    if (wantsApplications) {
+      const actorApps = myCustomActors();
+      const showApps = myShowApplications();
+      const lines = [];
+      if (account.claimedActorName) {
+        lines.push(`연결된 배우 페이지는 ${account.claimedActorName} 배우예요. 상태는 ${statusLabel(account.actorClaimStatus || 'approved')}예요.`);
+      }
+      actorApps.slice(0, 3).forEach(a => lines.push(
+        `배우 등록 신청 ${a.name}: ${statusLabel(actorStatus(a))}${actorStatus(a) === 'rejected' && a.rejectionReason ? ` (사유: ${a.rejectionReason})` : ''}`));
+      showApps.slice(0, 3).forEach(a => lines.push(
+        `공연 신청 ${a.title}: ${statusLabel(showApplicationStatus(a))}${showApplicationStatus(a) === 'rejected' && a.rejectionReason ? ` (사유: ${a.rejectionReason})` : ''}`));
+      return answer(lines.length ? lines.join('\n')
+        : `${displayName}님은 아직 배우 등록이나 공연 신청 기록이 없어요. 배우 등록은 회원만, 공연 업로드는 로그인한 누구나 신청할 수 있어요.`,
+        ['배우 등록 어떻게 해?', '공연 업로드 어떻게 해?']);
+    }
+    if (wantsDonations) {
+      const sent = sentDonations(); const received = receivedDonations();
+      return answer(`${displayName}님 후원 내역은 보낸 후원 ${sent.length}건, 받은 후원 ${received.length}건이에요. 후원 기능은 아직 준비 중이라 지금은 실제 돈이 오가지 않아요.`,
+        ['내 정보 알려줘', '후원 어떻게 해?']);
+    }
+    if (wantsField && !wantsSummary) {
+      if (/이메일/.test(q)) return answer(`${displayName}님 이메일은 ${user.email}예요.`, ['내 정보 알려줘']);
+      if (/닉네임/.test(q)) return answer(`닉네임은 ${account.nickname || displayName}이에요.`, ['내 정보 알려줘']);
+      if (/이름/.test(q)) return answer(`등록된 이름은 ${account.name || displayName}이에요. 화면에는 ${displayName}님으로 보여요.`, ['내 정보 알려줘']);
+      if (/지역/.test(q)) return answer(account.region ? `등록된 지역은 ${account.region}이에요.` : '등록된 지역은 아직 없어요. 마이페이지 내 정보 수정에서 정할 수 있어요.', ['내 정보 알려줘']);
+      if (/회원\s*유형|어떤\s*회원/.test(q)) return answer(`${displayName}님은 ${isAdminUser(user) ? '씬업 관리자' : memberTypeLabel(user)}예요${memberTypeOf(user) === 'producer' ? `. 제작사 상태는 ${producerStatusLabel(user)}예요` : ''}.`, ['내 정보 알려줘']);
+      if (/가입일/.test(q)) return answer(account.createdAt ? `가입일은 ${String(account.createdAt).slice(0, 10)}예요.` : '가입일 정보는 아직 확인되지 않아요.', ['내 정보 알려줘']);
+      if (/전화|휴대폰/.test(q)) {
+        const digits = String(account.phone || '').replace(/\D/g, '');
+        return answer(digits ? `전화번호는 뒤 ${digits.slice(-4)}번으로 등록돼 있어요. 전체 번호는 내 정보 수정에서 확인할 수 있어요.` : '등록된 전화번호는 없어요.', ['내 정보 알려줘']);
+      }
+      if (/생일|생년월일/.test(q)) {
+        const year = String(account.birthdate || '').match(/^(19|20)\d{2}/)?.[0];
+        return answer(year ? `생년월일은 ${year}년생으로 등록돼 있어요. 자세한 날짜는 내 정보 수정에서 확인할 수 있어요.` : '등록된 생년월일은 없어요.', ['내 정보 알려줘']);
+      }
+      if (/관심/.test(q)) return answer((account.interestTypes || []).length
+        ? `관심 분야는 ${account.interestTypes.join(', ')}예요.` : '등록된 관심 분야는 아직 없어요.', ['내 취향 알려줘']);
+    }
+    const favWorks = favorites().map(workById).filter(Boolean);
+    const favActors = favoriteActors().map(actorById).filter(Boolean);
+    const lines = [
+      `${displayName}님 마이페이지예요.`,
+      `계정: ${user.email} · ${isAdminUser(user) ? '씬업 관리자' : memberTypeLabel(user)}${account.region ? ` · ${account.region}` : ''}`,
+      `포인트 ${(wallet.points || 0).toLocaleString('ko-KR')}P · 쿠폰 ${activeCoupons.length}장 · 안 읽은 알림 ${unreadNotificationCount()}개`,
+      `찜한 작품 ${favWorks.length}개 · 최애 배우 ${favActors.length}명 · 관람 기록 ${watchedCount}건 · 예매 ${reservations().length}건 · 후기 ${reviews().length}개`
+    ];
+    if (!favWorks.length && !favActors.length && !watchedCount && !reservations().length && !reviews().length) {
+      lines.push('아직 기록이 없는 깨끗한 상태예요. 작품에 하트를 누르거나 본 공연을 기록하면 여기서부터 쌓여요.');
+    }
+    return answer(lines.join('\n'), ['내 취향 알려줘', '내 찜 알려줘', '내 포인트 알려줘'],
+      favWorks.slice(0, 3).map(w => aiWorkCard(w, '찜한 작품')));
+  }
   function aiMyRecordsAnswer(raw, q) {
     const mine = /내가|내\s|내꺼|내\s*거|지금까지|저는|제가/.test(q)
       || /관람\s*기록|찜한\s*거|최애\s*배우\s*누구|예매한\s*거/.test(q);
@@ -10752,8 +10959,16 @@ ${parts}
     const compact = q.replace(/\s/g, '');
     const reply = (text, cards) => aiRecordContext({text, cards: cards || []}, raw);
 
+    // 내 정보·마이페이지·취향·포인트 질문 — 실제 회원 데이터로 답합니다.
+    // ("내 배우 등록 상태"처럼 내 신청을 묻는 말은 일반 안내보다 먼저 처리)
+    const myProfile = aiMyProfileAnswer(raw, q);
+    if (myProfile) return aiRecordContext(myProfile, raw);
+    // 씬업 자체 질문 ("너는 누가 만들었어", "씬업이 뭐야" 등) — 작품 추천보다 먼저
+    const sceneUp = aiSceneUpAnswer(raw, q);
+    if (sceneUp) return aiRecordContext(sceneUp, raw);
+
     // 인사·능력·도움말·감사
-    if (/^(안녕|하이|헬로|hi|hello)/.test(compact) || /뭐\s*할\s*수|무엇을\s*할|할\s*수\s*있는|도움말|사용법|기능|넌\s*누구|너는\s*누구|소개해/.test(q)) {
+    if (/^(안녕|하이|헬로|hi|hello)/.test(compact)) {
       const name = aiCallName();
       return reply(`안녕하세요${name ? ', ' + name + '님' : ''}. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.`, []);
     }
@@ -10905,6 +11120,10 @@ ${parts}
       if (!$$('.overlay.open').length) document.body.style.overflow = ''; };
     $('#aiFab').addEventListener('click', openPanel);
     $('#aiPanelClose').addEventListener('click', closePanel);
+    // 정적 배우 프로필 페이지의 AI 버튼 등에서 ?ai=1 로 들어오면 패널을 바로 엽니다.
+    try {
+      if (new URLSearchParams(location.search).get('ai') === '1') openPanel();
+    } catch {}
     const ask = question => {
       const q = String(question || '').trim(); if (!q) return;
       messages.insertAdjacentHTML('beforeend', `<div class="ai-msg ai-msg-user">${esc(q)}</div>`);
@@ -11323,13 +11542,14 @@ ${parts}
   let initialized = false;
   function init() {
     if (initialized) return; initialized = true;
+    // AI 버튼은 모든 페이지에서 보여야 하므로 다른 렌더링보다 먼저 띄웁니다.
+    initAiPanel();
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
     document.body.insertAdjacentHTML('beforeend', footerHTML());
     bindBirthdateSelects(document);
     $('#langSelect')?.addEventListener('change', e => setLanguage(e.target.value));
     initLanguage();
     showSplashIntro();
-    initAiPanel();
     $('#searchOpenBtn').addEventListener('click',()=>{renderSearchKeywords();openOverlay('#searchOverlay');setTimeout(()=>$('#searchInput').focus(),50);});
     $('#noticeBtn').addEventListener('click', toggleNotificationPanel);
     checkUnreadNotificationBanner();
@@ -11388,5 +11608,6 @@ ${parts}
     applyLanguage(document.body);
     initDbSync();
   }
-  document.addEventListener('DOMContentLoaded',init);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();

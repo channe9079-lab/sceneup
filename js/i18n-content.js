@@ -608,7 +608,6 @@ window.SCENEUP_I18N_CONTENT = {
   "뮤지컬 배우":["Musical actor","ミュージカル俳優"],
   "뮤지컬 배우 · 가수":["Musical Actor · Singer","ミュージカル俳優 · 歌手"],
   "뮤지컬 배우 · 성악가":["Musical actor · Classical singer","ミュージカル俳優・声楽家"],
-  "뮤지컬 배우 윤석환입니다. (본인 확인 테스트용 임시 프로필)":["I am musical actor Yoon Seok-hwan. (A temporary profile for identity verification testing.)","ミュージカル俳優のユン・ソクファンです。（本人確認テスト用の仮プロフィール）"],
   "뮤지컬 아역 배우":["Child musical actor","ミュージカル子役俳優"],
   "뮤지컬과 드라마를 오가며 강렬한 카리스마를 보여주는 배우.":["An actor who shows intense charisma across musical theatre and television dramas.","ミュージカルとドラマを行き来しながら、強烈なカリスマを見せる俳優。"],
   "뮤지컬과 연극 무대에서 출발해 충무로를 대표하는 흥행 배우로 자리 잡았다. 《신세계》의 정청부터 《서울의 봄》의 전두광까지 폭넓은 캐릭터를 소화한다.":["Starting on musical and theatre stages, he became one of Chungmuro's defining box-office actors. He handles a wide range of characters, from Jung Cheong in New World to Chun Doo-gwang in 12.12: The Day.","ミュージカルや演劇の舞台から出発し、忠武路を代表する興行俳優となった。『新しき世界』のチョン・チョンから『ソウルの春』のチョン・ドゥグァンまで、幅広いキャラクターをこなす。"],
