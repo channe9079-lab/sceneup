@@ -17097,6 +17097,165 @@ ${parts}
     }
     return null;
   }
+  // ---------- AI 강화 (2026-12-14 07:48 실행): 평균 평점·할인 공연 수·자주 나오는 공연장·배우 이름 길이·몇 년생/데뷔 연차·연대별 작품·러닝타임 합산·영어 개수 ----------
+  function aiSquallAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const actors = aiFindActorsInQuery(compact).filter(a => !a.castOnly);
+    const work = works[0] || null;
+    const actor = actors[0] || null;
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const typeInQ = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+
+    // 평균 평점: "평균 평점 얼마야", "뮤지컬 평균 평점", "what is the average rating"
+    // (기존엔 못 찾겠다고 하거나 작품 목록만 보여주던 것 수정)
+    if (!work && !/내\s*평점|내가\s*(준|매긴)/.test(q) && ((/평균/.test(q) && /평점/.test(q)) || /average rating/.test(q))) {
+      const pool = live().filter(w => (!typeInQ || w.type === typeInQ) && aiWorkRating(w) > 0);
+      if (pool.length) {
+        const avg = pool.reduce((s, w) => s + aiWorkRating(w), 0) / pool.length;
+        const english = !/[가-힣]/.test(q);
+        return {text: english
+          ? `The average rating of the ${pool.length} shows with a registered rating on scene up is ${avg.toFixed(1)} points.`
+          : `지금 볼 수 있는 ${typeInQ ? typeInQ + ' ' : '작품 '}중 평점이 등록된 ${pool.length}개 평균은 ${avg.toFixed(1)}점이에요. 평점 정보가 있는 작품만 센 거예요.`,
+          cards: [...pool].sort((a, b) => aiWorkRating(b) - aiWorkRating(a)).slice(0, 3)
+            .map(w => aiWorkCard(w, `평점 ${aiWorkRating(w).toFixed(1)}점`)),
+          chips: ['평점 제일 높은 작품', '이번 주말 공연']};
+      }
+    }
+    // 할인 있는 공연 수: "할인 있는 공연 몇 개야", "shows with discounts"
+    // (기존엔 전체 작품 통계를 답하거나 인기작만 보여주던 것 수정. 학생 할인 등 종류 지정은 기존 답 유지)
+    if (!work && !/학생|청소년|조기|장애인|수험생/.test(q)
+      && ((/할인/.test(q) && /몇\s*개|있는\s*(공연|작품)|할인\s*(공연|작품)/.test(q))
+        || /shows? with discounts?|discounted shows?/.test(q))) {
+      const maxPct = w => Math.max(0, ...((SHOW_INFO[w.id] || {}).discounts || [])
+        .map(d => Number((String(d).match(/(\d{1,2})\s*%/) || [])[1] || 0)));
+      const pool = live().filter(w => ((SHOW_INFO[w.id] || {}).discounts || []).length)
+        .sort((a, b) => maxPct(b) - maxPct(a) || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) {
+        const english = !/[가-힣]/.test(q);
+        return {text: english
+          ? `${pool.length} shows currently on scene up have a registered discount. The biggest registered discount is ${maxPct(pool[0])}% on '${pool[0].title}'. Check eligibility at the ticket seller.`
+          : `지금 볼 수 있는 작품 중 할인 정보가 등록된 건 ${pool.length}개예요. 등록된 할인 중 가장 큰 건 '${pool[0].title}' ${maxPct(pool[0])}%예요. 적용 조건은 예매처에서 확인해줘요.`,
+          cards: pool.slice(0, 3).map(w => aiWorkCard(w,
+            `최대 ${maxPct(w)}% 할인 · ${((SHOW_INFO[w.id] || {}).discounts || [])[0] || ''}`)),
+          chips: ['학생 할인 있어?', '가장 싼 공연']};
+      }
+      return {text: '지금 볼 수 있는 작품 중 할인 정보가 등록된 건 찾지 못했어요. 대신 인기 작품을 보여드릴게요.',
+        cards: aiPopularCards([], 3), chips: ['가장 싼 공연']};
+    }
+    // 자주 나오는 공연장: "가장 많이 나오는 공연장 어디야" (기존엔 줄거리 검색으로 오인하던 것 수정)
+    if (!work && /공연장/.test(q) && /(가장|제일|많이|자주)/.test(q) && /많|자주/.test(q)) {
+      const counts = new Map();
+      aiAllWorks().filter(w => !w.isMovie && w.venue).forEach(w => {
+        const key = String(w.venue).trim();
+        if (!counts.has(key)) counts.set(key, {venue: key, total: 0, live: 0});
+        const row = counts.get(key);
+        row.total += 1;
+        if (workStatus(w) !== 'ended') row.live += 1;
+      });
+      const top = [...counts.values()].sort((a, b) => b.total - a.total || b.live - a.live)[0];
+      if (top) {
+        const pool = live().filter(w => String(w.venue || '').trim() === top.venue);
+        return {text: `씬업 작품에 가장 많이 나오는 공연장은 ${top.venue}예요. 등록 작품 ${top.total}개 중 지금 볼 수 있는 건 ${top.live}개예요.`,
+          cards: byRank(pool.length ? pool : aiAllWorks().filter(w => String(w.venue || '').trim() === top.venue))
+            .slice(0, 3).map(w => aiWorkCard(w, top.venue)),
+          chips: ['대학로 공연 보여줘', '이번 주말 공연']};
+      }
+    }
+    // 배우 이름 길이: "배우 이름 가장 긴 배우", "가장 짧은 이름 배우" (러닝타임으로 오인하던 것 수정)
+    if (!work && /이름/.test(q) && /(가장|제일)\s*(긴|짧은)|이름이?\s*(긴|짧은)/.test(q)) {
+      const longest = /긴/.test(q);
+      const pool = allActors().filter(a => a.name)
+        .map(a => ({a, len: a.name.replace(/\s/g, '').length}))
+        .sort((x, y) => longest ? y.len - x.len || (y.a.works || []).length - (x.a.works || []).length
+          : x.len - y.len || (y.a.works || []).length - (x.a.works || []).length);
+      if (pool.length) {
+        const edge = pool[0].len;
+        const same = pool.filter(x => x.len === edge).length;
+        return {text: longest
+          ? `이름이 가장 긴 배우는 ${pool[0].a.name} 배우예요. 공백 빼고 ${edge}글자예요.${same > 1 ? ` 같은 길이 배우가 ${same}명 있어요.` : ''}`
+          : `이름이 가장 짧은 배우는 ${edge}글자예요. 그런 배우가 ${same}명 등록돼 있어서, 대표작이 많은 쪽부터 보여드릴게요.`,
+          cards: pool.slice(0, 3).map(x => aiActorCard(x.a, `이름 ${x.len}글자`)),
+          chips: ['인기 배우 보여줘', '배우 몇 명이야?']};
+      }
+    }
+    // 몇 년생: "조승우 몇 년생이야" (프로필만 보여주던 것 수정)
+    if (actor && /몇\s*년생|생년|태어난\s*해/.test(q)) {
+      const birth = String(actor.birth || '');
+      const year = (birth.match(/(\d{4})\s*년/) || [])[1];
+      if (year) return {text: `${actor.name} 배우는 ${year}년생이에요.${birth ? ` 등록된 생일은 ${birth}예요.` : ''}`,
+        cards: [aiActorCard(actor, `${year}년생`)], chips: [`${actor.name} 몇 살이야?`, `${actor.name} 출연작`]};
+      return {text: `${actor.name} 배우 생년 정보는 씬업에 등록돼 있지 않아서 정확히 말씀드리긴 어려워요.`,
+        cards: [aiActorCard(actor, '씬업 등록 배우')], chips: [`${actor.name} 출연작`]};
+    }
+    // 데뷔 연차: "조승우 데뷔 몇 년 됐어" (데뷔 정보만 보여주던 것 수정)
+    if (actor && /데뷔/.test(q) && /몇\s*년\s*(됐|됬|지났|이나)|몇\s*년\s*됐/.test(q)) {
+      const debut = String(actor.debut || '');
+      const year = Number((debut.match(/(\d{4})\s*년/) || [])[1] || 0);
+      if (year) {
+        const nowYear = new Date().getFullYear();
+        return {text: `${actor.name} 배우 데뷔는 ${debut}예요. ${nowYear}년 기준으로 ${nowYear - year}년 됐고, 연차로는 ${nowYear - year + 1}년차예요.`,
+          cards: [aiActorCard(actor, debut)], chips: [`${actor.name} 출연작`, '인기 배우 보여줘']};
+      }
+      return {text: `${actor.name} 배우 데뷔 정보는 씬업에 등록돼 있지 않아서 연차를 계산하기 어려워요.`,
+        cards: [aiActorCard(actor, '씬업 등록 배우')], chips: [`${actor.name} 출연작`]};
+    }
+    // 연대별 작품: "1990년대 영화", "2000년대 영화 추천", "2010년대 뮤지컬"
+    // (기존엔 그 해 한 해로 오인하거나 연대를 무시하던 것 수정)
+    const decadeMatch = q.match(/(\d{2,4})\s*년대/);
+    if (!work && decadeMatch && (typeInQ || /작품|공연/.test(q))) {
+      const rawDecade = Number(decadeMatch[1]);
+      const startYear = rawDecade >= 1000 ? Math.floor(rawDecade / 10) * 10
+        : rawDecade >= 50 ? 1900 + rawDecade : 2000 + rawDecade;
+      const pool = aiAllWorks().filter(w => {
+        const y = workYear(w);
+        return y >= startYear && y <= startYear + 9 && (!typeInQ || w.type === typeInQ);
+      }).sort((a, b) => (a.rank || 99) - (b.rank || 99) || workYear(b) - workYear(a));
+      const label = `${startYear}년대${typeInQ ? ' ' + typeInQ : ' 작품'}`;
+      if (pool.length) return {text: `${label}${typeInQ ? ' 작품은' : '은'} 씬업에 ${pool.length}개 등록돼 있어요. 인기 순위가 높은 쪽부터 보여드릴게요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `${workYear(w)}년`)),
+        chips: ['인기 작품 보여줘', '이번 주말 공연']};
+      return {text: `${label}으로 등록된 작품을 찾지 못했어요. 대신 인기 작품을 보여드릴게요.`,
+        cards: aiPopularCards([], 3), chips: ['인기 작품 보여줘']};
+    }
+    // 두 작품 러닝타임 합산: "레베카랑 시카고 러닝타임 합치면 몇 분이야" (나열만 하던 것 수정)
+    if (works.length >= 2 && /러닝타임|몇\s*분|상영\s*시간|공연\s*시간/.test(q)
+      && /합치|합산|합하면|다\s*합/.test(q)) {
+      const picked = works.slice(0, 3);
+      const parts = picked.map(w => ({w, min: aiRuntimeMinutes(w)}));
+      const known = parts.filter(x => x.min > 0);
+      if (known.length) {
+        const total = known.reduce((s, x) => s + x.min, 0);
+        const missing = parts.filter(x => !x.min).map(x => `'${x.w.title}'`);
+        return {text: `러닝타임만 합치면 ${total}분, 약 ${Math.floor(total / 60)}시간 ${total % 60}분이에요 (${known.map(x => `'${x.w.title}' ${x.min}분`).join(' + ')}). 인터미션 포함 여부는 작품마다 달라요.${missing.length ? ` ${missing.join(', ')}은 러닝타임 정보가 없어서 뺐어요.` : ''}`,
+          cards: picked.map(w => aiWorkCard(w, aiRuntimeMinutes(w) ? `${aiRuntimeMinutes(w)}분` : '러닝타임 미등록')),
+          chips: ['이번 주말 공연', '인터미션 없는 공연']};
+      }
+    }
+    // English counts: "how many musicals are there" (that type으로 뭉뚱그리던 것 수정)
+    if (!/[가-힣]/.test(q)) {
+      const countMatch = q.match(/how many (musicals?|plays?|movies?|films?|shows?|actors?|actresses?)\b/);
+      if (countMatch) {
+        const kind = countMatch[1];
+        if (/actor|actress/.test(kind)) {
+          return {text: `scene up currently has ${allActors().length} actors registered.`,
+            cards: [], chips: ['인기 배우 보여줘']};
+        }
+        const type = /musical/.test(kind) ? '뮤지컬' : /play/.test(kind) ? '연극'
+          : /movie|film/.test(kind) ? '영화' : '';
+        const label = type === '뮤지컬' ? 'musicals' : type === '연극' ? 'plays'
+          : type === '영화' ? 'movies' : 'shows';
+        const pool = aiAllWorks().filter(w => !type || w.type === type);
+        const liveCount = pool.filter(w => workStatus(w) !== 'ended').length;
+        return {text: `scene up currently has ${pool.length} ${label} registered, including past productions. ${liveCount} of them can be seen now or are coming up.`,
+          cards: byRank(pool.filter(w => workStatus(w) !== 'ended')).slice(0, 3)
+            .map(w => aiWorkCard(w, aiReasonNote(w))),
+          chips: ['이번 주말 공연']};
+      }
+    }
+    return null;
+  }
   // ---------- AI 강화 (2026-12-14 07:36 실행): 유형·장르 개수 비교·좌석 등급 가격 차이·지역+유형 최저가·출연작 합산/평균·캐스팅 평균/최소·등급/인터미션 개수·평점+유형·영어 막공/다작 배우 ----------
   function aiGaleAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
@@ -17293,6 +17452,8 @@ ${parts}
     const compact = q.replace(/\s/g, '');
     const reply = (text, cards) => aiRecordContext({text, cards: cards || []}, raw);
 
+    const squallAnswer = aiSquallAnswer(raw, q);
+    if (squallAnswer) return aiRecordContext(squallAnswer, raw);
     const galeAnswer = aiGaleAnswer(raw, q);
     if (galeAnswer) return aiRecordContext(galeAnswer, raw);
     const zephyrAnswer = aiZephyrAnswer(raw, q);
