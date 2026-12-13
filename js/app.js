@@ -2817,7 +2817,7 @@
         <span class="detail-topbar-actions">
           <button class="btn btn-small btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
           ${isEnded ? '<span class="btn btn-small btn-ghost" aria-disabled="true">공연 종료</span>'
-            : ticketUrl ? `<a class="btn btn-small btn-purple" href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer">예매하기 ↗</a>`
+            : ticketUrl ? `<a class="btn btn-small btn-purple" href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer">NOL에서 예매 ↗</a>`
             : '<button class="btn btn-small btn-purple" data-scroll-reserve>예매 안내</button>'}
         </span>
       </div>
@@ -4510,14 +4510,15 @@ ${parts}
     const tx = 64, ty = 300, tw = 952, th = 1240, stubY = ty + 900;
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 34;
-    roundRectPath(ctx, tx, ty, tw, th, 40); ctx.fillStyle = '#fbfbfd'; ctx.fill();
+    roundRectPath(ctx, tx, ty, tw, th, 44); ctx.fillStyle = '#14141c'; ctx.fill();
     ctx.restore();
     ctx.save();
     roundRectPath(ctx, tx, ty, tw, th, 40); ctx.clip();
     // 상단 스트립 (작품 테마 색)
     const strip = ctx.createLinearGradient(tx, ty, tx + tw, ty);
     strip.addColorStop(0, theme.theme); strip.addColorStop(1, accent);
-    ctx.fillStyle = strip; ctx.fillRect(tx, ty, tw, 118);
+    ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fillRect(tx, ty, tw, 118);
+    ctx.fillStyle = strip; ctx.fillRect(tx, ty + 116, tw, 2);
     drawTicketMotif(ctx, theme, tx + tw - 96, ty + 59, 92, '#ffffff', 0.9);
     ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
     ctx.font = font('800 44px'); ctx.fillText('SCENE UP', tx + 48, ty + 58);
@@ -4549,13 +4550,13 @@ ${parts}
       drawTicketMotif(ctx, theme, px + pw / 2, py + ph / 2, 210, '#ffffff', 0.92);
       ctx.restore();
     }
-    ctx.strokeStyle = 'rgba(29,29,31,.16)'; ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2;
     roundRectPath(ctx, px, py, pw, ph, 24); ctx.stroke();
     // 제목 + 구간 (오른쪽)
     const rx = px + pw + 44, rw = tx + tw - rx - 48;
-    ctx.fillStyle = '#86868b'; ctx.font = font('800 25px');
-    ctx.fillText('DESTINATION · 작품', rx, py + 34);
-    ctx.fillStyle = '#1d1d1f'; ctx.font = font('800 64px');
+    ctx.fillStyle = 'rgba(245,245,247,.5)'; ctx.font = font('800 25px');
+    ctx.fillText('D E S T I N A T I O N · 작품', rx, py + 34);
+    ctx.fillStyle = '#ffffff'; ctx.font = font('800 64px');
     const titleLines = wrapCanvasText(ctx, work.title, rw, 3);
     titleLines.forEach((line, i) => ctx.fillText(line, rx, py + 108 + i * 76));
     let ry = py + 108 + titleLines.length * 76 + 26;
@@ -4567,7 +4568,7 @@ ${parts}
       ctx.fillText('★'.repeat(rating) + '☆'.repeat(5 - rating), rx, ry + 8); ry += 70;
     }
     if (record.comment) {
-      ctx.fillStyle = '#515154'; ctx.font = font('600 36px');
+      ctx.fillStyle = 'rgba(245,245,247,.68)'; ctx.font = font('600 36px');
       wrapCanvasText(ctx, `“${record.comment}”`, rw, 3)
         .forEach(line => { ctx.fillText(line, rx, ry + 8); ry += 52; });
     }
@@ -4585,14 +4586,14 @@ ${parts}
     fields.forEach(([label, value], i) => {
       const col = i % 3, row = Math.floor(i / 3);
       const fx = tx + 48 + col * 300, fyy = fy + row * 108;
-      ctx.fillStyle = '#86868b'; ctx.font = font('800 23px');
+      ctx.fillStyle = 'rgba(245,245,247,.45)'; ctx.font = font('800 23px');
       ctx.fillText(label, fx, fyy);
-      ctx.fillStyle = '#1d1d1f'; ctx.font = font('750 36px');
+      ctx.fillStyle = '#f5f5f7'; ctx.font = font('750 36px');
       const v = wrapCanvasText(ctx, String(value), 282, 1)[0] || '-';
       ctx.fillText(v, fx, fyy + 48);
     });
     // 절취선 + 반원 노치
-    ctx.strokeStyle = 'rgba(29,29,31,.4)'; ctx.lineWidth = 3; ctx.setLineDash([14, 12]);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; ctx.setLineDash([14, 12]);
     ctx.beginPath(); ctx.moveTo(tx + 26, stubY); ctx.lineTo(tx + tw - 26, stubY); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = accent; ctx.font = font('700 34px'); ctx.textAlign = 'center';
@@ -4604,17 +4605,17 @@ ${parts}
       ctx.fillStyle = '#14121e'; ctx.fill(); ctx.restore();
     });
     // ===== 스텁 =====
-    ctx.textAlign = 'left'; ctx.fillStyle = '#86868b'; ctx.font = font('800 23px');
-    ctx.fillText('STUB · 보관용', tx + 48, stubY + 62);
-    ctx.fillStyle = '#1d1d1f'; ctx.font = font('800 44px');
+    ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(245,245,247,.45)'; ctx.font = font('800 23px');
+    ctx.fillText('S T U B · 보관용', tx + 48, stubY + 62);
+    ctx.fillStyle = '#ffffff'; ctx.font = font('800 44px');
     ctx.fillText(wrapCanvasText(ctx, work.title, 520, 1)[0] || work.title, tx + 48, stubY + 122);
-    ctx.font = font('650 33px'); ctx.fillStyle = '#515154';
+    ctx.font = font('650 33px'); ctx.fillStyle = 'rgba(245,245,247,.68)';
     ctx.fillText([record.date || '', record.seat ? `좌석 ${record.seat}` : '자유석'].filter(Boolean).join('  ·  '),
       tx + 48, stubY + 176);
-    ctx.fillStyle = '#86868b'; ctx.font = font('700 25px');
+    ctx.fillStyle = 'rgba(245,245,247,.5)'; ctx.font = font('700 25px');
     ctx.fillText(ticketCodeOf(record, work), tx + 48, stubY + 232);
-    drawCanvasBarcode(ctx, ticketCodeOf(record, work), tx + 560, stubY + 52, 344, 150);
-    ctx.textAlign = 'center'; ctx.fillStyle = '#86868b'; ctx.font = font('700 24px');
+    drawCanvasBarcode(ctx, ticketCodeOf(record, work), tx + 560, stubY + 52, 344, 150, '#f5f5f7');
+    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(245,245,247,.5)'; ctx.font = font('700 24px');
     ctx.fillText(ticketCodeOf(record, work).split('').join(' '), tx + 732, stubY + 240);
     // 하단 문구
     ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.font = font('700 40px');
