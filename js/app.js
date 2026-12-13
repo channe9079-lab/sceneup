@@ -357,9 +357,11 @@
     '관객의 연극 선택지를 다양화하고 참여율을 높이며, 숨겨진 명작과 소극장 공연의 활성화를 지원합니다. 배우들의 프로필과 출연작도 모아둡니다.':['We diversify what audiences can choose, raise participation, and support hidden masterpieces and small-theatre productions. We also collect actor profiles and credits.','観客の演劇の選択肢を多様化して参加率を高め、隠れた名作と小劇場公演の活性化を支援します。俳優のプロフィールと出演作も集めています。'],
     '씬업 광고 안내':['Advertising on scene up','scene upの広告案内'],
     '홈 화면에 가장 먼저 뜨는 히어로 슬라이더에 공연을 올릴 수 있습니다. 방문자가 씬업에 들어오자마자 보는 자리라, 새 공연이나 티켓 오픈 소식을 알리기 좋습니다.':['Place your show in the hero slider visitors see first on the home page — a good spot to announce a new production or ticket opening.','ホーム画面で最初に表示されるヒーロースライダーに公演を掲載できます。訪問者がscene upに入ってすぐ見る場所なので、新しい公演やチケット発売のお知らせに適しています。'],
+    '아직 미확정입니다.':['Not confirmed yet.','まだ未確定です。'],
+    '아래 상품 구성과 가격은 확정 전 안내이며, 실제 운영 여부·가격·일정은 달라질 수 있습니다.':['The packages and prices below are preliminary; availability, pricing, and timing may change.','以下の商品構成と価格は確定前の案内であり、実際の実施可否・価格・日程は変更される場合があります。'],
     '상품':['Product','商品'],
     '기간':['Period','期間'],
-    '오픈 기념가':['Opening price','オープン記念価格'],
+    '예상 가격 (미확정)':['Estimated price (not confirmed)','予想価格（未確定）'],
     '포함 내용':['Includes','含まれる内容'],
     '홈 히어로 슬라이더':['Home hero slider','ホーム ヒーロースライダー'],
     '7일':['7 days','7日'],
@@ -369,7 +371,7 @@
     '이미지·제목·링크 1개 슬롯, 소재 교체 1회':['One slot with image, title, and link, plus one creative change','画像・タイトル・リンク1枠、素材差し替え1回'],
     '히어로 슬라이더는 여러 작품이 순서대로 돌아가는 자리입니다. 슬롯 수에 따라 시작 일정이 달라질 수 있습니다.':['The hero slider rotates through several shows in turn. Start dates may vary depending on available slots.','ヒーロースライダーは複数の作品が順番に切り替わる場所です。枠数により開始日程が変わる場合があります。'],
     '공연 장면 사진이나 포스터, 제목, 연결할 링크를 보내주시면 됩니다. 소재 규격은 문의 후 안내드립니다.':['Send a production photo or poster, a title, and the link to connect. We will share creative specifications after your inquiry.','公演写真やポスター、タイトル、リンク先をお送りください。素材の仕様はお問い合わせ後にご案内します。'],
-    '가격은 부가세 별도입니다. 대학생·소극장 공연은 문의 시 할인 가능 여부를 함께 확인해드립니다.':['Prices exclude VAT. For student and small-theatre productions, ask us about possible discounts.','価格は税別です。大学生・小劇場公演は、お問い合わせ時に割引の可否も確認いたします。'],
+    '표시 가격은 미확정 예상가이며 부가세 별도입니다. 대학생·소극장 공연은 문의 시 할인 가능 여부를 함께 확인해드립니다.':['The prices shown are unconfirmed estimates and exclude VAT. For student and small-theatre productions, ask us about possible discounts.','表示価格は未確定の予想価格で、税別です。大学生・小劇場公演は、お問い合わせ時に割引の可否も確認いたします。'],
     '광고 문의하기':['Ask about advertising','広告について問い合わせる'],
     '궁금한 게 있으면 물어보세요.':['Ask us anything.','気になることがあれば聞いてください。'],
     '배우 등록이나 공연 등록, 그 외 어떤 문의든 괜찮습니다. 확인하고 답장드릴게요.':['Actor registration, show registration, or anything else — we will check and reply.','俳優登録や公演登録、その他どんなお問い合わせでも大丈夫です。確認して返信します。'],
@@ -12803,6 +12805,184 @@ ${parts}
     return null;
   }
   // ---------- AI 강화 2: 생일·세대·관계·관람 예절·기념일 ----------
+  // ---------- AI 강화 (2026-12-13 22:30 실행): 계산·요일·연령·상황 빈틈 보완 ----------
+  // 할인율 적용가 계산, 요일별 회차 찾기(schedule 파싱), 배우 별자리·띠(생일 계산),
+  // N살 아이 관람 등급, 임산부·어르신 동반, 유형 평균가 비교, 첫 공연 입문,
+  // 팬미팅·퇴근길 정직 안내, 소개팅·프로포즈 상황, 영어 최상급·내일 공연.
+  function aiPlusAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const work = works.length ? works[0] : null;
+    const actors = aiFindActorsInQuery(compact);
+    const actor = actors.length ? actors[0] : null;
+    const current = () => aiAllWorks().filter(w => workStatus(w) === 'current')
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const pick = (list, note) => list.slice(0, 3).map(w => aiWorkCard(w, note ? note(w) : aiReasonNote(w)));
+
+    // 할인율 적용가 계산: "레베카 20% 할인하면 얼마", "반값이면 얼마"
+    const rateM = q.match(/(\d{1,2})\s*%\s*(할인|적용)/) || (/반값/.test(q) ? [null, '50'] : null);
+    if (work && rateM && /얼마|가격|되면|하면|적용/.test(q)) {
+      const rate = Number(rateM[1]);
+      const extra = SHOW_INFO[work.id] || {};
+      const prices = (extra.prices && extra.prices.length) ? extra.prices
+        : (work.price ? [{grade: '기본', price: work.price}] : []);
+      if (prices.length && rate > 0 && rate < 100) {
+        const calc = prices.map(p => `${p.grade} ${money(p.price)} → ${money(Math.round(p.price * (100 - rate) / 100))}`).join(', ');
+        return {text: `'${work.title}'에 ${rate}% 할인을 적용하면 ${calc}예요. 실제 할인 적용 좌석과 조건은 예매처에서 확인해줘요.`,
+          cards: [aiWorkCard(work, `${rate}% 할인 적용가 계산`)],
+          chips: [`${work.title} 할인 있어`, `${work.title} 두명 가면 얼마`]};
+      }
+    }
+
+    // 요일별 회차 찾기: "금요일 저녁 공연", "토요일 낮 공연", "월요일 공연 있어"
+    const dayM = q.match(/(월|화|수|목|금|토|일)요일/);
+    if (dayM && /공연|작품|뮤지컬|연극|볼|추천|있어|해/.test(q) && !work && !/몇|무슨\s*요일|요일이야/.test(q)) {
+      const day = dayM[1];
+      const dayOrder = '월화수목금토일';
+      const hasDay = schedule => {
+        const s = String(schedule || '').replace(/\([^)]*\)/g, '').replace(/단,.*$/, '');
+        if (!s) return false;
+        if (/평일/.test(s) && '월화수목금'.includes(day)) return true;
+        if (/주말/.test(s) && '토일'.includes(day)) return true;
+        const range = s.match(/([월화수목금토일])\s*[~\-]\s*([월화수목금토일])/g) || [];
+        for (const r of range) {
+          const [a, b] = r.replace(/\s/g, '').split(/[~\-]/);
+          if (dayOrder.indexOf(day) >= dayOrder.indexOf(a) && dayOrder.indexOf(day) <= dayOrder.indexOf(b)) return true;
+        }
+        return s.includes(day);
+      };
+      const list = current().filter(w => hasDay((SHOW_INFO[w.id] || {}).schedule));
+      const when = /저녁|밤/.test(q) ? ' 저녁' : /낮|오후/.test(q) ? ' 낮' : '';
+      if (list.length) {
+        return {text: `${day}요일${when} 회차가 등록된 작품 ${list.length}개를 찾았어요. 요일별 정확한 시간은 카드 아래 일정에서 확인해줘요.`,
+          cards: list.slice(0, 6).map(w => aiWorkCard(w, (SHOW_INFO[w.id] || {}).schedule || '')),
+          chips: ['이번 주말 공연', '평일 저녁 공연']};
+      }
+      return {text: `${day}요일 회차가 등록된 작품을 찾지 못했어요. 공연은 보통 월요일에 쉬는 곳이 많아요. 다른 요일이나 이번 주말 작품부터 보여드릴게요.`,
+        cards: pick(current()), chips: ['이번 주말 공연', '금요일 저녁 공연']};
+    }
+
+    // 배우 별자리·띠: 생일에서 계산 (등록 안 된 생일은 지어내지 않음)
+    if (actor && /별자리|띠|무슨\s*띠/.test(q)) {
+      const m = String(actor.birth || '').match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/);
+      if (!m) return {text: `${actor.name} 배우 생일 정보가 등록돼 있지 않아서 별자리·띠를 계산하기 어려워요.`,
+        cards: [aiActorCard(actor)], chips: [`${actor.name} 몇 살이야`, '인기 배우 보여줘']};
+      const [, y, mo, d] = m.map(Number);
+      const signs = [[1,19,'염소자리'],[2,18,'물병자리'],[3,20,'물고기자리'],[4,19,'양자리'],[5,20,'황소자리'],
+        [6,21,'쌍둥이자리'],[7,22,'게자리'],[8,22,'사자자리'],[9,22,'처녀자리'],[10,22,'천칭자리'],
+        [11,22,'전갈자리'],[12,21,'사수자리'],[12,31,'염소자리']];
+      const sign = signs.find(([sm, sd]) => mo < sm || (mo === sm && d <= sd))[2];
+      const zodiac = ['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'][(y - 4) % 12];
+      return {text: `${actor.name} 배우는 ${y}년 ${mo}월 ${d}일생이라 ${sign}이고, ${zodiac}띠예요.`,
+        cards: [aiActorCard(actor, `${sign} · ${zodiac}띠`)],
+        chips: [`${actor.name} 몇 살이야`, '오늘 생일인 배우']};
+    }
+
+    // N살 아이 관람: "8살 아이 볼 수 있는 공연" (배우 이름 오인 방지)
+    const kidM = q.match(/(\d{1,2})\s*살/);
+    if (kidM && /아이|아기|어린이|아들|딸|조카|볼\s*수|관람/.test(q) && !actor) {
+      const age = Number(kidM[1]);
+      const list = current().filter(w => aiGradeAge(w) <= age)
+        .sort((a, b) => (a.genre === 'family' ? 0 : 1) - (b.genre === 'family' ? 0 : 1)
+          || (a.rank || 99) - (b.rank || 99));
+      return {text: list.length
+          ? `${age}살 아이도 관람 등급상 볼 수 있는 작품 ${list.length}개를 찾았어요. 아이 동반 조건은 작품마다 다를 수 있으니 예매 전에 한 번만 확인해줘요.`
+          : `${age}살 관람 등급에 맞는 작품을 지금 찾지 못했어요. 가족이랑 보기 좋은 작품부터 보여드릴게요.`,
+        cards: pick(list.length ? list : current().filter(w => w.genre === 'family'),
+          w => w.grade ? `관람 등급 ${w.grade}` : ''),
+        chips: ['아이랑 볼 공연', '가족이랑 볼 공연']};
+    }
+
+    // 임산부·어르신 동반: 정직 안내 + 짧고 인터미션 있는 작품
+    if (/임산부|임신/.test(q) && !work) {
+      const list = current().filter(w => !w.isMovie)
+        .sort((a, b) => (aiRuntimeMinutes(a) || 999) - (aiRuntimeMinutes(b) || 999));
+      return {text: '임산부 관람 제한은 작품마다 따로 정해져 있지 않은 경우가 많지만, 큰 소리나 섬광 효과가 있는 작품은 예매처 공지를 확인하는 게 좋아요. 오래 앉아 있기 부담스럽지 않게 러닝타임이 짧은 쪽부터 골라봤어요. 통로 쪽 좌석을 고르면 중간에 나가기도 편해요.',
+        cards: pick(list, w => aiRuntimeMinutes(w) ? `러닝타임 ${aiRuntimeMinutes(w)}분` : ''),
+        chips: ['짧은 공연 추천', '인터미션 있는 공연']};
+    }
+    if (/어르신|할머니|할아버지|노인/.test(q) && /공연|작품|모시고|볼|추천/.test(q) && !work) {
+      const list = current().filter(w => ['drama', 'healing', 'history'].includes(w.genre) && aiGradeAge(w) <= 12);
+      return {text: '어르신 모시고 볼 거 찾으시는구나. 잔잔하게 몰입할 수 있고 관람 등급도 무난한 쪽으로 골라봤어요.',
+        cards: pick(list.length ? list : current()), chips: ['부모님 모시고 갈 공연', '잔잔한 공연']};
+    }
+
+    // 유형 평균가 비교·평균 가격 통계
+    const avgPrice = type => {
+      const list = current().filter(w => w.type === type && aiMinPrice(w) > 0);
+      return list.length ? {n: list.length, avg: Math.round(list.reduce((s, w) => s + aiMinPrice(w), 0) / list.length)} : null;
+    };
+    if (/뮤지컬/.test(q) && /연극/.test(q) && /비싸|싸|가격|얼마/.test(q) && !work) {
+      const mu = avgPrice('뮤지컬'), pl = avgPrice('연극');
+      if (mu && pl) {
+        const dearer = mu.avg >= pl.avg ? '뮤지컬' : '연극';
+        return {text: `지금 공연 중인 작품의 최저가 평균으로는 뮤지컬 ${mu.n}개가 평균 ${money(mu.avg)}, 연극 ${pl.n}개가 평균 ${money(pl.avg)}이라 ${dearer} 쪽이 더 비싼 편이에요. 작품마다 차이가 크니, 저렴한 쪽부터 보고 싶으면 말해줘요.`,
+          cards: [], chips: ['5만원 이하 공연', '대학로 연극 싼 거']};
+      }
+    }
+    if (/평균\s*(티켓\s*)?가격|티켓\s*평균/.test(q) && !work) {
+      const parts = ['뮤지컬', '연극', '영화'].map(t => [t, avgPrice(t)]).filter(([, v]) => v);
+      if (parts.length) return {text: `지금 볼 수 있는 작품 최저가 평균은 ${parts.map(([t, v]) => `${t} ${money(v.avg)}(${v.n}개)`).join(', ')}예요. 좌석 등급에 따라 실제 가격은 달라져요.`,
+        cards: [], chips: ['싼 공연 추천해줘', '가장 비싼 공연']};
+    }
+
+    // 첫 공연 입문: "첫 뮤지컬 추천", "연극 입문"
+    if (/첫\s*(뮤지컬|연극|공연)|입문/.test(q) && !work) {
+      const type = /연극/.test(q) ? '연극' : /뮤지컬/.test(q) ? '뮤지컬' : '';
+      const list = current().filter(w => !type || w.type === type)
+        .sort((a, b) => (aiWorkRating(b) || 0) - (aiWorkRating(a) || 0) || (a.rank || 99) - (b.rank || 99));
+      return {text: `첫 ${type || '공연'}이면 많이들 보고 평점도 좋은 작품부터 시작하는 게 실패가 적어요. 그런 순서로 골라봤어요.`,
+        cards: pick(list, w => aiWorkRating(w) ? `평점 ${aiWorkRating(w)}점 · ${aiReasonNote(w)}` : aiReasonNote(w)),
+        chips: ['이번 주말 공연', '데이트할 때 볼 거']};
+    }
+
+    // 팬미팅·팬사인회·퇴근길: 등록 정보 없음 정직 안내
+    if (/팬미팅|팬\s*사인회|팬싸|퇴근길|사인회/.test(q)) {
+      const who = actor ? `${actor.name} 배우 ` : '';
+      return {text: `${who}팬미팅·사인회·퇴근길 일정은 씬업에 등록돼 있지 않아요. 소속사 공식 공지나 작품 예매처 공지에서 확인해야 정확해요.${actor ? ` 대신 ${actor.name} 배우 출연작은 바로 보여드릴 수 있어요.` : ''}`,
+        cards: actor ? [aiActorCard(actor, actor.agency || '')] : [],
+        chips: actor ? [`${actor.name} 출연 공연`, '인기 배우 보여줘'] : ['인기 배우 보여줘', '이번 주말 공연']};
+    }
+
+    // 소개팅·프로포즈 상황 추천
+    if (/소개팅|프로포즈|고백/.test(q) && !work) {
+      const list = current().filter(w => ['romance', 'healing', 'comedy'].includes(w.genre));
+      const label = /프로포즈|고백/.test(q) ? '프로포즈처럼 특별한 날엔' : '소개팅 자리엔';
+      return {text: `${label} 너무 무겁지 않으면서 이야깃거리가 남는 작품이 좋죠. 로맨스·힐링 쪽으로 골라봤어요.`,
+        cards: pick(list.length ? list : current()), chips: ['데이트할 때 볼 거', '로맨스 뮤지컬 추천해줘']};
+    }
+
+    // 영어 최상급·내일 공연
+    if (/[a-z]/.test(q) && !work) {
+      const superM = q.match(/cheapest|most expensive|longest|shortest|highest rated|best rated/);
+      if (superM && /show|musical|play|movie|ticket/.test(q)) {
+        const kind = superM[0];
+        const score = /cheap/.test(kind) ? w => -aiMinPrice(w)
+          : /expensive/.test(kind) ? w => aiMinPrice(w)
+          : /longest/.test(kind) ? w => aiRuntimeMinutes(w)
+          : /shortest/.test(kind) ? w => -(aiRuntimeMinutes(w) || 9999)
+          : w => aiWorkRating(w) || 0;
+        const pool = current().filter(w => (/cheap|expensive/.test(kind) ? aiMinPrice(w) > 0
+          : /longest|shortest/.test(kind) ? aiRuntimeMinutes(w) > 0 : aiWorkRating(w) > 0));
+        const list = [...pool].sort((a, b) => score(b) - score(a));
+        if (list.length) return {text: `The ${kind} show on scene up right now is '${list[0].title}'. Here are the top picks in that order.`,
+          cards: pick(list, w => /cheap|expensive/.test(kind) ? `from ${money(aiMinPrice(w))}`
+            : /longest|shortest/.test(kind) ? `${aiRuntimeMinutes(w)} min` : `rating ${aiWorkRating(w)}`),
+          chips: ['이번 주말 공연', '더 보여줘']};
+      }
+      if (/tomorrow/.test(q) && /show|musical|play|movie|watch/.test(q)) {
+        const day = new Date(); day.setHours(0, 0, 0, 0); day.setDate(day.getDate() + 1);
+        const list = aiAllWorks().filter(w => {
+          const {start, end} = workDateRange(w);
+          return start && start <= day && (!end || end >= day) && workStatus(w) !== 'ended';
+        }).sort((a, b) => (a.rank || 99) - (b.rank || 99));
+        return {text: list.length ? 'Here are shows you can catch tomorrow on scene up.'
+            : 'I could not find a show for tomorrow yet. Here are popular shows right now.',
+          cards: pick(list.length ? list : current()), chips: ['이번 주말 공연', '더 보여줘']};
+      }
+    }
+    return null;
+  }
   function aiMoreAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
     const works = aiFindWorksInQuery(compact);
@@ -13069,6 +13249,8 @@ ${parts}
     if (freeShow) return aiRecordContext(freeShow, raw);
     const extraAnswer = aiExtraAnswer(raw, q);
     if (extraAnswer) return aiRecordContext(extraAnswer, raw);
+    const plusAnswer = aiPlusAnswer(raw, q);
+    if (plusAnswer) return aiRecordContext(plusAnswer, raw);
     const moreAnswer = aiMoreAnswer(raw, q);
     if (moreAnswer) return aiRecordContext(moreAnswer, raw);
     // 씬업 자체 질문 ("너는 누가 만들었어", "씬업이 뭐야" 등) — 작품 추천보다 먼저
