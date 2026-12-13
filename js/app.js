@@ -123,6 +123,68 @@
   const statusLabel = status => ({pending:'검토 중', approved:'승인됨', rejected:'반려됨'}[status] || '검토 중');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+  // ---------- 회원 프로필 공통 ----------
+  const REGIONS = ['서울특별시','부산광역시','대구광역시','인천광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도','제주특별자치도','해외'];
+  const INTEREST_TYPES = ['뮤지컬','연극','영화'];
+  const GENDER_LABELS = {female:'여성', male:'남성', other:'기타', undisclosed:'선택 안 함'};
+  const normalizeAccount = (account = {}) => ({
+    name:'', nickname:'', email:'', password:'', role:'member', avatar:'',
+    birthdate:'', gender:'', phone:'', region:'', interestTypes:[], interests:[],
+    notifications:{shows:true, actors:true, marketing:false},
+    marketingConsent:false, termsAgreedAt:'', privacyAgreedAt:'', guardianConsent:false, createdAt:'',
+    ...account,
+    nickname: account.nickname || account.name || '',
+    interestTypes: Array.isArray(account.interestTypes) ? account.interestTypes : [],
+    interests: Array.isArray(account.interests) ? account.interests : [],
+    notifications:{shows:true, actors:true, marketing:!!account.marketingConsent, ...(account.notifications || {})}
+  });
+  const displayNameOf = account => normalizeAccount(account).nickname || normalizeAccount(account).name || String(account?.email || '').split('@')[0];
+  const sessionFromAccount = account => {
+    const a = normalizeAccount(account);
+    return {name:displayNameOf(a), realName:a.name || '', nickname:a.nickname || '', email:a.email,
+      role:a.role || (a.email === ADMIN_ACCOUNT_EMAIL ? 'admin' : 'member'), avatar:a.avatar || '',
+      birthdate:a.birthdate || '', gender:a.gender || '', phone:a.phone || '', region:a.region || '',
+      interestTypes:a.interestTypes, interests:a.interests, notifications:a.notifications,
+      marketingConsent:!!a.marketingConsent};
+  };
+  const validEmail = email => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '').trim());
+  const passwordError = pw => {
+    if (!pw) return '비밀번호를 입력해주세요.';
+    if (pw.length < 8) return '비밀번호는 8자 이상이어야 합니다.';
+    if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) return '영문과 숫자를 함께 사용해주세요.';
+    if (/\s/.test(pw)) return '비밀번호에는 공백을 사용할 수 없습니다.';
+    return '';
+  };
+  const formatPhone = value => {
+    const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
+    if (digits.length <= 3) return digits;
+    if (digits.length <= 7) return `${digits.slice(0,3)}-${digits.slice(3)}`;
+    return `${digits.slice(0,3)}-${digits.slice(3, digits.length - 4)}-${digits.slice(-4)}`;
+  };
+  const validPhone = value => !value || /^01[016789]-\d{3,4}-\d{4}$/.test(formatPhone(value));
+  const ageFromBirthdate = value => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
+    const birth = new Date(`${value}T00:00:00`);
+    if (Number.isNaN(birth.getTime())) return null;
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    if (today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())) age--;
+    return age;
+  };
+  const birthdateError = value => {
+    if (!value) return '생년월일을 입력해주세요.';
+    const age = ageFromBirthdate(value);
+    if (age === null || age < 0) return '올바른 생년월일을 입력해주세요.';
+    if (age > 120) return '생년월일을 다시 확인해주세요.';
+    return '';
+  };
+  const stepIndicatorHTML = (step, labels=['계정 정보','프로필 정보','취향 선택']) => `
+    <div class="signup-steps" aria-label="회원가입 ${step}단계 / 3단계">
+      <div class="signup-step-meta"><strong>${step} / 3</strong><span>${labels[step-1]}</span></div>
+      <div class="signup-step-track" aria-hidden="true">${labels.map((label,i)=>`<i class="${i < step ? 'done' : ''}"></i>`).join('')}</div>
+      <ol>${labels.map((label,i)=>`<li class="${i+1===step?'current':i+1<step?'done':''}">${i+1}. ${label}</li>`).join('')}</ol>
+    </div>`;
+
   // ---------- 취향 선택 · 분석 · 추천 ----------
   const tastesAll = () => storage.get('tastes', {});
   const getTaste = (email = getUser()?.email) => (email && tastesAll()[email]) || null;
@@ -151,6 +213,8 @@
       castingNames(work).slice(0, 6).forEach(name => add(actor, name, w * 0.55));
     };
     (taste.genres || []).forEach(id => add(genre, id, 4));
+    const myAccount = normalizeAccount(storage.get('accounts', {})[getUser()?.email] || {});
+    (myAccount.interestTypes || []).forEach(t => add(type, t, 3));
     (taste.works || []).forEach(id => addWork(workById(id), 3));
     (taste.actors || []).forEach(id => { const a = actorById(id); if (a) add(actor, a.name, 5); });
     favorites().forEach(id => addWork(workById(id), 2.5));
@@ -289,6 +353,7 @@
         <img src="${a.image}" alt="" loading="lazy"><span>${esc(a.name)}</span><i class="taste-check">✓</i>
       </button>`).join('');
     overlay.innerHTML = `<div class="taste-card">
+      ${options.signupStep ? stepIndicatorHTML(3) : ''}
       <p class="eyebrow">scene up taste</p>
       <h2>${esc(user.name)}님, 어떤 작품을 좋아하세요?</h2>
       <p class="muted">좋아하는 작품을 3개 이상 고르면 취향을 분석해 맞춤 공연을 추천해드려요. 장르와 배우도 함께 고를 수 있습니다.</p>
@@ -306,8 +371,8 @@
       <input class="field taste-actor-search" id="tasteActorSearch" type="search" placeholder="배우 이름 검색" autocomplete="off">
       <div class="taste-actor-grid" id="tasteActorGrid">${actorPickHTML(popularActors)}</div>
       <div class="taste-actions">
-        <button class="btn btn-ghost" type="button" id="tasteSkipBtn">건너뛰기</button>
-        <button class="btn btn-purple" type="button" id="tasteDoneBtn">취향 저장하고 추천 보기</button>
+        <button class="btn btn-ghost" type="button" id="tasteSkipBtn">${options.signupStep ? '건너뛰고 가입 완료' : '건너뛰기'}</button>
+        <button class="btn btn-purple" type="button" id="tasteDoneBtn">${options.signupStep ? '가입 완료하고 추천 보기' : '취향 저장하고 추천 보기'}</button>
       </div>
     </div>`;
     const syncCount = () => {
@@ -337,7 +402,7 @@
     const finish = save => {
       if (save) {
         saveTaste({ works: [...picked.works], genres: [...picked.genres], actors: [...picked.actors], onboarded: true });
-        toast('취향이 저장되었습니다. 맞춤 추천을 확인해보세요.');
+        toast(options.signupStep ? '회원가입이 완료되었습니다. 맞춤 추천을 확인해보세요.' : '취향이 저장되었습니다. 맞춤 추천을 확인해보세요.');
       } else if (!getTaste()) {
         saveTaste({ works: [], genres: [], actors: [], onboarded: true });
       }
@@ -435,15 +500,90 @@
       </div>
     </div>
     <div class="overlay" id="authOverlay" role="dialog" aria-modal="true" aria-label="로그인">
-      <div class="modal-card"><button class="modal-close" data-close-overlay aria-label="닫기">×</button>
+      <div class="modal-card auth-card"><button class="modal-close" data-close-overlay aria-label="닫기">×</button>
         <p class="eyebrow">scene up</p><h2 id="authTitle">로그인</h2><p class="muted" id="authDesc">씬업 계정으로 찜한 공연과 예매 내역을 확인하세요.</p>
-        <form class="auth-form" id="authForm">
-          <input class="field" id="authName" type="text" placeholder="이름" autocomplete="name" hidden>
-          <input class="field" id="authEmail" type="email" placeholder="이메일" autocomplete="email" required>
-          <input class="field" id="authPassword" type="password" placeholder="비밀번호 (4자 이상)" autocomplete="current-password" required minlength="4">
-          <label class="check-row"><input id="rememberMe" type="checkbox" checked> 로그인 상태 유지</label>
-          <div class="form-error" id="authError"></div>
-          <button class="btn btn-purple" type="submit" id="authSubmit">로그인</button>
+        <div id="authStepIndicator"></div>
+        <form class="auth-form" id="authForm" novalidate>
+          <div class="auth-step" id="authLoginFields">
+            <label class="form-field"><span>이메일</span>
+              <input class="field" id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
+              <small class="field-error" id="err-authEmail"></small></label>
+            <label class="form-field"><span>비밀번호</span>
+              <input class="field" id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password">
+              <small class="field-error" id="err-authPassword"></small></label>
+            <label class="check-row"><input id="rememberMe" type="checkbox" checked> 로그인 상태 유지</label>
+          </div>
+
+          <div class="auth-step" id="authSignupStep1" hidden>
+            <div class="auth-grid">
+              <label class="form-field"><span>이름 <em class="req">*</em></span>
+                <input class="field" id="signupName" type="text" placeholder="실명을 입력하세요" autocomplete="name" maxlength="30">
+                <small class="field-error" id="err-signupName"></small></label>
+              <label class="form-field"><span>닉네임 <em class="req">*</em></span>
+                <input class="field" id="signupNickname" type="text" placeholder="씬업에서 사용할 이름" autocomplete="nickname" maxlength="20">
+                <small class="field-error" id="err-signupNickname"></small></label>
+            </div>
+            <label class="form-field"><span>이메일 <em class="req">*</em></span>
+              <input class="field" id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email">
+              <small class="field-hint">로그인과 예매·알림 안내에 사용됩니다.</small>
+              <small class="field-error" id="err-signupEmail"></small></label>
+            <div class="auth-grid">
+              <label class="form-field"><span>비밀번호 <em class="req">*</em></span>
+                <input class="field" id="signupPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password">
+                <small class="field-error" id="err-signupPassword"></small></label>
+              <label class="form-field"><span>비밀번호 확인 <em class="req">*</em></span>
+                <input class="field" id="signupPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password">
+                <small class="field-error" id="err-signupPasswordConfirm"></small></label>
+            </div>
+            <label class="check-row"><input id="signupRememberMe" type="checkbox" checked> 로그인 상태 유지</label>
+          </div>
+
+          <div class="auth-step" id="authSignupStep2" hidden>
+            <div class="auth-grid">
+              <label class="form-field"><span>생년월일 <em class="req">*</em></span>
+                <input class="field" id="signupBirthdate" type="date" autocomplete="bday">
+                <small class="field-error" id="err-signupBirthdate"></small></label>
+              <label class="form-field"><span>성별 <small class="optional">선택</small></span>
+                <select class="field" id="signupGender" autocomplete="sex">
+                  <option value="">선택 안 함</option><option value="female">여성</option>
+                  <option value="male">남성</option><option value="other">기타</option>
+                </select><small class="field-error" id="err-signupGender"></small></label>
+              <label class="form-field"><span>휴대폰 번호 <small class="optional">선택</small></span>
+                <input class="field" id="signupPhone" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="tel" maxlength="13">
+                <small class="field-error" id="err-signupPhone"></small></label>
+              <label class="form-field"><span>거주 지역 <small class="optional">선택</small></span>
+                <select class="field" id="signupRegion" autocomplete="address-level1">
+                  <option value="">선택 안 함</option>${REGIONS.map(r=>`<option value="${r}">${r}</option>`).join('')}
+                </select><small class="field-error" id="err-signupRegion"></small></label>
+            </div>
+            <fieldset class="auth-fieldset">
+              <legend>관심 분야 <small class="optional">복수 선택 가능</small></legend>
+              <div class="choice-chips">${INTEREST_TYPES.map(t=>`<label class="choice-chip"><input type="checkbox" name="signupInterestType" value="${t}"><span>${t}</span></label>`).join('')}</div>
+            </fieldset>
+            <div class="consent-box">
+              <label class="consent-row consent-all"><input type="checkbox" id="consentAll"><span><strong>전체 동의</strong><small>필수 및 선택 항목에 모두 동의합니다.</small></span></label>
+              <div class="consent-row">
+                <label><input type="checkbox" id="consentTerms"><span><strong>[필수]</strong> 이용약관 동의</span></label>
+                <button class="consent-view" type="button" data-terms-view="terms">보기</button>
+              </div>
+              <div class="consent-row">
+                <label><input type="checkbox" id="consentPrivacy"><span><strong>[필수]</strong> 개인정보 수집·이용 동의</span></label>
+                <button class="consent-view" type="button" data-terms-view="privacy">보기</button>
+              </div>
+              <label class="consent-row consent-single"><input type="checkbox" id="consentMarketing"><span><strong>[선택]</strong> 마케팅 정보 수신 동의 <small>이메일·문자</small></span></label>
+              <div class="guardian-box" id="guardianConsentBox" hidden>
+                <p><strong>만 14세 미만 회원 안내</strong><br>만 14세 미만은 법정대리인(보호자)의 동의가 필요합니다. 보호자와 함께 내용을 확인한 뒤 아래 항목에 체크해주세요.</p>
+                <label class="consent-row consent-single"><input type="checkbox" id="consentGuardian"><span><strong>[필수]</strong> 법정대리인 동의를 받았습니다.</span></label>
+              </div>
+              <small class="field-error" id="err-consent"></small>
+            </div>
+          </div>
+
+          <div class="form-error" id="authError" role="alert"></div>
+          <div class="auth-actions">
+            <button class="btn btn-ghost" type="button" id="authBackBtn" hidden>이전</button>
+            <button class="btn btn-purple" type="submit" id="authSubmit">로그인</button>
+          </div>
         </form>
         <div class="auth-switch" id="authSwitch"></div>
       </div>
@@ -464,16 +604,186 @@
   function openOverlay(id) { $(id)?.classList.add('open'); document.body.style.overflow='hidden'; }
   function closeOverlays() { $$('.overlay').forEach(o=>o.classList.remove('open')); document.body.style.overflow=''; }
   let authMode = 'login';
+  let signupStep = 1;
+  const TERMS_DOCS = {
+    terms: {
+      title:'씬업 이용약관', checkbox:'consentTerms',
+      body:`
+        <p class="terms-meta">시행일: 2026년 12월 13일 · 버전 1.0</p>
+        <h3>제1조 (목적)</h3>
+        <p>이 약관은 씬업(scene up, 이하 "서비스")이 제공하는 공연·영화 정보, 배우 정보, 예매 및 관람 기록 관리 등 제반 서비스의 이용 조건과 절차, 서비스와 회원 간의 권리·의무 및 책임 사항을 정함을 목적으로 합니다.</p>
+        <h3>제2조 (정의)</h3>
+        <p>① "회원"이란 이 약관에 동의하고 서비스에 가입해 계정을 부여받은 사람을 말합니다. ② "콘텐츠"란 서비스가 제공하는 공연·영화·배우 정보, 이미지, 후기 등 일체의 정보를 말합니다. ③ "예매"란 회원이 서비스를 통해 공연·영화 관람을 신청하는 행위를 말하며, 실제 좌석 확정과 결제는 제휴 예매처의 정책에 따를 수 있습니다.</p>
+        <h3>제3조 (약관의 효력과 변경)</h3>
+        <p>서비스는 이 약관을 회원가입 화면과 서비스 내에 게시합니다. 관련 법령을 위반하지 않는 범위에서 약관을 변경할 수 있으며, 변경 시 시행일 7일 전부터 서비스 내 공지로 알립니다. 회원에게 불리한 변경은 30일 전에 알리고, 회원이 동의하지 않을 경우 회원 탈퇴를 요청할 수 있습니다.</p>
+        <h3>제4조 (회원가입과 계정)</h3>
+        <p>① 가입 신청자는 실명 또는 본인을 확인할 수 있는 정보를 정확히 입력해야 합니다. ② 만 14세 미만은 법정대리인의 동의를 받아야 가입할 수 있습니다. ③ 계정과 비밀번호의 관리 책임은 회원에게 있으며, 타인에게 양도하거나 대여할 수 없습니다. ④ 타인의 정보를 도용하거나 허위 정보를 입력한 경우 서비스 이용이 제한될 수 있습니다.</p>
+        <h3>제5조 (서비스의 제공)</h3>
+        <p>서비스는 공연·영화 정보 제공, 취향 기반 추천, 찜·최애 배우 관리, 예매 신청, 관람 기록과 후기 작성, 배우 등록 신청 및 검토, 포인트·쿠폰 등의 기능을 제공합니다. 서비스는 운영상·기술상 필요에 따라 제공 내용을 변경할 수 있으며, 중요한 변경은 사전에 공지합니다.</p>
+        <h3>제6조 (예매, 취소와 환불)</h3>
+        <p>① 공연·영화의 일정, 가격, 좌석, 캐스팅은 제작사·극장·예매처 사정에 따라 변경될 수 있으며, 최종 정보는 예매처 안내를 기준으로 합니다. ② 예매 취소와 환불은 각 공연·영화의 취소 규정을 따르며, 관람일이 가까울수록 취소 수수료가 부과될 수 있습니다. ③ 공연이 취소되거나 연기된 경우 서비스는 확인되는 대로 회원에게 안내하고, 환불 절차는 예매처 정책을 따릅니다. ④ 회원은 예매한 티켓을 영리 목적으로 재판매하거나 양도해서는 안 됩니다.</p>
+        <h3>제7조 (포인트와 쿠폰)</h3>
+        <p>포인트와 쿠폰은 예매, 후기 작성 등 서비스가 정한 활동으로 적립·지급되며, 현금으로 환급되지 않습니다. 유효기간과 사용 조건은 각 쿠폰에 표시된 내용을 따르고, 회원 탈퇴 시 보유 포인트와 쿠폰은 소멸합니다.</p>
+        <h3>제8조 (회원의 의무)</h3>
+        <p>회원은 법령과 이 약관, 서비스 안내를 준수해야 합니다. 타인의 권리를 침해하는 게시물 등록, 허위 정보 입력, 서비스 운영 방해, 무단 크롤링·자동화 도구를 이용한 대량 조회, 배우 등록 신청 시 타인 사칭 등의 행위는 금지되며, 위반 시 게시물 삭제, 이용 제한, 계정 해지 등의 조치가 이루어질 수 있습니다.</p>
+        <h3>제9조 (배우 등록 신청)</h3>
+        <p>배우 등록 신청자는 본인 또는 정당한 권한을 가진 정보만 제출해야 합니다. 제출된 정보는 관리자 검토 후 공개되며, 허위이거나 권리 침해가 확인되면 반려·삭제될 수 있습니다. 공개된 프로필의 수정 중 이름·사진 변경은 재검토를 거칠 수 있습니다.</p>
+        <h3>제10조 (게시물의 권리와 책임)</h3>
+        <p>회원이 작성한 후기 등 게시물의 저작권은 작성자에게 있습니다. 다만 서비스는 서비스 운영과 홍보를 위해 필요한 범위에서 게시물을 노출·복제할 수 있습니다. 게시물로 인한 법적 책임은 작성자에게 있습니다.</p>
+        <h3>제11조 (서비스 중단과 면책)</h3>
+        <p>천재지변, 시스템 점검, 제휴처 사정 등 불가피한 사유로 서비스가 일시 중단될 수 있습니다. 서비스는 외부 예매처·제작사가 제공한 정보의 정확성을 보장하지 않으며, 회원이 최종 예매 정보를 확인하지 않아 발생한 손해에 대해 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다.</p>
+        <h3>제12조 (회원 탈퇴와 이용 제한)</h3>
+        <p>회원은 언제든지 마이페이지에서 탈퇴할 수 있습니다. 탈퇴 시 개인정보는 개인정보 처리방침에 따라 처리됩니다. 약관을 위반한 회원은 사전 통지 후 이용이 제한되거나 계약이 해지될 수 있습니다.</p>
+        <h3>제13조 (준거법과 분쟁 해결)</h3>
+        <p>이 약관은 대한민국 법령에 따라 해석됩니다. 서비스 이용과 관련해 분쟁이 발생한 경우 서비스와 회원은 성실히 협의해 해결하며, 협의가 이루어지지 않으면 민사소송법상 관할 법원에 소를 제기할 수 있습니다.</p>`
+    },
+    privacy: {
+      title:'개인정보 수집·이용 동의', checkbox:'consentPrivacy',
+      body:`
+        <p class="terms-meta">시행일: 2026년 12월 13일 · 버전 1.0</p>
+        <p>씬업은 회원가입과 서비스 제공을 위해 아래와 같이 개인정보를 수집·이용합니다. 필수 항목에 동의하지 않으면 회원가입이 제한됩니다.</p>
+        <div class="terms-table-wrap"><table class="terms-table">
+          <thead><tr><th>구분</th><th>수집 항목</th><th>수집·이용 목적</th><th>보유·이용 기간</th></tr></thead>
+          <tbody>
+            <tr><td>필수</td><td>이름, 닉네임, 이메일, 비밀번호, 생년월일</td><td>회원 식별과 로그인, 연령 확인, 서비스 제공, 문의 대응</td><td>회원 탈퇴 시까지</td></tr>
+            <tr><td>필수</td><td>이용약관·개인정보 동의 기록, 가입 일시</td><td>동의 사실 확인과 분쟁 대응</td><td>회원 탈퇴 후 3년</td></tr>
+            <tr><td>선택</td><td>성별, 휴대폰 번호, 거주 지역, 관심 분야</td><td>맞춤 공연 추천, 지역 기반 공연 안내, 예매·취소 안내</td><td>회원 탈퇴 시까지 또는 동의 철회 시까지</td></tr>
+            <tr><td>선택</td><td>마케팅 수신 동의 여부</td><td>이메일·문자로 이벤트와 혜택 안내</td><td>동의 철회 시까지</td></tr>
+            <tr><td>자동 수집</td><td>접속 기록, 기기·브라우저 정보, 서비스 이용 기록(찜, 조회, 예매, 후기)</td><td>서비스 품질 개선, 취향 분석과 추천, 부정 이용 방지</td><td>회원 탈퇴 시까지</td></tr>
+          </tbody>
+        </table></div>
+        <h3>만 14세 미만 아동의 개인정보</h3>
+        <p>만 14세 미만 아동이 가입하는 경우 법정대리인의 동의를 받아야 하며, 서비스는 법정대리인 동의 여부를 확인하기 위해 필요한 최소한의 정보를 처리할 수 있습니다.</p>
+        <h3>개인정보의 제3자 제공과 처리 위탁</h3>
+        <p>서비스는 회원의 동의 없이 개인정보를 제3자에게 제공하지 않습니다. 다만 예매 진행을 위해 필요한 경우 예매처·극장에 이름, 연락처, 예매 정보가 제공될 수 있으며, 법령에 따른 요청이 있는 경우 관련 기관에 제공될 수 있습니다. 서비스 운영을 위해 클라우드, 문자·이메일 발송 등 업무를 위탁하는 경우 위탁 업체와 업무 내용을 개인정보 처리방침에 공개합니다.</p>
+        <h3>회원의 권리</h3>
+        <p>회원은 언제든지 마이페이지에서 개인정보를 조회·수정할 수 있고, 마케팅 수신 동의를 철회하거나 회원 탈퇴를 통해 개인정보 삭제를 요청할 수 있습니다. 법령상 보관 의무가 있는 정보는 해당 기간 동안 분리 보관 후 파기합니다.</p>
+        <h3>개인정보의 파기</h3>
+        <p>보유 기간이 지나거나 처리 목적이 달성된 개인정보는 지체 없이 파기합니다. 전자 파일은 복구할 수 없는 방법으로 삭제하고, 출력물은 분쇄하거나 소각합니다.</p>
+        <h3>문의처</h3>
+        <p>개인정보 처리에 관한 문의, 열람·정정·삭제 요청은 서비스 내 공지 또는 관리자 문의를 통해 접수할 수 있습니다.</p>`
+    }
+  };
+  function openTermsModal(kind) {
+    const doc = TERMS_DOCS[kind]; if (!doc) return;
+    let overlay = $('#termsOverlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'termsOverlay';
+      overlay.className = 'overlay terms-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeTermsModal(); });
+    }
+    overlay.setAttribute('aria-label', doc.title);
+    overlay.innerHTML = `<div class="modal-card terms-card">
+      <button class="modal-close" type="button" data-terms-close aria-label="닫기">×</button>
+      <p class="eyebrow">scene up</p><h2>${doc.title}</h2>
+      <div class="terms-body">${doc.body}</div>
+      <div class="terms-actions">
+        <button class="btn btn-ghost" type="button" data-terms-close>닫기</button>
+        <button class="btn btn-purple" type="button" id="termsAgreeBtn">동의하고 닫기</button>
+      </div>
+    </div>`;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $$('[data-terms-close]', overlay).forEach(btn => btn.addEventListener('click', closeTermsModal));
+    $('#termsAgreeBtn', overlay).addEventListener('click', () => {
+      const box = document.getElementById(doc.checkbox);
+      if (box) { box.checked = true; box.dispatchEvent(new Event('change', {bubbles:true})); }
+      closeTermsModal();
+    });
+    $('.terms-body', overlay).scrollTop = 0;
+  }
+  function closeTermsModal() {
+    $('#termsOverlay')?.classList.remove('open');
+    if (!$$('.overlay.open').length) document.body.style.overflow = '';
+  }
+  function setFieldError(id, message) {
+    const input = document.getElementById(id);
+    const err = document.getElementById(`err-${id}`);
+    if (err) err.textContent = message || '';
+    if (input) {
+      input.classList.toggle('invalid', !!message);
+      if (message) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    }
+    return !message;
+  }
+  function clearAuthErrors() {
+    $$('#authForm .field-error').forEach(el => { el.textContent = ''; });
+    $$('#authForm .invalid').forEach(el => { el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); });
+    $('#authError').textContent = '';
+  }
+  function syncConsentAll() {
+    const boxes = ['consentTerms','consentPrivacy','consentMarketing'].map(id => document.getElementById(id)).filter(Boolean);
+    const all = $('#consentAll');
+    if (all && boxes.length) {
+      all.checked = boxes.every(b => b.checked);
+      all.indeterminate = !all.checked && boxes.some(b => b.checked);
+    }
+  }
+  function syncGuardianBox() {
+    const age = ageFromBirthdate($('#signupBirthdate')?.value || '');
+    const box = $('#guardianConsentBox');
+    if (box) box.hidden = !(age !== null && age < 14);
+    if (age !== null && age >= 14) { const g = $('#consentGuardian'); if (g) g.checked = false; }
+  }
+  function bindAuthExtras() {
+    if (document.body.dataset.authExtrasBound) return;
+    document.body.dataset.authExtrasBound = '1';
+    $$('[data-terms-view]').forEach(btn => btn.addEventListener('click', () => openTermsModal(btn.dataset.termsView)));
+    $('#consentAll')?.addEventListener('change', e => {
+      ['consentTerms','consentPrivacy','consentMarketing'].forEach(id => { const b = document.getElementById(id); if (b) b.checked = e.target.checked; });
+      syncConsentAll();
+    });
+    ['consentTerms','consentPrivacy','consentMarketing'].forEach(id =>
+      document.getElementById(id)?.addEventListener('change', syncConsentAll));
+    $('#signupBirthdate')?.addEventListener('change', syncGuardianBox);
+    $('#signupBirthdate')?.addEventListener('input', syncGuardianBox);
+    $('#signupPhone')?.addEventListener('input', e => { e.target.value = formatPhone(e.target.value); });
+    $('#authBackBtn')?.addEventListener('click', () => { if (authMode === 'signup' && signupStep === 2) setSignupStep(1); });
+    $$('#authForm input, #authForm select').forEach(el => el.addEventListener('input', () => {
+      if (el.id) setFieldError(el.id, '');
+    }));
+  }
+  function setSignupStep(step) {
+    signupStep = step;
+    $('#authSignupStep1').hidden = step !== 1;
+    $('#authSignupStep2').hidden = step !== 2;
+    $('#authBackBtn').hidden = step !== 2;
+    $('#authSubmit').textContent = step === 1 ? '다음' : '가입하고 취향 고르기';
+    $('#authStepIndicator').innerHTML = stepIndicatorHTML(step);
+    $('#authDesc').textContent = step === 1
+      ? '계정 정보를 입력해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.'
+      : '프로필 정보를 입력해주세요. 가입 후 좋아하는 공연·장르·배우를 고르면 맞춤 추천을 보여드려요.';
+    syncGuardianBox();
+    const first = step === 1 ? $('#signupName') : $('#signupBirthdate');
+    setTimeout(() => first?.focus(), 50);
+  }
   function openAuth(mode='login') {
     authMode = mode;
+    bindAuthExtras();
+    clearAuthErrors();
+    const card = $('#authOverlay .auth-card');
+    card?.classList.toggle('signup-mode', mode === 'signup');
+    $('#authOverlay').setAttribute('aria-label', mode === 'login' ? '로그인' : '회원가입');
     $('#authTitle').textContent = mode === 'login' ? '로그인' : '회원가입';
-    $('#authDesc').textContent = mode === 'login' ? '씬업 계정으로 찜한 공연과 예매 내역을 확인하세요.' : '가입하면 찜, 예매, 후기 기능을 사용할 수 있습니다.';
-    $('#authSubmit').textContent = mode === 'login' ? '로그인' : '가입하기';
-    $('#authName').hidden = mode === 'login';
+    $('#authLoginFields').hidden = mode !== 'login';
+    $('#authSignupStep1').hidden = true;
+    $('#authSignupStep2').hidden = true;
+    $('#authBackBtn').hidden = true;
+    if (mode === 'login') {
+      $('#authStepIndicator').innerHTML = '';
+      $('#authDesc').textContent = '씬업 계정으로 찜한 공연과 예매 내역을 확인하세요.';
+      $('#authSubmit').textContent = '로그인';
+    } else {
+      setSignupStep(1);
+    }
     $('#authSwitch').innerHTML = mode === 'login' ? '아직 계정이 없으신가요? <button type="button" id="authModeBtn">가입하기</button>' : '이미 계정이 있으신가요? <button type="button" id="authModeBtn">로그인</button>';
     $('#authModeBtn').addEventListener('click', () => openAuth(mode === 'login' ? 'signup' : 'login'));
-    $('#authError').textContent = '';
-    openOverlay('#authOverlay'); setTimeout(()=>$('#authEmail').focus(),50);
+    openOverlay('#authOverlay');
+    setTimeout(()=> (mode === 'login' ? $('#authEmail') : $('#signupName'))?.focus(),50);
   }
   let pendingAuthAction = null;
   function requireAuth(message, action) {
@@ -514,29 +824,112 @@
     $('#authPromptOverlay')?.classList.remove('open');
     if (!$$('.overlay.open').length) document.body.style.overflow = '';
   }
+  function validateSignupStep1() {
+    clearAuthErrors();
+    const accounts = storage.get('accounts', {});
+    const name = $('#signupName').value.trim();
+    const nickname = $('#signupNickname').value.trim();
+    const email = $('#signupEmail').value.trim().toLowerCase();
+    const password = $('#signupPassword').value;
+    const confirm = $('#signupPasswordConfirm').value;
+    let ok = true;
+    ok = setFieldError('signupName', name ? '' : '이름을 입력해주세요.') && ok;
+    ok = setFieldError('signupNickname',
+      !nickname ? '닉네임을 입력해주세요.'
+      : nickname.length < 2 ? '닉네임은 2자 이상 입력해주세요.'
+      : Object.values(accounts).some(a => (a.nickname || a.name) === nickname) ? '이미 사용 중인 닉네임입니다.'
+      : '') && ok;
+    ok = setFieldError('signupEmail',
+      !email ? '이메일을 입력해주세요.'
+      : !validEmail(email) ? '이메일 형식을 확인해주세요. 예: you@example.com'
+      : accounts[email] ? '이미 가입된 이메일입니다. 로그인해주세요.'
+      : '') && ok;
+    ok = setFieldError('signupPassword', passwordError(password)) && ok;
+    ok = setFieldError('signupPasswordConfirm',
+      !confirm ? '비밀번호 확인을 입력해주세요.'
+      : confirm !== password ? '비밀번호가 일치하지 않습니다.'
+      : '') && ok;
+    if (!ok) $('#authForm .invalid')?.focus();
+    return ok ? {name, nickname, email, password} : null;
+  }
+  function validateSignupStep2() {
+    clearAuthErrors();
+    const birthdate = $('#signupBirthdate').value;
+    const phone = formatPhone($('#signupPhone').value);
+    $('#signupPhone').value = phone;
+    let ok = true;
+    ok = setFieldError('signupBirthdate', birthdateError(birthdate)) && ok;
+    ok = setFieldError('signupPhone', validPhone(phone) ? '' : '휴대폰 번호 형식을 확인해주세요. 예: 010-1234-5678') && ok;
+    const age = ageFromBirthdate(birthdate);
+    const consentErr = $('#err-consent');
+    if (!$('#consentTerms').checked || !$('#consentPrivacy').checked) {
+      consentErr.textContent = '필수 약관에 동의해야 가입할 수 있습니다.';
+      ok = false;
+    } else if (age !== null && age < 14 && !$('#consentGuardian').checked) {
+      consentErr.textContent = '만 14세 미만은 법정대리인 동의가 필요합니다.';
+      ok = false;
+    } else {
+      consentErr.textContent = '';
+    }
+    if (!ok) ($('#authForm .invalid') || $('#consentTerms'))?.focus();
+    if (!ok) return null;
+    return {
+      birthdate,
+      gender: $('#signupGender').value,
+      phone,
+      region: $('#signupRegion').value,
+      interestTypes: $$('input[name="signupInterestType"]:checked').map(i => i.value),
+      marketingConsent: $('#consentMarketing').checked,
+      guardianConsent: age !== null && age < 14 ? $('#consentGuardian').checked : false
+    };
+  }
   function handleAuth(e) {
     e.preventDefault();
-    const email = $('#authEmail').value.trim().toLowerCase();
-    const password = $('#authPassword').value;
+    bindAuthExtras();
     const accounts = storage.get('accounts', {});
     if (authMode === 'signup') {
-      const name = $('#authName').value.trim() || email.split('@')[0];
-      if (accounts[email]) { $('#authError').textContent = '이미 가입된 이메일입니다. 로그인해주세요.'; return; }
-      accounts[email] = {name,email,password}; storage.set('accounts',accounts);
-      const allWallets = wallets(); allWallets[email] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0}; storage.set('wallets', allWallets);
-      setUser({name,email,role:'member',avatar:'',interests:[],notifications:{shows:true,actors:true,marketing:false}}, $('#rememberMe').checked); toast(`${name}님, 씬업에 오신 것을 환영합니다.`);
+      if (signupStep === 1) {
+        if (validateSignupStep1()) setSignupStep(2);
+        return;
+      }
+      const step1 = validateSignupStep1();
+      if (!step1) { setSignupStep(1); return; }
+      const step2 = validateSignupStep2();
+      if (!step2) return;
+      if (accounts[step1.email]) { setSignupStep(1); setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.'); return; }
+      const now = new Date().toISOString();
+      const account = normalizeAccount({
+        name:step1.name, nickname:step1.nickname, email:step1.email, password:step1.password,
+        birthdate:step2.birthdate, gender:step2.gender, phone:step2.phone, region:step2.region,
+        interestTypes:step2.interestTypes, interests:[], avatar:'', role:'member',
+        notifications:{shows:true, actors:true, marketing:step2.marketingConsent},
+        marketingConsent:step2.marketingConsent,
+        termsAgreedAt:now, privacyAgreedAt:now, guardianConsent:step2.guardianConsent,
+        createdAt:now
+      });
+      accounts[step1.email] = account; storage.set('accounts', accounts);
+      const allWallets = wallets(); allWallets[step1.email] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0}; storage.set('wallets', allWallets);
+      setUser(sessionFromAccount(account), $('#signupRememberMe').checked);
+      toast(`${account.nickname}님, 씬업에 오신 것을 환영합니다.`);
       closeOverlays(); refreshDynamic();
       const signupAction = pendingAuthAction; pendingAuthAction = null;
-      openTastePicker({ onDone: () => { if (signupAction) signupAction(); } });
+      openTastePicker({ signupStep:true, onDone: () => { if (signupAction) signupAction(); } });
       if (page === 'edit-account') renderEditAccount();
       return;
-    } else {
-      const account = accounts[email];
-      if (account && account.password !== password) { $('#authError').textContent = '비밀번호가 일치하지 않습니다.'; return; }
-      const name = account?.name || email.split('@')[0];
-      if (!account) { accounts[email] = {name,email,password}; storage.set('accounts',accounts); }
-      setUser({name,email,role:account?.role || (email === ADMIN_ACCOUNT_EMAIL ? 'admin' : 'member'),avatar:account?.avatar || '',interests:account?.interests || [],notifications:account?.notifications || {shows:true,actors:true,marketing:false}}, $('#rememberMe').checked); toast(`${name}님, 로그인되었습니다.`);
     }
+    clearAuthErrors();
+    const email = $('#authEmail').value.trim().toLowerCase();
+    const password = $('#authPassword').value;
+    let ok = true;
+    ok = setFieldError('authEmail', !email ? '이메일을 입력해주세요.' : !validEmail(email) ? '이메일 형식을 확인해주세요.' : '') && ok;
+    ok = setFieldError('authPassword', password ? '' : '비밀번호를 입력해주세요.') && ok;
+    if (!ok) return;
+    const account = accounts[email];
+    if (account && account.password !== password) { setFieldError('authPassword', '비밀번호가 일치하지 않습니다.'); return; }
+    const name = account ? displayNameOf(account) : email.split('@')[0];
+    if (!account) { accounts[email] = normalizeAccount({name, nickname:name, email, password, createdAt:new Date().toISOString()}); storage.set('accounts',accounts); }
+    setUser(sessionFromAccount(accounts[email]), $('#rememberMe').checked);
+    toast(`${name}님, 로그인되었습니다.`);
     closeOverlays(); refreshDynamic();
     const action = pendingAuthAction; pendingAuthAction = null;
     if (action) setTimeout(action, 0);
@@ -1317,7 +1710,16 @@
     const accountList = Object.values(accounts);
     return `<section class="panel admin-panel"><div class="panel-head"><h2>회원 관리</h2><span class="count">${accountList.length}명</span></div>
       <p class="panel-note">이 브라우저에 가입된 계정만 표시됩니다. 비밀번호는 화면에 표시하지 않습니다.</p>
-      ${accountList.length ? accountList.map(a => `<div class="list-item"><div class="list-main"><span class="avatar-dot">${esc((a.name || '?').slice(0,1))}</span><div><h3>${esc(a.name || '')}</h3><p>${esc(a.email || '')}</p></div></div><button class="btn btn-small btn-danger" data-admin-delete-account="${esc(a.email || '')}">계정 삭제</button></div>`).join('')
+      ${accountList.length ? accountList.map(raw => { const a = normalizeAccount(raw); const meta = [
+          a.name && a.name !== a.nickname ? `이름 ${a.name}` : '',
+          a.birthdate ? `생년월일 ${a.birthdate}` : '',
+          a.gender ? GENDER_LABELS[a.gender] || a.gender : '',
+          a.phone, a.region,
+          a.interestTypes.length ? `관심 ${a.interestTypes.join('·')}` : '',
+          `마케팅 ${a.marketingConsent ? '동의' : '미동의'}`,
+          a.createdAt ? `가입 ${String(a.createdAt).slice(0,10)}` : ''
+        ].filter(Boolean).join(' · ');
+        return `<div class="list-item"><div class="list-main"><span class="avatar-dot">${esc((displayNameOf(a) || '?').slice(0,1))}</span><div><h3>${esc(displayNameOf(a))}${a.role==='admin'?' <span class="status-badge status-approved">관리자</span>':''}</h3><p>${esc(a.email || '')}</p>${meta?`<p class="admin-account-meta">${esc(meta)}</p>`:''}</div></div><button class="btn btn-small btn-danger" data-admin-delete-account="${esc(a.email || '')}">계정 삭제</button></div>`; }).join('')
         : '<div class="empty-state"><p>가입된 계정이 없습니다.</p></div>'}</section>
       <section class="panel admin-panel"><div class="panel-head"><h2>데이터 관리</h2></div>
         <div class="admin-data-grid">
@@ -1523,14 +1925,15 @@
       return;
     }
     const accounts = storage.get('accounts', {});
-    const account = accounts[user.email] || {name:user.name, email:user.email, password:''};
+    const account = normalizeAccount(accounts[user.email] || {name:user.realName || user.name, nickname:user.nickname || user.name, email:user.email, password:''});
     const interests = account.interests || user.interests || [];
-    const notifications = {shows:true, actors:true, marketing:false, ...(account.notifications || user.notifications || {})};
+    const notifications = {shows:true, actors:true, marketing:!!account.marketingConsent, ...(account.notifications || user.notifications || {})};
     let avatarDataUrl = account.avatar || user.avatar || '';
     root.innerHTML = `<div class="account-layout">
       <aside class="panel account-summary">
         <div class="account-avatar-preview" id="accountAvatarPreview">${avatarDataUrl ? `<img src="${esc(avatarDataUrl)}" alt="프로필 이미지">` : esc(user.name.slice(0,1))}</div>
-        <h2 id="accountSummaryName">${esc(user.name)}</h2><p>${esc(user.email)}</p>
+        <h2 id="accountSummaryName">${esc(displayNameOf(account))}</h2><p>${esc(user.email)}</p>
+        ${account.region || account.interestTypes.length ? `<p class="account-summary-meta">${esc([account.region, account.interestTypes.join(' · ')].filter(Boolean).join(' · '))}</p>` : ''}
         <label class="btn btn-ghost btn-small" for="accountAvatarInput">프로필 이미지 변경</label>
         <input id="accountAvatarInput" type="file" accept="image/*" hidden>
         <p class="field-hint">정사각형으로 자동 크롭됩니다.</p>
@@ -1543,12 +1946,38 @@
       <form class="panel account-form" id="accountForm" novalidate>
         <section class="account-section"><h2>기본 정보</h2>
           <div class="account-grid">
-            <label class="form-field"><span>닉네임 / 이름 <em class="req">*</em></span>
-              <input class="field" id="accountName" type="text" maxlength="30" value="${esc(account.name || user.name)}" required></label>
+            <label class="form-field"><span>이름 <em class="req">*</em></span>
+              <input class="field" id="accountName" type="text" maxlength="30" autocomplete="name" value="${esc(account.name || '')}">
+              <small class="field-error" id="err-accountName"></small></label>
+            <label class="form-field"><span>닉네임 <em class="req">*</em></span>
+              <input class="field" id="accountNickname" type="text" maxlength="20" autocomplete="nickname" value="${esc(account.nickname || '')}">
+              <small class="field-error" id="err-accountNickname"></small></label>
             <label class="form-field"><span>이메일</span>
               <input class="field" type="email" value="${esc(user.email)}" readonly>
               <small class="field-hint">이메일은 계정 식별자로 사용되어 변경할 수 없습니다.</small></label>
+            <label class="form-field"><span>생년월일</span>
+              <input class="field" id="accountBirthdate" type="date" autocomplete="bday" value="${esc(account.birthdate || '')}">
+              <small class="field-error" id="err-accountBirthdate"></small></label>
+            <label class="form-field"><span>성별 <small class="optional">선택</small></span>
+              <select class="field" id="accountGender">
+                <option value="" ${!account.gender?'selected':''}>선택 안 함</option>
+                <option value="female" ${account.gender==='female'?'selected':''}>여성</option>
+                <option value="male" ${account.gender==='male'?'selected':''}>남성</option>
+                <option value="other" ${account.gender==='other'?'selected':''}>기타</option>
+              </select></label>
+            <label class="form-field"><span>휴대폰 번호 <small class="optional">선택</small></span>
+              <input class="field" id="accountPhone" type="tel" inputmode="tel" maxlength="13" autocomplete="tel" placeholder="010-1234-5678" value="${esc(account.phone || '')}">
+              <small class="field-error" id="err-accountPhone"></small></label>
+            <label class="form-field"><span>거주 지역 <small class="optional">선택</small></span>
+              <select class="field" id="accountRegion">
+                <option value="">선택 안 함</option>
+                ${REGIONS.map(r=>`<option value="${r}" ${account.region===r?'selected':''}>${r}</option>`).join('')}
+              </select></label>
           </div>
+        </section>
+        <section class="account-section"><h2>관심 분야</h2>
+          <div class="choice-chips">${INTEREST_TYPES.map(t=>`<label class="choice-chip"><input type="checkbox" name="interestType" value="${t}" ${account.interestTypes.includes(t)?'checked':''}><span>${t}</span></label>`).join('')}</div>
+          <p class="panel-note" style="margin:14px 0 0">선택한 분야는 맞춤 추천에 반영됩니다.</p>
         </section>
         <section class="account-section"><h2>관심 장르</h2>
           <div class="genre-checks">${DATA.genres.map(g => `<label class="genre-check">
@@ -1558,7 +1987,7 @@
           <div class="toggle-list">
             ${[['shows','공연 알림','관심 공연의 티켓 오픈과 일정 소식을 받습니다.'],
                ['actors','배우 알림','최애 배우와 내 배우 프로필 검토 소식을 받습니다.'],
-               ['marketing','마케팅 알림','이벤트와 혜택 소식을 받습니다.']].map(([key,label,desc]) => `
+               ['marketing','마케팅 정보 수신 동의','이메일·문자로 이벤트와 혜택 소식을 받습니다. (선택)']].map(([key,label,desc]) => `
               <div class="toggle-row"><span><strong>${label}</strong><small>${desc}</small></span>
               <label class="switch"><input type="checkbox" id="notify-${key}" ${notifications[key] ? 'checked' : ''} aria-label="${label}"><i></i></label></div>`).join('')}
           </div>
@@ -1615,11 +2044,26 @@
       };
       reader.readAsDataURL(file);
     });
+    $('#accountPhone')?.addEventListener('input', e => { e.target.value = formatPhone(e.target.value); });
     $('#accountForm').addEventListener('submit', e => {
       e.preventDefault();
       const err = $('#accountError'); err.textContent = '';
       const name = $('#accountName').value.trim();
-      if (!name) { err.textContent = '닉네임 또는 이름을 입력해주세요.'; $('#accountName').focus(); return; }
+      const nickname = $('#accountNickname').value.trim();
+      const birthdate = $('#accountBirthdate').value;
+      const phone = formatPhone($('#accountPhone').value);
+      $('#accountPhone').value = phone;
+      const latestForCheck = storage.get('accounts', {});
+      let valid = true;
+      valid = setFieldError('accountName', name ? '' : '이름을 입력해주세요.') && valid;
+      valid = setFieldError('accountNickname',
+        !nickname ? '닉네임을 입력해주세요.'
+        : nickname.length < 2 ? '닉네임은 2자 이상 입력해주세요.'
+        : Object.entries(latestForCheck).some(([email,a]) => email !== user.email && (a.nickname || a.name) === nickname) ? '이미 사용 중인 닉네임입니다.'
+        : '') && valid;
+      valid = setFieldError('accountBirthdate', birthdate ? birthdateError(birthdate) : '') && valid;
+      valid = setFieldError('accountPhone', validPhone(phone) ? '' : '휴대폰 번호 형식을 확인해주세요. 예: 010-1234-5678') && valid;
+      if (!valid) { err.textContent = '입력 내용을 확인해주세요.'; $('#accountForm .invalid')?.focus(); return; }
       const currentPassword = $('#accountCurrentPassword').value;
       const newPassword = $('#accountNewPassword').value;
       const confirmPassword = $('#accountNewPasswordConfirm').value;
@@ -1627,7 +2071,8 @@
       const latestAccount = latestAccounts[user.email] || account;
       if (currentPassword || newPassword || confirmPassword) {
         if (currentPassword !== (latestAccount.password || '')) { err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return; }
-        if (newPassword.length < 4) { err.textContent = '새 비밀번호는 4자 이상이어야 합니다.'; return; }
+        const pwErr = passwordError(newPassword);
+        if (pwErr) { err.textContent = pwErr; return; }
         if (newPassword !== confirmPassword) { err.textContent = '새 비밀번호 확인이 일치하지 않습니다.'; return; }
       }
       const nextInterests = $$('input[name="interestGenre"]:checked', root).map(input => input.value);
@@ -1636,16 +2081,21 @@
         actors: $('#notify-actors').checked,
         marketing: $('#notify-marketing').checked
       };
-      latestAccounts[user.email] = {
-        ...latestAccount, name, email:user.email, avatar:avatarDataUrl,
+      const nextInterestTypes = $$('input[name="interestType"]:checked', root).map(input => input.value);
+      const savedAccount = normalizeAccount({
+        ...latestAccount, name, nickname, email:user.email, avatar:avatarDataUrl,
+        birthdate, gender:$('#accountGender').value, phone, region:$('#accountRegion').value,
+        interestTypes:nextInterestTypes,
         interests:nextInterests, notifications:nextNotifications,
+        marketingConsent:nextNotifications.marketing,
         ...(newPassword ? {password:newPassword} : {})
-      };
+      });
+      latestAccounts[user.email] = savedAccount;
       storage.set('accounts', latestAccounts);
       const remember = !!storage.get('user', null);
-      setUser({name, email:user.email, role:user.role || (isAdminUser(user) ? 'admin' : 'member'), avatar:avatarDataUrl, interests:nextInterests, notifications:nextNotifications}, remember);
+      setUser(sessionFromAccount({...savedAccount, role:user.role || savedAccount.role}), remember);
       updateHeaderUser();
-      $('#accountSummaryName').textContent = name;
+      $('#accountSummaryName').textContent = nickname;
       $('#accountCurrentPassword').value = ''; $('#accountNewPassword').value = ''; $('#accountNewPasswordConfirm').value = '';
       toast('내 정보가 저장되었습니다.');
     });
@@ -1717,13 +2167,16 @@
     const res = reservations(); const revs = reviews();
     const empty = (icon,msg,href,label)=>`<div class="empty-state"><span class="e-icon">${icon}</span><p>${msg}</p>${href?`<a class="btn btn-small btn-ghost" href="${href}">${label}</a>`:''}</div>`;
     const myActors = customActors();
+    const myAccount = normalizeAccount(storage.get('accounts', {})[user.email] || user);
+    const profileMeta = [myAccount.name && myAccount.name !== displayNameOf(myAccount) ? myAccount.name : '',
+      myAccount.region, myAccount.interestTypes.join(' · ')].filter(Boolean).join(' · ');
     const wallet = getWallet(user.email);
     const activeCoupons = wallet.coupons.filter(c => !c.used);
     const totalPurchase = res.filter(r => r.status !== '취소').reduce((sum,r) => sum + ((workById(r.showId)?.price || 0) * (Number(r.qty) || 0)), 0);
     root.innerHTML = `
       <section class="profile-card">
         <div class="profile-main">${avatarHTML(user)}
-          <div><h2>${esc(user.name)}님 안녕하세요</h2><p>${esc(user.email)}</p><span class="grade">${isAdminUser(user) ? '씬업 관리자' : '씬업 멤버'}</span>
+          <div><h2>${esc(displayNameOf(myAccount))}님 안녕하세요</h2><p>${esc(user.email)}${profileMeta ? ` · ${esc(profileMeta)}` : ''}</p><span class="grade">${isAdminUser(user) ? '씬업 관리자' : '씬업 멤버'}</span>
           <div class="profile-actions">${isAdminUser(user) ? '<a class="btn btn-purple btn-small" href="admin.html">관리자 페이지</a>' : ''}<a class="btn btn-purple btn-small" href="edit-account.html">내 정보 수정</a>${myActors.length?'<a class="btn btn-ghost btn-small" href="#myArtistPanel">내 배우 프로필 수정</a>':'<a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a>'}</div></div>
           <button class="btn btn-ghost btn-small profile-logout" id="logoutBtn">로그아웃</button>
         </div>
