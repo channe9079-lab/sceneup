@@ -752,7 +752,7 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132013`;
+      script.src = `${base}js/i18n-content.js?v=202612132025`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -990,20 +990,39 @@
     if (changed) storage.set('accounts', accounts);
   })();
   const isAdminUser = (user = getUser()) => !!user && (user.role === 'admin' || isAdminEmail(user.email));
-  // 개인 기록(찜·최애·예매·후기·관람·조회)은 회원별로 분리해 저장합니다.
-  // 예전 전역 키를 그대로 쓰면 같은 브라우저에서 새 계정으로 가입했을 때
-  // 이전 회원의 찜(예: 시카고)이 새 회원 마이페이지에 그대로 나타났습니다.
+  // 개인 기록(찜·최애·예매·후기·관람·조회)은 로그인한 회원별로만 분리해 저장합니다.
+  // 비회원은 개인 기록을 읽지도 저장하지도 않습니다. 예전 전역 키나 guest 기록을
+  // 그대로 쓰면 로그아웃 뒤에도 이전 회원의 하트가 비회원 화면에 남았습니다.
   const PERSONAL_KEYS = ['favorites', 'favoriteActors', 'reservations', 'reviews', 'watchedRecords', 'workViews'];
+  const emptyPersonalRecords = () => ({
+    favorites: [], favoriteActors: [], reservations: [], reviews: [], watchedRecords: [], workViews: {}
+  });
   const personalOwnerKey = () => {
     const email = String(getUser()?.email || '').trim().toLowerCase();
-    return email ? `member:${email}` : 'guest';
+    return email ? `member:${email}` : null;
   };
   function personalByOwner() {
     let byOwner = storage.get('personalByOwner', null);
-    if (byOwner && typeof byOwner === 'object') return byOwner;
+    if (byOwner && typeof byOwner === 'object' && !Array.isArray(byOwner)) {
+      let changed = false;
+      // 개인 기록은 회원 전용이므로 예전 guest 버킷은 소유자를 알 수 없는 잔여 기록으로 보고 지웁니다.
+      if (Object.prototype.hasOwnProperty.call(byOwner, 'guest')) {
+        delete byOwner.guest;
+        changed = true;
+      }
+      // 회원별 저장으로 바뀐 뒤 남은 전역 키도 비회원·새 회원에게 새지 않게 정리합니다.
+      PERSONAL_KEYS.forEach(key => {
+        if (storage.get(key, null) !== null) {
+          storage.remove(key);
+          changed = true;
+        }
+      });
+      if (changed) storage.set('personalByOwner', byOwner);
+      return byOwner;
+    }
     byOwner = {};
     // 예전 전역 기록은 소유자를 확실히 알 때만 옮깁니다.
-    // 계정이 하나뿐인 브라우저면 그 계정 것, 아니면 비로그인 기록으로만 둡니다.
+    // 계정이 하나뿐인 브라우저면 그 계정 것으로 보고, 그 밖의 경우(비회원 포함)는 버립니다.
     const legacy = {};
     PERSONAL_KEYS.forEach(key => {
       const value = storage.get(key, null);
@@ -1011,23 +1030,85 @@
     });
     if (Object.keys(legacy).length) {
       const accountEmails = Object.keys(storage.get('accounts', {}));
-      const owner = accountEmails.length === 1
-        ? `member:${String(accountEmails[0]).trim().toLowerCase()}` : 'guest';
-      byOwner[owner] = legacy;
+      if (accountEmails.length === 1) {
+        byOwner[`member:${String(accountEmails[0]).trim().toLowerCase()}`] = legacy;
+      }
     }
     storage.set('personalByOwner', byOwner);
     PERSONAL_KEYS.forEach(key => storage.remove(key));
     return byOwner;
   }
   function personalGet(key, fallback) {
-    const value = personalByOwner()[personalOwnerKey()]?.[key];
+    const owner = personalOwnerKey();
+    if (!owner) {
+      // 비회원 화면에서는 이전 계정 기록이 하트 등으로 보이지 않게 항상 빈 값을 씁니다.
+      personalByOwner();
+      return fallback;
+    }
+    const value = personalByOwner()[owner]?.[key];
     return value === undefined ? fallback : value;
   }
   function personalSet(key, value) {
-    const byOwner = personalByOwner();
     const owner = personalOwnerKey();
+    if (!owner) {
+      personalByOwner();
+      return false;
+    }
+    const byOwner = personalByOwner();
     byOwner[owner] = {...(byOwner[owner] || {}), [key]: value};
     storage.set('personalByOwner', byOwner);
+    return true;
+  }
+  // 새 회원은 같은 브라우저·같은 이메일로 남아 있던 로컬 기록을 물려받지 않습니다.
+  // 가입 성공 직후(DB 동기화 전)에 호출해 마이페이지를 빈 상태로 시작하게 합니다.
+  function initializeNewMemberRecords(email) {
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    if (!normalizedEmail) return;
+    const owner = `member:${normalizedEmail}`;
+    const byOwner = personalByOwner();
+    byOwner[owner] = emptyPersonalRecords();
+    storage.set('personalByOwner', byOwner);
+
+    const tastes = storage.get('tastes', {});
+    if (tastes && typeof tastes === 'object') {
+      delete tastes[normalizedEmail];
+      storage.set('tastes', tastes);
+    }
+    const allWallets = storage.get('wallets', {});
+    if (allWallets && typeof allWallets === 'object') {
+      allWallets[normalizedEmail] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0};
+      storage.set('wallets', allWallets);
+    }
+    const searches = storage.get('recentSearchesByOwner', {});
+    if (searches && typeof searches === 'object') {
+      delete searches[owner];
+      storage.set('recentSearchesByOwner', searches);
+    }
+    const hiddenNotifications = storage.get('hiddenNotifications', {});
+    if (hiddenNotifications && typeof hiddenNotifications === 'object') {
+      delete hiddenNotifications[normalizedEmail];
+      storage.set('hiddenNotifications', hiddenNotifications);
+    }
+    const localNotifications = storage.get('notifications', []);
+    if (Array.isArray(localNotifications)) {
+      storage.set('notifications', localNotifications.filter(n =>
+        String(n?.targetId || '').trim().toLowerCase() !== normalizedEmail));
+    }
+    const localCustomActors = storage.get('customActors', []);
+    if (Array.isArray(localCustomActors)) {
+      storage.set('customActors', localCustomActors.filter(a =>
+        String(a?.ownerEmail || a?.owner_email || '').trim().toLowerCase() !== normalizedEmail));
+    }
+    const localShowApps = storage.get('showApplications', []);
+    if (Array.isArray(localShowApps)) {
+      storage.set('showApplications', localShowApps.filter(a =>
+        String(a?.ownerEmail || a?.owner_email || '').trim().toLowerCase() !== normalizedEmail));
+    }
+    const localDonationRows = storage.get('donations', []);
+    if (Array.isArray(localDonationRows)) {
+      storage.set('donations', localDonationRows.filter(d =>
+        String(d?.donorEmail || d?.donor_email || '').trim().toLowerCase() !== normalizedEmail));
+    }
   }
   const favorites = () => personalGet('favorites', []).filter(id => workById(id));
   const favoriteActors = () => personalGet('favoriteActors', []).filter(id => actorById(id));
@@ -1129,10 +1210,15 @@
     return merged.filter(a => a && a.id && a.name);
   };
   const actorStatus = a => a.status || 'approved';
-  // 내 신청: 소유자 이메일이 나인 것 + 소유자 정보가 없는 기존 로컬 등록분
+  // 내 신청은 현재 계정의 소유자 ID/이메일이 정확히 일치할 때만 인정합니다.
+  // 소유자 정보가 없는 예전 로컬 등록분을 모든 새 회원의 기록으로 보여주지 않습니다.
   const myCustomActors = () => {
-    const email = getUser()?.email;
-    return customActors().filter(a => !a.ownerEmail || (email && a.ownerEmail === email));
+    const user = getUser();
+    if (!user?.email) return [];
+    const email = String(user.email).trim().toLowerCase();
+    return customActors().filter(a => a.ownerId
+      ? !!user.id && a.ownerId === user.id
+      : String(a.ownerEmail || '').trim().toLowerCase() === email);
   };
   const approvedCustomActors = () => customActors().filter(a => actorStatus(a) === 'approved');
   const pendingCustomActors = () => customActors().filter(a => actorStatus(a) === 'pending');
@@ -1269,11 +1355,11 @@
   const pendingShowApplications = () =>
     allShowApplications().filter(x => showApplicationStatus(x) === 'pending');
   function myShowApplications() {
-    const user = getUser(); if (!user) return [];
-    return allShowApplications().filter(x =>
-      (x.ownerId && dbUserId() && x.ownerId === dbUserId())
-      || (x.ownerEmail && user.email && x.ownerEmail.toLowerCase() === user.email.toLowerCase())
-      || (!x.ownerId && !x.ownerEmail && x.source === 'local'));
+    const user = getUser(); if (!user?.email) return [];
+    const email = String(user.email).trim().toLowerCase();
+    return allShowApplications().filter(x => x.ownerId
+      ? !!dbUserId() && x.ownerId === dbUserId()
+      : String(x.ownerEmail || '').trim().toLowerCase() === email);
   }
   const formatShowDate = value => {
     const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -3937,6 +4023,7 @@
         }, {emailRedirectTo: emailRedirectUrl()});
         setBusy(false);
         if (!result.error) {
+          initializeNewMemberRecords(step1.email);
           if (!result.session) {
             // 이메일 인증이 켜져 있어 세션이 생기지 않은 경우:
             // 인증 메일의 링크를 누른 뒤 로그인할 수 있습니다.
@@ -3999,7 +4086,7 @@
         createdAt:now
       });
       accounts[step1.email] = account; storage.set('accounts', accounts);
-      const allWallets = wallets(); allWallets[step1.email] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0}; storage.set('wallets', allWallets);
+      initializeNewMemberRecords(step1.email);
       setUser(sessionFromAccount(account), false);
       sendNotification({title:'회원가입을 환영합니다', body:`${account.nickname}님, 씬업에 오신 것을 환영합니다. 좋아하는 공연과 배우를 골라 맞춤 추천을 받아보세요.`, targetType:'member', targetId:step1.email, link:'mypage.html'});
       toast(`${account.nickname}님, 씬업에 오신 것을 환영합니다.`);
@@ -4070,7 +4157,11 @@
     }
     clearLoginFails(email);
     const name = account ? displayNameOf(account) : email.split('@')[0];
-    if (!account) { accounts[email] = normalizeAccount({name, nickname:name, email, password, role:isAdminEmail(email) ? 'admin' : 'member', createdAt:new Date().toISOString()}); storage.set('accounts',accounts); }
+    if (!account) {
+      accounts[email] = normalizeAccount({name, nickname:name, email, password, role:isAdminEmail(email) ? 'admin' : 'member', createdAt:new Date().toISOString()});
+      storage.set('accounts',accounts);
+      initializeNewMemberRecords(email);
+    }
     setUser(sessionFromAccount(accounts[email]), $('#rememberMe').checked);
     toast(`${name}님, 로그인되었습니다.`);
     closeOverlays(); refreshDynamic();
@@ -4088,6 +4179,7 @@
     storage.remove('user');
     storage.set('autoLogin', false);
     try{sessionStorage.removeItem('sceneup:user'); sessionStorage.removeItem('sceneup:sessionAlive');}catch{}
+    personalByOwner(); // 비회원 상태로 전환하며 guest·전역 잔여 개인 기록을 정리합니다.
     dbSyncedFor = '';
     if (dbAvailable()) dbPush(DB.signOut());
     toast('로그아웃되었습니다.'); refreshDynamic(); rerenderAfterSync();
