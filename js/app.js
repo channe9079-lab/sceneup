@@ -17,22 +17,20 @@
     remove(key) { try { localStorage.removeItem(`sceneup:${key}`); } catch {} }
   };
   const getUser = () => storage.get('user', null) || (() => { try { return JSON.parse(sessionStorage.getItem('sceneup:user')); } catch { return null; } })();
-  // 관리자 계정: 없으면 자동으로 생성되고, 이 계정으로 로그인하면 관리자 권한이 붙습니다.
-  const ADMIN_ACCOUNT_EMAIL = 'channe9079@gmail.com';
-  function ensureAdminAccount() {
+  // 관리자 지정 이메일 목록: 이 이메일로 회원가입하면 관리자 권한이 붙습니다.
+  // 비밀번호는 코드에 두지 않습니다. 가입할 때 본인이 정한 값만 브라우저에 저장됩니다.
+  const ADMIN_EMAILS = ['channe9079@gmail.com'];
+  const isAdminEmail = email => ADMIN_EMAILS.includes(String(email || '').trim().toLowerCase());
+  // 이미 만들어진 관리자 계정이 있으면 권한만 보장합니다. 계정을 새로 만들거나 비밀번호를 건드리지 않습니다.
+  (function ensureAdminRole() {
     const accounts = storage.get('accounts', {});
-    if (!accounts[ADMIN_ACCOUNT_EMAIL]) {
-      accounts[ADMIN_ACCOUNT_EMAIL] = {name:'씬업 관리자', email:ADMIN_ACCOUNT_EMAIL, password:'oh1228', role:'admin'};
-      storage.set('accounts', accounts);
-    } else if (accounts[ADMIN_ACCOUNT_EMAIL].role !== 'admin') {
-      accounts[ADMIN_ACCOUNT_EMAIL].role = 'admin';
-      storage.set('accounts', accounts);
-    }
-  }
-  ensureAdminAccount();
-  const isAdminUser = (user = getUser()) => !!user && (user.role === 'admin' ||
-    (String(user.email || '').toLowerCase() === ADMIN_ACCOUNT_EMAIL &&
-     storage.get('accounts', {})[ADMIN_ACCOUNT_EMAIL]?.role === 'admin'));
+    let changed = false;
+    ADMIN_EMAILS.forEach(email => {
+      if (accounts[email] && accounts[email].role !== 'admin') { accounts[email].role = 'admin'; changed = true; }
+    });
+    if (changed) storage.set('accounts', accounts);
+  })();
+  const isAdminUser = (user = getUser()) => !!user && (user.role === 'admin' || isAdminEmail(user.email));
   const favorites = () => storage.get('favorites', []).filter(id => workById(id));
   const favoriteActors = () => storage.get('favoriteActors', []).filter(id => actorById(id));
   const reservations = () => storage.get('reservations', []);
@@ -142,7 +140,7 @@
   const sessionFromAccount = account => {
     const a = normalizeAccount(account);
     return {name:displayNameOf(a), realName:a.name || '', nickname:a.nickname || '', email:a.email,
-      role:a.role || (a.email === ADMIN_ACCOUNT_EMAIL ? 'admin' : 'member'), avatar:a.avatar || '',
+      role:isAdminEmail(a.email) ? 'admin' : (a.role || 'member'), avatar:a.avatar || '',
       birthdate:a.birthdate || '', gender:a.gender || '', phone:a.phone || '', region:a.region || '',
       interestTypes:a.interestTypes, interests:a.interests, notifications:a.notifications,
       marketingConsent:!!a.marketingConsent};
@@ -901,7 +899,7 @@
       const account = normalizeAccount({
         name:step1.name, nickname:step1.nickname, email:step1.email, password:step1.password,
         birthdate:step2.birthdate, gender:step2.gender, phone:step2.phone, region:step2.region,
-        interestTypes:step2.interestTypes, interests:[], avatar:'', role:'member',
+        interestTypes:step2.interestTypes, interests:[], avatar:'', role:isAdminEmail(step1.email) ? 'admin' : 'member',
         notifications:{shows:true, actors:true, marketing:step2.marketingConsent},
         marketingConsent:step2.marketingConsent,
         termsAgreedAt:now, privacyAgreedAt:now, guardianConsent:step2.guardianConsent,
@@ -927,7 +925,7 @@
     const account = accounts[email];
     if (account && account.password !== password) { setFieldError('authPassword', '비밀번호가 일치하지 않습니다.'); return; }
     const name = account ? displayNameOf(account) : email.split('@')[0];
-    if (!account) { accounts[email] = normalizeAccount({name, nickname:name, email, password, createdAt:new Date().toISOString()}); storage.set('accounts',accounts); }
+    if (!account) { accounts[email] = normalizeAccount({name, nickname:name, email, password, role:isAdminEmail(email) ? 'admin' : 'member', createdAt:new Date().toISOString()}); storage.set('accounts',accounts); }
     setUser(sessionFromAccount(accounts[email]), $('#rememberMe').checked);
     toast(`${name}님, 로그인되었습니다.`);
     closeOverlays(); refreshDynamic();
@@ -1534,9 +1532,6 @@
   }
 
   // ---------- 관리자 ----------
-  const DEFAULT_ADMIN_PASSWORD = 'sceneup2026!';
-  const adminPassword = () => storage.get('adminPassword', '') || DEFAULT_ADMIN_PASSWORD;
-  const isAdminUnlocked = () => { try { return sessionStorage.getItem('sceneup:adminUnlocked') === '1'; } catch { return false; } };
   let adminTab = 'dashboard';
   let adminActorQuery = '';
   let adminWorkQuery = '';
@@ -1577,26 +1572,15 @@
   }
   function renderAdmin() {
     const root = $('#adminRoot'); if (!root) return;
-    if (!isAdminUnlocked() && !isAdminUser()) {
+    if (!isAdminUser()) {
       root.innerHTML = `<section class="panel admin-gate">
         <span class="gate-icon" aria-hidden="true">⌘</span>
-        <p class="eyebrow">Admin only</p><h2>관리자 비밀번호를 입력하세요</h2>
-        <p>배우 등록 검토와 사이트 데이터 관리는 관리자만 사용할 수 있습니다.</p>
-        <form id="adminLoginForm" class="admin-login-form">
-          <input class="field" id="adminPasswordInput" type="password" placeholder="관리자 비밀번호" autocomplete="current-password" required>
-          <p class="form-error" id="adminLoginError" role="alert"></p>
-          <button class="btn btn-purple" type="submit">관리자 페이지 열기</button>
-        </form>
-        <p class="admin-static-note">정적 사이트 구조라 비밀번호와 관리 데이터는 이 브라우저 안에서만 동작합니다. 실제 서비스에서는 서버 인증과 데이터베이스가 필요합니다.</p>
+        <p class="eyebrow">Admin only</p><h2>관리자 계정으로 로그인해주세요</h2>
+        <p>배우 등록 검토와 사이트 데이터 관리는 지정된 관리자 계정으로 로그인한 경우에만 사용할 수 있습니다.</p>
+        <div class="complete-actions"><a class="btn btn-ghost" href="index.html">그냥 보기</a><button class="btn btn-purple" id="adminLoginBtn" type="button">로그인</button></div>
+        <p class="admin-static-note">정적 사이트 구조라 관리 데이터는 이 브라우저 안에서만 동작합니다. 실제 서비스에서는 서버 인증과 데이터베이스가 필요합니다.</p>
       </section>`;
-      $('#adminLoginForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if ($('#adminPasswordInput').value !== adminPassword()) {
-          $('#adminLoginError').textContent = '비밀번호가 일치하지 않습니다.'; return;
-        }
-        try { sessionStorage.setItem('sceneup:adminUnlocked', '1'); } catch {}
-        renderAdmin(); toast('관리자 페이지에 접속했습니다.');
-      });
+      $('#adminLoginBtn').addEventListener('click', () => openAuth('login'));
       return;
     }
     const stats = adminStats();
@@ -1606,16 +1590,12 @@
       <div class="admin-toolbar">
         <nav class="admin-tabs" aria-label="관리자 메뉴">${tabs.map(([id,label]) =>
           `<button type="button" class="${adminTab === id ? 'active' : ''}" data-admin-tab="${id}">${label}</button>`).join('')}</nav>
-        <button class="btn btn-ghost btn-small" id="adminLogoutBtn" type="button">${isAdminUser() ? '마이페이지로 돌아가기' : '관리자 로그아웃'}</button>
+        <button class="btn btn-ghost btn-small" id="adminLogoutBtn" type="button">마이페이지로 돌아가기</button>
       </div>
       <p class="admin-static-note admin-note-bar">현재 씬업은 서버가 없는 정적 사이트입니다. 검토·승인과 예매·후기·회원 데이터는 이 브라우저의 localStorage 기준으로 관리됩니다. 다른 기기나 방문자의 신청은 이곳에 자동으로 모이지 않습니다.</p>
       <div id="adminContent">${adminContentHTML(stats)}</div>`;
     $$('[data-admin-tab]', root).forEach(btn => btn.addEventListener('click', () => { adminTab = btn.dataset.adminTab; renderAdmin(); }));
-    $('#adminLogoutBtn').addEventListener('click', () => {
-      try { sessionStorage.removeItem('sceneup:adminUnlocked'); } catch {}
-      if (isAdminUser()) { location.href = 'mypage.html'; return; }
-      renderAdmin(); toast('관리자 페이지에서 로그아웃했습니다.');
-    });
+    $('#adminLogoutBtn').addEventListener('click', () => { location.href = 'mypage.html'; });
     bindAdminContent();
   }
   function adminContentHTML(stats) {
@@ -1725,17 +1705,9 @@
         <div class="admin-data-grid">
           <article><h3>데이터 내보내기</h3><p>배우 신청, 찜, 예매, 후기, 계정 등 이 브라우저의 씬업 데이터를 JSON 파일로 저장합니다. 계정 정보가 포함될 수 있으니 안전하게 보관하세요.</p><button class="btn btn-purple" id="adminExportBtn">JSON 다운로드</button></article>
           <article><h3>데이터 가져오기</h3><p>내보낸 JSON 파일을 불러와 현재 브라우저 데이터를 덮어씁니다.</p><label class="btn btn-ghost" for="adminImportFile">JSON 파일 선택</label><input id="adminImportFile" type="file" accept="application/json,.json" hidden><p class="form-error" id="adminImportError"></p></article>
-          <article><h3>사용자 데이터 초기화</h3><p>배우 신청·찜·예매·후기·계정을 지웁니다. 관리자 비밀번호는 유지됩니다.</p><button class="btn btn-danger" id="adminResetUserBtn">사용자 데이터 초기화</button></article>
-          <article><h3>전체 초기화</h3><p>관리자 비밀번호까지 지우고 기본 비밀번호로 되돌립니다.</p><button class="btn btn-danger" id="adminResetAllBtn">전체 초기화</button></article>
-        </div></section>
-      <section class="panel admin-panel"><div class="panel-head"><h2>관리자 비밀번호 변경</h2></div>
-        <form class="admin-password-form" id="adminPasswordForm">
-          <input class="field" id="adminCurrentPassword" type="password" placeholder="현재 비밀번호" autocomplete="current-password" required>
-          <input class="field" id="adminNewPassword" type="password" placeholder="새 비밀번호 (8자 이상)" autocomplete="new-password" minlength="8" required>
-          <input class="field" id="adminNewPasswordConfirm" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password" minlength="8" required>
-          <p class="form-error" id="adminPasswordError"></p>
-          <button class="btn btn-purple" type="submit">비밀번호 변경</button>
-        </form></section>`;
+          <article><h3>사용자 데이터 초기화</h3><p>배우 신청·찜·예매·후기·계정을 지웁니다.</p><button class="btn btn-danger" id="adminResetUserBtn">사용자 데이터 초기화</button></article>
+          <article><h3>전체 초기화</h3><p>모든 씬업 데이터를 지웁니다.</p><button class="btn btn-danger" id="adminResetAllBtn">전체 초기화</button></article>
+        </div></section>`;
   }
   function adminActorEditHTML(a) {
     const worksText = (a.works || []).map(w => w.join(' | ')).join('\n');
@@ -1878,38 +1850,25 @@
       };
       reader.readAsText(file);
     });
-    const resetData = includePassword => {
+    const resetData = () => {
       const keys = [];
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key.startsWith('sceneup:') && (includePassword || key !== 'sceneup:adminPassword')) keys.push(key);
+        if (key && key.startsWith('sceneup:')) keys.push(key);
       }
       keys.forEach(k => localStorage.removeItem(k));
-      try { sessionStorage.removeItem('sceneup:user'); if (includePassword) sessionStorage.removeItem('sceneup:adminUnlocked'); } catch {}
+      try { sessionStorage.removeItem('sceneup:user'); } catch {}
       adminEditingActorId = ''; renderAdmin();
     };
     $('#adminResetUserBtn')?.addEventListener('click', () => {
-      if (confirm('배우 신청·찜·예매·후기·계정 데이터를 모두 초기화할까요? 관리자 비밀번호는 유지됩니다.')) {
-        resetData(false); toast('사용자 데이터를 초기화했습니다.');
+      if (confirm('배우 신청·찜·예매·후기·계정 데이터를 모두 초기화할까요?')) {
+        resetData(); toast('사용자 데이터를 초기화했습니다.');
       }
     });
     $('#adminResetAllBtn')?.addEventListener('click', () => {
-      if (confirm('관리자 비밀번호까지 포함해 모든 씬업 데이터를 초기화할까요?')) {
-        resetData(true); toast('전체 데이터를 초기화했습니다. 기본 비밀번호로 다시 접속하세요.');
+      if (confirm('모든 씬업 데이터를 초기화할까요?')) {
+        resetData(); toast('전체 데이터를 초기화했습니다.');
       }
-    });
-    $('#adminPasswordForm')?.addEventListener('submit', e => {
-      e.preventDefault();
-      const current = $('#adminCurrentPassword').value;
-      const next = $('#adminNewPassword').value;
-      const confirmValue = $('#adminNewPasswordConfirm').value;
-      const err = $('#adminPasswordError');
-      if (current !== adminPassword()) { err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return; }
-      if (next.length < 8) { err.textContent = '새 비밀번호는 8자 이상이어야 합니다.'; return; }
-      if (next !== confirmValue) { err.textContent = '새 비밀번호 확인이 일치하지 않습니다.'; return; }
-      storage.set('adminPassword', next);
-      e.currentTarget.reset(); err.textContent = '';
-      toast('관리자 비밀번호를 변경했습니다.');
     });
   }
 
