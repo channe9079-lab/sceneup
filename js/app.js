@@ -4951,7 +4951,11 @@
   async function loadCommentsFromDb(workId) {
     if (!dbAvailable() || !DB.client) { commentsDbState[workId] = 'unavailable'; return false; }
     try {
-      const {data, error} = await DB.client.from('comments').select('*')
+      // 비로그인 방문자에게는 댓글 작성자 회원 id(user_id)를 받지 않습니다.
+      // 로그인 시에만 본인 댓글 삭제 버튼 판정을 위해 포함합니다.
+      const cols = dbLoggedIn() ? 'id,work_id,user_id,author_name,body,created_at'
+        : 'id,work_id,author_name,body,created_at';
+      const {data, error} = await DB.client.from('comments').select(cols)
         .eq('work_id', workId).order('created_at', {ascending: false}).limit(200);
       if (error) { commentsDbState[workId] = 'unavailable'; return false; }
       dbCommentsCache[workId] = (data || []).map(commentFromDb);
@@ -9396,6 +9400,10 @@ ${parts}
       if (!file) return;
       if (!/^image\//.test(file.type || '')) {
         setStatus('인식이 어려워요. 티켓 사진 파일로 올려주세요.', 'error');
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        setStatus('사진 용량이 너무 큽니다. 15MB 이하 사진을 올려주세요.', 'error');
         return;
       }
       if (preview) {
@@ -14823,8 +14831,23 @@ ${parts}
     const isEmailConfirmReturn = /type=signup|type=email_change/.test(location.hash || '');
     if (isEmailConfirmReturn) {
       toast('이메일 인증이 완료됐습니다. 씬업에 오신 것을 환영합니다.');
-      try { history.replaceState(null, '', location.pathname + location.search); } catch {}
     }
+    // 인증 링크로 돌아온 주소에는 access_token·refresh_token·code가 남을 수 있어
+    // 세션 복원이 끝난 뒤 주소창·방문 기록에서 지웁니다(링크 복사·캡처로 새는 것 방지).
+    const scrubAuthUrl = () => {
+      try {
+        const hash = location.hash || '';
+        const params = new URLSearchParams(location.search);
+        const hasAuthHash = /(?:^#|&)type=(?:signup|email_change|recovery|magiclink|invite)\b/.test(hash)
+          || /(?:^#|&)(?:access_token|refresh_token|provider_token|error_code)=/.test(hash);
+        const hasAuthCode = params.has('code') && !params.has('id');
+        if (!hasAuthHash && !hasAuthCode) return;
+        if (hasAuthCode) params.delete('code');
+        const qs = params.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '')
+          + (hasAuthHash ? '' : hash));
+      } catch {}
+    };
     DB.onAuthChange((event, session, user) => {
       if (event === 'SIGNED_OUT') {
         dbSyncedFor = '';
@@ -14843,6 +14866,7 @@ ${parts}
     });
     try {
       const user = await DB.getSessionUser();
+      scrubAuthUrl();
       if (user) {
         await afterDbLogin(user);
         checkActorClaimAfterLogin();
