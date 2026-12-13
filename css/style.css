@@ -2838,3 +2838,145 @@ fieldset.actor-customize-field{border:0;padding:0}
 @media(max-width:380px){
   .register-member-gate-actions{grid-template-columns:1fr}
 }
+
+/* ---------- 모바일 전 페이지 잘림 방지 (2026-12-13) ----------
+   장르 페이지 신고를 계기로 홈·장르·배우·마이페이지·어바웃·문의·Upload·
+   관리자·등록·프로필/계정 수정까지 공통 점검. 그리드/플렉스 자식의
+   min-width:auto가 긴 nowrap 콘텐츠(작품 수 안내, 필터 칩 등)에 끌려
+   열 너비를 화면 밖으로 밀어내던 것을 minmax(0,1fr)·min-width:0으로 막는다. */
+@media(max-width:880px){
+  /* 페이지 상단이 두 줄 고정 헤더(약 110px+안전영역) 아래로 잘리지 않게 */
+  .genre-intro,.actor-stage{padding-top:calc(138px + env(safe-area-inset-top))}
+  .mypage,.register-page,.admin-page,.account-page,
+  .about-page,.contact-page,.upload-page{padding-top:calc(128px + env(safe-area-inset-top))}
+
+  /* 공통: 자식이 부모를 밀어내지 않게 */
+  .wrap>*{min-width:0}
+  main h1,main h2,main h3{overflow-wrap:break-word}
+  .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.35}
+  .chips,.genre-checks{max-width:100%}
+  .chip{max-width:100%;overflow-wrap:anywhere}
+
+  /* 장르 페이지 */
+  .genre-layout{grid-template-columns:minmax(0,1fr)}
+  .genre-layout>*{min-width:0;max-width:100%}
+  .genre-side{max-width:100%}
+  .genre-side button{flex:none}
+  .genre-heading{gap:8px 16px}
+  .genre-heading>div{min-width:0}
+  .genre-heading h2{font-size:32px;overflow-wrap:anywhere}
+  .genre-heading p{overflow-wrap:anywhere}
+  .genre-heading strong{white-space:normal;text-align:right;overflow-wrap:anywhere;min-width:0}
+  .genre-sub-filter{max-width:100%}
+  .genre-controls{max-width:100%}
+  .genre-controls>*{min-width:0;max-width:100%}
+  .segmented{max-width:100%}
+  .genre-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .genre-tile{min-width:0}
+  .genre-intro h1{overflow-wrap:break-word}
+  .genre-intro .lead{overflow-wrap:break-word}
+
+  /* 작품 카드 그리드 (홈·장르·추천 공통) */
+  .show-grid,.recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .show-card{min-width:0}
+  .show-meta{min-width:0}
+  .show-foot{gap:8px}
+  .actor-strip,.recommend-strip{max-width:100%}
+  .today-strip>*{min-width:0}
+  .today-item{min-width:0}
+  .today-item>div{min-width:0}
+  .today-item h3,.today-item p{overflow-wrap:anywhere}
+
+  /* 배우 페이지 */
+  .actor-grid{grid-template-columns:repeat(auto-fill,minmax(min(104px,100%),1fr))}
+  .actor-cell{min-width:0}
+  .cast-grid{grid-template-columns:repeat(auto-fill,minmax(min(104px,100%),1fr))}
+  .search-pill{max-width:100%}
+  .search-pill input{min-width:0}
+
+  /* 마이페이지·프로필 */
+  .mypage-shell{grid-template-columns:minmax(0,1fr)}
+  .mypage-shell>*{min-width:0;max-width:100%}
+  .mypage-side-menu{max-width:100%}
+  .mypage-content>*{min-width:0;max-width:100%}
+  .profile-card{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-stat{min-width:0;overflow-wrap:anywhere}
+  .panel{min-width:0;max-width:100%}
+  .list-item{min-width:0}
+  .list-item>*{min-width:0}
+  .taste-bar-row{grid-template-columns:64px minmax(0,1fr) 44px}
+
+  /* 어바웃·문의 */
+  .about-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .about-stats>*{min-width:0;overflow-wrap:anywhere}
+  .about-values,.about-flow{grid-template-columns:minmax(0,1fr)}
+  .about-values>*,.about-flow>*{min-width:0}
+  .inquiry-grid{grid-template-columns:minmax(0,1fr)}
+  .inquiry-grid>*{min-width:0}
+
+  /* Upload·등록·프로필/계정 수정 */
+  .upload-grid,.cast-manual-row{grid-template-columns:minmax(0,1fr)}
+  .upload-grid>*,.cast-manual-row>*{min-width:0}
+  .register-grid,.account-layout{grid-template-columns:minmax(0,1fr)}
+  .register-grid>*,.account-layout>*{min-width:0;max-width:100%}
+  .account-grid{grid-template-columns:minmax(0,1fr)}
+  .account-grid>*{min-width:0}
+  .work-row{grid-template-columns:84px minmax(0,1fr)}
+  .work-row>*{min-width:0}
+  .birthdate-selects{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr) minmax(0,.85fr)}
+  .field{max-width:100%;min-width:0}
+  .form-row{grid-template-columns:minmax(0,1fr)}
+  .form-row>*{min-width:0}
+
+  /* 관리자 */
+  .admin-tabs{max-width:100%}
+  .admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-stat-grid>*{min-width:0;overflow-wrap:anywhere}
+  .admin-work-grid{grid-template-columns:minmax(0,1fr)}
+  .admin-work-card{grid-template-columns:76px minmax(0,1fr)}
+  .admin-work-card>*{min-width:0}
+  .admin-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-detail-grid>*{min-width:0}
+  .admin-table-wrap{max-width:100%}
+  .admin-review-actions{grid-template-columns:minmax(0,1fr)}
+  .admin-edit-grid,.admin-data-grid,.admin-password-form{grid-template-columns:minmax(0,1fr)}
+  .admin-edit-grid>*,.admin-data-grid>*,.admin-password-form>*{min-width:0}
+
+  /* 상세·AI 분석 (작품/배우 상세 오버레이) */
+  .detail-hero-inner{grid-template-columns:minmax(0,1fr)}
+  .detail-hero-inner>*{min-width:0}
+  .venue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .venue-grid>*{min-width:0;overflow-wrap:anywhere}
+  .ai-card{grid-template-columns:minmax(0,1fr)}
+  .ai-card>*{min-width:0}
+  .ai-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ai-stat-grid>*{min-width:0}
+  .ai-similar-grid{grid-template-columns:minmax(0,1fr)}
+  .ai-similar-actors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ai-similar-actors>*{min-width:0}
+  .ai-bar-row{grid-template-columns:82px minmax(0,1fr) 44px}
+  .info-table,.works-list{grid-template-columns:minmax(0,1fr)}
+  .info-table>*,.works-list>*{min-width:0;overflow-wrap:anywhere}
+  .price-table{max-width:100%}
+  .price-row{min-width:0}
+  .price-row>*{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:560px){
+  .genre-rail{gap:12px}
+  .genre-tile{height:200px}
+  .show-grid,.recommend-grid{gap:12px}
+  .show-meta{padding:12px}
+  .about-stats{gap:8px}
+  .venue-grid{grid-template-columns:minmax(0,1fr)}
+  .admin-detail-grid{grid-template-columns:minmax(0,1fr)}
+  .admin-stat-grid{grid-template-columns:minmax(0,1fr)}
+  .taste-work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .taste-actor-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .taste-work-grid>*,.taste-actor-grid>*{min-width:0}
+}
+@media(max-width:380px){
+  .show-grid,.recommend-grid{gap:10px}
+  .genre-heading h2{font-size:28px}
+  .segmented button{padding:8px 11px}
+}
