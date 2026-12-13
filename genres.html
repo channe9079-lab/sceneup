@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genres | scene up</title><meta name="description" content="씬업 장르별 공연 찾기">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="genres">
+<main>
+  <section class="genre-intro">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">Genres</p>
+      <h1 style="text-align:center;font-size:clamp(40px,6vw,72px);letter-spacing:-.05em;margin:0">원하는 장르를 선택해주세요</h1>
+      <p style="text-align:center;color:var(--muted)">씬업이 다 리스트했어요! 원하는 장르를 선택해주세요!</p>
+      <div class="genre-rail" id="genreRail"></div>
+    </div>
+  </section>
+  <section class="wrap genre-layout" id="genreResults">
+    <aside class="genre-side" id="genreSide" aria-label="장르 목록"></aside>
+    <div>
+      <div class="genre-heading"><div><p class="eyebrow">Selected Genre</p><h2 id="genreTitle">드라마</h2><p id="genreCopy"></p></div><strong id="genreCount"></strong></div>
+      <div class="show-grid" id="genreGrid"></div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>

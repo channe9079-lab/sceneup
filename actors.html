@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actors | scene up</title><meta name="description" content="씬업 배우 페이지">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="actors">
+<main>
+  <section class="actor-stage">
+    <div class="wrap">
+      <h1>ARTIST</h1>
+      <div class="search-pill"><input id="actorSearchInput" type="search" placeholder="찾으시는 아티스트가 있으신가요?" aria-label="배우 검색"><button id="actorSearchBtn" type="button">검색</button></div>
+      <div class="actor-orbits" id="actorOrbits"></div>
+      <div class="actor-progress"><i id="actorProgressBar"></i></div>
+      <p class="actor-question" id="actorQuestion">당신의 최애는 누구인가요?</p>
+      <p style="color:var(--muted)">배우에 마우스를 가져다 대거나 클릭해보세요. Scene UP에게 알려주세요!</p>
+    </div>
+  </section>
+  <section class="wrap actor-detail" id="actorDetail"></section>
+</main>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>

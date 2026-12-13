@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>scene up | 씬업</title>
+  <meta name="description" content="공연과 배우, 그리고 당신의 취향을 연결하는 씬업">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<main>
+  <section class="hero">
+    <img class="hero-bg" src="assets/hero.png" alt="뮤지컬 알라딘 공연 장면">
+    <div class="hero-content">
+      <span class="hero-badge">한국 최초 공연</span>
+      <h1>뮤지컬 알라딘<small>ALADDIN</small></h1>
+      <p class="hero-lead">전 세계를 누비는 거대한 블록버스터! 마침내 성사된 한국 최초 공연!</p>
+      <p class="hero-desc">아름다운 로맨스와 진실된 우정, 대담한 여정의 시작. 머나먼 사막 속 왕국 아그라바, 램프가 숨겨진 신비의 동굴. 세 가지 소원을 들어주는 ‘지니’. 밤하늘을 누비는 양탄자까지 무대 위 마법처럼 펼쳐지는 원작 속 명장면의 향연!</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="heroPlayBtn">▶ Play</button>
+        <button class="btn btn-ghost" id="heroInfoBtn">More info</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Today</p><h2>오늘의 공연</h2><p class="section-sub">오늘 무대에 오르는 공연을 시간순으로 만나보세요.</p></div><a class="btn btn-ghost btn-small" href="genres.html">전체 공연 보기</a></div>
+      <div class="today-strip">
+        <article class="today-main"><img src="assets/hero.png" alt="뮤지컬 알라딘"><div class="today-copy"><p class="eyebrow">오늘 19:30 · 샤롯데씨어터</p><h3>뮤지컬 알라딘</h3><p>무대 위 마법처럼 펼쳐지는 원작 속 명장면의 향연</p><button class="btn btn-primary btn-small" id="todayMainBtn">상세 보기</button></div></article>
+        <div class="today-list" id="todayList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Ranking</p><h2>Top 10</h2><p class="section-sub">지금 가장 사랑받는 공연을 순위별로 모았습니다.</p></div></div>
+      <div class="chips" id="genreChips" style="margin-bottom:24px"></div>
+      <div class="show-grid" id="topGrid"></div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
