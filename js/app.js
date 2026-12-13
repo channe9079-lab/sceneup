@@ -5938,7 +5938,7 @@
     let dbOk = false;
     if (dbLoggedIn() && DB.client) {
       const row = {actor_key: actor.id, user_id: dbUserId(),
-        owner_email: getUser()?.email || '', style: clean, updated_at: new Date().toISOString()};
+        style: clean, updated_at: new Date().toISOString()};
       try {
         const res = await DB.client.from('actor_page_customizations')
           .upsert(row, {onConflict: 'actor_key'});
@@ -9272,7 +9272,8 @@ ${parts}
       const script = document.createElement('script');
       script.referrerPolicy = 'strict-origin-when-cross-origin';
       script.crossOrigin = 'anonymous';
-      script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+      script.integrity = 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F';
+      script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
       script.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('ocr-load'));
       script.onerror = () => { tesseractLoadPromise = null; reject(new Error('ocr-load')); };
       document.head.appendChild(script);
@@ -9420,6 +9421,8 @@ ${parts}
       try {
         const Tesseract = await loadTesseract();
         const {data} = await Tesseract.recognize(file, 'kor+eng', {
+          workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+          corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
           logger: info => {
             if (info && info.status === 'recognizing text' && typeof info.progress === 'number') {
               setStatus(`티켓 사진을 읽고 있어요… ${Math.round(info.progress * 100)}%`, 'loading');
