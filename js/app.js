@@ -16654,12 +16654,230 @@ ${parts}
     }
     return null;
   }
+  // ---------- AI 강화 (2026-12-14 06:21 실행): 장수 총액·합산·최신 데뷔·캐스팅 규모·분야별 배우 수 ----------
+  function aiGustAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const actors = aiFindActorsInQuery(compact);
+    const work = works[0] || null;
+    const contextWork = (aiContext.focusWorkId && workById(aiContext.focusWorkId))
+      || aiContext.workIds.map(workById).filter(Boolean)[0] || null;
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) =>
+      (workStatus(a) === 'ended') - (workStatus(b) === 'ended') || (a.rank || 99) - (b.rank || 99));
+    const won = n => `${Number(n).toLocaleString('ko-KR')}원`;
+    const pricesOf = w => ((SHOW_INFO[w.id] || {}).prices || []).filter(p => Number(p.price));
+
+    // 접근성 동의어 (오디오 가이드가 작품명으로 오인되지 않게)
+    if (/오디오\s*가이드|음성\s*안내|화면\s*해설|점자\s*(안내|자료|프로그램)/.test(q)) {
+      return {text: '오디오 가이드·음성 안내·점자 자료 제공 여부는 작품과 회차마다 달라서 씬업에 따로 등록돼 있지 않아요. 예매처 공지에서 해당 회차의 접근성 안내를 확인해줘요.',
+        cards: work ? [aiWorkCard(work, aiReasonNote(work))] : [], chips: ['이번 주말 공연']};
+    }
+    // English role question: "who plays Danvers"
+    const roleAlias = [['danvers', '댄버스'], ['velma', '벨마'], ['roxie', '록시'],
+      ['billy flynn', '빌리'], ['phantom', '팬텀'], ['christine', '크리스틴']]
+      .find(([en]) => q.includes(en));
+    if (roleAlias && /who\s+(plays|is)|plays\s+the\s+role/.test(q)) {
+      const hits = [];
+      for (const w of aiAllWorks()) {
+        const cast = (SHOW_INFO[w.id] || {}).casting || [];
+        const names = cast.filter(c => String(c.role || '').includes(roleAlias[1])).map(c => c.name);
+        if (names.length) hits.push({w, names});
+      }
+      if (hits.length) {
+        const h = hits[0];
+        return {text: `In '${h.w.title}', the role of ${roleAlias[1]} is played by ${h.names.join(', ')}.`,
+          cards: hits.slice(0, 3).map(x => aiWorkCard(x.w, x.names.join(', '))), chips: ['이번 주말 공연']};
+      }
+    }
+    // 이번 주말 가장 싼 공연 (주말 목록을 인기순으로만 보여주던 것 수정)
+    if (/주말|weekend/.test(q) && /제일\s*싼|가장\s*싼|가장\s*저렴|제일\s*저렴|cheapest/.test(q) && !work) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const sat = new Date(today);
+      sat.setDate(sat.getDate() + (today.getDay() === 0 ? -1 : (6 - today.getDay() + 7) % 7));
+      const sun = new Date(sat); sun.setDate(sun.getDate() + 1);
+      const pool = live().filter(w => {
+        if (aiMinPrice(w) <= 0) return false;
+        const {start, end} = workDateRange(w);
+        return start && start <= sun && (!end || end >= sat);
+      }).sort((a, b) => aiMinPrice(a) - aiMinPrice(b) || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) {
+        const english = /cheapest|weekend/.test(q) && !/[가-힣]/.test(q);
+        return {text: english
+          ? `The cheapest show this weekend is '${pool[0].title}', from ${won(aiMinPrice(pool[0]))}.`
+          : `이번 주말 볼 수 있는 작품 중 가장 저렴한 작품은 '${pool[0].title}'이에요. 최저가 ${won(aiMinPrice(pool[0]))}부터예요.`,
+          cards: pool.slice(0, 6).map(w => aiWorkCard(w, `최저가 ${won(aiMinPrice(w))}`)),
+          chips: ['이번 주말 공연', '5만원 이하 공연']};
+      }
+    }
+    // 장수·인원 총액 ("레베카 표 3장이면 얼마", "VIP석 두 장", "그거 두 장이면", "two tickets to Rebecca")
+    const numWords = {'한': 1, '두': 2, '세': 3, '네': 4, '다섯': 5, '여섯': 6, '일곱': 7,
+      '여덟': 8, '아홉': 9, '열': 10, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6};
+    const countKo = q.match(/(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|\d+)\s*(장|명|인)(?=$|[\s?.,!]|이면|이|은|는|에|으로|도|만|짜리|가)/);
+    const countEn = q.match(/\b(one|two|three|four|five|six|\d+)\s*tickets?\b/);
+    const ticketCount = countEn ? (numWords[countEn[1]] || Number(countEn[1]))
+      : countKo ? (numWords[countKo[1]] || Number(countKo[1])) : 0;
+    const ticketUnit = countEn ? 'tickets' : (countKo ? countKo[2] : '');
+    if (ticketCount >= 1 && ticketCount <= 20 && !/할인|discount/.test(q) && /얼마|총|가격|표값|how much|total/.test(q)) {
+      const enWork = !work && /[a-z]/.test(q) ? aiAllWorks().find(w => {
+        const slug = String(w.id || '').replace(/-/g, ' ');
+        const head = slug.split(' ')[0];
+        return (slug.length >= 4 && q.includes(slug))
+          || (head.length >= 4 && new RegExp(`\\b${head}\\b`).test(q));
+      }) : null;
+      const target = work || enWork
+        || (/그거|그것|이거|첫\s*번째|방금|아까/.test(q) ? contextWork : null);
+      if (target) {
+        const prices = pricesOf(target);
+        const gradeHit = q.match(/(vip|op|r|s|a|b)\s*석/);
+        if (gradeHit && prices.length) {
+          const grade = gradeHit[1].toUpperCase() + '석';
+          const hit = prices.find(p => String(p.grade || '').replace(/\s/g, '').toUpperCase() === grade);
+          if (hit) return {text: `'${target.title}' ${grade} ${ticketCount}장이면 총 ${won(hit.price * ticketCount)}이에요. 장당 ${won(hit.price)} 기준이에요.`,
+            cards: [aiWorkCard(target, `${grade} ${ticketCount}장 총 ${won(hit.price * ticketCount)}`)],
+            chips: [`${target.title} 할인 있어?`, `${target.title} 좌석 추천`]};
+        }
+        const values = prices.length ? prices.map(p => Number(p.price))
+          : (target.price ? [Number(target.price)] : []);
+        if (values.length) {
+          const min = Math.min(...values), max = Math.max(...values);
+          if (countEn) return {text: `For ${ticketCount} ticket${ticketCount > 1 ? 's' : ''} to '${target.title}', that's ${won(min * ticketCount)} to ${won(max * ticketCount)} in total (${won(min)}–${won(max)} per ticket).`,
+            cards: [aiWorkCard(target, `${ticketCount} tickets from ${won(min * ticketCount)}`)],
+            chips: ['이번 주말 공연']};
+          return {text: min === max
+            ? `'${target.title}' ${ticketCount}${ticketUnit}이면 총 ${won(min * ticketCount)}이에요. 장당 ${won(min)} 기준이에요.`
+            : `'${target.title}' ${ticketCount}${ticketUnit}이면 ${won(min * ticketCount)}부터 ${won(max * ticketCount)}까지예요. 장당 ${won(min)}~${won(max)} 기준이에요.`,
+            cards: [aiWorkCard(target, `${ticketCount}${ticketUnit} ${won(min * ticketCount)}부터`)],
+            chips: [`${target.title} 할인 있어?`, `${target.title} 좌석 추천`]};
+        }
+        return {text: `'${target.title}' 가격 정보가 씬업에 등록돼 있지 않아서 ${ticketCount}${ticketUnit} 총액을 계산하기 어려워요. 예매처에서 확인해줘요.`,
+          cards: [aiWorkCard(target, aiReasonNote(target))], chips: ['이번 주말 공연']};
+      }
+      if (!actors.length && ticketCount >= 2) {
+        const cheapest = live().filter(w => aiMinPrice(w) > 0)
+          .sort((a, b) => aiMinPrice(a) - aiMinPrice(b))[0];
+        return {text: `작품마다 가격이 달라서, 보고 싶은 작품명을 말해주면 ${ticketCount}${ticketUnit} 총액을 바로 계산해드릴게요.${cheapest ? ` 참고로 지금 가장 저렴한 '${cheapest.title}'은 최저가 기준으로 ${ticketCount}${ticketUnit}에 ${won(aiMinPrice(cheapest) * ticketCount)}부터예요.` : ''}`,
+          cards: cheapest ? [aiWorkCard(cheapest, `최저가 ${won(aiMinPrice(cheapest))}`)] : aiPopularCards([], 3),
+          chips: ['이번 주말 공연', '5만원 이하 공연']};
+      }
+    }
+    // 두 배우 나이·키 합산/평균 ("조승우랑 옥주현 나이 합치면")
+    if (actors.length >= 2 && /합치면|합하면|더하면|합계|평균/.test(q) && /나이|키|몇\s*살/.test(q)) {
+      const [a, b] = actors;
+      const parts = [];
+      if (/나이|몇\s*살/.test(q)) {
+        const va = aiActorAge(a), vb = aiActorAge(b);
+        if (va != null && vb != null) parts.push(/평균/.test(q) && !/합/.test(q)
+          ? `나이 평균은 ${((va + vb) / 2).toFixed(1)}세예요 (${a.name} ${va}세, ${b.name} ${vb}세)`
+          : `나이 합은 ${va + vb}세예요 (${a.name} ${va}세 + ${b.name} ${vb}세)`);
+      }
+      if (/키/.test(q)) {
+        const va = aiActorHeight(a), vb = aiActorHeight(b);
+        if (va && vb) parts.push(/평균/.test(q) && !/합/.test(q)
+          ? `키 평균은 ${((va + vb) / 2).toFixed(1)}cm예요 (${a.name} ${va}cm, ${b.name} ${vb}cm)`
+          : `키 합은 ${va + vb}cm예요 (${a.name} ${va}cm + ${b.name} ${vb}cm)`);
+      }
+      if (parts.length) return {text: `${a.name} 배우와 ${b.name} 배우 ${parts.join(', ')}.`,
+        cards: [a, b].map(x => aiActorCard(x, x.role || '')), chips: [`${a.name} 출연작`, `${b.name} 출연작`]};
+      return {text: `한쪽 정보가 등록돼 있지 않아 합산하기 어려워요.`,
+        cards: [a, b].map(x => aiActorCard(x, x.role || '')), chips: ['인기 배우 보여줘']};
+    }
+    // 가장 최근에 데뷔한 배우
+    if (!actors.length && /데뷔/.test(q)
+        && /가장\s*최근|제일\s*최근|최근에\s*데뷔|막\s*데뷔|가장\s*늦게\s*데뷔/.test(q)) {
+      const yearOf = a => Number((String(a.debut || '').match(/(19|20)\d{2}/) || [])[0]) || 0;
+      const pool = allActors().filter(a => yearOf(a) && yearOf(a) <= new Date().getFullYear());
+      const ranked = [...pool].sort((a, b) => yearOf(b) - yearOf(a)
+        || a.name.localeCompare(b.name, 'ko')).slice(0, 3);
+      if (ranked.length) return {text: `데뷔 연도가 등록된 배우 중 가장 최근에 데뷔한 배우는 ${ranked[0].name} 배우예요. (${ranked[0].debut})`,
+        cards: ranked.map(a => aiActorCard(a, a.debut)), chips: ['신인 배우 추천해줘', '인기 배우 보여줘']};
+    }
+    // 공연 기간이 가장 짧은 작품
+    if (!work && (/제일\s*짧게\s*공연|가장\s*짧게\s*공연/.test(q)
+        || (/공연\s*기간|기간/.test(q) && /짧|적/.test(q) && /제일|가장/.test(q)))) {
+      const pool = live().filter(w => !w.isMovie && aiDurationDays(w) > 0)
+        .sort((a, b) => aiDurationDays(a) - aiDurationDays(b) || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) return {text: `지금 볼 수 있는 공연 중 공연 기간이 가장 짧은 작품은 '${pool[0].title}'이에요. (${aiDurationDays(pool[0])}일 공연${pool[0].date ? ', ' + pool[0].date : ''})`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `공연 기간 ${aiDurationDays(w)}일`)),
+        chips: ['공연 기간 제일 긴 작품', '이번 주말 공연']};
+    }
+    // 캐스팅 규모 최상급 ("캐스팅 제일 많은 작품", "배우 제일 많이 나오는 작품")
+    if (!work && !actors.length && /캐스팅|출연\s*배우|배우/.test(q)
+        && /제일\s*많|가장\s*많|많이\s*나오는|제일\s*적|가장\s*적/.test(q)
+        && /작품|공연|뮤지컬|연극/.test(q)) {
+      const fewest = /제일\s*적|가장\s*적/.test(q);
+      const pool = live().filter(w => !w.isMovie && castingNames(w).length > 0)
+        .sort((a, b) => (fewest ? 1 : -1) * (castingNames(a).length - castingNames(b).length)
+          || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) return {text: `지금 볼 수 있는 공연 중 등록된 캐스팅이 ${fewest ? '가장 적은' : '가장 많은'} 작품은 '${pool[0].title}'이에요. (${castingNames(pool[0]).length}명 등록)`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `캐스팅 ${castingNames(w).length}명`)),
+        chips: ['이번 주말 공연', '인기 배우 보여줘']};
+    }
+    // 작품 안에서 할인율이 가장 큰 할인
+    if (work && /할인/.test(q) && /제일\s*(크|큰)|가장\s*(크|큰)|제일\s*많|가장\s*많|최대/.test(q)) {
+      const discounts = ((SHOW_INFO[work.id] || {}).discounts || []).map(d => String(d.name || d));
+      const scored = discounts.map(d => ({
+        d, pct: Math.max(0, ...[...d.matchAll(/(\d+)\s*%/g)].map(m => Number(m[1])))
+      })).filter(x => x.pct > 0).sort((a, b) => b.pct - a.pct);
+      if (scored.length) return {text: `'${work.title}' 등록된 할인 중 할인율이 가장 큰 건 ${scored[0].pct}%예요. (${scored.filter(x => x.pct === scored[0].pct).map(x => x.d).join(' · ')}) 적용 조건은 예매처에서 확인해줘요.`,
+        cards: [aiWorkCard(work, `최대 ${scored[0].pct}% 할인`)], chips: [`${work.title} 얼마야`, '할인율 제일 큰 작품 뭐야?']};
+      return {text: `'${work.title}' 할인율이 숫자로 등록된 할인이 없어서 가장 큰 할인을 골라드리긴 어려워요.${discounts.length ? ` 등록된 할인은 ${discounts.join(' · ')}예요.` : ''}`,
+        cards: [aiWorkCard(work, aiReasonNote(work))], chips: [`${work.title} 할인 있어?`]};
+    }
+    // 분야별 배우 수 ("뮤지컬 배우 몇 명이야", "영화 배우 몇 명")
+    const fields = ['뮤지컬', '연극', '영화', '드라마', '가수', '개그맨', '방송인']
+      .filter(f => new RegExp(`${f}\\s*(배우)?\\s*(몇\\s*명|수|인원)`).test(q)
+        || new RegExp(`${f}\\s*배우랑|${f}\\s*배우와|${f}\\s*배우\\s*각각`).test(q));
+    if (fields.length && /몇\s*명|수|인원|각각/.test(q) && !actors.length) {
+      const total = allActors().length;
+      const lines = fields.map(f => {
+        const n = allActors().filter(a => String(a.role || '').includes(f)).length;
+        return `${f} 배우로 등록된 배우는 ${n}명`;
+      });
+      return {text: `씬업에 등록된 배우 ${total}명 중 ${lines.join(', ')}이에요. 분야가 겹치는 배우는 양쪽에 모두 세요.`,
+        cards: [], chips: ['배우 몇 명이야?', '인기 배우 보여줘']};
+    }
+    // 맥락: 그거랑 다음 거 비교
+    if (/다음\s*(거|작품|공연)/.test(q) && /비교|차이|어느|뭐가\s*나아/.test(q)
+        && aiContext.workIds.length >= 2) {
+      const list = aiContext.workIds.map(workById).filter(Boolean);
+      const focusIdx = Math.max(0, list.findIndex(w => w.id === aiContext.focusWorkId));
+      const a = list[focusIdx], b = list[focusIdx + 1] || list[1];
+      if (a && b && a.id !== b.id) {
+        const describe = w => [w.rank ? `인기 ${w.rank}위` : '',
+          aiWorkRating(w) ? `평점 ${aiWorkRating(w).toFixed(1)}` : '',
+          aiMinPrice(w) ? `최저 ${won(aiMinPrice(w))}` : '',
+          aiRuntimeMinutes(w) ? `러닝타임 ${aiRuntimeMinutes(w)}분` : ''].filter(Boolean).join(' · ');
+        return {text: `방금 작품과 다음 작품을 나란히 놓아봤어요.\n· ${a.title}: ${describe(a)}\n· ${b.title}: ${describe(b)}`,
+          cards: [a, b].map(w => aiWorkCard(w, aiReasonNote(w))),
+          chips: [`${a.title} 얼마야`, `${b.title} 얼마야`]};
+      }
+    }
+    // 일상 공감: 실연·면접·퇴사
+    const mood = /실연|이별했|헤어졌|차였/.test(q)
+      ? ['이별 뒤엔 마음이 많이 흔들리죠. 오늘은 위로가 되는 따뜻한 작품 쪽으로 골라봤어요.', '드라마']
+      : /면접/.test(q) && /긴장|떨려|앞두|내일|준비/.test(q)
+      ? ['면접 앞두고 긴장되는 거 당연해요. 머리 식히기 좋은 가벼운 작품으로 골라봤어요. 잘될 거예요.', '코미디']
+      : /퇴사했|퇴사하고|그만뒀/.test(q)
+      ? ['큰 결정 하셨네요. 수고 많았어요. 새 출발 전에 마음 정리하기 좋은 작품으로 골라봤어요.', '드라마']
+      : null;
+    if (mood && !work && !actors.length) {
+      const pool = byRank(live().filter(w => genreById(w.genre).name === mood[1]));
+      return {text: mood[0],
+        cards: (pool.length ? pool : byRank(live())).slice(0, 6)
+          .map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['이번 주말 공연', '내 취향 추천해줘']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
     const compact = q.replace(/\s/g, '');
     const reply = (text, cards) => aiRecordContext({text, cards: cards || []}, raw);
 
+    const gustAnswer = aiGustAnswer(raw, q);
+    if (gustAnswer) return aiRecordContext(gustAnswer, raw);
     const breezeAnswer = aiBreezeAnswer(raw, q);
     if (breezeAnswer) return aiRecordContext(breezeAnswer, raw);
     const surfAnswer = aiSurfAnswer(raw, q);
