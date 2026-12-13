@@ -22,6 +22,26 @@
     remove(key) { try { localStorage.removeItem(`sceneup:${key}`); } catch {} }
   };
   const getUser = () => storage.get('user', null) || (() => { try { return JSON.parse(sessionStorage.getItem('sceneup:user')); } catch { return null; } })();
+  // ---------- 자동로그인 ----------
+  // 로그인 화면에서 자동로그인을 선택하면 다음 접속에도 로그인 유지(localStorage 미러),
+  // 선택하지 않으면 이 탭 세션에서만 유지(sessionStorage 미러)되고 다시 접속하면 로그아웃됩니다.
+  // Supabase 세션 자체는 localStorage에 남으므로, 자동로그인 꺼짐 + 새 브라우저 세션이면
+  // 세션 복원을 막고 DB 세션까지 정리해 재접속 시 로그아웃 상태를 보장합니다.
+  const sessionAlive = () => { try { return sessionStorage.getItem('sceneup:sessionAlive') === '1'; } catch { return false; } };
+  const markSessionAlive = () => { try { sessionStorage.setItem('sceneup:sessionAlive', '1'); } catch {} };
+  function autoLoginEnabled() {
+    const flag = storage.get('autoLogin', null);
+    if (flag === true || flag === false) return flag;
+    // 자동로그인 도입 전 로그인: localStorage 미러가 있으면 유지 선택으로 간주합니다.
+    return !!storage.get('user', null);
+  }
+  // 자동로그인 꺼짐 상태로 새 브라우저 세션에 접속했는지 (세션 복원 차단 대상)
+  const shouldBlockSessionRestore = () => !autoLoginEnabled() && !sessionAlive()
+    && !(() => { try { return !!sessionStorage.getItem('sceneup:user'); } catch { return false; } })();
+  function applyAutoLoginChoice(remember) {
+    storage.set('autoLogin', !!remember);
+    markSessionAlive();
+  }
   // ---------- 언어 전환 (한국어 / English / 日本語) ----------
   // UI 문구만 번역하고 작품명·배우명 등 고유명사와 소개글 본문은 그대로 둡니다.
   // 선택한 언어는 localStorage(sceneup:language)에 저장돼 다음 방문에도 유지됩니다.
@@ -43,6 +63,8 @@
     '씬업 계정으로 찜한 공연과 예매 내역을 확인하세요.':['See your saved shows and bookings with your scene up account.','scene upアカウントで保存した公演と予約を確認できます。'],
     '이메일':['Email','メールアドレス'], '비밀번호':['Password','パスワード'],
     '로그인 상태 유지':['Stay logged in','ログイン状態を維持'],
+    '자동로그인':['Auto-login','自動ログイン'],
+    '선택하지 않으면 다시 접속할 때 로그아웃됩니다.':['If unchecked, you will be logged out on your next visit.','選択しない場合、次回アクセス時にログアウトされます。'],
     '이름':['Name','名前'], '닉네임':['Nickname','ニックネーム'], '생년월일':['Date of birth','生年月日'],
     '연도':['Year','年'], '월':['Month','月'], '일':['Day','日'],
     '성별':['Gender','性別'], '선택':['Optional','任意'], '선택 안 함':['Not selected','選択しない'],
@@ -534,16 +556,306 @@
     ? [a.school, a.department, a.grade].filter(Boolean).join(' · ') : '';
   const studentBadgeHTML = a => isStudentActor(a) ? '<span class="student-badge">대학생</span>' : '';
 
+  // ---------- 제작사 공연 등록 신청 ----------
+  // 제작사 회원이 등록한 공연은 관리자 승인 후에만 공개 작품 목록에 들어갑니다.
+  // Supabase show_applications 테이블(schema-producer.sql)이 준비되면 서버가 원본이고,
+  // 실행 전·오프라인에서는 이 브라우저(localStorage)에 저장해 동작합니다.
+  let dbShowApplicationsCache = null;
+  let showApplicationsDbState = 'unknown'; // 'ok' | 'unavailable' | 'unknown'
+  let showApplicationsLoadTriedFor = '';
+  const injectedShowIds = new Set();
+  const localShowApplications = () => storage.get('showApplications', []);
+  function saveLocalShowApplications(list) {
+    try { storage.set('showApplications', list); return true; }
+    catch { toast('저장 공간이 부족해 공연 신청을 저장하지 못했습니다. 포스터를 더 작은 파일로 바꿔주세요.'); return false; }
+  }
+  const showApplicationStatus = app => ['pending','approved','rejected'].includes(app?.status) ? app.status : 'pending';
+  function normalizeShowApplication(app = {}) {
+    return {
+      id: app.id || '', dbId: app.dbId || (isDbId(app.id) ? app.id : ''),
+      ownerId: app.ownerId || '', ownerEmail: app.ownerEmail || '',
+      companyName: app.companyName || '', contactName: app.contactName || '',
+      contactPhone: app.contactPhone || '', contactEmail: app.contactEmail || '',
+      title: app.title || '', subtitle: app.subtitle || '', type: app.type || '뮤지컬',
+      genre: DATA.genres.some(g => g.id === app.genre) ? app.genre : 'drama',
+      subGenre: Array.isArray(app.subGenre) ? app.subGenre.filter(id => subGenreById(id)) : [],
+      startDate: app.startDate || '', endDate: app.endDate || '',
+      venue: app.venue || '', venueAddress: app.venueAddress || '',
+      poster: app.poster || '', desc: app.desc || '', long: app.long || '',
+      cast: Array.isArray(app.cast) ? app.cast.filter(c => c && c.name) : [],
+      price: Number(app.price) || 0,
+      prices: Array.isArray(app.prices) ? app.prices.filter(x => x && x.grade) : [],
+      runtime: app.runtime || '', grade: app.grade || '', ticketUrl: app.ticketUrl || '',
+      schedule: app.schedule || '', notices: app.notices || '',
+      performanceTime: app.performanceTime || '',
+      credits: (app.credits && typeof app.credits === 'object' && !Array.isArray(app.credits)) ? app.credits : {},
+      status: showApplicationStatus(app), rejectionReason: app.rejectionReason || '',
+      submittedAt: app.submittedAt || app.createdAt || '', reviewedAt: app.reviewedAt || '',
+      source: app.source || 'local', dbSubmitted: !!app.dbSubmitted
+    };
+  }
+  function allShowApplications() {
+    const db = (dbShowApplicationsCache || []).map(normalizeShowApplication);
+    const dbIds = new Set(db.map(x => x.id));
+    const local = localShowApplications().map(normalizeShowApplication)
+      .filter(x => x.id && x.title && !dbIds.has(x.id) && !x.dbSubmitted);
+    return [...db, ...local]
+      .sort((a,b) => String(b.submittedAt).localeCompare(String(a.submittedAt)));
+  }
+  const approvedShowApplications = () =>
+    allShowApplications().filter(x => showApplicationStatus(x) === 'approved');
+  const pendingShowApplications = () =>
+    allShowApplications().filter(x => showApplicationStatus(x) === 'pending');
+  function myShowApplications() {
+    const user = getUser(); if (!user) return [];
+    return allShowApplications().filter(x =>
+      (x.ownerId && dbUserId() && x.ownerId === dbUserId())
+      || (x.ownerEmail && user.email && x.ownerEmail.toLowerCase() === user.email.toLowerCase())
+      || (!x.ownerId && !x.ownerEmail && x.source === 'local'));
+  }
+  const formatShowDate = value => {
+    const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${m[1]}.${m[2]}.${m[3]}` : String(value || '');
+  };
+  function showApplicationToWork(app) {
+    const a = normalizeShowApplication(app);
+    const prices = a.prices.length ? a.prices
+      : (a.price ? [{grade:'기본가', price:a.price}] : []);
+    const minPrice = prices.length
+      ? Math.min(...prices.map(x => Number(x.price) || Infinity)) : a.price;
+    return {
+      id: a.id, title: a.title, subtitle: a.subtitle, genre: a.genre,
+      genreLabel: genreById(a.genre).name, subGenre: a.subGenre,
+      type: a.type, venue: a.venue,
+      date: [formatShowDate(a.startDate), formatShowDate(a.endDate)].filter(Boolean).join(' ~ '),
+      price: Number.isFinite(minPrice) ? minPrice : 0,
+      grade: a.grade, runtime: a.runtime, desc: a.desc, long: a.long || a.desc,
+      poster: a.poster || placeholderImage(a.title), ticketUrl: a.ticketUrl,
+      year: Number(String(a.startDate).slice(0,4)) || new Date().getFullYear(),
+      cast: a.cast.map(c => c.name), producer: a.companyName,
+      director: a.credits?.director || '',
+      isMovie: a.type === '영화',
+      releaseDate: formatShowDate(a.startDate),
+      status: a.startDate && a.startDate > new Date().toISOString().slice(0,10)
+        ? '개봉 예정' : '상영 중',
+      customShow: true, producerShow: true, ownerEmail: a.ownerEmail
+    };
+  }
+  // 승인된 제작사 공연만 DATA.shows에 주입해 홈·장르·검색·상세·AI가 같은 목록을 씁니다.
+  function syncApprovedShowsToData() {
+    const approved = approvedShowApplications();
+    const approvedIds = new Set(approved.map(x => x.id));
+    [DATA.shows, MOVIES].forEach(list => {
+      for (let i = list.length - 1; i >= 0; i--) {
+        if (injectedShowIds.has(list[i].id) && !approvedIds.has(list[i].id)) {
+          list.splice(i, 1);
+        }
+      }
+    });
+    injectedShowIds.forEach(id => {
+      if (!approvedIds.has(id) && window.SCENEUP_SHOW_INFO) delete window.SCENEUP_SHOW_INFO[id];
+    });
+    injectedShowIds.clear();
+    approved.forEach(app => {
+      const work = showApplicationToWork(app);
+      const targetList = work.isMovie ? MOVIES : DATA.shows;
+      const otherList = work.isMovie ? DATA.shows : MOVIES;
+      const otherIdx = otherList.findIndex(x => x.id === work.id);
+      if (otherIdx >= 0) otherList.splice(otherIdx, 1);
+      const idx = targetList.findIndex(x => x.id === work.id);
+      if (idx >= 0) targetList[idx] = work; else targetList.unshift(work);
+      injectedShowIds.add(work.id);
+      if (window.SCENEUP_SHOW_INFO) {
+        window.SCENEUP_SHOW_INFO[work.id] = {
+          ...(window.SCENEUP_SHOW_INFO[work.id] || {}),
+          synopsis: app.long || app.desc, casting: app.cast,
+          prices: app.prices.length ? app.prices
+            : (app.price ? [{grade:'기본가', price:app.price}] : []),
+          venueAddress: app.venueAddress, producer: app.companyName,
+          host: app.companyName, schedule: app.schedule,
+          performanceTime: app.performanceTime, credits: app.credits,
+          notices: app.notices ? app.notices.split('\n').map(x => x.trim()).filter(Boolean) : [],
+          ticketUrl: app.ticketUrl
+        };
+      }
+    });
+  }
+  function showApplicationFromDb(row) {
+    return normalizeShowApplication({
+      id: row.id, dbId: row.id, ownerId: row.user_id || '', ownerEmail: row.owner_email || '',
+      companyName: row.company_name || '', contactName: row.contact_name || '',
+      contactPhone: row.contact_phone || '', contactEmail: row.contact_email || '',
+      title: row.title || '', subtitle: row.subtitle || '', type: row.show_type || '뮤지컬',
+      genre: row.genre || 'drama', subGenre: row.sub_genres || [],
+      startDate: row.start_date || '', endDate: row.end_date || '',
+      venue: row.venue || '', venueAddress: row.venue_address || '',
+      poster: row.poster || '', desc: row.description || '', long: row.synopsis || '',
+      cast: row.casting || [], price: row.price || 0, prices: row.prices || [],
+      runtime: row.runtime || '', grade: row.age_grade || '', ticketUrl: row.ticket_url || '',
+      schedule: row.schedule || '', notices: row.notices || '',
+      performanceTime: row.performance_time || '', credits: row.credits || {},
+      status: row.status || 'pending', rejectionReason: row.reject_reason || '',
+      submittedAt: row.created_at || '', reviewedAt: row.reviewed_at || '', source: 'db'
+    });
+  }
+  function showApplicationToDb(app, options = {}) {
+    const a = normalizeShowApplication(app);
+    const row = {
+      owner_email: a.ownerEmail || getUser()?.email || '',
+      company_name: a.companyName, contact_name: a.contactName,
+      contact_phone: a.contactPhone, contact_email: a.contactEmail,
+      title: a.title, subtitle: a.subtitle, show_type: a.type, genre: a.genre,
+      sub_genres: a.subGenre, start_date: a.startDate || null, end_date: a.endDate || null,
+      venue: a.venue, venue_address: a.venueAddress,
+      poster: /^data:image\/(jpeg|png|webp)/.test(a.poster || '') || /^https?:\/\//.test(a.poster || '')
+        ? a.poster : null,
+      description: a.desc, synopsis: a.long, casting: a.cast,
+      price: a.price || null, prices: a.prices, runtime: a.runtime,
+      age_grade: a.grade, ticket_url: a.ticketUrl, schedule: a.schedule,
+      notices: a.notices, performance_time: a.performanceTime, credits: a.credits,
+      status: showApplicationStatus(a),
+      reject_reason: a.rejectionReason || '',
+      reviewed_at: a.reviewedAt || null
+    };
+    if (!options.forUpdate) row.user_id = a.ownerId || dbUserId();
+    return row;
+  }
+  async function loadShowApplicationsFromDb(options = {}) {
+    if (!dbAvailable() || !DB.client) { showApplicationsDbState = 'unavailable'; return false; }
+    try {
+      const queries = [
+        DB.client.from('show_applications').select('*')
+          .eq('status', 'approved').order('created_at', {ascending:false}).limit(500)
+      ];
+      if (options.admin) {
+        queries.push(DB.client.from('show_applications').select('*')
+          .order('created_at', {ascending:false}).limit(500));
+      } else if (dbLoggedIn()) {
+        queries.push(DB.client.from('show_applications').select('*')
+          .eq('user_id', dbUserId()).order('created_at', {ascending:false}).limit(500));
+      }
+      const results = await Promise.all(queries);
+      if (results.some(r => r.error)) { showApplicationsDbState = 'unavailable'; return false; }
+      const byId = new Map();
+      results.forEach(r => (r.data || []).forEach(row => byId.set(row.id, showApplicationFromDb(row))));
+      dbShowApplicationsCache = [...byId.values()];
+      showApplicationsDbState = 'ok';
+      syncApprovedShowsToData();
+      return true;
+    } catch {
+      showApplicationsDbState = 'unavailable';
+      return false;
+    }
+  }
+  function persistShowApplication(app) {
+    const normalized = normalizeShowApplication(app);
+    if (dbShowApplicationsCache && (normalized.source === 'db' || isDbId(normalized.id))) {
+      dbShowApplicationsCache = [normalized,
+        ...dbShowApplicationsCache.filter(x => x.id !== normalized.id)];
+    }
+    const local = [normalized,
+      ...localShowApplications().map(normalizeShowApplication).filter(x => x.id !== normalized.id)];
+    const ok = saveLocalShowApplications(local);
+    syncApprovedShowsToData();
+    return ok;
+  }
+  async function submitShowApplication(input, existing = null) {
+    const user = getUser();
+    const now = new Date().toISOString();
+    let app = normalizeShowApplication({
+      ...(existing || {}), ...input,
+      id: existing?.id || `show-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
+      ownerId: existing?.ownerId || dbUserId() || '',
+      ownerEmail: existing?.ownerEmail || user?.email || '',
+      status: 'pending', rejectionReason: '', reviewedAt: '',
+      submittedAt: now, source: existing?.source || 'local', dbSubmitted: false
+    });
+    let dbOk = false;
+    if (dbLoggedIn() && DB.client) {
+      try {
+        if (existing && isDbId(existing.id)) {
+          const res = await DB.client.from('show_applications')
+            .update(showApplicationToDb(app, {forUpdate:true})).eq('id', existing.id)
+            .select().single();
+          if (!res.error && res.data) { app = showApplicationFromDb(res.data); dbOk = true; }
+        } else {
+          const row = showApplicationToDb(app);
+          const res = await DB.client.from('show_applications').insert(row).select().single();
+          if (!res.error && res.data) { app = showApplicationFromDb(res.data); dbOk = true; }
+          else {
+            const retry = await DB.client.from('show_applications').insert(row);
+            if (!retry.error) { app.dbSubmitted = true; dbOk = true; }
+          }
+        }
+      } catch {}
+      showApplicationsDbState = dbOk ? 'ok' : 'unavailable';
+    }
+    const saved = persistShowApplication(app);
+    return {application: app, dbOk, saved};
+  }
+  async function updateShowApplication(id, patch) {
+    const current = allShowApplications().find(x => x.id === id);
+    if (!current) return {ok:false, dbOk:false};
+    const next = normalizeShowApplication({...current, ...patch});
+    let dbOk = !isDbId(id);
+    if (isDbId(id) && dbLoggedIn() && DB.client) {
+      try {
+        const res = await DB.client.from('show_applications')
+          .update(showApplicationToDb(next, {forUpdate:true})).eq('id', id);
+        dbOk = !res.error;
+      } catch { dbOk = false; }
+      showApplicationsDbState = dbOk ? 'ok' : 'unavailable';
+    }
+    const saved = persistShowApplication(next);
+    return {ok: saved, dbOk, application: next};
+  }
+  async function deleteShowApplication(id) {
+    let dbOk = !isDbId(id);
+    if (isDbId(id) && dbLoggedIn() && DB.client) {
+      try {
+        const res = await DB.client.from('show_applications').delete().eq('id', id);
+        dbOk = !res.error;
+      } catch { dbOk = false; }
+    }
+    if (dbShowApplicationsCache) {
+      dbShowApplicationsCache = dbShowApplicationsCache.filter(x => x.id !== id);
+    }
+    saveLocalShowApplications(localShowApplications().filter(x => x.id !== id));
+    syncApprovedShowsToData();
+    return dbOk;
+  }
+  syncApprovedShowsToData();
+
   // ---------- 회원 프로필 공통 ----------
   const REGIONS = ['서울특별시','부산광역시','대구광역시','인천광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도','제주특별자치도','해외'];
   const INTEREST_TYPES = ['뮤지컬','연극','영화'];
   const GENDER_LABELS = {female:'여성', male:'남성', other:'기타', undisclosed:'선택 안 함'};
+  const MEMBER_TYPES = {general:'일반 회원', actor:'배우 회원', producer:'제작사 회원'};
+  const memberTypeOf = account => MEMBER_TYPES[account?.memberType] ? account.memberType : 'general';
+  const memberTypeLabel = account => MEMBER_TYPES[memberTypeOf(account)];
+  const isProducerUser = (user = getUser()) => !!user && (memberTypeOf(user) === 'producer' || isAdminUser(user));
+  const producerStatusOf = account => memberTypeOf(account) !== 'producer' ? ''
+    : ['pending','approved','rejected'].includes(account?.producerStatus) ? account.producerStatus : 'pending';
+  const producerStatusLabel = account => ({pending:'제작사 승인 검토 중',
+    approved:'제작사 승인됨', rejected:'제작사 승인 반려'}[producerStatusOf(account)] || '');
+  const canUploadShow = (user = getUser()) => !!user
+    && (isAdminUser(user) || (memberTypeOf(user) === 'producer' && producerStatusOf(user) === 'approved'));
   const normalizeAccount = (account = {}) => ({
     id:'', name:'', nickname:'', email:'', password:'', role:'member', avatar:'',
+    memberType:'general', companyName:'', companyContactName:'', companyPhone:'',
+    companyEmail:'', companyWebsite:'', companyIntro:'',
+    producerStatus:'', producerRejectReason:'', producerReviewedAt:'',
     birthdate:'', gender:'', phone:'', region:'', interestTypes:[], interests:[],
     notifications:{shows:true, actors:true, marketing:false},
     marketingConsent:false, termsAgreedAt:'', privacyAgreedAt:'', guardianConsent:false, createdAt:'',
     ...account,
+    memberType: MEMBER_TYPES[account.memberType] ? account.memberType : 'general',
+    companyName: account.companyName || '', companyContactName: account.companyContactName || '',
+    companyPhone: account.companyPhone || '', companyEmail: account.companyEmail || '',
+    companyWebsite: account.companyWebsite || '', companyIntro: account.companyIntro || '',
+    producerStatus: account.producerStatus || '',
+    producerRejectReason: account.producerRejectReason || '',
+    producerReviewedAt: account.producerReviewedAt || '',
     nickname: account.nickname || account.name || '',
     interestTypes: Array.isArray(account.interestTypes) ? account.interestTypes : [],
     interests: Array.isArray(account.interests) ? account.interests : [],
@@ -554,6 +866,10 @@
     const a = normalizeAccount(account);
     return {id:a.id || '', name:displayNameOf(a), realName:a.name || '', nickname:a.nickname || '', email:a.email,
       role:isAdminEmail(a.email) ? 'admin' : (a.role || 'member'), avatar:a.avatar || '',
+      memberType:a.memberType, companyName:a.companyName, companyContactName:a.companyContactName,
+      companyPhone:a.companyPhone, companyEmail:a.companyEmail, companyWebsite:a.companyWebsite,
+      companyIntro:a.companyIntro, producerStatus:a.producerStatus,
+      producerRejectReason:a.producerRejectReason, producerReviewedAt:a.producerReviewedAt,
       birthdate:a.birthdate || '', gender:a.gender || '', phone:a.phone || '', region:a.region || '',
       interestTypes:a.interestTypes, interests:a.interests, notifications:a.notifications,
       marketingConsent:!!a.marketingConsent, createdAt:a.createdAt || ''};
@@ -1503,6 +1819,7 @@
     }
     toast(status === 'settled' ? '배우 정산 완료로 처리했습니다.' : status === 'completed' ? '운영 계좌 입금을 확인했습니다.' : '후원을 취소로 처리했습니다.');
     if (page === 'mypage') renderMypage();
+    if (page === 'upload') renderUploadPage();
     if (page === 'admin') renderAdmin();
   }
   function donationPanelHTML() {
@@ -1749,10 +2066,19 @@
             <label class="form-field"><span>비밀번호</span>
               <input class="field" id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password">
               <small class="field-error" id="err-authPassword"></small></label>
-            <label class="check-row"><input id="rememberMe" type="checkbox" checked> 로그인 상태 유지</label>
+            <label class="check-row auto-login-row"><input id="rememberMe" type="checkbox"> 자동로그인 <small class="check-hint">선택하지 않으면 다시 접속할 때 로그아웃됩니다.</small></label>
           </div>
 
           <div class="auth-step" id="authSignupStep1" hidden>
+            <fieldset class="auth-fieldset member-type-field">
+              <legend>회원 유형 <em class="req">*</em></legend>
+              <div class="choice-chips member-type-chips" role="radiogroup" aria-label="회원 유형">
+                <label class="choice-chip"><input type="radio" name="signupMemberType" value="general" checked><span>일반 회원</span></label>
+                <label class="choice-chip"><input type="radio" name="signupMemberType" value="actor"><span>배우</span></label>
+                <label class="choice-chip"><input type="radio" name="signupMemberType" value="producer"><span>제작사</span></label>
+              </div>
+              <p class="field-hint" id="signupMemberTypeHint">공연을 보고 찜·후기·관람 기록을 남기는 회원입니다.</p>
+            </fieldset>
             <div class="auth-grid">
               <label class="form-field"><span>이름 <em class="req">*</em></span>
                 <input class="field" id="signupName" type="text" placeholder="실명을 입력하세요" autocomplete="name" maxlength="30">
@@ -1773,10 +2099,34 @@
                 <input class="field" id="signupPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password">
                 <small class="field-error" id="err-signupPasswordConfirm"></small></label>
             </div>
-            <label class="check-row"><input id="signupRememberMe" type="checkbox" checked> 로그인 상태 유지</label>
+            <label class="check-row auto-login-row"><input id="signupRememberMe" type="checkbox"> 자동로그인 <small class="check-hint">선택하지 않으면 다시 접속할 때 로그아웃됩니다.</small></label>
           </div>
 
           <div class="auth-step" id="authSignupStep2" hidden>
+            <section class="producer-signup-fields" id="producerSignupFields" hidden aria-label="제작사 정보">
+              <div class="producer-signup-head"><strong>제작사 정보</strong>
+                <span>소속 제작사를 밝히고 가입하면 관리자 승인 후 공연을 업로드할 수 있어요. 승인 전에는 검토 중으로 표시되고 업로드가 제한됩니다.</span></div>
+              <div class="auth-grid">
+                <label class="form-field"><span>제작사명 <em class="req">*</em></span>
+                  <input class="field" id="signupCompanyName" type="text" placeholder="예: 씬업컴퍼니" maxlength="60" autocomplete="organization">
+                  <small class="field-error" id="err-signupCompanyName"></small></label>
+                <label class="form-field"><span>담당자 이름 <em class="req">*</em></span>
+                  <input class="field" id="signupCompanyContactName" type="text" placeholder="담당자 이름" maxlength="30" autocomplete="name">
+                  <small class="field-error" id="err-signupCompanyContactName"></small></label>
+                <label class="form-field"><span>담당자 연락처 <em class="req">*</em></span>
+                  <input class="field" id="signupCompanyPhone" type="tel" inputmode="tel" placeholder="010-1234-5678" maxlength="13" autocomplete="tel">
+                  <small class="field-error" id="err-signupCompanyPhone"></small></label>
+                <label class="form-field"><span>제작사 이메일 <small class="optional">선택</small></span>
+                  <input class="field" id="signupCompanyEmail" type="email" placeholder="company@example.com" maxlength="80" autocomplete="email">
+                  <small class="field-error" id="err-signupCompanyEmail"></small></label>
+                <label class="form-field"><span>웹사이트 <small class="optional">선택</small></span>
+                  <input class="field" id="signupCompanyWebsite" type="url" placeholder="https://example.com" maxlength="160" autocomplete="url">
+                  <small class="field-error" id="err-signupCompanyWebsite"></small></label>
+                <label class="form-field"><span>제작사 소개 <small class="optional">선택</small></span>
+                  <input class="field" id="signupCompanyIntro" type="text" placeholder="어떤 공연을 만드는 제작사인가요?" maxlength="120">
+                  <small class="field-error" id="err-signupCompanyIntro"></small></label>
+              </div>
+            </section>
             <div class="auth-grid">
               <label class="form-field"><span>생년월일 <em class="req">*</em></span>
                 ${birthdateSelectsHTML('signupBirthdate')}
@@ -1984,6 +2334,19 @@
     if (box) box.hidden = !(age !== null && age < 14);
     if (age !== null && age >= 14) { const g = $('#consentGuardian'); if (g) g.checked = false; }
   }
+  const signupMemberType = () =>
+    document.querySelector('input[name="signupMemberType"]:checked')?.value || 'general';
+  function syncSignupMemberType() {
+    const type = signupMemberType();
+    const box = $('#producerSignupFields');
+    if (box) box.hidden = type !== 'producer';
+    const hint = $('#signupMemberTypeHint');
+    if (hint) hint.textContent = type === 'producer'
+      ? '공연을 만드는 제작사 회원입니다. 소속을 밝히고 가입하면 관리자 승인 후 공연을 업로드할 수 있어요.'
+      : type === 'actor'
+        ? '배우 회원입니다. 가입 후 배우 등록 신청으로 프로필을 공개할 수 있어요.'
+        : '공연을 보고 찜·후기·관람 기록을 남기는 회원입니다.';
+  }
   function bindAuthExtras() {
     if (document.body.dataset.authExtrasBound) return;
     document.body.dataset.authExtrasBound = '1';
@@ -1997,6 +2360,10 @@
     $('#signupBirthdate')?.addEventListener('change', syncGuardianBox);
     $('#signupBirthdate')?.addEventListener('input', syncGuardianBox);
     $('#signupPhone')?.addEventListener('input', e => { e.target.value = formatPhone(e.target.value); });
+    $('#signupCompanyPhone')?.addEventListener('input', e => { e.target.value = formatPhone(e.target.value); });
+    $$('input[name="signupMemberType"]').forEach(radio =>
+      radio.addEventListener('change', syncSignupMemberType));
+    syncSignupMemberType();
     $('#authBackBtn')?.addEventListener('click', () => { if (authMode === 'signup' && signupStep === 2) setSignupStep(1); });
     $$('#authForm input, #authForm select').forEach(el => el.addEventListener('input', () => {
       if (el.id) setFieldError(el.id, '');
@@ -2013,7 +2380,9 @@
       ? '계정 정보를 입력해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.'
       : '프로필 정보를 입력해주세요. 가입 후 좋아하는 공연·장르·배우를 고르면 맞춤 추천을 보여드려요.';
     syncGuardianBox();
-    const first = step === 1 ? $('#signupName') : $('#signupBirthdateYear');
+    syncSignupMemberType();
+    const first = step === 1 ? $('#signupName')
+      : signupMemberType() === 'producer' ? $('#signupCompanyName') : $('#signupBirthdateYear');
     setTimeout(() => first?.focus(), 50);
   }
   function openAuth(mode='login') {
@@ -2109,7 +2478,7 @@
       : confirm !== password ? '비밀번호가 일치하지 않습니다.'
       : '') && ok;
     if (!ok) $('#authForm .invalid')?.focus();
-    return ok ? {name, nickname, email, password} : null;
+    return ok ? {name, nickname, email, password, memberType: signupMemberType()} : null;
   }
   function validateSignupStep2() {
     clearAuthErrors();
@@ -2119,6 +2488,27 @@
     let ok = true;
     ok = setFieldError('signupBirthdate', birthdateError(birthdate)) && ok;
     ok = setFieldError('signupPhone', validPhone(phone) ? '' : '휴대폰 번호 형식을 확인해주세요. 예: 010-1234-5678') && ok;
+    const memberType = signupMemberType();
+    const companyName = $('#signupCompanyName')?.value.trim() || '';
+    const companyContactName = $('#signupCompanyContactName')?.value.trim() || '';
+    const companyPhone = formatPhone($('#signupCompanyPhone')?.value || '');
+    if ($('#signupCompanyPhone')) $('#signupCompanyPhone').value = companyPhone;
+    const companyEmail = ($('#signupCompanyEmail')?.value || '').trim().toLowerCase();
+    const companyWebsite = ($('#signupCompanyWebsite')?.value || '').trim();
+    const companyIntro = ($('#signupCompanyIntro')?.value || '').trim();
+    if (memberType === 'producer') {
+      ok = setFieldError('signupCompanyName', companyName ? '' : '제작사명을 입력해주세요.') && ok;
+      ok = setFieldError('signupCompanyContactName',
+        companyContactName ? '' : '담당자 이름을 입력해주세요.') && ok;
+      ok = setFieldError('signupCompanyPhone',
+        !companyPhone ? '담당자 연락처를 입력해주세요.'
+        : validPhone(companyPhone) ? '' : '연락처 형식을 확인해주세요. 예: 010-1234-5678') && ok;
+      ok = setFieldError('signupCompanyEmail',
+        !companyEmail || validEmail(companyEmail) ? '' : '제작사 이메일 형식을 확인해주세요.') && ok;
+      ok = setFieldError('signupCompanyWebsite',
+        !companyWebsite || /^https?:\/\/[^\s]+$/i.test(companyWebsite)
+          ? '' : '웹사이트 주소는 https:// 로 시작하게 입력해주세요.') && ok;
+    }
     const age = ageFromBirthdate(birthdate);
     const consentErr = $('#err-consent');
     if (!$('#consentTerms').checked || !$('#consentPrivacy').checked) {
@@ -2138,6 +2528,14 @@
       phone,
       region: $('#signupRegion').value,
       interestTypes: $$('input[name="signupInterestType"]:checked').map(i => i.value),
+      memberType,
+      companyName: memberType === 'producer' ? companyName : '',
+      companyContactName: memberType === 'producer' ? companyContactName : '',
+      companyPhone: memberType === 'producer' ? companyPhone : '',
+      companyEmail: memberType === 'producer' ? companyEmail : '',
+      companyWebsite: memberType === 'producer' ? companyWebsite : '',
+      companyIntro: memberType === 'producer' ? companyIntro : '',
+      producerStatus: memberType === 'producer' ? 'pending' : '',
       marketingConsent: $('#consentMarketing').checked,
       guardianConsent: age !== null && age < 14 ? $('#consentGuardian').checked : false
     };
@@ -2161,6 +2559,17 @@
       interests: interests.filter(t => !INTEREST_TYPES.includes(t)).length
         ? interests.filter(t => !INTEREST_TYPES.includes(t)) : (fallback.interests || []),
       marketingConsent: profile?.marketing_agree ?? meta.marketing_agree ?? fallback.marketingConsent ?? false,
+      memberType: profile?.member_type || meta.member_type || fallback.memberType || 'general',
+      companyName: profile?.company_name || meta.company_name || fallback.companyName || '',
+      companyContactName: profile?.company_contact_name || meta.company_contact_name
+        || fallback.companyContactName || '',
+      companyPhone: profile?.company_phone || meta.company_phone || fallback.companyPhone || '',
+      companyEmail: profile?.company_email || meta.company_email || fallback.companyEmail || '',
+      companyWebsite: profile?.company_website || meta.company_website || fallback.companyWebsite || '',
+      companyIntro: profile?.company_intro || meta.company_intro || fallback.companyIntro || '',
+      producerStatus: profile?.producer_status || meta.producer_status || fallback.producerStatus || '',
+      producerRejectReason: profile?.producer_reject_reason || fallback.producerRejectReason || '',
+      producerReviewedAt: profile?.producer_reviewed_at || fallback.producerReviewedAt || '',
       role: profile?.role || fallback.role || 'member',
       createdAt: profile?.created_at || fallback.createdAt || ''
     });
@@ -2186,17 +2595,38 @@
           phone: meta.phone || '', region: meta.region || '',
           interests: Array.isArray(meta.interests) ? meta.interests : [],
           marketing_agree: !!meta.marketing_agree,
+          member_type: MEMBER_TYPES[meta.member_type] ? meta.member_type : 'general',
+          company_name: meta.company_name || '', company_contact_name: meta.company_contact_name || '',
+          company_phone: meta.company_phone || '', company_email: meta.company_email || '',
+          company_website: meta.company_website || '', company_intro: meta.company_intro || '',
+          producer_status: meta.member_type === 'producer' ? 'pending' : null,
           role: isAdminEmail(authUser.email) ? 'admin' : 'member'
         };
         profile = await DB.upsertProfile(row);
+        if (!profile) {
+          // 제작사 컬럼(schema-producer.sql) 실행 전이면 기본 컬럼만으로 다시 시도합니다.
+          const basicRow = {...row};
+          ['member_type','company_name','company_contact_name','company_phone',
+            'company_email','company_website','company_intro','producer_status'].forEach(k => delete basicRow[k]);
+          profile = await DB.upsertProfile(basicRow);
+        }
         if (!profile && row.role === 'admin') profile = await DB.upsertProfile({...row, role: 'member'});
+      } else if (authUser.user_metadata?.member_type
+          && profile.member_type !== authUser.user_metadata.member_type) {
+        // 가입 트리거가 만든 프로필에 회원 유형·제작사 정보를 채웁니다.
+        const meta = authUser.user_metadata;
+        dbPush(DB.updateProfile(authUser.id, {
+          member_type: meta.member_type, company_name: meta.company_name || '',
+          company_contact_name: meta.company_contact_name || '',
+          company_phone: meta.company_phone || '', company_email: meta.company_email || '',
+          company_website: meta.company_website || '', company_intro: meta.company_intro || ''
+        }));
       }
       const accounts = storage.get('accounts', {});
       const account = accountFromProfile(profile, authUser, accounts[authUser.email] || options.fallback || {});
       accounts[account.email] = {...account, password: accounts[account.email]?.password || ''};
       storage.set('accounts', accounts);
-      const remember = options.remember ?? (!!storage.get('user', null)
-        || !(() => { try { return sessionStorage.getItem('sceneup:user'); } catch { return null; } })());
+      const remember = options.remember ?? autoLoginEnabled();
       setUser(sessionFromAccount(account), remember);
       await syncWithDB();
       dbSyncedFor = authUser.id;
@@ -2241,12 +2671,22 @@
       const step2 = validateSignupStep2();
       if (!step2) return;
       if (dbAvailable()) {
+        const prevAutoLogin = storage.get('autoLogin', null);
+        applyAutoLoginChoice($('#signupRememberMe').checked);
         setBusy(true);
         const result = await DB.signUp(step1.email, step1.password, {
           name: step1.name, nickname: step1.nickname,
           birthdate: step2.birthdate, gender: step2.gender, phone: step2.phone,
           region: step2.region, interests: step2.interestTypes,
           interest_types: step2.interestTypes,
+          member_type: step2.memberType,
+          company_name: step2.companyName,
+          company_contact_name: step2.companyContactName,
+          company_phone: step2.companyPhone,
+          company_email: step2.companyEmail,
+          company_website: step2.companyWebsite,
+          company_intro: step2.companyIntro,
+          producer_status: step2.producerStatus,
           marketing_agree: step2.marketingConsent,
           marketingConsent: step2.marketingConsent
         });
@@ -2265,6 +2705,10 @@
             fallback: {name: step1.name, nickname: step1.nickname, email: step1.email,
               birthdate: step2.birthdate, gender: step2.gender, phone: step2.phone,
               region: step2.region, interestTypes: step2.interestTypes,
+              memberType: step2.memberType, companyName: step2.companyName,
+              companyContactName: step2.companyContactName, companyPhone: step2.companyPhone,
+              companyEmail: step2.companyEmail, companyWebsite: step2.companyWebsite,
+              companyIntro: step2.companyIntro, producerStatus: step2.producerStatus,
               marketingConsent: step2.marketingConsent}
           });
           toast(`${account?.nickname || step1.nickname}님, 씬업에 오신 것을 환영합니다.`);
@@ -2275,6 +2719,7 @@
           return;
         }
         if (!result.offline) {
+          if (prevAutoLogin === null) storage.remove('autoLogin'); else storage.set('autoLogin', prevAutoLogin);
           const msg = String(result.error?.message || '');
           if (/already|registered|exists/i.test(msg)) {
             setSignupStep(1);
@@ -2296,6 +2741,10 @@
         name:step1.name, nickname:step1.nickname, email:step1.email, password:step1.password,
         birthdate:step2.birthdate, gender:step2.gender, phone:step2.phone, region:step2.region,
         interestTypes:step2.interestTypes, interests:[], avatar:'', role:isAdminEmail(step1.email) ? 'admin' : 'member',
+        memberType:step2.memberType, companyName:step2.companyName,
+        companyContactName:step2.companyContactName, companyPhone:step2.companyPhone,
+        companyEmail:step2.companyEmail, companyWebsite:step2.companyWebsite,
+        companyIntro:step2.companyIntro, producerStatus:step2.producerStatus,
         notifications:{shows:true, actors:true, marketing:step2.marketingConsent},
         marketingConsent:step2.marketingConsent,
         termsAgreedAt:now, privacyAgreedAt:now, guardianConsent:step2.guardianConsent,
@@ -2325,6 +2774,8 @@
       return;
     }
     if (dbAvailable()) {
+      const prevAutoLogin = storage.get('autoLogin', null);
+      applyAutoLoginChoice($('#rememberMe').checked);
       setBusy(true);
       const result = await DB.signIn(email, password);
       setBusy(false);
@@ -2339,6 +2790,7 @@
         return;
       }
       if (!result.offline) {
+        if (prevAutoLogin === null) storage.remove('autoLogin'); else storage.set('autoLogin', prevAutoLogin);
         const msg = String(result.error?.message || '');
         if (/confirm/i.test(msg)) {
           setFieldError('authEmail', '이메일 확인 후 로그인해주세요. 가입 시 보낸 확인 메일을 확인하세요.');
@@ -2372,12 +2824,14 @@
     if (page === 'edit-account') renderEditAccount();
   }
   function setUser(user, remember) {
+    applyAutoLoginChoice(remember);
     if (remember) { storage.set('user', user); try{sessionStorage.removeItem('sceneup:user');}catch{} }
     else { storage.remove('user'); try{sessionStorage.setItem('sceneup:user', JSON.stringify(user));}catch{} }
   }
   function logout() {
     storage.remove('user');
-    try{sessionStorage.removeItem('sceneup:user');}catch{}
+    storage.set('autoLogin', false);
+    try{sessionStorage.removeItem('sceneup:user'); sessionStorage.removeItem('sceneup:sessionAlive');}catch{}
     dbSyncedFor = '';
     if (dbAvailable()) dbPush(DB.signOut());
     toast('로그아웃되었습니다.'); refreshDynamic(); rerenderAfterSync();
@@ -3226,6 +3680,251 @@
       btn.addEventListener('click', () => openLightbox(items, Number(btn.dataset.galleryIndex))));
   }
 
+  // ---------- 배우 페이지 꾸미기 ----------
+  // 등록한 본인이 자기 배우 페이지의 테마·배경·한줄 소개·갤러리·SNS·대표 영상을 꾸밉니다.
+  // Supabase actor_page_customizations 테이블(schema-actor-customize.sql)이 준비되면 서버가 원본이고,
+  // 실행 전·오프라인에서는 이 브라우저(localStorage)에 저장해 동작합니다.
+  const ACTOR_THEMES = {
+    purple:   {label:'씬업 퍼플', accent:'#a259e6', gradient:'linear-gradient(135deg,#2a1450,#12081f 60%)'},
+    gold:     {label:'골드 무대', accent:'#e8b64c', gradient:'linear-gradient(135deg,#3a2a08,#171106 60%)'},
+    rose:     {label:'로즈', accent:'#f06ba8', gradient:'linear-gradient(135deg,#45122c,#1c0713 60%)'},
+    ocean:    {label:'오션', accent:'#4cc3e8', gradient:'linear-gradient(135deg,#0a2e42,#06141d 60%)'},
+    forest:   {label:'포레스트', accent:'#5fd08a', gradient:'linear-gradient(135deg,#0e3524,#07170f 60%)'},
+    mono:     {label:'모노', accent:'#e8e8ee', gradient:'linear-gradient(135deg,#26262e,#0c0c10 60%)'}
+  };
+  const actorStyleCache = {};   // actorId -> 꾸미기 설정
+  const actorStyleDbState = {}; // actorId -> 'ok' | 'unavailable'
+  const localActorStyles = () => storage.get('actorPageStyles', {});
+  const safeHttpsUrl = value => {
+    const v = String(value || '').trim();
+    if (!v) return '';
+    try { const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`);
+      return u.protocol === 'https:' ? u.href : ''; } catch { return ''; }
+  };
+  const safeImageSrc = value => {
+    const v = String(value || '').trim();
+    if (/^data:image\/(jpeg|png|webp|gif);base64,/.test(v)) return v;
+    return safeHttpsUrl(v);
+  };
+  function normalizeActorStyle(raw = {}) {
+    const theme = ACTOR_THEMES[raw.theme] ? raw.theme : 'purple';
+    const accent = /^#[0-9a-f]{6}$/i.test(raw.accent || '') ? raw.accent : ACTOR_THEMES[theme].accent;
+    const snsRaw = raw.sns || {};
+    const sns = {};
+    ['instagram','youtube','tiktok','x','website'].forEach(k => {
+      let v = String(snsRaw[k] || '').trim();
+      if (k === 'instagram' && v && !v.includes('.') && !v.includes('/')) v = `instagram.com/${v.replace(/^@/, '')}`;
+      const url = safeHttpsUrl(v); if (url) sns[k] = url;
+    });
+    return {
+      theme, accent,
+      backgroundImage: safeImageSrc(raw.backgroundImage),
+      headline: String(raw.headline || '').trim().slice(0, 80),
+      gallery: (Array.isArray(raw.gallery) ? raw.gallery : []).map(safeImageSrc).filter(Boolean).slice(0, 8),
+      sns,
+      videoUrl: safeHttpsUrl(raw.videoUrl)
+    };
+  }
+  const hasActorStyle = s => !!s && (s.theme !== 'purple' || s.backgroundImage || s.headline
+    || s.gallery.length || Object.keys(s.sns).length || s.videoUrl);
+  function actorStyleFor(actorId) {
+    if (actorStyleCache[actorId]) return actorStyleCache[actorId];
+    const local = localActorStyles()[actorId];
+    return local ? normalizeActorStyle(local) : null;
+  }
+  async function loadActorStyleFromDb(actorId) {
+    if (!dbAvailable() || !DB.client) { actorStyleDbState[actorId] = 'unavailable'; return false; }
+    try {
+      const {data, error} = await DB.client.from('actor_page_customizations')
+        .select('style').eq('actor_key', actorId).maybeSingle();
+      if (error) { actorStyleDbState[actorId] = 'unavailable'; return false; }
+      actorStyleDbState[actorId] = 'ok';
+      if (data?.style) {
+        actorStyleCache[actorId] = normalizeActorStyle(data.style);
+        return true;
+      }
+      return false;
+    } catch { actorStyleDbState[actorId] = 'unavailable'; return false; }
+  }
+  async function saveActorStyle(actor, style) {
+    const clean = normalizeActorStyle(style);
+    actorStyleCache[actor.id] = clean;
+    const all = localActorStyles(); all[actor.id] = clean;
+    storage.set('actorPageStyles', all);
+    let dbOk = false;
+    if (dbLoggedIn() && DB.client) {
+      const row = {actor_key: actor.id, user_id: dbUserId(),
+        owner_email: getUser()?.email || '', style: clean, updated_at: new Date().toISOString()};
+      try {
+        const res = await DB.client.from('actor_page_customizations')
+          .upsert(row, {onConflict: 'actor_key'});
+        dbOk = !res.error;
+      } catch {}
+      actorStyleDbState[actor.id] = dbOk ? 'ok' : 'unavailable';
+    }
+    return {style: clean, dbOk};
+  }
+  const canCustomizeActor = actor => !!getUser() && isMyActor(actor);
+  const youtubeEmbedUrl = url => {
+    const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+    return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : '';
+  };
+  function actorCustomSectionsHTML(actor, style) {
+    if (!style || !hasActorStyle(style)) return '';
+    const snsLabels = {instagram:'인스타그램', youtube:'유튜브', tiktok:'틱톡', x:'X', website:'웹사이트'};
+    const sns = Object.entries(style.sns).map(([k, url]) =>
+      `<a class="actor-sns-chip" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${snsLabels[k]} ↗</a>`).join('');
+    const embed = youtubeEmbedUrl(style.videoUrl);
+    return `
+      ${sns ? `<div class="actor-sns-row" aria-label="배우 SNS">${sns}</div>` : ''}
+      ${style.gallery.length ? `<section class="actor-custom-gallery"><h3>사진 갤러리</h3>
+        <div class="actor-custom-gallery-grid">${style.gallery.map((src, i) =>
+          `<button type="button" class="actor-custom-photo" data-custom-photo="${i}" aria-label="갤러리 사진 ${i + 1} 크게 보기"><img src="${esc(src)}" alt="${esc(actor.name)} 갤러리 사진 ${i + 1}" loading="lazy"></button>`).join('')}</div></section>` : ''}
+      ${embed ? `<section class="actor-custom-video"><h3>대표 영상</h3>
+        <div class="actor-video-frame"><iframe src="${esc(embed)}" title="${esc(actor.name)} 대표 영상" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>`
+        : style.videoUrl ? `<div class="actor-sns-row"><a class="actor-sns-chip" href="${esc(style.videoUrl)}" target="_blank" rel="noopener noreferrer">대표 영상 보기 ↗</a></div>` : ''}`;
+  }
+  function applyActorStyleToDetail(actor) {
+    const article = $('#actorOverlay .actor-detail-page');
+    if (!article) return;
+    const style = actorStyleFor(actor.id);
+    const theme = ACTOR_THEMES[style?.theme || 'purple'];
+    article.style.setProperty('--actor-accent', style?.accent || theme.accent);
+    article.classList.toggle('actor-customized', hasActorStyle(style));
+    const bg = article.querySelector('.actor-custom-bg');
+    if (bg) {
+      bg.style.background = style?.backgroundImage
+        ? `linear-gradient(rgba(8,6,16,.72),rgba(8,6,16,.92)),url("${style.backgroundImage.replace(/"/g, '')}") center/cover`
+        : theme.gradient;
+    }
+    const headline = article.querySelector('[data-actor-headline]');
+    if (headline) { headline.textContent = style?.headline || ''; headline.hidden = !style?.headline; }
+    const slot = article.querySelector('[data-actor-custom-sections]');
+    if (slot) {
+      slot.innerHTML = actorCustomSectionsHTML(actor, style);
+      $$('[data-custom-photo]', slot).forEach(btn => btn.addEventListener('click', () => {
+        const items = (style?.gallery || []).map(src => ({src, title: `${actor.name} 사진 갤러리`, caption: ''}));
+        if (items.length) openLightbox(items, Number(btn.dataset.customPhoto) || 0);
+      }));
+    }
+  }
+  function actorCustomizePanelHTML(actor) {
+    const style = actorStyleFor(actor.id) || normalizeActorStyle({});
+    const themeChips = Object.entries(ACTOR_THEMES).map(([id, t]) =>
+      `<label class="actor-theme-chip"><input type="radio" name="actorTheme" value="${id}" ${style.theme === id ? 'checked' : ''}><span style="--chip:${t.accent}">${t.label}</span></label>`).join('');
+    return `<section class="actor-customize-panel" id="actorCustomizePanel" hidden aria-label="내 배우 페이지 꾸미기">
+      <div class="panel-head"><div><p class="eyebrow">Customize</p><h3>내 배우 페이지 꾸미기</h3></div>
+      <button type="button" class="btn btn-small btn-ghost" data-customize-close>닫기</button></div>
+      <p class="panel-note" data-customize-note hidden>서버 저장이 아직 준비되지 않아 이 브라우저에 저장돼요. 꾸미기 테이블이 준비되면 모두에게 공개됩니다.</p>
+      <form data-customize-form>
+        <fieldset class="actor-customize-field"><legend>대표 색상 · 테마</legend>
+          <div class="actor-theme-row">${themeChips}</div>
+          <label class="actor-customize-color">포인트 색상 직접 선택
+            <input type="color" name="accent" value="${esc(style.accent)}"></label>
+        </fieldset>
+        <label class="actor-customize-field">한줄 소개 강조
+          <input class="field" name="headline" maxlength="80" value="${esc(style.headline)}" placeholder="예: 무대 위에서 가장 빛나는 순간을 만듭니다"></label>
+        <label class="actor-customize-field">배경 이미지 주소 (비우면 테마 그라디언트)
+          <input class="field" name="backgroundImage" inputmode="url" value="${esc(/^https:/.test(style.backgroundImage) ? style.backgroundImage : '')}" placeholder="https://…"></label>
+        <div class="actor-customize-field"><span>사진 갤러리 (최대 8장)</span>
+          <div class="actor-customize-gallery" data-customize-gallery></div>
+          <label class="btn btn-ghost actor-customize-upload">＋ 사진 추가
+            <input type="file" accept="image/*" multiple data-customize-photos hidden></label>
+        </div>
+        <div class="actor-customize-grid">
+          <label class="actor-customize-field">인스타그램
+            <input class="field" name="snsInstagram" value="${esc(style.sns.instagram || '')}" placeholder="@아이디 또는 주소"></label>
+          <label class="actor-customize-field">유튜브
+            <input class="field" name="snsYoutube" inputmode="url" value="${esc(style.sns.youtube || '')}" placeholder="https://youtube.com/@…"></label>
+          <label class="actor-customize-field">틱톡
+            <input class="field" name="snsTiktok" inputmode="url" value="${esc(style.sns.tiktok || '')}" placeholder="https://tiktok.com/@…"></label>
+          <label class="actor-customize-field">웹사이트
+            <input class="field" name="snsWebsite" inputmode="url" value="${esc(style.sns.website || '')}" placeholder="https://…"></label>
+        </div>
+        <label class="actor-customize-field">대표 영상 링크 (유튜브면 페이지에서 바로 재생)
+          <input class="field" name="videoUrl" inputmode="url" value="${esc(style.videoUrl)}" placeholder="https://youtube.com/watch?v=…"></label>
+        <div class="actor-customize-actions">
+          <button type="submit" class="btn btn-purple" data-customize-save>꾸미기 저장</button>
+          <button type="button" class="btn btn-ghost" data-customize-reset>기본으로 되돌리기</button>
+        </div>
+      </form>
+    </section>`;
+  }
+  function bindActorCustomize(actor) {
+    const openBtns = $$('[data-customize-actor]', $('#actorOverlay'));
+    const panel = $('#actorCustomizePanel');
+    if (!panel || !openBtns.length) return;
+    let gallery = [...(actorStyleFor(actor.id)?.gallery || [])];
+    const galleryBox = panel.querySelector('[data-customize-gallery]');
+    const renderGallery = () => {
+      galleryBox.innerHTML = gallery.length ? gallery.map((src, i) =>
+        `<span class="actor-customize-thumb"><img src="${esc(src)}" alt="갤러리 사진 ${i + 1}"><button type="button" data-customize-remove="${i}" aria-label="사진 ${i + 1} 삭제">×</button></span>`).join('')
+        : '<p class="panel-note">아직 추가한 사진이 없어요.</p>';
+      $$('[data-customize-remove]', galleryBox).forEach(btn => btn.addEventListener('click', () => {
+        gallery.splice(Number(btn.dataset.customizeRemove), 1); renderGallery();
+      }));
+    };
+    renderGallery();
+    openBtns.forEach(btn => btn.addEventListener('click', () => {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }));
+    panel.querySelector('[data-customize-close]').addEventListener('click', () => { panel.hidden = true; });
+    panel.querySelector('[data-customize-photos]').addEventListener('change', e => {
+      [...(e.target.files || [])].slice(0, 8 - gallery.length).forEach(file => {
+        if (!file.type.startsWith('image/') || file.size > 15 * 1024 * 1024) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
+            canvas.width = Math.round(img.naturalWidth * scale);
+            canvas.height = Math.round(img.naturalHeight * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            gallery.push(canvas.toDataURL('image/jpeg', 0.8));
+            renderGallery();
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    });
+    const form = panel.querySelector('[data-customize-form]');
+    $$('input[name=actorTheme]', form).forEach(radio => radio.addEventListener('change', () => {
+      if (form.elements.accent && ACTOR_THEMES[radio.value]) form.elements.accent.value = ACTOR_THEMES[radio.value].accent;
+    }));
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const val = name => (form.elements[name]?.value || '').trim();
+      const saveBtn = panel.querySelector('[data-customize-save]');
+      saveBtn.disabled = true; saveBtn.textContent = '저장 중…';
+      try {
+        const {dbOk} = await saveActorStyle(actor, {
+          theme: form.elements.actorTheme?.value || 'purple',
+          accent: val('accent'), headline: val('headline'),
+          backgroundImage: val('backgroundImage') || (/^data:image/.test(actorStyleFor(actor.id)?.backgroundImage || '') ? actorStyleFor(actor.id).backgroundImage : ''),
+          gallery,
+          sns: {instagram: val('snsInstagram'), youtube: val('snsYoutube'),
+            tiktok: val('snsTiktok'), website: val('snsWebsite')},
+          videoUrl: val('videoUrl')
+        });
+        applyActorStyleToDetail(actor);
+        const note = panel.querySelector('[data-customize-note]');
+        if (note) note.hidden = dbOk || !dbLoggedIn();
+        toast(dbOk || !dbLoggedIn() ? '배우 페이지 꾸미기가 저장됐습니다.'
+          : '이 브라우저에 저장됐습니다. 서버 연결 후 모두에게 공개됩니다.');
+      } finally { saveBtn.disabled = false; saveBtn.textContent = '꾸미기 저장'; }
+    });
+    panel.querySelector('[data-customize-reset]').addEventListener('click', async () => {
+      gallery = []; renderGallery();
+      await saveActorStyle(actor, {});
+      applyActorStyleToDetail(actor);
+      toast('기본 디자인으로 되돌렸습니다.');
+    });
+  }
+
   function openActorDetail(id) {
     const actor = actorById(id); if (!actor) return;
     currentActor = id;
@@ -3239,17 +3938,22 @@
       ['출생', actor.birth], ['소속사', actor.agency], ['데뷔', actor.debut], ['학력', actor.education], ['신체', actor.body], ['직업', actor.role]]
       .filter(([, v]) => v);
     const workTitleToId = title => [...DATA.shows, ...MOVIES].find(w => w.title === title)?.id;
+    const mine = canCustomizeActor(actor);
     $('#actorOverlay').innerHTML = `<article class="detail-page actor-detail-page">
+      <div class="actor-custom-bg" aria-hidden="true"></div>
       <div class="detail-topbar">
         <button class="detail-back" data-close-overlay aria-label="뒤로가기">← 뒤로</button>
         <strong class="detail-topbar-title">${esc(actor.name)}</strong>
         <span class="detail-topbar-actions">
+          ${mine ? '<button class="btn btn-small btn-ghost" data-customize-actor>✎ 내 페이지 꾸미기</button>' : ''}
           <button class="btn btn-small btn-ghost" data-donate-actor="${esc(actor.id)}">♡ 후원하기</button>
           <button class="btn btn-small btn-purple" id="actorFavBtn">${fav ? '♥ 최애 배우' : '♡ 최애로 등록'}</button>
         </span>
       </div>
       <div class="detail-wrap actor-detail-wrap">
-        <p class="actor-question">당신의 최애는 <span style="color:var(--purple2)">${esc(actor.name)}</span>인가요?</p>
+        <p class="actor-question">당신의 최애는 <span class="actor-accent-text">${esc(actor.name)}</span>인가요?</p>
+        <p class="actor-headline" data-actor-headline hidden></p>
+        ${mine ? actorCustomizePanelHTML(actor) : ''}
         <div class="actor-card">
           <div class="actor-photo"><img src="${esc(actor.image)}" alt="${esc(actor.name)}">
             <div class="photo-name"><p>${esc(actor.role || '')}${studentBadgeHTML(actor)}</p><h2>${esc(actor.name)}</h2>${studentInfoText(actor) ? `<p class="photo-student-info">${esc(studentInfoText(actor))}</p>` : ''}</div>
@@ -3266,6 +3970,7 @@
             <p class="donation-profile-note">응원 메시지와 함께 후원하는 기능이 준비 중이에요.</p>
           </div>
         </div>
+        <div data-actor-custom-sections></div>
         ${actorGalleryHTML(actor)}
         <div class="works">
           <h3>대표 작품</h3>
@@ -3290,6 +3995,11 @@
     bindActorGallery(actor, $('#actorOverlay'));
     $$('[data-donate-actor]', $('#actorOverlay')).forEach(btn =>
       btn.addEventListener('click', () => openDonationModal(btn.dataset.donateActor)));
+    applyActorStyleToDetail(actor);
+    bindActorCustomize(actor);
+    loadActorStyleFromDb(actor.id).then(changed => {
+      if (changed && currentActor === actor.id) applyActorStyleToDetail(actor);
+    });
   }
 
   function openShow(id) {
@@ -3330,18 +4040,33 @@
     const priceTable = prices.length ? `<div class="price-table">${prices.map((p,i)=>
       `<div class="price-row"><span class="seat-swatch" style="background:${GRADE_COLORS[i%GRADE_COLORS.length]}"></span><span class="price-grade">${p.grade}</span><strong>${p.price?money(p.price):'예매처 확인'}</strong></div>`).join('')}</div>` : '';
     const guideRows = show.isMovie ? [
+      ['상영 일시', extra.performanceTime],
       ['감독', extra.director || show.director],
       ['제작/배급', extra.producer],
+      ['PD', extra.credits?.pd], ['작가·극본', extra.credits?.writer],
+      ['작곡·음악감독', extra.credits?.music], ['음향', extra.credits?.sound],
+      ['조명', extra.credits?.lighting], ['무대', extra.credits?.stage],
+      ['의상', extra.credits?.costume], ['분장', extra.credits?.makeup],
+      ['영상', extra.credits?.video], ['기타 제작진', extra.credits?.etc],
       ['제작 국가', extra.country],
       ['언어', extra.language],
       ['관람등급', show.grade],
       ['러닝타임', show.runtime]
     ] : [
+      ['공연 일시', extra.performanceTime],
       ['예매 가능 시간', extra.bookingDeadline],
       ['운영 시간', extra.schedule],
       ['티켓 수령', extra.ticketPickup],
       ['주최/주관', extra.host],
       ['제작', extra.producer || show.producer],
+      ['PD', extra.credits?.pd], ['연출', extra.credits?.director],
+      ['작가·극본', extra.credits?.writer], ['작곡·음악감독', extra.credits?.music],
+      ['안무', extra.credits?.choreography], ['음향', extra.credits?.sound],
+      ['조명', extra.credits?.lighting], ['무대', extra.credits?.stage],
+      ['의상', extra.credits?.costume], ['분장', extra.credits?.makeup],
+      ['영상', extra.credits?.video], ['소품', extra.credits?.props],
+      ['무대감독', extra.credits?.stageManager], ['기획', extra.credits?.planning],
+      ['홍보·마케팅', extra.credits?.marketing], ['기타 제작진', extra.credits?.etc],
       ['관람 연령', show.grade]
     ];
     const discountList = (extra.discounts||[]).length
@@ -4033,6 +4758,8 @@
       approved: custom.filter(a => actorStatus(a) === 'approved').length,
       rejected: custom.filter(a => actorStatus(a) === 'rejected').length,
       shows: DATA.shows.length,
+      pendingShows: pendingShowApplications().length,
+      pendingProducers: producerAccounts().filter(a => producerStatusOf(a) === 'pending').length,
       movies: MOVIES.length,
       favorites: favorites().length,
       favoriteActors: favoriteActors().length,
@@ -4347,6 +5074,85 @@
       if (counts[key] != null) el.textContent = counts[key].toLocaleString('ko-KR');
     });
   }
+  const producerAccounts = () => Object.values(storage.get('accounts', {}))
+    .map(raw => normalizeAccount(raw))
+    .filter(a => a.email && memberTypeOf(a) === 'producer')
+    .sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  async function updateProducerApproval(email, status, reason = '') {
+    const accounts = storage.get('accounts', {});
+    const account = normalizeAccount(accounts[email] || {});
+    if (!account.email) return {ok:false, dbOk:false};
+    const reviewedAt = new Date().toISOString();
+    accounts[email] = {...account, producerStatus: status,
+      producerRejectReason: status === 'rejected' ? reason : '',
+      producerReviewedAt: reviewedAt};
+    storage.set('accounts', accounts);
+    let dbOk = !account.id;
+    if (account.id && dbLoggedIn()) {
+      dbOk = await DB.updateProfile(account.id, {
+        producer_status: status,
+        producer_reject_reason: status === 'rejected' ? reason : '',
+        producer_reviewed_at: reviewedAt
+      });
+    }
+    return {ok:true, dbOk};
+  }
+  function producerApprovalItemHTML(a) {
+    const st = producerStatusOf(a);
+    return `<article class="admin-review-card producer-approval-card">
+      <div class="admin-review-main">
+        <span class="producer-company-mark" aria-hidden="true">${esc((a.companyName || '제').slice(0,1))}</span>
+        <div><h3>${esc(a.companyName || '제작사명 미입력')}
+          <span class="status-badge status-${st}">${esc(producerStatusLabel(a))}</span></h3>
+          <dl class="admin-detail-grid">
+            <div><dt>담당자</dt><dd>${esc(a.companyContactName || a.name || '-')}</dd></div>
+            <div><dt>연락처</dt><dd>${esc(a.companyPhone || a.phone || '-')}</dd></div>
+            <div><dt>계정 이메일</dt><dd>${esc(a.email)}</dd></div>
+            <div><dt>제작사 이메일</dt><dd>${esc(a.companyEmail || '-')}</dd></div>
+            <div><dt>웹사이트</dt><dd>${a.companyWebsite
+              ? `<a href="${esc(a.companyWebsite)}" target="_blank" rel="noopener noreferrer">${esc(a.companyWebsite)}</a>` : '-'}</dd></div>
+            <div><dt>가입일</dt><dd>${esc(String(a.createdAt || '').slice(0,10) || '-')}</dd></div>
+          </dl>
+          ${a.companyIntro ? `<p class="admin-desc">${esc(a.companyIntro)}</p>` : ''}
+          ${st === 'rejected' && a.producerRejectReason
+            ? `<p class="reject-reason">반려 사유: ${esc(a.producerRejectReason)}</p>` : ''}
+        </div>
+      </div>
+      <div class="admin-review-actions">
+        <input class="field" data-producer-reject-reason="${esc(a.email)}" type="text" maxlength="200"
+          placeholder="반려할 경우 사유를 입력하세요" value="${esc(a.producerRejectReason || '')}">
+        <button class="btn btn-purple" type="button" data-approve-producer="${esc(a.email)}">제작사 승인</button>
+        <button class="btn btn-danger" type="button" data-reject-producer="${esc(a.email)}">반려</button>
+      </div>
+    </article>`;
+  }
+  function showApplicationDetailHTML(app) {
+    const creditRows = CREDIT_FIELDS
+      .map(([key,label]) => [label, app.credits?.[key] || ''])
+      .filter(([,v]) => v);
+    if (app.credits?.etc) creditRows.push(['기타 제작진', app.credits.etc]);
+    const rows = [
+      ['제작사', app.companyName], ['담당자', app.contactName],
+      ['연락처', app.contactPhone], ['이메일', app.contactEmail || app.ownerEmail],
+      ['유형·장르', `${app.type} · ${genreById(app.genre).name}`],
+      ['기간', [formatShowDate(app.startDate), formatShowDate(app.endDate)].filter(Boolean).join(' ~ ')],
+      ['공연 일시', app.performanceTime], ['장소', app.venue],
+      ['주소', app.venueAddress], ['러닝타임', app.runtime], ['관람 연령', app.grade],
+      ['가격', app.prices?.length
+        ? app.prices.map(x => `${x.grade} ${money(x.price)}`).join(' · ')
+        : money(app.price)],
+      ['신청 일시', fmtDateTime(app.submittedAt)]
+    ].filter(([,v]) => v);
+    return `<dl class="admin-detail-grid">${rows.map(([k,v]) =>
+      `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${app.desc ? `<p class="admin-desc">${esc(app.desc)}</p>` : ''}
+      ${app.long ? `<p class="admin-desc">${esc(app.long)}</p>` : ''}
+      ${app.cast?.length ? `<div class="admin-works">${app.cast.map(c =>
+        `<span>${esc(c.name)}${c.role ? ` · ${esc(c.role)}` : ''}</span>`).join('')}</div>` : ''}
+      ${creditRows.length ? `<dl class="admin-detail-grid">${creditRows.map(([k,v]) =>
+        `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}`;
+  }
+
   function renderAdmin() {
     const root = $('#adminRoot'); if (!root) return;
     if (!isAdminUser()) {
@@ -4362,6 +5168,8 @@
     }
     const stats = adminStats();
     const tabs = [['dashboard','대시보드'],['reviews',`등록 검토${stats.pending ? ` (${stats.pending})` : ''}`],
+      ['producers',`제작사 승인${stats.pendingProducers ? ` (${stats.pendingProducers})` : ''}`],
+      ['show-reviews',`공연 검토${stats.pendingShows ? ` (${stats.pendingShows})` : ''}`],
       ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['inquiries',`문의 관리${allInquiries().filter(x=>x.status==='pending').length ? ` (${allInquiries().filter(x=>x.status==='pending').length})` : ''}`],['activity','예매·후기'],['notifications','알림 보내기'],['data','데이터·설정']];
     root.innerHTML = `
       <div class="admin-toolbar">
@@ -4379,6 +5187,8 @@
     if (adminTab === 'dashboard') {
       const cards = [['공개 배우', `${stats.publicActors}명`, `기본 ${stats.baseActors}명 · 승인 등록 ${stats.approved}명`],
         ['검토 대기', `${stats.pending}건`, '배우 등록 신청'], ['등록 배우', `${stats.customActors}명`, `승인 ${stats.approved} · 반려 ${stats.rejected}`],
+        ['제작사 승인 대기', `${stats.pendingProducers}건`, '제작사 회원가입'],
+        ['공연 검토 대기', `${stats.pendingShows}건`, '제작사 공연 업로드'],
         ['공연', `${stats.shows}개`, '뮤지컬·연극'], ['영화', `${stats.movies}편`, '상영 중·개봉 예정'],
         ['찜한 작품', `${stats.favorites}개`, `최애 배우 ${stats.favoriteActors}명`],
         ['예매', `${stats.reservations}건`, dbAvailable() ? '서버 연동 기준' : '이 브라우저 기준'], ['후기', `${stats.reviews}개`, `관람 기록 ${stats.watched}건 · 회원 ${stats.accounts}명`]];
@@ -4407,6 +5217,43 @@
         <section class="panel admin-panel"><div class="panel-head"><h2>검토 완료</h2><span class="count">${decided.length}명</span></div>
         ${decided.length ? decided.map(a => { const st = actorStatus(a); return `<div class="list-item"><div class="list-main"><img class="thumb actor-thumb" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a) ? ` · ${esc(studentInfoText(a))}` : ''} · ${esc(a.role || '')}${st === 'rejected' && a.rejectionReason ? ` · 반려 사유: ${esc(a.rejectionReason)}` : ''}</p></div></div><span class="list-actions"><button class="btn btn-small btn-ghost" data-admin-edit-actor="${esc(a.id)}">수정</button><button class="btn btn-small btn-danger" data-admin-delete-actor="${esc(a.id)}">삭제</button></span></div>`; }).join('')
           : '<div class="empty-state"><p>아직 검토 완료된 신청이 없습니다.</p></div>'}</section>`;
+    }
+    if (adminTab === 'producers') {
+      const producers = producerAccounts();
+      const pending = producers.filter(a => producerStatusOf(a) === 'pending');
+      const decided = producers.filter(a => producerStatusOf(a) !== 'pending');
+      return `<section class="panel admin-panel"><div class="panel-head"><h2>제작사 가입 승인</h2>
+        <span class="count">대기 ${pending.length}건 · 전체 ${producers.length}곳</span></div>
+        <p class="panel-note">소속 제작사를 밝히고 가입한 회원을 확인해 승인하세요. 승인 전에는 공연 업로드가 제한되고, 승인 후 Upload 메뉴를 사용할 수 있습니다.</p>
+        ${pending.length ? pending.map(producerApprovalItemHTML).join('')
+          : '<div class="empty-state"><span class="e-icon">✓</span><p>승인 대기 중인 제작사가 없습니다.</p></div>'}
+        </section>
+        <section class="panel admin-panel"><div class="panel-head"><h2>승인·반려 완료</h2><span class="count">${decided.length}곳</span></div>
+        ${decided.length ? decided.map(producerApprovalItemHTML).join('')
+          : '<div class="empty-state"><p>아직 처리 완료된 제작사가 없습니다.</p></div>'}</section>`;
+    }
+    if (adminTab === 'show-reviews') {
+      const pending = pendingShowApplications();
+      const decided = allShowApplications().filter(x => showApplicationStatus(x) !== 'pending');
+      return `<section class="panel admin-panel"><div class="panel-head"><h2>제작사 공연 검토</h2>
+        <span class="count">대기 ${pending.length}건</span></div>
+        <p class="panel-note">승인한 공연만 홈·장르·검색에 공개됩니다.${showApplicationsDbState === 'unavailable'
+          ? ' 서버 공연 테이블이 아직 준비되지 않아 이 브라우저의 신청만 표시됩니다.' : ''}</p>
+        ${pending.length ? pending.map(app => `<article class="admin-review-card">
+          <div class="admin-review-main"><img src="${esc(app.poster || placeholderImage(app.title))}" alt="${esc(app.title)} 포스터">
+            <div><h3>${esc(app.title)} <span class="status-badge status-pending">검토 중</span></h3>
+            ${showApplicationDetailHTML(app)}</div></div>
+          <div class="admin-review-actions">
+            <input class="field" data-show-reject-reason="${esc(app.id)}" type="text" maxlength="200" placeholder="반려할 경우 사유를 입력하세요">
+            <button class="btn btn-purple" type="button" data-approve-show="${esc(app.id)}">승인하고 공개</button>
+            <button class="btn btn-danger" type="button" data-reject-show="${esc(app.id)}">반려</button>
+            <button class="btn btn-ghost" type="button" data-admin-delete-show="${esc(app.id)}">신청 삭제</button>
+          </div></article>`).join('')
+          : '<div class="empty-state"><span class="e-icon">✓</span><p>검토 대기 중인 공연이 없습니다.</p></div>'}
+        </section>
+        <section class="panel admin-panel"><div class="panel-head"><h2>검토 완료</h2><span class="count">${decided.length}건</span></div>
+        ${decided.length ? `<div class="producer-show-list">${decided.map(app => showApplicationItemHTML(app, 'admin')).join('')}</div>`
+          : '<div class="empty-state"><p>아직 검토 완료된 공연이 없습니다.</p></div>'}</section>`;
     }
     if (adminTab === 'actors') {
       const q = adminActorQuery.trim().toLowerCase();
@@ -4532,7 +5379,7 @@
           `마케팅 ${a.marketingConsent ? '동의' : '미동의'}`,
           a.createdAt ? `가입 ${String(a.createdAt).slice(0,10)}` : ''
         ].filter(Boolean).join(' · ');
-        return `<div class="list-item"><div class="list-main"><span class="avatar-dot">${esc((displayNameOf(a) || '?').slice(0,1))}</span><div><h3>${esc(displayNameOf(a))}${a.role==='admin'?' <span class="status-badge status-approved">관리자</span>':''}</h3><p>${esc(a.email || '')}</p>${meta?`<p class="admin-account-meta">${esc(meta)}</p>`:''}</div></div><button class="btn btn-small btn-danger" data-admin-delete-account="${esc(a.email || '')}">계정 삭제</button></div>`; }).join('')
+        return `<div class="list-item"><div class="list-main"><span class="avatar-dot">${esc((displayNameOf(a) || '?').slice(0,1))}</span><div><h3>${esc(displayNameOf(a))}${a.role==='admin'?' <span class="status-badge status-approved">관리자</span>':''} <span class="badge">${esc(memberTypeLabel(a))}</span>${memberTypeOf(a)==='producer'?` <span class="status-badge status-${producerStatusOf(a)}">${esc(producerStatusLabel(a))}</span>`:''}</h3><p>${esc(a.email || '')}${a.companyName?` · ${esc(a.companyName)}`:''}</p>${meta?`<p class="admin-account-meta">${esc(meta)}</p>`:''}</div></div><button class="btn btn-small btn-danger" data-admin-delete-account="${esc(a.email || '')}">계정 삭제</button></div>`; }).join('')
         : '<div class="empty-state"><p>가입된 계정이 없습니다.</p></div>'}</section>
       <section class="panel admin-panel"><div class="panel-head"><h2>데이터 관리</h2></div>
         <div class="admin-data-grid">
@@ -4604,6 +5451,69 @@
       await deleteInquiry(btn.dataset.inquiryDelete);
       toast('문의를 삭제했습니다.'); renderAdmin();
     }));
+    if ((adminTab === 'producers' || adminTab === 'show-reviews')
+        && showApplicationsLoadTriedFor !== 'admin-page') {
+      showApplicationsLoadTriedFor = 'admin-page';
+      Promise.all([
+        loadShowApplicationsFromDb({admin:true}),
+        dbLoggedIn() ? DB.listProfiles() : Promise.resolve(null)
+      ]).then(([changed, profileRows]) => {
+        if (profileRows) {
+          const accounts = storage.get('accounts', {});
+          profileRows.forEach(profile => {
+            if (profile.email) accounts[profile.email] = {
+              ...accountFromProfile(profile, null, accounts[profile.email] || {}),
+              password: accounts[profile.email]?.password || ''
+            };
+          });
+          storage.set('accounts', accounts);
+        }
+        if ((changed || profileRows) && page === 'admin') renderAdmin();
+      }).catch(() => {});
+    }
+    $$('[data-approve-producer]', root).forEach(btn => btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      const {dbOk} = await updateProducerApproval(btn.dataset.approveProducer, 'approved');
+      toast(dbOk ? '제작사를 승인했습니다. 이제 공연을 업로드할 수 있습니다.'
+        : '이 브라우저에는 승인했지만 서버 저장에 실패했습니다.');
+      renderAdmin();
+    }));
+    $$('[data-reject-producer]', root).forEach(btn => btn.addEventListener('click', async () => {
+      const email = btn.dataset.rejectProducer;
+      const reason = $(`[data-producer-reject-reason="${CSS.escape(email)}"]`, root)?.value.trim();
+      if (!reason) { toast('반려 사유를 입력해주세요.'); return; }
+      btn.disabled = true;
+      const {dbOk} = await updateProducerApproval(email, 'rejected', reason);
+      toast(dbOk ? '제작사 가입을 반려했습니다.' : '이 브라우저에는 저장했지만 서버 저장에 실패했습니다.');
+      renderAdmin();
+    }));
+    $$('[data-approve-show]', root).forEach(btn => btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      const {ok, dbOk} = await updateShowApplication(btn.dataset.approveShow, {
+        status:'approved', rejectionReason:'', reviewedAt:new Date().toISOString()
+      });
+      toast(ok && dbOk ? '공연을 승인했습니다. 공개 목록에 반영됐습니다.'
+        : '이 브라우저에는 승인했지만 서버 저장에 실패했습니다.');
+      renderAdmin();
+    }));
+    $$('[data-reject-show]', root).forEach(btn => btn.addEventListener('click', async () => {
+      const id = btn.dataset.rejectShow;
+      const reason = $(`[data-show-reject-reason="${CSS.escape(id)}"]`, root)?.value.trim();
+      if (!reason) { toast('반려 사유를 입력해주세요.'); return; }
+      btn.disabled = true;
+      const {dbOk} = await updateShowApplication(id, {
+        status:'rejected', rejectionReason:reason, reviewedAt:new Date().toISOString()
+      });
+      toast(dbOk ? '공연 등록 신청을 반려했습니다.' : '이 브라우저에는 저장했지만 서버 저장에 실패했습니다.');
+      renderAdmin();
+    }));
+    $$('[data-admin-delete-show]', root).forEach(btn => btn.addEventListener('click', async () => {
+      const app = allShowApplications().find(x => x.id === btn.dataset.adminDeleteShow);
+      if (!confirm(`${app?.title || '이 공연'} 등록 신청을 삭제할까요?`)) return;
+      await deleteShowApplication(btn.dataset.adminDeleteShow);
+      toast('공연 등록 신청을 삭제했습니다.'); renderAdmin();
+    }));
+    bindShowCards(root);
     if (adminTab === 'donations') {
       loadDonationsForPage().then(changed => { if (changed && page === 'admin' && adminTab === 'donations') renderAdmin(); }).catch(() => {});
     }
@@ -5049,8 +5959,7 @@ ${parts}
           marketing_agree: nextNotifications.marketing
         }));
       }
-      const remember = !!storage.get('user', null);
-      setUser(sessionFromAccount({...savedAccount, role:user.role || savedAccount.role}), remember);
+      setUser(sessionFromAccount({...savedAccount, role:user.role || savedAccount.role}), autoLoginEnabled());
       updateHeaderUser();
       $('#accountSummaryName').textContent = nickname;
       $('#accountCurrentPassword').value = ''; $('#accountNewPassword').value = ''; $('#accountNewPasswordConfirm').value = '';
@@ -5082,7 +5991,8 @@ ${parts}
       const allWallets = wallets(); delete allWallets[user.email]; storage.set('wallets', allWallets);
       ['user','favorites','favoriteActors','reservations','reviews','watchedRecords','customActors','recentSearches']
         .forEach(key => storage.remove(key));
-      try { sessionStorage.removeItem('sceneup:user'); } catch {}
+      storage.set('autoLogin', false);
+      try { sessionStorage.removeItem('sceneup:user'); sessionStorage.removeItem('sceneup:sessionAlive'); } catch {}
       toast('회원 탈퇴가 완료되었습니다.');
       location.href = 'index.html';
     });
@@ -5780,6 +6690,456 @@ ${parts}
     document.addEventListener('click', e => { if (!box.contains(e.target)) close(); });
   }
 
+  // ---------- 제작사 Upload (공연 업로드) ----------
+  const CREDIT_FIELDS = [
+    ['producer','제작'], ['pd','PD'], ['director','연출'], ['writer','작가·극본'],
+    ['music','작곡·음악감독'], ['choreography','안무'], ['sound','음향'],
+    ['lighting','조명'], ['stage','무대'], ['costume','의상'], ['makeup','분장'],
+    ['video','영상'], ['props','소품'], ['stageManager','무대감독'],
+    ['planning','기획'], ['marketing','홍보·마케팅']
+  ];
+  let uploadSelectedCast = [];
+  let uploadPosterDataUrl = '';
+  function producerGateHTML() {
+    const user = getUser();
+    if (!user) return `<section class="panel producer-gate">
+      <p class="eyebrow">Upload</p><h2>제작사 회원으로 로그인해주세요</h2>
+      <p>공연 업로드는 소속을 밝히고 가입해 관리자 승인을 받은 제작사 회원만 사용할 수 있습니다.</p>
+      <div class="complete-actions"><button class="btn btn-purple" type="button" id="uploadLoginBtn">로그인</button>
+      <button class="btn btn-ghost" type="button" id="uploadSignupBtn">제작사로 회원가입</button></div></section>`;
+    if (memberTypeOf(user) !== 'producer' && !isAdminUser(user)) return `<section class="panel producer-gate">
+      <p class="eyebrow">Upload</p><h2>제작사 회원 전용 메뉴입니다</h2>
+      <p>현재 계정은 ${esc(memberTypeLabel(user))}입니다. 공연을 업로드하려면 제작사 회원으로 가입해 관리자 승인을 받아주세요.</p>
+      <div class="complete-actions"><a class="btn btn-ghost" href="mypage.html">마이페이지로</a>
+      <a class="btn btn-purple" href="contact.html">제작사 전환 문의하기</a></div></section>`;
+    const st = producerStatusOf(user);
+    if (st !== 'approved' && !isAdminUser(user)) return `<section class="panel producer-gate">
+      <p class="eyebrow">Upload</p><h2>${esc(user.companyName || '제작사')} 승인 ${st === 'rejected' ? '반려' : '검토 중'}입니다</h2>
+      <span class="status-badge status-${st}">${esc(producerStatusLabel(user))}</span>
+      <p>${st === 'rejected'
+        ? `반려 사유: ${esc(user.producerRejectReason || '사유가 입력되지 않았습니다.')} 내용을 확인한 뒤 문의해주세요.`
+        : '관리자가 제작사 소속을 확인하고 있습니다. 승인 전에는 공연 업로드가 제한됩니다. 승인되면 이 페이지에서 바로 업로드할 수 있어요.'}</p>
+      <dl class="admin-detail-grid producer-company-grid">
+        <div><dt>제작사</dt><dd>${esc(user.companyName || '-')}</dd></div>
+        <div><dt>담당자</dt><dd>${esc(user.companyContactName || '-')}</dd></div>
+        <div><dt>연락처</dt><dd>${esc(user.companyPhone || '-')}</dd></div>
+        <div><dt>이메일</dt><dd>${esc(user.companyEmail || user.email || '-')}</dd></div>
+      </dl>
+      <div class="complete-actions"><a class="btn btn-ghost" href="mypage.html">마이페이지로</a>
+      <a class="btn btn-purple" href="contact.html">문의하기</a></div></section>`;
+    return '';
+  }
+  function showApplicationItemHTML(app, mode = 'mine') {
+    const st = showApplicationStatus(app);
+    const poster = app.poster || placeholderImage(app.title || '?');
+    return `<article class="producer-show-item">
+      <img src="${esc(poster)}" alt="${esc(app.title)} 포스터">
+      <div class="producer-show-main">
+        <div class="producer-show-head"><h3>${esc(app.title)}</h3>
+          <span class="status-badge status-${st}">${statusLabel(st)}</span></div>
+        <p>${esc(app.type)} · ${esc(genreById(app.genre).name)} · ${esc(app.companyName || '')}</p>
+        <p>${esc([formatShowDate(app.startDate), formatShowDate(app.endDate)].filter(Boolean).join(' ~ '))}
+          ${app.performanceTime ? ` · ${esc(app.performanceTime)}` : ''}${app.venue ? ` · ${esc(app.venue)}` : ''}</p>
+        ${app.cast?.length ? `<p>출연 ${app.cast.map(c => esc(c.name) + (c.role ? `(${esc(c.role)})` : '')).join(' · ')}</p>` : ''}
+        ${st === 'pending' ? '<p>관리자 승인 후 공연 목록·검색에 공개됩니다.</p>' : ''}
+        ${st === 'rejected' ? `<p class="reject-reason">반려 사유: ${esc(app.rejectionReason || '사유가 입력되지 않았습니다.')}</p>` : ''}
+      </div>
+      <div class="producer-show-actions">
+        ${st === 'approved' ? `<button class="btn btn-small btn-purple" type="button" data-open-show="${esc(app.id)}">공개 공연 보기</button>` : ''}
+        ${mode === 'mine' ? `<a class="btn btn-small btn-ghost" href="upload.html?id=${encodeURIComponent(app.id)}">${st === 'rejected' ? '수정 후 다시 신청' : '수정'}</a>
+        <button class="btn btn-small btn-danger" type="button" data-delete-show-application="${esc(app.id)}">삭제</button>` : ''}
+      </div>
+    </article>`;
+  }
+  function producerPanelHTML() {
+    const user = getUser(); if (!user) return '';
+    if (memberTypeOf(user) !== 'producer' && !isAdminUser(user)) return '';
+    const st = producerStatusOf(user);
+    const mine = myShowApplications();
+    return `<section class="panel producer-panel" id="producerPanel">
+      <div class="panel-head"><div><p class="eyebrow">Producer</p><h2>제작사 · 내 공연</h2></div>
+      ${st ? `<span class="status-badge status-${st}">${esc(producerStatusLabel(user))}</span>` : ''}</div>
+      <p class="panel-note">${esc(user.companyName || '제작사')}${user.companyContactName ? ` · 담당 ${esc(user.companyContactName)}` : ''}
+        ${st === 'pending' ? ' · 관리자 승인 전이라 공연 업로드가 제한됩니다.'
+          : st === 'rejected' ? ` · 반려 사유: ${esc(user.producerRejectReason || '사유 미입력')}`
+          : ' · Upload에서 공연을 올리면 관리자 승인 후 공개됩니다.'}</p>
+      <div class="complete-actions producer-panel-actions">
+        <a class="btn ${canUploadShow(user) ? 'btn-purple' : 'btn-ghost'}" href="upload.html">Upload · 공연 업로드</a>
+        <span class="count">등록 신청 ${mine.length}건</span>
+      </div>
+      ${mine.length ? `<div class="producer-show-list">${mine.map(app => showApplicationItemHTML(app)).join('')}</div>`
+        : '<div class="empty-state"><p>아직 업로드한 공연이 없습니다.</p></div>'}
+    </section>`;
+  }
+  function bindProducerPanel(root) {
+    bindShowCards(root);
+    $$('[data-delete-show-application]', root).forEach(btn =>
+      btn.addEventListener('click', async () => {
+        const app = allShowApplications().find(x => x.id === btn.dataset.deleteShowApplication);
+        if (!confirm(`${app?.title || '이 공연'} 등록 신청을 삭제할까요?`)) return;
+        btn.disabled = true;
+        const dbOk = await deleteShowApplication(btn.dataset.deleteShowApplication);
+        toast(dbOk ? '공연 등록 신청을 삭제했습니다.' : '이 브라우저에서는 삭제했지만 서버 삭제에 실패했습니다.');
+        if (page === 'mypage') renderMypage();
+        if (page === 'upload') renderUploadPage();
+      }));
+  }
+  function castPickerSelectedHTML() {
+    if (!uploadSelectedCast.length) return '<p class="field-hint">아직 선택한 배우가 없습니다. 아래에서 검색해 프로필을 눌러 선택하세요.</p>';
+    return uploadSelectedCast.map((c, i) => `<div class="cast-selected-item">
+      ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)} 프로필 사진">`
+        : `<span class="cast-selected-initial">${esc((c.name || '?').slice(0,1))}</span>`}
+      <span class="cast-selected-main"><strong>${esc(c.name)}</strong>
+      <small>${esc(c.actorInfo || '직접 입력한 배우')}</small></span>
+      <label class="cast-role-field"><span>역할</span>
+        <input class="field" type="text" maxlength="40" placeholder="예: 크리스틴 역"
+          value="${esc(c.role || '')}" data-cast-role="${i}" aria-label="${esc(c.name)} 역할"></label>
+      <button class="btn btn-small btn-danger" type="button" data-cast-remove="${i}">삭제</button>
+    </div>`).join('');
+  }
+  function castPickerResultsHTML(query = '') {
+    const q = query.trim().toLowerCase().replace(/\s/g, '');
+    const selectedIds = new Set(uploadSelectedCast.map(c => c.actorId).filter(Boolean));
+    const list = allActors().filter(a => {
+      if (!q) return true;
+      return [a.name, a.agency, a.role, a.school, ...(a.works || []).map(w => w[1])]
+        .join(' ').toLowerCase().replace(/\s/g, '').includes(q);
+    }).slice(0, 30);
+    if (!list.length) return '<p class="field-hint">검색 결과가 없습니다. 아래 직접 입력으로 배우를 추가할 수 있어요.</p>';
+    return list.map(a => {
+      const info = [actorTypeLabel(a), studentInfoText(a), a.agency, a.birth,
+        (a.works || [])[0] ? `대표작 ${(a.works)[0][1]}` : ''].filter(Boolean).join(' · ');
+      const selected = selectedIds.has(a.id);
+      return `<button type="button" class="cast-picker-item ${selected ? 'selected' : ''}"
+        data-cast-pick="${esc(a.id)}" aria-pressed="${selected}">
+        <img src="${esc(a.image)}" alt="${esc(a.name)} 프로필 사진" loading="lazy">
+        <span class="cast-picker-main"><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong>
+        <small>${esc(info || a.role || '배우')}</small></span>
+        <span class="cast-picker-check">${selected ? '선택됨 ✓' : '선택'}</span>
+      </button>`;
+    }).join('');
+  }
+  function renderUploadPage() {
+    const root = $('#uploadRoot'); if (!root) return;
+    const user = getUser();
+    const gate = producerGateHTML();
+    if (gate) {
+      root.innerHTML = gate + (user && isProducerUser(user) ? producerPanelHTML() : '');
+      $('#uploadLoginBtn')?.addEventListener('click', () => openAuth('login'));
+      $('#uploadSignupBtn')?.addEventListener('click', () => {
+        openAuth('signup');
+        const radio = document.querySelector('input[name="signupMemberType"][value="producer"]');
+        if (radio) { radio.checked = true; syncSignupMemberType(); }
+      });
+      bindProducerPanel(root);
+      return;
+    }
+    const editId = new URLSearchParams(location.search).get('id') || '';
+    const existing = editId ? myShowApplications().find(x => x.id === editId) : null;
+    if (editId && !existing) {
+      root.innerHTML = `<section class="panel producer-gate"><h2>수정할 공연 신청을 찾을 수 없습니다</h2>
+        <p>마이페이지의 내 공연 목록에서 다시 선택해주세요.</p>
+        <div class="complete-actions"><a class="btn btn-purple" href="mypage.html">마이페이지로</a>
+        <a class="btn btn-ghost" href="upload.html">새 공연 업로드</a></div></section>`;
+      return;
+    }
+    const app = existing || normalizeShowApplication({
+      companyName: user.companyName || '', contactName: user.companyContactName || '',
+      contactPhone: user.companyPhone || '', contactEmail: user.companyEmail || user.email || '',
+      credits: {producer: user.companyName || ''}
+    });
+    uploadSelectedCast = (app.cast || []).map(c => {
+      const actor = c.actorId ? actorById(c.actorId) : allActors().find(a => a.name === c.name);
+      return {...c, actorId: c.actorId || actor?.id || '', image: c.image || actor?.image || '',
+        actorInfo: c.actorInfo || (actor ? [actorTypeLabel(actor), actor.agency].filter(Boolean).join(' · ') : '')};
+    });
+    uploadPosterDataUrl = /^data:image\//.test(app.poster || '') ? app.poster : '';
+    const creditValue = key => esc(app.credits?.[key] || (key === 'producer' ? app.companyName : '') || '');
+    root.innerHTML = `
+      <form class="panel upload-form" id="showUploadForm" novalidate>
+        <div class="panel-head"><div><p class="eyebrow">Upload</p>
+          <h2>${existing ? '공연 신청 수정' : '공연 업로드'}</h2></div>
+          <span class="status-badge status-approved">${esc(producerStatusLabel(user) || '관리자')}</span></div>
+        <p class="panel-note">신청한 공연은 관리자 승인 후 홈·장르·검색에 공개됩니다.
+          ${showApplicationsDbState === 'unavailable' ? '서버 공연 테이블이 아직 준비되지 않아 이 브라우저에 저장될 수 있어요.' : ''}</p>
+
+        <h3 class="upload-section-title">공연 기본 정보</h3>
+        <div class="upload-grid">
+          <label class="form-field"><span>공연명 <em class="req">*</em></span>
+            <input class="field" id="upTitle" type="text" maxlength="80" required value="${esc(app.title)}" placeholder="예: 오페라의 유령"></label>
+          <label class="form-field"><span>부제</span>
+            <input class="field" id="upSubtitle" type="text" maxlength="80" value="${esc(app.subtitle)}" placeholder="영문 제목·시즌명 등"></label>
+          <label class="form-field"><span>공연 유형 <em class="req">*</em></span>
+            <select class="field" id="upType">${['뮤지컬','연극','오페라','영화','콘서트','무용','기타']
+              .map(t => `<option ${app.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+          <label class="form-field"><span>장르 <em class="req">*</em></span>
+            <select class="field" id="upGenre">${DATA.genres.map(g =>
+              `<option value="${g.id}" ${app.genre === g.id ? 'selected' : ''}>${g.name}</option>`).join('')}</select></label>
+        </div>
+        <fieldset class="auth-fieldset"><legend>세부 장르 <small class="optional">복수 선택 가능</small></legend>
+          <div class="choice-chips">${SUB_GENRES.map(g => `<label class="choice-chip">
+            <input type="checkbox" name="upSubGenre" value="${g.id}" ${app.subGenre.includes(g.id) ? 'checked' : ''}>
+            <span>${esc(g.name)}</span></label>`).join('')}</div>
+        </fieldset>
+        <div class="upload-grid">
+          <label class="form-field"><span>공연 시작일 <em class="req">*</em></span>
+            <input class="field" id="upStartDate" type="date" required value="${esc(app.startDate)}"></label>
+          <label class="form-field"><span>공연 종료일 <em class="req">*</em></span>
+            <input class="field" id="upEndDate" type="date" required value="${esc(app.endDate)}"></label>
+          <label class="form-field"><span>공연 일시·회차</span>
+            <input class="field" id="upPerformanceTime" type="text" maxlength="160"
+              value="${esc(app.performanceTime)}" placeholder="예: 화~금 19:30, 토·일 14:00/18:30"></label>
+          <label class="form-field"><span>러닝타임</span>
+            <input class="field" id="upRuntime" type="text" maxlength="40" value="${esc(app.runtime)}" placeholder="예: 150분 (인터미션 20분)"></label>
+          <label class="form-field"><span>공연 장소 <em class="req">*</em></span>
+            <input class="field" id="upVenue" type="text" maxlength="80" required value="${esc(app.venue)}" placeholder="예: 블루스퀘어 우리은행홀"></label>
+          <label class="form-field"><span>공연장 주소</span>
+            <input class="field" id="upVenueAddress" type="text" maxlength="160" value="${esc(app.venueAddress)}" placeholder="네이버지도 검색에 사용됩니다"></label>
+          <label class="form-field"><span>관람 연령</span>
+            <input class="field" id="upGrade" type="text" maxlength="40" value="${esc(app.grade)}" placeholder="예: 8세 이상 관람가능"></label>
+          <label class="form-field"><span>예매 링크</span>
+            <input class="field" id="upTicketUrl" type="url" maxlength="300" value="${esc(app.ticketUrl)}" placeholder="https://..."></label>
+        </div>
+
+        <h3 class="upload-section-title">포스터</h3>
+        <div class="upload-poster-row">
+          <img id="upPosterPreview" class="upload-poster-preview" alt="공연 포스터 미리보기"
+            src="${esc(app.poster || placeholderImage(app.title || '공연'))}">
+          <div class="upload-poster-fields">
+            <label class="btn btn-purple photo-upload-btn" for="upPosterFile">＋ 포스터 사진 업로드</label>
+            <input id="upPosterFile" type="file" accept="image/*" hidden>
+            <label class="form-field"><span>또는 포스터 이미지 주소</span>
+              <input class="field" id="upPosterUrl" type="url" maxlength="500"
+                value="${/^https?:\/\//.test(app.poster || '') ? esc(app.poster) : ''}" placeholder="https://..."></label>
+            <p class="field-hint">세로형 포스터가 좋아요. 사진은 자동으로 줄여서 저장됩니다.</p>
+            <p class="form-error" id="upPosterError"></p>
+          </div>
+        </div>
+
+        <h3 class="upload-section-title">공연 소개</h3>
+        <label class="form-field"><span>한줄 소개</span>
+          <input class="field" id="upDesc" type="text" maxlength="160" value="${esc(app.desc)}" placeholder="공연을 한 줄로 소개해주세요"></label>
+        <label class="form-field"><span>줄거리·공연 소개 <em class="req">*</em></span>
+          <textarea class="field upload-textarea" id="upLong" rows="6" maxlength="3000" required
+            placeholder="줄거리와 공연 소개를 적어주세요">${esc(app.long)}</textarea></label>
+        <div class="upload-grid">
+          <label class="form-field"><span>운영·예매 안내</span>
+            <textarea class="field" id="upSchedule" rows="3" maxlength="1000"
+              placeholder="예매 오픈, 운영 시간 등">${esc(app.schedule)}</textarea></label>
+          <label class="form-field"><span>공지사항</span>
+            <textarea class="field" id="upNotices" rows="3" maxlength="1000"
+              placeholder="한 줄에 하나씩 입력하세요">${esc(app.notices)}</textarea></label>
+        </div>
+
+        <h3 class="upload-section-title">출연 배우</h3>
+        <p class="panel-note">동명이인이 있을 수 있어 프로필 사진과 소속·대표작을 보고 선택하세요. 선택한 배우마다 맡은 역을 입력할 수 있습니다.</p>
+        <div class="cast-selected-list" id="castSelectedList">${castPickerSelectedHTML()}</div>
+        <label class="form-field"><span>배우 검색</span>
+          <input class="field" id="castSearchInput" type="search" placeholder="배우 이름·소속사·학교·대표작 검색" autocomplete="off"></label>
+        <div class="cast-picker-list" id="castPickerList">${castPickerResultsHTML()}</div>
+        <div class="cast-manual-row">
+          <label class="form-field"><span>목록에 없는 배우 직접 입력</span>
+            <input class="field" id="castManualName" type="text" maxlength="30" placeholder="배우 이름"></label>
+          <label class="form-field"><span>역할</span>
+            <input class="field" id="castManualRole" type="text" maxlength="40" placeholder="예: 주인공 역"></label>
+          <button class="btn btn-ghost" type="button" id="castManualAddBtn">배우 추가</button>
+        </div>
+
+        <h3 class="upload-section-title">제작사·제작진</h3>
+        <div class="upload-grid">
+          <label class="form-field"><span>제작사 이름 <em class="req">*</em></span>
+            <input class="field" id="upCompanyName" type="text" maxlength="60" required value="${esc(app.companyName)}"></label>
+          <label class="form-field"><span>담당자</span>
+            <input class="field" id="upContactName" type="text" maxlength="30" value="${esc(app.contactName)}"></label>
+          <label class="form-field"><span>담당자 연락처</span>
+            <input class="field" id="upContactPhone" type="tel" inputmode="tel" maxlength="13" value="${esc(app.contactPhone)}"></label>
+          <label class="form-field"><span>담당자 이메일</span>
+            <input class="field" id="upContactEmail" type="email" maxlength="80" value="${esc(app.contactEmail)}"></label>
+          ${CREDIT_FIELDS.map(([key,label]) => `<label class="form-field"><span>${label}</span>
+            <input class="field" id="upCredit-${key}" type="text" maxlength="120"
+              value="${creditValue(key)}" placeholder="${label} 이름"></label>`).join('')}
+          <label class="form-field upload-wide"><span>기타 제작진</span>
+            <textarea class="field" id="upCreditEtc" rows="3" maxlength="1000"
+              placeholder="한 줄에 하나씩 예: 조연출 홍길동">${esc(app.credits?.etc || '')}</textarea></label>
+        </div>
+
+        <h3 class="upload-section-title">가격</h3>
+        <div class="upload-grid">
+          <label class="form-field"><span>기본 가격 (원)</span>
+            <input class="field" id="upPrice" type="number" min="0" step="1000" inputmode="numeric"
+              value="${app.price || ''}" placeholder="예: 90000"></label>
+          <label class="form-field"><span>등급별 가격</span>
+            <textarea class="field" id="upPrices" rows="4" maxlength="1000"
+              placeholder="한 줄에 하나씩&#10;VIP | 170000&#10;R석 | 150000">${esc((app.prices || []).map(x => `${x.grade} | ${x.price}`).join('\n'))}</textarea></label>
+        </div>
+        <p class="form-error" id="upError" role="alert"></p>
+        <div class="register-actions">
+          <a class="btn btn-ghost" href="mypage.html">마이페이지로</a>
+          <button class="btn btn-purple" type="submit" id="upSubmitBtn">
+            ${existing ? '수정 내용 다시 신청하기' : '공연 등록 신청하기'}</button>
+        </div>
+      </form>
+      ${producerPanelHTML()}`;
+    bindUploadForm(existing);
+    bindProducerPanel(root);
+    const loadKey = `${user.email}:${isAdminUser(user) ? 'admin' : 'mine'}`;
+    if (showApplicationsLoadTriedFor !== loadKey) {
+      showApplicationsLoadTriedFor = loadKey;
+      loadShowApplicationsFromDb({admin:isAdminUser(user)}).then(changed => {
+        if (changed && page === 'upload') renderUploadPage();
+      }).catch(() => {});
+    }
+  }
+  function bindUploadForm(existing) {
+    const form = $('#showUploadForm'); if (!form) return;
+    const refreshCast = () => {
+      $('#castSelectedList').innerHTML = castPickerSelectedHTML();
+      $('#castPickerList').innerHTML = castPickerResultsHTML($('#castSearchInput')?.value || '');
+      bindCastSelected();
+    };
+    const bindCastSelected = () => {
+      $$('[data-cast-role]', form).forEach(input => input.addEventListener('input', () => {
+        const item = uploadSelectedCast[Number(input.dataset.castRole)];
+        if (item) item.role = input.value.trim();
+      }));
+      $$('[data-cast-remove]', form).forEach(btn => btn.addEventListener('click', () => {
+        uploadSelectedCast.splice(Number(btn.dataset.castRemove), 1);
+        refreshCast();
+      }));
+    };
+    bindCastSelected();
+    $('#castSearchInput')?.addEventListener('input', e => {
+      $('#castPickerList').innerHTML = castPickerResultsHTML(e.target.value);
+    });
+    $('#castPickerList')?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-cast-pick]'); if (!btn) return;
+      const actor = actorById(btn.dataset.castPick); if (!actor) return;
+      const idx = uploadSelectedCast.findIndex(c => c.actorId === actor.id);
+      if (idx >= 0) uploadSelectedCast.splice(idx, 1);
+      else uploadSelectedCast.push({
+        actorId: actor.id, name: actor.name, role: '', image: actor.image,
+        actorInfo: [actorTypeLabel(actor), studentInfoText(actor), actor.agency, actor.birth]
+          .filter(Boolean).join(' · ')
+      });
+      refreshCast();
+    });
+    $('#castManualAddBtn')?.addEventListener('click', () => {
+      const name = $('#castManualName').value.trim();
+      if (!name) { toast('배우 이름을 입력해주세요.'); $('#castManualName').focus(); return; }
+      uploadSelectedCast.push({actorId:'', name, role:$('#castManualRole').value.trim(),
+        image:'', actorInfo:'직접 입력한 배우'});
+      $('#castManualName').value = ''; $('#castManualRole').value = '';
+      refreshCast();
+    });
+    $('#upContactPhone')?.addEventListener('input', e => {
+      e.target.value = formatPhone(e.target.value);
+    });
+    $('#upPosterUrl')?.addEventListener('input', e => {
+      const url = e.target.value.trim();
+      if (/^https?:\/\//.test(url)) {
+        uploadPosterDataUrl = '';
+        $('#upPosterPreview').src = url;
+      }
+    });
+    $('#upPosterFile')?.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      const err = $('#upPosterError'); err.textContent = '';
+      if (!file) return;
+      if (!file.type.startsWith('image/')) { err.textContent = '이미지 파일을 선택해주세요.'; return; }
+      if (file.size > 15 * 1024 * 1024) { err.textContent = '포스터 용량이 너무 큽니다. 15MB 이하로 올려주세요.'; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 700 / img.naturalWidth, 1000 / img.naturalHeight);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadPosterDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          if (uploadPosterDataUrl.length > 900000) {
+            uploadPosterDataUrl = canvas.toDataURL('image/jpeg', 0.6);
+          }
+          $('#upPosterPreview').src = uploadPosterDataUrl;
+          $('#upPosterUrl').value = '';
+        };
+        img.onerror = () => { err.textContent = '포스터를 불러오지 못했습니다. 다른 사진을 올려주세요.'; };
+        img.src = reader.result;
+      };
+      reader.onerror = () => { err.textContent = '포스터를 읽지 못했습니다. 다시 시도해주세요.'; };
+      reader.readAsDataURL(file);
+    });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (form.dataset.submitting) return;
+      const err = $('#upError'); err.textContent = '';
+      const val = id => ($(id)?.value || '').trim();
+      const title = val('#upTitle'), startDate = val('#upStartDate'), endDate = val('#upEndDate');
+      const venue = val('#upVenue'), long = val('#upLong'), companyName = val('#upCompanyName');
+      const fail = (message, selector) => {
+        err.textContent = message; $(selector)?.focus(); return true;
+      };
+      if (!title && fail('공연명을 입력해주세요.', '#upTitle')) return;
+      if (!startDate && fail('공연 시작일을 선택해주세요.', '#upStartDate')) return;
+      if (!endDate && fail('공연 종료일을 선택해주세요.', '#upEndDate')) return;
+      if (endDate < startDate && fail('종료일은 시작일보다 빠를 수 없습니다.', '#upEndDate')) return;
+      if (!venue && fail('공연 장소를 입력해주세요.', '#upVenue')) return;
+      if (!long && fail('줄거리·공연 소개를 입력해주세요.', '#upLong')) return;
+      if (!companyName && fail('제작사 이름을 입력해주세요.', '#upCompanyName')) return;
+      const ticketUrl = val('#upTicketUrl'), posterUrl = val('#upPosterUrl');
+      if (ticketUrl && !/^https?:\/\//i.test(ticketUrl)
+          && fail('예매 링크는 https:// 로 시작하게 입력해주세요.', '#upTicketUrl')) return;
+      if (posterUrl && !/^https?:\/\//i.test(posterUrl)
+          && fail('포스터 주소는 https:// 로 시작하게 입력해주세요.', '#upPosterUrl')) return;
+      const contactEmail = val('#upContactEmail').toLowerCase();
+      if (contactEmail && !validEmail(contactEmail)
+          && fail('담당자 이메일 형식을 확인해주세요.', '#upContactEmail')) return;
+      const prices = val('#upPrices').split('\n').map(line => {
+        const [grade, price] = line.split('|').map(x => (x || '').trim());
+        return grade ? {grade, price:Number(String(price || '').replace(/[^\d]/g, '')) || 0} : null;
+      }).filter(Boolean);
+      const credits = {};
+      CREDIT_FIELDS.forEach(([key]) => {
+        const value = val(`#upCredit-${key}`);
+        if (value) credits[key] = value;
+      });
+      if (val('#upCreditEtc')) credits.etc = val('#upCreditEtc');
+      if (!credits.producer) credits.producer = companyName;
+      const cast = uploadSelectedCast.map(c => ({
+        actorId: c.actorId || '', name: c.name, role: (c.role || '').trim(),
+        image: c.image || '', actorInfo: c.actorInfo || ''
+      })).filter(c => c.name);
+      form.dataset.submitting = '1';
+      const btn = $('#upSubmitBtn'); btn.disabled = true; btn.textContent = '신청 중…';
+      try {
+        const {dbOk, saved} = await submitShowApplication({
+          title, subtitle: val('#upSubtitle'), type: val('#upType'), genre: val('#upGenre'),
+          subGenre: $$('input[name="upSubGenre"]:checked', form).map(x => x.value),
+          startDate, endDate, performanceTime: val('#upPerformanceTime'),
+          venue, venueAddress: val('#upVenueAddress'),
+          poster: uploadPosterDataUrl || posterUrl, desc: val('#upDesc'), long,
+          cast, price: Number(val('#upPrice')) || (prices.length
+            ? Math.min(...prices.map(x => x.price || Infinity)) : 0),
+          prices, runtime: val('#upRuntime'), grade: val('#upGrade'),
+          ticketUrl, schedule: val('#upSchedule'), notices: val('#upNotices'),
+          companyName, contactName: val('#upContactName'),
+          contactPhone: formatPhone(val('#upContactPhone')), contactEmail, credits
+        }, existing);
+        if (!saved) { err.textContent = '저장 공간이 부족합니다. 포스터를 더 작은 파일로 바꿔주세요.'; return; }
+        toast(dbOk || !dbLoggedIn()
+          ? '공연 등록 신청이 접수됐습니다. 관리자 승인 후 공개됩니다.'
+          : '공연 신청이 이 브라우저에 저장됐습니다. 서버 연결 후 관리자페이지에 표시됩니다.');
+        history.replaceState(null, '', 'upload.html');
+        renderUploadPage();
+        window.scrollTo({top:0, behavior:'smooth'});
+      } finally {
+        delete form.dataset.submitting;
+        const nextBtn = $('#upSubmitBtn');
+        if (nextBtn) nextBtn.disabled = false;
+      }
+    });
+  }
+
   function renderMypage() {
     const root = $('#mypageRoot'); if (!root) return;
     const user = getUser();
@@ -5799,9 +7159,21 @@ ${parts}
     const activeCoupons = wallet.coupons.filter(c => !c.used);
     const totalPurchase = res.filter(r => r.status !== '취소').reduce((sum,r) => sum + ((workById(r.showId)?.price || 0) * (Number(r.qty) || 0)), 0);
     root.innerHTML = `
+    <div class="mypage-shell">
+      <aside class="mypage-side-menu" aria-label="마이페이지 메뉴">
+        <a class="mypage-menu-item active" href="mypage.html">마이페이지</a>
+        <a class="mypage-menu-item upload-menu-item" href="upload.html">
+          <span>Upload</span><small>${memberTypeOf(user) === 'producer'
+            ? esc(producerStatusLabel(user)) : '제작사 공연 업로드'}</small></a>
+        ${myActors.length ? '<a class="mypage-menu-item" href="#myArtistPanel">내 배우 프로필</a>' : ''}
+        <a class="mypage-menu-item" href="edit-account.html">내 정보 수정</a>
+        ${isAdminUser(user) ? '<a class="mypage-menu-item" href="admin.html">관리자 페이지</a>' : ''}
+      </aside>
+      <div class="mypage-content">
       <section class="profile-card">
         <div class="profile-main">${avatarHTML(user)}
-          <div><h2>${esc(displayNameOf(myAccount))}님 안녕하세요</h2><p>${esc(user.email)}${profileMeta ? ` · ${esc(profileMeta)}` : ''}</p><span class="grade">${isAdminUser(user) ? '씬업 관리자' : '씬업 멤버'}</span>
+          <div><h2>${esc(displayNameOf(myAccount))}님 안녕하세요</h2><p>${esc(user.email)}${profileMeta ? ` · ${esc(profileMeta)}` : ''}</p><span class="grade">${isAdminUser(user) ? '씬업 관리자' : esc(memberTypeLabel(user))}</span>
+          ${memberTypeOf(user) === 'producer' ? `<span class="status-badge status-${producerStatusOf(user)}">${esc(producerStatusLabel(user))}</span>` : ''}
           <div class="profile-actions">${isAdminUser(user) ? '<a class="btn btn-purple btn-small" href="admin.html">관리자 페이지</a>' : ''}<a class="btn btn-purple btn-small" href="edit-account.html">내 정보 수정</a>${myActors.length?'<a class="btn btn-ghost btn-small" href="#myArtistPanel">내 배우 프로필 수정</a>':'<a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a>'}</div></div>
           <button class="btn btn-ghost btn-small profile-logout" id="logoutBtn">로그아웃</button>
         </div>
@@ -5812,6 +7184,8 @@ ${parts}
           <div class="profile-stat"><strong>${favShows.length}개</strong><span>찜한 작품</span></div>
         </div>
       </section>
+
+      ${producerPanelHTML()}
 
       <section class="panel taste-panel" id="myTastePanel">
         <div class="panel-head"><div><p class="eyebrow">My Taste</p><h2>내 취향</h2></div>
@@ -5921,8 +7295,18 @@ ${parts}
             ${myNotifications().length ? `<div class="notice-actions">${unreadNotificationCount() ? '<button class="btn btn-small btn-ghost" id="readAllNotificationsBtn" type="button">모두 읽음 처리</button>' : ''}<button class="btn btn-small btn-danger" id="deleteAllNotificationsBtn" type="button">전체 지우기</button></div>` : ''}
           </section>
         </aside>
-      </div>`;
+      </div>
+      </div>
+    </div>`;
     bindShowCards(root);
+    bindProducerPanel(root);
+    const showLoadKey = `${user.email}:${isAdminUser(user) ? 'admin' : 'mine'}`;
+    if (showApplicationsLoadTriedFor !== showLoadKey) {
+      showApplicationsLoadTriedFor = showLoadKey;
+      loadShowApplicationsFromDb({admin:isAdminUser(user)}).then(changed => {
+        if (changed && page === 'mypage') renderMypage();
+      }).catch(() => {});
+    }
     bindDonationAccountForms(root);
     bindDonationActions(root);
     loadDonationsForPage().then(changed => { if (changed && page === 'mypage') renderMypage(); }).catch(() => {});
@@ -7791,6 +9175,8 @@ ${parts}
       }
       try { storage.set('customActors', customActors()); } catch {}
     }
+    // 제작사 공연: 승인 공개 + 내 신청 (+ 관리자면 전체)
+    if (await loadShowApplicationsFromDb({admin})) anySuccess = true;
     // 알림: DB + 로컬 전용 알림 병합 (제목·내용 중복 제거)
     if (DB.client) {
       try {
@@ -7866,7 +9252,9 @@ ${parts}
   // 비로그인: 승인된 배우만 공개 목록에 병합
   async function loadPublicActors() {
     if (!dbAvailable()) return false;
-    const rows = await DB.listApprovedActors();
+    const [rows] = await Promise.all([
+      DB.listApprovedActors(), loadShowApplicationsFromDb()
+    ]);
     if (!rows) return false;
     dbActorsCache = rows.map(actorFromDb);
     try { storage.set('customActors', customActors()); } catch {}
@@ -7907,6 +9295,20 @@ ${parts}
   // 세션 복원: 저장된 Supabase 세션이 있으면 프로필 미러링 + 동기화,
   // 없으면 승인 배우 공개 목록만 불러옵니다.
   async function initDbSync() {
+    if (shouldBlockSessionRestore()) {
+      // 자동로그인을 선택하지 않은 상태로 다시 접속: 로그아웃 상태로 시작합니다.
+      storage.remove('user');
+      try { sessionStorage.removeItem('sceneup:user'); } catch {}
+      refreshDynamic();
+      if (dbAvailable()) {
+        try { await DB.client.auth.signOut({scope:'local'}); }
+        catch { try { await DB.signOut(); } catch {} }
+        DB.currentUserId = null;
+        try { await loadPublicActors(); } catch {}
+        rerenderAfterSync();
+      }
+      return;
+    }
     if (!dbAvailable()) return;
     DB.onAuthChange((event, session, user) => {
       if (event === 'SIGNED_OUT') {
@@ -7982,6 +9384,7 @@ ${parts}
       if (hashActor && actorById(hashActor)) openActorDetail(hashActor);
     }
     if (page==='mypage') renderMypage();
+    if (page==='upload') renderUploadPage();
     if (page==='contact') renderContact();
     if (page==='about') renderAboutCounts();
     if (page==='admin') renderAdmin();
