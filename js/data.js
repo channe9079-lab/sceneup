@@ -159,6 +159,202 @@ window.SCENEUP_DATA = {
   ],
   "shows": [
     {
+      "cast": [],
+      "date": "2009.09 ~ 2009.09.13",
+      "desc": "체호프 4대 희곡 중 하나, 모스크바를 동경하는 세 자매의 이야기.",
+      "genre": "drama",
+      "grade": "",
+      "id": "three-sisters-2009",
+      "long": "안톤 체호프의 4대 희곡 중 하나로, 포병대가 주둔하는 지방 소도시에 사는 세 자매 올가·마샤·이리나와 주변 인물들이 모스크바로 돌아갈 날을 꿈꾸며 살아가는 일상을 그린 연극이다. 2009년 세계극장페스티벌 국내참가작으로 오경택 연출로 명동예술극장에서 9월 13일까지 공연했으며, 1967년 같은 극장에서 나타샤를 맡았던 백성희가 42년 만에 유모 안피샤로 출연했다.",
+      "poster": "assets/poster-three-sisters-2009.jpg",
+      "price": 0,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "classic",
+        "licensed"
+      ],
+      "subtitle": "THREE SISTERS",
+      "title": "세 자매",
+      "type": "연극",
+      "venue": "명동예술극장",
+      "year": 2009
+    },
+    {
+      "cast": [
+        "이서진",
+        "고아성"
+      ],
+      "date": "2026.05.07 ~ 2026.05.31",
+      "desc": "이서진·고아성 연극 데뷔작, LG아트센터 제작 체호프 고전.",
+      "genre": "drama",
+      "grade": "",
+      "id": "uncle-vanya-2026",
+      "long": "안톤 체호프의 '바냐 아저씨'를 LG아트센터가 손상규 연출로 올린 연극으로, 데뷔 27년 만에 처음 연극에 도전한 이서진이 바냐를, 고아성이 조카 소냐를 맡아 전 회차 단일 캐스팅으로 공연했다. 2026년 5월 7일부터 31일까지 LG아트센터 서울 LG SIGNATURE 홀에서 총 22회 공연했다.",
+      "poster": "assets/poster-uncle-vanya-2026.jpg",
+      "price": 0,
+      "producer": "LG아트센터",
+      "runtime": "",
+      "subGenre": [
+        "classic",
+        "licensed",
+        "large"
+      ],
+      "subtitle": "UNCLE VANYA",
+      "title": "바냐 삼촌",
+      "type": "연극",
+      "venue": "LG아트센터 서울 LG SIGNATURE 홀",
+      "year": 2026
+    },
+    {
+      "cast": [],
+      "date": "2025.04.04 ~ 2025.04.13",
+      "desc": "19년 만에 돌아온 프렌치 오리지널 내한공연, 플라멩코의 열정.",
+      "genre": "romance",
+      "grade": "초등학생 이상",
+      "id": "don-juan-2025",
+      "long": "전설의 호색한 돈 주앙이 진실한 사랑 마리아를 만나며 변해가는 이야기를 플라멩코와 라틴 선율로 그린 프랑스 뮤지컬이다. 2004년 캐나다에서 초연해 2006년 첫 내한한 뒤 19년 만인 2025년 프렌치 오리지널 팀이 다시 한국을 찾았으며, 서울 예술의전당 오페라극장에서 4월 4일부터 13일까지 공연한 뒤 대구·부산 투어를 이어갔다. 티켓은 R석 170,000원부터 B석 80,000원이었다.",
+      "poster": "assets/poster-don-juan-2025.jpg",
+      "price": 170000,
+      "producer": "",
+      "runtime": "150분",
+      "subGenre": [
+        "licensed",
+        "large",
+        "music"
+      ],
+      "subtitle": "DON JUAN",
+      "title": "돈 주앙",
+      "type": "뮤지컬",
+      "venue": "예술의전당 오페라극장",
+      "year": 2025
+    },
+    {
+      "cast": [
+        "안재욱",
+        "신성록",
+        "윤공주",
+        "김소현"
+      ],
+      "date": "2014.04.08 ~ 2014.06.01",
+      "desc": "루이 14세의 일대기를 그린 프랑스 뮤지컬 국내 초연.",
+      "genre": "history",
+      "grade": "",
+      "id": "le-roi-soleil-2014",
+      "long": "'노트르담 드 파리'로 유명한 프랑스 창작진의 뮤지컬로, 17세기 프랑스 절대왕정의 상징인 태양왕 루이 14세의 삶과 사랑을 화려한 궁정 무대로 그렸다. 마스트엔터테인먼트와 EMK뮤지컬컴퍼니가 2014년 4월 8일부터 6월 1일까지 블루스퀘어 삼성전자홀에서 국내 초연했으며, 안재욱·신성록이 루이 14세를 맡았다. 티켓은 VIP석 130,000원부터 A석 60,000원이었다.",
+      "poster": "assets/poster-le-roi-soleil-2014.jpg",
+      "price": 130000,
+      "producer": "마스트엔터테인먼트, EMK뮤지컬컴퍼니",
+      "runtime": "",
+      "subGenre": [
+        "licensed",
+        "large",
+        "epic"
+      ],
+      "subtitle": "LE ROI SOLEIL",
+      "title": "태양왕",
+      "type": "뮤지컬",
+      "venue": "블루스퀘어 삼성전자홀",
+      "year": 2014
+    },
+    {
+      "cast": [],
+      "date": "2026.07.03 ~ 2026.07.04",
+      "desc": "손드하임의 동화 뒤집기, 제20회 DIMF 공동 폐막작.",
+      "genre": "fantasy",
+      "grade": "",
+      "id": "into-the-woods-2026",
+      "long": "스티븐 손드하임이 작사·작곡하고 제임스 래파인이 대본을 쓴 1987년 브로드웨이 뮤지컬로, 신데렐라·빨간 모자·잭과 콩나무·라푼젤 등 동화 속 인물들이 숲에서 얽히며 소원의 대가를 마주하는 이야기다. 2026년 제20회 대구국제뮤지컬페스티벌(DIMF) 공동 폐막작으로 선정돼 7월 3일부터 4일까지 계명아트센터에서 공연했다.",
+      "poster": "assets/poster-into-the-woods-2026.jpg",
+      "price": 0,
+      "producer": "대구국제뮤지컬페스티벌",
+      "runtime": "",
+      "subGenre": [
+        "licensed",
+        "classic",
+        "family"
+      ],
+      "subtitle": "INTO THE WOODS",
+      "title": "인투 더 우즈",
+      "type": "뮤지컬",
+      "venue": "계명아트센터",
+      "year": 2026
+    },
+    {
+      "cast": [
+        "고영빈",
+        "민영기",
+        "구원영"
+      ],
+      "date": "2008 ~ 2008.08.17",
+      "desc": "손드하임의 콘셉트 뮤지컬, 서른다섯 독신남 바비의 결혼 고민.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "company-2008",
+      "long": "스티븐 손드하임이 작사·작곡하고 해럴드 프린스가 연출한 1970년 브로드웨이 초연의 콘셉트 뮤지컬로, 서른다섯 번째 생일을 맞은 독신남 바비와 다섯 커플 친구들, 세 여자친구를 통해 결혼과 인간관계를 코믹하게 들여다본다. 국내에서는 이지나 연출, 고영빈이 바비를 맡아 2008년 두산아트센터 연강홀에서 8월 17일까지 공연했다.",
+      "poster": "assets/poster-company-2008.jpg",
+      "price": 0,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "licensed",
+        "classic",
+        "music"
+      ],
+      "subtitle": "COMPANY",
+      "title": "컴퍼니",
+      "type": "뮤지컬",
+      "venue": "두산아트센터 연강홀",
+      "year": 2008
+    },
+    {
+      "cast": [],
+      "date": "2022.04.22 ~ 2022.05.08",
+      "desc": "서울시뮤지컬단의 대표 레퍼토리, 테비예 가족의 이야기.",
+      "genre": "drama",
+      "grade": "",
+      "id": "fiddler-on-the-roof-2022",
+      "long": "1964년 브로드웨이에서 초연해 최장 공연 기록을 세웠던 고전 뮤지컬로, 20세기 초 러시아 마을 아나테프카의 가난한 우유배달부 테비예가 전통과 변화 사이에서 세 딸의 결혼을 지켜보는 이야기를 그렸다. 국내에서는 서울시뮤지컬단의 주요 레퍼토리로 꾸준히 공연돼 왔으며, 2022년 4월 22일부터 5월 8일까지 세종문화회관 세종대극장에서 공연했다. 러닝타임은 인터미션 포함 160분이다.",
+      "poster": "assets/poster-fiddler-on-the-roof-2022.jpg",
+      "price": 0,
+      "producer": "서울시뮤지컬단",
+      "runtime": "160분",
+      "subGenre": [
+        "licensed",
+        "classic",
+        "large",
+        "family"
+      ],
+      "subtitle": "FIDDLER ON THE ROOF",
+      "title": "지붕 위의 바이올린",
+      "type": "뮤지컬",
+      "venue": "세종문화회관 세종대극장",
+      "year": 2022
+    },
+    {
+      "cast": [],
+      "date": "2025.03.19 ~ 2025.06.08",
+      "desc": "서윤미 작·연출, 이야기꾼 티모스의 성장기 창작뮤지컬.",
+      "genre": "drama",
+      "grade": "중학생 이상",
+      "id": "story-of-aesop-2024",
+      "long": "'블랙메리포핀스'의 서윤미가 각본·작곡·연출한 창작뮤지컬로, 2600년 전 그리스 사모스 섬을 배경으로 타고난 이야기꾼 소년 티모스가 이솝우화의 모티브가 되는 이야기들을 전하며 성장하는 과정을 그렸다. 2024년 2월 16일부터 4월 14일까지 충무아트센터 중극장 블랙에서 초연한 뒤, 2025년 3월 19일부터 6월 8일까지 예스24 스테이지 3관에서 재연했다. 러닝타임 100분, 전석 66,000원이었다.",
+      "poster": "assets/poster-story-of-aesop-2024.jpg",
+      "price": 66000,
+      "producer": "",
+      "runtime": "100분",
+      "subGenre": [
+        "original",
+        "healing",
+        "small"
+      ],
+      "subtitle": "STORY OF AESOP",
+      "title": "이솝이야기",
+      "type": "뮤지컬",
+      "venue": "예스24 스테이지 3관",
+      "year": 2025
+    },
+    {
       "id": "phantom-of-the-opera",
       "title": "오페라의 유령",
       "subtitle": "Phantom of The Opera",
