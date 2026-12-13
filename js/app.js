@@ -50,6 +50,9 @@
   const I18N = {
     '＋ 배우 등록하기':['＋ Register as an actor','＋ 俳優登録'], '＋ 배우 등록':['＋ Register','＋ 俳優登録'],
     '＋ 배우 등록 신청하기':['＋ Apply as an actor','＋ 俳優登録を申請'], '배우 등록하기':['Register as an actor','俳優登録'],
+    '회원만 가능해요':['Members only','会員のみ利用できます'],
+    '배우 등록은 회원만 신청할 수 있습니다.':['Only members can apply to register as an actor.','俳優登録は会員のみ申請できます。'],
+    '회원가입 또는 로그인 후 배우 프로필을 등록해주세요.':['Please sign up or log in before registering your actor profile.','会員登録またはログイン後に俳優プロフィールを登録してください。'],
     '로그인':['Log in','ログイン'], '로그인하기':['Log in','ログイン'], '로그아웃':['Log out','ログアウト'],
     '회원가입':['Sign up','会員登録'], '가입하기':['Sign up','登録する'], '프로필':['Profile','プロフィール'],
     '검색':['Search','検索'], '검색 열기':['Open search','検索を開く'], '검색 닫기':['Close search','検索を閉じる'],
@@ -752,7 +755,7 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132025`;
+      script.src = `${base}js/i18n-content.js?v=202612132030`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -3239,6 +3242,7 @@
     if (page === 'home') renderHome();
     if (page === 'genres') renderGenreShows(currentGenre);
     if (page === 'mypage') renderMypage();
+    if (page === 'register') syncRegisterMemberGate();
     updateHeaderUser();
   }
 
@@ -6040,8 +6044,35 @@
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2a1a4d'/><stop offset='1' stop-color='#6d28d9'/></linearGradient></defs><rect width='600' height='800' fill='url(#g)'/><text x='50%' y='46%' font-size='240' font-weight='800' fill='rgba(255,255,255,.92)' text-anchor='middle' font-family='sans-serif'>${initial}</text><text x='50%' y='58%' font-size='34' fill='rgba(255,255,255,.65)' text-anchor='middle' font-family='sans-serif'>scene up</text></svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
+  function syncRegisterMemberGate() {
+    if (page !== 'register') return;
+    const gate = $('#registerMemberGate');
+    const form = $('#registerForm');
+    if (!gate || !form) return;
+    const isMember = !!getUser();
+    gate.hidden = isMember;
+    form.hidden = !isMember;
+    if (isMember) bindRegisterForm();
+  }
+  function bindRegisterMemberGate() {
+    if (page !== 'register') return;
+    const signupBtn = $('#registerGateSignupBtn');
+    const loginBtn = $('#registerGateLoginBtn');
+    if (signupBtn && !signupBtn.dataset.boundRegisterGate) {
+      signupBtn.dataset.boundRegisterGate = '1';
+      signupBtn.addEventListener('click', () => openAuth('signup'));
+    }
+    if (loginBtn && !loginBtn.dataset.boundRegisterGate) {
+      loginBtn.dataset.boundRegisterGate = '1';
+      loginBtn.addEventListener('click', () => openAuth('login'));
+    }
+    syncRegisterMemberGate();
+  }
   function bindRegisterForm() {
     const form = $('#registerForm'); if (!form) return;
+    if (page === 'register' && !getUser()) return;
+    if (form.dataset.boundRegisterForm) return;
+    form.dataset.boundRegisterForm = '1';
     bindBirthdateSelects(form);
     const isEdit = page === 'edit-profile';
     const editId = isEdit ? new URLSearchParams(location.search).get('id') : '';
@@ -11060,6 +11091,7 @@ ${parts}
       }
     }
     if (page === 'mypage') renderMypage();
+    if (page === 'register') syncRegisterMemberGate();
     if (page === 'admin') renderAdmin();
     if (page === 'edit-account' && getUser()) renderEditAccount();
     if (page === 'edit-profile') {
@@ -11186,7 +11218,8 @@ ${parts}
     if (page==='about') renderAboutCounts();
     if (page==='admin') renderAdmin();
     if (page==='edit-account') renderEditAccount();
-    if (page==='register' || page==='edit-profile') bindRegisterForm();
+    if (page==='register') bindRegisterMemberGate();
+    if (page==='edit-profile') bindRegisterForm();
     window.addEventListener('hashchange',()=>{
       const id=location.hash.replace('#','');
       if(page==='genres' && DATA.genres.find(g=>g.id===id)) selectGenre(id,false);
