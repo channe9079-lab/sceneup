@@ -755,7 +755,7 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132040`;
+      script.src = `${base}js/i18n-content.js?v=202612132100`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -1112,6 +1112,82 @@
       storage.set('donations', localDonationRows.filter(d =>
         String(d?.donorEmail || d?.donor_email || '').trim().toLowerCase() !== normalizedEmail));
     }
+  }
+  // 관리자 회원 삭제 기록: 서버 프로필만 지우면 로그인 계정(auth)이 남아 있어
+  // 그 회원이 다시 로그인할 때 프로필이 자동으로 되살아났습니다.
+  // 삭제한 이메일·계정 id를 이 브라우저에 남겨 목록 재등장과 자동 재생성을 막습니다.
+  // 같은 이메일로 새로 가입해 계정 id가 바뀌면 새 회원으로 보고 기록을 지웁니다.
+  const deletedAccounts = () => {
+    const v = storage.get('deletedAccounts', {});
+    return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  };
+  const deletedAccountRecord = email =>
+    deletedAccounts()[String(email || '').trim().toLowerCase()] || null;
+  function isDeletedAccount(email, id = '') {
+    const rec = deletedAccountRecord(email);
+    if (!rec) return false;
+    if (rec.id && id && rec.id !== id) {
+      const all = deletedAccounts();
+      delete all[String(email || '').trim().toLowerCase()];
+      storage.set('deletedAccounts', all);
+      return false;
+    }
+    return true;
+  }
+  function markAccountDeleted(email, id = '') {
+    const normalized = String(email || '').trim().toLowerCase();
+    if (!normalized || normalized === SUPER_ADMIN_EMAIL) return;
+    const all = deletedAccounts();
+    all[normalized] = {id: id || all[normalized]?.id || '', deletedAt: new Date().toISOString()};
+    storage.set('deletedAccounts', all);
+  }
+  // 삭제한 회원의 이 브라우저 기록을 전부 지웁니다(계정·찜·최애·예매·후기·관람·취향 등).
+  function purgeLocalMemberRecords(email, id = '') {
+    const normalized = String(email || '').trim().toLowerCase();
+    if (!normalized) return;
+    const accounts = storage.get('accounts', {});
+    Object.keys(accounts).forEach(key => {
+      if (String(key).trim().toLowerCase() === normalized
+          || (id && accounts[key]?.id === id)) delete accounts[key];
+    });
+    storage.set('accounts', accounts);
+    const byOwner = personalByOwner();
+    delete byOwner[`member:${normalized}`];
+    storage.set('personalByOwner', byOwner);
+    const dropKey = (storeKey, key) => {
+      const all = storage.get(storeKey, {});
+      if (all && typeof all === 'object' && !Array.isArray(all)) {
+        delete all[key];
+        storage.set(storeKey, all);
+      }
+    };
+    dropKey('wallets', normalized);
+    dropKey('tastes', normalized);
+    dropKey('recentSearchesByOwner', `member:${normalized}`);
+    dropKey('hiddenNotifications', normalized);
+    dropKey('loginFails', normalized);
+    if (id) dropKey('dbMigrated', id);
+    const dropRows = (storeKey, match) => {
+      const rows = storage.get(storeKey, []);
+      if (Array.isArray(rows)) storage.set(storeKey, rows.filter(row => !match(row)));
+    };
+    const mine = row => String(row?.ownerEmail || row?.owner_email || '').trim().toLowerCase() === normalized
+      || (!!id && (row?.ownerId === id || row?.user_id === id));
+    dropRows('customActors', mine);
+    dropRows('showApplications', mine);
+    dropRows('donations', row =>
+      String(row?.donorEmail || row?.donor_email || '').trim().toLowerCase() === normalized
+      || (!!id && (row?.donorId === id || row?.donor_id === id)));
+    dropRows('notifications', row =>
+      String(row?.targetId || '').trim().toLowerCase() === normalized
+      || (!!id && row?.targetId === id));
+    try {
+      if (Array.isArray(dbActorsCache)) {
+        dbActorsCache = dbActorsCache.filter(a =>
+          String(a?.ownerEmail || '').trim().toLowerCase() !== normalized
+          && !(id && a?.ownerId === id));
+      }
+    } catch {}
   }
   const favorites = () => personalGet('favorites', []).filter(id => workById(id));
   const favoriteActors = () => personalGet('favoriteActors', []).filter(id => actorById(id));
@@ -2379,10 +2455,10 @@
       <h3 class="taste-step">좋아하는 배우</h3>
       <input class="field taste-actor-search" id="tasteActorSearch" type="search" placeholder="배우 이름 검색" autocomplete="off">
       <div class="taste-actor-grid" id="tasteActorGrid">${actorPickHTML(popularActors)}</div>
-      <div class="taste-actions">
-        <button class="btn btn-ghost" type="button" id="tasteSkipBtn">${options.signupStep ? '건너뛰고 가입 완료' : '건너뛰기'}</button>
-        <button class="btn btn-purple" type="button" id="tasteDoneBtn">${options.signupStep ? '가입 완료하고 추천 보기' : '취향 저장하고 추천 보기'}</button>
-      </div>
+    </div>
+    <div class="taste-actions">
+      <button class="btn btn-ghost" type="button" id="tasteSkipBtn">${options.signupStep ? '건너뛰고 가입 완료' : '건너뛰기'}</button>
+      <button class="btn btn-purple" type="button" id="tasteDoneBtn">${options.signupStep ? '가입 완료하고 추천 보기' : '취향 저장하고 추천 보기'}</button>
     </div>`;
     const syncCount = () => {
       const el = $('#tasteWorkCount', overlay);
@@ -3261,6 +3337,7 @@
         <button class="icon-btn" id="searchOpenBtn" aria-label="검색 열기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="15.9" y1="15.9" x2="21" y2="21"/></svg></button>
         <button class="icon-btn notice-btn" id="noticeBtn" aria-label="알림"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="notice-badge" id="noticeBadge" hidden>0</span></button>
         <button class="icon-btn profile-btn" id="profileBtn" aria-label="프로필">${user?`${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>`:'<span class="avatar-dot avatar-up">UP</span><span class="p-name">로그인</span>'}</button>
+        <button class="btn btn-purple btn-small header-logout" id="headerLogoutBtn" type="button" ${user?'':'hidden'}>로그아웃</button>
         <label class="lang-switch"><span class="sr-only">언어</span><select id="langSelect" aria-label="언어">
           <option value="ko" data-no-i18n ${currentLang==='ko'?'selected':''}>한국어</option>
           <option value="en" ${currentLang==='en'?'selected':''}>English</option>
@@ -3412,6 +3489,8 @@
     const btn = $('#profileBtn'); if (!btn) return;
     const user = getUser();
     btn.innerHTML = user ? `${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>` : '<span class="avatar-dot avatar-up">UP</span><span class="p-name">로그인</span>';
+    const logoutBtn = $('#headerLogoutBtn');
+    if (logoutBtn) logoutBtn.hidden = !user;
   }
   function openOverlay(id) { $(id)?.classList.add('open'); document.body.style.overflow='hidden'; }
   function closeOverlays() { $$('.overlay').forEach(o=>o.classList.remove('open')); document.body.style.overflow=''; }
@@ -3806,6 +3885,15 @@
   let dbSyncedFor = '';
   function afterDbLogin(authUser, options = {}) {
     if (!authUser) return Promise.resolve(null);
+    if (isDeletedAccount(authUser.email, authUser.id)) {
+      // 관리자가 삭제한 계정입니다. 프로필을 다시 만들지 않고 로그아웃시킵니다.
+      purgeLocalMemberRecords(authUser.email, authUser.id);
+      storage.remove('user');
+      try { sessionStorage.removeItem('sceneup:user'); } catch {}
+      if (dbAvailable()) dbPush(DB.signOut());
+      toast('삭제된 계정입니다. 다시 이용하려면 새로 회원가입해주세요.');
+      return Promise.resolve(null);
+    }
     if (dbSyncedFor === authUser.id && !options.force) {
       return Promise.resolve(normalizeAccount(storage.get('accounts', {})[authUser.email] || {email: authUser.email}));
     }
@@ -4152,6 +4240,10 @@
       // 오프라인이면 아래 로컬 로그인으로 폴백
     }
     const account = accounts[email];
+    if (!account && isDeletedAccount(email)) {
+      setFieldError('authEmail', '삭제된 계정입니다. 다시 이용하려면 새로 회원가입해주세요.');
+      return;
+    }
     if (account && account.password !== password) {
       const rec = recordLoginFail(email);
       setFieldError('authPassword', rec.count >= LOGIN_FAIL_LIMIT
@@ -7026,7 +7118,8 @@
         <div class="empty-state"><p>데이터·설정은 최종 관리자만 사용할 수 있습니다.</p></div></section>`;
     }
     const accounts = storage.get('accounts', {});
-    const accountList = Object.values(accounts);
+    const accountList = Object.values(accounts)
+      .filter(raw => !isDeletedAccount(raw?.email, raw?.id));
     const adminAccounts = accountList.map(raw => normalizeAccount(raw))
       .filter(a => a.role === 'admin' || isAdminEmail(a.email));
     return `<section class="panel admin-panel"><div class="panel-head"><h2>관리자 권한 관리</h2><span class="count">관리자 ${adminAccounts.length}명</span></div>
@@ -7128,6 +7221,64 @@
     }
     return {ok:true, dbOk, account};
   }
+  // 회원 삭제: 서버 프로필(과 연결 기록)을 실제로 지워졌는지 확인한 뒤에만
+  // 로컬 목록에서 제거합니다. 예전 코드는 결과를 확인하지 않는 dbPush로 던져놓고
+  // 바로 "삭제했습니다"라고 해서, 실패해도 성공한 것처럼 보였고
+  // 계정 id가 로컬에 없으면 서버 삭제 자체를 건너뛰었습니다.
+  async function deleteMemberAccount(email) {
+    const normalized = String(email || '').trim().toLowerCase();
+    if (!normalized || normalized === SUPER_ADMIN_EMAIL) return {ok:false, server:'none'};
+    const accounts = storage.get('accounts', {});
+    const localKey = Object.keys(accounts)
+      .find(key => String(key).trim().toLowerCase() === normalized);
+    let targetId = (localKey && accounts[localKey]?.id) || '';
+    let server = 'none';
+    if (dbLoggedIn() && DB.client) {
+      try {
+        if (!targetId) {
+          const found = await DB.client.from('profiles').select('id,email')
+            .eq('email', normalized).limit(1);
+          if (found?.error) throw found.error;
+          targetId = found?.data?.[0]?.id || '';
+        }
+        if (targetId) {
+          // 로그인 계정(auth)까지 지우는 RPC가 있으면 그걸 먼저 씁니다.
+          // (supabase/schema-member-delete.sql 실행 후 활성화됩니다)
+          const rpc = await DB.client.rpc('admin_delete_member', {target_id: targetId});
+          if (!rpc?.error && rpc?.data === true) {
+            server = 'auth';
+          } else {
+            // RPC가 없거나 실패하면 프로필 행을 지우고, 지워진 행이 있는지 확인합니다.
+            const related = ['favorites','reservations','reviews','watched','tastes',
+              'comments','actor_claims','actor_page_customizations','notification_hides'];
+            await Promise.all(related.map(table =>
+              Promise.resolve(DB.client.from(table).delete().eq('user_id', targetId)).catch(() => null)));
+            const deleted = await DB.client.from('profiles').delete()
+              .eq('id', targetId).select('id');
+            if (deleted?.error) throw deleted.error;
+            if ((deleted?.data || []).length) server = 'profile';
+            else {
+              // 이미 지워진 상태인지 재확인합니다.
+              const check = await DB.client.from('profiles').select('id')
+                .eq('id', targetId).limit(1);
+              if (!check?.error && !(check?.data || []).length) server = 'profile';
+            }
+          }
+        } else {
+          // 서버에 프로필이 없는 로컬 전용 계정입니다.
+          server = 'local';
+        }
+      } catch (error) {
+        console.warn('[sceneup] 회원 삭제 실패', error?.message || error);
+        return {ok:false, server:'failed'};
+      }
+      if (server === 'none') return {ok:false, server:'failed'};
+    }
+    markAccountDeleted(normalized, targetId);
+    purgeLocalMemberRecords(normalized, targetId);
+    if (String(getUser()?.email || '').trim().toLowerCase() === normalized) logout();
+    return {ok:true, server, id: targetId};
+  }
   function bindAdminContent() {
     const root = $('#adminContent'); if (!root) return;
     bindDonationActions(root);
@@ -7189,7 +7340,7 @@
         if (profileRows) {
           const accounts = storage.get('accounts', {});
           profileRows.forEach(profile => {
-            if (profile.email) accounts[profile.email] = {
+            if (profile.email && !isDeletedAccount(profile.email, profile.id)) accounts[profile.email] = {
               ...accountFromProfile(profile, null, accounts[profile.email] || {}),
               password: accounts[profile.email]?.password || ''
             };
@@ -7451,17 +7602,25 @@ ${parts}
       toast(result.ok ? `${email} 님의 관리자 권한을 회수했습니다.` : '권한을 회수하지 못했습니다.');
       renderAdmin();
     }));
-    $$('[data-admin-delete-account]', root).forEach(btn => btn.addEventListener('click', () => {
+    $$('[data-admin-delete-account]', root).forEach(btn => btn.addEventListener('click', async () => {
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
-      const email = btn.dataset.adminDeleteAccount;
-      if (!confirm(`${email} 계정을 삭제할까요?`)) return;
-      const accounts = storage.get('accounts', {});
-      const targetId = accounts[email]?.id;
-      delete accounts[email]; storage.set('accounts', accounts);
-      const allWallets = wallets(); delete allWallets[email]; storage.set('wallets', allWallets);
-      if (dbLoggedIn() && targetId) dbPush(DB.deleteProfile(targetId));
-      if (getUser()?.email === email) logout();
-      toast('계정을 삭제했습니다.'); renderAdmin();
+      const email = String(btn.dataset.adminDeleteAccount || '').trim().toLowerCase();
+      if (!email) return;
+      if (email === SUPER_ADMIN_EMAIL) { toast('최종 관리자 계정은 삭제할 수 없습니다.'); return; }
+      if (!confirm(`${email} 계정을 삭제할까요?\n회원 정보와 찜·예매·후기 등 기록이 함께 삭제되며, 다시 로그인할 수 없게 됩니다.`)) return;
+      btn.disabled = true;
+      btn.textContent = '삭제 중…';
+      const result = await deleteMemberAccount(email);
+      if (result.ok) {
+        toast(result.server === 'auth'
+          ? `${email} 계정을 서버에서 완전히 삭제했습니다.`
+          : result.server === 'profile'
+            ? `${email} 계정을 삭제했습니다. 목록과 기록에서 사라졌고 다시 로그인해도 되살아나지 않습니다.`
+            : `${email} 계정을 이 브라우저에서 삭제했습니다. 서버 연결이 없어 서버 삭제는 확인하지 못했습니다.`);
+      } else {
+        toast('서버에서 계정을 삭제하지 못했습니다. 잠시 후 다시 시도해주세요.');
+      }
+      renderAdmin();
     }));
     $('#adminExportBtn')?.addEventListener('click', () => {
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
@@ -11030,7 +11189,7 @@ ${parts}
         anySuccess = true;
         const accounts = storage.get('accounts', {});
         profileRows.forEach(profile => {
-          if (!profile.email) return;
+          if (!profile.email || isDeletedAccount(profile.email, profile.id)) return;
           accounts[profile.email] = {
             ...accountFromProfile(profile, null, accounts[profile.email] || {}),
             password: accounts[profile.email]?.password || ''
@@ -11175,6 +11334,7 @@ ${parts}
     $('#noticeBtn').addEventListener('click', toggleNotificationPanel);
     checkUnreadNotificationBanner();
     $('#profileBtn').addEventListener('click',()=>{ if(getUser()) location.href='mypage.html'; else openAuth('login'); });
+    $('#headerLogoutBtn')?.addEventListener('click',()=>{ if(getUser()) logout(); });
     $$('[data-close-overlay]').forEach(btn=>btn.addEventListener('click',()=>closeOneOverlay(btn.closest('.overlay'))));
     $$('.overlay').forEach(overlay=>overlay.addEventListener('click',e=>{
       if(e.target!==overlay) return;
