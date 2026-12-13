@@ -2502,3 +2502,33 @@ body.splash-active{overflow:hidden}
 .ticket-ocr-status.success{background:rgba(52,199,123,.14);border:1px solid rgba(52,199,123,.4)}
 .ticket-ocr-status.error{background:rgba(255,92,122,.12);border:1px solid rgba(255,92,122,.42)}
 .ticket-ocr-status.loading{background:rgba(162,89,230,.14);border:1px solid rgba(191,90,242,.4)}
+
+/* 작품별 댓글 */
+.comments-section .count{color:var(--muted);font-size:14px;font-weight:600}
+.comments-note{margin:0 0 16px}
+.comment-form{display:grid;gap:10px;margin-bottom:18px}
+.comment-input{width:100%;min-height:88px;resize:vertical;line-height:1.65;box-sizing:border-box}
+.comment-form-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.comment-count{color:var(--muted);font-size:12.5px}
+.comment-submit{min-height:48px;padding:0 22px}
+.comment-login-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 18px;margin-bottom:18px;
+  background:rgba(255,255,255,.035)}
+.comment-login-box p{margin:0;color:#d8d3ea;font-size:14.5px}
+.comment-login-box .btn{min-height:48px}
+.comment-list{display:grid;gap:12px}
+.comment-item{border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 18px;
+  background:rgba(255,255,255,.035);min-width:0}
+.comment-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.comment-avatar{width:32px;height:32px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(135deg,#a259e6,#5b2ee5);color:#fff;font-weight:800;font-size:14px}
+.comment-author{font-size:14.5px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.comment-date{color:var(--muted);font-size:12.5px}
+.comment-delete{margin-left:auto;min-height:44px}
+.comment-body{margin:10px 0 0;color:#e3def2;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:560px){
+  .comment-login-box .btn{width:100%}
+  .comment-submit{flex:1}
+  .comment-date{width:100%;order:3}
+  .comment-item{padding:14px 15px}
+}
