@@ -556,3 +556,40 @@ begin
 end $$;
 
 notify pgrst, 'reload schema';
+
+-- ------------------------------------------------------------
+-- 12. 배우 사진·공연 포스터 형식 제한 (2026-12-14 추가)
+--     회원·제작사 입력 이미지가 SVG(data:image/svg+xml, 스크립트 포함 가능)
+--     나 javascript: 주소로 저장돼 공개 페이지에 실리는 것을 서버에서도
+--     막습니다. 화면(app.js safeImageSrc)과 같은 허용 목록입니다:
+--     data:image/(jpeg|png|webp|gif) 또는 https 주소 또는 assets/ 경로.
+--     기존 행은 건드리지 않는 not valid 제약입니다.
+-- ------------------------------------------------------------
+do $$
+begin
+  if to_regclass('public.actor_applications') is not null
+     and not exists (select 1 from pg_constraint
+                     where conname = 'actor_applications_photo_format') then
+    execute 'alter table public.actor_applications
+             add constraint actor_applications_photo_format
+             check (photo is null or photo = ''''
+                or photo ~ ''^data:image/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=\s]+$''
+                or photo ~ ''^https://[^[:space:]"]+$''
+                or photo ~ ''^assets/[A-Za-z0-9._~%/-]+$''
+             ) not valid';
+  end if;
+
+  if to_regclass('public.show_applications') is not null
+     and not exists (select 1 from pg_constraint
+                     where conname = 'show_applications_poster_format') then
+    execute 'alter table public.show_applications
+             add constraint show_applications_poster_format
+             check (poster is null or poster = ''''
+                or poster ~ ''^data:image/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=\s]+$''
+                or poster ~ ''^https://[^[:space:]"]+$''
+                or poster ~ ''^assets/[A-Za-z0-9._~%/-]+$''
+             ) not valid';
+  end if;
+end $$;
+
+notify pgrst, 'reload schema';
