@@ -1283,3 +1283,11 @@ a.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
   .terms-actions{flex-direction:column-reverse}
   .terms-actions .btn{width:100%}
 }
+
+/* 홈 개인화 정렬 · 취향 일치 배지 */
+.match-badge{position:absolute;z-index:3;top:56px;right:10px;padding:5px 10px;border-radius:999px;
+  background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;
+  box-shadow:0 8px 20px rgba(139,92,246,.45);backdrop-filter:blur(6px);pointer-events:none}
+.match-chip{display:inline-flex;align-items:center;margin-left:8px;padding:3px 9px;border-radius:999px;vertical-align:2px;
+  background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(236,72,153,.9));color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
