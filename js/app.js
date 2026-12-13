@@ -470,7 +470,7 @@
     '취소 · 환불 규정':['Cancellation · Refund policy','キャンセル・払い戻し規定'],
     '서버 댓글을 불러오지 못해 이 브라우저에 저장된 댓글만 보여요. 댓글 테이블이 준비되면 모두에게 공개됩니다.':['We could not load server comments, so only comments saved in this browser are shown. Once the comments table is ready, they will be public to everyone.','サーバーコメントを読み込めなかったため、このブラウザに保存されたコメントのみ表示しています。コメントテーブルが準備できれば全員に公開されます。'],
     '뒤로가기':['Go back','戻る'], '좌석 배치도 예시':['Example seat chart','座席配置図の例'],
-    '당신의 최애는':['Is your favorite','あなたのお気に入りは'], '인가요?':['?','ですか？'],
+    '안녕하세요 배우':['Hello, actor','こんにちは、俳優'], '님':['','さん'],
     '직업':['Occupation','職業'], '공연 보러 가기':['Go see a show','公演を見に行く'],
     '응원 메시지와 함께 후원하는 기능이 준비 중이에요.':['Donating with a support message is coming soon.','応援メッセージと一緒に支援する機能を準備中です。'],
     '출연 중':['Now appearing','出演中'], '함께 출연 중':['Appearing together','共演中'],
@@ -755,7 +755,7 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132030`;
+      script.src = `${base}js/i18n-content.js?v=202612132035`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -5492,7 +5492,7 @@
         </span>
       </div>
       <div class="detail-wrap actor-detail-wrap">
-        <p class="actor-question">당신의 최애는 <span class="actor-accent-text">${esc(actor.name)}</span>인가요?</p>
+        <p class="actor-question">안녕하세요 배우 <span class="actor-accent-text">${esc(actor.name)}</span>님</p>
         <p class="actor-headline" data-actor-headline hidden></p>
         ${mine ? actorCustomizePanelHTML(actor) : ''}
         <div class="actor-card">
