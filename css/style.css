@@ -1520,3 +1520,238 @@ button.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3p
 @media(prefers-reduced-motion:reduce){.hero-slide{transition:opacity .2s}.hero-slide.active .hero-content{animation:none}}
 /* AI 버튼은 검색 등 오버레이 아래로 (패널 자체는 위에 유지) */
 #aiFab{z-index:90}
+
+/* ---------- AI 강화: 후속 질문 칩 ---------- */
+.ai-follow-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.ai-follow-chips button{padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:650;
+  color:rgba(245,245,247,.92);background:rgba(191,90,242,.18);border:1px solid rgba(191,90,242,.4);
+  cursor:pointer;transition:background .2s,transform .2s}
+.ai-follow-chips button:hover{background:rgba(191,90,242,.38);transform:translateY(-1px)}
+
+/* ---------- 배우 필모그래피 카테고리 ---------- */
+.filmography-summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filmography-chip{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:650;
+  color:rgba(245,245,247,.9);background:rgba(191,90,242,.14);border:1px solid rgba(191,90,242,.35)}
+.filmography-chip strong{color:var(--purple2,#d8b4fe)}
+.work-cat-section{margin:0 0 26px}
+.work-cat-section h4{display:flex;align-items:baseline;gap:8px;font-size:17px;font-weight:750;
+  letter-spacing:-.02em;margin:0 0 12px}
+.work-cat-section h4 span{font-size:12.5px;font-weight:650;color:var(--muted)}
+
+/* ---------- 관람 티켓 장르 테마 + 스토리 버튼 ---------- */
+.boarding-ticket{background:linear-gradient(135deg,#fbfbfd,#eceaf4)}
+.boarding-ticket:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,var(--ticket-theme,#17102c) 0%,transparent 42%),
+    radial-gradient(circle at 88% 12%,var(--ticket-accent,#bf5af2) 0%,transparent 34%);
+  opacity:.16}
+.ticket-pattern{position:absolute;right:196px;top:8px;font-size:92px;line-height:1;
+  color:var(--ticket-accent,#bf5af2);opacity:.14;pointer-events:none;font-weight:800}
+.ticket-genre-thriller .ticket-pattern,.ticket-genre-horror .ticket-pattern{transform:skewX(-14deg)}
+.ticket-genre-romance .ticket-pattern{font-size:76px}
+.ticket-main,.ticket-stub{position:relative;z-index:1}
+.ticket-brand strong{color:var(--ticket-accent,#7d3ff2)}
+.ticket-genre-chip{padding:4px 10px;border-radius:999px;color:#fff;background:var(--ticket-accent,#7d3ff2);
+  font-size:10.5px;letter-spacing:.04em;text-transform:none}
+.ticket-poster{box-shadow:0 14px 30px rgba(0,0,0,.28);border:2px solid color-mix(in srgb,var(--ticket-accent,#bf5af2) 55%,#fff)}
+.ticket-stars{color:var(--ticket-accent,#ff9f0a)}
+.ticket-story-btn{margin-top:4px;background:linear-gradient(135deg,var(--ticket-accent,#bf5af2),#7d3ff2);
+  color:#fff;border:0;min-height:40px;font-size:12.5px;position:relative;z-index:2}
+.ticket-story-btn:hover{filter:brightness(1.08)}
+.boarding-ticket .ticket-stub{padding-bottom:22px}
+.boarding-ticket:has(.ticket-delete) .ticket-stub{padding-bottom:64px}
+@media(max-width:760px){
+  .ticket-pattern{right:14px;top:6px;font-size:64px}
+  .boarding-ticket:has(.ticket-delete) .ticket-stub{padding-bottom:64px}
+  .ticket-story-btn{grid-column:1/-1}
+}
+
+/* ---------- 헤더: 햄버거 제거, 모바일 메뉴 링크 상시 표시 ---------- */
+.mobile-menu-btn{display:none!important}
+@media(max-width:880px){
+  .site-header{height:auto;min-height:var(--header);flex-wrap:wrap;gap:6px 14px;
+    padding:8px clamp(16px,4vw,28px) 10px}
+  .site-header .logo{order:1}
+  .site-header .header-actions{order:2;margin-left:auto}
+  .site-header .main-nav{order:3;position:static;display:flex;flex-direction:row;flex-wrap:nowrap;
+    width:100%;gap:22px;margin:0;padding:2px 2px 0;overflow-x:auto;scrollbar-width:none;
+    background:transparent;border:0;border-radius:0}
+  .site-header .main-nav::-webkit-scrollbar{display:none}
+  .site-header .main-nav a{padding:6px 0;white-space:nowrap;border-radius:0;background:transparent}
+  .site-header .main-nav a.active{background:transparent}
+  .site-header .main-nav a.active:after{display:block}
+  .site-header .nav-register{display:none}
+}
+
+/* ============================================================
+   모바일 최적화 레이어 (2026-12-13)
+   규칙 문서: ~/workspace/sseumup/MOBILE-RULES.md
+   - 기준 너비 360~430px, 터치 영역 44px, 입력 글자 16px(iOS 확대 방지)
+   - 새 기능은 이 레이어의 규칙을 따르고, 필요하면 여기에 모바일 보정을 추가한다
+   ============================================================ */
+
+/* 공통: 넘침·스크롤 전파 방지, 동적 뷰포트 높이 */
+html,body{overflow-x:clip;overscroll-behavior-y:none}
+main{min-height:100dvh}
+.hero{height:94svh}
+img,video,canvas,svg{max-width:100%}
+.overlay,#aiPanel,.ai-panel-messages,.terms-body,.auth-card,.detail-copy{
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.actor-strip,.recommend-strip,.segmented,.genre-side,.genre-year,
+.admin-table-wrap,.terms-table-wrap,.site-header .main-nav{
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+.actor-strip::-webkit-scrollbar,.recommend-strip::-webkit-scrollbar,
+.admin-table-wrap::-webkit-scrollbar,.terms-table-wrap::-webkit-scrollbar{display:none}
+.actor-strip,.recommend-strip{scroll-snap-type:x proximity}
+.actor-strip>* ,.recommend-strip>*{scroll-snap-align:start}
+.hero-slider{touch-action:pan-y}
+.auth-card,.terms-card{max-height:calc(100dvh - 48px)}
+
+/* 안전 영역 (노치·홈 인디케이터) — viewport-fit=cover 전제 */
+.site-header{padding-left:max(clamp(20px,4vw,44px),env(safe-area-inset-left));
+  padding-right:max(clamp(20px,4vw,44px),env(safe-area-inset-right))}
+#aiFab{right:calc(22px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom))}
+.notif-banner{top:calc(14px + env(safe-area-inset-top))}
+.toast{bottom:calc(28px + env(safe-area-inset-bottom))}
+#aiPanel{padding-bottom:calc(16px + env(safe-area-inset-bottom));
+  padding-right:calc(20px + env(safe-area-inset-right))}
+.footer{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+
+@media(max-width:880px){
+  /* iOS 입력 확대 방지: 모든 텍스트 입력 16px 이상 */
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not(#searchInput),
+  select,textarea{font-size:16px!important}
+  .field{min-height:48px}
+  select.field{appearance:none;-webkit-appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,rgba(245,245,247,.7) 50%),
+      linear-gradient(135deg,rgba(245,245,247,.7) 50%,transparent 50%);
+    background-position:calc(100% - 21px) 55%,calc(100% - 15px) 55%;
+    background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+
+  /* 터치 영역 44px */
+  .icon-btn,.site-header .icon-btn{height:44px;min-width:44px}
+  .btn-small{min-height:44px}
+  .header-register{min-height:44px}
+  .chip{min-height:44px;display:inline-flex;align-items:center}
+  .chip.small{min-height:44px}
+  .chip-genre{min-height:44px}
+  .fav-btn{width:44px;height:44px}
+  .close-btn,.modal-close,#aiPanelClose{width:44px;height:44px;display:grid;place-items:center;padding:0}
+  .modal-close{top:8px;right:8px}
+  .detail-back{min-height:44px;display:inline-flex;align-items:center}
+  .segmented button,.admin-tabs button{min-height:44px}
+  .choice-chip span,.genre-check span{min-height:44px;display:inline-flex;align-items:center}
+  .ai-panel-chips button,.ai-follow-chips button{min-height:44px;padding:10px 14px}
+  .keyword-list button{min-height:44px}
+  .auth-switch button{padding:10px 6px}
+  .consent-row{min-height:44px}
+  .consent-row label{min-height:44px}
+  .consent-row input[type=checkbox],.check-row input[type=checkbox]{
+    width:22px;height:22px;flex:none;accent-color:var(--purple)}
+  .check-row{min-height:44px}
+  .consent-view{padding:12px 4px}
+  .switch{width:56px;height:44px}
+  .switch i{top:6px;bottom:6px}
+  .switch i:after{top:2px}
+  .toggle-row{min-height:60px}
+  .hero-dot{width:30px;height:30px;background:transparent;position:relative;flex:none}
+  .hero-dot:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.35);transition:all .35s ease}
+  .hero-dot.active{width:30px;background:transparent}
+  .hero-dot.active:after{width:26px;background:#fff}
+  .hero-dots{gap:2px;bottom:calc(18px + env(safe-area-inset-bottom))}
+  .ticket-story-btn,.ticket-delete{min-height:44px}
+  .genre-side button{min-height:44px}
+  .result-item{min-height:60px}
+  .ai-result-card{min-height:64px}
+  .list-item{min-height:60px}
+
+  /* 헤더: 두 줄 고정, 액션 버튼이 넘치지 않게 */
+  .site-header{padding-top:calc(6px + env(safe-area-inset-top))}
+  .header-actions{gap:2px;flex:none}
+  .header-register{padding:0 13px;font-size:13px}
+  .profile-btn{padding:0 6px}
+  .site-header .main-nav a{min-height:44px;display:inline-flex;align-items:center}
+
+  /* 고정 요소가 콘텐츠를 가리지 않게 */
+  .footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom));width:calc(100vw - 32px)}
+  #aiFab{right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+
+  /* 오버레이·모달: 화면 안에 들어오게 */
+  .overlay{padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
+  .search-box,.modal-card,.taste-card{max-height:calc(100dvh - 28px);overflow-y:auto}
+  .auth-card,.terms-card{max-height:calc(100dvh - 28px)}
+  .taste-overlay{padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
+  .register-complete-overlay,.auth-prompt-overlay{align-items:center}
+  #showOverlay,#actorOverlay{padding:0}
+  .detail-topbar{padding-top:calc(8px + env(safe-area-inset-top))}
+  .detail-wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .detail-topbar-actions .btn-small{padding:0 13px}
+
+  /* 긴 글자·이메일 넘침 방지 */
+  .profile-main p,.list-item h3,.list-item p,.admin-detail-grid dd,
+  .detail-lead,.detail-body,.ai-msg,.notice-item h3{overflow-wrap:anywhere}
+  .list-main,.result-left,.ai-similar-copy,.ticket-main>div{min-width:0}
+  .section-head{flex-wrap:wrap}
+  .section-head .btn{flex:none}
+  .genre-heading{flex-wrap:wrap}
+  .today-copy{left:20px;right:20px;bottom:20px}
+  .today-copy h3{font-size:27px}
+  .admin-tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+  .admin-tabs button{flex:none;white-space:nowrap}
+  .admin-search .field{min-width:0}
+  .work-row>*{min-width:0}
+  .register-photo-col{margin:0 auto}
+  .taste-actor img{width:min(72px,100%);height:auto;aspect-ratio:1}
+  .cast-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+  .seat-map{padding:22px 10px}
+}
+
+@media(max-width:560px){
+  /* 히어로: 제목이 화면을 넘지 않게, 버튼은 한 줄씩 */
+  .hero{min-height:560px}
+  .hero h1{font-size:clamp(36px,11vw,52px);overflow-wrap:break-word;word-break:keep-all}
+  .hero-desc{font-size:15px}
+  .hero-actions .btn{flex:1 1 auto}
+  .hero-content{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .logo{font-size:17px}
+  .header-register{padding:0 11px;font-size:12.5px}
+  .actor-photo{min-height:420px}
+  .actor-info{padding:28px 20px}
+  .panel{padding:22px 18px}
+  .profile-main{padding:24px 20px 20px}
+  .detail-hero-inner{width:calc(100% - 36px)}
+  .detail-wrap{width:calc(100% - 36px)}
+  .detail-poster-frame{max-width:min(300px,100%)}
+  .register-form{padding:24px 18px}
+  .works-editor{padding:16px}
+  .register-actions{flex-direction:column-reverse}
+  .register-actions .btn{width:100%}
+  .auth-actions{grid-template-columns:1fr}
+  .auth-actions .btn{width:100%}
+  .search-input-row{gap:8px}
+  .search-input-row input{font-size:20px}
+  .search-pill{padding-left:18px}
+  .search-pill button{min-height:44px;padding:10px 16px}
+  .ai-panel-form button{width:48px;height:48px}
+  .notif-banner{width:calc(100vw - 20px)}
+  .ticket-fields{grid-template-columns:1fr 1fr}
+  .admin-review-main>img{width:120px}
+  .admin-work-card{grid-template-columns:76px 1fr;padding:14px}
+  .admin-work-card>img,.admin-work-empty{width:76px}
+  .show-meta h3{font-size:15px}
+  .genre-tile{height:210px}
+  .genre-tile span{left:14px;bottom:16px;font-size:20px}
+  .genre-tile small{left:42px;bottom:16px}
+}
+
+@media(max-width:380px){
+  .show-grid{gap:12px}
+  .actor-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:22px 10px}
+  .header-register .hr-short{display:none}
+  .header-register:after{content:"＋ 등록"}
+  .cast-grid{grid-template-columns:repeat(2,1fr)}
+  .ai-stat-grid{grid-template-columns:repeat(2,1fr)}
+  .ticket-main{grid-template-columns:72px 1fr;gap:14px;padding:16px}
+  .ticket-poster{width:72px}
+}
