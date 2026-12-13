@@ -117,7 +117,6 @@
     return `<footer class="footer"><div class="wrap">
       <div><strong>scene up</strong><br>공연과 배우, 그리고 당신의 취향을 연결합니다.</div>
       <div>Home · Genres · Actors · Mypage<br>씬업 기획 디자인 기반 웹사이트</div>
-      <p class="fine">공연 정보는 NOL 티켓(인터파크 티켓), 영화 정보는 극장·KOBIS 공개 자료의 2026.12.13 수집 시점 기준이며, 실제 일정·가격·좌석은 예매처에서 확인해주세요. 배우 프로필 정보는 공개 인물정보를 바탕으로 정리했습니다.</p>
     </div></footer>`;
   }
   function updateHeaderUser() {
@@ -327,7 +326,6 @@
         ${reserveSection}
         ${!show.isMovie && extra.cancelPolicy?detailSection('취소 · 환불 규정', `<p class="detail-body">${extra.cancelPolicy}</p>`):''}
         ${!show.isMovie?detailSection('장소', infoGrid([['공연장', show.venue],['주소', extra.venueAddress]])):''}
-        <p class="detail-source">공연·영화 정보는 2026.12.13 수집 시점 기준입니다. 일정·가격·좌석은 예매처에서 최종 확인해주세요.</p>
       </div>
     </article>`;
     openOverlay('#showOverlay');
