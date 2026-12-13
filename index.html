@@ -10,12 +10,12 @@
 <body data-page="home">
 <main>
   <section class="hero">
-    <img class="hero-bg" src="assets/hero.png" alt="뮤지컬 알라딘 공연 장면">
+    <img class="hero-bg" src="assets/poster-phantom-of-the-opera.jpg" alt="뮤지컬 오페라의 유령">
     <div class="hero-content">
-      <span class="hero-badge">한국 최초 공연</span>
-      <h1>뮤지컬 알라딘<small>ALADDIN</small></h1>
-      <p class="hero-lead">전 세계를 누비는 거대한 블록버스터! 마침내 성사된 한국 최초 공연!</p>
-      <p class="hero-desc">아름다운 로맨스와 진실된 우정, 대담한 여정의 시작. 머나먼 사막 속 왕국 아그라바, 램프가 숨겨진 신비의 동굴. 세 가지 소원을 들어주는 ‘지니’. 밤하늘을 누비는 양탄자까지 무대 위 마법처럼 펼쳐지는 원작 속 명장면의 향연!</p>
+      <span class="hero-badge">40주년 스페셜 시즌</span>
+      <h1>오페라의 유령<small>THE PHANTOM OF THE OPERA</small></h1>
+      <p class="hero-lead">40주년 스페셜 시즌으로 돌아온 앤드루 로이드 웨버의 대표작</p>
+      <p class="hero-desc">파리 오페라 하우스 지하에 숨어 사는 유령과 소프라노 크리스틴의 비극적 사랑. 블루스퀘어 우리은행홀에서 2026.12.18부터 만나보세요.</p>
       <div class="hero-actions">
         <button class="btn btn-primary" id="heroPlayBtn">▶ Play</button>
         <button class="btn btn-ghost" id="heroInfoBtn">More info</button>
@@ -25,9 +25,9 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Today</p><h2>오늘의 공연</h2><p class="section-sub">오늘 무대에 오르는 공연을 시간순으로 만나보세요.</p></div><a class="btn btn-ghost btn-small" href="genres.html">전체 공연 보기</a></div>
+      <div class="section-head"><div><p class="eyebrow">Today</p><h2>오늘의 공연</h2><p class="section-sub">지금 예매 중인 공연을 순위별로 만나보세요. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">전체 공연 보기</a></div>
       <div class="today-strip">
-        <article class="today-main"><img src="assets/hero.png" alt="뮤지컬 알라딘"><div class="today-copy"><p class="eyebrow">오늘 19:30 · 샤롯데씨어터</p><h3>뮤지컬 알라딘</h3><p>무대 위 마법처럼 펼쳐지는 원작 속 명장면의 향연</p><button class="btn btn-primary btn-small" id="todayMainBtn">상세 보기</button></div></article>
+        <article class="today-main"><img src="assets/poster-phantom-of-the-opera.jpg" alt="뮤지컬 오페라의 유령"><div class="today-copy"><p class="eyebrow">블루스퀘어 우리은행홀 · 2026.12.18 ~ 2027.02.28</p><h3>오페라의 유령</h3><p>40주년 스페셜 시즌으로 돌아온 앤드루 로이드 웨버의 대표작</p><button class="btn btn-primary btn-small" id="todayMainBtn">상세 보기</button></div></article>
         <div class="today-list" id="todayList"></div>
       </div>
     </div>
@@ -38,6 +38,13 @@
       <div class="section-head"><div><p class="eyebrow">Ranking</p><h2>Top 10</h2><p class="section-sub">지금 가장 사랑받는 공연을 순위별로 모았습니다.</p></div></div>
       <div class="chips" id="genreChips" style="margin-bottom:24px"></div>
       <div class="show-grid" id="topGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Actors</p><h2>뮤지컬 배우</h2><p class="section-sub">한국 뮤지컬·연극 배우 202명을 만나고, 당신의 최애를 등록해보세요.</p></div><a class="btn btn-ghost btn-small" href="actors.html">전체 배우 보기</a></div>
+      <div class="actor-strip" id="homeActors"></div>
     </div>
   </section>
 </main>

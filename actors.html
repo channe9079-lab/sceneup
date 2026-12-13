@@ -2,19 +2,28 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Actors | scene up</title><meta name="description" content="씬업 배우 페이지">
+  <title>Actors | scene up</title><meta name="description" content="씬업 뮤지컬 배우 페이지">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="actors">
 <main>
   <section class="actor-stage">
     <div class="wrap">
+      <p class="eyebrow">Scene Up Artists</p>
       <h1>ARTIST</h1>
-      <div class="search-pill"><input id="actorSearchInput" type="search" placeholder="찾으시는 아티스트가 있으신가요?" aria-label="배우 검색"><button id="actorSearchBtn" type="button">검색</button></div>
-      <div class="actor-orbits" id="actorOrbits"></div>
-      <div class="actor-progress"><i id="actorProgressBar"></i></div>
-      <p class="actor-question" id="actorQuestion">당신의 최애는 누구인가요?</p>
-      <p style="color:var(--muted)">배우에 마우스를 가져다 대거나 클릭해보세요. Scene UP에게 알려주세요!</p>
+      <p class="lead">한국 뮤지컬·연극 배우 202명을 한곳에 모았습니다.<br>검색·초성·성별 필터로 찾고, 배우를 선택하면 프로필과 대표작을 확인할 수 있어요.</p>
+      <div class="search-pill"><input id="actorSearchInput" type="search" placeholder="찾으시는 배우가 있으신가요?" aria-label="배우 검색"><button id="actorSearchBtn" type="button">검색</button></div>
+      <div class="actor-filters" id="actorFilters">
+        <button class="chip active" data-filter="all" type="button">전체</button>
+        <button class="chip" data-filter="male" type="button">남자 배우</button>
+        <button class="chip" data-filter="female" type="button">여자 배우</button>
+        <button class="chip" data-filter="fav" type="button">♥ 최애 배우</button>
+      </div>
+      <div class="actor-initials" id="actorInitials" aria-label="초성 필터"></div>
+      <p class="actor-count" id="actorCount"></p>
+      <div class="actor-grid" id="actorGrid"></div>
+      <button class="btn btn-ghost" id="actorMoreBtn" type="button" style="display:none">배우 더 보기</button>
+      <p class="actor-question" id="actorQuestion" style="font-weight:800;margin-top:26px">당신의 최애는 누구인가요?</p>
     </div>
   </section>
   <section class="wrap actor-detail" id="actorDetail"></section>
