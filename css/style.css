@@ -2808,3 +2808,10 @@ fieldset.actor-customize-field{border:0;padding:0}
   .upload-grid{grid-template-columns:1fr 1fr}
   .detail-wrap{width:calc(100% - 40px)}
 }
+
+/* 모바일 헤더: 메뉴 뒤 검은 상자 제거 (2026-12-13)
+   옛 드롭다운 메뉴의 backdrop-filter가 남아 헤더 위에 검은 박스로 보이던 문제 */
+@media(max-width:880px){
+  .site-header .main-nav{background:transparent;border:0;border-radius:0;box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+}
