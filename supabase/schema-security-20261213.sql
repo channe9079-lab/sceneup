@@ -14,6 +14,8 @@
 --  4) 배우 페이지 꾸미기를 아무 배우 페이지에나 먼저 등록해 차지하는 문제
 --     -> 승인된 연결/승인된 배우 신청 소유자만 저장·수정.
 --  5) 문의(inquiries) 삽입 시 status/answer를 위조하는 문제와 과도한 길이.
+--  7) profiles 직접 삽입으로 제작사 승인·쿠폰·배우 연결 자가 부여 (7절)
+--  8) 후기·관람·예매·찜 텍스트 길이·범위 상한 (8절)
 --  6) 회원 탈퇴 시 로그인 계정(auth.users)이 남아 되살아나는 문제
 --     -> delete_my_account() RPC로 본인 계정까지 삭제.
 
@@ -281,6 +283,110 @@ begin
           and char_length(work_id) between 1 and 100
         )
     $p$;
+  end if;
+end $$;
+
+-- ------------------------------------------------------------
+-- 7. profiles 직접 삽입 시 권한 자가 부여 차단 (2026-12-14 추가)
+--    가입 트리거가 만든 프로필을 지운 뒤 직접 insert하면 기존 정책은
+--    role/points만 막아서 coupons·producer_status='approved'·
+--    claimed_actor_*를 스스로 넣을 수 있었습니다. 로그인 회원의 직접
+--    삽입은 안전한 기본값으로 강제합니다. (가입 트리거 경로는
+--    auth.uid()가 없어 영향 없음, 관리자 삽입도 그대로)
+-- ------------------------------------------------------------
+do $$
+declare
+  extra text := '';
+begin
+  if exists (select 1 from information_schema.columns
+             where table_schema = 'public' and table_name = 'profiles'
+               and column_name = 'producer_status') then
+    extra := extra || '
+      new.producer_status        := case when new.member_type = ''producer''
+                                         then ''pending'' end;
+      new.producer_reject_reason := '''';
+      new.producer_reviewed_at   := null;';
+  end if;
+  if exists (select 1 from information_schema.columns
+             where table_schema = 'public' and table_name = 'profiles'
+               and column_name = 'claimed_actor_id') then
+    extra := extra || '
+      new.claimed_actor_id       := null;
+      new.claimed_actor_name     := '''';
+      new.actor_claim_status     := null;';
+  end if;
+
+  execute format($f$
+    create or replace function public.guard_profile_insert()
+    returns trigger
+    language plpgsql
+    security definer
+    set search_path = public
+    as $q$
+    begin
+      -- 표시용 텍스트 길이 상한 (가입 메타데이터 경유 포함, 화면 maxlength보다 넉넉히)
+      new.name     := left(new.name, 100);
+      new.nickname := left(new.nickname, 100);
+      new.phone    := left(new.phone, 30);
+      new.region   := left(new.region, 100);
+      if auth.uid() is not null and not public.is_admin() then
+        new.role       := 'member';
+        new.points     := 0;
+        new.coupons    := '[]'::jsonb;
+        new.created_at := now();%s
+      end if;
+      return new;
+    end;
+    $q$
+  $f$, extra);
+
+  execute 'drop trigger if exists trg_profiles_guard_insert on public.profiles';
+  execute 'create trigger trg_profiles_guard_insert
+             before insert on public.profiles
+             for each row execute function public.guard_profile_insert()';
+end $$;
+
+-- ------------------------------------------------------------
+-- 8. 본인 기록(후기·관람·예매·찜) 길이·범위 상한 (2026-12-14 추가)
+--    직접 API로 거대한 텍스트를 넣어 저장 공간·관리자 화면을
+--    부풀리는 것을 막습니다. 기존 행은 건드리지 않고, 이후
+--    insert/update에만 적용되는 check 제약입니다.
+-- ------------------------------------------------------------
+do $$
+begin
+  if to_regclass('public.reviews') is not null
+     and not exists (select 1 from pg_constraint
+                     where conname = 'reviews_content_len') then
+    execute 'alter table public.reviews add constraint reviews_content_len
+             check (char_length(coalesce(content, '''')) <= 2000
+                and char_length(work_id) <= 100
+                and char_length(coalesce(work_title, '''')) <= 200) not valid';
+  end if;
+  if to_regclass('public.watched') is not null
+     and not exists (select 1 from pg_constraint
+                     where conname = 'watched_text_len') then
+    execute 'alter table public.watched add constraint watched_text_len
+             check (char_length(coalesce(comment, '''')) <= 2000
+                and char_length(coalesce(work_id, '''')) <= 100
+                and char_length(coalesce(work_title, '''')) <= 200
+                and char_length(coalesce(venue, '''')) <= 200
+                and char_length(coalesce(seat, '''')) <= 100) not valid';
+  end if;
+  if to_regclass('public.reservations') is not null
+     and not exists (select 1 from pg_constraint
+                     where conname = 'reservations_bounds') then
+    execute 'alter table public.reservations add constraint reservations_bounds
+             check (qty between 1 and 100
+                and (amount is null or amount between 0 and 100000000)
+                and char_length(work_id) <= 100
+                and char_length(coalesce(work_title, '''')) <= 200
+                and char_length(coalesce(seat_grade, '''')) <= 100) not valid';
+  end if;
+  if to_regclass('public.favorites') is not null
+     and not exists (select 1 from pg_constraint
+                     where conname = 'favorites_target_len') then
+    execute 'alter table public.favorites add constraint favorites_target_len
+             check (char_length(target_id) <= 100) not valid';
   end if;
 end $$;
 
