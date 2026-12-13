@@ -2730,12 +2730,13 @@ fieldset.actor-customize-field{border:0;padding:0}
 .recent-keyword-item{display:flex;align-items:center;gap:2px}
 .recent-keyword-item>button:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .recent-keyword-remove{flex:0 0 auto;width:44px;min-height:44px;color:var(--muted);font-size:18px;line-height:1}
-.popular-slider{position:relative;height:48px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.04)}
-.popular-track{display:flex;flex-direction:column;will-change:transform}
-.popular-slide{display:flex;align-items:center;gap:10px;height:48px;min-height:48px;padding:0 84px 0 14px;text-align:left;color:rgba(245,245,247,.94);font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.popular-slider{position:relative;height:48px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.04);touch-action:pan-y;overscroll-behavior-x:contain}
+.popular-track{display:flex;flex-direction:row;height:100%;will-change:transform}
+.popular-slide{flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:10px;height:48px;min-height:48px;padding:0 96px 0 14px;text-align:left;color:rgba(245,245,247,.94);font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden}
 .popular-slide:hover{background:rgba(255,255,255,.07)}
+.popular-keyword{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .popular-rank{flex:0 0 auto;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--purple);color:#fff;font-size:12px;font-weight:800}
 .popular-slider-controls{position:absolute;top:50%;right:6px;transform:translateY(-50%);display:flex;gap:2px}
-.popular-slider-controls button{width:36px;height:44px;color:var(--muted);font-size:22px;line-height:1;border-radius:10px}
+.popular-slider-controls button{width:44px;height:44px;color:var(--muted);font-size:22px;line-height:1;border-radius:10px}
 .popular-slider-controls button:hover{background:rgba(255,255,255,.09);color:#fff}
 @media (prefers-reduced-motion:reduce){.popular-track{transition:none!important}}
