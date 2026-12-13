@@ -1,0 +1,240 @@
+-- 씬업 개인정보·보안 강화 (2026-12-13)
+-- Supabase SQL Editor에서 이 파일 전체를 실행하세요. 재실행해도 안전합니다.
+-- 전제: schema.sql 실행 완료. actor_claims / actor_page_customizations /
+-- inquiries 테이블이 없으면 해당 부분은 건너뜁니다.
+--
+-- 막는 것:
+--  1) 배우 본인 확인(actor_claims) 자가 승인: 브라우저가 계산한 match_score로
+--     status='approved'를 직접 넣을 수 있던 문제 -> 신청은 pending만 허용,
+--     승인은 관리자만.
+--  2) 승인된 배우 연결 전체 조회 시 다른 회원의 생년월일·이메일·이름까지
+--     보이던 문제 -> 본인·관리자만 조회, 중복 확인은 최소 정보 RPC로.
+--  3) profiles.claimed_actor_* / member_type을 본인이 직접 바꿔 배우·제작사
+--     권한을 얻는 문제 -> 일반 회원은 되돌림(관리자만 변경).
+--  4) 배우 페이지 꾸미기를 아무 배우 페이지에나 먼저 등록해 차지하는 문제
+--     -> 승인된 연결/승인된 배우 신청 소유자만 저장·수정.
+--  5) 문의(inquiries) 삽입 시 status/answer를 위조하는 문제와 과도한 길이.
+--  6) 회원 탈퇴 시 로그인 계정(auth.users)이 남아 되살아나는 문제
+--     -> delete_my_account() RPC로 본인 계정까지 삭제.
+
+-- ------------------------------------------------------------
+-- 1. 회원 탈퇴 RPC (본인만, 최종 관리자는 실수 방지 위해 차단)
+-- ------------------------------------------------------------
+create or replace function public.delete_my_account()
+returns boolean
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  my_id uuid := auth.uid();
+  my_email text;
+begin
+  if my_id is null then
+    raise exception 'not logged in';
+  end if;
+  select lower(email) into my_email from auth.users where id = my_id;
+  if my_email = 'channe9079@gmail.com' then
+    raise exception 'the super admin account cannot be deleted here';
+  end if;
+
+  -- user_id가 set null인 신청 기록은 소유자 이메일 기준으로 함께 지웁니다.
+  if to_regclass('public.actor_applications') is not null then
+    delete from public.actor_applications
+      where user_id = my_id or lower(coalesce(owner_email, '')) = my_email;
+  end if;
+  if to_regclass('public.show_applications') is not null then
+    delete from public.show_applications
+      where user_id = my_id or lower(coalesce(owner_email, '')) = my_email;
+  end if;
+  if to_regclass('public.inquiries') is not null then
+    delete from public.inquiries where user_id = my_id;
+  end if;
+
+  -- auth 계정 삭제: profiles·favorites·reservations·reviews·watched·
+  -- tastes·comments·actor_claims·actor_page_customizations 등
+  -- on delete cascade 기록이 함께 삭제됩니다.
+  delete from auth.users where id = my_id;
+  return true;
+end;
+$$;
+
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
+
+-- ------------------------------------------------------------
+-- 2. actor_claims: 자가 승인 차단 + 조회 최소화
+-- ------------------------------------------------------------
+do $$
+begin
+  if to_regclass('public.actor_claims') is null then
+    raise notice 'actor_claims 없음: 건너뜀';
+    return;
+  end if;
+
+  -- 중복 연결 확인용 최소 정보 RPC (actor_key + 소유자 id만)
+  execute $f$
+    create or replace function public.approved_actor_claim_keys()
+    returns table (actor_key text, user_id uuid)
+    language sql
+    stable
+    security definer
+    set search_path = public
+    as $q$
+      select actor_key, user_id
+      from public.actor_claims
+      where status = 'approved'
+    $q$
+  $f$;
+  execute 'revoke all on function public.approved_actor_claim_keys() from public, anon';
+  execute 'grant execute on function public.approved_actor_claim_keys() to authenticated';
+
+  execute 'drop policy if exists "actor_claims_select" on public.actor_claims';
+  execute $p$
+    create policy "actor_claims_select"
+      on public.actor_claims for select to authenticated
+      using (user_id = auth.uid() or public.is_admin())
+  $p$;
+
+  execute 'drop policy if exists "actor_claims_insert_own" on public.actor_claims';
+  execute $p$
+    create policy "actor_claims_insert_own"
+      on public.actor_claims for insert to authenticated
+      with check (
+        public.is_admin()
+        or (user_id = auth.uid() and status = 'pending')
+      )
+  $p$;
+end $$;
+
+-- ------------------------------------------------------------
+-- 3. profiles 보호 필드 확장 (claimed_actor_*, member_type 포함)
+--    존재하는 컬럼만 골라 보호 함수를 다시 만듭니다.
+-- ------------------------------------------------------------
+do $$
+declare
+  extra text := '';
+begin
+  if exists (select 1 from information_schema.columns
+             where table_schema = 'public' and table_name = 'profiles'
+               and column_name = 'producer_status') then
+    extra := extra || '
+    new.producer_status        := old.producer_status;
+    new.producer_reject_reason := old.producer_reject_reason;
+    new.producer_reviewed_at   := old.producer_reviewed_at;';
+  end if;
+  if exists (select 1 from information_schema.columns
+             where table_schema = 'public' and table_name = 'profiles'
+               and column_name = 'claimed_actor_id') then
+    extra := extra || '
+    new.claimed_actor_id       := old.claimed_actor_id;
+    new.claimed_actor_name     := old.claimed_actor_name;
+    new.actor_claim_status     := old.actor_claim_status;';
+  end if;
+  if exists (select 1 from information_schema.columns
+             where table_schema = 'public' and table_name = 'profiles'
+               and column_name = 'member_type') then
+    extra := extra || '
+    new.member_type            := old.member_type;';
+  end if;
+
+  execute format($f$
+    create or replace function public.protect_profile_fields()
+    returns trigger
+    language plpgsql
+    security definer
+    set search_path = public
+    as $q$
+    begin
+      if auth.uid() is not null and not public.is_admin() then
+        new.id         := old.id;
+        new.email      := old.email;
+        new.role       := old.role;
+        new.points     := old.points;
+        new.coupons    := old.coupons;
+        new.created_at := old.created_at;%s
+      end if;
+      return new;
+    end;
+    $q$
+  $f$, extra);
+
+  execute 'drop trigger if exists trg_profiles_protect on public.profiles';
+  execute 'create trigger trg_profiles_protect
+             before update on public.profiles
+             for each row execute function public.protect_profile_fields()';
+  execute 'drop trigger if exists trg_protect_profile_fields on public.profiles';
+  execute 'create trigger trg_protect_profile_fields
+             before update on public.profiles
+             for each row execute function public.protect_profile_fields()';
+end $$;
+
+-- ------------------------------------------------------------
+-- 4. actor_page_customizations: 승인된 소유자만 저장·수정
+-- ------------------------------------------------------------
+do $$
+declare
+  owns text;
+begin
+  if to_regclass('public.actor_page_customizations') is null then
+    raise notice 'actor_page_customizations 없음: 건너뜀';
+    return;
+  end if;
+
+  owns := 'public.is_admin()';
+  if to_regclass('public.actor_claims') is not null then
+    owns := owns || '
+      or exists (select 1 from public.actor_claims c
+                 where c.actor_key = actor_page_customizations.actor_key
+                   and c.user_id = auth.uid() and c.status = ''approved'')';
+  end if;
+  if to_regclass('public.actor_applications') is not null then
+    owns := owns || '
+      or exists (select 1 from public.actor_applications a
+                 where a.id::text = actor_page_customizations.actor_key
+                   and a.user_id = auth.uid() and a.status = ''approved'')';
+  end if;
+
+  execute 'drop policy if exists "actor_customize_insert_own" on public.actor_page_customizations';
+  execute format($p$
+    create policy "actor_customize_insert_own"
+      on public.actor_page_customizations for insert to authenticated
+      with check (user_id = auth.uid() and (%s))
+  $p$, owns);
+
+  execute 'drop policy if exists "actor_customize_update_own" on public.actor_page_customizations';
+  execute format($p$
+    create policy "actor_customize_update_own"
+      on public.actor_page_customizations for update to authenticated
+      using (user_id = auth.uid() or public.is_admin())
+      with check (public.is_admin() or (user_id = auth.uid() and (%s)))
+  $p$, owns);
+end $$;
+
+-- ------------------------------------------------------------
+-- 5. inquiries: 상태·답변 위조 차단 + 길이 제한
+-- ------------------------------------------------------------
+do $$
+begin
+  if to_regclass('public.inquiries') is null then
+    raise notice 'inquiries 없음: 건너뜀';
+    return;
+  end if;
+  execute 'drop policy if exists "inquiries_insert_any" on public.inquiries';
+  execute $p$
+    create policy "inquiries_insert_any"
+      on public.inquiries for insert to anon, authenticated
+      with check (
+        (user_id is null or user_id = auth.uid())
+        and status = 'pending'
+        and coalesce(answer, '') = ''
+        and answered_at is null
+        and char_length(btrim(title)) between 1 and 120
+        and char_length(btrim(body)) between 1 and 3000
+        and char_length(coalesce(email, '')) <= 200
+        and char_length(coalesce(name, '')) <= 50
+        and char_length(coalesce(contact, '')) <= 100
+        and char_length(coalesce(category, '')) <= 50
+      )
+  $p$;
+end $$;
