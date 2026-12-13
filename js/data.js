@@ -16100,6 +16100,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Believer",
       "title": "독전"
+    },
+    {
+      "cast": [
+        "류준열",
+        "유지태",
+        "조우진",
+        "원진아"
+      ],
+      "desc": "부자가 되고 싶었던 신입 주식 브로커, 검은 돈의 설계자와 손잡는다.",
+      "director": "박누리",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "money-2019",
+      "linkUrl": "",
+      "long": "여의도 증권가에 입성한 신입 브로커 조일현이 주가 조작의 설계자 번호표와 손잡고 큰돈을 만지다 금융감독원의 추적을 받는 이야기입니다. 박누리 감독의 2019년 작품으로 약 338만 관객을 기록했습니다.",
+      "poster": "assets/movie-money-2019.jpg",
+      "releaseDate": "2019.03.20",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Money",
+      "title": "돈"
+    },
+    {
+      "cast": [
+        "조정석",
+        "이주명",
+        "한선화",
+        "신승호"
+      ],
+      "desc": "스타 파일럿에서 실직자로, 여동생 행세로 재취업에 성공한 남자의 이중생활.",
+      "director": "김한결",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "pilot-2024",
+      "linkUrl": "",
+      "long": "하루아침에 직장을 잃은 스타 파일럿 한정우가 여동생 한정미로 변신해 항공사에 재취업하면서 벌어지는 소동을 그린 코미디입니다. 김한결 감독의 2024년 작품으로 약 472만 관객을 기록했습니다.",
+      "poster": "assets/movie-pilot-2024.jpg",
+      "releaseDate": "2024.07.31",
+      "runtime": "111분",
+      "status": "상영 종료",
+      "subGenre": [
+        "blackcomedy",
+        "modern"
+      ],
+      "subtitle": "Pilot",
+      "title": "파일럿"
+    },
+    {
+      "cast": [
+        "이선균",
+        "김민희",
+        "조성하",
+        "송하윤"
+      ],
+      "desc": "사라진 약혼녀, 이름도 가족도 모두 가짜였다.",
+      "director": "변영주",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "helpless-2012",
+      "linkUrl": "",
+      "long": "결혼을 앞둔 약혼녀 선영이 흔적 없이 사라지자 문호가 형사 출신 사촌과 함께 그녀의 정체를 추적하는 미스터리입니다. 미야베 미유키 소설 원작, 변영주 감독의 2012년 작품으로 약 244만 관객을 기록했습니다.",
+      "poster": "assets/movie-helpless-2012.jpg",
+      "releaseDate": "2012.03.08",
+      "runtime": "117분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "classic"
+      ],
+      "subtitle": "Helpless",
+      "title": "화차"
+    },
+    {
+      "cast": [
+        "김윤석",
+        "주지훈",
+        "진선규",
+        "문정희"
+      ],
+      "desc": "수감된 살인범의 추가 살인 자백, 형사는 증거를 찾아 나선다.",
+      "director": "김태균",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "dark-figure-crime-2018",
+      "linkUrl": "",
+      "long": "부산에서 실제로 일어난 암수범죄를 모티브로, 살인범 강태오의 추가 자백을 믿고 증거를 찾아 나서는 형사 김형민의 집념을 그린 범죄 실화극입니다. 김태균 감독의 2018년 작품으로 약 379만 관객을 기록했습니다.",
+      "poster": "assets/movie-dark-figure-crime-2018.jpg",
+      "releaseDate": "2018.10.03",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "biography"
+      ],
+      "subtitle": "Dark Figure of Crime",
+      "title": "암수살인"
+    },
+    {
+      "cast": [
+        "유아인",
+        "김윤석",
+        "이자스민",
+        "강별"
+      ],
+      "desc": "옆집에 사는 담임 선생님 때문에 내 인생이 꼬이기 시작했다.",
+      "director": "이한",
+      "genre": "drama",
+      "genreLabel": "드라마 · 성장",
+      "grade": "12세이상관람가",
+      "id": "punch-2011",
+      "linkUrl": "",
+      "long": "가난한 집안의 고등학생 완득이와 옆집에 사는 오지랖 담임 동주가 부딪히며 서로를 이해해 가는 성장 드라마입니다. 김려령 소설 원작, 이한 감독의 2011년 작품으로 약 531만 관객을 기록했습니다.",
+      "poster": "assets/movie-punch-2011.jpg",
+      "releaseDate": "2011.10.20",
+      "runtime": "107분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "healing"
+      ],
+      "subtitle": "Punch",
+      "title": "완득이"
+    },
+    {
+      "cast": [
+        "안서현",
+        "틸다 스윈턴",
+        "폴 다노",
+        "변희봉"
+      ],
+      "desc": "10년을 함께 자란 슈퍼돼지 옥자를 지키려는 소녀 미자의 모험.",
+      "director": "봉준호",
+      "genre": "fantasy",
+      "genreLabel": "액션 · 모험 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "okja-2017",
+      "linkUrl": "",
+      "long": "산골 소녀 미자가 거대 기업에 끌려간 반려 슈퍼돼지 옥자를 구하기 위해 뉴욕까지 쫓아가는 이야기입니다. 봉준호 감독의 2017년 작품으로 칸영화제 경쟁 부문에 초청됐습니다.",
+      "poster": "assets/movie-okja-2017.jpg",
+      "releaseDate": "2017.06.29",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "family"
+      ],
+      "subtitle": "Okja",
+      "title": "옥자"
+    },
+    {
+      "cast": [
+        "김다미",
+        "조민수",
+        "박희순",
+        "최우식"
+      ],
+      "desc": "기억을 잃은 소녀 자윤 앞에 의문의 사람들이 나타나기 시작한다.",
+      "director": "박훈정",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 액션",
+      "grade": "15세이상관람가",
+      "id": "witch-2018",
+      "linkUrl": "",
+      "long": "어린 시절 의문의 시설에서 탈출해 평범하게 자란 자윤이 방송 출연 이후 정체불명의 인물들의 표적이 되는 미스터리 액션입니다. 박훈정 감독의 2018년 작품으로 약 319만 관객을 기록했습니다.",
+      "poster": "assets/movie-witch-2018.jpg",
+      "releaseDate": "2018.06.27",
+      "runtime": "125분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "action"
+      ],
+      "subtitle": "The Witch: Part 1. The Subversion",
+      "title": "마녀"
+    },
+    {
+      "cast": [
+        "조인성",
+        "천호진",
+        "남궁민",
+        "이보영"
+      ],
+      "desc": "조직의 말단 병두, 한 번의 기회로 인생을 바꾸려 한다.",
+      "director": "유하",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 누아르 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "dirty-carnival-2006",
+      "linkUrl": "",
+      "long": "가족을 먹여 살리려 조직에 몸담은 말단 조폭 병두가 보스의 제안을 받아들이며 점점 더 깊은 어둠으로 빠져드는 누아르입니다. 유하 감독의 2006년 작품으로 약 205만 관객을 기록했습니다.",
+      "poster": "assets/movie-dirty-carnival-2006.jpg",
+      "releaseDate": "2006.06.15",
+      "runtime": "141분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "classic"
+      ],
+      "subtitle": "A Dirty Carnival",
+      "title": "비열한 거리"
     }
   ],
   "actors": [
