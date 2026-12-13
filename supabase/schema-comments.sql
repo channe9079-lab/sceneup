@@ -16,6 +16,11 @@ create table if not exists public.comments (
 
 alter table public.comments enable row level security;
 
+-- RLS 정책만으로는 부족합니다. 테이블 권한(GRANT)이 없으면 anon 조회가
+-- 42501 permission denied로 막혀 서버 댓글이 누구에게도 보이지 않습니다.
+grant select on public.comments to anon, authenticated;
+grant insert, delete on public.comments to authenticated;
+
 drop policy if exists "comments_select_any" on public.comments;
 create policy "comments_select_any"
   on public.comments for select to anon, authenticated
