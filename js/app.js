@@ -772,7 +772,7 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132205`;
+      script.src = `${base}js/i18n-content.js?v=202612132210`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -2585,11 +2585,15 @@
     const user = getUser(); if (!user) return [];
     const hidden = hiddenNotificationIds();
     const myActorIds = myCustomActors().map(a => a.id);
+    // 로컬 알림은 이메일, DB 알림은 회원 UUID(user_id)를 targetId로 씁니다.
+    // 가입 트리거가 만든 환영 알림도 UUID 대상이라 둘 다 본인으로 인정해야 합니다.
+    const uid = user.id || dbUserId();
+    const isMine = n => n.targetId === user.email || (!!uid && n.targetId === uid);
     return notifications().filter(n => !hidden.has(n.id) && !isBroadcastBeforeJoin(n) && (
       n.targetType === 'all-members' ||
-      (n.targetType === 'member' && n.targetId === user.email) ||
+      (n.targetType === 'member' && isMine(n)) ||
       (n.targetType === 'all-actors' && myActorIds.length > 0) ||
-      (n.targetType === 'actor' && myActorIds.includes(n.targetId))));
+      (n.targetType === 'actor' && (isMine(n) || myActorIds.includes(n.targetId)))));
   }
   // 알림 클릭은 페이지 이동이 아니라 현재 화면에서 내용을 펼치는 동작입니다.
   // 이동 링크가 있으면 펼친 내용 안 작은 '바로가기' 버튼으로만 제공합니다.
@@ -2704,6 +2708,37 @@
     if (!next) return;
     try { sessionStorage.setItem('sceneup:notifBannerShown', JSON.stringify([...shown, next.id])); } catch {}
     setTimeout(() => showNotificationBanner(next), 700);
+  }
+  // 회원가입 직후 환영 알림을 보장합니다.
+  // 보통은 DB 가입 트리거가 만든 알림을 동기화해 보여주고, 동기화에서 빠졌으면
+  // 로컬 알림으로라도 즉시 배너·알림함·배지에 표시합니다.
+  function ensureWelcomeNotification(account = {}) {
+    const user = getUser(); if (!user) return null;
+    const welcome = myNotifications().find(n => n.title === '회원가입을 환영합니다');
+    if (welcome) {
+      updateNotificationBadge();
+      if (!isNotificationRead(welcome)) {
+        let shown = [];
+        try { shown = JSON.parse(sessionStorage.getItem('sceneup:notifBannerShown') || '[]'); } catch {}
+        if (!shown.includes(welcome.id)) {
+          try {
+            sessionStorage.setItem('sceneup:notifBannerShown',
+              JSON.stringify([...shown, welcome.id]));
+          } catch {}
+          setTimeout(() => showNotificationBanner(welcome), 700);
+        }
+      }
+      return welcome;
+    }
+    const nickname = account.nickname || user.nickname || user.name || '회원';
+    const memberType = account.memberType || user.memberType;
+    return sendNotification({
+      title:'회원가입을 환영합니다',
+      body: memberType === 'producer'
+        ? '씬업에 오신 것을 환영합니다. 제작사 승인 검토가 끝나면 Upload에서 공연을 올릴 수 있어요.'
+        : `${nickname}님, 씬업에 오신 것을 환영합니다. 좋아하는 공연과 배우를 골라 맞춤 추천을 받아보세요.`,
+      targetType:'member', targetId:user.email, link:'mypage.html'
+    });
   }
 
   // ---------- 알림 종 패널 ----------
@@ -4155,6 +4190,7 @@
           });
           toast(`${account?.nickname || step1.nickname}님, 씬업에 오신 것을 환영합니다.`);
           closeOverlays(); refreshDynamic(); rerenderAfterSync();
+          ensureWelcomeNotification(account || {nickname: step1.nickname, memberType: step2.memberType});
           const signupAction = pendingAuthAction; pendingAuthAction = null;
           maybeOpenActorClaimPicker(
             {name: step1.name, birthdate: step2.birthdate, gender: step2.gender,
@@ -4234,6 +4270,7 @@
         const account = await afterDbLogin(result.user, {remember: $('#rememberMe').checked});
         toast(`${displayNameOf(account || {email})}님, 로그인되었습니다.`);
         closeOverlays(); refreshDynamic(); rerenderAfterSync();
+        checkUnreadNotificationBanner();
         const action = pendingAuthAction; pendingAuthAction = null;
         if (action) setTimeout(action, 0);
         checkActorClaimAfterLogin();
@@ -4272,6 +4309,7 @@
     }
     clearLoginFails(email);
     const name = account ? displayNameOf(account) : email.split('@')[0];
+    const isNewLocalAccount = !account;
     if (!account) {
       accounts[email] = normalizeAccount({name, nickname:name, email, password, role:isAdminEmail(email) ? 'admin' : 'member', createdAt:new Date().toISOString()});
       storage.set('accounts',accounts);
@@ -4280,6 +4318,8 @@
     setUser(sessionFromAccount(accounts[email]), $('#rememberMe').checked);
     toast(`${name}님, 로그인되었습니다.`);
     closeOverlays(); refreshDynamic();
+    if (isNewLocalAccount) ensureWelcomeNotification(accounts[email]);
+    else checkUnreadNotificationBanner();
     const action = pendingAuthAction; pendingAuthAction = null;
     if (action) setTimeout(action, 0);
     checkActorClaimAfterLogin();
@@ -10266,7 +10306,10 @@ ${parts}
         if (key === 'date' || key === 'month') { delete relaxed.date; delete relaxed.month; delete relaxed.dateLabel; }
         const alt = aiSortWorks(aiFilterWorks(relaxed), relaxed);
         if (alt.length) {
-          return {text: `${parts.join(' + ')} 조건을 모두 만족하는 작품은 없어요. 조건 하나를 풀어서 가장 가까운 작품을 보여드릴게요.`,
+          const relaxNote = (key === 'area' || key === 'region')
+            ? `${cond.area || cond.region} 쪽 공연장으로 등록된 작품은 찾지 못했어요. 다른 지역 작품 중 지금 볼 수 있는 걸 보여드릴게요.`
+            : `${parts.join(' + ')} 조건을 모두 만족하는 작품은 없어요. 조건 하나를 풀어서 가장 가까운 작품을 보여드릴게요.`;
+          return {text: relaxNote,
             cards: alt.slice(0, 6).map(w => aiWorkCard(w, aiWorkReasonFor(w, relaxed))),
             chips: aiFollowChips(cond, 'work'), cond};
         }
@@ -11326,10 +11369,10 @@ ${parts}
     // 배우 최상급: "가장 나이 많은 배우", "키 가장 큰 배우", "작품 가장 많은 배우"
     if (/배우/.test(q) && /가장|제일|최연장|최연소|최고령/.test(q)) {
       let label = '', score = null, note = null, valid = null;
-      if (/나이\s*(많은|많)|연장|고령|어른/.test(q)) { label = '나이가 가장 많은 배우'; score = a => aiActorAge(a) ?? -1; note = a => `${aiActorAge(a)}세`; valid = a => aiActorAge(a) != null; }
-      else if (/나이\s*(어린|적)|연소|어린/.test(q)) { label = '나이가 가장 어린 배우'; score = a => -(aiActorAge(a) ?? 999); note = a => `${aiActorAge(a)}세`; valid = a => aiActorAge(a) != null; }
-      else if (/키\s*(큰|크)|장신/.test(q)) { label = '키가 가장 큰 배우'; score = a => aiActorHeight(a) || 0; note = a => `키 ${aiActorHeight(a)}cm`; valid = a => !!aiActorHeight(a); }
-      else if (/키\s*(작은|작)|단신/.test(q)) { label = '키가 가장 작은 배우'; score = a => -(aiActorHeight(a) || 999); note = a => `키 ${aiActorHeight(a)}cm`; valid = a => !!aiActorHeight(a); }
+      if (/나이.*(많은|많)|연장|고령/.test(q)) { label = '나이가 가장 많은 배우'; score = a => aiActorAge(a) ?? -1; note = a => `${aiActorAge(a)}세`; valid = a => aiActorAge(a) != null; }
+      else if (/나이.*(어린|적)|연소|어린/.test(q)) { label = '나이가 가장 어린 배우'; score = a => -(aiActorAge(a) ?? 999); note = a => `${aiActorAge(a)}세`; valid = a => aiActorAge(a) != null; }
+      else if (/키.*(큰|크)|장신/.test(q)) { label = '키가 가장 큰 배우'; score = a => aiActorHeight(a) || 0; note = a => `키 ${aiActorHeight(a)}cm`; valid = a => !!aiActorHeight(a); }
+      else if (/키.*(작은|작)|단신/.test(q)) { label = '키가 가장 작은 배우'; score = a => -(aiActorHeight(a) || 999); note = a => `키 ${aiActorHeight(a)}cm`; valid = a => !!aiActorHeight(a); }
       else if (/작품|필모|출연/.test(q)) { label = '등록된 대표작이 가장 많은 배우'; score = a => (a.works || []).length; note = a => `대표작 ${(a.works || []).length}편`; valid = a => (a.works || []).length > 0; }
       else if (/데뷔.*(빠른|오래|먼저)|경력/.test(q)) {
         const year = a => Number((String(a.debut || '').match(/(19|20)\d{2}/) || [])[0]) || 9999;
@@ -11401,6 +11444,7 @@ ${parts}
       if (ranked.length) return {text: `방금 작품 중 ${label}은 '${ranked[0].title}'이에요. (${note(ranked[0])})`,
         cards: ranked.slice(0, 3).map(w => aiWorkCard(w, note(w))), chips: ['더 보여줘', '이번 주말 공연']};
     }
+    if (/학생\s*할인|조기예매\s*할인|재관람\s*할인/.test(q) && !aiFindWorksInQuery(compact).length) return null;
     const ordinalMap = {'첫': 0, '1': 0, '두': 1, '2': 1, '세': 2, '3': 2, '네': 3, '4': 3, '다섯': 4, '5': 4};
     const ordinalMatch = q.match(/(첫|두|세|네|다섯|\d)\s*(?:번째|째|번)/);
     const isLast = /마지막\s*(거|작품|공연|배우)/.test(q);
@@ -11410,15 +11454,17 @@ ${parts}
     const namedWork = aiFindWorksInQuery(compact).length > 0;
     const namedActor = aiFindActorsInQuery(compact).length > 0;
     const aspect = /얼마|가격|어디서|장소|언제|기간|줄거리|내용|캐스팅|누가\s*나와|러닝타임|몇\s*분|등급|평점|할인|좌석|예매|몇\s*살|나이|소속|학교|학력|데뷔|키|소개|필모|비슷한|자세히|보여줘/.test(q);
+    const hasContext = !!(focusWork || focusActor);
     const bareAspect = !namedWork && !namedActor && aspect && compact.length <= 16
-      && !/추천|공연\s*보여|작품\s*보여|배우\s*보여/.test(q);
+      && !/추천|공연\s*보여|작품\s*보여|배우\s*보여/.test(q)
+      && (hasContext || /얼마|어디서|몇\s*살|소속사/.test(q));
     if (!ordinalMatch && !isLast && !actorPronoun && !workPronoun && !bareAspect) return null;
     const clarify = kind => ({text: kind === 'actor'
       ? '어느 배우를 말하는 건지 아직 모르겠어요. 배우 이름을 말해주거나, 배우를 먼저 찾아본 뒤에 "그 배우"라고 해줘요.'
       : '어느 작품을 말하는 건지 아직 모르겠어요. 작품 이름을 말해주거나, 먼저 추천을 받아본 뒤에 "첫 번째 거"처럼 말해줘요.',
       cards: [], chips: kind === 'actor' ? ['인기 배우 보여줘'] : ['이번 주말 공연', '내 취향 추천해줘']});
     // 배우 참조
-    if (actorPronoun || (ordinalMatch && /배우/.test(q)) || (bareAspect && /몇\s*살|나이|소속|학교|학력|데뷔|필모/.test(q) && contextActors.length)) {
+    if (actorPronoun || (ordinalMatch && /배우/.test(q)) || (bareAspect && /몇\s*살|나이|소속|학교|학력|데뷔|필모|키|신체/.test(q) && contextActors.length)) {
       const idx = ordinalMatch ? (ordinalMap[ordinalMatch[1]] ?? 0) : 0;
       const actor = ordinalMatch ? contextActors[idx] : focusActor;
       if (!actor) return clarify('actor');
@@ -11547,6 +11593,8 @@ ${parts}
     // 작품/배우 정보·통계·사용법 질문
     const qa = aiQuestionAnswer(raw, q);
     if (qa) return aiRecordContext(qa, raw);
+    const compareEarly = aiCompareAnswer(raw, q);
+    if (compareEarly) return aiRecordContext(compareEarly, raw);
     // 일상 대화·감정·막연한 추천 되묻기
     const smallTalk = aiSmallTalkAnswer(raw, q);
     if (smallTalk) return aiRecordContext(smallTalk, raw);
@@ -11589,7 +11637,8 @@ ${parts}
     }
 
     // 장르 동의어·감정 표현을 표준 장르어로 바꿔서 기존 검색에 전달
-    let transformed = raw;
+    let transformed = raw.replace(/로멘스|로맨쓰/g, '로맨스').replace(/코메디/g, '코미디')
+      .replace(/뮤지칼/g, '뮤지컬').replace(/스릴라/g, '스릴러');
     const synonym = AI_GENRE_SYNONYMS.find(([re]) => re.test(q));
     const hasGenreWord = DATA.genres.some(g => raw.includes(g.name));
     if (synonym && !hasGenreWord) transformed = `${synonym[1]} 추천해줘 ${raw}`;
@@ -12076,7 +12125,9 @@ ${parts}
         }
       } else if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && user
           && dbSyncedFor !== user.id) {
-        afterDbLogin(user).then(() => { rerenderAfterSync(); checkActorClaimAfterLogin(); }).catch(() => {});
+        afterDbLogin(user).then(() => {
+          rerenderAfterSync(); checkUnreadNotificationBanner(); checkActorClaimAfterLogin();
+        }).catch(() => {});
       }
     });
     try {
