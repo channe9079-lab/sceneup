@@ -273,9 +273,9 @@
     '회원 유형':['Member type','会員タイプ'], '일반 회원':['General member','一般会員'],
     '공연을 보고 찜·후기·관람 기록을 남기는 회원입니다.':['For audience members who save shows, write reviews, and keep viewing records.','公演を見て、保存・レビュー・観覧記録を残す会員です。'],
     '배우 회원입니다. 가입 후 배우 등록 신청으로 프로필을 공개할 수 있어요.':['For actors. After signing up, apply to publish your actor profile.','俳優会員です。登録後、俳優登録申請でプロフィールを公開できます。'],
-    '공연을 만드는 제작사 회원입니다. 소속을 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다.':['For production companies. State your company when signing up; show uploads are reviewed by an admin before publishing.','公演を制作する制作会社向けです。所属を明記して登録し、公演アップロードは管理者の承認後に公開されます。'],
+    '공연을 만드는 제작사 회원입니다. 대학생도 가능해요. 소속을 대학교로 해서 가입하면 관리자 승인 후 제작사로 표시됩니다.':['For production companies — university students are welcome too. State your university as your affiliation when signing up; show uploads are reviewed by an admin before publishing.','公演を制作する制作会社向けです。大学生も可能です。所属を大学として登録してください。公演アップロードは管理者の承認後に公開されます。'],
     '제작사 정보':['Production company info','制作会社情報'],
-    '소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 공연 업로드는 제작사 회원만 신청할 수 있고, 관리자 승인 후 공개됩니다.':['State your production company when signing up. Only production-company members can submit a show; it is published after admin approval.','所属制作会社を明記して登録してください。公演は制作会社会員のみ申請でき、管理者の承認後に公開されます。'],
+    '소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 대학생은 소속을 대학교로 해서 가입해주세요. 공연 업로드는 제작사 회원만 신청할 수 있고, 관리자 승인 후 공개됩니다.':['State your production company when signing up. University students should enter their university as their affiliation. Only production-company members can submit a show; it is published after admin approval.','所属制作会社を明記して登録してください。大学生は所属に大学名を入力してください。公演は制作会社会員のみ申請でき、管理者の承認後に公開されます。'],
     '제작사명':['Company name','制作会社名'], '담당자 이름':['Contact name','担当者名'],
     '담당자 연락처':['Contact phone','担当者連絡先'], '담당자':['Contact person','担当者'],
     '제작사 이메일':['Company email','制作会社メール'], '웹사이트':['Website','ウェブサイト'],
@@ -3634,7 +3634,7 @@
           <div class="auth-step" id="authSignupStep2" hidden>
             <section class="producer-signup-fields" id="producerSignupFields" hidden aria-label="제작사 정보">
               <div class="producer-signup-head"><strong>제작사 정보</strong>
-                <span>소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 공연 업로드는 제작사 회원만 신청할 수 있고, 관리자 승인 후 공개됩니다.</span></div>
+                <span>소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 대학생은 소속을 대학교로 해서 가입해주세요. 공연 업로드는 제작사 회원만 신청할 수 있고, 관리자 승인 후 공개됩니다.</span></div>
               <div class="auth-grid">
                 <label class="form-field"><span>제작사명 <em class="req">*</em></span>
                   <input class="field" id="signupCompanyName" type="text" placeholder="예: 씬업컴퍼니" maxlength="60" autocomplete="organization">
@@ -3876,7 +3876,7 @@
     if (box) box.hidden = type !== 'producer';
     const hint = $('#signupMemberTypeHint');
     if (hint) hint.textContent = type === 'producer'
-      ? '공연을 만드는 제작사 회원입니다. 소속을 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다.'
+      ? '공연을 만드는 제작사 회원입니다. 대학생도 가능해요. 소속을 대학교로 해서 가입하면 관리자 승인 후 제작사로 표시됩니다.'
       : type === 'actor'
         ? '배우 회원입니다. 가입 후 배우 등록 신청으로 프로필을 공개할 수 있어요.'
         : '공연을 보고 찜·후기·관람 기록을 남기는 회원입니다.';
