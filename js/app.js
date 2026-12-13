@@ -525,14 +525,56 @@
   // ---------- 알림 ----------
   // 로그인 시 DB(notifications)가 원본이고 localStorage는 미러입니다. 비로그인/오프라인이면 로컬만 동작합니다.
   const notifications = () => storage.get('notifications', []);
+  // 내가 지운 알림: 개인 알림은 DB 행을 지우고, 전체 발송분은 나에게만 숨깁니다.
+  const hiddenNotificationIds = () => {
+    const email = getUser()?.email; if (!email) return new Set();
+    return new Set(storage.get('hiddenNotifications', {})[email] || []);
+  };
+  function hideNotificationForMe(id) {
+    const email = getUser()?.email; if (!email) return;
+    const all = storage.get('hiddenNotifications', {});
+    all[email] = [...new Set([...(all[email] || []), id])];
+    storage.set('hiddenNotifications', all);
+  }
+  function deleteMyNotification(id) {
+    const user = getUser(); if (!user) return false;
+    const target = myNotifications().find(n => n.id === id);
+    if (!target) return false;
+    hideNotificationForMe(id);
+    updateNotificationBadge();
+    if (dbLoggedIn() && isDbId(id)) {
+      const uid = dbUserId();
+      const isPersonal = target.targetId === uid
+        || ((target.targetType === 'member' || target.targetType === 'actor') && target.targetId === user.email);
+      if (isPersonal) {
+        dbPush(DB.deleteNotification(id));
+      } else if (DB.client) {
+        // 전체 발송분은 행을 지우면 다른 사람 알림까지 사라지므로 본인 숨김 기록만 남깁니다.
+        dbPush(Promise.resolve(DB.client.from('notification_hides')
+          .upsert({user_id: uid, notification_id: id},
+            {onConflict: 'user_id,notification_id'})).then(res => {
+          if (res?.error) console.warn('[SceneUpDB] hideNotification', res.error.message || res.error);
+          return !res?.error;
+        }).catch(() => false));
+      }
+    }
+    return true;
+  }
+  function deleteAllMyNotifications() {
+    const ids = myNotifications().map(n => n.id);
+    ids.forEach(id => deleteMyNotification(id));
+    updateNotificationBadge();
+    return ids.length;
+  }
   function myNotifications() {
     const user = getUser(); if (!user) return [];
+    const hidden = hiddenNotificationIds();
     const myActorIds = myCustomActors().map(a => a.id);
-    return notifications().filter(n =>
+    return notifications().filter(n => !hidden.has(n.id) && (
       n.targetType === 'all-members' ||
       (n.targetType === 'member' && n.targetId === user.email) ||
       (n.targetType === 'all-actors' && myActorIds.length > 0) ||
-      (n.targetType === 'actor' && myActorIds.includes(n.targetId)));
+      (n.targetType === 'actor' && myActorIds.includes(n.targetId))));
   }
   const isNotificationRead = n => (n.readBy || []).includes(getUser()?.email);
   const unreadNotificationCount = () => myNotifications().filter(n => !isNotificationRead(n)).length;
@@ -575,7 +617,7 @@
       else if (page === 'mypage') renderMypage();
     });
   }
-  function sendNotification({title, body, targetType, targetId = '', link = 'mypage.html'}) {
+  function sendNotification({title, body, targetType, targetId = '', link = 'mypage.html', silent = false}) {
     const n = {
       id:`notif-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
       title, body, targetType, targetId, link,
@@ -583,7 +625,7 @@
     };
     storage.set('notifications', [n, ...notifications()]);
     updateNotificationBadge();
-    if (myNotifications().some(x => x.id === n.id)) showNotificationBanner(n);
+    if (!silent && myNotifications().some(x => x.id === n.id)) showNotificationBanner(n);
     if (dbLoggedIn()) dbPush(pushNotificationToDb(n));
     return n;
   }
@@ -631,23 +673,29 @@
     panel.innerHTML = `
       <div class="notif-panel-head">
         <strong>알림${unread ? ` <span class="notif-panel-count">${unread}</span>` : ''}</strong>
-        ${user && unread ? '<button type="button" class="notif-read-all" id="notifReadAll">모두 읽음</button>' : ''}
+        ${user && list.length ? `<span class="notif-panel-tools">
+          ${unread ? '<button type="button" class="notif-read-all" id="notifReadAll">모두 읽음</button>' : ''}
+          <button type="button" class="notif-read-all notif-delete-all" id="notifDeleteAll">전체 지우기</button>
+        </span>` : ''}
       </div>
       ${!user ? `<div class="notif-panel-empty">
           <p>로그인하면 받은 알림을 여기서 볼 수 있어요.</p>
           <button type="button" class="btn btn-purple btn-small" id="notifLoginBtn">로그인하기</button>
         </div>`
         : list.length ? `<div class="notif-panel-list">${list.map(n => `
-          <button type="button" class="notif-panel-item ${isNotificationRead(n) ? 'read' : 'unread'}"
-            data-notif-panel-item="${esc(n.id)}">
-            <span class="notice-dot" aria-hidden="true"></span>
-            <span class="notif-panel-main">
-              <strong>${esc(n.title)}</strong>
-              <span>${esc(n.body || '')}</span>
-              <small>${esc(fmtDateTime(n.createdAt))}</small>
-            </span>
-            ${isNotificationRead(n) ? '' : '<span class="badge">새 알림</span>'}
-          </button>`).join('')}</div>`
+          <div class="notif-panel-item ${isNotificationRead(n) ? 'read' : 'unread'}">
+            <button type="button" class="notif-panel-open" data-notif-panel-item="${esc(n.id)}">
+              <span class="notice-dot" aria-hidden="true"></span>
+              <span class="notif-panel-main">
+                <strong>${esc(n.title)}</strong>
+                <span>${esc(n.body || '')}</span>
+                <small>${esc(fmtDateTime(n.createdAt))}</small>
+              </span>
+              ${isNotificationRead(n) ? '' : '<span class="badge">새 알림</span>'}
+            </button>
+            <button type="button" class="notif-delete-btn" data-notif-delete="${esc(n.id)}"
+              aria-label="${esc(n.title)} 알림 지우기" title="지우기">×</button>
+          </div>`).join('')}</div>`
         : '<div class="notif-panel-empty"><p>아직 받은 알림이 없어요.</p></div>'}`;
     $('#notifLoginBtn', panel)?.addEventListener('click', () => { closeNotificationPanel(); openAuth('login'); });
     $('#notifReadAll', panel)?.addEventListener('click', () => {
@@ -655,6 +703,18 @@
       renderNotificationPanel();
       if (page === 'mypage') renderMypage();
     });
+    $('#notifDeleteAll', panel)?.addEventListener('click', () => {
+      if (!confirm('받은 알림을 모두 지울까요?')) return;
+      deleteAllMyNotifications();
+      renderNotificationPanel();
+      if (page === 'mypage') renderMypage();
+      toast('알림을 모두 지웠습니다.');
+    });
+    $$('[data-notif-delete]', panel).forEach(btn => btn.addEventListener('click', () => {
+      deleteMyNotification(btn.dataset.notifDelete);
+      renderNotificationPanel();
+      if (page === 'mypage') renderMypage();
+    }));
     $$('[data-notif-panel-item]', panel).forEach(btn => btn.addEventListener('click', () => {
       const n = myNotifications().find(x => x.id === btn.dataset.notifPanelItem);
       if (!n) return;
@@ -3307,6 +3367,10 @@
   let adminWorkQuery = '';
   let adminWorkType = 'all';
   let adminEditingActorId = '';
+  // 알림 대상 선택 상태: 회원 그룹과 배우 그룹을 각각 나눠 고릅니다.
+  // mode: 'none'(보내지 않기) | 'all'(전체) | 'some'(일부 선택)
+  const adminNotifState = {memberMode:'all', actorMode:'none',
+    memberSel:new Set(), actorSel:new Set(), memberQuery:'', actorQuery:''};
   const fmtDateTime = value => value ? new Date(value).toLocaleString('ko-KR', {dateStyle:'medium', timeStyle:'short'}) : '-';
   const saveCustomActors = list => {
     try { localStorage.setItem('sceneup:customActors', JSON.stringify(list)); return true; }
@@ -3342,6 +3406,139 @@
     return `<dl class="admin-detail-grid">${rows.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       ${a.desc ? `<p class="admin-desc">${esc(a.desc)}</p>` : ''}
       ${(a.works || []).length ? `<div class="admin-works">${a.works.map(w => `<span>${esc(w[0])} · ${esc(w[1])}${w[2] ? ` · ${esc(w[2])}` : ''}</span>`).join('')}</div>` : '<p class="muted">등록된 대표작이 없습니다.</p>'}`;
+  }
+
+  // ---------- 알림 대상 선택 ----------
+  const notifMemberOptions = () => Object.values(storage.get('accounts', {}))
+    .map(raw => normalizeAccount(raw)).filter(a => a.email)
+    .sort((a, b) => displayNameOf(a).localeCompare(displayNameOf(b), 'ko'));
+  // 배우 알림은 계정이 연결된 등록 배우에게만 닿으므로 등록 배우만 대상으로 합니다.
+  const notifActorOptions = () => [...customActors()]
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), 'ko'));
+  function notifTargetPlan() {
+    const st = adminNotifState;
+    const members = notifMemberOptions();
+    const actors = notifActorOptions();
+    const selMembers = st.memberMode === 'all' ? members
+      : st.memberMode === 'some' ? members.filter(a => st.memberSel.has(a.email)) : [];
+    const selActors = st.actorMode === 'all' ? actors
+      : st.actorMode === 'some' ? actors.filter(a => st.actorSel.has(a.id)) : [];
+    // 최종 받는 사람: 회원·배우 양쪽에 걸친 사람은 한 번만 셉니다.
+    const recipientKeys = new Set();
+    selMembers.forEach(a => recipientKeys.add(String(a.email).toLowerCase()));
+    selActors.forEach(a => recipientKeys.add(
+      a.ownerEmail ? String(a.ownerEmail).toLowerCase() : `actor:${a.id}`));
+    // 실제 발송 단위: 전체는 방송 1건, 일부는 개인별 1건. 중복 수신은 제외합니다.
+    const sends = [];
+    const memberEmails = new Set(members.map(a => String(a.email).toLowerCase()));
+    const selMemberEmails = new Set(selMembers.map(a => String(a.email).toLowerCase()));
+    const selActorOwnerEmails = new Set(selActors.map(a => String(a.ownerEmail || '').toLowerCase()).filter(Boolean));
+    if (st.memberMode === 'all') sends.push({targetType:'all-members', targetId:''});
+    if (st.actorMode === 'all' && st.memberMode !== 'all')
+      sends.push({targetType:'all-actors', targetId:''});
+    if (st.memberMode === 'some') selMembers.forEach(a => {
+      if (st.actorMode === 'all' && selActorOwnerEmails.has(String(a.email).toLowerCase())) return;
+      sends.push({targetType:'member', targetId:a.email});
+    });
+    if (st.actorMode === 'some') selActors.forEach(a => {
+      const owner = String(a.ownerEmail || '').toLowerCase();
+      if (st.memberMode === 'all' && owner && memberEmails.has(owner)) return;
+      if (st.memberMode === 'some' && owner && selMemberEmails.has(owner)) return;
+      sends.push({targetType:'actor', targetId:a.id});
+    });
+    const groupLabel = (mode, count, allLabel, someLabel) =>
+      mode === 'all' ? `${allLabel} ${count}명`
+      : mode === 'some' ? `${someLabel} ${count}명` : '';
+    return {
+      members, actors, selMembers, selActors, sends,
+      memberCount: selMembers.length, actorCount: selActors.length,
+      total: recipientKeys.size,
+      memberLabel: groupLabel(st.memberMode, selMembers.length, '전체 회원', '선택한 회원'),
+      actorLabel: groupLabel(st.actorMode, selActors.length, '전체 배우', '선택한 배우')
+    };
+  }
+  function notifPickerListHTML(group) {
+    const st = adminNotifState;
+    const isMember = group === 'member';
+    const query = (isMember ? st.memberQuery : st.actorQuery).trim().toLowerCase();
+    const options = isMember ? notifMemberOptions() : notifActorOptions();
+    const selected = isMember ? st.memberSel : st.actorSel;
+    const rows = options.filter(item => {
+      const text = isMember
+        ? `${displayNameOf(item)} ${item.name || ''} ${item.email}`
+        : `${item.name} ${actorTypeLabel(item)} ${item.school || ''} ${item.ownerEmail || ''}`;
+      return !query || text.toLowerCase().includes(query);
+    });
+    if (!options.length) return `<p class="notif-picker-empty">${isMember
+      ? '가입한 회원이 없습니다.' : '계정이 연결된 등록 배우가 없습니다.'}</p>`;
+    if (!rows.length) return '<p class="notif-picker-empty">검색 결과가 없습니다.</p>';
+    const shown = rows.slice(0, 200);
+    return shown.map(item => {
+      const value = isMember ? item.email : item.id;
+      const title = isMember ? displayNameOf(item) : item.name;
+      const sub = isMember ? item.email
+        : `${actorTypeLabel(item)}${studentInfoText(item) ? ` · ${studentInfoText(item)}` : ''} · ${statusLabel(actorStatus(item))}${item.ownerEmail ? ` · ${item.ownerEmail}` : ' · 계정 미연결'}`;
+      return `<label class="notif-picker-item">
+        <input type="checkbox" data-notif-pick="${group}" value="${esc(value)}" ${selected.has(value) ? 'checked' : ''}>
+        <span class="notif-picker-main"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span>
+      </label>`;
+    }).join('') + (rows.length > shown.length
+      ? `<p class="notif-picker-empty">처음 ${shown.length}명만 표시했습니다. 검색으로 좁혀주세요.</p>` : '');
+  }
+  function notifTargetGroupHTML(group) {
+    const st = adminNotifState;
+    const isMember = group === 'member';
+    const mode = isMember ? st.memberMode : st.actorMode;
+    const totalCount = isMember ? notifMemberOptions().length : notifActorOptions().length;
+    const modes = isMember
+      ? [['none','보내지 않기'],['all',`전체 회원 ${totalCount}명`],['some','일부 회원 선택']]
+      : [['none','배우에게는 보내지 않기'],['all',`전체 배우 ${totalCount}명`],['some','일부 배우 선택']];
+    const query = isMember ? st.memberQuery : st.actorQuery;
+    return `<section class="notif-target-group" data-notif-group="${group}">
+      <div class="notif-target-head">
+        <strong>${isMember ? '회원' : '배우'}</strong>
+        <span class="notif-target-count" data-notif-group-count="${group}"></span>
+      </div>
+      <div class="segmented notif-mode-segmented" role="group" aria-label="${isMember ? '회원' : '배우'} 대상 선택">
+        ${modes.map(([value,label]) => `<button type="button" data-notif-mode="${group}:${value}"
+          class="${mode === value ? 'active' : ''}" aria-pressed="${mode === value}">${label}</button>`).join('')}
+      </div>
+      <div class="notif-picker" data-notif-picker="${group}" ${mode === 'some' ? '' : 'hidden'}>
+        <input class="field notif-picker-search" type="search" data-notif-search="${group}"
+          value="${esc(query)}" placeholder="${isMember ? '회원 이름·이메일 검색' : '배우 이름·학교·이메일 검색'}"
+          aria-label="${isMember ? '회원' : '배우'} 검색">
+        <div class="notif-picker-tools">
+          <span data-notif-pick-count="${group}"></span>
+          <span class="notif-picker-tool-btns">
+            <button type="button" class="btn btn-small btn-ghost" data-notif-select-all="${group}">검색 결과 전체 선택</button>
+            <button type="button" class="btn btn-small btn-ghost" data-notif-select-none="${group}">선택 해제</button>
+          </span>
+        </div>
+        <div class="notif-picker-list" data-notif-list="${group}">${notifPickerListHTML(group)}</div>
+      </div>
+    </section>`;
+  }
+  function notifTargetSummaryHTML(plan) {
+    if (!plan.total) return `<strong>받는 사람이 아직 없어요.</strong>
+      <span>회원이나 배우 중 한쪽 이상을 골라주세요.</span>`;
+    const parts = [plan.memberLabel, plan.actorLabel].filter(Boolean).join(' + ');
+    const names = [...plan.selMembers.map(a => displayNameOf(a)),
+      ...plan.selActors.map(a => `${a.name} 배우`)];
+    const preview = names.slice(0, 6).join(', ')
+      + (names.length > 6 ? ` 외 ${names.length - 6}명` : '');
+    const overlap = plan.memberCount + plan.actorCount - plan.total;
+    return `<strong>최종 받는 사람 총 ${plan.total}명</strong>
+      <span>${esc(parts)}${overlap > 0 ? ` · 양쪽에 걸친 ${overlap}명은 한 번만 받아요` : ''}</span>
+      ${preview ? `<span class="notif-summary-names">${esc(preview)}</span>` : ''}`;
+  }
+  function notifTargetHTML() {
+    return `<fieldset class="notif-target-box">
+      <legend>받는 사람</legend>
+      <p class="notif-target-guide">회원과 배우를 각각 나눠 고를 수 있어요. 둘 다 고르면 함께 보냅니다.</p>
+      ${notifTargetGroupHTML('member')}
+      ${notifTargetGroupHTML('actor')}
+      <div class="notif-target-summary" id="notifTargetSummary" aria-live="polite"></div>
+    </fieldset>`;
   }
   function renderAdmin() {
     const root = $('#adminRoot'); if (!root) return;
@@ -3462,29 +3659,14 @@
         </section>`;
     }
     if (adminTab === 'notifications') {
-      const accounts = Object.values(storage.get('accounts', {}));
       const sent = notifications();
       const targetLabel = n => ({'all-members':'전체 회원','all-actors':'전체 배우',
         'member':`특정 회원 · ${n.targetId}`,
         'actor':`특정 배우 · ${actorById(n.targetId)?.name || n.targetId}`}[n.targetType] || n.targetType);
       return `<section class="panel admin-panel"><div class="panel-head"><h2>알림 보내기</h2></div>
-        <p class="panel-note">알림은 서버를 통해 발송됩니다. 전체 회원·전체 배우·특정 회원·특정 배우에게 보내면 해당 계정의 알림함과 배너로 표시됩니다.</p>
+        <p class="panel-note">알림은 서버를 통해 발송됩니다. 회원과 배우 대상을 각각 나눠 고르면 해당 계정의 알림함과 배너로 표시됩니다.</p>
         <form id="adminNotificationForm" class="admin-notif-form">
-          <label class="form-field"><span>받는 사람</span>
-            <select class="field" id="notifTargetType">
-              <option value="all-members">전체 회원</option>
-              <option value="all-actors">전체 배우</option>
-              <option value="member">특정 회원</option>
-              <option value="actor">특정 배우</option>
-            </select></label>
-          <label class="form-field" id="notifMemberField" hidden><span>회원 선택</span>
-            <select class="field" id="notifTargetMember">
-              ${accounts.length ? accounts.map(a=>`<option value="${esc(a.email)}">${esc(displayNameOf(a))} (${esc(a.email)})</option>`).join('') : '<option value="">가입한 회원이 없습니다</option>'}
-            </select></label>
-          <label class="form-field" id="notifActorField" hidden><span>배우 선택</span>
-            <select class="field" id="notifTargetActor">
-              ${allActors().map(a=>`<option value="${esc(a.id)}">${esc(a.name)}${customActors().some(c=>c.id===a.id)?' (등록 배우)':''}</option>`).join('')}
-            </select></label>
+          ${notifTargetHTML()}
           <label class="form-field"><span>제목</span>
             <input class="field" id="notifTitle" type="text" maxlength="60" placeholder="알림 제목" required></label>
           <label class="form-field"><span>내용</span>
@@ -3496,7 +3678,7 @@
               <option value="genres.html">장르·공연</option>
               <option value="actors.html">배우</option>
             </select></label>
-          <button class="btn btn-purple" type="submit">알림 보내기</button>
+          <button class="btn btn-purple" type="submit" id="notifSubmitBtn">알림 보내기</button>
         </form></section>
         <section class="panel admin-panel"><div class="panel-head"><h2>보낸 알림</h2><span class="count">${sent.length}개</span></div>
           ${sent.length ? sent.map(n=>`<div class="list-item"><div class="list-main"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><p>${esc(targetLabel(n))} · ${fmtDateTime(n.createdAt)} · 읽음 ${(n.readBy||[]).length}명</p></div><button class="btn btn-small btn-danger" data-admin-delete-notification="${esc(n.id)}">삭제</button></div>`).join('')
@@ -3588,22 +3770,91 @@
       loadDonationsForPage().then(changed => { if (changed && page === 'admin' && adminTab === 'donations') renderAdmin(); }).catch(() => {});
     }
     $$('[data-admin-go]', root).forEach(btn => btn.addEventListener('click', () => { adminTab = btn.dataset.adminGo; renderAdmin(); }));
-    const notifType = $('#notifTargetType', root);
-    const syncNotifTarget = () => {
-      if (!notifType) return;
-      $('#notifMemberField', root).hidden = notifType.value !== 'member';
-      $('#notifActorField', root).hidden = notifType.value !== 'actor';
+    const syncNotifTargetUI = () => {
+      const form = $('#adminNotificationForm', root); if (!form) return;
+      const plan = notifTargetPlan();
+      ['member','actor'].forEach(group => {
+        const mode = group === 'member' ? adminNotifState.memberMode : adminNotifState.actorMode;
+        $$(`[data-notif-mode^="${group}:"]`, form).forEach(btn => {
+          const active = btn.dataset.notifMode === `${group}:${mode}`;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        const picker = $(`[data-notif-picker="${group}"]`, form);
+        if (picker) picker.hidden = mode !== 'some';
+        const count = group === 'member' ? plan.memberCount : plan.actorCount;
+        const label = group === 'member' ? plan.memberLabel : plan.actorLabel;
+        const headCount = $(`[data-notif-group-count="${group}"]`, form);
+        if (headCount) headCount.textContent = mode === 'none' ? '보내지 않음' : label;
+        const pickCount = $(`[data-notif-pick-count="${group}"]`, form);
+        if (pickCount) pickCount.textContent = `${count}명 선택됨`;
+      });
+      const summary = $('#notifTargetSummary', form);
+      if (summary) summary.innerHTML = notifTargetSummaryHTML(plan);
+      const submitBtn = $('#notifSubmitBtn', form);
+      if (submitBtn) {
+        submitBtn.textContent = plan.total ? `알림 보내기 (총 ${plan.total}명)` : '알림 보내기';
+        submitBtn.disabled = !plan.total;
+      }
+      return plan;
     };
-    notifType?.addEventListener('change', syncNotifTarget); syncNotifTarget();
-    $('#adminNotificationForm', root)?.addEventListener('submit', e => {
+    const notifForm = $('#adminNotificationForm', root);
+    if (notifForm) {
+      $$('[data-notif-mode]', notifForm).forEach(btn => btn.addEventListener('click', () => {
+        const [group, mode] = btn.dataset.notifMode.split(':');
+        if (group === 'member') adminNotifState.memberMode = mode;
+        else adminNotifState.actorMode = mode;
+        syncNotifTargetUI();
+      }));
+      $$('[data-notif-search]', notifForm).forEach(input =>
+        input.addEventListener('input', () => {
+          const group = input.dataset.notifSearch;
+          if (group === 'member') adminNotifState.memberQuery = input.value;
+          else adminNotifState.actorQuery = input.value;
+          const list = $(`[data-notif-list="${group}"]`, notifForm);
+          if (list) list.innerHTML = notifPickerListHTML(group);
+        }));
+      notifForm.addEventListener('change', e => {
+        const box = e.target.closest?.('[data-notif-pick]');
+        if (!box) return;
+        const selected = box.dataset.notifPick === 'member'
+          ? adminNotifState.memberSel : adminNotifState.actorSel;
+        if (box.checked) selected.add(box.value); else selected.delete(box.value);
+        syncNotifTargetUI();
+      });
+      $$('[data-notif-select-all]', notifForm).forEach(btn =>
+        btn.addEventListener('click', () => {
+          const group = btn.dataset.notifSelectAll;
+          $$(`[data-notif-pick="${group}"]`, notifForm).forEach(box => {
+            box.checked = true;
+            (group === 'member' ? adminNotifState.memberSel : adminNotifState.actorSel).add(box.value);
+          });
+          syncNotifTargetUI();
+        }));
+      $$('[data-notif-select-none]', notifForm).forEach(btn =>
+        btn.addEventListener('click', () => {
+          const group = btn.dataset.notifSelectNone;
+          (group === 'member' ? adminNotifState.memberSel : adminNotifState.actorSel).clear();
+          $$(`[data-notif-pick="${group}"]`, notifForm).forEach(box => { box.checked = false; });
+          syncNotifTargetUI();
+        }));
+      syncNotifTargetUI();
+    }
+    notifForm?.addEventListener('submit', e => {
       e.preventDefault();
-      const targetType = notifType.value;
-      const targetId = targetType === 'member' ? $('#notifTargetMember', root).value
-        : targetType === 'actor' ? $('#notifTargetActor', root).value : '';
-      if ((targetType === 'member' || targetType === 'actor') && !targetId) { toast('받는 사람을 선택해주세요.'); return; }
-      sendNotification({title:$('#notifTitle', root).value.trim(), body:$('#notifBody', root).value.trim(),
-        targetType, targetId, link:$('#notifLink', root).value});
-      toast('알림을 보냈습니다.');
+      const plan = notifTargetPlan();
+      if (!plan.total || !plan.sends.length) { toast('받는 사람을 선택해주세요.'); return; }
+      const title = $('#notifTitle', root).value.trim();
+      const body = $('#notifBody', root).value.trim();
+      const parts = [plan.memberLabel, plan.actorLabel].filter(Boolean).join(' + ');
+      if (!confirm(`총 ${plan.total}명에게 알림을 보낼까요?
+${parts}
+제목: ${title}`)) return;
+      plan.sends.forEach(send => sendNotification({
+        title, body, targetType: send.targetType, targetId: send.targetId,
+        link: $('#notifLink', root).value, silent: true
+      }));
+      toast(`총 ${plan.total}명에게 알림을 보냈습니다.`);
       renderAdmin();
     });
     $$('[data-admin-delete-notification]', root).forEach(btn => btn.addEventListener('click', () => {
@@ -4322,9 +4573,9 @@
           </section>
 
           <section class="panel" id="notificationPanel"><div class="panel-head"><h2>알림함</h2><span class="count">안 읽음 ${unreadNotificationCount()}개</span></div>
-            ${myNotifications().length ? myNotifications().map(n=>`<button type="button" class="list-item notice-item ${isNotificationRead(n)?'read':'unread'}" data-notification="${esc(n.id)}"><span class="notice-dot" aria-hidden="true"></span><span class="list-main"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><p class="notice-date">${fmtDateTime(n.createdAt)}</p></span>${isNotificationRead(n)?'':'<span class="badge">새 알림</span>'}</button>`).join('')
+            ${myNotifications().length ? myNotifications().map(n=>`<div class="list-item notice-item ${isNotificationRead(n)?'read':'unread'}"><button type="button" class="notice-open" data-notification="${esc(n.id)}"><span class="notice-dot" aria-hidden="true"></span><span class="list-main"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><p class="notice-date">${fmtDateTime(n.createdAt)}</p></span>${isNotificationRead(n)?'':'<span class="badge">새 알림</span>'}</button><button type="button" class="notif-delete-btn" data-notification-delete="${esc(n.id)}" aria-label="${esc(n.title)} 알림 지우기" title="지우기">×</button></div>`).join('')
               : empty('🔔','아직 받은 알림이 없습니다.','index.html','공연 둘러보기')}
-            ${unreadNotificationCount() ? '<button class="btn btn-small btn-ghost" id="readAllNotificationsBtn" type="button">모두 읽음 처리</button>' : ''}
+            ${myNotifications().length ? `<div class="notice-actions">${unreadNotificationCount() ? '<button class="btn btn-small btn-ghost" id="readAllNotificationsBtn" type="button">모두 읽음 처리</button>' : ''}<button class="btn btn-small btn-danger" id="deleteAllNotificationsBtn" type="button">전체 지우기</button></div>` : ''}
           </section>
         </aside>
       </div>`;
@@ -4335,8 +4586,16 @@
     $$('[data-notification]', root).forEach(btn => btn.addEventListener('click', () => {
       markNotificationRead(btn.dataset.notification); renderMypage();
     }));
+    $$('[data-notification-delete]', root).forEach(btn => btn.addEventListener('click', () => {
+      deleteMyNotification(btn.dataset.notificationDelete); renderMypage();
+    }));
     $('#readAllNotificationsBtn')?.addEventListener('click', () => {
       myNotifications().forEach(n => markNotificationRead(n.id)); renderMypage();
+    });
+    $('#deleteAllNotificationsBtn')?.addEventListener('click', () => {
+      if (!confirm('받은 알림을 모두 지울까요?')) return;
+      deleteAllMyNotifications(); renderMypage();
+      toast('알림을 모두 지웠습니다.');
     });
     const watchedWorkSelect = $('#watchedWork');
     const syncWatchedVenue = () => {
@@ -5793,6 +6052,15 @@
       try { storage.set('customActors', customActors()); } catch {}
     }
     // 알림: DB + 로컬 전용 알림 병합 (제목·내용 중복 제거)
+    if (DB.client) {
+      try {
+        const hideRes = await DB.client.from('notification_hides')
+          .select('notification_id').eq('user_id', uid);
+        if (!hideRes.error && Array.isArray(hideRes.data)) {
+          hideRes.data.forEach(row => hideNotificationForMe(row.notification_id));
+        }
+      } catch {}
+    }
     if (notifRows) {
       anySuccess = true;
       const hasMyActor = myCustomActors().length > 0;
