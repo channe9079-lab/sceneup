@@ -391,4 +391,204 @@
     : Promise.resolve(false);
 
   window.SceneUpDB = SceneUpDB;
+
+  /* 씬업 AI 자기학습 수집 레이어 (2026-12-14)
+   * - 사용자가 AI 패널에 던진 질문과 답변 일부, 도움 여부 피드백을
+   *   log_ai_question / ai_question_feedback RPC로 기록합니다.
+   * - 이메일·전화번호·주민번호·긴 숫자는 [가림] 처리 후 전송하고,
+   *   회원 계정과 연결하지 않습니다(무작위 세션 ID만 사용).
+   * - 못 답한 질문·아쉬워요 피드백은 AI 강화 작업의 우선 학습 큐가 됩니다.
+   * - 수집 실패는 조용히 무시해 패널 동작을 방해하지 않습니다. */
+  (function initAiLearning() {
+    try {
+      var NOTE_TEXT = '씬업 데이터로 찾아드려요. 질문은 개인정보를 가린 뒤 AI 개선에 활용돼요.';
+      var FALLBACK_PHRASES = [
+        '딱 맞는 결과를 찾지 못했', '찾지 못했어요', '찾지 못했습니다',
+        '정보가 없어요', '정보가 없습니다', '모르겠어요', '모르겠습니다',
+        '확인하기 어려워요', '확인하기 어렵습니다', '답하기 어려워요',
+        '아직 준비 중이에요', '준비 중입니다'
+      ];
+      var pendingQuestions = [];
+      var memorySessionId = null;
+
+      function sessionId() {
+        try {
+          var saved = window.sessionStorage.getItem('sceneup-ai-session');
+          if (saved && saved.length >= 8) return saved;
+          var created = 'ai-' + randomId().replace(/-/g, '');
+          window.sessionStorage.setItem('sceneup-ai-session', created);
+          return created;
+        } catch (e) {
+          if (!memorySessionId) memorySessionId = 'ai-' + randomId().replace(/-/g, '');
+          return memorySessionId;
+        }
+      }
+      function randomId() {
+        try {
+          if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+            return window.crypto.randomUUID();
+          }
+          if (window.crypto && window.crypto.getRandomValues) {
+            var bytes = new Uint8Array(16);
+            window.crypto.getRandomValues(bytes);
+            bytes[6] = (bytes[6] & 0x0f) | 0x40;
+            bytes[8] = (bytes[8] & 0x3f) | 0x80;
+            var hex = '';
+            for (var i = 0; i < bytes.length; i++) {
+              hex += ('0' + bytes[i].toString(16)).slice(-2);
+            }
+            return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-'
+              + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+          }
+        } catch (e) { /* 아래 폴백 사용 */ }
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0;
+          return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+        });
+      }
+      function maskPersonal(text) {
+        return String(text || '')
+          // 비밀번호·인증번호처럼 말한 값 자체를 가립니다.
+          .replace(/(비밀번호|패스워드|password|인증번호|otp)\s*(는|은|:|=)?\s*\S+/gi, '$1 [가림]')
+          .replace(/\d{6}\s*-\s*[1-4]\d{6}/g, '[가림]')
+          .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[가림]')
+          // 주소에 붙은 토큰·코드가 새지 않게 쿼리스트링을 통째로 가립니다.
+          .replace(/(https?:\/\/[^\s?]+)\?[^\s]*/g, '$1?[가림]')
+          .replace(/(?:01[016789]|02|0[3-9]\d)[-. ]?\d{3,4}[-. ]?\d{4}/g, '[가림]')
+          // 생년월일 표기(1990-01-01, 1990.1.1, 1990년 1월 1일)
+          .replace(/(?:19\d{2}|200\d|201[0-5])\s*[-./]\s*(?:0?[1-9]|1[0-2])\s*[-./]\s*(?:0?[1-9]|[12]\d|3[01])/g, '[가림]')
+          .replace(/(?:19\d{2}|200\d|201[0-5])년\s*\d{1,2}월\s*\d{1,2}일/g, '[가림]')
+          // 카드·계좌번호처럼 하이픈으로 이어진 숫자 묶음
+          .replace(/\d{4}[- ]\d{4}[- ]\d{4}[- ]\d{4}/g, '[가림]')
+          .replace(/\d{2,6}(?:-\d{2,6}){2,}/g, m => m.replace(/\D/g, '').length >= 9 ? '[가림]' : m)
+          // 상세 주소(도로명 번지, 동·호수)와 자기소개 이름
+          .replace(/[가-힣]+(?:로|길)\s*\d+(?:-\d+)?/g, '[가림]')
+          .replace(/\d+동\s*\d+호/g, '[가림]')
+          .replace(/(내 이름은|제 이름은)\s*[가-힣]{2,4}/g, '$1 [가림]')
+          .replace(/\d{6,}/g, '[가림]');
+      }
+      // 포인트·쿠폰·예매처럼 본인 정보가 담긴 답변은 미리보기를 수집하지 않습니다.
+      function isPersonalAnswer(text) {
+        return /(님\s*(포인트|쿠폰)|포인트는|쿠폰은|쓸 수 있는 쿠폰|예매 내역|찜한 공연|관람 기록|내 정보|회원 정보|후원 내역|알림은)/.test(String(text || ''));
+      }
+      function cleanText(text, limit) {
+        return maskPersonal(String(text || '').replace(/\s+/g, ' ').trim()).slice(0, limit);
+      }
+      function rpc(name, args) {
+        if (!client || typeof client.rpc !== 'function') return;
+        try {
+          Promise.resolve(client.rpc(name, args)).then(function () {}, function () {});
+        } catch (e) { /* 수집 실패는 조용히 무시 */ }
+      }
+      function answerText(botMsg) {
+        var clone = botMsg.cloneNode(true);
+        var extras = clone.querySelectorAll('.ai-result-list, .ai-follow-chips, .ai-feedback');
+        for (var i = 0; i < extras.length; i++) extras[i].remove();
+        return String(clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+      function isAnswered(text) {
+        for (var i = 0; i < FALLBACK_PHRASES.length; i++) {
+          if (text.indexOf(FALLBACK_PHRASES[i]) >= 0) return false;
+        }
+        return true;
+      }
+      function addFeedbackButtons(botMsg, logId) {
+        if (botMsg.querySelector('.ai-feedback')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'ai-feedback';
+        wrap.setAttribute('style',
+          'display:flex;gap:6px;align-items:center;margin-top:10px;'
+          + 'font-size:11px;color:rgba(255,255,255,.55)');
+        var label = document.createElement('span');
+        label.textContent = '답변이 어땠어요?';
+        wrap.appendChild(label);
+        [['도움이 됐어요', 1], ['아쉬워요', -1]].forEach(function (pair) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = pair[0];
+          btn.setAttribute('style',
+            'background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);'
+            + 'border-radius:999px;color:rgba(255,255,255,.75);cursor:pointer;'
+            + 'font-size:11px;line-height:1;padding:5px 9px');
+          btn.addEventListener('click', function () {
+            rpc('ai_question_feedback', {
+              p_id: logId,
+              p_session_id: sessionId(),
+              p_feedback: pair[1]
+            });
+            var buttons = wrap.querySelectorAll('button');
+            for (var i = 0; i < buttons.length; i++) {
+              buttons[i].disabled = true;
+              buttons[i].style.opacity = buttons[i] === btn ? '1' : '.4';
+              buttons[i].style.cursor = 'default';
+            }
+            label.textContent = '고마워요, 더 잘 답할게요.';
+          });
+          wrap.appendChild(btn);
+        });
+        botMsg.appendChild(wrap);
+      }
+      function handleBotMessage(botMsg) {
+        if (!botMsg || botMsg.dataset.aiLogged) return;
+        if (botMsg.classList.contains('ai-msg-initial')) return;
+        botMsg.dataset.aiLogged = '1';
+        var question = pendingQuestions.length ? pendingQuestions.shift() : '';
+        if (!question) {
+          // 후속 칩 클릭처럼 폼 제출을 거치지 않은 질문은 바로 앞 사용자 메시지에서 가져옵니다.
+          var prev = botMsg.previousElementSibling;
+          if (prev && prev.classList.contains('ai-msg-user')) {
+            question = String(prev.textContent || '').trim();
+          }
+        }
+        if (!question) return;
+        var text = answerText(botMsg);
+        var list = botMsg.querySelector('.ai-result-list');
+        var logId = randomId();
+        rpc('log_ai_question', {
+          p_id: logId,
+          p_session_id: sessionId(),
+          p_question: cleanText(question, 300),
+          p_answer_preview: isPersonalAnswer(text) ? '[본인 정보 답변]' : cleanText(text, 300),
+          p_answered: isAnswered(text),
+          p_card_count: list ? list.children.length : 0,
+          p_page_path: String(window.location.pathname || '/').slice(0, 200)
+        });
+        addFeedbackButtons(botMsg, logId);
+      }
+      function scanNode(node) {
+        if (!node || node.nodeType !== 1) return;
+        if (node.classList && node.classList.contains('ai-panel-note')) {
+          node.textContent = NOTE_TEXT;
+        }
+        var notes = node.querySelectorAll ? node.querySelectorAll('.ai-panel-note') : [];
+        for (var i = 0; i < notes.length; i++) notes[i].textContent = NOTE_TEXT;
+        if (node.classList && node.classList.contains('ai-msg-bot')) {
+          handleBotMessage(node);
+        }
+        var bots = node.querySelectorAll ? node.querySelectorAll('.ai-msg-bot') : [];
+        for (var j = 0; j < bots.length; j++) handleBotMessage(bots[j]);
+      }
+
+      // 폼 제출을 capture 단계에서 잡아, app.js가 입력값을 비우기 전에 질문을 보관합니다.
+      document.addEventListener('submit', function (event) {
+        var form = event.target;
+        if (!form || form.id !== 'aiForm') return;
+        var input = form.querySelector('#aiInput') || document.getElementById('aiInput');
+        var question = input ? String(input.value || '').trim() : '';
+        if (question) pendingQuestions.push(question);
+      }, true);
+
+      if (typeof MutationObserver === 'function' && document.body) {
+        var observer = new MutationObserver(function (mutations) {
+          mutations.forEach(function (mutation) {
+            for (var i = 0; i < mutation.addedNodes.length; i++) {
+              scanNode(mutation.addedNodes[i]);
+            }
+          });
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+      scanNode(document.body);
+    } catch (e) { /* 수집 레이어 오류가 사이트 동작을 막지 않게 합니다 */ }
+  })();
 })();
