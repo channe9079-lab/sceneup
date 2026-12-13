@@ -14831,6 +14831,223 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "The King",
       "title": "더 킹"
+    },
+    {
+      "cast": [
+        "송강호",
+        "이병헌",
+        "이영애",
+        "김태우",
+        "신하균"
+      ],
+      "desc": "판문점에서 울린 여덟 발의 총성, 그날 밤의 진실을 쫓는 수사.",
+      "director": "박찬욱",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "joint-security-area-2000",
+      "linkUrl": "",
+      "long": "남북 병사들이 마주 선 공동경비구역에서 총격 사건이 벌어지고, 중립국 감독위원회 소속 소피 장 소령이 진상 조사에 나서는 이야기입니다. 박상연의 소설을 바탕으로 한 박찬욱 감독의 2000년 작품으로 약 583만 관객을 기록하며 당시 한국영화 흥행 기록을 세웠습니다.",
+      "poster": "assets/movie-joint-security-area-2000.jpg",
+      "releaseDate": "2000.09.09",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "drama"
+      ],
+      "subtitle": "Joint Security Area",
+      "title": "공동경비구역 JSA"
+    },
+    {
+      "cast": [
+        "유오성",
+        "장동건",
+        "서태화",
+        "정운택",
+        "김보경"
+      ],
+      "desc": "함께 있을 땐 무엇도 두려울 게 없었던, 부산 네 친구의 엇갈린 운명.",
+      "director": "곽경택",
+      "genre": "drama",
+      "genreLabel": "느와르 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "friend-2001",
+      "linkUrl": "",
+      "long": "1970~80년대 부산에서 함께 자란 네 친구가 어른이 되며 서로 다른 길을 걷고, 조직폭력배가 된 준석과 동수가 맞서는 운명에 놓이는 이야기입니다. 곽경택 감독의 자전적 경험을 바탕으로 한 2001년 작품으로 약 818만 관객을 기록했습니다.",
+      "poster": "assets/movie-friend-2001.jpg",
+      "releaseDate": "2001.03.31",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "youth"
+      ],
+      "subtitle": "Friend",
+      "title": "친구"
+    },
+    {
+      "cast": [
+        "송강호",
+        "이정재",
+        "백윤식",
+        "조정석",
+        "이종석",
+        "김혜수"
+      ],
+      "desc": "얼굴을 읽는 천재 관상가, 권력의 소용돌이 한복판에 서다.",
+      "director": "한재림",
+      "genre": "history",
+      "genreLabel": "사극 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "face-reader-2013",
+      "linkUrl": "",
+      "long": "조선시대, 얼굴만 보고 사람의 운명을 읽는 천재 관상가 내경이 계유정난을 앞둔 권력 다툼에 휘말리며 역모의 상을 가려내야 하는 이야기입니다. 한재림 감독의 2013년 작품으로 약 913만 관객을 기록했습니다.",
+      "poster": "assets/movie-face-reader-2013.jpg",
+      "releaseDate": "2013.09.11",
+      "runtime": "139분",
+      "status": "상영 종료",
+      "subGenre": [
+        "drama",
+        "epic"
+      ],
+      "subtitle": "The Face Reader",
+      "title": "관상"
+    },
+    {
+      "cast": [
+        "크리스 에반스",
+        "송강호",
+        "틸다 스윈튼",
+        "존 허트",
+        "고아성"
+      ],
+      "desc": "얼어붙은 세상, 끝없이 달리는 열차 안에서 시작된 꼬리칸의 반란.",
+      "director": "봉준호",
+      "genre": "thriller",
+      "genreLabel": "SF · 액션",
+      "grade": "15세이상관람가",
+      "id": "snowpiercer-2013",
+      "linkUrl": "",
+      "long": "빙하기로 인류가 멸망한 세상에서 유일하게 살아남은 사람들이 계급으로 나뉜 열차에 타고, 꼬리칸 사람들이 앞칸을 향해 나아가는 이야기입니다. 프랑스 그래픽노블을 원작으로 한 봉준호 감독의 2013년 작품으로 약 935만 관객을 기록했습니다.",
+      "poster": "assets/movie-snowpiercer-2013.jpg",
+      "releaseDate": "2013.08.01",
+      "runtime": "125분",
+      "status": "상영 종료",
+      "subGenre": [
+        "sf",
+        "action"
+      ],
+      "subtitle": "Snowpiercer",
+      "title": "설국열차"
+    },
+    {
+      "cast": [
+        "이선균",
+        "조진웅",
+        "신정근",
+        "정만식",
+        "신동미"
+      ],
+      "desc": "어머니 장례식 날 뺑소니를 저지른 형사, 시체를 숨기며 시작되는 최악의 하루.",
+      "director": "김성훈",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "hard-day-2014",
+      "linkUrl": "",
+      "long": "비리 형사 고건수가 어머니 장례식 날 사람을 치고 시체를 숨기면서, 정체불명의 목격자 박창민에게 쫓기며 끝까지 몰리는 이야기입니다. 김성훈 감독의 2014년 작품으로 약 345만 관객을 기록했고 칸 영화제 감독주간에 초청됐습니다.",
+      "poster": "assets/movie-hard-day-2014.jpg",
+      "releaseDate": "2014.05.29",
+      "runtime": "111분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "A Hard Day",
+      "title": "끝까지 간다"
+    },
+    {
+      "cast": [
+        "하정우",
+        "배두나",
+        "오달수"
+      ],
+      "desc": "무너진 터널 안에 홀로 갇힌 남자, 구조를 기다리며 버티는 35일.",
+      "director": "김성훈",
+      "genre": "drama",
+      "genreLabel": "재난 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "tunnel-2016",
+      "linkUrl": "",
+      "long": "집으로 가던 자동차 영업사원 정수가 갑자기 무너진 터널 안에 갇히고, 한정된 물과 배터리로 구조를 기다리며 버티는 생존 이야기입니다. 소재원의 동명 소설을 원작으로 한 김성훈 감독의 2016년 작품으로 약 712만 관객을 기록했습니다.",
+      "poster": "assets/movie-tunnel-2016.jpg",
+      "releaseDate": "2016.08.10",
+      "runtime": "126분",
+      "status": "상영 종료",
+      "subGenre": [
+        "thriller",
+        "modern"
+      ],
+      "subtitle": "Tunnel",
+      "title": "터널"
+    },
+    {
+      "cast": [
+        "황정민",
+        "이성민",
+        "조진웅",
+        "주지훈",
+        "김홍파"
+      ],
+      "desc": "암호명 흑금성, 1990년대 북한 심장부로 들어간 스파이의 실화.",
+      "director": "윤종빈",
+      "genre": "thriller",
+      "genreLabel": "첩보 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "spy-gone-north-2018",
+      "linkUrl": "",
+      "long": "1990년대 중반, 북핵 실체를 파헤치기 위해 사업가로 위장해 북한 고위층에 접근한 안기부 공작원 '흑금성'의 실화를 바탕으로 한 이야기입니다. 윤종빈 감독의 2018년 작품으로 약 497만 관객을 기록했고 칸 영화제 미드나잇 스크리닝에 초청됐습니다.",
+      "poster": "assets/movie-spy-gone-north-2018.jpg",
+      "releaseDate": "2018.08.08",
+      "runtime": "137분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "history"
+      ],
+      "subtitle": "The Spy Gone North",
+      "title": "공작"
+    },
+    {
+      "cast": [
+        "유해진",
+        "조진웅",
+        "이서진",
+        "염정아",
+        "김지수",
+        "송하윤",
+        "윤경호"
+      ],
+      "desc": "휴대폰을 공개하는 저녁 모임, 가장 가까운 사이일수록 비밀은 깊다.",
+      "director": "이재규",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "intimate-strangers-2018",
+      "linkUrl": "",
+      "long": "오랜 친구들이 집들이 모임에서 휴대폰으로 오는 모든 연락을 공개하기로 하면서 각자의 비밀이 하나씩 드러나는 이야기입니다. 이탈리아 영화 '퍼펙트 스트레인저'를 리메이크한 이재규 감독의 2018년 작품으로 약 529만 관객을 기록했습니다.",
+      "poster": "assets/movie-intimate-strangers-2018.jpg",
+      "releaseDate": "2018.10.31",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "blackcomedy",
+        "modern"
+      ],
+      "subtitle": "Intimate Strangers",
+      "title": "완벽한 타인"
     }
   ],
   "actors": [
