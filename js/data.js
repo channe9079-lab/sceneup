@@ -13978,6 +13978,216 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Masquerade",
       "title": "광해, 왕이 된 남자"
+    },
+    {
+      "cast": [
+        "하정우",
+        "차태현",
+        "주지훈",
+        "김향기",
+        "김동욱"
+      ],
+      "desc": "죽은 소방관이 저승 삼차사와 함께 49일간 일곱 지옥의 재판을 받는 이야기.",
+      "director": "김용화",
+      "genre": "fantasy",
+      "genreLabel": "판타지 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "along-with-gods-2017",
+      "linkUrl": "",
+      "long": "화재 현장에서 사람을 구하다 숨진 소방관 자홍이 저승 삼차사의 호위를 받으며 49일 동안 일곱 개 지옥에서 재판을 받고 환생을 노리는 이야기입니다. 주호민 작가의 웹툰을 원작으로 한 김용화 감독의 2017년 작품으로 약 1,441만 관객을 기록했습니다.",
+      "poster": "assets/movie-along-with-gods-2017.jpg",
+      "releaseDate": "2017.12.20",
+      "runtime": "139분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "family"
+      ],
+      "subtitle": "Along with the Gods: The Two Worlds",
+      "title": "신과함께: 죄와 벌"
+    },
+    {
+      "cast": [
+        "하정우",
+        "주지훈",
+        "김향기",
+        "마동석",
+        "김동욱"
+      ],
+      "desc": "49번째 귀인 수홍의 재판과, 천 년 전 저승 삼차사의 숨겨진 과거.",
+      "director": "김용화",
+      "genre": "fantasy",
+      "genreLabel": "판타지 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "along-with-gods-2018",
+      "linkUrl": "",
+      "long": "억울하게 죽어 원귀가 됐던 수홍이 저승 삼차사와 함께 재판을 받는 한편, 이승에서는 성주신이 해원맥과 덕춘에게 지워졌던 천 년 전 과거를 들려주는 이야기입니다. 김용화 감독의 2018년 작품으로 약 1,228만 관객을 기록하며 시리즈 쌍천만 기록을 세웠습니다.",
+      "poster": "assets/movie-along-with-gods-2018.jpg",
+      "releaseDate": "2018.08.01",
+      "runtime": "141분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "family"
+      ],
+      "subtitle": "Along with the Gods: The Last 49 Days",
+      "title": "신과함께: 인과 연"
+    },
+    {
+      "cast": [
+        "장동건",
+        "원빈",
+        "이은주",
+        "공형진"
+      ],
+      "desc": "6.25 전쟁에 함께 끌려간 형제, 동생을 지키려는 형의 사투.",
+      "director": "강제규",
+      "genre": "history",
+      "genreLabel": "전쟁 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "taegukgi-2004",
+      "linkUrl": "",
+      "long": "1950년 전쟁이 터지자 구두닦이 진태와 동생 진석이 함께 징집되고, 진태는 동생을 집으로 돌려보내기 위해 무공훈장을 노리며 위험한 임무에 뛰어드는 이야기입니다. 강제규 감독의 2004년 작품으로 약 1,175만 관객을 기록했습니다.",
+      "poster": "assets/movie-taegukgi-2004.jpg",
+      "releaseDate": "2004.02.05",
+      "runtime": "145분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "family",
+        "action"
+      ],
+      "subtitle": "Taegukgi: The Brotherhood of War",
+      "title": "태극기 휘날리며"
+    },
+    {
+      "cast": [
+        "차태현",
+        "박보영",
+        "왕석현"
+      ],
+      "desc": "잘나가는 싱글 DJ 앞에 스물두 살 딸과 여섯 살 손자가 나타난다.",
+      "director": "강형철",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 가족",
+      "grade": "12세이상관람가",
+      "id": "scandal-makers-2008",
+      "linkUrl": "",
+      "long": "전직 아이돌 출신 라디오 DJ 남현수의 집에 어느 날 딸이라고 주장하는 정남과 손자 기동이 찾아오면서 벌어지는 소동을 그린 코미디입니다. 강형철 감독의 데뷔작으로 2008년 개봉해 약 825만 관객을 기록했습니다.",
+      "poster": "assets/movie-scandal-makers-2008.jpg",
+      "releaseDate": "2008.12.03",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Scandal Makers",
+      "title": "과속스캔들"
+    },
+    {
+      "cast": [
+        "박해일",
+        "류승룡",
+        "문채원",
+        "김무열"
+      ],
+      "desc": "병자호란, 청나라에 끌려간 동생을 구하려는 조선 최고의 궁수.",
+      "director": "김한민",
+      "genre": "history",
+      "genreLabel": "액션 · 사극",
+      "grade": "15세이상관람가",
+      "id": "war-of-arrows-2011",
+      "linkUrl": "",
+      "long": "병자호란으로 여동생 자인이 청나라 군대에 끌려가자, 신궁으로 불리는 오빠 남이가 활 하나로 청의 정예부대와 맞서며 동생을 쫓는 이야기입니다. 김한민 감독의 2011년 작품으로 약 748만 관객을 기록했습니다.",
+      "poster": "assets/movie-war-of-arrows-2011.jpg",
+      "releaseDate": "2011.08.10",
+      "runtime": "122분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "epic"
+      ],
+      "subtitle": "War of the Arrows",
+      "title": "최종병기 활"
+    },
+    {
+      "cast": [
+        "공유",
+        "정유미",
+        "김현수",
+        "장광"
+      ],
+      "desc": "청각장애학교에서 벌어진 학대를 세상에 알리려는 교사와 인권운동가.",
+      "director": "황동혁",
+      "genre": "drama",
+      "genreLabel": "드라마 · 실화",
+      "grade": "청소년관람불가",
+      "id": "silenced-2011",
+      "linkUrl": "",
+      "long": "무진의 청각장애 특수학교에 부임한 미술 교사 인호가 아이들에게 벌어지는 학대의 진실을 알게 되고, 인권운동가 유진과 함께 사건을 세상에 알리려 싸우는 이야기입니다. 공지영 작가의 소설을 원작으로 한 황동혁 감독의 2011년 작품으로 약 466만 관객을 기록했고, 이른바 도가니법 제정의 계기가 됐습니다.",
+      "poster": "assets/movie-silenced-2011.jpg",
+      "releaseDate": "2011.09.22",
+      "runtime": "125분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography"
+      ],
+      "subtitle": "Silenced",
+      "title": "도가니"
+    },
+    {
+      "cast": [
+        "엄태웅",
+        "한가인",
+        "이제훈",
+        "수지",
+        "조정석"
+      ],
+      "desc": "15년 만에 찾아온 첫사랑이 자기 집을 지어달라고 부탁한다.",
+      "director": "이용주",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 멜로",
+      "grade": "12세이상관람가",
+      "id": "architecture-101-2012",
+      "linkUrl": "",
+      "long": "건축가 승민 앞에 대학 시절 첫사랑 서연이 나타나 제주도에 자기 집을 지어달라고 부탁하면서, 두 사람의 스무 살 시절과 현재가 교차하는 이야기입니다. 이용주 감독의 2012년 작품으로 약 411만 관객을 기록했습니다.",
+      "poster": "assets/movie-architecture-101-2012.jpg",
+      "releaseDate": "2012.03.22",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "youth"
+      ],
+      "subtitle": "Architecture 101",
+      "title": "건축학개론"
+    },
+    {
+      "cast": [
+        "송중기",
+        "박보영",
+        "유연석",
+        "장영남"
+      ],
+      "desc": "시골집 창고에서 발견된 늑대소년과, 그를 길들이는 소녀의 기다림.",
+      "director": "조성희",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 판타지",
+      "grade": "15세이상관람가",
+      "id": "werewolf-boy-2012",
+      "linkUrl": "",
+      "long": "요양차 시골로 이사 온 순이가 집 창고에서 늑대처럼 자란 소년 철수를 발견해 사람처럼 사는 법을 가르치며 가까워지지만, 위험한 본능 때문에 헤어질 수밖에 없게 되는 이야기입니다. 조성희 감독의 2012년 작품으로 약 707만 관객을 기록했습니다.",
+      "poster": "assets/movie-werewolf-boy-2012.jpg",
+      "releaseDate": "2012.10.31",
+      "runtime": "122분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "youth"
+      ],
+      "subtitle": "A Werewolf Boy",
+      "title": "늑대소년"
     }
   ],
   "actors": [
