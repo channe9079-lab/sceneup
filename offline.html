@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0b12">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>오프라인 | 씬업 scene up</title>
   <style>
     body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#0b0b12;color:#f4f2ff;
@@ -20,8 +22,8 @@
     <div class="logo">scene <span>up</span></div>
     <h1>인터넷 연결이 없어요</h1>
     <p>연결이 돌아오면 공연과 배우 정보를 다시 볼 수 있어요.</p>
-    <button type="button" onclick="location.reload()">다시 시도</button>
+    <button type="button" id="offlineRetry">다시 시도</button>
   </main>
-<script src="js/pwa.js?v=202612132235" defer></script>
+<script src="js/pwa.js?v=202612132250" defer></script>
 </body>
 </html>
