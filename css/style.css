@@ -3331,3 +3331,24 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
     :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
     opacity:1;transform:none;transition:none;animation:none;will-change:auto}
 }
+
+/* 관리자 방문 통계 (최종 관리자 전용) */
+.analytics-periods{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.analytics-periods .btn{min-height:44px}
+.analytics-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.analytics-chart{display:flex;align-items:flex-end;gap:6px;height:180px;padding-top:8px}
+.analytics-bar-wrap{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.analytics-bar-value{font-size:12px;color:#a7a7b3;min-height:16px}
+.analytics-bar{width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#b07fe8,#7b3fd4)}
+.analytics-bar-label{font-size:11px;color:#86868b;white-space:nowrap}
+.analytics-table{min-width:720px}
+.analytics-table td small{color:#86868b;overflow-wrap:anywhere}
+@media(max-width:880px){
+  .analytics-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .analytics-chart{height:150px;gap:3px}
+  .analytics-bar-label{font-size:10px}
+}
+@media(max-width:380px){
+  .analytics-stat-grid{grid-template-columns:1fr}
+  .analytics-bar-label{transform:rotate(-38deg);transform-origin:top center}
+}
