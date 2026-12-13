@@ -794,7 +794,7 @@
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
       script.referrerPolicy = 'strict-origin-when-cross-origin';
-      script.src = `${base}js/i18n-content.js?v=202612132330`;
+      script.src = `${base}js/i18n-content.js?v=202612132310`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);

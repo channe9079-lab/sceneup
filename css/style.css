@@ -1,3 +1,4 @@
+/* scene up © 2026. All rights reserved. 무단 복제·배포·상업적 이용 금지. */
 :root{
   --bg:#070709; --panel:#101014; --panel2:#16161d; --text:#f7f5ff; --muted:#a7a3b8;
   --purple:#8b5cf6; --purple2:#c4b5fd; --line:rgba(255,255,255,.1);
@@ -3172,3 +3173,7 @@ input[type="search"]::-webkit-search-results-decoration{
   .about-value{transition:none}
   .about-value:hover{transform:none}
 }
+
+
+/* 보안: 이미지 드래그 복제 억제 (텍스트 선택과 접근성은 유지) */
+img { -webkit-user-drag: none; user-select: none; }
