@@ -31266,6 +31266,22 @@ window.SCENEUP_DATA = {
         ]
       ]
     }
+,
+    {
+      "id": "yoon-seokhwan",
+      "name": "윤석환",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-yoon-seokhwan.jpg",
+      "desc": "뮤지컬 배우 윤석환입니다. (본인 확인 테스트용 임시 프로필)",
+      "birth": "2002년 11월 8일",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [],
+      "hiddenFromList": true
+    }
   ],
   "notices": [
     {

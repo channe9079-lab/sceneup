@@ -229,7 +229,348 @@
     '아직 보낸 후원이 없습니다.':['No donations sent yet.','送った応援はまだありません。'],
     '아직 후원 내역이 없습니다.':['No donations yet.','応援履歴はまだありません。'],
     '다른 연도, 상태나 장르를 선택해보세요.':['Try another year, status, or genre.','別の年、状態、ジャンルを選んでみてください。'],
-    '언어':['Language','言語'], '한국어':['Korean','韓国語']
+    '언어':['Language','言語'], '한국어':['Korean','韓国語'],
+    '배우':['Actor','俳優'], '공연':['Shows','公演'], '작품':['Work','作品'], '회원':['Member','会員'],
+    '제작사':['Production company','制作会社'], '관리자':['Admin','管理者'], '장르':['Genre','ジャンル'],
+    '가족':['Family','家族'], '범죄':['Crime','犯罪'], '호러':['Horror','ホラー'], '누아르':['Noir','ノワール'],
+    '콘서트':['Concert','コンサート'], '무용':['Dance','舞踊'], '후원':['Donation','応援'],
+    '인증 메일을 못 받으셨나요?':["Didn't get the verification email?",'認証メールが届きませんか？'],
+    '인증 메일 다시 받기':['Resend verification email','認証メールを再送'],
+    '인증 메일을 보냈어요':['Verification email sent','認証メールを送信しました'],
+    '회원 유형':['Member type','会員タイプ'], '일반 회원':['General member','一般会員'],
+    '공연을 보고 찜·후기·관람 기록을 남기는 회원입니다.':['For audience members who save shows, write reviews, and keep viewing records.','公演を見て、保存・レビュー・観覧記録を残す会員です。'],
+    '배우 회원입니다. 가입 후 배우 등록 신청으로 프로필을 공개할 수 있어요.':['For actors. After signing up, apply to publish your actor profile.','俳優会員です。登録後、俳優登録申請でプロフィールを公開できます。'],
+    '공연을 만드는 제작사 회원입니다. 소속을 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다.':['For production companies. State your company when signing up; show uploads are reviewed by an admin before publishing.','公演を制作する制作会社向けです。所属を明記して登録し、公演アップロードは管理者の承認後に公開されます。'],
+    '가입하면 이 주소로 인증 메일을 보내요. 인증 후 로그인할 수 있습니다.':['We will send a verification email to this address. You can log in after verifying.','このアドレスに認証メールを送ります。認証後にログインできます。'],
+    '제작사 정보':['Production company info','制作会社情報'],
+    '소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 공연 업로드는 누구나 신청할 수 있고, 관리자 승인 후 공개됩니다.':['State your production company when signing up. Anyone can submit a show; it is published after admin approval.','所属制作会社を明記して登録してください。公演は誰でも申請でき、管理者の承認後に公開されます。'],
+    '제작사명':['Company name','制作会社名'], '담당자 이름':['Contact name','担当者名'],
+    '담당자 연락처':['Contact phone','担当者連絡先'], '담당자':['Contact person','担当者'],
+    '제작사 이메일':['Company email','制作会社メール'], '웹사이트':['Website','ウェブサイト'],
+    '제작사 소개':['About the company','制作会社紹介'],
+    '어떤 공연을 만드는 제작사인가요?':['What kind of shows does your company produce?','どんな公演を制作する会社ですか？'],
+    '서울특별시':['Seoul','ソウル特別市'], '부산광역시':['Busan','釜山広域市'], '대구광역시':['Daegu','大邱広域市'],
+    '인천광역시':['Incheon','仁川広域市'], '광주광역시':['Gwangju','光州広域市'], '대전광역시':['Daejeon','大田広域市'],
+    '울산광역시':['Ulsan','蔚山広域市'], '세종특별자치시':['Sejong','世宗特別自治市'], '경기도':['Gyeonggi-do','京畿道'],
+    '강원특별자치도':['Gangwon-do','江原特別自治道'], '충청북도':['Chungcheongbuk-do','忠清北道'],
+    '충청남도':['Chungcheongnam-do','忠清南道'], '전북특별자치도':['Jeonbuk-do','全北特別自治道'],
+    '전라남도':['Jeollanam-do','全羅南道'], '경상북도':['Gyeongsangbuk-do','慶尚北道'],
+    '경상남도':['Gyeongsangnam-do','慶尚南道'], '제주특별자치도':['Jeju-do','済州特別自治道'], '해외':['Outside Korea','海外'],
+    '만 14세 미만 회원 안내':['Members under 14','14歳未満の会員について'],
+    '만 14세 미만은 법정대리인(보호자)의 동의가 필요합니다. 보호자와 함께 내용을 확인한 뒤 아래 항목에 체크해주세요.':['Members under 14 need consent from a legal guardian. Please review this with your guardian and check the box below.','14歳未満の方は法定代理人（保護者）の同意が必要です。保護者と内容を確認し、下の項目にチェックしてください。'],
+    '법정대리인 동의를 받았습니다.':['I have my guardian’s consent.','法定代理人の同意を得ました。'],
+    '아직 계정이 없으신가요?':['Don’t have an account yet?','まだアカウントがありませんか？'],
+    '이미 계정이 있으신가요?':['Already have an account?','すでにアカウントをお持ちですか？'],
+    '계정 정보를 입력해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.':['Enter your account details. Next, you can set up your profile and pick shows you like.','アカウント情報を入力してください。次にプロフィールと好きな公演を選べます。'],
+    '가입하고 취향 고르기':['Sign up and pick your taste','登録して好みを選ぶ'],
+    '공연과 배우, 그리고 당신의 취향을 연결합니다':['Connecting shows, actors, and your taste','公演と俳優、そしてあなたの好みをつなぎます'],
+    '취향을 알려주면, 공연을 골라드릴게요':['Tell us your taste, and we’ll pick shows for you','好みを教えてくれれば、公演を選びます'],
+    '회원가입할 때 좋아하는 작품을 고르면 취향을 분석해 맞춤 공연을 상단에 띄워드립니다.':['Pick shows you like when you sign up, and we’ll analyze your taste to surface personalized shows first.','登録時に好きな作品を選ぶと、好みを分析してあなた向けの公演を上位に表示します。'],
+    '마음이 먼저 닿는 이야기':['Stories that reach the heart first','心にまず届く物語'],
+    '웃음이 객석을 흔드는 밤':['Nights when laughter shakes the house','笑いが客席を揺らす夜'],
+    '삶의 결을 따라가는 무대':['Stages that follow the grain of life','人生の肌理をたどる舞台'],
+    '어둠 속에서 시작되는 긴장':['Tension that begins in the dark','闇の中で始まる緊張'],
+    '끝까지 눈을 뗄 수 없는 전개':['Twists you can’t look away from','最後まで目が離せない展開'],
+    '현실 너머의 세계로 떠나는 여행':['Journeys beyond reality','現実の向こうの世界への旅'],
+    '시간을 건너 만나는 사람들':['People met across time','時を越えて出会う人々'],
+    '온 가족이 함께 보기 좋은 작품':['Great for the whole family','家族みんなで楽しめる作品'],
+    '마음이 편안해지는 이야기':['Stories that put your mind at ease','心が安らぐ物語'],
+    '진실을 파헤치는 긴장감':['The tension of uncovering the truth','真実を掘り下げる緊張感'],
+    '미래와 우주를 향한 상상':['Imagination toward the future and space','未来と宇宙への想像'],
+    '몸이 먼저 반응하는 속도감':['Speed your body feels first','体が先に反応するスピード感'],
+    '어둠 속 인물들의 선택':['Choices made by people in the dark','闇の中の人物たちの選択'],
+    '시대를 넘어 사랑받는 원작':['Beloved originals across the ages','時代を越えて愛される原作'],
+    '지금 우리의 삶을 비추는 무대':['Stages reflecting our lives today','今の私たちの人生を映す舞台'],
+    '노래와 연주가 주인공인 무대':['Stages where songs and music take the lead','歌と演奏が主役の舞台'],
+    '웅장한 스케일의 대극장 공연':['Grand-scale large-theatre shows','壮大なスケールの大劇場公演'],
+    '가까이서 느끼는 대학로 감성':['Daehangno intimacy, up close','近くで感じる大学路の感性'],
+    '한국에서 만든 창작 공연':['Original shows made in Korea','韓国で作られた創作公演'],
+    '해외에서 온 검증된 작품':['Proven works from overseas','海外から来た実績ある作品'],
+    '그림으로 만나는 이야기':['Stories told through animation','絵で出会う物語'],
+    '실존 인물의 삶과 기록':['Lives and records of real people','実在の人物の人生と記録'],
+    '젊은 날의 방황과 성장':['Youthful wandering and growth','若き日の葛藤と成長'],
+    '어둡고 아름다운 분위기':['Dark and beautiful moods','暗く美しい雰囲気'],
+    '웃음 뒤에 남는 씁쓸함':['Bitterness left behind the laughter','笑いの後に残る苦さ'],
+    '현실을 기록한 작품':['Works documenting reality','現実を記録した作品'],
+    '압도적인 규모와 볼거리':['Overwhelming scale and spectacle','圧倒的な規模と見どころ'],
+    '계절의 분위기를 담은 작품':['Works filled with the season’s mood','季節の雰囲気を込めた作品'],
+    '연극을, 좀 더':['Theatre, a little','演劇を、もう少し'],
+    '가깝게 보고 싶어서.':['closer to you.','近くで見たくて。'],
+    '씬업은 연극과 공연을 찾는 사람들을 위해 만들었습니다. 어떤 작품이 어디서 올라가는지, 그 무대에 누가 서는지. 흩어져 있던 정보를 한곳에 모아두면, 공연을 고르는 일이 조금은 쉬워지지 않을까 싶었어요.':['Scene up was made for people looking for plays and shows — what is on, where, and who is on stage. We thought gathering scattered information in one place might make choosing a show a little easier.','scene upは演劇や公演を探す人のために作りました。どんな作品がどこで上演され、その舞台に誰が立つのか。散らばっていた情報を一か所に集めれば、公演選びが少し楽になるのではないかと思いました。'],
+    '등록된 한국 배우':['Korean actors registered','登録された韓国俳優'],
+    '뮤지컬·연극 작품':['Musicals and plays','ミュージカル・演劇作品'],
+    '함께 보는 영화':['Movies to watch together','一緒に見る映画'],
+    '프로젝트 가치':['Project value','プロジェクトの価値'],
+    '프로젝트를 통해 다양한 연극을 접할 기회를 넓히고, 더 많은 관객들이 연극을 즐기도록 참여를 증진시킵니다. 특히, 대중에게 덜 알려진 작품들과 소극장 공연 활성화에 크게 기여할 것으로 기대됩니다.':['Through this project, we broaden opportunities to encounter diverse plays and encourage more audiences to enjoy theatre. In particular, we hope to help lesser-known works and small-theatre productions thrive.','このプロジェクトを通じて多様な演劇に出会う機会を広げ、より多くの観客が演劇を楽しめるよう参加を促します。特に、あまり知られていない作品や小劇場公演の活性化に大きく貢献できると期待しています。'],
+    '선택지를 넓히기':['Widening the choices','選択肢を広げる'],
+    '관객의 연극 선택지를 다양화하고, 참여율을 높입니다. 유명한 작품만 반복해서 보는 게 아니라, 취향에 맞는 다른 무대도 찾을 수 있게요.':['We diversify what audiences can choose and raise participation — so it is not only famous titles again and again, but other stages that fit your taste.','観客の演劇の選択肢を多様化し、参加率を高めます。有名な作品を繰り返し見るだけでなく、好みに合う別の舞台も見つけられるように。'],
+    '숨겨진 작품 알리기':['Bringing hidden works to light','隠れた作品を知らせる'],
+    '숨겨진 명작과 소극장 공연의 활성화를 지원합니다. 좋은 작품이 홍보가 부족해서 묻히는 일은 조금이라도 줄이고 싶습니다.':['We support hidden masterpieces and small-theatre productions, and want fewer good works to be buried for lack of promotion.','隠れた名作と小劇場公演の活性化を支援します。良い作品が宣伝不足で埋もれることを少しでも減らしたいのです。'],
+    '배우를 기록하기':['Recording the actors','俳優を記録する'],
+    '무대에 선 배우들의 프로필과 출연작을 차곡차곡 모아둡니다. 한 번 본 배우의 다음 작품을 찾기 쉬워지도록요.':['We steadily collect profiles and credits of actors on stage, so the next work of an actor you have seen is easy to find.','舞台に立つ俳優のプロフィールと出演作を少しずつ集めています。一度見た俳優の次の作品を見つけやすくするために。'],
+    '왜 만들었냐면':['Why we made it','なぜ作ったかというと'],
+    '공연을 보러 가려고 하면, 생각보다 찾는 데 시간이 오래 걸립니다. 작품 정보는 여기저기 흩어져 있고, 소극장 공연은 아는 사람만 아는 경우가 많고요. 마음에 들었던 배우가 다음에 어떤 작품에 나오는지도 일일이 찾아봐야 합니다.':['Finding a show to see takes longer than you would think. Information is scattered, small-theatre productions are often known only to insiders, and you have to look up one by one what a favorite actor is in next.','公演を見に行こうとすると、思ったより探すのに時間がかかります。作品情報はあちこちに散らばり、小劇場公演は知る人ぞ知ることが多く、気に入った俳優が次にどんな作品に出るかも一つひとつ調べなければなりません。'],
+    '그래서 직접 모아보기로 했습니다. 작품과 배우를 한곳에 정리하고, 본 공연은 기록으로 남기고, 취향에 맞는 다음 작품을 추천받을 수 있게요. 이름은 scene up, 장면이 올라간다는 뜻입니다. 무대 위 한 장면이 관객에게 닿는 순간을 생각하면서 지었어요.':['So we decided to gather it ourselves: shows and actors in one place, records of what you have seen, and recommendations for what to see next. The name is scene up — a scene rising — named while thinking of the moment a scene on stage reaches the audience.','そこで自分たちで集めることにしました。作品と俳優を一か所に整理し、見た公演は記録に残し、好みに合う次の作品をおすすめできるように。名前はscene up、シーンが上がるという意味です。舞台上の一場面が観客に届く瞬間を考えて名付けました。'],
+    '씬업에서 할 수 있는 것':['What you can do on scene up','scene upでできること'],
+    '작품 찾기':['Find shows','作品を探す'],
+    '뮤지컬·연극·영화를 장르별로 살펴볼 수 있습니다. 뭘 볼지 모르겠으면 AI한테 상황을 말해보세요. 데이트인지, 혼자 보는지 같은 것만 알려줘도 골라줍니다.':['Browse musicals, plays, and movies by genre. If you are not sure what to watch, tell the AI your situation — a date, or going solo — and it will pick for you.','ミュージカル・演劇・映画をジャンル別に見られます。何を見るか迷ったら、AIに状況を伝えてみてください。デートか、一人で見るかだけでも選んでくれます。'],
+    '배우 알아보기':['Get to know actors','俳優を知る'],
+    '배우 프로필과 출연작을 확인할 수 있습니다. 대학생 배우와 신인 배우도 직접 등록할 수 있게 열어뒀어요.':['Check actor profiles and credits. Student and rookie actors can also register themselves.','俳優のプロフィールと出演作を確認できます。大学生俳優や新人俳優も直接登録できるように開いています。'],
+    '기록 남기기':['Keep records','記録を残す'],
+    '본 공연을 티켓처럼 남겨둘 수 있습니다. 기록이 쌓일수록 추천도 취향에 맞게 달라져요.':['Keep shows you have seen like tickets. As your records grow, recommendations adapt to your taste.','見た公演をチケットのように残せます。記録が増えるほど、おすすめも好みに合わせて変わります。'],
+    '궁금한 게 있으면 물어보세요.':['Ask us anything.','気になることがあれば聞いてください。'],
+    '배우 등록이나 공연 등록, 그 외 어떤 문의든 괜찮습니다. 확인하고 답장드릴게요.':['Actor registration, show registration, or anything else — we will check and reply.','俳優登録や公演登録、その他どんなお問い合わせでも大丈夫です。確認して返信します。'],
+    '궁금한 점, 전하고 싶은 이야기, 제휴·제작 제안까지 편하게 남겨주세요. 접수된 문의는 관리자페이지에서 확인하고 답변드립니다.':['Questions, stories you want to share, or partnership and production proposals — leave them here. We check inquiries on the admin page and reply.','気になる点、伝えたい話、提携・制作の提案まで気軽に残してください。受け付けたお問い合わせは管理者ページで確認して回答します。'],
+    '비로그인으로도 문의할 수 있어요. 답변 확인을 위해 연락처를 남겨주세요. 로그인하면 내 문의 내역을 볼 수 있습니다.':['You can contact us without logging in. Please leave contact details so we can reply. Log in to see your inquiry history.','ログインしなくてもお問い合わせできます。回答確認のため連絡先を残してください。ログインするとお問い合わせ履歴が見られます。'],
+    '배우 등록':['Actor registration','俳優登録'], '연락처':['Contact','連絡先'],
+    '문의 답변을 위해 입력한 정보를 사용하는 데 동의합니다.':['I agree to the use of the information I entered for replying to my inquiry.','お問い合わせへの回答のために入力した情報を使用することに同意します。'],
+    '로그인하면 서버에 저장된 내 문의와 답변을 확인할 수 있어요. 아래는 이 브라우저에서 보낸 문의입니다.':['Log in to see your inquiries and replies saved on the server. Below are inquiries sent from this browser.','ログインするとサーバーに保存されたお問い合わせと回答を確認できます。下はこのブラウザから送ったお問い合わせです。'],
+    '이름 또는 닉네임':['Name or nickname','名前またはニックネーム'],
+    '문의 제목을 입력하세요':['Enter an inquiry title','お問い合わせのタイトルを入力してください'],
+    '궁금한 점이나 전하고 싶은 이야기를 적어주세요.':['Write your question or story.','気になる点や伝えたい話を書いてください。'],
+    '답변 받을 이메일 또는 전화번호':['Email or phone number for our reply','回答を受け取るメールまたは電話番号'],
+    '로그인 후 내 정보를 수정할 수 있습니다':['Log in to edit your info','ログイン後に会員情報を編集できます'],
+    '회원가입 또는 로그인 후 이름, 프로필 이미지, 관심 장르와 알림 설정을 관리하세요.':['Sign up or log in to manage your name, profile image, favorite genres, and notification settings.','登録またはログイン後、名前、プロフィール画像、関心ジャンル、通知設定を管理できます。'],
+    '수정할 배우 프로필을 찾을 수 없습니다.':['We could not find the actor profile to edit.','編集する俳優プロフィールが見つかりません。'],
+    '마이페이지에서 내 배우 프로필을 다시 선택해주세요.':['Please choose your actor profile again from My page.','マイページで俳優プロフィールを選び直してください。'],
+    '로그인 후 마이페이지를 확인하세요':['Log in to see your page','ログイン後にマイページを確認してください'],
+    '찜한 공연, 최애 배우, 예매 내역, 쿠폰과 후기를 한곳에서 관리할 수 있습니다.':['Manage saved shows, favorite actors, bookings, coupons, and reviews in one place.','保存した公演、お気に入り俳優、予約履歴、クーポン、レビューをまとめて管理できます。'],
+    '♥ 찜한 공연':['♥ Saved shows','♥ 保存した公演'], '활동 포인트':['Activity points','活動ポイント'],
+    '배우 등록 신청하기':['Apply for actor registration','俳優登録を申請する'],
+    '제작사 공연을 업로드하세요. 공연 일시·장소·시간, 출연 배우와 제작진까지 입력하면 관리자 승인 후 공개됩니다.':['Upload a show. Enter the date, venue, time, cast, and crew — it will be published after admin approval.','公演をアップロードしてください。日時・場所・時間、出演俳優と制作陣まで入力すると、管理者の承認後に公開されます。'],
+    '로그인해주세요':['Please log in','ログインしてください'],
+    '공연 업로드는 로그인한 누구나 신청할 수 있습니다. 신청한 공연은 관리자 승인 후 공개됩니다.':['Anyone who is logged in can submit a show. Submitted shows are published after admin approval.','ログインした誰でも公演を申請できます。申請した公演は管理者の承認後に公開されます。'],
+    '회원가입':['Sign up','会員登録'],
+    '공연 업로드':['Upload a show','公演アップロード'],
+    '신청한 공연은 관리자 승인 후 홈·장르·검색에 공개됩니다.':['Submitted shows appear on Home, Genres, and Search after admin approval.','申請した公演は管理者の承認後、ホーム・ジャンル・検索に公開されます。'],
+    '공연 기본 정보':['Show basics','公演の基本情報'], '공연명':['Show title','公演名'], '부제':['Subtitle','副題'],
+    '공연 유형':['Show type','公演タイプ'], '세부 장르':['Sub-genres','サブジャンル'],
+    '공연 시작일':['Start date','公演開始日'], '공연 종료일':['End date','公演終了日'],
+    '공연 일시·회차':['Dates and times','公演日時・回次'], '러닝타임':['Running time','上演時間'],
+    '공연 장소':['Venue','公演場所'], '공연장 주소':['Venue address','劇場住所'],
+    '관람 연령':['Age guidance','観覧年齢'], '예매 링크':['Booking link','予約リンク'],
+    '포스터':['Poster','ポスター'], '＋ 포스터 사진 업로드':['＋ Upload poster photo','＋ ポスター写真をアップロード'],
+    '또는 포스터 이미지 주소':['Or poster image URL','またはポスター画像URL'],
+    '세로형 포스터가 좋아요. 사진은 자동으로 줄여서 저장됩니다.':['A portrait poster works best. Photos are resized automatically.','縦型ポスターがおすすめです。写真は自動で縮小して保存されます。'],
+    '한줄 소개':['One-line intro','一言紹介'], '운영·예매 안내':['Visitor and booking info','運営・予約案内'],
+    '공지사항':['Notices','お知らせ'], '출연 배우':['Cast','出演俳優'],
+    '동명이인이 있을 수 있어 프로필 사진과 소속·대표작을 보고 선택하세요. 선택한 배우마다 맡은 역을 입력할 수 있습니다.':['There may be actors with the same name, so check the photo, agency, and key works. You can enter a role for each selected actor.','同名の俳優がいる場合があるので、プロフィール写真と所属・代表作を見て選んでください。選んだ俳優ごとに役名を入力できます。'],
+    '아직 선택한 배우가 없습니다. 아래에서 검색해 프로필을 눌러 선택하세요.':['No actors selected yet. Search below and tap a profile to select.','まだ選んだ俳優がいません。下で検索してプロフィールを押して選んでください。'],
+    '목록에 없는 배우 직접 입력':['Add an actor not in the list','リストにない俳優を直接入力'],
+    '역할':['Role','役割'], '배우 추가':['Add actor','俳優を追加'],
+    '제작사·제작진':['Company and crew','制作会社・制作陣'], '제작사 이름':['Company name','制作会社名'],
+    '제작':['Producer','制作'], '연출':['Director','演出'], '작가·극본':['Writer','作家・脚本'],
+    '작곡·음악감독':['Composer / Music director','作曲・音楽監督'], '안무':['Choreography','振付'],
+    '음향':['Sound','音響'], '조명':['Lighting','照明'], '무대':['Stage','舞台'], '의상':['Costume','衣装'],
+    '분장':['Makeup','メイク'], '영상':['Video','映像'], '소품':['Props','小道具'],
+    '무대감독':['Stage manager','舞台監督'], '기획':['Planning','企画'], '홍보·마케팅':['PR / Marketing','広報・マーケティング'],
+    '기타 제작진':['Other crew','その他制作陣'], '기본 가격 (원)':['Base price (KRW)','基本料金（ウォン）'],
+    '등급별 가격':['Prices by grade','等級別料金'], '공연 등록 신청하기':['Submit show','公演登録を申請する'],
+    '내 공연':['My shows','私の公演'], '등록 신청':['Applications','登録申請'],
+    '아직 업로드한 공연이 없습니다.':['No shows uploaded yet.','まだアップロードした公演がありません。'],
+    '영문 제목·시즌명 등':['English title, season name, etc.','英語タイトル・シーズン名など'],
+    '예: 화~금 19:30, 토·일 14:00/18:30':['e.g. Tue–Fri 19:30, Sat–Sun 14:00/18:30','例：火〜金 19:30、土・日 14:00/18:30'],
+    '예: 150분 (인터미션 20분)':['e.g. 150 min (20 min intermission)','例：150分（休憩20分）'],
+    '네이버지도 검색에 사용됩니다':['Used for Naver Map search','NAVER地図検索に使用されます'],
+    '예: 8세 이상 관람가능':['e.g. Ages 8 and up','例：8歳以上観覧可能'],
+    '공연을 한 줄로 소개해주세요':['Introduce the show in one line','公演を一言で紹介してください'],
+    '줄거리와 공연 소개를 적어주세요':['Write the synopsis and show introduction','あらすじと公演紹介を書いてください'],
+    '예매 오픈, 운영 시간 등':['Ticket opening, hours, etc.','予約開始、運営時間など'],
+    '한 줄에 하나씩 입력하세요':['Enter one per line','1行に1つずつ入力してください'],
+    '배우 이름·소속사·학교·대표작 검색':['Search actor name, agency, school, key works','俳優名・所属事務所・学校・代表作を検索'],
+    '배우 이름':['Actor name','俳優名'], '예: 주인공 역':['e.g. Lead role','例：主人公役'],
+    '제작 이름':['Producer name','制作名'], '연출 이름':['Director name','演出名'],
+    '작가·극본 이름':['Writer name','作家・脚本名'], '작곡·음악감독 이름':['Composer / music director name','作曲・音楽監督名'],
+    '안무 이름':['Choreographer name','振付名'], '음향 이름':['Sound designer name','音響名'],
+    '조명 이름':['Lighting designer name','照明名'], '무대 이름':['Stage designer name','舞台名'],
+    '의상 이름':['Costume designer name','衣装名'], '분장 이름':['Makeup designer name','メイク名'],
+    '영상 이름':['Video designer name','映像名'], '소품 이름':['Props designer name','小道具名'],
+    '무대감독 이름':['Stage manager name','舞台監督名'], '기획 이름':['Planner name','企画名'],
+    '홍보·마케팅 이름':['PR / marketing name','広報・マーケティング名'],
+    '한 줄에 하나씩 예: 조연출 홍길동':['One per line, e.g. Assistant director Hong Gil-dong','1行に1つずつ 例：演出助手 ホン・ギルドン'],
+    '예: 90000':['e.g. 90000','例：90000'],
+    '포인트':['Points','ポイント'], '제작사 · 내 공연':['My shows','私の公演'],
+    '누구나 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.':['Anyone can submit a show from Upload; it is published after admin approval.','誰でもUploadから公演を申請でき、管理者の承認後に公開されます。'],
+    '가입할 때 고른 작품·장르·배우와 찜·최애·관람·조회 기록을 분석한 결과입니다. 메인 페이지 추천에 반영됩니다.':['Based on the works, genres, and actors you picked at signup, plus saves, favorites, viewing, and browsing history. It shapes recommendations on the home page.','登録時に選んだ作品・ジャンル・俳優と、保存・お気に入り・観覧・閲覧記録を分析した結果です。メインページのおすすめに反映されます。'],
+    '아직 취향 데이터가 없어요. 좋아하는 작품을 골라보세요.':['No taste data yet. Pick some works you like.','まだ好みデータがありません。好きな作品を選んでみてください。'],
+    '보낸 후원':['Donations sent','送った応援'],
+    '후원 기능은 아직 준비 중입니다. 열리면 후원금은 씬업 운영 계좌로 수령한 뒤 수수료 1%를 제외한 99%가 배우 정산 계좌로 정산됩니다. 지금은 실제 돈이 오가지 않습니다.':['Donations are coming soon. When they open, funds will be received into the scene up operating account, then 99% will be paid to the actor after a 1% fee. No real money moves yet.','応援機能はまだ準備中です。開始後はscene up運営口座で受け取り、手数料1%を除く99%が俳優の精算口座に支払われます。今は実際のお金は動きません。'],
+    '최애 배우 프로필에서 후원하기를 눌러보세요.':['Try Donate on a favorite actor’s profile.','お気に入り俳優のプロフィールで応援を押してみてください。'],
+    '아직 찜한 작품이 없습니다.':['No saved shows yet.','まだ保存した作品がありません。'],
+    '마음에 드는 공연과 영화에 하트를 눌러보세요.':['Tap the heart on shows and movies you like.','気に入った公演や映画にハートを押してみてください。'],
+    '예매를 완료하면 포인트가 적립됩니다.':['Complete a booking to earn points.','予約を完了するとポイントが貯まります。'],
+    '공연 예매하기':['Book a show','公演を予約する'],
+    '봤던 공연과 영화를 등록하면 씬업 탑승권 카드로 남습니다.':['Register shows and movies you have seen to keep them as scene up boarding-pass cards.','見た公演や映画を登録すると、scene upの搭乗券カードとして残ります。'],
+    '티켓 사진을 올리면 작품·날짜·공연장·좌석을 읽어 아래 폼을 채워드려요. 사진은 이 기기의 브라우저에서만 분석되고 서버로 전송되지 않습니다.':['Upload a ticket photo and we will read the title, date, venue, and seat to fill the form below. The photo is analyzed only in this browser and never sent to a server.','チケット写真をアップロードすると、作品・日付・劇場・座席を読み取って下のフォームに入力します。写真はこのブラウザでのみ分析され、サーバーへ送信されません。'],
+    '공연장 / 극장':['Venue / Theatre','劇場'], '별점 (선택)':['Rating (optional)','評価（任意）'],
+    '아직 관람 기록이 없습니다.':['No viewing records yet.','まだ観覧記録がありません。'],
+    '봤던 작품을 등록해 탑승권으로 남겨보세요.':['Register a work you have seen and keep it as a boarding pass.','見た作品を登録して搭乗券として残してみてください。'],
+    '후기를 작성하면 100P가 적립되고, 후기 3개마다 감사 쿠폰이 지급됩니다.':['Write a review to earn 100P, and get a thank-you coupon for every 3 reviews.','レビューを書くと100Pが貯まり、レビュー3件ごとに感謝クーポンがもらえます。'],
+    '아직 등록한 최애 배우가 없습니다.':['No favorite actors registered yet.','まだ登録したお気に入り俳優がいません。'],
+    '포인트와 쿠폰은 가입 시 지급되지 않습니다. 예매 완료와 후기 작성 같은 활동으로 모을 수 있습니다.':['Points and coupons are not given at signup. Earn them through activities like bookings and reviews.','ポイントとクーポンは登録時にはもらえません。予約完了やレビュー作成などの活動で集められます。'],
+    '아직 보유한 쿠폰이 없습니다.':['No coupons yet.','まだ保有クーポンがありません。'],
+    '예매와 후기 활동으로 쿠폰을 모아보세요.':['Collect coupons through bookings and reviews.','予約やレビュー活動でクーポンを集めてみてください。'],
+    '누적 구매금':['Total spent','累計購入金額'],
+    '아직 받은 알림이 없습니다.':['No notifications yet.','まだ通知はありません。'],
+    '마이페이지 메뉴':['My page menu','マイページメニュー'],
+    '작품명을 검색하세요 (예: 오페라의 유령)':['Search by title (e.g. The Phantom of the Opera)','作品名を検索（例：オペラ座の怪人）'],
+    '예: 블루스퀘어 우리은행홀':['e.g. Blue Square Woori Bank Hall','例：ブルースクエア ウリ銀行ホール'],
+    '예: 1층 8열 12번':['e.g. 1F Row 8 Seat 12','例：1階8列12番'],
+    '그날의 장면을 한 줄로 남겨보세요':['Leave that day’s scene in one line','あの日のシーンを一言で残してみてください'],
+    '관람 후기를 남겨주세요':['Leave a review','観覧レビューを残してください'],
+    '대시보드':['Dashboard','ダッシュボード'], '등록 검토':['Application review','登録審査'],
+    '제작사 승인':['Producer approval','制作会社承認'], '배우 본인 확인':['Actor identity check','俳優本人確認'],
+    '공연 검토':['Show review','公演審査'], '공연·영화':['Shows & movies','公演・映画'],
+    '후원 관리':['Donations','応援管理'], '문의 관리':['Inquiries','お問い合わせ管理'],
+    '예매·후기':['Bookings & reviews','予約・レビュー'], '데이터·설정':['Data & settings','データ・設定'],
+    '마이페이지로 돌아가기':['Back to My page','マイページに戻る'],
+    '씬업은 서버(Supabase)와 연동되어 있습니다. 배우 등록 검토·승인, 회원, 알림 데이터는 서버 기준으로 관리되며 다른 기기나 방문자의 신청도 이곳에 모입니다. 연결이 끊기면 이 브라우저에 저장된 사본으로 표시됩니다.':['Scene up is connected to the server (Supabase). Actor applications, members, and notifications are managed on the server, so submissions from other devices and visitors gather here. If the connection drops, a copy saved in this browser is shown.','scene upはサーバー（Supabase）と連携しています。俳優登録の審査・承認、会員、通知データはサーバー基準で管理され、他の端末や訪問者の申請もここに集まります。接続が切れた場合はこのブラウザに保存されたコピーが表示されます。'],
+    '공개 배우':['Public actors','公開俳優'], '검토 대기':['Awaiting review','審査待ち'],
+    '배우 등록 신청':['Actor applications','俳優登録申請'], '등록 배우':['Registered actors','登録俳優'],
+    '제작사 승인 대기':['Producer approvals pending','制作会社承認待ち'], '제작사 회원가입':['Producer signups','制作会社登録'],
+    '배우 본인 확인 대기':['Identity checks pending','本人確認待ち'], '기존 배우 페이지 연결':['Existing actor page links','既存俳優ページ連携'],
+    '공연 검토 대기':['Show reviews pending','公演審査待ち'], '제작사 공연 업로드':['Show submissions','公演申請'],
+    '최근 검토 대기':['Recently awaiting review','最近の審査待ち'], '전체 검토하기':['Review all','すべて審査する'],
+    '검토 대기 중인 배우 등록 신청이 없습니다.':['No actor applications awaiting review.','審査待ちの俳優登録申請はありません。'],
+    '관리자 메뉴':['Admin menu','管理者メニュー'],
+    '정사각형으로 자동 크롭됩니다.':['Auto-cropped to a square.','正方形に自動で切り抜かれます。'],
+    '이메일은 계정 식별자로 사용되어 변경할 수 없습니다.':['Email is your account identifier and cannot be changed.','メールはアカウント識別子として使われるため変更できません。'],
+    '선택한 분야는 맞춤 추천에 반영됩니다.':['Selected fields shape your personalized recommendations.','選んだ分野はおすすめに反映されます。'],
+    '공연 알림':['Show notifications','公演通知'],
+    '관심 공연의 티켓 오픈과 일정 소식을 받습니다.':['Get ticket-opening and schedule news for shows you care about.','関心のある公演のチケット発売や日程のお知らせを受け取ります。'],
+    '배우 알림':['Actor notifications','俳優通知'],
+    '최애 배우와 내 배우 프로필 검토 소식을 받습니다.':['Get news about favorite actors and your actor profile review.','お気に入り俳優や自分の俳優プロフィール審査のお知らせを受け取ります。'],
+    '이메일·문자로 이벤트와 혜택 소식을 받습니다. (선택)':['Get event and benefit news by email and SMS. (Optional)','メール・SMSでイベントや特典のお知らせを受け取ります。（任意）'],
+    '변경하지 않으려면 아래 칸을 비워두세요.':['Leave the fields below blank if you do not want to change it.','変更しない場合は下の欄を空にしてください。'],
+    '탈퇴하면 계정 정보와 포인트·쿠폰, 찜, 예매, 후기, 관람 기록과 배우 등록 신청 데이터가 삭제됩니다. 되돌릴 수 없습니다.':['Deleting your account removes your account info, points and coupons, saves, bookings, reviews, viewing records, and actor application data. This cannot be undone.','退会するとアカウント情報とポイント・クーポン、保存、予約、レビュー、観覧記録、俳優登録申請データが削除されます。元に戻せません。'],
+    '탈퇴 확정':['Confirm account deletion','退会を確定'],
+    '4자 이상':['4+ characters','4文字以上'],
+    '확인을 위해 현재 비밀번호를 입력하세요':['Enter your current password to confirm','確認のため現在のパスワードを入力してください'],
+    '공연 상세':['Show details','公演詳細'], '배우 상세':['Actor details','俳優詳細'],
+    '씬업 안내':['About scene up','scene up案内'], '인기 작품 슬라이더':['Popular shows slider','人気作品スライダー'],
+    '이전 작품':['Previous show','前の作品'], '다음 작품':['Next show','次の作品'], '슬라이드 선택':['Choose slide','スライド選択'],
+    '프로필 사진 일러스트':['Profile photo illustration','プロフィール写真イラスト'],
+    '예: 2020':['e.g. 2020','例：2020'], '예: 175':['e.g. 175','例：175'], '예: 65':['e.g. 65','例：65'],
+    '작품 연도':['Work year','作品の年'], '작품명':['Work title','作品名'], '작품 줄 삭제':['Remove work row','作品行を削除'],
+    'NOL에서 예매 ↗':['Book on NOL ↗','NOLで予約 ↗'], '기간':['Period','期間'], '공연 시간':['Running time','公演時間'],
+    'NOL 티켓에서 실시간 잔여석 확인 ↗':['Check live seat availability on NOL Ticket ↗','NOLチケットでリアルタイム残席を確認 ↗'],
+    '오픈예정 · 공지사항':['Opening soon · Notices','発売予定・お知らせ'],
+    '종합 점수':['Overall score','総合スコア'], '인기':['Popularity','人気'], '작품성':['Artistry','作品性'],
+    '접근성':['Accessibility','アクセス'], '화제성':['Buzz','話題性'],
+    '로그인하고 취향을 고르면 취향 매칭도를 보여드려요.':['Log in and pick your taste to see your match score.','ログインして好みを選ぶと、好みマッチ度を表示します。'],
+    '씬업에 등록된 작품 데이터(순위·평점·캐스팅·기간·가격 등)를 바탕으로 계산한 분석입니다.':['Analysis calculated from show data registered on scene up (ranking, ratings, cast, period, prices, etc.).','scene upに登録された作品データ（ランキング・評価・キャスト・期間・料金など）をもとに計算した分析です。'],
+    '무대':['Stage','舞台'],
+    '위 배치도는 좌석등급 구성을 보여주는 예시 도식입니다. 실제 좌석 위치와 회차별 잔여석은 예매처에서 실시간으로 확인하세요.':['This chart is an example diagram of seat grades. Check actual seat locations and live availability at the booking site.','この配置図は座席等級の構成を示す例示図です。実際の座席位置と回次ごとの残席は予約サイトでリアルタイムに確認してください。'],
+    '예매 가능 시간':['Booking window','予約可能時間'], '운영 시간':['Hours','運営時間'],
+    '티켓 수령':['Ticket pickup','チケット受取'], '주최/주관':['Host / Organizer','主催／主管'],
+    '취소 · 환불 규정':['Cancellation · Refund policy','キャンセル・払い戻し規定'],
+    '서버 댓글을 불러오지 못해 이 브라우저에 저장된 댓글만 보여요. 댓글 테이블이 준비되면 모두에게 공개됩니다.':['We could not load server comments, so only comments saved in this browser are shown. Once the comments table is ready, they will be public to everyone.','サーバーコメントを読み込めなかったため、このブラウザに保存されたコメントのみ表示しています。コメントテーブルが準備できれば全員に公開されます。'],
+    '뒤로가기':['Go back','戻る'], '좌석 배치도 예시':['Example seat chart','座席配置図の例'],
+    '당신의 최애는':['Is your favorite','あなたのお気に入りは'], '인가요?':['?','ですか？'],
+    '직업':['Occupation','職業'], '공연 보러 가기':['Go see a show','公演を見に行く'],
+    '응원 메시지와 함께 후원하는 기능이 준비 중이에요.':['Donating with a support message is coming soon.','応援メッセージと一緒に支援する機能を準備中です。'],
+    '출연 중':['Now appearing','出演中'], '함께 출연 중':['Appearing together','共演中'],
+    '활동 지표':['Activity index','活動指標'], '경력':['Career','キャリア'], '활동량':['Activity','活動量'],
+    '최근 활동':['Recent activity','最近の活動'], '분야 다양성':['Field diversity','分野の多様性'],
+    '데뷔 연차':['Years since debut','デビュー年数'], '등록 대표작':['Registered key works','登録代表作'],
+    '최근 대표작':['Latest key work','最近の代表作'], '출연 중인 작품':['Works now appearing in','出演中の作品'],
+    '씬업에 등록된 배우 데이터(데뷔·대표작·분야·현재 출연작 등)를 바탕으로 계산한 분석입니다.':['Analysis calculated from actor data registered on scene up (debut, key works, fields, current works, etc.).','scene upに登録された俳優データ（デビュー・代表作・分野・現在出演作など）をもとに計算した分析です。'],
+    '사진 크게 보기':['View photo larger','写真を大きく見る'],
+    '씬업 scene up | 뮤지컬·연극·영화와 배우를 연결하는 공연 플랫폼':['scene up | A stage platform connecting musicals, plays, movies, and actors','scene up | ミュージカル・演劇・映画と俳優をつなぐ公演プラットフォーム'],
+    '배우 프로필 | 씬업 scene up':['Actor profiles | scene up','俳優プロフィール | scene up'],
+    '관리자 | 씬업 scene up':['Admin | scene up','管理者 | scene up'],
+    '문의하기 | 씬업 scene up':['Contact | scene up','お問い合わせ | scene up'],
+    '내 정보 수정 | 씬업 scene up':['Edit my info | scene up','会員情報編集 | scene up'],
+    '내 배우 프로필 수정 | 씬업 scene up':['Edit my actor profile | scene up','俳優プロフィール編集 | scene up'],
+    '장르별 공연 찾기 | 씬업 scene up':['Find shows by genre | scene up','ジャンル別公演検索 | scene up'],
+    '마이페이지 | 씬업 scene up':['My page | scene up','マイページ | scene up'],
+    '배우 등록하기 | 씬업 scene up':['Register as an actor | scene up','俳優登録 | scene up'],
+    'Upload · 공연 업로드 | 씬업 scene up':['Upload a show | scene up','公演アップロード | scene up'],
+    'About | 씬업 scene up':['About | scene up','About | scene up'],
+    '관리자 권한 관리':['Admin roles','管理者権限管理'],
+    '최종 관리자만 관리자 권한을 부여·회수할 수 있습니다. 부여받은 관리자는 검토·문의 답변 등 일반 관리 기능을 사용할 수 있지만, 데이터·설정은 최종 관리자만 사용할 수 있습니다.':['Only the final admin can grant or revoke admin roles. Delegated admins can use general management features such as reviews and inquiry replies, but Data & settings is for the final admin only.','最終管理者のみが管理者権限を付与・回収できます。付与された管理者は審査・お問い合わせ回答など一般管理機能を使えますが、データ・設定は最終管理者のみ使用できます。'],
+    '회원 이메일':['Member email','会員メール'], '관리자 권한 부여':['Grant admin role','管理者権限を付与'],
+    '최종 관리자':['Final admin','最終管理者'], '권한 회수':['Revoke role','権限を回収'],
+    '데이터·설정은 최종 관리자만 사용할 수 있습니다.':['Data & settings is for the final admin only.','データ・設定は最終管理者のみ使用できます。'],
+    '최근 검색어 삭제':['Delete recent search','最近の検索を削除'],
+    '인기 검색어 슬라이드':['Popular searches slider','人気検索スライダー'],
+    '이전 인기 검색어':['Previous popular search','前の人気検索'], '다음 인기 검색어':['Next popular search','次の人気検索'],
+'로맨스 작품 더 보기':['More Romance works','ロマンス作品をもっと見る'],
+    '코미디 작품 더 보기':['More Comedy works','コメディ作品をもっと見る'],
+    '드라마 작품 더 보기':['More Drama works','ドラマ作品をもっと見る'],
+    '공포 작품 더 보기':['More Horror works','ホラー作品をもっと見る'],
+    '스릴러 작품 더 보기':['More Thriller works','スリラー作品をもっと見る'],
+    '판타지 작품 더 보기':['More Fantasy works','ファンタジー作品をもっと見る'],
+    '시대/역사 작품 더 보기':['More Period / History works','時代／歴史作品をもっと見る'],
+    '장르 공연':['genre shows','ジャンル公演'], '에 올라 있는 작품이에요.':['ranked work.','にランクインしている作品です。'],
+    '관람객 평점':['Audience rating','観客評価'], '장르 평균':['genre average','ジャンル平均'],
+    '보다 높아요':['higher than average','より高いです'], '과 비슷한 수준이에요':['about the same level','と同程度です'],
+    '지금':['Now','今'], '남았어요.':['left.','残っています。'], '종료까지':['until it ends','終了まで'],
+    '이미 종료된 작품이라, 비슷한 작품을 함께 살펴보는 걸 추천해요.':['This work has ended, so we recommend browsing similar works.','すでに終了した作品なので、似た作品も一緒に見ることをおすすめします。'],
+    '최근에 새로 올라온 신작이라 지금 보기 좋은 타이밍이에요.':['It is a newly added work, so now is a good time to see it.','最近追加された新作なので、今見るのに良いタイミングです。'],
+    '등록 대표작 기준':['Based on registered key works','登録代表作基準'],
+    '작품이':['works','作品が'], '으로 가장 많아요':['is the most','で最も多いです'],
+    '중심으로 활동하는 배우예요.':['is the main field of this actor.','を中心に活動する俳優です。'],
+    '데뷔해':['debuted','デビューし'], '경력을 쌓아 왔어요.':['of career built up.','のキャリアを積んできました。'],
+    '데뷔한':['debuted','デビューした'], '배우예요.':['actor.','俳優です。'],
+    '에 출연 중이라 무대에서 만날 수 있어요.':['now appearing, so you can see them on stage.','に出演中なので舞台で会えます。'],
+    '외':['and','他'],
+    '최근 5년 사이 대표작':['Key works in the last 5 years','最近5年間の代表作'],
+    '이 등록될 만큼 활발히 활동 중이에요.':['registered — actively working.','が登録されるほど活発に活動中です。'],
+    '등록된 대표작 기준 최근 작품은':['Based on registered key works, the latest work is from','登録代表作基準で最近の作品は'],
+    '작품이에요.':['work.','作品です。'],
+    '대학생 배우로 등록되어 있어요':['Registered as a student actor','大学生俳優として登録されています'],
+    '대표작':['Key works','代表作'],
+    '이 등록된 필모그래피가 탄탄한 배우예요.':['registered — a solid filmography.','が登録された、フィルモグラフィーの厚い俳優です。'],
+    '배우가 출연해 취향 일치도가 높아요.':['appears in it, so your taste match is high.','が出演しているため好みマッチ度が高いです。'],
+    '씬업에 등록된 배우':['Actors registered on scene up','scene upに登録された俳優'],
+    '이 출연하는 캐스팅이 탄탄한 작품이에요.':['in the cast — a strong lineup.','が出演する、キャスティングの厚い作品です。'],
+    '개막까지':['until opening','開幕まで'], '개봉까지':['until release','公開まで'],
+    '남은 기대작이에요.':['left — an anticipated work.','残った期待作です。'],
+    '최저가':['Lowest price','最安値'],
+    '로 전체 공연 평균보다 부담이 적은 편이에요.':['— lighter on the wallet than the average show.','で、全公演平均より負担が少ないほうです。'],
+    '이 브라우저에서':['In this browser','このブラウザで'], '살펴본 작품이에요.':['times viewed.','回見た作品です。'],
+    '같은':['Same','同じ'], '장르':['Genre','ジャンル'],
+    '기본':['Base','基本'], '승인 등록':['approved registrations','承認登録'],
+    '승인':['Approved','承認'], '반려':['Rejected','却下'], '대기':['Pending','待機'],
+    '서버 연동 기준':['Server-based','サーバー連携基準'], '이 브라우저 기준':['This browser','このブラウザ基準'],
+    '뮤지컬·연극':['Musicals and plays','ミュージカル・演劇'], '상영 중·개봉 예정':['Now showing · Coming soon','上映中・公開予定'],
+    '배우 등록 신청 상태와 공개 프로필을 관리할 수 있습니다. 승인된 배우의 일반 정보 수정은 즉시 반영되고, 이름·사진 변경은 관리자 재검토 후 공개됩니다.':['Manage your actor application status and public profile. General info changes for approved actors apply instantly; name and photo changes are published after admin review.','俳優登録申請の状態と公開プロフィールを管理できます。承認された俳優の一般情報の変更はすぐ反映され、名前・写真の変更は管理者の再審査後に公開されます。'],
+    '새 배우를 더 신청할 수 있어요.':['You can apply for another actor.','新しい俳優をさらに申請できます。'],
+    '공개 프로필 보기':['View public profile','公開プロフィールを見る'],
+    '프로필 수정':['Edit profile','プロフィール編集'], '수정 후 다시 제출':['Edit and resubmit','修正して再提出'],
+    '신청 내용 수정':['Edit application','申請内容を編集'],
+    '고른 작품':['Picked works','選んだ作品'],
+    '관리자 검토 후 배우 목록에 공개됩니다.':['Published in the actor list after admin review.','管理者の審査後、俳優リストに公開されます。'],
+    '반려 사유':['Rejection reason','却下理由'],
+    '사유가 입력되지 않았습니다.':['No reason was entered.','理由が入力されていません。'],
+    '사유 미입력':['No reason entered','理由未入力'],
+    '관리자 승인 후 공연 목록·검색에 공개됩니다.':['Published in show listings and search after admin approval.','管理者の承認後、公演リスト・検索に公開されます。'],
+    '출연':['Cast','出演'], '공개 공연 보기':['View published show','公開公演を見る'],
+    '수정 후 다시 신청':['Edit and reapply','修正して再申請'],
+    '신청':['Applications','申請'],
+    '검색 결과가 없습니다. 다른 키워드로 검색해보세요.':['No results. Try another keyword.','検索結果がありません。別のキーワードで検索してみてください。'],
+    '찜 목록에서 제거했습니다.':['Removed from your saved list.','保存リストから削除しました。'],
+    '찜 목록에 추가했습니다.':['Added to your saved list.','保存リストに追加しました。'],
+    '로그아웃되었습니다.':['You have been logged out.','ログアウトしました。'],
+    '명':[' people','名'], '개':['','件'], '편':[' works','作品'], '건':[' items','件'],
+    '전체 연도':['All years','全年'], '공연 예정':['Upcoming','公演予定'], '공연 중':['Now playing','公演中'],
+    '공연 종료':['Ended','公演終了'], '개봉 예정':['Coming soon','公開予定'], '상영 중':['Now showing','上映中'],
+    '장르 목록':['Genre list','ジャンル一覧'], '세분 장르':['Sub-genres','サブジャンル'],
+    '작품 상태와 정렬':['Work status and sorting','作品状態と並び替え'], '공연 상태':['Show status','公演状態'],
+    '공연 연도':['Show year','公演年'], '작품 정렬':['Sort works','作品の並び替え'],
+    'About | 씬업 scene up':['About | scene up','About | scene up'],
+    '비밀번호 확인':['Confirm password','パスワード確認'],
+    '스릴러 뮤지컬':['Thriller musical','スリラーミュージカル'], '코미디 뮤지컬':['Comedy musical','コメディミュージカル'],
+    '판타지 뮤지컬':['Fantasy musical','ファンタジーミュージカル'], '공포 뮤지컬':['Horror musical','ホラーミュージカル'],
+    '로맨스 뮤지컬':['Romance musical','ロマンスミュージカル'], '드라마 뮤지컬':['Drama musical','ドラマミュージカル'],
+    '시대/역사 뮤지컬':['Period / History musical','時代／歴史ミュージカル'],
+    '죽은 전 부인의 그림자가 지배하는 저택, 고딕 로맨스 스릴러.':['A mansion ruled by the shadow of a dead former wife — a gothic romance thriller.','亡くなった前妻の影が支配する邸宅、ゴシック・ロマンス・スリラー。'],
+    '재즈와 범죄, 유명세가 뒤섞인 1920년대 시카고의 블랙 코미디.':['A black comedy of 1920s Chicago, where jazz, crime, and fame collide.','ジャズと犯罪、名声が入り混じる1920年代シカゴのブラックコメディ。'],
+    '디즈니 애니메이션의 한국 초연, 엘사와 안나 자매의 이야기.':['The Korean premiere of the Disney animation — the story of sisters Elsa and Anna.','ディズニーアニメーションの韓国初演、エルサとアナ姉妹の物語。'],
+    '아이들과 함께하기 위해 할머니로 변장한 아빠의 소동극.':['A dad disguises himself as a grandmother to be with his kids — a delightful farce.','子どもたちと一緒にいるためにおばあさんに変装したパパの騒動劇。'],
+    '복수에 사로잡힌 이발사의 잔혹한 이야기, 10주년 시즌.':['The brutal story of a barber consumed by revenge — the 10th anniversary season.','復讐に取り憑かれた理髪師の残酷な物語、10周年シーズン。'],
+    '40주년 스페셜 시즌으로 돌아온 앤드루 로이드 웨버의 대표작':['Andrew Lloyd Webber’s signature work returns for its 40th anniversary special season','40周年スペシャルシーズンで戻ってきたアンドリュー・ロイド・ウェバーの代表作'],
   };
   const I18N_PATTERNS = [
     [/^한국 배우 (\d+)명을 만나고, 당신의 최애를 등록해보세요\.$/, 'Meet $1 Korean actors and save your favorites.', '韓国俳優$1名に出会い、お気に入りを登録してみましょう。'],
@@ -259,18 +600,100 @@
     [/^(.+)님을 위한 추천$/, 'Recommended for $1', '$1さんへのおすすめ'],
     [/^(.+)님, 어떤 작품을 좋아하세요\?$/, '$1, what works do you like?', '$1さん、どんな作品が好きですか？']
   ];
-  // 긴 UI 구절부터 치환해 "뮤지컬 · 영화 · 드라마 배우" 같은 복합 라벨도 번역합니다.
-  const I18N_PHRASES = Object.keys(I18N).filter(k => k.length >= 2)
+  // 짧은 일반 단어는 문장 중간에서 치환하면 고유명사·문장이 깨지므로
+  // (예: 오페라의 유령, 선택지, 확인할 수) 정확히 일치할 때만 번역합니다.
+  const I18N_NO_SUBSTRING = new Set(['로그인','로그인하기','로그아웃','회원가입','가입하기','검색','알림','닫기',
+    '취소','확인','이전','다음','삭제','수정','보기','프로필','이름','닉네임','연도','월','일','성별','선택',
+    '여성','남성','기타','영화','뮤지컬','연극','오페라','시리즈','드라마','로맨스','코미디','공포','스릴러',
+    '판타지','전체','대학생','제목','내용','주소','가격','장소','배우','공연','작품','회원','제작사','관리자',
+    '장르','후기','댓글','대표작','학과','데뷔','신체','배역','줄거리','캐스팅','공연장','기본 정보','주요 장면',
+    '비슷한 작품','대극장','소극장','이메일','비밀번호','후원','가족','범죄','호러','누아르','인기','경력',
+    '지금','같은','외','기본','승인','반려','대기','신청','출연','무대','제작','연출','음향','조명','의상','분장',
+    '영상','소품','기획','역할','포스터','부제','공연명','연락처','웹사이트','포인트','직업','접근성','화제성']);
+  // 긴 UI 구절부터 치환합니다. 짧은 단어는 위 목록으로 제외해 문장이 깨지지 않습니다.
+  const I18N_PHRASES = Object.keys(I18N).filter(k => k.length >= 5 && !I18N_NO_SUBSTRING.has(k))
     .sort((a, b) => b.length - a.length);
+  // 숫자·단위처럼 문장 중간에 끼는 표현은 패턴으로 번역합니다.
+  const I18N_EMBEDDED = [
+    [/인터미션 (\d+)분 포함/g, 'including a $1-min intermission', '休憩$1分含む'],
+    [/(\d+)시 (\d+)분/g, '$1:$2', '$1時$2分'],
+    [/관람가능/g, 'admitted', '観覧可'],
+    [/전체 (\d+)작품/g, 'All $1 works', '全$1作品'],
+    [/(\d+)작품/g, '$1 works', '$1作品'],
+    [/전체 (\d+)/g, 'All $1', '全$1'],
+    [/ 기준/g, ' as of', ' 基準'],
+    [/기본 (\d+)명/g, 'Base $1', '基本 $1名'],
+    [/승인 등록 (\d+)명/g, '$1 approved registrations', '承認登録 $1名'],
+    [/승인 (\d+) · 반려 (\d+)/g, 'Approved $1 · Rejected $2', '承認 $1 · 却下 $2'],
+    [/대기 (\d+)건/g, '$1 pending', '待機 $1件'],
+    [/등록 신청 (\d+)건/g, '$1 applications', '登録申請 $1件'],
+    [/전체 (\d+)명 중 (\d+)명/g, '$2 of $1 people', '全$1名中 $2名'],
+    [/(\d+)개의 작품/g, '$1 works', '$1作品'],
+    [/(\d+)개 작품/g, '$1 works', '$1作品'],
+    [/취향 일치 (\d+)%/g, 'Taste match $1%', '好み一致 $1%'],
+    [/예매율 ([\d.]+)%/g, 'Booking rate $1%', '予約率 $1%'],
+    [/조회 (\d+)회/g, '$1 views', '閲覧 $1回'],
+    [/([\d,]+)원/g, 'KRW $1', '$1ウォン'],
+    [/(\d{4})년 (\d{1,2})월 (\d{1,2})일/g, '$2/$3/$1', '$1年$2月$3日'],
+    [/(\d{1,2})월 (\d{1,2})일/g, '$1/$2', '$1月$2日'],
+    [/(\d+)년대/g, 'the $1s', '$1年代'],
+    [/(\d+)년차/g, 'Year $1', '$1年目'],
+    [/(\d{4})년/g, '$1', '$1年'],
+    [/(\d+)분/g, '$1 min', '$1分'],
+    [/(\d+)세 이상/g, 'Ages $1+', '$1歳以上'],
+    [/(\d+)세/g, 'Age $1', '$1歳'],
+    [/ 개봉/g, ' release', ' 公開'],
+    [/([A-Z]+)석/g, '$1 seat', '$1席'],
+    [/전석/g, 'All seats', '全席'],
+    [/([SABCD])등급/g, 'Grade $1', '$1等級'],
+    [/(\d+)일전/g, '$1 days before', '$1日前'],
+    [/(\d+)편/g, '$1 works', '$1作品'],
+    [/(\d+)건/g, '$1 items', '$1件'],
+    [/(\d+)명/g, '$1 people', '$1名'],
+    [/(\d+)개/g, '$1 items', '$1件'],
+    [/(\d+)장/g, '$1 coupons', '$1枚'],
+    [/(\d+)점/g, '$1 pts', '$1点'],
+    [/(\d+)위/g, 'No. $1', '$1位'],
+    [/(\d+)번/g, '$1 times', '$1回'],
+    [/(\d+)일/g, '$1 days', '$1日'],
+    [/ 배우 상세 보기$/g, ' actor details', ' 俳優詳細'],
+    [/ 사진 크게 보기$/g, ' view photo larger', ' 写真を大きく見る'],
+    [/ 찜하기$/g, ' save', ' 保存'],
+    [/ 슬라이드$/g, ' slide', ' スライド'],
+    [/ 포스터$/g, ' poster', ' ポスター'],
+    [/ 프로필 사진$/g, ' profile photo', ' プロフィール写真']
+  ];
   function i18nTranslateText(text) {
     if (currentLang === 'ko' || !/[가-힣]/.test(text)) return text;
     const idx = currentLang === 'en' ? 0 : 1;
     const trimmed = text.trim();
     if (I18N[trimmed]) return text.replace(trimmed, I18N[trimmed][idx]);
     for (const [re, en, ja] of I18N_PATTERNS) {
-      if (re.test(trimmed)) return text.replace(trimmed, trimmed.replace(re, idx === 0 ? en : ja));
+      if (re.test(trimmed)) {
+        const result = text.replace(trimmed, trimmed.replace(re, idx === 0 ? en : ja));
+        // 패턴 뒤에 남은 한국어(예: 조회 0회 · 공연 예정의 상태)는 이어서 번역합니다.
+        return /[가-힣]/.test(result) && !re.test(result.trim())
+          ? i18nTranslateText(result) : result;
+      }
+    }
+    // "뮤지컬 · 영화 · 드라마 배우" 같은 토큰 나열 라벨은 토큰별로 번역합니다.
+    if (trimmed.length <= 80 && /[·\/]/.test(trimmed)) {
+      const parts = trimmed.split(/(\s*[·\/]\s*)/);
+      let changed = false;
+      const mapped = parts.map(part => {
+        const key = part.trim();
+        if (I18N[key]) { changed = true; return part.replace(key, I18N[key][idx]); }
+        if (/ 배우$/.test(key) && I18N[key.replace(/ 배우$/, '')]) {
+          changed = true;
+          return part.replace(key, I18N[key.replace(/ 배우$/, '')][idx] + (idx === 0 ? ' actor' : '俳優'));
+        }
+        return part;
+      });
+      if (changed && !/[가-힣]/.test(mapped.join(''))) return text.replace(trimmed, mapped.join(''));
+      if (changed) text = text.replace(trimmed, mapped.join(''));
     }
     let out = text;
+    for (const [re, en, ja] of I18N_EMBEDDED) out = out.replace(re, idx === 0 ? en : ja);
     for (const phrase of I18N_PHRASES) {
       if (out.includes(phrase)) out = out.split(phrase).join(I18N[phrase][idx]);
     }
@@ -281,7 +704,10 @@
   function i18nSkipNode(node) {
     const el = node.nodeType === 1 ? node : node.parentElement;
     if (!el) return true;
-    if (el.closest('script,style,textarea,[data-no-i18n],.ai-msg-user,.desc,.detail-lead,.detail-body,.terms-body')) return true;
+    if (el.closest('script,style,textarea,[data-no-i18n],.ai-msg-user,.desc,.terms-body,'
+      + '.detail-topbar-title,.cast-name,.cast-role,.cast-initial,.show-meta h3,.hero-slide h1,'
+      + '.actor-cell .name,.actor-cell .role,.works-list .title,.works-list .part,.venue-box,'
+      + '.poster-title,.poster-sub,.detail-page h2,.actor-question .actor-accent-text')) return true;
     const bot = el.closest('.ai-msg-bot');
     if (bot && !bot.classList.contains('ai-msg-initial')
       && !el.closest('.ai-result-card,.ai-follow-chips')) return true;
@@ -308,9 +734,12 @@
       if (current !== output) el.setAttribute(attr, output);
     });
   }
+  let i18nOriginalTitle = '';
   function applyLanguage(root = document.body) {
     if (!root) return;
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : currentLang;
+    if (!i18nOriginalTitle) i18nOriginalTitle = document.title;
+    document.title = currentLang === 'ko' ? i18nOriginalTitle : i18nTranslateText(i18nOriginalTitle);
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -421,6 +850,10 @@
   // 관리자 지정 이메일 목록: 이 이메일로 회원가입하면 관리자 권한이 붙습니다.
   // 비밀번호는 코드에 두지 않습니다. 가입할 때 본인이 정한 값만 브라우저에 저장됩니다.
   const ADMIN_EMAILS = ['channe9079@gmail.com'];
+  // 최종 관리자: 관리자 권한 부여·회수와 데이터·설정은 이 계정만 할 수 있습니다.
+  const SUPER_ADMIN_EMAIL = 'channe9079@gmail.com';
+  const isSuperAdminUser = (user = getUser()) => !!user
+    && String(user.email || '').trim().toLowerCase() === SUPER_ADMIN_EMAIL;
   const isAdminEmail = email => ADMIN_EMAILS.includes(String(email || '').trim().toLowerCase());
   // 이미 만들어진 관리자 계정이 있으면 권한만 보장합니다. 계정을 새로 만들거나 비밀번호를 건드리지 않습니다.
   (function ensureAdminRole() {
@@ -540,11 +973,13 @@
   const approvedCustomActors = () => customActors().filter(a => actorStatus(a) === 'approved');
   const pendingCustomActors = () => customActors().filter(a => actorStatus(a) === 'pending');
   const allActors = () => {
-    const approved = approvedCustomActors();
+    // 새로 등록한 배우(등록 신청 승인 배우)는 기본 목록에 나오지 않고 검색하면 나옵니다.
+    const approved = approvedCustomActors().map(a => ({...a, hiddenFromList: true}));
     const seenIds = new Set(approved.map(a => a.id));
     const seenNames = new Set(approved.map(a => a.name));
     return [...approved, ...DATA.actors.filter(a => !seenIds.has(a.id) && !seenNames.has(a.name))];
   };
+  const listedActors = () => allActors().filter(a => !a.hiddenFromList);
   const statusLabel = status => ({pending:'검토 중', approved:'승인됨', rejected:'반려됨'}[status] || '검토 중');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // 배우 구분: 구분이 없는 기존 등록분·기본 데이터는 프로 배우로 간주합니다.
@@ -838,8 +1273,9 @@
     : ['pending','approved','rejected'].includes(account?.producerStatus) ? account.producerStatus : 'pending';
   const producerStatusLabel = account => ({pending:'제작사 승인 검토 중',
     approved:'제작사 승인됨', rejected:'제작사 승인 반려'}[producerStatusOf(account)] || '');
-  const canUploadShow = (user = getUser()) => !!user
-    && (isAdminUser(user) || (memberTypeOf(user) === 'producer' && producerStatusOf(user) === 'approved'));
+  // 공연 업로드는 제작사 승인 여부와 상관없이 로그인한 누구나 신청할 수 있습니다.
+  // 신청한 공연은 관리자 승인 후에만 공개됩니다.
+  const canUploadShow = (user = getUser()) => !!user;
   const normalizeAccount = (account = {}) => ({
     id:'', name:'', nickname:'', email:'', password:'', role:'member', avatar:'',
     memberType:'general', companyName:'', companyContactName:'', companyPhone:'',
@@ -1500,7 +1936,7 @@
       actors: new Set(current.actors || [])
     };
     const works = [...DATA.shows, ...MOVIES];
-    const popularActors = allActors().slice(0, 24);
+    const popularActors = listedActors().slice(0, 24);
     const actorPickHTML = list => list.map(a => `
       <button type="button" class="taste-actor ${picked.actors.has(a.id) ? 'picked' : ''}" data-taste-actor="${a.id}" aria-pressed="${picked.actors.has(a.id)}">
         <img src="${a.image}" alt="" loading="lazy"><span>${esc(a.name)}</span><i class="taste-check">✓</i>
@@ -2404,8 +2840,8 @@
         <button class="icon-btn" id="searchOpenBtn" aria-label="검색 열기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="15.9" y1="15.9" x2="21" y2="21"/></svg></button>
         <button class="icon-btn notice-btn" id="noticeBtn" aria-label="알림"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="notice-badge" id="noticeBadge" hidden>0</span></button>
         <button class="icon-btn profile-btn" id="profileBtn" aria-label="프로필">${user?`${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>`:'<span class="avatar-dot avatar-up">UP</span><span class="p-name">로그인</span>'}</button>
-        <label class="lang-switch"><span class="sr-only">언어</span><select id="langSelect" aria-label="언어" data-no-i18n>
-          <option value="ko" ${currentLang==='ko'?'selected':''}>한국어</option>
+        <label class="lang-switch"><span class="sr-only">언어</span><select id="langSelect" aria-label="언어">
+          <option value="ko" data-no-i18n ${currentLang==='ko'?'selected':''}>한국어</option>
           <option value="en" ${currentLang==='en'?'selected':''}>English</option>
           <option value="ja" ${currentLang==='ja'?'selected':''}>日本語</option>
         </select></label>
@@ -2434,8 +2870,6 @@
               <input class="field" id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password">
               <small class="field-error" id="err-authPassword"></small></label>
             <label class="check-row auto-login-row"><input id="rememberMe" type="checkbox"> 자동로그인 <small class="check-hint">선택하지 않으면 다시 접속할 때 로그아웃됩니다.</small></label>
-            <p class="auth-verify-resend">인증 메일을 못 받으셨나요?
-              <button class="consent-view" type="button" id="authResendVerifyBtn">인증 메일 다시 받기</button></p>
           </div>
 
           <div class="auth-step" id="authSignupStep1" hidden>
@@ -2468,13 +2902,12 @@
                 <input class="field" id="signupPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password">
                 <small class="field-error" id="err-signupPasswordConfirm"></small></label>
             </div>
-            <label class="check-row auto-login-row"><input id="signupRememberMe" type="checkbox"> 자동로그인 <small class="check-hint">선택하지 않으면 다시 접속할 때 로그아웃됩니다.</small></label>
           </div>
 
           <div class="auth-step" id="authSignupStep2" hidden>
             <section class="producer-signup-fields" id="producerSignupFields" hidden aria-label="제작사 정보">
               <div class="producer-signup-head"><strong>제작사 정보</strong>
-                <span>소속 제작사를 밝히고 가입하면 관리자 승인 후 공연을 업로드할 수 있어요. 승인 전에는 검토 중으로 표시되고 업로드가 제한됩니다.</span></div>
+                <span>소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 공연 업로드는 누구나 신청할 수 있고, 관리자 승인 후 공개됩니다.</span></div>
               <div class="auth-grid">
                 <label class="form-field"><span>제작사명 <em class="req">*</em></span>
                   <input class="field" id="signupCompanyName" type="text" placeholder="예: 씬업컴퍼니" maxlength="60" autocomplete="organization">
@@ -2711,7 +3144,7 @@
     if (box) box.hidden = type !== 'producer';
     const hint = $('#signupMemberTypeHint');
     if (hint) hint.textContent = type === 'producer'
-      ? '공연을 만드는 제작사 회원입니다. 소속을 밝히고 가입하면 관리자 승인 후 공연을 업로드할 수 있어요.'
+      ? '공연을 만드는 제작사 회원입니다. 소속을 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다.'
       : type === 'actor'
         ? '배우 회원입니다. 가입 후 배우 등록 신청으로 프로필을 공개할 수 있어요.'
         : '공연을 보고 찜·후기·관람 기록을 남기는 회원입니다.';
@@ -2734,19 +3167,6 @@
       radio.addEventListener('change', syncSignupMemberType));
     syncSignupMemberType();
     $('#authBackBtn')?.addEventListener('click', () => { if (authMode === 'signup' && signupStep === 2) setSignupStep(1); });
-    const resendBtn = $('#authResendVerifyBtn');
-    if (resendBtn && !resendBtn.dataset.bound) {
-      resendBtn.dataset.bound = '1';
-      resendBtn.addEventListener('click', () => {
-        const email = ($('#authEmail')?.value || '').trim().toLowerCase();
-        if (!validEmail(email)) {
-          setFieldError('authEmail', '인증 메일을 받을 이메일을 먼저 입력해주세요.');
-          $('#authEmail')?.focus(); return;
-        }
-        closeOverlays();
-        openEmailVerifyPending(email);
-      });
-    }
     $$('#authForm input, #authForm select').forEach(el => el.addEventListener('input', () => {
       if (el.id) setFieldError(el.id, '');
     }));
@@ -3151,7 +3571,7 @@
       if (!step2) return;
       if (dbAvailable()) {
         const prevAutoLogin = storage.get('autoLogin', null);
-        applyAutoLoginChoice($('#signupRememberMe').checked);
+        applyAutoLoginChoice(false);
         setBusy(true);
         const result = await DB.signUp(step1.email, step1.password, {
           name: step1.name, nickname: step1.nickname,
@@ -3179,7 +3599,7 @@
             return;
           }
           const account = await afterDbLogin(result.user, {
-            remember: $('#signupRememberMe').checked,
+            remember: false,
             fallback: {name: step1.name, nickname: step1.nickname, email: step1.email,
               birthdate: step2.birthdate, gender: step2.gender, phone: step2.phone,
               region: step2.region, interestTypes: step2.interestTypes,
@@ -3234,7 +3654,7 @@
       });
       accounts[step1.email] = account; storage.set('accounts', accounts);
       const allWallets = wallets(); allWallets[step1.email] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0}; storage.set('wallets', allWallets);
-      setUser(sessionFromAccount(account), $('#signupRememberMe').checked);
+      setUser(sessionFromAccount(account), false);
       sendNotification({title:'회원가입을 환영합니다', body:`${account.nickname}님, 씬업에 오신 것을 환영합니다. 좋아하는 공연과 배우를 골라 맞춤 추천을 받아보세요.`, targetType:'member', targetId:step1.email, link:'mypage.html'});
       toast(`${account.nickname}님, 씬업에 오신 것을 환영합니다.`);
       closeOverlays(); refreshDynamic();
@@ -3325,19 +3745,116 @@
     toast('로그아웃되었습니다.'); refreshDynamic(); rerenderAfterSync();
   }
 
+  // 최근 검색어는 회원별로 나눠 저장합니다. 비로그인은 이 브라우저(guest) 기준입니다.
+  function recentSearchOwnerKey() {
+    const user = getUser();
+    return user?.email ? `member:${String(user.email).trim().toLowerCase()}` : 'guest';
+  }
+  function recentSearchesByOwner() {
+    const byOwner = storage.get('recentSearchesByOwner', null);
+    if (byOwner && typeof byOwner === 'object') return byOwner;
+    // 예전 공용 최근 검색어는 비로그인(guest) 기록으로 옮깁니다.
+    const legacy = storage.get('recentSearches', []);
+    const migrated = {guest: Array.isArray(legacy) ? legacy : []};
+    storage.set('recentSearchesByOwner', migrated);
+    return migrated;
+  }
+  function myRecentSearches() {
+    const list = recentSearchesByOwner()[recentSearchOwnerKey()];
+    return Array.isArray(list) ? list : [];
+  }
+  function saveRecentSearch(keyword) {
+    const word = String(keyword || '').trim();
+    if (!word) return;
+    const byOwner = recentSearchesByOwner();
+    const owner = recentSearchOwnerKey();
+    byOwner[owner] = [word, ...(byOwner[owner] || []).filter(x => x !== word)].slice(0, 8);
+    storage.set('recentSearchesByOwner', byOwner);
+  }
+  function removeRecentSearch(keyword) {
+    const byOwner = recentSearchesByOwner();
+    const owner = recentSearchOwnerKey();
+    byOwner[owner] = (byOwner[owner] || []).filter(x => x !== keyword);
+    storage.set('recentSearchesByOwner', byOwner);
+  }
+  let popularKeywordTimer = null;
+  let popularKeywordIndex = 0;
   function renderSearchKeywords() {
-    const recent = storage.get('recentSearches', []);
+    const recent = myRecentSearches();
     const popular = ['오페라의 유령','모차르트!','어벤져스: 둠스데이','듄: 파트 3','조승우','옥주현'];
-    $('#recentKeywords').innerHTML = recent.length ? recent.map(k=>`<button data-keyword="${k}">${k}</button>`).join('') : '<p class="muted" style="margin:0">최근 검색어가 없습니다.</p>';
-    $('#popularKeywords').innerHTML = popular.map((k,i)=>`<button data-keyword="${k}">${i+1}. ${k}</button>`).join('');
-    $$('[data-keyword]').forEach(btn=>btn.addEventListener('click',()=>{ $('#searchInput').value=btn.dataset.keyword; runSearch(btn.dataset.keyword,true); }));
+    $('#recentKeywords').innerHTML = recent.length
+      ? recent.map(k => `<span class="recent-keyword-item"><button type="button" data-keyword="${esc(k)}">${esc(k)}</button><button type="button" class="recent-keyword-remove" data-remove-keyword="${esc(k)}" aria-label="최근 검색어 삭제">×</button></span>`).join('')
+      : '<p class="muted" style="margin:0">최근 검색어가 없습니다.</p>';
+    // 인기 검색어는 한 창에서 위로 슥슥 넘어가는 롤링 슬라이드로 보여줍니다.
+    const slides = [...popular, popular[0]];
+    $('#popularKeywords').innerHTML = `<div class="popular-slider" aria-label="인기 검색어 슬라이드">
+      <div class="popular-track" id="popularKeywordTrack">${slides.map((k, i) =>
+        `<button type="button" class="popular-slide" data-keyword="${esc(k)}" ${i === popular.length ? 'aria-hidden="true" tabindex="-1"' : ''}><span class="popular-rank">${(i % popular.length) + 1}</span>${esc(k)}</button>`).join('')}
+      </div>
+      <span class="popular-slider-controls">
+        <button type="button" id="popularPrevBtn" aria-label="이전 인기 검색어">‹</button>
+        <button type="button" id="popularNextBtn" aria-label="다음 인기 검색어">›</button>
+      </span>
+    </div>`;
+    $$('[data-keyword]').forEach(btn => btn.addEventListener('click', () => {
+      $('#searchInput').value = btn.dataset.keyword;
+      runSearch(btn.dataset.keyword, true);
+    }));
+    $$('[data-remove-keyword]').forEach(btn => btn.addEventListener('click', e => {
+      e.stopPropagation();
+      removeRecentSearch(btn.dataset.removeKeyword);
+      renderSearchKeywords();
+    }));
+    startPopularKeywordSlider(popular.length);
+  }
+  function startPopularKeywordSlider(count) {
+    const track = $('#popularKeywordTrack');
+    if (!track || !count) return;
+    clearInterval(popularKeywordTimer);
+    popularKeywordIndex = 0;
+    const slideHeight = 48;
+    const go = next => {
+      popularKeywordIndex = next;
+      track.style.transition = 'transform .45s cubic-bezier(.22,.9,.28,1)';
+      track.style.transform = `translateY(-${popularKeywordIndex * slideHeight}px)`;
+      if (popularKeywordIndex >= count) {
+        setTimeout(() => {
+          track.style.transition = 'none';
+          popularKeywordIndex = 0;
+          track.style.transform = 'translateY(0)';
+        }, 470);
+      }
+    };
+    const step = dir => {
+      if (dir > 0) go(popularKeywordIndex + 1);
+      else if (popularKeywordIndex <= 0) {
+        track.style.transition = 'none';
+        popularKeywordIndex = count;
+        track.style.transform = `translateY(-${count * slideHeight}px)`;
+        requestAnimationFrame(() => go(count - 1));
+      } else go(popularKeywordIndex - 1);
+    };
+    $('#popularNextBtn')?.addEventListener('click', () => step(1));
+    $('#popularPrevBtn')?.addEventListener('click', () => step(-1));
+    const reduced = window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+    let paused = false;
+    const slider = track.closest('.popular-slider');
+    slider?.addEventListener('mouseenter', () => { paused = true; });
+    slider?.addEventListener('mouseleave', () => { paused = false; });
+    slider?.addEventListener('focusin', () => { paused = true; });
+    slider?.addEventListener('focusout', () => { paused = false; });
+    popularKeywordTimer = setInterval(() => {
+      if (!paused && $('#searchOverlay')?.classList.contains('open')) step(1);
+    }, 2200);
   }
   function runSearch(query, save=false) {
     const q = query.trim().toLowerCase(); const box = $('#searchResults');
     if (!q) { box.innerHTML=''; return; }
     if (save) {
-      const recent = [query.trim(), ...storage.get('recentSearches',[]).filter(x=>x!==query.trim())].slice(0,6);
-      storage.set('recentSearches',recent); renderSearchKeywords();
+      saveRecentSearch(query);
+      renderSearchKeywords();
     }
     const shows = [...DATA.shows, ...MOVIES].filter(s=>[s.title,s.subtitle||'',s.venue||'',s.type,genreById(s.genre).name,...workSubGenres(s).map(g=>g.name),s.genreLabel||'',s.director||'',...(s.cast||[])].join(' ').toLowerCase().includes(q));
     const actors = allActors().filter(a=>[a.name,a.role,actorTypeLabel(a),a.school,a.department,...(a.works||[]).map(w=>w[1])].join(' ').toLowerCase().includes(q));
@@ -4791,7 +5308,7 @@
       MOVIES.filter(m=>movieFilter==='전체' || m.status===movieFilter), profile, personalized)
       .map(({work, match})=>showCard(work,false,{match})).join('');
     const strip = $('#homeActors');
-    if (strip) strip.innerHTML = allActors().slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${a.id}"><span class="strip-photo"><img src="${a.image}" alt="${a.name}" loading="lazy">${studentBadgeHTML(a)}</span><span>${a.name}</span><small>${studentInfoText(a) || ((a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:'')}</small></a>`).join('');
+    if (strip) strip.innerHTML = listedActors().slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${a.id}"><span class="strip-photo"><img src="${a.image}" alt="${a.name}" loading="lazy">${studentBadgeHTML(a)}</span><span>${a.name}</span><small>${studentInfoText(a) || ((a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:'')}</small></a>`).join('');
     bindShowCards();
   }
 
@@ -4894,6 +5411,8 @@
   const initialOf = name => { const c = name.charCodeAt(0) - 0xAC00; return (c >= 0 && c < 11172) ? INITIALS[Math.floor(c / 588)] : ''; };
   function visibleActors() {
     return allActors().filter(a=>{
+      // 새로 등록한 배우는 검색할 때(또는 내 최애 목록에서)만 보입니다.
+      if (a.hiddenFromList && !actorQuery && actorFilter !== 'fav') return false;
       if (actorFilter==='male' && a.gender!=='male') return false;
       if (actorFilter==='female' && a.gender!=='female') return false;
       if (actorFilter==='student' && !isStudentActor(a)) return false;
@@ -5681,7 +6200,7 @@
       ['producers',`제작사 승인${stats.pendingProducers ? ` (${stats.pendingProducers})` : ''}`],
       ['actor-claims',`배우 본인 확인${stats.pendingClaims ? ` (${stats.pendingClaims})` : ''}`],
       ['show-reviews',`공연 검토${stats.pendingShows ? ` (${stats.pendingShows})` : ''}`],
-      ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['inquiries',`문의 관리${allInquiries().filter(x=>x.status==='pending').length ? ` (${allInquiries().filter(x=>x.status==='pending').length})` : ''}`],['activity','예매·후기'],['notifications','알림 보내기'],['data','데이터·설정']];
+      ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['inquiries',`문의 관리${allInquiries().filter(x=>x.status==='pending').length ? ` (${allInquiries().filter(x=>x.status==='pending').length})` : ''}`],['activity','예매·후기'],['notifications','알림 보내기'],...(isSuperAdminUser() ? [['data','데이터·설정']] : [])];
     root.innerHTML = `
       <div class="admin-toolbar">
         <nav class="admin-tabs" aria-label="관리자 메뉴">${tabs.map(([id,label]) =>
@@ -5782,7 +6301,7 @@
       const decided = producers.filter(a => producerStatusOf(a) !== 'pending');
       return `<section class="panel admin-panel"><div class="panel-head"><h2>제작사 가입 승인</h2>
         <span class="count">대기 ${pending.length}건 · 전체 ${producers.length}곳</span></div>
-        <p class="panel-note">소속 제작사를 밝히고 가입한 회원을 확인해 승인하세요. 승인 전에는 공연 업로드가 제한되고, 승인 후 Upload 메뉴를 사용할 수 있습니다.</p>
+        <p class="panel-note">소속 제작사를 밝히고 가입한 회원을 확인해 승인하세요. 공연 업로드는 누구나 신청할 수 있으며, 승인 여부는 제작사 표시 기준입니다.</p>
         ${pending.length ? pending.map(producerApprovalItemHTML).join('')
           : '<div class="empty-state"><span class="e-icon">✓</span><p>승인 대기 중인 제작사가 없습니다.</p></div>'}
         </section>
@@ -5924,9 +6443,29 @@
         ${favs.length ? favs.map(w => `<div class="list-item"><div class="list-main">${w.poster ? `<img class="thumb" src="${esc(w.poster)}" alt="">` : ''}<div><h3>${esc(w.title)}</h3><p>${esc(w.type)} · ${esc(w.venue || '')}</p></div></div><button class="btn btn-small btn-ghost" data-admin-open-work="${esc(w.id)}">보기</button></div>`).join('')
           : '<div class="empty-state"><p>찜한 작품이 없습니다.</p></div>'}</section>`;
     }
+    if (!isSuperAdminUser()) {
+      return `<section class="panel admin-panel"><div class="panel-head"><h2>데이터·설정</h2></div>
+        <div class="empty-state"><p>데이터·설정은 최종 관리자만 사용할 수 있습니다.</p></div></section>`;
+    }
     const accounts = storage.get('accounts', {});
     const accountList = Object.values(accounts);
-    return `<section class="panel admin-panel"><div class="panel-head"><h2>회원 관리</h2><span class="count">${accountList.length}명</span></div>
+    const adminAccounts = accountList.map(raw => normalizeAccount(raw))
+      .filter(a => a.role === 'admin' || isAdminEmail(a.email));
+    return `<section class="panel admin-panel"><div class="panel-head"><h2>관리자 권한 관리</h2><span class="count">관리자 ${adminAccounts.length}명</span></div>
+      <p class="panel-note">최종 관리자만 관리자 권한을 부여·회수할 수 있습니다. 부여받은 관리자는 검토·문의 답변 등 일반 관리 기능을 사용할 수 있지만, 데이터·설정은 최종 관리자만 사용할 수 있습니다.</p>
+      <form class="admin-search" id="adminGrantForm">
+        <input class="field" id="adminGrantEmail" type="email" placeholder="회원 이메일" autocomplete="off" required>
+        <button class="btn btn-purple" type="submit">관리자 권한 부여</button>
+      </form>
+      <div class="admin-role-list">${adminAccounts.length ? adminAccounts.map(a => {
+        const isSuper = String(a.email || '').toLowerCase() === SUPER_ADMIN_EMAIL;
+        return `<div class="list-item"><div class="list-main"><span class="avatar-dot">${esc((displayNameOf(a) || '?').slice(0,1))}</span>
+          <div><h3>${esc(displayNameOf(a))} <span class="status-badge status-approved">${isSuper ? '최종 관리자' : '관리자'}</span></h3>
+          <p>${esc(a.email || '')}</p></div></div>
+          ${isSuper ? '' : `<button class="btn btn-small btn-danger" type="button" data-revoke-admin="${esc(a.email || '')}">권한 회수</button>`}</div>`;
+      }).join('') : '<div class="empty-state"><p>관리자 계정이 없습니다.</p></div>'}</div>
+      </section>
+      <section class="panel admin-panel"><div class="panel-head"><h2>회원 관리</h2><span class="count">${accountList.length}명</span></div>
       <p class="panel-note">서버에 가입된 회원 목록입니다. 비밀번호는 화면에 표시하지 않습니다.</p>
       ${accountList.length ? accountList.map(raw => { const a = normalizeAccount(raw); const meta = [
           a.name && a.name !== a.nickname ? `이름 ${a.name}` : '',
@@ -5984,6 +6523,32 @@
       storage.set('favoriteActors', storage.get('favoriteActors', []).filter(x => x !== id));
     }
     return true;
+  }
+  async function setAdminRoleByEmail(email, role) {
+    if (!isSuperAdminUser()) return {ok:false, reason:'not-super'};
+    const target = String(email || '').trim().toLowerCase();
+    if (!target) return {ok:false, reason:'empty'};
+    if (target === SUPER_ADMIN_EMAIL) return {ok:false, reason:'super'};
+    const accounts = storage.get('accounts', {});
+    let account = accounts[target] ? normalizeAccount(accounts[target]) : null;
+    let dbOk = false;
+    if (dbLoggedIn() && DB.client) {
+      try {
+        const found = await DB.client.from('profiles').select('*').eq('email', target).limit(1);
+        const profile = found?.data?.[0];
+        if (profile) {
+          if (!account) account = accountFromProfile(profile, null, {});
+          const updated = await DB.client.from('profiles').update({role}).eq('id', profile.id).select();
+          dbOk = !updated.error && (updated.data || []).length > 0;
+        }
+      } catch {}
+    }
+    if (!account && !dbOk) return {ok:false, reason:'not-found'};
+    if (account) {
+      accounts[target] = {...account, role};
+      storage.set('accounts', accounts);
+    }
+    return {ok:true, dbOk, account};
   }
   function bindAdminContent() {
     const root = $('#adminContent'); if (!root) return;
@@ -6059,7 +6624,7 @@
     $$('[data-approve-producer]', root).forEach(btn => btn.addEventListener('click', async () => {
       btn.disabled = true;
       const {dbOk} = await updateProducerApproval(btn.dataset.approveProducer, 'approved');
-      toast(dbOk ? '제작사를 승인했습니다. 이제 공연을 업로드할 수 있습니다.'
+      toast(dbOk ? '제작사를 승인했습니다.'
         : '이 브라우저에는 승인했지만 서버 저장에 실패했습니다.');
       renderAdmin();
     }));
@@ -6284,7 +6849,32 @@ ${parts}
       storage.set('watchedRecords', watchedRecords().filter(r => r.id !== btn.dataset.adminDeleteWatched));
       toast('관람 기록을 삭제했습니다.'); renderAdmin();
     }));
+    $('#adminGrantForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
+      const email = $('#adminGrantEmail')?.value.trim().toLowerCase() || '';
+      const result = await setAdminRoleByEmail(email, 'admin');
+      if (!result.ok) {
+        toast(result.reason === 'super' ? '최종 관리자 권한은 변경할 수 없습니다.'
+          : result.reason === 'not-found' ? '가입된 회원을 찾을 수 없습니다. 이메일을 확인해주세요.'
+          : '관리자 권한을 부여하지 못했습니다.');
+        return;
+      }
+      toast(result.dbOk ? `${email} 님에게 관리자 권한을 부여했습니다.`
+        : `${email} 님에게 이 브라우저 기준으로 관리자 권한을 부여했습니다. 서버 반영은 확인이 필요합니다.`);
+      renderAdmin();
+    });
+    $$('[data-revoke-admin]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
+      const email = btn.dataset.revokeAdmin;
+      if (!confirm(`${email} 님의 관리자 권한을 회수할까요?`)) return;
+      btn.disabled = true;
+      const result = await setAdminRoleByEmail(email, 'member');
+      toast(result.ok ? `${email} 님의 관리자 권한을 회수했습니다.` : '권한을 회수하지 못했습니다.');
+      renderAdmin();
+    }));
     $$('[data-admin-delete-account]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       const email = btn.dataset.adminDeleteAccount;
       if (!confirm(`${email} 계정을 삭제할까요?`)) return;
       const accounts = storage.get('accounts', {});
@@ -6296,6 +6886,7 @@ ${parts}
       toast('계정을 삭제했습니다.'); renderAdmin();
     }));
     $('#adminExportBtn')?.addEventListener('click', () => {
+      if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       const entries = {};
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
@@ -6310,6 +6901,7 @@ ${parts}
       toast('씬업 데이터를 JSON 파일로 내보냈습니다.');
     });
     $('#adminImportFile')?.addEventListener('change', e => {
+      if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       const file = e.target.files && e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
@@ -6338,11 +6930,13 @@ ${parts}
       adminEditingActorId = ''; renderAdmin();
     };
     $('#adminResetUserBtn')?.addEventListener('click', () => {
+      if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       if (confirm('배우 신청·찜·예매·후기·계정 데이터를 모두 초기화할까요?')) {
         resetData(); toast('사용자 데이터를 초기화했습니다.');
       }
     });
     $('#adminResetAllBtn')?.addEventListener('click', () => {
+      if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       if (confirm('모든 씬업 데이터를 초기화할까요?')) {
         resetData(); toast('전체 데이터를 초기화했습니다.');
       }
@@ -7288,30 +7882,10 @@ ${parts}
   function producerGateHTML() {
     const user = getUser();
     if (!user) return `<section class="panel producer-gate">
-      <p class="eyebrow">Upload</p><h2>제작사 회원으로 로그인해주세요</h2>
-      <p>공연 업로드는 소속을 밝히고 가입해 관리자 승인을 받은 제작사 회원만 사용할 수 있습니다.</p>
+      <p class="eyebrow">Upload</p><h2>로그인해주세요</h2>
+      <p>공연 업로드는 로그인한 누구나 신청할 수 있습니다. 신청한 공연은 관리자 승인 후 공개됩니다.</p>
       <div class="complete-actions"><button class="btn btn-purple" type="button" id="uploadLoginBtn">로그인</button>
-      <button class="btn btn-ghost" type="button" id="uploadSignupBtn">제작사로 회원가입</button></div></section>`;
-    if (memberTypeOf(user) !== 'producer' && !isAdminUser(user)) return `<section class="panel producer-gate">
-      <p class="eyebrow">Upload</p><h2>제작사 회원 전용 메뉴입니다</h2>
-      <p>현재 계정은 ${esc(memberTypeLabel(user))}입니다. 공연을 업로드하려면 제작사 회원으로 가입해 관리자 승인을 받아주세요.</p>
-      <div class="complete-actions"><a class="btn btn-ghost" href="mypage.html">마이페이지로</a>
-      <a class="btn btn-purple" href="contact.html">제작사 전환 문의하기</a></div></section>`;
-    const st = producerStatusOf(user);
-    if (st !== 'approved' && !isAdminUser(user)) return `<section class="panel producer-gate">
-      <p class="eyebrow">Upload</p><h2>${esc(user.companyName || '제작사')} 승인 ${st === 'rejected' ? '반려' : '검토 중'}입니다</h2>
-      <span class="status-badge status-${st}">${esc(producerStatusLabel(user))}</span>
-      <p>${st === 'rejected'
-        ? `반려 사유: ${esc(user.producerRejectReason || '사유가 입력되지 않았습니다.')} 내용을 확인한 뒤 문의해주세요.`
-        : '관리자가 제작사 소속을 확인하고 있습니다. 승인 전에는 공연 업로드가 제한됩니다. 승인되면 이 페이지에서 바로 업로드할 수 있어요.'}</p>
-      <dl class="admin-detail-grid producer-company-grid">
-        <div><dt>제작사</dt><dd>${esc(user.companyName || '-')}</dd></div>
-        <div><dt>담당자</dt><dd>${esc(user.companyContactName || '-')}</dd></div>
-        <div><dt>연락처</dt><dd>${esc(user.companyPhone || '-')}</dd></div>
-        <div><dt>이메일</dt><dd>${esc(user.companyEmail || user.email || '-')}</dd></div>
-      </dl>
-      <div class="complete-actions"><a class="btn btn-ghost" href="mypage.html">마이페이지로</a>
-      <a class="btn btn-purple" href="contact.html">문의하기</a></div></section>`;
+      <button class="btn btn-ghost" type="button" id="uploadSignupBtn">회원가입</button></div></section>`;
     return '';
   }
   function showApplicationItemHTML(app, mode = 'mine') {
@@ -7338,16 +7912,12 @@ ${parts}
   }
   function producerPanelHTML() {
     const user = getUser(); if (!user) return '';
-    if (memberTypeOf(user) !== 'producer' && !isAdminUser(user)) return '';
     const st = producerStatusOf(user);
     const mine = myShowApplications();
     return `<section class="panel producer-panel" id="producerPanel">
-      <div class="panel-head"><div><p class="eyebrow">Producer</p><h2>제작사 · 내 공연</h2></div>
+      <div class="panel-head"><div><p class="eyebrow">Upload</p><h2>내 공연</h2></div>
       ${st ? `<span class="status-badge status-${st}">${esc(producerStatusLabel(user))}</span>` : ''}</div>
-      <p class="panel-note">${esc(user.companyName || '제작사')}${user.companyContactName ? ` · 담당 ${esc(user.companyContactName)}` : ''}
-        ${st === 'pending' ? ' · 관리자 승인 전이라 공연 업로드가 제한됩니다.'
-          : st === 'rejected' ? ` · 반려 사유: ${esc(user.producerRejectReason || '사유 미입력')}`
-          : ' · Upload에서 공연을 올리면 관리자 승인 후 공개됩니다.'}</p>
+      <p class="panel-note">${user.companyName ? `${esc(user.companyName)}${user.companyContactName ? ` · 담당 ${esc(user.companyContactName)}` : ''} · ` : ''}누구나 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.</p>
       <div class="complete-actions producer-panel-actions">
         <a class="btn ${canUploadShow(user) ? 'btn-purple' : 'btn-ghost'}" href="upload.html">Upload · 공연 업로드</a>
         <span class="count">등록 신청 ${mine.length}건</span>
@@ -7409,7 +7979,7 @@ ${parts}
     const user = getUser();
     const gate = producerGateHTML();
     if (gate) {
-      root.innerHTML = gate + (user && isProducerUser(user) ? producerPanelHTML() : '');
+      root.innerHTML = gate;
       $('#uploadLoginBtn')?.addEventListener('click', () => openAuth('login'));
       $('#uploadSignupBtn')?.addEventListener('click', () => {
         openAuth('signup');
@@ -7444,7 +8014,7 @@ ${parts}
       <form class="panel upload-form" id="showUploadForm" novalidate>
         <div class="panel-head"><div><p class="eyebrow">Upload</p>
           <h2>${existing ? '공연 신청 수정' : '공연 업로드'}</h2></div>
-          <span class="status-badge status-approved">${esc(producerStatusLabel(user) || '관리자')}</span></div>
+          <span class="status-badge status-approved">${esc(producerStatusLabel(user) || (isAdminUser(user) ? '관리자' : '누구나 신청 가능'))}</span></div>
         <p class="panel-note">신청한 공연은 관리자 승인 후 홈·장르·검색에 공개됩니다.
           ${showApplicationsDbState === 'unavailable' ? '서버 공연 테이블이 아직 준비되지 않아 이 브라우저에 저장될 수 있어요.' : ''}</p>
 
@@ -7821,7 +8391,7 @@ ${parts}
         <a class="mypage-menu-item active" href="mypage.html">마이페이지</a>
         <a class="mypage-menu-item upload-menu-item" href="upload.html">
           <span>Upload</span><small>${memberTypeOf(user) === 'producer'
-            ? esc(producerStatusLabel(user)) : '제작사 공연 업로드'}</small></a>
+            ? esc(producerStatusLabel(user)) : '공연 업로드'}</small></a>
         ${myActors.length ? '<a class="mypage-menu-item" href="#myArtistPanel">내 배우 프로필</a>' : ''}
         <a class="mypage-menu-item" href="edit-account.html">내 정보 수정</a>
         ${isAdminUser(user) ? '<a class="mypage-menu-item" href="admin.html">관리자 페이지</a>' : ''}
@@ -8208,7 +8778,7 @@ ${parts}
 
     // 인기 배우
     if (/인기\s*배우|유명한\s*배우/.test(q)) {
-      return reply('씬업에서 많이 찾는 배우들이에요.', allActors().slice(0,8).map(a => aiActorCard(a)));
+      return reply('씬업에서 많이 찾는 배우들이에요.', listedActors().slice(0,8).map(a => aiActorCard(a)));
     }
 
     // 작품 조건: 장르/유형/상태/연도/공연장/추천
