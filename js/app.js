@@ -6006,6 +6006,56 @@ ${parts}
     return {...result, text, cards, chips: [...new Set(chips)].slice(0, 3)};
   }
 
+  // 날짜·요일·시간 질문은 공연 목록이 아니라 실제 날짜로 답합니다.
+  function aiDateTimeAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const watchIntent = /볼\s*수|뭐\s*볼|공연|뮤지컬|연극|영화|추천|데이트|예매|상영/.test(q);
+    const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+    const fmt = d => `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${days[d.getDay()]}`;
+    const now = new Date();
+    const at = offset => { const d = new Date(now); d.setDate(d.getDate() + offset); return d; };
+    // 날씨: 모른다고 솔직히, 공연 목록은 던지지 않음
+    if (/날씨|기온|비\s*와|눈\s*와|추워|더워/.test(q) && !watchIntent) {
+      return {text: '날씨는 제가 실시간으로 알 수가 없어요. 나가기 전에 날씨 앱 한 번 확인해줘요. 공연 고르는 건 도와드릴게요.',
+        cards: [], chips: ['오늘 볼 수 있는 공연', '이번 주말 공연']};
+    }
+    // 며칠 남았어
+    if (/며칠\s*남|몇\s*일\s*남|얼마나\s*남/.test(q)) {
+      const target = /크리스마스|성탄/.test(q) ? new Date(now.getFullYear(), 11, 25)
+        : /연말|새해|내년/.test(q) ? new Date(now.getFullYear() + (/내년/.test(q) ? 1 : 0), 0, 1)
+        : /주말/.test(q) ? at((6 - now.getDay() + 7) % 7)
+        : null;
+      if (target) {
+        const today0 = new Date(now); today0.setHours(0, 0, 0, 0);
+        const diff = Math.round((new Date(target).setHours(0, 0, 0, 0) - today0) / 86400000);
+        const label = /크리스마스|성탄/.test(q) ? '크리스마스' : /주말/.test(q) ? '이번 주말(토요일)' : '새해';
+        return {text: diff === 0 ? `오늘이 ${label}이에요. ${fmt(now)}이에요.`
+          : `${label}까지 ${diff}일 남았어요. 오늘은 ${fmt(now)}이에요.`,
+          cards: [], chips: ['이번 주말 공연', '오늘 볼 수 있는 공연']};
+      }
+      if (!watchIntent) return {text: `뭐까지 며칠 남았는지 말해주면 세어볼게요. 오늘은 ${fmt(now)}이에요.`,
+        cards: [], chips: ['크리스마스까지 며칠 남았어?', '주말까지 며칠 남았어?']};
+    }
+    const asksDate = /몇\s*일|무슨\s*요일|요일\s*(이|야|이지|알려)|날짜\s*(알려|뭐|이지|야)|오늘\s*(은|이)?\s*(몇|무슨|날짜)/.test(q)
+      || /^(오늘|내일|어제|모레|그제|지금)\s*(몇일|며칠|무슨요일|요일)/.test(compact);
+    const asksTime = /몇\s*시|현재\s*시간|지금\s*시간/.test(q);
+    const asksYearMonth = /몇\s*년\s*(도|이지|이야|야)|올해\s*몇|이번\s*달\s*몇\s*월|몇\s*월\s*(이지|이야|야)/.test(q);
+    if (!asksDate && !asksTime && !asksYearMonth) return null;
+    if (watchIntent && !asksDate) return null; // "오늘 공연 몇시에 해?" 류는 기존 흐름
+    const offset = /모레/.test(q) ? 2 : /내일/.test(q) ? 1 : /어제/.test(q) ? -1 : /그제|그저께/.test(q) ? -2 : 0;
+    const label = offset === 2 ? '모레' : offset === 1 ? '내일' : offset === -1 ? '어제' : offset === -2 ? '그제' : '오늘';
+    let text;
+    if (asksTime && !asksDate) {
+      const h = now.getHours(), m = now.getMinutes();
+      text = `지금은 ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}이에요. 오늘은 ${fmt(now)}이고요.`;
+    } else if (asksYearMonth && !asksDate) {
+      text = `올해는 ${now.getFullYear()}년, 이번 달은 ${now.getMonth() + 1}월이에요. 오늘은 ${fmt(now)}이에요.`;
+    } else {
+      text = `${label}은 ${fmt(at(offset))}이에요.`;
+      if (asksTime) text += ` 지금은 ${now.getHours()}시 ${now.getMinutes()}분이고요.`;
+    }
+    return {text, cards: [], chips: watchIntent ? [] : ['오늘 볼 수 있는 공연', '이번 주말 공연']};
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -6023,6 +6073,10 @@ ${parts}
     if (/^(잘가|바이|종료|끝)$/.test(compact)) {
       return reply('또 만나요. 공연 보고 싶어지면 언제든 불러줘요.', []);
     }
+
+    // 날짜·요일·시간 질문 ("오늘 몇일이지" 등) — 공연 목록보다 먼저
+    const dateTime = aiDateTimeAnswer(raw, q);
+    if (dateTime) return aiRecordContext(dateTime, raw);
 
     // 내 기록 질문 ("내가 연극 몇 개 봤지?" 등)
     const records = aiMyRecordsAnswer(raw, q);
