@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://sceneup.kro.kr/assets/og-sceneup.jpg">
   <meta name="theme-color" content="#0b0b12">
   <!-- /SEO -->
-  <link rel="stylesheet" href="css/style.css?v=202612132025">
+  <link rel="stylesheet" href="css/style.css?v=202612132030">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -40,7 +40,18 @@
       <p class="lead">씬업에 아직 없는 배우를 신청해보세요.<br>신청한 배우는 관리자 검토 후 배우 목록·검색에 공개됩니다.</p>
     </div>
 
-    <form class="register-form" id="registerForm" novalidate>
+    <section class="panel register-member-gate" id="registerMemberGate" aria-labelledby="registerMemberGateTitle">
+      <span class="gate-icon" aria-hidden="true">🎭</span>
+      <p class="eyebrow">Members only</p>
+      <h2 id="registerMemberGateTitle">회원만 가능해요</h2>
+      <p>배우 등록은 회원만 신청할 수 있습니다.<br>회원가입 또는 로그인 후 배우 프로필을 등록해주세요.</p>
+      <div class="register-member-gate-actions">
+        <button class="btn btn-purple" type="button" id="registerGateSignupBtn">회원가입</button>
+        <button class="btn btn-ghost" type="button" id="registerGateLoginBtn">로그인</button>
+      </div>
+    </section>
+
+    <form class="register-form" id="registerForm" novalidate hidden>
       <div class="register-grid">
         <div class="register-photo-col">
           <div class="photo-preview" id="photoPreview">
@@ -172,6 +183,22 @@
     </form>
   </section>
 </main>
-<script src="js/data.js?v=202612132025"></script><script src="js/show-info.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-client.js?v=202612132025"></script><script src="js/app.js?v=202612132025"></script>
+<script>
+  // 등록 폼이 먼저 보였다가 사라지지 않게, 회원 상태가 확인될 때까지 안내 화면을 유지합니다.
+  (() => {
+    try {
+      const localUser = JSON.parse(localStorage.getItem('sceneup:user') || 'null');
+      const sessionUser = JSON.parse(sessionStorage.getItem('sceneup:user') || 'null');
+      const autoLogin = JSON.parse(localStorage.getItem('sceneup:autoLogin') || 'null');
+      const sessionAlive = sessionStorage.getItem('sceneup:sessionAlive') === '1';
+      const autoLoginEnabled = autoLogin === true || autoLogin === false ? autoLogin : !!localUser;
+      const restoreBlocked = !autoLoginEnabled && !sessionAlive && !sessionUser;
+      const isMember = !!sessionUser || (!!localUser && !restoreBlocked);
+      document.getElementById('registerMemberGate').hidden = isMember;
+      document.getElementById('registerForm').hidden = !isMember;
+    } catch {}
+  })();
+</script>
+<script src="js/data.js?v=202612132030"></script><script src="js/show-info.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-client.js?v=202612132030"></script><script src="js/app.js?v=202612132030"></script>
 </body>
 </html>
