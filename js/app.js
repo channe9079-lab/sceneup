@@ -156,7 +156,9 @@
     '대서사·스펙터클':['Epic · Spectacle','大叙事・スペクタクル'], '시즌·연말':['Seasonal','シーズン・年末'],
     '공연 중':['Now playing','公演中'], '상영 중':['Now showing','上映中'], '개봉 예정':['Coming soon','公開予定'],
     '공연 예정':['Upcoming','公演予定'], '공연 종료':['Ended','公演終了'], '종영':['Ended','上映終了'],
-    '대학생':['Student','大学生'], '새 알림':['New','新着'], '검토 중':['Under review','審査中'],
+    '대학생':['Student','大学生'], '신인':['Rookie','新人'],
+    '아직 등록된 신인 배우가 없습니다. 배우 등록하기로 첫 신인 배우를 등록해보세요.':['No rookie actors registered yet. Be the first to register one.','まだ新人俳優の登録がありません。最初の新人俳優を登録してみてください。'],
+    '아직 등록된 대학생 배우가 없습니다. 배우 등록하기로 첫 대학생 배우를 등록해보세요.':['No student actors registered yet. Be the first to register one.','まだ大学生俳優の登録がありません。最初の大学生俳優を登録してみてください。'], '새 알림':['New','新着'], '검토 중':['Under review','審査中'],
     '승인됨':['Approved','承認済み'], '반려됨':['Rejected','却下'], '등록됨':['Registered','登録済み'], '미등록':['Not registered','未登録'],
     '♡ 찜하기':['♡ Save','♡ 保存'], '♥ 찜 취소':['♥ Saved','♥ 保存済み'],
     '♡ 최애로 등록':['♡ Add favorite','♡ お気に入りに追加'], '♥ 최애 배우':['♥ Favorite actor','♥ お気に入り俳優'],
@@ -225,6 +227,12 @@
     '알림 설정':['Notification settings','通知設定'], '관심 장르':['Favorite genres','関心ジャンル'],
     '프로필 이미지 변경':['Change profile image','プロフィール画像を変更'],
     '← 뒤로':['← Back','← 戻る'], '홈':['Home','ホーム'], '정보 준비 중':['Profile coming soon','情報準備中'],
+    '작품 상세 보기':['View work details','作品詳細を見る'],
+    '작품 정보 준비 중':['Work details coming soon','作品情報準備中'],
+    '배우 프로필로 돌아가기':['Back to actor profile','俳優プロフィールに戻る'],
+    '작품 정보 제보하기':['Share work information','作品情報を知らせる'],
+    '이 작품에 출연한 배우':['Actors in this work','この作品に出演した俳優'],
+    '분야':['Category','分野'], '작품 정보 상태':['Work information status','作品情報の状態'],
     '등록된 대표작이 없습니다.':['No key works registered.','登録された代表作がありません。'],
     '등록된 관람 기록이 없습니다.':['No viewing records yet.','観覧記録はまだありません。'],
     '찜한 작품이 없습니다.':['No saved shows yet.','保存した作品はまだありません。'],
@@ -650,6 +658,8 @@
     [/^(\d+)년차$/, 'Year $1', '$1年目'],
     [/^(\d+)일$/, '$1 days', '$1日'],
     [/^예매율 ([\d.]+)%$/, 'Booking rate $1%', '予約率 $1%'],
+    [/^(.+) 작품 정보 준비 중 안내 보기$/, '$1 work details coming soon', '$1 作品情報準備中の案内を見る'],
+    [/^(.+) 작품 상세 보기$/, '$1 work details', '$1 作品詳細を見る'],
     [/^(.+) 작품 더 보기$/, 'More $1 works', '$1作品をもっと見る'],
     [/^(.+) 바로가기$/, 'Go to $1', '$1へ移動'],
     [/^(.+) 역$/, 'as $1', '$1役'],
@@ -662,7 +672,7 @@
   const I18N_NO_SUBSTRING = new Set(['로그인','로그인하기','로그아웃','회원가입','가입하기','검색','알림','닫기',
     '취소','확인','이전','다음','삭제','수정','보기','프로필','이름','닉네임','연도','월','일','성별','선택',
     '여성','남성','기타','영화','뮤지컬','연극','오페라','시리즈','드라마','로맨스','코미디','공포','스릴러',
-    '판타지','전체','대학생','제목','내용','주소','가격','장소','배우','공연','작품','회원','제작사','관리자',
+    '판타지','전체','대학생','신인','제목','내용','주소','가격','장소','배우','공연','작품','회원','제작사','관리자',
     '장르','후기','댓글','대표작','학과','데뷔','신체','배역','줄거리','캐스팅','공연장','기본 정보','주요 장면',
     '비슷한 작품','대극장','소극장','이메일','비밀번호','후원','가족','범죄','호러','누아르','인기','경력',
     '지금','같은','외','기본','승인','반려','대기','신청','출연','무대','제작','연출','음향','조명','의상','분장',
@@ -761,7 +771,7 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132120`;
+      script.src = `${base}js/i18n-content.js?v=202612132150`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -1385,9 +1395,11 @@
   const actorTypeOf = a => ACTOR_TYPES[a?.actorType] ? a.actorType : 'pro';
   const actorTypeLabel = a => ACTOR_TYPES[actorTypeOf(a)];
   const isStudentActor = a => actorTypeOf(a) === 'student';
+  const isRookieActor = a => actorTypeOf(a) === 'rookie';
   const studentInfoText = a => isStudentActor(a)
     ? [a.school, a.department, a.grade].filter(Boolean).join(' · ') : '';
-  const studentBadgeHTML = a => isStudentActor(a) ? '<span class="student-badge">대학생</span>' : '';
+  const studentBadgeHTML = a => isStudentActor(a) ? '<span class="student-badge">대학생</span>'
+    : isRookieActor(a) ? '<span class="student-badge rookie-badge">신인</span>' : '';
 
   // ---------- 제작사 공연 등록 신청 ----------
   // 제작사 회원이 등록한 공연은 관리자 승인 후에만 공개 작품 목록에 들어갑니다.
@@ -4328,12 +4340,12 @@
       ? recent.map(k => `<span class="recent-keyword-item"><button type="button" data-keyword="${esc(k)}">${esc(k)}</button><button type="button" class="recent-keyword-remove" data-remove-keyword="${esc(k)}" aria-label="최근 검색어 삭제">×</button></span>`).join('')
       : '<p class="muted" style="margin:0">최근 검색어가 없습니다.</p>';
     // 인기 검색어는 목록으로 길게 늘어놓지 않고 한 개씩만 보여줍니다.
-    // 현재 검색어가 오른쪽으로 밀려 나가고 다음 검색어가 왼쪽에서 들어오도록,
-    // 트랙에는 순위를 거꾸로 배치하고 양 끝에 복제 슬라이드를 둬 끊김 없이 순환시킵니다.
+    // 현재 검색어가 왼쪽으로 밀려 나가고 다음 검색어가 오른쪽에서 들어오도록,
+    // 트랙에는 순위 순서대로 배치하고 양 끝에 복제 슬라이드를 둬 끊김 없이 순환시킵니다.
     const popularItems = popular.map((k, i) => ({ keyword: k, rank: i + 1 }));
-    const slides = [popularItems[0], ...[...popularItems].reverse(), popularItems[popularItems.length - 1]];
+    const slides = [popularItems[popularItems.length - 1], ...popularItems, popularItems[0]];
     $('#popularKeywords').innerHTML = `<div class="popular-slider" aria-label="인기 검색어 슬라이드">
-      <div class="popular-track" id="popularKeywordTrack" style="transform:translateX(-${popular.length * 100}%)">${slides.map((item, i) =>
+      <div class="popular-track" id="popularKeywordTrack" style="transform:translateX(-100%)">${slides.map((item, i) =>
         `<button type="button" class="popular-slide" data-keyword="${esc(item.keyword)}" ${i === 0 || i === slides.length - 1 ? 'aria-hidden="true" tabindex="-1"' : ''}><span class="popular-rank">${item.rank}</span><span class="popular-keyword">${esc(item.keyword)}</span></button>`).join('')}
       </div>
       <span class="popular-slider-controls">
@@ -4356,9 +4368,9 @@
     const track = $('#popularKeywordTrack');
     if (!track || !count) return;
     clearInterval(popularKeywordTimer);
-    // 트랙 순서: [1위 복제, 6위, 5위, …, 2위, 1위, 6위 복제] (count=6 기준)
-    // 1위에서 시작해 인덱스를 줄이면 트랙이 오른쪽으로 움직이며 다음 순위가 들어옵니다.
-    popularKeywordIndex = count;
+    // 트랙 순서: [6위 복제, 1위, 2위, …, 6위, 1위 복제] (count=6 기준)
+    // 1위에서 시작해 인덱스를 늘리면 트랙이 왼쪽으로 움직이며 다음 순위가 들어옵니다.
+    popularKeywordIndex = 1;
     let snapTimer = null;
     const place = (index, animate) => {
       track.style.transition = animate ? 'transform .45s cubic-bezier(.22,.9,.28,1)' : 'none';
@@ -4380,7 +4392,7 @@
       // 복제 슬라이드에 머문 상태에서 또 넘기면 실제 위치로 먼저 되돌립니다.
       if (popularKeywordIndex <= 0) { popularKeywordIndex = count; place(popularKeywordIndex, false); }
       if (popularKeywordIndex >= count + 1) { popularKeywordIndex = 1; place(popularKeywordIndex, false); }
-      go(popularKeywordIndex + (dir > 0 ? -1 : 1));
+      go(popularKeywordIndex + (dir > 0 ? 1 : -1));
     };
     $('#popularNextBtn')?.addEventListener('click', () => step(1));
     $('#popularPrevBtn')?.addEventListener('click', () => step(-1));
@@ -4390,7 +4402,7 @@
     slider?.addEventListener('mouseleave', () => { paused = false; });
     slider?.addEventListener('focusin', () => { paused = true; });
     slider?.addEventListener('focusout', () => { paused = false; });
-    // 모바일에서는 오른쪽으로 밀면 다음 검색어, 왼쪽으로 밀면 이전 검색어로 넘어갑니다.
+    // 모바일에서는 왼쪽으로 밀면 다음 검색어, 오른쪽으로 밀면 이전 검색어로 넘어갑니다.
     let swipeStartX = null;
     let swipeMoved = false;
     slider?.addEventListener('pointerdown', e => { swipeStartX = e.clientX; swipeMoved = false; });
@@ -4400,7 +4412,7 @@
       swipeStartX = null;
       if (Math.abs(dx) < 40) return;
       swipeMoved = true;
-      step(dx > 0 ? 1 : -1);
+      step(dx < 0 ? 1 : -1);
     });
     slider?.addEventListener('pointercancel', () => { swipeStartX = null; });
     slider?.addEventListener('click', e => {
@@ -5012,25 +5024,179 @@
     WORK_CATEGORIES.forEach(c => grouped[c].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)));
     return grouped;
   }
+  // 배우 대표작 제목과 씬업 작품 DB를 연결합니다.
+  // 띄어쓰기·부제 표기가 조금 달라도 같은 작품으로 확인되는 경우만 연결하고,
+  // 같은 제목의 시즌이 여러 개면 대표작 연도와 가장 가까운 시즌을 고릅니다.
+  function workMatchKey(title) {
+    let key = normWorkTitle(title);
+    key = key.replace(/^(뮤지컬|연극|오페라|영화|드라마)/, '');
+    key = key.replace(/(뮤지컬|연극|오페라|영화|드라마|시리즈)$/, '');
+    return key;
+  }
+  function registeredWorkForActorWork({year, title, category} = {}) {
+    const key = workMatchKey(title);
+    if (!key) return null;
+    const categoryMatches = work => {
+      if (category === '영화') return !!work.isMovie;
+      if (category === '시리즈') return false;
+      if (work.isMovie) return category === '기타';
+      if (!category || category === '기타') return true;
+      return work.type === category || (category === '뮤지컬' && !work.type);
+    };
+    const titleScore = work => {
+      const candidateKey = workMatchKey(work.title);
+      if (!candidateKey) return Infinity;
+      if (candidateKey === key) return 0;
+      const [shortKey, longKey] = key.length < candidateKey.length
+        ? [key, candidateKey] : [candidateKey, key];
+      if (!longKey.startsWith(shortKey)) return Infinity;
+      const suffix = longKey.slice(shortKey.length);
+      return /^(액터뮤지션|앤틀러스)?(더파이널|thefinal|final)?$/.test(suffix)
+        || /^(더뮤지컬|내한공연|내한|앙코르|앵콜|리바이벌|시즌\d+)$/.test(suffix)
+        || /^내한공연(부산|서울)$/.test(suffix)
+        ? 1 : Infinity;
+    };
+    const actorYear = Number(year) || 0;
+    const candidates = [...DATA.shows, ...MOVIES]
+      .filter(categoryMatches)
+      .map(work => ({work, score:titleScore(work), candidateYear:workYear(work) || 0}))
+      .filter(item => Number.isFinite(item.score));
+    candidates.sort((a, b) => {
+      if (a.score !== b.score) return a.score - b.score;
+      if (actorYear) {
+        const yearGap = Math.abs((a.candidateYear || actorYear) - actorYear)
+          - Math.abs((b.candidateYear || actorYear) - actorYear);
+        if (yearGap) return yearGap;
+      }
+      const statusRank = work => workStatus(work) === 'current' ? 0
+        : workStatus(work) === 'upcoming' ? 1 : 2;
+      return statusRank(a.work) - statusRank(b.work)
+        || b.candidateYear - a.candidateYear;
+    });
+    return candidates[0]?.work || null;
+  }
   function filmographyHTML(actor) {
     const grouped = actorWorksByCategory(actor);
     const total = (actor.works || []).length;
     if (!total) return '<div class="empty">등록된 대표작이 없습니다.</div>';
-    const workTitleToId = title => [...DATA.shows, ...MOVIES].find(w => w.title === title)?.id;
     const summary = WORK_CATEGORIES.filter(c => grouped[c].length)
       .map(c => `<span class="filmography-chip">${c} <strong>${grouped[c].length}</strong></span>`).join('');
     const sections = WORK_CATEGORIES.filter(c => grouped[c].length).map(category => `
       <section class="work-cat-section" data-work-category="${category}" aria-label="${category} 작품">
         <h4>${category} <span>${grouped[category].length}편</span></h4>
         <div class="works-list">${grouped[category].map(({year, title, part}) => {
-          const workId = workTitleToId(title);
-          const inner = `<span class="year">${esc(year || '')}</span><span><span class="title">${esc(title)}</span><span class="part">${esc(part || '')}</span></span>`;
-          return workId
-            ? `<button class="work-item work-item-link" type="button" data-open-work="${esc(workId)}">${inner}</button>`
-            : `<div class="work-item">${inner}</div>`;
+          const registeredWork = registeredWorkForActorWork({year, title, category});
+          const inner = `<span class="year">${esc(year || '')}</span>
+            <span class="work-item-main"><span class="title">${esc(title)}</span>
+            ${part ? `<span class="part">${esc(part)}</span>` : ''}
+            <span class="work-item-status">${registeredWork ? '작품 상세 보기' : '작품 정보 준비 중'}</span></span>
+            <span class="work-item-arrow" aria-hidden="true">›</span>`;
+          return registeredWork
+            ? `<button class="work-item work-item-link" type="button" data-open-work="${esc(registeredWork.id)}"
+                aria-label="${esc(title)} 작품 상세 보기">${inner}</button>`
+            : `<button class="work-item work-item-link work-item-unregistered" type="button"
+                data-open-unregistered-work="1" data-work-title="${esc(title)}"
+                data-work-year="${esc(year || '')}" data-work-part="${esc(part || '')}"
+                data-work-category="${esc(category)}" data-work-actor-id="${esc(actor.id || '')}"
+                data-work-actor-name="${esc(actor.name || '')}"
+                aria-label="${esc(title)} 작품 정보 준비 중 안내 보기">${inner}</button>`;
         }).join('')}</div>
       </section>`).join('');
     return `<div class="filmography-summary">${summary}</div>${sections}`;
+  }
+  // 아직 작품 DB에 없는 대표작도 죽은 클릭이 되지 않도록 기본 작품 안내 화면을 엽니다.
+  function openUnregisteredWork({title, year, part, category, actorId, actorName} = {}) {
+    const cleanTitle = String(title || '').trim();
+    if (!cleanTitle) return;
+    const registeredWork = registeredWorkForActorWork({year, title:cleanTitle, category});
+    if (registeredWork) { openShow(registeredWork.id); return; }
+    const cleanYear = String(year || '').trim();
+    const cleanPart = String(part || '').trim();
+    const cleanCategory = String(category || '기타').trim() || '기타';
+    const cleanActorName = String(actorName || '').trim();
+    const titleKey = workMatchKey(cleanTitle);
+    const sameWorkActors = [];
+    const seenActorIds = new Set();
+    allActors().forEach(actor => {
+      if (!actor?.id || seenActorIds.has(actor.id)) return;
+      const matchedWork = (actor.works || []).map(work => Array.isArray(work)
+        ? {year:work[0], title:work[1], part:work[2]}
+        : {year:work.year, title:work.title, part:work.part})
+        .find(work => workMatchKey(work.title) === titleKey
+          && (!cleanYear || !work.year || String(work.year) === cleanYear)
+          && (cleanCategory === '기타' || classifyActorWork(actor, [work.year, work.title, work.part]) === cleanCategory));
+      if (!matchedWork) return;
+      seenActorIds.add(actor.id);
+      sameWorkActors.push({actor, part:matchedWork.part || ''});
+    });
+    sameWorkActors.sort((a, b) => Number(b.actor.id === actorId) - Number(a.actor.id === actorId)
+      || String(a.actor.name || '').localeCompare(String(b.actor.name || ''), 'ko'));
+    const sameWorkHTML = sameWorkActors.length ? `<div class="cast-grid">${sameWorkActors.slice(0, 18).map(({actor, part:role}) => `
+      <button class="cast-card" type="button" data-open-actor="${esc(actor.id)}"
+        aria-label="${esc(actor.name)} 배우 상세 보기">
+        ${actor.image ? `<img src="${esc(actor.image)}" alt="${esc(actor.name)}" loading="lazy">`
+          : `<span class="cast-initial">${esc(String(actor.name || '?').slice(0, 1))}</span>`}
+        <span class="cast-name">${esc(actor.name)} ${studentBadgeHTML(actor)}</span>
+        ${role ? `<span class="cast-role">${esc(role)} 역</span>` : ''}
+      </button>`).join('')}</div>` : '';
+    updateSeo({
+      title: t3(`${cleanTitle} ${cleanCategory} | 씬업 scene up`,
+        `${cleanTitle} | scene up`, `${cleanTitle} | scene up`),
+      description: t3(`${cleanTitle} 작품 정보는 준비 중입니다. 씬업 scene up`,
+        `Details for ${cleanTitle} are coming soon on scene up.`,
+        `${cleanTitle}の作品情報は準備中です。scene up`)
+    });
+    $('#showOverlay').innerHTML = `<article class="detail-page unregistered-work-page">
+      <div class="detail-topbar">
+        <button class="detail-back" ${actorId ? `data-back-actor="${esc(actorId)}"` : 'data-close-overlay'}
+          aria-label="뒤로가기">← 뒤로</button>
+        <strong class="detail-topbar-title">${esc(cleanTitle)}</strong>
+        <span class="detail-topbar-actions"></span>
+      </div>
+      <div class="detail-wrap unregistered-work-wrap">
+        <p class="eyebrow">${esc(i18nWord(cleanCategory))}${cleanYear ? ` · ${esc(cleanYear)}` : ''}</p>
+        <h2>${esc(cleanTitle)}</h2>
+        <p class="detail-lead">${t3(
+          '아직 씬업 작품 DB에 등록되지 않은 작품이에요.',
+          'This work is not registered in the scene up database yet.',
+          'まだscene upの作品データベースに登録されていない作品です。')}</p>
+        ${infoGrid([
+          ['배우', esc(cleanActorName)],
+          ['배역', cleanPart ? `${esc(cleanPart)} 역` : ''],
+          ['연도', esc(cleanYear)],
+          ['분야', esc(i18nWord(cleanCategory))],
+          ['작품 정보 상태', t3('정보 준비 중', 'Details coming soon', '情報準備中')]
+        ])}
+        <section class="detail-section unregistered-work-notice">
+          <h3>작품 정보 준비 중</h3>
+          <p class="detail-body">${t3(
+            '포스터·공연 기간·공연장·줄거리·캐스팅 정보를 확인해 차례로 추가하고 있어요. 작품이 등록되면 배우 대표작 카드에서 바로 작품 상세 페이지로 이동합니다.',
+            'We are checking and adding the poster, dates, venue, synopsis, and cast. Once registered, this actor work card will open the full work page.',
+            'ポスター・公演期間・劇場・あらすじ・キャスト情報を確認して順次追加しています。登録されると、俳優の代表作カードから作品詳細ページへ移動します。')}</p>
+          <div class="detail-actions">
+            ${actorId ? `<button class="btn btn-purple" type="button" data-open-actor="${esc(actorId)}">배우 프로필로 돌아가기</button>` : ''}
+            <a class="btn btn-ghost" href="genres.html">작품 둘러보기</a>
+            <a class="btn btn-ghost" href="contact.html">작품 정보 제보하기</a>
+          </div>
+        </section>
+        ${sameWorkHTML ? `<section class="detail-section">
+          <h3>이 작품에 출연한 배우</h3>
+          <p class="detail-body unregistered-work-note">${t3(
+            '씬업 배우 대표작 기록에서 같은 작품으로 확인된 배우입니다.',
+            'Actors confirmed in this work from scene up actor records.',
+            'scene upの俳優代表作記録で同じ作品に出演が確認された俳優です。')}</p>
+          ${sameWorkHTML}
+        </section>` : ''}
+      </div>
+    </article>`;
+    $$('.overlay').forEach(o => { if (o.id !== 'showOverlay') o.classList.remove('open'); });
+    openOverlay('#showOverlay');
+    $('#showOverlay').scrollTop = 0;
+    bindDetailLinks($('#showOverlay'));
+    $$('[data-close-overlay]', $('#showOverlay')).forEach(btn =>
+      btn.addEventListener('click', () => closeOneOverlay($('#showOverlay'))));
+    $$('[data-back-actor]', $('#showOverlay')).forEach(btn =>
+      btn.addEventListener('click', () => openActorDetail(btn.dataset.backActor)));
   }
 
   function actorAnalysis(actor) {
@@ -5194,6 +5360,14 @@
     $$('[data-open-actor]', root).forEach(btn => btn.addEventListener('click', () => openActorDetail(btn.dataset.openActor)));
     $$('[data-open-cast]', root).forEach(btn => btn.addEventListener('click', () => openCastProfile(btn.dataset.openCast, btn.dataset.castRole, btn.dataset.castWork)));
     $$('[data-open-work]', root).forEach(btn => btn.addEventListener('click', () => openShow(btn.dataset.openWork)));
+    $$('[data-open-unregistered-work]', root).forEach(btn => btn.addEventListener('click', () => openUnregisteredWork({
+      title:btn.dataset.workTitle,
+      year:btn.dataset.workYear,
+      part:btn.dataset.workPart,
+      category:btn.dataset.workCategory,
+      actorId:btn.dataset.workActorId,
+      actorName:btn.dataset.workActorName
+    })));
   }
 
   // ---------- 배우 주요 장면 갤러리 + 라이트박스 ----------
@@ -5220,9 +5394,10 @@
       .map(w => Array.isArray(w) ? {year:w[0], title:w[1], part:w[2]} : w)
       .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0))
       .forEach(({year, title, part}) => {
-        const work = [...DATA.shows, ...MOVIES].find(w => w.title === title);
+        const category = classifyActorWork(actor, [year, title, part]);
+        const work = registeredWorkForActorWork({year, title, category});
         if (work?.poster) add(work.poster, title,
-          `${year || work.year || ''}${part ? ' · ' + part : ''}`, classifyActorWork(actor, [year, title, part]));
+          `${year || work.year || ''}${part ? ' · ' + part : ''}`, category);
       });
     return items;
   }
@@ -6061,10 +6236,11 @@
   function visibleActors() {
     return allActors().filter(a=>{
       // 새로 등록한 배우는 검색할 때(또는 내 최애 목록에서)만 보입니다.
-      if (a.hiddenFromList && !actorQuery && actorFilter !== 'fav') return false;
+      if (a.hiddenFromList && !actorQuery && !['fav','student','rookie'].includes(actorFilter)) return false;
       if (actorFilter==='male' && a.gender!=='male') return false;
       if (actorFilter==='female' && a.gender!=='female') return false;
       if (actorFilter==='student' && !isStudentActor(a)) return false;
+      if (actorFilter==='rookie' && !isRookieActor(a)) return false;
       if (actorFilter==='fav' && !favoriteActors().includes(a.id)) return false;
       if (actorInitial !== '전체' && initialOf(a.name) !== actorInitial) return false;
       if (actorQuery && ![a.name,a.role,actorTypeLabel(a),a.school,a.department,...(a.works||[]).map(w=>w[1])].join(' ').toLowerCase().includes(actorQuery)) return false;
@@ -6083,7 +6259,9 @@
         ${studentInfoText(a)?`<span class="student-school">${esc(studentInfoText(a))}</span>`:''}
         <span class="role">${(a.works&&a.works.length)?a.works[a.works.length-1][1]+' · '+a.works[a.works.length-1][2]:a.role}</span>
       </button>`).join('')
-      : '<div class="empty">조건에 맞는 배우가 없습니다. 검색어나 필터를 바꿔보세요.</div>';
+      : `<div class="empty">${actorFilter==='rookie' ? '아직 등록된 신인 배우가 없습니다. 배우 등록하기로 첫 신인 배우를 등록해보세요.'
+        : actorFilter==='student' ? '아직 등록된 대학생 배우가 없습니다. 배우 등록하기로 첫 대학생 배우를 등록해보세요.'
+        : '조건에 맞는 배우가 없습니다. 검색어나 필터를 바꿔보세요.'}</div>`;
     $$('[data-actor]').forEach(btn=>btn.addEventListener('click',()=>selectActor(btn.dataset.actor,true)));
     const more = $('#actorMoreBtn');
     if (more) { more.style.display = list.length > actorShown ? '' : 'none'; more.textContent = `배우 더 보기 (${Math.min(actorShown,list.length)} / ${list.length})`; }
