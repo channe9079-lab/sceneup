@@ -1,3 +1,7 @@
+/* scene up © 2026. All rights reserved.
+ * 씬업의 코드·디자인·데이터베이스 구성은 저작권법의 보호를 받습니다.
+ * 무단 복제·배포·상업적 이용을 금지합니다. 보안 취약점 제보는 문의 페이지를 이용해 주세요.
+ */
 (() => {
   const DATA = window.SCENEUP_DATA;
   const page = document.body.dataset.page || 'home';
@@ -16,6 +20,23 @@
     date: `${m.releaseDate} 개봉`, ticketUrl: m.linkUrl || '' }));
   const workById = id => showById(id) || MOVIES.find(m => m.id === id);
   const actorById = id => allActors().find(a => a.id === id);
+  // 사용자 입력 URL은 https만 허용하고, 자격 증명이 박힌 주소는 버립니다.
+  const safeExternalUrl = value => {
+    const v = String(value || '').trim();
+    if (!v || v.length > 2048) return '';
+    try {
+      const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`);
+      if (u.protocol !== 'https:' || u.username || u.password || !u.hostname) return '';
+      return u.href;
+    } catch { return ''; }
+  };
+  const safeImageSrc = value => {
+    const v = String(value || '').trim();
+    if (/^data:image\/(jpeg|png|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(v)) return v;
+    if (/^(?:\.\/|\.\.\/)?[a-z0-9._~!$&'()*+,;=:@%/-]+$/i.test(v)
+        && !v.startsWith('//') && !v.includes('\\') && !/^[a-z][a-z0-9+.-]*:/i.test(v)) return v;
+    return safeExternalUrl(v);
+  };
   const storage = {
     get(key, fallback) { try { const v = localStorage.getItem(`sceneup:${key}`); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem(`sceneup:${key}`, JSON.stringify(value)); } catch {} },
@@ -772,7 +793,8 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132225`;
+      script.referrerPolicy = 'strict-origin-when-cross-origin';
+      script.src = `${base}js/i18n-content.js?v=202612132330`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -1427,11 +1449,11 @@
       subGenre: Array.isArray(app.subGenre) ? app.subGenre.filter(id => subGenreById(id)) : [],
       startDate: app.startDate || '', endDate: app.endDate || '',
       venue: app.venue || '', venueAddress: app.venueAddress || '',
-      poster: app.poster || '', desc: app.desc || '', long: app.long || '',
+      poster: safeImageSrc(app.poster), desc: app.desc || '', long: app.long || '',
       cast: Array.isArray(app.cast) ? app.cast.filter(c => c && c.name) : [],
       price: Number(app.price) || 0,
       prices: Array.isArray(app.prices) ? app.prices.filter(x => x && x.grade) : [],
-      runtime: app.runtime || '', grade: app.grade || '', ticketUrl: app.ticketUrl || '',
+      runtime: app.runtime || '', grade: app.grade || '', ticketUrl: safeExternalUrl(app.ticketUrl),
       schedule: app.schedule || '', notices: app.notices || '',
       performanceTime: app.performanceTime || '',
       credits: (app.credits && typeof app.credits === 'object' && !Array.isArray(app.credits)) ? app.credits : {},
@@ -1553,8 +1575,7 @@
       title: a.title, subtitle: a.subtitle, show_type: a.type, genre: a.genre,
       sub_genres: a.subGenre, start_date: a.startDate || null, end_date: a.endDate || null,
       venue: a.venue, venue_address: a.venueAddress,
-      poster: /^data:image\/(jpeg|png|webp)/.test(a.poster || '') || /^https?:\/\//.test(a.poster || '')
-        ? a.poster : null,
+      poster: safeImageSrc(a.poster) || null,
       description: a.desc, synopsis: a.long, casting: a.cast,
       price: a.price || null, prices: a.prices, runtime: a.runtime,
       age_grade: a.grade, ticket_url: a.ticketUrl, schedule: a.schedule,
@@ -1688,7 +1709,7 @@
   // 제작사 승인 검토 중이어도 가입 유형이 제작사면 보이고, 신청한 공연은 관리자 승인 후에만 공개됩니다.
   const canUploadShow = (user = getUser()) => isProducerUser(user);
   const normalizeAccount = (account = {}) => ({
-    id:'', name:'', nickname:'', email:'', password:'', role:'member', avatar:'',
+    id:'', name:'', nickname:'', email:'', password:'', passwordHash:'', role:'member', avatar:'',
     memberType:'general', companyName:'', companyContactName:'', companyPhone:'',
     companyEmail:'', companyWebsite:'', companyIntro:'',
     producerStatus:'', producerRejectReason:'', producerReviewedAt:'',
@@ -1697,10 +1718,13 @@
     notifications:{shows:true, actors:true, marketing:false},
     marketingConsent:false, termsAgreedAt:'', privacyAgreedAt:'', guardianConsent:false, createdAt:'',
     ...account,
+    password: '',
+    passwordHash: /^pbkdf2-sha256\$\d+\$[a-z0-9+/=]+\$[a-z0-9+/=]+$/i.test(account.passwordHash || '')
+      ? account.passwordHash : '',
     memberType: MEMBER_TYPES[account.memberType] ? account.memberType : 'general',
     companyName: account.companyName || '', companyContactName: account.companyContactName || '',
     companyPhone: account.companyPhone || '', companyEmail: account.companyEmail || '',
-    companyWebsite: account.companyWebsite || '', companyIntro: account.companyIntro || '',
+    companyWebsite: safeExternalUrl(account.companyWebsite), companyIntro: account.companyIntro || '',
     producerStatus: account.producerStatus || '',
     producerRejectReason: account.producerRejectReason || '',
     producerReviewedAt: account.producerReviewedAt || '',
@@ -1737,6 +1761,130 @@
     if (/\s/.test(pw)) return '비밀번호에는 공백을 사용할 수 없습니다.';
     return '';
   };
+  // 로컬 폴백 계정 비밀번호는 평문으로 저장하지 않습니다.
+  // HTTPS에서는 WebCrypto PBKDF2를 쓰고, HTTP 등 WebCrypto가 없는 환경에서는
+  // 같은 형식의 순수 JS PBKDF2로 대체합니다(서버 계정은 Supabase Auth가 원본입니다).
+  const bytesToBase64 = bytes => btoa(String.fromCharCode(...bytes));
+  const base64ToBytes = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+  const timingSafeEqual = (a, b) => {
+    if (a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+    return diff === 0;
+  };
+  function sha256Bytes(input) {
+    const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a;
+    let h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+    const bitLength = input.length * 8;
+    const paddedLength = Math.ceil((input.length + 9) / 64) * 64;
+    const bytes = new Uint8Array(paddedLength);
+    bytes.set(input); bytes[input.length] = 0x80;
+    const view = new DataView(bytes.buffer);
+    view.setUint32(paddedLength - 4, bitLength >>> 0);
+    view.setUint32(paddedLength - 8, Math.floor(bitLength / 0x100000000));
+    const w = new Uint32Array(64);
+    const rotr = (x,n) => (x >>> n) | (x << (32 - n));
+    for (let offset = 0; offset < paddedLength; offset += 64) {
+      for (let i = 0; i < 16; i++) w[i] = view.getUint32(offset + i * 4);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i-15],7) ^ rotr(w[i-15],18) ^ (w[i-15] >>> 3);
+        const s1 = rotr(w[i-2],17) ^ rotr(w[i-2],19) ^ (w[i-2] >>> 10);
+        w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+      }
+      let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for (let i = 0; i < 64; i++) {
+        const s1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+        const ch = (e & f) ^ (~e & g);
+        const temp1 = (h + s1 + ch + K[i] + w[i]) >>> 0;
+        const s0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (s0 + maj) >>> 0;
+        h=g; g=f; f=e; e=(d+temp1)>>>0; d=c; c=b; b=a; a=(temp1+temp2)>>>0;
+      }
+      h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+      h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+    }
+    const out = new Uint8Array(32), outView = new DataView(out.buffer);
+    [h0,h1,h2,h3,h4,h5,h6,h7].forEach((word,i) => outView.setUint32(i*4, word));
+    return out;
+  }
+  function pbkdf2Sha256Fallback(passwordBytes, salt, iterations) {
+    const key = passwordBytes.length > 64 ? sha256Bytes(passwordBytes) : passwordBytes;
+    const ipad = new Uint8Array(64), opad = new Uint8Array(64);
+    for (let i = 0; i < 64; i++) {
+      const byte = key[i] || 0;
+      ipad[i] = byte ^ 0x36; opad[i] = byte ^ 0x5c;
+    }
+    const hmac = message => {
+      const inner = new Uint8Array(64 + message.length);
+      inner.set(ipad); inner.set(message, 64);
+      const innerHash = sha256Bytes(inner);
+      const outer = new Uint8Array(96);
+      outer.set(opad); outer.set(innerHash, 64);
+      return sha256Bytes(outer);
+    };
+    const first = new Uint8Array(salt.length + 4);
+    first.set(salt); new DataView(first.buffer).setUint32(salt.length, 1);
+    let u = hmac(first);
+    const result = new Uint8Array(u);
+    for (let i = 1; i < iterations; i++) {
+      u = hmac(u);
+      for (let j = 0; j < result.length; j++) result[j] ^= u[j];
+    }
+    return result;
+  }
+  async function deriveLocalPassword(password, salt, iterations) {
+    const passwordBytes = new TextEncoder().encode(String(password || ''));
+    if (window.crypto?.subtle) {
+      const key = await window.crypto.subtle.importKey('raw', passwordBytes, 'PBKDF2', false, ['deriveBits']);
+      const bits = await window.crypto.subtle.deriveBits(
+        {name:'PBKDF2', hash:'SHA-256', salt, iterations}, key, 256);
+      return new Uint8Array(bits);
+    }
+    return pbkdf2Sha256Fallback(passwordBytes, salt, iterations);
+  }
+  async function hashLocalPassword(password) {
+    const iterations = window.crypto?.subtle ? 210000 : 20000;
+    const salt = new Uint8Array(16);
+    window.crypto.getRandomValues(salt);
+    const hash = await deriveLocalPassword(password, salt, iterations);
+    return `pbkdf2-sha256$${iterations}$${bytesToBase64(salt)}$${bytesToBase64(hash)}`;
+  }
+  async function verifyLocalPassword(account, password) {
+    const stored = String(account?.passwordHash || '');
+    const match = stored.match(/^pbkdf2-sha256\$(\d+)\$([a-z0-9+/=]+)\$([a-z0-9+/=]+)$/i);
+    if (match) {
+      const iterations = Math.min(600000, Math.max(1000, Number(match[1]) || 0));
+      try {
+        const actual = await deriveLocalPassword(password, base64ToBytes(match[2]), iterations);
+        return timingSafeEqual(actual, base64ToBytes(match[3]));
+      } catch { return false; }
+    }
+    // 구버전 평문은 로그인 성공 시 즉시 해시로 교체합니다.
+    return !!account?.password && account.password === password;
+  }
+  async function migrateLocalPasswords() {
+    const initial = storage.get('accounts', {});
+    for (const [email, raw] of Object.entries(initial || {})) {
+      if (!raw?.password) continue;
+      const passwordHash = raw.passwordHash || await hashLocalPassword(raw.password);
+      // 해시 계산 중 다른 동기화가 계정을 바꿨을 수 있어 최신 값을 다시 읽어 병합합니다.
+      const latest = storage.get('accounts', {});
+      const current = latest[email];
+      if (!current) continue;
+      latest[email] = {...normalizeAccount(current),
+        passwordHash: current.passwordHash || passwordHash};
+      storage.set('accounts', latest);
+    }
+  }
   const formatPhone = value => {
     const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
     if (digits.length <= 3) return digits;
@@ -2860,6 +3008,8 @@
       actorName: row.actor_name || row.actorName || '',
       bankName: row.bank_name || row.bankName || '',
       accountNumber: row.account_number || row.accountNumber || '',
+      accountNumberLast4: String(row.account_number_last4 || row.accountNumberLast4 ||
+        String(row.account_number || row.accountNumber || '').replace(/\D/g, '').slice(-4)),
       accountHolder: row.account_holder || row.accountHolder || '',
       consentPublic: row.consent_public ?? row.consentPublic ?? true,
       isActive: row.is_active ?? row.isActive ?? true,
@@ -2890,9 +3040,24 @@
   }
   const isMyActor = actor => !!actor && (myCustomActors().some(a => a.id === actor.id)
     || myClaimedActor()?.id === actor.id);
+  function maskDonationAccountForLocal(account) {
+    if (!account) return account;
+    const digits = String(account.accountNumber || '').replace(/\D/g, '');
+    return {...account, accountNumber: '',
+      accountNumberLast4: account.accountNumberLast4 || digits.slice(-4),
+      registered: true};
+  }
+  function migrateLocalDonationAccounts() {
+    const all = localDonationAccounts();
+    let changed = false;
+    Object.entries(all || {}).forEach(([key, account]) => {
+      if (account?.accountNumber) { all[key] = maskDonationAccountForLocal(account); changed = true; }
+    });
+    if (changed) storage.set('donationAccounts', all);
+  }
   function saveLocalDonationAccount(account) {
     const all = localDonationAccounts();
-    if (account) all[account.actorKey] = account;
+    if (account) all[account.actorKey] = maskDonationAccountForLocal(account);
     storage.set('donationAccounts', all);
     if (account) donationAccountCache[account.actorKey] = account;
   }
@@ -2917,7 +3082,7 @@
     }
     if (!account) {
       const local = normalizeDonationAccount(localDonationAccounts()[actor.id]);
-      if (local && local.isActive && local.consentPublic) account = local;
+      if (local && local.isActive && local.consentPublic) account = {actorKey: actor.id, registered: true};
     }
     donationAccountCache[actor.id] = account;
     return account;
@@ -3010,7 +3175,7 @@
         <label class="form-field"><span>은행명</span>
           <input class="field don-bank" type="text" maxlength="30" placeholder="예: 국민은행" value="${esc(account?.bankName || '')}" required></label>
         <label class="form-field"><span>계좌번호</span>
-          <input class="field don-number" type="password" inputmode="numeric" maxlength="30" autocomplete="off" placeholder="숫자와 - 만 입력" value="${esc(account?.accountNumber || '')}" required></label>
+          <input class="field don-number" type="password" inputmode="numeric" maxlength="30" autocomplete="off" placeholder="${account ? `등록됨${account.accountNumberLast4 ? ` · 끝자리 ${esc(account.accountNumberLast4)}` : ''} · 변경 시 새 계좌번호 입력` : '숫자와 - 만 입력'}" value="" ${account ? '' : 'required'}></label>
         <label class="form-field"><span>예금주</span>
           <input class="field don-holder" type="text" maxlength="30" placeholder="예: 홍길동" value="${esc(account?.accountHolder || '')}" required></label>
       </div>
@@ -3041,6 +3206,13 @@
         const consent = form.querySelector('.don-consent').checked;
         if (!actor) { err.textContent = '배우 프로필을 찾을 수 없습니다.'; return; }
         if (!bankName || !accountHolder) { err.textContent = '은행명과 예금주를 입력해주세요.'; return; }
+        const existingForCheck = myDonationAccountFor(actor);
+        if (!accountNumber && existingForCheck
+            && bankName === (existingForCheck.bankName || '')
+            && accountHolder === (existingForCheck.accountHolder || '')) {
+          toast('정산 계좌가 이미 등록돼 있습니다. 전체 계좌번호는 이 기기에 보관하지 않아요.');
+          return;
+        }
         if (!/^[0-9-]{8,30}$/.test(accountNumber) || accountNumber.replace(/\D/g, '').length < 8) {
           err.textContent = '계좌번호를 숫자와 - 로 정확히 입력해주세요.'; return;
         }
@@ -3196,6 +3368,10 @@
     if (overlay) closeOneOverlay(overlay);
   }
   async function copyDonationAccount(account) {
+    if (!account?.accountNumber) {
+      toast('전체 계좌번호는 이 기기에 보관하지 않아 복사할 수 없습니다.');
+      return;
+    }
     const text = `${account.bankName} ${account.accountNumber} ${account.accountHolder}`;
     try {
       await navigator.clipboard.writeText(text);
@@ -3537,6 +3713,7 @@
     return `<footer class="footer"><div class="wrap">
       <div><strong>scene up</strong><br>공연과 배우, 그리고 당신의 취향을 연결합니다.</div>
       <nav class="footer-links" aria-label="씬업 안내"><a href="about.html">About</a><a href="contact.html">문의하기</a><a href="register.html">배우 등록하기</a></nav>
+      <div class="footer-version" lang="en">Version 1</div>
     </div></footer>`;
   }
   function updateHeaderUser() {
@@ -3997,7 +4174,7 @@
       }
       const accounts = storage.get('accounts', {});
       const account = accountFromProfile(profile, authUser, accounts[authUser.email] || options.fallback || {});
-      accounts[account.email] = {...account, password: accounts[account.email]?.password || ''};
+      accounts[account.email] = {...account, passwordHash: accounts[account.email]?.passwordHash || ''};
       storage.set('accounts', accounts);
       const remember = options.remember ?? autoLoginEnabled();
       setUser(sessionFromAccount(account), remember);
@@ -4220,7 +4397,8 @@
       if (accounts[step1.email]) { setSignupStep(1); setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.'); return; }
       const now = new Date().toISOString();
       const account = normalizeAccount({
-        name:step1.name, nickname:step1.nickname, email:step1.email, password:step1.password,
+        name:step1.name, nickname:step1.nickname, email:step1.email,
+        passwordHash: await hashLocalPassword(step1.password),
         birthdate:step2.birthdate, gender:step2.gender, phone:step2.phone, region:step2.region,
         interestTypes:step2.interestTypes, interests:[], avatar:'', role:isAdminEmail(step1.email) ? 'admin' : 'member',
         memberType:step2.memberType, companyName:step2.companyName,
@@ -4300,7 +4478,7 @@
       setFieldError('authEmail', '삭제된 계정입니다. 다시 이용하려면 새로 회원가입해주세요.');
       return;
     }
-    if (account && account.password !== password) {
+    if (account && !await verifyLocalPassword(account, password)) {
       const rec = recordLoginFail(email);
       setFieldError('authPassword', rec.count >= LOGIN_FAIL_LIMIT
         ? '로그인 시도가 많아 5분간 잠겼습니다. 잠시 후 다시 시도해주세요.'
@@ -4311,9 +4489,15 @@
     const name = account ? displayNameOf(account) : email.split('@')[0];
     const isNewLocalAccount = !account;
     if (!account) {
-      accounts[email] = normalizeAccount({name, nickname:name, email, password, role:isAdminEmail(email) ? 'admin' : 'member', createdAt:new Date().toISOString()});
+      accounts[email] = normalizeAccount({name, nickname:name, email,
+        passwordHash: await hashLocalPassword(password),
+        role:isAdminEmail(email) ? 'admin' : 'member', createdAt:new Date().toISOString()});
       storage.set('accounts',accounts);
       initializeNewMemberRecords(email);
+    } else if (account.password && !account.passwordHash) {
+      accounts[email] = {...normalizeAccount(account),
+        passwordHash: await hashLocalPassword(password)};
+      storage.set('accounts',accounts);
     }
     setUser(sessionFromAccount(accounts[email]), $('#rememberMe').checked);
     toast(`${name}님, 로그인되었습니다.`);
@@ -5597,17 +5781,7 @@
   const actorStyleCache = {};   // actorId -> 꾸미기 설정
   const actorStyleDbState = {}; // actorId -> 'ok' | 'unavailable'
   const localActorStyles = () => storage.get('actorPageStyles', {});
-  const safeHttpsUrl = value => {
-    const v = String(value || '').trim();
-    if (!v) return '';
-    try { const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`);
-      return u.protocol === 'https:' ? u.href : ''; } catch { return ''; }
-  };
-  const safeImageSrc = value => {
-    const v = String(value || '').trim();
-    if (/^data:image\/(jpeg|png|webp|gif);base64,/.test(v)) return v;
-    return safeHttpsUrl(v);
-  };
+  const safeHttpsUrl = safeExternalUrl;
   function normalizeActorStyle(raw = {}) {
     const theme = ACTOR_THEMES[raw.theme] ? raw.theme : 'purple';
     const accent = /^#[0-9a-f]{6}$/i.test(raw.accent || '') ? raw.accent : ACTOR_THEMES[theme].accent;
@@ -5921,7 +6095,7 @@
     });
     const views = workViews(); views[id] = (Number(views[id]) || 0) + 1; personalSet('workViews', views);
     const extra = SHOW_INFO[id] || {};
-    const ticketUrl = show.ticketUrl || extra.ticketUrl || '';
+    const ticketUrl = safeExternalUrl(show.ticketUrl || extra.ticketUrl || '');
     const fav = favorites().includes(id);
     const isEnded = workStatus(show) === 'ended';
     const prices = (extra.prices && extra.prices.length) ? extra.prices
@@ -5987,7 +6161,7 @@
     const discountList = (extra.discounts||[]).length
       ? `<ul class="detail-list">${extra.discounts.map(d=>`<li>${d}</li>`).join('')}</ul>` : '';
     const realtimeBtn = ticketUrl
-      ? `<a class="btn btn-primary" href="${ticketUrl}" target="_blank" rel="noopener noreferrer">${show.isMovie?'극장에서 상영시간·좌석 확인':'NOL 티켓에서 실시간 잔여석 확인'} ↗</a>` : '';
+      ? `<a class="btn btn-primary" href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer">${show.isMovie?'극장에서 상영시간·좌석 확인':'NOL 티켓에서 실시간 잔여석 확인'} ↗</a>` : '';
     const reserveSection = isEnded ? `<section class="detail-section" id="detailReserve"><h3>${show.isMovie?'종영된 작품이에요':'공연이 종료된 작품이에요'}</h3>
       <p class="detail-body">${t3(
         `${show.year ? show.year + '년 ' : ''}${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + '에서 ' : ''}${show.isMovie?'상영이 끝난 작품입니다.':'공연이 끝난 작품입니다.'} 관람하셨다면 기록으로 남겨보세요.`,
@@ -6125,7 +6299,7 @@
     heroSlideIds = ids; heroIndex = 0;
     slidesEl.innerHTML = works.map((w, i) => `
       <article class="hero-slide${i === 0 ? ' active' : ''}" data-hero-slide="${esc(w.id)}" aria-hidden="${i !== 0}">
-        <img class="hero-bg" src="${esc(w.poster || '')}" alt="${esc(w.title)} 포스터" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
+        <img class="hero-bg" src="${esc(w.heroImage || w.poster || '')}" alt="${esc(w.title)} 공연 장면" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
         <div class="hero-content">
           <span class="hero-badge">${esc(workStatusLabel(w))} · ${esc(genreById(w.genre).name)} ${esc(w.type)}</span>
           <h1>${esc(w.title)}${w.subtitle ? `<small>${esc(String(w.subtitle).toUpperCase())}</small>` : ''}</h1>
@@ -6198,6 +6372,47 @@
     restart();
   }
 
+  let homeRevealInitialized = false;
+  function initHomeSectionReveal() {
+    if (page !== 'home' || homeRevealInitialized) return;
+    const sections = $$('.home-reveal-section');
+    if (!sections.length) return;
+    homeRevealInitialized = true;
+    document.body.classList.add('home-reveal-ready');
+
+    const reduced = window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      sections.forEach(section => section.classList.add('is-revealed'));
+      return;
+    }
+
+    const reveal = section => {
+      if (section.classList.contains('is-revealed')) return;
+      const targets = $$(':scope :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor)', section);
+      targets.forEach((target, index) => {
+        target.style.setProperty('--home-reveal-delay', `${Math.min(index * 55, 440)}ms`);
+      });
+      section.classList.add('is-revealing');
+      requestAnimationFrame(() => section.classList.add('is-revealed'));
+      window.setTimeout(() => {
+        section.classList.remove('is-revealing');
+        targets.forEach(target => target.style.removeProperty('--home-reveal-delay'));
+      }, 1500);
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        // 빠르게 스크롤해 이미 지나친 섹션도 숨은 채 남지 않게 합니다.
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          reveal(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.04, rootMargin: '0px 0px -8% 0px' });
+    sections.forEach(section => observer.observe(section));
+  }
+
   function renderHome() {
     renderRecommend();
     const user = getUser();
@@ -6243,6 +6458,7 @@
     const strip = $('#homeActors');
     if (strip) strip.innerHTML = listedActors().slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${a.id}"><span class="strip-photo"><img src="${a.image}" alt="${a.name}" loading="lazy">${studentBadgeHTML(a)}</span><span>${a.name}</span><small>${studentInfoText(a) || ((a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:'')}</small></a>`).join('');
     bindShowCards();
+    initHomeSectionReveal();
   }
 
   const [hashGenre, hashSub] = location.hash.replace('#','').split('/');
@@ -7635,7 +7851,7 @@
           profileRows.forEach(profile => {
             if (profile.email && !isDeletedAccount(profile.email, profile.id)) accounts[profile.email] = {
               ...accountFromProfile(profile, null, accounts[profile.email] || {}),
-              password: accounts[profile.email]?.password || ''
+              passwordHash: accounts[profile.email]?.passwordHash || ''
             };
           });
           storage.set('accounts', accounts);
@@ -7917,31 +8133,66 @@ ${parts}
     }));
     $('#adminExportBtn')?.addEventListener('click', () => {
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
+      const redactSecrets = value => {
+        if (Array.isArray(value)) return value.map(redactSecrets);
+        if (!value || typeof value !== 'object') return value;
+        return Object.fromEntries(Object.entries(value)
+          .filter(([key]) => !['password','passwordHash','accountNumber','account_number'].includes(key))
+          .map(([key, item]) => [key, redactSecrets(item)]));
+      };
       const entries = {};
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key.startsWith('sceneup:')) entries[key] = localStorage.getItem(key);
+        if (!key || !key.startsWith('sceneup:')) continue;
+        const raw = localStorage.getItem(key);
+        try { entries[key] = JSON.stringify(redactSecrets(JSON.parse(raw))); }
+        catch { entries[key] = raw; }
       }
-      const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(), entries}, null, 2)], {type:'application/json'});
+      const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(),
+        secretsRedacted:true, entries}, null, 2)], {type:'application/json'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = `sceneup-data-${new Date().toISOString().slice(0,10)}.json`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast('씬업 데이터를 JSON 파일로 내보냈습니다.');
+      toast('비밀번호와 계좌번호를 제외하고 씬업 데이터를 내보냈습니다.');
     });
     $('#adminImportFile')?.addEventListener('change', e => {
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       const file = e.target.files && e.target.files[0]; if (!file) return;
+      if (file.size > 10 * 1024 * 1024) {
+        const err = $('#adminImportError'); if (err) err.textContent = '10MB 이하 JSON 파일만 가져올 수 있습니다.';
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
           const entries = parsed.entries || parsed;
-          const keys = Object.keys(entries || {}).filter(k => k.startsWith('sceneup:'));
-          if (!keys.length) throw new Error('no sceneup keys');
-          if (!confirm(`씬업 데이터 ${keys.length}개 항목을 가져와 현재 데이터를 덮어쓸까요?`)) return;
-          keys.forEach(k => localStorage.setItem(k, typeof entries[k] === 'string' ? entries[k] : JSON.stringify(entries[k])));
+          if (!entries || typeof entries !== 'object' || Array.isArray(entries)) throw new Error('invalid entries');
+          const keys = Object.keys(entries).filter(k =>
+            /^sceneup:[a-zA-Z0-9:_-]{1,80}$/.test(k)
+            && !['sceneup:user','sceneup:autoLogin'].includes(k)
+            && String(typeof entries[k] === 'string' ? entries[k] : JSON.stringify(entries[k])).length <= 5 * 1024 * 1024);
+          if (!keys.length || keys.length > 200) throw new Error('no valid sceneup keys');
+          const stripSecrets = value => {
+            if (Array.isArray(value)) return value.map(stripSecrets);
+            if (!value || typeof value !== 'object') return value;
+            return Object.fromEntries(Object.entries(value)
+              .filter(([key]) => !['password','passwordHash','accountNumber','account_number'].includes(key))
+              .map(([key, item]) => [key, stripSecrets(item)]));
+          };
+          if (!confirm(`씬업 데이터 ${keys.length}개 항목을 가져와 현재 데이터를 덮어쓸까요?\n로그인 상태와 비밀번호·계좌번호는 가져오지 않습니다.`)) return;
+          keys.forEach(k => {
+            let value = entries[k];
+            try {
+              const parsedValue = typeof value === 'string' ? JSON.parse(value) : value;
+              value = JSON.stringify(stripSecrets(parsedValue));
+            } catch {
+              value = typeof value === 'string' ? value : JSON.stringify(value);
+            }
+            localStorage.setItem(k, value);
+          });
           toast('데이터를 가져왔습니다.'); renderAdmin();
         } catch {
           const err = $('#adminImportError'); if (err) err.textContent = '올바른 씬업 JSON 파일이 아닙니다.';
@@ -7985,7 +8236,7 @@ ${parts}
       return;
     }
     const accounts = storage.get('accounts', {});
-    const account = normalizeAccount(accounts[user.email] || {name:user.realName || user.name, nickname:user.nickname || user.name, email:user.email, password:''});
+    const account = normalizeAccount(accounts[user.email] || {name:user.realName || user.name, nickname:user.nickname || user.name, email:user.email, passwordHash:''});
     const interests = account.interests || user.interests || [];
     const notifications = {shows:true, actors:true, marketing:!!account.marketingConsent, ...(account.notifications || user.notifications || {})};
     let avatarDataUrl = account.avatar || user.avatar || '';
@@ -8139,7 +8390,7 @@ ${parts}
           const verified = await DB.signIn(user.email, currentPassword);
           if (verified.error) { err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return; }
           if (!await DB.updatePassword(newPassword)) { err.textContent = '비밀번호 변경에 실패했습니다. 잠시 후 다시 시도해주세요.'; return; }
-        } else if (currentPassword !== (latestAccount.password || '')) {
+        } else if (!await verifyLocalPassword(latestAccount, currentPassword)) {
           err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
         }
       }
@@ -8156,7 +8407,8 @@ ${parts}
         interestTypes:nextInterestTypes,
         interests:nextInterests, notifications:nextNotifications,
         marketingConsent:nextNotifications.marketing,
-        ...(newPassword && !dbLoggedIn() ? {password:newPassword} : {})
+        ...(newPassword && !dbLoggedIn()
+          ? {passwordHash: await hashLocalPassword(newPassword)} : {})
       });
       latestAccounts[user.email] = savedAccount;
       storage.set('accounts', latestAccounts);
@@ -8187,7 +8439,7 @@ ${parts}
         if (verified.error) {
           $('#deleteAccountError').textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
         }
-      } else if ($('#deleteAccountPassword').value !== (latestAccount.password || '')) {
+      } else if (!await verifyLocalPassword(latestAccount, $('#deleteAccountPassword').value)) {
         $('#deleteAccountError').textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
       }
       if (!confirm('정말 회원 탈퇴할까요? 회원 데이터가 삭제됩니다.')) return;
@@ -8659,6 +8911,8 @@ ${parts}
     if (tesseractLoadPromise) return tesseractLoadPromise;
     tesseractLoadPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
+      script.referrerPolicy = 'strict-origin-when-cross-origin';
+      script.crossOrigin = 'anonymous';
       script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
       script.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('ocr-load'));
       script.onerror = () => { tesseractLoadPromise = null; reject(new Error('ocr-load')); };
@@ -9232,9 +9486,10 @@ ${parts}
     });
     $('#upPosterUrl')?.addEventListener('input', e => {
       const url = e.target.value.trim();
-      if (/^https?:\/\//.test(url)) {
+      const safeUrl = safeExternalUrl(url);
+      if (safeUrl) {
         uploadPosterDataUrl = '';
-        $('#upPosterPreview').src = url;
+        $('#upPosterPreview').src = safeUrl;
       }
     });
     $('#upPosterFile')?.addEventListener('change', e => {
@@ -9283,9 +9538,9 @@ ${parts}
       if (!long && fail('줄거리·공연 소개를 입력해주세요.', '#upLong')) return;
       if (!companyName && fail('제작사 이름을 입력해주세요.', '#upCompanyName')) return;
       const ticketUrl = val('#upTicketUrl'), posterUrl = val('#upPosterUrl');
-      if (ticketUrl && !/^https?:\/\//i.test(ticketUrl)
+      if (ticketUrl && !safeExternalUrl(ticketUrl)
           && fail('예매 링크는 https:// 로 시작하게 입력해주세요.', '#upTicketUrl')) return;
-      if (posterUrl && !/^https?:\/\//i.test(posterUrl)
+      if (posterUrl && !safeExternalUrl(posterUrl)
           && fail('포스터 주소는 https:// 로 시작하게 입력해주세요.', '#upPosterUrl')) return;
       const contactEmail = val('#upContactEmail').toLowerCase();
       if (contactEmail && !validEmail(contactEmail)
@@ -9313,11 +9568,11 @@ ${parts}
           subGenre: $$('input[name="upSubGenre"]:checked', form).map(x => x.value),
           startDate, endDate, performanceTime: val('#upPerformanceTime'),
           venue, venueAddress: val('#upVenueAddress'),
-          poster: uploadPosterDataUrl || posterUrl, desc: val('#upDesc'), long,
+          poster: uploadPosterDataUrl || safeExternalUrl(posterUrl), desc: val('#upDesc'), long,
           cast, price: Number(val('#upPrice')) || (prices.length
             ? Math.min(...prices.map(x => x.price || Infinity)) : 0),
           prices, runtime: val('#upRuntime'), grade: val('#upGrade'),
-          ticketUrl, schedule: val('#upSchedule'), notices: val('#upNotices'),
+          ticketUrl: safeExternalUrl(ticketUrl), schedule: val('#upSchedule'), notices: val('#upNotices'),
           companyName, contactName: val('#upContactName'),
           contactPhone: formatPhone(val('#upContactPhone')), contactEmail, credits
         }, existing);
@@ -10155,6 +10410,10 @@ ${parts}
       .find(([, re]) => re.test(q));
     if (areaHit && /공연|뮤지컬|연극|볼|추천|에서|쪽/.test(q)) cond.area = areaHit[0];
     if (/아이랑|아이와|가족|전체\s*관람|어린이/.test(q)) cond.gradeMax = 8;
+    if (/초등학생|초등\s*아이/.test(q)) { cond.gradeMax = 12; cond.subGenre = cond.subGenre || 'family'; }
+    else if (/중학생/.test(q)) cond.gradeMax = 15;
+    else if (/고등학생/.test(q)) cond.gradeMax = 19;
+    else if (/유치원|미취학|아기랑|아기와/.test(q)) cond.gradeMax = 0;
     if (/부모님|어른|효도/.test(q)) { cond.gradeMax = 12; if (!cond.genre) cond.genre = 'drama'; }
     if (/입문|처음|초보/.test(q)) { cond.beginner = true; cond.status = cond.status || 'current'; cond.sort = cond.sort || 'rank'; }
     if (/데이트|커플|연인/.test(q) && !cond.genre) cond.genre = 'romance';
@@ -10170,7 +10429,7 @@ ${parts}
       [/애니메이션|애니/, 'animation'], [/실화|인물|전기/, 'biography'],
       [/청춘|성장/, 'youth'], [/고딕/, 'gothic'], [/블랙\s*코미디/, 'blackcomedy'],
       [/다큐/, 'documentary'], [/대서사|스펙터클|블록버스터/, 'epic'],
-      [/연말|크리스마스\s*분위기|시즌/, 'seasonal']
+      [/크리스마스\s*분위기|시즌\s*공연|연말\s*분위기/, 'seasonal']
     ];
     const subHit = SUB_KEYWORDS.find(([re]) => re.test(q));
     if (subHit) cond.subGenre = subHit[1];
@@ -10270,7 +10529,11 @@ ${parts}
       if (cond.actorName && !castingNames(work).includes(cond.actorName)) return false;
       const price = aiMinPrice(work);
       if (cond.priceMax && (!price || price > cond.priceMax)) return false;
-      if (cond.priceMin && (!price || price < cond.priceMin)) return false;
+      if (cond.priceMin) {
+        const seatPrices = ((SHOW_INFO[work.id] || {}).prices || []).map(x => Number(x.price)).filter(Boolean);
+        const maxPrice = seatPrices.length ? Math.max(...seatPrices) : price;
+        if (!maxPrice || maxPrice < cond.priceMin) return false;
+      }
       if (cond.ratingMin && aiWorkRating(work) < cond.ratingMin) return false;
       if (cond.runtimeMax && (!aiRuntimeMinutes(work) || aiRuntimeMinutes(work) > cond.runtimeMax)) return false;
       if (cond.runtimeMin && aiRuntimeMinutes(work) < cond.runtimeMin) return false;
@@ -10331,7 +10594,7 @@ ${parts}
     const parts = aiConditionParts(cond);
     if (!list.length) {
       // 조건을 하나씩 풀어 가장 가까운 대안을 제시합니다.
-      const relaxKeys = ['priceMax', 'date', 'month', 'region', 'area', 'ratingMin', 'runtimeMax', 'runtimeMin', 'noIntermission', 'gradeMax', 'venue', 'year', 'status', 'subGenre', 'genre'];
+      const relaxKeys = ['priceMax', 'priceMin', 'date', 'month', 'region', 'area', 'ratingMin', 'runtimeMax', 'runtimeMin', 'noIntermission', 'gradeMax', 'venue', 'year', 'status', 'subGenre', 'genre'];
       for (const key of relaxKeys) {
         if (cond[key] === undefined) continue;
         const relaxed = {...cond}; delete relaxed[key];
@@ -10362,11 +10625,14 @@ ${parts}
     const wantsCompare = /비교|중에|중\s*뭐|중\s*어느|차이|vs|대결|뭐가\s*더|어느\s*게|어떤\s*게|뭐\s*볼까|뭐가\s*나아|골라줘/.test(q);
     if (works.length >= 2 && wantsCompare) {
       const [a, b] = works.slice(0, 2);
-      const metric = /가격|비싼|싼/.test(q) ? 'price' : /평점|별점|작품성/.test(q) ? 'rating'
+      const metric = /가격|비싸|싸|저렴/.test(q) ? 'price' : /평점|별점|작품성/.test(q) ? 'rating'
+        : /러닝타임|길어|짧아|긴\s*거|짧은\s*거/.test(q) ? 'runtime'
         : /기간|오래/.test(q) ? 'duration' : /캐스팅|배우/.test(q) ? 'cast' : 'rank';
       const value = w => metric === 'price' ? aiMinPrice(w) : metric === 'rating' ? aiWorkRating(w)
+        : metric === 'runtime' ? aiRuntimeMinutes(w)
         : metric === 'duration' ? aiDurationDays(w) : metric === 'cast' ? castingNames(w).length : (w.rank || 99);
-      const better = metric === 'rank' || metric === 'price'
+      const lowerWins = metric === 'rank' || (metric === 'price' && !/비싸/.test(q)) || /짧/.test(q);
+      const better = lowerWins
         ? (value(a) <= value(b) ? a : b) : (value(a) >= value(b) ? a : b);
       const describe = w => {
         const bits = [];
@@ -10374,10 +10640,11 @@ ${parts}
         if (aiWorkRating(w)) bits.push(`평점 ${aiWorkRating(w).toFixed(1)}`);
         if (aiMinPrice(w)) bits.push(`최저 ${money(aiMinPrice(w))}`);
         if (aiDurationDays(w)) bits.push(`공연 기간 ${aiDurationDays(w)}일`);
+        if (w.runtime) bits.push(`러닝타임 ${w.runtime}`);
         bits.push(`캐스팅 ${castingNames(w).length}명`);
         return bits.join(' · ');
       };
-      const metricLabel = {price: '가격이 더 낮은 쪽', rating: '평점이 더 높은 쪽', duration: '공연 기간이 더 긴 쪽', cast: '캐스팅이 더 많은 쪽', rank: '인기 순위가 더 높은 쪽'}[metric];
+      const metricLabel = {price: /비싸/.test(q) ? '가격이 더 높은 쪽' : '가격이 더 낮은 쪽', rating: '평점이 더 높은 쪽', runtime: /짧/.test(q) ? '러닝타임이 더 짧은 쪽' : '러닝타임이 더 긴 쪽', duration: '공연 기간이 더 긴 쪽', cast: '캐스팅이 더 많은 쪽', rank: '인기 순위가 더 높은 쪽'}[metric];
       return {text: `${metricLabel}은 '${better.title}'이에요.\n· ${a.title}: ${describe(a)}\n· ${b.title}: ${describe(b)}`,
         cards: [a, b].map(w => aiWorkCard(w, describe(w))), chips: aiFollowChips({}, 'compare')};
     }
@@ -10777,7 +11044,8 @@ ${parts}
     const fresh = aiParseConditions(raw, q);
     // "서울 말고 부산"처럼 부정 뒤에 오는 지역/유형/장르를 새 조건으로 씁니다.
     const negRegion = q.match(/(서울|부산|대구|인천|광주|대전|울산|제주|성남)\s*말고\s*(서울|부산|대구|인천|광주|대전|울산|제주|성남)/);
-    if (negRegion) fresh.region = negRegion[2];
+    if (negRegion) { fresh.region = negRegion[2];
+      delete base.runtimeMax; delete base.runtimeMin; delete base.priceMax; delete base.priceMin; delete base.area; }
     const negType = q.match(/(뮤지컬|연극|영화)\s*말고\s*(뮤지컬|연극|영화)/);
     if (negType) fresh.type = negType[2];
     const cond = {...base, ...fresh};
@@ -10877,7 +11145,7 @@ ${parts}
       return answer('문의는 아래쪽이나 About 옆 문의하기 페이지에서 남길 수 있어요. 비회원도 문의할 수 있고, 로그인하면 내 문의 내역에서 답변을 확인할 수 있어요. 배우 등록, 공연 정보, 계정, 제휴·제작, 오류 신고까지 편하게 남겨주세요.',
         ['씬업이 뭐야?', '배우 등록 어떻게 해?']);
     }
-    if (/언어|영어|일본어|english|日本語|번역/.test(q)
+    if (/언어|영어|일본어|english|日本語|번역/.test(q) && !/자막/.test(q)
         && (/바꾸|변경|설정|지원|되|가능|어디/.test(q) || compact.length <= 12)) {
       return answer('오른쪽 위 언어 선택에서 한국어, English, 日本語로 바꿀 수 있어요. 고른 언어는 다음에 와도 유지돼요. 작품명과 배우 이름 같은 고유명사는 원래 이름 그대로 보여드려요.',
         ['씬업이 뭐야?', '어떻게 써?']);
@@ -10900,6 +11168,7 @@ ${parts}
         ['어떻게 써?', '씬업이 뭐야?']);
     }
     if ((/어떻게\s*써|사용법|뭐\s*할\s*수|무엇을\s*할|기능|도움말/.test(q)
+        && !/후기|리뷰|로그아웃|탈퇴|알림|비밀번호|주차|자막|굿즈|환불|취소|프로필\s*사진/.test(q)
         && (aboutSceneUp || /너|ai/.test(q) || compact.length <= 16))
         || /^뭐\s*할\s*수\s*있/.test(q)) {
       return answer('이렇게 써보세요. 홈과 장르에서 작품을 찾고, 배우 페이지에서 프로필과 출연작을 보고, 마음에 드는 작품은 찜하고 배우는 최애로 등록해요. 본 공연은 마이페이지에 티켓처럼 기록할 수 있고, 저한테 “데이트할 때 볼 거”, “내 취향 알려줘”, “씬업이 뭐야?”처럼 편하게 물어봐도 돼요.',
@@ -11098,6 +11367,54 @@ ${parts}
   }
   function aiQuestionAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
+    // 통계: 성별·유형별·평균 (일반 개수 질문보다 먼저)
+    if (/(여자|여성|여배우|남자|남성|남배우).*몇\s*명|몇\s*명.*(여자|남자)\s*배우/.test(q)) {
+      const female = allActors().filter(a => a.gender === 'female').length;
+      const male = allActors().filter(a => a.gender === 'male').length;
+      return {text: `씬업 배우 ${allActors().length}명 중에 여자 배우가 ${female}명, 남자 배우가 ${male}명이에요.`,
+        cards: [], chips: ['인기 배우 보여줘', '대학생 배우 보여줘']};
+    }
+    if (/배우.*평균\s*나이|평균\s*나이.*배우/.test(q)) {
+      const ages = allActors().map(aiActorAge).filter(v => v != null);
+      const avg = ages.length ? Math.round(ages.reduce((x, y) => x + y, 0) / ages.length) : 0;
+      return {text: ages.length ? `나이 정보가 등록된 배우 ${ages.length}명 기준 평균 만 ${avg}세예요.` : '나이 정보가 등록된 배우가 아직 없어요.',
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+    const typeCount = q.match(/(뮤지컬|연극|영화)\s*(몇\s*(개|편)|수|총)/);
+    if (typeCount) {
+      const type = typeCount[1];
+      const all = aiAllWorks().filter(w => w.type === type);
+      const current = all.filter(w => workStatus(w) === 'current').length;
+      const upcoming = all.filter(w => workStatus(w) === 'upcoming').length;
+      return {text: `${type}은 총 ${all.length}개 등록돼 있고, 지금 볼 수 있는 건 ${current}개${upcoming ? `, 예정이 ${upcoming}개` : ''}예요.`,
+        cards: all.filter(w => workStatus(w) !== 'ended').sort((a, b) => (a.rank || 99) - (b.rank || 99))
+          .slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))), chips: [`${type} 추천해줘`]};
+    }
+    if (/대학생\s*배우\s*(몇\s*명|수)/.test(q)) {
+      const students = allActors().filter(isStudentActor).length;
+      return {text: `대학생 배우는 ${students}명이 등록돼 있어요. 학교·학과까지 적힌 프로필도 있어요.`,
+        cards: [], chips: ['대학생 배우 보여줘']};
+    }
+    // 곧 끝나는 공연 / 막 개막하는 공연
+    if (/곧\s*끝나|끝나기\s*전|종료\s*임박|막공\s*임박|얼마\s*안\s*남은\s*공연/.test(q)) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const list = DATA.shows.filter(w => workStatus(w) === 'current')
+        .map(w => ({w, end: workDateRange(w).end}))
+        .filter(x => x.end && x.end >= today)
+        .sort((a, b) => a.end - b.end).slice(0, 6);
+      if (list.length) return {text: '곧 막을 내리는 순서예요. 놓치기 전에 한 번 보세요.',
+        cards: list.map(({w, end}) => aiWorkCard(w, `${end.getMonth() + 1}월 ${end.getDate()}일까지`)),
+        chips: ['이번 주말 공연', '내 찜 알려줘']};
+    }
+    if (/(오늘|이번\s*주|곧|내일)\s*(개막|시작)하는|개막\s*임박|새로\s*시작하는\s*공연/.test(q)) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const list = DATA.shows.map(w => ({w, start: workDateRange(w).start}))
+        .filter(x => x.start && x.start >= today)
+        .sort((a, b) => a.start - b.start).slice(0, 6);
+      if (list.length) return {text: '가장 먼저 개막하는 순서예요.',
+        cards: list.map(({w, start}) => aiWorkCard(w, `${start.getMonth() + 1}월 ${start.getDate()}일 개막`)),
+        chips: ['이번 주말 공연', '인기 공연 보여줘']};
+    }
     // 통계
     if (/배우\s*(몇\s*명|수|총)|몇\s*명.*배우/.test(q)) {
       const students = allActors().filter(isStudentActor).length;
@@ -11148,6 +11465,17 @@ ${parts}
       [/회원가입.*(어떻게|방법)|가입.*어떻게/, '오른쪽 위 로그인 버튼을 누르고 회원가입으로 가면 돼요. 좋아하는 작품이랑 배우를 고르면 취향 추천도 해드려요.'],
       [/관람\s*기록.*(어떻게|방법|남기)/, '마이페이지에서 본 작품을 기록하면 티켓 모양으로 쌓여요. 인스타 스토리용 이미지로 저장·공유도 할 수 있어요.'],
       [/인스타.*스토리|스토리.*올리/, '마이페이지 관람 기록 위쪽 "인스타 스토리용 이미지"에서 티켓을 선택하면 9:16 이미지로 저장하거나 바로 공유할 수 있어요.'],
+      [/후기|리뷰/, '후기는 본 작품 상세나 마이페이지 관람 기록에서 남길 수 있어요. 로그인해야 하고, 후기를 남기면 포인트도 쌓여요.'],
+      [/로그아웃/, '로그아웃은 오른쪽 위 내 계정 메뉴에서 할 수 있어요. 로그아웃해도 찜·관람 기록은 계정에 그대로 남아 있어요.'],
+      [/탈퇴|계정\s*삭제/, '회원 탈퇴는 마이페이지 내 정보 수정 쪽에서 할 수 있어요. 탈퇴하면 찜·관람 기록·포인트가 사라지니 한 번 더 생각해보고 진행해줘요. 막히면 문의하기로 남겨주세요.'],
+      [/알림.*(끄|꺼|차단|안\s*받)|알림\s*설정/, '알림 설정은 마이페이지 내 정보 수정에서 바꿀 수 있어요. 끄고 싶은 알림만 골라서 조정하면 돼요.'],
+      [/비밀번호.*(바꾸|변경|잊|찾기|재설정)/, '비밀번호 변경은 마이페이지 내 정보 수정에서 할 수 있어요. 로그인이 안 되면 로그인 화면의 비밀번호 찾기 흐름을 이용해줘요.'],
+      [/프로필\s*(사진|이미지).*(바꾸|변경|어떻게)/, '프로필 사진은 마이페이지 내 정보 수정에서 바꿀 수 있어요. 닉네임이랑 관심 분야도 거기서 같이 바꿀 수 있어요.'],
+      [/주차/, '주차 가능 여부와 요금은 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 작품 상세의 공연장을 확인하고, 공연장 안내나 예매처 공지를 봐줘요. 대중교통이 편한 공연장도 많아요.'],
+      [/휠체어|장애인|배리어프리|접근성/, '휠체어석과 접근성 안내는 공연장·작품마다 달라서 예매처 공지에서 확인해야 정확해요. 씬업에 따로 등록된 정보는 아직 없어요. 필요한 좌석이 있으면 예매처에 먼저 문의하는 게 안전해요.'],
+      [/자막|수어|음성해설|오디오\s*디스크립션/, '자막·수어·음성해설 제공 여부는 작품과 회차마다 달라서 씬업에 따로 등록돼 있지 않아요. 예매처 공지에서 해당 회차 안내를 확인해줘요.'],
+      [/굿즈|md\s*상품|프로그램북/, '굿즈와 프로그램북 판매 여부는 작품마다 달라서 씬업에 따로 등록돼 있지 않아요. 공연장 로비에서 파는 경우가 많으니 예매처 공지를 확인해줘요.'],
+      [/취소|환불|양도/, '예매 취소·환불·양도 규정은 예매처와 작품마다 달라요. 실제 티켓을 산 예매처의 취소 수수료 안내를 확인해줘요. 씬업에서는 찜과 관람 기록만 관리해요.'],
       [/알림.*(어디|어떻게|봐)/, '위쪽 종 버튼을 누르면 받은 알림을 볼 수 있어요. 마이페이지 알림함에서도 같은 내용을 볼 수 있어요.']
     ].find(([re]) => re.test(q));
     if (howto) return {text: howto[1], cards: [], chips: []};
@@ -11157,7 +11485,17 @@ ${parts}
     if (work && !/비교|중에|추천/.test(q)) {
       const extra = SHOW_INFO[work.id] || {};
       const card = [aiWorkCard(work, aiReasonNote(work))];
-      if (/얼마|가격|티켓값|비용/.test(q)) {
+      if (/막공|마지막\s*공연|폐막|언제\s*끝나/.test(q)) {
+        const {end} = workDateRange(work);
+        return {text: end ? `'${work.title}' 막공은 ${end.getFullYear()}년 ${end.getMonth() + 1}월 ${end.getDate()}일이에요. 공연 기간은 ${work.date}예요.`
+          : `'${work.title}' 종료일 정보는 아직 없어요.`, cards: card, chips: ['곧 끝나는 공연']};
+      }
+      if (/개막|첫\s*공연|첫공|언제\s*시작/.test(q)) {
+        const {start} = workDateRange(work);
+        return {text: start ? `'${work.title}' 개막은 ${start.getFullYear()}년 ${start.getMonth() + 1}월 ${start.getDate()}일이에요. 공연 기간은 ${work.date}예요.`
+          : `'${work.title}' 개막일 정보는 아직 없어요.`, cards: card, chips: ['이번 주말 공연']};
+      }
+      if (/얼마|가격|티켓값|비용/.test(q) && !/러닝타임|몇\s*분|얼마나\s*길/.test(q)) {
         const prices = (extra.prices && extra.prices.length) ? extra.prices
           : (work.price ? [{grade: '기본가', price: work.price}] : []);
         if (prices.length) {
@@ -11283,13 +11621,37 @@ ${parts}
         cards: lightPicks(''), chips: ['더 보여줘', '내 취향 추천해줘']};
     }
     // 막연한 추천 요청은 바로 목록을 던지지 않고 한 가지만 되묻습니다.
-    if (/뭐\s*볼까|뭐\s*보지|뭐\s*볼\s*거|추천해줘$|추천해\s*줘$|골라줘$/.test(q)
+    if (/뭐\s*볼까|뭐\s*보지|뭐\s*볼\s*거|추천해줘(\s*해줘)?$|추천해\s*줘$|추천좀|추천\s*좀|골라줘$/.test(q)
         && !/뮤지컬|연극|영화|로맨스|코미디|드라마|공포|스릴러|판타지|주말|오늘|내일|데이트|만원/.test(q)) {
       const profile = getUser() ? tasteProfile() : null;
       if (!(profile && hasTasteSignal(profile))) {
         return {text: `좋아요${name ? ', ' + name + '님' : ''}. 뮤지컬이랑 연극 중에 어느 쪽이 더 끌려요? 영화도 괜찮고요.`,
           cards: [], chips: ['뮤지컬이 끌려요', '연극이 끌려요', '영화가 끌려요', '아무거나 골라줘']};
       }
+    }
+    if (/시험\s*(끝|끝났|끝남)|합격|월급|보너스|승진|취업\s*(했|성공)|졸업했/.test(q)) {
+      return {text: '수고 많았어요. 그 기분으로 공연 한 편 보는 것도 좋겠네요. 가볍게 웃고 나올 수 있는 걸로 골라봤어요.',
+        cards: lightPicks('comedy'), chips: ['더 보여줘', '데이트할 때 볼 거']};
+    }
+    if (/내\s*생일|생일이야|생일인데/.test(q)) {
+      return {text: '생일 축하해요. 특별한 날이니까 설레는 작품으로 골라봤어요.',
+        cards: lightPicks('romance'), chips: ['더 보여줘', '이번 주말 공연']};
+    }
+    if (/너\s*(몇\s*살|나이)|네\s*나이/.test(q)) {
+      return {text: '저는 나이가 없어요. 씬업 안에서 작품이랑 배우를 찾아드리는 안내 역할이에요. 대신 배우 나이 물어보면 정확히 알려드릴게요.',
+        cards: [], chips: ['인기 배우 보여줘', '씬업이 뭐야?']};
+    }
+    if (/너\s*(좋아|사랑)|좋아해\s*너|사랑해/.test(q)) {
+      return {text: '고마워요. 저도 같이 공연 고르는 시간이 좋아요. 오늘은 어떤 공연이 끌려요?',
+        cards: [], chips: ['이번 주말 공연', '내 취향 추천해줘']};
+    }
+    if (/운세|로또|점\s*봐|사주/.test(q)) {
+      return {text: '운세는 제가 볼 줄 몰라요. 대신 오늘 기분에 맞는 공연은 골라드릴 수 있어요. 기분이 어때요?',
+        cards: [], chips: ['심심해', '이번 주말 공연']};
+    }
+    if (/얘기하자|이야기하자|대화하자|말동무/.test(q)) {
+      return {text: '좋아요, 얘기해요. 요즘 어떤 공연이 끌려요? 최근에 본 작품 얘기부터 해도 좋고요.',
+        cards: [], chips: ['내 취향 추천해줘', '인기 배우 보여줘']};
     }
     if (/날씨|밥\s*먹|배고파|졸려|잠\s*와/.test(q)) {
       return {text: '그건 제가 잘 모르지만, 공연 고르는 건 자신 있어요. 오늘 기분만 말해주면 맞는 작품 골라볼게요.',
@@ -11318,7 +11680,7 @@ ${parts}
       : /우울|슬퍼|울고/.test(q) ? '마음이 좀 가라앉은 날인가 봐요. '
       : /여자\s*친구|남자\s*친구|여친|남친|데이트|커플|연인/.test(q) ? '데이트로 볼 거 찾으시는구나. '
       : /부모님|엄마|아빠/.test(q) ? '부모님 모시고 볼 거 찾으시는구나. '
-      : /기념일|생일/.test(q) ? '특별한 날이네요. '
+      : /기념일|내\s*생일|생일이야|생일인데/.test(q) ? '특별한 날이네요. '
       : /심심/.test(q) ? '심심할 땐 공연 한 편이 딱이죠. ' : '';
     if (empathy && !text.startsWith(empathy.trim().slice(0, 6))) text = empathy + text;
     const name = aiCallName();
@@ -11340,6 +11702,7 @@ ${parts}
 
   // 날짜·요일·시간 질문은 공연 목록이 아니라 실제 날짜로 답합니다.
   function aiDateTimeAnswer(raw, q) {
+    if (/운세|로또|사주/.test(q)) return null;
     const compact = q.replace(/\s/g, '');
     const watchIntent = /볼\s*수|뭐\s*볼|공연|뮤지컬|연극|영화|추천|데이트|예매|상영/.test(q);
     const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -11488,6 +11851,7 @@ ${parts}
     const aspect = /얼마|가격|어디서|장소|언제|기간|줄거리|내용|캐스팅|누가\s*나와|러닝타임|몇\s*분|등급|평점|할인|좌석|예매|몇\s*살|나이|소속|학교|학력|데뷔|키|소개|필모|비슷한|자세히|보여줘/.test(q);
     const hasContext = !!(focusWork || focusActor);
     const bareAspect = !namedWork && !namedActor && aspect && compact.length <= 16
+      && !/가장|제일|평균|통계|몇\s*(명|개|편)|너|전체/.test(q)
       && !/추천|공연\s*보여|작품\s*보여|배우\s*보여/.test(q)
       && (hasContext || /얼마|어디서|몇\s*살|소속사/.test(q));
     if (!ordinalMatch && !isLast && !actorPronoun && !workPronoun && !bareAspect) return null;
@@ -11545,14 +11909,14 @@ ${parts}
   }
   function aiEnglishAnswer(raw, q) {
     if (!/[a-z]/.test(q)) return null;
-    const who = q.match(/who is ([a-z ]+)/);
+    const who = q.match(/who is ([a-z][a-z \-]*)/);
     if (who) {
-      const key = who[1].replace(/\s/g, '');
+      const key = who[1].replace(/[^a-z]/g, '');
       const actor = allActors().find(a => String(a.id || '').replace(/-/g, '') === key);
       if (actor) return {text: `${actor.name} is an actor on scene up. ${actor.role || ''}`,
         cards: [aiActorCard(actor, actor.agency || actor.education || '')], chips: [`${actor.name} 필모그래피`]};
     }
-    if (!/recommend|suggest|popular|best|cheap|what.*watch|show me|looking for/.test(q)) return null;
+    if (!/recommend|suggest|popular|best|cheap|what.*watch|show me|looking for|weekend|romantic|musical|play|movie|shows?/.test(q)) return null;
     const cond = aiParseConditions(raw, q);
     if (!cond.status && !cond.date && !cond.month) cond.status = 'current';
     if (/popular|best|hot/.test(q)) cond.sort = 'rank';
@@ -11585,7 +11949,7 @@ ${parts}
       const name = aiCallName();
       return reply(`안녕하세요${name ? ', ' + name + '님' : ''}. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.`, []);
     }
-    if (/^(고마워|감사|땡큐|최고|굿|thank)/.test(compact) || /고마워요|감사합니다|감사해요/.test(compact)) {
+    if (/^(고마워|감사|땡큐|최고|굿(?![즈])|thank)/.test(compact) || /고마워요|감사합니다|감사해요/.test(compact)) {
       return reply('천만에요. 또 보고 싶은 게 생기면 편하게 말해줘요.', []);
     }
     if (/^(ㅋㅋ+|ㅎㅎ+|하하+)$/.test(compact)) {
@@ -11594,13 +11958,19 @@ ${parts}
     if (/바보|멍청|쓸모없|답답한\s*ai/.test(q)) {
       return reply('아이고, 제가 답답하게 했네요. 미안해요. 어떤 걸 찾고 있었는지 한 번만 더 말해주면 제대로 골라볼게요.', []);
     }
-    if (/^(응|네|넵|ㅇㅇ|그래|좋아|오케이|ok)$/.test(compact)) {
+    if (/^(응|네|넵|ㅇㅇ|그래|좋아|오케이|ok|ㅇㅋ|오키)$/.test(compact)) {
       return reply(aiContext.pendingCards && aiContext.pendingCards.length
         ? '좋아요. "더 보여줘"라고 하면 이어서 보여드릴게요.'
         : '좋아요. 그럼 오늘은 어떤 공연이 끌리세요?', []);
     }
     if (/^(아니|아니요|아니야|싫어|노)$/.test(compact)) {
       return reply('알겠어요. 그럼 어떤 쪽이 더 끌려요? 장르나 기분으로 말해줘도 돼요.', []);
+    }
+    if (/^(ㄱㄱ|고고|가자|레츠고)$/.test(compact)) {
+      return reply('좋아요, 가볼까요? 요즘 많이 보는 작품부터 보여드릴게요.', aiPopularCards([], 3));
+    }
+    if (/^(헐|대박|와우|오오+|우와|헐대박|대박이다|미쳤다)$/.test(compact)) {
+      return reply('놀랄 만하죠. 그 기분 이어서 볼 만한 작품도 골라볼까요?', aiPopularCards([], 3));
     }
     if (/^(잘가|바이|종료|끝)$/.test(compact)) {
       return reply('또 만나요. 공연 보고 싶어지면 언제든 불러줘요.', []);
@@ -12047,7 +12417,7 @@ ${parts}
           if (!profile.email || isDeletedAccount(profile.email, profile.id)) return;
           accounts[profile.email] = {
             ...accountFromProfile(profile, null, accounts[profile.email] || {}),
-            password: accounts[profile.email]?.password || ''
+            passwordHash: accounts[profile.email]?.passwordHash || ''
           };
         });
         storage.set('accounts', accounts);
@@ -12180,6 +12550,9 @@ ${parts}
   let initialized = false;
   function init() {
     if (initialized) return; initialized = true;
+    console.warn('[scene up] 개발자 도구에 코드를 붙여넣지 마세요. 계정과 개인정보가 탈취될 수 있습니다.');
+    migrateLocalPasswords().catch(() => {});
+    try { migrateLocalDonationAccounts(); } catch {}
     // AI 버튼은 모든 페이지에서 보여야 하므로 다른 렌더링보다 먼저 띄웁니다.
     initAiPanel();
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
