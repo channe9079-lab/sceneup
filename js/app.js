@@ -169,6 +169,7 @@
     '씬업 답변':['Scene Up reply','scene upからの回答'],
     '아직 남긴 문의가 없습니다.':['No inquiries yet.','まだお問い合わせがありません。'],
     '배우와 관객을 잇는 무대':['A stage connecting actors and audiences','俳優と観客をつなぐ舞台'], '네이버지도에서 위치 확인 ↗':['View location on Naver Map ↗','NAVER地図で場所を確認 ↗'],
+    '네이버지도에서 위치 확인':['View location on Naver Map','NAVER地図で場所を確認'],
     '공연장':['Venue','劇場'], '주소':['Address','住所'], '위치 확인':['View location','場所を確認'],
     '기본 정보':['Basic info','基本情報'], '대표 작품':['Key works','代表作'], '주요 장면':['Key scenes','主なシーン'],
     '씬업 AI 분석':['scene up AI analysis','scene up AI分析'], '핵심 인사이트':['Key insights','主なインサイト'],
@@ -241,7 +242,6 @@
     '공연을 보고 찜·후기·관람 기록을 남기는 회원입니다.':['For audience members who save shows, write reviews, and keep viewing records.','公演を見て、保存・レビュー・観覧記録を残す会員です。'],
     '배우 회원입니다. 가입 후 배우 등록 신청으로 프로필을 공개할 수 있어요.':['For actors. After signing up, apply to publish your actor profile.','俳優会員です。登録後、俳優登録申請でプロフィールを公開できます。'],
     '공연을 만드는 제작사 회원입니다. 소속을 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다.':['For production companies. State your company when signing up; show uploads are reviewed by an admin before publishing.','公演を制作する制作会社向けです。所属を明記して登録し、公演アップロードは管理者の承認後に公開されます。'],
-    '가입하면 이 주소로 인증 메일을 보내요. 인증 후 로그인할 수 있습니다.':['We will send a verification email to this address. You can log in after verifying.','このアドレスに認証メールを送ります。認証後にログインできます。'],
     '제작사 정보':['Production company info','制作会社情報'],
     '소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 공연 업로드는 누구나 신청할 수 있고, 관리자 승인 후 공개됩니다.':['State your production company when signing up. Anyone can submit a show; it is published after admin approval.','所属制作会社を明記して登録してください。公演は誰でも申請でき、管理者の承認後に公開されます。'],
     '제작사명':['Company name','制作会社名'], '담당자 이름':['Contact name','担当者名'],
@@ -391,8 +391,9 @@
     '예: 90000':['e.g. 90000','例：90000'],
     '포인트':['Points','ポイント'], '제작사 · 내 공연':['My shows','私の公演'],
     '누구나 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.':['Anyone can submit a show from Upload; it is published after admin approval.','誰でもUploadから公演を申請でき、管理者の承認後に公開されます。'],
-    '가입할 때 고른 작품·장르·배우와 찜·최애·관람·조회 기록을 분석한 결과입니다. 메인 페이지 추천에 반영됩니다.':['Based on the works, genres, and actors you picked at signup, plus saves, favorites, viewing, and browsing history. It shapes recommendations on the home page.','登録時に選んだ作品・ジャンル・俳優と、保存・お気に入り・観覧・閲覧記録を分析した結果です。メインページのおすすめに反映されます。'],
+    '가입할 때 고른 작품·장르·배우와 찜·최애·관람·조회·검색 기록을 분석한 결과입니다. 메인 페이지 추천에 반영됩니다.':['Based on the works, genres, and actors you picked at signup, plus saves, favorites, viewing, browsing, and search history. It shapes recommendations on the home page.','登録時に選んだ作品・ジャンル・俳優と、保存・お気に入り・観覧・閲覧・検索記録を分析した結果です。メインページのおすすめに反映されます。'],
     '아직 취향 데이터가 없어요. 좋아하는 작품을 골라보세요.':['No taste data yet. Pick some works you like.','まだ好みデータがありません。好きな作品を選んでみてください。'],
+    '아직 취향 데이터가 없어요. 좋아하는 작품을 고르거나, 찜·관람·검색 기록이 쌓이면 취향이 만들어져요.':['No taste data yet. Pick works you like, or your taste will form as saves, viewing, and search history build up.','まだ好みデータがありません。好きな作品を選ぶか、保存・観覧・検索記録が積み重なると好みが作られます。'],
     '보낸 후원':['Donations sent','送った応援'],
     '후원 기능은 아직 준비 중입니다. 열리면 후원금은 씬업 운영 계좌로 수령한 뒤 수수료 1%를 제외한 99%가 배우 정산 계좌로 정산됩니다. 지금은 실제 돈이 오가지 않습니다.':['Donations are coming soon. When they open, funds will be received into the scene up operating account, then 99% will be paid to the actor after a 1% fee. No real money moves yet.','応援機能はまだ準備中です。開始後はscene up運営口座で受け取り、手数料1%を除く99%が俳優の精算口座に支払われます。今は実際のお金は動きません。'],
     '최애 배우 프로필에서 후원하기를 눌러보세요.':['Try Donate on a favorite actor’s profile.','お気に入り俳優のプロフィールで応援を押してみてください。'],
@@ -571,8 +572,55 @@
     '아이들과 함께하기 위해 할머니로 변장한 아빠의 소동극.':['A dad disguises himself as a grandmother to be with his kids — a delightful farce.','子どもたちと一緒にいるためにおばあさんに変装したパパの騒動劇。'],
     '복수에 사로잡힌 이발사의 잔혹한 이야기, 10주년 시즌.':['The brutal story of a barber consumed by revenge — the 10th anniversary season.','復讐に取り憑かれた理髪師の残酷な物語、10周年シーズン。'],
     '40주년 스페셜 시즌으로 돌아온 앤드루 로이드 웨버의 대표작':['Andrew Lloyd Webber’s signature work returns for its 40th anniversary special season','40周年スペシャルシーズンで戻ってきたアンドリュー・ロイド・ウェバーの代表作'],
+    // 전 페이지 점검에서 발견한 누락 UI 문구 (부분 치환으로 섞이지 않게 문장 전체를 등록)
+    '예매':['Bookings','予約'], '작품 둘러보기':['Browse works','作品を見る'],
+    '담당자 이메일':['Contact email','担当者メール'],
+    '개봉일':['Release date','公開日'], '감독':['Director','監督'], '관람등급':['Rating','観覧等級'],
+    '예매율':['Booking rate','予約率'], '상영 일시':['Screening times','上映日時'],
+    '제작/배급':['Production / Distribution','制作／配給'], '제작 국가':['Country','制作国'],
+    '공연 일시':['Performance times','公演日時'], '출연 · 제작진':['Cast & crew','出演・制作陣'],
+    '상영 정보':['Screening info','上映情報'], '예매처 확인':['Check at booking site','予約サイトで確認'],
+    '기본가':['Base price','基本料金'], '학교':['School','学校'],
+    '극장에서 상영시간·좌석 확인':['Check showtimes and seats at the cinema','劇場で上映時間・座席を確認'],
+    '극장에서 상영시간·좌석 확인 ↗':['Check showtimes and seats at the cinema ↗','劇場で上映時間・座席を確認 ↗'],
+    'NOL 티켓에서 실시간 잔여석 확인':['Check live seat availability on NOL Ticket','NOLチケットでリアルタイム残席を確認'],
+    '상영시간과 좌석은 극장 예매 페이지에서 확인해주세요.':['Please check showtimes and seats on the cinema booking page.','上映時間と座席は劇場の予約ページで確認してください。'],
+    '실시간 잔여석과 좌석 선택은 NOL 티켓 회차 선택 화면에서 확인할 수 있습니다.':['Live seat availability and seat selection are available on the NOL Ticket session selection screen.','リアルタイム残席と座席選択は、NOLチケットの回次選択画面で確認できます。'],
+    '예매처 링크를 준비 중입니다. 공연장·예매처 공지를 확인해주세요.':['The booking link is being prepared. Please check notices from the venue and booking site.','予約リンクを準備中です。劇場・予約サイトのお知らせを確認してください。'],
+    '종영된 작품이에요':['This movie has ended','上映終了した作品です'],
+    '공연이 종료된 작품이에요':['This show has ended','公演終了した作品です'],
+    '좋아하는 작품을 고르면 내 취향 매칭도를 보여드려요.':['Pick works you like to see your taste match score.','好きな作品を選ぶと、好みマッチ度を表示します。'],
+    '로그인하고 취향을 고르면 내 취향 매칭도를 보여드려요.':['Log in and pick your taste to see your match score.','ログインして好みを選ぶと、好みマッチ度を表示します。'],
+    '평점이 없는 작품은 같은 장르 평균으로 보정했어요.':['Works without a rating are adjusted using the genre average.','評価のない作品は同じジャンルの平均で補正しました。'],
+    '씬업에 등록된 배우 데이터(데뷔·대표작·활동 분야·현재 출연작 등)를 바탕으로 계산한 분석입니다.':['Analysis calculated from actor data registered on scene up (debut, key works, fields, current works, etc.).','scene upに登録された俳優データ（デビュー・代表作・活動分野・現在出演作など）をもとに計算した分析です。'],
+    '등록된 활동 분야가 없습니다.':['No fields registered.','登録された活動分野がありません。'],
+    '정보 없음':['No info','情報なし'], '비슷한 시기 데뷔':['Debuted around the same time','同時期にデビュー'],
+    '관리자 계정으로 로그인해주세요':['Please log in with an admin account','管理者アカウントでログインしてください'],
+    '배우 등록 검토와 사이트 데이터 관리는 지정된 관리자 계정으로 로그인한 경우에만 사용할 수 있습니다.':['Actor application review and site data management are available only when logged in with a designated admin account.','俳優登録の審査とサイトデータ管理は、指定された管理者アカウントでログインした場合のみ使用できます。'],
+    '씬업은 서버(Supabase)와 연동되어 있습니다. 관리자 계정으로 로그인하면 모든 기기·방문자의 배우 신청과 회원 데이터를 이곳에서 관리할 수 있습니다.':['Scene up is connected to the server (Supabase). Log in with an admin account to manage actor applications and member data from all devices and visitors here.','scene upはサーバー（Supabase）と連携しています。管理者アカウントでログインすると、すべての端末・訪問者の俳優申請と会員データをここで管理できます。'],
+    '좋아하는 배우 프로필에서 후원하기를 눌러보세요.':['Try Donate on a favorite actor’s profile.','好きな俳優のプロフィールで応援を押してみてください。'],
+    '후기 작품 검색':['Search works for a review','レビュー作品検索'],
+    '예: 오페라의 유령':['e.g. The Phantom of the Opera','例：オペラ座の怪人'],
+    'PD 이름':['PD name','PD名'],
+    '한 줄에 하나씩\nVIP | 170000\nR석 | 150000':['One per line\nVIP | 170000\nR seat | 150000','1行に1つずつ\nVIP | 170000\nR席 | 150000'],
+    '내 취향 매칭도':['My taste match','私の好みマッチ度'],
+    '취향 데이터와 작품 특성을 비교했어요':['We compared your taste data with this work.','好みデータと作品の特徴を比較しました。'],
+    '이전 사진':['Previous photo','前の写真'], '다음 사진':['Next photo','次の写真'],
+    '지우기':['Delete','削除'], '읽음':['Read','既読'],
+    '뮤지컬 작품':['Musical works','ミュージカル作品'], '연극 작품':['Play works','演劇作品'],
+    '오페라 작품':['Opera works','オペラ作品'], '영화 작품':['Movie works','映画作品'],
+    '시리즈 작품':['Series works','シリーズ作品'], '기타 작품':['Other works','その他の作品'],
+    'ARTIST':['ACTORS','ACTORS'],
   };
   const I18N_PATTERNS = [
+    [/^전체 (\d+)명 중 (\d+)명$/, '$2 of $1 people', '全$1名中 $2名'],
+    [/^관람 (\d+)시간 전까지$/, 'Until $1 hours before the show', '観覧$1時間前まで'],
+    [/^(.+) 배우의 작품을 뮤지컬 · 연극 · 오페라 · 영화 · 시리즈로 나눠 보여드려요\.$/, 'Here are $1’s works, grouped by musical, play, opera, movie, and series.', '$1さんの作品をミュージカル・演劇・オペラ・映画・シリーズに分けて紹介します。'],
+    [/^네이버지도에서 (.+) 위치 확인$/, 'View $1 on Naver Map', 'NAVER地図で$1の場所を確認'],
+    [/^(.+) 주요 장면$/, 'Key scenes of $1', '$1の主なシーン'],
+    [/^(.+) 알림 지우기$/, 'Delete notification: $1', '通知を削除：$1'],
+    [/^(.+) 선택$/, 'Select $1', '$1を選択'],
+    [/^(\d{4})년 데뷔$/, 'Debuted in $1', '$1年デビュー'],
     [/^한국 배우 (\d+)명을 만나고, 당신의 최애를 등록해보세요\.$/, 'Meet $1 Korean actors and save your favorites.', '韓国俳優$1名に出会い、お気に入りを登録してみましょう。'],
     [/^한국 배우 (\d+)명을 한곳에 모았습니다\.$/, '$1 Korean actors, all in one place.', '韓国俳優$1名を一か所に集めました。'],
     [/^취향 일치 (\d+)%$/, 'Taste match $1%', '好み一致 $1%'],
@@ -615,8 +663,25 @@
     .sort((a, b) => b.length - a.length);
   // 숫자·단위처럼 문장 중간에 끼는 표현은 패턴으로 번역합니다.
   const I18N_EMBEDDED = [
+    // 긴 합성 표현을 짧은 숫자 패턴보다 먼저 처리해야 "전체 603명 중" 같은 문구가 깨지지 않습니다.
+    [/전체 (\d+)명 중 (\d+)명/g, '$2 of $1 people', '全$1名中 $2名'],
+    [/회원 (\d+)명/g, '$1 members', '会員 $1名'],
+    [/쿠폰 (\d+)장/g, '$1 coupons', 'クーポン $1枚'],
+    [/대표작 /g, 'Key work: ', '代表作 '],
     [/인터미션 (\d+)분 포함/g, 'including a $1-min intermission', '休憩$1分含む'],
-    [/(\d+)시 (\d+)분/g, '$1:$2', '$1時$2分'],
+    [/(\d{4})년 데뷔/g, 'Debuted in $1', '$1年デビュー'],
+    [/(\d{4})년 뮤지컬/g, '$1 musical', '$1年ミュージカル'],
+    [/(\d{4})년 연극/g, '$1 play', '$1年演劇'],
+    [/(\d{4})년 영화/g, '$1 movie', '$1年映画'],
+    [/(\d{4})년 드라마/g, '$1 drama', '$1年ドラマ'],
+    [/오전 (\d+)시/g, '$1 AM', '午前$1時'],
+    [/오후 (\d+)시/g, '$1 PM', '午後$1時'],
+    [/(\d+)시 ?(\d+)분/g, '$1:$2', '$1時$2分'],
+    [/(\d+)시/g, '$1:00', '$1時'],
+    [/월요일/g, 'Monday', '月曜日'], [/화요일/g, 'Tuesday', '火曜日'],
+    [/수요일/g, 'Wednesday', '水曜日'], [/목요일/g, 'Thursday', '木曜日'],
+    [/금요일/g, 'Friday', '金曜日'], [/토요일/g, 'Saturday', '土曜日'],
+    [/일요일/g, 'Sunday', '日曜日'], [/공휴일/g, 'public holidays', '祝日'],
     [/관람가능/g, 'admitted', '観覧可'],
     [/전체 (\d+)작품/g, 'All $1 works', '全$1作品'],
     [/(\d+)작품/g, '$1 works', '$1作品'],
@@ -627,7 +692,23 @@
     [/승인 (\d+) · 반려 (\d+)/g, 'Approved $1 · Rejected $2', '承認 $1 · 却下 $2'],
     [/대기 (\d+)건/g, '$1 pending', '待機 $1件'],
     [/등록 신청 (\d+)건/g, '$1 applications', '登録申請 $1件'],
-    [/전체 (\d+)명 중 (\d+)명/g, '$2 of $1 people', '全$1名中 $2名'],
+    // 지역명은 합성 표기(경기도 고양시 등)에서도 번역하고, 도시명 등 고유명사는 그대로 둡니다.
+    [/서울특별시/g, 'Seoul', 'ソウル特別市'], [/부산광역시/g, 'Busan', '釜山広域市'],
+    [/대구광역시/g, 'Daegu', '大邱広域市'], [/인천광역시/g, 'Incheon', '仁川広域市'],
+    [/광주광역시/g, 'Gwangju', '光州広域市'], [/대전광역시/g, 'Daejeon', '大田広域市'],
+    [/울산광역시/g, 'Ulsan', '蔚山広域市'], [/세종특별자치시/g, 'Sejong', '世宗特別自治市'],
+    [/경기도/g, 'Gyeonggi-do', '京畿道'], [/강원특별자치도/g, 'Gangwon-do', '江原特別自治道'],
+    [/충청북도/g, 'Chungcheongbuk-do', '忠清北道'], [/충청남도/g, 'Chungcheongnam-do', '忠清南道'],
+    [/전북특별자치도/g, 'Jeonbuk-do', '全北特別自治道'], [/전라남도/g, 'Jeollanam-do', '全羅南道'],
+    [/경상북도/g, 'Gyeongsangbuk-do', '慶尚北道'], [/경상남도/g, 'Gyeongsangnam-do', '慶尚南道'],
+    [/제주특별자치도/g, 'Jeju-do', '済州特別自治道'],
+    // AI 분석 축 이름은 숫자 앞 라벨로만 번역합니다.
+    [/인기 (?=\d)/g, 'Popularity ', '人気 '], [/작품성 (?=\d)/g, 'Artistry ', '作品性 '],
+    [/캐스팅 (?=\d)/g, 'Cast ', 'キャスティング '], [/접근성 (?=\d)/g, 'Accessibility ', 'アクセス '],
+    [/화제성 (?=\d)/g, 'Buzz ', '話題性 '], [/경력 (?=\d)/g, 'Career ', 'キャリア '],
+    [/활동량 (?=\d)/g, 'Activity ', '活動量 '], [/최근 활동 (?=\d)/g, 'Recent activity ', '最近の活動 '],
+    [/분야 다양성 (?=\d)/g, 'Field diversity ', '分野の多様性 '],
+    [/\b([A-Z]{1,2})형/g, 'Type $1', '$1型'],
     [/(\d+)개의 작품/g, '$1 works', '$1作品'],
     [/(\d+)개 작품/g, '$1 works', '$1作品'],
     [/취향 일치 (\d+)%/g, 'Taste match $1%', '好み一致 $1%'],
@@ -663,10 +744,26 @@
     [/ 포스터$/g, ' poster', ' ポスター'],
     [/ 프로필 사진$/g, ' profile photo', ' プロフィール写真']
   ];
+  // 본문 번역 사전(js/i18n-content.js)은 영어/일본어일 때만 불러옵니다.
+  let i18nContentPromise = null;
+  function ensureI18nContent() {
+    if (currentLang === 'ko' || window.SCENEUP_I18N_CONTENT || i18nContentPromise) return;
+    i18nContentPromise = new Promise(resolve => {
+      const script = document.createElement('script');
+      const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
+      const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
+      script.src = `${base}js/i18n-content.js?v=202612132005`;
+      script.onload = () => { applyLanguage(document.body); resolve(true); };
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+  }
   function i18nTranslateText(text) {
     if (currentLang === 'ko' || !/[가-힣]/.test(text)) return text;
     const idx = currentLang === 'en' ? 0 : 1;
     const trimmed = text.trim();
+    const content = window.SCENEUP_I18N_CONTENT || {};
+    if (content[trimmed]) return text.replace(trimmed, content[trimmed][idx]);
     if (I18N[trimmed]) return text.replace(trimmed, I18N[trimmed][idx]);
     for (const [re, en, ja] of I18N_PATTERNS) {
       if (re.test(trimmed)) {
@@ -687,6 +784,15 @@
           changed = true;
           return part.replace(key, I18N[key.replace(/ 배우$/, '')][idx] + (idx === 0 ? ' actor' : '俳優'));
         }
+        if (/ 역$/.test(key)) {
+          changed = true;
+          const role = key.replace(/ 역$/, '');
+          return part.replace(key, idx === 0 ? `as ${role}` : `${role}役`);
+        }
+        if (/^대표작 /.test(key)) {
+          changed = true;
+          return part.replace(key, (idx === 0 ? 'Key work: ' : '代表作 ') + key.replace(/^대표작 /, ''));
+        }
         return part;
       });
       if (changed && !/[가-힣]/.test(mapped.join(''))) return text.replace(trimmed, mapped.join(''));
@@ -697,16 +803,31 @@
     for (const phrase of I18N_PHRASES) {
       if (out.includes(phrase)) out = out.split(phrase).join(I18N[phrase][idx]);
     }
+    // 긴 문장이 일부만 번역돼 언어가 섞이는 것보다, 번역 사전에 없는 본문은
+    // 원문 전체를 그대로 보여주는 편이 자연스럽습니다. (고유명사+짧은 라벨은 유지)
+    const hangulLeft = (out.match(/[가-힣]/g) || []).length;
+    const looksLikeSentence = /[.!?。]|습니다|입니다|해요|예요|됩니다|주세요|입니다/.test(trimmed);
+    if (trimmed.length > 40 && (hangulLeft > 24 || (looksLikeSentence && hangulLeft > 12))) return text;
     return out;
   }
+  // 숫자와 고유명사가 끼는 동적 문장은 조각 치환 대신 언어별 문장 전체로 만듭니다.
+  const t3 = (ko, en, ja) => currentLang === 'en' ? en : currentLang === 'ja' ? ja : ko;
+  const i18nWord = word => {
+    if (currentLang === 'ko' || !word) return word || '';
+    const entry = I18N[String(word).trim()];
+    return entry ? entry[currentLang === 'en' ? 0 : 1] : i18nTranslateText(String(word));
+  };
   const i18nOriginals = new WeakMap();
   const i18nAttrOriginals = new WeakMap();
   function i18nSkipNode(node) {
     const el = node.nodeType === 1 ? node : node.parentElement;
     if (!el) return true;
-    if (el.closest('script,style,textarea,[data-no-i18n],.ai-msg-user,.desc,.terms-body,'
-      + '.detail-topbar-title,.cast-name,.cast-role,.cast-initial,.show-meta h3,.hero-slide h1,'
-      + '.actor-cell .name,.actor-cell .role,.works-list .title,.works-list .part,.venue-box,'
+    // 작품 줄거리·공지·배우 소개(.desc/.detail-body)는 번역 사전으로 전체 번역합니다.
+    // 댓글·문의·후기·알림처럼 사용자가 쓴 글과 고유명사 영역은 원문을 유지해 섞임을 막습니다.
+    if (el.closest('script,style,textarea,[data-no-i18n],.ai-msg-user,.terms-body,'
+      + '.comment-body,.inquiry-body,.notice-body,.notif-banner-body,'
+      + '.detail-topbar-title,.cast-name,.cast-initial,.show-meta h3,.hero-slide h1,'
+      + '.actor-cell .name,.actor-cell .role,.works-list .title,.works-list .part,'
       + '.poster-title,.poster-sub,.detail-page h2,.actor-question .actor-accent-text')) return true;
     const bot = el.closest('.ai-msg-bot');
     if (bot && !bot.classList.contains('ai-msg-initial')
@@ -722,7 +843,9 @@
     if (node.nodeValue !== output) node.nodeValue = output;
   }
   function i18nApplyAttrs(el) {
-    if (i18nSkipNode(el)) return;
+    // textarea 본문은 원문을 유지하되 placeholder·aria-label은 번역합니다.
+    if (!el || el.closest?.('script,style,[data-no-i18n]')) return;
+    if (el.tagName !== 'TEXTAREA' && i18nSkipNode(el)) return;
     ['placeholder', 'aria-label', 'title'].forEach(attr => {
       if (!el.hasAttribute?.(attr)) return;
       let saved = i18nAttrOriginals.get(el);
@@ -751,6 +874,7 @@
   }
   let i18nObserver = null;
   function initLanguage() {
+    ensureI18nContent();
     applyLanguage(document.body);
     if (i18nObserver || typeof MutationObserver === 'undefined') return;
     i18nObserver = new MutationObserver(mutations => {
@@ -774,6 +898,7 @@
     if (!I18N_LANGS.includes(lang)) return;
     currentLang = lang;
     storage.set('language', lang);
+    ensureI18nContent();
     applyLanguage(document.body);
   }
 
@@ -865,12 +990,51 @@
     if (changed) storage.set('accounts', accounts);
   })();
   const isAdminUser = (user = getUser()) => !!user && (user.role === 'admin' || isAdminEmail(user.email));
-  const favorites = () => storage.get('favorites', []).filter(id => workById(id));
-  const favoriteActors = () => storage.get('favoriteActors', []).filter(id => actorById(id));
-  const reservations = () => storage.get('reservations', []);
-  const reviews = () => storage.get('reviews', []);
-  const watchedRecords = () => storage.get('watchedRecords', []);
-  const workViews = () => storage.get('workViews', {});
+  // 개인 기록(찜·최애·예매·후기·관람·조회)은 회원별로 분리해 저장합니다.
+  // 예전 전역 키를 그대로 쓰면 같은 브라우저에서 새 계정으로 가입했을 때
+  // 이전 회원의 찜(예: 시카고)이 새 회원 마이페이지에 그대로 나타났습니다.
+  const PERSONAL_KEYS = ['favorites', 'favoriteActors', 'reservations', 'reviews', 'watchedRecords', 'workViews'];
+  const personalOwnerKey = () => {
+    const email = String(getUser()?.email || '').trim().toLowerCase();
+    return email ? `member:${email}` : 'guest';
+  };
+  function personalByOwner() {
+    let byOwner = storage.get('personalByOwner', null);
+    if (byOwner && typeof byOwner === 'object') return byOwner;
+    byOwner = {};
+    // 예전 전역 기록은 소유자를 확실히 알 때만 옮깁니다.
+    // 계정이 하나뿐인 브라우저면 그 계정 것, 아니면 비로그인 기록으로만 둡니다.
+    const legacy = {};
+    PERSONAL_KEYS.forEach(key => {
+      const value = storage.get(key, null);
+      if (value !== null) legacy[key] = value;
+    });
+    if (Object.keys(legacy).length) {
+      const accountEmails = Object.keys(storage.get('accounts', {}));
+      const owner = accountEmails.length === 1
+        ? `member:${String(accountEmails[0]).trim().toLowerCase()}` : 'guest';
+      byOwner[owner] = legacy;
+    }
+    storage.set('personalByOwner', byOwner);
+    PERSONAL_KEYS.forEach(key => storage.remove(key));
+    return byOwner;
+  }
+  function personalGet(key, fallback) {
+    const value = personalByOwner()[personalOwnerKey()]?.[key];
+    return value === undefined ? fallback : value;
+  }
+  function personalSet(key, value) {
+    const byOwner = personalByOwner();
+    const owner = personalOwnerKey();
+    byOwner[owner] = {...(byOwner[owner] || {}), [key]: value};
+    storage.set('personalByOwner', byOwner);
+  }
+  const favorites = () => personalGet('favorites', []).filter(id => workById(id));
+  const favoriteActors = () => personalGet('favoriteActors', []).filter(id => actorById(id));
+  const reservations = () => personalGet('reservations', []);
+  const reviews = () => personalGet('reviews', []);
+  const watchedRecords = () => personalGet('watchedRecords', []);
+  const workViews = () => personalGet('workViews', {});
   const parseWorkDate = value => {
     const m = String(value || '').match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
     return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
@@ -982,6 +1146,69 @@
   const listedActors = () => allActors().filter(a => !a.hiddenFromList);
   const statusLabel = status => ({pending:'검토 중', approved:'승인됨', rejected:'반려됨'}[status] || '검토 중');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // ---------- 배우·작품별 SEO ----------
+  // 기본 배우는 정적 프로필 페이지(actors/<id>.html)가 검색엔진에 색인되고,
+  // 상세 화면을 열면 제목·설명·구조화 데이터도 그 배우/작품 기준으로 바꿉니다.
+  const SITE_ORIGIN = 'https://sceneup.kro.kr';
+  const actorProfileUrl = actor => DATA.actors.some(a => a.id === actor?.id)
+    ? `${SITE_ORIGIN}/actors/${encodeURIComponent(actor.id)}.html`
+    : `${SITE_ORIGIN}/actors.html#${encodeURIComponent(actor?.id || '')}`;
+  function updateSeo({title, description, url, image, jsonLd}) {
+    const setMeta = (selector, attr, value) => {
+      let el = document.head.querySelector(selector);
+      if (!el) { el = document.createElement('meta'); document.head.appendChild(el); }
+      el.setAttribute(attr, value);
+      return el;
+    };
+    if (title) { document.title = title; i18nOriginalTitle = title; }
+    if (description) {
+      setMeta('meta[name="description"]', 'content', description).setAttribute('name', 'description');
+      setMeta('meta[property="og:description"]', 'content', description).setAttribute('property', 'og:description');
+      setMeta('meta[name="twitter:description"]', 'content', description).setAttribute('name', 'twitter:description');
+    }
+    if (title) {
+      setMeta('meta[property="og:title"]', 'content', title).setAttribute('property', 'og:title');
+      setMeta('meta[name="twitter:title"]', 'content', title).setAttribute('name', 'twitter:title');
+    }
+    if (url) {
+      let canonical = document.head.querySelector('link[rel="canonical"]');
+      if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+      canonical.href = url;
+      setMeta('meta[property="og:url"]', 'content', url).setAttribute('property', 'og:url');
+    }
+    if (image) {
+      const absolute = /^https?:\/\//.test(image) ? image : `${SITE_ORIGIN}/${String(image).replace(/^\//, '')}`;
+      setMeta('meta[property="og:image"]', 'content', absolute).setAttribute('property', 'og:image');
+      setMeta('meta[name="twitter:image"]', 'content', absolute).setAttribute('name', 'twitter:image');
+    }
+    if (jsonLd) {
+      let script = document.getElementById('sceneupDynamicLd');
+      if (!script) {
+        script = document.createElement('script');
+        script.type = 'application/ld+json'; script.id = 'sceneupDynamicLd';
+        document.head.appendChild(script);
+      }
+      script.textContent = JSON.stringify(jsonLd);
+    }
+  }
+  function actorSeo(actor) {
+    const works = (actor.works || []).map(w => Array.isArray(w) ? w[1] : w.title).filter(Boolean);
+    const description = actor.desc
+      || `${actor.name} ${actor.role || '배우'} 프로필${works.length ? ` · 대표작 ${works.slice(0, 3).join(', ')}` : ''} · 씬업 scene up`;
+    const url = actorProfileUrl(actor);
+    updateSeo({
+      title: t3(`${actor.name} 배우 프로필 | 씬업 scene up`,
+        `${actor.name} Actor Profile | scene up`, `${actor.name} 俳優プロフィール | scene up`),
+      description, url, image: actor.image,
+      jsonLd: {'@context': 'https://schema.org', '@type': 'ProfilePage', url,
+        mainEntity: {'@type': 'Person', name: actor.name,
+          jobTitle: actor.role || '배우', description,
+          image: actor.image ? `${SITE_ORIGIN}/${String(actor.image).replace(/^\//, '')}` : undefined,
+          affiliation: actor.agency ? {'@type': 'Organization', name: actor.agency} : undefined,
+          alumniOf: actor.education || undefined,
+          knowsAbout: works.slice(0, 8)}}
+    });
+  }
   // 배우 구분: 구분이 없는 기존 등록분·기본 데이터는 프로 배우로 간주합니다.
   const ACTOR_TYPES = {pro:'프로 배우', student:'대학생 배우', rookie:'신인 배우'};
   const actorTypeOf = a => ACTOR_TYPES[a?.actorType] ? a.actorType : 'pro';
@@ -1711,7 +1938,7 @@
           ${works ? `<small>대표작 ${esc(works)}</small>` : ''}
           <small class="actor-claim-reasons">${esc(reasons.join(' · '))}</small>
           <small>${options.preSignup
-            ? '선택하면 이메일 인증 후 로그인했을 때 이 배우 페이지를 넘겨드려요.'
+            ? '선택하면 로그인했을 때 이 배우 페이지를 넘겨드려요.'
             : strong
               ? '선택하면 이 배우 페이지를 바로 넘겨드려요. 꾸미기와 프로필 수정을 할 수 있습니다.'
               : '선택하면 관리자 확인 후 배우 페이지를 넘겨드려요.'}</small>
@@ -1764,7 +1991,7 @@
         storage.set('pendingActorClaim', {email: info.email || '', actorId: cand.actor.id,
           actorName: cand.actor.name, info, savedAt: new Date().toISOString()});
         close();
-        toast(`${cand.actor.name} 배우님으로 확인했어요. 이메일 인증 후 로그인하면 배우 페이지를 넘겨드릴게요.`);
+        toast(`${cand.actor.name} 배우님으로 확인했어요. 로그인하면 배우 페이지를 넘겨드릴게요.`);
         onDone(); return;
       }
       submitBtn.disabled = true; submitBtn.textContent = '연결 중…';
@@ -1831,12 +2058,33 @@
       addWork(workById(r.showId), r.status === '관람 완료' ? 2 : 1.6);
     });
     reviews().forEach(r => addWork(workById(r.showId), 1));
-    Object.entries(workViews()).forEach(([id, count]) => {
+    // 조회·검색은 약한 신호입니다. 몇 번 본 것만으로 "코미디 50%"처럼
+    // 취향이 확정된 듯 보이지 않도록 가중치를 낮추고, 아래 신호량 기준을 넘을 때만 표시합니다.
+    const viewEntries = Object.entries(workViews()).filter(([id]) => workById(id));
+    viewEntries.forEach(([id, count]) => {
       const work = workById(id);
-      if (work) add(genre, work.genre, Math.min(Number(count) || 0, 5) * 0.3);
+      add(genre, work.genre, Math.min(Number(count) || 0, 3) * 0.4);
+    });
+    const searchKeywords = [...new Set(myRecentSearches().map(x => String(x || '').trim()).filter(Boolean))];
+    searchKeywords.forEach(keyword => {
+      const q = keyword.toLowerCase();
+      const genreHit = DATA.genres.find(g => q.includes(g.name));
+      if (genreHit) add(genre, genreHit.id, 0.8);
+      ['뮤지컬', '연극', '영화'].forEach(t => { if (q.includes(t)) add(type, t, 0.8); });
+      const workHit = [...DATA.shows, ...MOVIES].find(w => w.title.toLowerCase() === q
+        || (q.length >= 2 && w.title.toLowerCase().includes(q)));
+      if (workHit) addWork(workHit, 0.8);
+      const actorHit = allActors().find(a => a.name.toLowerCase() === q);
+      if (actorHit) add(actor, actorHit.name, 1);
     });
     const sorted = map => Object.entries(map).sort((a, b) => b[1] - a[1]);
-    return { taste, genre, type, actor, topGenres: sorted(genre), topTypes: sorted(type), topActors: sorted(actor) };
+    const explicitCount = (taste.works || []).length + (taste.genres || []).length + (taste.actors || []).length;
+    const activityCount = favorites().length + favoriteActors().length + watchedRecords().length
+      + reservations().filter(r => r.status !== '취소').length + reviews().length;
+    return { taste, genre, type, actor, topGenres: sorted(genre), topTypes: sorted(type),
+      topActors: sorted(actor), explicitCount, activityCount,
+      viewCount: viewEntries.length, searchCount: searchKeywords.length,
+      genreWeightTotal: Object.values(genre).reduce((s, w) => s + w, 0) };
   }
   const watchedWorkIds = () => [...new Set([
     ...watchedRecords().map(r => r.workId),
@@ -1906,11 +2154,13 @@
     if (!user) return false;
     const taste = (profile && profile.taste) || {};
     const account = normalizeAccount(storage.get('accounts', {})[user.email] || {});
-    return !!((taste.works || []).length || (taste.genres || []).length || (taste.actors || []).length
-      || (account.interestTypes || []).length
-      || favorites().length || favoriteActors().length || watchedWorkIds().length
-      || reservations().some(r => r.status !== '취소') || reviews().length
-      || Object.keys(workViews()).length);
+    const explicit = (taste.works || []).length || (taste.genres || []).length || (taste.actors || []).length;
+    const activity = favorites().length || favoriteActors().length || watchedWorkIds().length
+      || reservations().some(r => r.status !== '취소') || reviews().length;
+    // 조회·검색만으로는 다섯 번 이상 쌓여야 취향으로 봅니다. 가입 취향을 건너뛴
+    // 새 회원이 작품 몇 개를 눌러본 것만으로 취향이 생긴 것처럼 보이지 않게 합니다.
+    const passive = (profile?.viewCount || 0) + (profile?.searchCount || 0);
+    return !!(explicit || activity || (account.interestTypes || []).length || passive >= 5);
   }
   // 작품-취향 매칭도(0~99%): 장르 42 + 배우 26 + 유형 14 + 인기 10 + 상태 8 (+신작·직접 신호 보정)
   function matchPercent(work, profile) {
@@ -1945,14 +2195,20 @@
     });
   }
   function tasteSummaryHTML(profile) {
-    const total = profile.topGenres.reduce((s, [, w]) => s + w, 0) || 1;
-    const bars = profile.topGenres.slice(0, 4).map(([id, w]) => {
+    const total = profile.genreWeightTotal || profile.topGenres.reduce((s, [, w]) => s + w, 0);
+    // 신호가 적을 때 비율(%)을 보여주면 취향이 확정된 것처럼 보입니다.
+    // 직접 선택·찜·관람 같은 실제 활동이 있거나 조회·검색이 충분히 쌓일 때만 표시합니다.
+    const enoughGenreSignal = total >= 2
+      && ((profile.explicitCount || 0) > 0 || (profile.activityCount || 0) > 0
+        || ((profile.viewCount || 0) + (profile.searchCount || 0)) >= 5);
+    const bars = enoughGenreSignal ? profile.topGenres.slice(0, 4).map(([id, w]) => {
       const pct = Math.round((w / total) * 100);
       const g = genreById(id);
       return `<div class="taste-bar-row"><span>${g.name}</span><span class="taste-bar"><i style="width:${pct}%;background:${g.accent}"></i></span><strong>${pct}%</strong></div>`;
-    }).join('');
-    const actors = profile.topActors.slice(0, 5).map(([name]) => `<span class="taste-chip">${esc(name)}</span>`).join('');
-    if (!bars && !actors) return '<p class="muted">아직 취향 데이터가 없어요. 좋아하는 작품을 골라보세요.</p>';
+    }).join('') : '';
+    const actors = profile.topActors.filter(([, w]) => w >= 2).slice(0, 5)
+      .map(([name]) => `<span class="taste-chip">${esc(name)}</span>`).join('');
+    if (!bars && !actors) return '<p class="muted">아직 취향 데이터가 없어요. 좋아하는 작품을 고르거나, 찜·관람·검색 기록이 쌓이면 취향이 만들어져요.</p>';
     return `${bars ? `<div class="taste-bars">${bars}</div>` : ''}${actors ? `<p class="taste-actors-label">좋아하는 배우</p><div class="taste-chips">${actors}</div>` : ''}`;
   }
   function renderRecommend() {
@@ -1969,8 +2225,7 @@
       return;
     }
     const profile = tasteProfile();
-    const hasTaste = (profile.taste.works || []).length || (profile.taste.genres || []).length
-      || (profile.taste.actors || []).length || favorites().length || favoriteActors().length || watchedWorkIds().length;
+    const hasTaste = hasTasteSignal(profile);
     const favWorks = favorites().map(workById).filter(Boolean);
     const watchedWorks = watchedWorkIds().map(workById).filter(Boolean);
     const recs = recommendWorks(10);
@@ -2888,7 +3143,7 @@
     const list = favorites(); const idx = list.indexOf(id);
     if (idx >= 0) { list.splice(idx,1); toast('찜 목록에서 제거했습니다.'); }
     else { list.push(id); toast('찜 목록에 추가했습니다.'); }
-    storage.set('favorites', list); refreshDynamic();
+    personalSet('favorites', list); refreshDynamic();
     if (dbLoggedIn()) dbPush(idx >= 0
       ? DB.removeFavorite(dbUserId(), 'work', id)
       : DB.addFavorite(dbUserId(), 'work', id));
@@ -2968,7 +3223,6 @@
             </div>
             <label class="form-field"><span>이메일 <em class="req">*</em></span>
               <input class="field" id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email">
-              <small class="field-hint">가입하면 이 주소로 인증 메일을 보내요. 인증 후 로그인할 수 있습니다.</small>
               <small class="field-error" id="err-signupEmail"></small></label>
             <div class="auth-grid">
               <label class="form-field"><span>비밀번호 <em class="req">*</em></span>
@@ -3083,6 +3337,8 @@
     const open = $$('.overlay.open');
     if (!open.length) return false;
     open.sort((a, b) => (parseInt(getComputedStyle(b).zIndex) || 0) - (parseInt(getComputedStyle(a).zIndex) || 0));
+    // 회원가입 창은 입력 중 실수로 꺼지지 않게 닫기 버튼으로만 닫습니다.
+    if (open[0].id === 'authOverlay' && authMode === 'signup') return true;
     closeOneOverlay(open[0]);
     return true;
   }
@@ -4084,8 +4340,8 @@
     const query = [venue, address].filter(Boolean).join(' ');
     const mapUrl = `https://map.naver.com/p/search/${encodeURIComponent(query)}`;
     return `<div class="venue-grid${address ? '' : ' venue-grid-no-address'}">
-      ${venue ? `<div class="venue-box"><span>공연장</span>${esc(venue)}</div>` : ''}
-      ${address ? `<div class="venue-box"><span>주소</span>${esc(address)}</div>` : ''}
+      ${venue ? `<div class="venue-box"><span>공연장</span><span data-no-i18n>${esc(venue)}</span></div>` : ''}
+      ${address ? `<div class="venue-box"><span>주소</span><span data-no-i18n>${esc(address)}</span></div>` : ''}
       <a class="venue-box venue-map-btn" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="네이버지도에서 ${esc(venue || address)} 위치 확인">
         <span>위치 확인</span>
         <strong><svg class="venue-map-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.8" r="2.3" fill="currentColor"/></svg> 네이버지도에서 위치 확인 <span aria-hidden="true">↗</span></strong>
@@ -4379,19 +4635,50 @@
     const genreCount = DATA.shows.filter(s => s.genre === work.genre).length;
     const favCast = cast.filter(name => favoriteActors().some(id => actorById(id)?.name === name));
     const insights = [];
-    if (genreRank) insights.push({w:90, text:`${esc(genreName)} 장르 공연 ${genreCount}편 중 <strong>${genreRank}위</strong>에 올라 있는 작품이에요.`});
-    if (rating && peerRating) insights.push({w:84, text:`관람객 평점 <strong>${rating.toFixed(1)}점</strong>으로, ${esc(genreName)} 장르 평균(${peerRating.toFixed(1)}점)${rating >= peerRating ? '보다 높아요' : '과 비슷한 수준이에요'}.`});
-    if (favCast.length) insights.push({w:96, text:`최애 배우 <strong>${esc(favCast[0])}</strong> 배우가 출연해 취향 일치도가 높아요.`});
-    else if (dbCast.length >= 3) insights.push({w:70, text:`씬업에 등록된 배우 <strong>${dbCast.length}명</strong>이 출연하는 캐스팅이 탄탄한 작품이에요.`});
-    if (status === 'current' && end) insights.push({w:80, text:`지금 ${work.isMovie ? '상영' : '공연'} 중이고, 종료까지 <strong>${Math.max(0, daysBetween(today, end))}일</strong> 남았어요.`});
-    if (status === 'upcoming' && start) insights.push({w:82, text:`${work.isMovie ? '개봉' : '개막'}까지 <strong>${Math.max(0, daysBetween(today, start))}일</strong> 남은 기대작이에요.`});
-    if (status === 'ended') insights.push({w:60, text:`이미 종료된 작품이라, 비슷한 작품을 함께 살펴보는 걸 추천해요.`});
-    if (work.recent) insights.push({w:74, text:`최근에 새로 올라온 신작이라 지금 보기 좋은 타이밍이에요.`});
+    const genreLabel = esc(i18nWord(genreName));
+    if (genreRank) insights.push({w:90, text:t3(
+      `${esc(genreName)} 장르 공연 ${genreCount}편 중 <strong>${genreRank}위</strong>에 올라 있는 작품이에요.`,
+      `Ranked <strong>No. ${genreRank}</strong> among ${genreCount} ${genreLabel} shows.`,
+      `${genreLabel}ジャンル公演${genreCount}作品中<strong>${genreRank}位</strong>にランクインしている作品です。`)});
+    if (rating && peerRating) insights.push({w:84, text:t3(
+      `관람객 평점 <strong>${rating.toFixed(1)}점</strong>으로, ${esc(genreName)} 장르 평균(${peerRating.toFixed(1)}점)${rating >= peerRating ? '보다 높아요' : '과 비슷한 수준이에요'}.`,
+      `Audience rating <strong>${rating.toFixed(1)}</strong>, ${rating >= peerRating ? 'higher than' : 'about the same as'} the ${genreLabel} genre average (${peerRating.toFixed(1)}).`,
+      `観客評価<strong>${rating.toFixed(1)}点</strong>で、${genreLabel}ジャンル平均（${peerRating.toFixed(1)}点）${rating >= peerRating ? 'より高いです' : 'と同程度です'}。`)});
+    if (favCast.length) insights.push({w:96, text:t3(
+      `최애 배우 <strong>${esc(favCast[0])}</strong> 배우가 출연해 취향 일치도가 높아요.`,
+      `Your favorite actor <strong>${esc(favCast[0])}</strong> appears in it, so your taste match is high.`,
+      `お気に入り俳優<strong>${esc(favCast[0])}</strong>が出演しているため、好みマッチ度が高いです。`)});
+    else if (dbCast.length >= 3) insights.push({w:70, text:t3(
+      `씬업에 등록된 배우 <strong>${dbCast.length}명</strong>이 출연하는 캐스팅이 탄탄한 작품이에요.`,
+      `A strong cast, with <strong>${dbCast.length} actors</strong> registered on scene up.`,
+      `scene upに登録された俳優<strong>${dbCast.length}名</strong>が出演する、キャスティングの厚い作品です。`)});
+    if (status === 'current' && end) insights.push({w:80, text:t3(
+      `지금 ${work.isMovie ? '상영' : '공연'} 중이고, 종료까지 <strong>${Math.max(0, daysBetween(today, end))}일</strong> 남았어요.`,
+      `Now ${work.isMovie ? 'showing' : 'playing'}, with <strong>${Math.max(0, daysBetween(today, end))} days</strong> left.`,
+      `現在${work.isMovie ? '上映' : '公演'}中で、終了まで<strong>${Math.max(0, daysBetween(today, end))}日</strong>残っています。`)});
+    if (status === 'upcoming' && start) insights.push({w:82, text:t3(
+      `${work.isMovie ? '개봉' : '개막'}까지 <strong>${Math.max(0, daysBetween(today, start))}일</strong> 남은 기대작이에요.`,
+      `<strong>${Math.max(0, daysBetween(today, start))} days</strong> until ${work.isMovie ? 'release' : 'opening'} — an anticipated work.`,
+      `${work.isMovie ? '公開' : '開幕'}まで<strong>${Math.max(0, daysBetween(today, start))}日</strong>残った期待作です。`)});
+    if (status === 'ended') insights.push({w:60, text:t3(
+      `이미 종료된 작품이라, 비슷한 작품을 함께 살펴보는 걸 추천해요.`,
+      `This work has ended, so we recommend browsing similar works.`,
+      `すでに終了した作品なので、似た作品も一緒に見ることをおすすめします。`)});
+    if (work.recent) insights.push({w:74, text:t3(
+      `최근에 새로 올라온 신작이라 지금 보기 좋은 타이밍이에요.`,
+      `It is a newly added work, so now is a good time to see it.`,
+      `最近追加された新作なので、今見るのに良いタイミングです。`)});
     if (minPrice && isFinite(minPrice)) {
       const peerPrices = DATA.shows.map(s => s.price).filter(Boolean);
-      if (minPrice <= avgOf(peerPrices)) insights.push({w:64, text:`최저가 <strong>${money(minPrice)}</strong>로 전체 공연 평균보다 부담이 적은 편이에요.`});
+      if (minPrice <= avgOf(peerPrices)) insights.push({w:64, text:t3(
+        `최저가 <strong>${money(minPrice)}</strong>로 전체 공연 평균보다 부담이 적은 편이에요.`,
+        `Lowest price <strong>${i18nTranslateText(money(minPrice))}</strong> — lighter on the wallet than the average show.`,
+        `最安値<strong>${i18nTranslateText(money(minPrice))}</strong>で、全公演平均より負担が少ないほうです。`)});
     }
-    if (views >= 3) insights.push({w:58, text:`이 브라우저에서 <strong>${views}번</strong> 살펴본 작품이에요.`});
+    if (views >= 3) insights.push({w:58, text:t3(
+      `이 브라우저에서 <strong>${views}번</strong> 살펴본 작품이에요.`,
+      `You have viewed this work <strong>${views} times</strong> in this browser.`,
+      `このブラウザで<strong>${views}回</strong>見た作品です。`)});
     insights.sort((a, b) => b.w - a.w);
 
     const similar = allWorks.filter(w => w.id !== work.id).map(w => {
@@ -4403,8 +4690,9 @@
       s += Math.min(shared.length, 3) * 14;
       if (workStatus(w) === 'current') s += 10;
       if (w.recent) s += 5;
-      const reason = shared.length ? `${shared[0]} 배우 출연`
-        : w.genre === work.genre ? `같은 ${genreName} 장르` : `같은 ${work.type}`;
+      const reason = shared.length ? t3(`${shared[0]} 배우 출연`, `Featuring ${shared[0]}`, `${shared[0]}出演`)
+        : w.genre === work.genre ? t3(`같은 ${genreName} 장르`, `Same ${i18nWord(genreName)} genre`, `同じ${i18nWord(genreName)}ジャンル`)
+        : t3(`같은 ${work.type}`, `Same ${i18nWord(work.type)}`, `同じ${i18nWord(work.type)}`);
       return {work:w, score:s, reason};
     }).sort((a, b) => b.score - a.score).slice(0, 3);
 
@@ -4431,9 +4719,9 @@
     const topGenre = profile.topGenres[0] && genreById(profile.topGenres[0][0]).name;
     const cast = castingNames(work);
     const favCast = cast.filter(name => favoriteActors().some(id => actorById(id)?.name === name));
-    const matchReason = favCast.length ? `최애 배우 ${favCast[0]} 출연`
-      : topGenre && profile.topGenres[0][0] === work.genre ? `${topGenre} 취향에 딱 맞아요`
-      : '취향 데이터와 작품 특성을 비교했어요';
+    const matchReason = favCast.length ? t3(`최애 배우 ${favCast[0]} 출연`, `Featuring your favorite, ${favCast[0]}`, `お気に入り俳優${favCast[0]}が出演`)
+      : topGenre && profile.topGenres[0][0] === work.genre ? t3(`${topGenre} 취향에 딱 맞아요`, `A great fit for your ${i18nWord(topGenre)} taste`, `${i18nWord(topGenre)}の好みにぴったりです`)
+      : t3('취향 데이터와 작품 특성을 비교했어요', 'We compared your taste data with this work.', '好みデータと作品の特徴を比較しました。');
     const matchHTML = personalized
       ? `<div class="ai-match"><div class="ai-match-head"><span>내 취향 매칭도</span><strong>${match}%</strong></div>
            <div class="ai-bar ai-match-bar"><i style="width:${match}%"></i></div>
@@ -4458,7 +4746,10 @@
       </div>
       <h4 class="ai-subhead">비슷한 작품</h4>
       ${similarWorkCardsHTML(analysis.similar)}
-      <p class="ai-footnote">씬업에 등록된 작품 데이터(순위·평점·캐스팅·기간·가격 등)를 바탕으로 계산한 분석입니다.${analysis.rating ? '' : ' 평점이 없는 작품은 같은 장르 평균으로 보정했어요.'}</p>
+      <p class="ai-footnote">${t3(
+        `씬업에 등록된 작품 데이터(순위·평점·캐스팅·기간·가격 등)를 바탕으로 계산한 분석입니다.${analysis.rating ? '' : ' 평점이 없는 작품은 같은 장르 평균으로 보정했어요.'}`,
+        `Analysis calculated from show data registered on scene up (ranking, ratings, cast, period, prices, etc.).${analysis.rating ? '' : ' Works without a rating are adjusted using the genre average.'}`,
+        `scene upに登録された作品データ（ランキング・評価・キャスト・期間・料金など）をもとに計算した分析です。${analysis.rating ? '' : '評価のない作品は同じジャンルの平均で補正しました。'}`)}</p>
     </section>`;
   }
 
@@ -4597,15 +4888,44 @@
     const insights = [];
     if (categoryCounts.length) {
       const topCategory = [...categoryCounts].sort((a,b)=>b.count-a.count)[0];
-      insights.push({w:88, text:`등록 대표작 기준 <strong>${esc(topCategory.category)}</strong> 작품이 ${topCategory.count}편으로 가장 많아요${categoryCounts.length > 1 ? ` (${categoryCounts.map(({category,count})=>`${esc(category)} ${count}편`).join(' · ')})` : ''}.`});
-    } else if (fields.length) insights.push({w:88, text:`<strong>${esc(fields[0])}</strong> 중심으로 활동하는 배우예요.`});
-    if (careerYears >= 10) insights.push({w:82, text:`${debutYear}년 데뷔해 <strong>${careerYears}년차</strong> 경력을 쌓아 왔어요.`});
-    else if (careerYears) insights.push({w:72, text:`${debutYear}년 데뷔한 <strong>${careerYears}년차</strong> 배우예요.`});
-    if (currentWorks.length) insights.push({w:96, text:`지금 <strong>${esc(currentWorks[0].title)}</strong>${currentWorks.length > 1 ? ` 외 ${currentWorks.length - 1}편` : ''}에 출연 중이라 무대에서 만날 수 있어요.`});
-    if (recentWorks.length >= 2) insights.push({w:80, text:`최근 5년 사이 대표작 <strong>${recentWorks.length}편</strong>이 등록될 만큼 활발히 활동 중이에요.`});
-    else if (latestYear && thisYear - latestYear >= 5) insights.push({w:62, text:`등록된 대표작 기준 최근 작품은 <strong>${latestYear}년</strong> 작품이에요.`});
-    if (isStudentActor(actor)) insights.push({w:90, text:`대학생 배우로 등록되어 있어요${studentInfoText(actor) ? ` (${esc(studentInfoText(actor))})` : ''}.`});
-    if (works.length >= 6) insights.push({w:68, text:`대표작 <strong>${works.length}편</strong>이 등록된 필모그래피가 탄탄한 배우예요.`});
+      const breakdown = categoryCounts.length > 1
+        ? ` (${categoryCounts.map(({category,count})=>t3(`${esc(category)} ${count}편`, `${esc(i18nWord(category))} ${count}`, `${esc(i18nWord(category))} ${count}作品`)).join(' · ')})` : '';
+      insights.push({w:88, text:t3(
+        `등록 대표작 기준 <strong>${esc(topCategory.category)}</strong> 작품이 ${topCategory.count}편으로 가장 많아요${breakdown}.`,
+        `Based on registered key works, <strong>${esc(i18nWord(topCategory.category))}</strong> is the largest category with ${topCategory.count} works${breakdown}.`,
+        `登録代表作基準では<strong>${esc(i18nWord(topCategory.category))}</strong>作品が${topCategory.count}作品で最も多いです${breakdown}。`)});
+    } else if (fields.length) insights.push({w:88, text:t3(
+      `<strong>${esc(fields[0])}</strong> 중심으로 활동하는 배우예요.`,
+      `An actor mainly active in <strong>${esc(i18nWord(fields[0]))}</strong>.`,
+      `<strong>${esc(i18nWord(fields[0]))}</strong>を中心に活動する俳優です。`)});
+    if (careerYears >= 10) insights.push({w:82, text:t3(
+      `${debutYear}년 데뷔해 <strong>${careerYears}년차</strong> 경력을 쌓아 왔어요.`,
+      `Debuted in ${debutYear}, now in <strong>year ${careerYears}</strong> of their career.`,
+      `${debutYear}年にデビューし、<strong>${careerYears}年目</strong>のキャリアを積んできました。`)});
+    else if (careerYears) insights.push({w:72, text:t3(
+      `${debutYear}년 데뷔한 <strong>${careerYears}년차</strong> 배우예요.`,
+      `Debuted in ${debutYear}; now in <strong>year ${careerYears}</strong>.`,
+      `${debutYear}年にデビューした<strong>${careerYears}年目</strong>の俳優です。`)});
+    if (currentWorks.length) insights.push({w:96, text:t3(
+      `지금 <strong>${esc(currentWorks[0].title)}</strong>${currentWorks.length > 1 ? ` 외 ${currentWorks.length - 1}편` : ''}에 출연 중이라 무대에서 만날 수 있어요.`,
+      `Now appearing in <strong>${esc(currentWorks[0].title)}</strong>${currentWorks.length > 1 ? ` and ${currentWorks.length - 1} more` : ''} — you can see them on stage.`,
+      `現在<strong>${esc(currentWorks[0].title)}</strong>${currentWorks.length > 1 ? `他${currentWorks.length - 1}作品` : ''}に出演中なので、舞台で会えます。`)});
+    if (recentWorks.length >= 2) insights.push({w:80, text:t3(
+      `최근 5년 사이 대표작 <strong>${recentWorks.length}편</strong>이 등록될 만큼 활발히 활동 중이에요.`,
+      `Actively working, with <strong>${recentWorks.length} key works</strong> registered in the last five years.`,
+      `最近5年間に代表作<strong>${recentWorks.length}作品</strong>が登録されるほど活発に活動中です。`)});
+    else if (latestYear && thisYear - latestYear >= 5) insights.push({w:62, text:t3(
+      `등록된 대표작 기준 최근 작품은 <strong>${latestYear}년</strong> 작품이에요.`,
+      `Based on registered key works, the latest work is from <strong>${latestYear}</strong>.`,
+      `登録代表作基準で最近の作品は<strong>${latestYear}年</strong>の作品です。`)});
+    if (isStudentActor(actor)) insights.push({w:90, text:t3(
+      `대학생 배우로 등록되어 있어요${studentInfoText(actor) ? ` (${esc(studentInfoText(actor))})` : ''}.`,
+      `Registered as a student actor${studentInfoText(actor) ? ` (${esc(studentInfoText(actor))})` : ''}.`,
+      `大学生俳優として登録されています${studentInfoText(actor) ? `（${esc(studentInfoText(actor))}）` : ''}。`)});
+    if (works.length >= 6) insights.push({w:68, text:t3(
+      `대표작 <strong>${works.length}편</strong>이 등록된 필모그래피가 탄탄한 배우예요.`,
+      `A solid filmography, with <strong>${works.length} key works</strong> registered.`,
+      `代表作<strong>${works.length}作品</strong>が登録された、フィルモグラフィーの厚い俳優です。`)});
     insights.sort((a, b) => b.w - a.w);
 
     const similar = allActors().filter(a => a.id !== actor.id).map(a => {
@@ -4616,8 +4936,10 @@
       if (coCastNames.includes(a.name)) s += 46;
       if (debutYear && aDebut) s += Math.max(0, 18 - Math.abs(debutYear - aDebut));
       if (a.gender && actor.gender && a.gender === actor.gender) s += 6;
-      const reason = coCastNames.includes(a.name) ? '함께 출연 중'
-        : sharedFields ? `${aFields.find(f => fields.includes(f))} 분야` : '비슷한 시기 데뷔';
+      const sharedField = aFields.find(f => fields.includes(f));
+      const reason = coCastNames.includes(a.name) ? t3('함께 출연 중', 'Appearing together', '共演中')
+        : sharedFields ? t3(`${sharedField} 분야`, `${i18nWord(sharedField)} field`, `${i18nWord(sharedField)}分野`)
+        : t3('비슷한 시기 데뷔', 'Debuted around the same time', '同時期にデビュー');
       return {actor:a, score:s, reason};
     }).sort((a, b) => b.score - a.score).slice(0, 4);
 
@@ -5050,6 +5372,7 @@
   function openActorDetail(id) {
     const actor = actorById(id); if (!actor) return;
     currentActor = id;
+    actorSeo(actor);
     if (page === 'actors') {
       history.replaceState(null, '', `#${id}`);
       $$('[data-actor]').forEach(btn => btn.classList.toggle('active', btn.dataset.actor === id));
@@ -5126,7 +5449,19 @@
 
   function openShow(id) {
     const show = workById(id); if (!show) return;
-    const views = workViews(); views[id] = (Number(views[id]) || 0) + 1; storage.set('workViews', views);
+    updateSeo({
+      title: t3(`${show.title} ${show.type || ''} | 씬업 scene up`,
+        `${show.title} | scene up`, `${show.title} | scene up`),
+      description: show.desc || show.long || `${show.title} 공연 정보 · 씬업 scene up`,
+      url: `${SITE_ORIGIN}/genres.html#${encodeURIComponent(show.id)}`,
+      image: show.poster,
+      jsonLd: {'@context': 'https://schema.org',
+        '@type': show.isMovie ? 'Movie' : 'TheaterEvent',
+        name: show.title, description: show.desc || show.long || '',
+        image: show.poster ? `${SITE_ORIGIN}/${String(show.poster).replace(/^\//, '')}` : undefined,
+        location: show.venue ? {'@type': 'Place', name: show.venue} : undefined}
+    });
+    const views = workViews(); views[id] = (Number(views[id]) || 0) + 1; personalSet('workViews', views);
     const extra = SHOW_INFO[id] || {};
     const ticketUrl = show.ticketUrl || extra.ticketUrl || '';
     const fav = favorites().includes(id);
@@ -5196,7 +5531,10 @@
     const realtimeBtn = ticketUrl
       ? `<a class="btn btn-primary" href="${ticketUrl}" target="_blank" rel="noopener noreferrer">${show.isMovie?'극장에서 상영시간·좌석 확인':'NOL 티켓에서 실시간 잔여석 확인'} ↗</a>` : '';
     const reserveSection = isEnded ? `<section class="detail-section" id="detailReserve"><h3>${show.isMovie?'종영된 작품이에요':'공연이 종료된 작품이에요'}</h3>
-      <p class="detail-body">${show.year ? show.year + '년 ' : ''}${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + '에서 ' : ''}${show.isMovie?'상영이 끝난 작품입니다.':'공연이 끝난 작품입니다.'} 관람하셨다면 기록으로 남겨보세요.</p>
+      <p class="detail-body">${t3(
+        `${show.year ? show.year + '년 ' : ''}${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + '에서 ' : ''}${show.isMovie?'상영이 끝난 작품입니다.':'공연이 끝난 작품입니다.'} 관람하셨다면 기록으로 남겨보세요.`,
+        `This ${show.isMovie ? 'movie has finished its run' : 'show has ended'}${show.date ? ` (${show.date})` : ''}${show.venue ? ` at ${show.venue}` : ''}. If you saw it, save it as a viewing record.`,
+        `${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + 'で' : ''}${show.isMovie ? '上映が終了した作品です。' : '公演が終了した作品です。'}観覧した場合は記録に残してみてください。`)}</p>
       <div class="reserve-row"><input class="field" id="watchedDetailDate" type="date" aria-label="관람 날짜"><select class="field" id="watchedDetailRating" aria-label="별점"><option value="">별점 선택</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
       <div class="detail-actions">
         <button class="btn btn-purple" id="watchedDetailBtn">관람 기록 등록</button>
@@ -5281,9 +5619,9 @@
           rating:$('#watchedDetailRating').value ? Number($('#watchedDetailRating').value) : '',
           comment:''
         });
-        storage.set('watchedRecords', list);
+        personalSet('watchedRecords', list);
         if (dbLoggedIn()) dbPush(DB.insertWatched(watchedToDb(list[0])).then(row => {
-          if (row?.id) { list[0].dbId = row.id; storage.set('watchedRecords', list); }
+          if (row?.id) { list[0].dbId = row.id; personalSet('watchedRecords', list); }
         }));
         toast('관람 기록이 등록되었습니다. 마이페이지에서 확인할 수 있어요.');
       };
@@ -5569,7 +5907,7 @@
     const list = favoriteActors(); const idx = list.indexOf(id);
     if (idx >= 0) { list.splice(idx,1); toast('최애 배우에서 해제했습니다.'); }
     else { list.push(id); toast(`${actor.name} 배우를 최애로 등록했습니다.`); }
-    storage.set('favoriteActors', list);
+    personalSet('favoriteActors', list);
     if (dbLoggedIn()) dbPush(idx >= 0
       ? DB.removeFavorite(dbUserId(), 'actor', id)
       : DB.addFavorite(dbUserId(), 'actor', id));
@@ -5818,7 +6156,7 @@
         return;
       }
       if (nextStatus !== 'approved') {
-        storage.set('favoriteActors', storage.get('favoriteActors', []).filter(x => x !== actor.id));
+        personalSet('favoriteActors', personalGet('favoriteActors', []).filter(x => x !== actor.id));
       }
       showRegisterComplete(name, () => {
         form.reset(); photoDataUrl = ''; photoChanged = false;
@@ -5872,7 +6210,7 @@
     if (dbLoggedIn() && isDbId(id)) dbPush(DB.deleteApplication(id));
     dbActorsCache = dbActorsCache.filter(a => a.id !== id);
     storage.set('customActors', customActors().filter(a => a.id !== id));
-    storage.set('favoriteActors', storage.get('favoriteActors', []).filter(x => x !== id));
+    personalSet('favoriteActors', personalGet('favoriteActors', []).filter(x => x !== id));
     toast('등록한 배우를 삭제했습니다.');
     if (page === 'mypage') renderMypage();
     if (page === 'actors') renderActors();
@@ -6637,7 +6975,7 @@
     dbActorsCache = dbActorsCache.map(a => a.id === id ? list[idx] : a);
     if (!saveCustomActors(list)) return false;
     if (actorStatus(list[idx]) !== 'approved') {
-      storage.set('favoriteActors', storage.get('favoriteActors', []).filter(x => x !== id));
+      personalSet('favoriteActors', personalGet('favoriteActors', []).filter(x => x !== id));
     }
     return true;
   }
@@ -6896,7 +7234,7 @@ ${parts}
       if (dbLoggedIn() && isDbId(btn.dataset.adminDeleteActor)) dbPush(DB.deleteApplication(btn.dataset.adminDeleteActor));
       dbActorsCache = dbActorsCache.filter(a => a.id !== btn.dataset.adminDeleteActor);
       if (saveCustomActors(customActors().filter(a => a.id !== btn.dataset.adminDeleteActor))) {
-        storage.set('favoriteActors', storage.get('favoriteActors', []).filter(x => x !== btn.dataset.adminDeleteActor));
+        personalSet('favoriteActors', personalGet('favoriteActors', []).filter(x => x !== btn.dataset.adminDeleteActor));
         if (adminEditingActorId === btn.dataset.adminDeleteActor) adminEditingActorId = '';
         toast('배우 등록 신청을 삭제했습니다.'); renderAdmin();
       }
@@ -6937,7 +7275,7 @@ ${parts}
     $$('[data-reservation-status]', root).forEach(sel => sel.addEventListener('change', () => {
       const target = reservations().find(r => r.id === sel.dataset.reservationStatus);
       const list = reservations().map(r => r.id === sel.dataset.reservationStatus ? {...r, status:sel.value} : r);
-      storage.set('reservations', list);
+      personalSet('reservations', list);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
       if (dbLoggedIn() && dbId) dbPush(DB.updateReservation(dbId, {status: sel.value}));
       toast('예매 상태를 변경했습니다.'); renderAdmin();
@@ -6947,7 +7285,7 @@ ${parts}
       const target = reservations().find(r => r.id === btn.dataset.adminDeleteReservation);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
       if (dbLoggedIn() && dbId) dbPush(DB.deleteReservation(dbId));
-      storage.set('reservations', reservations().filter(r => r.id !== btn.dataset.adminDeleteReservation));
+      personalSet('reservations', reservations().filter(r => r.id !== btn.dataset.adminDeleteReservation));
       toast('예매 내역을 삭제했습니다.'); renderAdmin();
     }));
     $$('[data-admin-delete-review]', root).forEach(btn => btn.addEventListener('click', () => {
@@ -6955,7 +7293,7 @@ ${parts}
       const target = reviews().find(r => r.id === btn.dataset.adminDeleteReview);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
       if (dbLoggedIn() && dbId) dbPush(DB.deleteReview(dbId));
-      storage.set('reviews', reviews().filter(r => r.id !== btn.dataset.adminDeleteReview));
+      personalSet('reviews', reviews().filter(r => r.id !== btn.dataset.adminDeleteReview));
       toast('후기를 삭제했습니다.'); renderAdmin();
     }));
     $$('[data-admin-delete-watched]', root).forEach(btn => btn.addEventListener('click', () => {
@@ -6963,7 +7301,7 @@ ${parts}
       const target = watchedRecords().find(r => r.id === btn.dataset.adminDeleteWatched);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
       if (dbLoggedIn() && dbId) dbPush(DB.deleteWatched(dbId));
-      storage.set('watchedRecords', watchedRecords().filter(r => r.id !== btn.dataset.adminDeleteWatched));
+      personalSet('watchedRecords', watchedRecords().filter(r => r.id !== btn.dataset.adminDeleteWatched));
       toast('관람 기록을 삭제했습니다.'); renderAdmin();
     }));
     $('#adminGrantForm')?.addEventListener('submit', async e => {
@@ -7285,7 +7623,14 @@ ${parts}
       }
       delete latestAccounts[user.email]; storage.set('accounts', latestAccounts);
       const allWallets = wallets(); delete allWallets[user.email]; storage.set('wallets', allWallets);
-      ['user','favorites','favoriteActors','reservations','reviews','watchedRecords','customActors','recentSearches']
+      const personalAll = personalByOwner();
+      delete personalAll[`member:${String(user.email).trim().toLowerCase()}`];
+      storage.set('personalByOwner', personalAll);
+      const tastes = tastesAll(); delete tastes[user.email]; storage.set('tastes', tastes);
+      const searches = recentSearchesByOwner();
+      delete searches[`member:${String(user.email).trim().toLowerCase()}`];
+      storage.set('recentSearchesByOwner', searches);
+      ['user','favorites','favoriteActors','reservations','reviews','watchedRecords','workViews','customActors','recentSearches']
         .forEach(key => storage.remove(key));
       storage.set('autoLogin', false);
       try { sessionStorage.removeItem('sceneup:user'); sessionStorage.removeItem('sceneup:sessionAlive'); } catch {}
@@ -8536,7 +8881,7 @@ ${parts}
       <section class="panel taste-panel" id="myTastePanel">
         <div class="panel-head"><div><p class="eyebrow">My Taste</p><h2>내 취향</h2></div>
         <button class="btn btn-ghost btn-small" id="mypageTasteBtn" type="button">취향 다시 고르기</button></div>
-        <p class="panel-note">가입할 때 고른 작품·장르·배우와 찜·최애·관람·조회 기록을 분석한 결과입니다. 메인 페이지 추천에 반영됩니다.</p>
+        <p class="panel-note">가입할 때 고른 작품·장르·배우와 찜·최애·관람·조회·검색 기록을 분석한 결과입니다. 메인 페이지 추천에 반영됩니다.</p>
         ${tasteSummaryHTML(tasteProfile())}
         ${(getTaste()?.works || []).length ? `<p class="taste-picked-works">고른 작품: ${(getTaste().works).map(id => workById(id)?.title).filter(Boolean).map(esc).join(' · ')}</p>` : ''}
       </section>
@@ -8700,9 +9045,9 @@ ${parts}
         comment:$('#watchedComment').value.trim(),
         createdAt:new Date().toISOString()
       });
-      storage.set('watchedRecords', list);
+      personalSet('watchedRecords', list);
       if (dbLoggedIn()) dbPush(DB.insertWatched(watchedToDb(list[0])).then(row => {
-        if (row?.id) { list[0].dbId = row.id; storage.set('watchedRecords', list); }
+        if (row?.id) { list[0].dbId = row.id; personalSet('watchedRecords', list); }
       }));
       toast('관람 기록이 탑승권으로 등록되었습니다.');
       renderMypage();
@@ -8713,7 +9058,7 @@ ${parts}
       const target = watchedRecords().find(r=>r.id===btn.dataset.deleteWatched);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
       if (dbLoggedIn() && dbId) dbPush(DB.deleteWatched(dbId));
-      storage.set('watchedRecords', watchedRecords().filter(r=>r.id!==btn.dataset.deleteWatched));
+      personalSet('watchedRecords', watchedRecords().filter(r=>r.id!==btn.dataset.deleteWatched));
       toast('관람 기록을 삭제했습니다.'); renderMypage();
     }));
     $$('[data-story-pick]',root).forEach(btn=>btn.addEventListener('click',e=>{
@@ -8752,17 +9097,17 @@ ${parts}
       const target = reservations().find(r=>r.id===btn.dataset.cancelRes);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
       if (dbLoggedIn() && dbId) dbPush(DB.deleteReservation(dbId));
-      storage.set('reservations',reservations().filter(r=>r.id!==btn.dataset.cancelRes)); toast('예매가 취소되었습니다.'); renderMypage();
+      personalSet('reservations',reservations().filter(r=>r.id!==btn.dataset.cancelRes)); toast('예매가 취소되었습니다.'); renderMypage();
     }));
     const renderReviews = () => {
       const sort = $('#reviewSort').value; let list=[...reviews()];
       if(sort==='old') list.reverse();
       if(sort==='name') list.sort((a,b)=>(workById(a.showId)?.title||'').localeCompare(workById(b.showId)?.title||'','ko'));
       $('#reviewList').innerHTML = list.length ? list.map(r=>`<div class="list-item"><div><h3>${esc(workById(r.showId)?.title||'공연')}</h3><p>${esc(r.text)}</p><p>${esc(r.date)}</p></div><button class="btn btn-small btn-danger" data-delete-review="${r.id}">삭제</button></div>`).join('') : '<div class="empty-state"><span class="e-icon">✎</span><p>작성한 후기가 없습니다.</p></div>';
-      $$('[data-delete-review]').forEach(btn=>btn.addEventListener('click',()=>{const target=reviews().find(r=>r.id===btn.dataset.deleteReview);const dbId=target?.dbId||(isDbId(target?.id)?target.id:'');if(dbLoggedIn()&&dbId)dbPush(DB.deleteReview(dbId));storage.set('reviews',reviews().filter(r=>r.id!==btn.dataset.deleteReview));renderReviews();toast('후기를 삭제했습니다.');}));
+      $$('[data-delete-review]').forEach(btn=>btn.addEventListener('click',()=>{const target=reviews().find(r=>r.id===btn.dataset.deleteReview);const dbId=target?.dbId||(isDbId(target?.id)?target.id:'');if(dbLoggedIn()&&dbId)dbPush(DB.deleteReview(dbId));personalSet('reviews',reviews().filter(r=>r.id!==btn.dataset.deleteReview));renderReviews();toast('후기를 삭제했습니다.');}));
     };
     renderReviews(); $('#reviewSort').addEventListener('change',renderReviews);
-    $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.submitting)return;const reviewWork=workById($('#reviewWork').value);if(!reviewWork){toast('후기를 남길 작품을 검색해서 목록에서 선택해주세요.');$('#reviewWorkSearch')?.focus();return;}const reviewText=$('#reviewText').value.trim().slice(0,1000);if(!reviewText){toast('후기 내용을 입력해주세요.');return;}e.target.dataset.submitting='1';const list=reviews();const review={id:`rev-${Date.now()}`,showId:reviewWork.id,text:reviewText,date:new Date().toISOString().slice(0,10)};list.unshift(review);storage.set('reviews',list);if(dbLoggedIn())dbPush(DB.insertReview(reviewToDb(review)).then(row=>{if(row?.id){const current=reviews();const target=current.find(r=>r.id===review.id);if(target){target.dbId=row.id;storage.set('reviews',current);}}}));const rewardText=rewardReview(list.length);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
+    $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.submitting)return;const reviewWork=workById($('#reviewWork').value);if(!reviewWork){toast('후기를 남길 작품을 검색해서 목록에서 선택해주세요.');$('#reviewWorkSearch')?.focus();return;}const reviewText=$('#reviewText').value.trim().slice(0,1000);if(!reviewText){toast('후기 내용을 입력해주세요.');return;}e.target.dataset.submitting='1';const list=reviews();const review={id:`rev-${Date.now()}`,showId:reviewWork.id,text:reviewText,date:new Date().toISOString().slice(0,10)};list.unshift(review);personalSet('reviews',list);if(dbLoggedIn())dbPush(DB.insertReview(reviewToDb(review)).then(row=>{if(row?.id){const current=reviews();const target=current.find(r=>r.id===review.id);if(target){target.dbId=row.id;personalSet('reviews',current);}}}));const rewardText=rewardReview(list.length);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
   }
 
   // ---------- 씬업 AI 검색 패널 (데이터 기반 매칭) ----------
@@ -10416,8 +10761,8 @@ ${parts}
       anySuccess = true;
       const dbWorks = favRows.filter(r => r.kind === 'work').map(r => r.target_id);
       const dbActors = favRows.filter(r => r.kind === 'actor').map(r => r.target_id);
-      const localFavWorks = storage.get('favorites', []);
-      const localFavActors = storage.get('favoriteActors', []);
+      const localFavWorks = personalGet('favorites', []);
+      const localFavActors = personalGet('favoriteActors', []);
       if (!favRows.length && !alreadyMigrated && (localFavWorks.length || localFavActors.length)) {
         const results = await Promise.all([
           ...localFavWorks.map(id => DB.addFavorite(uid, 'work', id)),
@@ -10425,8 +10770,8 @@ ${parts}
         ]);
         if (results.some(ok => !ok)) uploadFailed = true;
       } else {
-        storage.set('favorites', dbWorks);
-        storage.set('favoriteActors', dbActors);
+        personalSet('favorites', dbWorks);
+        personalSet('favoriteActors', dbActors);
       }
     }
     // 예매
@@ -10438,9 +10783,9 @@ ${parts}
           const row = await DB.insertReservation(reservationToDb(r));
           if (row?.id) r.dbId = row.id; else uploadFailed = true;
         }
-        storage.set('reservations', local);
+        personalSet('reservations', local);
       } else {
-        storage.set('reservations', [...resRows].reverse().map(row => ({
+        personalSet('reservations', [...resRows].reverse().map(row => ({
           id: row.id, dbId: row.id, showId: row.work_id, title: row.work_title || '',
           date: row.date || '', time: '', qty: Number(row.qty) || 1,
           seat: row.seat_grade || '', amount: Number(row.amount) || 0,
@@ -10457,9 +10802,9 @@ ${parts}
           const row = await DB.insertReview(reviewToDb(r));
           if (row?.id) r.dbId = row.id; else uploadFailed = true;
         }
-        storage.set('reviews', local);
+        personalSet('reviews', local);
       } else {
-        storage.set('reviews', [...revRows].reverse().map(row => ({
+        personalSet('reviews', [...revRows].reverse().map(row => ({
           id: row.id, dbId: row.id, showId: row.work_id, title: row.work_title || '',
           text: row.content || '', rating: Number(row.rating) || 0,
           date: String(row.created_at || '').slice(0, 10)
@@ -10475,9 +10820,9 @@ ${parts}
           const row = await DB.insertWatched(watchedToDb(r));
           if (row?.id) r.dbId = row.id; else uploadFailed = true;
         }
-        storage.set('watchedRecords', local);
+        personalSet('watchedRecords', local);
       } else {
-        storage.set('watchedRecords', [...watchedRows].reverse().map(row => ({
+        personalSet('watchedRecords', [...watchedRows].reverse().map(row => ({
           id: row.id, dbId: row.id, workId: row.work_id, title: row.work_title || '',
           date: row.watched_date || '', venue: row.venue || '', seat: row.seat || '',
           rating: Number(row.rating) || 0, comment: row.comment || ''
@@ -10707,7 +11052,12 @@ ${parts}
     checkUnreadNotificationBanner();
     $('#profileBtn').addEventListener('click',()=>{ if(getUser()) location.href='mypage.html'; else openAuth('login'); });
     $$('[data-close-overlay]').forEach(btn=>btn.addEventListener('click',()=>closeOneOverlay(btn.closest('.overlay'))));
-    $$('.overlay').forEach(overlay=>overlay.addEventListener('click',e=>{if(e.target===overlay)closeOneOverlay(overlay);}));
+    $$('.overlay').forEach(overlay=>overlay.addEventListener('click',e=>{
+      if(e.target!==overlay) return;
+      // 회원가입 중 바깥 빈 곳을 눌러도 창이 꺼지지 않게 합니다. (닫기 버튼으로만 닫힘)
+      if(overlay.id==='authOverlay' && authMode==='signup') return;
+      closeOneOverlay(overlay);
+    }));
     document.addEventListener('keydown',e=>{
       const lightbox = $('#sceneupLightbox');
       if (lightbox && !lightbox.hidden) {
