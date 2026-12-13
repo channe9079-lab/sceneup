@@ -1309,6 +1309,7 @@ a.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
   background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;font-size:11px;font-weight:800;
   letter-spacing:.02em;line-height:1.35;white-space:nowrap;box-shadow:0 6px 16px rgba(37,99,235,.35)}
 .actor-cell .ring .student-badge{position:absolute;z-index:2;top:8px;left:8px}
+.rookie-badge{background:linear-gradient(135deg,#c084fc,#db2777);box-shadow:0 6px 16px rgba(219,39,119,.35)}
 .actor-cell .student-school{display:block;margin-top:3px;color:#7dd3fc;font-size:12px;font-weight:700;
   line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .strip-actor .strip-photo{position:relative;display:block;width:118px;height:118px;margin:0 auto}
@@ -3019,4 +3020,32 @@ fieldset.actor-customize-field{border:0;padding:0}
 @media(max-width:380px){
   .header-logout{padding:0 9px}
   .site-header .lang-switch select{max-width:78px;padding-left:8px}
+}
+
+/* 배우 대표작 카드 링크 · 미등록 작품 안내 (2026-12-13) */
+.work-item-link{align-items:center;min-height:76px;color:inherit}
+.work-item-link:focus-visible{outline:2px solid var(--purple2);outline-offset:3px}
+.work-item-main{flex:1;min-width:0;overflow-wrap:anywhere}
+.work-item-main .title{display:block}
+.work-item-status{display:block;margin-top:6px;color:var(--purple2);
+  font-size:12px;font-weight:750;line-height:1.35}
+.work-item-unregistered .work-item-status{color:rgba(245,245,247,.62)}
+.work-item-arrow{flex:none;margin-left:auto;color:var(--purple2);
+  font-size:24px;font-weight:500;line-height:1}
+.unregistered-work-wrap{padding-top:48px}
+.unregistered-work-wrap h2{font-size:clamp(34px,5vw,54px);line-height:1.12;
+  letter-spacing:-.045em;margin:8px 0 14px;overflow-wrap:anywhere}
+.unregistered-work-wrap .detail-lead{max-width:720px}
+.unregistered-work-notice .detail-actions{margin-top:24px}
+.unregistered-work-note{margin-bottom:20px}
+@media(max-width:880px){
+  .work-item-link{min-height:72px;padding:16px}
+  .unregistered-work-wrap{padding-top:34px}
+  .unregistered-work-notice .detail-actions .btn{min-height:48px}
+}
+@media(max-width:560px){
+  .work-item-link{gap:12px;padding:15px 14px}
+  .work-item-arrow{font-size:22px}
+  .unregistered-work-notice .detail-actions{flex-direction:column}
+  .unregistered-work-notice .detail-actions .btn{width:100%}
 }
