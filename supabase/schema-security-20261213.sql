@@ -638,3 +638,85 @@ begin
 end $$;
 
 notify pgrst, 'reload schema';
+
+-- ------------------------------------------------------------
+-- 14. 후기·문의 도배 방지 (2026-12-14 추가)
+--     화면(app.js 후기 15초·문의 30초 쿨다운, 같은 내용 10분
+--     중복 차단)과 같은 기준을 서버에서도 적용합니다. 화면을
+--     우회한 직접 API 요청으로 후기 포인트·쿠폰을 반복 수령하거나
+--     관리자 문의함을 채우는 것을 막습니다.
+--     비회원 문의는 연락처(contact)가 같은 경우에만 중복으로 봅니다.
+-- ------------------------------------------------------------
+create or replace function public.sceneup_review_rate_limit()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.user_id is not null and exists (
+    select 1 from public.reviews r
+    where r.user_id = new.user_id
+      and r.created_at > now() - interval '15 seconds'
+  ) then
+    raise exception 'review_rate_limited' using errcode = 'P0001';
+  end if;
+  if new.user_id is not null and exists (
+    select 1 from public.reviews r
+    where r.user_id = new.user_id
+      and r.work_id = new.work_id
+      and coalesce(r.content, '') = coalesce(new.content, '')
+      and r.created_at > now() - interval '10 minutes'
+  ) then
+    raise exception 'review_duplicate' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+
+create or replace function public.sceneup_inquiry_rate_limit()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.user_id is not null and exists (
+    select 1 from public.inquiries i
+    where i.user_id = new.user_id
+      and i.created_at > now() - interval '30 seconds'
+  ) then
+    raise exception 'inquiry_rate_limited' using errcode = 'P0001';
+  end if;
+  if exists (
+    select 1 from public.inquiries i
+    where i.title = new.title
+      and i.body = new.body
+      and i.created_at > now() - interval '10 minutes'
+      and ((new.user_id is not null and i.user_id = new.user_id)
+        or (new.user_id is null and coalesce(new.contact, '') <> ''
+            and i.contact = new.contact))
+  ) then
+    raise exception 'inquiry_duplicate' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+
+do $$
+begin
+  if to_regclass('public.reviews') is not null then
+    execute 'drop trigger if exists reviews_rate_limit on public.reviews';
+    execute 'create trigger reviews_rate_limit
+             before insert on public.reviews
+             for each row execute function public.sceneup_review_rate_limit()';
+  end if;
+  if to_regclass('public.inquiries') is not null then
+    execute 'drop trigger if exists inquiries_rate_limit on public.inquiries';
+    execute 'create trigger inquiries_rate_limit
+             before insert on public.inquiries
+             for each row execute function public.sceneup_inquiry_rate_limit()';
+  end if;
+end $$;
+
+notify pgrst, 'reload schema';
