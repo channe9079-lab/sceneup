@@ -3352,3 +3352,16 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
   .analytics-stat-grid{grid-template-columns:1fr}
   .analytics-bar-label{transform:rotate(-38deg);transform-origin:top center}
 }
+
+/* About 광고 가격표 */
+.about-ads .ad-table-wrap{margin-top:26px;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:rgba(255,255,255,.03)}
+.ad-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14.5px}
+.ad-table th,.ad-table td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.08)}
+.ad-table thead th{color:#d8b4fe;font-size:12.5px;letter-spacing:.04em;background:rgba(162,89,230,.12)}
+.ad-table tbody tr:last-child td{border-bottom:0}
+.ad-table td strong{color:#fff;white-space:nowrap}
+.ad-notes{margin:18px 0 24px;padding-left:18px;color:var(--muted);line-height:1.8;font-size:14px}
+.ad-notes li+li{margin-top:4px}
+.about-ads .complete-actions{justify-content:flex-start}
+.about-ads .btn{min-height:44px}
+@media(max-width:560px){.ad-table{min-width:560px;font-size:13.5px}.ad-table th,.ad-table td{padding:14px}.about-ads .complete-actions .btn{width:100%}}
