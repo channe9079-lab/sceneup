@@ -40,6 +40,38 @@
               </select>
             </label>
           </div>
+          <fieldset class="form-field actor-type-field"><span>배우 구분</span>
+            <div class="choice-chips" role="radiogroup" aria-label="배우 구분">
+              <label class="choice-chip"><input type="radio" name="regActorType" value="pro" checked><span>프로 배우</span></label>
+              <label class="choice-chip"><input type="radio" name="regActorType" value="student"><span>대학생 배우</span></label>
+              <label class="choice-chip"><input type="radio" name="regActorType" value="rookie"><span>신인 배우</span></label>
+            </div>
+          </fieldset>
+          <div class="student-fields" id="studentFields" hidden>
+            <div class="form-row">
+              <label class="form-field"><span>학교명</span>
+                <input class="field" id="regSchool" type="text" placeholder="예: 한국예술종합학교" maxlength="40">
+              </label>
+              <label class="form-field"><span>학과</span>
+                <input class="field" id="regDepartment" type="text" placeholder="예: 연극원 연기과" maxlength="40">
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="form-field"><span>학년</span>
+                <select class="field" id="regGrade">
+                  <option value="">선택 안 함</option>
+                  <option value="1학년">1학년</option>
+                  <option value="2학년">2학년</option>
+                  <option value="3학년">3학년</option>
+                  <option value="4학년">4학년</option>
+                  <option value="5학년 이상">5학년 이상</option>
+                  <option value="휴학 중">휴학 중</option>
+                  <option value="졸업 예정">졸업 예정</option>
+                </select>
+              </label>
+              <p class="field-hint student-fields-hint">대학생 배우로 등록하면 프로필에 대학생 배지와 학교 정보가 표시됩니다. (선택 입력)</p>
+            </div>
+          </div>
           <div class="form-row">
             <label class="form-field"><span>생년월일</span>
               <input class="field" id="regBirth" type="date">
