@@ -301,6 +301,62 @@
     },
     deleteNotification: function (id) {
       return deleteRows('notifications', 'id', id, 'deleteNotification');
+    },
+
+    /* ---------- 배우 후원 ---------- */
+    // 정산 계좌 등록 여부만 확인 (계좌번호는 후원자에게 공개되지 않음)
+    checkDonationAccount: function (actorKey) {
+      if (!client) return Promise.resolve(null);
+      return Promise.resolve(client.rpc('donation_account_registered', { p_actor_key: actorKey }))
+        .then(function (res) {
+          if (res.error) { warn('checkDonationAccount', res.error); return null; }
+          return res.data === true;
+        }).catch(function (e) { warn('checkDonationAccount', e); return null; });
+    },
+    listMyDonationAccounts: function (userId) {
+      return selectRows(function (c) {
+        return c.from('actor_donation_accounts').select('*')
+          .eq('owner_user_id', userId)
+          .order('created_at', { ascending: false });
+      }, 'listMyDonationAccounts');
+    },
+    upsertDonationAccount: function (row) {
+      if (!client) return Promise.resolve(null);
+      return Promise.resolve(client.from('actor_donation_accounts')
+        .upsert(row, { onConflict: 'actor_key' }).select().single())
+        .then(function (res) {
+          if (res.error) { warn('upsertDonationAccount', res.error); return null; }
+          return res.data;
+        }).catch(function (e) { warn('upsertDonationAccount', e); return null; });
+    },
+    deleteDonationAccount: function (id) {
+      return deleteRows('actor_donation_accounts', 'id', id, 'deleteDonationAccount');
+    },
+    insertDonation: function (row) {
+      return insertRow('donations', row, 'insertDonation');
+    },
+    listSentDonations: function (userId) {
+      return selectRows(function (c) {
+        return c.from('donations').select('*')
+          .eq('donor_user_id', userId)
+          .order('created_at', { ascending: false });
+      }, 'listSentDonations');
+    },
+    listReceivedDonations: function (userId) {
+      return selectRows(function (c) {
+        return c.from('donations').select('*')
+          .eq('actor_owner_user_id', userId)
+          .order('created_at', { ascending: false });
+      }, 'listReceivedDonations');
+    },
+    listAllDonations: function () {
+      return selectRows(function (c) {
+        return c.from('donations').select('*')
+          .order('created_at', { ascending: false });
+      }, 'listAllDonations');
+    },
+    updateDonation: function (id, patch) {
+      return updateRows('donations', patch, 'id', id, 'updateDonation');
     }
   };
 

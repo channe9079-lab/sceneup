@@ -687,6 +687,491 @@
     requestAnimationFrame(() => panel.classList.add('open'));
     $('#noticeBtn')?.setAttribute('aria-expanded', 'true');
   }
+  // ---------- 배우 후원 ----------
+  // 실제 결제대행(PG)이 없어 계좌이체 안내 방식입니다.
+  // 후원 신청은 '입금 대기'로 기록되고, 입금 확인 후 배우/관리자가 완료 처리합니다.
+  // 수수료 1%는 정산 기록 기준값이며 입금액에서 자동 차감되지 않습니다.
+  const DONATION_FEE_RATE = 0.01;
+  const DONATION_MIN_AMOUNT = 1000;
+  const calcDonation = amount => {
+    const total = Math.max(0, Math.floor(Number(amount) || 0));
+    const fee = Math.floor(total * DONATION_FEE_RATE);
+    return { amount: total, fee, actorAmount: total - fee };
+  };
+  const donationStatusLabel = status =>
+    ({pending:'입금 대기', completed:'입금 확인', settled:'정산 완료', cancelled:'취소됨'}[status] || '입금 대기');
+  const localDonationAccounts = () => storage.get('donationAccounts', {});
+  const localDonations = () => storage.get('donations', []);
+  let donationAccountCache = {};
+  let myDonationAccountsCache = null;
+  let sentDonationsCache = null;
+  let receivedDonationsCache = null;
+  let adminDonationsCache = null;
+  let donationLoadAttempted = '';
+
+  function normalizeDonationAccount(row) {
+    if (!row) return null;
+    return {
+      id: row.id || '',
+      actorKey: row.actor_key || row.actorKey || '',
+      actorApplicationId: row.actor_application_id || row.actorApplicationId || '',
+      ownerUserId: row.owner_user_id || row.ownerUserId || '',
+      ownerEmail: row.owner_email || row.ownerEmail || '',
+      actorName: row.actor_name || row.actorName || '',
+      bankName: row.bank_name || row.bankName || '',
+      accountNumber: row.account_number || row.accountNumber || '',
+      accountHolder: row.account_holder || row.accountHolder || '',
+      consentPublic: row.consent_public ?? row.consentPublic ?? true,
+      isActive: row.is_active ?? row.isActive ?? true,
+      createdAt: row.created_at || row.createdAt || '',
+      updatedAt: row.updated_at || row.updatedAt || ''
+    };
+  }
+  function normalizeDonation(row) {
+    if (!row) return null;
+    const calc = calcDonation(row.amount);
+    return {
+      id: row.id || '',
+      donorUserId: row.donor_user_id || row.donorUserId || '',
+      donorEmail: row.donor_email || row.donorEmail || '',
+      donorName: row.donor_name || row.donorName || '',
+      actorApplicationId: row.actor_application_id || row.actorApplicationId || '',
+      actorKey: row.actor_key || row.actorKey || '',
+      actorName: row.actor_name || row.actorName || '',
+      actorOwnerUserId: row.actor_owner_user_id || row.actorOwnerUserId || '',
+      amount: calc.amount,
+      feeAmount: Number(row.fee_amount ?? row.feeAmount ?? calc.fee) || 0,
+      actorAmount: Number(row.actor_amount ?? row.actorAmount ?? calc.actorAmount) || 0,
+      message: row.message || '',
+      status: row.status || 'pending',
+      createdAt: row.created_at || row.createdAt || '',
+      completedAt: row.completed_at || row.completedAt || ''
+    };
+  }
+  const isMyActor = actor => !!actor && myCustomActors().some(a => a.id === actor.id);
+  function saveLocalDonationAccount(account) {
+    const all = localDonationAccounts();
+    if (account) all[account.actorKey] = account;
+    storage.set('donationAccounts', all);
+    if (account) donationAccountCache[account.actorKey] = account;
+  }
+  function removeLocalDonationAccount(actorKey) {
+    const all = localDonationAccounts();
+    delete all[actorKey];
+    storage.set('donationAccounts', all);
+    donationAccountCache[actorKey] = null;
+    if (myDonationAccountsCache) {
+      myDonationAccountsCache = myDonationAccountsCache.filter(a => a.actorKey !== actorKey);
+    }
+  }
+  async function fetchDonationAccount(actor) {
+    if (!actor) return null;
+    if (Object.prototype.hasOwnProperty.call(donationAccountCache, actor.id)) {
+      return donationAccountCache[actor.id];
+    }
+    let account = null;
+    if (dbLoggedIn() && DB.checkDonationAccount) {
+      const registered = await DB.checkDonationAccount(actor.id);
+      if (registered) account = {actorKey: actor.id, registered: true};
+    }
+    if (!account) {
+      const local = normalizeDonationAccount(localDonationAccounts()[actor.id]);
+      if (local && local.isActive && local.consentPublic) account = local;
+    }
+    donationAccountCache[actor.id] = account;
+    return account;
+  }
+  function myDonationAccountFor(actor) {
+    const fromCache = (myDonationAccountsCache || []).find(a => a.actorKey === actor?.id);
+    if (fromCache) return fromCache;
+    const local = normalizeDonationAccount(localDonationAccounts()[actor?.id]);
+    return local || donationAccountCache[actor?.id] || null;
+  }
+  async function loadMyDonationAccounts() {
+    if (!dbLoggedIn() || !DB.listMyDonationAccounts) return myDonationAccountsCache;
+    const rows = await DB.listMyDonationAccounts(dbUserId());
+    if (rows) {
+      myDonationAccountsCache = rows.map(normalizeDonationAccount).filter(Boolean);
+      myDonationAccountsCache.forEach(a => { donationAccountCache[a.actorKey] = a; });
+    }
+    return myDonationAccountsCache;
+  }
+  function mergeDonations(dbRows, localFilter) {
+    const byId = new Map();
+    localDonations().filter(localFilter).forEach(d => byId.set(d.id, normalizeDonation(d)));
+    (dbRows || []).map(normalizeDonation).filter(Boolean)
+      .forEach(d => byId.set(d.id, d));
+    return [...byId.values()]
+      .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  }
+  function sentDonations() {
+    const user = getUser();
+    if (sentDonationsCache) return sentDonationsCache;
+    return mergeDonations(null, d =>
+      (user && (d.donorEmail === user.email || d.donorUserId === user.id)));
+  }
+  function receivedDonations() {
+    const user = getUser();
+    if (receivedDonationsCache) return receivedDonationsCache;
+    const myIds = myCustomActors().map(a => a.id);
+    return mergeDonations(null, d =>
+      myIds.includes(d.actorKey) || (user && d.actorOwnerUserId === user.id));
+  }
+  function allDonationsForAdmin() {
+    if (adminDonationsCache) return adminDonationsCache;
+    return mergeDonations(null, () => true);
+  }
+  async function loadDonationsForPage() {
+    const user = getUser();
+    if (!user || !dbLoggedIn()) return false;
+    const key = `${page}:${user.email}:${adminTab}`;
+    if (donationLoadAttempted === key) return false;
+    donationLoadAttempted = key;
+    let changed = false;
+    const [accounts, sent, received, all] = await Promise.all([
+      DB.listMyDonationAccounts ? DB.listMyDonationAccounts(dbUserId()) : null,
+      DB.listSentDonations ? DB.listSentDonations(dbUserId()) : null,
+      DB.listReceivedDonations ? DB.listReceivedDonations(dbUserId()) : null,
+      (page === 'admin' && isAdminUser() && DB.listAllDonations)
+        ? DB.listAllDonations() : null
+    ]);
+    if (accounts) {
+      myDonationAccountsCache = accounts.map(normalizeDonationAccount).filter(Boolean);
+      myDonationAccountsCache.forEach(a => { donationAccountCache[a.actorKey] = a; });
+      changed = true;
+    }
+    if (sent) {
+      sentDonationsCache = mergeDonations(sent, d =>
+        d.donorEmail === user.email || d.donorUserId === user.id);
+      changed = true;
+    }
+    if (received) {
+      const myIds = myCustomActors().map(a => a.id);
+      receivedDonationsCache = mergeDonations(received, d =>
+        myIds.includes(d.actorKey) || d.actorOwnerUserId === user.id);
+      changed = true;
+    }
+    if (all) {
+      adminDonationsCache = mergeDonations(all, () => true);
+      changed = true;
+    }
+    return changed;
+  }
+  function donationAccountFormHTML(actor) {
+    const account = myDonationAccountFor(actor);
+    return `<form class="donation-account-form" data-donation-account-form="${esc(actor.id)}">
+      <div class="donation-account-head">
+        <div><strong>후원 정산 계좌</strong>
+        <p>${account ? '후원금의 99%가 이 계좌로 정산됩니다. 계좌 정보는 후원자에게 공개되지 않아요.' : '후원금의 99%를 정산받을 계좌를 등록해주세요.'}</p></div>
+        ${account ? '<span class="status-badge status-approved">등록됨</span>' : '<span class="status-badge status-pending">미등록</span>'}
+      </div>
+      <div class="donation-account-grid">
+        <label class="form-field"><span>은행명</span>
+          <input class="field don-bank" type="text" maxlength="30" placeholder="예: 국민은행" value="${esc(account?.bankName || '')}" required></label>
+        <label class="form-field"><span>계좌번호</span>
+          <input class="field don-number" type="text" inputmode="numeric" maxlength="30" placeholder="숫자와 - 만 입력" value="${esc(account?.accountNumber || '')}" required></label>
+        <label class="form-field"><span>예금주</span>
+          <input class="field don-holder" type="text" maxlength="30" placeholder="예: 홍길동" value="${esc(account?.accountHolder || '')}" required></label>
+      </div>
+      <label class="check-row donation-consent">
+        <input class="don-consent" type="checkbox" ${account?.consentPublic ? 'checked' : ''}>
+        <span>씬업이 후원금 정산을 위해 이 계좌 정보를 보관·이용하는 것에 동의합니다. <strong>(필수)</strong></span>
+      </label>
+      <p class="field-hint">후원금은 씬업 운영 계좌로 수령한 뒤 수수료 1%를 제외한 99%가 이 계좌로 정산됩니다. 현재 후원 기능은 준비 중이라 실제 돈이 오가지 않습니다.</p>
+      <p class="form-error don-error" role="alert"></p>
+      <div class="donation-account-actions">
+        ${account ? `<button class="btn btn-small btn-danger" type="button" data-donation-account-delete="${esc(actor.id)}">계좌 삭제</button>` : ''}
+        <button class="btn btn-small btn-purple" type="submit">${account ? '계좌 수정 저장' : '정산 계좌 등록'}</button>
+      </div>
+    </form>`;
+  }
+  function bindDonationAccountForms(root = document) {
+    $$('[data-donation-account-form]', root).forEach(form => {
+      if (form.dataset.bound) return;
+      form.dataset.bound = '1';
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const actor = actorById(form.dataset.donationAccountForm)
+          || myCustomActors().find(a => a.id === form.dataset.donationAccountForm);
+        const err = form.querySelector('.don-error');
+        const bankName = form.querySelector('.don-bank').value.trim();
+        const accountNumber = form.querySelector('.don-number').value.trim();
+        const accountHolder = form.querySelector('.don-holder').value.trim();
+        const consent = form.querySelector('.don-consent').checked;
+        if (!actor) { err.textContent = '배우 프로필을 찾을 수 없습니다.'; return; }
+        if (!bankName || !accountHolder) { err.textContent = '은행명과 예금주를 입력해주세요.'; return; }
+        if (!/^[0-9-]{8,30}$/.test(accountNumber) || accountNumber.replace(/\D/g, '').length < 8) {
+          err.textContent = '계좌번호를 숫자와 - 로 정확히 입력해주세요.'; return;
+        }
+        if (!consent) { err.textContent = '정산 계좌 등록·이용 동의가 필요합니다.'; return; }
+        const user = getUser();
+        const existing = myDonationAccountFor(actor);
+        const account = {
+          id: existing?.id || `don-acct-${Date.now().toString(36)}`,
+          actorKey: actor.id,
+          actorApplicationId: isDbId(actor.id) ? actor.id : '',
+          ownerUserId: dbUserId() || user?.id || '',
+          ownerEmail: user?.email || '',
+          actorName: actor.name,
+          bankName, accountNumber, accountHolder,
+          consentPublic: true, isActive: true,
+          createdAt: existing?.createdAt || new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        let serverSaved = false;
+        if (dbLoggedIn() && isDbId(actor.id) && DB.upsertDonationAccount) {
+          const row = await DB.upsertDonationAccount({
+            actor_application_id: actor.id,
+            actor_key: actor.id,
+            owner_user_id: dbUserId(),
+            owner_email: user?.email || '',
+            actor_name: actor.name,
+            bank_name: bankName,
+            account_number: accountNumber,
+            account_holder: accountHolder,
+            consent_public: true,
+            is_active: true
+          });
+          if (row?.id) { account.id = row.id; serverSaved = true; }
+        }
+        saveLocalDonationAccount(account);
+        if (myDonationAccountsCache) {
+          myDonationAccountsCache = [account,
+            ...myDonationAccountsCache.filter(a => a.actorKey !== account.actorKey)];
+        }
+        toast(dbLoggedIn() && isDbId(actor.id) && !serverSaved
+          ? '이 기기에 저장했습니다. 서버 저장은 연결 후 다시 확인해주세요.'
+          : '정산 계좌가 등록됐습니다. 후원 기능이 열리면 정산에 사용됩니다.');
+        if (page === 'mypage') renderMypage();
+        else if (page === 'edit-profile') bindEditProfileDonationAccount(actor);
+      });
+    });
+    $$('[data-donation-account-delete]', root).forEach(btn => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', async () => {
+        const actorId = btn.dataset.donationAccountDelete;
+        const actor = actorById(actorId) || myCustomActors().find(a => a.id === actorId);
+        if (!confirm(`${actor?.name || '이 배우'} 정산 계좌를 삭제할까요? 후원금을 정산받을 수 없게 됩니다.`)) return;
+        const account = actor ? myDonationAccountFor(actor) : null;
+        if (dbLoggedIn() && account && isDbId(account.id) && DB.deleteDonationAccount) {
+          await DB.deleteDonationAccount(account.id);
+        }
+        removeLocalDonationAccount(actorId);
+        toast('정산 계좌를 삭제했습니다.');
+        if (page === 'mypage') renderMypage();
+        else if (page === 'edit-profile' && actor) bindEditProfileDonationAccount(actor);
+      });
+    });
+  }
+  function bindEditProfileDonationAccount(actor) {
+    let section = $('#donationAccountSection');
+    const form = $('#registerForm');
+    if (!form || !actor) return;
+    if (!section) {
+      section = document.createElement('section');
+      section.id = 'donationAccountSection';
+      section.className = 'panel donation-account-panel';
+      form.insertAdjacentElement('afterend', section);
+    }
+    section.innerHTML = `<div class="panel-head"><div>
+      <p class="eyebrow">Donation</p><h2>후원 정산 계좌 등록</h2></div></div>
+      <p class="panel-note">배우 본인이 직접 등록하는 정산받을 계좌입니다. 후원자에게 공개되지 않으며, 후원금의 99%가 이 계좌로 정산됩니다.</p>
+      ${donationAccountFormHTML(actor)}`;
+    bindDonationAccountForms(section);
+  }
+  function donationItemHTML(d, mode) {
+    const status = d.status || 'pending';
+    const actions = [];
+    if (status === 'pending' && mode === 'admin') {
+      actions.push(`<button class="btn btn-small btn-purple" type="button" data-donation-status="completed" data-donation-id="${esc(d.id)}">운영 계좌 입금 확인</button>`);
+    }
+    if (status === 'completed' && mode === 'admin') {
+      actions.push(`<button class="btn btn-small btn-purple" type="button" data-donation-status="settled" data-donation-id="${esc(d.id)}">배우 정산 완료 처리</button>`);
+    }
+    if (status === 'pending') {
+      actions.push(`<button class="btn btn-small btn-danger" type="button" data-donation-status="cancelled" data-donation-id="${esc(d.id)}">취소</button>`);
+    }
+    const title = mode === 'sent'
+      ? `${esc(d.actorName)} 배우님께 후원`
+      : `${esc(d.donorName || '팬')}님의 후원${mode === 'admin' ? ` → ${esc(d.actorName)} 배우` : ''}`;
+    return `<article class="donation-item">
+      <div class="donation-item-main">
+        <div class="donation-item-head"><h3>${title}</h3>
+          <span class="status-badge status-${(status === 'completed' || status === 'settled') ? 'approved' : status === 'cancelled' ? 'rejected' : 'pending'}">${donationStatusLabel(status)}</span></div>
+        <p class="donation-amount"><strong>${money(d.amount)}</strong>
+          <span>수수료 1% ${money(d.feeAmount)} · 배우 수령액 ${money(d.actorAmount)}</span></p>
+        ${d.message ? `<p class="donation-message">“${esc(d.message)}”</p>` : ''}
+        <p class="donation-date">${fmtDateTime(d.createdAt)}${mode === 'admin' && d.donorEmail ? ` · ${esc(d.donorEmail)}` : ''}</p>
+      </div>
+      ${actions.length ? `<div class="list-actions donation-actions">${actions.join('')}</div>` : ''}
+    </article>`;
+  }
+  function bindDonationActions(root = document) {
+    $$('[data-donation-status]', root).forEach(btn => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => updateDonationStatus(btn.dataset.donationId, btn.dataset.donationStatus));
+    });
+  }
+  async function updateDonationStatus(id, status) {
+    if (status === 'cancelled' && !confirm('이 후원을 취소로 처리할까요?')) return;
+    const patch = d => d.id === id
+      ? {...d, status, completedAt: (status === 'completed' || status === 'settled') ? new Date().toISOString() : (d.completedAt || '')} : d;
+    storage.set('donations', localDonations().map(d => patch(normalizeDonation(d))));
+    if (sentDonationsCache) sentDonationsCache = sentDonationsCache.map(patch);
+    if (receivedDonationsCache) receivedDonationsCache = receivedDonationsCache.map(patch);
+    if (adminDonationsCache) adminDonationsCache = adminDonationsCache.map(patch);
+    if (dbLoggedIn() && isDbId(id) && DB.updateDonation) {
+      await DB.updateDonation(id, {
+        status,
+        completed_at: (status === 'completed' || status === 'settled') ? new Date().toISOString() : null,
+        settled_at: status === 'settled' ? new Date().toISOString() : null
+      });
+    }
+    toast(status === 'settled' ? '배우 정산 완료로 처리했습니다.' : status === 'completed' ? '운영 계좌 입금을 확인했습니다.' : '후원을 취소로 처리했습니다.');
+    if (page === 'mypage') renderMypage();
+    if (page === 'admin') renderAdmin();
+  }
+  function donationPanelHTML() {
+    const sent = sentDonations();
+    const received = receivedDonations();
+    const showReceived = myCustomActors().length > 0 || received.length > 0;
+    return `<section class="panel donation-panel" id="myDonationPanel">
+      <div class="panel-head"><div><p class="eyebrow">Donation</p><h2>후원 내역</h2></div>
+      <span class="count">보낸 후원 ${sent.length}건${showReceived ? ` · 받은 후원 ${received.length}건` : ''}</span></div>
+      <p class="panel-note">후원 기능은 아직 준비 중입니다. 열리면 후원금은 씬업 운영 계좌로 수령한 뒤 수수료 1%를 제외한 99%가 배우 정산 계좌로 정산됩니다. 지금은 실제 돈이 오가지 않습니다.</p>
+      <h3 class="donation-subhead">내가 보낸 후원</h3>
+      ${sent.length ? `<div class="donation-list">${sent.map(d => donationItemHTML(d, 'sent')).join('')}</div>`
+        : '<div class="empty-state"><p>아직 보낸 후원이 없습니다.<br>좋아하는 배우 프로필에서 후원하기를 눌러보세요.</p><a class="btn btn-small btn-ghost" href="actors.html">배우 둘러보기</a></div>'}
+      ${showReceived ? `<h3 class="donation-subhead">내가 받은 후원</h3>
+      ${received.length ? `<div class="donation-list">${received.map(d => donationItemHTML(d, 'received')).join('')}</div>`
+        : '<div class="empty-state"><p>아직 받은 후원이 없습니다. 정산 계좌를 등록해두면 후원 기능이 열릴 때 바로 정산받을 수 있어요.</p></div>'}` : ''}
+    </section>`;
+  }
+  function closeDonationModal() {
+    const overlay = $('#donationOverlay');
+    if (overlay) closeOneOverlay(overlay);
+  }
+  async function copyDonationAccount(account) {
+    const text = `${account.bankName} ${account.accountNumber} ${account.accountHolder}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('계좌 정보를 복사했습니다.');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('계좌 정보를 복사했습니다.'); }
+      catch { toast('복사에 실패했습니다. 계좌번호를 직접 입력해주세요.'); }
+      ta.remove();
+    }
+  }
+  async function openDonationModal(actorId) {
+    const actor = actorById(actorId)
+      || myCustomActors().find(a => a.id === actorId)
+      || (String(actorId).startsWith('cast:')
+        ? {id: actorId, name: String(actorId).slice(5)} : null);
+    if (!actor) return;
+    if (!getUser()) {
+      requireAuth(`${actor.name} 배우님께 후원하려면 회원가입이 필요해요.`,
+        () => openDonationModal(actorId));
+      return;
+    }
+    let overlay = $('#donationOverlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'donationOverlay';
+      overlay.className = 'overlay donation-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', '배우 후원하기');
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeDonationModal(); });
+    }
+    overlay.innerHTML = `<div class="modal-card donation-card">
+      <button class="modal-close" type="button" data-donation-close aria-label="닫기">×</button>
+      <p class="eyebrow">Donation</p><h2>${esc(actor.name)} 배우님께 후원하기</h2>
+      <p class="muted">후원 계좌를 확인하고 있어요…</p></div>`;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    overlay.querySelector('[data-donation-close]')
+      .addEventListener('click', closeDonationModal);
+
+    const account = await fetchDonationAccount(actor);
+    if (!overlay.classList.contains('open')) return;
+    if (!account) {
+      overlay.innerHTML = `<div class="modal-card donation-card">
+        <button class="modal-close" type="button" data-donation-close aria-label="닫기">×</button>
+        <span class="complete-icon donation-empty-icon" aria-hidden="true">♡</span>
+        <p class="eyebrow">Donation</p>
+        <h2>${esc(actor.name)} 배우님께서 아직 정산 계좌를 등록하지 않으셨습니다.</h2>
+        <p class="muted">배우 본인이 정산 계좌를 등록하면 후원 기능이 열릴 때 이곳에서 메시지와 함께 후원할 수 있어요.</p>
+        <div class="complete-actions">
+          ${isMyActor(actor)
+            ? `<a class="btn btn-purple" href="edit-profile.html?id=${encodeURIComponent(actor.id)}">내 정산 계좌 등록하기</a>`
+            : '<button class="btn btn-purple" type="button" data-donation-close>확인</button>'}
+        </div></div>`;
+      $$('[data-donation-close]', overlay).forEach(btn =>
+        btn.addEventListener('click', closeDonationModal));
+      return;
+    }
+
+    const example = calcDonation(10000);
+    overlay.innerHTML = `<div class="modal-card donation-card">
+      <button class="modal-close" type="button" data-donation-close aria-label="닫기">×</button>
+      <span class="complete-icon donation-empty-icon" aria-hidden="true">♡</span>
+      <p class="eyebrow">Donation</p>
+      <h2>후원 기능은 아직 준비 중입니다.</h2>
+      <p class="muted">${esc(actor.name)} 배우님께 응원 메시지와 함께 후원하는 기능을 곧 열 예정이에요.<br>
+      지금은 실제 후원이나 입금이 진행되지 않습니다.</p>
+      <div class="donation-summary" aria-label="후원 정산 예시">
+        <div><span>예시 후원금</span><strong>${money(example.amount)}</strong></div>
+        <div><span>씬업 운영 수수료 (1%)</span><strong>${money(example.fee)}</strong></div>
+        <div class="donation-summary-total"><span>배우 정산액 (99%)</span><strong>${money(example.actorAmount)}</strong></div>
+      </div>
+      <p class="donation-note">열리면 후원금은 씬업 운영 계좌로 수령한 뒤, 입금 확인 후 수수료 1%를 제외한 99%가 배우님의 정산 계좌로 정산됩니다.</p>
+      <div class="complete-actions">
+        <button class="btn btn-purple" type="button" data-donation-close>확인</button>
+      </div></div>`;
+    $$('[data-donation-close]', overlay).forEach(btn =>
+      btn.addEventListener('click', closeDonationModal));
+  }
+
+  // ---------- 인트로 스플래시 ----------
+  // 첫 진입 시 보라빛 로고가 부드럽게 떠오른 뒤 홈이 드러납니다.
+  // 같은 세션 재방문은 생략, 클릭하면 바로 건너뛰기, reduced-motion 존중.
+  function showSplashIntro() {
+    if (page !== 'home') return;
+    try {
+      if (sessionStorage.getItem('sceneup:introShown')) return;
+      sessionStorage.setItem('sceneup:introShown', '1');
+    } catch {}
+    const reduced = window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const splash = document.createElement('div');
+    splash.id = 'sceneupSplash';
+    splash.className = 'sceneup-splash';
+    splash.setAttribute('role', 'presentation');
+    splash.setAttribute('aria-hidden', 'true');
+    splash.innerHTML = `<div class="splash-glow" aria-hidden="true"></div>
+      <div class="splash-logo">scene <span>up</span></div>
+      <p class="splash-tagline">공연과 배우, 그리고 당신의 취향을 연결합니다</p>`;
+    document.body.appendChild(splash);
+    document.body.classList.add('splash-active');
+    let dismissed = false;
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      splash.classList.add('splash-out');
+      document.body.classList.remove('splash-active');
+      setTimeout(() => splash.remove(), reduced ? 60 : 520);
+    };
+    splash.addEventListener('click', dismiss);
+    requestAnimationFrame(() => splash.classList.add('splash-in'));
+    setTimeout(dismiss, reduced ? 350 : 1850);
+  }
+
   function toast(message) {
     let el = $('.toast');
     if (!el) { el = document.createElement('div'); el.className='toast'; document.body.appendChild(el); }
@@ -1475,6 +1960,7 @@
               <div><dt>프로필</dt><dd>정보 준비 중</dd></div>
             </dl>
             <div class="actor-actions">
+              <button class="btn btn-purple" data-donate-cast="${esc(name)}">♡ 후원하기</button>
               <a class="btn btn-ghost" href="register.html">배우 등록 신청하기</a>
               <a class="btn btn-ghost" href="actors.html">배우 목록 보기</a>
             </div>
@@ -1492,6 +1978,8 @@
     $$('[data-close-overlay]', $('#actorOverlay')).forEach(btn => btn.addEventListener('click', () => closeOneOverlay($('#actorOverlay'))));
     bindDetailLinks($('#actorOverlay'));
     bindActorGallery({name, works: works.map(w => [workYear(w), w.title, roleOf(w)])}, $('#actorOverlay'));
+    $$('[data-donate-cast]', $('#actorOverlay')).forEach(btn =>
+      btn.addEventListener('click', () => openDonationModal('cast:' + btn.dataset.donateCast)));
   }
   function detailSection(title, body) {
     return body ? `<section class="detail-section"><h3>${title}</h3>${body}</section>` : '';
@@ -1525,7 +2013,7 @@
   }
   // 5축 레이더 차트 (외부 라이브러리 없이 SVG로 그림)
   function radarChartHTML(axes) {
-    const cx = 130, cy = 118, R = 82;
+    const cx = 160, cy = 122, R = 80;
     const point = (i, ratio) => {
       const angle = -Math.PI / 2 + i * (Math.PI * 2 / axes.length);
       return [cx + R * ratio * Math.cos(angle), cy + R * ratio * Math.sin(angle)];
@@ -1533,15 +2021,15 @@
     const ring = ratio => axes.map((_, i) => point(i, ratio).map(v => v.toFixed(1)).join(',')).join(' ');
     const shape = axes.map((axis, i) => point(i, Math.max(0.06, axis.value / 100)).map(v => v.toFixed(1)).join(',')).join(' ');
     const labels = axes.map((axis, i) => {
-      const [x, y] = point(i, 1.22);
+      const [x, y] = point(i, 1.18);
       const anchor = x < cx - 18 ? 'end' : x > cx + 18 ? 'start' : 'middle';
-      return `<text class="ai-radar-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}">${esc(axis.label)} <tspan class="ai-radar-value">${axis.value}</tspan></text>`;
+      return `<text class="ai-radar-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle">${esc(axis.label)} <tspan class="ai-radar-value">${axis.value}</tspan></text>`;
     }).join('');
     const dots = axes.map((axis, i) => {
       const [x, y] = point(i, Math.max(0.06, axis.value / 100));
       return `<circle class="ai-radar-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5"/>`;
     }).join('');
-    return `<svg class="ai-radar" viewBox="0 0 260 238" role="img" aria-label="${axes.map(a => `${a.label} ${a.value}점`).join(', ')}">
+    return `<svg class="ai-radar" viewBox="0 0 320 252" role="img" aria-label="${axes.map(a => `${a.label} ${a.value}점`).join(', ')}">
       <defs><linearGradient id="aiRadarGrad" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="rgba(191,90,242,.55)"/><stop offset="1" stop-color="rgba(236,72,153,.35)"/>
       </linearGradient></defs>
@@ -2064,6 +2552,7 @@
         <button class="detail-back" data-close-overlay aria-label="뒤로가기">← 뒤로</button>
         <strong class="detail-topbar-title">${esc(actor.name)}</strong>
         <span class="detail-topbar-actions">
+          <button class="btn btn-small btn-ghost" data-donate-actor="${esc(actor.id)}">♡ 후원하기</button>
           <button class="btn btn-small btn-purple" id="actorFavBtn">${fav ? '♥ 최애 배우' : '♡ 최애로 등록'}</button>
         </span>
       </div>
@@ -2079,8 +2568,10 @@
             <dl class="info-table">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
             <div class="actor-actions">
               <button class="btn btn-purple" data-actor-fav>${fav ? '♥ 최애 배우' : '♡ 최애로 등록'}</button>
+              <button class="btn btn-ghost donation-open-btn" data-donate-actor="${esc(actor.id)}">♡ 후원하기</button>
               <a class="btn btn-ghost" href="genres.html">공연 보러 가기</a>
             </div>
+            <p class="donation-profile-note">응원 메시지와 함께 후원하는 기능이 준비 중이에요.</p>
           </div>
         </div>
         ${actorGalleryHTML(actor)}
@@ -2105,6 +2596,8 @@
       btn.addEventListener('click', () => { if (toggleFavoriteActor(id)) syncFavButtons(); }));
     bindDetailLinks($('#actorOverlay'));
     bindActorGallery(actor, $('#actorOverlay'));
+    $$('[data-donate-actor]', $('#actorOverlay')).forEach(btn =>
+      btn.addEventListener('click', () => openDonationModal(btn.dataset.donateActor)));
   }
 
   function openShow(id) {
@@ -2657,6 +3150,12 @@
       reader.readAsDataURL(file);
     });
 
+    if (isEdit && existing) {
+      bindEditProfileDonationAccount(existing);
+      loadDonationsForPage().then(changed => {
+        if (changed) bindEditProfileDonationAccount(existing);
+      }).catch(() => {});
+    }
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('#registerError'); err.textContent = '';
@@ -2859,7 +3358,7 @@
     }
     const stats = adminStats();
     const tabs = [['dashboard','대시보드'],['reviews',`등록 검토${stats.pending ? ` (${stats.pending})` : ''}`],
-      ['actors','배우 관리'],['works','공연·영화'],['activity','예매·후기'],['notifications','알림 보내기'],['data','데이터·설정']];
+      ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['activity','예매·후기'],['notifications','알림 보내기'],['data','데이터·설정']];
     root.innerHTML = `
       <div class="admin-toolbar">
         <nav class="admin-tabs" aria-label="관리자 메뉴">${tabs.map(([id,label]) =>
@@ -2942,6 +3441,25 @@
             <p class="admin-work-stats">찜 ${favCount} · 예매 ${resCount}건 · 후기 ${reviewCount}개</p>
             <button class="btn btn-small btn-ghost" data-admin-open-work="${esc(w.id)}">상세 보기</button></div></article>`;
         }).join('')}</div>${!works.length ? '<div class="empty-state"><p>검색 결과가 없습니다.</p></div>' : ''}</section>`;
+    }
+    if (adminTab === 'donations') {
+      const list = allDonationsForAdmin();
+      const completed = list.filter(d => d.status === 'completed' || d.status === 'settled');
+      const pending = list.filter(d => d.status === 'pending');
+      const sum = (rows, key) => rows.reduce((total, d) => total + (Number(d[key]) || 0), 0);
+      const cards = [
+        ['후원 신청', `${list.length}건`, `입금 대기 ${pending.length}건`],
+        ['입금 확인액', money(sum(completed, 'amount')) || '0원', `완료 ${completed.length}건`],
+        ['수수료 합계 (1%)', money(sum(completed, 'feeAmount')) || '0원', `대기 포함 ${money(sum(list.filter(d => d.status !== 'cancelled'), 'feeAmount')) || '0원'}`],
+        ['배우 수령액 합계', money(sum(completed, 'actorAmount')) || '0원', '입금 완료 기준']
+      ];
+      return `<section class="admin-stat-grid donation-stat-grid">${cards.map(([label,value,sub]) =>
+        `<article class="admin-stat-card"><span>${label}</span><strong>${value}</strong><small>${sub}</small></article>`).join('')}</section>
+        <section class="panel admin-panel"><div class="panel-head"><h2>후원 내역</h2><span class="count">${list.length}건</span></div>
+        <p class="panel-note">후원 기능은 아직 준비 중이라 실제 돈이 오가지 않습니다. 활성화 후 흐름은 운영 계좌 수령 → 입금 확인 → 배우 정산(99%) → 수수료(1%) 순서입니다.</p>
+        ${list.length ? `<div class="donation-list">${list.map(d => donationItemHTML(d, 'admin')).join('')}</div>`
+          : '<div class="empty-state"><p>아직 후원 내역이 없습니다.</p></div>'}
+        </section>`;
     }
     if (adminTab === 'notifications') {
       const accounts = Object.values(storage.get('accounts', {}));
@@ -3065,6 +3583,10 @@
   }
   function bindAdminContent() {
     const root = $('#adminContent'); if (!root) return;
+    bindDonationActions(root);
+    if (adminTab === 'donations') {
+      loadDonationsForPage().then(changed => { if (changed && page === 'admin' && adminTab === 'donations') renderAdmin(); }).catch(() => {});
+    }
     $$('[data-admin-go]', root).forEach(btn => btn.addEventListener('click', () => { adminTab = btn.dataset.adminGo; renderAdmin(); }));
     const notifType = $('#notifTargetType', root);
     const syncNotifTarget = () => {
@@ -3731,9 +4253,11 @@
       ${myActors.length?`<section class="panel my-artist-panel" id="myArtistPanel">
         <div class="panel-head"><div><p class="eyebrow">My Artist</p><h2>내 배우 프로필</h2></div><span class="count">신청 ${myActors.length}명</span></div>
         <p class="panel-note">배우 등록 신청 상태와 공개 프로필을 관리할 수 있습니다. 승인된 배우의 일반 정보 수정은 즉시 반영되고, 이름·사진 변경은 관리자 재검토 후 공개됩니다.</p>
-        ${myActors.map(a=>{const st=actorStatus(a);return `<div class="list-item my-artist-item"><div class="list-main"><img class="thumb actor-thumb" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a)?` · ${esc(studentInfoText(a))}`:''} · ${esc(a.role||'')}${a.agency?` · ${esc(a.agency)}`:''}</p>${st==='rejected'?`<p class="reject-reason">반려 사유: ${esc(a.rejectionReason||'사유가 입력되지 않았습니다.')}</p>`:''}${st==='pending'?'<p>관리자 검토 후 배우 목록에 공개됩니다.</p>':''}</div></div><span class="list-actions">${st==='approved'?`<a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">공개 프로필 보기</a>`:''}<a class="btn btn-small btn-purple" href="edit-profile.html?id=${encodeURIComponent(a.id)}">${st==='approved'?'프로필 수정':st==='rejected'?'수정 후 다시 제출':'신청 내용 수정'}</a><button class="btn btn-small btn-danger" data-delete-actor="${esc(a.id)}">삭제</button></span></div>`}).join('')}
+        ${myActors.map(a=>{const st=actorStatus(a);return `<div class="my-artist-block"><div class="list-item my-artist-item"><div class="list-main"><img class="thumb actor-thumb" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a)?` · ${esc(studentInfoText(a))}`:''} · ${esc(a.role||'')}${a.agency?` · ${esc(a.agency)}`:''}</p>${st==='rejected'?`<p class="reject-reason">반려 사유: ${esc(a.rejectionReason||'사유가 입력되지 않았습니다.')}</p>`:''}${st==='pending'?'<p>관리자 검토 후 배우 목록에 공개됩니다.</p>':''}</div></div><span class="list-actions">${st==='approved'?`<a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">공개 프로필 보기</a>`:''}<a class="btn btn-small btn-purple" href="edit-profile.html?id=${encodeURIComponent(a.id)}">${st==='approved'?'프로필 수정':st==='rejected'?'수정 후 다시 제출':'신청 내용 수정'}</a><button class="btn btn-small btn-danger" data-delete-actor="${esc(a.id)}">삭제</button></span></div>${donationAccountFormHTML(a)}</div>`}).join('')}
         <div class="my-account-row"><p>새 배우를 더 신청할 수 있어요.</p><a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a></div>
       </section>`:''}
+
+      ${donationPanelHTML()}
 
       <div class="my-layout">
         <div class="my-main-column">
@@ -3805,6 +4329,9 @@
         </aside>
       </div>`;
     bindShowCards(root);
+    bindDonationAccountForms(root);
+    bindDonationActions(root);
+    loadDonationsForPage().then(changed => { if (changed && page === 'mypage') renderMypage(); }).catch(() => {});
     $$('[data-notification]', root).forEach(btn => btn.addEventListener('click', () => {
       markNotificationRead(btn.dataset.notification); renderMypage();
     }));
@@ -5405,6 +5932,7 @@
     if (initialized) return; initialized = true;
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
     document.body.insertAdjacentHTML('beforeend', footerHTML());
+    showSplashIntro();
     initAiPanel();
     $('#searchOpenBtn').addEventListener('click',()=>{renderSearchKeywords();openOverlay('#searchOverlay');setTimeout(()=>$('#searchInput').focus(),50);});
     $('#noticeBtn').addEventListener('click', toggleNotificationPanel);
