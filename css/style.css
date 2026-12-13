@@ -2040,3 +2040,140 @@ body.splash-active{overflow:hidden}
   .detail-topbar-actions{display:flex;gap:6px;flex:none}
   .detail-topbar-actions .btn-small{padding:0 10px;font-size:12.5px}
 }
+
+/* ---------- 알림 펼침 보기 (클릭해도 페이지 이동 없음) ---------- */
+.notif-banner{cursor:default}
+.notif-banner-open{display:flex;flex-direction:column;gap:1px;width:100%;min-width:0;min-height:44px;
+  text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.notif-banner.expanded .notif-banner-body{display:block;-webkit-line-clamp:unset;overflow:visible;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.notif-banner-close{flex:none;width:44px;height:44px;align-self:flex-start;border-radius:12px;
+  background:none;border:0;color:rgba(245,245,247,.7);font-size:22px;line-height:1;cursor:pointer}
+.notif-banner-close:hover{background:rgba(255,255,255,.1);color:#fff}
+.notif-banner-detail{display:block}
+.notif-detail{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  width:100%;padding:10px 14px 12px 34px}
+.notif-detail small{color:var(--muted);font-size:12px}
+.notif-go-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
+  background:rgba(191,90,242,.18);border:1px solid rgba(191,90,242,.45);color:#e9d5ff;
+  font-size:13px;font-weight:750;text-decoration:none}
+.notif-go-btn:hover{background:rgba(191,90,242,.3)}
+.notif-banner .notif-detail{padding:8px 0 2px}
+.notif-panel-item{flex-wrap:wrap}
+.notif-panel-body{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notif-panel-item.expanded .notif-panel-body{display:block;-webkit-line-clamp:unset;overflow:visible;
+  white-space:pre-wrap}
+.notice-item{flex-wrap:wrap}
+.notice-body{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notice-item.expanded .notice-body{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:pre-wrap}
+.notice-item .notif-detail{padding-left:20px}
+@media(max-width:560px){
+  .notif-detail{padding-left:14px}
+  .notice-item .notif-detail{padding-left:14px}
+}
+
+/* ---------- 관람 탑승권 재디자인 (절취선·스텁·작품 테마) ---------- */
+.boarding-ticket{display:block;background:#fbfbfd;color:#1d1d1f;border-radius:22px;overflow:hidden;
+  box-shadow:0 20px 48px rgba(0,0,0,.34)}
+.boarding-ticket:before{display:none}
+.ticket-topbar{display:flex;align-items:center;gap:14px;padding:14px 20px;color:#fff;position:relative;
+  background:linear-gradient(100deg,var(--ticket-theme,#17102c),var(--ticket-accent,#bf5af2))}
+.ticket-airline{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.ticket-airline strong{font-size:19px;font-weight:850;letter-spacing:.14em}
+.ticket-airline small{font-size:10.5px;font-weight:750;letter-spacing:.16em;opacity:.88}
+.ticket-flight{margin-left:auto;font-size:15px;font-weight:800;letter-spacing:.12em;
+  border:1.5px solid rgba(255,255,255,.55);border-radius:9px;padding:5px 11px;white-space:nowrap}
+.ticket-motif-mark{flex:none;width:52px;height:44px;display:grid;place-items:center;color:#fff}
+.ticket-motif-mark .ticket-glyph{font-size:38px;line-height:1;font-weight:800}
+.ticket-motif-mark .ticket-mask{width:52px;height:42px;color:#fff;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+.ticket-body{display:grid;grid-template-columns:minmax(0,1fr) 196px}
+.ticket-main{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;padding:20px;min-width:0}
+.ticket-poster{width:112px;aspect-ratio:3/4;object-fit:cover;object-position:center 16%;border-radius:12px;
+  border:1px solid rgba(29,29,31,.14);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.ticket-poster-empty{display:grid;place-items:center;color:#fff;
+  background:linear-gradient(150deg,var(--ticket-accent,#bf5af2),var(--ticket-theme,#17102c))}
+.ticket-poster-empty .ticket-glyph{font-size:54px}
+.ticket-poster-empty .ticket-mask{width:76px;height:62px}
+.ticket-dest-label{color:#86868b;font-size:10.5px;font-weight:850;letter-spacing:.18em}
+.ticket-info h3{font-size:26px;line-height:1.18;letter-spacing:-.03em;margin:5px 0 7px;overflow-wrap:anywhere}
+.ticket-route{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;
+  color:var(--ticket-accent,#7d3ff2);font-weight:800;font-size:14.5px}
+.ticket-genre-chip{padding:3px 10px;border-radius:999px;color:#fff;background:var(--ticket-accent,#7d3ff2);
+  font-size:11px;font-weight:750}
+.ticket-comment{color:#515154;line-height:1.55;margin:0 0 14px;overflow-wrap:anywhere}
+.ticket-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 16px}
+.ticket-field span{display:block;color:#86868b;font-size:10px;font-weight:850;letter-spacing:.13em;
+  text-transform:uppercase;margin-bottom:4px}
+.ticket-field strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.ticket-stub{position:relative;display:flex;flex-direction:column;gap:9px;padding:18px 18px 20px;
+  border-left:2.5px dashed rgba(29,29,31,.38);
+  background:linear-gradient(180deg,rgba(0,0,0,.028),rgba(0,0,0,.055))}
+.ticket-stub:before,.ticket-stub:after{content:"";position:absolute;left:-14px;width:26px;height:26px;
+  border-radius:50%;background:#17171f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.ticket-stub:before{top:-14px}.ticket-stub:after{bottom:-14px}
+.ticket-scissors{position:absolute;left:-13px;top:44%;width:24px;height:24px;display:grid;place-items:center;
+  background:#f4f4f7;border-radius:50%;color:var(--ticket-accent,#7d3ff2);font-size:14px;transform:rotate(90deg)}
+.ticket-stub-label{color:#86868b;font-size:10px;font-weight:850;letter-spacing:.18em}
+.ticket-stub-title{font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.ticket-stub-field span{display:block;color:#86868b;font-size:10px;font-weight:850;letter-spacing:.13em;
+  text-transform:uppercase;margin-bottom:3px}
+.ticket-stub-field strong{font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.ticket-stars{color:#ff9f0a;letter-spacing:.06em}
+.ticket-barcode{display:flex;align-items:stretch;gap:2px;height:52px;margin-top:auto;padding-top:8px}
+.ticket-barcode i{display:block;background:#1d1d1f;border-radius:1px}
+.ticket-code{color:#6e6e73;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-align:center}
+.ticket-story-btn{margin-top:6px;min-height:44px;background:linear-gradient(135deg,var(--ticket-accent,#bf5af2),#7d3ff2);
+  color:#fff;border:0;font-size:12.5px;font-weight:800;position:relative;z-index:2}
+.boarding-ticket:has(.ticket-delete) .ticket-stub{padding-bottom:66px}
+.ticket-delete{position:absolute;right:14px;bottom:14px;z-index:3;min-height:44px;
+  background:rgba(255,69,58,.12);color:#d70015}
+@media(max-width:760px){
+  .ticket-body{grid-template-columns:1fr}
+  .ticket-main{grid-template-columns:88px minmax(0,1fr);gap:14px;padding:16px}
+  .ticket-poster{width:88px}
+  .ticket-info h3{font-size:21px}
+  .ticket-fields{grid-template-columns:1fr 1fr}
+  .ticket-stub{border-left:0;border-top:2.5px dashed rgba(29,29,31,.38);
+    display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:18px 18px 20px}
+  .ticket-stub:before{left:-14px;top:-14px}
+  .ticket-stub:after{left:auto;right:-14px;top:-14px;bottom:auto}
+  .ticket-scissors{left:44%;top:-13px;transform:none}
+  .ticket-stub-label,.ticket-stub-title,.ticket-barcode,.ticket-code,.ticket-story-btn{grid-column:1/-1}
+  .ticket-barcode{height:56px}
+  .ticket-flight{font-size:13px}
+  .ticket-motif-mark{width:44px}
+  .ticket-motif-mark .ticket-glyph{font-size:32px}
+  .ticket-motif-mark .ticket-mask{width:44px;height:36px}
+}
+
+/* ---------- 작품 검색 자동완성 (후기·관람 기록) ---------- */
+.work-picker{position:relative;min-width:0}
+.work-picker-input{width:100%}
+.work-picker-list{position:absolute;z-index:60;top:calc(100% + 6px);left:0;right:0;max-height:340px;
+  overflow-y:auto;overscroll-behavior:contain;border-radius:16px;padding:6px;
+  background:rgba(30,28,42,.97);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.work-picker-list[hidden]{display:none}
+.work-picker-item{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;text-align:left;
+  padding:7px 10px;border:0;border-radius:12px;background:none;color:#f5f5f7;font:inherit;cursor:pointer}
+.work-picker-item:hover,.work-picker-item.active{background:rgba(191,90,242,.2)}
+.work-picker-item img{flex:none;width:34px;height:46px;object-fit:cover;object-position:center 16%;border-radius:7px}
+.work-picker-thumb-empty{flex:none;width:34px;height:46px;border-radius:7px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#2a1a4d,#7d3ff2);color:#fff;font-weight:800}
+.work-picker-main{display:grid;gap:1px;min-width:0}
+.work-picker-main strong{font-size:14.5px;overflow-wrap:anywhere}
+.work-picker-main small{color:rgba(245,245,247,.66);font-size:12px;overflow-wrap:anywhere}
+.work-picker-empty{margin:0;padding:16px;color:rgba(245,245,247,.7);font-size:13.5px;text-align:center}
+.work-picker-selected{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;
+  border-radius:12px;background:rgba(191,90,242,.14);border:1px solid rgba(191,90,242,.4)}
+.work-picker-selected[hidden]{display:none}
+.work-picker-selected img{flex:none;width:30px;height:40px;object-fit:cover;border-radius:6px}
+.work-picker-selected span{flex:1;min-width:0;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.work-picker-selected button{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:999px;
+  background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:12.5px;font-weight:750;cursor:pointer}
+.review-form{display:grid;gap:10px}
+
+/* AI 패널 스크롤: 답변 처음부터 부드럽게 내려 읽을 수 있게 */
+.ai-panel-messages{scroll-behavior:smooth;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scroll-padding-top:12px}
+@media (prefers-reduced-motion:reduce){.ai-panel-messages{scroll-behavior:auto}}
