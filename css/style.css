@@ -870,8 +870,6 @@ a.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
 }
 
 /* ---------- status / register review / admin / mypage layout ---------- */
-.footer-admin-link{color:#636366;font-size:12px;opacity:.75}
-.footer-admin-link:hover{color:#a1a1a6;opacity:1}
 .status-badge{display:inline-flex;align-items:center;vertical-align:middle;padding:3px 9px;border-radius:999px;
   font-size:11.5px;font-weight:700;line-height:1.35;white-space:nowrap}
 .status-pending{background:rgba(255,159,10,.16);color:#ffb340}
