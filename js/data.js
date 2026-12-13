@@ -15684,6 +15684,422 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Thirst",
       "title": "박쥐"
+    },
+    {
+      "cast": [
+        "김상경",
+        "안성기",
+        "이요원",
+        "이준기"
+      ],
+      "desc": "1980년 5월 광주, 평범했던 시민들이 서로를 지키기 위해 거리로 나선다.",
+      "director": "김지훈",
+      "genre": "drama",
+      "genreLabel": "드라마 · 역사",
+      "grade": "12세이상관람가",
+      "id": "may-18-2007",
+      "linkUrl": "",
+      "long": "1980년 5월 광주에서 택시기사 민우와 동생 진우, 간호사 신애 등 평범한 시민들이 계엄군의 폭력에 맞서 시민군으로 모이는 이야기입니다. 김지훈 감독의 2007년 작품으로 약 731만 관객을 기록했습니다.",
+      "poster": "assets/movie-may-18-2007.jpg",
+      "releaseDate": "2007.07.25",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "history",
+        "classic"
+      ],
+      "subtitle": "May 18",
+      "title": "화려한 휴가"
+    },
+    {
+      "cast": [
+        "하정우",
+        "성동일",
+        "김지석",
+        "김동욱"
+      ],
+      "desc": "스키점프 국가대표가 된 오합지졸, 하늘을 나는 꿈에 인생을 건다.",
+      "director": "김용화",
+      "genre": "drama",
+      "genreLabel": "스포츠 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "take-off-2009",
+      "linkUrl": "",
+      "long": "동계올림픽 유치를 위해 급조된 스키점프 국가대표팀에 각자의 사정을 가진 선수들이 모여, 아무도 믿지 않던 도전을 이어 가는 이야기입니다. 김용화 감독의 2009년 작품으로 약 848만 관객을 기록했습니다.",
+      "poster": "assets/movie-take-off-2009.jpg",
+      "releaseDate": "2009.07.29",
+      "runtime": "137분",
+      "status": "상영 종료",
+      "subGenre": [
+        "sports",
+        "classic"
+      ],
+      "subtitle": "Take Off",
+      "title": "국가대표"
+    },
+    {
+      "cast": [
+        "전지현",
+        "차태현",
+        "김인문",
+        "송옥숙"
+      ],
+      "desc": "그녀와의 무서운 데이트가 시작된다, 예측불허 그녀와 순둥이 견우의 사랑.",
+      "director": "곽재용",
+      "genre": "romance",
+      "genreLabel": "로맨틱 코미디",
+      "grade": "15세이상관람가",
+      "id": "my-sassy-girl-2001",
+      "linkUrl": "",
+      "long": "대학생 견우가 지하철에서 만난 이름 모를 그녀에게 휘둘리며 좌충우돌 데이트를 이어 가다, 그녀의 아픔까지 알게 되는 로맨틱 코미디입니다. 곽재용 감독의 2001년 작품으로 약 488만 관객을 기록했습니다.",
+      "poster": "assets/movie-my-sassy-girl-2001.jpg",
+      "releaseDate": "2001.07.27",
+      "runtime": "123분",
+      "status": "상영 종료",
+      "subGenre": [
+        "comedy",
+        "classic"
+      ],
+      "subtitle": "My Sassy Girl",
+      "title": "엽기적인 그녀"
+    },
+    {
+      "cast": [
+        "김아중",
+        "주진모",
+        "성동일",
+        "김현숙"
+      ],
+      "desc": "목소리만 빌려주던 그녀, 전혀 다른 얼굴로 무대 위에 선다.",
+      "director": "김용화",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 로맨스",
+      "grade": "12세이상관람가",
+      "id": "200-pounds-beauty-2006",
+      "linkUrl": "",
+      "long": "뛰어난 가창력을 가졌지만 외모 때문에 립싱크 가수의 그림자로 살아온 한나가 전신성형 후 제니라는 이름으로 데뷔하며 벌어지는 이야기입니다. 김용화 감독의 2006년 작품으로 약 662만 관객을 기록했습니다.",
+      "poster": "assets/movie-200-pounds-beauty-2006.jpg",
+      "releaseDate": "2006.12.14",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "romance",
+        "music"
+      ],
+      "subtitle": "200 Pounds Beauty",
+      "title": "미녀는 괴로워"
+    },
+    {
+      "cast": [
+        "정준호",
+        "김정은",
+        "유동근",
+        "성지루"
+      ],
+      "desc": "하룻밤 실수로 조폭 가문의 사위가 될 위기, 오직 결혼만이 살길이다.",
+      "director": "정흥순",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 로맨스",
+      "grade": "15세이상관람가",
+      "id": "marrying-mafia-2002",
+      "linkUrl": "",
+      "long": "사업가 대서가 조폭 가문의 딸 진경과 하룻밤을 보낸 뒤, 세 오빠와 아버지의 압박 속에 결혼을 강요받으며 벌어지는 코미디입니다. 정흥순 감독의 2002년 작품으로 약 505만 관객을 기록했습니다.",
+      "poster": "assets/movie-marrying-mafia-2002.jpg",
+      "releaseDate": "2002.09.13",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "classic"
+      ],
+      "subtitle": "Marrying the Mafia",
+      "title": "가문의 영광"
+    },
+    {
+      "cast": [
+        "신은경",
+        "박상면",
+        "안재모",
+        "최은주"
+      ],
+      "desc": "조직을 주름잡던 그녀, 언니의 마지막 소원을 위해 결혼에 나선다.",
+      "director": "조진규",
+      "genre": "comedy",
+      "genreLabel": "액션 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "wife-is-gangster-2001",
+      "linkUrl": "",
+      "long": "조폭 조직의 보스 은진이 시한부 언니의 소원을 이루기 위해 평범한 공무원 수일과 결혼하면서, 조직 생활과 결혼 생활을 오가는 이야기입니다. 조진규 감독의 2001년 작품으로 약 526만 관객을 기록했습니다.",
+      "poster": "assets/movie-wife-is-gangster-2001.jpg",
+      "releaseDate": "2001.09.28",
+      "runtime": "105분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "classic"
+      ],
+      "subtitle": "My Wife Is a Gangster",
+      "title": "조폭 마누라"
+    },
+    {
+      "cast": [
+        "김하늘",
+        "권상우",
+        "김지우",
+        "공유"
+      ],
+      "desc": "동갑내기 선생과 제자, 과외로 시작된 좌충우돌 로맨스.",
+      "director": "김경형",
+      "genre": "romance",
+      "genreLabel": "로맨틱 코미디",
+      "grade": "12세이상관람가",
+      "id": "my-tutor-friend-2003",
+      "linkUrl": "",
+      "long": "생활비를 벌기 위해 과외를 시작한 대학생 수완이 부잣집 동갑내기 고등학생 지훈을 맡으며 티격태격하다 가까워지는 이야기입니다. 김경형 감독의 2003년 작품으로 약 494만 관객을 기록했습니다.",
+      "poster": "assets/movie-my-tutor-friend-2003.jpg",
+      "releaseDate": "2003.02.07",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "comedy",
+        "classic"
+      ],
+      "subtitle": "My Tutor Friend",
+      "title": "동갑내기 과외하기"
+    },
+    {
+      "cast": [
+        "정준호",
+        "정웅인",
+        "정운택",
+        "오승은"
+      ],
+      "desc": "조직의 2인자, 졸업장을 따기 위해 고등학교로 전학 간다.",
+      "director": "윤제균",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 액션",
+      "grade": "청소년관람불가",
+      "id": "my-boss-my-hero-2001",
+      "linkUrl": "",
+      "long": "조폭 조직의 2인자 계두식이 고등학교 졸업장을 따기 위해 학생으로 전학 가, 학교 비리와 맞서며 벌어지는 코미디입니다. 윤제균 감독의 2001년 작품으로 약 350만 관객을 기록했습니다.",
+      "poster": "assets/movie-my-boss-my-hero-2001.jpg",
+      "releaseDate": "2001.12.14",
+      "runtime": "98분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "classic"
+      ],
+      "subtitle": "My Boss, My Hero",
+      "title": "두사부일체"
+    },
+    {
+      "cast": [
+        "김남길",
+        "손예진",
+        "유해진",
+        "이경영"
+      ],
+      "desc": "국새를 삼킨 고래를 쫓아, 해적과 산적이 바다에서 맞붙는다.",
+      "director": "이석훈",
+      "genre": "comedy",
+      "genreLabel": "액션 · 모험 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "pirates-2014",
+      "linkUrl": "",
+      "long": "조선 건국을 앞두고 국새를 삼킨 고래를 잡기 위해 해적 여월과 산적 장사정 일행이 바다로 나서는 이야기입니다. 이석훈 감독의 2014년 작품으로 약 867만 관객을 기록했습니다.",
+      "poster": "assets/movie-pirates-2014.jpg",
+      "releaseDate": "2014.08.06",
+      "runtime": "130분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "epic"
+      ],
+      "subtitle": "The Pirates",
+      "title": "해적: 바다로 간 산적"
+    },
+    {
+      "cast": [
+        "유해진",
+        "이준",
+        "조윤희",
+        "임지연"
+      ],
+      "desc": "기억을 잃은 완벽한 킬러, 무명 배우의 인생을 살게 된다.",
+      "director": "이계벽",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 액션",
+      "grade": "15세이상관람가",
+      "id": "luck-key-2016",
+      "linkUrl": "",
+      "long": "목욕탕에서 넘어져 기억을 잃은 킬러 형욱이 무명 배우 재성의 열쇠를 쥐고 그의 인생을 살아가며 벌어지는 반전 코미디입니다. 이계벽 감독의 2016년 작품으로 약 698만 관객을 기록했습니다.",
+      "poster": "assets/movie-luck-key-2016.jpg",
+      "releaseDate": "2016.10.13",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "Luck-Key",
+      "title": "럭키"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "강동원",
+        "김우빈",
+        "엄지원"
+      ],
+      "desc": "사기꾼 진회장과 그를 쫓는 수사관, 썩은 머리를 잘라내기 위한 추격.",
+      "director": "조의석",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "master-2016",
+      "linkUrl": "",
+      "long": "다단계 사기 조직 원네트워크의 진회장을 잡기 위해 지능범죄수사대 김재명이 조직의 브레인 박장군을 압박하며 추격전을 벌이는 이야기입니다. 조의석 감독의 2016년 작품으로 약 715만 관객을 기록했습니다.",
+      "poster": "assets/movie-master-2016.jpg",
+      "releaseDate": "2016.12.21",
+      "runtime": "143분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Master",
+      "title": "마스터"
+    },
+    {
+      "cast": [
+        "박서준",
+        "강하늘",
+        "성동일",
+        "박하선"
+      ],
+      "desc": "경찰대생 두 청년, 납치 사건을 목격하고 직접 수사에 나선다.",
+      "director": "김주환",
+      "genre": "comedy",
+      "genreLabel": "액션 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "midnight-runners-2017",
+      "linkUrl": "",
+      "long": "경찰대학교 동기 기준과 희열이 외출 중 납치 사건을 목격하고, 배운 이론과 체력만으로 직접 범인을 쫓는 청춘 수사 액션입니다. 김주환 감독의 2017년 작품으로 약 565만 관객을 기록했습니다.",
+      "poster": "assets/movie-midnight-runners-2017.jpg",
+      "releaseDate": "2017.08.09",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "youth"
+      ],
+      "subtitle": "Midnight Runners",
+      "title": "청년경찰"
+    },
+    {
+      "cast": [
+        "송강호",
+        "이병헌",
+        "정우성",
+        "윤제문"
+      ],
+      "desc": "1930년대 만주, 보물 지도를 차지하려는 세 남자의 추격전.",
+      "director": "김지운",
+      "genre": "history",
+      "genreLabel": "서부 · 액션",
+      "grade": "15세이상관람가",
+      "id": "good-bad-weird-2008",
+      "linkUrl": "",
+      "long": "1930년대 만주에서 현상금 사냥꾼 도원, 마적단 두목 창이, 열차털이범 태구가 보물 지도를 차지하기 위해 벌이는 한국형 웨스턴 액션입니다. 김지운 감독의 2008년 작품으로 약 669만 관객을 기록했습니다.",
+      "poster": "assets/movie-good-bad-weird-2008.jpg",
+      "releaseDate": "2008.07.17",
+      "runtime": "139분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "classic"
+      ],
+      "subtitle": "The Good, the Bad, the Weird",
+      "title": "좋은 놈, 나쁜 놈, 이상한 놈"
+    },
+    {
+      "cast": [
+        "하정우",
+        "한석규",
+        "류승범",
+        "전지현"
+      ],
+      "desc": "베를린에서 버려진 북한 요원, 살아남기 위해 아내와 탈출을 시도한다.",
+      "director": "류승완",
+      "genre": "thriller",
+      "genreLabel": "첩보 · 액션",
+      "grade": "15세이상관람가",
+      "id": "berlin-file-2013",
+      "linkUrl": "",
+      "long": "베를린에서 무기 거래가 노출되며 버려진 북한 요원 표종성이 아내 련정희와 함께 남북 요원들의 추격을 피해 탈출하려는 첩보 액션입니다. 류승완 감독의 2013년 작품으로 약 717만 관객을 기록했습니다.",
+      "poster": "assets/movie-berlin-file-2013.jpg",
+      "releaseDate": "2013.01.30",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "mystery"
+      ],
+      "subtitle": "The Berlin File",
+      "title": "베를린"
+    },
+    {
+      "cast": [
+        "정우성",
+        "곽도원",
+        "김갑수",
+        "김의성"
+      ],
+      "desc": "북한 1호와 함께 남한으로 온 요원, 전쟁을 막기 위해 손을 잡는다.",
+      "director": "양우석",
+      "genre": "thriller",
+      "genreLabel": "첩보 · 액션 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "steel-rain-2017",
+      "linkUrl": "",
+      "long": "북한 쿠데타로 치명상을 입은 북한 1호를 데리고 남한으로 내려온 엄철우와 외교안보수석 곽철우가 전쟁을 막기 위해 협력하는 이야기입니다. 양우석 감독의 2017년 작품으로 약 445만 관객을 기록했습니다.",
+      "poster": "assets/movie-steel-rain-2017.jpg",
+      "releaseDate": "2017.12.14",
+      "runtime": "139분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "modern"
+      ],
+      "subtitle": "Steel Rain",
+      "title": "강철비"
+    },
+    {
+      "cast": [
+        "조진웅",
+        "류준열",
+        "김주혁",
+        "차승원"
+      ],
+      "desc": "실체 없는 마약 조직의 수장 이선생을 쫓는 형사의 집념.",
+      "director": "이해영",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "believer-2018",
+      "linkUrl": "",
+      "long": "오랫동안 마약 조직의 수장 이선생을 추적해 온 형사 원호가 조직원 락과 손잡고 조직 내부로 파고드는 범죄 액션입니다. 이해영 감독의 2018년 작품으로 약 506만 관객을 기록했습니다.",
+      "poster": "assets/movie-believer-2018.jpg",
+      "releaseDate": "2018.05.22",
+      "runtime": "123분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Believer",
+      "title": "독전"
     }
   ],
   "actors": [
