@@ -9,18 +9,11 @@
 </head>
 <body data-page="home">
 <main>
-  <section class="hero">
-    <img class="hero-bg" src="assets/poster-phantom-of-the-opera.jpg" alt="뮤지컬 오페라의 유령">
-    <div class="hero-content">
-      <span class="hero-badge">40주년 스페셜 시즌</span>
-      <h1>오페라의 유령<small>THE PHANTOM OF THE OPERA</small></h1>
-      <p class="hero-lead">40주년 스페셜 시즌으로 돌아온 앤드루 로이드 웨버의 대표작</p>
-      <p class="hero-desc">파리 오페라 하우스 지하에 숨어 사는 유령과 소프라노 크리스틴의 비극적 사랑. 블루스퀘어 우리은행홀에서 2026.12.18부터 만나보세요.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" id="heroPlayBtn">▶ Play</button>
-        <button class="btn btn-ghost" id="heroInfoBtn">More info</button>
-      </div>
-    </div>
+  <section class="hero hero-slider" id="heroSlider" aria-label="인기 작품 슬라이더">
+    <div class="hero-slides" id="heroSlides"></div>
+    <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="이전 작품">‹</button>
+    <button type="button" class="hero-arrow hero-arrow-next" id="heroNext" aria-label="다음 작품">›</button>
+    <div class="hero-dots" id="heroDots" role="tablist" aria-label="슬라이드 선택"></div>
   </section>
 
   <section class="section recommend-section">
