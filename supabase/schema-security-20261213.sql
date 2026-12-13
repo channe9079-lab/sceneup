@@ -794,4 +794,67 @@ begin
   end loop;
 end $$;
 
+-- ------------------------------------------------------------
+-- 16. AI 질문 로그 서버 측 마스킹 (2026-12-14 추가)
+--     클라이언트 마스킹을 우회해 RPC를 직접 불러도, 저장 직전에
+--     이메일·전화·주민번호·생년월일·카드/계좌 숫자 묶음·비밀번호 값·
+--     상세 주소를 서버가 다시 가립니다. page_path의 쿼리스트링도
+--     잘라 토큰·코드가 남지 않게 합니다.
+--     (ai_question_logs가 아직 없으면 트리거만 건너뜁니다.)
+-- ------------------------------------------------------------
+create or replace function public.sceneup_mask_ai_text(p_text text)
+returns text
+language sql
+immutable
+as $$
+  select regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(coalesce(p_text, ''),
+      '(비밀번호|패스워드|password|인증번호|otp)\s*(는|은|:|=)?\s*\S+', '\1 [가림]', 'gi'),
+      '\d{6}\s*-\s*[1-4]\d{6}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[가림]', 'g'),
+      '(https?://[^\s?]+)\?[^\s]*', '\1?[가림]', 'g'),
+      '(01[016789]|02|0[3-9]\d)[-. ]?\d{3,4}[-. ]?\d{4}', '[가림]', 'g'),
+      '(19\d{2}|200\d|201[0-5])\s*[-./]\s*(0?[1-9]|1[0-2])\s*[-./]\s*(0?[1-9]|[12]\d|3[01])', '[가림]', 'g'),
+      '(19\d{2}|200\d|201[0-5])년\s*\d{1,2}월\s*\d{1,2}일', '[가림]', 'g'),
+      '(\d{3,6}-\d{2,6}-\d{2,6}|\d{2,6}-\d{3,6}-\d{2,6}|\d{2,6}-\d{2,6}-\d{3,6})(-\d{2,6})*', '[가림]', 'g'),
+      '[가-힣]+(로|길)\s*\d+(-\d+)?', '[가림]', 'g'),
+      '\d+동\s*\d+호', '[가림]', 'g'),
+      '(내 이름은|제 이름은)\s*[가-힣]{2,4}', '\1 [가림]', 'g'),
+      '\d{6,}', '[가림]', 'g')
+$$;
+
+create or replace function public.sceneup_ai_log_mask()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.question := left(public.sceneup_mask_ai_text(new.question), 300);
+  new.answer_preview := left(public.sceneup_mask_ai_text(new.answer_preview), 300);
+  new.page_path := left(split_part(coalesce(new.page_path, '/'), '?', 1), 200);
+  return new;
+end;
+$$;
+
+do $$
+begin
+  if to_regclass('public.ai_question_logs') is not null then
+    execute 'drop trigger if exists ai_question_logs_mask on public.ai_question_logs';
+    execute 'create trigger ai_question_logs_mask
+             before insert on public.ai_question_logs
+             for each row execute function public.sceneup_ai_log_mask()';
+  end if;
+end $$;
+
 notify pgrst, 'reload schema';
