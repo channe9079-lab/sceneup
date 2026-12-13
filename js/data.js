@@ -14398,6 +14398,221 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "The Handmaiden",
       "title": "아가씨"
+    },
+    {
+      "cast": [
+        "조정석",
+        "임윤아",
+        "고두심",
+        "박인환",
+        "김지영"
+      ],
+      "desc": "유독가스가 덮친 도심, 산악 동아리 출신 두 사람이 빌딩을 타고 탈출한다.",
+      "director": "이상근",
+      "genre": "comedy",
+      "genreLabel": "재난 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "exit-2019",
+      "linkUrl": "",
+      "long": "어머니의 칠순 잔치에서 대학 산악 동아리 후배 의주를 다시 만난 용남이, 도심을 덮친 유독가스 속에서 가족을 옥상으로 대피시킨 뒤 의주와 함께 고층 빌딩을 오르며 탈출을 시도하는 이야기입니다. 이상근 감독의 장편 데뷔작으로 약 942만 관객을 기록했습니다.",
+      "poster": "assets/movie-exit-2019.jpg",
+      "releaseDate": "2019.07.31",
+      "runtime": "103분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "family"
+      ],
+      "subtitle": "Exit",
+      "title": "엑시트"
+    },
+    {
+      "cast": [
+        "황정민",
+        "강동원",
+        "이성민",
+        "박성웅"
+      ],
+      "desc": "누명을 쓴 검사가 사기꾼 수감자를 앞세워 감옥 밖 복수를 설계한다.",
+      "director": "이일형",
+      "genre": "comedy",
+      "genreLabel": "범죄 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "violent-prosecutor-2016",
+      "linkUrl": "",
+      "long": "수사 중 피의자 사망 사건으로 누명을 쓰고 수감된 검사 변재욱이, 같은 감방의 사기꾼 한치원을 출소시켜 자신의 무죄를 밝힐 증거를 모으게 하는 이야기입니다. 이일형 감독의 데뷔작으로 약 970만 관객을 기록했습니다.",
+      "poster": "assets/movie-violent-prosecutor-2016.jpg",
+      "releaseDate": "2016.02.03",
+      "runtime": "126분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "blackcomedy"
+      ],
+      "subtitle": "A Violent Prosecutor",
+      "title": "검사외전"
+    },
+    {
+      "cast": [
+        "현빈",
+        "유해진",
+        "김주혁",
+        "장영남",
+        "임윤아"
+      ],
+      "desc": "남북 형사가 서로를 감시하며 하나의 범죄 조직을 쫓는 비공식 공조수사.",
+      "director": "김성훈",
+      "genre": "comedy",
+      "genreLabel": "액션 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "confidential-assignment-2017",
+      "linkUrl": "",
+      "long": "위조지폐 동판을 들고 남으로 도망친 조직원을 잡기 위해 내려온 북한 형사 림철령과, 그를 감시하라는 지시를 받은 남한 형사 강진태가 티격태격하며 함께 수사하는 이야기입니다. 김성훈 감독의 2017년 작품으로 약 782만 관객을 기록했습니다.",
+      "poster": "assets/movie-confidential-assignment-2017.jpg",
+      "releaseDate": "2017.01.18",
+      "runtime": "125분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "Confidential Assignment",
+      "title": "공조"
+    },
+    {
+      "cast": [
+        "송강호",
+        "공유",
+        "한지민",
+        "엄태구",
+        "신성록"
+      ],
+      "desc": "1920년대 경성, 조선인 일본 경찰과 의열단 사이에서 흔들리는 밀정.",
+      "director": "김지운",
+      "genre": "thriller",
+      "genreLabel": "첩보 · 시대극",
+      "grade": "15세이상관람가",
+      "id": "age-of-shadows-2016",
+      "linkUrl": "",
+      "long": "1920년대 일제강점기, 조선인 출신 일본 경찰 이정출이 의열단의 폭탄 반입 계획을 캐라는 명령을 받고 의열단원 김우진에게 접근하면서 적과 동지 사이에서 흔들리는 이야기입니다. 김지운 감독의 2016년 작품으로 약 750만 관객을 기록했습니다.",
+      "poster": "assets/movie-age-of-shadows-2016.jpg",
+      "releaseDate": "2016.09.07",
+      "runtime": "140분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "epic"
+      ],
+      "subtitle": "The Age of Shadows",
+      "title": "밀정"
+    },
+    {
+      "cast": [
+        "손예진",
+        "박해일",
+        "윤제문",
+        "라미란",
+        "정상훈"
+      ],
+      "desc": "일본으로 끌려간 대한제국의 마지막 황녀, 고국으로 돌아가려는 몸부림.",
+      "director": "허진호",
+      "genre": "history",
+      "genreLabel": "시대극 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "last-princess-2016",
+      "linkUrl": "",
+      "long": "일제에 의해 일본으로 강제 유학을 떠난 대한제국의 마지막 황녀 덕혜옹주가, 독립운동가 김장한의 도움으로 고국 귀환을 시도하는 이야기입니다. 권비영의 동명 소설을 원작으로 한 허진호 감독의 2016년 작품으로 약 560만 관객을 기록했습니다.",
+      "poster": "assets/movie-last-princess-2016.jpg",
+      "releaseDate": "2016.08.03",
+      "runtime": "127분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "epic"
+      ],
+      "subtitle": "The Last Princess",
+      "title": "덕혜옹주"
+    },
+    {
+      "cast": [
+        "황정민",
+        "정우",
+        "조성하",
+        "김인권",
+        "라미란"
+      ],
+      "desc": "후배의 시신을 찾기 위해 다시 히말라야로 향하는 산악인들의 여정.",
+      "director": "이석훈",
+      "genre": "drama",
+      "genreLabel": "드라마 · 실화",
+      "grade": "12세이상관람가",
+      "id": "himalayas-2015",
+      "linkUrl": "",
+      "long": "에베레스트에서 숨진 후배 박무택의 시신을 찾기 위해 엄홍길 대장과 대원들이 다시 히말라야로 떠나는 실화를 그린 이야기입니다. 이석훈 감독의 2015년 작품으로 약 776만 관객을 기록했습니다.",
+      "poster": "assets/movie-himalayas-2015.jpg",
+      "releaseDate": "2015.12.16",
+      "runtime": "124분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "healing"
+      ],
+      "subtitle": "The Himalayas",
+      "title": "히말라야"
+    },
+    {
+      "cast": [
+        "황정민",
+        "소지섭",
+        "송중기",
+        "이정현",
+        "김수안"
+      ],
+      "desc": "하시마섬 해저 탄광에 강제 징용된 조선인들의 탈출 시도.",
+      "director": "류승완",
+      "genre": "history",
+      "genreLabel": "시대극 · 액션",
+      "grade": "15세이상관람가",
+      "id": "battleship-island-2017",
+      "linkUrl": "",
+      "long": "1945년 해방을 앞둔 일제강점기, 일본 하시마섬(군함도) 해저 탄광에 강제 징용된 조선인들이 착취 속에서 탈출을 감행하는 이야기입니다. 류승완 감독의 2017년 작품으로 약 659만 관객을 기록했습니다.",
+      "poster": "assets/movie-battleship-island-2017.jpg",
+      "releaseDate": "2017.07.26",
+      "runtime": "132분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "epic"
+      ],
+      "subtitle": "The Battleship Island",
+      "title": "군함도"
+    },
+    {
+      "cast": [
+        "송강호",
+        "유아인",
+        "문근영",
+        "전혜진",
+        "김해숙"
+      ],
+      "desc": "아버지 영조와 아들 사도세자, 왕이기 전에 아버지였던 두 사람의 비극.",
+      "director": "이준익",
+      "genre": "history",
+      "genreLabel": "사극 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "the-throne-2015",
+      "linkUrl": "",
+      "long": "완벽한 왕이 되기를 바랐던 아버지 영조와 그 기대에 짓눌린 아들 사도세자가 뒤주에 갇히는 임오화변에 이르기까지의 부자 갈등을 그린 이야기입니다. 이준익 감독의 2015년 작품으로 약 625만 관객을 기록했습니다.",
+      "poster": "assets/movie-the-throne-2015.jpg",
+      "releaseDate": "2015.09.16",
+      "runtime": "125분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "classic"
+      ],
+      "subtitle": "The Throne",
+      "title": "사도"
     }
   ],
   "actors": [
