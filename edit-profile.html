@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://sceneup.kro.kr/assets/poster-phantom-of-the-opera.jpg">
   <meta name="theme-color" content="#0b0b12">
   <!-- /SEO -->
-  <link rel="stylesheet" href="css/style.css?v=202612131900">
+  <link rel="stylesheet" href="css/style.css?v=202612131909">
 </head>
 <body data-page="edit-profile">
 <main>
@@ -109,7 +109,12 @@
           </div>
           <div class="form-row">
             <label class="form-field"><span>생년월일</span>
-              <input class="field" id="regBirth" type="date">
+              <span class="birthdate-selects" data-birthdate-for="regBirth">
+                <select class="field" id="regBirthYear" aria-label="연도" autocomplete="bday-year"></select>
+                <select class="field" id="regBirthMonth" aria-label="월" autocomplete="bday-month"></select>
+                <select class="field" id="regBirthDay" aria-label="일" autocomplete="bday-day"></select>
+              </span>
+              <input id="regBirth" type="hidden" autocomplete="bday">
             </label>
             <label class="form-field"><span>소속사</span>
               <input class="field" id="regAgency" type="text" placeholder="예: 씬업컴퍼니" maxlength="40">
@@ -161,6 +166,6 @@
     </form>
   </section>
 </main>
-<script src="js/data.js?v=202612131900"></script><script src="js/show-info.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-client.js"></script><script src="js/app.js?v=202612131900"></script>
+<script src="js/data.js?v=202612131909"></script><script src="js/show-info.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-client.js"></script><script src="js/app.js?v=202612131909"></script>
 </body>
 </html>
