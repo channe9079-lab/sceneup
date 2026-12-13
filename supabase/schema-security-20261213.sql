@@ -593,3 +593,48 @@ begin
 end $$;
 
 notify pgrst, 'reload schema';
+
+-- ------------------------------------------------------------
+-- 13. 댓글 도배 방지 (2026-12-14 추가)
+--     같은 회원이 10초 안에 댓글을 연달아 달거나, 60초 안에 같은
+--     내용을 다시 다는 것을 서버에서도 막습니다. 화면(app.js
+--     댓글 쿨다운)과 같은 기준이며, 화면을 우회한 직접 요청도
+--     여기서 걸립니다.
+-- ------------------------------------------------------------
+create or replace function public.sceneup_comment_rate_limit()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.user_id is not null and exists (
+    select 1 from public.comments c
+    where c.user_id = new.user_id
+      and c.created_at > now() - interval '10 seconds'
+  ) then
+    raise exception 'comment_rate_limited' using errcode = 'P0001';
+  end if;
+  if new.user_id is not null and exists (
+    select 1 from public.comments c
+    where c.user_id = new.user_id
+      and c.body = new.body
+      and c.created_at > now() - interval '60 seconds'
+  ) then
+    raise exception 'comment_duplicate' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+
+do $$
+begin
+  if to_regclass('public.comments') is not null then
+    execute 'drop trigger if exists comments_rate_limit on public.comments';
+    execute 'create trigger comments_rate_limit
+             before insert on public.comments
+             for each row execute function public.sceneup_comment_rate_limit()';
+  end if;
+end $$;
+
+notify pgrst, 'reload schema';
