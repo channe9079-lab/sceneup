@@ -10,7 +10,7 @@
     venue: `${m.status} · ${m.genreLabel || genreById(m.genre).name}`,
     date: `${m.releaseDate} 개봉`, ticketUrl: m.linkUrl || '' }));
   const workById = id => showById(id) || MOVIES.find(m => m.id === id);
-  const actorById = id => DATA.actors.find(a => a.id === id);
+  const actorById = id => allActors().find(a => a.id === id);
   const storage = {
     get(key, fallback) { try { const v = localStorage.getItem(`sceneup:${key}`); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem(`sceneup:${key}`, JSON.stringify(value)); } catch {} },
@@ -21,6 +21,10 @@
   const favoriteActors = () => storage.get('favoriteActors', []).filter(id => actorById(id));
   const reservations = () => storage.get('reservations', []);
   const reviews = () => storage.get('reviews', []);
+  // 사용자가 등록한 배우 (localStorage) — 기존 배우 데이터와 병합해 표시
+  const customActors = () => storage.get('customActors', []).filter(a => a && a.id && a.name);
+  const allActors = () => [...customActors(), ...DATA.actors];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   function toast(message) {
     let el = $('.toast');
@@ -75,8 +79,9 @@
     return `<header class="site-header">
       <a class="logo" href="index.html">scene <span>up</span></a>
       <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
-      <nav class="main-nav" id="mainNav">${nav.map(([id,label,href])=>`<a class="${page===id?'active':''}" href="${href}">${label}</a>`).join('')}</nav>
+      <nav class="main-nav" id="mainNav">${nav.map(([id,label,href])=>`<a class="${page===id?'active':''}" href="${href}">${label}</a>`).join('')}<a class="nav-register ${page==='register'?'active':''}" href="register.html">＋ 배우 등록하기</a></nav>
       <div class="header-actions">
+        <a class="btn btn-purple btn-small header-register" href="register.html"><span class="hr-full">＋ 배우 등록하기</span><span class="hr-short">＋ 배우 등록</span></a>
         <button class="icon-btn" id="searchOpenBtn" aria-label="검색 열기">⌕</button>
         <button class="icon-btn" id="noticeBtn" aria-label="공지사항">♡</button>
         <button class="icon-btn profile-btn" id="profileBtn" aria-label="프로필">${user?`<span class="avatar-dot">${user.name.slice(0,1)}</span><span class="p-name">${user.name}</span>`:'<span class="avatar-dot">◯</span><span class="p-name">로그인</span>'}</button>
@@ -174,7 +179,7 @@
       storage.set('recentSearches',recent); renderSearchKeywords();
     }
     const shows = [...DATA.shows, ...MOVIES].filter(s=>[s.title,s.subtitle||'',s.venue||'',s.type,genreById(s.genre).name,s.genreLabel||'',s.director||'',...(s.cast||[])].join(' ').toLowerCase().includes(q));
-    const actors = DATA.actors.filter(a=>[a.name,a.role,...(a.works||[]).map(w=>w[1])].join(' ').toLowerCase().includes(q));
+    const actors = allActors().filter(a=>[a.name,a.role,...(a.works||[]).map(w=>w[1])].join(' ').toLowerCase().includes(q));
     box.innerHTML = [
       ...shows.map(s=>`<button class="result-item" data-result-show="${s.id}"><span class="result-left">${s.poster?`<img class="r-poster" src="${s.poster}" alt="">`:''}<span><strong>${s.title}</strong><span class="r-sub">${s.type} · ${s.genreLabel || genreById(s.genre).name} · ${s.venue||''}</span></span></span><span class="r-sub">${s.date||''}</span></button>`),
       ...actors.map(a=>`<button class="result-item" data-result-actor="${a.id}"><span class="result-left"><img class="r-thumb" src="${a.image}" alt=""><span><strong>${a.name}</strong><span class="r-sub">${a.role}</span></span></span><span class="r-sub">Actors →</span></button>`)
@@ -182,35 +187,160 @@
     $$('[data-result-show]',box).forEach(btn=>btn.addEventListener('click',()=>{closeOverlays();openShow(btn.dataset.resultShow);}));
     $$('[data-result-actor]',box).forEach(btn=>btn.addEventListener('click',()=>{closeOverlays();location.href=`actors.html#${btn.dataset.resultActor}`;}));
   }
+  const SHOW_INFO = window.SCENEUP_SHOW_INFO || {};
+  const GRADE_COLORS = ['#f43f5e','#a855f7','#3b82f6','#22c55e','#eab308','#f97316','#06b6d4','#ec4899'];
+  function seatDiagram(prices) {
+    const grades = (prices && prices.length) ? prices : [{grade:'전석', price:0}];
+    const rowsFor = (color, rows, cols) => Array.from({length:rows},(_,r)=>
+      `<div class="seat-row">${Array.from({length:cols},(_,c)=>
+        `<span class="seat-dot" style="background:${color};opacity:${0.55+0.45*((r+c)%3)/2}"></span>`).join('')}</div>`).join('');
+    const zones = grades.map((g,i)=>{
+      const rows = i===0?3:(i===grades.length-1?4:3);
+      const cols = 14 + i*2;
+      return `<div class="seat-zone">${rowsFor(GRADE_COLORS[i%GRADE_COLORS.length], rows, cols)}</div>`;
+    }).join('');
+    const legend = grades.map((g,i)=>
+      `<span class="seat-legend-item"><span class="seat-swatch" style="background:${GRADE_COLORS[i%GRADE_COLORS.length]}"></span>${g.grade}${g.price?` · ${money(g.price)}`:''}</span>`).join('');
+    return `<div class="seat-map" aria-label="좌석 배치도 예시">
+      <div class="seat-stage">STAGE · 무대</div>${zones}
+      <div class="seat-legend">${legend}</div>
+      <p class="seat-note">위 배치도는 좌석등급 구성을 보여주는 예시 도식입니다. 실제 좌석 위치와 회차별 잔여석은 예매처에서 실시간으로 확인하세요.</p>
+    </div>`;
+  }
+  function castingHTML(list) {
+    if (!list || !list.length) return '';
+    return `<div class="cast-grid">${list.map(c=>{
+      const actor = allActors().find(a=>a.name===c.name);
+      const inner = `${actor?`<img src="${actor.image}" alt="${c.name}" loading="lazy">`:`<span class="cast-initial">${(c.name||'?').slice(0,1)}</span>`}
+        <span class="cast-name">${c.name}</span>${c.role?`<span class="cast-role">${c.role} 역</span>`:''}`;
+      return actor
+        ? `<a class="cast-card" href="actors.html#${actor.id}">${inner}</a>`
+        : `<div class="cast-card">${inner}</div>`;
+    }).join('')}</div>`;
+  }
+  function detailSection(title, body) {
+    return body ? `<section class="detail-section"><h3>${title}</h3>${body}</section>` : '';
+  }
+  function infoGrid(rows) {
+    const items = rows.filter(([,v])=>v);
+    return items.length ? `<div class="detail-info">${items.map(([k,v])=>`<div><span>${k}</span>${v}</div>`).join('')}</div>` : '';
+  }
   function openShow(id) {
     const show = workById(id); if (!show) return;
+    const extra = SHOW_INFO[id] || {};
+    const ticketUrl = show.ticketUrl || extra.ticketUrl || '';
     const fav = favorites().includes(id);
     const defaultDate = new Date(Date.now()+86400000*7).toISOString().slice(0,10);
-    const info = (show.isMovie ? [
-      ['개봉일', show.releaseDate], ['상태', show.status],
-      ['감독', show.director], ['주연', (show.cast || []).join(', ')],
-      ['관람등급', show.grade], ['러닝타임', show.runtime],
+    const prices = (extra.prices && extra.prices.length) ? extra.prices
+      : (show.price ? [{grade:'기본가', price:show.price}] : []);
+    const minPrice = prices.length ? Math.min(...prices.map(p=>p.price||Infinity)) : 0;
+    const rating = extra.rating || (!show.isMovie && show.rating ? show.rating : '');
+    const runtimeText = show.runtime
+      ? `${show.runtime}${extra.intermission ? ` (인터미션 ${extra.intermission}${extra.intermission==='없음'?'':' 포함'})` : ''}` : '';
+    const heroMeta = show.isMovie ? [
+      ['개봉일', show.releaseDate ? `${show.releaseDate} (${show.status||''})` : ''],
+      ['감독', extra.director || show.director],
+      ['장르', show.genreLabel || genreById(show.genre).name],
+      ['러닝타임', show.runtime],
+      ['관람등급', show.grade],
       ['예매율', show.rating ? show.rating + '%' : '']
     ] : [
-      ['공연장', show.venue], ['공연 기간', show.date],
-      ['공연 시간', show.time], ['관람등급', show.grade],
-      ['러닝타임', show.runtime], ['가격', show.price ? money(show.price)+'~' : '']
-    ]).filter(([,v])=>v);
-    $('#showOverlay').innerHTML = `<div class="detail-modal">
-      <button class="modal-close" data-close-overlay aria-label="닫기" style="color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)">×</button>
-      <div class="poster detail-poster" style="${posterStyle(show)}">${posterInner(show)}</div>
-      <div class="detail-copy"><p class="eyebrow">${show.type} · ${show.genreLabel || genreById(show.genre).name}</p><h2>${show.title}</h2><p>${show.long || show.desc || ''}</p>
-        <div class="detail-info">${info.map(([k,v])=>`<div><span>${k}</span>${v}</div>`).join('')}</div>
-        <div class="reserve-row"><input class="field" id="reserveDate" type="date" value="${defaultDate}"><select class="field" id="reserveQty"><option value="1">1매</option><option value="2">2매</option><option value="3">3매</option><option value="4">4매</option></select></div>
-        <div class="detail-actions">
-          <button class="btn btn-purple" id="reserveBtn">씬업에서 예매하기</button>
-          ${show.ticketUrl ? `<a class="btn btn-primary" href="${show.ticketUrl}" target="_blank" rel="noopener">${show.isMovie ? '극장에서 예매하기' : 'NOL 티켓에서 예매'} ↗</a>` : ''}
-          <button class="btn btn-ghost" id="detailFavBtn">${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
+      ['장소', show.venue],
+      ['기간', show.date],
+      ['공연 시간', runtimeText],
+      ['관람 연령', show.grade],
+      ['제작', extra.producer],
+      ['가격', minPrice && isFinite(minPrice) ? `${money(minPrice)}~` : '']
+    ];
+    const notices = [
+      ...(extra.ticketOpen ? [`<li><strong>티켓 오픈</strong> ${extra.ticketOpen}</li>`] : []),
+      ...((extra.notices||[]).map(n=>`<li>${n}</li>`))
+    ].join('');
+    const synopsis = extra.synopsis || show.long || show.desc || '';
+    const casting = (extra.casting && extra.casting.length) ? extra.casting
+      : (show.cast||[]).map(name=>({name}));
+    const priceTable = prices.length ? `<div class="price-table">${prices.map((p,i)=>
+      `<div class="price-row"><span class="seat-swatch" style="background:${GRADE_COLORS[i%GRADE_COLORS.length]}"></span><span class="price-grade">${p.grade}</span><strong>${p.price?money(p.price):'예매처 확인'}</strong></div>`).join('')}</div>` : '';
+    const guideRows = show.isMovie ? [
+      ['감독', extra.director || show.director],
+      ['제작/배급', extra.producer],
+      ['제작 국가', extra.country],
+      ['언어', extra.language],
+      ['관람등급', show.grade],
+      ['러닝타임', show.runtime]
+    ] : [
+      ['예매 가능 시간', extra.bookingDeadline],
+      ['운영 시간', extra.schedule],
+      ['티켓 수령', extra.ticketPickup],
+      ['주최/주관', extra.host],
+      ['제작', extra.producer],
+      ['관람 연령', show.grade]
+    ];
+    const discountList = (extra.discounts||[]).length
+      ? `<ul class="detail-list">${extra.discounts.map(d=>`<li>${d}</li>`).join('')}</ul>` : '';
+    const realtimeBtn = ticketUrl
+      ? `<a class="btn btn-primary" href="${ticketUrl}" target="_blank" rel="noopener">${show.isMovie?'극장에서 상영시간·좌석 확인':'NOL 티켓에서 실시간 잔여석 확인'} ↗</a>` : '';
+    const reserveSection = `<section class="detail-section" id="detailReserve"><h3>${show.isMovie?'예매하기':'씬업에서 예매하기'}</h3>
+      <div class="reserve-row"><input class="field" id="reserveDate" type="date" value="${defaultDate}" aria-label="관람 날짜"><select class="field" id="reserveQty" aria-label="매수"><option value="1">1매</option><option value="2">2매</option><option value="3">3매</option><option value="4">4매</option></select></div>
+      <div class="detail-actions">
+        <button class="btn btn-purple" id="reserveBtn">씬업에서 예매하기</button>
+        ${realtimeBtn}
+        <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
+      </div>
+      ${!show.isMovie && ticketUrl ? '<p class="seat-note">실시간 잔여석과 좌석 선택은 NOL 티켓 회차 선택 화면에서 확인할 수 있습니다.</p>' : ''}
+    </section>`;
+    $('#showOverlay').innerHTML = `<article class="detail-page">
+      <div class="detail-topbar">
+        <button class="detail-back" data-close-overlay aria-label="뒤로가기">← 뒤로</button>
+        <strong class="detail-topbar-title">${show.title}</strong>
+        <span class="detail-topbar-actions">
+          <button class="btn btn-small btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
+          <button class="btn btn-small btn-purple" data-scroll-reserve>예매하기</button>
+        </span>
+      </div>
+      <header class="detail-hero">
+        ${show.poster?`<img class="detail-hero-bg" src="${show.poster}" alt="" aria-hidden="true">`:''}
+        <div class="detail-hero-inner">
+          <figure class="detail-poster-frame" style="${posterStyle(show)}">${show.poster?`<img src="${show.poster}" alt="${show.title} 포스터">`:posterInner(show)}</figure>
+          <div class="detail-hero-copy">
+            <p class="eyebrow">${show.type} · ${show.genreLabel || genreById(show.genre).name}</p>
+            <h2>${show.title}</h2>
+            ${show.subtitle?`<p class="detail-subtitle">${show.subtitle}</p>`:''}
+            ${rating?`<p class="detail-rating">★ ${Number(rating).toFixed(1)} <span>관람객 평점</span></p>`:''}
+            ${show.desc?`<p class="detail-lead">${show.desc}</p>`:''}
+            ${infoGrid(heroMeta)}
+            <div class="detail-actions">
+              <button class="btn btn-purple" data-scroll-reserve>예매하기</button>
+              ${realtimeBtn}
+              <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
+            </div>
+          </div>
         </div>
-      </div></div>`;
+      </header>
+      <div class="detail-wrap">
+        ${notices?detailSection('오픈예정 · 공지사항', `<ul class="detail-list notice-list">${notices}</ul>`):''}
+        ${detailSection(show.isMovie?'줄거리':'공연 소개', synopsis?`<p class="detail-body">${synopsis}</p>`:'')}
+        ${detailSection(show.isMovie?'출연 · 제작진':'캐스팅', castingHTML(casting))}
+        ${!show.isMovie?detailSection('가격', priceTable):''}
+        ${!show.isMovie?detailSection('좌석 안내', `${seatDiagram(prices)}<div class="detail-actions" style="margin-top:18px">${realtimeBtn}</div>`):''}
+        ${detailSection(show.isMovie?'상영 정보':'이용 안내', infoGrid(guideRows) + (discountList?`<h4 class="detail-subhead">할인 정보</h4>${discountList}`:''))}
+        ${reserveSection}
+        ${!show.isMovie && extra.cancelPolicy?detailSection('취소 · 환불 규정', `<p class="detail-body">${extra.cancelPolicy}</p>`):''}
+        ${!show.isMovie?detailSection('장소', infoGrid([['공연장', show.venue],['주소', extra.venueAddress]])):''}
+        <p class="detail-source">공연·영화 정보는 2026.12.13 수집 시점 기준입니다. 일정·가격·좌석은 예매처에서 최종 확인해주세요.</p>
+      </div>
+    </article>`;
     openOverlay('#showOverlay');
-    $('[data-close-overlay]', $('#showOverlay')).addEventListener('click', closeOverlays);
-    $('#detailFavBtn').addEventListener('click',()=>{toggleFavorite(id);openShow(id);});
+    $('#showOverlay').scrollTop = 0;
+    $$('[data-close-overlay]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click', closeOverlays));
+    $$('[data-scroll-reserve]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click',()=>{
+      $('#detailReserve')?.scrollIntoView({behavior:'smooth', block:'start'});
+    }));
+    $$('[data-detail-fav]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click',()=>{
+      toggleFavorite(id);
+      const nowFav = favorites().includes(id);
+      $$('[data-detail-fav]', $('#showOverlay')).forEach(b=>b.textContent = nowFav?'♥ 찜 취소':'♡ 찜하기');
+    }));
     $('#reserveBtn').addEventListener('click',()=>{
       if (!getUser()) { closeOverlays(); openAuth('login'); toast('예매하려면 먼저 로그인해주세요.'); return; }
       const list = reservations();
@@ -229,7 +359,7 @@
     const topGrid = $('#topGrid');
     if (topGrid) topGrid.innerHTML = ranked.slice(0,10).map(s=>showCard(s,true)).join('');
     const chips = $('#genreChips');
-    if (chips) chips.innerHTML = DATA.genres.map(g=>`<a class="chip" href="genres.html#${g.id}">${g.name}</a>`).join('');
+    if (chips) chips.innerHTML = DATA.genres.map(g=>`<a class="chip chip-genre" href="genres.html#${g.id}"><img src="assets/genre-${g.id}.jpg" alt="" loading="lazy">${g.name}</a>`).join('');
     const recentGrid = $('#recentMusicalGrid');
     if (recentGrid) recentGrid.innerHTML = DATA.shows.filter(s=>s.recent).map(s=>showCard(s)).join('');
     const movieChips = $('#movieChips');
@@ -240,7 +370,7 @@
     const movieGrid = $('#movieGrid');
     if (movieGrid) movieGrid.innerHTML = MOVIES.filter(m=>movieFilter==='전체' || m.status===movieFilter).map(m=>showCard(m)).join('');
     const strip = $('#homeActors');
-    if (strip) strip.innerHTML = DATA.actors.slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${a.id}"><img src="${a.image}" alt="${a.name}" loading="lazy"><span>${a.name}</span><small>${(a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:''}</small></a>`).join('');
+    if (strip) strip.innerHTML = allActors().slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${a.id}"><img src="${a.image}" alt="${a.name}" loading="lazy"><span>${a.name}</span><small>${(a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:''}</small></a>`).join('');
     bindShowCards();
   }
 
@@ -249,7 +379,7 @@
   function renderGenres() {
     $('#genreRail').innerHTML = DATA.genres.map(g=>{
       const count = [...DATA.shows, ...MOVIES].filter(s=>s.genre===g.id).length;
-      return `<button class="genre-tile ${g.id===currentGenre?'active':''}" data-genre="${g.id}" data-motif="${g.name.slice(0,1)}" style="--g1:${g.theme}"><span>${g.name}</span><small>${count}개의 작품</small></button>`;
+      return `<button class="genre-tile ${g.id===currentGenre?'active':''}" data-genre="${g.id}" style="--g1:${g.theme}"><img class="genre-tile-img" src="assets/genre-${g.id}.jpg" alt="${g.name} 대표 이미지" loading="lazy"><span>${g.name}</span><small>${count}개의 작품</small></button>`;
     }).join('');
     $('#genreSide').innerHTML = DATA.genres.map(g=>`<button class="${g.id===currentGenre?'active':''}" data-genre="${g.id}">${g.name}</button>`).join('');
     $$('[data-genre]').forEach(btn=>btn.addEventListener('click',()=>selectGenre(btn.dataset.genre,true)));
@@ -282,7 +412,7 @@
   const INITIALS = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
   const initialOf = name => { const c = name.charCodeAt(0) - 0xAC00; return (c >= 0 && c < 11172) ? INITIALS[Math.floor(c / 588)] : ''; };
   function visibleActors() {
-    return DATA.actors.filter(a=>{
+    return allActors().filter(a=>{
       if (actorFilter==='male' && a.gender!=='male') return false;
       if (actorFilter==='female' && a.gender!=='female') return false;
       if (actorFilter==='fav' && !favoriteActors().includes(a.id)) return false;
@@ -294,7 +424,7 @@
   function renderActors() {
     const list = visibleActors();
     const favs = favoriteActors();
-    $('#actorCount').textContent = `전체 ${DATA.actors.length}명 중 ${list.length}명`;
+    $('#actorCount').textContent = `전체 ${allActors().length}명 중 ${list.length}명`;
     const pageList = list.slice(0, actorShown);
     $('#actorGrid').innerHTML = pageList.length ? pageList.map(a=>`
       <button class="actor-cell ${a.id===currentActor?'active':''}" data-actor="${a.id}" aria-label="${a.name} 선택">
@@ -338,8 +468,9 @@
       <div class="works">
         <h3>대표 뮤지컬 작품</h3>
         <p class="sub">${actor.name} 배우의 주요 무대 이력입니다.</p>
-        <div class="works-list">${(actor.works||[]).map(([year,title,part])=>`
-          <div class="work-item"><span class="year">${year}</span><span><span class="title">${title}</span><span class="part">${part||''}</span></span></div>`).join('')}
+        <div class="works-list">${(actor.works||[]).length ? (actor.works||[]).map(([year,title,part])=>`
+          <div class="work-item"><span class="year">${year}</span><span><span class="title">${title}</span><span class="part">${part||''}</span></span></div>`).join('')
+          : '<div class="empty">등록된 대표작이 없습니다.</div>'}
         </div>
       </div>`;
     $('#actorFavBtn').addEventListener('click',()=>{
@@ -363,7 +494,7 @@
     }));
     const initialBox = $('#actorInitials');
     if (initialBox) {
-      const present = ['전체', ...INITIALS.filter(i => DATA.actors.some(a => initialOf(a.name) === i))];
+      const present = ['전체', ...INITIALS.filter(i => allActors().some(a => initialOf(a.name) === i))];
       initialBox.innerHTML = present.map(i=>`<button class="chip small ${i===actorInitial?'active':''}" data-initial="${i}" type="button">${i}</button>`).join('');
       $$('#actorInitials [data-initial]').forEach(btn=>btn.addEventListener('click',()=>{
         actorInitial = btn.dataset.initial; actorShown = 48;
@@ -373,6 +504,121 @@
     }
     const more = $('#actorMoreBtn');
     if (more) more.addEventListener('click',()=>{ actorShown += 48; renderActors(); });
+  }
+
+  // ---------- 배우 등록 ----------
+  function placeholderImage(name) {
+    const initial = esc((name || '?').slice(0,1));
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2a1a4d'/><stop offset='1' stop-color='#6d28d9'/></linearGradient></defs><rect width='600' height='800' fill='url(#g)'/><text x='50%' y='46%' font-size='240' font-weight='800' fill='rgba(255,255,255,.92)' text-anchor='middle' font-family='sans-serif'>${initial}</text><text x='50%' y='58%' font-size='34' fill='rgba(255,255,255,.65)' text-anchor='middle' font-family='sans-serif'>scene up</text></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function bindRegisterForm() {
+    const form = $('#registerForm'); if (!form) return;
+    let photoDataUrl = '';
+    const worksRows = $('#worksRows');
+    const addWorkRow = (year='', title='', part='') => {
+      const row = document.createElement('div');
+      row.className = 'work-row';
+      row.innerHTML = `<input class="field work-year" type="number" min="1900" max="2100" placeholder="연도" value="${esc(year)}" aria-label="작품 연도">
+        <input class="field work-title" type="text" placeholder="작품명" maxlength="60" value="${esc(title)}" aria-label="작품명">
+        <input class="field work-part" type="text" placeholder="배역" maxlength="40" value="${esc(part)}" aria-label="배역">
+        <button class="btn btn-ghost btn-small work-remove" type="button" aria-label="작품 줄 삭제">삭제</button>`;
+      row.querySelector('.work-remove').addEventListener('click', () => row.remove());
+      worksRows.appendChild(row);
+    };
+    addWorkRow();
+    $('#addWorkBtn').addEventListener('click', () => addWorkRow());
+
+    $('#regPhoto').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      const err = $('#photoError'); err.textContent = '';
+      if (!file) return;
+      if (!file.type.startsWith('image/')) { err.textContent = '이미지 파일을 선택해주세요.'; return; }
+      if (file.size > 15 * 1024 * 1024) { err.textContent = '사진 용량이 너무 큽니다. 15MB 이하 사진을 올려주세요.'; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          // 얼굴 중심 3:4 크롭(위쪽 기준) 후 최대 600x800 JPEG로 축소 저장
+          const targetRatio = 3 / 4;
+          let cw = img.naturalWidth, ch = cw / targetRatio;
+          if (ch > img.naturalHeight) { ch = img.naturalHeight; cw = ch * targetRatio; }
+          const sx = (img.naturalWidth - cw) / 2;
+          const sy = Math.min((img.naturalHeight - ch) * 0.18, img.naturalHeight - ch);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.min(600, Math.round(cw));
+          canvas.height = Math.round(canvas.width / targetRatio);
+          canvas.getContext('2d').drawImage(img, sx, sy, cw, ch, 0, 0, canvas.width, canvas.height);
+          photoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          if (photoDataUrl.length > 700000) photoDataUrl = canvas.toDataURL('image/jpeg', 0.6);
+          const preview = $('#photoPreviewImg');
+          preview.src = photoDataUrl; preview.hidden = false;
+          $('#photoPlaceholder').hidden = true;
+        };
+        img.onerror = () => { err.textContent = '사진을 불러오지 못했습니다. 다른 사진을 올려주세요.'; };
+        img.src = reader.result;
+      };
+      reader.onerror = () => { err.textContent = '사진을 읽지 못했습니다. 다시 시도해주세요.'; };
+      reader.readAsDataURL(file);
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const err = $('#registerError'); err.textContent = '';
+      const val = id => ($(id).value || '').trim();
+      const name = val('#regName');
+      if (!name) { err.textContent = '이름은 필수입니다. 배우 이름을 입력해주세요.'; $('#regName').focus(); return; }
+      const debutYear = val('#regDebutYear'), debutWork = val('#regDebutWork');
+      if (debutYear && (Number(debutYear) < 1900 || Number(debutYear) > 2100)) {
+        err.textContent = '데뷔 연도를 확인해주세요. (예: 2020)'; $('#regDebutYear').focus(); return;
+      }
+      const birthRaw = val('#regBirth');
+      let birth = '';
+      if (birthRaw) {
+        const [y,m,d] = birthRaw.split('-').map(Number);
+        if (!y || !m || !d) { err.textContent = '생년월일을 확인해주세요.'; return; }
+        birth = `${y}년 ${m}월 ${d}일`;
+      }
+      const height = val('#regHeight'), weight = val('#regWeight');
+      const body = [height ? `${height}cm` : '', weight ? `${weight}kg` : ''].filter(Boolean).join(', ');
+      const works = $$('.work-row', worksRows).map(row => [
+        row.querySelector('.work-year').value.trim(),
+        row.querySelector('.work-title').value.trim(),
+        row.querySelector('.work-part').value.trim()
+      ]).filter(([,title]) => title).map(([y,t,p]) => [esc(y), esc(t), esc(p)]);
+      const actor = {
+        id: `custom-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
+        name: esc(name),
+        gender: val('#regGender'),
+        role: esc(val('#regRole') || '뮤지컬 배우'),
+        image: photoDataUrl || placeholderImage(name),
+        desc: esc(val('#regDesc')),
+        birth: esc(birth),
+        agency: esc(val('#regAgency')),
+        debut: esc([debutYear ? `${debutYear}년` : '', debutWork].filter(Boolean).join(' ')),
+        education: esc(val('#regEducation')),
+        body: esc(body),
+        works,
+        custom: true
+      };
+      const list = customActors();
+      list.unshift(actor);
+      try {
+        localStorage.setItem('sceneup:customActors', JSON.stringify(list));
+      } catch {
+        err.textContent = '저장 공간이 부족합니다. 사진을 더 작은 파일로 바꾸거나, 마이페이지에서 등록한 배우를 삭제한 뒤 다시 시도해주세요.';
+        return;
+      }
+      toast(`${name} 배우가 등록되었습니다.`);
+      location.href = `actors.html#${actor.id}`;
+    });
+  }
+  function deleteCustomActor(id) {
+    storage.set('customActors', customActors().filter(a => a.id !== id));
+    storage.set('favoriteActors', storage.get('favoriteActors', []).filter(x => x !== id));
+    toast('등록한 배우를 삭제했습니다.');
+    if (page === 'mypage') renderMypage();
+    if (page === 'actors') renderActors();
   }
 
   function renderMypage() {
@@ -403,11 +649,13 @@
           <textarea class="field" id="reviewText" placeholder="관람 후기를 남겨주세요" required></textarea>
           <div class="form-row"><select class="field" id="reviewSort"><option value="new">최신 순</option><option value="old">오래된 순</option><option value="name">가나다 순</option></select><button class="btn btn-purple" type="submit">후기 등록</button></div></form>
           <div id="reviewList"></div></section>
+        <section class="panel"><div class="panel-head"><h2>내가 등록한 배우</h2><span class="count">${customActors().length}명</span></div>${customActors().length?customActors().map(a=>`<div class="list-item"><div class="list-main"><img class="thumb actor-thumb" src="${a.image}" alt=""><div><h3>${a.name}</h3><p>${a.role||''}${a.agency?` · ${a.agency}`:''}</p></div></div><span class="list-actions"><a class="btn btn-small btn-ghost" href="actors.html#${a.id}">보기</a><button class="btn btn-small btn-danger" data-delete-actor="${a.id}">삭제</button></span></div>`).join(''):empty('＋','아직 등록한 배우가 없습니다.<br>씬업에 없는 배우를 직접 등록해보세요.','register.html','배우 등록하기')}${customActors().length?'<div class="my-account-row"><p>새 배우를 더 등록할 수 있어요.</p><a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록하기</a></div>':''}</section>
         <section class="panel"><div class="panel-head"><h2>알림 및 공지사항</h2><span class="count">${DATA.notices.length}개</span></div>${DATA.notices.map(n=>`<div class="list-item"><div><h3>${n.title}</h3><p>${n.body}</p></div><span class="badge">${n.date}</span></div>`).join('')}</section>
         <section class="panel"><div class="panel-head"><h2>그동안 보셨던 관람</h2></div>${res.length?res.slice(0,3).map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" src="${s.poster}" alt="">`:''}<div><h3>${s?.title||'공연'}</h3><p>${r.date} · ${s?.venue||''}</p></div></div><span class="badge">관람 예정</span></div>`}).join(''):empty('🎭','관람 기록이 없습니다.','','')}</section>
       </div>`;
     bindShowCards(root);
     $('#logoutBtn').addEventListener('click',logout);
+    $$('[data-delete-actor]',root).forEach(btn=>btn.addEventListener('click',()=>deleteCustomActor(btn.dataset.deleteActor)));
     $$('[data-coupon]',root).forEach(btn=>btn.addEventListener('click',()=>toast('쿠폰이 예매 단계에 적용될 준비가 되었습니다.')));
     $$('[data-cancel-res]',root).forEach(btn=>btn.addEventListener('click',()=>{
       storage.set('reservations',reservations().filter(r=>r.id!==btn.dataset.cancelRes)); toast('예매가 취소되었습니다.'); renderMypage();
@@ -450,6 +698,7 @@
     if (page==='genres') renderGenres();
     if (page==='actors') { renderActors(); bindActorControls(); }
     if (page==='mypage') renderMypage();
+    if (page==='register') bindRegisterForm();
     window.addEventListener('hashchange',()=>{
       const id=location.hash.replace('#','');
       if(page==='genres' && DATA.genres.find(g=>g.id===id)) selectGenre(id,false);
