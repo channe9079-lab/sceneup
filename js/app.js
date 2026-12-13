@@ -4338,6 +4338,32 @@
     const all = storage.get('loginFails', {});
     if (all[email]) { delete all[email]; storage.set('loginFails', all); }
   }
+  // 비밀번호 변경·회원 탈퇴처럼 현재 비밀번호를 다시 확인하는 곳도 로그인 실패
+  // 제한을 함께 씁니다. 로그인된 기기를 잠깐 잡은 사람이 현재 비밀번호를
+  // 무제한으로 찍어보며 계정을 넘겨받거나 지우지 못하게 합니다.
+  async function verifyCurrentPassword(email, account, password) {
+    if (!password) return {ok:false, message:'현재 비밀번호를 입력해주세요.'};
+    const lockMs = loginLockRemaining(email);
+    if (lockMs > 0) {
+      return {ok:false, message:`비밀번호 확인 시도가 많아 잠시 잠겼습니다. ${Math.ceil(lockMs / 60000)}분 후 다시 시도해주세요.`};
+    }
+    let ok = false;
+    if (dbLoggedIn()) {
+      const verified = await DB.signIn(email, password);
+      // 연결 문제로 확인이 안 된 경우는 실패로 세지 않습니다.
+      if (verified.offline) {
+        return {ok:false, message:'서버 연결이 불안정해 비밀번호를 확인하지 못했습니다. 잠시 후 다시 시도해주세요.'};
+      }
+      ok = !verified.error;
+    } else {
+      ok = await verifyLocalPassword(account, password);
+    }
+    if (ok) { clearLoginFails(email); return {ok:true}; }
+    const rec = recordLoginFail(email);
+    return {ok:false, message: rec.count >= LOGIN_FAIL_LIMIT
+      ? '비밀번호 확인 시도가 많아 5분간 잠겼습니다. 잠시 후 다시 시도해주세요.'
+      : `현재 비밀번호가 일치하지 않습니다. (${rec.count}/${LOGIN_FAIL_LIMIT}회)`};
+  }
 
   // ---------- 이메일 인증 ----------
   // Supabase Auth의 Confirm email이 켜져 있으면 가입 직후 세션이 생기지 않고
@@ -8818,12 +8844,10 @@ ${parts}
         const pwErr = passwordError(newPassword);
         if (pwErr) { err.textContent = pwErr; return; }
         if (newPassword !== confirmPassword) { err.textContent = '새 비밀번호 확인이 일치하지 않습니다.'; return; }
-        if (dbLoggedIn()) {
-          const verified = await DB.signIn(user.email, currentPassword);
-          if (verified.error) { err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return; }
-          if (!await DB.updatePassword(newPassword)) { err.textContent = '비밀번호 변경에 실패했습니다. 잠시 후 다시 시도해주세요.'; return; }
-        } else if (!await verifyLocalPassword(latestAccount, currentPassword)) {
-          err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
+        const verified = await verifyCurrentPassword(user.email, latestAccount, currentPassword);
+        if (!verified.ok) { err.textContent = verified.message; return; }
+        if (dbLoggedIn() && !await DB.updatePassword(newPassword)) {
+          err.textContent = '비밀번호 변경에 실패했습니다. 잠시 후 다시 시도해주세요.'; return;
         }
       }
       const nextInterests = $$('input[name="interestGenre"]:checked', root).map(input => input.value);
@@ -8866,14 +8890,8 @@ ${parts}
     $('#deleteAccountConfirmBtn').addEventListener('click', async () => {
       const latestAccounts = storage.get('accounts', {});
       const latestAccount = latestAccounts[user.email] || account;
-      if (dbLoggedIn()) {
-        const verified = await DB.signIn(user.email, $('#deleteAccountPassword').value);
-        if (verified.error) {
-          $('#deleteAccountError').textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
-        }
-      } else if (!await verifyLocalPassword(latestAccount, $('#deleteAccountPassword').value)) {
-        $('#deleteAccountError').textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
-      }
+      const verified = await verifyCurrentPassword(user.email, latestAccount, $('#deleteAccountPassword').value);
+      if (!verified.ok) { $('#deleteAccountError').textContent = verified.message; return; }
       if (!confirm('정말 회원 탈퇴할까요? 회원 데이터가 삭제됩니다.')) return;
       if (dbLoggedIn()) {
         // 프로필 행만 지우면 로그인 계정이 남아 재로그인 시 되살아나므로,
@@ -17079,12 +17097,197 @@ ${parts}
     }
     return null;
   }
+  // ---------- AI 강화 (2026-12-14 07:36 실행): 유형·장르 개수 비교·좌석 등급 가격 차이·지역+유형 최저가·출연작 합산/평균·캐스팅 평균/최소·등급/인터미션 개수·평점+유형·영어 막공/다작 배우 ----------
+  function aiGaleAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const actors = aiFindActorsInQuery(compact).filter(a => !a.castOnly);
+    const work = works[0] || null;
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const won = n => `${Number(n).toLocaleString('ko-KR')}원`;
+
+    // 유형·장르 개수 비교: "뮤지컬이랑 연극 중에 뭐가 더 많아", "로맨스랑 코미디 중에 뭐가 더 많아"
+    // (기존엔 "뮤지컬 + 랑연 출연"처럼 엉뚱하게 답하던 것 수정)
+    if (!work && !actors.length && /뭐가\s*더\s*(많|적)|어느\s*(쪽|게)\s*더\s*(많|적)|더\s*많은\s*(건|것은|쪽)/.test(q)) {
+      const types = ['뮤지컬', '연극', '영화'].filter(t => q.includes(t));
+      const genres = DATA.genres.filter(g => q.includes(g.name));
+      const sides = types.length >= 2
+        ? types.slice(0, 2).map(t => ({label: t, pool: aiAllWorks().filter(w => w.type === t)}))
+        : genres.length >= 2
+          ? genres.slice(0, 2).map(g => ({label: g.name, pool: aiAllWorks().filter(w => w.genre === g.id)}))
+          : null;
+      if (sides) {
+        const [a, b] = sides;
+        const liveCount = pool => pool.filter(w => workStatus(w) !== 'ended').length;
+        const more = a.pool.length === b.pool.length ? null : (a.pool.length > b.pool.length ? a : b);
+        const diff = Math.abs(a.pool.length - b.pool.length);
+        return {text: more
+          ? `씬업에 등록된 작품으로는 ${more.label} 쪽이 더 많아요. ${a.label} ${a.pool.length}개, ${b.label} ${b.pool.length}개로 ${diff}개 차이예요. 지금 볼 수 있는 건 ${a.label} ${liveCount(a.pool)}개, ${b.label} ${liveCount(b.pool)}개예요.`
+          : `씬업에 등록된 작품으로는 ${a.label}와 ${b.label} 모두 ${a.pool.length}개로 같아요. 지금 볼 수 있는 건 ${a.label} ${liveCount(a.pool)}개, ${b.label} ${liveCount(b.pool)}개예요.`,
+          cards: byRank(more ? more.pool.filter(w => workStatus(w) !== 'ended') : live()).slice(0, 3)
+            .map(w => aiWorkCard(w, aiReasonNote(w))),
+          chips: ['이번 주말 공연', '인기 작품 보여줘']};
+      }
+    }
+    // 좌석 등급 가격 차이: "레베카 VIP석이랑 S석 차이 얼마야" (일반 좌석 설명으로 답하던 것 수정)
+    if (work && /차이|얼마나\s*(더|비싸|싸)/.test(q)) {
+      const prices = ((SHOW_INFO[work.id] || {}).prices || [])
+        .map(p => ({name: String(p.name || p.grade || ''), price: Number(p.price)}))
+        .filter(p => p.name && p.price);
+      const named = prices.filter(p => {
+        const name = p.name.toLowerCase().replace(/\s/g, '');
+        return compact.includes(name) || compact.includes(name.replace(/석$/, ''));
+      });
+      // "VIP석"이 "VIP" 부분 일치로 다른 등급까지 잡지 않게, 이름이 긴 쪽을 우선합니다.
+      const picked = [];
+      for (const p of [...named].sort((x, y) => y.name.length - x.name.length)) {
+        if (!picked.some(x => x.name === p.name)) picked.push(p);
+        if (picked.length === 2) break;
+      }
+      if (picked.length === 2) {
+        const [a, b] = picked;
+        const diff = Math.abs(a.price - b.price);
+        const higher = a.price >= b.price ? a : b;
+        return {text: diff
+          ? `'${work.title}' ${a.name}은 ${won(a.price)}, ${b.name}은 ${won(b.price)}이라 ${higher.name}이 ${won(diff)} 더 비싸요.`
+          : `'${work.title}' ${a.name}과 ${b.name}은 둘 다 ${won(a.price)}으로 같아요.`,
+          cards: [aiWorkCard(work, `${a.name} ${won(a.price)} · ${b.name} ${won(b.price)}`)],
+          chips: [`${work.title} 좌석 추천`, `${work.title} 할인 있어?`]};
+      }
+      if (prices.length && /석/.test(q)) {
+        return {text: `'${work.title}' 등록된 좌석 가격은 ${prices.map(p => `${p.name} ${won(p.price)}`).join(', ')}예요. 비교할 등급 두 개를 말해주면 차이도 바로 계산해드릴게요.`,
+          cards: [aiWorkCard(work, aiReasonNote(work))], chips: [`${work.title} 좌석 추천`]};
+      }
+    }
+    // 지역+유형 최저가: "대학로 연극 중에 제일 싼 거", "강남 뮤지컬 중에 제일 싼 거"
+    // (기존 지역 최저가가 유형을 무시하고 뮤지컬을 답하던 것 수정)
+    const regionType = q.match(/(대학로|혜화|홍대|강남|부산|대구|인천|광주|대전|성남|수원|고양|서울)[^\n]{0,12}?(뮤지컬|연극|영화)/);
+    if (!work && regionType && /제일\s*(싼|저렴)|가장\s*(싼|저렴)|최저가/.test(q)) {
+      const [, region, type] = regionType;
+      const inRegion = w => /대학로|혜화/.test(region) ? /대학로|혜화/.test(w.venue || '')
+        : region === '홍대' || region === '강남' ? String(w.venue || '').includes(region)
+        : aiWorkRegion(w) === region;
+      const pool = live().filter(w => w.type === type && inRegion(w) && aiMinPrice(w) > 0)
+        .sort((a, b) => aiMinPrice(a) - aiMinPrice(b) || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) return {text: `${region} 쪽 ${type} 중 가장 저렴한 건 '${pool[0].title}'이에요. 최저가 ${won(aiMinPrice(pool[0]))}부터예요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `최저가 ${won(aiMinPrice(w))}부터`)),
+        chips: ['이번 주말 공연', '5만원 이하 공연']};
+      const anyType = live().filter(w => inRegion(w) && aiMinPrice(w) > 0)
+        .sort((a, b) => aiMinPrice(a) - aiMinPrice(b));
+      return {text: `${region} 쪽 ${type} 중 가격 정보가 등록된 작품을 찾지 못했어요.${anyType.length ? ` 유형을 가리지 않으면 '${anyType[0].title}'이 최저가 ${won(aiMinPrice(anyType[0]))}부터로 가장 저렴해요.` : ' 대신 지금 볼 수 있는 작품부터 보여드릴게요.'}`,
+        cards: (anyType.length ? anyType : byRank(live())).slice(0, 3)
+          .map(w => aiWorkCard(w, aiMinPrice(w) ? `최저가 ${won(aiMinPrice(w))}부터` : aiReasonNote(w))),
+        chips: ['이번 주말 공연', '가장 싼 공연']};
+    }
+    // 두 배우 출연작 합산: "조승우랑 옥주현 출연작 합치면 몇 개야" (한 배우만 답하던 것 수정)
+    if (actors.length >= 2 && /출연작|대표작|작품/.test(q) && /합치|합산|합하면|총\s*몇|다\s*합/.test(q)) {
+      const counts = actors.slice(0, 3).map(a => ({a, n: (a.works || []).length}));
+      const total = counts.reduce((s, x) => s + x.n, 0);
+      return {text: `씬업 프로필에 등록된 대표작 기준으로는 ${counts.map(x => `${x.a.name} 배우 ${x.n}편`).join(', ')}이라 합치면 ${total}편이에요.`,
+        cards: counts.map(x => aiActorCard(x.a, `등록 대표작 ${x.n}편`)),
+        chips: [`${counts[0].a.name} 출연작`, '인기 배우 보여줘']};
+    }
+    // 배우 평균 출연작: "배우 평균 출연작 몇 개야"
+    if (!actors.length && !work && /배우/.test(q) && /평균/.test(q) && /출연작|대표작|작품/.test(q)) {
+      const pool = allActors().filter(a => (a.works || []).length > 0);
+      if (pool.length) {
+        const avg = pool.reduce((s, a) => s + a.works.length, 0) / pool.length;
+        return {text: `대표작이 등록된 배우 ${pool.length}명 기준으로 평균 ${avg.toFixed(1)}편이 등록돼 있어요. 전체 배우 ${allActors().length}명 중 대표작 정보가 있는 배우만 센 거예요.`,
+          cards: [], chips: ['배우 중에 제일 출연작 많은 사람', '인기 배우 보여줘']};
+      }
+    }
+    // 작품당 평균 캐스팅 / 가장 캐스팅 적은 작품
+    if (!work && /캐스팅/.test(q) && /평균/.test(q)) {
+      const pool = aiAllWorks().map(w => castingNames(w).length).filter(n => n > 0);
+      if (pool.length) {
+        const avg = pool.reduce((s, n) => s + n, 0) / pool.length;
+        return {text: `캐스팅이 등록된 작품 ${pool.length}개 기준으로 작품당 평균 ${avg.toFixed(1)}명이 등록돼 있어요.`,
+          cards: [], chips: ['캐스팅 제일 많은 작품', '인기 작품 보여줘']};
+      }
+    }
+    if (!work && /캐스팅/.test(q) && /(제일|가장)\s*(적|작)|최소/.test(q)) {
+      const pool = live().filter(w => castingNames(w).length > 0)
+        .sort((a, b) => castingNames(a).length - castingNames(b).length || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) return {text: `지금 볼 수 있는 작품 중 등록된 캐스팅이 가장 적은 건 '${pool[0].title}'이에요. ${castingNames(pool[0]).length}명이 등록돼 있어요. 실제 출연 인원과 다를 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `등록 캐스팅 ${castingNames(w).length}명`)),
+        chips: ['캐스팅 제일 많은 작품', '이번 주말 공연']};
+    }
+    // 인터미션·관람 등급 개수: "인터미션 있는 공연 몇 개야", "전체관람가 공연 몇 개야", "19세 이상 공연 있어"
+    if (!work && /인터미션|쉬는\s*시간/.test(q) && /몇\s*개|얼마나\s*많/.test(q) && !/없는|없이/.test(q)) {
+      const pool = live().filter(w => {
+        const im = (SHOW_INFO[w.id] || {}).intermission;
+        return im && im !== '없음';
+      });
+      return {text: `지금 볼 수 있는 작품 중 인터미션이 있다고 등록된 작품은 ${pool.length}개예요. 인터미션 정보가 등록된 작품 기준이에요.`,
+        cards: byRank(pool).slice(0, 3).map(w => aiWorkCard(w, `인터미션 ${(SHOW_INFO[w.id] || {}).intermission}`)),
+        chips: ['인터미션 없는 공연', '이번 주말 공연']};
+    }
+    const gradeAsk = !work && (/전체\s*관람가|전체관람/.test(q) ? 0
+      : /청소년\s*관람\s*불가|19\s*세\s*이상/.test(q) ? 19 : null);
+    if (gradeAsk !== null && /공연|작품|뮤지컬|연극|영화|몇\s*개|있/.test(q)) {
+      const pool = live().filter(w => gradeAsk === 0 ? aiGradeAge(w) === 0 : aiGradeAge(w) >= 19);
+      const label = gradeAsk === 0 ? '전체관람가' : '19세 이상 관람 등급';
+      if (pool.length) return {text: `지금 볼 수 있는 ${label} 작품은 ${pool.length}개예요. 관람 등급이 등록된 작품 기준이에요.`,
+        cards: byRank(pool).slice(0, 3).map(w => aiWorkCard(w, w.grade || label)),
+        chips: ['이번 주말 공연', '아이랑 볼 공연']};
+      return {text: `지금 볼 수 있는 작품 중 ${label}로 등록된 작품을 찾지 못했어요. 대신 인기 작품을 보여드릴게요.`,
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연']};
+    }
+    // 평점+유형: "평점 4점 넘는 연극" (기존엔 유형을 무시하던 것 수정)
+    const ratingType = q.match(/평점\s*(\d+(?:\.\d+)?)\s*점?\s*(이상|넘는|초과|넘게)/);
+    if (!work && ratingType && /뮤지컬|연극|영화/.test(q)) {
+      const threshold = Number(ratingType[1]);
+      const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : '영화';
+      const pool = live().filter(w => w.type === type
+        && (ratingType[2] === '이상' ? aiWorkRating(w) >= threshold : aiWorkRating(w) > threshold))
+        .sort((a, b) => aiWorkRating(b) - aiWorkRating(a) || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) return {text: `평점 ${threshold}점 ${ratingType[2] === '이상' ? '이상' : '넘는'} ${type} ${pool.length}개를 찾았어요. 평점이 높은 순서예요.`,
+        cards: pool.slice(0, 6).map(w => aiWorkCard(w, `평점 ${aiWorkRating(w).toFixed(1)}점`)),
+        chips: ['이번 주말 공연', '인기 작품 보여줘']};
+      return {text: `평점 ${threshold}점 ${ratingType[2] === '이상' ? '이상' : '넘는'} ${type}으로 등록된 작품을 찾지 못했어요. 평점 정보가 있는 작품 기준이에요.`,
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연']};
+    }
+    // English: ending soon / ending this month / most prolific actor
+    if (!/[가-힣]/.test(q)) {
+      if (/\b(ending|closing)\b/.test(q) && /\b(soon|this month|musical|musicals|show|shows|play|plays)\b/.test(q)) {
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const type = /\bmusicals?\b/.test(q) ? '뮤지컬' : /\bplays?\b/.test(q) ? '연극' : '';
+        let pool = live().filter(w => !w.isMovie && (!type || w.type === type))
+          .map(w => ({w, end: workDateRange(w).end}))
+          .filter(x => x.end && x.end >= today)
+          .sort((a, b) => a.end - b.end);
+        if (/this month/.test(q)) {
+          pool = pool.filter(x => x.end.getFullYear() === today.getFullYear()
+            && x.end.getMonth() === today.getMonth());
+        }
+        if (pool.length) return {text: /this month/.test(q)
+          ? `Here are the ${type === '뮤지컬' ? 'musicals' : type === '연극' ? 'plays' : 'shows'} ending this month on scene up, in closing order.`
+          : `Here are the ${type === '뮤지컬' ? 'musicals' : type === '연극' ? 'plays' : 'shows'} ending soonest on scene up.`,
+          cards: pool.slice(0, 6).map(x => aiWorkCard(x.w,
+            `Ends ${x.end.getFullYear()}-${String(x.end.getMonth() + 1).padStart(2, '0')}-${String(x.end.getDate()).padStart(2, '0')}`)),
+          chips: ['이번 주말 공연']};
+        return {text: 'I could not find a show with a registered closing date for that period. Here are some popular picks instead.',
+          cards: aiPopularCards([], 3), chips: ['이번 주말 공연']};
+      }
+      if (/\b(most prolific|most works|most shows|most credits)\b/.test(q) && /\b(actor|actress|who)\b/.test(q)) {
+        const pool = allActors().filter(a => (a.works || []).length > 0)
+          .sort((a, b) => b.works.length - a.works.length);
+        if (pool.length) return {text: `The actor with the most registered key works on scene up is ${pool[0].name}, with ${pool[0].works.length} works registered.`,
+          cards: pool.slice(0, 3).map(a => aiActorCard(a, `${a.works.length} registered works`)),
+          chips: ['인기 배우 보여줘']};
+      }
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
     const compact = q.replace(/\s/g, '');
     const reply = (text, cards) => aiRecordContext({text, cards: cards || []}, raw);
 
+    const galeAnswer = aiGaleAnswer(raw, q);
+    if (galeAnswer) return aiRecordContext(galeAnswer, raw);
     const zephyrAnswer = aiZephyrAnswer(raw, q);
     if (zephyrAnswer) return aiRecordContext(zephyrAnswer, raw);
     const gustAnswer = aiGustAnswer(raw, q);
