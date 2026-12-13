@@ -1033,6 +1033,66 @@
     if (changed) storage.set('accounts', accounts);
   })();
   const isAdminUser = (user = getUser()) => !!user && (user.role === 'admin' || isAdminEmail(user.email));
+
+  // ---------- 방문 통계 (최종 관리자 전용 조회) ----------
+  // IP·기기 지문 없이 무작위 방문자/세션 ID와 첫 페이지 경로만 서버에 남깁니다.
+  // 조회는 RLS로 최종 관리자만 가능하고, 기록은 track_visit/track_heartbeat
+  // 함수로만 들어갑니다. (supabase/schema-analytics.sql 실행 후 활성화)
+  const analyticsRandomId = () => {
+    try { if (crypto.randomUUID) return crypto.randomUUID(); } catch {}
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+      const r = Math.random() * 16 | 0;
+      return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+  };
+  let analyticsVisitorId = storage.get('analyticsVisitor', '');
+  if (!analyticsVisitorId) {
+    analyticsVisitorId = analyticsRandomId();
+    storage.set('analyticsVisitor', analyticsVisitorId);
+  }
+  let analyticsSessionId = '';
+  try { analyticsSessionId = sessionStorage.getItem('sceneup:analyticsSession') || ''; } catch {}
+  if (!analyticsSessionId) {
+    analyticsSessionId = analyticsRandomId();
+    try { sessionStorage.setItem('sceneup:analyticsSession', analyticsSessionId); } catch {}
+  }
+  let analyticsStarted = false;
+  let analyticsLastBeat = Date.now();
+  function analyticsRpc(name, args) {
+    if (!dbAvailable() || !DB.client) return;
+    try { Promise.resolve(DB.client.rpc(name, args)).catch(() => {}); } catch {}
+  }
+  function trackVisit(countPageView = true) {
+    analyticsRpc('track_visit', {
+      p_session_id: analyticsSessionId,
+      p_visitor_id: analyticsVisitorId,
+      p_path: location.pathname || '/',
+      p_count_page_view: countPageView
+    });
+  }
+  function trackHeartbeat() {
+    const now = Date.now();
+    const seconds = Math.round((now - analyticsLastBeat) / 1000);
+    analyticsLastBeat = now;
+    if (seconds <= 0 || document.visibilityState !== 'visible') return;
+    analyticsRpc('track_heartbeat', {
+      p_session_id: analyticsSessionId,
+      p_visitor_id: analyticsVisitorId,
+      p_seconds: Math.min(seconds, 60)
+    });
+  }
+  function initAnalytics() {
+    if (analyticsStarted) { trackVisit(); return; }
+    analyticsStarted = true;
+    analyticsLastBeat = Date.now();
+    trackVisit();
+    setInterval(trackHeartbeat, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') trackHeartbeat();
+      else analyticsLastBeat = Date.now();
+    });
+    window.addEventListener('pagehide', trackHeartbeat);
+  }
   // 개인 기록(찜·최애·예매·후기·관람·조회)은 로그인한 회원별로만 분리해 저장합니다.
   // 비회원은 개인 기록을 읽지도 저장하지도 않습니다. 예전 전역 키나 guest 기록을
   // 그대로 쓰면 로그아웃 뒤에도 이전 회원의 하트가 비회원 화면에 남았습니다.
@@ -7042,6 +7102,8 @@
 
   // ---------- 관리자 ----------
   let adminTab = 'dashboard';
+  let analyticsCache = null; // {sessions, profiles} | 'unavailable' | 'loading'
+  let analyticsPeriod = 7;
   let adminActorQuery = '';
   let adminWorkQuery = '';
   let adminWorkType = 'all';
@@ -7479,7 +7541,7 @@
       ['producers',`제작사 승인${stats.pendingProducers ? ` (${stats.pendingProducers})` : ''}`],
       ['actor-claims',`배우 본인 확인${stats.pendingClaims ? ` (${stats.pendingClaims})` : ''}`],
       ['show-reviews',`공연 검토${stats.pendingShows ? ` (${stats.pendingShows})` : ''}`],
-      ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['inquiries',`문의 관리${allInquiries().filter(x=>x.status==='pending').length ? ` (${allInquiries().filter(x=>x.status==='pending').length})` : ''}`],['activity','예매·후기'],['notifications','알림 보내기'],...(isSuperAdminUser() ? [['data','데이터·설정']] : [])];
+      ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['inquiries',`문의 관리${allInquiries().filter(x=>x.status==='pending').length ? ` (${allInquiries().filter(x=>x.status==='pending').length})` : ''}`],['activity','예매·후기'],['notifications','알림 보내기'],...(isSuperAdminUser() ? [['analytics','방문 통계'],['data','데이터·설정']] : [])];
     root.innerHTML = `
       <div class="admin-toolbar">
         <nav class="admin-tabs" aria-label="관리자 메뉴">${tabs.map(([id,label]) =>
@@ -7705,6 +7767,120 @@
             : '<div class="empty-state"><p>아직 보낸 알림이 없습니다.</p></div>'}
         </section>`;
     }
+
+    if (adminTab === 'analytics') {
+      if (!isSuperAdminUser()) {
+        return `<section class="panel admin-panel"><div class="panel-head"><h2>방문 통계</h2></div>
+          <div class="empty-state"><p>방문 통계는 최종 관리자만 볼 수 있습니다.</p></div></section>`;
+      }
+      if (analyticsCache === 'unavailable') {
+        return `<section class="panel admin-panel"><div class="panel-head"><h2>방문 통계</h2></div>
+          <div class="empty-state"><p>통계 테이블이 아직 준비되지 않았습니다. Supabase SQL Editor에서 supabase/schema-analytics.sql을 실행하면 방문 기록이 쌓이기 시작합니다.</p></div></section>`;
+      }
+      if (!analyticsCache || analyticsCache === 'loading') {
+        return `<section class="panel admin-panel"><div class="panel-head"><h2>방문 통계</h2></div>
+          <div class="empty-state"><p>통계를 불러오는 중입니다…</p></div></section>`;
+      }
+      const sessions = analyticsCache.sessions || [];
+      const profiles = analyticsCache.profiles || [];
+      const nowMs = Date.now();
+      const dayMs = 86400000;
+      const periodStart = days => {
+        const d = new Date(); d.setHours(0, 0, 0, 0);
+        return d.getTime() - (days - 1) * dayMs;
+      };
+      const fmtDuration = sec => {
+        sec = Math.max(0, Math.round(Number(sec) || 0));
+        if (sec < 60) return `${sec}초`;
+        const m = Math.floor(sec / 60), h = Math.floor(m / 60);
+        return h ? `${h}시간 ${m % 60}분` : `${m}분 ${sec % 60}초`;
+      };
+      const statsFor = days => {
+        const from = periodStart(days);
+        const rows = sessions.filter(r => new Date(r.started_at).getTime() >= from);
+        const visitors = new Set(rows.map(r => r.visitor_id));
+        const byVisitor = {};
+        rows.forEach(r => { byVisitor[r.visitor_id] = (byVisitor[r.visitor_id] || 0) + 1; });
+        const returning = Object.values(byVisitor).filter(n => n > 1).length;
+        const signups = profiles.filter(pr =>
+          pr.created_at && new Date(pr.created_at).getTime() >= from).length;
+        return {
+          visits: rows.length,
+          visitors: visitors.size,
+          pageViews: rows.reduce((sum, r) => sum + (Number(r.page_views) || 0), 0),
+          returnRate: visitors.size ? returning / visitors.size * 100 : 0,
+          signups,
+          conversion: visitors.size ? signups / visitors.size * 100 : 0,
+          avgDuration: rows.length
+            ? rows.reduce((sum, r) => sum + (Number(r.duration_seconds) || 0), 0) / rows.length : 0
+        };
+      };
+      const cur = statsFor(analyticsPeriod);
+      const pct = v => `${v.toFixed(1)}%`;
+      const cards = [
+        ['방문 세션', `${cur.visits}회`, `최근 ${analyticsPeriod}일`],
+        ['순 방문자', `${cur.visitors}명`, '브라우저 기준'],
+        ['페이지뷰', `${cur.pageViews}회`, '열어본 페이지 수'],
+        ['재방문율', pct(cur.returnRate), '2회 이상 방문한 방문자 비율'],
+        ['신규 회원가입', `${cur.signups}명`, `최근 ${analyticsPeriod}일 가입`],
+        ['회원가입 전환율', pct(cur.conversion), '신규 가입 ÷ 순 방문자'],
+        ['평균 체류 시간', fmtDuration(cur.avgDuration), '방문 세션당 평균'],
+        ['전체 회원', `${profiles.length}명`, '서버 가입 기준']
+      ];
+      // 최근 14일 일별 방문 막대
+      const daily = [];
+      for (let i = 13; i >= 0; i--) {
+        const start = periodStart(1) - i * dayMs;
+        const rows = sessions.filter(r => {
+          const t = new Date(r.started_at).getTime();
+          return t >= start && t < start + dayMs;
+        });
+        daily.push({label: new Date(start).toLocaleDateString('ko-KR', {month:'numeric', day:'numeric'}),
+          visits: rows.length, visitors: new Set(rows.map(r => r.visitor_id)).size});
+      }
+      const dailyMax = Math.max(1, ...daily.map(d => d.visits));
+      // 회원별 접속 정리
+      const byUser = {};
+      sessions.filter(r => r.user_id).forEach(r => {
+        const u = byUser[r.user_id] || (byUser[r.user_id] =
+          {sessions: 0, pageViews: 0, duration: 0, lastSeen: ''});
+        u.sessions += 1;
+        u.pageViews += Number(r.page_views) || 0;
+        u.duration += Number(r.duration_seconds) || 0;
+        if (!u.lastSeen || r.last_seen_at > u.lastSeen) u.lastSeen = r.last_seen_at;
+      });
+      const memberRows = profiles.map(pr => ({
+        profile: pr, ...(byUser[pr.id] || {sessions: 0, pageViews: 0, duration: 0, lastSeen: ''})
+      })).sort((a, b) => String(b.lastSeen).localeCompare(String(a.lastSeen)));
+      return `<section class="panel admin-panel"><div class="panel-head"><h2>방문 통계</h2>
+        <span class="count">최종 관리자 전용</span></div>
+        <p class="panel-note">방문 기록이 쌓이기 시작한 뒤부터 집계됩니다. 순 방문자는 브라우저 기준이며,
+          회원가입 전환율은 기간 내 신규 가입자 ÷ 순 방문자입니다.</p>
+        <div class="analytics-periods" role="group" aria-label="통계 기간">
+          ${[1, 7, 30].map(d => `<button type="button" class="btn btn-small ${analyticsPeriod === d ? 'btn-purple' : 'btn-ghost'}"
+            data-analytics-period="${d}">${d === 1 ? '오늘' : `최근 ${d}일`}</button>`).join('')}
+          <button type="button" class="btn btn-small btn-ghost" data-analytics-refresh>새로고침</button>
+        </div></section>
+        <section class="admin-stat-grid analytics-stat-grid">${cards.map(([label, value, sub]) =>
+          `<article class="admin-stat-card"><span>${label}</span><strong>${value}</strong><small>${sub}</small></article>`).join('')}</section>
+        <section class="panel admin-panel"><div class="panel-head"><h2>일별 방문 (최근 14일)</h2></div>
+          <div class="analytics-chart">${daily.map(d => `<div class="analytics-bar-wrap" title="${d.label} 방문 ${d.visits}회 · 순 방문자 ${d.visitors}명">
+            <span class="analytics-bar-value">${d.visits || ''}</span>
+            <span class="analytics-bar" style="height:${Math.max(3, d.visits / dailyMax * 100)}%"></span>
+            <span class="analytics-bar-label">${d.label}</span></div>`).join('')}</div></section>
+        <section class="panel admin-panel"><div class="panel-head"><h2>회원별 접속 시간</h2>
+          <span class="count">${memberRows.length}명</span></div>
+          ${memberRows.length ? `<div class="admin-table-wrap"><table class="admin-table analytics-table">
+            <thead><tr><th>회원</th><th>가입일</th><th>최근 접속</th><th>접속 횟수</th><th>페이지뷰</th><th>누적 체류</th><th>평균 체류</th></tr></thead>
+            <tbody>${memberRows.map(m => `<tr>
+              <td><strong>${esc(m.profile.nickname || m.profile.name || '-')}</strong><br><small>${esc(m.profile.email || '')}</small></td>
+              <td>${m.profile.created_at ? esc(String(m.profile.created_at).slice(0, 10)) : '-'}</td>
+              <td>${m.lastSeen ? fmtDateTime(m.lastSeen) : '기록 없음'}</td>
+              <td>${m.sessions}회</td><td>${m.pageViews}회</td>
+              <td>${fmtDuration(m.duration)}</td>
+              <td>${m.sessions ? fmtDuration(m.duration / m.sessions) : '-'}</td></tr>`).join('')}</tbody></table></div>`
+          : '<div class="empty-state"><p>가입된 회원이 없습니다.</p></div>'}</section>`;
+    }
     if (adminTab === 'activity') {
       const res = reservations(); const revs = reviews(); const favs = favorites().map(workById).filter(Boolean);
       return `<section class="panel admin-panel"><div class="panel-head"><h2>예매 관리</h2><span class="count">${res.length}건</span></div>
@@ -7891,6 +8067,38 @@
   function bindAdminContent() {
     const root = $('#adminContent'); if (!root) return;
     bindDonationActions(root);
+    if (adminTab === 'analytics' && isSuperAdminUser()) {
+      $$('[data-analytics-period]', root).forEach(btn =>
+        btn.addEventListener('click', () => {
+          analyticsPeriod = Number(btn.dataset.analyticsPeriod) || 7;
+          renderAdmin();
+        }));
+      $('[data-analytics-refresh]', root)?.addEventListener('click', () => {
+        analyticsCache = null; renderAdmin();
+      });
+      if (analyticsCache === null) {
+        analyticsCache = 'loading';
+        (async () => {
+          if (!dbAvailable() || !DB.client) { analyticsCache = 'unavailable'; }
+          else {
+            try {
+              const from = new Date(Date.now() - 30 * 86400000).toISOString();
+              const [sess, profs] = await Promise.all([
+                DB.client.from('analytics_sessions').select('*')
+                  .gte('started_at', from)
+                  .order('started_at', {ascending: false}).limit(10000),
+                DB.client.from('profiles')
+                  .select('id,email,name,nickname,created_at')
+                  .order('created_at', {ascending: false}).limit(10000)
+              ]);
+              analyticsCache = (sess.error || profs.error) ? 'unavailable'
+                : {sessions: sess.data || [], profiles: profs.data || []};
+            } catch { analyticsCache = 'unavailable'; }
+          }
+          if (page === 'admin' && adminTab === 'analytics') renderAdmin();
+        })();
+      }
+    }
     if (adminTab === 'inquiries' && dbInquiriesCache === null && !inquiriesLoadTried) {
       inquiriesLoadTried = true;
       loadInquiriesFromDb().then(changed => {
@@ -12919,6 +13127,7 @@ ${parts}
       } else if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && user
           && dbSyncedFor !== user.id) {
         afterDbLogin(user).then(() => {
+          trackVisit(false); // 로그인 연결만, 페이지뷰 중복 집계 방지
           rerenderAfterSync(); checkUnreadNotificationBanner(); checkActorClaimAfterLogin();
         }).catch(() => {});
       }
@@ -13008,6 +13217,7 @@ ${parts}
       if(page==='actors' && actorById(id)) selectActor(id,false);
     });
     applyLanguage(document.body);
+    initAnalytics();
     initDbSync();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init);
