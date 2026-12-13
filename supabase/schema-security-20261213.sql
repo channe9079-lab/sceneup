@@ -391,3 +391,42 @@ begin
 end $$;
 
 notify pgrst, 'reload schema';
+
+-- ------------------------------------------------------------
+-- 9. 제작사 공연·배우 신청 입력 길이·범위 상한 (2026-12-14 추가)
+--    승인 전 신청이라도 직접 API로 거대한 텍스트·포스터를 넣어
+--    관리자 검토 화면과 공개 목록을 부풀리는 것을 막습니다.
+--    기존 행은 건드리지 않는 not valid 제약입니다.
+-- ------------------------------------------------------------
+do $$
+begin
+  if to_regclass('public.show_applications') is not null
+     and not exists (select 1 from pg_constraint
+                     where conname = 'show_applications_text_len') then
+    execute 'alter table public.show_applications
+             add constraint show_applications_text_len
+             check (char_length(coalesce(company_name, '''')) <= 100
+                and char_length(coalesce(contact_name, '''')) <= 50
+                and char_length(coalesce(contact_phone, '''')) <= 20
+                and char_length(coalesce(contact_email, '''')) <= 100
+                and char_length(coalesce(owner_email, '''')) <= 100
+                and char_length(coalesce(subtitle, '''')) <= 100
+                and char_length(coalesce(show_type, '''')) <= 20
+                and char_length(coalesce(venue, '''')) <= 100
+                and char_length(coalesce(venue_address, '''')) <= 200
+                and char_length(coalesce(poster, '''')) <= 3000000
+                and char_length(coalesce(description, '''')) <= 2000
+                and char_length(coalesce(synopsis, '''')) <= 5000
+                and char_length(coalesce(runtime, '''')) <= 50
+                and char_length(coalesce(age_grade, '''')) <= 50
+                and char_length(coalesce(ticket_url, '''')) <= 2048
+                and char_length(coalesce(schedule, '''')) <= 2000
+                and char_length(coalesce(notices, '''')) <= 5000
+                and char_length(coalesce(performance_time, '''')) <= 200
+                and (price is null or price between 0 and 10000000)
+                and (start_date is null or end_date is null or end_date >= start_date)
+             ) not valid';
+  end if;
+end $$;
+
+notify pgrst, 'reload schema';
