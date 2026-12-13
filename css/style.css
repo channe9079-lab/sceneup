@@ -1593,10 +1593,6 @@ button.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3p
   background:linear-gradient(120deg,var(--ticket-theme,#17102c) 0%,transparent 42%),
     radial-gradient(circle at 88% 12%,var(--ticket-accent,#bf5af2) 0%,transparent 34%);
   opacity:.16}
-.ticket-pattern{position:absolute;right:196px;top:8px;font-size:92px;line-height:1;
-  color:var(--ticket-accent,#bf5af2);opacity:.14;pointer-events:none;font-weight:800}
-.ticket-genre-thriller .ticket-pattern,.ticket-genre-horror .ticket-pattern{transform:skewX(-14deg)}
-.ticket-genre-romance .ticket-pattern{font-size:76px}
 .ticket-main,.ticket-stub{position:relative;z-index:1}
 .ticket-brand strong{color:var(--ticket-accent,#7d3ff2)}
 .ticket-genre-chip{padding:4px 10px;border-radius:999px;color:#fff;background:var(--ticket-accent,#7d3ff2);
@@ -1609,7 +1605,6 @@ button.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3p
 .boarding-ticket .ticket-stub{padding-bottom:22px}
 .boarding-ticket:has(.ticket-delete) .ticket-stub{padding-bottom:64px}
 @media(max-width:760px){
-  .ticket-pattern{right:14px;top:6px;font-size:64px}
   .boarding-ticket:has(.ticket-delete) .ticket-stub{padding-bottom:64px}
   .ticket-story-btn{grid-column:1/-1}
 }
@@ -2177,3 +2172,87 @@ body.splash-active{overflow:hidden}
 .ai-panel-messages{scroll-behavior:smooth;overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;scroll-padding-top:12px}
 @media (prefers-reduced-motion:reduce){.ai-panel-messages{scroll-behavior:auto}}
+
+/* ---------- 관람 티켓 트렌디 리디자인 (다크 글래스 · 작품 테마 컬러) ---------- */
+.boarding-ticket{position:relative;display:block;border-radius:26px;overflow:hidden;color:#f5f5f7;
+  background:
+    radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--ticket-accent,#bf5af2) 26%,transparent) 0%,transparent 52%),
+    radial-gradient(90% 130% at 100% 100%,color-mix(in srgb,var(--ticket-theme,#17102c) 78%,#000) 0%,transparent 60%),
+    linear-gradient(150deg,#1b1b24 0%,#101016 58%,#0c0c11 100%);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.09);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s}
+.boarding-ticket:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);
+  box-shadow:0 32px 72px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12)}
+.boarding-ticket:before{content:"";display:block;position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.055) 46%,transparent 62%)}
+.ticket-topbar{position:relative;z-index:1;display:flex;align-items:center;gap:14px;
+  padding:16px 22px 13px;background:none;border-bottom:1px solid rgba(255,255,255,.09)}
+.ticket-airline strong{font-size:15px;font-weight:800;letter-spacing:.34em;color:#fff}
+.ticket-airline small{font-size:9.5px;font-weight:700;letter-spacing:.3em;color:rgba(245,245,247,.55);margin-top:3px}
+.ticket-flight{margin-left:auto;font-size:12.5px;font-weight:750;letter-spacing:.22em;color:var(--ticket-accent,#bf5af2);
+  border:1px solid color-mix(in srgb,var(--ticket-accent,#bf5af2) 55%,transparent);
+  background:color-mix(in srgb,var(--ticket-accent,#bf5af2) 12%,transparent);
+  border-radius:999px;padding:6px 13px}
+.ticket-motif-mark{width:46px;height:38px;color:var(--ticket-accent,#bf5af2);opacity:.95}
+.ticket-motif-mark .ticket-glyph{font-size:30px;font-weight:700}
+.ticket-motif-mark .ticket-mask{width:46px;height:37px;color:#f3e9c8}
+.ticket-body{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 190px}
+.ticket-main{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding:22px;min-width:0}
+.ticket-poster{width:104px;aspect-ratio:3/4;object-fit:cover;object-position:center 16%;border-radius:14px;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.ticket-dest-label{color:rgba(245,245,247,.48);font-size:9.5px;font-weight:800;letter-spacing:.32em}
+.ticket-info h3{font-size:27px;font-weight:800;line-height:1.16;letter-spacing:-.03em;margin:7px 0 9px;color:#fff}
+.ticket-route{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 10px;
+  color:rgba(245,245,247,.78);font-weight:650;font-size:13.5px;letter-spacing:.02em}
+.ticket-route span[aria-hidden]{color:var(--ticket-accent,#bf5af2)}
+.ticket-genre-chip{padding:4px 11px;border-radius:999px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;
+  background:color-mix(in srgb,var(--ticket-accent,#bf5af2) 34%,transparent);
+  border:1px solid color-mix(in srgb,var(--ticket-accent,#bf5af2) 60%,transparent)}
+.ticket-comment{color:rgba(245,245,247,.62);font-size:14px;line-height:1.6;margin:0 0 18px}
+.ticket-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 18px;
+  padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.ticket-field span{display:block;color:rgba(245,245,247,.42);font-size:9px;font-weight:800;
+  letter-spacing:.24em;text-transform:uppercase;margin-bottom:5px}
+.ticket-field strong{font-size:13.5px;font-weight:650;color:#f5f5f7;line-height:1.45;overflow-wrap:anywhere}
+.ticket-stub{position:relative;display:flex;flex-direction:column;gap:9px;padding:22px 20px 20px;
+  border-left:1.5px dashed rgba(255,255,255,.22);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.ticket-stub:before,.ticket-stub:after{content:"";position:absolute;left:-14px;width:26px;height:26px;
+  border-radius:50%;background:#0b0b10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ticket-stub:before{top:-14px}.ticket-stub:after{bottom:-14px}
+.ticket-scissors{background:#17171f;color:var(--ticket-accent,#bf5af2)}
+.ticket-stub-label{color:rgba(245,245,247,.42);font-size:9px;font-weight:800;letter-spacing:.28em}
+.ticket-stub-title{font-size:16px;font-weight:750;color:#fff;line-height:1.3}
+.ticket-stub-field span{display:block;color:rgba(245,245,247,.42);font-size:9px;font-weight:800;
+  letter-spacing:.22em;text-transform:uppercase;margin-bottom:3px}
+.ticket-stub-field strong{font-size:13px;font-weight:650;color:#f5f5f7}
+.ticket-stars{color:var(--ticket-accent,#ff9f0a);letter-spacing:.08em}
+.ticket-barcode{display:flex;align-items:stretch;gap:2px;height:48px;margin-top:auto;padding-top:8px;opacity:.92}
+.ticket-barcode i{display:block;background:#f5f5f7;border-radius:1px}
+.ticket-code{color:rgba(245,245,247,.5);font-size:10px;font-weight:700;letter-spacing:.3em;text-align:center}
+.ticket-story-btn{margin-top:8px;min-height:44px;border:0;border-radius:999px;color:#fff;
+  font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(120deg,var(--ticket-accent,#bf5af2),color-mix(in srgb,var(--ticket-accent,#bf5af2) 55%,#7d3ff2));
+  box-shadow:0 10px 26px color-mix(in srgb,var(--ticket-accent,#bf5af2) 38%,transparent)}
+.ticket-story-btn:hover{filter:brightness(1.1)}
+.boarding-ticket:has(.ticket-delete) .ticket-stub{padding-bottom:68px}
+.ticket-delete{position:absolute;right:14px;bottom:14px;z-index:3;min-height:44px;border-radius:999px;
+  background:rgba(255,69,58,.14);color:#ff8a80;border:1px solid rgba(255,69,58,.3)}
+@media(max-width:760px){
+  .ticket-body{grid-template-columns:1fr}
+  .ticket-main{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:18px}
+  .ticket-poster{width:84px}
+  .ticket-info h3{font-size:21px}
+  .ticket-fields{grid-template-columns:1fr 1fr}
+  .ticket-stub{border-left:0;border-top:1.5px dashed rgba(255,255,255,.22);
+    display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:18px}
+  .ticket-stub:before{left:-14px;top:-14px}
+  .ticket-stub:after{left:auto;right:-14px;top:-14px;bottom:auto}
+  .ticket-scissors{left:44%;top:-13px;transform:none}
+  .ticket-stub-label,.ticket-stub-title,.ticket-barcode,.ticket-code,.ticket-story-btn{grid-column:1/-1}
+  .ticket-topbar{padding:14px 18px 12px}
+  .ticket-flight{font-size:11.5px}
+}
