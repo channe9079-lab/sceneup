@@ -17,6 +17,15 @@
     remove(key) { try { localStorage.removeItem(`sceneup:${key}`); } catch {} }
   };
   const getUser = () => storage.get('user', null) || (() => { try { return JSON.parse(sessionStorage.getItem('sceneup:user')); } catch { return null; } })();
+  // ---------- Supabase 연동 ----------
+  // 로그인 상태에서는 DB가 원본이고 localStorage는 화면 렌더링용 미러입니다.
+  // CDN 로드 실패·오프라인·비로그인이면 기존 localStorage 동작을 그대로 유지합니다.
+  const DB = window.SceneUpDB || null;
+  const dbAvailable = () => !!(DB && DB.available);
+  const dbUserId = () => getUser()?.id || DB?.currentUserId || null;
+  const dbLoggedIn = () => dbAvailable() && !!dbUserId();
+  function dbPush(promise) { try { Promise.resolve(promise).catch(() => {}); } catch {} }
+  const isDbId = id => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ''));
   // 관리자 지정 이메일 목록: 이 이메일로 회원가입하면 관리자 권한이 붙습니다.
   // 비밀번호는 코드에 두지 않습니다. 가입할 때 본인이 정한 값만 브라우저에 저장됩니다.
   const ADMIN_EMAILS = ['channe9079@gmail.com'];
@@ -87,6 +96,9 @@
   function saveWallet(wallet, email = getUser()?.email) {
     if (!email) return;
     const all = wallets(); all[email] = wallet; storage.set('wallets', all);
+    if (dbLoggedIn() && email === getUser()?.email) {
+      dbPush(DB.updateProfile(dbUserId(), {points: Number(wallet.points) || 0, coupons: wallet.coupons || []}));
+    }
   }
   function rewardReservation(reservation) {
     const wallet = getWallet();
@@ -117,12 +129,30 @@
     saveWallet(wallet);
     return ` 100P가 적립됐습니다.${couponText}`;
   }
-  // 사용자가 신청한 배우 (localStorage). 상태가 없는 기존 등록분은 승인된 것으로 취급합니다.
-  const customActors = () => storage.get('customActors', []).filter(a => a && a.id && a.name);
+  // 사용자가 신청한 배우. 로그인 시 DB(actor_applications)가 원본이고,
+  // localStorage customActors는 미러/오프라인 폴백입니다. 상태가 없는 기존 등록분은 승인된 것으로 취급합니다.
+  let dbActorsCache = [];
+  const customActors = () => {
+    const merged = [...dbActorsCache];
+    storage.get('customActors', []).forEach(a => {
+      if (a && a.id && !merged.some(x => x.id === a.id)) merged.push(a);
+    });
+    return merged.filter(a => a && a.id && a.name);
+  };
   const actorStatus = a => a.status || 'approved';
+  // 내 신청: 소유자 이메일이 나인 것 + 소유자 정보가 없는 기존 로컬 등록분
+  const myCustomActors = () => {
+    const email = getUser()?.email;
+    return customActors().filter(a => !a.ownerEmail || (email && a.ownerEmail === email));
+  };
   const approvedCustomActors = () => customActors().filter(a => actorStatus(a) === 'approved');
   const pendingCustomActors = () => customActors().filter(a => actorStatus(a) === 'pending');
-  const allActors = () => [...approvedCustomActors(), ...DATA.actors];
+  const allActors = () => {
+    const approved = approvedCustomActors();
+    const seenIds = new Set(approved.map(a => a.id));
+    const seenNames = new Set(approved.map(a => a.name));
+    return [...approved, ...DATA.actors.filter(a => !seenIds.has(a.id) && !seenNames.has(a.name))];
+  };
   const statusLabel = status => ({pending:'검토 중', approved:'승인됨', rejected:'반려됨'}[status] || '검토 중');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // 배우 구분: 구분이 없는 기존 등록분·기본 데이터는 프로 배우로 간주합니다.
@@ -139,7 +169,7 @@
   const INTEREST_TYPES = ['뮤지컬','연극','영화'];
   const GENDER_LABELS = {female:'여성', male:'남성', other:'기타', undisclosed:'선택 안 함'};
   const normalizeAccount = (account = {}) => ({
-    name:'', nickname:'', email:'', password:'', role:'member', avatar:'',
+    id:'', name:'', nickname:'', email:'', password:'', role:'member', avatar:'',
     birthdate:'', gender:'', phone:'', region:'', interestTypes:[], interests:[],
     notifications:{shows:true, actors:true, marketing:false},
     marketingConsent:false, termsAgreedAt:'', privacyAgreedAt:'', guardianConsent:false, createdAt:'',
@@ -152,7 +182,7 @@
   const displayNameOf = account => normalizeAccount(account).nickname || normalizeAccount(account).name || String(account?.email || '').split('@')[0];
   const sessionFromAccount = account => {
     const a = normalizeAccount(account);
-    return {name:displayNameOf(a), realName:a.name || '', nickname:a.nickname || '', email:a.email,
+    return {id:a.id || '', name:displayNameOf(a), realName:a.name || '', nickname:a.nickname || '', email:a.email,
       role:isAdminEmail(a.email) ? 'admin' : (a.role || 'member'), avatar:a.avatar || '',
       birthdate:a.birthdate || '', gender:a.gender || '', phone:a.phone || '', region:a.region || '',
       interestTypes:a.interestTypes, interests:a.interests, notifications:a.notifications,
@@ -204,6 +234,7 @@
     const all = tastesAll();
     all[email] = { works: [], genres: [], actors: [], ...taste, updatedAt: new Date().toISOString() };
     storage.set('tastes', all);
+    if (dbLoggedIn() && email === getUser()?.email) dbPush(DB.saveTaste(dbUserId(), all[email]));
   }
   const castingNames = work => {
     const extra = (window.SCENEUP_SHOW_INFO || {})[work.id] || {};
@@ -490,11 +521,11 @@
   }
 
   // ---------- 알림 ----------
-  // 정적 사이트라 알림은 이 브라우저(localStorage) 안에서만 동작합니다.
+  // 로그인 시 DB(notifications)가 원본이고 localStorage는 미러입니다. 비로그인/오프라인이면 로컬만 동작합니다.
   const notifications = () => storage.get('notifications', []);
   function myNotifications() {
     const user = getUser(); if (!user) return [];
-    const myActorIds = customActors().map(a => a.id);
+    const myActorIds = myCustomActors().map(a => a.id);
     return notifications().filter(n =>
       n.targetType === 'all-members' ||
       (n.targetType === 'member' && n.targetId === user.email) ||
@@ -515,6 +546,7 @@
       ? {...n, readBy:[...new Set([...(n.readBy || []), user.email])]} : n);
     storage.set('notifications', list);
     updateNotificationBadge();
+    if (dbLoggedIn() && isDbId(id)) dbPush(DB.markNotificationRead(id));
   }
   function showNotificationBanner(n) {
     document.querySelector('.notif-banner')?.remove();
@@ -550,7 +582,26 @@
     storage.set('notifications', [n, ...notifications()]);
     updateNotificationBadge();
     if (myNotifications().some(x => x.id === n.id)) showNotificationBanner(n);
+    if (dbLoggedIn()) dbPush(pushNotificationToDb(n));
     return n;
+  }
+  // 로컬 알림 형태 → DB notifications 행으로 변환해 삽입 (관리자 발송용)
+  async function pushNotificationToDb(n) {
+    const targetMap = {'all-members':'all_members', 'all-actors':'all_actors', member:'member', actor:'actor'};
+    const target = targetMap[n.targetType] || 'all_members';
+    let userId = null;
+    if (target === 'member') {
+      const profile = await DB.findProfileByEmail(n.targetId);
+      userId = profile?.id || null;
+      if (!userId) return false;
+    } else if (target === 'actor') {
+      const actor = customActors().find(a => a.id === n.targetId);
+      userId = actor?.ownerId || null;
+    }
+    const inserted = await DB.insertNotification({
+      user_id: userId, target, title: n.title, body: n.body, link: n.link || 'mypage.html'
+    });
+    return !!inserted;
   }
   function checkUnreadNotificationBanner() {
     updateNotificationBadge();
@@ -595,8 +646,14 @@
     </article>`;
   }
   function bindShowCards(root=document) {
-    $$('[data-open-show]', root).forEach(btn => btn.addEventListener('click', () => openShow(btn.dataset.openShow)));
-    $$('[data-fav]', root).forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); toggleFavorite(btn.dataset.fav); }));
+    $$('[data-open-show]', root).forEach(btn => {
+      if (btn.dataset.boundOpen) return; btn.dataset.boundOpen = '1';
+      btn.addEventListener('click', () => openShow(btn.dataset.openShow));
+    });
+    $$('[data-fav]', root).forEach(btn => {
+      if (btn.dataset.boundFav) return; btn.dataset.boundFav = '1';
+      btn.addEventListener('click', e => { e.stopPropagation(); toggleFavorite(btn.dataset.fav); });
+    });
   }
   function toggleFavorite(id) {
     if (!getUser()) {
@@ -607,6 +664,9 @@
     if (idx >= 0) { list.splice(idx,1); toast('찜 목록에서 제거했습니다.'); }
     else { list.push(id); toast('찜 목록에 추가했습니다.'); }
     storage.set('favorites', list); refreshDynamic();
+    if (dbLoggedIn()) dbPush(idx >= 0
+      ? DB.removeFavorite(dbUserId(), 'work', id)
+      : DB.addFavorite(dbUserId(), 'work', id));
     return true;
   }
   function refreshDynamic() {
@@ -986,12 +1046,12 @@
     ok = setFieldError('signupNickname',
       !nickname ? '닉네임을 입력해주세요.'
       : nickname.length < 2 ? '닉네임은 2자 이상 입력해주세요.'
-      : Object.values(accounts).some(a => (a.nickname || a.name) === nickname) ? '이미 사용 중인 닉네임입니다.'
+      : !dbAvailable() && Object.values(accounts).some(a => (a.nickname || a.name) === nickname) ? '이미 사용 중인 닉네임입니다.'
       : '') && ok;
     ok = setFieldError('signupEmail',
       !email ? '이메일을 입력해주세요.'
       : !validEmail(email) ? '이메일 형식을 확인해주세요. 예: you@example.com'
-      : accounts[email] ? '이미 가입된 이메일입니다. 로그인해주세요.'
+      : !dbAvailable() && accounts[email] ? '이미 가입된 이메일입니다. 로그인해주세요.'
       : '') && ok;
     ok = setFieldError('signupPassword', passwordError(password)) && ok;
     ok = setFieldError('signupPasswordConfirm',
@@ -1032,10 +1092,76 @@
       guardianConsent: age !== null && age < 14 ? $('#consentGuardian').checked : false
     };
   }
-  function handleAuth(e) {
+  // DB 프로필 행 → 로컬 계정 형태
+  function accountFromProfile(profile, authUser, fallback = {}) {
+    const meta = authUser?.user_metadata || {};
+    const interests = Array.isArray(profile?.interests) ? profile.interests : [];
+    return normalizeAccount({
+      ...fallback,
+      id: profile?.id || authUser?.id || fallback.id || '',
+      email: profile?.email || authUser?.email || fallback.email || '',
+      name: profile?.name || meta.name || fallback.name || '',
+      nickname: profile?.nickname || meta.nickname || fallback.nickname || '',
+      birthdate: profile?.birthdate || meta.birthdate || fallback.birthdate || '',
+      gender: profile?.gender || meta.gender || fallback.gender || '',
+      phone: profile?.phone || meta.phone || fallback.phone || '',
+      region: profile?.region || meta.region || fallback.region || '',
+      interestTypes: interests.filter(t => INTEREST_TYPES.includes(t)).length
+        ? interests.filter(t => INTEREST_TYPES.includes(t)) : (fallback.interestTypes || []),
+      interests: interests.filter(t => !INTEREST_TYPES.includes(t)).length
+        ? interests.filter(t => !INTEREST_TYPES.includes(t)) : (fallback.interests || []),
+      marketingConsent: profile?.marketing_agree ?? meta.marketing_agree ?? fallback.marketingConsent ?? false,
+      role: profile?.role || fallback.role || 'member',
+      createdAt: profile?.created_at || fallback.createdAt || ''
+    });
+  }
+  // DB 로그인/가입 성공 후: profiles를 읽어 sceneup:user에 미러링하고 데이터 동기화
+  let dbLoginPromise = null;
+  let dbSyncedFor = '';
+  function afterDbLogin(authUser, options = {}) {
+    if (!authUser) return Promise.resolve(null);
+    if (dbSyncedFor === authUser.id && !options.force) {
+      return Promise.resolve(normalizeAccount(storage.get('accounts', {})[authUser.email] || {email: authUser.email}));
+    }
+    if (dbLoginPromise && dbLoginPromise.userId === authUser.id) return dbLoginPromise.promise;
+    const promise = (async () => {
+      let profile = await DB.fetchProfile(authUser.id);
+      if (!profile) {
+        // 트리거가 아직 프로필을 만들지 않았으면 메타데이터로 한 번 생성 시도
+        const meta = authUser.user_metadata || {};
+        const row = {
+          id: authUser.id, email: authUser.email,
+          name: meta.name || '', nickname: meta.nickname || '',
+          birthdate: meta.birthdate || null, gender: meta.gender || '',
+          phone: meta.phone || '', region: meta.region || '',
+          interests: Array.isArray(meta.interests) ? meta.interests : [],
+          marketing_agree: !!meta.marketing_agree,
+          role: isAdminEmail(authUser.email) ? 'admin' : 'member'
+        };
+        profile = await DB.upsertProfile(row);
+        if (!profile && row.role === 'admin') profile = await DB.upsertProfile({...row, role: 'member'});
+      }
+      const accounts = storage.get('accounts', {});
+      const account = accountFromProfile(profile, authUser, accounts[authUser.email] || options.fallback || {});
+      accounts[account.email] = {...account, password: accounts[account.email]?.password || ''};
+      storage.set('accounts', accounts);
+      const remember = options.remember ?? (!!storage.get('user', null)
+        || !(() => { try { return sessionStorage.getItem('sceneup:user'); } catch { return null; } })());
+      setUser(sessionFromAccount(account), remember);
+      await syncWithDB();
+      dbSyncedFor = authUser.id;
+      return account;
+    })();
+    dbLoginPromise = {userId: authUser.id, promise};
+    promise.finally(() => { if (dbLoginPromise?.promise === promise) dbLoginPromise = null; });
+    return promise;
+  }
+  async function handleAuth(e) {
     e.preventDefault();
     bindAuthExtras();
     const accounts = storage.get('accounts', {});
+    const submitBtn = $('#authSubmit');
+    const setBusy = busy => { if (submitBtn) submitBtn.disabled = busy; };
     if (authMode === 'signup') {
       if (signupStep === 1) {
         if (validateSignupStep1()) setSignupStep(2);
@@ -1045,6 +1171,56 @@
       if (!step1) { setSignupStep(1); return; }
       const step2 = validateSignupStep2();
       if (!step2) return;
+      if (dbAvailable()) {
+        setBusy(true);
+        const result = await DB.signUp(step1.email, step1.password, {
+          name: step1.name, nickname: step1.nickname,
+          birthdate: step2.birthdate, gender: step2.gender, phone: step2.phone,
+          region: step2.region, interests: step2.interestTypes,
+          interest_types: step2.interestTypes,
+          marketing_agree: step2.marketingConsent,
+          marketingConsent: step2.marketingConsent
+        });
+        setBusy(false);
+        if (!result.error) {
+          if (!result.session) {
+            // 이메일 확인이 켜져 있어 세션이 생기지 않은 경우
+            openAuth('login');
+            $('#authEmail').value = step1.email;
+            $('#authDesc').textContent = '가입 확인 메일을 보냈습니다. 이메일 확인 후 로그인해주세요.';
+            toast('이메일 확인 후 로그인해주세요. 확인 메일을 보냈습니다.');
+            return;
+          }
+          const account = await afterDbLogin(result.user, {
+            remember: $('#signupRememberMe').checked,
+            fallback: {name: step1.name, nickname: step1.nickname, email: step1.email,
+              birthdate: step2.birthdate, gender: step2.gender, phone: step2.phone,
+              region: step2.region, interestTypes: step2.interestTypes,
+              marketingConsent: step2.marketingConsent}
+          });
+          toast(`${account?.nickname || step1.nickname}님, 씬업에 오신 것을 환영합니다.`);
+          closeOverlays(); refreshDynamic(); rerenderAfterSync();
+          const signupAction = pendingAuthAction; pendingAuthAction = null;
+          openTastePicker({ signupStep:true, onDone: () => { if (signupAction) signupAction(); } });
+          if (page === 'edit-account') renderEditAccount();
+          return;
+        }
+        if (!result.offline) {
+          const msg = String(result.error?.message || '');
+          if (/already|registered|exists/i.test(msg)) {
+            setSignupStep(1);
+            setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.');
+          } else if (/password/i.test(msg)) {
+            setSignupStep(1);
+            setFieldError('signupPassword', '비밀번호 조건을 확인해주세요. (8자 이상, 영문+숫자)');
+          } else {
+            toast('회원가입에 실패했습니다. 잠시 후 다시 시도해주세요.');
+          }
+          return;
+        }
+        toast('서버 연결이 불안정해 이 기기에서만 가입됩니다.');
+        // 오프라인이면 아래 로컬 가입으로 폴백
+      }
       if (accounts[step1.email]) { setSignupStep(1); setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.'); return; }
       const now = new Date().toISOString();
       const account = normalizeAccount({
@@ -1074,6 +1250,31 @@
     ok = setFieldError('authEmail', !email ? '이메일을 입력해주세요.' : !validEmail(email) ? '이메일 형식을 확인해주세요.' : '') && ok;
     ok = setFieldError('authPassword', password ? '' : '비밀번호를 입력해주세요.') && ok;
     if (!ok) return;
+    if (dbAvailable()) {
+      setBusy(true);
+      const result = await DB.signIn(email, password);
+      setBusy(false);
+      if (!result.error && result.user) {
+        const account = await afterDbLogin(result.user, {remember: $('#rememberMe').checked});
+        toast(`${displayNameOf(account || {email})}님, 로그인되었습니다.`);
+        closeOverlays(); refreshDynamic(); rerenderAfterSync();
+        const action = pendingAuthAction; pendingAuthAction = null;
+        if (action) setTimeout(action, 0);
+        if (page === 'edit-account') renderEditAccount();
+        return;
+      }
+      if (!result.offline) {
+        const msg = String(result.error?.message || '');
+        if (/confirm/i.test(msg)) {
+          setFieldError('authEmail', '이메일 확인 후 로그인해주세요. 가입 시 보낸 확인 메일을 확인하세요.');
+        } else {
+          setFieldError('authPassword', '이메일 또는 비밀번호가 일치하지 않습니다.');
+        }
+        return;
+      }
+      toast('서버 연결이 불안정해 이 기기의 계정으로 로그인합니다.');
+      // 오프라인이면 아래 로컬 로그인으로 폴백
+    }
     const account = accounts[email];
     if (account && account.password !== password) { setFieldError('authPassword', '비밀번호가 일치하지 않습니다.'); return; }
     const name = account ? displayNameOf(account) : email.split('@')[0];
@@ -1089,7 +1290,13 @@
     if (remember) { storage.set('user', user); try{sessionStorage.removeItem('sceneup:user');}catch{} }
     else { storage.remove('user'); try{sessionStorage.setItem('sceneup:user', JSON.stringify(user));}catch{} }
   }
-  function logout() { storage.remove('user'); try{sessionStorage.removeItem('sceneup:user');}catch{} toast('로그아웃되었습니다.'); refreshDynamic(); }
+  function logout() {
+    storage.remove('user');
+    try{sessionStorage.removeItem('sceneup:user');}catch{}
+    dbSyncedFor = '';
+    if (dbAvailable()) dbPush(DB.signOut());
+    toast('로그아웃되었습니다.'); refreshDynamic(); rerenderAfterSync();
+  }
 
   function renderSearchKeywords() {
     const recent = storage.get('recentSearches', []);
@@ -1741,6 +1948,9 @@
           comment:''
         });
         storage.set('watchedRecords', list);
+        if (dbLoggedIn()) dbPush(DB.insertWatched(watchedToDb(list[0])).then(row => {
+          if (row?.id) { list[0].dbId = row.id; storage.set('watchedRecords', list); }
+        }));
         toast('관람 기록이 등록되었습니다. 마이페이지에서 확인할 수 있어요.');
       };
       if (!getUser()) { requireAuth('관람 기록을 남기려면 회원가입이 필요해요.', saveWatched); return; }
@@ -1763,6 +1973,13 @@
     const reservation = {id:`r-${Date.now()}`,showId:id,date:selectedDate,time:show.time||'',qty,seat:`${1+Math.floor(Math.random()*2)}층 ${1+Math.floor(Math.random()*8)}열 ${1+Math.floor(Math.random()*24)}번`,status:'예매 완료'};
     list.unshift(reservation);
     storage.set('reservations',list); closeOverlays();
+    if (dbLoggedIn()) dbPush(DB.insertReservation(reservationToDb(reservation)).then(row => {
+      if (row?.id) {
+        const current = reservations();
+        const target = current.find(r => r.id === reservation.id);
+        if (target) { target.dbId = row.id; storage.set('reservations', current); }
+      }
+    }));
     toast(`${show.title} ${qty}매 예매가 완료되었습니다.${rewardReservation(reservation)}`);
     if (page==='mypage') renderMypage();
   }
@@ -1934,6 +2151,9 @@
     if (idx >= 0) { list.splice(idx,1); toast('최애 배우에서 해제했습니다.'); }
     else { list.push(id); toast(`${actor.name} 배우를 최애로 등록했습니다.`); }
     storage.set('favoriteActors', list);
+    if (dbLoggedIn()) dbPush(idx >= 0
+      ? DB.removeFavorite(dbUserId(), 'actor', id)
+      : DB.addFavorite(dbUserId(), 'actor', id));
     if (page === 'actors') renderActors();
     if (page === 'mypage') renderMypage();
     return true;
@@ -1975,7 +2195,7 @@
     const form = $('#registerForm'); if (!form) return;
     const isEdit = page === 'edit-profile';
     const editId = isEdit ? new URLSearchParams(location.search).get('id') : '';
-    const existing = isEdit ? customActors().find(a => a.id === editId) : null;
+    const existing = isEdit ? myCustomActors().find(a => a.id === editId) : null;
     let photoDataUrl = existing?.image || '';
     let photoChanged = false;
     const worksRows = $('#worksRows');
@@ -2063,7 +2283,7 @@
       reader.readAsDataURL(file);
     });
 
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('#registerError'); err.textContent = '';
       const val = id => ($(id).value || '').trim();
@@ -2117,9 +2337,30 @@
         reviewedAt: nextStatus === 'approved' ? (existing?.reviewedAt || '') : '',
         rejectionReason: ''
       };
-      const list = customActors();
-      const existingIndex = list.findIndex(a => a.id === actor.id);
-      if (existingIndex >= 0) list[existingIndex] = actor; else list.unshift(actor);
+      const user = getUser();
+      if (user?.email) actor.ownerEmail = user.email;
+      if (dbLoggedIn()) {
+        actor.ownerId = dbUserId();
+        const submitBtn = $('#registerSubmit');
+        if (submitBtn) submitBtn.disabled = true;
+        let saved = null;
+        if (existing && isDbId(existing.id)) {
+          const okUpdate = await DB.updateApplication(existing.id, actorToDb(actor, {forUpdate: true}));
+          if (okUpdate) saved = {id: existing.id};
+        } else {
+          saved = await DB.insertApplication(actorToDb(actor));
+        }
+        if (submitBtn) submitBtn.disabled = false;
+        if (saved?.id) {
+          actor.id = saved.id;
+          actor.dbId = saved.id;
+          dbActorsCache = [actor, ...dbActorsCache.filter(a => a.id !== actor.id)];
+        } else {
+          toast('서버 저장에 실패해 이 기기에만 신청이 저장됐습니다.');
+        }
+      }
+      const list = customActors().filter(a => a.id !== actor.id);
+      list.unshift(actor);
       try {
         localStorage.setItem('sceneup:customActors', JSON.stringify(list));
       } catch {
@@ -2178,6 +2419,8 @@
     });
   }
   function deleteCustomActor(id) {
+    if (dbLoggedIn() && isDbId(id)) dbPush(DB.deleteApplication(id));
+    dbActorsCache = dbActorsCache.filter(a => a.id !== id);
     storage.set('customActors', customActors().filter(a => a.id !== id));
     storage.set('favoriteActors', storage.get('favoriteActors', []).filter(x => x !== id));
     toast('등록한 배우를 삭제했습니다.');
@@ -2235,7 +2478,7 @@
         <p class="eyebrow">Admin only</p><h2>관리자 계정으로 로그인해주세요</h2>
         <p>배우 등록 검토와 사이트 데이터 관리는 지정된 관리자 계정으로 로그인한 경우에만 사용할 수 있습니다.</p>
         <div class="complete-actions"><a class="btn btn-ghost" href="index.html">그냥 보기</a><button class="btn btn-purple" id="adminLoginBtn" type="button">로그인</button></div>
-        <p class="admin-static-note">정적 사이트 구조라 관리 데이터는 이 브라우저 안에서만 동작합니다. 실제 서비스에서는 서버 인증과 데이터베이스가 필요합니다.</p>
+        <p class="admin-static-note">씬업은 서버(Supabase)와 연동되어 있습니다. 관리자 계정으로 로그인하면 모든 기기·방문자의 배우 신청과 회원 데이터를 이곳에서 관리할 수 있습니다.</p>
       </section>`;
       $('#adminLoginBtn').addEventListener('click', () => openAuth('login'));
       return;
@@ -2249,7 +2492,7 @@
           `<button type="button" class="${adminTab === id ? 'active' : ''}" data-admin-tab="${id}">${label}</button>`).join('')}</nav>
         <button class="btn btn-ghost btn-small" id="adminLogoutBtn" type="button">마이페이지로 돌아가기</button>
       </div>
-      <p class="admin-static-note admin-note-bar">현재 씬업은 서버가 없는 정적 사이트입니다. 검토·승인과 예매·후기·회원 데이터는 이 브라우저의 localStorage 기준으로 관리됩니다. 다른 기기나 방문자의 신청은 이곳에 자동으로 모이지 않습니다.</p>
+      <p class="admin-static-note admin-note-bar">씬업은 서버(Supabase)와 연동되어 있습니다. 배우 등록 검토·승인, 회원, 알림 데이터는 서버 기준으로 관리되며 다른 기기나 방문자의 신청도 이곳에 모입니다. 연결이 끊기면 이 브라우저에 저장된 사본으로 표시됩니다.</p>
       <div id="adminContent">${adminContentHTML(stats)}</div>`;
     $$('[data-admin-tab]', root).forEach(btn => btn.addEventListener('click', () => { adminTab = btn.dataset.adminTab; renderAdmin(); }));
     $('#adminLogoutBtn').addEventListener('click', () => { location.href = 'mypage.html'; });
@@ -2261,7 +2504,7 @@
         ['검토 대기', `${stats.pending}건`, '배우 등록 신청'], ['등록 배우', `${stats.customActors}명`, `승인 ${stats.approved} · 반려 ${stats.rejected}`],
         ['공연', `${stats.shows}개`, '뮤지컬·연극'], ['영화', `${stats.movies}편`, '상영 중·개봉 예정'],
         ['찜한 작품', `${stats.favorites}개`, `최애 배우 ${stats.favoriteActors}명`],
-        ['예매', `${stats.reservations}건`, '이 브라우저 기준'], ['후기', `${stats.reviews}개`, `관람 기록 ${stats.watched}건 · 회원 ${stats.accounts}명`]];
+        ['예매', `${stats.reservations}건`, dbAvailable() ? '서버 연동 기준' : '이 브라우저 기준'], ['후기', `${stats.reviews}개`, `관람 기록 ${stats.watched}건 · 회원 ${stats.accounts}명`]];
       const pending = pendingCustomActors().slice(0, 5);
       return `<section class="admin-stat-grid">${cards.map(([label,value,sub]) =>
         `<article class="admin-stat-card"><span>${label}</span><strong>${value}</strong><small>${sub}</small></article>`).join('')}</section>
@@ -2315,7 +2558,7 @@
         <form class="admin-search" id="adminWorkSearchForm"><input class="field" id="adminWorkQuery" type="search" value="${esc(adminWorkQuery)}" placeholder="작품명, 공연장, 장르 검색">
         <select class="field admin-type-select" id="adminWorkType"><option value="all" ${adminWorkType==='all'?'selected':''}>전체</option><option value="show" ${adminWorkType==='show'?'selected':''}>공연</option><option value="movie" ${adminWorkType==='movie'?'selected':''}>영화</option></select>
         <button class="btn btn-purple" type="submit">검색</button></form>
-        <p class="panel-note">찜·예매 수는 이 브라우저에 저장된 데이터 기준입니다. 작품 기본 정보는 데이터 파일로 관리됩니다.</p>
+        <p class="panel-note">찜·예매 수는 내 계정 데이터 기준입니다. 작품 기본 정보는 데이터 파일로 관리됩니다.</p>
         <div class="admin-work-grid">${works.map(w => {
           const favCount = favorites().includes(w.id) ? 1 : 0;
           const resCount = reservations().filter(r => r.showId === w.id).length;
@@ -2333,7 +2576,7 @@
         'member':`특정 회원 · ${n.targetId}`,
         'actor':`특정 배우 · ${actorById(n.targetId)?.name || n.targetId}`}[n.targetType] || n.targetType);
       return `<section class="panel admin-panel"><div class="panel-head"><h2>알림 보내기</h2></div>
-        <p class="panel-note">정적 사이트라 알림은 이 브라우저 안에서만 동작합니다. 이 브라우저에서 가입·등록한 회원과 배우에게만 배너와 알림함으로 표시됩니다.</p>
+        <p class="panel-note">알림은 서버를 통해 발송됩니다. 전체 회원·전체 배우·특정 회원·특정 배우에게 보내면 해당 계정의 알림함과 배너로 표시됩니다.</p>
         <form id="adminNotificationForm" class="admin-notif-form">
           <label class="form-field"><span>받는 사람</span>
             <select class="field" id="notifTargetType">
@@ -2388,7 +2631,7 @@
     const accounts = storage.get('accounts', {});
     const accountList = Object.values(accounts);
     return `<section class="panel admin-panel"><div class="panel-head"><h2>회원 관리</h2><span class="count">${accountList.length}명</span></div>
-      <p class="panel-note">이 브라우저에 가입된 계정만 표시됩니다. 비밀번호는 화면에 표시하지 않습니다.</p>
+      <p class="panel-note">서버에 가입된 회원 목록입니다. 비밀번호는 화면에 표시하지 않습니다.</p>
       ${accountList.length ? accountList.map(raw => { const a = normalizeAccount(raw); const meta = [
           a.name && a.name !== a.nickname ? `이름 ${a.name}` : '',
           a.birthdate ? `생년월일 ${a.birthdate}` : '',
@@ -2402,10 +2645,10 @@
         : '<div class="empty-state"><p>가입된 계정이 없습니다.</p></div>'}</section>
       <section class="panel admin-panel"><div class="panel-head"><h2>데이터 관리</h2></div>
         <div class="admin-data-grid">
-          <article><h3>데이터 내보내기</h3><p>배우 신청, 찜, 예매, 후기, 계정 등 이 브라우저의 씬업 데이터를 JSON 파일로 저장합니다. 계정 정보가 포함될 수 있으니 안전하게 보관하세요.</p><button class="btn btn-purple" id="adminExportBtn">JSON 다운로드</button></article>
+          <article><h3>데이터 내보내기</h3><p>배우 신청, 찜, 예매, 후기, 계정 등 이 브라우저에 저장된 씬업 사본 데이터를 JSON 파일로 저장합니다. 서버 데이터의 백업이 아니며, 계정 정보가 포함될 수 있으니 안전하게 보관하세요.</p><button class="btn btn-purple" id="adminExportBtn">JSON 다운로드</button></article>
           <article><h3>데이터 가져오기</h3><p>내보낸 JSON 파일을 불러와 현재 브라우저 데이터를 덮어씁니다.</p><label class="btn btn-ghost" for="adminImportFile">JSON 파일 선택</label><input id="adminImportFile" type="file" accept="application/json,.json" hidden><p class="form-error" id="adminImportError"></p></article>
-          <article><h3>사용자 데이터 초기화</h3><p>배우 신청·찜·예매·후기·계정을 지웁니다.</p><button class="btn btn-danger" id="adminResetUserBtn">사용자 데이터 초기화</button></article>
-          <article><h3>전체 초기화</h3><p>모든 씬업 데이터를 지웁니다.</p><button class="btn btn-danger" id="adminResetAllBtn">전체 초기화</button></article>
+          <article><h3>사용자 데이터 초기화</h3><p>이 브라우저의 배우 신청·찜·예매·후기·계정 사본을 지웁니다. 서버 데이터는 삭제되지 않습니다.</p><button class="btn btn-danger" id="adminResetUserBtn">사용자 데이터 초기화</button></article>
+          <article><h3>전체 초기화</h3><p>이 브라우저의 모든 씬업 사본 데이터를 지웁니다. 서버 데이터는 삭제되지 않습니다.</p><button class="btn btn-danger" id="adminResetAllBtn">전체 초기화</button></article>
         </div></section>`;
   }
   function adminActorEditHTML(a) {
@@ -2438,6 +2681,8 @@
     const list = customActors();
     const idx = list.findIndex(a => a.id === id); if (idx < 0) return false;
     list[idx] = {...list[idx], ...patch};
+    if (dbLoggedIn() && isDbId(id)) dbPush(DB.updateApplication(id, actorToDb(list[idx], {forUpdate: true})));
+    dbActorsCache = dbActorsCache.map(a => a.id === id ? list[idx] : a);
     if (!saveCustomActors(list)) return false;
     if (actorStatus(list[idx]) !== 'approved') {
       storage.set('favoriteActors', storage.get('favoriteActors', []).filter(x => x !== id));
@@ -2466,6 +2711,7 @@
       renderAdmin();
     });
     $$('[data-admin-delete-notification]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (dbLoggedIn() && isDbId(btn.dataset.adminDeleteNotification)) dbPush(DB.deleteNotification(btn.dataset.adminDeleteNotification));
       storage.set('notifications', notifications().filter(n => n.id !== btn.dataset.adminDeleteNotification));
       updateNotificationBadge(); renderAdmin();
     }));
@@ -2485,6 +2731,8 @@
     $$('[data-admin-delete-actor]', root).forEach(btn => btn.addEventListener('click', () => {
       const actor = customActors().find(a => a.id === btn.dataset.adminDeleteActor);
       if (!confirm(`${actor?.name || '이 배우'} 등록 신청을 삭제할까요?`)) return;
+      if (dbLoggedIn() && isDbId(btn.dataset.adminDeleteActor)) dbPush(DB.deleteApplication(btn.dataset.adminDeleteActor));
+      dbActorsCache = dbActorsCache.filter(a => a.id !== btn.dataset.adminDeleteActor);
       if (saveCustomActors(customActors().filter(a => a.id !== btn.dataset.adminDeleteActor))) {
         storage.set('favoriteActors', storage.get('favoriteActors', []).filter(x => x !== btn.dataset.adminDeleteActor));
         if (adminEditingActorId === btn.dataset.adminDeleteActor) adminEditingActorId = '';
@@ -2525,29 +2773,45 @@
     });
     $$('[data-admin-open-work]', root).forEach(btn => btn.addEventListener('click', () => openShow(btn.dataset.adminOpenWork)));
     $$('[data-reservation-status]', root).forEach(sel => sel.addEventListener('change', () => {
+      const target = reservations().find(r => r.id === sel.dataset.reservationStatus);
       const list = reservations().map(r => r.id === sel.dataset.reservationStatus ? {...r, status:sel.value} : r);
-      storage.set('reservations', list); toast('예매 상태를 변경했습니다.'); renderAdmin();
+      storage.set('reservations', list);
+      const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
+      if (dbLoggedIn() && dbId) dbPush(DB.updateReservation(dbId, {status: sel.value}));
+      toast('예매 상태를 변경했습니다.'); renderAdmin();
     }));
     $$('[data-admin-delete-reservation]', root).forEach(btn => btn.addEventListener('click', () => {
       if (!confirm('이 예매 내역을 삭제할까요?')) return;
+      const target = reservations().find(r => r.id === btn.dataset.adminDeleteReservation);
+      const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
+      if (dbLoggedIn() && dbId) dbPush(DB.deleteReservation(dbId));
       storage.set('reservations', reservations().filter(r => r.id !== btn.dataset.adminDeleteReservation));
       toast('예매 내역을 삭제했습니다.'); renderAdmin();
     }));
     $$('[data-admin-delete-review]', root).forEach(btn => btn.addEventListener('click', () => {
       if (!confirm('이 후기를 삭제할까요?')) return;
+      const target = reviews().find(r => r.id === btn.dataset.adminDeleteReview);
+      const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
+      if (dbLoggedIn() && dbId) dbPush(DB.deleteReview(dbId));
       storage.set('reviews', reviews().filter(r => r.id !== btn.dataset.adminDeleteReview));
       toast('후기를 삭제했습니다.'); renderAdmin();
     }));
     $$('[data-admin-delete-watched]', root).forEach(btn => btn.addEventListener('click', () => {
       if (!confirm('이 관람 기록을 삭제할까요?')) return;
+      const target = watchedRecords().find(r => r.id === btn.dataset.adminDeleteWatched);
+      const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
+      if (dbLoggedIn() && dbId) dbPush(DB.deleteWatched(dbId));
       storage.set('watchedRecords', watchedRecords().filter(r => r.id !== btn.dataset.adminDeleteWatched));
       toast('관람 기록을 삭제했습니다.'); renderAdmin();
     }));
     $$('[data-admin-delete-account]', root).forEach(btn => btn.addEventListener('click', () => {
       const email = btn.dataset.adminDeleteAccount;
       if (!confirm(`${email} 계정을 삭제할까요?`)) return;
-      const accounts = storage.get('accounts', {}); delete accounts[email]; storage.set('accounts', accounts);
+      const accounts = storage.get('accounts', {});
+      const targetId = accounts[email]?.id;
+      delete accounts[email]; storage.set('accounts', accounts);
       const allWallets = wallets(); delete allWallets[email]; storage.set('wallets', allWallets);
+      if (dbLoggedIn() && targetId) dbPush(DB.deleteProfile(targetId));
       if (getUser()?.email === email) logout();
       toast('계정을 삭제했습니다.'); renderAdmin();
     }));
@@ -2699,7 +2963,7 @@
         </div>
         <section class="danger-zone">
           <h2>회원 탈퇴</h2>
-          <p>탈퇴하면 이 브라우저의 계정, 포인트·쿠폰, 찜, 예매, 후기, 관람 기록과 배우 등록 신청 데이터가 삭제됩니다. 되돌릴 수 없습니다.</p>
+          <p>탈퇴하면 계정 정보와 포인트·쿠폰, 찜, 예매, 후기, 관람 기록과 배우 등록 신청 데이터가 삭제됩니다. 되돌릴 수 없습니다.</p>
           <button class="btn btn-danger" type="button" id="deleteAccountBtn">회원 탈퇴</button>
           <div class="delete-confirm" id="deleteAccountConfirm">
             <input class="field" id="deleteAccountPassword" type="password" placeholder="확인을 위해 현재 비밀번호를 입력하세요" autocomplete="current-password">
@@ -2737,7 +3001,7 @@
       reader.readAsDataURL(file);
     });
     $('#accountPhone')?.addEventListener('input', e => { e.target.value = formatPhone(e.target.value); });
-    $('#accountForm').addEventListener('submit', e => {
+    $('#accountForm').addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('#accountError'); err.textContent = '';
       const name = $('#accountName').value.trim();
@@ -2751,7 +3015,7 @@
       valid = setFieldError('accountNickname',
         !nickname ? '닉네임을 입력해주세요.'
         : nickname.length < 2 ? '닉네임은 2자 이상 입력해주세요.'
-        : Object.entries(latestForCheck).some(([email,a]) => email !== user.email && (a.nickname || a.name) === nickname) ? '이미 사용 중인 닉네임입니다.'
+        : !dbLoggedIn() && Object.entries(latestForCheck).some(([email,a]) => email !== user.email && (a.nickname || a.name) === nickname) ? '이미 사용 중인 닉네임입니다.'
         : '') && valid;
       valid = setFieldError('accountBirthdate', birthdate ? birthdateError(birthdate) : '') && valid;
       valid = setFieldError('accountPhone', validPhone(phone) ? '' : '휴대폰 번호 형식을 확인해주세요. 예: 010-1234-5678') && valid;
@@ -2762,10 +3026,16 @@
       const latestAccounts = storage.get('accounts', {});
       const latestAccount = latestAccounts[user.email] || account;
       if (currentPassword || newPassword || confirmPassword) {
-        if (currentPassword !== (latestAccount.password || '')) { err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return; }
         const pwErr = passwordError(newPassword);
         if (pwErr) { err.textContent = pwErr; return; }
         if (newPassword !== confirmPassword) { err.textContent = '새 비밀번호 확인이 일치하지 않습니다.'; return; }
+        if (dbLoggedIn()) {
+          const verified = await DB.signIn(user.email, currentPassword);
+          if (verified.error) { err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return; }
+          if (!await DB.updatePassword(newPassword)) { err.textContent = '비밀번호 변경에 실패했습니다. 잠시 후 다시 시도해주세요.'; return; }
+        } else if (currentPassword !== (latestAccount.password || '')) {
+          err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
+        }
       }
       const nextInterests = $$('input[name="interestGenre"]:checked', root).map(input => input.value);
       const nextNotifications = {
@@ -2780,10 +3050,18 @@
         interestTypes:nextInterestTypes,
         interests:nextInterests, notifications:nextNotifications,
         marketingConsent:nextNotifications.marketing,
-        ...(newPassword ? {password:newPassword} : {})
+        ...(newPassword && !dbLoggedIn() ? {password:newPassword} : {})
       });
       latestAccounts[user.email] = savedAccount;
       storage.set('accounts', latestAccounts);
+      if (dbLoggedIn()) {
+        dbPush(DB.updateProfile(dbUserId(), {
+          name, nickname, birthdate: birthdate || null,
+          gender: savedAccount.gender, phone, region: savedAccount.region,
+          interests: [...nextInterestTypes, ...nextInterests],
+          marketing_agree: nextNotifications.marketing
+        }));
+      }
       const remember = !!storage.get('user', null);
       setUser(sessionFromAccount({...savedAccount, role:user.role || savedAccount.role}), remember);
       updateHeaderUser();
@@ -2796,13 +3074,23 @@
       $('#deleteAccountPassword').focus();
     });
     $('#deleteAccountCancel').addEventListener('click', () => $('#deleteAccountConfirm').classList.remove('open'));
-    $('#deleteAccountConfirmBtn').addEventListener('click', () => {
+    $('#deleteAccountConfirmBtn').addEventListener('click', async () => {
       const latestAccounts = storage.get('accounts', {});
       const latestAccount = latestAccounts[user.email] || account;
-      if ($('#deleteAccountPassword').value !== (latestAccount.password || '')) {
+      if (dbLoggedIn()) {
+        const verified = await DB.signIn(user.email, $('#deleteAccountPassword').value);
+        if (verified.error) {
+          $('#deleteAccountError').textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
+        }
+      } else if ($('#deleteAccountPassword').value !== (latestAccount.password || '')) {
         $('#deleteAccountError').textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
       }
-      if (!confirm('정말 회원 탈퇴할까요? 이 브라우저의 회원 데이터가 삭제됩니다.')) return;
+      if (!confirm('정말 회원 탈퇴할까요? 회원 데이터가 삭제됩니다.')) return;
+      if (dbLoggedIn()) {
+        await DB.deleteProfile(dbUserId());
+        await DB.signOut();
+        dbSyncedFor = '';
+      }
       delete latestAccounts[user.email]; storage.set('accounts', latestAccounts);
       const allWallets = wallets(); delete allWallets[user.email]; storage.set('wallets', allWallets);
       ['user','favorites','favoriteActors','reservations','reviews','watchedRecords','customActors','recentSearches']
@@ -2858,7 +3146,7 @@
     const favActors = favoriteActors().map(actorById).filter(Boolean);
     const res = reservations(); const revs = reviews();
     const empty = (icon,msg,href,label)=>`<div class="empty-state"><span class="e-icon">${icon}</span><p>${msg}</p>${href?`<a class="btn btn-small btn-ghost" href="${href}">${label}</a>`:''}</div>`;
-    const myActors = customActors();
+    const myActors = myCustomActors();
     const myAccount = normalizeAccount(storage.get('accounts', {})[user.email] || user);
     const profileMeta = [myAccount.name && myAccount.name !== displayNameOf(myAccount) ? myAccount.name : '',
       myAccount.region, myAccount.interestTypes.join(' · ')].filter(Boolean).join(' · ');
@@ -2998,12 +3286,18 @@
         createdAt:new Date().toISOString()
       });
       storage.set('watchedRecords', list);
+      if (dbLoggedIn()) dbPush(DB.insertWatched(watchedToDb(list[0])).then(row => {
+        if (row?.id) { list[0].dbId = row.id; storage.set('watchedRecords', list); }
+      }));
       toast('관람 기록이 탑승권으로 등록되었습니다.');
       renderMypage();
     });
     $$('[data-delete-watched]',root).forEach(btn=>btn.addEventListener('click',e=>{
       e.stopPropagation();
       if (!confirm('이 관람 기록을 삭제할까요?')) return;
+      const target = watchedRecords().find(r=>r.id===btn.dataset.deleteWatched);
+      const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
+      if (dbLoggedIn() && dbId) dbPush(DB.deleteWatched(dbId));
       storage.set('watchedRecords', watchedRecords().filter(r=>r.id!==btn.dataset.deleteWatched));
       toast('관람 기록을 삭제했습니다.'); renderMypage();
     }));
@@ -3022,6 +3316,9 @@
       toast('쿠폰을 사용했습니다.'); renderMypage();
     }));
     $$('[data-cancel-res]',root).forEach(btn=>btn.addEventListener('click',()=>{
+      const target = reservations().find(r=>r.id===btn.dataset.cancelRes);
+      const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
+      if (dbLoggedIn() && dbId) dbPush(DB.deleteReservation(dbId));
       storage.set('reservations',reservations().filter(r=>r.id!==btn.dataset.cancelRes)); toast('예매가 취소되었습니다.'); renderMypage();
     }));
     const renderReviews = () => {
@@ -3029,10 +3326,10 @@
       if(sort==='old') list.reverse();
       if(sort==='name') list.sort((a,b)=>(workById(a.showId)?.title||'').localeCompare(workById(b.showId)?.title||'','ko'));
       $('#reviewList').innerHTML = list.length ? list.map(r=>`<div class="list-item"><div><h3>${workById(r.showId)?.title||'공연'}</h3><p>${esc(r.text)}</p><p>${esc(r.date)}</p></div><button class="btn btn-small btn-danger" data-delete-review="${r.id}">삭제</button></div>`).join('') : '<div class="empty-state"><span class="e-icon">✎</span><p>작성한 후기가 없습니다.</p></div>';
-      $$('[data-delete-review]').forEach(btn=>btn.addEventListener('click',()=>{storage.set('reviews',reviews().filter(r=>r.id!==btn.dataset.deleteReview));renderReviews();toast('후기를 삭제했습니다.');}));
+      $$('[data-delete-review]').forEach(btn=>btn.addEventListener('click',()=>{const target=reviews().find(r=>r.id===btn.dataset.deleteReview);const dbId=target?.dbId||(isDbId(target?.id)?target.id:'');if(dbLoggedIn()&&dbId)dbPush(DB.deleteReview(dbId));storage.set('reviews',reviews().filter(r=>r.id!==btn.dataset.deleteReview));renderReviews();toast('후기를 삭제했습니다.');}));
     };
     renderReviews(); $('#reviewSort').addEventListener('change',renderReviews);
-    $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();const list=reviews();list.unshift({id:`rev-${Date.now()}`,showId:$('#reviewShow').value,text:$('#reviewText').value.trim(),date:new Date().toISOString().slice(0,10)});storage.set('reviews',list);const rewardText=rewardReview(list.length);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
+    $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();const list=reviews();const review={id:`rev-${Date.now()}`,showId:$('#reviewShow').value,text:$('#reviewText').value.trim(),date:new Date().toISOString().slice(0,10)};list.unshift(review);storage.set('reviews',list);if(dbLoggedIn())dbPush(DB.insertReview(reviewToDb(review)).then(row=>{if(row?.id){const current=reviews();const target=current.find(r=>r.id===review.id);if(target){target.dbId=row.id;storage.set('reviews',current);}}}));const rewardText=rewardReview(list.length);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
   }
 
   // ---------- 씬업 AI 검색 패널 (데이터 기반 매칭) ----------
@@ -3267,6 +3564,355 @@
     $$('[data-ai-chip]', panel).forEach(btn => btn.addEventListener('click', () => ask(btn.dataset.aiChip)));
   }
 
+  // ---------- DB ↔ 로컬 형태 변환 ----------
+  function reservationToDb(r) {
+    const work = workById(r.showId);
+    return {
+      user_id: dbUserId(), work_id: r.showId, work_title: work?.title || r.title || '',
+      date: r.date || null, qty: Number(r.qty) || 1,
+      seat_grade: r.seat || '', amount: (work?.price || 0) * (Number(r.qty) || 1),
+      status: r.status || '예매 완료'
+    };
+  }
+  function reviewToDb(r) {
+    const work = workById(r.showId);
+    const row = {
+      user_id: dbUserId(), work_id: r.showId, work_title: work?.title || '',
+      content: r.text || ''
+    };
+    if (Number(r.rating)) row.rating = Number(r.rating);
+    return row;
+  }
+  function watchedToDb(r) {
+    const work = workById(r.workId);
+    const row = {
+      user_id: dbUserId(), work_id: r.workId, work_title: work?.title || '',
+      watched_date: r.date || null, venue: r.venue || '', seat: r.seat || '',
+      comment: r.comment || ''
+    };
+    if (Number(r.rating)) row.rating = Number(r.rating);
+    return row;
+  }
+  function actorToDb(actor, options = {}) {
+    const birthMatch = String(actor.birth || '').match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/);
+    const row = {
+      owner_email: actor.ownerEmail || getUser()?.email || '',
+      name: actor.name || '',
+      actor_type: actorTypeOf(actor),
+      school: actor.school || '', department: actor.department || '', grade: actor.grade || '',
+      gender: actor.gender || '',
+      birthdate: birthMatch
+        ? `${birthMatch[1]}-${birthMatch[2].padStart(2, '0')}-${birthMatch[3].padStart(2, '0')}` : null,
+      agency: actor.agency || '',
+      fields: String(actor.role || '뮤지컬 배우').split('·').map(x => x.trim()).filter(Boolean),
+      education: actor.education || '', debut: actor.debut || '', body: actor.body || '',
+      intro: actor.desc || '',
+      works: Array.isArray(actor.works) ? actor.works : [],
+      photo: /^data:image\/(jpeg|png|webp)/.test(actor.image || '') ? actor.image : null,
+      status: actorStatus(actor),
+      reject_reason: actor.rejectionReason || ''
+    };
+    if (!options.forUpdate) row.user_id = actor.ownerId || dbUserId();
+    return row;
+  }
+  function actorFromDb(row) {
+    const birthMatch = String(row.birthdate || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+    return {
+      id: row.id, dbId: row.id, custom: true,
+      ownerId: row.user_id || '', ownerEmail: row.owner_email || '',
+      name: row.name || '', gender: row.gender || '',
+      role: (Array.isArray(row.fields) && row.fields.length) ? row.fields.join(' · ') : '뮤지컬 배우',
+      image: row.photo || placeholderImage(row.name || '?'),
+      desc: row.intro || '',
+      birth: birthMatch ? `${birthMatch[1]}년 ${Number(birthMatch[2])}월 ${Number(birthMatch[3])}일` : '',
+      agency: row.agency || '', debut: row.debut || '', education: row.education || '',
+      actorType: ACTOR_TYPES[row.actor_type] ? row.actor_type : 'pro',
+      school: row.school || '', department: row.department || '', grade: row.grade || '',
+      body: row.body || '',
+      works: Array.isArray(row.works) ? row.works : [],
+      status: row.status || 'pending',
+      submittedAt: row.created_at || '',
+      rejectionReason: row.reject_reason || ''
+    };
+  }
+  function notificationFromDb(row) {
+    const targetMap = {all_members:'all-members', all_actors:'all-actors', member:'member', actor:'actor'};
+    return {
+      id: row.id, title: row.title || '', body: row.body || '',
+      targetType: targetMap[row.target] || 'all-members',
+      targetId: row.user_id || '', link: row.link || 'mypage.html',
+      createdAt: row.created_at || '',
+      readBy: row.is_read && getUser()?.email ? [getUser().email] : []
+    };
+  }
+
+  // ---------- DB 동기화 (로그인 시 DB 우선, 실패 시 로컬 유지) ----------
+  // 기존 localStorage 데이터는 DB가 비어 있을 때 한 번만 업로드합니다(마이그레이션 플래그).
+  async function syncWithDB() {
+    if (!dbLoggedIn()) return false;
+    const uid = dbUserId();
+    const email = getUser()?.email;
+    const migratedAll = storage.get('dbMigrated', {});
+    const alreadyMigrated = !!migratedAll[uid];
+    let uploadFailed = false;
+    let anySuccess = false;
+    const admin = isAdminUser();
+
+    const [favRows, resRows, revRows, watchedRows, tasteRow, notifRows,
+      myAppRows, approvedRows, allAppRows, profileRows] = await Promise.all([
+      DB.listFavorites(uid), DB.listReservations(uid), DB.listReviews(uid),
+      DB.listWatched(uid), DB.getTaste(uid), DB.listMyNotifications(uid),
+      DB.listMyApplications(uid), DB.listApprovedActors(),
+      admin ? DB.listAllApplications() : Promise.resolve(null),
+      admin ? DB.listProfiles() : Promise.resolve(null)
+    ]);
+
+    // 찜 / 최애
+    if (favRows) {
+      anySuccess = true;
+      const dbWorks = favRows.filter(r => r.kind === 'work').map(r => r.target_id);
+      const dbActors = favRows.filter(r => r.kind === 'actor').map(r => r.target_id);
+      const localFavWorks = storage.get('favorites', []);
+      const localFavActors = storage.get('favoriteActors', []);
+      if (!favRows.length && !alreadyMigrated && (localFavWorks.length || localFavActors.length)) {
+        const results = await Promise.all([
+          ...localFavWorks.map(id => DB.addFavorite(uid, 'work', id)),
+          ...localFavActors.map(id => DB.addFavorite(uid, 'actor', id))
+        ]);
+        if (results.some(ok => !ok)) uploadFailed = true;
+      } else {
+        storage.set('favorites', dbWorks);
+        storage.set('favoriteActors', dbActors);
+      }
+    }
+    // 예매
+    if (resRows) {
+      anySuccess = true;
+      if (!resRows.length && !alreadyMigrated && reservations().length) {
+        const local = reservations();
+        for (const r of local) {
+          const row = await DB.insertReservation(reservationToDb(r));
+          if (row?.id) r.dbId = row.id; else uploadFailed = true;
+        }
+        storage.set('reservations', local);
+      } else {
+        storage.set('reservations', [...resRows].reverse().map(row => ({
+          id: row.id, dbId: row.id, showId: row.work_id, title: row.work_title || '',
+          date: row.date || '', time: '', qty: Number(row.qty) || 1,
+          seat: row.seat_grade || '', amount: Number(row.amount) || 0,
+          status: row.status || '예매 완료'
+        })));
+      }
+    }
+    // 후기
+    if (revRows) {
+      anySuccess = true;
+      if (!revRows.length && !alreadyMigrated && reviews().length) {
+        const local = reviews();
+        for (const r of local) {
+          const row = await DB.insertReview(reviewToDb(r));
+          if (row?.id) r.dbId = row.id; else uploadFailed = true;
+        }
+        storage.set('reviews', local);
+      } else {
+        storage.set('reviews', [...revRows].reverse().map(row => ({
+          id: row.id, dbId: row.id, showId: row.work_id, title: row.work_title || '',
+          text: row.content || '', rating: Number(row.rating) || 0,
+          date: String(row.created_at || '').slice(0, 10)
+        })));
+      }
+    }
+    // 관람 기록
+    if (watchedRows) {
+      anySuccess = true;
+      if (!watchedRows.length && !alreadyMigrated && watchedRecords().length) {
+        const local = watchedRecords();
+        for (const r of local) {
+          const row = await DB.insertWatched(watchedToDb(r));
+          if (row?.id) r.dbId = row.id; else uploadFailed = true;
+        }
+        storage.set('watchedRecords', local);
+      } else {
+        storage.set('watchedRecords', [...watchedRows].reverse().map(row => ({
+          id: row.id, dbId: row.id, workId: row.work_id, title: row.work_title || '',
+          date: row.watched_date || '', venue: row.venue || '', seat: row.seat || '',
+          rating: Number(row.rating) || 0, comment: row.comment || ''
+        })));
+      }
+    }
+    // 취향
+    if (tasteRow) {
+      anySuccess = true;
+      const all = tastesAll();
+      all[email] = {
+        works: tasteRow.works || [], genres: tasteRow.genres || [],
+        actors: tasteRow.actors || [], onboarded: true
+      };
+      storage.set('tastes', all);
+    } else if (!alreadyMigrated && getTaste(email)) {
+      if (!await DB.saveTaste(uid, getTaste(email))) uploadFailed = true;
+      else anySuccess = true;
+    }
+    // 배우 신청: 승인 공개 목록 + 내 신청 (+ 관리자면 전체)
+    if (approvedRows || myAppRows || allAppRows) {
+      anySuccess = true;
+      const byId = new Map();
+      [...(approvedRows || []), ...(myAppRows || []), ...(allAppRows || [])]
+        .forEach(row => byId.set(row.id, actorFromDb(row)));
+      dbActorsCache = [...byId.values()];
+      // 내 신청이 DB에 없고 로컬에만 있으면 한 번 업로드
+      if (myAppRows && !myAppRows.length && !alreadyMigrated) {
+        const localMine = myCustomActors().filter(a => !isDbId(a.id));
+        for (const actor of localMine) {
+          actor.ownerEmail = email;
+          actor.ownerId = uid;
+          let row = await DB.insertApplication(actorToDb(actor));
+          if (!row && actorStatus(actor) !== 'pending') {
+            row = await DB.insertApplication({...actorToDb(actor), status: 'pending'});
+          }
+          if (row?.id) {
+            dbActorsCache = [{...actor, id: row.id, dbId: row.id},
+              ...dbActorsCache.filter(a => a.id !== row.id)];
+          } else uploadFailed = true;
+        }
+      }
+      try { storage.set('customActors', customActors()); } catch {}
+    }
+    // 알림: DB + 로컬 전용 알림 병합 (제목·내용 중복 제거)
+    if (notifRows) {
+      anySuccess = true;
+      const hasMyActor = myCustomActors().length > 0;
+      const fromDb = notifRows.map(notificationFromDb)
+        .filter(n => n.targetType !== 'all-actors' || hasMyActor || admin);
+      const seen = new Set(fromDb.map(n => `${n.title}|${n.body}`));
+      const dbHasWelcome = fromDb.some(n => n.title.includes('환영'));
+      const localOnly = notifications().filter(n =>
+        !isDbId(n.id) && !seen.has(`${n.title}|${n.body}`)
+        && !(dbHasWelcome && n.title.includes('환영')));
+      storage.set('notifications', [...fromDb, ...localOnly]);
+    }
+    // 관리자: 전체 알림(보낸 알림) + 회원 목록
+    if (admin) {
+      const allNotifs = await DB.listAllNotifications();
+      if (allNotifs) {
+        const fromDb = allNotifs.map(notificationFromDb);
+        const seen = new Set(fromDb.map(n => `${n.title}|${n.body}`));
+        const localOnly = notifications().filter(n =>
+          !isDbId(n.id) && !seen.has(`${n.title}|${n.body}`));
+        storage.set('notifications', [...fromDb, ...localOnly]);
+      }
+      if (profileRows) {
+        anySuccess = true;
+        const accounts = storage.get('accounts', {});
+        profileRows.forEach(profile => {
+          if (!profile.email) return;
+          accounts[profile.email] = {
+            ...accountFromProfile(profile, null, accounts[profile.email] || {}),
+            password: accounts[profile.email]?.password || ''
+          };
+        });
+        storage.set('accounts', accounts);
+      }
+    }
+    // 포인트·쿠폰
+    const profile = await DB.fetchProfile(uid);
+    if (profile) {
+      anySuccess = true;
+      const wallet = getWallet(email);
+      const dbPoints = Number(profile.points) || 0;
+      const dbCoupons = Array.isArray(profile.coupons) ? profile.coupons : [];
+      if (!dbPoints && !dbCoupons.length && !alreadyMigrated
+          && (wallet.points || wallet.coupons.length)) {
+        if (!await DB.updateProfile(uid, {points: wallet.points, coupons: wallet.coupons})) {
+          uploadFailed = true;
+        }
+      } else {
+        wallet.points = dbPoints;
+        wallet.coupons = dbCoupons;
+        const all = wallets(); all[email] = wallet; storage.set('wallets', all);
+      }
+    }
+
+    if (anySuccess && !uploadFailed && !alreadyMigrated) {
+      migratedAll[uid] = new Date().toISOString();
+      storage.set('dbMigrated', migratedAll);
+    }
+    updateNotificationBadge();
+    return anySuccess;
+  }
+
+  // 비로그인: 승인된 배우만 공개 목록에 병합
+  async function loadPublicActors() {
+    if (!dbAvailable()) return false;
+    const rows = await DB.listApprovedActors();
+    if (!rows) return false;
+    dbActorsCache = rows.map(actorFromDb);
+    try { storage.set('customActors', customActors()); } catch {}
+    return true;
+  }
+
+  function rerenderAfterSync() {
+    updateHeaderUser();
+    updateNotificationBadge();
+    if (page === 'home') renderHome();
+    if (page === 'genres') renderGenreShows(currentGenre);
+    if (page === 'actors') {
+      renderActors();
+      const hashActor = location.hash.replace('#', '');
+      if (hashActor && actorById(hashActor) && !$('#actorOverlay')?.classList.contains('open')) {
+        openActorDetail(hashActor);
+      }
+    }
+    if (page === 'mypage') renderMypage();
+    if (page === 'admin') renderAdmin();
+    if (page === 'edit-account' && getUser()) renderEditAccount();
+    if (page === 'edit-profile') {
+      // DB에서 내 프로필이 뒤늦게 도착해 폼이 비어 있으면 한 번만 새로고침
+      const editId = new URLSearchParams(location.search).get('id');
+      const form = $('#registerForm');
+      if (editId && form && form.querySelector('.empty-state')
+          && myCustomActors().some(a => a.id === editId)) {
+        try {
+          if (!sessionStorage.getItem('sceneup:editProfileReloaded')) {
+            sessionStorage.setItem('sceneup:editProfileReloaded', '1');
+            location.reload();
+          }
+        } catch {}
+      }
+    }
+  }
+
+  // 세션 복원: 저장된 Supabase 세션이 있으면 프로필 미러링 + 동기화,
+  // 없으면 승인 배우 공개 목록만 불러옵니다.
+  async function initDbSync() {
+    if (!dbAvailable()) return;
+    DB.onAuthChange((event, session, user) => {
+      if (event === 'SIGNED_OUT') {
+        dbSyncedFor = '';
+        if (getUser()?.id) {
+          storage.remove('user');
+          try { sessionStorage.removeItem('sceneup:user'); } catch {}
+          refreshDynamic();
+        }
+      } else if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && user
+          && dbSyncedFor !== user.id) {
+        afterDbLogin(user).then(() => rerenderAfterSync()).catch(() => {});
+      }
+    });
+    try {
+      const user = await DB.getSessionUser();
+      if (user) {
+        await afterDbLogin(user);
+      } else {
+        await loadPublicActors();
+      }
+      rerenderAfterSync();
+      checkUnreadNotificationBanner();
+    } catch {
+      // 연결 실패 시 로컬 데이터로 계속 동작
+    }
+  }
+
   let initialized = false;
   function init() {
     if (initialized) return; initialized = true;
@@ -3308,6 +3954,7 @@
       if(page==='genres' && DATA.genres.find(g=>g.id===id)) selectGenre(id,false);
       if(page==='actors' && actorById(id)) selectActor(id,false);
     });
+    initDbSync();
   }
   document.addEventListener('DOMContentLoaded',init);
 })();
