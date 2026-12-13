@@ -11682,20 +11682,30 @@ ${parts}
   }
   function aiMyRecordsAnswer(raw, q) {
     const mine = /내가|내\s|내꺼|내\s*거|지금까지|저는|제가/.test(q)
-      || /관람\s*기록|찜한\s*거|최애\s*배우\s*누구|예매한\s*거/.test(q);
+      || /관람\s*기록|찜한|최애\s*배우\s*누구|예매한\s*거|좋아요\s*누른|리뷰\s*몇\s*개|후기\s*몇\s*개/.test(q);
     if (!mine) return null;
-    const isWatched = /봤|보았|관람|본\s*(거|작품|공연|뮤지컬|연극|영화)/.test(q);
-    const isFavWork = /찜/.test(q);
-    const isFavActor = /최애/.test(q);
+    const isRating = /평점\s*평균|평균\s*평점|내\s*평점/.test(q);
+    const isWatched = !isRating && /봤|보았|관람|본\s*(거|작품|공연|뮤지컬|연극|영화)/.test(q);
+    const isFavActor = /최애|좋아요.*배우|배우.*좋아요/.test(q);
+    const isFavWork = !isFavActor && /찜|좋아요/.test(q);
     const isReservation = /예매|예약|티켓/.test(q) && !/수령|어디서\s*받|받아야/.test(q);
     const isReview = /후기|리뷰/.test(q);
     const isWallet = /포인트|쿠폰/.test(q);
-    if (!isWatched && !isFavWork && !isFavActor && !isReservation && !isReview && !isWallet) return null;
+    if (!isWatched && !isFavWork && !isFavActor && !isReservation && !isReview && !isWallet && !isRating) return null;
     if (!getUser()) {
       return {text: '그건 로그인해야 볼 수 있어요. 로그인하시면 관람 기록이랑 찜, 예매 내역을 제가 바로 세어드릴게요.',
         cards: [], chips: []};
     }
     const name = aiCallName();
+    if (isRating) {
+      const ratings = [...watchedRecords(), ...reviews()]
+        .map(r => Number(r.rating)).filter(v => v > 0);
+      if (!ratings.length) return {text: '아직 평점을 남긴 기록이 없어요. 본 작품에 평점을 남기면 평균을 계산해드릴게요.',
+        cards: [], chips: ['이번 주말 공연', '내 취향 추천해줘']};
+      const avg = ratings.reduce((x, y) => x + y, 0) / ratings.length;
+      return {text: `${name ? name + '님이 ' : ''}남긴 평점은 ${ratings.length}개, 평균 ${avg.toFixed(1)}점이에요.`,
+        cards: [], chips: ['내 취향 추천해줘']};
+    }
     if (isWatched) {
       const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
       let records = watchedRecords();
@@ -12792,6 +12802,259 @@ ${parts}
     }
     return null;
   }
+  // ---------- AI 강화 2: 생일·세대·관계·관람 예절·기념일 ----------
+  function aiMoreAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const work = works.length ? works[0] : null;
+    const actors = aiFindActorsInQuery(compact);
+    const actor = actors.length ? actors[0] : null;
+    const current = () => aiAllWorks().filter(w => workStatus(w) === 'current')
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const pick = (list, note) => list.slice(0, 3).map(w => aiWorkCard(w, note ? note(w) : aiReasonNote(w)));
+    const birthOf = a => {
+      const m = String(a.birth || '').match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/);
+      return m ? {year: +m[1], month: +m[2], day: +m[3]} : null;
+    };
+    const debutYear = a => {
+      const m = String(a.debut || '').match(/(\d{4})년/);
+      return m ? +m[1] : null;
+    };
+    const onDate = day => aiAllWorks().filter(w => {
+      const {start, end} = workDateRange(w);
+      return start && start <= day && (!end || end >= day) && workStatus(w) !== 'ended';
+    }).sort((a, b) => (a.rank || 99) - (b.rank || 99));
+
+    // 생일 배우: 오늘 / N월 (기념일 장르 추천으로 새지 않게)
+    if (/생일/.test(q) && /배우/.test(q) && !actor) {
+      const now = new Date();
+      const monthM = q.match(/(\d{1,2})\s*월/);
+      const month = /오늘/.test(q) ? now.getMonth() + 1 : monthM ? +monthM[1] : null;
+      const day = /오늘/.test(q) ? now.getDate() : null;
+      if (month) {
+        const list = allActors().map(a => [a, birthOf(a)])
+          .filter(([, b]) => b && b.month === month && (!day || b.day === day))
+          .sort((x, y) => x[1].day - y[1].day);
+        const label = day ? `오늘(${month}월 ${day}일) 생일인 배우` : `${month}월 생일인 배우`;
+        return {text: list.length
+            ? `${label}가 ${list.length}명 있어요. ${list.slice(0, 4).map(([a, b]) => `${a.name}(${b.month}/${b.day})`).join(', ')}${list.length > 4 ? ' 같은 분들이에요.' : '예요.'}`
+            : `${label}는 씬업에 등록된 정보로는 없어요. 생일이 등록되지 않은 배우도 있으니, 다른 달도 물어보세요.`,
+          cards: list.slice(0, 3).map(([a, b]) => aiActorCard(a, `${b.month}월 ${b.day}일생`)),
+          chips: ['오늘 생일인 배우', `${(month % 12) + 1}월 생일 배우`]};
+      }
+    }
+
+    // 세대·데뷔 연도 배우 찾기
+    const genM = q.match(/(\d{4})\s*년대생/);
+    if (genM && /배우/.test(q) && !actor) {
+      const base = Math.floor(+genM[1] / 10) * 10;
+      const list = allActors().filter(a => { const b = birthOf(a); return b && b.year >= base && b.year <= base + 9; })
+        .sort((a, b) => (birthOf(a).year - birthOf(b).year));
+      return {text: list.length ? `${base}년대생 배우 ${list.length}명을 찾았어요.` : `${base}년대생으로 등록된 배우가 아직 없어요.`,
+        cards: list.slice(0, 3).map(a => aiActorCard(a, `${birthOf(a).year}년생 · ${aiActorAge(a)}세`)),
+        chips: ['인기 배우 보여줘', '30대 여자 배우']};
+    }
+    const debutM = q.match(/(\d{4})\s*년\s*(이후|부터|이전|전에|대)?\s*데뷔/);
+    if (debutM && /배우/.test(q) && !actor) {
+      const year = +debutM[1];
+      const mode = debutM[2] || '';
+      const list = allActors().filter(a => {
+        const y = debutYear(a); if (!y) return false;
+        if (mode === '대') return y >= year && y <= year + 9;
+        if (mode === '이전' || mode === '전에') return y < year;
+        return y >= year;
+      }).sort((a, b) => debutYear(b) - debutYear(a));
+      const label = mode === '대' ? `${year}년대 데뷔 배우` : `${year}년 ${mode === '이전' || mode === '전에' ? '이전' : '이후'} 데뷔 배우`;
+      return {text: list.length ? `${label} ${list.length}명을 찾았어요. 최근 데뷔 순으로 보여드릴게요.` : `${label}로 등록된 분이 아직 없어요.`,
+        cards: list.slice(0, 3).map(a => aiActorCard(a, `${debutYear(a)}년 데뷔`)),
+        chips: ['인기 배우 보여줘', '가장 젊은 배우']};
+    }
+    if (actor && /데뷔\s*몇\s*년차|몇\s*년차/.test(q)) {
+      const y = debutYear(actor);
+      return {text: y ? `${actor.name} 배우는 ${y}년에 데뷔해서 올해로 ${new Date().getFullYear() - y + 1}년차예요. 데뷔작은 ${actor.debut}로 등록돼 있어요.`
+          : `${actor.name} 배우 데뷔 연도 정보가 등록돼 있지 않아요.`,
+        cards: [aiActorCard(actor, actor.debut || '')], chips: [`${actor.name} 대표작 뭐야`, `${actor.name} 출연 공연`]};
+    }
+
+    // 두 배우 같은 역할 / 두 작품 겹치는 배우
+    if (actors.length >= 2 && /같은\s*역할|같은\s*역|같은\s*배역/.test(q)) {
+      const [a1, a2] = actors;
+      const rolesOf = name => {
+        const map = new Map();
+        aiAllWorks().forEach(w => {
+          const cast = (SHOW_INFO[w.id] || {}).casting || [];
+          cast.filter(c => c.name === name && c.role).forEach(c => map.set(c.role, w.title));
+        });
+        return map;
+      };
+      const r1 = rolesOf(a1.name), r2 = rolesOf(a2.name);
+      const shared = [...r1.keys()].filter(r => r2.has(r));
+      return {text: shared.length
+          ? `네, ${a1.name} 배우와 ${a2.name} 배우는 둘 다 ${shared.map(r => `${r} 역`).join(', ')}을 맡은 적이 있어요. 씬업 캐스팅 정보 기준이에요.`
+          : `씬업 캐스팅 정보로는 ${a1.name} 배우와 ${a2.name} 배우가 같은 역할을 맡은 기록을 찾지 못했어요. 등록되지 않은 과거 공연까지는 제가 알 수 없어요.`,
+        cards: [aiActorCard(a1, [...r1.keys()].slice(0, 2).join(' · ')), aiActorCard(a2, [...r2.keys()].slice(0, 2).join(' · '))],
+        chips: [`${a1.name} 출연 공연`, `${a2.name} 출연 공연`]};
+    }
+    if (works.length >= 2 && /같은\s*배우|겹치는\s*배우|둘\s*다\s*나오|공통/.test(q)) {
+      const [w1, w2] = works;
+      const common = castingNames(w1).filter(n => castingNames(w2).includes(n));
+      return {text: common.length
+          ? `'${w1.title}'과 '${w2.title}'에 둘 다 나오는 배우는 ${common.join(', ')}예요.`
+          : `씬업 캐스팅 정보로는 '${w1.title}'과 '${w2.title}'에 겹치는 배우가 없어요.`,
+        cards: [aiWorkCard(w1), aiWorkCard(w2)], chips: [`${w1.title} 캐스팅 알려줘`, `${w2.title} 캐스팅 알려줘`]};
+    }
+
+    // 작품 제작사·총 회차
+    if (work && /제작사|제작\s*어디|어디서\s*만들|기획사/.test(q)) {
+      const extra = SHOW_INFO[work.id] || {};
+      const maker = extra.producer || extra.host || '';
+      return {text: maker ? `'${work.title}' 제작은 ${maker} 쪽으로 등록돼 있어요.`
+          : `'${work.title}' 제작사 정보는 씬업에 따로 등록돼 있지 않아요.`,
+        cards: [aiWorkCard(work, maker)], chips: [`${work.title} 연출 누구야`, `${work.title} 캐스팅 알려줘`]};
+    }
+    if (work && /총\s*몇\s*회|몇\s*회\s*공연|회차\s*몇|몇\s*번\s*공연/.test(q)) {
+      const extra = SHOW_INFO[work.id] || {};
+      return {text: `'${work.title}' 총 공연 횟수는 씬업에 등록돼 있지 않아서 세어드리긴 어려워요.${work.date ? ` 공연 기간은 ${work.date}이고요.` : ''}${extra.schedule ? ` 공연 시간은 ${extra.schedule}예요.` : ''} 정확한 회차는 예매처에서 확인해줘요.`,
+        cards: [aiWorkCard(work, work.date || '')], chips: [`${work.title} 막공 언제야`, `${work.title} 몇 시에 시작해`]};
+    }
+
+    // 공연 기간 최상급 (러닝타임과 헷갈리지 않게)
+    if (/공연\s*기간.*(제일|가장)\s*(긴|길)|기간이?\s*(제일|가장)\s*긴/.test(q) && !work) {
+      const list = aiAllWorks().filter(w => aiDurationDays(w) > 0 && workStatus(w) !== 'ended')
+        .sort((a, b) => aiDurationDays(b) - aiDurationDays(a));
+      return {text: list.length ? `공연 기간이 가장 긴 작품은 '${list[0].title}'이에요. (${aiDurationDays(list[0])}일 공연)` : '공연 기간 정보가 있는 작품을 찾지 못했어요.',
+        cards: pick(list, w => `${aiDurationDays(w)}일 공연`), chips: ['곧 끝나는 공연', '러닝타임 제일 긴 공연']};
+    }
+
+    // 이번 달·다음 주 개막/막공
+    const spanM = q.match(/(이번\s*달|다음\s*달|이번\s*주|다음\s*주).*(개막|막공|끝나|시작)/);
+    if (spanM && /공연|작품|뮤지컬|연극/.test(q) && !work) {
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      let from, to;
+      if (/달/.test(spanM[1])) {
+        const add = /다음/.test(spanM[1]) ? 1 : 0;
+        from = new Date(now.getFullYear(), now.getMonth() + add, 1);
+        to = new Date(now.getFullYear(), now.getMonth() + add + 1, 0);
+      } else {
+        const dow = (now.getDay() + 6) % 7;
+        from = new Date(now); from.setDate(now.getDate() - dow + (/다음/.test(spanM[1]) ? 7 : 0));
+        to = new Date(from); to.setDate(from.getDate() + 6);
+      }
+      const closing = /막공|끝나/.test(spanM[2]);
+      const list = aiAllWorks().filter(w => {
+        const {start, end} = workDateRange(w);
+        const d = closing ? end : start;
+        return d && d >= from && d <= to;
+      }).sort((a, b) => {
+        const da = closing ? workDateRange(a).end : workDateRange(a).start;
+        const db = closing ? workDateRange(b).end : workDateRange(b).start;
+        return da - db;
+      });
+      const fmt = d => `${d.getMonth() + 1}월 ${d.getDate()}일`;
+      return {text: list.length
+          ? `${spanM[1].replace(/\s/g, '')} ${closing ? '막공인' : '개막하는'} 작품 ${list.length}개를 찾았어요. ${closing ? '끝나는' : '시작하는'} 순서로 보여드릴게요.`
+          : `${spanM[1].replace(/\s/g, '')} ${closing ? '막공인' : '개막하는'} 작품은 씬업에 등록된 게 없어요. 지금 볼 수 있는 작품부터 보여드릴게요.`,
+        cards: pick(list.length ? list : current(), w => {
+          const d = closing ? workDateRange(w).end : workDateRange(w).start;
+          return d ? `${closing ? '막공' : '개막'} ${fmt(d)}` : '';
+        }),
+        chips: ['곧 끝나는 공연', '곧 개막하는 공연']};
+    }
+
+    // 고정 기념일 공연 (설날처럼 음력인 날은 날짜를 지어내지 않습니다)
+    const fixedDays = [
+      [/밸런타인|발렌타인/, 1, 14, '밸런타인데이(2월 14일)'],
+      [/화이트\s*데이/, 2, 14, '화이트데이(3월 14일)'],
+      [/어버이\s*날/, 4, 8, '어버이날(5월 8일)'],
+      [/할로윈/, 9, 31, '할로윈(10월 31일)'],
+      [/빼빼로/, 10, 11, '빼빼로데이(11월 11일)'],
+      [/크리스마스/, 11, 25, '크리스마스(12월 25일)']
+    ];
+    const fixed = fixedDays.find(([re]) => re.test(q));
+    if (fixed && /공연|작품|뮤지컬|연극|볼|추천/.test(q) && !/이브/.test(q)) {
+      const now = new Date();
+      let day = new Date(now.getFullYear(), fixed[1], fixed[2]);
+      if (day < new Date(now.getFullYear(), now.getMonth(), now.getDate())) day = new Date(now.getFullYear() + 1, fixed[1], fixed[2]);
+      const list = onDate(day);
+      return {text: list.length ? `${fixed[3]}에 볼 수 있는 작품이에요. 데이트나 선물로도 좋을 것 같아요.`
+          : `${fixed[3]}에 맞는 작품을 아직 찾지 못했어요. 지금 볼 수 있는 작품부터 보여드릴게요.`,
+        cards: pick(list.length ? list : current()), chips: ['데이트할 때 볼 거', '이번 주말 공연']};
+    }
+    if (/설날|추석/.test(q) && /공연|작품|볼/.test(q)) {
+      const name = /설날/.test(q) ? '설날' : '추석';
+      return {text: `${name}은 음력이라 해마다 날짜가 달라서, 정확한 날짜를 말해주면 그날 볼 수 있는 작품을 바로 골라드릴게요. 일단 지금 볼 수 있는 작품부터 보여드릴게요.`,
+        cards: pick(current()), chips: ['이번 주말 공연', '가족이랑 볼 공연']};
+    }
+    if (/졸업|입학/.test(q) && /선물|공연|작품/.test(q)) {
+      const list = current().filter(w => ['healing', 'romance', 'comedy'].includes(w.genre));
+      return {text: '졸업 선물로는 가볍게 웃거나 따뜻하게 남는 작품이 좋죠. 그런 쪽으로 골라봤어요.',
+        cards: pick(list.length ? list : current()), chips: ['데이트할 때 볼 거', '가족이랑 볼 공연']};
+    }
+
+    // 배우 되는 법·오디션·티켓팅 팁 (일반 안내, 수치 지어내지 않기)
+    if (/(뮤지컬\s*)?배우\s*(되는|되려면|되고\s*싶)|연기\s*배우려면|오디션\s*(준비|팁|어떻게)/.test(q)) {
+      return {text: '배우를 꿈꾸는군요. 보통은 연기·노래·춤 기본기를 꾸준히 쌓고, 학교나 극단·제작사 오디션 공고를 챙겨보는 순서로 준비해요. 씬업에서는 배우로 등록 신청을 할 수 있고, 다른 배우들의 프로필과 출연작을 보면서 어떤 길을 걸었는지 참고할 수 있어요.',
+        cards: [], chips: ['배우 신청 어떻게 해', '인기 배우 보여줘']};
+    }
+    if (/티켓팅|피켓팅/.test(q)) {
+      return {text: '티켓팅은 예매 오픈 시간을 미리 확인하고, 예매처 로그인과 결제 수단을 미리 준비해두는 게 기본이에요. 원하는 날짜·좌석 등급을 1순위와 2순위로 정해두면 망설이는 시간을 줄일 수 있어요. 작품명을 말해주면 티켓 오픈 일정이 등록돼 있는지 확인해드릴게요.',
+        cards: [], chips: ['레베카 티켓 오픈', '인기 순위 보여줘']};
+    }
+
+    // 관람 예절·현장 안내 FAQ
+    if (/앙코르|앵콜/.test(q) && !work) {
+      return {text: '앙코르는 공연이 끝난 뒤 관객 요청에 응해 추가로 보여주는 무대예요. 뮤지컬은 보통 커튼콜로 마무리하고, 앙코르가 있는지는 작품과 회차마다 달라요.',
+        cards: [], chips: ['커튼콜 촬영 돼?', '이번 주말 공연']};
+    }
+    if (/(r|s|a|vip)석.*(차이|뭐가\s*달라)|좌석\s*등급.*차이/i.test(q)) {
+      const extra = work ? (SHOW_INFO[work.id] || {}) : {};
+      const prices = extra.prices && extra.prices.length
+        ? extra.prices.map(p => `${p.grade} ${Number(p.price).toLocaleString()}원`).join(', ') : '';
+      return {text: `좌석 등급은 보통 무대와 가깝고 중앙에 가까울수록 높은 등급(VIP·R석)이고, 멀거나 옆쪽일수록 S·A석으로 나뉘어요. 정확한 위치는 공연장마다 달라서 예매처 좌석 배치도를 확인하는 게 좋아요.${prices ? ` '${work.title}'은 ${prices}예요.` : ''}`,
+        cards: work ? [aiWorkCard(work)] : [], chips: ['레베카 좌석 추천', '싼 공연 추천해줘']};
+    }
+    if (/예매\s*수수료|수수료\s*얼마/.test(q) && !/취소/.test(q)) {
+      return {text: '예매 수수료는 예매처와 결제 방식마다 달라서 씬업에 등록돼 있지 않아요. 결제 단계에서 최종 금액으로 확인할 수 있어요. 작품명을 말해주면 좌석 등급별 가격과 등록된 할인은 알려드릴게요.',
+        cards: [], chips: ['레베카 얼마야', '레베카 할인 있어']};
+    }
+    if (/당일\s*예매|현장\s*(구매|예매|판매)/.test(q)) {
+      return {text: '당일 예매와 현장 구매 가능 여부는 작품과 예매처마다 달라요. 보통 공연 시작 몇 시간 전까지 온라인 예매가 열리고, 현장 판매는 잔여석이 있을 때만 해요. 작품명을 말해주면 예매 마감 정보가 등록돼 있는지 확인해드릴게요.',
+        cards: [], chips: ['오늘 공연 추천해줘', '레베카 표 있어?']};
+    }
+    if (/신분증/.test(q)) {
+      return {text: '일반 예매 티켓은 보통 예매 번호나 모바일 티켓으로 수령해요. 다만 학생·복지 할인처럼 자격 확인이 필요한 할인은 신분증이나 증빙을 요구할 수 있어요. 예매처 안내를 확인해줘요.',
+        cards: [], chips: ['학생 할인 있어?', '레베카 티켓 어디서 받아']};
+    }
+    if (/물\s*마셔|음료\s*마셔|생수/.test(q) && !work) {
+      return {text: '객석에서는 보통 뚜껑 있는 생수만 허용되고, 다른 음료와 음식은 제한되는 경우가 많아요. 공연장마다 다르니 입장 전 안내를 확인해줘요.',
+        cards: [], chips: ['음식 반입 돼', '공연장 예절 알려줘']};
+    }
+    if (/휴대폰|핸드폰|스마트폰/.test(q) && /꺼|끄|사용|봐도|켜/.test(q)) {
+      return {text: '공연 중에는 휴대폰을 무음이나 비행기 모드로 해두는 게 예절이에요. 화면 빛과 벨소리가 옆 관객에게 방해가 될 수 있거든요. 촬영도 대부분 금지돼 있어요.',
+        cards: [], chips: ['커튼콜 촬영 돼?', '공연장 예절 알려줘']};
+    }
+    if (/화장실/.test(q) && /공연\s*중|중간|가도|나가/.test(q)) {
+      return {text: '공연 중 화장실에 다녀오는 건 가능하지만, 다시 들어올 때는 안내원의 안내에 따라 장면이 바뀌는 타이밍까지 기다려야 할 수 있어요. 시작 전에 다녀오는 게 가장 편해요.',
+        cards: [], chips: ['인터미션 없는 공연', '늦으면 입장할 수 있어?']};
+    }
+    if (/늦게\s*도착|늦으면\s*어떻게|지각/.test(q)) {
+      return {text: '늦게 도착하면 바로 입장하지 못하고, 안내원이 지정한 지연 입장 타이밍까지 기다려야 하는 경우가 많아요. 작품마다 규정이 다르니 예매처 공지를 확인하고, 조금 일찍 도착하는 게 좋아요.',
+        cards: [], chips: ['늦으면 입장할 수 있어?', '오늘 공연 추천해줘']};
+    }
+    if (/주차\s*할인/.test(q)) {
+      return {text: '주차 할인은 공연장마다 달라서 씬업에 등록돼 있지 않아요. 보통 티켓 소지자 할인이나 정산 도장을 주는 곳이 있으니, 공연장 안내를 확인해줘요.',
+        cards: [], chips: ['주차 되나요', '대학로 공연']};
+    }
+    if (/대중교통|지하철.*어떻게|버스.*어떻게|어떻게\s*가/.test(q) && !work) {
+      return {text: '작품명을 말해주면 공연장을 알려드릴게요. 공연장 이름으로 지도 앱에서 길찾기를 하면 지하철·버스 경로를 바로 볼 수 있어요. 공연 당일에는 주차보다 대중교통이 편한 곳이 많아요.',
+        cards: [], chips: ['레베카 어디서 해', '대학로 공연']};
+    }
+    if (/미성년자|청소년.*혼자|혼자\s*입장/.test(q) && !/추천|공연\s*추천/.test(q)) {
+      return {text: '입장 가능 연령은 작품마다 관람 등급으로 정해져 있어요. 등급을 충족하면 혼자 입장도 보통 가능하지만, 어린이는 보호자 동반을 요구하는 작품도 있어요. 작품명을 말해주면 관람 등급을 확인해드릴게요.',
+        cards: [], chips: ['초등학생 볼 수 있는 공연', '레베카 몇 세부터 볼 수 있어']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -12806,6 +13069,8 @@ ${parts}
     if (freeShow) return aiRecordContext(freeShow, raw);
     const extraAnswer = aiExtraAnswer(raw, q);
     if (extraAnswer) return aiRecordContext(extraAnswer, raw);
+    const moreAnswer = aiMoreAnswer(raw, q);
+    if (moreAnswer) return aiRecordContext(moreAnswer, raw);
     // 씬업 자체 질문 ("너는 누가 만들었어", "씬업이 뭐야" 등) — 작품 추천보다 먼저
     const sceneUp = aiSceneUpAnswer(raw, q);
     if (sceneUp) return aiRecordContext(sceneUp, raw);
