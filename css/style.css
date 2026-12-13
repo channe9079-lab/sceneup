@@ -3056,3 +3056,43 @@ input[type="search"]::-webkit-search-decoration,
 input[type="search"]::-webkit-search-results-button,
 input[type="search"]::-webkit-search-results-decoration{
   -webkit-appearance:none;appearance:none;display:none}
+
+/* 아이패드 헤더 배우 등록하기 중복 제거 (2026-12-13)
+   원인: 터치 기기 규칙(.main-nav a{display:inline-flex}, pointer:coarse)이
+   .nav-register{display:none}보다 우선순위가 높아, 아이패드처럼 넓은
+   터치 화면에서 메뉴 안 버튼과 오른쪽 버튼이 둘 다 보였습니다.
+   오른쪽 버튼만 남기고, 휴대폰(560px 이하)에서만 메뉴 안 버튼을 씁니다. */
+.site-header .main-nav a.nav-register{display:none}
+@media(max-width:560px){
+  .site-header .main-nav a.nav-register{display:inline-flex}
+}
+
+/* 모바일·태블릿 슬라이드 부드럽게 (2026-12-13) */
+/* 히어로: 세로 스크롤은 살리고 가로 스와이프만 잡기 + GPU 합성 + 부드러운 이징 */
+.hero-slider{touch-action:pan-y}
+.hero-slides{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.hero-slide{transition:opacity .85s cubic-bezier(.22,1,.36,1),transform 1.15s cubic-bezier(.22,1,.36,1),visibility .85s;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.hero-slide.active{will-change:opacity,transform}
+.hero-slide .hero-bg{transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* 인기 검색어 트랙 GPU 합성 */
+.popular-track{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.popular-slide{-webkit-tap-highlight-color:transparent}
+/* 가로 스크롤 스트립: 관성 스크롤 + 스냅 + 스크롤 전파 방지 */
+.actor-strip,.recommend-strip,.actor-gallery-strip,.genre-side,.genre-year,
+.genre-sub-filter,.story-picker-list,.mypage-side-menu,.admin-tabs,
+.site-header .main-nav{
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scroll-behavior:smooth;scroll-padding-inline:16px}
+.actor-strip,.recommend-strip{scroll-snap-type:x proximity}
+.actor-strip>*,.recommend-strip>*{scroll-snap-align:start}
+@media (pointer:coarse){
+  /* 터치 기기에서 hover 들뜸이 눌린 채 남아 튀는 현상 방지 */
+  .show-card:hover,.genre-tile:hover,.actor-cell:hover .ring,
+  .today-item:hover,.work-item:hover,.result-item:hover,
+  a.cast-card:hover,button.cast-card:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-slide{transition:opacity .2s}
+  .actor-strip,.recommend-strip,.actor-gallery-strip{scroll-behavior:auto}
+}
