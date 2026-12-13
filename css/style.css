@@ -2689,3 +2689,39 @@ fieldset.actor-customize-field{border:0;padding:0}
   .producer-company-mark{width:72px;height:72px}
   .producer-signup-fields{padding:15px}
 }
+
+/* ---------- 배우 본인 확인 / 이메일 인증 ---------- */
+.actor-claim-overlay,.email-verify-overlay{align-items:center;z-index:150}
+.actor-claim-card-wrap{width:min(640px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;
+  overscroll-behavior:contain;padding:34px 30px}
+.actor-claim-card-wrap h2,.email-verify-card h2{font-size:30px;letter-spacing:-.035em;margin:0 0 12px;overflow-wrap:anywhere}
+.actor-claim-list{display:grid;gap:12px;margin:20px 0 6px}
+.actor-claim-card{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) 28px;
+  gap:14px;align-items:center;min-height:104px;padding:14px;border-radius:18px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#f5f5f7}
+.actor-claim-card:hover{background:rgba(255,255,255,.08)}
+.actor-claim-card input{position:absolute;opacity:0;pointer-events:none}
+.actor-claim-card:has(input:checked){border-color:#bf5af2;background:rgba(162,89,230,.16)}
+.actor-claim-card:has(input:focus-visible){outline:2px solid var(--purple2);outline-offset:2px}
+.actor-claim-card img{width:76px;aspect-ratio:3/4;object-fit:cover;object-position:center 8%;border-radius:14px}
+.actor-claim-main{display:grid;gap:4px;min-width:0}
+.actor-claim-main strong{font-size:18px;overflow-wrap:anywhere}
+.actor-claim-main small{color:var(--muted);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.actor-claim-main .actor-claim-reasons{color:#d8b4fe;font-weight:700}
+.actor-claim-check{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);color:transparent;font-weight:900}
+.actor-claim-card:has(input:checked) .actor-claim-check{background:#bf5af2;border-color:#bf5af2;color:#fff}
+.actor-claim-none-mark{display:grid;place-items:center;width:76px;aspect-ratio:3/4;border-radius:14px;
+  background:linear-gradient(135deg,#3a3a42,#17171f);font-size:30px;font-weight:900;color:#fff}
+.actor-claim-actions{margin-top:18px}
+.actor-claim-actions .btn,.email-verify-card .btn{min-height:48px}
+.email-verify-card{width:min(520px,100%);text-align:center;padding:42px 38px}
+.auth-verify-resend{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.auth-verify-resend .consent-view{min-height:44px;padding:0 6px;font-size:13.5px}
+@media(max-width:560px){
+  .actor-claim-card-wrap{padding:26px 18px}
+  .actor-claim-card{grid-template-columns:60px minmax(0,1fr) 26px;gap:11px;padding:12px;min-height:92px}
+  .actor-claim-card img,.actor-claim-none-mark{width:60px}
+  .email-verify-card{padding:34px 24px}
+  .actor-claim-actions .btn,.email-verify-card .btn{width:100%}
+}
