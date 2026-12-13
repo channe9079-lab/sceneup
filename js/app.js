@@ -17,6 +17,22 @@
     remove(key) { try { localStorage.removeItem(`sceneup:${key}`); } catch {} }
   };
   const getUser = () => storage.get('user', null) || (() => { try { return JSON.parse(sessionStorage.getItem('sceneup:user')); } catch { return null; } })();
+  // 관리자 계정: 없으면 자동으로 생성되고, 이 계정으로 로그인하면 관리자 권한이 붙습니다.
+  const ADMIN_ACCOUNT_EMAIL = 'channe9079@gmail.com';
+  function ensureAdminAccount() {
+    const accounts = storage.get('accounts', {});
+    if (!accounts[ADMIN_ACCOUNT_EMAIL]) {
+      accounts[ADMIN_ACCOUNT_EMAIL] = {name:'씬업 관리자', email:ADMIN_ACCOUNT_EMAIL, password:'oh1228', role:'admin'};
+      storage.set('accounts', accounts);
+    } else if (accounts[ADMIN_ACCOUNT_EMAIL].role !== 'admin') {
+      accounts[ADMIN_ACCOUNT_EMAIL].role = 'admin';
+      storage.set('accounts', accounts);
+    }
+  }
+  ensureAdminAccount();
+  const isAdminUser = (user = getUser()) => !!user && (user.role === 'admin' ||
+    (String(user.email || '').toLowerCase() === ADMIN_ACCOUNT_EMAIL &&
+     storage.get('accounts', {})[ADMIN_ACCOUNT_EMAIL]?.role === 'admin'));
   const favorites = () => storage.get('favorites', []).filter(id => workById(id));
   const favoriteActors = () => storage.get('favoriteActors', []).filter(id => actorById(id));
   const reservations = () => storage.get('reservations', []);
@@ -437,7 +453,7 @@
   function footerHTML() {
     return `<footer class="footer"><div class="wrap">
       <div><strong>scene up</strong><br>공연과 배우, 그리고 당신의 취향을 연결합니다.</div>
-      <div>Home · Genres · Actors · Mypage<br>씬업 기획 디자인 기반 웹사이트<br><a class="footer-admin-link" href="admin.html">관리자</a></div>
+      <div>Home · Genres · Actors · Mypage<br>씬업 기획 디자인 기반 웹사이트</div>
     </div></footer>`;
   }
   function updateHeaderUser() {
@@ -508,7 +524,7 @@
       if (accounts[email]) { $('#authError').textContent = '이미 가입된 이메일입니다. 로그인해주세요.'; return; }
       accounts[email] = {name,email,password}; storage.set('accounts',accounts);
       const allWallets = wallets(); allWallets[email] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0}; storage.set('wallets', allWallets);
-      setUser({name,email,avatar:'',interests:[],notifications:{shows:true,actors:true,marketing:false}}, $('#rememberMe').checked); toast(`${name}님, 씬업에 오신 것을 환영합니다.`);
+      setUser({name,email,role:'member',avatar:'',interests:[],notifications:{shows:true,actors:true,marketing:false}}, $('#rememberMe').checked); toast(`${name}님, 씬업에 오신 것을 환영합니다.`);
       closeOverlays(); refreshDynamic();
       const signupAction = pendingAuthAction; pendingAuthAction = null;
       openTastePicker({ onDone: () => { if (signupAction) signupAction(); } });
@@ -519,7 +535,7 @@
       if (account && account.password !== password) { $('#authError').textContent = '비밀번호가 일치하지 않습니다.'; return; }
       const name = account?.name || email.split('@')[0];
       if (!account) { accounts[email] = {name,email,password}; storage.set('accounts',accounts); }
-      setUser({name,email,avatar:account?.avatar || '',interests:account?.interests || [],notifications:account?.notifications || {shows:true,actors:true,marketing:false}}, $('#rememberMe').checked); toast(`${name}님, 로그인되었습니다.`);
+      setUser({name,email,role:account?.role || (email === ADMIN_ACCOUNT_EMAIL ? 'admin' : 'member'),avatar:account?.avatar || '',interests:account?.interests || [],notifications:account?.notifications || {shows:true,actors:true,marketing:false}}, $('#rememberMe').checked); toast(`${name}님, 로그인되었습니다.`);
     }
     closeOverlays(); refreshDynamic();
     const action = pendingAuthAction; pendingAuthAction = null;
@@ -1168,7 +1184,7 @@
   }
   function renderAdmin() {
     const root = $('#adminRoot'); if (!root) return;
-    if (!isAdminUnlocked()) {
+    if (!isAdminUnlocked() && !isAdminUser()) {
       root.innerHTML = `<section class="panel admin-gate">
         <span class="gate-icon" aria-hidden="true">⌘</span>
         <p class="eyebrow">Admin only</p><h2>관리자 비밀번호를 입력하세요</h2>
@@ -1197,13 +1213,14 @@
       <div class="admin-toolbar">
         <nav class="admin-tabs" aria-label="관리자 메뉴">${tabs.map(([id,label]) =>
           `<button type="button" class="${adminTab === id ? 'active' : ''}" data-admin-tab="${id}">${label}</button>`).join('')}</nav>
-        <button class="btn btn-ghost btn-small" id="adminLogoutBtn" type="button">관리자 로그아웃</button>
+        <button class="btn btn-ghost btn-small" id="adminLogoutBtn" type="button">${isAdminUser() ? '마이페이지로 돌아가기' : '관리자 로그아웃'}</button>
       </div>
       <p class="admin-static-note admin-note-bar">현재 씬업은 서버가 없는 정적 사이트입니다. 검토·승인과 예매·후기·회원 데이터는 이 브라우저의 localStorage 기준으로 관리됩니다. 다른 기기나 방문자의 신청은 이곳에 자동으로 모이지 않습니다.</p>
       <div id="adminContent">${adminContentHTML(stats)}</div>`;
     $$('[data-admin-tab]', root).forEach(btn => btn.addEventListener('click', () => { adminTab = btn.dataset.adminTab; renderAdmin(); }));
     $('#adminLogoutBtn').addEventListener('click', () => {
       try { sessionStorage.removeItem('sceneup:adminUnlocked'); } catch {}
+      if (isAdminUser()) { location.href = 'mypage.html'; return; }
       renderAdmin(); toast('관리자 페이지에서 로그아웃했습니다.');
     });
     bindAdminContent();
@@ -1626,7 +1643,7 @@
       };
       storage.set('accounts', latestAccounts);
       const remember = !!storage.get('user', null);
-      setUser({name, email:user.email, avatar:avatarDataUrl, interests:nextInterests, notifications:nextNotifications}, remember);
+      setUser({name, email:user.email, role:user.role || (isAdminUser(user) ? 'admin' : 'member'), avatar:avatarDataUrl, interests:nextInterests, notifications:nextNotifications}, remember);
       updateHeaderUser();
       $('#accountSummaryName').textContent = name;
       $('#accountCurrentPassword').value = ''; $('#accountNewPassword').value = ''; $('#accountNewPasswordConfirm').value = '';
@@ -1706,8 +1723,8 @@
     root.innerHTML = `
       <section class="profile-card">
         <div class="profile-main">${avatarHTML(user)}
-          <div><h2>${esc(user.name)}님 안녕하세요</h2><p>${esc(user.email)}</p><span class="grade">씬업 멤버</span>
-          <div class="profile-actions"><a class="btn btn-purple btn-small" href="edit-account.html">내 정보 수정</a>${myActors.length?'<a class="btn btn-ghost btn-small" href="#myArtistPanel">내 배우 프로필 수정</a>':'<a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a>'}</div></div>
+          <div><h2>${esc(user.name)}님 안녕하세요</h2><p>${esc(user.email)}</p><span class="grade">${isAdminUser(user) ? '씬업 관리자' : '씬업 멤버'}</span>
+          <div class="profile-actions">${isAdminUser(user) ? '<a class="btn btn-purple btn-small" href="admin.html">관리자 페이지</a>' : ''}<a class="btn btn-purple btn-small" href="edit-account.html">내 정보 수정</a>${myActors.length?'<a class="btn btn-ghost btn-small" href="#myArtistPanel">내 배우 프로필 수정</a>':'<a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a>'}</div></div>
           <button class="btn btn-ghost btn-small profile-logout" id="logoutBtn">로그아웃</button>
         </div>
         <div class="profile-stats">
