@@ -5,6 +5,11 @@
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const money = n => n ? `${Number(n).toLocaleString('ko-KR')}원` : '';
   const genreById = id => DATA.genres.find(g => g.id === id) || DATA.genres[0];
+  // 세분 장르: 기존 genre(대분류)는 그대로 두고 subGenre 태그로 더 잘게 나눕니다.
+  const SUB_GENRES = DATA.subGenres || [];
+  const subGenreById = id => SUB_GENRES.find(g => g.id === id) || null;
+  const workSubGenres = work => (work.subGenre || []).map(subGenreById).filter(Boolean);
+  const workHasSubGenre = (work, id) => !id || (work.subGenre || []).includes(id);
   const showById = id => DATA.shows.find(s => s.id === id);
   const MOVIES = (DATA.movies || []).map(m => ({ ...m, type: '영화', isMovie: true,
     venue: `${m.status} · ${m.genreLabel || genreById(m.genre).name}`,
@@ -2021,7 +2026,7 @@
       const recent = [query.trim(), ...storage.get('recentSearches',[]).filter(x=>x!==query.trim())].slice(0,6);
       storage.set('recentSearches',recent); renderSearchKeywords();
     }
-    const shows = [...DATA.shows, ...MOVIES].filter(s=>[s.title,s.subtitle||'',s.venue||'',s.type,genreById(s.genre).name,s.genreLabel||'',s.director||'',...(s.cast||[])].join(' ').toLowerCase().includes(q));
+    const shows = [...DATA.shows, ...MOVIES].filter(s=>[s.title,s.subtitle||'',s.venue||'',s.type,genreById(s.genre).name,...workSubGenres(s).map(g=>g.name),s.genreLabel||'',s.director||'',...(s.cast||[])].join(' ').toLowerCase().includes(q));
     const actors = allActors().filter(a=>[a.name,a.role,actorTypeLabel(a),a.school,a.department,...(a.works||[]).map(w=>w[1])].join(' ').toLowerCase().includes(q));
     box.innerHTML = [
       ...shows.map(s=>`<button class="result-item" data-result-show="${s.id}"><span class="result-left">${s.poster?`<img class="r-poster" src="${s.poster}" alt="">`:''}<span><strong>${s.title}</strong><span class="r-sub">${s.type} · ${s.genreLabel || genreById(s.genre).name} · ${s.venue||''}</span></span></span><span class="r-sub">${s.date||''}</span></button>`),
@@ -3014,7 +3019,15 @@
     if (topGrid) topGrid.innerHTML = personalizedWorks(ranked.slice(0,10), profile, personalized)
       .map(({work, match})=>showCard(work,true,{match})).join('');
     const chips = $('#genreChips');
-    if (chips) chips.innerHTML = DATA.genres.map(g=>`<a class="chip chip-genre" href="genres.html#${g.id}"><img src="assets/genre-${g.id}.jpg" alt="" loading="lazy">${g.name}</a>`).join('');
+    if (chips) {
+      const allWorks = [...DATA.shows, ...MOVIES];
+      const subChips = SUB_GENRES
+        .map(g => ({...g, count: allWorks.filter(w => workHasSubGenre(w, g.id)).length}))
+        .filter(g => g.count > 0)
+        .sort((a, b) => b.count - a.count).slice(0, 10);
+      chips.innerHTML = DATA.genres.map(g=>`<a class="chip chip-genre" href="genres.html#${g.id}"><img src="assets/genre-${g.id}.jpg" alt="" loading="lazy">${g.name}</a>`).join('')
+        + subChips.map(g=>`<a class="chip chip-subgenre" href="genres.html#all/${g.id}">${g.name} <small>${g.count}</small></a>`).join('');
+    }
     const recentGrid = $('#recentMusicalGrid');
     if (recentGrid) recentGrid.innerHTML = personalizedWorks(DATA.shows.filter(s=>s.recent), profile, personalized)
       .map(({work, match})=>showCard(work,false,{match})).join('');
@@ -3032,17 +3045,20 @@
     bindShowCards();
   }
 
-  let currentGenre = location.hash.replace('#','') || 'romance';
+  const [hashGenre, hashSub] = location.hash.replace('#','').split('/');
+  let currentGenre = hashGenre || 'romance';
+  let currentSubGenre = subGenreById(hashSub) ? hashSub : '';
   let genreStatusFilter = 'all';
   let genreYearFilter = 'all';
   let genreSort = 'popular';
-  if (!DATA.genres.find(g=>g.id===currentGenre)) currentGenre = 'romance';
+  if (currentGenre !== 'all' && !DATA.genres.find(g=>g.id===currentGenre)) currentGenre = 'romance';
   function renderGenres() {
     $('#genreRail').innerHTML = DATA.genres.map(g=>{
       const count = [...DATA.shows, ...MOVIES].filter(s=>s.genre===g.id).length;
       return `<button class="genre-tile ${g.id===currentGenre?'active':''}" data-genre="${g.id}" style="--g1:${g.theme}"><img class="genre-tile-img" src="assets/genre-${g.id}.jpg" alt="${g.name} 대표 이미지" loading="lazy"><span>${g.name}</span><small>${count}개의 작품</small></button>`;
     }).join('');
-    $('#genreSide').innerHTML = DATA.genres.map(g=>`<button class="${g.id===currentGenre?'active':''}" data-genre="${g.id}">${g.name}</button>`).join('');
+    $('#genreSide').innerHTML = `<button class="${currentGenre==='all'?'active':''}" data-genre="all">전체 장르</button>`
+      + DATA.genres.map(g=>`<button class="${g.id===currentGenre?'active':''}" data-genre="${g.id}">${g.name}</button>`).join('');
     $$('[data-genre]').forEach(btn=>btn.addEventListener('click',()=>selectGenre(btn.dataset.genre,true)));
     $$('[data-work-status]').forEach(btn=>btn.addEventListener('click',()=>{
       genreStatusFilter = btn.dataset.workStatus; renderGenreShows(currentGenre);
@@ -3058,21 +3074,43 @@
         genreYearFilter = btn.dataset.workYear; renderGenreShows(currentGenre);
       }));
     }
-    selectGenre(currentGenre,false);
+    selectGenre(currentGenre,false,true);
   }
-  function selectGenre(id, scroll) {
-    currentGenre = id; const genre = genreById(id);
+  function selectGenre(id, scroll, keepSub) {
+    currentGenre = id;
+    if (!keepSub) currentSubGenre = '';
+    const genre = id === 'all'
+      ? {name:'전체 장르', copy:'세분 장르로 더 잘게 골라보세요.', theme:'#17102c', accent:'#bf5af2'}
+      : genreById(id);
     document.documentElement.style.setProperty('--theme', genre.theme);
     document.documentElement.style.setProperty('--accent', genre.accent);
-    history.replaceState(null,'',`#${id}`);
+    history.replaceState(null,'',`#${id}${currentSubGenre ? '/' + currentSubGenre : ''}`);
     $$('[data-genre]').forEach(btn=>btn.classList.toggle('active',btn.dataset.genre===id));
-    $('#genreTitle').textContent = genre.name;
-    $('#genreCopy').textContent = genre.copy;
+    const sub = subGenreById(currentSubGenre);
+    $('#genreTitle').textContent = sub ? `${genre.name} · ${sub.name}` : genre.name;
+    $('#genreCopy').textContent = sub ? sub.copy : genre.copy;
     renderGenreShows(id);
     if (scroll) $('#genreResults').scrollIntoView({behavior:'smooth',block:'start'});
   }
+  function renderSubGenreChips(id) {
+    const box = $('#genreSubFilter');
+    if (!box) return;
+    const pool = [...DATA.shows, ...MOVIES].filter(s => id === 'all' || s.genre === id);
+    const subs = SUB_GENRES
+      .map(g => ({...g, count: pool.filter(w => workHasSubGenre(w, g.id)).length}))
+      .filter(g => g.count > 0);
+    if (currentSubGenre && !subs.some(g => g.id === currentSubGenre)) currentSubGenre = '';
+    box.innerHTML = `<button type="button" data-sub-genre="" class="${!currentSubGenre ? 'active' : ''}">세분 장르 전체</button>`
+      + subs.map(g => `<button type="button" data-sub-genre="${g.id}" class="${g.id === currentSubGenre ? 'active' : ''}">${g.name} <small>${g.count}</small></button>`).join('');
+    $$('[data-sub-genre]', box).forEach(btn => btn.addEventListener('click', () => {
+      currentSubGenre = btn.dataset.subGenre;
+      selectGenre(currentGenre, false, true);
+    }));
+  }
   function renderGenreShows(id) {
-    const all = [...DATA.shows, ...MOVIES].filter(s=>s.genre===id);
+    renderSubGenreChips(id);
+    const all = [...DATA.shows, ...MOVIES]
+      .filter(s => (id === 'all' || s.genre === id) && workHasSubGenre(s, currentSubGenre));
     const views = workViews();
     const popularity = work => (work.isMovie ? (Number(work.rating) || 0) : Math.max(0, 100 - (Number(work.rank) || 100)))
       + (favorites().includes(work.id) ? 20 : 0);
@@ -3090,7 +3128,8 @@
     $$('[data-work-year]').forEach(btn=>btn.classList.toggle('active', btn.dataset.workYear === String(genreYearFilter)));
     const statusText = {all:'전체', current:'현재 공연 중', upcoming:'공연·개봉 예정', ended:'종료된 공연'}[genreStatusFilter];
     const sortText = {popular:'인기순', latest:'최신순', views:'조회순'}[genreSort];
-    $('#genreCount').textContent = `${genreYearFilter==='all'?'':genreYearFilter+'년 · '}${statusText} ${list.length}개의 작품 · ${sortText}`;
+    const subName = subGenreById(currentSubGenre)?.name;
+    $('#genreCount').textContent = `${subName ? subName + ' · ' : ''}${genreYearFilter==='all'?'':genreYearFilter+'년 · '}${statusText} ${list.length}개의 작품 · ${sortText}`;
     $('#genreGrid').innerHTML = list.length ? list.map(s=>showCard(s,false,{showViews:true})).join('')
       : `<div class="empty genre-empty"><strong>${statusText} 작품이 없습니다.</strong><span>다른 연도, 상태나 장르를 선택해보세요.</span></div>`;
     bindShowCards($('#genreGrid'));
@@ -3229,7 +3268,10 @@
       setVal('#regWeight', (String(existing.body || '').match(/(\d+(?:\.\d+)?)kg/) || [])[1]);
       setVal('#regDesc', existing.desc);
       const preview = $('#photoPreviewImg');
-      if (existing.image) { preview.src = existing.image; preview.hidden = false; $('#photoPlaceholder').hidden = true; }
+      if (existing.image) {
+        preview.onerror = () => { preview.hidden = true; preview.removeAttribute('src'); $('#photoPlaceholder').hidden = false; };
+        preview.src = existing.image; preview.hidden = false; $('#photoPlaceholder').hidden = true;
+      }
       const statusBox = $('#editStatusBox');
       if (statusBox) {
         const st = actorStatus(existing);
@@ -4639,7 +4681,7 @@ ${parts}
     ctx.fillText('sceneup.kro.kr', 540, ty + th + 176);
     return canvas;
   }
-  async function shareStoryImage(record) {
+  async function shareStoryImage(record, mode = 'share') {
     try {
       const canvas = await makeStoryImage(record);
       if (!canvas || !canvas.toBlob) {
@@ -4650,7 +4692,7 @@ ${parts}
       if (!blob) { toast('스토리 이미지 생성에 실패했어요.'); return false; }
       const work = workById(record.workId);
       const file = new File([blob], `sceneup-${work?.id || 'ticket'}-story.png`, {type: 'image/png'});
-      if (navigator.canShare && navigator.canShare({files: [file]}) && navigator.share) {
+      if (mode !== 'download' && navigator.canShare && navigator.canShare({files: [file]}) && navigator.share) {
         await navigator.share({files: [file], title: '씬업 관람 기록', text: `${work?.title || ''} 관람 기록`});
         toast('공유 창에서 인스타그램 스토리를 선택해주세요.');
         return true;
@@ -4669,6 +4711,14 @@ ${parts}
     }
   }
 
+  let selectedStoryRecordId = '';
+  function storyRecordById(id) {
+    return watchedRecords().find(r => r.id === id)
+      || reservations().filter(r => r.status === '관람 완료')
+        .map(r => ({id:r.id, workId:r.showId, date:r.date, venue:workById(r.showId)?.venue || '',
+          seat:r.seat, rating:0, comment:''})).find(r => r.id === id)
+      || null;
+  }
   function boardingTicketHTML(record, deletable=false) {
     const work = workById(record.workId); if (!work) return '';
     const rating = Number(record.rating) || 0;
@@ -4715,7 +4765,6 @@ ${parts}
           <div class="ticket-stub-field"><span>Rating · 별점</span><strong class="ticket-stars">${stars}</strong></div>
           <div class="ticket-barcode" aria-hidden="true">${bars}</div>
           <div class="ticket-code">${esc(code.split('').join(' '))}</div>
-          <button class="btn btn-small ticket-story-btn" type="button" data-story-record="${esc(record.id)}" data-story-work="${esc(work.id)}">인스타 스토리용 이미지</button>
         </aside>
       </div>
       ${deletable ? `<button class="btn btn-small ticket-delete" data-delete-watched="${esc(record.id)}">기록 삭제</button>` : ''}
@@ -4905,8 +4954,24 @@ ${parts}
                 ...watchedRecords().map(r => ({...r, deletable:true})),
                 ...res.filter(r=>r.status==='관람 완료').map(r => ({id:r.id, workId:r.showId, date:r.date, venue:workById(r.showId)?.venue || '', seat:r.seat, rating:0, comment:'예매 내역에서 관람 완료된 작품입니다.', deletable:false}))
               ].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-              return tickets.length ? `<div class="ticket-list">${tickets.map(r=>boardingTicketHTML(r, r.deletable)).join('')}</div>`
-                : empty('🎟','아직 관람 기록이 없습니다.<br>봤던 작품을 등록해 탑승권으로 남겨보세요.','','');
+              if (!tickets.length) return empty('🎟','아직 관람 기록이 없습니다.<br>봤던 작품을 등록해 탑승권으로 남겨보세요.','','');
+              const selected = tickets.find(r => r.id === selectedStoryRecordId) || tickets[0];
+              selectedStoryRecordId = selected.id;
+              const picker = `<div class="story-picker">
+                <div class="story-picker-head"><strong>인스타 스토리용 이미지</strong>
+                  <span>티켓을 선택하면 그 티켓의 스토리 이미지를 저장·공유할 수 있어요.</span></div>
+                <div class="story-picker-list" role="radiogroup" aria-label="스토리 이미지로 만들 티켓 선택">
+                  ${tickets.map(r => { const w = workById(r.workId); return w ? `<button type="button" role="radio" aria-checked="${r.id === selected.id}" class="story-pick ${r.id === selected.id ? 'active' : ''}" data-story-pick="${esc(r.id)}">
+                    ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy">` : ''}
+                    <span><strong>${esc(w.title)}</strong><small>${esc(r.date || '')}${r.seat ? ' · ' + esc(r.seat) : ''}</small></span>
+                    <i aria-hidden="true">${r.id === selected.id ? '✓' : ''}</i></button>` : ''; }).join('')}
+                </div>
+                <div class="story-picker-actions">
+                  <button type="button" class="btn btn-purple" id="storyDownloadBtn">선택한 티켓 이미지 저장</button>
+                  <button type="button" class="btn btn-ghost" id="storyShareBtn">공유하기</button>
+                </div>
+              </div>`;
+              return picker + `<div class="ticket-list">${tickets.map(r=>boardingTicketHTML(r, r.deletable)).join('')}</div>`;
             })()}
           </section>
 
@@ -5001,15 +5066,24 @@ ${parts}
       storage.set('watchedRecords', watchedRecords().filter(r=>r.id!==btn.dataset.deleteWatched));
       toast('관람 기록을 삭제했습니다.'); renderMypage();
     }));
-    $$('[data-story-record]',root).forEach(btn=>btn.addEventListener('click',e=>{
+    $$('[data-story-pick]',root).forEach(btn=>btn.addEventListener('click',e=>{
       e.stopPropagation();
-      const record = watchedRecords().find(r=>r.id===btn.dataset.storyRecord)
-        || reservations().filter(r=>r.status==='관람 완료').map(r=>({id:r.id, workId:r.showId, date:r.date,
-            venue:workById(r.showId)?.venue || '', seat:r.seat, rating:0, comment:''}))
-            .find(r=>r.id===btn.dataset.storyRecord)
-        || {id:btn.dataset.storyRecord, workId:btn.dataset.storyWork, date:'', venue:'', seat:'', rating:0, comment:''};
-      shareStoryImage(record);
+      selectedStoryRecordId = btn.dataset.storyPick;
+      $$('[data-story-pick]',root).forEach(b => {
+        const on = b.dataset.storyPick === selectedStoryRecordId;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+        const mark = b.querySelector('i'); if (mark) mark.textContent = on ? '✓' : '';
+      });
     }));
+    const runStory = mode => {
+      const record = storyRecordById(selectedStoryRecordId)
+        || storyRecordById($('[data-story-pick]',root)?.dataset.storyPick);
+      if (!record) { toast('먼저 티켓을 선택해주세요.'); return; }
+      shareStoryImage(record, mode);
+    };
+    $('#storyDownloadBtn',root)?.addEventListener('click', () => runStory('download'));
+    $('#storyShareBtn',root)?.addEventListener('click', () => runStory('share'));
     $$('[data-ticket-work]',root).forEach(card=>{
       card.addEventListener('click',()=>openShow(card.dataset.ticketWork));
       card.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); openShow(card.dataset.ticketWork); } });
@@ -5434,6 +5508,51 @@ ${parts}
     if (/부모님|어른|효도/.test(q)) { cond.gradeMax = 12; if (!cond.genre) cond.genre = 'drama'; }
     if (/입문|처음|초보/.test(q)) { cond.beginner = true; cond.status = cond.status || 'current'; cond.sort = cond.sort || 'rank'; }
     if (/데이트|커플|연인/.test(q) && !cond.genre) cond.genre = 'romance';
+    // 세분 장르 질문: "가족 뮤지컬", "창작 뮤지컬", "소극장 연극", "미스터리" 등
+    const SUB_KEYWORDS = [
+      [/가족|어린이|아이랑|아이와|키즈/, 'family'], [/힐링|위로|편안한|따뜻한/, 'healing'],
+      [/미스터리|추리/, 'mystery'], [/\bsf\b|공상과학|우주|미래/, 'sf'],
+      [/액션/, 'action'], [/범죄|누아르/, 'crime'], [/고전|원작/, 'classic'],
+      [/현대극|현대\s*이야기|지금\s*이야기/, 'modern'],
+      [/음악|콘서트|주크박스|록\s*뮤지컬|재즈/, 'music'],
+      [/대극장|웅장한|스케일\s*큰/, 'large'], [/소극장|대학로/, 'small'],
+      [/창작/, 'original'], [/라이선스|내한|해외\s*작품/, 'licensed'],
+      [/애니메이션|애니/, 'animation'], [/실화|인물|전기/, 'biography'],
+      [/청춘|성장/, 'youth'], [/고딕/, 'gothic'], [/블랙\s*코미디/, 'blackcomedy'],
+      [/다큐/, 'documentary'], [/대서사|스펙터클|블록버스터/, 'epic'],
+      [/연말|크리스마스\s*분위기|시즌/, 'seasonal']
+    ];
+    const subHit = SUB_KEYWORDS.find(([re]) => re.test(q));
+    if (subHit) cond.subGenre = subHit[1];
+    // 상황 기반 추천: 누구와, 어떤 날에 보는지
+    const SITUATIONS = [
+      [/여자\s*친구|남자\s*친구|여친|남친|데이트|커플|연인|썸/, 'date'],
+      [/부모님|엄마|아빠|어머니|아버지|효도/, 'parents'],
+      [/가족|아이랑|아이와|조카|동생이랑/, 'family'],
+      [/친구랑|친구와|친구들/, 'friends'],
+      [/혼자|나\s*혼자|솔로/, 'solo'],
+      [/기념일|생일|100일|결혼\s*기념/, 'anniversary'],
+      [/첫\s*공연|처음\s*보는|입문|초보/, 'beginner']
+    ];
+    const sitHit = SITUATIONS.find(([re]) => re.test(q));
+    if (sitHit) {
+      cond.situation = sitHit[1];
+      if (cond.situation === 'date' || cond.situation === 'anniversary') {
+        if (!cond.genre) cond.genre = 'romance';
+        cond.avoidGenres = ['horror'];
+      } else if (cond.situation === 'parents') {
+        if (!cond.genre) cond.genre = 'drama';
+        cond.gradeMax = Math.min(cond.gradeMax ?? 99, 12);
+      } else if (cond.situation === 'family') {
+        cond.subGenre = cond.subGenre || 'family';
+        cond.gradeMax = Math.min(cond.gradeMax ?? 99, 8);
+      } else if (cond.situation === 'friends') {
+        if (!cond.genre) cond.genre = 'comedy';
+      } else if (cond.situation === 'beginner') {
+        cond.beginner = true; cond.status = cond.status || 'current'; cond.sort = cond.sort || 'rank';
+      }
+      if (!cond.status && !cond.year && !cond.date && !cond.month) cond.status = 'current';
+    }
     return cond;
   }
   function aiConditionParts(cond) {
@@ -5442,7 +5561,10 @@ ${parts}
     if (cond.year) parts.push(`${cond.year}년`);
     if (cond.region) parts.push(`${cond.region} 지역`);
     if (cond.venue) parts.push(cond.venue);
+    if (cond.situation) parts.push({date:'데이트', parents:'부모님과 함께', family:'가족과 함께',
+      friends:'친구와 함께', solo:'혼자 보기', anniversary:'기념일', beginner:'입문'}[cond.situation]);
     if (cond.genre) parts.push(genreById(cond.genre).name);
+    if (cond.subGenre && subGenreById(cond.subGenre)) parts.push(subGenreById(cond.subGenre).name);
     if (cond.type) parts.push(cond.type);
     if (cond.actorName) parts.push(`${cond.actorName} 출연`);
     if (cond.priceLabel) parts.push(cond.priceLabel);
@@ -5472,6 +5594,8 @@ ${parts}
   function aiFilterWorks(cond, pool) {
     return (pool || aiAllWorks()).filter(work => {
       if (cond.genre && work.genre !== cond.genre) return false;
+      if (cond.avoidGenres && cond.avoidGenres.includes(work.genre)) return false;
+      if (cond.subGenre && !workHasSubGenre(work, cond.subGenre)) return false;
       if (cond.type === '오페라') return false; // 씬업 작품 DB에는 오페라 공연이 따로 없습니다.
       if (cond.type && work.type !== cond.type) return false;
       if (cond.status && workStatus(work) !== cond.status) return false;
@@ -5509,6 +5633,10 @@ ${parts}
     const bits = [];
     if (cond.actorName && castingNames(work).includes(cond.actorName)) bits.push(`${cond.actorName} 출연`);
     if (cond.genre && work.genre === cond.genre) bits.push(`${genreById(work.genre).name} 장르`);
+    if (cond.subGenre && workHasSubGenre(work, cond.subGenre)) bits.push(subGenreById(cond.subGenre).name);
+    if (cond.situation === 'date' && work.genre === 'romance') bits.push('데이트 분위기에 잘 맞아요');
+    if (cond.situation === 'parents' && aiGradeAge(work) <= 12) bits.push('부모님과 보기 편한 등급');
+    if (cond.situation === 'family' && workHasSubGenre(work, 'family')) bits.push('온 가족이 함께 보기 좋아요');
     if (cond.dateLabel && aiWorkMatchesDate(work, cond)) bits.push(`${cond.dateLabel} 관람 가능`);
     const price = aiMinPrice(work);
     if (price) bits.push(`최저 ${money(price)}`);
@@ -5538,7 +5666,7 @@ ${parts}
     const parts = aiConditionParts(cond);
     if (!list.length) {
       // 조건을 하나씩 풀어 가장 가까운 대안을 제시합니다.
-      const relaxKeys = ['priceMax', 'date', 'month', 'region', 'ratingMin', 'runtimeMax', 'gradeMax', 'venue', 'year', 'status'];
+      const relaxKeys = ['priceMax', 'date', 'month', 'region', 'ratingMin', 'runtimeMax', 'gradeMax', 'venue', 'year', 'status', 'subGenre', 'genre'];
       for (const key of relaxKeys) {
         if (cond[key] === undefined) continue;
         const relaxed = {...cond}; delete relaxed[key];
@@ -5751,7 +5879,8 @@ ${parts}
     const condCount = Object.keys(cond).filter(k => !['date', 'month', 'year'].includes(k)).length
       + ((cond.date || cond.month) ? 1 : 0) + (cond.year ? 1 : 0);
     const hasSpecial = cond.priceMax || cond.priceMin || cond.region || cond.ratingMin
-      || cond.runtimeMax || cond.gradeMax !== undefined || cond.sort || cond.beginner;
+      || cond.runtimeMax || cond.gradeMax !== undefined || cond.sort || cond.beginner
+      || cond.situation || cond.subGenre;
     if (condCount >= 2 || hasSpecial) return aiCompositeAnswer(raw, q, cond);
     return null;
   }
@@ -5857,7 +5986,7 @@ ${parts}
       [/찜.*(어떻게|방법)|최애.*(어떻게|방법)/, '작품 카드의 하트를 누르면 찜, 배우 상세에서 "최애로 등록"을 누르면 최애 배우가 돼요. 로그인해야 저장돼요.'],
       [/회원가입.*(어떻게|방법)|가입.*어떻게/, '오른쪽 위 로그인 버튼을 누르고 회원가입으로 가면 돼요. 좋아하는 작품이랑 배우를 고르면 취향 추천도 해드려요.'],
       [/관람\s*기록.*(어떻게|방법|남기)/, '마이페이지에서 본 작품을 기록하면 티켓 모양으로 쌓여요. 인스타 스토리용 이미지로 저장·공유도 할 수 있어요.'],
-      [/인스타.*스토리|스토리.*올리/, '관람 기록 티켓에서 "인스타 스토리용" 버튼을 누르면 9:16 이미지로 만들어져요. 저장하거나 바로 공유할 수 있어요.'],
+      [/인스타.*스토리|스토리.*올리/, '마이페이지 관람 기록 위쪽 "인스타 스토리용 이미지"에서 티켓을 선택하면 9:16 이미지로 저장하거나 바로 공유할 수 있어요.'],
       [/알림.*(어디|어떻게|봐)/, '위쪽 종 버튼을 누르면 받은 알림을 볼 수 있어요. 마이페이지 알림함에서도 같은 내용을 볼 수 있어요.']
     ].find(([re]) => re.test(q));
     if (howto) return {text: howto[1], cards: [], chips: []};
@@ -6002,7 +6131,9 @@ ${parts}
         '음, 그건 제가 잘 못 찾겠어요. 대신 요즘 많이 보는 작품은 어때요? 기분이나 날짜로 말해줘도 돼요.');
     const empathy = /피곤|지쳤|힘들|스트레스/.test(q) ? '오늘 좀 지치셨나 봐요. '
       : /우울|슬퍼|울고/.test(q) ? '마음이 좀 가라앉은 날인가 봐요. '
-      : /데이트|커플|연인/.test(q) ? '데이트로 볼 거 찾으시는구나. '
+      : /여자\s*친구|남자\s*친구|여친|남친|데이트|커플|연인/.test(q) ? '데이트로 볼 거 찾으시는구나. '
+      : /부모님|엄마|아빠/.test(q) ? '부모님 모시고 볼 거 찾으시는구나. '
+      : /기념일|생일/.test(q) ? '특별한 날이네요. '
       : /심심/.test(q) ? '심심할 땐 공연 한 편이 딱이죠. ' : '';
     if (empathy && !text.startsWith(empathy.trim().slice(0, 6))) text = empathy + text;
     const name = aiCallName();

@@ -50,6 +50,113 @@ window.SCENEUP_DATA = {
       "copy": "시간을 건너 만나는 사람들"
     }
   ],
+  "subGenres": [
+    {
+      "id": "family",
+      "name": "가족·어린이",
+      "copy": "온 가족이 함께 보기 좋은 작품"
+    },
+    {
+      "id": "healing",
+      "name": "힐링",
+      "copy": "마음이 편안해지는 이야기"
+    },
+    {
+      "id": "mystery",
+      "name": "미스터리",
+      "copy": "진실을 파헤치는 긴장감"
+    },
+    {
+      "id": "sf",
+      "name": "SF",
+      "copy": "미래와 우주를 향한 상상"
+    },
+    {
+      "id": "action",
+      "name": "액션",
+      "copy": "몸이 먼저 반응하는 속도감"
+    },
+    {
+      "id": "crime",
+      "name": "범죄·누아르",
+      "copy": "어둠 속 인물들의 선택"
+    },
+    {
+      "id": "classic",
+      "name": "고전",
+      "copy": "시대를 넘어 사랑받는 원작"
+    },
+    {
+      "id": "modern",
+      "name": "현대극",
+      "copy": "지금 우리의 삶을 비추는 무대"
+    },
+    {
+      "id": "music",
+      "name": "음악·콘서트형",
+      "copy": "노래와 연주가 주인공인 무대"
+    },
+    {
+      "id": "large",
+      "name": "대극장",
+      "copy": "웅장한 스케일의 대극장 공연"
+    },
+    {
+      "id": "small",
+      "name": "소극장",
+      "copy": "가까이서 느끼는 대학로 감성"
+    },
+    {
+      "id": "original",
+      "name": "창작",
+      "copy": "한국에서 만든 창작 공연"
+    },
+    {
+      "id": "licensed",
+      "name": "라이선스·내한",
+      "copy": "해외에서 온 검증된 작품"
+    },
+    {
+      "id": "animation",
+      "name": "애니메이션",
+      "copy": "그림으로 만나는 이야기"
+    },
+    {
+      "id": "biography",
+      "name": "실화·인물",
+      "copy": "실존 인물의 삶과 기록"
+    },
+    {
+      "id": "youth",
+      "name": "청춘·성장",
+      "copy": "젊은 날의 방황과 성장"
+    },
+    {
+      "id": "gothic",
+      "name": "고딕",
+      "copy": "어둡고 아름다운 분위기"
+    },
+    {
+      "id": "blackcomedy",
+      "name": "블랙코미디",
+      "copy": "웃음 뒤에 남는 씁쓸함"
+    },
+    {
+      "id": "documentary",
+      "name": "다큐멘터리",
+      "copy": "현실을 기록한 작품"
+    },
+    {
+      "id": "epic",
+      "name": "대서사·스펙터클",
+      "copy": "압도적인 규모와 볼거리"
+    },
+    {
+      "id": "seasonal",
+      "name": "시즌·연말",
+      "copy": "계절의 분위기를 담은 작품"
+    }
+  ],
   "shows": [
     {
       "id": "phantom-of-the-opera",
@@ -67,7 +174,14 @@ window.SCENEUP_DATA = {
       "long": "파리 오페라 하우스 지하에 숨어 사는 유령과 소프라노 크리스틴의 비극적 사랑을 그린 뮤지컬. 40주년 스페셜 시즌 공연이다.",
       "poster": "assets/poster-phantom-of-the-opera.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26013995",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "classic",
+        "gothic",
+        "epic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "rebecca",
@@ -85,7 +199,13 @@ window.SCENEUP_DATA = {
       "long": "맨덜리 저택에 새 안주인으로 들어온 '나'가 전 부인 레베카의 흔적과 가정부 댄버스의 집착에 맞서는 이야기. 여덟 번째 시즌 공연이다.",
       "poster": "assets/poster-rebecca.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26013993",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "mystery",
+        "gothic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "chicago",
@@ -103,7 +223,13 @@ window.SCENEUP_DATA = {
       "long": "살인 혐의로 수감된 벨마와 록시가 스타 변호사 빌리 플린을 만나 언론과 재판을 무대처럼 이용하는 이야기. 밥 포시 스타일의 안무와 재즈 넘버로 유명한 스테디셀러 뮤지컬이다.",
       "poster": "assets/poster-chicago.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/L0000150",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "music",
+        "crime",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "frozen",
@@ -121,7 +247,13 @@ window.SCENEUP_DATA = {
       "long": "얼음 마법을 가진 엘사와 동생 안나가 얼어붙은 왕국을 녹이기 위해 떠나는 여정을 무대로 옮긴 디즈니 뮤지컬 한국 초연이다.",
       "poster": "assets/poster-frozen.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26007416",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "family",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "hamilton-busan",
@@ -139,7 +271,14 @@ window.SCENEUP_DATA = {
       "long": "미국 초대 재무장관 알렉산더 해밀턴의 생애를 힙합과 R&B로 풀어낸 뮤지컬의 내한공연으로, 부산 드림씨어터에서 공연한다.",
       "poster": "assets/poster-hamilton-busan.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26015651",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "biography",
+        "music",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "mrs-doubtfire",
@@ -157,7 +296,13 @@ window.SCENEUP_DATA = {
       "long": "이혼 후 아이들을 만나지 못하게 된 다니엘이 가정부 미세스 다웃파이어로 변장해 가족 곁으로 돌아가는 코미디 뮤지컬. 세 번째 시즌이다.",
       "poster": "assets/poster-mrs-doubtfire.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26014015",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "family",
+        "healing",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "sweeney-todd",
@@ -175,7 +320,14 @@ window.SCENEUP_DATA = {
       "long": "억울하게 추방됐던 이발사 스위니 토드가 런던으로 돌아와 복수를 시작하고, 파이 가게 주인 러빗 부인과 기괴한 동업을 벌이는 스릴러 뮤지컬이다.",
       "poster": "assets/poster-sweeney-todd.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26014509",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "blackcomedy",
+        "crime",
+        "gothic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "tale-of-two-cities",
@@ -193,7 +345,13 @@ window.SCENEUP_DATA = {
       "long": "찰스 디킨스의 소설을 원작으로, 프랑스 혁명기 두 도시를 오가며 한 남자가 사랑하는 사람을 위해 자신을 내어주는 이야기. 12년 만에 새 프로덕션으로 돌아온 시즌이다.",
       "poster": "assets/poster-tale-of-two-cities.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26013098",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "classic",
+        "epic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "goddess-is-watching",
@@ -211,7 +369,12 @@ window.SCENEUP_DATA = {
       "long": "무인도에 고립된 남북 병사들이 순호를 달래기 위해 여신이 있다고 거짓말하면서 벌어지는 일을 그린 창작 뮤지컬. 아홉 번째 시즌, NOL 티켓 단독 판매다.",
       "poster": "assets/poster-goddess-is-watching.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26014511",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "healing",
+        "original",
+        "small"
+      ]
     },
     {
       "id": "choir-of-man",
@@ -229,7 +392,12 @@ window.SCENEUP_DATA = {
       "long": "영국의 한 펍을 배경으로 아홉 남자가 익숙한 팝송을 아카펠라와 합창, 라이브 연주로 들려주는 관객 참여형 뮤지컬이다.",
       "poster": "assets/poster-choir-of-man.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26009193",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "music",
+        "licensed",
+        "small"
+      ]
     },
     {
       "id": "romeo-and-juliet",
@@ -247,7 +415,12 @@ window.SCENEUP_DATA = {
       "long": "몬태규와 캐퓰렛 두 가문의 대립 속에서 사랑에 빠진 로미오와 줄리엣의 이야기를 프랑스 뮤지컬 버전으로 선보인다.",
       "poster": "assets/poster-romeo-and-juliet.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26015424",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "classic",
+        "youth",
+        "large"
+      ]
     },
     {
       "id": "let-me-fly",
@@ -265,7 +438,12 @@ window.SCENEUP_DATA = {
       "long": "패션 디자이너를 꿈꾸던 열아홉 남원이 하룻밤 사이 일흔 살 노인이 되어 깨어나, 잊고 있던 51년의 기억과 사랑을 되찾아가는 창작 뮤지컬이다.",
       "poster": "assets/poster-let-me-fly.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26012259",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "healing",
+        "original",
+        "youth"
+      ]
     },
     {
       "id": "love-letters",
@@ -283,7 +461,12 @@ window.SCENEUP_DATA = {
       "long": "어린 시절부터 노년까지, 앤디와 멜리사가 주고받은 편지를 낭독하는 형식으로 두 사람의 인생과 사랑을 그리는 연극이다.",
       "poster": "assets/poster-love-letters.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26014165",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "classic",
+        "healing",
+        "small"
+      ]
     },
     {
       "id": "intra-muros",
@@ -301,7 +484,12 @@ window.SCENEUP_DATA = {
       "long": "'벽 안에서'라는 뜻의 제목처럼, 교도소에서 열리는 연극 수업을 통해 수감자와 연출가 일행의 과거와 비밀이 반전으로 얽히는 프랑스 화제작의 한국 초연이다.",
       "poster": "assets/poster-intra-muros.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26014594",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "modern",
+        "mystery",
+        "small"
+      ]
     },
     {
       "id": "open-the-door",
@@ -319,7 +507,12 @@ window.SCENEUP_DATA = {
       "long": "장항준 감독의 동명 영화를 원작으로, 한 남자가 문을 두드린 밤 7년간 닫아두었던 가족의 비극과 진실을 마주하는 심리 스릴러 연극이다.",
       "poster": "assets/poster-open-the-door.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26015045",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "mystery",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "secret-of-flowers",
@@ -337,7 +530,12 @@ window.SCENEUP_DATA = {
       "long": "이탈리아 시골 마을, 사고로 사라진 남편들의 보험금을 받기 위해 네 명의 주부가 하루 동안 남편으로 변장하는 장진 작·연출의 블랙코미디. 앵콜 공연이다.",
       "poster": "assets/poster-secret-of-flowers.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26016708",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "blackcomedy",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "sorry-dad",
@@ -355,7 +553,13 @@ window.SCENEUP_DATA = {
       "long": "아내를 잃고 두 남매를 키워온 아버지 태식과, 각자의 사연을 안고 살아가는 가족이 숨겨진 비밀을 계기로 서로를 다시 바라보는 코믹 휴먼드라마다.",
       "poster": "assets/poster-sorry-dad.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26015035",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "family",
+        "healing",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "mozart",
@@ -374,7 +578,14 @@ window.SCENEUP_DATA = {
       "long": "아버지와 대주교의 그늘에서 자유를 갈망한 볼프강 모차르트의 짧고 강렬한 생애를 그린 EMK 대표 뮤지컬. 2027년 예술의전당 오페라극장에서 여덟 번째 시즌을 연다.",
       "poster": "assets/poster-mozart.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26017078",
-      "year": 2027
+      "year": 2027,
+      "subGenre": [
+        "biography",
+        "music",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "six-the-musical",
@@ -393,7 +604,13 @@ window.SCENEUP_DATA = {
       "long": "아라곤부터 파까지, 여섯 왕비가 팝 콘서트 무대에서 누가 가장 불행했는지 겨루다 자기 이름으로 이야기를 다시 쓰는 작품. 인터미션 없이 80분간 이어지는 라이브 같은 공연이다.",
       "poster": "assets/poster-six-the-musical.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26016751",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "music",
+        "biography",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "midnight-actor-musician",
@@ -412,7 +629,13 @@ window.SCENEUP_DATA = {
       "long": "독재의 시대, 매일 밤 사람들이 사라지던 어느 12월 31일 밤 한 부부의 집에 낯선 비지터가 찾아온다. 배우가 악기 연주까지 직접 소화하는 액터뮤지션 형식의 마지막 시즌이다.",
       "poster": "assets/poster-midnight-actor-musician.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26016165",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "music",
+        "mystery",
+        "licensed",
+        "small"
+      ]
     },
     {
       "id": "a-christmas-carol",
@@ -431,7 +654,13 @@ window.SCENEUP_DATA = {
       "long": "찰스 디킨스의 고전을 서울시뮤지컬단이 무대에 올린 작품으로, 구두쇠 스크루지가 과거·현재·미래의 정령을 만나 변화하는 과정을 그린다. 5세 이상 관람할 수 있는 연말 가족 공연이다.",
       "poster": "assets/poster-a-christmas-carol.jpg",
       "ticketUrl": "",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "family",
+        "seasonal",
+        "classic",
+        "healing"
+      ]
     },
     {
       "id": "under-moonbow",
@@ -450,7 +679,12 @@ window.SCENEUP_DATA = {
       "long": "4년간의 잠복 끝에 조직의 보스 길모현에게 접근한 언더커버 경찰 최인하, 그리고 그의 정체를 눈치챈 모현이 서로를 속이며 변화시키는 창작 뮤지컬. CJ ENM 드라마 IP를 무대로 확장한 초연이다.",
       "poster": "assets/poster-under-moonbow.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26015902",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "mystery",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "alan-turing",
@@ -469,7 +703,12 @@ window.SCENEUP_DATA = {
       "long": "제2차 세계대전 당시 독일군의 암호 에니그마를 해독한 수학자 앨런 튜링과, 그를 감시하러 온 존 그레이의 대립을 그린 신작 뮤지컬. 현대 컴퓨터와 인공지능의 토대를 만든 인물의 고뇌를 담았다.",
       "poster": "assets/poster-alan-turing.jpg",
       "ticketUrl": "",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "biography",
+        "original",
+        "small"
+      ]
     },
     {
       "id": "hamilton-seoul",
@@ -488,7 +727,14 @@ window.SCENEUP_DATA = {
       "long": "미국 초대 재무장관 알렉산더 해밀턴의 생애를 힙합과 R&B로 풀어낸 뮤지컬의 내한공연 서울 공연이다. 부산 시즌에 이어 세종문화회관 대극장에서 8주간 영어 원어로 공연한다.",
       "poster": "assets/poster-hamilton-seoul.jpg",
       "ticketUrl": "https://nol.yanolja.com/ticket/products/26015650",
-      "year": 2027
+      "year": 2027,
+      "subGenre": [
+        "biography",
+        "music",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "agatha",
@@ -507,7 +753,13 @@ window.SCENEUP_DATA = {
       "long": "1926년 12월 실제로 일어났던 아가사 크리스티의 실종 사건을 바탕으로, 기록되지 않은 11일간의 여정을 재구성한 팩션 뮤지컬. 3년 만에 돌아온 시즌 공연이다.",
       "poster": "assets/poster-agatha.jpg",
       "ticketUrl": "",
-      "year": 2026
+      "year": 2026,
+      "subGenre": [
+        "mystery",
+        "biography",
+        "original",
+        "small"
+      ]
     },
     {
       "id": "marie-curie-2025",
@@ -531,7 +783,12 @@ window.SCENEUP_DATA = {
         "강혜인"
       ],
       "producer": "라이브",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "original",
+        "large"
+      ]
     },
     {
       "id": "memphis-2025",
@@ -555,7 +812,12 @@ window.SCENEUP_DATA = {
         "손승연"
       ],
       "producer": "쇼노트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "bunker-trilogy-2025",
@@ -579,7 +841,12 @@ window.SCENEUP_DATA = {
         "정연"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "mystery",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "werther-2025",
@@ -603,7 +870,12 @@ window.SCENEUP_DATA = {
         "이지혜"
       ],
       "producer": "CJ ENM",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "original",
+        "large"
+      ]
     },
     {
       "id": "42nd-street-2025",
@@ -627,7 +899,13 @@ window.SCENEUP_DATA = {
         "최유정"
       ],
       "producer": "CJ ENM",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "family",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "death-of-a-salesman-2025",
@@ -651,7 +929,11 @@ window.SCENEUP_DATA = {
         "이상윤"
       ],
       "producer": "쇼앤텔플레이",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "modern"
+      ]
     },
     {
       "id": "aladdin-2025",
@@ -675,7 +957,13 @@ window.SCENEUP_DATA = {
         "이성경"
       ],
       "producer": "에스앤코",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "family",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "the-man-who-laughs-2025",
@@ -699,7 +987,13 @@ window.SCENEUP_DATA = {
         "김소향"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "original",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "jekyll-and-hyde-2025",
@@ -723,7 +1017,13 @@ window.SCENEUP_DATA = {
         "김성철"
       ],
       "producer": "오디컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "gothic",
+        "mystery",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "phantom-2025",
@@ -747,7 +1047,12 @@ window.SCENEUP_DATA = {
         "송은혜"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "gothic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "great-comet-2024",
@@ -771,7 +1076,13 @@ window.SCENEUP_DATA = {
         "고은성"
       ],
       "producer": "쇼노트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "music",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "notre-dame-de-paris-2024",
@@ -795,7 +1106,14 @@ window.SCENEUP_DATA = {
         "솔라"
       ],
       "producer": "마스트인터내셔널",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "gothic",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "dear-evan-hansen-2024",
@@ -819,7 +1137,14 @@ window.SCENEUP_DATA = {
         "신영숙"
       ],
       "producer": "에스앤코",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "youth",
+        "healing",
+        "modern",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "marie-antoinette-2024",
@@ -843,7 +1168,13 @@ window.SCENEUP_DATA = {
         "이해준"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "art-2024",
@@ -867,7 +1198,12 @@ window.SCENEUP_DATA = {
         "박호산"
       ],
       "producer": "더블케이엔터테인먼트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "modern",
+        "blackcomedy",
+        "small"
+      ]
     },
     {
       "id": "il-tenore-2024",
@@ -891,7 +1227,11 @@ window.SCENEUP_DATA = {
         "박지연"
       ],
       "producer": "오디컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "original",
+        "music"
+      ]
     },
     {
       "id": "kinky-boots-2024",
@@ -915,7 +1255,13 @@ window.SCENEUP_DATA = {
         "강홍석"
       ],
       "producer": "CJ ENM",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "healing",
+        "music",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "frankenstein-2024",
@@ -939,7 +1285,14 @@ window.SCENEUP_DATA = {
         "박은태"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "gothic",
+        "sf",
+        "original",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "hadestown-2024",
@@ -963,7 +1316,13 @@ window.SCENEUP_DATA = {
         "김선영"
       ],
       "producer": "에스앤코",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "classic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "hedwig-2024",
@@ -987,7 +1346,13 @@ window.SCENEUP_DATA = {
         "여은"
       ],
       "producer": "쇼노트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "youth",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "two-twenty-two-2023",
@@ -1011,7 +1376,11 @@ window.SCENEUP_DATA = {
         "방진의"
       ],
       "producer": "신시컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "mystery",
+        "modern"
+      ]
     },
     {
       "id": "those-days-2023",
@@ -1035,7 +1404,13 @@ window.SCENEUP_DATA = {
         "지창욱"
       ],
       "producer": "인사이트엔터테인먼트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "original",
+        "healing",
+        "large"
+      ]
     },
     {
       "id": "les-miserables-2023",
@@ -1059,7 +1434,13 @@ window.SCENEUP_DATA = {
         "조정은"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "epic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "memphis-2023",
@@ -1083,7 +1464,12 @@ window.SCENEUP_DATA = {
         "유리아"
       ],
       "producer": "쇼노트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "ben-hur-2023",
@@ -1107,7 +1493,14 @@ window.SCENEUP_DATA = {
         "윤공주"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "epic",
+        "original",
+        "action",
+        "large"
+      ]
     },
     {
       "id": "shakespeare-in-love-2023",
@@ -1131,7 +1524,11 @@ window.SCENEUP_DATA = {
         "채수빈"
       ],
       "producer": "쇼노트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "healing"
+      ]
     },
     {
       "id": "il-tenore-2023",
@@ -1155,7 +1552,11 @@ window.SCENEUP_DATA = {
         "박지연"
       ],
       "producer": "오디컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "original",
+        "music"
+      ]
     },
     {
       "id": "death-note-2022",
@@ -1179,7 +1580,13 @@ window.SCENEUP_DATA = {
         "김선영"
       ],
       "producer": "오디컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "mystery",
+        "sf",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "freuds-last-session-2022",
@@ -1202,7 +1609,12 @@ window.SCENEUP_DATA = {
         "전박찬"
       ],
       "producer": "파크컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "matilda-2022",
@@ -1226,7 +1638,13 @@ window.SCENEUP_DATA = {
         "최재림"
       ],
       "producer": "신시컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "family",
+        "youth",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "moulin-rouge-2022",
@@ -1250,7 +1668,13 @@ window.SCENEUP_DATA = {
         "손준호"
       ],
       "producer": "CJ ENM",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "art-2022",
@@ -1274,7 +1698,12 @@ window.SCENEUP_DATA = {
         "박은석"
       ],
       "producer": "더블케이엔터테인먼트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "modern",
+        "blackcomedy",
+        "small"
+      ]
     },
     {
       "id": "elisabeth-2022",
@@ -1298,7 +1727,14 @@ window.SCENEUP_DATA = {
         "박은태"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "gothic",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "kinky-boots-2022",
@@ -1322,7 +1758,13 @@ window.SCENEUP_DATA = {
         "김지우"
       ],
       "producer": "CJ ENM",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "healing",
+        "music",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "dracula-2021",
@@ -1346,7 +1788,12 @@ window.SCENEUP_DATA = {
         "임혜영"
       ],
       "producer": "오디컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "gothic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "beetlejuice-2021",
@@ -1370,7 +1817,13 @@ window.SCENEUP_DATA = {
         "김지우"
       ],
       "producer": "CJ ENM",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "blackcomedy",
+        "family",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "excalibur-2021",
@@ -1394,7 +1847,13 @@ window.SCENEUP_DATA = {
         "신영숙"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "epic",
+        "original",
+        "action",
+        "large"
+      ]
     },
     {
       "id": "jekyll-and-hyde-2021",
@@ -1418,7 +1877,13 @@ window.SCENEUP_DATA = {
         "아이비"
       ],
       "producer": "오디컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "gothic",
+        "mystery",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "frankenstein-2021",
@@ -1442,7 +1907,14 @@ window.SCENEUP_DATA = {
         "카이"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "gothic",
+        "sf",
+        "original",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "hadestown-2021",
@@ -1466,7 +1938,13 @@ window.SCENEUP_DATA = {
         "김선영"
       ],
       "producer": "에스앤코",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "classic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "hedwig-2021",
@@ -1490,7 +1968,13 @@ window.SCENEUP_DATA = {
         "렌"
       ],
       "producer": "쇼노트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "youth",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "gwangju-2020",
@@ -1514,7 +1998,12 @@ window.SCENEUP_DATA = {
         "장은아"
       ],
       "producer": "라이브",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "original",
+        "large"
+      ]
     },
     {
       "id": "the-days-2020",
@@ -1538,7 +2027,13 @@ window.SCENEUP_DATA = {
         "온주완"
       ],
       "producer": "인사이트엔터테인먼트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "original",
+        "healing",
+        "large"
+      ]
     },
     {
       "id": "freuds-last-session-2020",
@@ -1561,7 +2056,12 @@ window.SCENEUP_DATA = {
         "이상윤"
       ],
       "producer": "파크컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "rent-2020",
@@ -1585,7 +2085,13 @@ window.SCENEUP_DATA = {
         "최재림"
       ],
       "producer": "신시컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "youth",
+        "music",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "werther-2020",
@@ -1609,7 +2115,12 @@ window.SCENEUP_DATA = {
         "이지혜"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "original",
+        "large"
+      ]
     },
     {
       "id": "something-rotten-2020",
@@ -1633,7 +2144,13 @@ window.SCENEUP_DATA = {
         "서경수"
       ],
       "producer": "엠씨어터",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "blackcomedy",
+        "music",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "kinky-boots-2020",
@@ -1657,7 +2174,13 @@ window.SCENEUP_DATA = {
         "강홍석"
       ],
       "producer": "CJ ENM",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "healing",
+        "music",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "red-2019",
@@ -1680,7 +2203,12 @@ window.SCENEUP_DATA = {
         "박정복"
       ],
       "producer": "신시컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "misery-2019",
@@ -1704,7 +2232,11 @@ window.SCENEUP_DATA = {
         "고인배"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "mystery",
+        "gothic"
+      ]
     },
     {
       "id": "ben-hur-2019",
@@ -1728,7 +2260,14 @@ window.SCENEUP_DATA = {
         "김지우"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "epic",
+        "original",
+        "action",
+        "large"
+      ]
     },
     {
       "id": "cyrano-2019",
@@ -1752,7 +2291,12 @@ window.SCENEUP_DATA = {
         "박지연"
       ],
       "producer": "CJ ENM",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "xcalibur-2019",
@@ -1776,7 +2320,13 @@ window.SCENEUP_DATA = {
         "신영숙"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "epic",
+        "original",
+        "action",
+        "large"
+      ]
     },
     {
       "id": "hero-2019",
@@ -1800,7 +2350,13 @@ window.SCENEUP_DATA = {
         "김도형"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "original",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "kill-me-now-2019",
@@ -1824,7 +2380,13 @@ window.SCENEUP_DATA = {
         "서정연"
       ],
       "producer": "연극열전",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "family",
+        "healing",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "hedwig-2019",
@@ -1848,7 +2410,13 @@ window.SCENEUP_DATA = {
         "이규형"
       ],
       "producer": "쇼노트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "youth",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "bridges-of-madison-county-2018",
@@ -1871,7 +2439,12 @@ window.SCENEUP_DATA = {
         "강타"
       ],
       "producer": "쇼노트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "healing",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "bungee-jumping-2018",
@@ -1895,7 +2468,11 @@ window.SCENEUP_DATA = {
         "최우혁"
       ],
       "producer": "달컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "healing",
+        "original"
+      ]
     },
     {
       "id": "amadeus-2018",
@@ -1919,7 +2496,13 @@ window.SCENEUP_DATA = {
         "이충주"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "music",
+        "classic",
+        "large"
+      ]
     },
     {
       "id": "art-2018",
@@ -1943,7 +2526,12 @@ window.SCENEUP_DATA = {
         "박정복"
       ],
       "producer": "더블케이필름앤씨어터",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "modern",
+        "blackcomedy",
+        "small"
+      ]
     },
     {
       "id": "anna-karenina-2018",
@@ -1967,7 +2555,13 @@ window.SCENEUP_DATA = {
         "서범석"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "the-man-who-laughs-2018",
@@ -1991,7 +2585,13 @@ window.SCENEUP_DATA = {
         "신영숙"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "original",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "gentlemans-guide-2018",
@@ -2015,7 +2615,13 @@ window.SCENEUP_DATA = {
         "이규형"
       ],
       "producer": "쇼노트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "blackcomedy",
+        "crime",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "gwanghwamun-yeonga-2017",
@@ -2039,7 +2645,13 @@ window.SCENEUP_DATA = {
         "김성규"
       ],
       "producer": "서울시뮤지컬단, CJ E&M",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "original",
+        "healing",
+        "large"
+      ]
     },
     {
       "id": "the-days-2017",
@@ -2063,7 +2675,13 @@ window.SCENEUP_DATA = {
         "양요섭"
       ],
       "producer": "인사이트엔터테인먼트",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "original",
+        "healing",
+        "large"
+      ]
     },
     {
       "id": "napoleon-2017",
@@ -2087,7 +2705,13 @@ window.SCENEUP_DATA = {
         "박혜나"
       ],
       "producer": "쇼미디어그룹",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "epic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "ben-hur-2017",
@@ -2111,7 +2735,14 @@ window.SCENEUP_DATA = {
         "아이비"
       ],
       "producer": "뉴컨텐츠컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "epic",
+        "original",
+        "action",
+        "large"
+      ]
     },
     {
       "id": "bballae-2017",
@@ -2135,7 +2766,13 @@ window.SCENEUP_DATA = {
         "조상웅"
       ],
       "producer": "씨에이치수박",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "healing",
+        "original",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "cyrano-2017",
@@ -2159,7 +2796,12 @@ window.SCENEUP_DATA = {
         "린아"
       ],
       "producer": "CJ MUSICAL",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "kill-me-now-2017",
@@ -2183,7 +2825,13 @@ window.SCENEUP_DATA = {
         "이지현"
       ],
       "producer": "연극열전",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "family",
+        "healing",
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "dorian-gray-2016",
@@ -2206,7 +2854,13 @@ window.SCENEUP_DATA = {
         "홍서영"
       ],
       "producer": "씨제스컬쳐",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "gothic",
+        "original",
+        "large"
+      ]
     },
     {
       "id": "mata-hari-2016",
@@ -2230,7 +2884,13 @@ window.SCENEUP_DATA = {
         "류정한"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "original",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "montecristo-2016",
@@ -2254,7 +2914,13 @@ window.SCENEUP_DATA = {
         "조정은"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "action",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "wicked-2016",
@@ -2278,7 +2944,13 @@ window.SCENEUP_DATA = {
         "민우혁"
       ],
       "producer": "설앤컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "family",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "closer-2016",
@@ -2302,7 +2974,11 @@ window.SCENEUP_DATA = {
         "배성우"
       ],
       "producer": "악어컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "modern",
+        "small"
+      ]
     },
     {
       "id": "kinky-boots-2016",
@@ -2326,7 +3002,13 @@ window.SCENEUP_DATA = {
         "김지우"
       ],
       "producer": "CJ E&M",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "healing",
+        "music",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "phantom-2016",
@@ -2350,7 +3032,12 @@ window.SCENEUP_DATA = {
         "김순영"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "gothic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "les-miserables-2015",
@@ -2374,7 +3061,13 @@ window.SCENEUP_DATA = {
         "박지연"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "epic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "man-of-la-mancha-2015",
@@ -2398,7 +3091,13 @@ window.SCENEUP_DATA = {
         "김호영"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "healing",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "empress-myeongseong-2015",
@@ -2422,7 +3121,13 @@ window.SCENEUP_DATA = {
         "민영기"
       ],
       "producer": "에이콤인터내셔날",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "original",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "werther-2015",
@@ -2446,7 +3151,11 @@ window.SCENEUP_DATA = {
         "이지혜"
       ],
       "producer": "CJ E&M, 극단 갖가지",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "classic",
+        "original"
+      ]
     },
     {
       "id": "elisabeth-2015",
@@ -2470,7 +3179,14 @@ window.SCENEUP_DATA = {
         "전동석"
       ],
       "producer": "EMK뮤지컬컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "biography",
+        "gothic",
+        "licensed",
+        "epic",
+        "large"
+      ]
     },
     {
       "id": "jesus-christ-superstar-2015",
@@ -2494,7 +3210,13 @@ window.SCENEUP_DATA = {
         "최재림"
       ],
       "producer": "설앤컴퍼니",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "music",
+        "classic",
+        "licensed",
+        "large"
+      ]
     },
     {
       "id": "capone-trilogy-2015",
@@ -2518,7 +3240,12 @@ window.SCENEUP_DATA = {
         "김지현"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "crime",
+        "mystery",
+        "small"
+      ]
     },
     {
       "id": "frankenstein-2015",
@@ -2542,7 +3269,13 @@ window.SCENEUP_DATA = {
         "한지상"
       ],
       "producer": "",
-      "price": 0
+      "price": 0,
+      "subGenre": [
+        "gothic",
+        "sf",
+        "original",
+        "epic"
+      ]
     }
   ],
   "movies": [
@@ -2566,7 +3299,12 @@ window.SCENEUP_DATA = {
       "long": "모든 세계를 파멸로 몰아넣을 닥터 둠의 등장에 맞서 새로운 어벤져스가 집결합니다. '엔드게임' 이후 7년 만의 정식 후속작으로, 한국에서 전 세계 최초로 개봉합니다.",
       "rating": 69.1,
       "linkUrl": "https://cgv.co.kr/cnm/cgvChart/movieChart/30001943",
-      "poster": "assets/movie-avengers-doomsday.jpg"
+      "poster": "assets/movie-avengers-doomsday.jpg",
+      "subGenre": [
+        "action",
+        "sf",
+        "epic"
+      ]
     },
     {
       "id": "dune-part-3",
@@ -2588,7 +3326,12 @@ window.SCENEUP_DATA = {
       "long": "절대 권력을 쥔 폴의 이름으로 시작된 전쟁이 온 우주를 위험에 빠뜨립니다. 폭군이 된 폴을 끌어내리려는 세력과 챠니의 대립 속에 두 사람은 피할 수 없는 운명을 마주합니다.",
       "rating": 21.4,
       "linkUrl": "https://cgv.co.kr/cnm/cgvChart/movieChart/30001790",
-      "poster": "assets/movie-dune-part-3.jpg"
+      "poster": "assets/movie-dune-part-3.jpg",
+      "subGenre": [
+        "sf",
+        "action",
+        "epic"
+      ]
     },
     {
       "id": "white-blast",
@@ -2609,7 +3352,11 @@ window.SCENEUP_DATA = {
       "desc": "폭설로 고립된 기차역, 의문의 시신을 둘러싼 두 남자의 심리전.",
       "long": "퇴직을 하루 앞둔 역장 갑수와 뒤늦게 도착한 후임 현택이 눈 속에 갇힌 설오역에서 의문의 시신을 발견합니다. 서로를 의심하며 벌어지는 블랙코미디 스릴러로, 개봉 후 박스오피스 1위를 이어갔습니다.",
       "linkUrl": "",
-      "poster": "assets/movie-white-blast.jpg"
+      "poster": "assets/movie-white-blast.jpg",
+      "subGenre": [
+        "mystery",
+        "crime"
+      ]
     },
     {
       "id": "hexed",
@@ -2630,7 +3377,11 @@ window.SCENEUP_DATA = {
       "desc": "마법의 힘을 깨운 소녀 빌리가 마녀들의 세계 '헥스'로 향하는 디즈니 판타지.",
       "long": "마법 제어 팔찌가 풀리며 숨겨진 힘을 깨운 빌리는 엄마 앨리스와 함께 마녀 세계 헥스에 발을 들입니다. 자신의 정체를 둘러싼 예언과 엄마가 감춰온 비밀이 모녀를 위협합니다.",
       "linkUrl": "",
-      "poster": "assets/movie-hexed.jpg"
+      "poster": "assets/movie-hexed.jpg",
+      "subGenre": [
+        "animation",
+        "family"
+      ]
     },
     {
       "id": "tristes-tropiques",
@@ -2651,7 +3402,11 @@ window.SCENEUP_DATA = {
       "desc": "킬러 조직의 절대자가 살해되며 시작되는 복수와 권력 다툼.",
       "long": "버려진 아이들을 킬러로 길러낸 사부의 죽음 이후 조직은 의심과 복수로 흔들립니다. 박훈정 감독이 열대우림을 배경으로 그리는 액션 누아르입니다.",
       "linkUrl": "",
-      "poster": "assets/movie-tristes-tropiques.jpg"
+      "poster": "assets/movie-tristes-tropiques.jpg",
+      "subGenre": [
+        "crime",
+        "action"
+      ]
     },
     {
       "id": "shinchan-yokai-vacation",
@@ -2672,7 +3427,11 @@ window.SCENEUP_DATA = {
       "desc": "요괴 나라로 빨려 들어간 짱구 가족의 기상천외한 촌캉스 판타지.",
       "long": "할아버지 댁에서 휴가를 보내려던 짱구 가족이 달콤한 초대장에 이끌려 요괴 마을을 찾습니다. 요괴가 된 부모님을 되찾기 위한 33번째 극장판 모험이 펼쳐집니다.",
       "linkUrl": "https://cgv.co.kr/cnm/cgvChart/movieChart/30001948",
-      "poster": "assets/movie-shinchan-yokai-vacation.jpg"
+      "poster": "assets/movie-shinchan-yokai-vacation.jpg",
+      "subGenre": [
+        "animation",
+        "family"
+      ]
     },
     {
       "id": "baby-shark-christmas",
@@ -2693,7 +3452,12 @@ window.SCENEUP_DATA = {
       "desc": "바닷속에서 열린 산타 선발 대회에 도전하는 아기상어의 크리스마스 모험.",
       "long": "산타 할아버지가 다치면서 바닷속 마을에서 새로운 산타를 뽑는 대회가 열립니다. 노래하고 춤추는 싱 앤 댄스어롱 형식의 50분 크리스마스 스페셜입니다.",
       "linkUrl": "https://cgv.co.kr/cnm/cgvChart/movieChart/30001771",
-      "poster": "assets/movie-baby-shark-christmas.jpg"
+      "poster": "assets/movie-baby-shark-christmas.jpg",
+      "subGenre": [
+        "animation",
+        "family",
+        "seasonal"
+      ]
     },
     {
       "id": "cliff-booth",
@@ -2714,7 +3478,11 @@ window.SCENEUP_DATA = {
       "desc": "1977년 할리우드, 해결사가 된 클리프 부스의 새로운 이야기.",
       "long": "타란티노가 각본을 쓰고 데이비드 핀처가 연출한 '원스 어폰 어 타임 인 할리우드'의 후속 이야기입니다. 국내에서는 CGV 아이맥스로 먼저 개봉하고 12월 23일 넷플릭스에 공개됩니다.",
       "linkUrl": "",
-      "poster": "assets/movie-cliff-booth.jpg"
+      "poster": "assets/movie-cliff-booth.jpg",
+      "subGenre": [
+        "crime",
+        "modern"
+      ]
     },
     {
       "id": "you-can-see-everything",
@@ -2735,7 +3503,11 @@ window.SCENEUP_DATA = {
       "desc": "수감을 앞둔 테라노스 창립자 엘리자베스 홈즈를 밀착한 3년의 기록.",
       "long": "교도소 수감 34일을 앞둔 홈즈가 제작진을 집으로 초대하며 시작된 다큐멘터리입니다. 홈즈를 연기했던 어맨다 사이프리드의 재연까지 더해 진실과 연기의 경계를 흔듭니다.",
       "linkUrl": "",
-      "poster": "assets/movie-you-can-see-everything.jpg"
+      "poster": "assets/movie-you-can-see-everything.jpg",
+      "subGenre": [
+        "documentary",
+        "biography"
+      ]
     },
     {
       "id": "angry-birds-3",
@@ -2756,7 +3528,11 @@ window.SCENEUP_DATA = {
       "desc": "삼남매의 아빠가 된 레드가 가족과 함께 버드 아일랜드를 지키러 나선다.",
       "long": "앵그리 히어로에서 육아 중인 아빠가 된 레드 앞에 정체불명의 지진이 섬을 위협합니다. 크리스마스이브에 개봉하는 가족 애니메이션 세 번째 이야기입니다.",
       "linkUrl": "https://www.lottecinema.co.kr/NLCHS/Movie/MovieDetailView?movie=25257",
-      "poster": "assets/movie-angry-birds-3.jpg"
+      "poster": "assets/movie-angry-birds-3.jpg",
+      "subGenre": [
+        "animation",
+        "family"
+      ]
     },
     {
       "id": "rookie-soldier-movie",
@@ -2777,7 +3553,11 @@ window.SCENEUP_DATA = {
       "desc": "군병원에 입원한 신병즈가 끔찍한 소문과 마주하는 호러 코미디.",
       "long": "달콤한 휴식을 꿈꾸며 군병원에 입원한 신병즈가 천국이라 믿었던 병원의 비밀을 파헤칩니다. 드라마 '신병'의 세계관을 스크린으로 확장한 작품입니다.",
       "linkUrl": "https://cgv.co.kr/cnm/cgvChart/movieChart/30001786",
-      "poster": "assets/movie-rookie-soldier-movie.jpg"
+      "poster": "assets/movie-rookie-soldier-movie.jpg",
+      "subGenre": [
+        "blackcomedy",
+        "mystery"
+      ]
     },
     {
       "id": "seven-oclock-breakfast",
@@ -2798,7 +3578,11 @@ window.SCENEUP_DATA = {
       "desc": "이별의 흔적을 교환하는 아침 일곱 시 조찬모임에서 만난 두 남녀의 이야기.",
       "long": "헤어짐의 상처를 안고 모인 특별한 모임에서 사강과 지훈은 우연히 뒤바뀐 이별의 흔적을 찾아 나섭니다. 백영옥 작가의 동명 소설을 원작으로 한 겨울 멜로입니다.",
       "linkUrl": "",
-      "poster": "assets/movie-seven-oclock-breakfast.jpg"
+      "poster": "assets/movie-seven-oclock-breakfast.jpg",
+      "subGenre": [
+        "healing",
+        "modern"
+      ]
     }
   ],
   "actors": [
