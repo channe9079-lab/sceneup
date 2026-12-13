@@ -2125,6 +2125,21 @@
     const items = rows.filter(([,v])=>v);
     return items.length ? `<div class="detail-info">${items.map(([k,v])=>`<div><span>${k}</span>${v}</div>`).join('')}</div>` : '';
   }
+  function venueSectionHTML(show, extra) {
+    const venue = show.venue || '';
+    const address = extra.venueAddress || '';
+    if (!venue && !address) return '';
+    const query = [venue, address].filter(Boolean).join(' ');
+    const mapUrl = `https://map.naver.com/p/search/${encodeURIComponent(query)}`;
+    return `<div class="venue-grid${address ? '' : ' venue-grid-no-address'}">
+      ${venue ? `<div class="venue-box"><span>공연장</span>${esc(venue)}</div>` : ''}
+      ${address ? `<div class="venue-box"><span>주소</span>${esc(address)}</div>` : ''}
+      <a class="venue-box venue-map-btn" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer" aria-label="네이버지도에서 ${esc(venue || address)} 위치 확인">
+        <span>위치 확인</span>
+        <strong><svg class="venue-map-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.8" r="2.3" fill="currentColor"/></svg> 네이버지도에서 위치 확인 <span aria-hidden="true">↗</span></strong>
+      </a>
+    </div>`;
+  }
   // ---------- 씬업 AI 분석 ----------
   // 외부 AI 모델 호출이 아니라, 씬업에 등록된 작품·배우 데이터(순위·평점·캐스팅·기간·필모그래피 등)에서
   // 직접 계산한 분석입니다. 없는 수치는 만들지 않고, 평점이 없는 작품은 같은 장르 평균으로 보정합니다.
@@ -2849,7 +2864,7 @@
         ${detailSection(show.isMovie?'상영 정보':'이용 안내', infoGrid(guideRows) + (discountList?`<h4 class="detail-subhead">할인 정보</h4>${discountList}`:''))}
         ${reserveSection}
         ${!show.isMovie && extra.cancelPolicy?detailSection('취소 · 환불 규정', `<p class="detail-body">${esc(extra.cancelPolicy)}</p>`):''}
-        ${!show.isMovie?detailSection('장소', infoGrid([['공연장', show.venue],['주소', extra.venueAddress]])):''}
+        ${!show.isMovie?detailSection('장소', venueSectionHTML(show, extra)):''}
       </div>
     </article>`;
     $$('.overlay').forEach(o=>{ if (o.id !== 'showOverlay') o.classList.remove('open'); });
