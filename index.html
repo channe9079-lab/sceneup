@@ -29,7 +29,7 @@
 
   <section class="section" style="padding-top:10px">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Today</p><h2>오늘의 공연</h2><p class="section-sub">지금 예매 중인 공연을 순위별로 만나보세요. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">전체 공연 보기</a></div>
+      <div class="section-head"><div><p class="eyebrow">Today</p><h2>오늘의 공연</h2><p class="section-sub" id="todaySub">지금 예매 중인 공연을 순위별로 만나보세요. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">전체 공연 보기</a></div>
       <div class="today-strip">
         <article class="today-main"><img src="assets/poster-phantom-of-the-opera.jpg" alt="뮤지컬 오페라의 유령"><div class="today-copy"><p class="eyebrow">블루스퀘어 우리은행홀 · 2026.12.18 ~ 2027.02.28</p><h3>오페라의 유령</h3><p>40주년 스페셜 시즌으로 돌아온 앤드루 로이드 웨버의 대표작</p><button class="btn btn-primary btn-small" id="todayMainBtn">상세 보기</button></div></article>
         <div class="today-list" id="todayList"></div>
@@ -39,7 +39,7 @@
 
   <section class="section" style="padding-top:10px">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Ranking</p><h2>Top 10</h2><p class="section-sub">지금 가장 사랑받는 공연을 순위별로 모았습니다.</p></div></div>
+      <div class="section-head"><div><p class="eyebrow">Ranking</p><h2>Top 10</h2><p class="section-sub" id="topSub">지금 가장 사랑받는 공연을 순위별로 모았습니다.</p></div></div>
       <div class="chips" id="genreChips" style="margin-bottom:24px"></div>
       <div class="show-grid" id="topGrid"></div>
     </div>
@@ -47,14 +47,14 @@
 
   <section class="section" style="padding-top:10px">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">New Musicals</p><h2>최근 뮤지컬</h2><p class="section-sub">막 개막했거나 곧 개막하는 뮤지컬을 모았습니다. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">장르별 보기</a></div>
+      <div class="section-head"><div><p class="eyebrow">New Musicals</p><h2>최근 뮤지컬</h2><p class="section-sub" id="recentSub">막 개막했거나 곧 개막하는 뮤지컬을 모았습니다. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">장르별 보기</a></div>
       <div class="show-grid" id="recentMusicalGrid"></div>
     </div>
   </section>
 
   <section class="section" style="padding-top:10px">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Movies</p><h2>영화</h2><p class="section-sub">지금 상영 중이거나 12월 개봉 예정인 영화를 모았습니다. (2026.12.13 수집 기준)</p></div></div>
+      <div class="section-head"><div><p class="eyebrow">Movies</p><h2>영화</h2><p class="section-sub" id="movieSub">지금 상영 중이거나 12월 개봉 예정인 영화를 모았습니다. (2026.12.13 수집 기준)</p></div></div>
       <div class="chips" id="movieChips" style="margin-bottom:24px"></div>
       <div class="show-grid" id="movieGrid"></div>
     </div>
