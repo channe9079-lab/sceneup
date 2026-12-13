@@ -1412,7 +1412,9 @@
     storage.get('customActors', []).forEach(a => {
       if (a && a.id && !merged.some(x => x.id === a.id)) merged.push(a);
     });
-    return merged.filter(a => a && a.id && a.name);
+    // 승인 배우 사진은 회원 입력이라 렌더링 전에 형식을 검증합니다(SVG·스크립트 주소 차단).
+    return merged.filter(a => a && a.id && a.name)
+      .map(a => ({...a, image: safeImageSrc(a.image) || placeholderImage(a.name)}));
   };
   const actorStatus = a => a.status || 'approved';
   // 내 신청은 현재 계정의 소유자 ID/이메일이 정확히 일치할 때만 인정합니다.
@@ -1537,7 +1539,9 @@
       startDate: app.startDate || '', endDate: app.endDate || '',
       venue: app.venue || '', venueAddress: app.venueAddress || '',
       poster: safeImageSrc(app.poster), desc: app.desc || '', long: app.long || '',
-      cast: Array.isArray(app.cast) ? app.cast.filter(c => c && c.name) : [],
+      cast: Array.isArray(app.cast)
+        ? app.cast.filter(c => c && c.name)
+            .map(c => ({...c, image: safeImageSrc(c.image)})) : [],
       price: Number(app.price) || 0,
       prices: Array.isArray(app.prices) ? app.prices.filter(x => x && x.grade) : [],
       runtime: app.runtime || '', grade: app.grade || '', ticketUrl: safeExternalUrl(app.ticketUrl),
@@ -1813,6 +1817,7 @@
     memberType: MEMBER_TYPES[account.memberType] ? account.memberType : 'general',
     companyName: account.companyName || '', companyContactName: account.companyContactName || '',
     companyPhone: account.companyPhone || '', companyEmail: account.companyEmail || '',
+    avatar: safeImageSrc(account.avatar),
     companyWebsite: safeExternalUrl(account.companyWebsite), companyIntro: account.companyIntro || '',
     producerStatus: account.producerStatus || '',
     producerRejectReason: account.producerRejectReason || '',
@@ -8413,7 +8418,7 @@ ${parts}
         name: esc(val('#admName')), gender: val('#admGender'), role: esc(val('#admRole') || '뮤지컬 배우'),
         agency: esc(val('#admAgency')), birth: esc(val('#admBirth')), debut: esc(val('#admDebut')),
         education: esc(val('#admEducation')), body: esc(val('#admBody')), desc: esc(val('#admDesc')),
-        image: val('#admImage') || placeholderImage(val('#admName')), works, status,
+        image: safeImageSrc(val('#admImage')) || placeholderImage(val('#admName')), works, status,
         rejectionReason: status === 'rejected' ? val('#admRejectionReason') : '',
         reviewedAt: status === 'pending' ? '' : new Date().toISOString()
       });
@@ -16290,7 +16295,7 @@ ${parts}
       ownerId: row.user_id || '', ownerEmail: row.owner_email || '',
       name: row.name || '', gender: row.gender || '',
       role: (Array.isArray(row.fields) && row.fields.length) ? row.fields.join(' · ') : '뮤지컬 배우',
-      image: row.photo || placeholderImage(row.name || '?'),
+      image: safeImageSrc(row.photo) || placeholderImage(row.name || '?'),
       desc: row.intro || '',
       birth: birthMatch ? `${birthMatch[1]}년 ${Number(birthMatch[2])}월 ${Number(birthMatch[3])}일` : '',
       agency: row.agency || '', debut: row.debut || '', education: row.education || '',
