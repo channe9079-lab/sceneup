@@ -1,0 +1,17 @@
+# 씬업 scene up
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /mypage.html
+Disallow: /edit-profile.html
+Disallow: /edit-account.html
+
+# 네이버 서치어드바이저 수집 봇
+User-agent: Yeti
+Allow: /
+Disallow: /admin.html
+Disallow: /mypage.html
+Disallow: /edit-profile.html
+Disallow: /edit-account.html
+
+Sitemap: https://sceneup.kro.kr/sitemap.xml
