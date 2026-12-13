@@ -2980,3 +2980,43 @@ fieldset.actor-customize-field{border:0;padding:0}
   .genre-heading h2{font-size:28px}
   .segmented button{padding:8px 11px}
 }
+
+/* 취향 고르기 아래 잘림 수정 (2026-12-13 재수정)
+   원인: 버튼 바(.taste-actions)가 카드 안에서 position:sticky로 떠 있어
+   아래쪽 포스터 행을 가렸고, 오버레이가 flex 스크롤 컨테이너라
+   맨 아래까지 스크롤해도 하단 여백이 스크롤 영역에 잡히지 않았습니다.
+   수정: 버튼 바를 카드 밖(오버레이의 자식)으로 빼고, 오버레이를 block
+   스크롤로 바꿔 포스터 마지막 행과 버튼이 끝까지 온전히 보이게 합니다. */
+.overlay.taste-overlay.open{display:block}
+.taste-overlay{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:28px 16px calc(28px + env(safe-area-inset-bottom))}
+.taste-overlay .taste-card{margin:0 auto;max-height:none;overflow:visible}
+.taste-overlay .taste-actions{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));
+  z-index:5;width:min(920px,100%);margin:16px auto 0;
+  padding:14px 16px;border:1px solid var(--line);border-radius:20px;
+  background:rgba(16,13,26,.97);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.taste-overlay .taste-actions .btn{min-height:48px}
+@media(max-width:900px){
+  .taste-overlay{padding:calc(14px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))}
+  .taste-overlay .taste-actions{margin-top:12px;padding:12px}
+}
+@media(max-width:560px){
+  .taste-overlay .taste-actions{flex-direction:column-reverse}
+  .taste-overlay .taste-actions .btn{width:100%}
+}
+
+/* 헤더 계정 옆 보라색 로그아웃 버튼 (2026-12-13) */
+.header-logout{flex:none}
+.header-logout[hidden]{display:none}
+@media(max-width:880px){
+  .header-logout{min-height:44px;padding:0 14px}
+}
+@media(max-width:560px){
+  .header-logout{padding:0 11px;font-size:12.5px}
+  .site-header .lang-switch select{max-width:84px}
+  .site-header .profile-btn{padding:0 2px}
+}
+@media(max-width:380px){
+  .header-logout{padding:0 9px}
+  .site-header .lang-switch select{max-width:78px;padding-left:8px}
+}
