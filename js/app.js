@@ -794,7 +794,7 @@
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
       script.referrerPolicy = 'strict-origin-when-cross-origin';
-      script.src = `${base}js/i18n-content.js?v=202612132335`;
+      script.src = `${base}js/i18n-content.js?v=202612132340`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -6382,35 +6382,119 @@
 
     const reduced = window.matchMedia
       && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) {
+    if (reduced) {
       sections.forEach(section => section.classList.add('is-revealed'));
       return;
     }
 
+    const touchLike = window.matchMedia
+      && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    const pending = new Set(sections);
+    let observer = null;
+    let checkQueued = false;
+    let splashRetryQueued = false;
+
+    const cleanup = () => {
+      if (pending.size) return;
+      if (observer) observer.disconnect();
+      window.removeEventListener('scroll', queueCheck);
+      window.removeEventListener('resize', queueCheck);
+      window.removeEventListener('orientationchange', queueCheck);
+      window.removeEventListener('pageshow', queueCheck);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', queueCheck);
+        window.visualViewport.removeEventListener('scroll', queueCheck);
+      }
+    };
+
     const reveal = section => {
-      if (section.classList.contains('is-revealed')) return;
+      if (!pending.has(section)) return;
+      pending.delete(section);
+      if (observer) observer.unobserve(section);
+
       const targets = $$(':scope :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor)', section);
+      const step = touchLike ? 70 : 55;
+      const maxDelay = touchLike ? 490 : 440;
       targets.forEach((target, index) => {
-        target.style.setProperty('--home-reveal-delay', `${Math.min(index * 55, 440)}ms`);
+        target.style.setProperty('--home-reveal-delay', `${Math.min(index * step, maxDelay)}ms`);
       });
+
       section.classList.add('is-revealing');
-      requestAnimationFrame(() => section.classList.add('is-revealed'));
+      // iOS/iPadOS Safari에서도 숨김 상태가 한 번 그려진 뒤 전환이 시작되게 합니다.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => section.classList.add('is-revealed'));
+      });
+      // requestAnimationFrame이 지연되는 환경에서도 섹션이 숨은 채 남지 않게 합니다.
+      window.setTimeout(() => section.classList.add('is-revealed'), 120);
       window.setTimeout(() => {
         section.classList.remove('is-revealing');
         targets.forEach(target => target.style.removeProperty('--home-reveal-delay'));
-      }, 1500);
+      }, 1800);
+      cleanup();
     };
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        // 빠르게 스크롤해 이미 지나친 섹션도 숨은 채 남지 않게 합니다.
-        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
-          reveal(entry.target);
-          observer.unobserve(entry.target);
+    const checkVisibleSections = () => {
+      checkQueued = false;
+      if (!pending.size) return;
+
+      // 인트로 스플래시 뒤에서 모션이 먼저 끝나버리지 않게 잠시 기다립니다.
+      if (document.body.classList.contains('splash-active')) {
+        if (!splashRetryQueued) {
+          splashRetryQueued = true;
+          window.setTimeout(() => {
+            splashRetryQueued = false;
+            queueCheck();
+          }, 140);
         }
+        return;
+      }
+
+      const viewportHeight = (window.visualViewport && window.visualViewport.height)
+        || window.innerHeight
+        || document.documentElement.clientHeight;
+      const triggerLine = viewportHeight * (touchLike ? 0.88 : 0.92);
+
+      [...pending].forEach(section => {
+        const rect = section.getBoundingClientRect();
+        // 섹션이 화면 아래쪽에 충분히 들어왔거나, 빠르게 스크롤해 이미 지나친 경우
+        if (rect.top <= triggerLine && rect.bottom > 0) reveal(section);
       });
-    }, { threshold: 0.04, rootMargin: '0px 0px -8% 0px' });
-    sections.forEach(section => observer.observe(section));
+    };
+
+    function queueCheck() {
+      if (checkQueued || !pending.size) return;
+      checkQueued = true;
+      requestAnimationFrame(checkVisibleSections);
+    }
+
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(entries => {
+        let shouldCheck = false;
+        entries.forEach(entry => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) shouldCheck = true;
+        });
+        // 스플래시·주소창 변화까지 함께 처리하도록 위치 검사를 한 번 더 거칩니다.
+        if (shouldCheck) queueCheck();
+      }, {
+        threshold: [0, 0.01],
+        rootMargin: touchLike ? '0px 0px -12% 0px' : '0px 0px -8% 0px'
+      });
+      sections.forEach(section => observer.observe(section));
+    }
+
+    // IntersectionObserver가 없거나 터치 관성 스크롤 중 콜백이 늦어져도
+    // 스크롤·회전·주소창 높이 변화에 맞춰 섹션이 반드시 등장하게 합니다.
+    window.addEventListener('scroll', queueCheck, { passive: true });
+    window.addEventListener('resize', queueCheck, { passive: true });
+    window.addEventListener('orientationchange', queueCheck, { passive: true });
+    window.addEventListener('pageshow', queueCheck);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', queueCheck, { passive: true });
+      window.visualViewport.addEventListener('scroll', queueCheck, { passive: true });
+    }
+
+    queueCheck();
+    window.setTimeout(queueCheck, 450);
   }
 
   function renderHome() {
