@@ -1205,7 +1205,7 @@
     }
     const allWallets = storage.get('wallets', {});
     if (allWallets && typeof allWallets === 'object') {
-      allWallets[normalizedEmail] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0};
+      allWallets[normalizedEmail] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0, rewardedReviewShows:[], reviewRewardDay:'', reviewRewardCount:0};
       storage.set('wallets', allWallets);
     }
     const searches = storage.get('recentSearchesByOwner', {});
@@ -1355,10 +1355,10 @@
   const wallets = () => storage.get('wallets', {});
   function getWallet(email = getUser()?.email) {
     storage.remove('points'); storage.remove('coupons'); // 과거 가입 지급분으로 보이는 전역 값 정리
-    if (!email) return {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0};
+    if (!email) return {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0, rewardedReviewShows:[], reviewRewardDay:'', reviewRewardCount:0};
     const all = wallets();
     if (!all[email]) {
-      all[email] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0};
+      all[email] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0, rewardedReviewShows:[], reviewRewardDay:'', reviewRewardCount:0};
       storage.set('wallets', all);
     }
     const wallet = all[email];
@@ -1366,6 +1366,9 @@
     wallet.coupons = Array.isArray(wallet.coupons) ? wallet.coupons : [];
     wallet.rewardedReservations = Array.isArray(wallet.rewardedReservations) ? wallet.rewardedReservations : [];
     wallet.reviewMilestones = Number(wallet.reviewMilestones) || 0;
+    wallet.rewardedReviewShows = Array.isArray(wallet.rewardedReviewShows) ? wallet.rewardedReviewShows : [];
+    wallet.reviewRewardDay = String(wallet.reviewRewardDay || '');
+    wallet.reviewRewardCount = Number(wallet.reviewRewardCount) || 0;
     return wallet;
   }
   function saveWallet(wallet, email = getUser()?.email) {
@@ -1390,11 +1393,25 @@
     saveWallet(wallet);
     return ` ${points.toLocaleString('ko-KR')}P가 적립됐습니다.${couponText}`;
   }
-  function rewardReview(totalReviews) {
+  // 후기 포인트·쿠폰 반복 수령 방지: 같은 작품은 첫 후기만, 하루 최대 5개까지만 적립합니다.
+  // 후기 자체는 그대로 등록되고, 적립만 제한됩니다.
+  const REVIEW_REWARD_DAILY_LIMIT = 5;
+  function rewardReview(showId) {
     const wallet = getWallet();
+    if (showId && wallet.rewardedReviewShows.includes(showId)) {
+      return ' 같은 작품 후기는 첫 후기에만 포인트가 적립돼요.';
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    if (wallet.reviewRewardDay !== today) { wallet.reviewRewardDay = today; wallet.reviewRewardCount = 0; }
+    if (wallet.reviewRewardCount >= REVIEW_REWARD_DAILY_LIMIT) {
+      saveWallet(wallet);
+      return ' 오늘 후기 포인트 적립 한도(5개)에 도달해 이번 후기는 적립 없이 등록됐어요.';
+    }
+    wallet.reviewRewardCount += 1;
+    if (showId) wallet.rewardedReviewShows.push(showId);
     wallet.points += 100;
     let couponText = '';
-    const milestone = Math.floor(totalReviews / 3);
+    const milestone = Math.floor(wallet.rewardedReviewShows.length / 3);
     if (milestone > wallet.reviewMilestones) {
       wallet.reviewMilestones = milestone;
       wallet.coupons.unshift({id:`coupon-${Date.now()}`, title:'10% 할인 쿠폰',
@@ -4957,6 +4974,26 @@
     try { return JSON.parse(sessionStorage.getItem('sceneup:commentGuard') || 'null'); }
     catch { return null; }
   };
+  // 후기·문의 도배 방지(댓글 가드와 같은 방식): 연속 등록 쿨다운 + 같은 내용 중복 차단.
+  // 새로고침으로 우회되지 않게 sessionStorage에 마지막 등록을 남깁니다.
+  // 반환값이 있으면 그 문구를 보여주고 등록을 막습니다.
+  function submitGuardBlock(key, cooldownMs, duplicateMs, fingerprint, label) {
+    let guard = null;
+    try { guard = JSON.parse(sessionStorage.getItem(`sceneup:${key}Guard`) || 'null'); } catch {}
+    if (!guard) return '';
+    const elapsed = Date.now() - Number(guard.at || 0);
+    if (elapsed < cooldownMs) {
+      return `${label}은(는) ${Math.ceil((cooldownMs - elapsed) / 1000)}초 뒤에 다시 남길 수 있어요.`;
+    }
+    if (guard.fingerprint === fingerprint && elapsed < duplicateMs) {
+      return `같은 ${label}을(를) 연달아 남길 수 없어요.`;
+    }
+    return '';
+  }
+  function submitGuardRecord(key, fingerprint) {
+    try { sessionStorage.setItem(`sceneup:${key}Guard`,
+      JSON.stringify({at: Date.now(), fingerprint})); } catch {}
+  }
   const dbCommentsCache = {};   // workId -> 서버 댓글 배열
   const commentsDbState = {};   // workId -> 'ok' | 'unavailable'
   let commentSubmitting = false;
@@ -7509,8 +7546,12 @@
         contact: $('#inqContact').value.trim()};
       if (!input.title || !input.body || !input.contact) { err.textContent = '제목, 내용, 연락처를 모두 입력해주세요.'; return; }
       if (!$('#inqConsent').checked) { err.textContent = '정보 사용 동의에 체크해주세요.'; return; }
+      const inqFingerprint = `${input.title}\n${input.body}`;
+      const inqBlock = submitGuardBlock('inquiry', 30000, 600000, inqFingerprint, '문의');
+      if (inqBlock) { err.textContent = inqBlock; return; }
       const btn = $('#inqSubmitBtn'); btn.disabled = true; btn.textContent = '보내는 중…';
       const {dbOk} = await submitInquiry(input);
+      submitGuardRecord('inquiry', inqFingerprint);
       toast(dbOk ? '문의가 접수됐습니다. 관리자페이지에서 확인해 답변드릴게요.'
         : '문의가 이 브라우저에 저장됐습니다. 서버 연결 후 관리자페이지에 표시됩니다.');
       renderContact(); applyLanguage(root);
@@ -10344,7 +10385,7 @@ ${parts}
       $$('[data-delete-review]').forEach(btn=>btn.addEventListener('click',()=>{const target=reviews().find(r=>r.id===btn.dataset.deleteReview);const dbId=target?.dbId||(isDbId(target?.id)?target.id:'');if(dbLoggedIn()&&dbId)dbPush(DB.deleteReview(dbId));personalSet('reviews',reviews().filter(r=>r.id!==btn.dataset.deleteReview));renderReviews();toast('후기를 삭제했습니다.');}));
     };
     renderReviews(); $('#reviewSort').addEventListener('change',renderReviews);
-    $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.submitting)return;const reviewWork=workById($('#reviewWork').value);if(!reviewWork){toast('후기를 남길 작품을 검색해서 목록에서 선택해주세요.');$('#reviewWorkSearch')?.focus();return;}const reviewText=$('#reviewText').value.trim().slice(0,1000);if(!reviewText){toast('후기 내용을 입력해주세요.');return;}e.target.dataset.submitting='1';const list=reviews();const review={id:`rev-${Date.now()}`,showId:reviewWork.id,text:reviewText,date:new Date().toISOString().slice(0,10)};list.unshift(review);personalSet('reviews',list);if(dbLoggedIn())dbPush(DB.insertReview(reviewToDb(review)).then(row=>{if(row?.id){const current=reviews();const target=current.find(r=>r.id===review.id);if(target){target.dbId=row.id;personalSet('reviews',current);}}}));const rewardText=rewardReview(list.length);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
+    $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.submitting)return;const reviewWork=workById($('#reviewWork').value);if(!reviewWork){toast('후기를 남길 작품을 검색해서 목록에서 선택해주세요.');$('#reviewWorkSearch')?.focus();return;}const reviewText=$('#reviewText').value.trim().slice(0,1000);if(!reviewText){toast('후기 내용을 입력해주세요.');return;}const reviewFingerprint=`${reviewWork.id}\n${reviewText}`;const reviewBlock=submitGuardBlock('review',15000,600000,reviewFingerprint,'후기');if(reviewBlock){toast(reviewBlock);return;}e.target.dataset.submitting='1';const list=reviews();const review={id:`rev-${Date.now()}`,showId:reviewWork.id,text:reviewText,date:new Date().toISOString().slice(0,10)};list.unshift(review);personalSet('reviews',list);submitGuardRecord('review',reviewFingerprint);if(dbLoggedIn())dbPush(DB.insertReview(reviewToDb(review)).then(row=>{if(row?.id){const current=reviews();const target=current.find(r=>r.id===review.id);if(target){target.dbId=row.id;personalSet('reviews',current);}}}));const rewardText=rewardReview(reviewWork.id);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
   }
 
   // ---------- 씬업 AI 검색 패널 (데이터 기반 매칭) ----------
