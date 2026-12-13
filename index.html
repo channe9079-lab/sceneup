@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://xtnrcqnwgnboobfvvghw.supabase.co wss://xtnrcqnwgnboobfvvghw.supabase.co https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com; media-src 'self' data: blob: https:; worker-src 'self' blob: https://cdn.jsdelivr.net; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>씬업 scene up | 뮤지컬·연극·영화와 배우를 연결하는 공연 플랫폼</title>
   <!-- SEO -->
@@ -48,7 +50,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=202612132225">
+  <link rel="stylesheet" href="css/style.css?v=202612132330">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -64,11 +66,11 @@
     <div class="hero-dots" id="heroDots" role="tablist" aria-label="슬라이드 선택"></div>
   </section>
 
-  <section class="section recommend-section">
+  <section class="section recommend-section home-reveal-section">
     <div class="wrap" id="recommendRoot"></div>
   </section>
 
-  <section class="section" style="padding-top:10px">
+  <section class="section home-reveal-section" style="padding-top:10px">
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Today</p><h2>오늘의 공연</h2><p class="section-sub" id="todaySub">지금 예매 중인 공연을 순위별로 만나보세요. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">전체 공연 보기</a></div>
       <div class="today-strip">
@@ -78,7 +80,7 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:10px">
+  <section class="section home-reveal-section" style="padding-top:10px">
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Ranking</p><h2>Top 10</h2><p class="section-sub" id="topSub">지금 가장 사랑받는 공연을 순위별로 모았습니다.</p></div></div>
       <div class="chips" id="genreChips" style="margin-bottom:24px"></div>
@@ -86,14 +88,14 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:10px">
+  <section class="section home-reveal-section" style="padding-top:10px">
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">New Musicals</p><h2>최근 뮤지컬</h2><p class="section-sub" id="recentSub">막 개막했거나 곧 개막하는 뮤지컬을 모았습니다. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">장르별 보기</a></div>
       <div class="show-grid" id="recentMusicalGrid"></div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:10px">
+  <section class="section home-reveal-section" style="padding-top:10px">
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Movies</p><h2>영화</h2><p class="section-sub" id="movieSub">지금 상영 중이거나 12월 개봉 예정인 영화를 모았습니다. (2026.12.13 수집 기준)</p></div></div>
       <div class="chips" id="movieChips" style="margin-bottom:24px"></div>
@@ -101,14 +103,14 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:8px">
+  <section class="section home-reveal-section" style="padding-top:8px">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Actors</p><h2>뮤지컬 배우</h2><p class="section-sub">한국 배우 702명을 만나고, 당신의 최애를 등록해보세요.</p></div><a class="btn btn-ghost btn-small" href="actors.html">전체 배우 보기</a></div>
+      <div class="section-head"><div><p class="eyebrow">Actors</p><h2>뮤지컬 배우</h2><p class="section-sub">한국 배우 802명을 만나고, 당신의 최애를 등록해보세요.</p></div><a class="btn btn-ghost btn-small" href="actors.html">전체 배우 보기</a></div>
       <div class="actor-strip" id="homeActors"></div>
     </div>
   </section>
 </main>
-<script src="js/data.js?v=202612132225"></script>
-<script src="js/show-info.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-client.js?v=202612132225"></script><script src="js/app.js?v=202612132225"></script>
+<script src="js/data.js?v=202612132330"></script>
+<script src="js/show-info.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-client.js?v=202612132330"></script><script src="js/app.js?v=202612132330"></script>
 </body>
 </html>
