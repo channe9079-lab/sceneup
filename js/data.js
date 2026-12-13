@@ -16308,6 +16308,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "A Dirty Carnival",
       "title": "비열한 거리"
+    },
+    {
+      "cast": [
+        "이정재",
+        "정우성",
+        "전혜진",
+        "허성태"
+      ],
+      "desc": "안기부 안에 숨은 스파이를 쫓는 두 간부, 서로를 의심하기 시작한다.",
+      "director": "이정재",
+      "genre": "thriller",
+      "genreLabel": "첩보 · 액션 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "hunt-2022",
+      "linkUrl": "",
+      "long": "1980년대 안기부에 잠입한 스파이 동림을 찾기 위해 해외 차장 박평호와 국내 차장 김정도가 서로를 의심하며 맞서는 첩보 액션입니다. 이정재 감독의 장편 데뷔작으로 2022년 칸영화제 비경쟁 부문에 초청됐고 약 435만 관객을 기록했습니다.",
+      "poster": "assets/movie-hunt-2022.jpg",
+      "releaseDate": "2022.08.10",
+      "runtime": "125분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "modern"
+      ],
+      "subtitle": "Hunt",
+      "title": "헌트"
+    },
+    {
+      "cast": [
+        "송강호",
+        "이병헌",
+        "전도연",
+        "김남길"
+      ],
+      "desc": "바이러스 테러가 벌어진 비행기, 착륙을 허락하는 곳이 없다.",
+      "director": "한재림",
+      "genre": "thriller",
+      "genreLabel": "재난 · 스릴러 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "emergency-declaration-2022",
+      "linkUrl": "",
+      "long": "인천발 하와이행 여객기에서 바이러스 테러가 발생하자 기내 승객들과 지상 대책본부가 착륙을 위해 사투를 벌이는 항공 재난극입니다. 한재림 감독의 2022년 작품으로 칸영화제 비경쟁 부문에 초청됐고 약 206만 관객을 기록했습니다.",
+      "poster": "assets/movie-emergency-declaration-2022.jpg",
+      "releaseDate": "2022.08.03",
+      "runtime": "141분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "modern"
+      ],
+      "subtitle": "Emergency Declaration",
+      "title": "비상선언"
+    },
+    {
+      "cast": [
+        "김태리",
+        "류준열",
+        "문소리",
+        "진기주"
+      ],
+      "desc": "도시를 떠나 고향으로 돌아온 혜원, 사계절의 밥상이 그녀를 치유한다.",
+      "director": "임순례",
+      "genre": "drama",
+      "genreLabel": "드라마 · 힐링",
+      "grade": "전체관람가",
+      "id": "little-forest-2018",
+      "linkUrl": "",
+      "long": "뜻대로 되지 않는 도시 생활을 접고 고향 마을로 돌아온 혜원이 직접 기른 재료로 밥상을 차리며 친구들과 사계절을 보내는 힐링 드라마입니다. 임순례 감독의 2018년 작품으로 약 151만 관객을 기록했습니다.",
+      "poster": "assets/movie-little-forest-2018.jpg",
+      "releaseDate": "2018.02.28",
+      "runtime": "103분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "youth"
+      ],
+      "subtitle": "Little Forest",
+      "title": "리틀 포레스트"
+    },
+    {
+      "cast": [
+        "나문희",
+        "이제훈",
+        "박철민",
+        "염혜란"
+      ],
+      "desc": "민원 8천 건의 도깨비 할매, 영어를 배우려는 진짜 이유가 있었다.",
+      "director": "김현석",
+      "genre": "drama",
+      "genreLabel": "드라마 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "i-can-speak-2017",
+      "linkUrl": "",
+      "long": "구청에 민원만 8천 건을 넣은 옥분 할머니가 원칙주의 공무원 민재에게 영어를 배우며 오랫동안 숨겨온 진심을 전하려 하는 이야기입니다. 김현석 감독의 2017년 작품으로 약 328만 관객을 기록했습니다.",
+      "poster": "assets/movie-i-can-speak-2017.jpg",
+      "releaseDate": "2017.09.21",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "biography"
+      ],
+      "subtitle": "I Can Speak",
+      "title": "아이 캔 스피크"
+    },
+    {
+      "cast": [
+        "스티븐 연",
+        "한예리",
+        "윤여정",
+        "앨런 김"
+      ],
+      "desc": "아칸소 농장에서 새 삶을 꿈꾸는 한국 이민 가족의 이야기.",
+      "director": "정이삭",
+      "genre": "drama",
+      "genreLabel": "드라마 · 가족",
+      "grade": "12세이상관람가",
+      "id": "minari-2021",
+      "linkUrl": "",
+      "long": "1980년대 미국 아칸소로 이주해 농장을 일구려는 한국 이민 가족과, 한국에서 건너온 할머니 순자가 함께 뿌리내려 가는 과정을 그린 드라마입니다. 정이삭 감독의 작품으로 윤여정이 한국 배우 최초로 아카데미 여우조연상을 받았습니다.",
+      "poster": "assets/movie-minari-2021.jpg",
+      "releaseDate": "2021.03.03",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Minari",
+      "title": "미나리"
+    },
+    {
+      "cast": [
+        "박지후",
+        "김새벽",
+        "정인기",
+        "이승연"
+      ],
+      "desc": "1994년 서울, 열네 살 은희의 세계가 조금씩 흔들린다.",
+      "director": "김보라",
+      "genre": "drama",
+      "genreLabel": "드라마 · 성장",
+      "grade": "15세이상관람가",
+      "id": "house-of-hummingbird-2019",
+      "linkUrl": "",
+      "long": "성수대교 붕괴가 있던 1994년 서울을 배경으로, 가족과 학교 어디에서도 이해받지 못하던 중학생 은희가 한문 선생님 영지를 만나며 성장하는 이야기입니다. 김보라 감독의 장편 데뷔작으로 베를린영화제 제너레이션 부문 대상을 받았습니다.",
+      "poster": "assets/movie-house-of-hummingbird-2019.jpg",
+      "releaseDate": "2019.08.29",
+      "runtime": "138분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "classic"
+      ],
+      "subtitle": "House of Hummingbird",
+      "title": "벌새"
+    },
+    {
+      "cast": [
+        "한석규",
+        "심은하",
+        "신구",
+        "오지혜"
+      ],
+      "desc": "사진관 주인 정원과 주차 단속원 다림, 조용히 스며드는 사랑.",
+      "director": "허진호",
+      "genre": "romance",
+      "genreLabel": "멜로 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "christmas-in-august-1998",
+      "linkUrl": "",
+      "long": "시한부 삶을 사는 사진관 주인 정원과 주차 단속원 다림이 여름에서 가을로 이어지는 시간 속에서 절제된 감정을 나눕니다. 허진호 감독의 데뷔작으로 청룡영화상·백상예술대상 작품상을 받았습니다.",
+      "poster": "assets/movie-christmas-in-august-1998.jpg",
+      "releaseDate": "1998.01.24",
+      "runtime": "97분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "healing"
+      ],
+      "subtitle": "Christmas in August",
+      "title": "8월의 크리스마스"
+    },
+    {
+      "cast": [
+        "설경구",
+        "문소리",
+        "김여진",
+        "서정"
+      ],
+      "desc": "나 다시 돌아갈래, 한 남자의 20년을 거꾸로 되짚는 이야기.",
+      "director": "이창동",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "청소년관람불가",
+      "id": "peppermint-candy-2000",
+      "linkUrl": "",
+      "long": "철교 위에서 절규하는 중년 남자 영호의 인생을 일곱 개의 장으로 거꾸로 되짚으며 한국 현대사와 한 인간의 몰락을 겹쳐 그린 작품입니다. 이창동 감독의 두 번째 장편으로 대종상 작품상·감독상을 받았습니다.",
+      "poster": "assets/movie-peppermint-candy-2000.jpg",
+      "releaseDate": "2000.01.01",
+      "runtime": "129분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "biography"
+      ],
+      "subtitle": "Peppermint Candy",
+      "title": "박하사탕"
     }
   ],
   "actors": [
