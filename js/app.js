@@ -354,6 +354,7 @@
     '관객의 연극 선택지를 다양화하고, 참여율을 높입니다.':['We diversify what audiences can choose and raise participation.','観客の演劇の選択肢を多様化し、参加率を高めます。'],
     '숨겨진 명작과 소극장 공연의 활성화를 지원합니다.':['We support hidden masterpieces and small-theatre productions.','隠れた名作と小劇場公演の活性化を支援します。'],
     '배우들의 프로필과 출연작을 모아둡니다.':['We collect actor profiles and credits.','俳優のプロフィールと出演作を集めています。'],
+    '관객의 연극 선택지를 다양화하고 참여율을 높이며, 숨겨진 명작과 소극장 공연의 활성화를 지원합니다. 배우들의 프로필과 출연작도 모아둡니다.':['We diversify what audiences can choose, raise participation, and support hidden masterpieces and small-theatre productions. We also collect actor profiles and credits.','観客の演劇の選択肢を多様化して参加率を高め、隠れた名作と小劇場公演の活性化を支援します。俳優のプロフィールと出演作も集めています。'],
     '궁금한 게 있으면 물어보세요.':['Ask us anything.','気になることがあれば聞いてください。'],
     '배우 등록이나 공연 등록, 그 외 어떤 문의든 괜찮습니다. 확인하고 답장드릴게요.':['Actor registration, show registration, or anything else — we will check and reply.','俳優登録や公演登録、その他どんなお問い合わせでも大丈夫です。確認して返信します。'],
     '궁금한 점, 전하고 싶은 이야기, 제휴·제작 제안까지 편하게 남겨주세요. 접수된 문의는 관리자페이지에서 확인하고 답변드립니다.':['Questions, stories you want to share, or partnership and production proposals — leave them here. We check inquiries on the admin page and reply.','気になる点、伝えたい話、提携・制作の提案まで気軽に残してください。受け付けたお問い合わせは管理者ページで確認して回答します。'],
