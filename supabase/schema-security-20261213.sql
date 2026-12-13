@@ -485,3 +485,74 @@ begin
 end $$;
 
 notify pgrst, 'reload schema';
+
+-- ------------------------------------------------------------
+-- 11. notifications 위조·변조 차단 + tastes 크기 상한 (2026-12-14 추가)
+--    알림 삽입 정책이 열려 있으면 일반 회원도 직접 API로
+--    target='all_members' 전체 공지(피싱 문구 포함)를 보낼 수 있습니다.
+--    일반 회원은 본인에게 오는 환영 알림(user_id=본인, target='member')만
+--    넣을 수 있고, 전체·배우 대상 발송은 관리자만 가능합니다.
+--    수정도 일반 회원은 읽음 표시(is_read)만 바꿀 수 있게 되돌립니다.
+--    제목·본문·링크 길이와 링크 허용 목록(프론트와 동일)도 강제합니다.
+--    tastes(취향)는 거대한 배열을 넣어 저장소를 부풀리지 못하게 막습니다.
+-- ------------------------------------------------------------
+do $$
+begin
+  if to_regclass('public.notifications') is not null then
+    execute $f$
+      create or replace function public.guard_notification_write()
+      returns trigger
+      language plpgsql
+      security definer
+      set search_path = public
+      as $q$
+      begin
+        if auth.uid() is not null and not public.is_admin() then
+          if tg_op = 'INSERT' then
+            if new.user_id is distinct from auth.uid()
+               or coalesce(new.target, '') <> 'member' then
+              raise exception 'only admins can send notifications to others';
+            end if;
+          elsif tg_op = 'UPDATE' then
+            new.user_id := old.user_id;
+            new.target  := old.target;
+            new.title   := old.title;
+            new.body    := old.body;
+            new.link    := old.link;
+          end if;
+        end if;
+        return new;
+      end;
+      $q$
+    $f$;
+    execute 'drop trigger if exists trg_notifications_guard_write
+             on public.notifications';
+    execute 'create trigger trg_notifications_guard_write
+             before insert or update on public.notifications
+             for each row execute function public.guard_notification_write()';
+
+    if not exists (select 1 from pg_constraint
+                    where conname = 'notifications_bounds') then
+      execute 'alter table public.notifications
+               add constraint notifications_bounds
+               check (char_length(coalesce(title, '''')) between 1 and 100
+                  and char_length(coalesce(body, '''')) <= 1000
+                  and char_length(coalesce(target, '''')) <= 20
+                  and (link is null or link = ''''
+                       or link ~ ''^(index|genres|actors|mypage|register|admin|edit-profile|edit-account)\.html(#.*)?$'')
+               ) not valid';
+    end if;
+  end if;
+
+  if to_regclass('public.tastes') is not null
+     and not exists (select 1 from pg_constraint
+                     where conname = 'tastes_size_bound') then
+    execute 'alter table public.tastes
+             add constraint tastes_size_bound
+             check (pg_column_size(genres) <= 20000
+                and pg_column_size(works) <= 20000
+                and pg_column_size(actors) <= 20000) not valid';
+  end if;
+end $$;
+
+notify pgrst, 'reload schema';
