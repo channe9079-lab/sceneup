@@ -1,3 +1,7 @@
+/* scene up © 2026. All rights reserved.
+ * 씬업의 코드·디자인·데이터베이스 구성은 저작권법의 보호를 받습니다.
+ * 무단 복제·배포·상업적 이용을 금지합니다. 보안 취약점 제보는 문의 페이지를 이용해 주세요.
+ */
 (() => {
   const DATA = window.SCENEUP_DATA;
   const page = document.body.dataset.page || 'home';
@@ -16,6 +20,23 @@
     date: `${m.releaseDate} 개봉`, ticketUrl: m.linkUrl || '' }));
   const workById = id => showById(id) || MOVIES.find(m => m.id === id);
   const actorById = id => allActors().find(a => a.id === id);
+  // 사용자 입력 URL은 https만 허용하고, 자격 증명이 박힌 주소는 버립니다.
+  const safeExternalUrl = value => {
+    const v = String(value || '').trim();
+    if (!v || v.length > 2048) return '';
+    try {
+      const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`);
+      if (u.protocol !== 'https:' || u.username || u.password || !u.hostname) return '';
+      return u.href;
+    } catch { return ''; }
+  };
+  const safeImageSrc = value => {
+    const v = String(value || '').trim();
+    if (/^data:image\/(jpeg|png|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(v)) return v;
+    if (/^(?:\.\/|\.\.\/)?[a-z0-9._~!$&'()*+,;=:@%/-]+$/i.test(v)
+        && !v.startsWith('//') && !v.includes('\\') && !/^[a-z][a-z0-9+.-]*:/i.test(v)) return v;
+    return safeExternalUrl(v);
+  };
   const storage = {
     get(key, fallback) { try { const v = localStorage.getItem(`sceneup:${key}`); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem(`sceneup:${key}`, JSON.stringify(value)); } catch {} },
@@ -772,7 +793,8 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132225`;
+      script.referrerPolicy = 'strict-origin-when-cross-origin';
+      script.src = `${base}js/i18n-content.js?v=202612132310`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -1427,11 +1449,11 @@
       subGenre: Array.isArray(app.subGenre) ? app.subGenre.filter(id => subGenreById(id)) : [],
       startDate: app.startDate || '', endDate: app.endDate || '',
       venue: app.venue || '', venueAddress: app.venueAddress || '',
-      poster: app.poster || '', desc: app.desc || '', long: app.long || '',
+      poster: safeImageSrc(app.poster), desc: app.desc || '', long: app.long || '',
       cast: Array.isArray(app.cast) ? app.cast.filter(c => c && c.name) : [],
       price: Number(app.price) || 0,
       prices: Array.isArray(app.prices) ? app.prices.filter(x => x && x.grade) : [],
-      runtime: app.runtime || '', grade: app.grade || '', ticketUrl: app.ticketUrl || '',
+      runtime: app.runtime || '', grade: app.grade || '', ticketUrl: safeExternalUrl(app.ticketUrl),
       schedule: app.schedule || '', notices: app.notices || '',
       performanceTime: app.performanceTime || '',
       credits: (app.credits && typeof app.credits === 'object' && !Array.isArray(app.credits)) ? app.credits : {},
@@ -1553,8 +1575,7 @@
       title: a.title, subtitle: a.subtitle, show_type: a.type, genre: a.genre,
       sub_genres: a.subGenre, start_date: a.startDate || null, end_date: a.endDate || null,
       venue: a.venue, venue_address: a.venueAddress,
-      poster: /^data:image\/(jpeg|png|webp)/.test(a.poster || '') || /^https?:\/\//.test(a.poster || '')
-        ? a.poster : null,
+      poster: safeImageSrc(a.poster) || null,
       description: a.desc, synopsis: a.long, casting: a.cast,
       price: a.price || null, prices: a.prices, runtime: a.runtime,
       age_grade: a.grade, ticket_url: a.ticketUrl, schedule: a.schedule,
@@ -1688,7 +1709,7 @@
   // 제작사 승인 검토 중이어도 가입 유형이 제작사면 보이고, 신청한 공연은 관리자 승인 후에만 공개됩니다.
   const canUploadShow = (user = getUser()) => isProducerUser(user);
   const normalizeAccount = (account = {}) => ({
-    id:'', name:'', nickname:'', email:'', password:'', role:'member', avatar:'',
+    id:'', name:'', nickname:'', email:'', password:'', passwordHash:'', role:'member', avatar:'',
     memberType:'general', companyName:'', companyContactName:'', companyPhone:'',
     companyEmail:'', companyWebsite:'', companyIntro:'',
     producerStatus:'', producerRejectReason:'', producerReviewedAt:'',
@@ -1697,10 +1718,13 @@
     notifications:{shows:true, actors:true, marketing:false},
     marketingConsent:false, termsAgreedAt:'', privacyAgreedAt:'', guardianConsent:false, createdAt:'',
     ...account,
+    password: '',
+    passwordHash: /^pbkdf2-sha256\$\d+\$[a-z0-9+/=]+\$[a-z0-9+/=]+$/i.test(account.passwordHash || '')
+      ? account.passwordHash : '',
     memberType: MEMBER_TYPES[account.memberType] ? account.memberType : 'general',
     companyName: account.companyName || '', companyContactName: account.companyContactName || '',
     companyPhone: account.companyPhone || '', companyEmail: account.companyEmail || '',
-    companyWebsite: account.companyWebsite || '', companyIntro: account.companyIntro || '',
+    companyWebsite: safeExternalUrl(account.companyWebsite), companyIntro: account.companyIntro || '',
     producerStatus: account.producerStatus || '',
     producerRejectReason: account.producerRejectReason || '',
     producerReviewedAt: account.producerReviewedAt || '',
@@ -1737,6 +1761,130 @@
     if (/\s/.test(pw)) return '비밀번호에는 공백을 사용할 수 없습니다.';
     return '';
   };
+  // 로컬 폴백 계정 비밀번호는 평문으로 저장하지 않습니다.
+  // HTTPS에서는 WebCrypto PBKDF2를 쓰고, HTTP 등 WebCrypto가 없는 환경에서는
+  // 같은 형식의 순수 JS PBKDF2로 대체합니다(서버 계정은 Supabase Auth가 원본입니다).
+  const bytesToBase64 = bytes => btoa(String.fromCharCode(...bytes));
+  const base64ToBytes = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+  const timingSafeEqual = (a, b) => {
+    if (a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+    return diff === 0;
+  };
+  function sha256Bytes(input) {
+    const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a;
+    let h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+    const bitLength = input.length * 8;
+    const paddedLength = Math.ceil((input.length + 9) / 64) * 64;
+    const bytes = new Uint8Array(paddedLength);
+    bytes.set(input); bytes[input.length] = 0x80;
+    const view = new DataView(bytes.buffer);
+    view.setUint32(paddedLength - 4, bitLength >>> 0);
+    view.setUint32(paddedLength - 8, Math.floor(bitLength / 0x100000000));
+    const w = new Uint32Array(64);
+    const rotr = (x,n) => (x >>> n) | (x << (32 - n));
+    for (let offset = 0; offset < paddedLength; offset += 64) {
+      for (let i = 0; i < 16; i++) w[i] = view.getUint32(offset + i * 4);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i-15],7) ^ rotr(w[i-15],18) ^ (w[i-15] >>> 3);
+        const s1 = rotr(w[i-2],17) ^ rotr(w[i-2],19) ^ (w[i-2] >>> 10);
+        w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+      }
+      let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for (let i = 0; i < 64; i++) {
+        const s1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+        const ch = (e & f) ^ (~e & g);
+        const temp1 = (h + s1 + ch + K[i] + w[i]) >>> 0;
+        const s0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (s0 + maj) >>> 0;
+        h=g; g=f; f=e; e=(d+temp1)>>>0; d=c; c=b; b=a; a=(temp1+temp2)>>>0;
+      }
+      h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+      h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+    }
+    const out = new Uint8Array(32), outView = new DataView(out.buffer);
+    [h0,h1,h2,h3,h4,h5,h6,h7].forEach((word,i) => outView.setUint32(i*4, word));
+    return out;
+  }
+  function pbkdf2Sha256Fallback(passwordBytes, salt, iterations) {
+    const key = passwordBytes.length > 64 ? sha256Bytes(passwordBytes) : passwordBytes;
+    const ipad = new Uint8Array(64), opad = new Uint8Array(64);
+    for (let i = 0; i < 64; i++) {
+      const byte = key[i] || 0;
+      ipad[i] = byte ^ 0x36; opad[i] = byte ^ 0x5c;
+    }
+    const hmac = message => {
+      const inner = new Uint8Array(64 + message.length);
+      inner.set(ipad); inner.set(message, 64);
+      const innerHash = sha256Bytes(inner);
+      const outer = new Uint8Array(96);
+      outer.set(opad); outer.set(innerHash, 64);
+      return sha256Bytes(outer);
+    };
+    const first = new Uint8Array(salt.length + 4);
+    first.set(salt); new DataView(first.buffer).setUint32(salt.length, 1);
+    let u = hmac(first);
+    const result = new Uint8Array(u);
+    for (let i = 1; i < iterations; i++) {
+      u = hmac(u);
+      for (let j = 0; j < result.length; j++) result[j] ^= u[j];
+    }
+    return result;
+  }
+  async function deriveLocalPassword(password, salt, iterations) {
+    const passwordBytes = new TextEncoder().encode(String(password || ''));
+    if (window.crypto?.subtle) {
+      const key = await window.crypto.subtle.importKey('raw', passwordBytes, 'PBKDF2', false, ['deriveBits']);
+      const bits = await window.crypto.subtle.deriveBits(
+        {name:'PBKDF2', hash:'SHA-256', salt, iterations}, key, 256);
+      return new Uint8Array(bits);
+    }
+    return pbkdf2Sha256Fallback(passwordBytes, salt, iterations);
+  }
+  async function hashLocalPassword(password) {
+    const iterations = window.crypto?.subtle ? 210000 : 20000;
+    const salt = new Uint8Array(16);
+    window.crypto.getRandomValues(salt);
+    const hash = await deriveLocalPassword(password, salt, iterations);
+    return `pbkdf2-sha256$${iterations}$${bytesToBase64(salt)}$${bytesToBase64(hash)}`;
+  }
+  async function verifyLocalPassword(account, password) {
+    const stored = String(account?.passwordHash || '');
+    const match = stored.match(/^pbkdf2-sha256\$(\d+)\$([a-z0-9+/=]+)\$([a-z0-9+/=]+)$/i);
+    if (match) {
+      const iterations = Math.min(600000, Math.max(1000, Number(match[1]) || 0));
+      try {
+        const actual = await deriveLocalPassword(password, base64ToBytes(match[2]), iterations);
+        return timingSafeEqual(actual, base64ToBytes(match[3]));
+      } catch { return false; }
+    }
+    // 구버전 평문은 로그인 성공 시 즉시 해시로 교체합니다.
+    return !!account?.password && account.password === password;
+  }
+  async function migrateLocalPasswords() {
+    const initial = storage.get('accounts', {});
+    for (const [email, raw] of Object.entries(initial || {})) {
+      if (!raw?.password) continue;
+      const passwordHash = raw.passwordHash || await hashLocalPassword(raw.password);
+      // 해시 계산 중 다른 동기화가 계정을 바꿨을 수 있어 최신 값을 다시 읽어 병합합니다.
+      const latest = storage.get('accounts', {});
+      const current = latest[email];
+      if (!current) continue;
+      latest[email] = {...normalizeAccount(current),
+        passwordHash: current.passwordHash || passwordHash};
+      storage.set('accounts', latest);
+    }
+  }
   const formatPhone = value => {
     const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
     if (digits.length <= 3) return digits;
@@ -2860,6 +3008,8 @@
       actorName: row.actor_name || row.actorName || '',
       bankName: row.bank_name || row.bankName || '',
       accountNumber: row.account_number || row.accountNumber || '',
+      accountNumberLast4: String(row.account_number_last4 || row.accountNumberLast4 ||
+        String(row.account_number || row.accountNumber || '').replace(/\D/g, '').slice(-4)),
       accountHolder: row.account_holder || row.accountHolder || '',
       consentPublic: row.consent_public ?? row.consentPublic ?? true,
       isActive: row.is_active ?? row.isActive ?? true,
@@ -2890,9 +3040,24 @@
   }
   const isMyActor = actor => !!actor && (myCustomActors().some(a => a.id === actor.id)
     || myClaimedActor()?.id === actor.id);
+  function maskDonationAccountForLocal(account) {
+    if (!account) return account;
+    const digits = String(account.accountNumber || '').replace(/\D/g, '');
+    return {...account, accountNumber: '',
+      accountNumberLast4: account.accountNumberLast4 || digits.slice(-4),
+      registered: true};
+  }
+  function migrateLocalDonationAccounts() {
+    const all = localDonationAccounts();
+    let changed = false;
+    Object.entries(all || {}).forEach(([key, account]) => {
+      if (account?.accountNumber) { all[key] = maskDonationAccountForLocal(account); changed = true; }
+    });
+    if (changed) storage.set('donationAccounts', all);
+  }
   function saveLocalDonationAccount(account) {
     const all = localDonationAccounts();
-    if (account) all[account.actorKey] = account;
+    if (account) all[account.actorKey] = maskDonationAccountForLocal(account);
     storage.set('donationAccounts', all);
     if (account) donationAccountCache[account.actorKey] = account;
   }
@@ -2917,7 +3082,7 @@
     }
     if (!account) {
       const local = normalizeDonationAccount(localDonationAccounts()[actor.id]);
-      if (local && local.isActive && local.consentPublic) account = local;
+      if (local && local.isActive && local.consentPublic) account = {actorKey: actor.id, registered: true};
     }
     donationAccountCache[actor.id] = account;
     return account;
@@ -3010,7 +3175,7 @@
         <label class="form-field"><span>은행명</span>
           <input class="field don-bank" type="text" maxlength="30" placeholder="예: 국민은행" value="${esc(account?.bankName || '')}" required></label>
         <label class="form-field"><span>계좌번호</span>
-          <input class="field don-number" type="password" inputmode="numeric" maxlength="30" autocomplete="off" placeholder="숫자와 - 만 입력" value="${esc(account?.accountNumber || '')}" required></label>
+          <input class="field don-number" type="password" inputmode="numeric" maxlength="30" autocomplete="off" placeholder="${account ? `등록됨${account.accountNumberLast4 ? ` · 끝자리 ${esc(account.accountNumberLast4)}` : ''} · 변경 시 새 계좌번호 입력` : '숫자와 - 만 입력'}" value="" ${account ? '' : 'required'}></label>
         <label class="form-field"><span>예금주</span>
           <input class="field don-holder" type="text" maxlength="30" placeholder="예: 홍길동" value="${esc(account?.accountHolder || '')}" required></label>
       </div>
@@ -3041,6 +3206,13 @@
         const consent = form.querySelector('.don-consent').checked;
         if (!actor) { err.textContent = '배우 프로필을 찾을 수 없습니다.'; return; }
         if (!bankName || !accountHolder) { err.textContent = '은행명과 예금주를 입력해주세요.'; return; }
+        const existingForCheck = myDonationAccountFor(actor);
+        if (!accountNumber && existingForCheck
+            && bankName === (existingForCheck.bankName || '')
+            && accountHolder === (existingForCheck.accountHolder || '')) {
+          toast('정산 계좌가 이미 등록돼 있습니다. 전체 계좌번호는 이 기기에 보관하지 않아요.');
+          return;
+        }
         if (!/^[0-9-]{8,30}$/.test(accountNumber) || accountNumber.replace(/\D/g, '').length < 8) {
           err.textContent = '계좌번호를 숫자와 - 로 정확히 입력해주세요.'; return;
         }
@@ -3196,6 +3368,10 @@
     if (overlay) closeOneOverlay(overlay);
   }
   async function copyDonationAccount(account) {
+    if (!account?.accountNumber) {
+      toast('전체 계좌번호는 이 기기에 보관하지 않아 복사할 수 없습니다.');
+      return;
+    }
     const text = `${account.bankName} ${account.accountNumber} ${account.accountHolder}`;
     try {
       await navigator.clipboard.writeText(text);
@@ -3997,7 +4173,7 @@
       }
       const accounts = storage.get('accounts', {});
       const account = accountFromProfile(profile, authUser, accounts[authUser.email] || options.fallback || {});
-      accounts[account.email] = {...account, password: accounts[account.email]?.password || ''};
+      accounts[account.email] = {...account, passwordHash: accounts[account.email]?.passwordHash || ''};
       storage.set('accounts', accounts);
       const remember = options.remember ?? autoLoginEnabled();
       setUser(sessionFromAccount(account), remember);
@@ -4220,7 +4396,8 @@
       if (accounts[step1.email]) { setSignupStep(1); setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.'); return; }
       const now = new Date().toISOString();
       const account = normalizeAccount({
-        name:step1.name, nickname:step1.nickname, email:step1.email, password:step1.password,
+        name:step1.name, nickname:step1.nickname, email:step1.email,
+        passwordHash: await hashLocalPassword(step1.password),
         birthdate:step2.birthdate, gender:step2.gender, phone:step2.phone, region:step2.region,
         interestTypes:step2.interestTypes, interests:[], avatar:'', role:isAdminEmail(step1.email) ? 'admin' : 'member',
         memberType:step2.memberType, companyName:step2.companyName,
@@ -4300,7 +4477,7 @@
       setFieldError('authEmail', '삭제된 계정입니다. 다시 이용하려면 새로 회원가입해주세요.');
       return;
     }
-    if (account && account.password !== password) {
+    if (account && !await verifyLocalPassword(account, password)) {
       const rec = recordLoginFail(email);
       setFieldError('authPassword', rec.count >= LOGIN_FAIL_LIMIT
         ? '로그인 시도가 많아 5분간 잠겼습니다. 잠시 후 다시 시도해주세요.'
@@ -4311,9 +4488,15 @@
     const name = account ? displayNameOf(account) : email.split('@')[0];
     const isNewLocalAccount = !account;
     if (!account) {
-      accounts[email] = normalizeAccount({name, nickname:name, email, password, role:isAdminEmail(email) ? 'admin' : 'member', createdAt:new Date().toISOString()});
+      accounts[email] = normalizeAccount({name, nickname:name, email,
+        passwordHash: await hashLocalPassword(password),
+        role:isAdminEmail(email) ? 'admin' : 'member', createdAt:new Date().toISOString()});
       storage.set('accounts',accounts);
       initializeNewMemberRecords(email);
+    } else if (account.password && !account.passwordHash) {
+      accounts[email] = {...normalizeAccount(account),
+        passwordHash: await hashLocalPassword(password)};
+      storage.set('accounts',accounts);
     }
     setUser(sessionFromAccount(accounts[email]), $('#rememberMe').checked);
     toast(`${name}님, 로그인되었습니다.`);
@@ -5597,17 +5780,7 @@
   const actorStyleCache = {};   // actorId -> 꾸미기 설정
   const actorStyleDbState = {}; // actorId -> 'ok' | 'unavailable'
   const localActorStyles = () => storage.get('actorPageStyles', {});
-  const safeHttpsUrl = value => {
-    const v = String(value || '').trim();
-    if (!v) return '';
-    try { const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`);
-      return u.protocol === 'https:' ? u.href : ''; } catch { return ''; }
-  };
-  const safeImageSrc = value => {
-    const v = String(value || '').trim();
-    if (/^data:image\/(jpeg|png|webp|gif);base64,/.test(v)) return v;
-    return safeHttpsUrl(v);
-  };
+  const safeHttpsUrl = safeExternalUrl;
   function normalizeActorStyle(raw = {}) {
     const theme = ACTOR_THEMES[raw.theme] ? raw.theme : 'purple';
     const accent = /^#[0-9a-f]{6}$/i.test(raw.accent || '') ? raw.accent : ACTOR_THEMES[theme].accent;
@@ -5921,7 +6094,7 @@
     });
     const views = workViews(); views[id] = (Number(views[id]) || 0) + 1; personalSet('workViews', views);
     const extra = SHOW_INFO[id] || {};
-    const ticketUrl = show.ticketUrl || extra.ticketUrl || '';
+    const ticketUrl = safeExternalUrl(show.ticketUrl || extra.ticketUrl || '');
     const fav = favorites().includes(id);
     const isEnded = workStatus(show) === 'ended';
     const prices = (extra.prices && extra.prices.length) ? extra.prices
@@ -5987,7 +6160,7 @@
     const discountList = (extra.discounts||[]).length
       ? `<ul class="detail-list">${extra.discounts.map(d=>`<li>${d}</li>`).join('')}</ul>` : '';
     const realtimeBtn = ticketUrl
-      ? `<a class="btn btn-primary" href="${ticketUrl}" target="_blank" rel="noopener noreferrer">${show.isMovie?'극장에서 상영시간·좌석 확인':'NOL 티켓에서 실시간 잔여석 확인'} ↗</a>` : '';
+      ? `<a class="btn btn-primary" href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer">${show.isMovie?'극장에서 상영시간·좌석 확인':'NOL 티켓에서 실시간 잔여석 확인'} ↗</a>` : '';
     const reserveSection = isEnded ? `<section class="detail-section" id="detailReserve"><h3>${show.isMovie?'종영된 작품이에요':'공연이 종료된 작품이에요'}</h3>
       <p class="detail-body">${t3(
         `${show.year ? show.year + '년 ' : ''}${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + '에서 ' : ''}${show.isMovie?'상영이 끝난 작품입니다.':'공연이 끝난 작품입니다.'} 관람하셨다면 기록으로 남겨보세요.`,
@@ -6125,7 +6298,7 @@
     heroSlideIds = ids; heroIndex = 0;
     slidesEl.innerHTML = works.map((w, i) => `
       <article class="hero-slide${i === 0 ? ' active' : ''}" data-hero-slide="${esc(w.id)}" aria-hidden="${i !== 0}">
-        <img class="hero-bg" src="${esc(w.poster || '')}" alt="${esc(w.title)} 포스터" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
+        <img class="hero-bg" src="${esc(w.heroImage || w.poster || '')}" alt="${esc(w.title)} 공연 장면" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
         <div class="hero-content">
           <span class="hero-badge">${esc(workStatusLabel(w))} · ${esc(genreById(w.genre).name)} ${esc(w.type)}</span>
           <h1>${esc(w.title)}${w.subtitle ? `<small>${esc(String(w.subtitle).toUpperCase())}</small>` : ''}</h1>
@@ -7635,7 +7808,7 @@
           profileRows.forEach(profile => {
             if (profile.email && !isDeletedAccount(profile.email, profile.id)) accounts[profile.email] = {
               ...accountFromProfile(profile, null, accounts[profile.email] || {}),
-              password: accounts[profile.email]?.password || ''
+              passwordHash: accounts[profile.email]?.passwordHash || ''
             };
           });
           storage.set('accounts', accounts);
@@ -7917,31 +8090,66 @@ ${parts}
     }));
     $('#adminExportBtn')?.addEventListener('click', () => {
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
+      const redactSecrets = value => {
+        if (Array.isArray(value)) return value.map(redactSecrets);
+        if (!value || typeof value !== 'object') return value;
+        return Object.fromEntries(Object.entries(value)
+          .filter(([key]) => !['password','passwordHash','accountNumber','account_number'].includes(key))
+          .map(([key, item]) => [key, redactSecrets(item)]));
+      };
       const entries = {};
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key.startsWith('sceneup:')) entries[key] = localStorage.getItem(key);
+        if (!key || !key.startsWith('sceneup:')) continue;
+        const raw = localStorage.getItem(key);
+        try { entries[key] = JSON.stringify(redactSecrets(JSON.parse(raw))); }
+        catch { entries[key] = raw; }
       }
-      const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(), entries}, null, 2)], {type:'application/json'});
+      const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(),
+        secretsRedacted:true, entries}, null, 2)], {type:'application/json'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = `sceneup-data-${new Date().toISOString().slice(0,10)}.json`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast('씬업 데이터를 JSON 파일로 내보냈습니다.');
+      toast('비밀번호와 계좌번호를 제외하고 씬업 데이터를 내보냈습니다.');
     });
     $('#adminImportFile')?.addEventListener('change', e => {
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       const file = e.target.files && e.target.files[0]; if (!file) return;
+      if (file.size > 10 * 1024 * 1024) {
+        const err = $('#adminImportError'); if (err) err.textContent = '10MB 이하 JSON 파일만 가져올 수 있습니다.';
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
           const entries = parsed.entries || parsed;
-          const keys = Object.keys(entries || {}).filter(k => k.startsWith('sceneup:'));
-          if (!keys.length) throw new Error('no sceneup keys');
-          if (!confirm(`씬업 데이터 ${keys.length}개 항목을 가져와 현재 데이터를 덮어쓸까요?`)) return;
-          keys.forEach(k => localStorage.setItem(k, typeof entries[k] === 'string' ? entries[k] : JSON.stringify(entries[k])));
+          if (!entries || typeof entries !== 'object' || Array.isArray(entries)) throw new Error('invalid entries');
+          const keys = Object.keys(entries).filter(k =>
+            /^sceneup:[a-zA-Z0-9:_-]{1,80}$/.test(k)
+            && !['sceneup:user','sceneup:autoLogin'].includes(k)
+            && String(typeof entries[k] === 'string' ? entries[k] : JSON.stringify(entries[k])).length <= 5 * 1024 * 1024);
+          if (!keys.length || keys.length > 200) throw new Error('no valid sceneup keys');
+          const stripSecrets = value => {
+            if (Array.isArray(value)) return value.map(stripSecrets);
+            if (!value || typeof value !== 'object') return value;
+            return Object.fromEntries(Object.entries(value)
+              .filter(([key]) => !['password','passwordHash','accountNumber','account_number'].includes(key))
+              .map(([key, item]) => [key, stripSecrets(item)]));
+          };
+          if (!confirm(`씬업 데이터 ${keys.length}개 항목을 가져와 현재 데이터를 덮어쓸까요?\n로그인 상태와 비밀번호·계좌번호는 가져오지 않습니다.`)) return;
+          keys.forEach(k => {
+            let value = entries[k];
+            try {
+              const parsedValue = typeof value === 'string' ? JSON.parse(value) : value;
+              value = JSON.stringify(stripSecrets(parsedValue));
+            } catch {
+              value = typeof value === 'string' ? value : JSON.stringify(value);
+            }
+            localStorage.setItem(k, value);
+          });
           toast('데이터를 가져왔습니다.'); renderAdmin();
         } catch {
           const err = $('#adminImportError'); if (err) err.textContent = '올바른 씬업 JSON 파일이 아닙니다.';
@@ -7985,7 +8193,7 @@ ${parts}
       return;
     }
     const accounts = storage.get('accounts', {});
-    const account = normalizeAccount(accounts[user.email] || {name:user.realName || user.name, nickname:user.nickname || user.name, email:user.email, password:''});
+    const account = normalizeAccount(accounts[user.email] || {name:user.realName || user.name, nickname:user.nickname || user.name, email:user.email, passwordHash:''});
     const interests = account.interests || user.interests || [];
     const notifications = {shows:true, actors:true, marketing:!!account.marketingConsent, ...(account.notifications || user.notifications || {})};
     let avatarDataUrl = account.avatar || user.avatar || '';
@@ -8139,7 +8347,7 @@ ${parts}
           const verified = await DB.signIn(user.email, currentPassword);
           if (verified.error) { err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return; }
           if (!await DB.updatePassword(newPassword)) { err.textContent = '비밀번호 변경에 실패했습니다. 잠시 후 다시 시도해주세요.'; return; }
-        } else if (currentPassword !== (latestAccount.password || '')) {
+        } else if (!await verifyLocalPassword(latestAccount, currentPassword)) {
           err.textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
         }
       }
@@ -8156,7 +8364,8 @@ ${parts}
         interestTypes:nextInterestTypes,
         interests:nextInterests, notifications:nextNotifications,
         marketingConsent:nextNotifications.marketing,
-        ...(newPassword && !dbLoggedIn() ? {password:newPassword} : {})
+        ...(newPassword && !dbLoggedIn()
+          ? {passwordHash: await hashLocalPassword(newPassword)} : {})
       });
       latestAccounts[user.email] = savedAccount;
       storage.set('accounts', latestAccounts);
@@ -8187,7 +8396,7 @@ ${parts}
         if (verified.error) {
           $('#deleteAccountError').textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
         }
-      } else if ($('#deleteAccountPassword').value !== (latestAccount.password || '')) {
+      } else if (!await verifyLocalPassword(latestAccount, $('#deleteAccountPassword').value)) {
         $('#deleteAccountError').textContent = '현재 비밀번호가 일치하지 않습니다.'; return;
       }
       if (!confirm('정말 회원 탈퇴할까요? 회원 데이터가 삭제됩니다.')) return;
@@ -8659,6 +8868,8 @@ ${parts}
     if (tesseractLoadPromise) return tesseractLoadPromise;
     tesseractLoadPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
+      script.referrerPolicy = 'strict-origin-when-cross-origin';
+      script.crossOrigin = 'anonymous';
       script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
       script.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('ocr-load'));
       script.onerror = () => { tesseractLoadPromise = null; reject(new Error('ocr-load')); };
@@ -9232,9 +9443,10 @@ ${parts}
     });
     $('#upPosterUrl')?.addEventListener('input', e => {
       const url = e.target.value.trim();
-      if (/^https?:\/\//.test(url)) {
+      const safeUrl = safeExternalUrl(url);
+      if (safeUrl) {
         uploadPosterDataUrl = '';
-        $('#upPosterPreview').src = url;
+        $('#upPosterPreview').src = safeUrl;
       }
     });
     $('#upPosterFile')?.addEventListener('change', e => {
@@ -9283,9 +9495,9 @@ ${parts}
       if (!long && fail('줄거리·공연 소개를 입력해주세요.', '#upLong')) return;
       if (!companyName && fail('제작사 이름을 입력해주세요.', '#upCompanyName')) return;
       const ticketUrl = val('#upTicketUrl'), posterUrl = val('#upPosterUrl');
-      if (ticketUrl && !/^https?:\/\//i.test(ticketUrl)
+      if (ticketUrl && !safeExternalUrl(ticketUrl)
           && fail('예매 링크는 https:// 로 시작하게 입력해주세요.', '#upTicketUrl')) return;
-      if (posterUrl && !/^https?:\/\//i.test(posterUrl)
+      if (posterUrl && !safeExternalUrl(posterUrl)
           && fail('포스터 주소는 https:// 로 시작하게 입력해주세요.', '#upPosterUrl')) return;
       const contactEmail = val('#upContactEmail').toLowerCase();
       if (contactEmail && !validEmail(contactEmail)
@@ -9313,11 +9525,11 @@ ${parts}
           subGenre: $$('input[name="upSubGenre"]:checked', form).map(x => x.value),
           startDate, endDate, performanceTime: val('#upPerformanceTime'),
           venue, venueAddress: val('#upVenueAddress'),
-          poster: uploadPosterDataUrl || posterUrl, desc: val('#upDesc'), long,
+          poster: uploadPosterDataUrl || safeExternalUrl(posterUrl), desc: val('#upDesc'), long,
           cast, price: Number(val('#upPrice')) || (prices.length
             ? Math.min(...prices.map(x => x.price || Infinity)) : 0),
           prices, runtime: val('#upRuntime'), grade: val('#upGrade'),
-          ticketUrl, schedule: val('#upSchedule'), notices: val('#upNotices'),
+          ticketUrl: safeExternalUrl(ticketUrl), schedule: val('#upSchedule'), notices: val('#upNotices'),
           companyName, contactName: val('#upContactName'),
           contactPhone: formatPhone(val('#upContactPhone')), contactEmail, credits
         }, existing);
@@ -12047,7 +12259,7 @@ ${parts}
           if (!profile.email || isDeletedAccount(profile.email, profile.id)) return;
           accounts[profile.email] = {
             ...accountFromProfile(profile, null, accounts[profile.email] || {}),
-            password: accounts[profile.email]?.password || ''
+            passwordHash: accounts[profile.email]?.passwordHash || ''
           };
         });
         storage.set('accounts', accounts);
@@ -12180,6 +12392,9 @@ ${parts}
   let initialized = false;
   function init() {
     if (initialized) return; initialized = true;
+    console.warn('[scene up] 개발자 도구에 코드를 붙여넣지 마세요. 계정과 개인정보가 탈취될 수 있습니다.');
+    migrateLocalPasswords().catch(() => {});
+    try { migrateLocalDonationAccounts(); } catch {}
     // AI 버튼은 모든 페이지에서 보여야 하므로 다른 렌더링보다 먼저 띄웁니다.
     initAiPanel();
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
