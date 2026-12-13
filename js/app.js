@@ -2701,7 +2701,7 @@
     const works = [...DATA.shows, ...MOVIES];
     const popularActors = listedActors().slice(0, 24);
     const actorPickHTML = list => list.map(a => `
-      <button type="button" class="taste-actor ${picked.actors.has(a.id) ? 'picked' : ''}" data-taste-actor="${a.id}" aria-pressed="${picked.actors.has(a.id)}">
+      <button type="button" class="taste-actor ${picked.actors.has(a.id) ? 'picked' : ''}" data-taste-actor="${esc(a.id)}" aria-pressed="${picked.actors.has(a.id)}">
         <img src="${esc(a.image)}" alt="" loading="lazy"><span>${esc(a.name)}</span><i class="taste-check">✓</i>
       </button>`).join('');
     overlay.innerHTML = `<div class="taste-card">
@@ -2710,10 +2710,10 @@
       <h2>${esc(user.name)}님, 어떤 작품을 좋아하세요?</h2>
       <p class="muted">좋아하는 작품을 3개 이상 고르면 취향을 분석해 맞춤 공연을 추천해드려요. 장르와 배우도 함께 고를 수 있습니다.</p>
       <h3 class="taste-step">좋아하는 장르</h3>
-      <div class="chips taste-genre-chips">${DATA.genres.map(g => `<button type="button" class="chip ${picked.genres.has(g.id) ? 'active' : ''}" data-taste-genre="${g.id}" aria-pressed="${picked.genres.has(g.id)}">${g.name}</button>`).join('')}</div>
+      <div class="chips taste-genre-chips">${DATA.genres.map(g => `<button type="button" class="chip ${picked.genres.has(g.id) ? 'active' : ''}" data-taste-genre="${esc(g.id)}" aria-pressed="${picked.genres.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>
       <h3 class="taste-step">좋아하는 작품 <span id="tasteWorkCount"></span></h3>
       <div class="taste-work-grid">${works.map(w => `
-        <button type="button" class="taste-work ${picked.works.has(w.id) ? 'picked' : ''}" data-taste-work="${w.id}" aria-pressed="${picked.works.has(w.id)}">
+        <button type="button" class="taste-work ${picked.works.has(w.id) ? 'picked' : ''}" data-taste-work="${esc(w.id)}" aria-pressed="${picked.works.has(w.id)}">
           ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy">` : `<span class="taste-work-fallback" style="${posterStyle(w)}">${esc(w.title)}</span>`}
           <span class="taste-work-title">${esc(w.title)}</span>
           <span class="taste-work-sub">${esc(w.type)} · ${esc(genreById(w.genre).name)}</span>
@@ -3597,26 +3597,29 @@
     clearTimeout(el._timer); el._timer = setTimeout(() => el.classList.remove('show'), 2600);
   }
   function posterInner(show) {
-    if (show.poster) return `<img class="poster-bg" src="${esc(show.poster)}" alt="" aria-hidden="true" loading="lazy"><img class="poster-main" src="${esc(show.poster)}" alt="${esc(show.title)} 포스터" loading="lazy">`;
+    const posterSrc = safeImageSrc(show.poster);
+    if (posterSrc) return `<img class="poster-bg" src="${esc(posterSrc)}" alt="" aria-hidden="true" loading="lazy"><img class="poster-main" src="${esc(posterSrc)}" alt="${esc(show.title)} 포스터" loading="lazy">`;
     return `<span class="poster-fallback"><span class="poster-type">${esc(show.type)} · ${esc(genreById(show.genre).name)}</span>
       <span class="poster-motif">${esc(show.motif || '✦')}</span>
       <span><span class="poster-title">${esc(show.title)}</span><span class="poster-sub">${esc(show.subtitle || '')}</span></span></span>`;
   }
   function posterStyle(show) {
-    const p = show.palette || ['#1c1430','#4c1d95','#c4b5fd'];
-    return `--p1:${p[0]};--p2:${p[1]};--p3:${p[2]}`;
+    const fallback = ['#1c1430','#4c1d95','#c4b5fd'];
+    const p = Array.isArray(show.palette) ? show.palette : fallback;
+    const hex = (v, i) => /^#[0-9a-f]{3,8}$/i.test(String(v || '')) ? v : fallback[i];
+    return `--p1:${hex(p[0],0)};--p2:${hex(p[1],1)};--p3:${hex(p[2],2)}`;
   }
   function showCard(show, rank=false, options={}) {
     const fav = favorites().includes(show.id);
     const foot = show.price
-      ? `<span class="rating">${show.rating ? '★ ' + Number(show.rating).toFixed(1) : show.type}</span><span class="price">${money(show.price)}~</span>`
-      : `<span class="rating">${show.type} · ${show.genreLabel || genreById(show.genre).name}</span><span class="price">${show.rating ? (show.isMovie ? '예매율 ' + show.rating + '%' : '★ ' + Number(show.rating).toFixed(1)) : ''}</span>`;
-    return `<article class="show-card" data-show-card="${show.id}"${options.match != null ? ` data-match="${options.match}"` : ''}>
-      ${rank ? `<span class="rank-badge ${show.rank<=3?'top':''}">${show.rank}</span>` : ''}
-      ${options.match >= 60 ? `<span class="match-badge">취향 일치 ${options.match}%</span>` : ''}
-      <button class="fav-btn ${fav?'active':''}" data-fav="${show.id}" aria-label="${show.title} 찜하기">${fav?'♥':'♡'}</button>
-      <button class="poster" style="${posterStyle(show)}" data-open-show="${show.id}" aria-label="${show.title} 상세 보기">${posterInner(show)}${workStatus(show) !== 'current' ? `<span class="work-badge">${workStatusLabel(show)}</span>` : (show.isMovie ? `<span class="work-badge">${show.status}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}</button>
-      <div class="show-meta"><h3>${show.title}</h3><p>${show.venue || ''}</p><p>${show.date || ''}</p>
+      ? `<span class="rating">${show.rating ? '★ ' + Number(show.rating).toFixed(1) : esc(show.type)}</span><span class="price">${money(show.price)}~</span>`
+      : `<span class="rating">${esc(show.type)} · ${esc(show.genreLabel || genreById(show.genre).name)}</span><span class="price">${show.rating ? (show.isMovie ? '예매율 ' + esc(show.rating) + '%' : '★ ' + Number(show.rating).toFixed(1)) : ''}</span>`;
+    return `<article class="show-card" data-show-card="${esc(show.id)}"${options.match != null ? ` data-match="${Number(options.match) || 0}"` : ''}>
+      ${rank ? `<span class="rank-badge ${show.rank<=3?'top':''}">${esc(show.rank)}</span>` : ''}
+      ${options.match >= 60 ? `<span class="match-badge">취향 일치 ${Number(options.match) || 0}%</span>` : ''}
+      <button class="fav-btn ${fav?'active':''}" data-fav="${esc(show.id)}" aria-label="${esc(show.title)} 찜하기">${fav?'♥':'♡'}</button>
+      <button class="poster" style="${posterStyle(show)}" data-open-show="${esc(show.id)}" aria-label="${esc(show.title)} 상세 보기">${posterInner(show)}${workStatus(show) !== 'current' ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.isMovie ? `<span class="work-badge">${esc(show.status)}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}</button>
+      <div class="show-meta"><h3>${esc(show.title)}</h3><p>${esc(show.venue || '')}</p><p>${esc(show.date || '')}</p>
       <div class="show-foot">${foot}</div>${options.reason ? `<p class="recommend-reason">✦ ${esc(options.reason)}</p>` : ''}${options.showViews ? `<p class="work-views">조회 ${Number(workViews()[show.id]) || 0}회 · ${workStatusLabel(show)}</p>` : ''}</div>
     </article>`;
   }
@@ -4830,7 +4833,7 @@
       return `<div class="seat-zone">${rowsFor(GRADE_COLORS[i%GRADE_COLORS.length], rows, cols)}</div>`;
     }).join('');
     const legend = grades.map((g,i)=>
-      `<span class="seat-legend-item"><span class="seat-swatch" style="background:${GRADE_COLORS[i%GRADE_COLORS.length]}"></span>${g.grade}${g.price?` · ${money(g.price)}`:''}</span>`).join('');
+      `<span class="seat-legend-item"><span class="seat-swatch" style="background:${GRADE_COLORS[i%GRADE_COLORS.length]}"></span>${esc(g.grade)}${g.price?` · ${money(g.price)}`:''}</span>`).join('');
     return `<div class="seat-map" aria-label="좌석 배치도 예시">
       <div class="seat-stage">STAGE · 무대</div>${zones}
       <div class="seat-legend">${legend}</div>
@@ -4909,8 +4912,9 @@
     return body ? `<section class="detail-section"><h3>${title}</h3>${body}</section>` : '';
   }
   function infoGrid(rows) {
+    // 값은 제작사·회원 입력이 섞이므로 여기서 이스케이프합니다. 호출부는 원문을 넘깁니다.
     const items = rows.filter(([,v])=>v);
-    return items.length ? `<div class="detail-info">${items.map(([k,v])=>`<div><span>${k}</span>${v}</div>`).join('')}</div>` : '';
+    return items.length ? `<div class="detail-info">${items.map(([k,v])=>`<div><span>${esc(k)}</span>${esc(v)}</div>`).join('')}</div>` : '';
   }
   function venueSectionHTML(show, extra) {
     const venue = show.venue || '';
@@ -5538,10 +5542,10 @@
           'This work is not registered in the scene up database yet.',
           'まだscene upの作品データベースに登録されていない作品です。')}</p>
         ${infoGrid([
-          ['배우', esc(cleanActorName)],
-          ['배역', cleanPart ? `${esc(cleanPart)} 역` : ''],
-          ['연도', esc(cleanYear)],
-          ['분야', esc(i18nWord(cleanCategory))],
+          ['배우', cleanActorName],
+          ['배역', cleanPart ? `${cleanPart} 역` : ''],
+          ['연도', cleanYear],
+          ['분야', i18nWord(cleanCategory)],
           ['작품 정보 상태', t3('정보 준비 중', 'Details coming soon', '情報準備中')]
         ])}
         <section class="detail-section unregistered-work-notice">
@@ -6224,14 +6228,14 @@
       ['가격', minPrice && isFinite(minPrice) ? `${money(minPrice)}~` : '']
     ];
     const notices = [
-      ...(extra.ticketOpen ? [`<li><strong>티켓 오픈</strong> ${extra.ticketOpen}</li>`] : []),
-      ...((extra.notices||[]).map(n=>`<li>${n}</li>`))
+      ...(extra.ticketOpen ? [`<li><strong>티켓 오픈</strong> ${esc(extra.ticketOpen)}</li>`] : []),
+      ...((extra.notices||[]).map(n=>`<li>${esc(n)}</li>`))
     ].join('');
     const synopsis = extra.synopsis || show.long || show.desc || '';
     const casting = (extra.casting && extra.casting.length) ? extra.casting
       : (show.cast||[]).map(name=>({name}));
     const priceTable = prices.length ? `<div class="price-table">${prices.map((p,i)=>
-      `<div class="price-row"><span class="seat-swatch" style="background:${GRADE_COLORS[i%GRADE_COLORS.length]}"></span><span class="price-grade">${p.grade}</span><strong>${p.price?money(p.price):'예매처 확인'}</strong></div>`).join('')}</div>` : '';
+      `<div class="price-row"><span class="seat-swatch" style="background:${GRADE_COLORS[i%GRADE_COLORS.length]}"></span><span class="price-grade">${esc(p.grade)}</span><strong>${p.price?money(p.price):'예매처 확인'}</strong></div>`).join('')}</div>` : '';
     const guideRows = show.isMovie ? [
       ['상영 일시', extra.performanceTime],
       ['감독', extra.director || show.director],
@@ -6267,10 +6271,10 @@
     const realtimeBtn = ticketUrl
       ? `<a class="btn btn-primary" href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer">${show.isMovie?'극장에서 상영시간·좌석 확인':'NOL 티켓에서 실시간 잔여석 확인'} ↗</a>` : '';
     const reserveSection = isEnded ? `<section class="detail-section" id="detailReserve"><h3>${show.isMovie?'종영된 작품이에요':'공연이 종료된 작품이에요'}</h3>
-      <p class="detail-body">${t3(
+      <p class="detail-body">${esc(t3(
         `${show.year ? show.year + '년 ' : ''}${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + '에서 ' : ''}${show.isMovie?'상영이 끝난 작품입니다.':'공연이 끝난 작품입니다.'} 관람하셨다면 기록으로 남겨보세요.`,
         `This ${show.isMovie ? 'movie has finished its run' : 'show has ended'}${show.date ? ` (${show.date})` : ''}${show.venue ? ` at ${show.venue}` : ''}. If you saw it, save it as a viewing record.`,
-        `${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + 'で' : ''}${show.isMovie ? '上映が終了した作品です。' : '公演が終了した作品です。'}観覧した場合は記録に残してみてください。`)}</p>
+        `${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + 'で' : ''}${show.isMovie ? '上映が終了した作品です。' : '公演が終了した作品です。'}観覧した場合は記録に残してみてください。`))}</p>
       <div class="reserve-row"><input class="field" id="watchedDetailDate" type="date" aria-label="관람 날짜"><select class="field" id="watchedDetailRating" aria-label="별점"><option value="">별점 선택</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
       <div class="detail-actions">
         <button class="btn btn-purple" id="watchedDetailBtn">관람 기록 등록</button>
@@ -6631,7 +6635,7 @@
       const todayItems = personalized
         ? personalizedWorks(todayPool, profile, true).slice(0,5)
         : ranked.slice(1,6).map(work=>({work, match:null}));
-      todayList.innerHTML = todayItems.map(({work:s, match})=>`<button class="today-item" data-open-show="${s.id}"${match != null ? ` data-match="${match}"` : ''}><span class="today-rank">${s.rank||''}</span><span><h3>${s.title}${match >= 60 ? `<span class="match-chip">취향 일치 ${match}%</span>` : ''}</h3><p>${s.venue||''} · ${genreById(s.genre).name} · ${s.date||''}</p></span></button>`).join('');
+      todayList.innerHTML = todayItems.map(({work:s, match})=>`<button class="today-item" data-open-show="${esc(s.id)}"${match != null ? ` data-match="${Number(match) || 0}"` : ''}><span class="today-rank">${esc(s.rank||'')}</span><span><h3>${esc(s.title)}${match >= 60 ? `<span class="match-chip">취향 일치 ${Number(match) || 0}%</span>` : ''}</h3><p>${esc(s.venue||'')} · ${esc(genreById(s.genre).name)} · ${esc(s.date||'')}</p></span></button>`).join('');
     }
     const topGrid = $('#topGrid');
     if (topGrid) topGrid.innerHTML = personalizedWorks(ranked.slice(0,10), profile, personalized)
@@ -10296,7 +10300,7 @@ ${parts}
       const sort = $('#reviewSort').value; let list=[...reviews()];
       if(sort==='old') list.reverse();
       if(sort==='name') list.sort((a,b)=>(workById(a.showId)?.title||'').localeCompare(workById(b.showId)?.title||'','ko'));
-      $('#reviewList').innerHTML = list.length ? list.map(r=>`<div class="list-item"><div><h3>${esc(workById(r.showId)?.title||'공연')}</h3><p>${esc(r.text)}</p><p>${esc(r.date)}</p></div><button class="btn btn-small btn-danger" data-delete-review="${r.id}">삭제</button></div>`).join('') : '<div class="empty-state"><span class="e-icon">✎</span><p>작성한 후기가 없습니다.</p></div>';
+      $('#reviewList').innerHTML = list.length ? list.map(r=>`<div class="list-item"><div><h3>${esc(workById(r.showId)?.title||'공연')}</h3><p>${esc(r.text)}</p><p>${esc(r.date)}</p></div><button class="btn btn-small btn-danger" data-delete-review="${esc(r.id)}">삭제</button></div>`).join('') : '<div class="empty-state"><span class="e-icon">✎</span><p>작성한 후기가 없습니다.</p></div>';
       $$('[data-delete-review]').forEach(btn=>btn.addEventListener('click',()=>{const target=reviews().find(r=>r.id===btn.dataset.deleteReview);const dbId=target?.dbId||(isDbId(target?.id)?target.id:'');if(dbLoggedIn()&&dbId)dbPush(DB.deleteReview(dbId));personalSet('reviews',reviews().filter(r=>r.id!==btn.dataset.deleteReview));renderReviews();toast('후기를 삭제했습니다.');}));
     };
     renderReviews(); $('#reviewSort').addEventListener('change',renderReviews);
