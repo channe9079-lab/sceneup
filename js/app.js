@@ -246,7 +246,7 @@
     '배우 회원입니다. 가입 후 배우 등록 신청으로 프로필을 공개할 수 있어요.':['For actors. After signing up, apply to publish your actor profile.','俳優会員です。登録後、俳優登録申請でプロフィールを公開できます。'],
     '공연을 만드는 제작사 회원입니다. 소속을 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다.':['For production companies. State your company when signing up; show uploads are reviewed by an admin before publishing.','公演を制作する制作会社向けです。所属を明記して登録し、公演アップロードは管理者の承認後に公開されます。'],
     '제작사 정보':['Production company info','制作会社情報'],
-    '소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 공연 업로드는 누구나 신청할 수 있고, 관리자 승인 후 공개됩니다.':['State your production company when signing up. Anyone can submit a show; it is published after admin approval.','所属制作会社を明記して登録してください。公演は誰でも申請でき、管理者の承認後に公開されます。'],
+    '소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 공연 업로드는 제작사 회원만 신청할 수 있고, 관리자 승인 후 공개됩니다.':['State your production company when signing up. Only production-company members can submit a show; it is published after admin approval.','所属制作会社を明記して登録してください。公演は制作会社会員のみ申請でき、管理者の承認後に公開されます。'],
     '제작사명':['Company name','制作会社名'], '담당자 이름':['Contact name','担当者名'],
     '담당자 연락처':['Contact phone','担当者連絡先'], '담당자':['Contact person','担当者'],
     '제작사 이메일':['Company email','制作会社メール'], '웹사이트':['Website','ウェブサイト'],
@@ -346,7 +346,9 @@
     '배우 등록 신청하기':['Apply for actor registration','俳優登録を申請する'],
     '제작사 공연을 업로드하세요. 공연 일시·장소·시간, 출연 배우와 제작진까지 입력하면 관리자 승인 후 공개됩니다.':['Upload a show. Enter the date, venue, time, cast, and crew — it will be published after admin approval.','公演をアップロードしてください。日時・場所・時間、出演俳優と制作陣まで入力すると、管理者の承認後に公開されます。'],
     '로그인해주세요':['Please log in','ログインしてください'],
-    '공연 업로드는 로그인한 누구나 신청할 수 있습니다. 신청한 공연은 관리자 승인 후 공개됩니다.':['Anyone who is logged in can submit a show. Submitted shows are published after admin approval.','ログインした誰でも公演を申請できます。申請した公演は管理者の承認後に公開されます。'],
+    '공연 업로드는 제작사 회원만 신청할 수 있습니다. 신청한 공연은 관리자 승인 후 공개됩니다.':['Only production-company members can submit a show. Submitted shows are published after admin approval.','公演は制作会社会員のみ申請できます。申請した公演は管理者の承認後に公開されます。'],
+    '제작사 회원만 가능해요':['Production-company members only','制作会社会員のみ利用できます'],
+    '공연 업로드는 제작사로 회원가입한 회원에게만 열려 있습니다.':['Show upload is open only to members who signed up as a production company.','公演アップロードは制作会社として登録した会員のみ利用できます。'],
     '회원가입':['Sign up','会員登録'],
     '공연 업로드':['Upload a show','公演アップロード'],
     '신청한 공연은 관리자 승인 후 홈·장르·검색에 공개됩니다.':['Submitted shows appear on Home, Genres, and Search after admin approval.','申請した公演は管理者の承認後、ホーム・ジャンル・検索に公開されます。'],
@@ -397,7 +399,7 @@
     '한 줄에 하나씩 예: 조연출 홍길동':['One per line, e.g. Assistant director Hong Gil-dong','1行に1つずつ 例：演出助手 ホン・ギルドン'],
     '예: 90000':['e.g. 90000','例：90000'],
     '포인트':['Points','ポイント'], '제작사 · 내 공연':['My shows','私の公演'],
-    '누구나 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.':['Anyone can submit a show from Upload; it is published after admin approval.','誰でもUploadから公演を申請でき、管理者の承認後に公開されます。'],
+    '제작사 회원만 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.':['Only production-company members can submit a show from Upload; it is published after admin approval.','制作会社会員のみUploadから公演を申請でき、管理者の承認後に公開されます。'],
     '가입할 때 고른 작품·장르·배우와 찜·최애·관람·조회·검색 기록을 분석한 결과입니다. 메인 페이지 추천에 반영됩니다.':['Based on the works, genres, and actors you picked at signup, plus saves, favorites, viewing, browsing, and search history. It shapes recommendations on the home page.','登録時に選んだ作品・ジャンル・俳優と、保存・お気に入り・観覧・閲覧・検索記録を分析した結果です。メインページのおすすめに反映されます。'],
     '아직 취향 데이터가 없어요. 좋아하는 작품을 골라보세요.':['No taste data yet. Pick some works you like.','まだ好みデータがありません。好きな作品を選んでみてください。'],
     '아직 취향 데이터가 없어요. 좋아하는 작품을 고르거나, 찜·관람·검색 기록이 쌓이면 취향이 만들어져요.':['No taste data yet. Pick works you like, or your taste will form as saves, viewing, and search history build up.','まだ好みデータがありません。好きな作品を選ぶか、保存・観覧・検索記録が積み重なると好みが作られます。'],
@@ -759,7 +761,7 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132115`;
+      script.src = `${base}js/i18n-content.js?v=202612132120`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -1669,9 +1671,9 @@
     : ['pending','approved','rejected'].includes(account?.producerStatus) ? account.producerStatus : 'pending';
   const producerStatusLabel = account => ({pending:'제작사 승인 검토 중',
     approved:'제작사 승인됨', rejected:'제작사 승인 반려'}[producerStatusOf(account)] || '');
-  // 공연 업로드는 제작사 승인 여부와 상관없이 로그인한 누구나 신청할 수 있습니다.
-  // 신청한 공연은 관리자 승인 후에만 공개됩니다.
-  const canUploadShow = (user = getUser()) => !!user;
+  // 공연 업로드는 제작사로 회원가입한 회원에게만 보입니다(관리자 제외).
+  // 제작사 승인 검토 중이어도 가입 유형이 제작사면 보이고, 신청한 공연은 관리자 승인 후에만 공개됩니다.
+  const canUploadShow = (user = getUser()) => isProducerUser(user);
   const normalizeAccount = (account = {}) => ({
     id:'', name:'', nickname:'', email:'', password:'', role:'member', avatar:'',
     memberType:'general', companyName:'', companyContactName:'', companyPhone:'',
@@ -3408,7 +3410,7 @@
           <div class="auth-step" id="authSignupStep2" hidden>
             <section class="producer-signup-fields" id="producerSignupFields" hidden aria-label="제작사 정보">
               <div class="producer-signup-head"><strong>제작사 정보</strong>
-                <span>소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 공연 업로드는 누구나 신청할 수 있고, 관리자 승인 후 공개됩니다.</span></div>
+                <span>소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 공연 업로드는 제작사 회원만 신청할 수 있고, 관리자 승인 후 공개됩니다.</span></div>
               <div class="auth-grid">
                 <label class="form-field"><span>제작사명 <em class="req">*</em></span>
                   <input class="field" id="signupCompanyName" type="text" placeholder="예: 씬업컴퍼니" maxlength="60" autocomplete="organization">
@@ -6975,7 +6977,7 @@
       const decided = producers.filter(a => producerStatusOf(a) !== 'pending');
       return `<section class="panel admin-panel"><div class="panel-head"><h2>제작사 가입 승인</h2>
         <span class="count">대기 ${pending.length}건 · 전체 ${producers.length}곳</span></div>
-        <p class="panel-note">소속 제작사를 밝히고 가입한 회원을 확인해 승인하세요. 공연 업로드는 누구나 신청할 수 있으며, 승인 여부는 제작사 표시 기준입니다.</p>
+        <p class="panel-note">소속 제작사를 밝히고 가입한 회원을 확인해 승인하세요. 공연 업로드는 제작사 회원에게만 보이며, 승인 여부는 제작사 표시 기준입니다.</p>
         ${pending.length ? pending.map(producerApprovalItemHTML).join('')
           : '<div class="empty-state"><span class="e-icon">✓</span><p>승인 대기 중인 제작사가 없습니다.</p></div>'}
         </section>
@@ -8631,9 +8633,13 @@ ${parts}
     const user = getUser();
     if (!user) return `<section class="panel producer-gate">
       <p class="eyebrow">Upload</p><h2>로그인해주세요</h2>
-      <p>공연 업로드는 로그인한 누구나 신청할 수 있습니다. 신청한 공연은 관리자 승인 후 공개됩니다.</p>
+      <p>공연 업로드는 제작사 회원만 신청할 수 있습니다. 신청한 공연은 관리자 승인 후 공개됩니다.</p>
       <div class="complete-actions"><button class="btn btn-purple" type="button" id="uploadLoginBtn">로그인</button>
       <button class="btn btn-ghost" type="button" id="uploadSignupBtn">회원가입</button></div></section>`;
+    if (!canUploadShow(user)) return `<section class="panel producer-gate">
+      <p class="eyebrow">Upload</p><h2>제작사 회원만 가능해요</h2>
+      <p>공연 업로드는 제작사로 회원가입한 회원에게만 열려 있습니다.</p>
+      <div class="complete-actions"><a class="btn btn-purple" href="mypage.html">마이페이지로</a></div></section>`;
     return '';
   }
   function showApplicationItemHTML(app, mode = 'mine') {
@@ -8659,15 +8665,15 @@ ${parts}
     </article>`;
   }
   function producerPanelHTML() {
-    const user = getUser(); if (!user) return '';
+    const user = getUser(); if (!canUploadShow(user)) return '';
     const st = producerStatusOf(user);
     const mine = myShowApplications();
     return `<section class="panel producer-panel" id="producerPanel">
       <div class="panel-head"><div><p class="eyebrow">Upload</p><h2>내 공연</h2></div>
       ${st ? `<span class="status-badge status-${st}">${esc(producerStatusLabel(user))}</span>` : ''}</div>
-      <p class="panel-note">${user.companyName ? `${esc(user.companyName)}${user.companyContactName ? ` · 담당 ${esc(user.companyContactName)}` : ''} · ` : ''}누구나 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.</p>
+      <p class="panel-note">${user.companyName ? `${esc(user.companyName)}${user.companyContactName ? ` · 담당 ${esc(user.companyContactName)}` : ''} · ` : ''}제작사 회원만 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.</p>
       <div class="complete-actions producer-panel-actions">
-        <a class="btn ${canUploadShow(user) ? 'btn-purple' : 'btn-ghost'}" href="upload.html">Upload · 공연 업로드</a>
+        <a class="btn btn-purple" href="upload.html">Upload · 공연 업로드</a>
         <span class="count">등록 신청 ${mine.length}건</span>
       </div>
       ${mine.length ? `<div class="producer-show-list">${mine.map(app => showApplicationItemHTML(app)).join('')}</div>`
@@ -8762,7 +8768,7 @@ ${parts}
       <form class="panel upload-form" id="showUploadForm" novalidate>
         <div class="panel-head"><div><p class="eyebrow">Upload</p>
           <h2>${existing ? '공연 신청 수정' : '공연 업로드'}</h2></div>
-          <span class="status-badge status-approved">${esc(producerStatusLabel(user) || (isAdminUser(user) ? '관리자' : '누구나 신청 가능'))}</span></div>
+          <span class="status-badge status-approved">${esc(producerStatusLabel(user) || '관리자')}</span></div>
         <p class="panel-note">신청한 공연은 관리자 승인 후 홈·장르·검색에 공개됩니다.
           ${showApplicationsDbState === 'unavailable' ? '서버 공연 테이블이 아직 준비되지 않아 이 브라우저에 저장될 수 있어요.' : ''}</p>
 
@@ -9137,9 +9143,9 @@ ${parts}
     <div class="mypage-shell">
       <aside class="mypage-side-menu" aria-label="마이페이지 메뉴">
         <a class="mypage-menu-item active" href="mypage.html">마이페이지</a>
-        <a class="mypage-menu-item upload-menu-item" href="upload.html">
+        ${canUploadShow(user) ? `<a class="mypage-menu-item upload-menu-item" href="upload.html">
           <span>Upload</span><small>${memberTypeOf(user) === 'producer'
-            ? esc(producerStatusLabel(user)) : '공연 업로드'}</small></a>
+            ? esc(producerStatusLabel(user)) : '공연 업로드'}</small></a>` : ''}
         ${myActors.length ? '<a class="mypage-menu-item" href="#myArtistPanel">내 배우 프로필</a>' : ''}
         <a class="mypage-menu-item" href="edit-account.html">내 정보 수정</a>
         ${isAdminUser(user) ? '<a class="mypage-menu-item" href="admin.html">관리자 페이지</a>' : ''}
@@ -10469,7 +10475,7 @@ ${parts}
         ['씬업이 뭐야?', '배우 등록 어떻게 해?', '공연 업로드 어떻게 해?']);
     }
     if (/회원가입|가입해야|가입하면|가입\s*혜택|비회원/.test(q)) {
-      return answer('둘러보기와 검색은 비회원도 할 수 있어요. 회원가입은 오른쪽 위 로그인 버튼에서 시작하면 되고, 이메일 인증 없이 바로 로그인돼요. 가입하면 찜·최애 배우·관람 기록·취향 추천·포인트와 쿠폰을 쓸 수 있고, 배우 등록과 공연 업로드도 신청할 수 있어요.',
+      return answer('둘러보기와 검색은 비회원도 할 수 있어요. 회원가입은 오른쪽 위 로그인 버튼에서 시작하면 되고, 이메일 인증 없이 바로 로그인돼요. 가입하면 찜·최애 배우·관람 기록·취향 추천·포인트와 쿠폰을 쓸 수 있고, 배우 등록도 신청할 수 있어요. 공연 업로드는 제작사로 회원가입한 회원에게만 열려 있어요.',
         ['내 정보 알려줘', '배우 등록 어떻게 해?', '공연 업로드 어떻게 해?']);
     }
     if (/배우\s*등록|배우로\s*등록|프로필\s*등록|내\s*배우\s*페이지|배우\s*본인\s*확인/.test(q)) {
@@ -10477,7 +10483,7 @@ ${parts}
         ['내 배우 등록 상태 알려줘', '회원가입 어떻게 해?', '문의 어떻게 해?']);
     }
     if (/공연\s*(업로드|등록|올리)|업로드.*공연|upload/.test(q)) {
-      return answer('공연 업로드는 로그인한 누구나 신청할 수 있어요. 마이페이지 옆 Upload에서 공연 일시·장소·출연 배우·제작진·포스터를 입력하면 관리자 승인 후 공개돼요. 제작사 회원으로 가입하면 소속 제작사 정보도 함께 표시할 수 있어요.',
+      return answer('공연 업로드는 제작사로 회원가입한 회원만 신청할 수 있어요. 제작사 회원이면 마이페이지에 Upload가 보이고, 거기서 공연 일시·장소·출연 배우·제작진·포스터를 입력하면 관리자 승인 후 공개돼요.',
         ['내 공연 신청 상태 알려줘', '회원가입 어떻게 해?', '문의 어떻게 해?']);
     }
     if (/후원/.test(q)) {
@@ -10601,7 +10607,7 @@ ${parts}
       showApps.slice(0, 3).forEach(a => lines.push(
         `공연 신청 ${a.title}: ${statusLabel(showApplicationStatus(a))}${showApplicationStatus(a) === 'rejected' && a.rejectionReason ? ` (사유: ${a.rejectionReason})` : ''}`));
       return answer(lines.length ? lines.join('\n')
-        : `${displayName}님은 아직 배우 등록이나 공연 신청 기록이 없어요. 배우 등록은 회원만, 공연 업로드는 로그인한 누구나 신청할 수 있어요.`,
+        : `${displayName}님은 아직 배우 등록이나 공연 신청 기록이 없어요. 배우 등록은 회원만, 공연 업로드는 제작사 회원만 신청할 수 있어요.`,
         ['배우 등록 어떻게 해?', '공연 업로드 어떻게 해?']);
     }
     if (wantsDonations) {
