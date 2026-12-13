@@ -19,6 +19,19 @@
     <aside class="genre-side" id="genreSide" aria-label="장르 목록"></aside>
     <div>
       <div class="genre-heading"><div><p class="eyebrow">Selected Genre</p><h2 id="genreTitle">드라마</h2><p id="genreCopy"></p></div><strong id="genreCount"></strong></div>
+      <div class="genre-controls" aria-label="작품 상태와 정렬">
+        <div class="segmented" id="genreStatusFilter" role="group" aria-label="공연 상태">
+          <button type="button" data-work-status="all" class="active">전체</button>
+          <button type="button" data-work-status="current">현재 공연 중</button>
+          <button type="button" data-work-status="upcoming">공연·개봉 예정</button>
+          <button type="button" data-work-status="ended">종료된 공연</button>
+        </div>
+        <div class="segmented genre-sort" id="genreSort" role="group" aria-label="작품 정렬">
+          <button type="button" data-work-sort="popular" class="active">인기순</button>
+          <button type="button" data-work-sort="latest">최신순</button>
+          <button type="button" data-work-sort="views">조회순</button>
+        </div>
+      </div>
       <div class="show-grid" id="genreGrid"></div>
     </div>
   </section>

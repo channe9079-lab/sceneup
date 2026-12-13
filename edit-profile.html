@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 배우 프로필 수정 | scene up</title><meta name="description" content="씬업 내 배우 프로필을 수정하세요.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="edit-profile">
+<main>
+  <section class="wrap register-page">
+    <div class="register-head">
+      <p class="eyebrow">My Artist Profile</p>
+      <h1>내 배우 프로필 수정</h1>
+      <p class="lead">등록한 배우 정보를 수정할 수 있습니다.<br>일반 정보는 즉시 반영되고, 이름·사진 변경은 관리자 재검토 후 공개됩니다.</p>
+      <div class="edit-status-box" id="editStatusBox"></div>
+    </div>
+
+    <form class="register-form" id="registerForm" novalidate>
+      <div class="register-grid">
+        <div class="register-photo-col">
+          <div class="photo-preview" id="photoPreview">
+            <span class="photo-placeholder" id="photoPlaceholder">프로필 사진<br><small>3:4 비율로 자동 크롭됩니다</small></span>
+            <img id="photoPreviewImg" alt="프로필 사진 미리보기" hidden>
+          </div>
+          <label class="btn btn-ghost btn-small photo-upload-btn" for="regPhoto">사진 업로드</label>
+          <input id="regPhoto" type="file" accept="image/*" hidden>
+          <p class="field-hint">얼굴이 가운데·위쪽에 오도록 찍힌 사진이 좋아요.<br>사진은 자동으로 줄여서 저장됩니다. (선택)</p>
+          <p class="form-error" id="photoError"></p>
+        </div>
+
+        <div class="register-fields">
+          <div class="form-row">
+            <label class="form-field"><span>이름 <em class="req">*</em></span>
+              <input class="field" id="regName" type="text" placeholder="예: 홍길동" maxlength="30" required>
+            </label>
+            <label class="form-field"><span>성별</span>
+              <select class="field" id="regGender">
+                <option value="">선택 안 함</option>
+                <option value="male">남자 배우</option>
+                <option value="female">여자 배우</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="form-field"><span>생년월일</span>
+              <input class="field" id="regBirth" type="date">
+            </label>
+            <label class="form-field"><span>소속사</span>
+              <input class="field" id="regAgency" type="text" placeholder="예: 씬업컴퍼니" maxlength="40">
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="form-field"><span>활동 분야</span>
+              <input class="field" id="regRole" type="text" placeholder="예: 뮤지컬 배우" maxlength="40">
+            </label>
+            <label class="form-field"><span>학력</span>
+              <input class="field" id="regEducation" type="text" placeholder="예: 한국예술종합학교 연기과" maxlength="60">
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="form-field"><span>데뷔 연도</span>
+              <input class="field" id="regDebutYear" type="number" min="1900" max="2100" placeholder="예: 2020">
+            </label>
+            <label class="form-field"><span>데뷔작</span>
+              <input class="field" id="regDebutWork" type="text" placeholder="예: 뮤지컬 《레미제라블》" maxlength="60">
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="form-field"><span>키 (cm)</span>
+              <input class="field" id="regHeight" type="number" min="100" max="250" placeholder="예: 175">
+            </label>
+            <label class="form-field"><span>몸무게 (kg)</span>
+              <input class="field" id="regWeight" type="number" min="30" max="200" placeholder="예: 65">
+            </label>
+          </div>
+          <label class="form-field"><span>소개글</span>
+            <textarea class="field" id="regDesc" placeholder="배우를 소개하는 글을 적어주세요." maxlength="500"></textarea>
+          </label>
+
+          <div class="works-editor">
+            <div class="works-editor-head"><span>대표작</span>
+              <button class="btn btn-ghost btn-small" id="addWorkBtn" type="button">＋ 작품 추가</button>
+            </div>
+            <div id="worksRows"></div>
+            <p class="field-hint">연도 · 작품명 · 배역을 입력하세요. 작품명이 비어 있는 줄은 저장되지 않습니다.</p>
+          </div>
+
+          <p class="form-error" id="registerError" role="alert"></p>
+          <div class="register-actions">
+            <a class="btn btn-ghost" href="mypage.html">취소</a>
+            <button class="btn btn-purple" type="submit" id="registerSubmit">프로필 수정 저장</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>
