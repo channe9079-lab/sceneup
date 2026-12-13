@@ -489,6 +489,80 @@
     overlay.scrollTop = 0;
   }
 
+  // ---------- 알림 ----------
+  // 정적 사이트라 알림은 이 브라우저(localStorage) 안에서만 동작합니다.
+  const notifications = () => storage.get('notifications', []);
+  function myNotifications() {
+    const user = getUser(); if (!user) return [];
+    const myActorIds = customActors().map(a => a.id);
+    return notifications().filter(n =>
+      n.targetType === 'all-members' ||
+      (n.targetType === 'member' && n.targetId === user.email) ||
+      (n.targetType === 'all-actors' && myActorIds.length > 0) ||
+      (n.targetType === 'actor' && myActorIds.includes(n.targetId)));
+  }
+  const isNotificationRead = n => (n.readBy || []).includes(getUser()?.email);
+  const unreadNotificationCount = () => myNotifications().filter(n => !isNotificationRead(n)).length;
+  function updateNotificationBadge() {
+    const badge = $('#noticeBadge'); if (!badge) return;
+    const count = unreadNotificationCount();
+    badge.textContent = count > 9 ? '9+' : String(count);
+    badge.hidden = count === 0;
+  }
+  function markNotificationRead(id) {
+    const user = getUser(); if (!user) return;
+    const list = notifications().map(n => n.id === id
+      ? {...n, readBy:[...new Set([...(n.readBy || []), user.email])]} : n);
+    storage.set('notifications', list);
+    updateNotificationBadge();
+  }
+  function showNotificationBanner(n) {
+    document.querySelector('.notif-banner')?.remove();
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'notif-banner';
+    el.setAttribute('aria-label', `알림: ${n.title}`);
+    el.innerHTML = `<span class="notif-banner-icon">UP</span>
+      <span class="notif-banner-main">
+        <span class="notif-banner-top"><strong>scene up</strong><small>지금</small></span>
+        <span class="notif-banner-title">${esc(n.title)}</span>
+        <span class="notif-banner-body">${esc(n.body)}</span>
+      </span>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    const dismiss = () => { el.classList.remove('show'); setTimeout(() => el.remove(), 450); };
+    const timer = setTimeout(dismiss, 5000);
+    el.addEventListener('click', () => {
+      clearTimeout(timer);
+      markNotificationRead(n.id);
+      dismiss();
+      const link = n.link || 'mypage.html';
+      if (!location.pathname.endsWith(link)) location.href = link;
+      else if (page === 'mypage') renderMypage();
+    });
+  }
+  function sendNotification({title, body, targetType, targetId = '', link = 'mypage.html'}) {
+    const n = {
+      id:`notif-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
+      title, body, targetType, targetId, link,
+      createdAt:new Date().toISOString(), readBy:[]
+    };
+    storage.set('notifications', [n, ...notifications()]);
+    updateNotificationBadge();
+    if (myNotifications().some(x => x.id === n.id)) showNotificationBanner(n);
+    return n;
+  }
+  function checkUnreadNotificationBanner() {
+    updateNotificationBadge();
+    const unread = myNotifications().filter(n => !isNotificationRead(n));
+    if (!unread.length) return;
+    let shown = [];
+    try { shown = JSON.parse(sessionStorage.getItem('sceneup:notifBannerShown') || '[]'); } catch {}
+    const next = unread.find(n => !shown.includes(n.id));
+    if (!next) return;
+    try { sessionStorage.setItem('sceneup:notifBannerShown', JSON.stringify([...shown, next.id])); } catch {}
+    setTimeout(() => showNotificationBanner(next), 700);
+  }
   function toast(message) {
     let el = $('.toast');
     if (!el) { el = document.createElement('div'); el.className='toast'; document.body.appendChild(el); }
@@ -543,7 +617,7 @@
   }
 
   function avatarHTML(user, className='avatar-dot') {
-    if (!user) return `<span class="${className}">◯</span>`;
+    if (!user) return `<span class="${className} avatar-up">UP</span>`;
     return `<span class="${className}">${user.avatar ? `<img class="avatar-img" src="${esc(user.avatar)}" alt="">` : esc(user.name.slice(0,1))}</span>`;
   }
   function headerHTML() {
@@ -556,8 +630,8 @@
       <div class="header-actions">
         <a class="btn btn-purple btn-small header-register" href="register.html"><span class="hr-full">＋ 배우 등록하기</span><span class="hr-short">＋ 배우 등록</span></a>
         <button class="icon-btn" id="searchOpenBtn" aria-label="검색 열기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="15.9" y1="15.9" x2="21" y2="21"/></svg></button>
-        <button class="icon-btn" id="noticeBtn" aria-label="공지사항"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button>
-        <button class="icon-btn profile-btn" id="profileBtn" aria-label="프로필">${user?`${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>`:'<span class="avatar-dot">◯</span><span class="p-name">로그인</span>'}</button>
+        <button class="icon-btn notice-btn" id="noticeBtn" aria-label="알림"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="notice-badge" id="noticeBadge" hidden>0</span></button>
+        <button class="icon-btn profile-btn" id="profileBtn" aria-label="프로필">${user?`${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>`:'<span class="avatar-dot avatar-up">UP</span><span class="p-name">로그인</span>'}</button>
       </div>
     </header>
     <div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="검색">
@@ -670,7 +744,7 @@
   function updateHeaderUser() {
     const btn = $('#profileBtn'); if (!btn) return;
     const user = getUser();
-    btn.innerHTML = user ? `${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>` : '<span class="avatar-dot">◯</span><span class="p-name">로그인</span>';
+    btn.innerHTML = user ? `${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>` : '<span class="avatar-dot avatar-up">UP</span><span class="p-name">로그인</span>';
   }
   function openOverlay(id) { $(id)?.classList.add('open'); document.body.style.overflow='hidden'; }
   function closeOverlays() { $$('.overlay').forEach(o=>o.classList.remove('open')); document.body.style.overflow=''; }
@@ -887,6 +961,10 @@
     $('#authPromptSignupBtn').addEventListener('click', () => {
       overlay.classList.remove('open');
       openAuth('signup');
+      // 안내 모달이 위에 남아 회원가입 모달을 가리지 않도록 확실히 닫습니다.
+      overlay.classList.remove('open');
+      $('#authOverlay')?.classList.add('open');
+      document.body.style.overflow = 'hidden';
     });
     return false;
   }
@@ -981,6 +1059,7 @@
       accounts[step1.email] = account; storage.set('accounts', accounts);
       const allWallets = wallets(); allWallets[step1.email] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0}; storage.set('wallets', allWallets);
       setUser(sessionFromAccount(account), $('#signupRememberMe').checked);
+      sendNotification({title:'회원가입을 환영합니다', body:`${account.nickname}님, 씬업에 오신 것을 환영합니다. 좋아하는 공연과 배우를 골라 맞춤 추천을 받아보세요.`, targetType:'member', targetId:step1.email, link:'mypage.html'});
       toast(`${account.nickname}님, 씬업에 오신 것을 환영합니다.`);
       closeOverlays(); refreshDynamic();
       const signupAction = pendingAuthAction; pendingAuthAction = null;
@@ -1055,16 +1134,68 @@
       <p class="seat-note">위 배치도는 좌석등급 구성을 보여주는 예시 도식입니다. 실제 좌석 위치와 회차별 잔여석은 예매처에서 실시간으로 확인하세요.</p>
     </div>`;
   }
-  function castingHTML(list) {
+  function castingHTML(list, work) {
     if (!list || !list.length) return '';
     return `<div class="cast-grid">${list.map(c=>{
       const actor = allActors().find(a=>a.name===c.name);
-      const inner = `${actor?`<img src="${actor.image}" alt="${c.name}" loading="lazy">`:`<span class="cast-initial">${(c.name||'?').slice(0,1)}</span>`}
-        <span class="cast-name">${c.name} ${actor?studentBadgeHTML(actor):''}</span>${c.role?`<span class="cast-role">${c.role} 역</span>`:''}`;
+      const inner = `${actor?`<img src="${actor.image}" alt="${esc(c.name)}" loading="lazy">`:`<span class="cast-initial">${esc((c.name||'?').slice(0,1))}</span>`}
+        <span class="cast-name">${esc(c.name)} ${actor?studentBadgeHTML(actor):''}</span>${c.role?`<span class="cast-role">${esc(c.role)} 역</span>`:''}`;
+      // DB에 없는 캐스팅 배우도 죽은 클릭이 없도록 기본 프로필 화면으로 연결합니다.
       return actor
-        ? `<button class="cast-card" type="button" data-open-actor="${actor.id}">${inner}</button>`
-        : `<div class="cast-card">${inner}</div>`;
+        ? `<button class="cast-card" type="button" data-open-actor="${esc(actor.id)}" aria-label="${esc(c.name)} 배우 상세 보기">${inner}</button>`
+        : `<button class="cast-card" type="button" data-open-cast="${esc(c.name)}" data-cast-role="${esc(c.role || '')}" data-cast-work="${esc(work?.id || '')}" aria-label="${esc(c.name)} 배우 상세 보기">${inner}</button>`;
     }).join('')}</div>`;
+  }
+  // 배우 DB에 아직 없는 캐스팅 배우의 기본 프로필 화면
+  function openCastProfile(name, role, workId) {
+    const actor = allActors().find(a => a.name === name);
+    if (actor) { openActorDetail(actor.id); return; }
+    const works = [...DATA.shows, ...MOVIES].filter(w => castingNames(w).includes(name));
+    const mainWork = workById(workId) || works[0];
+    const roleOf = w => {
+      const extra = SHOW_INFO[w.id] || {};
+      const found = (extra.casting || []).find(c => c.name === name);
+      return found?.role || (w.id === workId ? role : '');
+    };
+    const otherCast = mainWork
+      ? ((SHOW_INFO[mainWork.id]?.casting?.length ? SHOW_INFO[mainWork.id].casting : (mainWork.cast || []).map(n => ({name:n})))
+          .filter(c => c.name !== name))
+      : [];
+    $('#actorOverlay').innerHTML = `<article class="detail-page actor-detail-page">
+      <div class="detail-topbar">
+        <button class="detail-back" data-close-overlay aria-label="뒤로가기">← 뒤로</button>
+        <strong class="detail-topbar-title">${esc(name)}</strong>
+        <span class="detail-topbar-actions"></span>
+      </div>
+      <div class="detail-wrap actor-detail-wrap">
+        <div class="actor-card">
+          <div class="actor-photo cast-profile-photo"><span class="cast-profile-initial">${esc((name || '?').slice(0,1))}</span>
+            <div class="photo-name"><p>${role ? esc(role) + ' 역' : '배우'}</p><h2>${esc(name)}</h2></div>
+          </div>
+          <div class="actor-info">
+            <p class="eyebrow">Profile</p>
+            <p class="desc">${mainWork ? `${esc(mainWork.title)}${role ? `에서 ${esc(role)} 역으로 ` : '에 '}출연 중인 배우입니다. ` : ''}상세 프로필 정보는 준비 중이에요. 씬업 배우 DB에 등록되면 출생·소속사·대표작 정보가 이곳에 표시됩니다.</p>
+            <dl class="info-table">
+              ${role ? `<div><dt>배역</dt><dd>${esc(role)} 역</dd></div>` : ''}
+              ${mainWork ? `<div><dt>출연 작품</dt><dd>${esc(mainWork.title)}${mainWork.venue ? ` · ${esc(mainWork.venue)}` : ''}</dd></div>` : ''}
+              <div><dt>프로필</dt><dd>정보 준비 중</dd></div>
+            </dl>
+            <div class="actor-actions">
+              <a class="btn btn-ghost" href="register.html">배우 등록 신청하기</a>
+              <a class="btn btn-ghost" href="actors.html">배우 목록 보기</a>
+            </div>
+          </div>
+        </div>
+        ${works.length ? `<div class="works"><h3>출연 작품</h3><p class="sub">씬업에 등록된 작품 중 ${esc(name)} 배우가 캐스팅된 작품입니다.</p>
+          <div class="works-list">${works.map(w => `<button class="work-item work-item-link" type="button" data-open-work="${esc(w.id)}"><span class="year">${esc(workYear(w) || '')}</span><span><span class="title">${esc(w.title)}</span><span class="part">${roleOf(w) ? esc(roleOf(w)) + ' 역 · ' : ''}${esc(w.venue || '')}</span></span></button>`).join('')}</div></div>` : ''}
+        ${otherCast.length ? detailSection('같은 작품 다른 캐스팅', castingHTML(otherCast, mainWork)) : ''}
+      </div>
+    </article>`;
+    $$('.overlay').forEach(o => { if (o.id !== 'actorOverlay') o.classList.remove('open'); });
+    openOverlay('#actorOverlay');
+    $('#actorOverlay').scrollTop = 0;
+    $$('[data-close-overlay]', $('#actorOverlay')).forEach(btn => btn.addEventListener('click', closeOverlays));
+    bindDetailLinks($('#actorOverlay'));
   }
   function detailSection(title, body) {
     return body ? `<section class="detail-section"><h3>${title}</h3>${body}</section>` : '';
@@ -1401,6 +1532,7 @@
   function bindDetailLinks(root) {
     if (!root) return;
     $$('[data-open-actor]', root).forEach(btn => btn.addEventListener('click', () => openActorDetail(btn.dataset.openActor)));
+    $$('[data-open-cast]', root).forEach(btn => btn.addEventListener('click', () => openCastProfile(btn.dataset.openCast, btn.dataset.castRole, btn.dataset.castWork)));
     $$('[data-open-work]', root).forEach(btn => btn.addEventListener('click', () => openShow(btn.dataset.openWork)));
   }
   function openActorDetail(id) {
@@ -1574,7 +1706,7 @@
         ${notices?detailSection('오픈예정 · 공지사항', `<ul class="detail-list notice-list">${notices}</ul>`):''}
         ${detailSection(show.isMovie?'줄거리':'공연 소개', synopsis?`<p class="detail-body">${synopsis}</p>`:'')}
         ${aiWorkSectionHTML(show)}
-        ${detailSection(show.isMovie?'출연 · 제작진':'캐스팅', castingHTML(casting))}
+        ${detailSection(show.isMovie?'출연 · 제작진':'캐스팅', castingHTML(casting, show))}
         ${!show.isMovie && priceTable?detailSection('가격', priceTable):''}
         ${!show.isMovie && !isEnded?detailSection('좌석 안내', `${seatDiagram(prices)}<div class="detail-actions" style="margin-top:18px">${realtimeBtn}</div>`):''}
         ${detailSection(show.isMovie?'상영 정보':'이용 안내', infoGrid(guideRows) + (discountList?`<h4 class="detail-subhead">할인 정보</h4>${discountList}`:''))}
@@ -2110,7 +2242,7 @@
     }
     const stats = adminStats();
     const tabs = [['dashboard','대시보드'],['reviews',`등록 검토${stats.pending ? ` (${stats.pending})` : ''}`],
-      ['actors','배우 관리'],['works','공연·영화'],['activity','예매·후기'],['data','데이터·설정']];
+      ['actors','배우 관리'],['works','공연·영화'],['activity','예매·후기'],['notifications','알림 보내기'],['data','데이터·설정']];
     root.innerHTML = `
       <div class="admin-toolbar">
         <nav class="admin-tabs" aria-label="관리자 메뉴">${tabs.map(([id,label]) =>
@@ -2194,6 +2326,48 @@
             <button class="btn btn-small btn-ghost" data-admin-open-work="${esc(w.id)}">상세 보기</button></div></article>`;
         }).join('')}</div>${!works.length ? '<div class="empty-state"><p>검색 결과가 없습니다.</p></div>' : ''}</section>`;
     }
+    if (adminTab === 'notifications') {
+      const accounts = Object.values(storage.get('accounts', {}));
+      const sent = notifications();
+      const targetLabel = n => ({'all-members':'전체 회원','all-actors':'전체 배우',
+        'member':`특정 회원 · ${n.targetId}`,
+        'actor':`특정 배우 · ${actorById(n.targetId)?.name || n.targetId}`}[n.targetType] || n.targetType);
+      return `<section class="panel admin-panel"><div class="panel-head"><h2>알림 보내기</h2></div>
+        <p class="panel-note">정적 사이트라 알림은 이 브라우저 안에서만 동작합니다. 이 브라우저에서 가입·등록한 회원과 배우에게만 배너와 알림함으로 표시됩니다.</p>
+        <form id="adminNotificationForm" class="admin-notif-form">
+          <label class="form-field"><span>받는 사람</span>
+            <select class="field" id="notifTargetType">
+              <option value="all-members">전체 회원</option>
+              <option value="all-actors">전체 배우</option>
+              <option value="member">특정 회원</option>
+              <option value="actor">특정 배우</option>
+            </select></label>
+          <label class="form-field" id="notifMemberField" hidden><span>회원 선택</span>
+            <select class="field" id="notifTargetMember">
+              ${accounts.length ? accounts.map(a=>`<option value="${esc(a.email)}">${esc(displayNameOf(a))} (${esc(a.email)})</option>`).join('') : '<option value="">가입한 회원이 없습니다</option>'}
+            </select></label>
+          <label class="form-field" id="notifActorField" hidden><span>배우 선택</span>
+            <select class="field" id="notifTargetActor">
+              ${allActors().map(a=>`<option value="${esc(a.id)}">${esc(a.name)}${customActors().some(c=>c.id===a.id)?' (등록 배우)':''}</option>`).join('')}
+            </select></label>
+          <label class="form-field"><span>제목</span>
+            <input class="field" id="notifTitle" type="text" maxlength="60" placeholder="알림 제목" required></label>
+          <label class="form-field"><span>내용</span>
+            <textarea class="field" id="notifBody" rows="3" maxlength="300" placeholder="알림 내용" required></textarea></label>
+          <label class="form-field"><span>누르면 이동할 화면</span>
+            <select class="field" id="notifLink">
+              <option value="mypage.html">마이페이지</option>
+              <option value="index.html">홈</option>
+              <option value="genres.html">장르·공연</option>
+              <option value="actors.html">배우</option>
+            </select></label>
+          <button class="btn btn-purple" type="submit">알림 보내기</button>
+        </form></section>
+        <section class="panel admin-panel"><div class="panel-head"><h2>보낸 알림</h2><span class="count">${sent.length}개</span></div>
+          ${sent.length ? sent.map(n=>`<div class="list-item"><div class="list-main"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><p>${esc(targetLabel(n))} · ${fmtDateTime(n.createdAt)} · 읽음 ${(n.readBy||[]).length}명</p></div><button class="btn btn-small btn-danger" data-admin-delete-notification="${esc(n.id)}">삭제</button></div>`).join('')
+            : '<div class="empty-state"><p>아직 보낸 알림이 없습니다.</p></div>'}
+        </section>`;
+    }
     if (adminTab === 'activity') {
       const res = reservations(); const revs = reviews(); const favs = favorites().map(workById).filter(Boolean);
       return `<section class="panel admin-panel"><div class="panel-head"><h2>예매 관리</h2><span class="count">${res.length}건</span></div>
@@ -2273,6 +2447,28 @@
   function bindAdminContent() {
     const root = $('#adminContent'); if (!root) return;
     $$('[data-admin-go]', root).forEach(btn => btn.addEventListener('click', () => { adminTab = btn.dataset.adminGo; renderAdmin(); }));
+    const notifType = $('#notifTargetType', root);
+    const syncNotifTarget = () => {
+      if (!notifType) return;
+      $('#notifMemberField', root).hidden = notifType.value !== 'member';
+      $('#notifActorField', root).hidden = notifType.value !== 'actor';
+    };
+    notifType?.addEventListener('change', syncNotifTarget); syncNotifTarget();
+    $('#adminNotificationForm', root)?.addEventListener('submit', e => {
+      e.preventDefault();
+      const targetType = notifType.value;
+      const targetId = targetType === 'member' ? $('#notifTargetMember', root).value
+        : targetType === 'actor' ? $('#notifTargetActor', root).value : '';
+      if ((targetType === 'member' || targetType === 'actor') && !targetId) { toast('받는 사람을 선택해주세요.'); return; }
+      sendNotification({title:$('#notifTitle', root).value.trim(), body:$('#notifBody', root).value.trim(),
+        targetType, targetId, link:$('#notifLink', root).value});
+      toast('알림을 보냈습니다.');
+      renderAdmin();
+    });
+    $$('[data-admin-delete-notification]', root).forEach(btn => btn.addEventListener('click', () => {
+      storage.set('notifications', notifications().filter(n => n.id !== btn.dataset.adminDeleteNotification));
+      updateNotificationBadge(); renderAdmin();
+    }));
     $$('[data-approve-actor]', root).forEach(btn => btn.addEventListener('click', () => {
       if (updateCustomActor(btn.dataset.approveActor, {status:'approved', reviewedAt:new Date().toISOString(), rejectionReason:''})) {
         toast('배우 등록을 승인했습니다. 공개 목록에 반영됐습니다.'); renderAdmin();
@@ -2756,18 +2952,25 @@
           <section class="panel wallet-panel"><div class="panel-head"><h2>포인트 · 쿠폰</h2><span class="count">쿠폰 ${activeCoupons.length}장</span></div>
             <div class="wallet-points"><span>보유 포인트</span><strong>${wallet.points.toLocaleString('ko-KR')}P</strong></div>
             <p class="panel-note">포인트와 쿠폰은 가입 시 지급되지 않습니다. 예매 완료와 후기 작성 같은 활동으로 모을 수 있습니다.</p>
-            <ul class="earn-guide"><li>예매 완료 · 1매당 100P</li><li>첫 예매 완료 · 5% 할인 쿠폰</li><li>후기 작성 · 100P</li><li>후기 3개 작성 · 10% 할인 쿠폰</li></ul>
             ${activeCoupons.length?`<div class="coupon-grid">${activeCoupons.map(c=>`<div class="coupon"><strong>${esc(c.title)}</strong><p>${esc(c.desc)}</p><button class="btn btn-small btn-purple" data-coupon-id="${esc(c.id)}">사용하기</button></div>`).join('')}</div>`
               :empty('🎟','아직 보유한 쿠폰이 없습니다.<br>예매와 후기 활동으로 쿠폰을 모아보세요.','index.html','공연 둘러보기')}
             <div class="my-account-row"><p>누적 구매금 <strong>${totalPurchase.toLocaleString('ko-KR')}원</strong></p></div>
           </section>
 
-          <section class="panel"><div class="panel-head"><h2>알림 · 공지</h2><span class="count">${DATA.notices.length}개</span></div>
-            ${DATA.notices.map(n=>`<div class="list-item notice-item"><div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></div><span class="badge">${esc(n.date)}</span></div>`).join('')}
+          <section class="panel" id="notificationPanel"><div class="panel-head"><h2>알림함</h2><span class="count">안 읽음 ${unreadNotificationCount()}개</span></div>
+            ${myNotifications().length ? myNotifications().map(n=>`<button type="button" class="list-item notice-item ${isNotificationRead(n)?'read':'unread'}" data-notification="${esc(n.id)}"><span class="notice-dot" aria-hidden="true"></span><span class="list-main"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><p class="notice-date">${fmtDateTime(n.createdAt)}</p></span>${isNotificationRead(n)?'':'<span class="badge">새 알림</span>'}</button>`).join('')
+              : empty('🔔','아직 받은 알림이 없습니다.','index.html','공연 둘러보기')}
+            ${unreadNotificationCount() ? '<button class="btn btn-small btn-ghost" id="readAllNotificationsBtn" type="button">모두 읽음 처리</button>' : ''}
           </section>
         </aside>
       </div>`;
     bindShowCards(root);
+    $$('[data-notification]', root).forEach(btn => btn.addEventListener('click', () => {
+      markNotificationRead(btn.dataset.notification); renderMypage();
+    }));
+    $('#readAllNotificationsBtn')?.addEventListener('click', () => {
+      myNotifications().forEach(n => markNotificationRead(n.id)); renderMypage();
+    });
     const watchedWorkSelect = $('#watchedWork');
     const syncWatchedVenue = () => {
       const work = workById(watchedWorkSelect.value);
@@ -2832,15 +3035,249 @@
     $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();const list=reviews();list.unshift({id:`rev-${Date.now()}`,showId:$('#reviewShow').value,text:$('#reviewText').value.trim(),date:new Date().toISOString().slice(0,10)});storage.set('reviews',list);const rewardText=rewardReview(list.length);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
   }
 
+  // ---------- 씬업 AI 검색 패널 (데이터 기반 매칭) ----------
+  // 외부 AI 호출이 아니라 씬업에 등록된 작품·배우 데이터에서 조건을 파악해 찾아줍니다.
+  const SCHOOL_ALIASES = {
+    '동국대':'동국대학교','서울예대':'서울예술대학교','한예종':'한국예술종합학교','중앙대':'중앙대학교',
+    '단국대':'단국대학교','명지대':'명지대학교','성균관대':'성균관대학교','한양대':'한양대학교',
+    '경희대':'경희대학교','서울대':'서울대학교','연세대':'연세대학교','고려대':'고려대학교',
+    '홍익대':'홍익대학교','추계예대':'추계예술대학교','계원예고':'계원예술고등학교','서울예고':'서울예술고등학교',
+    '국민대':'국민대학교','세종대':'세종대학교','동덕여대':'동덕여자대학교','성신여대':'성신여자대학교',
+    '이화여대':'이화여자대학교','숙명여대':'숙명여자대학교','건국대':'건국대학교','서경대':'서경대학교',
+    '한세대':'한세대학교','백석예대':'백석예술대학교','청강대':'청강문화산업대학교','대진대':'대진대학교',
+    '용인대':'용인대학교','경기대':'경기대학교','상명대':'상명대학교','한국외대':'한국외국어대학교'
+  };
+  function aiWorkCard(w, note) {
+    return `<button type="button" class="ai-result-card" data-ai-work="${esc(w.id)}">
+      ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy">` : '<span class="ai-result-poster-fallback">✦</span>'}
+      <span class="ai-result-main"><strong>${esc(w.title)}</strong>
+      <small>${esc(w.type)} · ${esc(genreById(w.genre).name)} · ${esc(workStatusLabel(w))}</small>
+      <small>${esc(w.venue || '')}${w.date ? ' · ' + esc(w.date) : (w.releaseDate ? ' · ' + esc(w.releaseDate) + ' 개봉' : '')}</small>
+      ${note ? `<small class="ai-result-note">${esc(note)}</small>` : ''}</span></button>`;
+  }
+  function aiActorCard(a, note) {
+    return `<button type="button" class="ai-result-card" data-ai-actor="${esc(a.id)}">
+      <img class="ai-result-actor-img" src="${esc(a.image)}" alt="" loading="lazy">
+      <span class="ai-result-main"><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong>
+      <small>${esc(studentInfoText(a) || a.role || '')}</small>
+      ${note ? `<small class="ai-result-note">${esc(note)}</small>` : ''}</span></button>`;
+  }
+  function aiAnswer(query) {
+    const q = String(query || '').trim();
+    const compact = q.replace(/\s+/g, '');
+    const works = [...DATA.shows, ...MOVIES];
+    const today = new Date(); today.setHours(0,0,0,0);
+    const sortWorks = list => [...list].sort((a,b) =>
+      (workStatus(a)==='ended') - (workStatus(b)==='ended') || (a.rank||99) - (b.rank||99));
+    const reply = (text, cards) => ({text, cards: cards || []});
+
+    // 날짜 질문: 크리스마스/내일/이번 주말/다음 주/N월 N일/N월
+    let targetDate = null, dateLabel = '';
+    const md = q.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    const monthOnly = !md && q.match(/(\d{1,2})\s*월/);
+    if (/크리스마스|성탄/.test(q)) { targetDate = new Date(today.getFullYear(), 11, 25); dateLabel = '크리스마스(12월 25일)'; }
+    else if (/내일/.test(q)) { targetDate = new Date(today.getTime() + 86400000); dateLabel = '내일'; }
+    else if (/오늘/.test(q)) { targetDate = today; dateLabel = '오늘'; }
+    else if (/이번\s*주말|주말/.test(q)) {
+      const d = new Date(today); const add = (6 - d.getDay() + 7) % 7; d.setDate(d.getDate() + add);
+      targetDate = d; dateLabel = '이번 주말(토요일)';
+    } else if (/다음\s*주/.test(q)) { targetDate = new Date(today.getTime() + 7*86400000); dateLabel = '다음 주'; }
+    else if (md) {
+      targetDate = new Date(today.getFullYear(), Number(md[1])-1, Number(md[2]));
+      if (targetDate < today) targetDate.setFullYear(targetDate.getFullYear()+1);
+      dateLabel = `${md[1]}월 ${md[2]}일`;
+    }
+    if (targetDate || monthOnly) {
+      let inRange, opening;
+      if (monthOnly) {
+        const m = Number(monthOnly[1]);
+        const year = m < today.getMonth()+1 ? today.getFullYear()+1 : today.getFullYear();
+        const from = new Date(year, m-1, 1), to = new Date(year, m, 0);
+        dateLabel = `${m}월`;
+        inRange = works.filter(w => { const {start,end} = workDateRange(w);
+          return w.isMovie ? (start && start >= from && start <= to) : (start && start <= to && (!end || end >= from)); });
+        opening = works.filter(w => { const {start} = workDateRange(w); return start && start >= from && start <= to; });
+      } else {
+        inRange = works.filter(w => { const {start,end} = workDateRange(w);
+          if (!start) return false;
+          return w.isMovie ? (start <= targetDate && w.status !== '종영') : (start <= targetDate && (!end || end >= targetDate)); });
+        opening = works.filter(w => { const {start} = workDateRange(w);
+          return start && start > targetDate && start <= new Date(targetDate.getTime() + 30*86400000); });
+      }
+      const picked = sortWorks(inRange).slice(0,6);
+      const soon = sortWorks(opening.filter(w => !picked.includes(w))).slice(0,3);
+      if (!picked.length && !soon.length) {
+        const nearest = sortWorks(works.filter(w => workStatus(w) !== 'ended')).slice(0,4);
+        return reply(`${dateLabel}에 맞는 작품을 찾지 못했어요. 가장 가까운 시기에 볼 수 있는 작품을 보여드릴게요.`,
+          nearest.map(w => aiWorkCard(w)));
+      }
+      return reply(`${dateLabel}에 볼 수 있는 작품이에요.${soon.length ? ' 그 무렵 개막·개봉하는 작품도 함께 보여드릴게요.' : ''}`,
+        [...picked.map(w => aiWorkCard(w)), ...soon.map(w => aiWorkCard(w, '곧 개막·개봉'))]);
+    }
+
+    // 학교 출신 배우
+    const schoolHit = Object.entries(SCHOOL_ALIASES).find(([alias]) => compact.includes(alias))
+      || (() => { const m = q.match(/([가-힣]+(?:대학교|예술대학교|고등학교))/);
+          return m ? [m[1], m[1]] : null; })();
+    if (schoolHit && /출신|나온|졸업|학교|배우|찾아/.test(q)) {
+      const [alias, full] = schoolHit;
+      const list = allActors().filter(a =>
+        (a.education || '').includes(full) || (a.school || '').includes(full) || (a.school || '').includes(alias));
+      if (list.length) return reply(`${full} 출신 배우 ${list.length}명을 찾았어요.`,
+        list.slice(0,8).map(a => aiActorCard(a, a.education || a.school || '')));
+      return reply(`${full} 출신으로 등록된 배우가 아직 없어요. 다른 학교로 물어보거나, "대학생 배우 보여줘"처럼 찾아보세요.`, []);
+    }
+
+    // 소속사 배우
+    const agencyMatch = q.match(/([가-힣A-Za-z0-9]+)\s*소속/);
+    if (agencyMatch) {
+      const key = agencyMatch[1];
+      const list = allActors().filter(a => (a.agency || '').replace(/\s/g,'').includes(key));
+      if (list.length) return reply(`${key} 소속 배우 ${list.length}명이에요.`,
+        list.slice(0,8).map(a => aiActorCard(a, a.agency)));
+    }
+
+    // 데뷔 연도 배우
+    const debutYear = q.match(/(\d{4})\s*년[^.]*데뷔/) || q.match(/데뷔[^.]*(\d{4})/);
+    if (debutYear) {
+      const list = allActors().filter(a => (a.debut || '').includes(debutYear[1]));
+      if (list.length) return reply(`${debutYear[1]}년에 데뷔한 배우예요.`,
+        list.slice(0,8).map(a => aiActorCard(a, a.debut)));
+      return reply(`${debutYear[1]}년 데뷔로 등록된 배우가 없어요.`, []);
+    }
+
+    // 배우 이름 직접 언급
+    const namedActor = allActors().find(a => a.name.length >= 2 && compact.includes(a.name.replace(/\s/g,'')));
+    if (namedActor && !/추천/.test(q)) {
+      const castWorks = works.filter(w => castingNames(w).includes(namedActor.name));
+      const cards = [aiActorCard(namedActor, namedActor.education || namedActor.agency || ''),
+        ...sortWorks(castWorks).slice(0,4).map(w => aiWorkCard(w, `${namedActor.name} 출연`))];
+      return reply(`${namedActor.name} 배우예요.${castWorks.length ? ' 지금 씬업에 등록된 출연작도 함께 보여드릴게요.' : ''}`, cards);
+    }
+
+    // 대학생 배우
+    if (/대학생/.test(q)) {
+      const list = allActors().filter(isStudentActor);
+      return reply(list.length ? `등록된 대학생 배우 ${list.length}명이에요.` :
+        '아직 등록된 대학생 배우가 없어요. 배우 등록하기로 첫 대학생 배우를 등록해보세요.',
+        list.slice(0,8).map(a => aiActorCard(a)));
+    }
+
+    // 인기 배우
+    if (/인기\s*배우|유명한\s*배우/.test(q)) {
+      return reply('씬업에서 많이 찾는 배우들이에요.', allActors().slice(0,8).map(a => aiActorCard(a)));
+    }
+
+    // 작품 조건: 장르/유형/상태/연도/공연장/추천
+    const genre = DATA.genres.find(g => q.includes(g.name) || (g.id==='history' && /시대|역사/.test(q)));
+    const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+    const status = /공연\s*중|상영\s*중|지금|현재|이번\s*달|볼만한|볼\s*만한/.test(q) ? 'current'
+      : /예정|개막|개봉\s*예정|곧/.test(q) ? 'upcoming'
+      : /종료|끝난|지난|과거|예전/.test(q) ? 'ended' : '';
+    const yearMatch = q.match(/(20\d{2})\s*년/);
+    const venueHit = [...new Set(DATA.shows.map(s => s.venue).filter(Boolean))]
+      .find(v => compact.includes(v.split(' ')[0].replace(/\s/g,'')) && v.split(' ')[0].length >= 3);
+    const wantsRecommend = /추천|볼만한|볼\s*만한|뭐\s*볼|골라/.test(q);
+
+    if (genre || type || status || yearMatch || venueHit || wantsRecommend) {
+      if (wantsRecommend && getUser() && !genre && !type && !yearMatch && !venueHit) {
+        const recs = recommendWorks(6);
+        if (recs.length) return reply('회원님의 취향을 분석해서 골랐어요.',
+          recs.map(r => aiWorkCard(r.work, r.reason)));
+      }
+      let list = works.filter(w =>
+        (!genre || w.genre === genre.id) &&
+        (!type || w.type === type) &&
+        (!status || workStatus(w) === status) &&
+        (!yearMatch || workYear(w) === Number(yearMatch[1])) &&
+        (!venueHit || (w.venue || '').startsWith(venueHit.split(' ')[0])));
+      if (!status && !yearMatch) list = list.filter(w => workStatus(w) !== 'ended');
+      list = sortWorks(list);
+      if (list.length) {
+        const cond = [yearMatch ? yearMatch[1]+'년' : '', genre ? genre.name : '', type,
+          status==='current' ? '공연·상영 중' : status==='upcoming' ? '예정' : status==='ended' ? '종료된' : '',
+          venueHit ? venueHit : ''].filter(Boolean).join(' ');
+        return reply(`${cond ? cond + ' 작품' : '추천 작품'} ${list.length}개를 찾았어요.`,
+          list.slice(0,8).map(w => aiWorkCard(w)));
+      }
+      return reply('조건에 맞는 작품이 없어요. 연도나 장르를 바꿔서 물어보세요. 예: "2024년 뮤지컬", "로맨스 추천해줘"', []);
+    }
+
+    // 일반 키워드 검색
+    const keyword = q.replace(/찾아줘|보여줘|알려줘|검색|배우|작품|공연/g, '').trim();
+    if (keyword) {
+      const actorHits = allActors().filter(a =>
+        [a.name, a.agency, a.education, a.school, ...(a.works||[]).map(w=>w[1])].join(' ').includes(keyword));
+      const workHits = works.filter(w =>
+        [w.title, w.venue, genreById(w.genre).name, ...(w.cast||[])].join(' ').includes(keyword));
+      if (actorHits.length || workHits.length) {
+        return reply(`"${keyword}" 검색 결과예요.`,
+          [...actorHits.slice(0,4).map(a => aiActorCard(a)),
+           ...sortWorks(workHits).slice(0,6).map(w => aiWorkCard(w))]);
+      }
+    }
+    return reply('잘 찾지 못했어요. 이렇게 물어보세요: "로맨스 뮤지컬 추천해줘", "동국대 출신 배우", "이번 주말 공연", "2024년 작품", "대학생 배우 보여줘"', []);
+  }
+  function initAiPanel() {
+    if ($('#aiFab')) return;
+    document.body.insertAdjacentHTML('beforeend', `
+      <button type="button" id="aiFab" aria-label="씬업 AI 검색 열기">AI</button>
+      <aside id="aiPanel" aria-label="씬업 AI 검색" aria-hidden="true">
+        <div class="ai-panel-head">
+          <div><p class="eyebrow">scene up AI</p><h2>무엇을 찾아드릴까요?</h2></div>
+          <button type="button" id="aiPanelClose" aria-label="AI 검색 닫기">×</button>
+        </div>
+        <div class="ai-panel-chips">
+          ${['지금 공연 중','로맨스 추천해줘','이번 주말 공연','인기 배우','대학생 배우','동국대 출신 배우'].map(c =>
+            `<button type="button" data-ai-chip="${c}">${c}</button>`).join('')}
+        </div>
+        <div class="ai-panel-messages" id="aiMessages">
+          <div class="ai-msg ai-msg-bot">안녕하세요, 씬업 AI예요. 작품·배우·날짜·학교 출신까지, 궁금한 걸 편하게 물어보세요.</div>
+        </div>
+        <form class="ai-panel-form" id="aiForm">
+          <input id="aiInput" type="text" placeholder="예: 크리스마스에 볼 공연 있어?" autocomplete="off" aria-label="AI에게 질문하기">
+          <button type="submit" aria-label="질문 보내기">↑</button>
+        </form>
+        <p class="ai-panel-note">씬업에 등록된 작품·배우 데이터를 바탕으로 찾아드려요.</p>
+      </aside>`);
+    const panel = $('#aiPanel'), messages = $('#aiMessages');
+    const openPanel = () => { panel.classList.add('open'); panel.setAttribute('aria-hidden','false');
+      setTimeout(() => $('#aiInput')?.focus(), 60); };
+    const closePanel = () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); };
+    $('#aiFab').addEventListener('click', openPanel);
+    $('#aiPanelClose').addEventListener('click', closePanel);
+    const ask = question => {
+      const q = String(question || '').trim(); if (!q) return;
+      messages.insertAdjacentHTML('beforeend', `<div class="ai-msg ai-msg-user">${esc(q)}</div>`);
+      const {text, cards} = aiAnswer(q);
+      messages.insertAdjacentHTML('beforeend',
+        `<div class="ai-msg ai-msg-bot">${esc(text)}${cards.length ? `<div class="ai-result-list">${cards.join('')}</div>` : ''}</div>`);
+      messages.scrollTop = messages.scrollHeight;
+      $$('[data-ai-work]', messages).forEach(btn => btn.addEventListener('click', () => {
+        closePanel(); openShow(btn.dataset.aiWork);
+      }));
+      $$('[data-ai-actor]', messages).forEach(btn => btn.addEventListener('click', () => {
+        closePanel(); openActorDetail(btn.dataset.aiActor);
+      }));
+    };
+    $('#aiForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = $('#aiInput'); ask(input.value); input.value = '';
+    });
+    $$('[data-ai-chip]', panel).forEach(btn => btn.addEventListener('click', () => ask(btn.dataset.aiChip)));
+  }
+
   let initialized = false;
   function init() {
     if (initialized) return; initialized = true;
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
     document.body.insertAdjacentHTML('beforeend', footerHTML());
+    initAiPanel();
     $('#mobileMenuBtn').addEventListener('click',()=>$('#mainNav').classList.toggle('open'));
     $$('#mainNav a').forEach(a=>a.addEventListener('click',()=>$('#mainNav').classList.remove('open')));
     $('#searchOpenBtn').addEventListener('click',()=>{renderSearchKeywords();openOverlay('#searchOverlay');setTimeout(()=>$('#searchInput').focus(),50);});
-    $('#noticeBtn').addEventListener('click',()=>toast(DATA.notices[0].title));
+    $('#noticeBtn').addEventListener('click',()=>{ if(getUser()) location.href='mypage.html'; else openAuth('login'); });
+    checkUnreadNotificationBanner();
     $('#profileBtn').addEventListener('click',()=>{ if(getUser()) location.href='mypage.html'; else openAuth('login'); });
     $$('[data-close-overlay]').forEach(btn=>btn.addEventListener('click',closeOverlays));
     $$('.overlay').forEach(overlay=>overlay.addEventListener('click',e=>{if(e.target===overlay)closeOverlays();}));
