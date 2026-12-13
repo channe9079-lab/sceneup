@@ -13759,6 +13759,225 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Train to Busan",
       "title": "부산행"
+    },
+    {
+      "cast": [
+        "송강호",
+        "이선균",
+        "조여정",
+        "최우식",
+        "박소담"
+      ],
+      "desc": "반지하 가족이 부잣집에 하나둘 스며들며 벌어지는 예측불허의 사건.",
+      "director": "봉준호",
+      "genre": "thriller",
+      "genreLabel": "블랙 코미디 · 서스펜스",
+      "grade": "15세이상관람가",
+      "id": "parasite-2019",
+      "linkUrl": "",
+      "long": "전원 백수인 기택 가족의 장남 기우가 부잣집 박사장네 고액 과외 선생으로 들어가면서, 두 가족의 만남이 걷잡을 수 없는 사건으로 번져가는 이야기입니다. 봉준호 감독의 2019년 작품으로 칸영화제 황금종려상과 아카데미 작품상을 받았고 국내 약 1,032만 관객을 기록했습니다.",
+      "poster": "assets/movie-parasite-2019.jpg",
+      "releaseDate": "2019.05.30",
+      "runtime": "132분",
+      "status": "상영 종료",
+      "subGenre": [
+        "blackcomedy",
+        "family",
+        "crime"
+      ],
+      "subtitle": "Parasite",
+      "title": "기생충"
+    },
+    {
+      "cast": [
+        "전지현",
+        "이정재",
+        "하정우",
+        "오달수",
+        "조진웅"
+      ],
+      "desc": "1933년, 친일파 암살 작전에 나선 독립군과 그들을 쫓는 청부살인업자.",
+      "director": "최동훈",
+      "genre": "history",
+      "genreLabel": "액션 · 시대극",
+      "grade": "15세이상관람가",
+      "id": "assassination-2015",
+      "linkUrl": "",
+      "long": "1933년 상하이와 경성을 배경으로, 대한민국 임시정부가 친일파 암살을 위해 모은 저격수 안옥윤 일행과 작전을 방해하려는 밀정, 청부살인업자 하와이 피스톨이 얽히는 이야기입니다. 최동훈 감독의 2015년 작품으로 약 1,271만 관객을 기록했습니다.",
+      "poster": "assets/movie-assassination-2015.jpg",
+      "releaseDate": "2015.07.22",
+      "runtime": "139분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "epic"
+      ],
+      "subtitle": "Assassination",
+      "title": "암살"
+    },
+    {
+      "cast": [
+        "김윤석",
+        "김혜수",
+        "이정재",
+        "전지현",
+        "김수현"
+      ],
+      "desc": "마카오 카지노에서 희대의 다이아몬드를 훔치려는 한중 도둑들의 동맹과 배신.",
+      "director": "최동훈",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "the-thieves-2012",
+      "linkUrl": "",
+      "long": "한국 도둑 다섯과 중국 도둑 넷이 마카오 카지노에 숨겨진 다이아몬드 '태양의 눈물'을 훔치기 위해 손을 잡지만, 각자 다른 속셈으로 서로를 속고 속이는 케이퍼 무비입니다. 최동훈 감독의 2012년 작품으로 약 1,298만 관객을 기록했습니다.",
+      "poster": "assets/movie-the-thieves-2012.jpg",
+      "releaseDate": "2012.07.25",
+      "runtime": "135분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action",
+        "blackcomedy"
+      ],
+      "subtitle": "The Thieves",
+      "title": "도둑들"
+    },
+    {
+      "cast": [
+        "송강호",
+        "토마스 크레치만",
+        "유해진",
+        "류준열"
+      ],
+      "desc": "1980년 5월, 독일 기자를 태우고 광주로 향한 서울 택시운전사의 실화.",
+      "director": "장훈",
+      "genre": "history",
+      "genreLabel": "드라마 · 시대극",
+      "grade": "15세이상관람가",
+      "id": "a-taxi-driver-2017",
+      "linkUrl": "",
+      "long": "서울 택시운전사 만섭이 거액을 준다는 독일 기자 피터를 태우고 광주로 향했다가 1980년 5월 광주의 진실과 마주하는 이야기입니다. 장훈 감독의 2017년 작품으로 약 1,219만 관객을 기록했습니다.",
+      "poster": "assets/movie-a-taxi-driver-2017.jpg",
+      "releaseDate": "2017.08.02",
+      "runtime": "137분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "epic",
+        "family"
+      ],
+      "subtitle": "A Taxi Driver",
+      "title": "택시운전사"
+    },
+    {
+      "cast": [
+        "송강호",
+        "김영애",
+        "오달수",
+        "곽도원",
+        "임시완"
+      ],
+      "desc": "돈만 알던 세무 변호사가 억울한 청년들을 위해 법정에 서는 이야기.",
+      "director": "양우석",
+      "genre": "drama",
+      "genreLabel": "법정 드라마",
+      "grade": "15세이상관람가",
+      "id": "the-attorney-2013",
+      "linkUrl": "",
+      "long": "부산에서 잘나가던 세무 변호사 송우석이 밥값 신세를 진 국밥집 아들이 간첩 혐의로 끌려가자, 국가보안법 재판의 변호를 맡으며 변해가는 이야기입니다. 양우석 감독의 2013년 작품으로 약 1,138만 관객을 기록했습니다.",
+      "poster": "assets/movie-the-attorney-2013.jpg",
+      "releaseDate": "2013.12.18",
+      "runtime": "127분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "epic"
+      ],
+      "subtitle": "The Attorney",
+      "title": "변호인"
+    },
+    {
+      "cast": [
+        "설경구",
+        "하지원",
+        "박중훈",
+        "엄정화",
+        "이민기"
+      ],
+      "desc": "해운대를 덮치는 초대형 쓰나미 앞에서 사랑하는 사람을 지키려는 사람들.",
+      "director": "윤제균",
+      "genre": "drama",
+      "genreLabel": "재난 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "haeundae-2009",
+      "linkUrl": "",
+      "long": "휴가철 인파로 가득한 부산 해운대에 시속 800km의 초대형 쓰나미가 몰려오면서, 만식과 연희를 비롯한 시민들이 생존을 위해 사투를 벌이는 재난 영화입니다. 윤제균 감독의 2009년 작품으로 약 1,132만 관객을 기록했습니다.",
+      "poster": "assets/movie-haeundae-2009.jpg",
+      "releaseDate": "2009.07.22",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "epic",
+        "action"
+      ],
+      "subtitle": "Haeundae",
+      "title": "해운대"
+    },
+    {
+      "cast": [
+        "감우성",
+        "정진영",
+        "이준기",
+        "강성연",
+        "유해진"
+      ],
+      "desc": "연산군을 웃긴 광대 장생과 공길, 궁궐 안에서 벌어지는 질투와 비극.",
+      "director": "이준익",
+      "genre": "history",
+      "genreLabel": "사극 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "king-and-the-clown-2005",
+      "linkUrl": "",
+      "long": "남사당패 광대 장생과 공길이 한양에서 연산군을 풍자하는 놀이를 벌이다 궁궐로 끌려가고, 왕의 총애를 받는 공길을 둘러싸고 질투와 음모가 얽히는 이야기입니다. 연극 '이(爾)'를 원작으로 한 이준익 감독의 2005년 작품으로 약 1,230만 관객을 기록했습니다.",
+      "poster": "assets/movie-king-and-the-clown-2005.jpg",
+      "releaseDate": "2005.12.29",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "classic"
+      ],
+      "subtitle": "The King and the Clown",
+      "title": "왕의 남자"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "류승룡",
+        "한효주",
+        "김인권",
+        "심은경"
+      ],
+      "desc": "왕과 똑같이 생긴 광대가 15일간 진짜 왕 노릇을 하며 벌어지는 이야기.",
+      "director": "추창민",
+      "genre": "history",
+      "genreLabel": "사극 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "masquerade-2012",
+      "linkUrl": "",
+      "long": "독살 위협에 시달리던 광해군이 도승지 허균에게 대역을 찾게 하고, 왕과 똑같이 생긴 광대 하선이 궁궐에 들어와 백성을 위한 정치를 펼치기 시작하는 이야기입니다. 추창민 감독의 2012년 작품으로 약 1,232만 관객을 기록했습니다.",
+      "poster": "assets/movie-masquerade-2012.jpg",
+      "releaseDate": "2012.09.13",
+      "runtime": "131분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "blackcomedy"
+      ],
+      "subtitle": "Masquerade",
+      "title": "광해, 왕이 된 남자"
     }
   ],
   "actors": [
