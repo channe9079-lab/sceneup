@@ -845,6 +845,7 @@
     memberType:'general', companyName:'', companyContactName:'', companyPhone:'',
     companyEmail:'', companyWebsite:'', companyIntro:'',
     producerStatus:'', producerRejectReason:'', producerReviewedAt:'',
+    claimedActorId:'', claimedActorName:'', actorClaimStatus:'', actorClaimRejectReason:'',
     birthdate:'', gender:'', phone:'', region:'', interestTypes:[], interests:[],
     notifications:{shows:true, actors:true, marketing:false},
     marketingConsent:false, termsAgreedAt:'', privacyAgreedAt:'', guardianConsent:false, createdAt:'',
@@ -856,6 +857,11 @@
     producerStatus: account.producerStatus || '',
     producerRejectReason: account.producerRejectReason || '',
     producerReviewedAt: account.producerReviewedAt || '',
+    claimedActorId: account.claimedActorId || '',
+    claimedActorName: account.claimedActorName || '',
+    actorClaimStatus: ['pending','approved','rejected'].includes(account.actorClaimStatus)
+      ? account.actorClaimStatus : '',
+    actorClaimRejectReason: account.actorClaimRejectReason || '',
     nickname: account.nickname || account.name || '',
     interestTypes: Array.isArray(account.interestTypes) ? account.interestTypes : [],
     interests: Array.isArray(account.interests) ? account.interests : [],
@@ -870,6 +876,8 @@
       companyPhone:a.companyPhone, companyEmail:a.companyEmail, companyWebsite:a.companyWebsite,
       companyIntro:a.companyIntro, producerStatus:a.producerStatus,
       producerRejectReason:a.producerRejectReason, producerReviewedAt:a.producerReviewedAt,
+      claimedActorId:a.claimedActorId, claimedActorName:a.claimedActorName,
+      actorClaimStatus:a.actorClaimStatus, actorClaimRejectReason:a.actorClaimRejectReason,
       birthdate:a.birthdate || '', gender:a.gender || '', phone:a.phone || '', region:a.region || '',
       interestTypes:a.interestTypes, interests:a.interests, notifications:a.notifications,
       marketingConsent:!!a.marketingConsent, createdAt:a.createdAt || ''};
@@ -905,6 +913,364 @@
     if (age > 120) return '생년월일을 다시 확인해주세요.';
     return '';
   };
+
+  // ---------- 배우 본인 확인 / 기존 배우 페이지 넘겨주기 ----------
+  // 이미 등록된 배우가 회원가입하면 가입 정보(이름·생년월일·성별·지역)로 후보를 찾아
+  // "어떤 배우님이신가요?"라고 묻습니다. 이름+생년월일이 정확히 맞으면 바로 연결하고,
+  // 애매하면 관리자 검토(actor_claims)로 넘깁니다. 테이블 실행 전에는 로컬에 저장합니다.
+  let dbActorClaimsCache = null;
+  let actorClaimsDbState = 'unknown'; // 'ok' | 'unavailable' | 'unknown'
+  let actorClaimsLoadTriedFor = '';
+  const localActorClaims = () => storage.get('actorClaims', []);
+  const actorClaimStatusOf = c =>
+    ['pending','approved','rejected'].includes(c?.status) ? c.status : 'pending';
+  function normalizeActorClaim(c = {}) {
+    return {
+      id: c.id || '', actorKey: c.actorKey || c.actor_key || '',
+      actorName: c.actorName || c.actor_name || '',
+      userId: c.userId || c.user_id || '', ownerEmail: c.ownerEmail || c.owner_email || '',
+      memberName: c.memberName || c.member_name || '',
+      birthdate: c.birthdate || '', gender: c.gender || '', region: c.region || '',
+      matchScore: Number(c.matchScore ?? c.match_score) || 0,
+      matchReasons: Array.isArray(c.matchReasons || c.match_reasons)
+        ? (c.matchReasons || c.match_reasons) : [],
+      status: actorClaimStatusOf(c),
+      rejectReason: c.rejectReason || c.reject_reason || '',
+      submittedAt: c.submittedAt || c.created_at || '',
+      reviewedAt: c.reviewedAt || c.reviewed_at || '',
+      source: c.source || 'local'
+    };
+  }
+  function allActorClaims() {
+    const db = (dbActorClaimsCache || []).map(normalizeActorClaim);
+    const dbIds = new Set(db.map(x => x.id));
+    const local = localActorClaims().map(normalizeActorClaim)
+      .filter(x => x.id && !dbIds.has(x.id));
+    return [...db, ...local]
+      .sort((a,b) => String(b.submittedAt).localeCompare(String(a.submittedAt)));
+  }
+  const pendingActorClaims = () =>
+    allActorClaims().filter(c => actorClaimStatusOf(c) === 'pending');
+  const myActorClaims = () => {
+    const user = getUser(); if (!user) return [];
+    return allActorClaims().filter(c =>
+      (c.userId && dbUserId() && c.userId === dbUserId())
+      || (c.ownerEmail && user.email
+        && c.ownerEmail.toLowerCase() === user.email.toLowerCase()));
+  };
+  const approvedClaimForActor = actorId => allActorClaims().find(c =>
+    c.actorKey === actorId && actorClaimStatusOf(c) === 'approved');
+  function saveLocalActorClaim(claim) {
+    const next = normalizeActorClaim(claim);
+    const list = [next, ...localActorClaims().map(normalizeActorClaim)
+      .filter(x => x.id !== next.id)];
+    storage.set('actorClaims', list);
+    if (dbActorClaimsCache && (next.source === 'db' || isDbId(next.id))) {
+      dbActorClaimsCache = [next, ...dbActorClaimsCache.filter(x => x.id !== next.id)];
+    }
+    return next;
+  }
+  // 계정(로컬 미러 + 세션)에 연결된 배우 정보를 반영합니다.
+  function applyClaimToAccount(email, claim) {
+    if (!email) return;
+    const accounts = storage.get('accounts', {});
+    const account = normalizeAccount(accounts[email] || {email});
+    const next = {...account,
+      claimedActorId: claim ? claim.actorKey : '',
+      claimedActorName: claim ? claim.actorName : '',
+      actorClaimStatus: claim ? actorClaimStatusOf(claim) : '',
+      actorClaimRejectReason: claim && actorClaimStatusOf(claim) === 'rejected'
+        ? (claim.rejectReason || '') : '',
+      memberType: claim && account.memberType === 'general' ? 'actor' : account.memberType};
+    accounts[email] = next;
+    storage.set('accounts', accounts);
+    const user = getUser();
+    if (user && user.email && user.email.toLowerCase() === email.toLowerCase()) {
+      setUser(sessionFromAccount(next), autoLoginEnabled());
+    }
+    if (dbLoggedIn() && user && user.email.toLowerCase() === email.toLowerCase()) {
+      dbPush(DB.updateProfile(dbUserId(), {
+        claimed_actor_id: next.claimedActorId || null,
+        claimed_actor_name: next.claimedActorName || '',
+        actor_claim_status: next.actorClaimStatus || null,
+        member_type: next.memberType
+      }));
+    }
+  }
+  const actorBirthdateOf = actor => {
+    const raw = String(actor?.birthdate || actor?.birth || '');
+    let m = raw.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    m = raw.match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/);
+    if (m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+    m = raw.match(/(\d{4})년/);
+    return m ? m[1] : '';
+  };
+  const normalizePersonName = v => String(v || '').replace(/\s+/g, '').toLowerCase();
+  // 가입 정보와 기존 배우를 대조해 점수와 근거를 냅니다. 이름이 같아야 후보가 됩니다.
+  function actorClaimCandidates(info = {}) {
+    const name = normalizePersonName(info.name);
+    if (!name) return [];
+    const user = getUser();
+    return allActors().map(actor => {
+      if (normalizePersonName(actor.name) !== name) return null;
+      // 이미 내 배우로 등록·연결된 페이지는 다시 묻지 않습니다.
+      if (myCustomActors().some(a => a.id === actor.id)) return null;
+      if (user?.claimedActorId === actor.id && user?.actorClaimStatus === 'approved') return null;
+      let score = 60;
+      const reasons = ['이름 일치'];
+      const actorBirth = actorBirthdateOf(actor);
+      const myBirth = String(info.birthdate || '');
+      if (myBirth && actorBirth && actorBirth.length === 10) {
+        if (actorBirth === myBirth) { score += 30; reasons.push('생년월일 일치'); }
+        else { score -= 25; reasons.push('생년월일 다름'); }
+      } else if (myBirth && actorBirth && actorBirth === myBirth.slice(0,4)) {
+        score += 12; reasons.push('출생 연도 일치');
+      } else if (actorBirth) {
+        reasons.push('생년월일 확인 필요');
+      }
+      if (info.gender && actor.gender) {
+        if (info.gender === actor.gender) { score += 10; reasons.push('성별 일치'); }
+        else { score -= 30; reasons.push('성별 다름'); }
+      }
+      const regionShort = String(info.region || '').replace(/(특별시|광역시|특별자치시|특별자치도|도)$/, '');
+      if (regionShort && String(actor.birth || '').includes(regionShort)) {
+        score += 5; reasons.push('출생 지역 일치');
+      }
+      const otherClaim = approvedClaimForActor(actor.id);
+      const ownedByOther = (actor.ownerEmail && user?.email
+          && actor.ownerEmail.toLowerCase() !== user.email.toLowerCase())
+        || (otherClaim && user?.email
+          && otherClaim.ownerEmail.toLowerCase() !== user.email.toLowerCase());
+      if (ownedByOther) reasons.push('다른 계정에 연결된 페이지');
+      return {actor, score, reasons, ownedByOther: !!ownedByOther};
+    }).filter(Boolean).sort((a,b) => b.score - a.score);
+  }
+  // 이름+생년월일(+성별)이 정확히 맞고 후보가 하나뿐이면 바로 넘겨줍니다.
+  const isStrongActorMatch = (cand, candidates) => !!cand && !cand.ownedByOther
+    && cand.score >= 90 && candidates.filter(c => c.score >= 90).length === 1;
+  async function submitActorClaim(cand, info = {}) {
+    const user = getUser();
+    const actor = cand.actor;
+    const existing = myActorClaims().find(c => c.actorKey === actor.id
+      && actorClaimStatusOf(c) !== 'rejected');
+    if (existing) return existing;
+    const strong = isStrongActorMatch(cand, actorClaimCandidates(info));
+    let claim = normalizeActorClaim({
+      id: `claim-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
+      actorKey: actor.id, actorName: actor.name,
+      userId: dbUserId() || user?.id || '', ownerEmail: user?.email || info.email || '',
+      memberName: info.name || user?.realName || user?.name || '',
+      birthdate: info.birthdate || user?.birthdate || '',
+      gender: info.gender || user?.gender || '', region: info.region || user?.region || '',
+      matchScore: cand.score, matchReasons: cand.reasons,
+      status: strong ? 'approved' : 'pending',
+      submittedAt: new Date().toISOString(),
+      reviewedAt: strong ? new Date().toISOString() : '', source: 'local'
+    });
+    if (dbLoggedIn() && DB.client) {
+      try {
+        const res = await DB.client.from('actor_claims').insert({
+          actor_key: claim.actorKey, actor_name: claim.actorName,
+          user_id: dbUserId(), owner_email: claim.ownerEmail,
+          member_name: claim.memberName,
+          birthdate: /^\d{4}-\d{2}-\d{2}$/.test(claim.birthdate) ? claim.birthdate : null,
+          gender: claim.gender, region: claim.region,
+          match_score: claim.matchScore, match_reasons: claim.matchReasons,
+          status: claim.status,
+          reviewed_at: claim.reviewedAt || null
+        }).select().single();
+        if (!res.error && res.data) {
+          claim = normalizeActorClaim({...res.data, source: 'db'});
+          actorClaimsDbState = 'ok';
+        } else actorClaimsDbState = 'unavailable';
+      } catch { actorClaimsDbState = 'unavailable'; }
+    }
+    claim = saveLocalActorClaim(claim);
+    applyClaimToAccount(claim.ownerEmail, claim);
+    return claim;
+  }
+  async function loadActorClaimsFromDb(options = {}) {
+    if (!dbAvailable() || !DB.client) { actorClaimsDbState = 'unavailable'; return false; }
+    try {
+      const queries = [];
+      if (options.admin) {
+        queries.push(DB.client.from('actor_claims').select('*')
+          .order('created_at', {ascending:false}).limit(500));
+      } else if (dbLoggedIn()) {
+        queries.push(DB.client.from('actor_claims').select('*')
+          .eq('user_id', dbUserId()).order('created_at', {ascending:false}).limit(100));
+        queries.push(DB.client.from('actor_claims').select('*')
+          .eq('status', 'approved').order('created_at', {ascending:false}).limit(500));
+      } else return false;
+      const results = await Promise.all(queries);
+      if (results.some(r => r.error)) { actorClaimsDbState = 'unavailable'; return false; }
+      const byId = new Map();
+      results.forEach(r => (r.data || []).forEach(row =>
+        byId.set(row.id, normalizeActorClaim({...row, source: 'db'}))));
+      dbActorClaimsCache = [...byId.values()];
+      actorClaimsDbState = 'ok';
+      // 서버에서 승인된 내 연결이 있으면 계정에 반영합니다.
+      const mine = myActorClaims().find(c => actorClaimStatusOf(c) === 'approved')
+        || myActorClaims()[0];
+      const user = getUser();
+      if (mine && user && (user.claimedActorId !== mine.actorKey
+          || user.actorClaimStatus !== actorClaimStatusOf(mine))) {
+        applyClaimToAccount(user.email, mine);
+      }
+      return true;
+    } catch { actorClaimsDbState = 'unavailable'; return false; }
+  }
+  async function reviewActorClaim(id, status, reason = '') {
+    const claim = allActorClaims().find(c => c.id === id);
+    if (!claim) return {ok:false, dbOk:false};
+    const next = normalizeActorClaim({...claim, status,
+      rejectReason: status === 'rejected' ? reason : '',
+      reviewedAt: new Date().toISOString()});
+    let dbOk = !isDbId(id);
+    if (isDbId(id) && dbLoggedIn() && DB.client) {
+      try {
+        const res = await DB.client.from('actor_claims').update({
+          status, reject_reason: next.rejectReason, reviewed_at: next.reviewedAt
+        }).eq('id', id);
+        dbOk = !res.error;
+      } catch { dbOk = false; }
+      actorClaimsDbState = dbOk ? 'ok' : 'unavailable';
+    }
+    saveLocalActorClaim(next);
+    applyClaimToAccount(next.ownerEmail, next);
+    // 관리자 기기에 그 회원 계정이 있고 서버 프로필 id를 알면 서버에도 반영합니다.
+    const account = normalizeAccount(storage.get('accounts', {})[next.ownerEmail] || {});
+    if (account.id && dbLoggedIn() && next.ownerEmail !== getUser()?.email) {
+      dbPush(DB.updateProfile(account.id, {
+        claimed_actor_id: next.actorKey, claimed_actor_name: next.actorName,
+        actor_claim_status: status, member_type: 'actor'
+      }));
+    }
+    return {ok:true, dbOk, claim: next};
+  }
+  async function deleteActorClaim(id) {
+    const claim = allActorClaims().find(c => c.id === id);
+    let dbOk = !isDbId(id);
+    if (isDbId(id) && dbLoggedIn() && DB.client) {
+      try {
+        const res = await DB.client.from('actor_claims').delete().eq('id', id);
+        dbOk = !res.error;
+      } catch { dbOk = false; }
+    }
+    if (dbActorClaimsCache) dbActorClaimsCache = dbActorClaimsCache.filter(c => c.id !== id);
+    storage.set('actorClaims', localActorClaims().filter(c => c.id !== id));
+    if (claim) applyClaimToAccount(claim.ownerEmail, null);
+    return dbOk;
+  }
+  const myClaimedActor = () => {
+    const user = getUser();
+    if (!user?.claimedActorId || user.actorClaimStatus !== 'approved') return null;
+    return actorById(user.claimedActorId)
+      || {id: user.claimedActorId, name: user.claimedActorName || '배우',
+          image: placeholderImage(user.claimedActorName || '?'), role: '', works: []};
+  };
+  // 가입 직후/마이페이지에서 후보를 보여주고 선택받습니다. 후보가 없으면 바로 onDone.
+  function maybeOpenActorClaimPicker(info = {}, onDone = () => {}) {
+    const user = getUser();
+    if (!user) { onDone(); return; }
+    const merged = {name: info.name || user.realName || user.name || '',
+      birthdate: info.birthdate || user.birthdate || '',
+      gender: info.gender || user.gender || '', region: info.region || user.region || '',
+      memberType: info.memberType || user.memberType || 'general', email: user.email};
+    const candidates = actorClaimCandidates(merged);
+    const strong = candidates.length && isStrongActorMatch(candidates[0], candidates);
+    // 배우 회원이거나 정보가 강하게 맞을 때만 묻습니다(동명이인 일반 회원 방해 방지).
+    if (!candidates.length || (merged.memberType !== 'actor' && !strong)) { onDone(); return; }
+    if (myActorClaims().some(c => actorClaimStatusOf(c) !== 'rejected')) { onDone(); return; }
+    openActorClaimPicker(candidates, merged, onDone);
+  }
+  function openActorClaimPicker(candidates, info, onDone = () => {}) {
+    let overlay = $('#actorClaimOverlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'actorClaimOverlay';
+      overlay.className = 'overlay actor-claim-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', '배우 본인 확인');
+      document.body.appendChild(overlay);
+    }
+    const cardHTML = ({actor, score, reasons, ownedByOther}) => {
+      const strong = isStrongActorMatch({actor, score, reasons, ownedByOther}, candidates);
+      const meta = [actorTypeLabel(actor), studentInfoText(actor), actor.agency,
+        actor.birth, actor.role].filter(Boolean).join(' · ');
+      const works = (actor.works || []).slice(-3)
+        .map(w => `${w[0]} ${w[1]}${w[2] ? ` · ${w[2]}` : ''}`).join(' / ');
+      return `<label class="actor-claim-card">
+        <input type="radio" name="actorClaimPick" value="${esc(actor.id)}">
+        <img src="${esc(actor.image)}" alt="${esc(actor.name)} 프로필 사진" loading="lazy">
+        <span class="actor-claim-main">
+          <strong>${esc(actor.name)} ${studentBadgeHTML(actor)}
+            <span class="badge">${strong ? '정보가 잘 맞아요' : '확인 필요'}</span></strong>
+          <small>${esc(meta)}</small>
+          ${works ? `<small>대표작 ${esc(works)}</small>` : ''}
+          <small class="actor-claim-reasons">${esc(reasons.join(' · '))}</small>
+          <small>${strong
+            ? '선택하면 이 배우 페이지를 바로 넘겨드려요. 꾸미기와 프로필 수정을 할 수 있습니다.'
+            : '선택하면 관리자 확인 후 배우 페이지를 넘겨드려요.'}</small>
+        </span>
+        <span class="actor-claim-check" aria-hidden="true">✓</span>
+      </label>`;
+    };
+    overlay.innerHTML = `<div class="modal-card actor-claim-card-wrap">
+      <p class="eyebrow">Is this you?</p>
+      <h2>어떤 배우님이신가요?</h2>
+      <p class="muted">입력하신 정보와 같은 이름의 배우 페이지가 이미 씬업에 있어요.
+        본인 페이지가 있으면 골라주세요. 동명이인일 수 있으니 사진·생년월일·대표작을 확인해주세요.</p>
+      <div class="actor-claim-list" role="radiogroup" aria-label="배우 후보 선택">
+        ${candidates.map(cardHTML).join('')}
+        <label class="actor-claim-card actor-claim-none">
+          <input type="radio" name="actorClaimPick" value="">
+          <span class="actor-claim-none-mark" aria-hidden="true">＋</span>
+          <span class="actor-claim-main"><strong>해당 없음</strong>
+            <small>여기에 제 페이지가 없어요. 배우 등록 신청으로 새로 만들게요.</small></span>
+          <span class="actor-claim-check" aria-hidden="true">✓</span>
+        </label>
+      </div>
+      <p class="form-error" id="actorClaimError" role="alert"></p>
+      <div class="complete-actions actor-claim-actions">
+        <button class="btn btn-ghost" type="button" id="actorClaimLaterBtn">나중에 하기</button>
+        <button class="btn btn-purple" type="button" id="actorClaimSubmitBtn" disabled>선택 완료</button>
+      </div>
+    </div>`;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    const submitBtn = $('#actorClaimSubmitBtn', overlay);
+    $$('input[name="actorClaimPick"]', overlay).forEach(radio =>
+      radio.addEventListener('change', () => { submitBtn.disabled = false; }));
+    const close = () => {
+      overlay.classList.remove('open');
+      if (!$$('.overlay.open').length) document.body.style.overflow = '';
+    };
+    $('#actorClaimLaterBtn', overlay).addEventListener('click', () => { close(); onDone(); });
+    submitBtn.addEventListener('click', async () => {
+      const picked = overlay.querySelector('input[name="actorClaimPick"]:checked');
+      if (!picked) { $('#actorClaimError', overlay).textContent = '배우를 선택하거나 해당 없음을 골라주세요.'; return; }
+      if (!picked.value) { close(); onDone(); return; }
+      const cand = candidates.find(c => c.actor.id === picked.value);
+      if (!cand) { close(); onDone(); return; }
+      submitBtn.disabled = true; submitBtn.textContent = '연결 중…';
+      try {
+        const claim = await submitActorClaim(cand, info);
+        close();
+        toast(actorClaimStatusOf(claim) === 'approved'
+          ? `${claim.actorName} 배우 페이지를 넘겨드렸어요. 마이페이지에서 꾸미기와 프로필 수정을 할 수 있습니다.`
+          : `${claim.actorName} 배우 본인 확인을 신청했어요. 관리자 확인 후 페이지를 넘겨드립니다.`);
+        refreshDynamic();
+        onDone();
+      } catch {
+        submitBtn.disabled = false; submitBtn.textContent = '선택 완료';
+        $('#actorClaimError', overlay).textContent = '연결에 실패했습니다. 잠시 후 다시 시도해주세요.';
+      }
+    });
+  }
+
   const stepIndicatorHTML = (step, labels=['계정 정보','프로필 정보','취향 선택']) => `
     <div class="signup-steps" aria-label="회원가입 ${step}단계 / 3단계">
       <div class="signup-step-meta"><strong>${step} / 3</strong><span>${labels[step-1]}</span></div>
@@ -1536,7 +1902,8 @@
       completedAt: row.completed_at || row.completedAt || ''
     };
   }
-  const isMyActor = actor => !!actor && myCustomActors().some(a => a.id === actor.id);
+  const isMyActor = actor => !!actor && (myCustomActors().some(a => a.id === actor.id)
+    || myClaimedActor()?.id === actor.id);
   function saveLocalDonationAccount(account) {
     const all = localDonationAccounts();
     if (account) all[account.actorKey] = account;
@@ -2067,6 +2434,8 @@
               <input class="field" id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password">
               <small class="field-error" id="err-authPassword"></small></label>
             <label class="check-row auto-login-row"><input id="rememberMe" type="checkbox"> 자동로그인 <small class="check-hint">선택하지 않으면 다시 접속할 때 로그아웃됩니다.</small></label>
+            <p class="auth-verify-resend">인증 메일을 못 받으셨나요?
+              <button class="consent-view" type="button" id="authResendVerifyBtn">인증 메일 다시 받기</button></p>
           </div>
 
           <div class="auth-step" id="authSignupStep1" hidden>
@@ -2089,7 +2458,7 @@
             </div>
             <label class="form-field"><span>이메일 <em class="req">*</em></span>
               <input class="field" id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email">
-              <small class="field-hint">로그인과 예매·알림 안내에 사용됩니다.</small>
+              <small class="field-hint">가입하면 이 주소로 인증 메일을 보내요. 인증 후 로그인할 수 있습니다.</small>
               <small class="field-error" id="err-signupEmail"></small></label>
             <div class="auth-grid">
               <label class="form-field"><span>비밀번호 <em class="req">*</em></span>
@@ -2365,6 +2734,19 @@
       radio.addEventListener('change', syncSignupMemberType));
     syncSignupMemberType();
     $('#authBackBtn')?.addEventListener('click', () => { if (authMode === 'signup' && signupStep === 2) setSignupStep(1); });
+    const resendBtn = $('#authResendVerifyBtn');
+    if (resendBtn && !resendBtn.dataset.bound) {
+      resendBtn.dataset.bound = '1';
+      resendBtn.addEventListener('click', () => {
+        const email = ($('#authEmail')?.value || '').trim().toLowerCase();
+        if (!validEmail(email)) {
+          setFieldError('authEmail', '인증 메일을 받을 이메일을 먼저 입력해주세요.');
+          $('#authEmail')?.focus(); return;
+        }
+        closeOverlays();
+        openEmailVerifyPending(email);
+      });
+    }
     $$('#authForm input, #authForm select').forEach(el => el.addEventListener('input', () => {
       if (el.id) setFieldError(el.id, '');
     }));
@@ -2570,6 +2952,9 @@
       producerStatus: profile?.producer_status || meta.producer_status || fallback.producerStatus || '',
       producerRejectReason: profile?.producer_reject_reason || fallback.producerRejectReason || '',
       producerReviewedAt: profile?.producer_reviewed_at || fallback.producerReviewedAt || '',
+      claimedActorId: profile?.claimed_actor_id || meta.claimed_actor_id || fallback.claimedActorId || '',
+      claimedActorName: profile?.claimed_actor_name || meta.claimed_actor_name || fallback.claimedActorName || '',
+      actorClaimStatus: profile?.actor_claim_status || meta.actor_claim_status || fallback.actorClaimStatus || '',
       role: profile?.role || fallback.role || 'member',
       createdAt: profile?.created_at || fallback.createdAt || ''
     });
@@ -2600,6 +2985,9 @@
           company_phone: meta.company_phone || '', company_email: meta.company_email || '',
           company_website: meta.company_website || '', company_intro: meta.company_intro || '',
           producer_status: meta.member_type === 'producer' ? 'pending' : null,
+          claimed_actor_id: meta.claimed_actor_id || null,
+          claimed_actor_name: meta.claimed_actor_name || '',
+          actor_claim_status: meta.actor_claim_status || null,
           role: isAdminEmail(authUser.email) ? 'admin' : 'member'
         };
         profile = await DB.upsertProfile(row);
@@ -2607,7 +2995,8 @@
           // 제작사 컬럼(schema-producer.sql) 실행 전이면 기본 컬럼만으로 다시 시도합니다.
           const basicRow = {...row};
           ['member_type','company_name','company_contact_name','company_phone',
-            'company_email','company_website','company_intro','producer_status'].forEach(k => delete basicRow[k]);
+            'company_email','company_website','company_intro','producer_status',
+            'claimed_actor_id','claimed_actor_name','actor_claim_status'].forEach(k => delete basicRow[k]);
           profile = await DB.upsertProfile(basicRow);
         }
         if (!profile && row.role === 'admin') profile = await DB.upsertProfile({...row, role: 'member'});
@@ -2655,6 +3044,96 @@
     const all = storage.get('loginFails', {});
     if (all[email]) { delete all[email]; storage.set('loginFails', all); }
   }
+
+  // ---------- 이메일 인증 ----------
+  // Supabase Auth의 Confirm email이 켜져 있으면 가입 직후 세션이 생기지 않고
+  // 인증 메일이 발송됩니다. 인증 링크를 누른 뒤 로그인할 수 있습니다.
+  const emailRedirectUrl = () => {
+    try {
+      if (/^https?:$/.test(location.protocol)) return `${location.origin}${location.pathname}`;
+    } catch {}
+    return undefined;
+  };
+  let resendCooldownUntil = 0;
+  async function resendVerificationEmail(email) {
+    if (!dbAvailable() || !DB.client) return {ok:false, message:'서버 연결 후 다시 시도해주세요.'};
+    try {
+      if (DB.resendVerification) return await DB.resendVerification(email, emailRedirectUrl());
+      const res = await DB.client.auth.resend({
+        type: 'signup', email, options: {emailRedirectTo: emailRedirectUrl()}
+      });
+      if (res.error) return {ok:false, message: res.error.message || '재발송에 실패했습니다.'};
+      return {ok:true};
+    } catch (e) { return {ok:false, message: e?.message || '재발송에 실패했습니다.'}; }
+  }
+  function openEmailVerifyPending(email) {
+    let overlay = $('#emailVerifyOverlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'emailVerifyOverlay';
+      overlay.className = 'overlay email-verify-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', '이메일 인증 안내');
+      document.body.appendChild(overlay);
+    }
+    overlay.innerHTML = `<div class="modal-card email-verify-card">
+      <span class="complete-icon" aria-hidden="true">✉</span>
+      <p class="eyebrow">Verify your email</p>
+      <h2>인증 메일을 보냈어요</h2>
+      <p class="complete-copy"><strong>${esc(email)}</strong> 로 인증 메일을 보냈습니다.<br>
+        메일 속 인증 링크를 누르면 가입이 완료되고 로그인할 수 있어요.<br>
+        메일이 안 보이면 스팸 메일함도 확인해주세요.</p>
+      <p class="form-error" id="emailVerifyError" role="alert"></p>
+      <div class="complete-actions">
+        <button class="btn btn-purple" type="button" id="emailVerifyResendBtn">인증 메일 다시 받기</button>
+        <button class="btn btn-ghost" type="button" id="emailVerifyLoginBtn">로그인하러 가기</button>
+        <button class="btn btn-ghost" type="button" id="emailVerifyCloseBtn">닫기</button>
+      </div>
+    </div>`;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    const close = () => {
+      overlay.classList.remove('open');
+      if (!$$('.overlay.open').length) document.body.style.overflow = '';
+    };
+    $('#emailVerifyCloseBtn', overlay).addEventListener('click', close);
+    $('#emailVerifyLoginBtn', overlay).addEventListener('click', () => {
+      close(); openAuth('login');
+      const input = $('#authEmail'); if (input) input.value = email;
+    });
+    const resendBtn = $('#emailVerifyResendBtn', overlay);
+    const tickCooldown = () => {
+      const left = Math.ceil((resendCooldownUntil - Date.now()) / 1000);
+      if (left > 0) {
+        resendBtn.disabled = true;
+        resendBtn.textContent = `인증 메일 다시 받기 (${left}초 후)`;
+        setTimeout(tickCooldown, 1000);
+      } else {
+        resendBtn.disabled = false;
+        resendBtn.textContent = '인증 메일 다시 받기';
+      }
+    };
+    tickCooldown();
+    resendBtn.addEventListener('click', async () => {
+      if (Date.now() < resendCooldownUntil) return;
+      resendBtn.disabled = true; resendBtn.textContent = '보내는 중…';
+      const result = await resendVerificationEmail(email);
+      const err = $('#emailVerifyError', overlay);
+      if (result.ok) {
+        err.textContent = '';
+        resendCooldownUntil = Date.now() + 60 * 1000;
+        toast('인증 메일을 다시 보냈습니다. 메일함을 확인해주세요.');
+      } else {
+        err.textContent = /rate|too many|seconds/i.test(result.message || '')
+          ? '잠시 후 다시 시도해주세요. 인증 메일은 짧은 시간에 여러 번 보낼 수 없어요.'
+          : '인증 메일 재발송에 실패했습니다. 이메일 주소를 확인하고 다시 시도해주세요.';
+        resendCooldownUntil = Date.now() + 10 * 1000;
+      }
+      tickCooldown();
+    });
+  }
+
   async function handleAuth(e) {
     e.preventDefault();
     bindAuthExtras();
@@ -2689,15 +3168,14 @@
           producer_status: step2.producerStatus,
           marketing_agree: step2.marketingConsent,
           marketingConsent: step2.marketingConsent
-        });
+        }, {emailRedirectTo: emailRedirectUrl()});
         setBusy(false);
         if (!result.error) {
           if (!result.session) {
-            // 이메일 확인이 켜져 있어 세션이 생기지 않은 경우
-            openAuth('login');
-            $('#authEmail').value = step1.email;
-            $('#authDesc').textContent = '가입 확인 메일을 보냈습니다. 이메일 확인 후 로그인해주세요.';
-            toast('이메일 확인 후 로그인해주세요. 확인 메일을 보냈습니다.');
+            // 이메일 인증이 켜져 있어 세션이 생기지 않은 경우:
+            // 인증 메일의 링크를 누른 뒤 로그인할 수 있습니다.
+            closeOverlays();
+            openEmailVerifyPending(step1.email);
             return;
           }
           const account = await afterDbLogin(result.user, {
@@ -2714,7 +3192,11 @@
           toast(`${account?.nickname || step1.nickname}님, 씬업에 오신 것을 환영합니다.`);
           closeOverlays(); refreshDynamic(); rerenderAfterSync();
           const signupAction = pendingAuthAction; pendingAuthAction = null;
-          openTastePicker({ signupStep:true, onDone: () => { if (signupAction) signupAction(); } });
+          maybeOpenActorClaimPicker(
+            {name: step1.name, birthdate: step2.birthdate, gender: step2.gender,
+             region: step2.region, memberType: step2.memberType},
+            () => openTastePicker({ signupStep:true,
+              onDone: () => { if (signupAction) signupAction(); } }));
           if (page === 'edit-account') renderEditAccount();
           return;
         }
@@ -2757,7 +3239,11 @@
       toast(`${account.nickname}님, 씬업에 오신 것을 환영합니다.`);
       closeOverlays(); refreshDynamic();
       const signupAction = pendingAuthAction; pendingAuthAction = null;
-      openTastePicker({ signupStep:true, onDone: () => { if (signupAction) signupAction(); } });
+      maybeOpenActorClaimPicker(
+        {name: step1.name, birthdate: step2.birthdate, gender: step2.gender,
+         region: step2.region, memberType: step2.memberType},
+        () => openTastePicker({ signupStep:true,
+          onDone: () => { if (signupAction) signupAction(); } }));
       if (page === 'edit-account') renderEditAccount();
       return;
     }
@@ -2793,7 +3279,9 @@
         if (prevAutoLogin === null) storage.remove('autoLogin'); else storage.set('autoLogin', prevAutoLogin);
         const msg = String(result.error?.message || '');
         if (/confirm/i.test(msg)) {
-          setFieldError('authEmail', '이메일 확인 후 로그인해주세요. 가입 시 보낸 확인 메일을 확인하세요.');
+          setFieldError('authEmail', '이메일 인증 후 로그인해주세요. 인증 메일을 확인하세요.');
+          closeOverlays();
+          openEmailVerifyPending(email);
         } else {
           const rec = recordLoginFail(email);
           setFieldError('authPassword', rec.count >= LOGIN_FAIL_LIMIT
@@ -4491,7 +4979,10 @@
     bindBirthdateSelects(form);
     const isEdit = page === 'edit-profile';
     const editId = isEdit ? new URLSearchParams(location.search).get('id') : '';
-    const existing = isEdit ? myCustomActors().find(a => a.id === editId) : null;
+    const existing = isEdit
+      ? (myCustomActors().find(a => a.id === editId)
+        || (myClaimedActor()?.id === editId ? myClaimedActor() : null))
+      : null;
     let photoDataUrl = existing?.image || '';
     let photoChanged = false;
     const worksRows = $('#worksRows');
@@ -4657,9 +5148,27 @@
         }
         if (submitBtn) submitBtn.disabled = false;
         if (saved?.id) {
+          const prevActorId = actor.id;
           actor.id = saved.id;
           actor.dbId = saved.id;
           dbActorsCache = [actor, ...dbActorsCache.filter(a => a.id !== actor.id)];
+          // 넘겨받은 기존 페이지를 수정해 새 신청 id가 생기면 연결도 함께 옮깁니다.
+          if (prevActorId !== actor.id && getUser()?.claimedActorId === prevActorId) {
+            const claim = myActorClaims().find(c => c.actorKey === prevActorId);
+            if (claim) {
+              const moved = saveLocalActorClaim({...claim, actorKey: actor.id});
+              applyClaimToAccount(moved.ownerEmail, moved);
+              if (isDbId(claim.id) && DB.client) {
+                dbPush(DB.client.from('actor_claims')
+                  .update({actor_key: actor.id}).eq('id', claim.id));
+              }
+            }
+            const styles = localActorStyles();
+            if (styles[prevActorId] && !styles[actor.id]) {
+              styles[actor.id] = styles[prevActorId];
+              storage.set('actorPageStyles', styles);
+            }
+          }
         } else {
           toast('서버 저장에 실패해 이 기기에만 신청이 저장됐습니다.');
         }
@@ -4760,6 +5269,7 @@
       shows: DATA.shows.length,
       pendingShows: pendingShowApplications().length,
       pendingProducers: producerAccounts().filter(a => producerStatusOf(a) === 'pending').length,
+      pendingClaims: pendingActorClaims().length,
       movies: MOVIES.length,
       favorites: favorites().length,
       favoriteActors: favoriteActors().length,
@@ -5169,6 +5679,7 @@
     const stats = adminStats();
     const tabs = [['dashboard','대시보드'],['reviews',`등록 검토${stats.pending ? ` (${stats.pending})` : ''}`],
       ['producers',`제작사 승인${stats.pendingProducers ? ` (${stats.pendingProducers})` : ''}`],
+      ['actor-claims',`배우 본인 확인${stats.pendingClaims ? ` (${stats.pendingClaims})` : ''}`],
       ['show-reviews',`공연 검토${stats.pendingShows ? ` (${stats.pendingShows})` : ''}`],
       ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['inquiries',`문의 관리${allInquiries().filter(x=>x.status==='pending').length ? ` (${allInquiries().filter(x=>x.status==='pending').length})` : ''}`],['activity','예매·후기'],['notifications','알림 보내기'],['data','데이터·설정']];
     root.innerHTML = `
@@ -5188,6 +5699,7 @@
       const cards = [['공개 배우', `${stats.publicActors}명`, `기본 ${stats.baseActors}명 · 승인 등록 ${stats.approved}명`],
         ['검토 대기', `${stats.pending}건`, '배우 등록 신청'], ['등록 배우', `${stats.customActors}명`, `승인 ${stats.approved} · 반려 ${stats.rejected}`],
         ['제작사 승인 대기', `${stats.pendingProducers}건`, '제작사 회원가입'],
+        ['배우 본인 확인 대기', `${stats.pendingClaims}건`, '기존 배우 페이지 연결'],
         ['공연 검토 대기', `${stats.pendingShows}건`, '제작사 공연 업로드'],
         ['공연', `${stats.shows}개`, '뮤지컬·연극'], ['영화', `${stats.movies}편`, '상영 중·개봉 예정'],
         ['찜한 작품', `${stats.favorites}개`, `최애 배우 ${stats.favoriteActors}명`],
@@ -5217,6 +5729,52 @@
         <section class="panel admin-panel"><div class="panel-head"><h2>검토 완료</h2><span class="count">${decided.length}명</span></div>
         ${decided.length ? decided.map(a => { const st = actorStatus(a); return `<div class="list-item"><div class="list-main"><img class="thumb actor-thumb" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a) ? ` · ${esc(studentInfoText(a))}` : ''} · ${esc(a.role || '')}${st === 'rejected' && a.rejectionReason ? ` · 반려 사유: ${esc(a.rejectionReason)}` : ''}</p></div></div><span class="list-actions"><button class="btn btn-small btn-ghost" data-admin-edit-actor="${esc(a.id)}">수정</button><button class="btn btn-small btn-danger" data-admin-delete-actor="${esc(a.id)}">삭제</button></span></div>`; }).join('')
           : '<div class="empty-state"><p>아직 검토 완료된 신청이 없습니다.</p></div>'}</section>`;
+    }
+
+    if (adminTab === 'actor-claims') {
+      const pending = pendingActorClaims();
+      const decided = allActorClaims().filter(c => actorClaimStatusOf(c) !== 'pending');
+      const itemHTML = c => {
+        const actor = actorById(c.actorKey);
+        const st = actorClaimStatusOf(c);
+        return `<article class="admin-review-card actor-claim-admin-card">
+          <div class="admin-review-main">
+            <img src="${esc(actor?.image || placeholderImage(c.actorName))}" alt="${esc(c.actorName)} 프로필 사진">
+            <div><h3>${esc(c.actorName)} 배우 페이지 연결
+              <span class="status-badge status-${st}">${statusLabel(st)}</span></h3>
+              <dl class="admin-detail-grid">
+                <div><dt>신청 회원</dt><dd>${esc(c.memberName || '-')} · ${esc(c.ownerEmail || '-')}</dd></div>
+                <div><dt>가입 생년월일</dt><dd>${esc(c.birthdate || '-')}</dd></div>
+                <div><dt>배우 생년월일</dt><dd>${esc(actor?.birth || '-')}</dd></div>
+                <div><dt>성별·지역</dt><dd>${esc([GENDER_LABELS[c.gender] || c.gender, c.region].filter(Boolean).join(' · ') || '-')}</dd></div>
+                <div><dt>일치 근거</dt><dd>${esc((c.matchReasons || []).join(' · ') || '-')} (점수 ${esc(c.matchScore)})</dd></div>
+                <div><dt>신청 일시</dt><dd>${fmtDateTime(c.submittedAt)}</dd></div>
+              </dl>
+              ${actor ? `<p class="admin-desc">${esc([actor.agency, actor.role, actor.education].filter(Boolean).join(' · '))}</p>` : ''}
+              ${st === 'rejected' && c.rejectReason ? `<p class="reject-reason">반려 사유: ${esc(c.rejectReason)}</p>` : ''}
+            </div>
+          </div>
+          <div class="admin-review-actions">
+            <input class="field" data-claim-reject-reason="${esc(c.id)}" type="text" maxlength="200"
+              placeholder="반려할 경우 사유를 입력하세요" value="${esc(c.rejectReason || '')}">
+            <button class="btn btn-purple" type="button" data-approve-claim="${esc(c.id)}">본인 확인 승인</button>
+            <button class="btn btn-danger" type="button" data-reject-claim="${esc(c.id)}">반려</button>
+            <button class="btn btn-ghost" type="button" data-delete-claim="${esc(c.id)}">신청 삭제</button>
+          </div>
+        </article>`;
+      };
+      return `<section class="panel admin-panel"><div class="panel-head"><h2>배우 본인 확인</h2>
+        <span class="count">대기 ${pending.length}건</span></div>
+        <p class="panel-note">가입 정보와 기존 배우 페이지가 애매하게 맞는 경우 이곳에서 확인합니다.
+          승인하면 그 배우 페이지를 신청 회원에게 넘겨 꾸미기·프로필 수정을 할 수 있게 됩니다.
+          이름·생년월일이 정확히 맞는 신청은 가입 시 바로 연결됩니다.${actorClaimsDbState === 'unavailable'
+          ? ' 서버 본인 확인 테이블이 아직 준비되지 않아 이 브라우저의 신청만 표시됩니다.' : ''}</p>
+        ${pending.length ? pending.map(itemHTML).join('')
+          : '<div class="empty-state"><span class="e-icon">✓</span><p>본인 확인 대기 중인 신청이 없습니다.</p></div>'}
+        </section>
+        <section class="panel admin-panel"><div class="panel-head"><h2>처리 완료</h2><span class="count">${decided.length}건</span></div>
+        ${decided.length ? decided.map(itemHTML).join('')
+          : '<div class="empty-state"><p>아직 처리 완료된 본인 확인이 없습니다.</p></div>'}</section>`;
     }
     if (adminTab === 'producers') {
       const producers = producerAccounts();
@@ -5450,6 +6008,33 @@
       if (!confirm('이 문의를 삭제할까요?')) return;
       await deleteInquiry(btn.dataset.inquiryDelete);
       toast('문의를 삭제했습니다.'); renderAdmin();
+    }));
+    if (adminTab === 'actor-claims' && actorClaimsLoadTriedFor !== 'admin-page') {
+      actorClaimsLoadTriedFor = 'admin-page';
+      loadActorClaimsFromDb({admin:true}).then(changed => {
+        if (changed && page === 'admin' && adminTab === 'actor-claims') renderAdmin();
+      }).catch(() => {});
+    }
+    $$('[data-approve-claim]', root).forEach(btn => btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      const {dbOk, claim} = await reviewActorClaim(btn.dataset.approveClaim, 'approved');
+      toast(dbOk ? `${claim?.actorName || '배우'} 페이지를 회원에게 넘겨줬습니다.`
+        : '이 브라우저에는 승인했지만 서버 저장에 실패했습니다.');
+      renderAdmin();
+    }));
+    $$('[data-reject-claim]', root).forEach(btn => btn.addEventListener('click', async () => {
+      const id = btn.dataset.rejectClaim;
+      const reason = $(`[data-claim-reject-reason="${CSS.escape(id)}"]`, root)?.value.trim();
+      if (!reason) { toast('반려 사유를 입력해주세요.'); return; }
+      btn.disabled = true;
+      const {dbOk} = await reviewActorClaim(id, 'rejected', reason);
+      toast(dbOk ? '배우 본인 확인을 반려했습니다.' : '이 브라우저에는 저장했지만 서버 저장에 실패했습니다.');
+      renderAdmin();
+    }));
+    $$('[data-delete-claim]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!confirm('이 본인 확인 신청을 삭제할까요?')) return;
+      await deleteActorClaim(btn.dataset.deleteClaim);
+      toast('본인 확인 신청을 삭제했습니다.'); renderAdmin();
     }));
     if ((adminTab === 'producers' || adminTab === 'show-reviews')
         && showApplicationsLoadTriedFor !== 'admin-page') {
@@ -7140,6 +7725,78 @@ ${parts}
     });
   }
 
+
+  function actorClaimPanelHTML() {
+    const user = getUser(); if (!user) return '';
+    const claimed = myClaimedActor();
+    const myClaim = myActorClaims()[0]
+      || (user.claimedActorId ? normalizeActorClaim({
+          actorKey: user.claimedActorId, actorName: user.claimedActorName,
+          status: user.actorClaimStatus, rejectReason: user.actorClaimRejectReason,
+          ownerEmail: user.email}) : null);
+    const isActorMember = memberTypeOf(user) === 'actor';
+    if (!claimed && !myClaim && !isActorMember) return '';
+    if (claimed) {
+      return `<section class="panel my-artist-panel" id="myClaimedActorPanel">
+        <div class="panel-head"><div><p class="eyebrow">My Artist Page</p><h2>내 배우 페이지</h2></div>
+        <span class="status-badge status-approved">본인 확인 완료</span></div>
+        <div class="list-item my-artist-item"><div class="list-main">
+          <img class="thumb actor-thumb" src="${esc(claimed.image)}" alt="">
+          <div><h3>${esc(claimed.name)} ${studentBadgeHTML(claimed)}</h3>
+          <p>${esc([actorTypeLabel(claimed), studentInfoText(claimed), claimed.agency, claimed.role].filter(Boolean).join(' · '))}</p>
+          <p>기존 배우 페이지를 넘겨받았어요. 꾸미기와 프로필 수정을 할 수 있습니다.</p></div></div>
+          <span class="list-actions">
+            <a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(claimed.id)}">내 페이지 보기·꾸미기</a>
+            <a class="btn btn-small btn-purple" href="edit-profile.html?id=${encodeURIComponent(claimed.id)}">프로필 수정</a>
+          </span></div>
+      </section>`;
+    }
+    if (myClaim && actorClaimStatusOf(myClaim) === 'pending') {
+      const actor = actorById(myClaim.actorKey);
+      return `<section class="panel my-artist-panel" id="myClaimedActorPanel">
+        <div class="panel-head"><div><p class="eyebrow">My Artist Page</p><h2>내 배우 페이지</h2></div>
+        <span class="status-badge status-pending">본인 확인 검토 중</span></div>
+        <div class="list-item my-artist-item"><div class="list-main">
+          <img class="thumb actor-thumb" src="${esc(actor?.image || placeholderImage(myClaim.actorName))}" alt="">
+          <div><h3>${esc(myClaim.actorName)}</h3>
+          <p>관리자 확인 후 이 배우 페이지를 넘겨드립니다. 승인되면 꾸미기와 프로필 수정을 할 수 있어요.</p></div></div>
+        </div>
+      </section>`;
+    }
+    const rejected = myClaim && actorClaimStatusOf(myClaim) === 'rejected';
+    return `<section class="panel my-artist-panel" id="myClaimedActorPanel">
+      <div class="panel-head"><div><p class="eyebrow">My Artist Page</p><h2>내 배우 페이지 찾기</h2></div></div>
+      <p class="panel-note">${rejected
+        ? `본인 확인이 반려됐어요${myClaim.rejectReason ? `: ${esc(myClaim.rejectReason)}` : ''}. 정보를 확인하고 다시 신청할 수 있습니다.`
+        : '이미 씬업에 등록된 배우 페이지가 있으면 가입 정보로 찾아서 넘겨드려요.'}</p>
+      <div class="complete-actions">
+        <button class="btn btn-purple" type="button" id="findMyActorPageBtn">어떤 배우님이신가요? 내 페이지 찾기</button>
+        <a class="btn btn-ghost" href="register.html">새 배우로 등록 신청하기</a>
+      </div>
+    </section>`;
+  }
+  function bindActorClaimPanel(root = document) {
+    $('#findMyActorPageBtn', root)?.addEventListener('click', () => {
+      const user = getUser(); if (!user) return;
+      const account = normalizeAccount(storage.get('accounts', {})[user.email] || user);
+      const info = {name: account.name || user.realName || '', birthdate: account.birthdate,
+        gender: account.gender, region: account.region, memberType: 'actor', email: user.email};
+      const candidates = actorClaimCandidates(info);
+      if (!candidates.length) {
+        toast('가입 정보와 같은 이름의 배우 페이지를 찾지 못했어요. 배우 등록 신청으로 새로 만들어주세요.');
+        return;
+      }
+      openActorClaimPicker(candidates, info, () => { if (page === 'mypage') renderMypage(); });
+    });
+    const user = getUser();
+    if (user && actorClaimsLoadTriedFor !== `mypage:${user.email}`) {
+      actorClaimsLoadTriedFor = `mypage:${user.email}`;
+      loadActorClaimsFromDb().then(changed => {
+        if (changed && page === 'mypage') renderMypage();
+      }).catch(() => {});
+    }
+  }
+
   function renderMypage() {
     const root = $('#mypageRoot'); if (!root) return;
     const user = getUser();
@@ -7186,6 +7843,8 @@ ${parts}
       </section>
 
       ${producerPanelHTML()}
+
+      ${actorClaimPanelHTML()}
 
       <section class="panel taste-panel" id="myTastePanel">
         <div class="panel-head"><div><p class="eyebrow">My Taste</p><h2>내 취향</h2></div>
@@ -7300,6 +7959,7 @@ ${parts}
     </div>`;
     bindShowCards(root);
     bindProducerPanel(root);
+    bindActorClaimPanel(root);
     const showLoadKey = `${user.email}:${isAdminUser(user) ? 'admin' : 'mine'}`;
     if (showApplicationsLoadTriedFor !== showLoadKey) {
       showApplicationsLoadTriedFor = showLoadKey;
@@ -9005,7 +9665,7 @@ ${parts}
       education: actor.education || '', debut: actor.debut || '', body: actor.body || '',
       intro: actor.desc || '',
       works: Array.isArray(actor.works) ? actor.works : [],
-      photo: /^data:image\/(jpeg|png|webp)/.test(actor.image || '') ? actor.image : null,
+      photo: /^(data:image\/(jpeg|png|webp)|assets\/|https:\/\/)/.test(actor.image || '') ? actor.image : null,
       status: actorStatus(actor),
       reject_reason: actor.rejectionReason || ''
     };
@@ -9177,6 +9837,8 @@ ${parts}
     }
     // 제작사 공연: 승인 공개 + 내 신청 (+ 관리자면 전체)
     if (await loadShowApplicationsFromDb({admin})) anySuccess = true;
+    // 배우 본인 확인 연결 상태
+    if (await loadActorClaimsFromDb({admin})) anySuccess = true;
     // 알림: DB + 로컬 전용 알림 병합 (제목·내용 중복 제거)
     if (DB.client) {
       try {
@@ -9310,6 +9972,11 @@ ${parts}
       return;
     }
     if (!dbAvailable()) return;
+    const isEmailConfirmReturn = /type=signup|type=email_change/.test(location.hash || '');
+    if (isEmailConfirmReturn) {
+      toast('이메일 인증이 완료됐습니다. 씬업에 오신 것을 환영합니다.');
+      try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    }
     DB.onAuthChange((event, session, user) => {
       if (event === 'SIGNED_OUT') {
         dbSyncedFor = '';

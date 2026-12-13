@@ -88,12 +88,12 @@
     isOfflineError: isOfflineError,
 
     /* ---------- 인증 ---------- */
-    signUp: function (email, password, metadata) {
+    signUp: function (email, password, metadata, options) {
       if (!client) return Promise.resolve({ user: null, session: null, error: new Error('offline'), offline: true });
       return client.auth.signUp({
         email: email,
         password: password,
-        options: { data: metadata || {} }
+        options: { data: metadata || {}, emailRedirectTo: options && options.emailRedirectTo }
       }).then(function (res) {
         if (res.error) return { user: null, session: null, error: res.error, offline: isOfflineError(res.error) };
         var user = res.data && res.data.user;
@@ -103,6 +103,17 @@
       }).catch(function (e) {
         return { user: null, session: null, error: e, offline: true };
       });
+    },
+    // 이메일 인증 메일 재발송 (가입 인증용)
+    resendVerification: function (email, emailRedirectTo) {
+      if (!client) return Promise.resolve({ ok: false, message: 'offline' });
+      return client.auth.resend({
+        type: 'signup', email: email,
+        options: { emailRedirectTo: emailRedirectTo }
+      }).then(function (res) {
+        if (res.error) return { ok: false, message: res.error.message || 'resend failed' };
+        return { ok: true };
+      }).catch(function (e) { return { ok: false, message: (e && e.message) || 'resend failed' }; });
     },
     signIn: function (email, password) {
       if (!client) return Promise.resolve({ user: null, session: null, error: new Error('offline'), offline: true });
