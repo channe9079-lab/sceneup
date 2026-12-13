@@ -430,3 +430,58 @@ begin
 end $$;
 
 notify pgrst, 'reload schema';
+
+-- ------------------------------------------------------------
+-- 10. actor_page_customizations 공개 조회 컬럼 최소화 (2026-12-14 추가)
+--    꾸미기 설정은 공개 페이지 디자인이라 누구나 조회할 수 있지만,
+--    행 전체를 조회하면 소유자 이메일(owner_email)과 회원 id까지
+--    받을 수 있었습니다. 화면이 쓰는 actor_key·style만 공개하고,
+--    소유자 이메일은 저장 자체를 비웁니다(user_id로 충분합니다).
+--    style 크기 상한으로 직접 API를 통한 거대한 jsonb 삽입도 막습니다.
+-- ------------------------------------------------------------
+do $$
+begin
+  if to_regclass('public.actor_page_customizations') is null then
+    raise notice 'actor_page_customizations 없음: 건너뜀';
+    return;
+  end if;
+
+  execute 'revoke select on public.actor_page_customizations from anon, authenticated';
+  execute 'grant select (actor_key, style)
+             on public.actor_page_customizations to anon';
+  execute 'grant select (actor_key, style, user_id)
+             on public.actor_page_customizations to authenticated';
+
+  -- 이미 저장된 소유자 이메일 비우기 (탈퇴 삭제는 user_id cascade가 담당)
+  execute 'update public.actor_page_customizations
+              set owner_email = '''' where owner_email <> ''''';
+
+  execute $f$
+    create or replace function public.clear_customization_owner_email()
+    returns trigger
+    language plpgsql
+    security definer
+    set search_path = public
+    as $q$
+    begin
+      new.owner_email := '';
+      return new;
+    end;
+    $q$
+  $f$;
+  execute 'drop trigger if exists trg_customizations_clear_owner_email
+             on public.actor_page_customizations';
+  execute 'create trigger trg_customizations_clear_owner_email
+             before insert or update on public.actor_page_customizations
+             for each row execute function public.clear_customization_owner_email()';
+
+  if not exists (select 1 from pg_constraint
+                  where conname = 'actor_customizations_bounds') then
+    execute 'alter table public.actor_page_customizations
+             add constraint actor_customizations_bounds
+             check (char_length(actor_key) between 1 and 100
+                and pg_column_size(style) <= 4000000) not valid';
+  end if;
+end $$;
+
+notify pgrst, 'reload schema';
