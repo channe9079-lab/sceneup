@@ -794,7 +794,7 @@
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
       script.referrerPolicy = 'strict-origin-when-cross-origin';
-      script.src = `${base}js/i18n-content.js?v=202612132310`;
+      script.src = `${base}js/i18n-content.js?v=202612132335`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -3497,7 +3497,7 @@
     clearTimeout(el._timer); el._timer = setTimeout(() => el.classList.remove('show'), 2600);
   }
   function posterInner(show) {
-    if (show.poster) return `<img src="${show.poster}" alt="${show.title} 포스터" loading="lazy">`;
+    if (show.poster) return `<img class="poster-bg" src="${show.poster}" alt="" aria-hidden="true" loading="lazy"><img class="poster-main" src="${show.poster}" alt="${show.title} 포스터" loading="lazy">`;
     return `<span class="poster-fallback"><span class="poster-type">${show.type} · ${genreById(show.genre).name}</span>
       <span class="poster-motif">${show.motif || '✦'}</span>
       <span><span class="poster-title">${show.title}</span><span class="poster-sub">${show.subtitle || ''}</span></span></span>`;
