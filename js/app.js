@@ -6,6 +6,10 @@
   const money = n => n ? `${Number(n).toLocaleString('ko-KR')}원` : '';
   const genreById = id => DATA.genres.find(g => g.id === id) || DATA.genres[0];
   const showById = id => DATA.shows.find(s => s.id === id);
+  const MOVIES = (DATA.movies || []).map(m => ({ ...m, type: '영화', isMovie: true,
+    venue: `${m.status} · ${m.genreLabel || genreById(m.genre).name}`,
+    date: `${m.releaseDate} 개봉`, ticketUrl: m.linkUrl || '' }));
+  const workById = id => showById(id) || MOVIES.find(m => m.id === id);
   const actorById = id => DATA.actors.find(a => a.id === id);
   const storage = {
     get(key, fallback) { try { const v = localStorage.getItem(`sceneup:${key}`); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
@@ -13,7 +17,7 @@
     remove(key) { try { localStorage.removeItem(`sceneup:${key}`); } catch {} }
   };
   const getUser = () => storage.get('user', null) || (() => { try { return JSON.parse(sessionStorage.getItem('sceneup:user')); } catch { return null; } })();
-  const favorites = () => storage.get('favorites', []).filter(id => showById(id));
+  const favorites = () => storage.get('favorites', []).filter(id => workById(id));
   const favoriteActors = () => storage.get('favoriteActors', []).filter(id => actorById(id));
   const reservations = () => storage.get('reservations', []);
   const reviews = () => storage.get('reviews', []);
@@ -38,9 +42,10 @@
     const fav = favorites().includes(show.id);
     const foot = show.price
       ? `<span class="rating">${show.rating ? '★ ' + Number(show.rating).toFixed(1) : show.type}</span><span class="price">${money(show.price)}~</span>`
-      : `<span class="rating">${show.type} · ${genreById(show.genre).name}</span><span class="price">${show.rating ? '★ ' + Number(show.rating).toFixed(1) : ''}</span>`;
+      : `<span class="rating">${show.type} · ${show.genreLabel || genreById(show.genre).name}</span><span class="price">${show.rating ? (show.isMovie ? '예매율 ' + show.rating + '%' : '★ ' + Number(show.rating).toFixed(1)) : ''}</span>`;
     return `<article class="show-card" data-show-card="${show.id}">
       ${rank ? `<span class="rank-badge ${show.rank<=3?'top':''}">${show.rank}</span>` : ''}
+      ${show.isMovie ? `<span class="work-badge">${show.status}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : '')}
       <button class="fav-btn ${fav?'active':''}" data-fav="${show.id}" aria-label="${show.title} 찜하기">${fav?'♥':'♡'}</button>
       <button class="poster" style="${posterStyle(show)}" data-open-show="${show.id}" aria-label="${show.title} 상세 보기">${posterInner(show)}</button>
       <div class="show-meta"><h3>${show.title}</h3><p>${show.venue || ''}</p><p>${show.date || ''}</p>
@@ -107,7 +112,7 @@
     return `<footer class="footer"><div class="wrap">
       <div><strong>scene up</strong><br>공연과 배우, 그리고 당신의 취향을 연결합니다.</div>
       <div>Home · Genres · Actors · Mypage<br>씬업 기획 디자인 기반 웹사이트</div>
-      <p class="fine">공연 정보는 NOL 티켓(인터파크 티켓) 2026.12.13 수집 시점 기준이며, 실제 공연 일정·가격·좌석은 예매처에서 확인해주세요. 배우 프로필 정보는 공개 인물정보를 바탕으로 정리했습니다.</p>
+      <p class="fine">공연 정보는 NOL 티켓(인터파크 티켓), 영화 정보는 극장·KOBIS 공개 자료의 2026.12.13 수집 시점 기준이며, 실제 일정·가격·좌석은 예매처에서 확인해주세요. 배우 프로필 정보는 공개 인물정보를 바탕으로 정리했습니다.</p>
     </div></footer>`;
   }
   function updateHeaderUser() {
@@ -156,7 +161,7 @@
 
   function renderSearchKeywords() {
     const recent = storage.get('recentSearches', []);
-    const popular = ['오페라의 유령','레베카','시카고','조승우','옥주현','로맨스'];
+    const popular = ['오페라의 유령','모차르트!','어벤져스: 둠스데이','듄: 파트 3','조승우','옥주현'];
     $('#recentKeywords').innerHTML = recent.length ? recent.map(k=>`<button data-keyword="${k}">${k}</button>`).join('') : '<p class="muted" style="margin:0">최근 검색어가 없습니다.</p>';
     $('#popularKeywords').innerHTML = popular.map((k,i)=>`<button data-keyword="${k}">${i+1}. ${k}</button>`).join('');
     $$('[data-keyword]').forEach(btn=>btn.addEventListener('click',()=>{ $('#searchInput').value=btn.dataset.keyword; runSearch(btn.dataset.keyword,true); }));
@@ -168,33 +173,38 @@
       const recent = [query.trim(), ...storage.get('recentSearches',[]).filter(x=>x!==query.trim())].slice(0,6);
       storage.set('recentSearches',recent); renderSearchKeywords();
     }
-    const shows = DATA.shows.filter(s=>[s.title,s.subtitle||'',s.venue||'',s.type,genreById(s.genre).name].join(' ').toLowerCase().includes(q));
+    const shows = [...DATA.shows, ...MOVIES].filter(s=>[s.title,s.subtitle||'',s.venue||'',s.type,genreById(s.genre).name,s.genreLabel||'',s.director||'',...(s.cast||[])].join(' ').toLowerCase().includes(q));
     const actors = DATA.actors.filter(a=>[a.name,a.role,...(a.works||[]).map(w=>w[1])].join(' ').toLowerCase().includes(q));
     box.innerHTML = [
-      ...shows.map(s=>`<button class="result-item" data-result-show="${s.id}"><span class="result-left">${s.poster?`<img class="r-poster" src="${s.poster}" alt="">`:''}<span><strong>${s.title}</strong><span class="r-sub">${s.type} · ${genreById(s.genre).name} · ${s.venue||''}</span></span></span><span class="r-sub">${s.date||''}</span></button>`),
+      ...shows.map(s=>`<button class="result-item" data-result-show="${s.id}"><span class="result-left">${s.poster?`<img class="r-poster" src="${s.poster}" alt="">`:''}<span><strong>${s.title}</strong><span class="r-sub">${s.type} · ${s.genreLabel || genreById(s.genre).name} · ${s.venue||''}</span></span></span><span class="r-sub">${s.date||''}</span></button>`),
       ...actors.map(a=>`<button class="result-item" data-result-actor="${a.id}"><span class="result-left"><img class="r-thumb" src="${a.image}" alt=""><span><strong>${a.name}</strong><span class="r-sub">${a.role}</span></span></span><span class="r-sub">Actors →</span></button>`)
     ].join('') || '<div class="empty">검색 결과가 없습니다. 다른 키워드로 검색해보세요.</div>';
     $$('[data-result-show]',box).forEach(btn=>btn.addEventListener('click',()=>{closeOverlays();openShow(btn.dataset.resultShow);}));
     $$('[data-result-actor]',box).forEach(btn=>btn.addEventListener('click',()=>{closeOverlays();location.href=`actors.html#${btn.dataset.resultActor}`;}));
   }
   function openShow(id) {
-    const show = showById(id); if (!show) return;
+    const show = workById(id); if (!show) return;
     const fav = favorites().includes(id);
     const defaultDate = new Date(Date.now()+86400000*7).toISOString().slice(0,10);
-    const info = [
+    const info = (show.isMovie ? [
+      ['개봉일', show.releaseDate], ['상태', show.status],
+      ['감독', show.director], ['주연', (show.cast || []).join(', ')],
+      ['관람등급', show.grade], ['러닝타임', show.runtime],
+      ['예매율', show.rating ? show.rating + '%' : '']
+    ] : [
       ['공연장', show.venue], ['공연 기간', show.date],
       ['공연 시간', show.time], ['관람등급', show.grade],
       ['러닝타임', show.runtime], ['가격', show.price ? money(show.price)+'~' : '']
-    ].filter(([,v])=>v);
+    ]).filter(([,v])=>v);
     $('#showOverlay').innerHTML = `<div class="detail-modal">
       <button class="modal-close" data-close-overlay aria-label="닫기" style="color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)">×</button>
       <div class="poster detail-poster" style="${posterStyle(show)}">${posterInner(show)}</div>
-      <div class="detail-copy"><p class="eyebrow">${show.type} · ${genreById(show.genre).name}</p><h2>${show.title}</h2><p>${show.long || show.desc || ''}</p>
+      <div class="detail-copy"><p class="eyebrow">${show.type} · ${show.genreLabel || genreById(show.genre).name}</p><h2>${show.title}</h2><p>${show.long || show.desc || ''}</p>
         <div class="detail-info">${info.map(([k,v])=>`<div><span>${k}</span>${v}</div>`).join('')}</div>
         <div class="reserve-row"><input class="field" id="reserveDate" type="date" value="${defaultDate}"><select class="field" id="reserveQty"><option value="1">1매</option><option value="2">2매</option><option value="3">3매</option><option value="4">4매</option></select></div>
         <div class="detail-actions">
           <button class="btn btn-purple" id="reserveBtn">씬업에서 예매하기</button>
-          ${show.ticketUrl ? `<a class="btn btn-primary" href="${show.ticketUrl}" target="_blank" rel="noopener">NOL 티켓에서 예매 ↗</a>` : ''}
+          ${show.ticketUrl ? `<a class="btn btn-primary" href="${show.ticketUrl}" target="_blank" rel="noopener">${show.isMovie ? '극장에서 예매하기' : 'NOL 티켓에서 예매'} ↗</a>` : ''}
           <button class="btn btn-ghost" id="detailFavBtn">${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
         </div>
       </div></div>`;
@@ -211,6 +221,7 @@
     });
   }
 
+  let movieFilter = '전체';
   function renderHome() {
     const ranked = [...DATA.shows].sort((a,b)=>(a.rank||99)-(b.rank||99));
     const todayList = $('#todayList');
@@ -219,6 +230,15 @@
     if (topGrid) topGrid.innerHTML = ranked.slice(0,10).map(s=>showCard(s,true)).join('');
     const chips = $('#genreChips');
     if (chips) chips.innerHTML = DATA.genres.map(g=>`<a class="chip" href="genres.html#${g.id}">${g.name}</a>`).join('');
+    const recentGrid = $('#recentMusicalGrid');
+    if (recentGrid) recentGrid.innerHTML = DATA.shows.filter(s=>s.recent).map(s=>showCard(s)).join('');
+    const movieChips = $('#movieChips');
+    if (movieChips) {
+      movieChips.innerHTML = ['전체','상영 중','개봉 예정'].map(f=>`<button type="button" class="chip ${movieFilter===f?'active':''}" data-movie-filter="${f}">${f}</button>`).join('');
+      $$('[data-movie-filter]', movieChips).forEach(btn=>btn.addEventListener('click',()=>{ movieFilter = btn.dataset.movieFilter; renderHome(); }));
+    }
+    const movieGrid = $('#movieGrid');
+    if (movieGrid) movieGrid.innerHTML = MOVIES.filter(m=>movieFilter==='전체' || m.status===movieFilter).map(m=>showCard(m)).join('');
     const strip = $('#homeActors');
     if (strip) strip.innerHTML = DATA.actors.slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${a.id}"><img src="${a.image}" alt="${a.name}" loading="lazy"><span>${a.name}</span><small>${(a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:''}</small></a>`).join('');
     bindShowCards();
@@ -228,8 +248,8 @@
   if (!DATA.genres.find(g=>g.id===currentGenre)) currentGenre = 'romance';
   function renderGenres() {
     $('#genreRail').innerHTML = DATA.genres.map(g=>{
-      const count = DATA.shows.filter(s=>s.genre===g.id).length;
-      return `<button class="genre-tile ${g.id===currentGenre?'active':''}" data-genre="${g.id}" data-motif="${g.name.slice(0,1)}" style="--g1:${g.theme}"><span>${g.name}</span><small>${count}개의 공연</small></button>`;
+      const count = [...DATA.shows, ...MOVIES].filter(s=>s.genre===g.id).length;
+      return `<button class="genre-tile ${g.id===currentGenre?'active':''}" data-genre="${g.id}" data-motif="${g.name.slice(0,1)}" style="--g1:${g.theme}"><span>${g.name}</span><small>${count}개의 작품</small></button>`;
     }).join('');
     $('#genreSide').innerHTML = DATA.genres.map(g=>`<button class="${g.id===currentGenre?'active':''}" data-genre="${g.id}">${g.name}</button>`).join('');
     $$('[data-genre]').forEach(btn=>btn.addEventListener('click',()=>selectGenre(btn.dataset.genre,true)));
@@ -247,9 +267,9 @@
     if (scroll) $('#genreResults').scrollIntoView({behavior:'smooth',block:'start'});
   }
   function renderGenreShows(id) {
-    const list = DATA.shows.filter(s=>s.genre===id);
-    $('#genreCount').textContent = `${list.length}개의 공연`;
-    $('#genreGrid').innerHTML = list.length ? list.map(s=>showCard(s)).join('') : '<div class="empty">이 장르의 공연을 준비 중입니다.</div>';
+    const list = [...DATA.shows, ...MOVIES].filter(s=>s.genre===id);
+    $('#genreCount').textContent = `${list.length}개의 작품`;
+    $('#genreGrid').innerHTML = list.length ? list.map(s=>showCard(s)).join('') : '<div class="empty">이 장르의 작품을 준비 중입니다.</div>';
     bindShowCards($('#genreGrid'));
   }
 
@@ -359,31 +379,32 @@
     const root = $('#mypageRoot'); if (!root) return;
     const user = getUser();
     if (!user) {
-      root.innerHTML = `<div class="panel login-gate"><p class="eyebrow">Mypage</p><h2>로그인 후 마이페이지를 확인하세요</h2><p>찜한 공연, 최애 배우, 예매 내역, 쿠폰과 후기를 한곳에서 관리할 수 있습니다.</p><button class="btn btn-purple" id="mypageLoginBtn">로그인하기</button></div>`;
+      root.innerHTML = `<div class="panel login-gate"><span class="gate-icon">🎭</span><p class="eyebrow">Mypage</p><h2>로그인 후 마이페이지를 확인하세요</h2><p>찜한 공연, 최애 배우, 예매 내역, 쿠폰과 후기를 한곳에서 관리할 수 있습니다.</p><div class="gate-perks"><span>♥ 찜한 공연</span><span>★ 최애 배우</span><span>🎟 예매 내역</span><span>쿠폰 · 포인트</span></div><button class="btn btn-purple" id="mypageLoginBtn">로그인하기</button></div>`;
       $('#mypageLoginBtn').addEventListener('click',()=>openAuth('login')); return;
     }
-    const favShows = favorites().map(showById).filter(Boolean);
+    const favShows = favorites().map(workById).filter(Boolean);
     const favActors = favoriteActors().map(actorById).filter(Boolean);
     const res = reservations(); const revs = reviews();
+    const empty = (icon,msg,href,label)=>`<div class="empty-state"><span class="e-icon">${icon}</span><p>${msg}</p>${href?`<a class="btn btn-small btn-ghost" href="${href}">${label}</a>`:''}</div>`;
     root.innerHTML = `
-      <section class="profile-card"><div class="profile-main"><span class="avatar-dot">${user.name.slice(0,1)}</span><div><h2>${user.name}님 안녕하세요</h2><p>${user.email}</p></div></div>
+      <section class="profile-card"><div class="profile-main"><span class="avatar-dot">${user.name.slice(0,1)}</span><div><h2>${user.name}님 안녕하세요</h2><p>${user.email}</p><span class="grade">씬업 멤버</span></div></div>
         <div class="profile-stat"><strong>1,000</strong><span>포인트</span></div><div class="profile-stat"><strong>2개</strong><span>보유 쿠폰</span></div><div class="profile-stat"><strong>${res.length}건</strong><span>예매 내역</span></div></section>
       <div class="my-grid">
-        <section class="panel"><h2>포인트 및 쿠폰</h2><div class="coupon-grid">
+        <section class="panel"><div class="panel-head"><h2>포인트 및 쿠폰</h2><span class="count">쿠폰 2개</span></div><div class="coupon-grid">
           <div class="coupon"><strong>5,000원</strong><p>씬업 회원가입 기념 쿠폰<br>50,000원 이상 구매 시 사용 가능</p><button class="btn btn-small btn-purple" data-coupon>사용하기</button></div>
           <div class="coupon"><strong>10%</strong><p>연말 공연 할인 쿠폰<br>일부 공연 제외</p><button class="btn btn-small btn-purple" data-coupon>사용하기</button></div>
           <div class="coupon"><strong>1,000P</strong><p>후기 작성 포인트<br>마이페이지에서 사용 가능</p><button class="btn btn-small btn-purple" data-coupon>사용하기</button></div>
-        </div><p style="color:var(--muted);margin:20px 0">누적 구매금 : 200,000원</p><button class="btn btn-ghost btn-small" id="logoutBtn">로그아웃</button></section>
-        <section class="panel"><h2>찜한 공연</h2>${favShows.length?favShows.map(s=>`<div class="list-item"><div class="list-main">${s.poster?`<img class="thumb" src="${s.poster}" alt="">`:''}<div><h3>${s.title}</h3><p>${s.venue||''} · ${s.date||''}</p></div></div><button class="btn btn-small btn-ghost" data-open-show="${s.id}">보기</button></div>`).join(''):'<p style="color:var(--muted)">아직 찜한 공연이 없습니다.</p>'}
-          <h2 class="sub-head">최애 배우</h2>${favActors.length?favActors.map(a=>`<div class="list-item"><div class="list-main"><img class="thumb" style="border-radius:50%;width:52px;height:52px" src="${a.image}" alt=""><div><h3>${a.name}</h3><p>${a.role}</p></div></div><a class="btn btn-small btn-ghost" href="actors.html#${a.id}">보기</a></div>`).join(''):'<p style="color:var(--muted)">아직 등록한 최애 배우가 없습니다.</p>'}</section>
-        <section class="panel"><h2>예매 내역</h2>${res.length?res.map(r=>{const s=showById(r.showId);return `<div class="list-item"><div><span class="badge">${r.status}</span><h3 style="margin-top:8px">${s?.title||'공연'}</h3><p>${r.date} ${r.time||''} · ${r.qty}매 · ${r.seat}</p></div><button class="btn btn-small btn-danger" data-cancel-res="${r.id}">예매 취소</button></div>`}).join(''):'<p style="color:var(--muted)">예매 내역이 없습니다.</p>'}</section>
-        <section class="panel"><h2>내가 남긴 소중한 후기</h2>
-          <form class="review-form" id="reviewForm"><select class="field" id="reviewShow">${DATA.shows.map(s=>`<option value="${s.id}">${s.title}</option>`).join('')}</select>
+        </div><div class="my-account-row"><p>누적 구매금 <strong>200,000원</strong></p><button class="btn btn-ghost btn-small" id="logoutBtn">로그아웃</button></div></section>
+        <section class="panel"><div class="panel-head"><h2>찜한 공연</h2><span class="count">${favShows.length}개</span></div>${favShows.length?favShows.map(s=>`<div class="list-item"><div class="list-main">${s.poster?`<img class="thumb" src="${s.poster}" alt="">`:''}<div><h3>${s.title}</h3><p>${s.venue||''} · ${s.date||''}</p></div></div><button class="btn btn-small btn-ghost" data-open-show="${s.id}">보기</button></div>`).join(''):empty('♥','아직 찜한 공연이 없습니다.<br>마음에 드는 공연에 하트를 눌러보세요.','genres.html','공연 둘러보기')}
+          <h2 class="sub-head">최애 배우</h2>${favActors.length?favActors.map(a=>`<div class="list-item"><div class="list-main"><img class="thumb actor-thumb" src="${a.image}" alt=""><div><h3>${a.name}</h3><p>${a.role}</p></div></div><a class="btn btn-small btn-ghost" href="actors.html#${a.id}">보기</a></div>`).join(''):empty('★','아직 등록한 최애 배우가 없습니다.','actors.html','배우 둘러보기')}</section>
+        <section class="panel"><div class="panel-head"><h2>예매 내역</h2><span class="count">${res.length}건</span></div>${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" src="${s.poster}" alt="">`:''}<div><span class="badge">${r.status}</span><h3 style="margin-top:8px">${s?.title||'공연'}</h3><p>${r.date} ${r.time||''} · ${r.qty}매 · ${r.seat}</p></div></div><button class="btn btn-small btn-danger" data-cancel-res="${r.id}">예매 취소</button></div>`}).join(''):empty('🎟','예매 내역이 없습니다.','index.html','공연 예매하기')}</section>
+        <section class="panel"><div class="panel-head"><h2>내가 남긴 소중한 후기</h2><span class="count">${revs.length}개</span></div>
+          <form class="review-form" id="reviewForm"><select class="field" id="reviewShow">${[...DATA.shows, ...MOVIES].map(s=>`<option value="${s.id}">${s.title}</option>`).join('')}</select>
           <textarea class="field" id="reviewText" placeholder="관람 후기를 남겨주세요" required></textarea>
           <div class="form-row"><select class="field" id="reviewSort"><option value="new">최신 순</option><option value="old">오래된 순</option><option value="name">가나다 순</option></select><button class="btn btn-purple" type="submit">후기 등록</button></div></form>
           <div id="reviewList"></div></section>
-        <section class="panel"><h2>알림 및 공지사항</h2>${DATA.notices.map(n=>`<div class="list-item"><div><h3>${n.title}</h3><p>${n.body}</p></div><span class="badge">${n.date}</span></div>`).join('')}</section>
-        <section class="panel"><h2>그동안 보셨던 관람</h2>${res.length?res.slice(0,3).map(r=>{const s=showById(r.showId);return `<div class="list-item"><div><h3>${s?.title||'공연'}</h3><p>${r.date} · ${s?.venue||''}</p></div><span class="badge">관람 예정</span></div>`}).join(''):'<p style="color:var(--muted)">관람 기록이 없습니다.</p>'}</section>
+        <section class="panel"><div class="panel-head"><h2>알림 및 공지사항</h2><span class="count">${DATA.notices.length}개</span></div>${DATA.notices.map(n=>`<div class="list-item"><div><h3>${n.title}</h3><p>${n.body}</p></div><span class="badge">${n.date}</span></div>`).join('')}</section>
+        <section class="panel"><div class="panel-head"><h2>그동안 보셨던 관람</h2></div>${res.length?res.slice(0,3).map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" src="${s.poster}" alt="">`:''}<div><h3>${s?.title||'공연'}</h3><p>${r.date} · ${s?.venue||''}</p></div></div><span class="badge">관람 예정</span></div>`}).join(''):empty('🎭','관람 기록이 없습니다.','','')}</section>
       </div>`;
     bindShowCards(root);
     $('#logoutBtn').addEventListener('click',logout);
@@ -394,8 +415,8 @@
     const renderReviews = () => {
       const sort = $('#reviewSort').value; let list=[...reviews()];
       if(sort==='old') list.reverse();
-      if(sort==='name') list.sort((a,b)=>(showById(a.showId)?.title||'').localeCompare(showById(b.showId)?.title||'','ko'));
-      $('#reviewList').innerHTML = list.length ? list.map(r=>`<div class="list-item"><div><h3>${showById(r.showId)?.title||'공연'}</h3><p>${r.text}</p><p>${r.date}</p></div><button class="btn btn-small btn-danger" data-delete-review="${r.id}">삭제</button></div>`).join('') : '<p style="color:var(--muted)">작성한 후기가 없습니다.</p>';
+      if(sort==='name') list.sort((a,b)=>(workById(a.showId)?.title||'').localeCompare(workById(b.showId)?.title||'','ko'));
+      $('#reviewList').innerHTML = list.length ? list.map(r=>`<div class="list-item"><div><h3>${workById(r.showId)?.title||'공연'}</h3><p>${r.text}</p><p>${r.date}</p></div><button class="btn btn-small btn-danger" data-delete-review="${r.id}">삭제</button></div>`).join('') : '<div class="empty-state"><span class="e-icon">✎</span><p>작성한 후기가 없습니다.</p></div>';
       $$('[data-delete-review]').forEach(btn=>btn.addEventListener('click',()=>{storage.set('reviews',reviews().filter(r=>r.id!==btn.dataset.deleteReview));renderReviews();toast('후기를 삭제했습니다.');}));
     };
     renderReviews(); $('#reviewSort').addEventListener('change',renderReviews);
