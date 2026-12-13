@@ -3785,11 +3785,14 @@
     $('#recentKeywords').innerHTML = recent.length
       ? recent.map(k => `<span class="recent-keyword-item"><button type="button" data-keyword="${esc(k)}">${esc(k)}</button><button type="button" class="recent-keyword-remove" data-remove-keyword="${esc(k)}" aria-label="최근 검색어 삭제">×</button></span>`).join('')
       : '<p class="muted" style="margin:0">최근 검색어가 없습니다.</p>';
-    // 인기 검색어는 한 창에서 위로 슥슥 넘어가는 롤링 슬라이드로 보여줍니다.
-    const slides = [...popular, popular[0]];
+    // 인기 검색어는 목록으로 길게 늘어놓지 않고 한 개씩만 보여줍니다.
+    // 현재 검색어가 오른쪽으로 밀려 나가고 다음 검색어가 왼쪽에서 들어오도록,
+    // 트랙에는 순위를 거꾸로 배치하고 양 끝에 복제 슬라이드를 둬 끊김 없이 순환시킵니다.
+    const popularItems = popular.map((k, i) => ({ keyword: k, rank: i + 1 }));
+    const slides = [popularItems[0], ...[...popularItems].reverse(), popularItems[popularItems.length - 1]];
     $('#popularKeywords').innerHTML = `<div class="popular-slider" aria-label="인기 검색어 슬라이드">
-      <div class="popular-track" id="popularKeywordTrack">${slides.map((k, i) =>
-        `<button type="button" class="popular-slide" data-keyword="${esc(k)}" ${i === popular.length ? 'aria-hidden="true" tabindex="-1"' : ''}><span class="popular-rank">${(i % popular.length) + 1}</span>${esc(k)}</button>`).join('')}
+      <div class="popular-track" id="popularKeywordTrack" style="transform:translateX(-${popular.length * 100}%)">${slides.map((item, i) =>
+        `<button type="button" class="popular-slide" data-keyword="${esc(item.keyword)}" ${i === 0 || i === slides.length - 1 ? 'aria-hidden="true" tabindex="-1"' : ''}><span class="popular-rank">${item.rank}</span><span class="popular-keyword">${esc(item.keyword)}</span></button>`).join('')}
       </div>
       <span class="popular-slider-controls">
         <button type="button" id="popularPrevBtn" aria-label="이전 인기 검색어">‹</button>
@@ -3811,40 +3814,62 @@
     const track = $('#popularKeywordTrack');
     if (!track || !count) return;
     clearInterval(popularKeywordTimer);
-    popularKeywordIndex = 0;
-    const slideHeight = 48;
+    // 트랙 순서: [1위 복제, 6위, 5위, …, 2위, 1위, 6위 복제] (count=6 기준)
+    // 1위에서 시작해 인덱스를 줄이면 트랙이 오른쪽으로 움직이며 다음 순위가 들어옵니다.
+    popularKeywordIndex = count;
+    let snapTimer = null;
+    const place = (index, animate) => {
+      track.style.transition = animate ? 'transform .45s cubic-bezier(.22,.9,.28,1)' : 'none';
+      track.style.transform = `translateX(-${index * 100}%)`;
+    };
+    place(popularKeywordIndex, false);
     const go = next => {
+      clearTimeout(snapTimer);
       popularKeywordIndex = next;
-      track.style.transition = 'transform .45s cubic-bezier(.22,.9,.28,1)';
-      track.style.transform = `translateY(-${popularKeywordIndex * slideHeight}px)`;
-      if (popularKeywordIndex >= count) {
-        setTimeout(() => {
-          track.style.transition = 'none';
-          popularKeywordIndex = 0;
-          track.style.transform = 'translateY(0)';
+      place(popularKeywordIndex, true);
+      if (popularKeywordIndex <= 0 || popularKeywordIndex >= count + 1) {
+        snapTimer = setTimeout(() => {
+          popularKeywordIndex = popularKeywordIndex <= 0 ? count : 1;
+          place(popularKeywordIndex, false);
         }, 470);
       }
     };
     const step = dir => {
-      if (dir > 0) go(popularKeywordIndex + 1);
-      else if (popularKeywordIndex <= 0) {
-        track.style.transition = 'none';
-        popularKeywordIndex = count;
-        track.style.transform = `translateY(-${count * slideHeight}px)`;
-        requestAnimationFrame(() => go(count - 1));
-      } else go(popularKeywordIndex - 1);
+      // 복제 슬라이드에 머문 상태에서 또 넘기면 실제 위치로 먼저 되돌립니다.
+      if (popularKeywordIndex <= 0) { popularKeywordIndex = count; place(popularKeywordIndex, false); }
+      if (popularKeywordIndex >= count + 1) { popularKeywordIndex = 1; place(popularKeywordIndex, false); }
+      go(popularKeywordIndex + (dir > 0 ? -1 : 1));
     };
     $('#popularNextBtn')?.addEventListener('click', () => step(1));
     $('#popularPrevBtn')?.addEventListener('click', () => step(-1));
-    const reduced = window.matchMedia
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
     let paused = false;
     const slider = track.closest('.popular-slider');
     slider?.addEventListener('mouseenter', () => { paused = true; });
     slider?.addEventListener('mouseleave', () => { paused = false; });
     slider?.addEventListener('focusin', () => { paused = true; });
     slider?.addEventListener('focusout', () => { paused = false; });
+    // 모바일에서는 오른쪽으로 밀면 다음 검색어, 왼쪽으로 밀면 이전 검색어로 넘어갑니다.
+    let swipeStartX = null;
+    let swipeMoved = false;
+    slider?.addEventListener('pointerdown', e => { swipeStartX = e.clientX; swipeMoved = false; });
+    slider?.addEventListener('pointerup', e => {
+      if (swipeStartX === null) return;
+      const dx = e.clientX - swipeStartX;
+      swipeStartX = null;
+      if (Math.abs(dx) < 40) return;
+      swipeMoved = true;
+      step(dx > 0 ? 1 : -1);
+    });
+    slider?.addEventListener('pointercancel', () => { swipeStartX = null; });
+    slider?.addEventListener('click', e => {
+      if (!swipeMoved) return;
+      swipeMoved = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+    const reduced = window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
     popularKeywordTimer = setInterval(() => {
       if (!paused && $('#searchOverlay')?.classList.contains('open')) step(1);
     }, 2200);
