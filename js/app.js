@@ -17109,7 +17109,7 @@ ${parts}
 
     // 유형·장르 개수 비교: "뮤지컬이랑 연극 중에 뭐가 더 많아", "로맨스랑 코미디 중에 뭐가 더 많아"
     // (기존엔 "뮤지컬 + 랑연 출연"처럼 엉뚱하게 답하던 것 수정)
-    if (!work && !actors.length && /뭐가\s*더\s*(많|적)|어느\s*(쪽|게)\s*더\s*(많|적)|더\s*많은\s*(건|것은|쪽)/.test(q)) {
+    if (!work && /뭐가\s*더\s*(많|적)|어느\s*(쪽|게)\s*더\s*(많|적)|더\s*많은\s*(건|것은|쪽)/.test(q)) {
       const types = ['뮤지컬', '연극', '영화'].filter(t => q.includes(t));
       const genres = DATA.genres.filter(g => q.includes(g.name));
       const sides = types.length >= 2
@@ -17137,7 +17137,9 @@ ${parts}
         .filter(p => p.name && p.price);
       const named = prices.filter(p => {
         const name = p.name.toLowerCase().replace(/\s/g, '');
-        return compact.includes(name) || compact.includes(name.replace(/석$/, ''));
+        // "시카고석"의 "시카고"(작품명)처럼 한글 등급명은 전체 이름이 있을 때만 인정합니다.
+        if (compact.includes(name)) return true;
+        return /^[a-z0-9]+석$/.test(name) && compact.includes(name.replace(/석$/, ''));
       });
       // "VIP석"이 "VIP" 부분 일치로 다른 등급까지 잡지 않게, 이름이 긴 쪽을 우선합니다.
       const picked = [];
@@ -17165,8 +17167,11 @@ ${parts}
     const regionType = q.match(/(대학로|혜화|홍대|강남|부산|대구|인천|광주|대전|성남|수원|고양|서울)[^\n]{0,12}?(뮤지컬|연극|영화)/);
     if (!work && regionType && /제일\s*(싼|저렴)|가장\s*(싼|저렴)|최저가/.test(q)) {
       const [, region, type] = regionType;
-      const inRegion = w => /대학로|혜화/.test(region) ? /대학로|혜화/.test(w.venue || '')
-        : region === '홍대' || region === '강남' ? String(w.venue || '').includes(region)
+      const areaKeys = {'대학로': ['대학로', '혜화', '동숭'], '혜화': ['대학로', '혜화', '동숭'],
+        '홍대': ['홍대', '마포', '상수', '합정'], '강남': ['강남']}[region];
+      const inRegion = w => areaKeys
+        ? areaKeys.some(k => String(w.venue || '').includes(k)
+            || String((SHOW_INFO[w.id] || {}).venueAddress || '').includes(k))
         : aiWorkRegion(w) === region;
       const pool = live().filter(w => w.type === type && inRegion(w) && aiMinPrice(w) > 0)
         .sort((a, b) => aiMinPrice(a) - aiMinPrice(b) || (a.rank || 99) - (b.rank || 99));
@@ -17206,7 +17211,7 @@ ${parts}
           cards: [], chips: ['캐스팅 제일 많은 작품', '인기 작품 보여줘']};
       }
     }
-    if (!work && /캐스팅/.test(q) && /(제일|가장)\s*(적|작)|최소/.test(q)) {
+    if (!work && /캐스팅/.test(q) && /(제일|가장)[^?]{0,12}(적은|적게|작은)|최소/.test(q)) {
       const pool = live().filter(w => castingNames(w).length > 0)
         .sort((a, b) => castingNames(a).length - castingNames(b).length || (a.rank || 99) - (b.rank || 99));
       if (pool.length) return {text: `지금 볼 수 있는 작품 중 등록된 캐스팅이 가장 적은 건 '${pool[0].title}'이에요. ${castingNames(pool[0]).length}명이 등록돼 있어요. 실제 출연 인원과 다를 수 있어요.`,
@@ -17223,10 +17228,12 @@ ${parts}
         cards: byRank(pool).slice(0, 3).map(w => aiWorkCard(w, `인터미션 ${(SHOW_INFO[w.id] || {}).intermission}`)),
         chips: ['인터미션 없는 공연', '이번 주말 공연']};
     }
-    const gradeAsk = !work && (/전체\s*관람가|전체관람/.test(q) ? 0
-      : /청소년\s*관람\s*불가|19\s*세\s*이상/.test(q) ? 19 : null);
+    const gradeAsk = work ? null
+      : /전체\s*관람가|전체관람/.test(q) ? 0
+      : /청소년\s*관람\s*불가|19\s*세\s*이상/.test(q) ? 19 : null;
     if (gradeAsk !== null && /공연|작품|뮤지컬|연극|영화|몇\s*개|있/.test(q)) {
-      const pool = live().filter(w => gradeAsk === 0 ? aiGradeAge(w) === 0 : aiGradeAge(w) >= 19);
+      const pool = live().filter(w => gradeAsk === 0 ? /전체/.test(w.grade || '')
+        : /19\s*세|청소년\s*관람\s*불가|성인/.test(w.grade || ''));
       const label = gradeAsk === 0 ? '전체관람가' : '19세 이상 관람 등급';
       if (pool.length) return {text: `지금 볼 수 있는 ${label} 작품은 ${pool.length}개예요. 관람 등급이 등록된 작품 기준이에요.`,
         cards: byRank(pool).slice(0, 3).map(w => aiWorkCard(w, w.grade || label)),
@@ -17263,7 +17270,7 @@ ${parts}
         }
         if (pool.length) return {text: /this month/.test(q)
           ? `Here are the ${type === '뮤지컬' ? 'musicals' : type === '연극' ? 'plays' : 'shows'} ending this month on scene up, in closing order.`
-          : `Here are the ${type === '뮤지컬' ? 'musicals' : type === '연극' ? 'plays' : 'shows'} ending soonest on scene up.`,
+          : `Here are the ${type === '뮤지컬' ? 'musicals' : type === '연극' ? 'plays' : 'shows'} closing soonest on scene up.`,
           cards: pool.slice(0, 6).map(x => aiWorkCard(x.w,
             `Ends ${x.end.getFullYear()}-${String(x.end.getMonth() + 1).padStart(2, '0')}-${String(x.end.getDate()).padStart(2, '0')}`)),
           chips: ['이번 주말 공연']};
