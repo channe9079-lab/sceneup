@@ -15,3 +15,70 @@
     });
   });
 })();
+
+/* 앱 설치 버튼: 설치 가능한 브라우저에서만 조용히 나타납니다. */
+(function () {
+  'use strict';
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (standalone) return;
+  var dismissedAt = 0;
+  try { dismissedAt = Number(localStorage.getItem('sceneup-install-dismissed') || 0); } catch (e) {}
+  if (Date.now() - dismissedAt < 14 * 24 * 60 * 60 * 1000) return;
+
+  var deferredPrompt = null;
+  var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  var isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+
+  function showButton(onClick) {
+    if (document.getElementById('sceneupInstallBtn')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'sceneupInstallBtn';
+    wrap.setAttribute('style', 'position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9998;display:flex;align-items:center;gap:2px;background:rgba(20,16,34,.92);border:1px solid rgba(167,139,250,.55);border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(10px);font-family:inherit');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '씬업 앱 설치하기';
+    btn.setAttribute('style', 'background:none;border:0;color:#fff;font-size:14px;font-weight:700;cursor:pointer;padding:6px 4px;font-family:inherit');
+    btn.addEventListener('click', onClick);
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', '앱 설치 안내 닫기');
+    close.textContent = '×';
+    close.setAttribute('style', 'background:rgba(255,255,255,.12);border:0;color:#fff;width:28px;height:28px;border-radius:999px;font-size:16px;line-height:1;cursor:pointer;font-family:inherit');
+    close.addEventListener('click', function () {
+      try { localStorage.setItem('sceneup-install-dismissed', String(Date.now())); } catch (e) {}
+      wrap.remove();
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(close);
+    document.body.appendChild(wrap);
+  }
+
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    deferredPrompt = event;
+    showButton(function () {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () {
+        deferredPrompt = null;
+        var el = document.getElementById('sceneupInstallBtn');
+        if (el) el.remove();
+      });
+    });
+  });
+
+  if (isIos && isSafari) {
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        showButton(function () {
+          alert('Safari 아래 공유 버튼을 누른 뒤 "홈 화면에 추가"를 선택하면 씬업 앱이 설치돼요.');
+        });
+      }, 2500);
+    });
+  }
+
+  window.addEventListener('appinstalled', function () {
+    var el = document.getElementById('sceneupInstallBtn');
+    if (el) el.remove();
+  });
+})();
