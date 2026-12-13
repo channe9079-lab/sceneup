@@ -16516,6 +16516,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Peppermint Candy",
       "title": "박하사탕"
+    },
+    {
+      "cast": [
+        "유지태",
+        "이영애",
+        "백성희",
+        "박인환"
+      ],
+      "desc": "어떻게 사랑이 변하니, 계절처럼 식어가는 연인의 이야기.",
+      "director": "허진호",
+      "genre": "romance",
+      "genreLabel": "멜로 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "one-fine-spring-day-2001",
+      "linkUrl": "",
+      "long": "자연의 소리를 녹음하는 상우와 라디오 PD 은수가 만나 사랑에 빠지지만, 계절이 바뀌듯 감정의 온도도 서서히 달라져 갑니다. 허진호 감독의 두 번째 장편으로 청룡영화상 최우수 작품상을 받았습니다.",
+      "poster": "assets/movie-one-fine-spring-day-2001.jpg",
+      "releaseDate": "2001.09.28",
+      "runtime": "113분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "healing"
+      ],
+      "subtitle": "One Fine Spring Day",
+      "title": "봄날은 간다"
+    },
+    {
+      "cast": [
+        "한석규",
+        "전도연",
+        "추상미",
+        "박용수"
+      ],
+      "desc": "PC통신으로 이어진 두 사람, 얼굴 모르는 사랑이 시작된다.",
+      "director": "장윤현",
+      "genre": "romance",
+      "genreLabel": "멜로 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "contact-1997",
+      "linkUrl": "",
+      "long": "케이블 방송 PD 동현과 홈쇼핑 전화상담원 수현이 PC통신 채팅으로 마음을 나누며 조금씩 가까워지는 이야기입니다. 장윤현 감독의 데뷔작으로 1997년 한국영화 흥행 1위를 기록하며 접속 신드롬을 일으켰고 대종상 최우수 작품상을 받았습니다.",
+      "poster": "assets/movie-contact-1997.jpg",
+      "releaseDate": "1997.09.13",
+      "runtime": "105분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "modern"
+      ],
+      "subtitle": "The Contact",
+      "title": "접속"
+    },
+    {
+      "cast": [
+        "심은하",
+        "이성재",
+        "안성기",
+        "송선미"
+      ],
+      "desc": "한집에 살게 된 두 남녀, 티격태격하다 사랑에 빠진다.",
+      "director": "이정향",
+      "genre": "romance",
+      "genreLabel": "로맨틱 코미디 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "art-museum-zoo-1998",
+      "linkUrl": "",
+      "long": "결혼을 앞둔 국회의원 보좌관 철수와 시나리오 작가 춘희가 한 아파트에 함께 살게 되면서 서로의 사랑 이야기를 고쳐 써 나가는 로맨틱 코미디입니다. 이정향 감독의 데뷔작으로 심은하가 대종상 여우주연상을 받았습니다.",
+      "poster": "assets/movie-art-museum-zoo-1998.jpg",
+      "releaseDate": "1998.12.19",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "healing"
+      ],
+      "subtitle": "Art Museum by the Zoo",
+      "title": "미술관 옆 동물원"
+    },
+    {
+      "cast": [
+        "배두나",
+        "이요원",
+        "옥지영",
+        "이은실"
+      ],
+      "desc": "스무 살 다섯 친구, 고양이 한 마리가 오가며 우정도 흔들린다.",
+      "director": "정재은",
+      "genre": "drama",
+      "genreLabel": "드라마 · 청춘",
+      "grade": "12세이상관람가",
+      "id": "take-care-cat-2001",
+      "linkUrl": "",
+      "long": "고등학교를 졸업하고 각자의 길로 흩어진 다섯 친구가 길고양이 한 마리를 맡아 돌보며 어른이 되어가는 시간을 그린 청춘 드라마입니다. 정재은 감독의 데뷔작으로 배두나가 백상예술대상 여자 최우수연기상을 받았습니다.",
+      "poster": "assets/movie-take-care-cat-2001.jpg",
+      "releaseDate": "2001.10.12",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "classic"
+      ],
+      "subtitle": "Take Care of My Cat",
+      "title": "고양이를 부탁해"
+    },
+    {
+      "cast": [
+        "신하균",
+        "송강호",
+        "배두나",
+        "임지은"
+      ],
+      "desc": "선의로 시작된 유괴, 복수가 복수를 낳는 비극.",
+      "director": "박찬욱",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "sympathy-vengeance-2002",
+      "linkUrl": "",
+      "long": "누나의 신장 이식비를 마련하려던 청각장애인 류가 사장 동진의 딸을 유괴하면서 모두를 파멸로 이끄는 복수의 연쇄가 시작됩니다. 박찬욱 감독 복수 3부작의 첫 작품입니다.",
+      "poster": "assets/movie-sympathy-vengeance-2002.jpg",
+      "releaseDate": "2002.03.29",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "classic"
+      ],
+      "subtitle": "Sympathy for Mr. Vengeance",
+      "title": "복수는 나의 것"
+    },
+    {
+      "cast": [
+        "설경구",
+        "김남주",
+        "김영철",
+        "강동원"
+      ],
+      "desc": "44일간 이어진 유괴범의 협박 전화, 실화를 바탕으로 한 추적극.",
+      "director": "박진표",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러 · 실화",
+      "grade": "12세이상관람가",
+      "id": "voice-murderer-2007",
+      "linkUrl": "",
+      "long": "1991년 이형호 군 유괴 사건을 바탕으로, 뉴스 앵커 한경배 부부가 아들을 찾기 위해 유괴범의 협박 전화에 매달리는 44일을 그렸습니다. 박진표 감독의 작품으로 약 314만 관객을 기록했습니다.",
+      "poster": "assets/movie-voice-murderer-2007.jpg",
+      "releaseDate": "2007.02.01",
+      "runtime": "122분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "Voice of a Murderer",
+      "title": "그놈 목소리"
+    },
+    {
+      "cast": [
+        "윤정희",
+        "이다윗",
+        "김희라",
+        "안내상"
+      ],
+      "desc": "시를 배우기 시작한 할머니, 손자가 연루된 사건 앞에 선다.",
+      "director": "이창동",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "15세이상관람가",
+      "id": "poetry-2010",
+      "linkUrl": "",
+      "long": "문화센터 시 강좌를 듣기 시작한 미자가 손자가 연루된 여학생 사건을 알게 되면서 아름다움과 윤리 사이에서 흔들리는 이야기입니다. 이창동 감독의 작품으로 칸영화제 각본상과 대종상 최우수 작품상을 받았습니다.",
+      "poster": "assets/movie-poetry-2010.jpg",
+      "releaseDate": "2010.05.13",
+      "runtime": "139분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "healing"
+      ],
+      "subtitle": "Poetry",
+      "title": "시"
+    },
+    {
+      "cast": [
+        "전도연",
+        "이정재",
+        "서우",
+        "윤여정"
+      ],
+      "desc": "부유한 저택에 들어간 하녀 은이, 욕망과 계급의 덫에 걸린다.",
+      "director": "임상수",
+      "genre": "thriller",
+      "genreLabel": "스릴러 · 멜로 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "housemaid-2010",
+      "linkUrl": "",
+      "long": "상류층 저택의 하녀로 들어간 은이가 주인 훈과의 관계 이후 임신하게 되면서 집안 여자들의 음모에 휘말리는 이야기입니다. 임상수 감독이 김기영 감독의 1960년작을 리메이크한 작품으로 칸영화제 경쟁 부문에 초청됐고 약 230만 관객을 기록했습니다.",
+      "poster": "assets/movie-housemaid-2010.jpg",
+      "releaseDate": "2010.05.13",
+      "runtime": "106분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "classic"
+      ],
+      "subtitle": "The Housemaid",
+      "title": "하녀"
     }
   ],
   "actors": [
