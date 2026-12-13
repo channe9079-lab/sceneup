@@ -1670,7 +1670,9 @@
     if (!dbAvailable() || !DB.client) { showApplicationsDbState = 'unavailable'; return false; }
     try {
       const queries = [
-        DB.client.from('show_applications').select('*')
+        // 공개 공연은 담당자 연락처·소유자 이메일을 받지 않습니다(본인·관리자 조회는 아래 전체 조회).
+        DB.client.from('show_applications')
+          .select('id,company_name,title,subtitle,show_type,genre,sub_genres,start_date,end_date,venue,venue_address,poster,description,synopsis,casting,price,prices,runtime,age_grade,ticket_url,schedule,notices,performance_time,credits,status,created_at')
           .eq('status', 'approved').order('created_at', {ascending:false}).limit(500)
       ];
       if (options.admin) {
@@ -2119,14 +2121,15 @@
       const myEmail = info.email || user?.email || '';
       const ownedByOther = (actor.ownerEmail && myEmail
           && actor.ownerEmail.toLowerCase() !== myEmail.toLowerCase())
-        || (otherClaim && myEmail
-          && otherClaim.ownerEmail.toLowerCase() !== myEmail.toLowerCase());
+        || (otherClaim && ((otherClaim.ownerEmail && myEmail
+            && otherClaim.ownerEmail.toLowerCase() !== myEmail.toLowerCase())
+          || (otherClaim.userId && dbUserId() && otherClaim.userId !== dbUserId())));
       if (ownedByOther) reasons.push('다른 계정에 연결된 페이지');
       const exactBirth = !!(myBirth && actorBirth && actorBirth.length === 10 && actorBirth === myBirth);
       return {actor, score, reasons, ownedByOther: !!ownedByOther, exactBirth};
     }).filter(Boolean).sort((a,b) => b.score - a.score);
   }
-  // 이름+생년월일(+성별)이 정확히 맞고 후보가 하나뿐이면 바로 넘겨줍니다.
+  // 이름+생년월일(+성별)이 정확히 맞으면 강한 일치로 표시해 관리자가 우선 확인합니다(자가 승인 없음).
   const isStrongActorMatch = (cand, candidates) => !!cand && !cand.ownedByOther
     && cand.score >= 90 && candidates.filter(c => c.score >= 90).length === 1;
   async function submitActorClaim(cand, info = {}) {
@@ -2135,6 +2138,9 @@
     const existing = myActorClaims().find(c => c.actorKey === actor.id
       && actorClaimStatusOf(c) !== 'rejected');
     if (existing) return existing;
+    // 보안: 일치 점수는 브라우저가 계산하므로 자가 승인의 근거가 될 수 없습니다.
+    // 강한 일치여도 서버에는 pending으로만 신청하고, 승인은 관리자만 합니다.
+    // (RLS도 pending 신청만 허용합니다: supabase/schema-security-20261213.sql)
     const strong = isStrongActorMatch(cand, actorClaimCandidates(info));
     let claim = normalizeActorClaim({
       id: `claim-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
@@ -2143,10 +2149,11 @@
       memberName: info.name || user?.realName || user?.name || '',
       birthdate: info.birthdate || user?.birthdate || '',
       gender: info.gender || user?.gender || '', region: info.region || user?.region || '',
-      matchScore: cand.score, matchReasons: cand.reasons,
-      status: strong ? 'approved' : 'pending',
+      matchScore: cand.score,
+      matchReasons: strong ? [...cand.reasons, '강한 일치(관리자 우선 확인)'] : cand.reasons,
+      status: 'pending',
       submittedAt: new Date().toISOString(),
-      reviewedAt: strong ? new Date().toISOString() : '', source: 'local'
+      reviewedAt: '', source: 'local'
     });
     if (dbLoggedIn() && DB.client) {
       try {
@@ -2180,8 +2187,15 @@
       } else if (dbLoggedIn()) {
         queries.push(DB.client.from('actor_claims').select('*')
           .eq('user_id', dbUserId()).order('created_at', {ascending:false}).limit(100));
-        queries.push(DB.client.from('actor_claims').select('*')
-          .eq('status', 'approved').order('created_at', {ascending:false}).limit(500));
+        // 다른 회원의 생년월일·이메일·이름은 받지 않습니다. 중복 연결 확인에는
+        // actor_key와 소유자 id만 있으면 됩니다. 보안 SQL 실행 후에는 최소 정보만
+        // 돌려주는 RPC를 쓰고, 실행 전에는 최소 컬럼 조회로 폴백합니다.
+        queries.push(DB.client.rpc('approved_actor_claim_keys').then(r => r.error
+          ? DB.client.from('actor_claims').select('id,actor_key,actor_name,user_id,status')
+              .eq('status', 'approved').order('created_at', {ascending:false}).limit(500)
+          : {data: (r.data || []).filter(row => row.user_id !== dbUserId())
+              .map(row => ({id: `approved-${row.actor_key}`, actor_key: row.actor_key,
+                actor_name: '', user_id: row.user_id, status: 'approved'})), error: null}));
       } else return false;
       const results = await Promise.all(queries);
       if (results.some(r => r.error)) { actorClaimsDbState = 'unavailable'; return false; }
@@ -2358,7 +2372,7 @@
           <small>${options.preSignup
             ? '선택하면 로그인했을 때 이 배우 페이지를 넘겨드려요.'
             : strong
-              ? '선택하면 이 배우 페이지를 바로 넘겨드려요. 꾸미기와 프로필 수정을 할 수 있습니다.'
+              ? '정보가 잘 맞아요. 선택하면 관리자 확인을 거쳐 배우 페이지를 넘겨드려요.'
               : '선택하면 관리자 확인 후 배우 페이지를 넘겨드려요.'}</small>
         </span>
         <span class="actor-claim-check" aria-hidden="true">✓</span>
@@ -7652,7 +7666,7 @@
         <span class="count">대기 ${pending.length}건</span></div>
         <p class="panel-note">가입 정보와 기존 배우 페이지가 애매하게 맞는 경우 이곳에서 확인합니다.
           승인하면 그 배우 페이지를 신청 회원에게 넘겨 꾸미기·프로필 수정을 할 수 있게 됩니다.
-          이름·생년월일이 정확히 맞는 신청은 가입 시 바로 연결됩니다.${actorClaimsDbState === 'unavailable'
+          이름·생년월일이 정확히 맞는 신청도 자가 승인을 막기 위해 관리자 확인 후 연결됩니다.${actorClaimsDbState === 'unavailable'
           ? ' 서버 본인 확인 테이블이 아직 준비되지 않아 이 브라우저의 신청만 표시됩니다.' : ''}</p>
         ${pending.length ? pending.map(itemHTML).join('')
           : '<div class="empty-state"><span class="e-icon">✓</span><p>본인 확인 대기 중인 신청이 없습니다.</p></div>'}
@@ -8641,8 +8655,8 @@ ${parts}
           <p class="panel-note">변경하지 않으려면 아래 칸을 비워두세요.</p>
           <div class="account-grid">
             <label class="form-field"><span>현재 비밀번호</span><input class="field" id="accountCurrentPassword" type="password" autocomplete="current-password"></label>
-            <label class="form-field"><span>새 비밀번호</span><input class="field" id="accountNewPassword" type="password" autocomplete="new-password" minlength="4" placeholder="4자 이상"></label>
-            <label class="form-field"><span>새 비밀번호 확인</span><input class="field" id="accountNewPasswordConfirm" type="password" autocomplete="new-password" minlength="4"></label>
+            <label class="form-field"><span>새 비밀번호</span><input class="field" id="accountNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8자 이상, 영문+숫자"></label>
+            <label class="form-field"><span>새 비밀번호 확인</span><input class="field" id="accountNewPasswordConfirm" type="password" autocomplete="new-password" minlength="8"></label>
           </div>
         </section>
         <p class="form-error" id="accountError" role="alert"></p>
@@ -8777,7 +8791,11 @@ ${parts}
       }
       if (!confirm('정말 회원 탈퇴할까요? 회원 데이터가 삭제됩니다.')) return;
       if (dbLoggedIn()) {
-        await DB.deleteProfile(dbUserId());
+        // 프로필 행만 지우면 로그인 계정이 남아 재로그인 시 되살아나므로,
+        // 서버 계정까지 지우는 delete_my_account RPC를 먼저 씁니다.
+        // (RPC 미실행 환경에서는 기존 프로필 삭제로 폴백합니다.)
+        const deleted = DB.deleteMyAccount ? await DB.deleteMyAccount() : false;
+        if (!deleted) await DB.deleteProfile(dbUserId());
         await DB.signOut();
         dbSyncedFor = '';
       }
@@ -11651,7 +11669,7 @@ ${parts}
         ['내 정보 알려줘', '후원 어떻게 해?']);
     }
     if (wantsField && !wantsSummary) {
-      if (/이메일/.test(q)) return answer(`${displayName}님 이메일은 ${user.email}예요.`, ['내 정보 알려줘']);
+      if (/이메일/.test(q)) return answer(`${displayName}님 이메일은 ${maskEmailForAi(user.email)}예요. 전체 주소는 내 정보 수정에서 확인할 수 있어요.`, ['내 정보 알려줘']);
       if (/닉네임/.test(q)) return answer(`닉네임은 ${account.nickname || displayName}이에요.`, ['내 정보 알려줘']);
       if (/이름/.test(q)) return answer(`등록된 이름은 ${account.name || displayName}이에요. 화면에는 ${displayName}님으로 보여요.`, ['내 정보 알려줘']);
       if (/지역/.test(q)) return answer(account.region ? `등록된 지역은 ${account.region}이에요.` : '등록된 지역은 아직 없어요. 마이페이지 내 정보 수정에서 정할 수 있어요.', ['내 정보 알려줘']);
@@ -11672,7 +11690,7 @@ ${parts}
     const favActors = favoriteActors().map(actorById).filter(Boolean);
     const lines = [
       `${displayName}님 마이페이지예요.`,
-      `계정: ${user.email} · ${isAdminUser(user) ? '씬업 관리자' : memberTypeLabel(user)}${account.region ? ` · ${account.region}` : ''}`,
+      `계정: ${maskEmailForAi(user.email)} · ${isAdminUser(user) ? '씬업 관리자' : memberTypeLabel(user)}${account.region ? ` · ${account.region}` : ''}`,
       `포인트 ${(wallet.points || 0).toLocaleString('ko-KR')}P · 쿠폰 ${activeCoupons.length}장 · 안 읽은 알림 ${unreadNotificationCount()}개`,
       `찜한 작품 ${favWorks.length}개 · 최애 배우 ${favActors.length}명 · 관람 기록 ${watchedCount}건 · 예매 ${reservations().length}건 · 후기 ${reviews().length}개`
     ];
@@ -11682,6 +11700,12 @@ ${parts}
     return answer(lines.join('\n'), ['내 취향 알려줘', '내 찜 알려줘', '내 포인트 알려줘'],
       favWorks.slice(0, 3).map(w => aiWorkCard(w, '찜한 작품')));
   }
+  // AI 답변에 본인 이메일을 그대로 노출하지 않습니다(화면 공유·캡처 대비).
+  const maskEmailForAi = email => {
+    const [id, domain] = String(email || '').split('@');
+    if (!id || !domain) return '등록된 이메일';
+    return `${id.slice(0, 2)}***@${domain}`;
+  };
   function aiMyRecordsAnswer(raw, q) {
     const mine = /내가|내\s|내꺼|내\s*거|지금까지|저는|제가/.test(q)
       || /관람\s*기록|찜한|최애\s*배우\s*누구|예매한\s*거|좋아요\s*누른|리뷰\s*몇\s*개|후기\s*몇\s*개/.test(q);

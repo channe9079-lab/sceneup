@@ -181,6 +181,17 @@
     deleteProfile: function (userId) {
       return deleteRows('profiles', 'id', userId, 'deleteProfile');
     },
+    // 회원 탈퇴: 로그인 계정(auth.users)까지 서버에서 삭제합니다.
+    // supabase/schema-security-20261213.sql 실행 후 동작하며,
+    // 미실행이면 false를 돌려줘 호출 쪽이 프로필 삭제로 폴백합니다.
+    deleteMyAccount: function () {
+      if (!client) return Promise.resolve(false);
+      return Promise.resolve(client.rpc('delete_my_account')).then(function (res) {
+        if (res.error) { warn('deleteMyAccount', res.error); return false; }
+        SceneUpDB.currentUserId = null;
+        return true;
+      }).catch(function (e) { warn('deleteMyAccount', e); return false; });
+    },
     listProfiles: function () {
       return selectRows(function (c) {
         return c.from('profiles').select('*');
@@ -190,7 +201,10 @@
     /* ---------- 배우 등록 신청 ---------- */
     listApprovedActors: function () {
       return selectRows(function (c) {
-        return c.from('actor_applications').select('*').eq('status', 'approved')
+        // 공개 배우 프로필만 조회합니다. 소유자 이메일·회원 id·반려 사유는 제외합니다.
+        return c.from('actor_applications')
+          .select('id,name,actor_type,school,department,grade,gender,birthdate,agency,fields,education,debut,body,intro,works,photo,status,created_at')
+          .eq('status', 'approved')
           .order('created_at', { ascending: false });
       }, 'listApprovedActors');
     },
