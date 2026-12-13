@@ -186,7 +186,7 @@
       role:isAdminEmail(a.email) ? 'admin' : (a.role || 'member'), avatar:a.avatar || '',
       birthdate:a.birthdate || '', gender:a.gender || '', phone:a.phone || '', region:a.region || '',
       interestTypes:a.interestTypes, interests:a.interests, notifications:a.notifications,
-      marketingConsent:!!a.marketingConsent};
+      marketingConsent:!!a.marketingConsent, createdAt:a.createdAt || ''};
   };
   const validEmail = email => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '').trim());
   const passwordError = pw => {
@@ -566,15 +566,47 @@
     updateNotificationBadge();
     return ids.length;
   }
+  // 가입 시각: 세션 → 로컬 계정 순. 알 수 없으면(기존 계정) 전체 알림을 그대로 보여줍니다.
+  function myJoinedAt() {
+    const user = getUser(); if (!user) return '';
+    return user.createdAt || storage.get('accounts', {})[user.email]?.createdAt || '';
+  }
+  // 전체 발송 알림은 가입 이후 발송분만 보입니다. 개인 알림(환영 알림 포함)은 항상 보입니다.
+  function isBroadcastBeforeJoin(n) {
+    if (n.targetType !== 'all-members' && n.targetType !== 'all-actors') return false;
+    const joined = Date.parse(myJoinedAt());
+    const sent = Date.parse(n.createdAt || '');
+    return !Number.isNaN(joined) && !Number.isNaN(sent) && sent < joined;
+  }
   function myNotifications() {
     const user = getUser(); if (!user) return [];
     const hidden = hiddenNotificationIds();
     const myActorIds = myCustomActors().map(a => a.id);
-    return notifications().filter(n => !hidden.has(n.id) && (
+    return notifications().filter(n => !hidden.has(n.id) && !isBroadcastBeforeJoin(n) && (
       n.targetType === 'all-members' ||
       (n.targetType === 'member' && n.targetId === user.email) ||
       (n.targetType === 'all-actors' && myActorIds.length > 0) ||
       (n.targetType === 'actor' && myActorIds.includes(n.targetId))));
+  }
+  // 알림 클릭은 페이지 이동이 아니라 현재 화면에서 내용을 펼치는 동작입니다.
+  // 이동 링크가 있으면 펼친 내용 안 작은 '바로가기' 버튼으로만 제공합니다.
+  let expandedNotificationId = '';
+  const NOTIF_LINK_LABELS = {'index.html':'홈', 'genres.html':'장르·공연', 'actors.html':'배우',
+    'mypage.html':'마이페이지', 'register.html':'배우 등록', 'admin.html':'관리자',
+    'edit-profile.html':'프로필 수정', 'edit-account.html':'계정 설정'};
+  function notificationLink(n) {
+    return /^(index|genres|actors|mypage|register|admin|edit-profile|edit-account)\.html(#.*)?$/.test(n?.link || '')
+      ? n.link : '';
+  }
+  function notificationGoHTML(n) {
+    const link = notificationLink(n);
+    if (!link || location.pathname.endsWith(link.split('#')[0])) return '';
+    const label = NOTIF_LINK_LABELS[link.split('#')[0]] || '관련 화면';
+    return `<a class="notif-go-btn" href="${esc(link)}">${esc(label)} 바로가기</a>`;
+  }
+  function notificationDetailHTML(n) {
+    const go = notificationGoHTML(n);
+    return `<div class="notif-detail"><small>${esc(fmtDateTime(n.createdAt))}</small>${go}</div>`;
   }
   const isNotificationRead = n => (n.readBy || []).includes(getUser()?.email);
   const unreadNotificationCount = () => myNotifications().filter(n => !isNotificationRead(n)).length;
@@ -594,30 +626,42 @@
   }
   function showNotificationBanner(n) {
     document.querySelector('.notif-banner')?.remove();
-    const el = document.createElement('button');
-    el.type = 'button';
+    const el = document.createElement('div');
     el.className = 'notif-banner';
+    el.setAttribute('role', 'status');
     el.setAttribute('aria-label', `알림: ${n.title}`);
     el.innerHTML = `<span class="notif-banner-icon">UP</span>
       <span class="notif-banner-main">
-        <span class="notif-banner-top"><strong>scene up</strong><small>지금</small></span>
-        <span class="notif-banner-title">${esc(n.title)}</span>
-        <span class="notif-banner-body">${esc(n.body)}</span>
-      </span>`;
+        <button type="button" class="notif-banner-open" aria-expanded="false"
+          aria-label="알림 내용 펼치기: ${esc(n.title)}">
+          <span class="notif-banner-top"><strong>scene up</strong><small>지금</small></span>
+          <span class="notif-banner-title">${esc(n.title)}</span>
+          <span class="notif-banner-body">${esc(n.body)}</span>
+        </button>
+        <span class="notif-banner-detail" hidden>${notificationDetailHTML(n)}</span>
+      </span>
+      <button type="button" class="notif-banner-close" aria-label="알림 닫기">×</button>`;
     document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add('show'));
     const dismiss = () => { el.classList.remove('show'); setTimeout(() => el.remove(), 450); };
-    const timer = setTimeout(dismiss, 5000);
-    el.addEventListener('click', () => {
+    let timer = setTimeout(dismiss, 5000);
+    const openBtn = el.querySelector('.notif-banner-open');
+    openBtn.addEventListener('click', () => {
+      // 눌러도 다른 페이지로 가지 않고, 이 자리에서 내용을 펼쳐 보여줍니다.
+      clearTimeout(timer);
+      markNotificationRead(n.id);
+      const expanded = el.classList.toggle('expanded');
+      openBtn.setAttribute('aria-expanded', String(expanded));
+      el.querySelector('.notif-banner-detail').hidden = !expanded;
+      if (!expanded) timer = setTimeout(dismiss, 3000);
+    });
+    el.querySelector('.notif-banner-close').addEventListener('click', () => {
       clearTimeout(timer);
       markNotificationRead(n.id);
       dismiss();
-      const link = /^(index|genres|actors|mypage|register|admin|edit-profile|edit-account)\.html(#.*)?$/.test(n.link || '') ? n.link : 'mypage.html';
-      if (!location.pathname.endsWith(link)) location.href = link;
-      else if (page === 'mypage') renderMypage();
     });
   }
-  function sendNotification({title, body, targetType, targetId = '', link = 'mypage.html', silent = false}) {
+  function sendNotification({title, body, targetType, targetId = '', link = '', silent = false}) {
     const n = {
       id:`notif-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
       title, body, targetType, targetId, link,
@@ -643,7 +687,7 @@
       userId = actor?.ownerId || null;
     }
     const inserted = await DB.insertNotification({
-      user_id: userId, target, title: n.title, body: n.body, link: n.link || 'mypage.html'
+      user_id: userId, target, title: n.title, body: n.body, link: n.link || null
     });
     return !!inserted;
   }
@@ -660,10 +704,6 @@
   }
 
   // ---------- 알림 종 패널 ----------
-  function notificationLink(n) {
-    return /^(index|genres|actors|mypage|register|admin|edit-profile|edit-account)\.html(#.*)?$/.test(n.link || '')
-      ? n.link : 'mypage.html';
-  }
   function renderNotificationPanel() {
     const panel = $('#notifPanel'); if (!panel) return;
     const user = getUser();
@@ -683,16 +723,18 @@
           <button type="button" class="btn btn-purple btn-small" id="notifLoginBtn">로그인하기</button>
         </div>`
         : list.length ? `<div class="notif-panel-list">${list.map(n => `
-          <div class="notif-panel-item ${isNotificationRead(n) ? 'read' : 'unread'}">
-            <button type="button" class="notif-panel-open" data-notif-panel-item="${esc(n.id)}">
+          <div class="notif-panel-item ${isNotificationRead(n) ? 'read' : 'unread'} ${expandedNotificationId === n.id ? 'expanded' : ''}">
+            <button type="button" class="notif-panel-open" data-notif-panel-item="${esc(n.id)}"
+              aria-expanded="${expandedNotificationId === n.id}">
               <span class="notice-dot" aria-hidden="true"></span>
               <span class="notif-panel-main">
                 <strong>${esc(n.title)}</strong>
-                <span>${esc(n.body || '')}</span>
+                <span class="notif-panel-body">${esc(n.body || '')}</span>
                 <small>${esc(fmtDateTime(n.createdAt))}</small>
               </span>
               ${isNotificationRead(n) ? '' : '<span class="badge">새 알림</span>'}
             </button>
+            ${expandedNotificationId === n.id ? notificationDetailHTML(n) : ''}
             <button type="button" class="notif-delete-btn" data-notif-delete="${esc(n.id)}"
               aria-label="${esc(n.title)} 알림 지우기" title="지우기">×</button>
           </div>`).join('')}</div>`
@@ -718,11 +760,11 @@
     $$('[data-notif-panel-item]', panel).forEach(btn => btn.addEventListener('click', () => {
       const n = myNotifications().find(x => x.id === btn.dataset.notifPanelItem);
       if (!n) return;
+      // 어느 페이지에 있든 이동하지 않고 패널 안에서 내용을 펼칩니다.
       markNotificationRead(n.id);
-      closeNotificationPanel();
-      const link = notificationLink(n);
-      if (!location.pathname.endsWith(link.split('#')[0])) location.href = link;
-      else if (page === 'mypage') renderMypage();
+      expandedNotificationId = n.id;
+      if (page === 'mypage') renderMypage();
+      renderNotificationPanel();
     }));
   }
   function closeNotificationPanel() {
@@ -929,7 +971,7 @@
         <label class="form-field"><span>은행명</span>
           <input class="field don-bank" type="text" maxlength="30" placeholder="예: 국민은행" value="${esc(account?.bankName || '')}" required></label>
         <label class="form-field"><span>계좌번호</span>
-          <input class="field don-number" type="text" inputmode="numeric" maxlength="30" placeholder="숫자와 - 만 입력" value="${esc(account?.accountNumber || '')}" required></label>
+          <input class="field don-number" type="password" inputmode="numeric" maxlength="30" autocomplete="off" placeholder="숫자와 - 만 입력" value="${esc(account?.accountNumber || '')}" required></label>
         <label class="form-field"><span>예금주</span>
           <input class="field don-holder" type="text" maxlength="30" placeholder="예: 홍길동" value="${esc(account?.accountHolder || '')}" required></label>
       </div>
@@ -1788,6 +1830,25 @@
     promise.finally(() => { if (dbLoginPromise?.promise === promise) dbLoginPromise = null; });
     return promise;
   }
+  // 로그인 실패 반복 제한: 같은 이메일로 5회 실패하면 이 브라우저에서 5분간 잠급니다.
+  const LOGIN_FAIL_LIMIT = 5, LOGIN_LOCK_MS = 5 * 60 * 1000;
+  function loginLockRemaining(email) {
+    const rec = storage.get('loginFails', {})[email];
+    if (!rec || rec.count < LOGIN_FAIL_LIMIT) return 0;
+    return Math.max(0, rec.lockedUntil - Date.now());
+  }
+  function recordLoginFail(email) {
+    const all = storage.get('loginFails', {});
+    const rec = all[email] || {count: 0, lockedUntil: 0};
+    rec.count += 1;
+    if (rec.count >= LOGIN_FAIL_LIMIT) rec.lockedUntil = Date.now() + LOGIN_LOCK_MS;
+    all[email] = rec; storage.set('loginFails', all);
+    return rec;
+  }
+  function clearLoginFails(email) {
+    const all = storage.get('loginFails', {});
+    if (all[email]) { delete all[email]; storage.set('loginFails', all); }
+  }
   async function handleAuth(e) {
     e.preventDefault();
     bindAuthExtras();
@@ -1882,11 +1943,17 @@
     ok = setFieldError('authEmail', !email ? '이메일을 입력해주세요.' : !validEmail(email) ? '이메일 형식을 확인해주세요.' : '') && ok;
     ok = setFieldError('authPassword', password ? '' : '비밀번호를 입력해주세요.') && ok;
     if (!ok) return;
+    const lockMs = loginLockRemaining(email);
+    if (lockMs > 0) {
+      setFieldError('authPassword', `로그인 시도가 많아 잠시 잠겼습니다. ${Math.ceil(lockMs / 60000)}분 후 다시 시도해주세요.`);
+      return;
+    }
     if (dbAvailable()) {
       setBusy(true);
       const result = await DB.signIn(email, password);
       setBusy(false);
       if (!result.error && result.user) {
+        clearLoginFails(email);
         const account = await afterDbLogin(result.user, {remember: $('#rememberMe').checked});
         toast(`${displayNameOf(account || {email})}님, 로그인되었습니다.`);
         closeOverlays(); refreshDynamic(); rerenderAfterSync();
@@ -1900,7 +1967,10 @@
         if (/confirm/i.test(msg)) {
           setFieldError('authEmail', '이메일 확인 후 로그인해주세요. 가입 시 보낸 확인 메일을 확인하세요.');
         } else {
-          setFieldError('authPassword', '이메일 또는 비밀번호가 일치하지 않습니다.');
+          const rec = recordLoginFail(email);
+          setFieldError('authPassword', rec.count >= LOGIN_FAIL_LIMIT
+            ? '로그인 시도가 많아 5분간 잠겼습니다. 잠시 후 다시 시도해주세요.'
+            : `이메일 또는 비밀번호가 일치하지 않습니다. (${rec.count}/${LOGIN_FAIL_LIMIT}회)`);
         }
         return;
       }
@@ -1908,7 +1978,14 @@
       // 오프라인이면 아래 로컬 로그인으로 폴백
     }
     const account = accounts[email];
-    if (account && account.password !== password) { setFieldError('authPassword', '비밀번호가 일치하지 않습니다.'); return; }
+    if (account && account.password !== password) {
+      const rec = recordLoginFail(email);
+      setFieldError('authPassword', rec.count >= LOGIN_FAIL_LIMIT
+        ? '로그인 시도가 많아 5분간 잠겼습니다. 잠시 후 다시 시도해주세요.'
+        : `비밀번호가 일치하지 않습니다. (${rec.count}/${LOGIN_FAIL_LIMIT}회)`);
+      return;
+    }
+    clearLoginFails(email);
     const name = account ? displayNameOf(account) : email.split('@')[0];
     if (!account) { accounts[email] = normalizeAccount({name, nickname:name, email, password, role:isAdminEmail(email) ? 'admin' : 'member', createdAt:new Date().toISOString()}); storage.set('accounts',accounts); }
     setUser(sessionFromAccount(accounts[email]), $('#rememberMe').checked);
@@ -2667,7 +2744,6 @@
     const ticketUrl = show.ticketUrl || extra.ticketUrl || '';
     const fav = favorites().includes(id);
     const isEnded = workStatus(show) === 'ended';
-    const defaultDate = new Date(Date.now()+86400000*7).toISOString().slice(0,10);
     const prices = (extra.prices && extra.prices.length) ? extra.prices
       : (show.price ? [{grade:'기본가', price:show.price}] : []);
     const minPrice = prices.length ? Math.min(...prices.map(p=>p.price||Infinity)) : 0;
@@ -2716,7 +2792,7 @@
     const discountList = (extra.discounts||[]).length
       ? `<ul class="detail-list">${extra.discounts.map(d=>`<li>${d}</li>`).join('')}</ul>` : '';
     const realtimeBtn = ticketUrl
-      ? `<a class="btn btn-primary" href="${ticketUrl}" target="_blank" rel="noopener">${show.isMovie?'극장에서 상영시간·좌석 확인':'NOL 티켓에서 실시간 잔여석 확인'} ↗</a>` : '';
+      ? `<a class="btn btn-primary" href="${ticketUrl}" target="_blank" rel="noopener noreferrer">${show.isMovie?'극장에서 상영시간·좌석 확인':'NOL 티켓에서 실시간 잔여석 확인'} ↗</a>` : '';
     const reserveSection = isEnded ? `<section class="detail-section" id="detailReserve"><h3>${show.isMovie?'종영된 작품이에요':'공연이 종료된 작품이에요'}</h3>
       <p class="detail-body">${show.year ? show.year + '년 ' : ''}${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + '에서 ' : ''}${show.isMovie?'상영이 끝난 작품입니다.':'공연이 끝난 작품입니다.'} 관람하셨다면 기록으로 남겨보세요.</p>
       <div class="reserve-row"><input class="field" id="watchedDetailDate" type="date" aria-label="관람 날짜"><select class="field" id="watchedDetailRating" aria-label="별점"><option value="">별점 선택</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
@@ -2724,22 +2800,25 @@
         <button class="btn btn-purple" id="watchedDetailBtn">관람 기록 등록</button>
         <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
       </div>
-    </section>` : `<section class="detail-section" id="detailReserve"><h3>${show.isMovie?'예매하기':'씬업에서 예매하기'}</h3>
-      <div class="reserve-row"><input class="field" id="reserveDate" type="date" value="${defaultDate}" aria-label="관람 날짜"><select class="field" id="reserveQty" aria-label="매수"><option value="1">1매</option><option value="2">2매</option><option value="3">3매</option><option value="4">4매</option></select></div>
+    </section>` : `<section class="detail-section" id="detailReserve"><h3>예매 안내</h3>
+      <p class="detail-body">${ticketUrl
+        ? (show.isMovie ? '상영시간과 좌석은 극장 예매 페이지에서 확인해주세요.'
+          : '실시간 잔여석과 좌석 선택은 NOL 티켓 회차 선택 화면에서 확인할 수 있습니다.')
+        : '예매처 링크를 준비 중입니다. 공연장·예매처 공지를 확인해주세요.'}</p>
       <div class="detail-actions">
-        <button class="btn btn-purple" id="reserveBtn">씬업에서 예매하기</button>
         ${realtimeBtn}
         <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
       </div>
-      ${!show.isMovie && ticketUrl ? '<p class="seat-note">실시간 잔여석과 좌석 선택은 NOL 티켓 회차 선택 화면에서 확인할 수 있습니다.</p>' : ''}
     </section>`;
     $('#showOverlay').innerHTML = `<article class="detail-page">
       <div class="detail-topbar">
         <button class="detail-back" data-close-overlay aria-label="뒤로가기">← 뒤로</button>
-        <strong class="detail-topbar-title">${show.title}</strong>
+        <strong class="detail-topbar-title">${esc(show.title)}</strong>
         <span class="detail-topbar-actions">
           <button class="btn btn-small btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
-          ${isEnded ? '<span class="btn btn-small btn-ghost" aria-disabled="true">공연 종료</span>' : '<button class="btn btn-small btn-purple" data-scroll-reserve>예매하기</button>'}
+          ${isEnded ? '<span class="btn btn-small btn-ghost" aria-disabled="true">공연 종료</span>'
+            : ticketUrl ? `<a class="btn btn-small btn-purple" href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer">예매하기 ↗</a>`
+            : '<button class="btn btn-small btn-purple" data-scroll-reserve>예매 안내</button>'}
         </span>
       </div>
       <header class="detail-hero">
@@ -2748,14 +2827,13 @@
           <figure class="detail-poster-frame" style="${posterStyle(show)}">${show.poster?`<img src="${show.poster}" alt="${show.title} 포스터">`:posterInner(show)}</figure>
           <div class="detail-hero-copy">
             <p class="eyebrow">${show.type} · ${show.genreLabel || genreById(show.genre).name}</p>
-            <h2>${show.title}</h2>
-            ${show.subtitle?`<p class="detail-subtitle">${show.subtitle}</p>`:''}
+            <h2>${esc(show.title)}</h2>
+            ${show.subtitle?`<p class="detail-subtitle">${esc(show.subtitle)}</p>`:''}
             ${rating?`<p class="detail-rating">★ ${Number(rating).toFixed(1)} <span>관람객 평점</span></p>`:''}
-            ${show.desc?`<p class="detail-lead">${show.desc}</p>`:''}
+            ${show.desc?`<p class="detail-lead">${esc(show.desc)}</p>`:''}
             ${infoGrid(heroMeta)}
             <div class="detail-actions">
-              ${isEnded ? '<button class="btn btn-purple" data-scroll-reserve>관람 기록 등록</button>' : `<button class="btn btn-purple" data-scroll-reserve>예매하기</button>
-              ${realtimeBtn}`}
+              ${isEnded ? '<button class="btn btn-purple" data-scroll-reserve>관람 기록 등록</button>' : realtimeBtn}
               <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
             </div>
           </div>
@@ -2763,14 +2841,14 @@
       </header>
       <div class="detail-wrap">
         ${notices?detailSection('오픈예정 · 공지사항', `<ul class="detail-list notice-list">${notices}</ul>`):''}
-        ${detailSection(show.isMovie?'줄거리':'공연 소개', synopsis?`<p class="detail-body">${synopsis}</p>`:'')}
+        ${detailSection(show.isMovie?'줄거리':'공연 소개', synopsis?`<p class="detail-body">${esc(synopsis)}</p>`:'')}
         ${aiWorkSectionHTML(show)}
         ${detailSection(show.isMovie?'출연 · 제작진':'캐스팅', castingHTML(casting, show))}
         ${!show.isMovie && priceTable?detailSection('가격', priceTable):''}
         ${!show.isMovie && !isEnded?detailSection('좌석 안내', `${seatDiagram(prices)}<div class="detail-actions" style="margin-top:18px">${realtimeBtn}</div>`):''}
         ${detailSection(show.isMovie?'상영 정보':'이용 안내', infoGrid(guideRows) + (discountList?`<h4 class="detail-subhead">할인 정보</h4>${discountList}`:''))}
         ${reserveSection}
-        ${!show.isMovie && extra.cancelPolicy?detailSection('취소 · 환불 규정', `<p class="detail-body">${extra.cancelPolicy}</p>`):''}
+        ${!show.isMovie && extra.cancelPolicy?detailSection('취소 · 환불 규정', `<p class="detail-body">${esc(extra.cancelPolicy)}</p>`):''}
         ${!show.isMovie?detailSection('장소', infoGrid([['공연장', show.venue],['주소', extra.venueAddress]])):''}
       </div>
     </article>`;
@@ -2808,32 +2886,6 @@
       if (!getUser()) { requireAuth('관람 기록을 남기려면 회원가입이 필요해요.', saveWatched); return; }
       saveWatched();
     });
-    $('#reserveBtn')?.addEventListener('click',()=>{
-      const selectedDate = $('#reserveDate').value;
-      const selectedQty = Number($('#reserveQty').value);
-      if (!getUser()) {
-        requireAuth('예매하려면 회원가입이 필요해요.', () => performReservation(id, selectedDate, selectedQty));
-        return;
-      }
-      performReservation(id, selectedDate, selectedQty);
-    });
-  }
-  function performReservation(id, selectedDate, selectedQty) {
-    const show = workById(id); if (!show) return;
-    const list = reservations();
-    const qty = selectedQty;
-    const reservation = {id:`r-${Date.now()}`,showId:id,date:selectedDate,time:show.time||'',qty,seat:`${1+Math.floor(Math.random()*2)}층 ${1+Math.floor(Math.random()*8)}열 ${1+Math.floor(Math.random()*24)}번`,status:'예매 완료'};
-    list.unshift(reservation);
-    storage.set('reservations',list); closeOverlays();
-    if (dbLoggedIn()) dbPush(DB.insertReservation(reservationToDb(reservation)).then(row => {
-      if (row?.id) {
-        const current = reservations();
-        const target = current.find(r => r.id === reservation.id);
-        if (target) { target.dbId = row.id; storage.set('reservations', current); }
-      }
-    }));
-    toast(`${show.title} ${qty}매 예매가 완료되었습니다.${rewardReservation(reservation)}`);
-    if (page==='mypage') renderMypage();
   }
 
   let movieFilter = '전체';
@@ -3671,8 +3723,9 @@
             <input class="field" id="notifTitle" type="text" maxlength="60" placeholder="알림 제목" required></label>
           <label class="form-field"><span>내용</span>
             <textarea class="field" id="notifBody" rows="3" maxlength="300" placeholder="알림 내용" required></textarea></label>
-          <label class="form-field"><span>누르면 이동할 화면</span>
+          <label class="form-field"><span>바로가기 화면 (선택)</span>
             <select class="field" id="notifLink">
+              <option value="">없음</option>
               <option value="mypage.html">마이페이지</option>
               <option value="index.html">홈</option>
               <option value="genres.html">장르·공연</option>
@@ -4249,46 +4302,158 @@ ${parts}
   }
 
 
-  // ---------- 관람 티켓 인스타 스토리 이미지 (1080x1920 캔버스) ----------
-  const TICKET_GENRE_MOTIF = {
-    romance: '♡', comedy: '✦', drama: '—', horror: '◆', thriller: '◢', fantasy: '✧', history: '△'
+  // ---------- 관람 티켓: 진짜 탑승권 디자인 + 작품별 테마 ----------
+  // 작품 특징을 담은 테마(오페라의 유령=가면, 겨울왕국=눈꽃 등). 장르 공통 하트 모티프는 쓰지 않습니다.
+  const TICKET_WORK_THEMES = [
+    [/오페라의 유령|팬텀/, {theme:'#0d0b10', accent:'#c9a227', motif:'mask', label:'가면'}],
+    [/레베카/, {theme:'#1a0f14', accent:'#ff5a3c', motif:'monogram', glyph:'R', label:'맨덜리'}],
+    [/시카고/, {theme:'#101014', accent:'#f5c518', motif:'star', glyph:'★', label:'재즈'}],
+    [/스위니 ?토드/, {theme:'#101418', accent:'#c7d0da', motif:'slash', glyph:'╱', label:'면도날'}],
+    [/겨울왕국|겨울 왕국/, {theme:'#0e2233', accent:'#7fd4ff', motif:'snow', glyph:'❄', label:'눈꽃'}],
+    [/해밀턴/, {theme:'#141021', accent:'#d4af37', motif:'star', glyph:'✪', label:'혁명'}],
+    [/모차르트/, {theme:'#1c1430', accent:'#b388ff', motif:'note', glyph:'♪', label:'악보'}],
+    [/식스/, {theme:'#20082e', accent:'#ff4fd8', motif:'crown', glyph:'♛', label:'왕관'}],
+    [/여신님이 보고 계셔/, {theme:'#0d2130', accent:'#ffd166', motif:'star', glyph:'✦', label:'섬의 별'}],
+    [/러브레터/, {theme:'#2b1a1e', accent:'#e8b4a0', motif:'letter', glyph:'✉', label:'편지'}],
+    [/로미오와 줄리엣/, {theme:'#1d1226', accent:'#ff8fab', motif:'moon', glyph:'☾', label:'발코니의 달'}],
+    [/크리스마스 캐럴/, {theme:'#0f2418', accent:'#7be0a3', motif:'snow', glyph:'❄', label:'성탄의 눈'}],
+    [/아가사/, {theme:'#17130e', accent:'#d9a441', motif:'pen', glyph:'✒', label:'추리'}],
+    [/앨런 튜링/, {theme:'#0b1a1a', accent:'#4de3c2', motif:'gear', glyph:'⚙', label:'암호'}],
+    [/미세스 다웃파이어/, {theme:'#10242a', accent:'#4fd1c5', motif:'umbrella', glyph:'☂', label:'유모'}],
+    [/두 도시 이야기/, {theme:'#1c1410', accent:'#e0a458', motif:'flag', glyph:'⚑', label:'혁명의 깃발'}],
+    [/미드나잇/, {theme:'#120e24', accent:'#9d8cff', motif:'note', glyph:'♫', label:'액터뮤지션'}],
+    [/콰이어 오브 맨/, {theme:'#14202e', accent:'#ffc46b', motif:'note', glyph:'♬', label:'합창'}],
+    [/렛미플라이/, {theme:'#0f2030', accent:'#8fd0ff', motif:'plane', glyph:'➤', label:'종이비행기'}],
+    [/오픈 더 도어/, {theme:'#1a1408', accent:'#ffcf5c', motif:'key', glyph:'⚿', label:'열쇠'}],
+    [/꽃의 비밀/, {theme:'#241118', accent:'#ff9ec4', motif:'flower', glyph:'✿', label:'꽃'}],
+    [/미안해 아빠/, {theme:'#1c1a14', accent:'#e8c98a', motif:'moon', glyph:'☾', label:'밤하늘'}],
+    [/인트라 무로스/, {theme:'#12161c', accent:'#a8c0d8', motif:'slash', glyph:'╱', label:'벽 너머'}],
+    [/해적|보물/, {theme:'#0d2028', accent:'#ffd166', motif:'anchor', glyph:'⚓', label:'바다'}],
+    [/위키드/, {theme:'#0c2416', accent:'#5ee08a', motif:'star', glyph:'✦', label:'에메랄드'}],
+    [/드라큘라/, {theme:'#1c0a12', accent:'#ff4d6d', motif:'moon', glyph:'☾', label:'밤의 성'}],
+    [/지킬|하이드/, {theme:'#101c14', accent:'#7be0a3', motif:'slash', glyph:'╱', label:'두 얼굴'}],
+    [/프랑켄슈타인/, {theme:'#0e1a12', accent:'#8fe388', motif:'bolt', glyph:'ϟ', label:'번개'}],
+    [/엘리자벳/, {theme:'#1c1024', accent:'#d8b4fe', motif:'crown', glyph:'♛', label:'황후'}],
+    [/명성황후|영웅/, {theme:'#241408', accent:'#ffb84d', motif:'ridge', glyph:'△', label:'능선'}],
+    [/킹키부츠/, {theme:'#240a16', accent:'#ff4d7e', motif:'star', glyph:'★', label:'레드 부츠'}],
+    [/렌트/, {theme:'#141414', accent:'#ff7847', motif:'note', glyph:'♪', label:'시즌 오브 러브'}],
+    [/노트르담/, {theme:'#141824', accent:'#a8b8e8', motif:'bell', glyph:'♩', label:'종소리'}],
+    [/캣츠/, {theme:'#100c1c', accent:'#c4a8ff', motif:'moon', glyph:'☾', label:'젤리클 달'}],
+    [/알라딘/, {theme:'#1c1030', accent:'#ffd166', motif:'lamp', glyph:'✦', label:'램프'}],
+    [/라이온 킹|라이온킹/, {theme:'#241408', accent:'#ffb84d', motif:'sun', glyph:'☀', label:'사바나'}],
+    [/맘마미아/, {theme:'#0d2436', accent:'#6bd5ff', motif:'sun', glyph:'☀', label:'지중해'}],
+    [/헤드윅/, {theme:'#20081c', accent:'#ff5fd2', motif:'bolt', glyph:'ϟ', label:'글램 록'}],
+    [/데스노트/, {theme:'#0c0c10', accent:'#e8e8f0', motif:'pen', glyph:'✒', label:'노트'}],
+    [/하데스타운/, {theme:'#1c1008', accent:'#ff9a3c', motif:'flower', glyph:'✿', label:'카네이션'}]
+  ];
+  const TICKET_GENRE_THEMES = {
+    romance: {motif:'moon', glyph:'☾', label:'달빛'},
+    comedy: {motif:'rays', glyph:'✦', label:'스포트라이트'},
+    drama: {motif:'curtain', glyph:'❧', label:'무대 막'},
+    horror: {motif:'eye', glyph:'◉', label:'어둠 속 시선'},
+    thriller: {motif:'slash', glyph:'╱', label:'날카로운 전개'},
+    fantasy: {motif:'sparkle', glyph:'✧', label:'마법'},
+    history: {motif:'ridge', glyph:'△', label:'능선'}
   };
   function ticketTheme(work) {
     const genre = genreById(work.genre);
-    return { genre, theme: genre.theme || '#17102c', accent: genre.accent || '#bf5af2',
-      motif: TICKET_GENRE_MOTIF[work.genre] || '✦' };
+    const base = { genre, theme: genre.theme || '#17102c', accent: genre.accent || '#bf5af2',
+      ...(TICKET_GENRE_THEMES[work.genre] || TICKET_GENRE_THEMES.drama) };
+    const hit = TICKET_WORK_THEMES.find(([re]) => re.test(work.title || ''));
+    return hit ? {...base, ...hit[1]} : base;
   }
-  function drawStoryPattern(ctx, work, accent) {
+  function ticketMotifHTML(theme) {
+    if (theme.motif === 'mask') {
+      // 오페라의 유령 반쪽 가면
+      return `<svg class="ticket-mask" viewBox="0 0 120 96" aria-hidden="true">
+        <path d="M12 18 Q60 2 108 18 Q106 58 72 82 Q44 96 26 70 Q10 48 12 18 Z" fill="currentColor"/>
+        <ellipse cx="42" cy="40" rx="11" ry="7" fill="#0d0b10" transform="rotate(-8 42 40)"/>
+        <ellipse cx="80" cy="40" rx="11" ry="7" fill="#0d0b10" transform="rotate(8 80 40)"/>
+        <path d="M48 66 Q62 74 76 64" stroke="#0d0b10" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>`;
+    }
+    return `<span class="ticket-glyph">${esc(theme.glyph || '✦')}</span>`;
+  }
+  function ticketCodeOf(record, work) {
+    return String(record.id || work.id).replace(/[^a-z0-9]/gi,'').slice(-8).toUpperCase() || 'SCENEUP';
+  }
+  function ticketFlightNo(record, work) {
+    const code = ticketCodeOf(record, work);
+    const num = [...code].reduce((a, c) => a + c.charCodeAt(0), 0) % 900 + 100;
+    return `SU ${num}`;
+  }
+  function drawTicketMotif(ctx, theme, cx, cy, size, color, alpha) {
     ctx.save();
-    ctx.globalAlpha = 0.16; ctx.fillStyle = accent; ctx.strokeStyle = accent;
-    const genre = work.genre;
-    if (genre === 'romance' || genre === 'fantasy' || genre === 'comedy') {
-      const glyph = genre === 'romance' ? '♡' : genre === 'fantasy' ? '✧' : '✦';
-      ctx.font = '64px -apple-system, "Apple SD Gothic Neo", sans-serif';
-      for (let i = 0; i < 42; i++) {
-        const x = (i * 173) % 1080, y = (i * 271) % 1920;
-        ctx.globalAlpha = 0.05 + (i % 4) * 0.035;
-        ctx.fillText(glyph, x, y);
+    ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.strokeStyle = color;
+    if (theme.motif === 'mask') {
+      ctx.beginPath();
+      ctx.moveTo(cx - size * .5, cy - size * .32);
+      ctx.quadraticCurveTo(cx, cy - size * .52, cx + size * .5, cy - size * .32);
+      ctx.quadraticCurveTo(cx + size * .48, cy + size * .28, cx + size * .14, cy + size * .46);
+      ctx.quadraticCurveTo(cx - size * .18, cy + size * .52, cx - size * .36, cy + size * .26);
+      ctx.quadraticCurveTo(cx - size * .52, cy, cx - size * .5, cy - size * .32);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'destination-out';
+      [[-.18, -.06], [.18, -.06]].forEach(([dx, dy]) => {
+        ctx.beginPath(); ctx.ellipse(cx + dx * size, cy + dy * size, size * .09, size * .055, 0, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalCompositeOperation = 'source-over';
+    } else if (theme.motif === 'slash') {
+      ctx.lineWidth = size * .07; ctx.lineCap = 'round';
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + i * size * .34 - size * .3, cy + size * .42);
+        ctx.lineTo(cx + i * size * .34 + size * .3, cy - size * .42);
+        ctx.stroke();
       }
-    } else if (genre === 'thriller' || genre === 'horror') {
-      ctx.lineWidth = 3;
-      for (let i = -8; i < 22; i++) {
-        ctx.globalAlpha = 0.05 + (Math.abs(i) % 3) * 0.03;
-        ctx.beginPath(); ctx.moveTo(i * 90, 1920); ctx.lineTo(i * 90 + 620, 0); ctx.stroke();
-      }
-    } else if (genre === 'history') {
-      ctx.lineWidth = 4; ctx.globalAlpha = 0.2;
-      ctx.beginPath(); ctx.moveTo(0, 1680);
-      [180, 1420, 360, 1560, 560, 1360, 760, 1520, 940, 1400, 1080, 1500]
-        .forEach((v, i) => { if (i % 2) ctx.lineTo([180,360,560,760,940,1080][(i-1)/2], v); });
+    } else if (theme.motif === 'ridge') {
+      ctx.lineWidth = size * .05; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - size * .55, cy + size * .3);
+      ctx.lineTo(cx - size * .28, cy - size * .18); ctx.lineTo(cx - size * .05, cy + size * .08);
+      ctx.lineTo(cx + size * .2, cy - size * .38); ctx.lineTo(cx + size * .55, cy + size * .3);
       ctx.stroke();
-    } else {
-      ctx.lineWidth = 2;
-      for (let y = 120; y < 1920; y += 120) {
-        ctx.globalAlpha = 0.06; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke();
+    } else if (theme.motif === 'rays') {
+      ctx.lineWidth = size * .045; ctx.lineCap = 'round';
+      for (let i = 0; i < 12; i++) {
+        const a = i * Math.PI / 6;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * size * .22, cy + Math.sin(a) * size * .22);
+        ctx.lineTo(cx + Math.cos(a) * size * .5, cy + Math.sin(a) * size * .5);
+        ctx.stroke();
       }
+    } else if (theme.motif === 'curtain') {
+      ctx.lineWidth = size * .04;
+      for (let i = -3; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx + i * size * .16, cy - size * .45);
+        ctx.quadraticCurveTo(cx + i * size * .2, cy, cx + i * size * .16, cy + size * .45);
+        ctx.stroke();
+      }
+    } else if (theme.motif === 'snow') {
+      ctx.lineWidth = size * .05; ctx.lineCap = 'round';
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3;
+        ctx.beginPath(); ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(a) * size * .48, cy + Math.sin(a) * size * .48); ctx.stroke();
+        const bx = cx + Math.cos(a) * size * .3, by = cy + Math.sin(a) * size * .3;
+        [-.6, .6].forEach(d => {
+          ctx.beginPath(); ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(a + d) * size * .18, by + Math.sin(a + d) * size * .18); ctx.stroke();
+        });
+      }
+    } else {
+      ctx.font = `800 ${size}px -apple-system, "Apple SD Gothic Neo", sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(theme.glyph || '✦', cx, cy);
+      ctx.textBaseline = 'alphabetic';
     }
     ctx.restore();
+  }
+  function drawStoryPattern(ctx, work, theme) {
+    // 배경에 작품 모티프를 크게, 옅게 반복합니다.
+    const spots = [[150, 240, 190], [930, 420, 240], [180, 1620, 220], [920, 1760, 180], [540, 90, 130]];
+    spots.forEach(([x, y, size], i) => drawTicketMotif(ctx, theme, x, y, size, theme.accent, 0.10 + (i % 3) * 0.035));
   }
   function roundRectPath(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -4309,6 +4474,17 @@ ${parts}
     if (line && lines.length < maxLines) lines.push(line);
     return lines;
   }
+  function drawCanvasBarcode(ctx, code, x, y, w, h, color = '#1d1d1f') {
+    ctx.save(); ctx.fillStyle = color;
+    let cx = x; let i = 0;
+    while (cx < x + w - 4) {
+      const seed = code.charCodeAt(i % code.length) + i * 7;
+      const bw = 2 + (seed % 5) * 2;
+      if (i % 2 === 0) ctx.fillRect(cx, y, bw, h);
+      cx += bw + 3; i++;
+    }
+    ctx.restore();
+  }
   async function makeStoryImage(record) {
     const work = workById(record.workId);
     if (!work) return null;
@@ -4316,23 +4492,40 @@ ${parts}
     canvas.width = 1080; canvas.height = 1920;
     const ctx = canvas.getContext && canvas.getContext('2d');
     if (!ctx) return null;
-    const {genre, theme, accent, motif} = ticketTheme(work);
-    const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
-    grad.addColorStop(0, theme); grad.addColorStop(0.55, '#0b0b12'); grad.addColorStop(1, theme);
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
-    drawStoryPattern(ctx, work, accent);
+    const theme = ticketTheme(work);
+    const {genre, accent} = theme;
     const font = weight => `${weight} -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`;
+    // 배경
+    const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+    grad.addColorStop(0, theme.theme); grad.addColorStop(0.55, '#0b0b12'); grad.addColorStop(1, theme.theme);
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+    drawStoryPattern(ctx, work, theme);
     // 로고
     ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
-    ctx.font = font('800 54px'); ctx.fillText('scene up', 540, 132);
+    ctx.font = font('800 56px'); ctx.fillText('scene up', 540, 118);
     ctx.fillStyle = accent; ctx.font = font('700 30px');
-    ctx.fillText(`${motif}  ${work.type} · ${genre.name}  ${motif}`, 540, 190);
-    // 포스터
-    const px = 150, py = 240, pw = 780, ph = 880;
+    ctx.fillText(`${theme.label} · ${work.type} · ${genre.name}`, 540, 172);
+
+    // ===== 탑승권 카드 (주인공) =====
+    const tx = 64, ty = 300, tw = 952, th = 1240, stubY = ty + 900;
     ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 28;
-    roundRectPath(ctx, px, py, pw, ph, 44); ctx.fillStyle = '#1c1c24'; ctx.fill();
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 34;
+    roundRectPath(ctx, tx, ty, tw, th, 40); ctx.fillStyle = '#fbfbfd'; ctx.fill();
     ctx.restore();
+    ctx.save();
+    roundRectPath(ctx, tx, ty, tw, th, 40); ctx.clip();
+    // 상단 스트립 (작품 테마 색)
+    const strip = ctx.createLinearGradient(tx, ty, tx + tw, ty);
+    strip.addColorStop(0, theme.theme); strip.addColorStop(1, accent);
+    ctx.fillStyle = strip; ctx.fillRect(tx, ty, tw, 118);
+    drawTicketMotif(ctx, theme, tx + tw - 96, ty + 59, 92, '#ffffff', 0.9);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
+    ctx.font = font('800 44px'); ctx.fillText('SCENE UP', tx + 48, ty + 58);
+    ctx.font = font('700 27px'); ctx.globalAlpha = .88;
+    ctx.fillText('BOARDING PASS · 관람 탑승권', tx + 48, ty + 98);
+    ctx.globalAlpha = 1;
+    // 포스터 (왼쪽)
+    const px = tx + 48, py = ty + 162, pw = 330, ph = 440;
     let posterDrawn = false;
     if (work.poster) {
       try {
@@ -4341,57 +4534,93 @@ ${parts}
           image.onload = () => resolve(image); image.onerror = reject;
           image.src = work.poster; // 같은 도메인 이미지라 캔버스 오염이 없습니다.
         });
-        ctx.save(); roundRectPath(ctx, px, py, pw, ph, 44); ctx.clip();
+        ctx.save(); roundRectPath(ctx, px, py, pw, ph, 24); ctx.clip();
         const scale = Math.max(pw / img.width, ph / img.height);
         const dw = img.width * scale, dh = img.height * scale;
-        ctx.drawImage(img, px + (pw - dw) / 2, py + Math.min(0, (ph - dh) * 0.18), dw, dh);
+        ctx.drawImage(img, px + (pw - dw) / 2, py + Math.min(0, (ph - dh) * 0.16), dw, dh);
         ctx.restore(); posterDrawn = true;
       } catch { posterDrawn = false; }
     }
     if (!posterDrawn) {
-      ctx.save(); roundRectPath(ctx, px, py, pw, ph, 44); ctx.clip();
+      ctx.save(); roundRectPath(ctx, px, py, pw, ph, 24); ctx.clip();
       const pg = ctx.createLinearGradient(px, py, px + pw, py + ph);
-      pg.addColorStop(0, accent); pg.addColorStop(1, theme);
+      pg.addColorStop(0, accent); pg.addColorStop(1, theme.theme);
       ctx.fillStyle = pg; ctx.fillRect(px, py, pw, ph);
-      ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.font = font('800 220px');
-      ctx.fillText(work.title.slice(0, 1), 540, py + ph / 2 + 80);
+      drawTicketMotif(ctx, theme, px + pw / 2, py + ph / 2, 210, '#ffffff', 0.92);
       ctx.restore();
     }
-    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 2;
-    roundRectPath(ctx, px, py, pw, ph, 44); ctx.stroke();
-    // 제목
-    ctx.fillStyle = '#ffffff'; ctx.font = font('800 76px');
-    const titleLines = wrapCanvasText(ctx, work.title, 900, 2);
-    titleLines.forEach((line, i) => ctx.fillText(line, 540, 1235 + i * 92));
-    let y = 1235 + titleLines.length * 92 + 18;
-    // 별점
+    ctx.strokeStyle = 'rgba(29,29,31,.16)'; ctx.lineWidth = 2;
+    roundRectPath(ctx, px, py, pw, ph, 24); ctx.stroke();
+    // 제목 + 구간 (오른쪽)
+    const rx = px + pw + 44, rw = tx + tw - rx - 48;
+    ctx.fillStyle = '#86868b'; ctx.font = font('800 25px');
+    ctx.fillText('DESTINATION · 작품', rx, py + 34);
+    ctx.fillStyle = '#1d1d1f'; ctx.font = font('800 64px');
+    const titleLines = wrapCanvasText(ctx, work.title, rw, 3);
+    titleLines.forEach((line, i) => ctx.fillText(line, rx, py + 108 + i * 76));
+    let ry = py + 108 + titleLines.length * 76 + 26;
+    ctx.fillStyle = accent; ctx.font = font('800 34px');
+    ctx.fillText(`일상  ✈  ${theme.label}`, rx, ry); ry += 58;
     const rating = Number(record.rating) || 0;
     if (rating) {
-      ctx.fillStyle = '#ffb340'; ctx.font = font('700 52px');
-      ctx.fillText('★'.repeat(rating) + '☆'.repeat(5 - rating), 540, y + 30); y += 92;
+      ctx.fillStyle = '#ff9f0a'; ctx.font = font('700 46px');
+      ctx.fillText('★'.repeat(rating) + '☆'.repeat(5 - rating), rx, ry + 8); ry += 70;
     }
-    // 한줄평
     if (record.comment) {
-      ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.font = font('600 42px');
-      wrapCanvasText(ctx, `“${record.comment}”`, 880, 2)
-        .forEach(line => { ctx.fillText(line, 540, y + 30); y += 60; });
-      y += 18;
+      ctx.fillStyle = '#515154'; ctx.font = font('600 36px');
+      wrapCanvasText(ctx, `“${record.comment}”`, rw, 3)
+        .forEach(line => { ctx.fillText(line, rx, ry + 8); ry += 52; });
     }
-    // 티켓 정보 카드
-    const cardY = Math.max(y + 10, 1560);
-    ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,.96)';
-    roundRectPath(ctx, 90, cardY, 900, 230, 36); ctx.fill();
-    ctx.fillStyle = accent; ctx.fillRect(90, cardY, 900, 10);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#1d1d1f';
-    ctx.font = font('800 34px'); ctx.fillText('SCENE UP · Boarding Pass', 140, cardY + 68);
-    ctx.font = font('600 36px'); ctx.fillStyle = '#3a3a3c';
-    const meta = [record.date || '', record.venue || work.venue || '', record.seat ? `좌석 ${record.seat}` : '']
-      .filter(Boolean).join('  ·  ');
-    wrapCanvasText(ctx, meta, 800, 2).forEach((line, i) => ctx.fillText(line, 140, cardY + 132 + i * 52));
-    ctx.restore();
-    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.72)';
-    ctx.font = font('600 30px'); ctx.fillText('sceneup.kro.kr', 540, 1868);
+    // 탑승 정보 그리드
+    const passenger = displayNameOf(getUser() || {}) || 'SCENE UP MEMBER';
+    const fields = [
+      ['PASSENGER · 승객', passenger],
+      ['FLIGHT · 편명', ticketFlightNo(record, work)],
+      ['DATE · 관람일', record.date || '-'],
+      ['GATE · 공연장', record.venue || work.venue || '-'],
+      ['CLASS · 등급', `${work.type} · ${genre.name}`],
+      ['SEAT · 좌석', record.seat || '자유석']
+    ];
+    const fy = ty + 656;
+    fields.forEach(([label, value], i) => {
+      const col = i % 3, row = Math.floor(i / 3);
+      const fx = tx + 48 + col * 300, fyy = fy + row * 108;
+      ctx.fillStyle = '#86868b'; ctx.font = font('800 23px');
+      ctx.fillText(label, fx, fyy);
+      ctx.fillStyle = '#1d1d1f'; ctx.font = font('750 36px');
+      const v = wrapCanvasText(ctx, String(value), 282, 1)[0] || '-';
+      ctx.fillText(v, fx, fyy + 48);
+    });
+    // 절취선 + 반원 노치
+    ctx.strokeStyle = 'rgba(29,29,31,.4)'; ctx.lineWidth = 3; ctx.setLineDash([14, 12]);
+    ctx.beginPath(); ctx.moveTo(tx + 26, stubY); ctx.lineTo(tx + tw - 26, stubY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = accent; ctx.font = font('700 34px'); ctx.textAlign = 'center';
+    ctx.fillText('✂', tx + 44, stubY + 12);
+    ctx.restore(); // 카드 클립 해제
+    // 노치는 배경색으로 파냅니다
+    [tx, tx + tw].forEach(nx => {
+      ctx.save(); ctx.beginPath(); ctx.arc(nx, stubY, 30, 0, Math.PI * 2);
+      ctx.fillStyle = '#14121e'; ctx.fill(); ctx.restore();
+    });
+    // ===== 스텁 =====
+    ctx.textAlign = 'left'; ctx.fillStyle = '#86868b'; ctx.font = font('800 23px');
+    ctx.fillText('STUB · 보관용', tx + 48, stubY + 62);
+    ctx.fillStyle = '#1d1d1f'; ctx.font = font('800 44px');
+    ctx.fillText(wrapCanvasText(ctx, work.title, 520, 1)[0] || work.title, tx + 48, stubY + 122);
+    ctx.font = font('650 33px'); ctx.fillStyle = '#515154';
+    ctx.fillText([record.date || '', record.seat ? `좌석 ${record.seat}` : '자유석'].filter(Boolean).join('  ·  '),
+      tx + 48, stubY + 176);
+    ctx.fillStyle = '#86868b'; ctx.font = font('700 25px');
+    ctx.fillText(ticketCodeOf(record, work), tx + 48, stubY + 232);
+    drawCanvasBarcode(ctx, ticketCodeOf(record, work), tx + 560, stubY + 52, 344, 150);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#86868b'; ctx.font = font('700 24px');
+    ctx.fillText(ticketCodeOf(record, work).split('').join(' '), tx + 732, stubY + 240);
+    // 하단 문구
+    ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.font = font('700 40px');
+    ctx.fillText('그날의 장면으로, 탑승 완료.', 540, ty + th + 104);
+    ctx.fillStyle = 'rgba(255,255,255,.66)'; ctx.font = font('600 30px');
+    ctx.fillText('sceneup.kro.kr', 540, ty + th + 176);
     return canvas;
   }
   async function shareStoryImage(record) {
@@ -4428,36 +4657,154 @@ ${parts}
     const work = workById(record.workId); if (!work) return '';
     const rating = Number(record.rating) || 0;
     const stars = rating ? '★'.repeat(rating) + '☆'.repeat(Math.max(0, 5 - rating)) : '기록 완료';
-    const code = String(record.id || work.id).replace(/[^a-z0-9]/gi,'').slice(-8).toUpperCase() || 'SCENEUP';
-    const bars = Array.from({length:34}, (_,i) => {
+    const code = ticketCodeOf(record, work);
+    const bars = Array.from({length:40}, (_,i) => {
       const seed = code.charCodeAt(i % code.length) + i * 7;
-      return `<i style="width:${1 + (seed % 4)}px;opacity:${.55 + (seed % 5) / 10}"></i>`;
+      return `<i style="width:${1 + (seed % 4)}px;opacity:${.6 + (seed % 5) / 12}"></i>`;
     }).join('');
     const theme = ticketTheme(work);
-    return `<article class="boarding-ticket ticket-genre-${esc(work.genre)}" data-ticket-work="${esc(work.id)}" tabindex="0" aria-label="${esc(work.title)} 관람 기록 상세 보기" style="--ticket-theme:${esc(theme.theme)};--ticket-accent:${esc(theme.accent)}">
-      <span class="ticket-pattern" aria-hidden="true">${theme.motif}</span>
-      <div class="ticket-main">
-        ${work.poster ? `<img class="ticket-poster" src="${esc(work.poster)}" alt="">` : '<span class="ticket-poster ticket-poster-empty">scene up</span>'}
-        <div>
-          <div class="ticket-brand"><strong>SCENE UP</strong><span class="ticket-genre-chip">${esc(work.type)} · ${esc(theme.genre.name)}</span><span>Boarding Pass</span></div>
-          <h3>${esc(work.title)}</h3>
-          ${record.comment ? `<p class="ticket-comment">“${esc(record.comment)}”</p>` : '<p class="ticket-comment">그날의 장면을 기록했습니다.</p>'}
-          <div class="ticket-fields">
-            <div class="ticket-field"><span>Date</span><strong>${esc(record.date || '-')}</strong></div>
-            <div class="ticket-field"><span>Venue</span><strong>${esc(record.venue || work.venue || '-')}</strong></div>
-            <div class="ticket-field"><span>Type</span><strong>${esc(work.type)} · ${esc(work.genreLabel || genreById(work.genre).name)}</strong></div>
+    const passenger = displayNameOf(getUser() || {}) || 'SCENE UP MEMBER';
+    const field = (label, value) =>
+      `<div class="ticket-field"><span>${label}</span><strong>${esc(value)}</strong></div>`;
+    return `<article class="boarding-ticket ticket-genre-${esc(work.genre)} ticket-motif-${esc(theme.motif)}" data-ticket-work="${esc(work.id)}" tabindex="0" aria-label="${esc(work.title)} 관람 기록 상세 보기" style="--ticket-theme:${esc(theme.theme)};--ticket-accent:${esc(theme.accent)}">
+      <div class="ticket-topbar">
+        <span class="ticket-airline"><strong>SCENE UP</strong><small>BOARDING PASS · 관람 탑승권</small></span>
+        <span class="ticket-flight">${esc(ticketFlightNo(record, work))}</span>
+        <span class="ticket-motif-mark" aria-hidden="true">${ticketMotifHTML(theme)}</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-main">
+          ${work.poster ? `<img class="ticket-poster" src="${esc(work.poster)}" alt="">` : `<span class="ticket-poster ticket-poster-empty">${ticketMotifHTML(theme)}</span>`}
+          <div class="ticket-info">
+            <span class="ticket-dest-label">DESTINATION · 작품</span>
+            <h3>${esc(work.title)}</h3>
+            <p class="ticket-route">일상 <span aria-hidden="true">✈</span> ${esc(theme.label)}
+              <span class="ticket-genre-chip">${esc(work.type)} · ${esc(theme.genre.name)}</span></p>
+            ${record.comment ? `<p class="ticket-comment">“${esc(record.comment)}”</p>` : '<p class="ticket-comment">그날의 장면을 기록했습니다.</p>'}
+            <div class="ticket-fields">
+              ${field('Passenger · 승객', passenger)}
+              ${field('Date · 관람일', record.date || '-')}
+              ${field('Gate · 공연장', record.venue || work.venue || '-')}
+              ${field('Class · 등급', `${work.type} · ${work.genreLabel || theme.genre.name}`)}
+              ${field('Boarding · 탑승', '관람 완료')}
+              ${field('Seat · 좌석', record.seat || '자유석')}
+            </div>
           </div>
         </div>
+        <aside class="ticket-stub">
+          <span class="ticket-scissors" aria-hidden="true">✂</span>
+          <span class="ticket-stub-label">STUB · 보관용</span>
+          <strong class="ticket-stub-title">${esc(work.title)}</strong>
+          <div class="ticket-stub-field"><span>Date · Seat</span><strong>${esc(record.date || '-')} · ${esc(record.seat || '자유석')}</strong></div>
+          <div class="ticket-stub-field"><span>Rating · 별점</span><strong class="ticket-stars">${stars}</strong></div>
+          <div class="ticket-barcode" aria-hidden="true">${bars}</div>
+          <div class="ticket-code">${esc(code.split('').join(' '))}</div>
+          <button class="btn btn-small ticket-story-btn" type="button" data-story-record="${esc(record.id)}" data-story-work="${esc(work.id)}">인스타 스토리용 이미지</button>
+        </aside>
       </div>
-      <aside class="ticket-stub">
-        <div class="ticket-stub-field"><span>Seat</span><strong>${esc(record.seat || '자유석')}</strong></div>
-        <div class="ticket-stub-field"><span>Rating</span><strong class="ticket-stars">${stars}</strong></div>
-        <div class="ticket-barcode" aria-hidden="true">${bars}</div>
-        <div class="ticket-code">${esc(code)}</div>
-        <button class="btn btn-small ticket-story-btn" type="button" data-story-record="${esc(record.id)}" data-story-work="${esc(work.id)}">인스타 스토리용</button>
-      </aside>
       ${deletable ? `<button class="btn btn-small ticket-delete" data-delete-watched="${esc(record.id)}">기록 삭제</button>` : ''}
     </article>`;
+  }
+
+
+  // ---------- 작품 검색 자동완성 (후기·관람 기록) ----------
+  const workYearOf = work => work.year
+    || (String(work.date || work.releaseDate || '').match(/(\d{4})/) || [])[1] || '';
+  const normalizeWorkQuery = q => String(q || '').toLowerCase().replace(/[\s·:：!！?？'"“”‘’()\[\]-]/g, '');
+  function searchWorks(query, limit = 8) {
+    const q = normalizeWorkQuery(query);
+    const all = [...DATA.shows, ...MOVIES];
+    if (!q) return [...all].sort((a, b) => (a.rank || 999) - (b.rank || 999)).slice(0, limit);
+    return all.map(work => {
+      const title = normalizeWorkQuery(work.title);
+      const hay = normalizeWorkQuery(`${work.title} ${work.subtitle || ''} ${work.type} ${genreById(work.genre).name} ${workYearOf(work)}`);
+      let score = -1;
+      if (title === q) score = 0;
+      else if (title.startsWith(q)) score = 1;
+      else if (title.includes(q)) score = 2;
+      else if (hay.includes(q)) score = 3;
+      return {work, score};
+    }).filter(x => x.score >= 0)
+      .sort((a, b) => a.score - b.score || (a.work.rank || 999) - (b.work.rank || 999)
+        || String(workYearOf(b.work)).localeCompare(String(workYearOf(a.work))))
+      .slice(0, limit).map(x => x.work);
+  }
+  function workPickerHTML(prefix, label) {
+    return `<div class="work-picker" data-work-picker="${prefix}">
+      <input class="field work-picker-input" id="${prefix}WorkSearch" type="search" maxlength="60"
+        placeholder="작품명을 검색하세요 (예: 오페라의 유령)" autocomplete="off"
+        role="combobox" aria-expanded="false" aria-label="${esc(label)} 작품 검색">
+      <input type="hidden" id="${prefix}Work" value="">
+      <div class="work-picker-list" role="listbox" hidden></div>
+      <div class="work-picker-selected" hidden></div>
+    </div>`;
+  }
+  function bindWorkPicker(root, prefix, onSelect) {
+    const box = $(`[data-work-picker="${prefix}"]`, root); if (!box) return;
+    const input = box.querySelector('.work-picker-input');
+    const hidden = box.querySelector('input[type="hidden"]');
+    const list = box.querySelector('.work-picker-list');
+    const selected = box.querySelector('.work-picker-selected');
+    let activeIndex = -1;
+    const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); activeIndex = -1; };
+    const choose = work => {
+      hidden.value = work.id;
+      input.value = work.title;
+      selected.hidden = false;
+      selected.innerHTML = `${work.poster ? `<img src="${esc(work.poster)}" alt="">` : ''}
+        <span>${esc(work.title)}${workYearOf(work) ? ` (${esc(workYearOf(work))})` : ''} · ${esc(work.type)}</span>
+        <button type="button" data-work-clear>다시 선택</button>`;
+      selected.querySelector('[data-work-clear]').addEventListener('click', () => {
+        hidden.value = ''; input.value = ''; selected.hidden = true; selected.innerHTML = '';
+        input.focus(); renderList();
+      });
+      close();
+      if (onSelect) onSelect(work);
+    };
+    const renderList = () => {
+      const rows = searchWorks(input.value);
+      list.innerHTML = rows.length ? rows.map(work => `
+        <button type="button" class="work-picker-item" role="option" data-work-pick="${esc(work.id)}">
+          ${work.poster ? `<img src="${esc(work.poster)}" alt="" loading="lazy">`
+            : '<span class="work-picker-thumb-empty">✦</span>'}
+          <span class="work-picker-main"><strong>${esc(work.title)}</strong>
+            <small>${esc(work.type)} · ${esc(genreById(work.genre).name)}${workYearOf(work) ? ` · ${esc(workYearOf(work))}년` : ''}${work.venue ? ` · ${esc(work.venue)}` : ''}</small></span>
+        </button>`).join('')
+        : '<p class="work-picker-empty">검색 결과가 없어요. 작품명을 다시 확인해주세요.</p>';
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      activeIndex = -1;
+      $$('[data-work-pick]', list).forEach(btn => btn.addEventListener('mousedown', e => {
+        e.preventDefault();
+        const work = workById(btn.dataset.workPick);
+        if (work) choose(work);
+      }));
+    };
+    input.addEventListener('input', () => {
+      // 직접 타이핑하면 기존 선택은 해제됩니다. 목록에서 골라야 선택이 확정됩니다.
+      if (hidden.value && workById(hidden.value)?.title !== input.value) {
+        hidden.value = ''; selected.hidden = true; selected.innerHTML = '';
+      }
+      renderList();
+    });
+    input.addEventListener('focus', renderList);
+    input.addEventListener('keydown', e => {
+      const items = $$('[data-work-pick]', list);
+      if (e.key === 'Escape') { close(); return; }
+      if (!items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIndex = e.key === 'ArrowDown'
+          ? Math.min(activeIndex + 1, items.length - 1) : Math.max(activeIndex - 1, 0);
+        items.forEach((item, i) => item.classList.toggle('active', i === activeIndex));
+        items[activeIndex]?.scrollIntoView({block: 'nearest'});
+      } else if (e.key === 'Enter' && activeIndex >= 0) {
+        e.preventDefault();
+        const work = workById(items[activeIndex].dataset.workPick);
+        if (work) choose(work);
+      }
+    });
+    document.addEventListener('click', e => { if (!box.contains(e.target)) close(); });
   }
 
   function renderMypage() {
@@ -4524,10 +4871,7 @@ ${parts}
             <p class="panel-note">봤던 공연과 영화를 등록하면 씬업 탑승권 카드로 남습니다.</p>
             <form class="watched-form" id="watchedForm">
               <div class="watched-form-grid">
-                <label class="form-field"><span>작품</span><select class="field" id="watchedWork" required>
-                  <optgroup label="공연">${DATA.shows.map(w=>`<option value="${esc(w.id)}">${esc(w.title)}</option>`).join('')}</optgroup>
-                  <optgroup label="영화">${MOVIES.map(w=>`<option value="${esc(w.id)}">${esc(w.title)}</option>`).join('')}</optgroup>
-                </select></label>
+                <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록')}</div>
                 <label class="form-field"><span>관람 날짜</span><input class="field" id="watchedDate" type="date" value="${new Date().toISOString().slice(0,10)}" required></label>
                 <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" placeholder="예: 블루스퀘어 우리은행홀"></label>
               </div>
@@ -4552,8 +4896,8 @@ ${parts}
 
           <section class="panel"><div class="panel-head"><h2>내가 남긴 후기</h2><span class="count">${revs.length}개</span></div>
             <p class="panel-note">후기를 작성하면 100P가 적립되고, 후기 3개마다 감사 쿠폰이 지급됩니다.</p>
-            <form class="review-form" id="reviewForm"><select class="field" id="reviewShow">${[...DATA.shows, ...MOVIES].map(s=>`<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('')}</select>
-            <textarea class="field" id="reviewText" placeholder="관람 후기를 남겨주세요" required></textarea>
+            <form class="review-form" id="reviewForm">${workPickerHTML('review', '후기')}
+            <textarea class="field" id="reviewText" placeholder="관람 후기를 남겨주세요" maxlength="1000" required></textarea>
             <div class="form-row"><select class="field" id="reviewSort"><option value="new">최신 순</option><option value="old">오래된 순</option><option value="name">가나다 순</option></select><button class="btn btn-purple" type="submit">후기 등록</button></div></form>
             <div id="reviewList"></div>
           </section>
@@ -4573,7 +4917,7 @@ ${parts}
           </section>
 
           <section class="panel" id="notificationPanel"><div class="panel-head"><h2>알림함</h2><span class="count">안 읽음 ${unreadNotificationCount()}개</span></div>
-            ${myNotifications().length ? myNotifications().map(n=>`<div class="list-item notice-item ${isNotificationRead(n)?'read':'unread'}"><button type="button" class="notice-open" data-notification="${esc(n.id)}"><span class="notice-dot" aria-hidden="true"></span><span class="list-main"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><p class="notice-date">${fmtDateTime(n.createdAt)}</p></span>${isNotificationRead(n)?'':'<span class="badge">새 알림</span>'}</button><button type="button" class="notif-delete-btn" data-notification-delete="${esc(n.id)}" aria-label="${esc(n.title)} 알림 지우기" title="지우기">×</button></div>`).join('')
+            ${myNotifications().length ? myNotifications().map(n=>`<div class="list-item notice-item ${isNotificationRead(n)?'read':'unread'} ${expandedNotificationId===n.id?'expanded':''}"><button type="button" class="notice-open" data-notification="${esc(n.id)}" aria-expanded="${expandedNotificationId===n.id}"><span class="notice-dot" aria-hidden="true"></span><span class="list-main"><h3>${esc(n.title)}</h3><p class="notice-body">${esc(n.body)}</p><p class="notice-date">${fmtDateTime(n.createdAt)}</p></span>${isNotificationRead(n)?'':'<span class="badge">새 알림</span>'}</button><button type="button" class="notif-delete-btn" data-notification-delete="${esc(n.id)}" aria-label="${esc(n.title)} 알림 지우기" title="지우기">×</button>${expandedNotificationId===n.id?notificationDetailHTML(n):''}</div>`).join('')
               : empty('🔔','아직 받은 알림이 없습니다.','index.html','공연 둘러보기')}
             ${myNotifications().length ? `<div class="notice-actions">${unreadNotificationCount() ? '<button class="btn btn-small btn-ghost" id="readAllNotificationsBtn" type="button">모두 읽음 처리</button>' : ''}<button class="btn btn-small btn-danger" id="deleteAllNotificationsBtn" type="button">전체 지우기</button></div>` : ''}
           </section>
@@ -4584,7 +4928,9 @@ ${parts}
     bindDonationActions(root);
     loadDonationsForPage().then(changed => { if (changed && page === 'mypage') renderMypage(); }).catch(() => {});
     $$('[data-notification]', root).forEach(btn => btn.addEventListener('click', () => {
-      markNotificationRead(btn.dataset.notification); renderMypage();
+      markNotificationRead(btn.dataset.notification);
+      expandedNotificationId = expandedNotificationId === btn.dataset.notification ? '' : btn.dataset.notification;
+      renderMypage();
     }));
     $$('[data-notification-delete]', root).forEach(btn => btn.addEventListener('click', () => {
       deleteMyNotification(btn.dataset.notificationDelete); renderMypage();
@@ -4597,21 +4943,21 @@ ${parts}
       deleteAllMyNotifications(); renderMypage();
       toast('알림을 모두 지웠습니다.');
     });
-    const watchedWorkSelect = $('#watchedWork');
-    const syncWatchedVenue = () => {
-      const work = workById(watchedWorkSelect.value);
+    bindWorkPicker(root, 'watched', work => {
       const venueInput = $('#watchedVenue');
-      if (work && (!venueInput.value || venueInput.dataset.auto === '1')) {
+      if (venueInput && (!venueInput.value || venueInput.dataset.auto === '1')) {
         venueInput.value = work.isMovie ? '' : (work.venue || '');
         venueInput.dataset.auto = '1';
       }
-    };
-    watchedWorkSelect?.addEventListener('change', syncWatchedVenue);
+    });
+    bindWorkPicker(root, 'review');
     $('#watchedVenue')?.addEventListener('input', e => { e.target.dataset.auto = '0'; });
-    syncWatchedVenue();
     $('#watchedForm')?.addEventListener('submit', e => {
       e.preventDefault();
-      const work = workById($('#watchedWork').value); if (!work) return;
+      if (e.target.dataset.submitting) return;
+      const work = workById($('#watchedWork').value);
+      if (!work) { toast('작품을 검색해서 목록에서 선택해주세요.'); $('#watchedWorkSearch')?.focus(); return; }
+      e.target.dataset.submitting = '1';
       const list = watchedRecords();
       list.unshift({
         id:`watched-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
@@ -4672,11 +5018,11 @@ ${parts}
       const sort = $('#reviewSort').value; let list=[...reviews()];
       if(sort==='old') list.reverse();
       if(sort==='name') list.sort((a,b)=>(workById(a.showId)?.title||'').localeCompare(workById(b.showId)?.title||'','ko'));
-      $('#reviewList').innerHTML = list.length ? list.map(r=>`<div class="list-item"><div><h3>${workById(r.showId)?.title||'공연'}</h3><p>${esc(r.text)}</p><p>${esc(r.date)}</p></div><button class="btn btn-small btn-danger" data-delete-review="${r.id}">삭제</button></div>`).join('') : '<div class="empty-state"><span class="e-icon">✎</span><p>작성한 후기가 없습니다.</p></div>';
+      $('#reviewList').innerHTML = list.length ? list.map(r=>`<div class="list-item"><div><h3>${esc(workById(r.showId)?.title||'공연')}</h3><p>${esc(r.text)}</p><p>${esc(r.date)}</p></div><button class="btn btn-small btn-danger" data-delete-review="${r.id}">삭제</button></div>`).join('') : '<div class="empty-state"><span class="e-icon">✎</span><p>작성한 후기가 없습니다.</p></div>';
       $$('[data-delete-review]').forEach(btn=>btn.addEventListener('click',()=>{const target=reviews().find(r=>r.id===btn.dataset.deleteReview);const dbId=target?.dbId||(isDbId(target?.id)?target.id:'');if(dbLoggedIn()&&dbId)dbPush(DB.deleteReview(dbId));storage.set('reviews',reviews().filter(r=>r.id!==btn.dataset.deleteReview));renderReviews();toast('후기를 삭제했습니다.');}));
     };
     renderReviews(); $('#reviewSort').addEventListener('change',renderReviews);
-    $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();const list=reviews();const review={id:`rev-${Date.now()}`,showId:$('#reviewShow').value,text:$('#reviewText').value.trim(),date:new Date().toISOString().slice(0,10)};list.unshift(review);storage.set('reviews',list);if(dbLoggedIn())dbPush(DB.insertReview(reviewToDb(review)).then(row=>{if(row?.id){const current=reviews();const target=current.find(r=>r.id===review.id);if(target){target.dbId=row.id;storage.set('reviews',current);}}}));const rewardText=rewardReview(list.length);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
+    $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.submitting)return;const reviewWork=workById($('#reviewWork').value);if(!reviewWork){toast('후기를 남길 작품을 검색해서 목록에서 선택해주세요.');$('#reviewWorkSearch')?.focus();return;}const reviewText=$('#reviewText').value.trim().slice(0,1000);if(!reviewText){toast('후기 내용을 입력해주세요.');return;}e.target.dataset.submitting='1';const list=reviews();const review={id:`rev-${Date.now()}`,showId:reviewWork.id,text:reviewText,date:new Date().toISOString().slice(0,10)};list.unshift(review);storage.set('reviews',list);if(dbLoggedIn())dbPush(DB.insertReview(reviewToDb(review)).then(row=>{if(row?.id){const current=reviews();const target=current.find(r=>r.id===review.id);if(target){target.dbId=row.id;storage.set('reviews',current);}}}));const rewardText=rewardReview(list.length);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
   }
 
   // ---------- 씬업 AI 검색 패널 (데이터 기반 매칭) ----------
@@ -5819,7 +6165,12 @@ ${parts}
       messages.insertAdjacentHTML('beforeend',
         `<div class="ai-msg ai-msg-bot">${esc(text).replace(/\n/g,'<br>')}${cards.length ? `<div class="ai-result-list">${cards.join('')}</div>` : ''}${chips && chips.length ? `<div class="ai-follow-chips">${chips.map(c => `<button type="button" data-ai-follow="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}</div>`);
       const botMsg = messages.lastElementChild;
-      messages.scrollTop = messages.scrollHeight;
+      // 맨 아래로 강제 스크롤하지 않고, 답변의 시작 위치가 보이게 맞춥니다.
+      // 긴 답변은 사용자가 직접 스크롤해서 내려가며 읽을 수 있습니다.
+      requestAnimationFrame(() => {
+        messages.scrollTo({top: Math.max(0, botMsg.offsetTop - messages.offsetTop - 12),
+          behavior: 'smooth'});
+      });
       $$('[data-ai-work]', botMsg).forEach(btn => btn.addEventListener('click', () => {
         closePanel(); openShow(btn.dataset.aiWork);
       }));
@@ -5913,7 +6264,7 @@ ${parts}
     return {
       id: row.id, title: row.title || '', body: row.body || '',
       targetType: targetMap[row.target] || 'all-members',
-      targetId: row.user_id || '', link: row.link || 'mypage.html',
+      targetId: row.user_id || '', link: row.link || '',
       createdAt: row.created_at || '',
       readBy: row.is_read && getUser()?.email ? [getUser().email] : []
     };
