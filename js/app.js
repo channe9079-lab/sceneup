@@ -107,6 +107,237 @@
   const statusLabel = status => ({pending:'검토 중', approved:'승인됨', rejected:'반려됨'}[status] || '검토 중');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+  // ---------- 취향 선택 · 분석 · 추천 ----------
+  const tastesAll = () => storage.get('tastes', {});
+  const getTaste = (email = getUser()?.email) => (email && tastesAll()[email]) || null;
+  function saveTaste(taste, email = getUser()?.email) {
+    if (!email) return;
+    const all = tastesAll();
+    all[email] = { works: [], genres: [], actors: [], ...taste, updatedAt: new Date().toISOString() };
+    storage.set('tastes', all);
+  }
+  const castingNames = work => {
+    const extra = (window.SCENEUP_SHOW_INFO || {})[work.id] || {};
+    const names = (extra.casting && extra.casting.length)
+      ? extra.casting.map(c => c.name)
+      : (work.cast || []);
+    return [...new Set(names.filter(Boolean))];
+  };
+  // 취향 프로필: 선택(작품·장르·배우) + 행동(찜·최애·관람·예매·후기·조회)을 가중치로 환산
+  function tasteProfile() {
+    const taste = getTaste() || { works: [], genres: [], actors: [] };
+    const genre = {}, type = {}, actor = {};
+    const add = (map, key, w) => { if (key) map[key] = (map[key] || 0) + w; };
+    const addWork = (work, w) => {
+      if (!work) return;
+      add(genre, work.genre, w);
+      add(type, work.type, w * 0.6);
+      castingNames(work).slice(0, 6).forEach(name => add(actor, name, w * 0.55));
+    };
+    (taste.genres || []).forEach(id => add(genre, id, 4));
+    (taste.works || []).forEach(id => addWork(workById(id), 3));
+    (taste.actors || []).forEach(id => { const a = actorById(id); if (a) add(actor, a.name, 5); });
+    favorites().forEach(id => addWork(workById(id), 2.5));
+    favoriteActors().forEach(id => { const a = actorById(id); if (a) add(actor, a.name, 5); });
+    watchedRecords().forEach(r => addWork(workById(r.workId), 2 + (Number(r.rating) >= 4 ? 1 : 0)));
+    reservations().forEach(r => {
+      if (r.status === '취소') return;
+      addWork(workById(r.showId), r.status === '관람 완료' ? 2 : 1.6);
+    });
+    reviews().forEach(r => addWork(workById(r.showId), 1));
+    Object.entries(workViews()).forEach(([id, count]) => {
+      const work = workById(id);
+      if (work) add(genre, work.genre, Math.min(Number(count) || 0, 5) * 0.3);
+    });
+    const sorted = map => Object.entries(map).sort((a, b) => b[1] - a[1]);
+    return { taste, genre, type, actor, topGenres: sorted(genre), topTypes: sorted(type), topActors: sorted(actor) };
+  }
+  const watchedWorkIds = () => [...new Set([
+    ...watchedRecords().map(r => r.workId),
+    ...reservations().filter(r => r.status === '관람 완료').map(r => r.showId)
+  ])].filter(id => workById(id));
+  function recommendWorks(limit = 10) {
+    const profile = tasteProfile();
+    const favIds = favorites();
+    const watchedIds = watchedWorkIds();
+    const exclude = new Set([...favIds, ...watchedIds, ...(profile.taste.works || [])]);
+    const likedWorks = [...(profile.taste.works || []), ...favIds].map(workById).filter(Boolean);
+    const favActorNames = new Set(favoriteActors().map(id => actorById(id)?.name).filter(Boolean));
+    const pickedActorNames = new Set((profile.taste.actors || []).map(id => actorById(id)?.name).filter(Boolean));
+    const maxGenre = profile.topGenres[0]?.[1] || 1;
+    const scored = [...DATA.shows, ...MOVIES]
+      .filter(work => !exclude.has(work.id))
+      .map(work => {
+        const genreW = profile.genre[work.genre] || 0;
+        const typeW = profile.type[work.type] || 0;
+        const cast = castingNames(work);
+        const actorHits = cast
+          .map(name => ({ name, w: profile.actor[name] || 0 }))
+          .filter(h => h.w > 0)
+          .sort((a, b) => b.w - a.w);
+        const actorScore = Math.min(actorHits.reduce((s, h) => s + h.w, 0), 12);
+        const similar = likedWorks.find(w => w.id !== work.id && w.genre === work.genre);
+        const popularity = work.isMovie
+          ? Math.min(Number(work.rating) || 0, 40) / 8
+          : Math.max(0, 14 - (Number(work.rank) || 14)) * 0.55;
+        const status = workStatus(work);
+        const statusScore = status === 'current' ? 3 : status === 'upcoming' ? 2.2 : -7;
+        const score = (genreW / maxGenre) * 10 + typeW * 0.35 + actorScore * 0.9
+          + popularity + statusScore + (work.recent ? 0.8 : 0);
+        let reason = '';
+        const topHit = actorHits[0];
+        if (topHit && favActorNames.has(topHit.name)) reason = `최애 배우 ${topHit.name} 출연`;
+        else if (topHit && pickedActorNames.has(topHit.name)) reason = `좋아하는 배우 ${topHit.name} 출연`;
+        else if (genreW > 0 && profile.topGenres[0]?.[0] === work.genre) reason = `${genreById(work.genre).name} 취향에 딱 맞아요`;
+        else if (similar && favIds.includes(similar.id)) reason = `찜한 '${similar.title}'와 비슷한 분위기`;
+        else if (similar) reason = `좋아하는 '${similar.title}'와 같은 ${genreById(work.genre).name}`;
+        else if (topHit) reason = `${topHit.name} 배우 출연작`;
+        else if (genreW > 0) reason = `${genreById(work.genre).name} 작품을 자주 보시네요`;
+        else reason = status === 'upcoming' ? '곧 개막하는 화제작' : '지금 인기 있는 작품';
+        return { work, score, reason };
+      })
+      .sort((a, b) => b.score - a.score);
+    return scored.slice(0, limit);
+  }
+  function tasteSummaryHTML(profile) {
+    const total = profile.topGenres.reduce((s, [, w]) => s + w, 0) || 1;
+    const bars = profile.topGenres.slice(0, 4).map(([id, w]) => {
+      const pct = Math.round((w / total) * 100);
+      const g = genreById(id);
+      return `<div class="taste-bar-row"><span>${g.name}</span><span class="taste-bar"><i style="width:${pct}%;background:${g.accent}"></i></span><strong>${pct}%</strong></div>`;
+    }).join('');
+    const actors = profile.topActors.slice(0, 5).map(([name]) => `<span class="taste-chip">${esc(name)}</span>`).join('');
+    if (!bars && !actors) return '<p class="muted">아직 취향 데이터가 없어요. 좋아하는 작품을 골라보세요.</p>';
+    return `${bars ? `<div class="taste-bars">${bars}</div>` : ''}${actors ? `<p class="taste-actors-label">좋아하는 배우</p><div class="taste-chips">${actors}</div>` : ''}`;
+  }
+  function renderRecommend() {
+    const root = $('#recommendRoot');
+    if (!root) return;
+    const user = getUser();
+    if (!user) {
+      root.innerHTML = `<div class="recommend-banner">
+        <div><p class="eyebrow">For You</p><h2>취향을 알려주면, 공연을 골라드릴게요</h2>
+        <p>회원가입할 때 좋아하는 작품을 고르면 취향을 분석해 맞춤 공연을 상단에 띄워드립니다.</p></div>
+        <button class="btn btn-purple" id="recommendSignupBtn" type="button">회원가입하고 취향 고르기</button>
+      </div>`;
+      $('#recommendSignupBtn')?.addEventListener('click', () => openAuth('signup'));
+      return;
+    }
+    const profile = tasteProfile();
+    const hasTaste = (profile.taste.works || []).length || (profile.taste.genres || []).length
+      || (profile.taste.actors || []).length || favorites().length || favoriteActors().length || watchedWorkIds().length;
+    const favWorks = favorites().map(workById).filter(Boolean);
+    const watchedWorks = watchedWorkIds().map(workById).filter(Boolean);
+    const recs = recommendWorks(10);
+    const strip = (title, works, reason) => works.length ? `
+      <div class="recommend-row-head"><h3>${title}</h3><span>${works.length}개</span></div>
+      <div class="recommend-strip">${works.map(w => showCard(w, false, { reason })).join('')}</div>` : '';
+    root.innerHTML = `
+      <div class="section-head recommend-head">
+        <div><p class="eyebrow">For You</p><h2>${esc(user.name)}님을 위한 추천</h2>
+        <p class="section-sub">${hasTaste ? '고른 작품과 찜·관람 기록을 분석해 골랐어요.' : '아직 취향 정보가 없어 인기작 중심으로 보여드려요. 취향을 고르면 더 정확해집니다.'}</p></div>
+        <button class="btn btn-ghost btn-small" id="tasteEditBtn" type="button">${hasTaste ? '취향 다시 고르기' : '취향 고르기'}</button>
+      </div>
+      ${hasTaste ? `<div class="taste-summary">${tasteSummaryHTML(profile)}</div>` : ''}
+      ${strip('보고 싶은 작품 · 찜한 작품', favWorks, '찜해둔 작품이에요')}
+      ${strip('다시 보고 싶은 작품 · 관람 기록', watchedWorks, '이미 관람한 작품이에요')}
+      <div class="recommend-row-head"><h3>맞춤 추천</h3><span>취향 분석 기반</span></div>
+      <div class="show-grid recommend-grid">${recs.map(r => showCard(r.work, false, { reason: r.reason })).join('')}</div>`;
+    $('#tasteEditBtn')?.addEventListener('click', () => openTastePicker());
+    bindShowCards(root);
+  }
+  // 취향 선택 오버레이 (회원가입 직후 / 마이페이지·추천 섹션에서 수정)
+  function openTastePicker(options = {}) {
+    const user = getUser();
+    if (!user) { openAuth('signup'); return; }
+    let overlay = $('#tasteOverlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'tasteOverlay';
+      overlay.className = 'overlay taste-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', '취향 선택');
+      document.body.appendChild(overlay);
+    }
+    const current = getTaste() || { works: [], genres: [], actors: [] };
+    const picked = {
+      works: new Set(current.works || []),
+      genres: new Set(current.genres || []),
+      actors: new Set(current.actors || [])
+    };
+    const works = [...DATA.shows, ...MOVIES];
+    const popularActors = allActors().slice(0, 24);
+    const actorPickHTML = list => list.map(a => `
+      <button type="button" class="taste-actor ${picked.actors.has(a.id) ? 'picked' : ''}" data-taste-actor="${a.id}" aria-pressed="${picked.actors.has(a.id)}">
+        <img src="${a.image}" alt="" loading="lazy"><span>${esc(a.name)}</span><i class="taste-check">✓</i>
+      </button>`).join('');
+    overlay.innerHTML = `<div class="taste-card">
+      <p class="eyebrow">scene up taste</p>
+      <h2>${esc(user.name)}님, 어떤 작품을 좋아하세요?</h2>
+      <p class="muted">좋아하는 작품을 3개 이상 고르면 취향을 분석해 맞춤 공연을 추천해드려요. 장르와 배우도 함께 고를 수 있습니다.</p>
+      <h3 class="taste-step">좋아하는 장르</h3>
+      <div class="chips taste-genre-chips">${DATA.genres.map(g => `<button type="button" class="chip ${picked.genres.has(g.id) ? 'active' : ''}" data-taste-genre="${g.id}" aria-pressed="${picked.genres.has(g.id)}">${g.name}</button>`).join('')}</div>
+      <h3 class="taste-step">좋아하는 작품 <span id="tasteWorkCount"></span></h3>
+      <div class="taste-work-grid">${works.map(w => `
+        <button type="button" class="taste-work ${picked.works.has(w.id) ? 'picked' : ''}" data-taste-work="${w.id}" aria-pressed="${picked.works.has(w.id)}">
+          ${w.poster ? `<img src="${w.poster}" alt="" loading="lazy">` : `<span class="taste-work-fallback" style="${posterStyle(w)}">${esc(w.title)}</span>`}
+          <span class="taste-work-title">${esc(w.title)}</span>
+          <span class="taste-work-sub">${w.type} · ${genreById(w.genre).name}</span>
+          <i class="taste-check">✓</i>
+        </button>`).join('')}</div>
+      <h3 class="taste-step">좋아하는 배우</h3>
+      <input class="field taste-actor-search" id="tasteActorSearch" type="search" placeholder="배우 이름 검색" autocomplete="off">
+      <div class="taste-actor-grid" id="tasteActorGrid">${actorPickHTML(popularActors)}</div>
+      <div class="taste-actions">
+        <button class="btn btn-ghost" type="button" id="tasteSkipBtn">건너뛰기</button>
+        <button class="btn btn-purple" type="button" id="tasteDoneBtn">취향 저장하고 추천 보기</button>
+      </div>
+    </div>`;
+    const syncCount = () => {
+      const el = $('#tasteWorkCount', overlay);
+      if (el) el.textContent = `· ${picked.works.size}개 선택${picked.works.size < 3 ? ' (3개 이상 권장)' : ''}`;
+    };
+    const bindPick = (selector, set, key) => $$(selector, overlay).forEach(btn => btn.addEventListener('click', () => {
+      const id = btn.dataset[key];
+      if (set.has(id)) set.delete(id); else set.add(id);
+      btn.classList.toggle('picked', set.has(id));
+      btn.classList.toggle('active', set.has(id));
+      btn.setAttribute('aria-pressed', String(set.has(id)));
+      syncCount();
+    }));
+    bindPick('[data-taste-genre]', picked.genres, 'tasteGenre');
+    bindPick('[data-taste-work]', picked.works, 'tasteWork');
+    const bindActors = () => bindPick('[data-taste-actor]', picked.actors, 'tasteActor');
+    bindActors();
+    $('#tasteActorSearch', overlay)?.addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      const list = q
+        ? allActors().filter(a => a.name.toLowerCase().includes(q)).slice(0, 24)
+        : popularActors;
+      $('#tasteActorGrid', overlay).innerHTML = list.length ? actorPickHTML(list) : '<p class="muted">검색 결과가 없습니다.</p>';
+      bindActors();
+    });
+    const finish = save => {
+      if (save) {
+        saveTaste({ works: [...picked.works], genres: [...picked.genres], actors: [...picked.actors], onboarded: true });
+        toast('취향이 저장되었습니다. 맞춤 추천을 확인해보세요.');
+      } else if (!getTaste()) {
+        saveTaste({ works: [], genres: [], actors: [], onboarded: true });
+      }
+      overlay.classList.remove('open');
+      if (!$$('.overlay.open').length) document.body.style.overflow = '';
+      refreshDynamic();
+      if (typeof options.onDone === 'function') options.onDone();
+    };
+    $('#tasteDoneBtn', overlay)?.addEventListener('click', () => finish(true));
+    $('#tasteSkipBtn', overlay)?.addEventListener('click', () => finish(false));
+    syncCount();
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    overlay.scrollTop = 0;
+  }
+
   function toast(message) {
     let el = $('.toast');
     if (!el) { el = document.createElement('div'); el.className='toast'; document.body.appendChild(el); }
@@ -134,7 +365,7 @@
       <button class="fav-btn ${fav?'active':''}" data-fav="${show.id}" aria-label="${show.title} 찜하기">${fav?'♥':'♡'}</button>
       <button class="poster" style="${posterStyle(show)}" data-open-show="${show.id}" aria-label="${show.title} 상세 보기">${posterInner(show)}</button>
       <div class="show-meta"><h3>${show.title}</h3><p>${show.venue || ''}</p><p>${show.date || ''}</p>
-      <div class="show-foot">${foot}</div>${options.showViews ? `<p class="work-views">조회 ${Number(workViews()[show.id]) || 0}회 · ${workStatusLabel(show)}</p>` : ''}</div>
+      <div class="show-foot">${foot}</div>${options.reason ? `<p class="recommend-reason">✦ ${esc(options.reason)}</p>` : ''}${options.showViews ? `<p class="work-views">조회 ${Number(workViews()[show.id]) || 0}회 · ${workStatusLabel(show)}</p>` : ''}</div>
     </article>`;
   }
   function bindShowCards(root=document) {
@@ -278,6 +509,11 @@
       accounts[email] = {name,email,password}; storage.set('accounts',accounts);
       const allWallets = wallets(); allWallets[email] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0}; storage.set('wallets', allWallets);
       setUser({name,email,avatar:'',interests:[],notifications:{shows:true,actors:true,marketing:false}}, $('#rememberMe').checked); toast(`${name}님, 씬업에 오신 것을 환영합니다.`);
+      closeOverlays(); refreshDynamic();
+      const signupAction = pendingAuthAction; pendingAuthAction = null;
+      openTastePicker({ onDone: () => { if (signupAction) signupAction(); } });
+      if (page === 'edit-account') renderEditAccount();
+      return;
     } else {
       const account = accounts[email];
       if (account && account.password !== password) { $('#authError').textContent = '비밀번호가 일치하지 않습니다.'; return; }
@@ -496,6 +732,7 @@
 
   let movieFilter = '전체';
   function renderHome() {
+    renderRecommend();
     const ranked = [...DATA.shows].sort((a,b)=>(a.rank||99)-(b.rank||99));
     const todayList = $('#todayList');
     if (todayList) todayList.innerHTML = ranked.slice(1,6).map(s=>`<button class="today-item" data-open-show="${s.id}"><span class="today-rank">${s.rank||''}</span><span><h3>${s.title}</h3><p>${s.venue||''} · ${genreById(s.genre).name} · ${s.date||''}</p></span></button>`).join('');
@@ -1462,6 +1699,7 @@
     const favActors = favoriteActors().map(actorById).filter(Boolean);
     const res = reservations(); const revs = reviews();
     const empty = (icon,msg,href,label)=>`<div class="empty-state"><span class="e-icon">${icon}</span><p>${msg}</p>${href?`<a class="btn btn-small btn-ghost" href="${href}">${label}</a>`:''}</div>`;
+    const myActors = customActors();
     const wallet = getWallet(user.email);
     const activeCoupons = wallet.coupons.filter(c => !c.used);
     const totalPurchase = res.filter(r => r.status !== '취소').reduce((sum,r) => sum + ((workById(r.showId)?.price || 0) * (Number(r.qty) || 0)), 0);
@@ -1469,7 +1707,7 @@
       <section class="profile-card">
         <div class="profile-main">${avatarHTML(user)}
           <div><h2>${esc(user.name)}님 안녕하세요</h2><p>${esc(user.email)}</p><span class="grade">씬업 멤버</span>
-          <div class="profile-actions"><a class="btn btn-purple btn-small" href="edit-account.html">내 정보 수정</a><a class="btn btn-ghost btn-small" href="#myArtistPanel">내 배우 프로필 수정</a></div></div>
+          <div class="profile-actions"><a class="btn btn-purple btn-small" href="edit-account.html">내 정보 수정</a>${myActors.length?'<a class="btn btn-ghost btn-small" href="#myArtistPanel">내 배우 프로필 수정</a>':'<a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a>'}</div></div>
           <button class="btn btn-ghost btn-small profile-logout" id="logoutBtn">로그아웃</button>
         </div>
         <div class="profile-stats">
@@ -1480,12 +1718,20 @@
         </div>
       </section>
 
-      <section class="panel my-artist-panel" id="myArtistPanel">
-        <div class="panel-head"><div><p class="eyebrow">My Artist</p><h2>내 배우 프로필</h2></div><span class="count">신청 ${customActors().length}명</span></div>
-        <p class="panel-note">배우 등록 신청 상태와 공개 프로필을 관리할 수 있습니다. 승인된 배우의 일반 정보 수정은 즉시 반영되고, 이름·사진 변경은 관리자 재검토 후 공개됩니다.</p>
-        ${customActors().length?customActors().map(a=>{const st=actorStatus(a);return `<div class="list-item my-artist-item"><div class="list-main"><img class="thumb actor-thumb" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(a.role||'')}${a.agency?` · ${esc(a.agency)}`:''}</p>${st==='rejected'?`<p class="reject-reason">반려 사유: ${esc(a.rejectionReason||'사유가 입력되지 않았습니다.')}</p>`:''}${st==='pending'?'<p>관리자 검토 후 배우 목록에 공개됩니다.</p>':''}</div></div><span class="list-actions">${st==='approved'?`<a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">공개 프로필 보기</a>`:''}<a class="btn btn-small btn-purple" href="edit-profile.html?id=${encodeURIComponent(a.id)}">${st==='approved'?'프로필 수정':st==='rejected'?'수정 후 다시 제출':'신청 내용 수정'}</a><button class="btn btn-small btn-danger" data-delete-actor="${esc(a.id)}">삭제</button></span></div>`}).join(''):empty('＋','아직 신청한 배우 프로필이 없습니다.<br>씬업에 없는 배우를 신청해보세요.','register.html','배우 등록 신청하기')}
-        <div class="my-account-row"><p>새 배우를 더 신청할 수 있어요.</p><a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a></div>
+      <section class="panel taste-panel" id="myTastePanel">
+        <div class="panel-head"><div><p class="eyebrow">My Taste</p><h2>내 취향</h2></div>
+        <button class="btn btn-ghost btn-small" id="mypageTasteBtn" type="button">취향 다시 고르기</button></div>
+        <p class="panel-note">가입할 때 고른 작품·장르·배우와 찜·최애·관람·조회 기록을 분석한 결과입니다. 메인 페이지 추천에 반영됩니다.</p>
+        ${tasteSummaryHTML(tasteProfile())}
+        ${(getTaste()?.works || []).length ? `<p class="taste-picked-works">고른 작품: ${(getTaste().works).map(id => workById(id)?.title).filter(Boolean).map(esc).join(' · ')}</p>` : ''}
       </section>
+
+      ${myActors.length?`<section class="panel my-artist-panel" id="myArtistPanel">
+        <div class="panel-head"><div><p class="eyebrow">My Artist</p><h2>내 배우 프로필</h2></div><span class="count">신청 ${myActors.length}명</span></div>
+        <p class="panel-note">배우 등록 신청 상태와 공개 프로필을 관리할 수 있습니다. 승인된 배우의 일반 정보 수정은 즉시 반영되고, 이름·사진 변경은 관리자 재검토 후 공개됩니다.</p>
+        ${myActors.map(a=>{const st=actorStatus(a);return `<div class="list-item my-artist-item"><div class="list-main"><img class="thumb actor-thumb" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(a.role||'')}${a.agency?` · ${esc(a.agency)}`:''}</p>${st==='rejected'?`<p class="reject-reason">반려 사유: ${esc(a.rejectionReason||'사유가 입력되지 않았습니다.')}</p>`:''}${st==='pending'?'<p>관리자 검토 후 배우 목록에 공개됩니다.</p>':''}</div></div><span class="list-actions">${st==='approved'?`<a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">공개 프로필 보기</a>`:''}<a class="btn btn-small btn-purple" href="edit-profile.html?id=${encodeURIComponent(a.id)}">${st==='approved'?'프로필 수정':st==='rejected'?'수정 후 다시 제출':'신청 내용 수정'}</a><button class="btn btn-small btn-danger" data-delete-actor="${esc(a.id)}">삭제</button></span></div>`}).join('')}
+        <div class="my-account-row"><p>새 배우를 더 신청할 수 있어요.</p><a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a></div>
+      </section>`:''}
 
       <div class="my-layout">
         <div class="my-main-column">
@@ -1597,6 +1843,7 @@
       card.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); openShow(card.dataset.ticketWork); } });
     });
     $('#logoutBtn').addEventListener('click',logout);
+    $('#mypageTasteBtn')?.addEventListener('click',()=>openTastePicker());
     $$('[data-delete-actor]',root).forEach(btn=>btn.addEventListener('click',()=>deleteCustomActor(btn.dataset.deleteActor)));
     $$('[data-coupon-id]',root).forEach(btn=>btn.addEventListener('click',()=>{
       const currentWallet = getWallet(user.email);
