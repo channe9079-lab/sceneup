@@ -4949,6 +4949,14 @@
   // Supabase comments 테이블(schema-comments.sql)이 준비되면 서버 댓글이 원본이고,
   // 실행 전·오프라인에서는 이 브라우저(localStorage)에 저장해 동작합니다.
   const COMMENT_MAX = 500;
+  // 댓글 도배 방지: 연속 등록은 10초 간격, 같은 내용은 60초 안에 다시 못 남깁니다.
+  // 새로고침으로 우회되지 않게 sessionStorage에 마지막 등록을 남깁니다.
+  const COMMENT_COOLDOWN_MS = 10000;
+  const COMMENT_DUPLICATE_MS = 60000;
+  const commentGuard = () => {
+    try { return JSON.parse(sessionStorage.getItem('sceneup:commentGuard') || 'null'); }
+    catch { return null; }
+  };
   const dbCommentsCache = {};   // workId -> 서버 댓글 배열
   const commentsDbState = {};   // workId -> 'ok' | 'unavailable'
   let commentSubmitting = false;
@@ -5084,11 +5092,23 @@
       const body = (input?.value || '').trim().slice(0, COMMENT_MAX);
       if (!body) { toast('댓글 내용을 입력해주세요.'); input?.focus(); return; }
       if (!getUser()) { requireAuth('댓글을 남기려면 회원가입이 필요해요.'); return; }
+      const guard = commentGuard();
+      const nowMs = Date.now();
+      if (guard && nowMs - guard.at < COMMENT_COOLDOWN_MS) {
+        toast(`댓글은 ${Math.ceil((COMMENT_COOLDOWN_MS - (nowMs - guard.at)) / 1000)}초 뒤에 다시 남길 수 있어요.`);
+        return;
+      }
+      if (guard && guard.body === body && nowMs - guard.at < COMMENT_DUPLICATE_MS) {
+        toast('같은 댓글을 연달아 남길 수 없어요.');
+        return;
+      }
       commentSubmitting = true;
       const btn = section.querySelector('[data-comment-submit]');
       if (btn) { btn.disabled = true; btn.textContent = '등록 중…'; }
       try {
         const {dbOk} = await submitComment(workId, body);
+        try { sessionStorage.setItem('sceneup:commentGuard',
+          JSON.stringify({at: Date.now(), body})); } catch {}
         if (input) input.value = '';
         if (count) count.textContent = `0 / ${COMMENT_MAX}`;
         renderCommentList(section, workId);
