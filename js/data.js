@@ -15260,6 +15260,222 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Harbin",
       "title": "하얼빈"
+    },
+    {
+      "cast": [
+        "김혜수",
+        "염정아",
+        "조인성",
+        "박정민",
+        "김종수",
+        "고민시"
+      ],
+      "desc": "바다에 던져진 밀수품, 해녀들의 목숨 건 한탕이 시작된다.",
+      "director": "류승완",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "smugglers-2023",
+      "linkUrl": "",
+      "long": "1970년대 바닷가 마을 군천, 생계를 잃은 해녀들이 바닷속 밀수품을 건져 올리는 일에 뛰어들며 세관과 밀수꾼들의 판에 휘말리는 이야기입니다. 류승완 감독의 2023년 작품으로 약 514만 관객을 기록했습니다.",
+      "poster": "assets/movie-smugglers-2023.jpg",
+      "releaseDate": "2023.07.26",
+      "runtime": "129분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Smugglers",
+      "title": "밀수"
+    },
+    {
+      "cast": [
+        "마동석",
+        "이준혁",
+        "아오키 무네타카",
+        "이범수",
+        "김민재"
+      ],
+      "desc": "서울 광역수사대로 옮긴 마석도, 신종 마약 조직을 시원하게 쓸어버린다.",
+      "director": "이상용",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "roundup-no-way-out-2023",
+      "linkUrl": "",
+      "long": "서울 광역수사대로 자리를 옮긴 괴물형사 마석도가 신종 마약 유통 사건을 쫓으며, 그 배후의 부패 경찰과 야쿠자 조직까지 추적하는 이야기입니다. 이상용 감독의 2023년 작품으로 약 1,068만 관객을 기록했습니다.",
+      "poster": "assets/movie-roundup-no-way-out-2023.jpg",
+      "releaseDate": "2023.05.31",
+      "runtime": "105분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "The Roundup: No Way Out",
+      "title": "범죄도시3"
+    },
+    {
+      "cast": [
+        "류준열",
+        "유해진",
+        "최무성",
+        "조성하",
+        "김성철"
+      ],
+      "desc": "그날 밤 세자가 죽었다, 유일한 목격자는 어둠 속에서만 보이는 맹인 침술사.",
+      "director": "안태진",
+      "genre": "history",
+      "genreLabel": "사극 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "night-owl-2022",
+      "linkUrl": "",
+      "long": "소현세자의 죽음을 목격한 맹인 침술사 경수가, 진실을 감추려는 궁궐의 권력 다툼 속에서 목숨을 걸고 진실을 알리려는 이야기입니다. 안태진 감독의 2022년 작품으로 약 332만 관객을 기록했고 백상예술대상 작품상을 받았습니다.",
+      "poster": "assets/movie-night-owl-2022.jpg",
+      "releaseDate": "2022.11.23",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "epic"
+      ],
+      "subtitle": "The Night Owl",
+      "title": "올빼미"
+    },
+    {
+      "cast": [
+        "정성화",
+        "김고은",
+        "나문희",
+        "조재윤",
+        "배정남",
+        "이현우",
+        "박진주"
+      ],
+      "desc": "1909년 하얼빈의 총성, 안중근과 동지들의 마지막 1년을 노래로 담다.",
+      "director": "윤제균",
+      "genre": "history",
+      "genreLabel": "뮤지컬 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "hero-2022",
+      "linkUrl": "",
+      "long": "대한제국 의병대장 안중근이 동지들과 함께 이토 히로부미 처단을 준비하고 실행하기까지의 여정을, 동명 창작 뮤지컬을 바탕으로 노래와 함께 그린 작품입니다. 윤제균 감독의 2022년 작품으로 약 328만 관객을 기록했습니다.",
+      "poster": "assets/movie-hero-2022.jpg",
+      "releaseDate": "2022.12.21",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "music",
+        "biography"
+      ],
+      "subtitle": "Hero",
+      "title": "영웅"
+    },
+    {
+      "cast": [
+        "정재영",
+        "신하균",
+        "강혜정",
+        "임하룡",
+        "류덕환"
+      ],
+      "desc": "1950년, 전쟁을 모르는 마을 동막골에 남과 북의 병사들이 모였다.",
+      "director": "박광현",
+      "genre": "drama",
+      "genreLabel": "전쟁 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "welcome-dongmakgol-2005",
+      "linkUrl": "",
+      "long": "한국전쟁 한가운데, 전쟁이 난 줄도 모르는 산골 마을 동막골에 국군과 인민군, 미군 병사가 차례로 흘러들어 함께 지내게 되는 이야기입니다. 장진의 연극을 원작으로 한 박광현 감독의 2005년 작품으로 약 801만 관객을 기록했습니다.",
+      "poster": "assets/movie-welcome-dongmakgol-2005.jpg",
+      "releaseDate": "2005.08.04",
+      "runtime": "133분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "classic"
+      ],
+      "subtitle": "Welcome to Dongmakgol",
+      "title": "웰컴 투 동막골"
+    },
+    {
+      "cast": [
+        "조승우",
+        "김미숙",
+        "이기영",
+        "백성현",
+        "안내상"
+      ],
+      "desc": "초원이의 다리는 백만 불짜리 다리, 마라톤 완주를 향한 도전이 시작된다.",
+      "director": "정윤철",
+      "genre": "drama",
+      "genreLabel": "드라마 · 가족",
+      "grade": "전체관람가",
+      "id": "marathon-2005",
+      "linkUrl": "",
+      "long": "달리기를 좋아하는 자폐 청년 초원이 엄마와 코치의 응원 속에 마라톤 완주에 도전하는 이야기입니다. 실화를 바탕으로 한 정윤철 감독의 2005년 작품으로 약 515만 관객을 기록했고 대종상 작품상을 받았습니다.",
+      "poster": "assets/movie-marathon-2005.jpg",
+      "releaseDate": "2005.01.27",
+      "runtime": "117분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Marathon",
+      "title": "말아톤"
+    },
+    {
+      "cast": [
+        "박중훈",
+        "안성기",
+        "최정윤"
+      ],
+      "desc": "한물간 록스타와 20년 매니저, 작은 마을 라디오에서 다시 빛나기 시작한다.",
+      "director": "이준익",
+      "genre": "comedy",
+      "genreLabel": "드라마 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "radio-star-2006",
+      "linkUrl": "",
+      "long": "과거의 영광에 갇힌 록 가수 최곤이 시골 마을 라디오 DJ를 맡게 되고, 20년을 함께한 매니저 박민수와 다시 사람들과 소통해 가는 이야기입니다. 이준익 감독의 2006년 작품으로 약 188만 관객을 기록했습니다.",
+      "poster": "assets/movie-radio-star-2006.jpg",
+      "releaseDate": "2006.09.28",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "music",
+        "healing"
+      ],
+      "subtitle": "Radio Star",
+      "title": "라디오 스타"
+    },
+    {
+      "cast": [
+        "설경구",
+        "문소리",
+        "안내상",
+        "류승완"
+      ],
+      "desc": "세상에 적응하지 못하는 남자와 홀로 남겨진 여자, 둘만의 오아시스가 피어난다.",
+      "director": "이창동",
+      "genre": "drama",
+      "genreLabel": "드라마 · 멜로",
+      "grade": "청소년관람불가",
+      "id": "oasis-2002",
+      "linkUrl": "",
+      "long": "출소한 종두와 중증 뇌성마비로 홀로 남겨진 공주가 만나 서로에게 유일한 위로가 되어 가는 이야기입니다. 이창동 감독의 2002년 작품으로 베니스 영화제 감독상과 문소리의 신인배우상을 받았습니다.",
+      "poster": "assets/movie-oasis-2002.jpg",
+      "releaseDate": "2002.08.15",
+      "runtime": "132분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "modern"
+      ],
+      "subtitle": "Oasis",
+      "title": "오아시스"
     }
   ],
   "actors": [
