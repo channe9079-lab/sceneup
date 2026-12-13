@@ -17446,12 +17446,244 @@ ${parts}
     }
     return null;
   }
+  // ---------- AI 강화 (2026-12-14 08:27 실행): 지역 공연 추천 되묻기 수정·세종시 구분·이번 주 생일/생일 많은 달·배우 취미/특기 등 정직 안내·티켓 오픈 개수/판매 시점·작품 배우 평균·지난달/지난주 막공·올해 막공 개수·올해/작년 개봉 영화·최근 개봉·뭐 볼지 모르겠을 때 바로 추천·영어 지역/12월·가장 많이 같이 나온 배우 ----------
+  function aiTempestAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const actors = aiFindActorsInQuery(compact).filter(a => !a.castOnly);
+    const work = works[0] || null;
+    const actor = actors[0] || null;
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const typeInQ = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const fmtDate = d => `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+
+    // 뭐 볼지 모르겠을 때: 되묻기만 하지 않고 바로 골라줍니다.
+    if (!work && !actor && /뭐\s*볼지\s*모르|무엇을\s*볼지\s*모르|결정(을)?\s*못|골라\s*줘|아무거나\s*골라/.test(q)
+      && !/장르|날짜|지역/.test(q)) {
+      return {text: '그럼 제가 바로 골라볼게요. 요즘 많이 보는 작품부터 보여드릴게요. 기분이랑 맞는 게 있으면 말해줘요.',
+        cards: aiPopularCards([], 3), chips: ['로맨스 뮤지컬 추천해줘', '이번 주말 공연', '가장 싼 공연']};
+    }
+    // 배우 취미·특기·반려동물·군대 등 프로필에 없는 정보는 정직하게 안내합니다.
+    // (기존엔 프로필만 보여주던 것 수정. 반려동물 동반 FAQ는 배우 이름이 없을 때 기존 답 유지)
+    if (actor && /취미|특기|반려(동물|견|묘)?|군대|병역|종교|정치|이상형|주량|흡연|담배/.test(q)) {
+      const label = /취미/.test(q) ? '취미' : /특기/.test(q) ? '특기' : /반려/.test(q) ? '반려동물'
+        : /군대|병역/.test(q) ? '병역' : /종교/.test(q) ? '종교' : /정치/.test(q) ? '정치 성향'
+        : /이상형/.test(q) ? '이상형' : /주량/.test(q) ? '주량' : '흡연 여부';
+      return {text: `${actor.name} 배우 ${label} 정보는 씬업 프로필에 등록돼 있지 않아서 지어내서 말씀드리긴 어려워요. 대신 출연작이나 프로필은 바로 보여드릴게요.`,
+        cards: [aiActorCard(actor, '씬업 등록 배우')], chips: [`${actor.name} 출연작`, '인기 배우 보여줘']};
+    }
+    // 가장 많이 같이 나온 배우: 함께 출연한 작품 수까지 직접 답합니다.
+    if (actor && actors.length === 1 && /같이\s*(나온|출연)|함께\s*(나온|출연)/.test(q)
+      && /가장\s*많이|제일\s*많이|많이\s*같이/.test(q)) {
+      const counts = new Map();
+      aiAllWorks().filter(w => castingNames(w).includes(actor.name)).forEach(w => {
+        castingNames(w).filter(n => n !== actor.name)
+          .forEach(n => counts.set(n, (counts.get(n) || 0) + 1));
+      });
+      const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1])
+        .map(([name, n]) => ({a: allActors().find(x => x.name === name), name, n}))
+        .filter(x => x.a);
+      if (ranked.length) return {text: `씬업 등록 작품 기준으로는 ${ranked[0].name} 배우와 가장 많이 함께 출연했어요. ${ranked[0].n}편에서 같이 나왔어요.`,
+        cards: ranked.slice(0, 3).map(x => aiActorCard(x.a, `${actor.name} 배우와 ${x.n}편 함께 출연`)),
+        chips: [`${actor.name} 출연작`, '인기 배우 보여줘']};
+      return {text: `${actor.name} 배우와 함께 출연한 배우 정보가 씬업 작품에 아직 없어요.`,
+        cards: [aiActorCard(actor, '씬업 등록 배우')], chips: [`${actor.name} 출연작`]};
+    }
+    // 작품 배우 평균 나이/키: "레베카 배우 평균 나이" (전체 배우 평균으로 오인하던 것 수정)
+    if (work && /배우|캐스팅|출연/.test(q) && /평균/.test(q) && /나이|몇\s*살|키/.test(q)) {
+      const cast = castingNames(work).map(n => allActors().find(a => a.name === n)).filter(Boolean);
+      const wantHeight = /키/.test(q) && !/나이|몇\s*살/.test(q);
+      const values = cast.map(a => wantHeight ? aiActorHeight(a) : aiActorAge(a)).filter(v => v);
+      if (values.length) {
+        const avg = values.reduce((s, v) => s + v, 0) / values.length;
+        return {text: `'${work.title}' 출연 배우 중 ${wantHeight ? '키' : '나이'} 정보가 등록된 ${values.length}명의 평균 ${wantHeight ? '키는' : '나이는'} ${avg.toFixed(1)}${wantHeight ? 'cm' : '세'}예요.`,
+          cards: [aiWorkCard(work, `등록 캐스팅 ${castingNames(work).length}명`)],
+          chips: [`${work.title} 출연 배우`, '인기 배우 보여줘']};
+      }
+      return {text: `'${work.title}' 출연 배우 ${wantHeight ? '키' : '나이'} 정보가 등록된 배우가 없어서 평균을 계산하기 어려워요.`,
+        cards: [aiWorkCard(work, aiReasonNote(work))], chips: [`${work.title} 출연 배우`]};
+    }
+    // 티켓 판매 시점: "레베카 티켓 언제부터 팔아/살 수 있어" (작품 찾기 되묻기로 새던 것 수정)
+    if (work && /티켓|표/.test(q) && /언제부터|언제\s*(팔|살|구매|예매)|팔아|살\s*수/.test(q)) {
+      const open = (SHOW_INFO[work.id] || {}).ticketOpen;
+      return {text: open ? `'${work.title}' 티켓 오픈 정보는 ${open}예요. 잔여석은 예매처에서 확인해줘요.`
+          : `'${work.title}' 티켓 오픈 일정은 씬업에 따로 등록돼 있지 않아요.${work.date ? ` 공연 기간은 ${work.date}이고요.` : ''} 예매처 공지에서 오픈 일정을 확인해줘요.`,
+        cards: [aiWorkCard(work, open ? '티켓 오픈 정보' : aiReasonNote(work))],
+        chips: [`${work.title} 예매 링크`, `${work.title} 할인 있어?`]};
+    }
+    // 티켓 오픈 정보 개수: "티켓 오픈 예정 공연 몇 개야" (전체 통계로 답하던 것 수정)
+    if (!work && /티켓\s*오픈/.test(q) && /몇\s*개|예정.*(몇|있)|있는\s*(공연|작품)/.test(q)) {
+      const pool = live().filter(w => (SHOW_INFO[w.id] || {}).ticketOpen);
+      if (pool.length) return {text: `지금 볼 수 있는 작품 중 티켓 오픈 정보가 등록된 건 ${pool.length}개예요. ${byRank(pool).slice(0, 3).map(w => `'${w.title}'`).join(', ')} 같은 작품 일정이 등록돼 있어요. 자세한 날짜는 카드 아래에 적어둘게요.`,
+        cards: byRank(pool).slice(0, 3).map(w => aiWorkCard(w, (SHOW_INFO[w.id] || {}).ticketOpen)),
+        chips: ['이번 주말 공연', '곧 개막하는 공연']};
+      return {text: '지금 볼 수 있는 작품 중 티켓 오픈 정보가 등록된 건 찾지 못했어요. 대신 인기 작품을 보여드릴게요.',
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연']};
+    }
+    // 생일: 이번 주/다음 주 생일 배우, 생일이 가장 많은 달
+    // (기존엔 기념일 추천으로 오인하던 것 수정)
+    const birthMD = a => {
+      const m = String(a.birthdate || a.birth || '').match(/(\d{4})(?:년|-)\s*(\d{1,2})(?:월|-)\s*(\d{1,2})/);
+      return m ? {month: Number(m[2]), day: Number(m[3])} : null;
+    };
+    if (/생일/.test(q) && /(이번|다음)\s*주/.test(q)) {
+      const start = new Date(today);
+      if (/다음\s*주/.test(q)) start.setDate(start.getDate() + 7);
+      const days = Array.from({length: 7}, (_, i) => {
+        const d = new Date(start); d.setDate(d.getDate() + i);
+        return {month: d.getMonth() + 1, day: d.getDate(), date: d};
+      });
+      const pool = allActors().map(a => ({a, md: birthMD(a)}))
+        .filter(x => x.md && days.some(d => d.month === x.md.month && d.day === x.md.day))
+        .sort((x, y) => x.md.month - y.md.month || x.md.day - y.md.day);
+      const label = /다음\s*주/.test(q) ? '다음 주' : '이번 주';
+      if (pool.length) return {text: `${label}(${days[0].month}월 ${days[0].day}일~${days[6].month}월 ${days[6].day}일) 생일인 배우가 ${pool.length}명 있어요. ${pool.slice(0, 4).map(x => `${x.a.name}(${x.md.month}/${x.md.day})`).join(', ')} 같은 분들이에요.`,
+        cards: pool.slice(0, 3).map(x => aiActorCard(x.a, `${x.md.month}월 ${x.md.day}일 생일`)),
+        chips: ['오늘 생일인 배우', '인기 배우 보여줘']};
+      return {text: `${label} 생일인 배우로 등록된 분은 찾지 못했어요. 생일 정보가 등록된 배우 기준이에요.`,
+        cards: [], chips: ['오늘 생일인 배우']};
+    }
+    if (/생일/.test(q) && /가장\s*많은\s*달|제일\s*많은\s*달|어느\s*달/.test(q)) {
+      const counts = Array(13).fill(0);
+      allActors().forEach(a => { const md = birthMD(a); if (md) counts[md.month] += 1; });
+      const ranked = counts.map((n, month) => ({month, n})).filter(x => x.month)
+        .sort((a, b) => b.n - a.n);
+      if (ranked[0] && ranked[0].n) return {text: `씬업 배우 생일이 가장 많은 달은 ${ranked[0].month}월이에요. ${ranked[0].n}명이 등록돼 있어요. 그다음은 ${ranked[1].month}월 ${ranked[1].n}명, ${ranked[2].month}월 ${ranked[2].n}명 순서예요. 생일 정보가 등록된 배우 기준이에요.`,
+        cards: allActors().filter(a => { const md = birthMD(a); return md && md.month === ranked[0].month; })
+          .slice(0, 3).map(a => { const md = birthMD(a); return aiActorCard(a, `${md.month}월 ${md.day}일 생일`); }),
+        chips: ['오늘 생일인 배우', '이번 주 생일인 배우']};
+    }
+    // 지난주/지난달 막공, 올해 막공 개수 (종료작 전체/전체 통계로 답하던 것 수정)
+    const pastClose = q.match(/(지난\s*주|지난달|저번\s*달|올해)/);
+    if (!work && pastClose && /막공|끝난|종료/.test(q)
+      && !(pastClose[1] === '올해' && !/막공한|끝난|몇\s*개/.test(q))) {
+      const kind = pastClose[1].replace(/\s/g, '');
+      let start, end, label;
+      if (kind === '지난주') {
+        end = new Date(today); end.setDate(end.getDate() - 1);
+        start = new Date(today); start.setDate(start.getDate() - 7);
+        label = '지난주';
+      } else if (kind === '올해') {
+        start = new Date(today.getFullYear(), 0, 1); end = today; label = '올해 지금까지';
+      } else {
+        start = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+        end = new Date(today.getFullYear(), today.getMonth(), 0);
+        label = '지난달';
+      }
+      const pool = aiAllWorks().filter(w => !w.isMovie)
+        .map(w => ({w, end: workDateRange(w).end}))
+        .filter(x => x.end && x.end >= start && x.end <= end)
+        .sort((a, b) => b.end - a.end);
+      if (pool.length) return {text: `${label} 막공한 공연은 씬업 등록 기준으로 ${pool.length}개예요. 최근에 끝난 순서로 보여드릴게요.`,
+        cards: pool.slice(0, 3).map(x => aiWorkCard(x.w, `${fmtDate(x.end)} 막공`)),
+        chips: ['곧 끝나는 공연', '이번 주말 공연']};
+      return {text: `${label} 막공한 공연으로 등록된 작품은 찾지 못했어요. 대신 지금 볼 수 있는 작품을 보여드릴게요.`,
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연']};
+    }
+    // 올해/작년 개봉 영화, 가장 최근 개봉 영화 (개막 작품/인기순으로 오인하던 것 수정)
+    if (!work && /영화/.test(q) && /(올해|작년|지난해|최근|가장\s*최근|제일\s*최근)/.test(q) && /개봉|나온|추천|보여/.test(q)) {
+      const movies = aiAllWorks().filter(w => w.isMovie)
+        .map(w => ({w, start: workDateRange(w).start}))
+        .filter(x => x.start);
+      if (/최근/.test(q)) {
+        const pool = movies.filter(x => x.start <= today).sort((a, b) => b.start - a.start);
+        if (pool.length) return {text: `씬업에 등록된 영화 중 가장 최근에 개봉한 건 '${pool[0].w.title}'이에요. ${fmtDate(pool[0].start)} 개봉으로 등록돼 있어요.`,
+          cards: pool.slice(0, 3).map(x => aiWorkCard(x.w, `${fmtDate(x.start)} 개봉`)),
+          chips: ['개봉 예정 영화', '인기 작품 보여줘']};
+      }
+      const year = /작년|지난해/.test(q) ? today.getFullYear() - 1 : today.getFullYear();
+      const pool = movies.filter(x => x.start.getFullYear() === year && x.start <= today)
+        .sort((a, b) => b.start - a.start);
+      if (pool.length) return {text: `${year}년에 개봉한 영화는 씬업에 ${pool.length}편 등록돼 있어요. 최근 개봉한 순서로 보여드릴게요.`,
+        cards: pool.slice(0, 3).map(x => aiWorkCard(x.w, `${fmtDate(x.start)} 개봉`)),
+        chips: ['가장 최근 개봉 영화', '개봉 예정 영화']};
+      return {text: `${year}년에 개봉한 영화로 등록된 작품은 찾지 못했어요. 대신 인기 작품을 보여드릴게요.`,
+        cards: aiPopularCards([], 3), chips: ['인기 작품 보여줘']};
+    }
+    // 지역 공연 추천: "서울/부산/경기 공연 추천해줘"가 유형 되묻기로 새던 것 수정.
+    // 세종은 세종시와 세종문화회관(서울)을 구분합니다. 부정/출신/최저가 질문은 기존 답 유지.
+    const regionMatch = q.match(/(서울|부산|대구|인천|광주|대전|울산|세종시|세종|제주|성남|수원|고양|경기)\s*(쪽|에서|지역)?\s*(공연|뮤지컬|연극)/);
+    if (regionMatch && !/말고|아닌|출신|제일\s*싼|가장\s*싼|최저가|몇\s*개/.test(q)
+      && /추천|보여|있|볼|찾/.test(q)) {
+      const region = regionMatch[1];
+      const type = typeInQ;
+      const inRegion = w => {
+        const venue = String(w.venue || '');
+        const address = String((SHOW_INFO[w.id] || {}).venueAddress || '');
+        if (region === '서울') return aiWorkRegion(w) === '서울';
+        if (region === '경기') return ['성남', '수원', '고양', '경기', '용인', '부천', '안양', '의정부']
+          .some(k => venue.includes(k) || address.includes(k));
+        if (region === '세종' || region === '세종시') {
+          return (venue.includes('세종시') || address.includes('세종시')
+            || address.includes('세종특별자치시')) && !venue.includes('세종문화회관');
+        }
+        return venue.includes(region) || address.includes(region) || w.title.includes(`- ${region}`);
+      };
+      const pool = byRank(live().filter(w => !w.isMovie && inRegion(w) && (!type || w.type === type)));
+      const label = region === '세종' || region === '세종시' ? '세종시' : region;
+      if (pool.length) return {text: `${label} 쪽에서 지금 볼 수 있는 ${type || '공연'} ${pool.length}개를 찾았어요. 인기 순위가 높은 쪽부터 보여드릴게요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, w.venue || label)),
+        chips: ['이번 주말 공연', '대학로 공연 보여줘']};
+      const fallback = byRank(live().filter(w => !type || w.type === type));
+      return {text: `${label} 쪽 공연장으로 등록된 ${type || '공연'}은 찾지 못했어요.${label === '세종시' ? ' 세종문화회관은 서울에 있어요.' : ''} 대신 다른 지역에서 지금 볼 수 있는 ${type || '작품'}을 보여드릴게요.`,
+        cards: fallback.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['서울 공연 추천해줘', '이번 주말 공연']};
+    }
+    // English: musicals in Busan / plays in Daehangno / shows in December
+    if (!/[가-힣]/.test(q)) {
+      const enRegion = q.match(/\b(musicals?|plays?|shows?)\s+in\s+(busan|seoul|daegu|incheon|gwangju|daejeon|jeju|daehangno|gangnam|hongdae)\b/);
+      if (enRegion && !/\b(cheapest|longest|shortest|most|best|top|popular)\b/.test(q)) {
+        const type = /musical/.test(enRegion[1]) ? '뮤지컬' : /play/.test(enRegion[1]) ? '연극' : '';
+        const area = enRegion[2];
+        const keys = {busan: ['부산'], seoul: [], daegu: ['대구'], incheon: ['인천'],
+          gwangju: ['광주'], daejeon: ['대전'], jeju: ['제주'],
+          daehangno: ['대학로', '혜화', '동숭'], gangnam: ['강남'],
+          hongdae: ['홍대', '마포', '상수', '합정']}[area];
+        const pool = byRank(live().filter(w => !w.isMovie && (!type || w.type === type)
+          && (area === 'seoul' ? aiWorkRegion(w) === '서울'
+            : keys.some(k => String(w.venue || '').includes(k)
+              || String((SHOW_INFO[w.id] || {}).venueAddress || '').includes(k)
+              || w.title.includes(`- ${k}`)))));
+        const label = area.charAt(0).toUpperCase() + area.slice(1);
+        if (pool.length) return {text: `Here are ${type === '뮤지컬' ? 'musicals' : type === '연극' ? 'plays' : 'shows'} in ${label} on scene up. I found ${pool.length}.`,
+          cards: pool.slice(0, 3).map(w => aiWorkCard(w, w.venue || label)), chips: ['이번 주말 공연']};
+        return {text: `I could not find a ${type === '뮤지컬' ? 'musical' : type === '연극' ? 'play' : 'show'} registered in ${label} yet. Here are popular shows instead.`,
+          cards: aiPopularCards([], 3), chips: ['이번 주말 공연']};
+      }
+      const monthNames = ['january', 'february', 'march', 'april', 'may', 'june',
+        'july', 'august', 'september', 'october', 'november', 'december'];
+      const enMonth = q.match(new RegExp(`\\b(musicals?|plays?|shows?)\\s+in\\s+(${monthNames.join('|')})\\b|\\b(${monthNames.join('|')})\\s+(musicals?|plays?|shows?)\\b`));
+      if (enMonth) {
+        const typeWord = enMonth[1] || enMonth[4];
+        const monthWord = enMonth[2] || enMonth[3];
+        const month = monthNames.indexOf(monthWord) + 1;
+        const type = /musical/.test(typeWord) ? '뮤지컬' : /play/.test(typeWord) ? '연극' : '';
+        const monthStart = new Date(today.getFullYear(), month - 1, 1);
+        const monthEnd = new Date(today.getFullYear(), month, 0);
+        const pool = byRank(aiAllWorks().filter(w => {
+          if (w.isMovie || (type && w.type !== type)) return false;
+          const {start, end} = workDateRange(w);
+          return start && end && start <= monthEnd && end >= monthStart;
+        }));
+        const label = monthWord.charAt(0).toUpperCase() + monthWord.slice(1);
+        if (pool.length) return {text: `Here are ${type === '뮤지컬' ? 'musicals' : type === '연극' ? 'plays' : 'shows'} you can see in ${label} on scene up. I found ${pool.length}.`,
+          cards: pool.slice(0, 3).map(w => aiWorkCard(w, w.date || label)), chips: ['이번 주말 공연']};
+        return {text: `I could not find a show registered for ${label} yet. Here are popular shows instead.`,
+          cards: aiPopularCards([], 3), chips: ['이번 주말 공연']};
+      }
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
     const compact = q.replace(/\s/g, '');
     const reply = (text, cards) => aiRecordContext({text, cards: cards || []}, raw);
 
+    const tempestAnswer = aiTempestAnswer(raw, q);
+    if (tempestAnswer) return aiRecordContext(tempestAnswer, raw);
     const squallAnswer = aiSquallAnswer(raw, q);
     if (squallAnswer) return aiRecordContext(squallAnswer, raw);
     const galeAnswer = aiGaleAnswer(raw, q);
