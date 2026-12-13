@@ -13334,6 +13334,216 @@ window.SCENEUP_DATA = {
         "healing",
         "modern"
       ]
+    },
+    {
+      "cast": [
+        "황정민",
+        "유아인",
+        "유해진",
+        "오달수"
+      ],
+      "desc": "광역수사대 베테랑 형사가 재벌 3세의 갑질 범죄를 끝까지 쫓는 액션.",
+      "director": "류승완",
+      "genre": "comedy",
+      "genreLabel": "액션 · 범죄",
+      "grade": "15세이상관람가",
+      "id": "veteran-2015",
+      "linkUrl": "",
+      "long": "몸으로 뛰는 광역수사대 형사 서도철이 재벌 3세 조태오의 범죄 혐의를 포착하고, 돈과 권력의 방해를 뚫고 수사를 밀어붙이는 이야기입니다. 류승완 감독의 2015년 작품으로 누적 관객 약 1,341만 명을 기록한 천만 영화입니다.",
+      "poster": "assets/movie-veteran-2015.jpg",
+      "releaseDate": "2015.08.05",
+      "runtime": "123분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime",
+        "blackcomedy"
+      ],
+      "subtitle": "Veteran",
+      "title": "베테랑"
+    },
+    {
+      "cast": [
+        "황정민",
+        "정우성",
+        "이성민",
+        "박해준",
+        "김성균"
+      ],
+      "desc": "1979년 12월 12일, 군사반란의 하룻밤 9시간을 그린 역사 드라마.",
+      "director": "김성수",
+      "genre": "history",
+      "genreLabel": "드라마 · 시대극",
+      "grade": "12세이상관람가",
+      "id": "seoul-spring-2023",
+      "linkUrl": "",
+      "long": "1979년 12월 12일 저녁부터 이튿날 새벽까지, 신군부 세력의 군사반란과 이를 막으려는 이들의 대립을 9시간의 흐름으로 담아낸 김성수 감독의 작품입니다. 누적 관객 약 1,313만 명으로 2023년 한국영화 흥행 1위를 기록했습니다.",
+      "poster": "assets/movie-seoul-spring-2023.jpg",
+      "releaseDate": "2023.11.22",
+      "runtime": "141분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "epic"
+      ],
+      "subtitle": "12.12: The Day",
+      "title": "서울의 봄"
+    },
+    {
+      "cast": [
+        "최민식",
+        "류승룡",
+        "조진웅"
+      ],
+      "desc": "12척의 배로 330여 척의 왜군 함대에 맞선 이순신의 명량해전.",
+      "director": "김한민",
+      "genre": "history",
+      "genreLabel": "액션 · 사극",
+      "grade": "15세이상관람가",
+      "id": "myeongryang-2014",
+      "linkUrl": "",
+      "long": "정유재란 초반, 누명을 쓰고 파면됐다가 삼도수군통제사로 복귀한 이순신이 단 12척의 판옥선으로 명량해전에서 왜군 함대에 맞서는 이야기입니다. 김한민 감독의 2014년 작품으로 누적 관객 약 1,761만 명, 국내 상영 영화 역대 최다 관객 기록을 세웠습니다.",
+      "poster": "assets/movie-myeongryang-2014.jpg",
+      "releaseDate": "2014.07.30",
+      "runtime": "128분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "epic",
+        "classic"
+      ],
+      "subtitle": "The Admiral: Roaring Currents",
+      "title": "명량"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "조승우",
+        "백윤식"
+      ],
+      "desc": "정치 깡패와 검사, 언론인이 얽힌 권력 비리를 파헤치는 정치 스릴러.",
+      "director": "우민호",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "inside-men-2015",
+      "linkUrl": "",
+      "long": "윤태호 작가의 웹툰을 원작으로, 버려진 정치 깡패 안상구와 출세를 꿈꾸는 검사 우장훈, 권력의 설계자 이강희가 얽히며 대한민국 권력층의 비리를 드러내는 이야기입니다. 우민호 감독의 2015년 작품으로, 180분 감독판 〈내부자들: 디 오리지널〉까지 합쳐 약 915만 관객을 모았습니다.",
+      "poster": "assets/movie-inside-men-2015.jpg",
+      "releaseDate": "2015.11.19",
+      "runtime": "130분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Inside Men",
+      "title": "내부자들"
+    },
+    {
+      "cast": [
+        "유호정",
+        "심은경",
+        "진희경",
+        "강소라"
+      ],
+      "desc": "25년 만에 다시 모인 여고 시절 일곱 친구 '써니'의 우정 이야기.",
+      "director": "강형철",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "sunny-2011",
+      "linkUrl": "",
+      "long": "중년이 된 나미가 시한부 선고를 받은 옛 친구 춘화의 부탁으로 여고 시절 일곱 친구 '써니' 멤버들을 찾아 나서는 이야기로, 1980년대 학창 시절과 현재를 오가며 우정과 청춘을 그립니다. 강형철 감독의 2011년 작품으로 약 745만 관객을 모았습니다.",
+      "poster": "assets/movie-sunny-2011.jpg",
+      "releaseDate": "2011.05.04",
+      "runtime": "124분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "healing",
+        "music"
+      ],
+      "subtitle": "Sunny",
+      "title": "써니"
+    },
+    {
+      "cast": [
+        "조승우",
+        "김혜수",
+        "백윤식",
+        "유해진"
+      ],
+      "desc": "화투판에 뛰어든 청년 고니가 최고의 타짜로 성장하는 범죄 드라마.",
+      "director": "최동훈",
+      "genre": "drama",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "tazza-2006",
+      "linkUrl": "",
+      "long": "허영만·김세영의 만화를 원작으로, 노름판에서 전 재산을 잃은 고니가 전설의 타짜 평경장을 스승으로 삼아 도박의 세계에 발을 들이고 정마담, 아귀와 얽히는 이야기입니다. 최동훈 감독의 2006년 작품으로 약 685만 관객을 기록했습니다.",
+      "poster": "assets/movie-tazza-2006.jpg",
+      "releaseDate": "2006.09.28",
+      "runtime": "139분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "classic"
+      ],
+      "subtitle": "Tazza: The High Rollers",
+      "title": "타짜"
+    },
+    {
+      "cast": [
+        "류승룡",
+        "갈소원",
+        "박신혜",
+        "오달수"
+      ],
+      "desc": "억울하게 수감된 아빠와 7번방 동료들이 만든 기적 같은 선물.",
+      "director": "이환경",
+      "genre": "drama",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "miracle-cell7-2013",
+      "linkUrl": "",
+      "long": "누명을 쓰고 교도소 7번방에 들어간 딸바보 아빠 용구와, 그를 위해 딸 예승이를 몰래 방에 들이는 동료 수감자들의 이야기입니다. 이환경 감독의 2013년 작품으로 약 1,281만 관객을 기록한 천만 영화입니다.",
+      "poster": "assets/movie-miracle-cell7-2013.jpg",
+      "releaseDate": "2013.01.23",
+      "runtime": "127분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Miracle in Cell No. 7",
+      "title": "7번방의 선물"
+    },
+    {
+      "cast": [
+        "최민식",
+        "하정우",
+        "조진웅",
+        "마동석"
+      ],
+      "desc": "1980년대 부산, 비리 세관원과 조직 보스의 의리와 배신.",
+      "director": "윤종빈",
+      "genre": "drama",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "nameless-gangster-2012",
+      "linkUrl": "",
+      "long": "1982년 부산을 배경으로, 해고 위기에 몰린 비리 세관공무원 최익현이 부산 최대 조직의 보스 최형배와 손잡고 뒷세계에서 세력을 넓혀 가다 1990년 '범죄와의 전쟁' 선포와 함께 몰락하는 이야기입니다. 윤종빈 감독의 2012년 작품으로 약 472만 관객을 기록했습니다.",
+      "poster": "assets/movie-nameless-gangster-2012.jpg",
+      "releaseDate": "2012.02.02",
+      "runtime": "133분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "classic"
+      ],
+      "subtitle": "Nameless Gangster: Rules of the Time",
+      "title": "범죄와의 전쟁: 나쁜놈들 전성시대"
     }
   ],
   "actors": [
