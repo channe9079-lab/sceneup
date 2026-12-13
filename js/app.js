@@ -571,7 +571,7 @@
     '찜 목록에서 제거했습니다.':['Removed from your saved list.','保存リストから削除しました。'],
     '찜 목록에 추가했습니다.':['Added to your saved list.','保存リストに追加しました。'],
     '로그아웃되었습니다.':['You have been logged out.','ログアウトしました。'],
-    '정말 로그아웃할까요?':['Are you sure you want to log out?','本当にログアウトしますか？'],
+    '로그아웃하시나요?':['Do you want to log out?','ログアウトしますか？'],
     '명':[' people','名'], '개':['','件'], '편':[' works','作品'], '건':[' items','件'],
     '전체 연도':['All years','全年'], '공연 예정':['Upcoming','公演予定'], '공연 중':['Now playing','公演中'],
     '공연 종료':['Ended','公演終了'], '개봉 예정':['Coming soon','公開予定'], '상영 중':['Now showing','上映中'],
@@ -772,7 +772,7 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132210`;
+      script.src = `${base}js/i18n-content.js?v=202612132225`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -4339,10 +4339,42 @@
     if (dbAvailable()) dbPush(DB.signOut());
     toast('로그아웃되었습니다.'); refreshDynamic(); rerenderAfterSync();
   }
+  // 브라우저 기본 confirm()은 인앱 웹뷰 등에서 뜨지 않고 바로 통과될 수 있어,
+  // 화면 안에 직접 확인 창을 띄웁니다. [로그아웃] 버튼을 눌러야만 로그아웃됩니다.
   function confirmLogout() {
     if (!getUser()) return;
-    if (!confirm(i18nTranslateText('정말 로그아웃할까요?'))) return;
-    logout();
+    let overlay = $('#logoutConfirmOverlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'logoutConfirmOverlay';
+      overlay.className = 'overlay logout-confirm-overlay';
+      overlay.setAttribute('role', 'alertdialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', '로그아웃 확인');
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeLogoutConfirm(); });
+    }
+    overlay.innerHTML = `<div class="modal-card logout-confirm-card">
+      <p class="eyebrow">scene up</p>
+      <h2>${esc(i18nTranslateText('로그아웃하시나요?'))}</h2>
+      <div class="logout-confirm-actions">
+        <button class="btn btn-ghost" type="button" id="logoutCancelBtn">${esc(i18nTranslateText('취소'))}</button>
+        <button class="btn btn-purple" type="button" id="logoutConfirmBtn">${esc(i18nTranslateText('로그아웃'))}</button>
+      </div>
+    </div>`;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('#logoutCancelBtn').addEventListener('click', closeLogoutConfirm);
+    $('#logoutConfirmBtn').addEventListener('click', () => {
+      closeLogoutConfirm();
+      logout();
+    });
+    // 실수로 Enter를 눌러 로그아웃되지 않도록 취소 버튼에 먼저 포커스를 둡니다.
+    setTimeout(() => $('#logoutCancelBtn')?.focus(), 50);
+  }
+  function closeLogoutConfirm() {
+    $('#logoutConfirmOverlay')?.classList.remove('open');
+    if (!$$('.overlay.open').length) document.body.style.overflow = '';
   }
 
   // 최근 검색어는 회원별로 나눠 저장합니다. 비로그인은 이 브라우저(guest) 기준입니다.
