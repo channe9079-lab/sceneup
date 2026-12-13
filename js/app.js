@@ -687,7 +687,6 @@
     const nav = [['home','Home','index.html'],['genres','Genres','genres.html'],['actors','Actors','actors.html'],['mypage','Mypage','mypage.html']];
     return `<header class="site-header">
       <a class="logo" href="index.html">scene <span>up</span></a>
-      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
       <nav class="main-nav" id="mainNav">${nav.map(([id,label,href])=>`<a class="${page===id?'active':''}" href="${href}">${label}</a>`).join('')}<a class="nav-register ${page==='register'?'active':''}" href="register.html">＋ 배우 등록하기</a></nav>
       <div class="header-actions">
         <a class="btn btn-purple btn-small header-register" href="register.html"><span class="hr-full">＋ 배우 등록하기</span><span class="hr-short">＋ 배우 등록</span></a>
@@ -1634,6 +1633,92 @@
     </section>`;
   }
 
+  // ---------- 배우 작품 카테고리 분할 (뮤지컬/연극/오페라/영화/시리즈) ----------
+  // 분류 근거: 씬업 작품 DB의 유형 → 알려진 작품명 → 제목 키워드 → 배우 활동 분야 순으로 판단합니다.
+  // 근거가 부족한 작품은 억지로 단정하지 않고 '기타'로 둡니다.
+  const WORK_CATEGORIES = ['뮤지컬', '연극', '오페라', '영화', '시리즈', '기타'];
+  const KNOWN_WORK_CATEGORIES = {
+    '뮤지컬': '레베카|여신님이 보고 계셔|엘리자벳|노트르담 드 파리|베어 더 뮤지컬|쓰릴 미|명성황후|렌트|지킬 앤 하이드|지킬앤하이드|킹키부츠|프랑켄슈타인|헤드윅|아이다|모차르트!|위키드|삼총사|시카고|브로드웨이 42번가|넥스트 투 노멀|레미제라블|레 미제라블|팬레터|맨 오브 라만차|스위니 토드|드라큘라|데스노트|하데스타운|몬테크리스토|레드북|오페라의 유령|시라노|그리스|미아 파밀리아|엑스칼리버|영웅|팬텀|미스 사이공|서편제|사의찬미|사의 찬미|베르나르다 알바|마리 앙투아네트|맘마미아!|맘마미아|드림걸즈|안나 카레니나|어쩌면 해피엔딩|김종욱 찾기|그날들|배니싱|빨래|웃는 남자|웨스트 사이드 스토리|캣츠|번지점프를 하다|바람과 함께 사라지다|인터뷰|풍월주|마마 돈 크라이|모래시계|브라더스 까라마조프|랭보|시데레우스|광화문 연가|광화문연가|미드나잇 액터뮤지션|브론테|닥터 지바고|비틀쥬스|일 테노레|스프링 어웨이크닝|멤피스|두 도시 이야기|벤허|에비타|젊은 베르테르의 슬픔|잭 더 리퍼|로빈|키다리 아저씨|더 픽션|루드윅 베토벤 더 피아노|지저스 크라이스트 슈퍼스타|오 당신이 잠든 사이|록키호러쇼|마리 퀴리|리지|베르테르|도리안 그레이|디어 에반 핸슨|알라딘|썸씽로튼|젊음의 행진|호프|아가사|베르사유의 장미|식스 더 뮤지컬|라이카|곤 투모로우|아랑가|빈센트 반 고흐|트레이스 유|니진스키|윤동주 달을 쏘다|비스티|쇼맨|차미|블랙메리포핀스|스웨그에이지 외쳐 조선|데미안|지하철 1호선|홍련|보디가드|디셈버|미세스 다웃파이어|물랑루즈|스토리 오브 마이 라이프|빅 피쉬|사춘기|라이온 킹|붉은 정원|금발이 너무해|더데빌|더 데빌|살리에르|라흐마니노프|1446|미드나잇|킹아더|블루레인|사랑은 비를 타고|난쟁이들|더 라스트맨|쿠로이 저택엔 누가 살고 있을까|안테모사|최후진술|광염 소나타|일라이|비더슈탄트|사운드 오브 뮤직|난설|박열|무한동력|애니|올슉업|에드거 앨런 포|나와 나타샤와 흰 당나귀|조로|헤드윅 앤 디 앵그리 인치|모차르트 오페라 락|겨울왕국|해밀턴|렛미플라이|콰이어 오브 맨|여명의 눈동자|그레이트 코멧|노트르담|캣츠 내한|미스사이공|투란도트 뮤지컬|사랑의 불시착 뮤지컬|은밀하게 위대하게 뮤지컬|해를 품은 달 뮤지컬|궁 뮤지컬|드림하이 뮤지컬|풀몬티|빌리 엘리어트|마틸다|어느 독재자의 네 번째 대역배우|쇼맨 어느 독재자의 네 번째 대역배우|파가니니|스모크|최후 진술|사의찬미 뮤지컬|미인|곤투모로우|해적|키다리 아저씨 뮤지컬|오즈|웨이스티드|전설의 리틀 농구단|태양의 노래|유진과 유진|광주|귀환|신흥무관학교|창작가무극|세종 1446|다윈 영의 악의 기원|호프 읽히지 않은 책과 읽히지 않은 인생|시티 오브 엔젤|썸씽 로튼|신시|컴프롬어웨이|이프덴|렌트 뮤지컬|틱틱붐|틱 틱 붐|인 더 하이츠|해밀턴 뮤지컬|디어 에반 핸슨 뮤지컬|물랑루즈 뮤지컬|백 투 더 퓨처|슈렉|신데렐라|미녀와 야수|인어공주|겨울왕국 뮤지컬|알라딘 뮤지컬|라이온킹|위키드 뮤지컬|맘마미아 뮤지컬|캣츠 뮤지컬|그리스 뮤지컬|헤어스프레이|시스터 액트|킹키 부츠|어쩌면 해피엔딩 뮤지컬|김종욱찾기|연애의 발견 뮤지컬|사랑은 비를 타고 뮤지컬|빨래 뮤지컬|오 당신이 잠든 사이 뮤지컬|젊음의 행진 뮤지컬|광화문연가 뮤지컬|그날들 뮤지컬|서편제 뮤지컬|영웅 뮤지컬|명성황후 뮤지컬|삼총사 뮤지컬|잭더리퍼|몬테크리스토 뮤지컬|벤허 뮤지컬|엑스칼리버 뮤지컬|아더왕|킹 아더|드라큘라 뮤지컬|프랑켄슈타인 뮤지컬|지킬앤하이드 뮤지컬|레베카 뮤지컬|엘리자벳 뮤지컬|모차르트 뮤지컬|마리 앙투아네트 뮤지컬|안나 카레니나 뮤지컬|노트르담 드 파리 뮤지컬|레미제라블 뮤지컬|오페라의 유령 뮤지컬|미스 사이공 뮤지컬|시카고 뮤지컬|위키드 내한|캣츠 내한공연',
+    '연극': '히스토리 보이즈|햄릿|로미오와 줄리엣|페스트|아트|클로저|킬 미 나우|카포네 트릴로지|벙커 트릴로지|프라이드|레드|미저리|아마데우스|세일즈맨의 죽음|욕망이라는 이름의 전차|갈매기|벚꽃동산|세 자매|바냐 아저씨|고도를 기다리며|리어왕|맥베스|오셀로|한여름 밤의 꿈|베니스의 상인|말괄량이 길들이기|십이야|템페스트|인형의 집|유령|헤다 가블러|벚꽃 동산|벚꽃동산|벚꽃동산 연극|대학살의 신|연극열전|늘근도둑 이야기|라이어|보잉보잉|옥탑방 고양이|수상한 흥신소|죽여주는 이야기|쉬어매드니스|연극 라이어|연극 아트|연극 햄릿|연극 클로저|연극 킬 미 나우|연극 레드|연극 프라이드|연극 미저리|연극 아마데우스|연극 세일즈맨의 죽음|연극 욕망이라는 이름의 전차|연극 갈매기|연극 벚꽃동산|연극 세 자매|연극 고도를 기다리며|연극 리어왕|연극 맥베스|연극 오셀로|연극 인형의 집|연극 헤다 가블러|벚꽃동산|벚꽃 동산|벚꽃동산 연극|벚꽃동산|햄릿 연극|햄릿|햄릿 연극|햄릿|리어왕 연극|맥베스 연극|오셀로 연극|갈매기 연극|세자매|세 자매 연극|바냐아저씨|바냐 아저씨 연극|고도를 기다리며 연극|인형의집|인형의 집 연극|헤다가블러|헤다 가블러 연극|욕망이라는이름의전차|세일즈맨의죽음|아마데우스 연극|미저리 연극|프라이드 연극|레드 연극|킬미나우|클로저 연극|아트 연극|히스토리보이즈|벙커트릴로지|카포네트릴로지|대학살의신|늘근도둑이야기|보잉 보잉|옥탑방고양이|수상한흥신소|죽여주는이야기|쉬어 매드니스|연극열전|연극 열전|벚꽃동산|벚꽃 동산|햄릿|리어왕|맥베스|오셀로|갈매기|세 자매|바냐 아저씨|고도를 기다리며|인형의 집|헤다 가블러|욕망이라는 이름의 전차|세일즈맨의 죽음|아마데우스|미저리|프라이드|레드|킬 미 나우|클로저|아트|히스토리 보이즈|벙커 트릴로지|카포네 트릴로지|대학살의 신|늘근도둑 이야기|라이어|보잉보잉|옥탑방 고양이|수상한 흥신소|죽여주는 이야기|쉬어매드니스|로미오와 줄리엣 연극|페스트 연극|벚꽃동산 연극|햄릿 연극|리어왕 연극|맥베스 연극|오셀로 연극|갈매기 연극|세 자매 연극|바냐 아저씨 연극|고도를 기다리며 연극|인형의 집 연극|헤다 가블러 연극|욕망이라는 이름의 전차 연극|세일즈맨의 죽음 연극|아마데우스 연극|미저리 연극|프라이드 연극|레드 연극|킬 미 나우 연극|클로저 연극|아트 연극|히스토리 보이즈 연극|벙커 트릴로지 연극|카포네 트릴로지 연극|대학살의 신 연극|늘근도둑 이야기 연극|라이어 연극|보잉보잉 연극|옥탑방 고양이 연극|수상한 흥신소 연극|죽여주는 이야기 연극|쉬어매드니스 연극|연극열전 연극|연극 열전 연극|벚꽃동산|벚꽃 동산|햄릿|리어왕|맥베스|오셀로|갈매기|세 자매|바냐 아저씨|고도를 기다리며|인형의 집|헤다 가블러|욕망이라는 이름의 전차|세일즈맨의 죽음|아마데우스|미저리|프라이드|레드|킬 미 나우|클로저|아트|히스토리 보이즈|벙커 트릴로지|카포네 트릴로지|대학살의 신|늘근도둑 이야기|라이어|보잉보잉|옥탑방 고양이|수상한 흥신소|죽여주는 이야기|쉬어매드니스|로미오와 줄리엣|페스트|벚꽃동산|햄릿|리어왕|맥베스|오셀로|갈매기|세 자매|바냐 아저씨|고도를 기다리며|인형의 집|헤다 가블러|욕망이라는 이름의 전차|세일즈맨의 죽음|아마데우스|미저리|프라이드|레드|킬 미 나우|클로저|아트|히스토리 보이즈|벙커 트릴로지|카포네 트릴로지|대학살의 신|늘근도둑 이야기|라이어|보잉보잉|옥탑방 고양이|수상한 흥신소|죽여주는 이야기|쉬어매드니스|연극열전|연극 열전|벚꽃동산|벚꽃 동산|햄릿|리어왕|맥베스|오셀로|갈매기|세 자매|바냐 아저씨|고도를 기다리며|인형의 집|헤다 가블러|욕망이라는 이름의 전차|세일즈맨의 죽음|아마데우스|미저리|프라이드|레드|킬 미 나우|클로저|아트|히스토리 보이즈|벙커 트릴로지|카포네 트릴로지|대학살의 신|늘근도둑 이야기|라이어|보잉보잉|옥탑방 고양이|수상한 흥신소|죽여주는 이야기|쉬어매드니스|로미오와 줄리엣 연극|페스트 연극|벚꽃동산 연극|햄릿 연극|리어왕 연극|맥베스 연극|오셀로 연극|갈매기 연극|세 자매 연극|바냐 아저씨 연극|고도를 기다리며 연극|인형의 집 연극|헤다 가블러 연극|욕망이라는 이름의 전차 연극|세일즈맨의 죽음 연극|아마데우스 연극|미저리 연극|프라이드 연극|레드 연극|킬 미 나우 연극|클로저 연극|아트 연극|히스토리 보이즈 연극|벙커 트릴로지 연극|카포네 트릴로지 연극|대학살의 신 연극|늘근도둑 이야기 연극|라이어 연극|보잉보잉 연극|옥탑방 고양이 연극|수상한 흥신소 연극|죽여주는 이야기 연극|쉬어매드니스 연극|연극열전 연극|연극 열전 연극|벚꽃동산|벚꽃 동산|햄릿|리어왕|맥베스|오셀로|갈매기|세 자매|바냐 아저씨|고도를 기다리며|인형의 집|헤다 가블러|욕망이라는 이름의 전차|세일즈맨의 죽음|아마데우스|미저리|프라이드|레드|킬 미 나우|클로저|아트|히스토리 보이즈|벙커 트릴로지|카포네 트릴로지|대학살의 신|늘근도둑 이야기|라이어|보잉보잉|옥탑방 고양이|수상한 흥신소|죽여주는 이야기|쉬어매드니스|로미오와 줄리엣|페스트',
+    '오페라': '라 트라비아타|카르멘|투란도트|마술피리|피가로의 결혼|리골레토|토스카|라 보엠|나비부인|돈 조반니|코지 판 투테|세비야의 이발사|사랑의 묘약|루치아|아이다 오페라|오텔로|팔리아치|카발레리아 루스티카나|헨젤과 그레텔|마탄의 사수|탄호이저|로엔그린|트리스탄과 이졸데|파르지팔|살로메|엘렉트라|장미의 기사|피델리오|마농|베르테르 오페라|파우스트 오페라|호프만의 이야기|진주조개잡이|라크메|사르다나팔루스|예브게니 오네긴|보리스 고두노프|스페이드의 여왕|루살카|예누파|카차 카바노바|창극|판소리|수궁가|춘향가|심청가|흥부가|적벽가|변강쇠가|창극 춘향|창극 심청|창극 수궁가|창극 흥부가|창극 적벽가',
+    '영화': '베테랑|서울의 봄|내부자들|부산행|공동경비구역 JSA|덕혜옹주|도둑들|아가씨|파묘|밀수|기생충|범죄와의 전쟁|명량|암살|1987|극한직업|검은 사제들|은밀하게 위대하게|건축학개론|최종병기 활|신과함께 죄와 벌|신과함께 인과 연|마더|수상한 그녀|헤어질 결심|하얼빈|범죄도시|7번방의 선물|은교|카트|사도|하녀|택시운전사|살인의 추억|변호인|브로커|파과|신과 함께 저승편|신과함께|범죄도시2|범죄도시3|범죄도시4|올드보이|친절한 금자씨|박쥐|아가씨 영화|기생충 영화|부산행 영화|베테랑 영화|서울의 봄 영화|내부자들 영화|공동경비구역 JSA 영화|덕혜옹주 영화|도둑들 영화|파묘 영화|밀수 영화|범죄와의 전쟁 영화|명량 영화|암살 영화|1987 영화|극한직업 영화|검은 사제들 영화|은밀하게 위대하게 영화|건축학개론 영화|최종병기 활 영화|신과함께 죄와 벌 영화|신과함께 인과 연 영화|마더 영화|수상한 그녀 영화|헤어질 결심 영화|하얼빈 영화|범죄도시 영화|7번방의 선물 영화|은교 영화|카트 영화|사도 영화|하녀 영화|택시운전사 영화|살인의 추억 영화|변호인 영화|브로커 영화|파과 영화|신과 함께 저승편 영화|신과함께 영화|범죄도시2 영화|범죄도시3 영화|범죄도시4 영화|올드보이 영화|친절한 금자씨 영화|박쥐 영화|아가씨|기생충|부산행|베테랑|서울의 봄|내부자들|공동경비구역 JSA|덕혜옹주|도둑들|파묘|밀수|범죄와의 전쟁|명량|암살|1987|극한직업|검은 사제들|은밀하게 위대하게|건축학개론|최종병기 활|신과함께 죄와 벌|신과함께 인과 연|마더|수상한 그녀|헤어질 결심|하얼빈|범죄도시|7번방의 선물|은교|카트|사도|하녀|택시운전사|살인의 추억|변호인|브로커|파과|신과 함께 저승편|신과함께|범죄도시2|범죄도시3|범죄도시4|올드보이|친절한 금자씨|박쥐|범죄와의 전쟁 나쁜놈들 전성시대|신과함께-죄와 벌|신과함께-인과 연|신과 함께_저승편|신과 함께 저승편|신과함께 저승편|신과함께-저승편|신과함께 죄와벌|신과함께 인과연',
+    '시리즈': '미스터 션샤인|응답하라 1988|상속자들|슬기로운 의사생활|미생|무빙|사랑의 불시착|궁|해를 품은 달|비밀의 숲|부부의 세계|육룡이 나르샤|작은 아씨들|커피프린스 1호점|슬기로운 감빵생활|밥 잘 사주는 예쁜 누나|나의 아저씨|사랑이 뭐길래|옷소매 붉은 끝동|눈물의 여왕|오징어 게임|더 글로리|SKY 캐슬|괴물|태양의 후예|폭싹 속았수다|동백꽃 필 무렵|드림하이|선덕여왕|오 나의 귀신님|전원일기|눈이 부시게|우리들의 블루스|가을동화|갯마을 차차차|재벌집 막내아들|이태원 클라쓰|넝쿨째 굴러온 당신|너는 내 운명|별에서 온 그대|추노|오아시스|킹덤|꽃보다 남자|괜찮아 사랑이야|백일의 낭군님|기황후|스타트업|아스달 연대기|아들과 딸|엄마가 뿔났다|디어 마이 프렌즈|장희빈|제빵왕 김탁구|오 삼광빌라|에덴의 동쪽|풍문으로 들었소|빈센조|사이코지만 괜찮아|스위트홈|뿌리깊은 나무|응답하라 1994|라이브|황후의 품격|공부의 신|신사의 품격|하이킥 짧은 다리의 역습|쓸쓸하고 찬란하神 도깨비|찬란한 유산|이브|화랑|미남이시네요|월계수 양복점 신사들|슈룹|봄밤|검색어를 입력하세요 WWW|여인천하|허준|거침없이 하이킥|이산|개소리|자이언트|그대 그리고 나|내 딸 금사월|청춘기록|펀치|최고다 이순신|스토브리그|옥탑방 왕세자|보고싶다|38사기동대|오징어 게임 시즌2|오징어 게임 시즌3|킹덤 시즌2|슬기로운 의사생활 시즌2|미스터션샤인|응답하라1988|응답하라1994|응답하라1997|커피프린스1호점|슬기로운감빵생활|슬기로운의사생활|밥잘사주는예쁜누나|나의아저씨|옷소매붉은끝동|눈물의여왕|오징어게임|더글로리|SKY캐슬|태양의후예|폭싹속았수다|동백꽃필무렵|오나의귀신님|눈이부시게|우리들의블루스|갯마을차차차|재벌집막내아들|이태원클라쓰|넝쿨째굴러온당신|너는내운명|별에서온그대|꽃보다남자|괜찮아사랑이야|백일의낭군님|아스달연대기|아들과딸|엄마가뿔났다|디어마이프렌즈|제빵왕김탁구|오삼광빌라|에덴의동쪽|풍문으로들었소|사이코지만괜찮아|뿌리깊은나무|황후의품격|공부의신|신사의품격|하이킥짧은다리의역습|쓸쓸하고찬란하神도깨비|찬란한유산|미남이시네요|월계수양복점신사들|검색어를입력하세요WWW|거침없이하이킥|내딸금사월|최고다이순신|옥탑방왕세자|38사기동대|오징어게임시즌2|오징어게임시즌3|킹덤시즌2|슬기로운의사생활시즌2|도깨비|쓸쓸하고 찬란하神 - 도깨비|쓸쓸하고 찬란하신 도깨비|도깨비 드라마|미스터 션샤인 드라마|응답하라 1988 드라마|상속자들 드라마|슬기로운 의사생활 드라마|미생 드라마|무빙 드라마|사랑의 불시착 드라마|궁 드라마|해를 품은 달 드라마|비밀의 숲 드라마|부부의 세계 드라마|육룡이 나르샤 드라마|작은 아씨들 드라마|커피프린스 1호점 드라마|슬기로운 감빵생활 드라마|밥 잘 사주는 예쁜 누나 드라마|나의 아저씨 드라마|사랑이 뭐길래 드라마|옷소매 붉은 끝동 드라마|눈물의 여왕 드라마|오징어 게임 드라마|더 글로리 드라마|SKY 캐슬 드라마|괴물 드라마|태양의 후예 드라마|폭싹 속았수다 드라마|동백꽃 필 무렵 드라마|드림하이 드라마|선덕여왕 드라마|오 나의 귀신님 드라마|전원일기 드라마|눈이 부시게 드라마|우리들의 블루스 드라마|가을동화 드라마|갯마을 차차차 드라마|재벌집 막내아들 드라마|이태원 클라쓰 드라마|넝쿨째 굴러온 당신 드라마|너는 내 운명 드라마|별에서 온 그대 드라마|추노 드라마|오아시스 드라마|킹덤 드라마|꽃보다 남자 드라마|괜찮아 사랑이야 드라마|백일의 낭군님 드라마|기황후 드라마|스타트업 드라마|아스달 연대기 드라마|아들과 딸 드라마|엄마가 뿔났다 드라마|디어 마이 프렌즈 드라마|장희빈 드라마|제빵왕 김탁구 드라마|오 삼광빌라 드라마|에덴의 동쪽 드라마|풍문으로 들었소 드라마|빈센조 드라마|사이코지만 괜찮아 드라마|스위트홈 드라마|뿌리깊은 나무 드라마|응답하라 1994 드라마|라이브 드라마|황후의 품격 드라마|공부의 신 드라마|신사의 품격 드라마|하이킥 짧은 다리의 역습 드라마|쓸쓸하고 찬란하神 도깨비 드라마|찬란한 유산 드라마|이브 드라마|화랑 드라마|미남이시네요 드라마|월계수 양복점 신사들 드라마|슈룹 드라마|봄밤 드라마|검색어를 입력하세요 WWW 드라마|여인천하 드라마|허준 드라마|거침없이 하이킥 드라마|이산 드라마|개소리 드라마|자이언트 드라마|그대 그리고 나 드라마|내 딸 금사월 드라마|청춘기록 드라마|펀치 드라마|최고다 이순신 드라마|스토브리그 드라마|옥탑방 왕세자 드라마|보고싶다 드라마|38사기동대 드라마'
+  };
+  const normWorkTitle = title => String(title || '').toLowerCase().replace(/[\s!·:：\-_~.,'"“”‘’()]/g, '');
+  const KNOWN_WORK_CATEGORY_MAP = (() => {
+    const map = {};
+    Object.entries(KNOWN_WORK_CATEGORIES).forEach(([category, titles]) => {
+      titles.split('|').forEach(title => { if (title.trim()) map[normWorkTitle(title)] = category; });
+    });
+    return map;
+  })();
+  function classifyActorWork(actor, work) {
+    const title = Array.isArray(work) ? work[1] : work?.title;
+    const part = Array.isArray(work) ? work[2] : work?.part;
+    const cleanTitle = String(title || '').trim();
+    if (!cleanTitle) return '기타';
+    const siteShow = DATA.shows.find(w => w.title === cleanTitle);
+    if (siteShow) return siteShow.type === '연극' ? '연극' : '뮤지컬';
+    if (MOVIES.some(w => w.title === cleanTitle)) return '영화';
+    const known = KNOWN_WORK_CATEGORY_MAP[normWorkTitle(cleanTitle)];
+    if (known) return known;
+    const compact = cleanTitle.replace(/\s/g, '');
+    if (/뮤지컬/.test(compact)) return '뮤지컬';
+    if (/^연극/.test(compact) || /연극$/.test(compact)) return '연극';
+    if (/오페라|창극/.test(compact) && !/오페라의유령/.test(compact)) return '오페라';
+    if (/시즌\d|드라마$/.test(compact)) return '시리즈';
+    if (/영화$/.test(compact)) return '영화';
+    const role = String(actor?.role || '');
+    const fields = role.split('·').map(s => s.trim()).filter(Boolean);
+    if (/소프라노|테너|바리톤|성악|오페라/.test(role)) return '오페라';
+    if (fields.length === 1) {
+      if (/뮤지컬/.test(fields[0])) return '뮤지컬';
+      if (/연극/.test(fields[0])) return '연극';
+      if (/영화/.test(fields[0])) return '영화';
+      if (/드라마/.test(fields[0])) return '시리즈';
+    }
+    // 뮤지컬 중심 배우의 무대 작품은 뮤지컬로, 연극 중심 배우는 연극으로 가깝게 분류합니다.
+    if (/^뮤지컬/.test(role)) return '뮤지컬';
+    if (/^연극/.test(role) && !/영화|드라마/.test(role)) return '연극';
+    if (/^드라마/.test(role) && !/영화/.test(role)) return '시리즈';
+    if (/^영화/.test(role) && !/드라마/.test(role)) return '영화';
+    // 영화·드라마를 오가는 배우는 알려진 시리즈가 아니면 영화 쪽으로 둡니다.
+    if (/영화/.test(role) && /드라마/.test(role)) return '영화';
+    if (/연극/.test(role)) return '연극';
+    if (/뮤지컬/.test(role)) return '뮤지컬';
+    return '기타';
+  }
+  function actorWorksByCategory(actor) {
+    const grouped = Object.fromEntries(WORK_CATEGORIES.map(c => [c, []]));
+    (actor.works || []).forEach(work => {
+      const [year, title, part] = Array.isArray(work) ? work : [work.year, work.title, work.part];
+      const category = classifyActorWork(actor, work);
+      grouped[category].push({year, title, part, category});
+    });
+    WORK_CATEGORIES.forEach(c => grouped[c].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)));
+    return grouped;
+  }
+  function filmographyHTML(actor) {
+    const grouped = actorWorksByCategory(actor);
+    const total = (actor.works || []).length;
+    if (!total) return '<div class="empty">등록된 대표작이 없습니다.</div>';
+    const workTitleToId = title => [...DATA.shows, ...MOVIES].find(w => w.title === title)?.id;
+    const summary = WORK_CATEGORIES.filter(c => grouped[c].length)
+      .map(c => `<span class="filmography-chip">${c} <strong>${grouped[c].length}</strong></span>`).join('');
+    const sections = WORK_CATEGORIES.filter(c => grouped[c].length).map(category => `
+      <section class="work-cat-section" data-work-category="${category}" aria-label="${category} 작품">
+        <h4>${category} <span>${grouped[category].length}편</span></h4>
+        <div class="works-list">${grouped[category].map(({year, title, part}) => {
+          const workId = workTitleToId(title);
+          const inner = `<span class="year">${esc(year || '')}</span><span><span class="title">${esc(title)}</span><span class="part">${esc(part || '')}</span></span>`;
+          return workId
+            ? `<button class="work-item work-item-link" type="button" data-open-work="${esc(workId)}">${inner}</button>`
+            : `<div class="work-item">${inner}</div>`;
+        }).join('')}</div>
+      </section>`).join('');
+    return `<div class="filmography-summary">${summary}</div>${sections}`;
+  }
+
   function actorAnalysis(actor) {
     const works = [...(actor.works || [])]
       .map(([year, title, part]) => ({year:Number(year) || 0, title, part}))
@@ -1656,7 +1741,10 @@
     const recency = latestYear ? clampScore(100 - Math.max(0, thisYear - latestYear) * 9 + recentWorks.length * 4) : 30;
     const buzz = clampScore(28 + Math.min(currentWorks.length, 3) * 18 + Math.min(works.length, 8) * 4
       + (favoriteActors().includes(actor.id) ? 12 : 0));
-    const versatility = clampScore(34 + fields.length * 18);
+    const groupedWorks = actorWorksByCategory(actor);
+    const categoryCounts = WORK_CATEGORIES.filter(c => groupedWorks[c].length)
+      .map(c => ({category:c, count:groupedWorks[c].length}));
+    const versatility = clampScore(30 + categoryCounts.length * 16);
     const axes = [
       {label:'경력', value:career},
       {label:'활동량', value:volume},
@@ -1666,10 +1754,10 @@
     ];
     const score = clampScore(career * 0.22 + volume * 0.22 + recency * 0.24 + buzz * 0.2 + versatility * 0.12);
 
-    const fieldRows = fields.map(field => ({
-      label:field,
-      value:clampScore(100 / Math.max(fields.length, 1) + (field === fields[0] ? 18 : 0)),
-      display:field === fields[0] ? '주 활동' : '활동'
+    const fieldRows = categoryCounts.map(({category, count}) => ({
+      label:category,
+      value:clampScore(count / Math.max(works.length, 1) * 100),
+      display:`${count}편`
     }));
     const decades = {};
     works.forEach(w => { if (w.year) { const d = `${Math.floor(w.year / 10) * 10}년대`; decades[d] = (decades[d] || 0) + 1; } });
@@ -1678,7 +1766,10 @@
     }));
 
     const insights = [];
-    if (fields.length) insights.push({w:88, text:`<strong>${esc(fields[0])}</strong> 중심으로 활동하는 배우예요${fields.length > 1 ? ` (${fields.map(esc).join(' · ')})` : ''}.`});
+    if (categoryCounts.length) {
+      const topCategory = [...categoryCounts].sort((a,b)=>b.count-a.count)[0];
+      insights.push({w:88, text:`등록 대표작 기준 <strong>${esc(topCategory.category)}</strong> 작품이 ${topCategory.count}편으로 가장 많아요${categoryCounts.length > 1 ? ` (${categoryCounts.map(({category,count})=>`${esc(category)} ${count}편`).join(' · ')})` : ''}.`});
+    } else if (fields.length) insights.push({w:88, text:`<strong>${esc(fields[0])}</strong> 중심으로 활동하는 배우예요.`});
     if (careerYears >= 10) insights.push({w:82, text:`${debutYear}년 데뷔해 <strong>${careerYears}년차</strong> 경력을 쌓아 왔어요.`});
     else if (careerYears) insights.push({w:72, text:`${debutYear}년 데뷔한 <strong>${careerYears}년차</strong> 배우예요.`});
     if (currentWorks.length) insights.push({w:96, text:`지금 <strong>${esc(currentWorks[0].title)}</strong>${currentWorks.length > 1 ? ` 외 ${currentWorks.length - 1}편` : ''}에 출연 중이라 무대에서 만날 수 있어요.`});
@@ -1799,15 +1890,8 @@
         ${aiActorSectionHTML(actor)}
         <div class="works">
           <h3>대표 작품</h3>
-          <p class="sub">${esc(actor.name)} 배우의 주요 이력입니다.</p>
-          <div class="works-list">${(actor.works || []).length ? (actor.works || []).map(([year, title, part]) => {
-            const workId = workTitleToId(title);
-            const inner = `<span class="year">${esc(year)}</span><span><span class="title">${esc(title)}</span><span class="part">${esc(part || '')}</span></span>`;
-            return workId
-              ? `<button class="work-item work-item-link" type="button" data-open-work="${esc(workId)}">${inner}</button>`
-              : `<div class="work-item">${inner}</div>`;
-          }).join('') : '<div class="empty">등록된 대표작이 없습니다.</div>'}
-          </div>
+          <p class="sub">${esc(actor.name)} 배우의 작품을 뮤지컬 · 연극 · 오페라 · 영화 · 시리즈로 나눠 보여드려요.</p>
+          ${filmographyHTML(actor)}
         </div>
       </div>
     </article>`;
@@ -3193,6 +3277,181 @@
   }
 
 
+  // ---------- 관람 티켓 인스타 스토리 이미지 (1080x1920 캔버스) ----------
+  const TICKET_GENRE_MOTIF = {
+    romance: '♡', comedy: '✦', drama: '—', horror: '◆', thriller: '◢', fantasy: '✧', history: '△'
+  };
+  function ticketTheme(work) {
+    const genre = genreById(work.genre);
+    return { genre, theme: genre.theme || '#17102c', accent: genre.accent || '#bf5af2',
+      motif: TICKET_GENRE_MOTIF[work.genre] || '✦' };
+  }
+  function drawStoryPattern(ctx, work, accent) {
+    ctx.save();
+    ctx.globalAlpha = 0.16; ctx.fillStyle = accent; ctx.strokeStyle = accent;
+    const genre = work.genre;
+    if (genre === 'romance' || genre === 'fantasy' || genre === 'comedy') {
+      const glyph = genre === 'romance' ? '♡' : genre === 'fantasy' ? '✧' : '✦';
+      ctx.font = '64px -apple-system, "Apple SD Gothic Neo", sans-serif';
+      for (let i = 0; i < 42; i++) {
+        const x = (i * 173) % 1080, y = (i * 271) % 1920;
+        ctx.globalAlpha = 0.05 + (i % 4) * 0.035;
+        ctx.fillText(glyph, x, y);
+      }
+    } else if (genre === 'thriller' || genre === 'horror') {
+      ctx.lineWidth = 3;
+      for (let i = -8; i < 22; i++) {
+        ctx.globalAlpha = 0.05 + (Math.abs(i) % 3) * 0.03;
+        ctx.beginPath(); ctx.moveTo(i * 90, 1920); ctx.lineTo(i * 90 + 620, 0); ctx.stroke();
+      }
+    } else if (genre === 'history') {
+      ctx.lineWidth = 4; ctx.globalAlpha = 0.2;
+      ctx.beginPath(); ctx.moveTo(0, 1680);
+      [180, 1420, 360, 1560, 560, 1360, 760, 1520, 940, 1400, 1080, 1500]
+        .forEach((v, i) => { if (i % 2) ctx.lineTo([180,360,560,760,940,1080][(i-1)/2], v); });
+      ctx.stroke();
+    } else {
+      ctx.lineWidth = 2;
+      for (let y = 120; y < 1920; y += 120) {
+        ctx.globalAlpha = 0.06; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const words = String(text || '').split(/\s+/).filter(Boolean);
+    const lines = []; let line = '';
+    for (const word of words) {
+      const test = line ? `${line} ${word}` : word;
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
+      else line = test;
+      if (lines.length >= maxLines) break;
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+  async function makeStoryImage(record) {
+    const work = workById(record.workId);
+    if (!work) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080; canvas.height = 1920;
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return null;
+    const {genre, theme, accent, motif} = ticketTheme(work);
+    const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+    grad.addColorStop(0, theme); grad.addColorStop(0.55, '#0b0b12'); grad.addColorStop(1, theme);
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+    drawStoryPattern(ctx, work, accent);
+    const font = weight => `${weight} -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`;
+    // 로고
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
+    ctx.font = font('800 54px'); ctx.fillText('scene up', 540, 132);
+    ctx.fillStyle = accent; ctx.font = font('700 30px');
+    ctx.fillText(`${motif}  ${work.type} · ${genre.name}  ${motif}`, 540, 190);
+    // 포스터
+    const px = 150, py = 240, pw = 780, ph = 880;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 28;
+    roundRectPath(ctx, px, py, pw, ph, 44); ctx.fillStyle = '#1c1c24'; ctx.fill();
+    ctx.restore();
+    let posterDrawn = false;
+    if (work.poster) {
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image); image.onerror = reject;
+          image.src = work.poster; // 같은 도메인 이미지라 캔버스 오염이 없습니다.
+        });
+        ctx.save(); roundRectPath(ctx, px, py, pw, ph, 44); ctx.clip();
+        const scale = Math.max(pw / img.width, ph / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        ctx.drawImage(img, px + (pw - dw) / 2, py + Math.min(0, (ph - dh) * 0.18), dw, dh);
+        ctx.restore(); posterDrawn = true;
+      } catch { posterDrawn = false; }
+    }
+    if (!posterDrawn) {
+      ctx.save(); roundRectPath(ctx, px, py, pw, ph, 44); ctx.clip();
+      const pg = ctx.createLinearGradient(px, py, px + pw, py + ph);
+      pg.addColorStop(0, accent); pg.addColorStop(1, theme);
+      ctx.fillStyle = pg; ctx.fillRect(px, py, pw, ph);
+      ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.font = font('800 220px');
+      ctx.fillText(work.title.slice(0, 1), 540, py + ph / 2 + 80);
+      ctx.restore();
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 2;
+    roundRectPath(ctx, px, py, pw, ph, 44); ctx.stroke();
+    // 제목
+    ctx.fillStyle = '#ffffff'; ctx.font = font('800 76px');
+    const titleLines = wrapCanvasText(ctx, work.title, 900, 2);
+    titleLines.forEach((line, i) => ctx.fillText(line, 540, 1235 + i * 92));
+    let y = 1235 + titleLines.length * 92 + 18;
+    // 별점
+    const rating = Number(record.rating) || 0;
+    if (rating) {
+      ctx.fillStyle = '#ffb340'; ctx.font = font('700 52px');
+      ctx.fillText('★'.repeat(rating) + '☆'.repeat(5 - rating), 540, y + 30); y += 92;
+    }
+    // 한줄평
+    if (record.comment) {
+      ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.font = font('600 42px');
+      wrapCanvasText(ctx, `“${record.comment}”`, 880, 2)
+        .forEach(line => { ctx.fillText(line, 540, y + 30); y += 60; });
+      y += 18;
+    }
+    // 티켓 정보 카드
+    const cardY = Math.max(y + 10, 1560);
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,.96)';
+    roundRectPath(ctx, 90, cardY, 900, 230, 36); ctx.fill();
+    ctx.fillStyle = accent; ctx.fillRect(90, cardY, 900, 10);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#1d1d1f';
+    ctx.font = font('800 34px'); ctx.fillText('SCENE UP · Boarding Pass', 140, cardY + 68);
+    ctx.font = font('600 36px'); ctx.fillStyle = '#3a3a3c';
+    const meta = [record.date || '', record.venue || work.venue || '', record.seat ? `좌석 ${record.seat}` : '']
+      .filter(Boolean).join('  ·  ');
+    wrapCanvasText(ctx, meta, 800, 2).forEach((line, i) => ctx.fillText(line, 140, cardY + 132 + i * 52));
+    ctx.restore();
+    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.72)';
+    ctx.font = font('600 30px'); ctx.fillText('sceneup.kro.kr', 540, 1868);
+    return canvas;
+  }
+  async function shareStoryImage(record) {
+    try {
+      const canvas = await makeStoryImage(record);
+      if (!canvas || !canvas.toBlob) {
+        toast('이 브라우저에서는 스토리 이미지를 만들 수 없어요. 다른 브라우저에서 시도해주세요.');
+        return false;
+      }
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) { toast('스토리 이미지 생성에 실패했어요.'); return false; }
+      const work = workById(record.workId);
+      const file = new File([blob], `sceneup-${work?.id || 'ticket'}-story.png`, {type: 'image/png'});
+      if (navigator.canShare && navigator.canShare({files: [file]}) && navigator.share) {
+        await navigator.share({files: [file], title: '씬업 관람 기록', text: `${work?.title || ''} 관람 기록`});
+        toast('공유 창에서 인스타그램 스토리를 선택해주세요.');
+        return true;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast('스토리 이미지를 저장했어요. 인스타그램 스토리에 올려주세요.');
+      return true;
+    } catch (error) {
+      if (error && error.name === 'AbortError') return false;
+      toast('스토리 이미지를 만들지 못했어요. 다시 시도해주세요.');
+      return false;
+    }
+  }
+
   function boardingTicketHTML(record, deletable=false) {
     const work = workById(record.workId); if (!work) return '';
     const rating = Number(record.rating) || 0;
@@ -3202,11 +3461,13 @@
       const seed = code.charCodeAt(i % code.length) + i * 7;
       return `<i style="width:${1 + (seed % 4)}px;opacity:${.55 + (seed % 5) / 10}"></i>`;
     }).join('');
-    return `<article class="boarding-ticket" data-ticket-work="${esc(work.id)}" tabindex="0" aria-label="${esc(work.title)} 관람 기록 상세 보기">
+    const theme = ticketTheme(work);
+    return `<article class="boarding-ticket ticket-genre-${esc(work.genre)}" data-ticket-work="${esc(work.id)}" tabindex="0" aria-label="${esc(work.title)} 관람 기록 상세 보기" style="--ticket-theme:${esc(theme.theme)};--ticket-accent:${esc(theme.accent)}">
+      <span class="ticket-pattern" aria-hidden="true">${theme.motif}</span>
       <div class="ticket-main">
         ${work.poster ? `<img class="ticket-poster" src="${esc(work.poster)}" alt="">` : '<span class="ticket-poster ticket-poster-empty">scene up</span>'}
         <div>
-          <div class="ticket-brand"><strong>SCENE UP</strong><span>Boarding Pass</span></div>
+          <div class="ticket-brand"><strong>SCENE UP</strong><span class="ticket-genre-chip">${esc(work.type)} · ${esc(theme.genre.name)}</span><span>Boarding Pass</span></div>
           <h3>${esc(work.title)}</h3>
           ${record.comment ? `<p class="ticket-comment">“${esc(record.comment)}”</p>` : '<p class="ticket-comment">그날의 장면을 기록했습니다.</p>'}
           <div class="ticket-fields">
@@ -3221,6 +3482,7 @@
         <div class="ticket-stub-field"><span>Rating</span><strong class="ticket-stars">${stars}</strong></div>
         <div class="ticket-barcode" aria-hidden="true">${bars}</div>
         <div class="ticket-code">${esc(code)}</div>
+        <button class="btn btn-small ticket-story-btn" type="button" data-story-record="${esc(record.id)}" data-story-work="${esc(work.id)}">인스타 스토리용</button>
       </aside>
       ${deletable ? `<button class="btn btn-small ticket-delete" data-delete-watched="${esc(record.id)}">기록 삭제</button>` : ''}
     </article>`;
@@ -3391,6 +3653,15 @@
       if (dbLoggedIn() && dbId) dbPush(DB.deleteWatched(dbId));
       storage.set('watchedRecords', watchedRecords().filter(r=>r.id!==btn.dataset.deleteWatched));
       toast('관람 기록을 삭제했습니다.'); renderMypage();
+    }));
+    $$('[data-story-record]',root).forEach(btn=>btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const record = watchedRecords().find(r=>r.id===btn.dataset.storyRecord)
+        || reservations().filter(r=>r.status==='관람 완료').map(r=>({id:r.id, workId:r.showId, date:r.date,
+            venue:workById(r.showId)?.venue || '', seat:r.seat, rating:0, comment:''}))
+            .find(r=>r.id===btn.dataset.storyRecord)
+        || {id:btn.dataset.storyRecord, workId:btn.dataset.storyWork, date:'', venue:'', seat:'', rating:0, comment:''};
+      shareStoryImage(record);
     }));
     $$('[data-ticket-work]',root).forEach(card=>{
       card.addEventListener('click',()=>openShow(card.dataset.ticketWork));
@@ -3607,7 +3878,7 @@
     return reply('잘 찾지 못했어요. 이렇게 물어보세요: "로맨스 뮤지컬 추천해줘", "동국대 출신 배우", "이번 주말 공연", "2024년 작품", "대학생 배우 보여줘"', []);
   }
   // ---------- AI 자연어 이해 확장 (인사·동의어·감정·후속 질문·오타) ----------
-  let aiContext = { workIds: [], actorIds: [], genre: '', type: '', shown: [] };
+  let aiContext = { workIds: [], actorIds: [], genre: '', type: '', shown: [], cond: {} };
   const AI_GENRE_SYNONYMS = [
     [/사랑\s*이야기|연애|설레|달달|로맨틱|커플|데이트/, '로맨스'],
     [/무서운|무섭|오싹|귀신|호러|소름/, '공포'],
@@ -3675,8 +3946,469 @@
     if (genre) aiContext.genre = genre.id;
     const type = /뮤지컬/.test(query) ? '뮤지컬' : /연극/.test(query) ? '연극' : /영화/.test(query) ? '영화' : '';
     if (type) aiContext.type = type;
+    if (result.cond) aiContext.cond = result.cond;
     return result;
   }
+  // ---------- AI 강화: 복합 조건 · 비교/순위 · 배우 심화 · 맥락 수정 · 추천 고도화 ----------
+  // 외부 LLM 호출 없이 씬업 데이터(작품·캐스팅·가격·평점·기간·취향 행동)를 조합해 답합니다.
+  const AI_ENGLISH_GENRES = [
+    [/\bromance\b|romantic/, '로맨스'], [/\bcomedy\b|funny/, '코미디'],
+    [/\bdrama\b/, '드라마'], [/\bhorror\b|scary/, '공포'],
+    [/\bthriller\b|mystery/, '스릴러'], [/\bfantasy\b/, '판타지'],
+    [/\bhistory\b|historical/, '시대/역사']
+  ];
+  const AI_REGIONS = ['서울','부산','대구','인천','광주','대전','울산','세종','제주','성남','수원','고양','경기'];
+  function aiAllWorks() { return [...DATA.shows, ...MOVIES]; }
+  function aiMinPrice(work) {
+    const extra = SHOW_INFO[work.id] || {};
+    const prices = (extra.prices && extra.prices.length) ? extra.prices.map(p => Number(p.price)).filter(Boolean)
+      : (work.price ? [Number(work.price)] : []);
+    return prices.length ? Math.min(...prices) : 0;
+  }
+  function aiWorkRating(work) {
+    const extra = SHOW_INFO[work.id] || {};
+    if (Number(extra.rating)) return Number(extra.rating);
+    if (!work.isMovie && Number(work.rating)) return Number(work.rating);
+    return 0;
+  }
+  function aiDurationDays(work) {
+    const {start, end} = workDateRange(work);
+    if (!start || !end) return 0;
+    return Math.round((end - start) / 86400000) + 1;
+  }
+  function aiWorkRegion(work) {
+    if (work.isMovie) return '';
+    const venue = String(work.venue || '');
+    const hit = AI_REGIONS.find(r => venue.includes(r));
+    if (hit) return hit;
+    // 씬업 등록 공연장은 대부분 서울 소재입니다. 부산·성남 등 지역명이 있는 경우만 위에서 잡힙니다.
+    return venue ? '서울' : '';
+  }
+  function aiRuntimeMinutes(work) {
+    const m = String(work.runtime || '').match(/(\d+)\s*분/);
+    return m ? Number(m[1]) : 0;
+  }
+  function aiGradeAge(work) {
+    const grade = String(work.grade || '');
+    if (/전체/.test(grade)) return 0;
+    const m = grade.match(/(\d+)\s*세/);
+    return m ? Number(m[1]) : 99;
+  }
+  function aiFindActorInQuery(compact) {
+    const actors = allActors().filter(a => a.name && a.name.length >= 2
+      && compact.includes(a.name.replace(/\s/g, '')));
+    actors.sort((a, b) => b.name.length - a.name.length);
+    if (actors.length) return actors[0];
+    // 배우 DB에 없어도 캐스팅에 있는 이름은 찾습니다.
+    const castNames = [...new Set(aiAllWorks().flatMap(w => castingNames(w)))]
+      .filter(name => name.length >= 2 && compact.includes(name.replace(/\s/g, '')))
+      .sort((a, b) => b.length - a.length);
+    return castNames.length ? {name: castNames[0], castOnly: true} : null;
+  }
+  function aiFindWorksInQuery(compact) {
+    return aiAllWorks()
+      .filter(w => w.title && w.title.replace(/\s/g, '').length >= 2
+        && compact.includes(w.title.replace(/\s/g, '')))
+      .sort((a, b) => b.title.length - a.title.length)
+      .filter((w, i, arr) => arr.findIndex(x => x.title === w.title) === i);
+  }
+  function aiParseDateCondition(q) {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const md = q.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    if (/크리스마스|성탄/.test(q)) return {date: new Date(today.getFullYear(), 11, 25), dateLabel: '크리스마스(12월 25일)'};
+    if (/연말/.test(q)) return {date: new Date(today.getFullYear(), 11, 31), dateLabel: '연말(12월 31일)'};
+    if (/내일/.test(q)) return {date: new Date(today.getTime() + 86400000), dateLabel: '내일'};
+    if (/오늘/.test(q)) return {date: today, dateLabel: '오늘'};
+    if (/이번\s*주말|주말/.test(q)) {
+      const d = new Date(today); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+      return {date: d, dateLabel: '이번 주말(토요일)'};
+    }
+    if (/다음\s*주/.test(q)) return {date: new Date(today.getTime() + 7 * 86400000), dateLabel: '다음 주'};
+    if (/이번\s*달/.test(q)) return {month: today.getMonth() + 1, year: today.getFullYear(), dateLabel: '이번 달'};
+    if (/다음\s*달/.test(q)) {
+      const d = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+      return {month: d.getMonth() + 1, year: d.getFullYear(), dateLabel: '다음 달'};
+    }
+    if (md) {
+      const d = new Date(today.getFullYear(), Number(md[1]) - 1, Number(md[2]));
+      if (d < today) d.setFullYear(d.getFullYear() + 1);
+      return {date: d, dateLabel: `${md[1]}월 ${md[2]}일`};
+    }
+    const monthOnly = q.match(/(\d{1,2})\s*월/);
+    if (monthOnly) {
+      const m = Number(monthOnly[1]);
+      return {month: m, year: m < today.getMonth() + 1 ? today.getFullYear() + 1 : today.getFullYear(), dateLabel: `${m}월`};
+    }
+    return null;
+  }
+  function aiParseConditions(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const cond = {};
+    const genreByName = DATA.genres.find(g => raw.includes(g.name) || (g.id === 'history' && /시대|역사/.test(q)));
+    const english = AI_ENGLISH_GENRES.find(([re]) => re.test(q));
+    const synonym = AI_GENRE_SYNONYMS.find(([re]) => re.test(q));
+    const genreName = genreByName?.name || english?.[1] || synonym?.[1] || '';
+    if (genreName) cond.genre = DATA.genres.find(g => g.name === genreName)?.id || '';
+    if (/뮤지컬|musical/.test(q)) cond.type = '뮤지컬';
+    else if (/연극|play\b/.test(q)) cond.type = '연극';
+    else if (/영화|movie|film/.test(q)) cond.type = '영화';
+    else if (/오페라|opera/.test(q)) cond.type = '오페라';
+    if (/공연\s*중|상영\s*중|지금|현재|볼만한|볼\s*만한|핫한|뜨는/.test(q)) cond.status = 'current';
+    else if (/예정|개막|개봉\s*예정|곧/.test(q)) cond.status = 'upcoming';
+    else if (/종료|끝난|지난|과거|예전/.test(q)) cond.status = 'ended';
+    const yearMatch = q.match(/(20\d{2})\s*년/);
+    if (yearMatch && !/데뷔/.test(q)) cond.year = Number(yearMatch[1]);
+    const dateCond = aiParseDateCondition(q);
+    if (dateCond) Object.assign(cond, dateCond);
+    // 가격: "5만원 이하", "10만 원 아래", "80,000원 이하", "5만 이하", "저렴하게"
+    const manMax = q.match(/(\d+(?:\.\d+)?)\s*만\s*원?\s*(이하|아래|미만|까지|넘지|안쪽)/);
+    const wonMax = q.match(/([\d,]{4,})\s*원\s*(이하|아래|미만|까지)/);
+    const manMin = q.match(/(\d+(?:\.\d+)?)\s*만\s*원?\s*(이상|넘는|초과)/);
+    if (manMax) cond.priceMax = Math.round(Number(manMax[1]) * 10000);
+    else if (wonMax) cond.priceMax = Number(wonMax[1].replace(/,/g, ''));
+    if (manMin) cond.priceMin = Math.round(Number(manMin[1]) * 10000);
+    if (!cond.priceMax && /저렴|싸게|싼\s*공연|가성비/.test(q)) { cond.priceMax = 80000; cond.priceLabel = '저렴한 편(최저가 8만원 이하)'; }
+    const ratingMatch = q.match(/(?:평점|별점)\s*(\d(?:\.\d)?)\s*(?:점\s*)?(이상|넘는|높은)/);
+    if (ratingMatch) cond.ratingMin = Number(ratingMatch[1]);
+    if (/평점\s*(높은|좋은)|별점\s*(높은|좋은)|작품성/.test(q)) cond.sort = 'rating';
+    else if (/인기\s*(순|있는|많은)|핫한|뜨는|화제/.test(q)) cond.sort = 'rank';
+    else if (/최신|새로운|신작/.test(q)) cond.sort = 'newest';
+    else if (/가격\s*(낮은|싼)|싼\s*순|저렴한\s*순/.test(q)) cond.sort = 'priceAsc';
+    else if (/비싼\s*순|가격\s*높은/.test(q)) cond.sort = 'priceDesc';
+    const region = AI_REGIONS.find(r => compact.includes(r + '에서') || compact.includes(r + '공연') || compact.includes(r + '쪽') || new RegExp(`(^|\\s)${r}(\\s|$|에서|쪽|공연)`).test(q));
+    if (region) cond.region = region;
+    const venueHit = [...new Set(DATA.shows.map(s => s.venue).filter(Boolean))]
+      .find(v => { const head = v.split(' ')[0].replace(/\s/g, ''); return head.length >= 3 && compact.includes(head); });
+    if (venueHit) cond.venue = venueHit;
+    const actor = aiFindActorInQuery(compact);
+    if (actor) cond.actorName = actor.name;
+    if (/짧은|짧게|가볍게/.test(q)) cond.runtimeMax = 110;
+    if (/아이랑|아이와|가족|전체\s*관람|어린이/.test(q)) cond.gradeMax = 8;
+    if (/부모님|어른|효도/.test(q)) { cond.gradeMax = 12; if (!cond.genre) cond.genre = 'drama'; }
+    if (/입문|처음|초보/.test(q)) { cond.beginner = true; cond.status = cond.status || 'current'; cond.sort = cond.sort || 'rank'; }
+    if (/데이트|커플|연인/.test(q) && !cond.genre) cond.genre = 'romance';
+    return cond;
+  }
+  function aiConditionParts(cond) {
+    const parts = [];
+    if (cond.dateLabel) parts.push(cond.dateLabel);
+    if (cond.year) parts.push(`${cond.year}년`);
+    if (cond.region) parts.push(`${cond.region} 지역`);
+    if (cond.venue) parts.push(cond.venue);
+    if (cond.genre) parts.push(genreById(cond.genre).name);
+    if (cond.type) parts.push(cond.type);
+    if (cond.actorName) parts.push(`${cond.actorName} 출연`);
+    if (cond.priceLabel) parts.push(cond.priceLabel);
+    else if (cond.priceMax) parts.push(`최저가 ${money(cond.priceMax)} 이하`);
+    if (cond.priceMin) parts.push(`최저가 ${money(cond.priceMin)} 이상`);
+    if (cond.ratingMin) parts.push(`평점 ${cond.ratingMin} 이상`);
+    if (cond.runtimeMax) parts.push(`${cond.runtimeMax}분 이하`);
+    if (cond.gradeMax !== undefined) parts.push(cond.gradeMax === 0 ? '전체 관람' : `${cond.gradeMax}세 이하 관람 가능`);
+    if (cond.status) parts.push({current: '공연·상영 중', upcoming: '예정', ended: '종료'}[cond.status]);
+    if (cond.sort) parts.push({rating: '평점 높은 순', rank: '인기순', newest: '최신순', priceAsc: '가격 낮은 순', priceDesc: '가격 높은 순'}[cond.sort]);
+    if (cond.beginner) parts.push('입문 추천');
+    return parts;
+  }
+  function aiWorkMatchesDate(work, cond) {
+    const {start, end} = workDateRange(work);
+    if (!start) return false;
+    if (cond.month) {
+      const from = new Date(cond.year, cond.month - 1, 1), to = new Date(cond.year, cond.month, 0);
+      return work.isMovie ? (start >= from && start <= to) : (start <= to && (!end || end >= from));
+    }
+    if (cond.date) {
+      return work.isMovie ? (start <= cond.date && work.status !== '종영')
+        : (start <= cond.date && (!end || end >= cond.date));
+    }
+    return true;
+  }
+  function aiFilterWorks(cond, pool) {
+    return (pool || aiAllWorks()).filter(work => {
+      if (cond.genre && work.genre !== cond.genre) return false;
+      if (cond.type === '오페라') return false; // 씬업 작품 DB에는 오페라 공연이 따로 없습니다.
+      if (cond.type && work.type !== cond.type) return false;
+      if (cond.status && workStatus(work) !== cond.status) return false;
+      if (cond.year && workYear(work) !== cond.year) return false;
+      if ((cond.date || cond.month) && !aiWorkMatchesDate(work, cond)) return false;
+      if (cond.region && aiWorkRegion(work) !== cond.region) return false;
+      if (cond.venue && !(work.venue || '').startsWith(cond.venue.split(' ')[0])) return false;
+      if (cond.actorName && !castingNames(work).includes(cond.actorName)) return false;
+      const price = aiMinPrice(work);
+      if (cond.priceMax && (!price || price > cond.priceMax)) return false;
+      if (cond.priceMin && (!price || price < cond.priceMin)) return false;
+      if (cond.ratingMin && aiWorkRating(work) < cond.ratingMin) return false;
+      if (cond.runtimeMax && (!aiRuntimeMinutes(work) || aiRuntimeMinutes(work) > cond.runtimeMax)) return false;
+      if (cond.gradeMax !== undefined && aiGradeAge(work) > cond.gradeMax) return false;
+      return true;
+    });
+  }
+  function aiSortWorks(list, cond) {
+    const profile = getUser() && hasTasteSignal(tasteProfile()) ? tasteProfile() : null;
+    return [...list].sort((a, b) => {
+      if (cond.sort === 'rating') return aiWorkRating(b) - aiWorkRating(a) || (a.rank || 99) - (b.rank || 99);
+      if (cond.sort === 'newest') return (workDateRange(b).start || 0) - (workDateRange(a).start || 0);
+      if (cond.sort === 'priceAsc') return (aiMinPrice(a) || Infinity) - (aiMinPrice(b) || Infinity);
+      if (cond.sort === 'priceDesc') return aiMinPrice(b) - aiMinPrice(a);
+      const endedDiff = (workStatus(a) === 'ended') - (workStatus(b) === 'ended');
+      if (endedDiff) return endedDiff;
+      if (profile) {
+        const diff = matchPercent(b, profile) - matchPercent(a, profile);
+        if (Math.abs(diff) >= 8) return diff;
+      }
+      return (a.rank || 99) - (b.rank || 99);
+    });
+  }
+  function aiWorkReasonFor(work, cond) {
+    const bits = [];
+    if (cond.actorName && castingNames(work).includes(cond.actorName)) bits.push(`${cond.actorName} 출연`);
+    if (cond.genre && work.genre === cond.genre) bits.push(`${genreById(work.genre).name} 장르`);
+    if (cond.dateLabel && aiWorkMatchesDate(work, cond)) bits.push(`${cond.dateLabel} 관람 가능`);
+    const price = aiMinPrice(work);
+    if (price) bits.push(`최저 ${money(price)}`);
+    const rating = aiWorkRating(work);
+    if (rating) bits.push(`평점 ${rating.toFixed(1)}`);
+    if (work.rank && work.rank <= 10) bits.push(`인기 ${work.rank}위`);
+    if (cond.region && aiWorkRegion(work) === cond.region) bits.push(`${cond.region} 공연`);
+    if (!bits.length) bits.push(aiReasonNote(work));
+    return bits.slice(0, 3).join(' · ');
+  }
+  function aiFollowChips(cond, kind) {
+    if (kind === 'actor') return ['같이 출연한 배우 보여줘', '같은 학교 출신 배우', '이번 주말 공연', '내 취향 추천해줘'];
+    if (kind === 'compare') return ['더 싼 거 보여줘', '이번 주말 공연', '내 취향 추천해줘'];
+    const chips = [];
+    if (!cond.priceMax) chips.push('더 싼 거 보여줘');
+    if (cond.type !== '연극') chips.push('뮤지컬 말고 연극으로');
+    if (!cond.dateLabel) chips.push('이번 주말에 볼 수 있는 거');
+    chips.push('다른 장르도 보여줘', '내 취향 추천해줘');
+    return [...new Set(chips)].slice(0, 4);
+  }
+  function aiCompositeAnswer(raw, q, cond, intro) {
+    if (cond.type === '오페라') {
+      return {text: '씬업 작품 목록에는 오페라 공연이 따로 등록되어 있지 않아요. 배우 프로필의 오페라 작품은 배우 이름으로 물어보면 찾아드릴게요. 대신 지금 볼 수 있는 인기 공연을 보여드릴게요.',
+        cards: aiPopularCards([], 4), chips: ['인기 배우 보여줘', '이번 주말 공연', '내 취향 추천해줘']};
+    }
+    let list = aiSortWorks(aiFilterWorks(cond), cond);
+    const parts = aiConditionParts(cond);
+    if (!list.length) {
+      // 조건을 하나씩 풀어 가장 가까운 대안을 제시합니다.
+      const relaxKeys = ['priceMax', 'date', 'month', 'region', 'ratingMin', 'runtimeMax', 'gradeMax', 'venue', 'year', 'status'];
+      for (const key of relaxKeys) {
+        if (cond[key] === undefined) continue;
+        const relaxed = {...cond}; delete relaxed[key];
+        if (key === 'date' || key === 'month') { delete relaxed.date; delete relaxed.month; delete relaxed.dateLabel; }
+        const alt = aiSortWorks(aiFilterWorks(relaxed), relaxed);
+        if (alt.length) {
+          return {text: `${parts.join(' + ')} 조건을 모두 만족하는 작품은 없어요. 조건 하나를 풀어서 가장 가까운 작품을 보여드릴게요.`,
+            cards: alt.slice(0, 6).map(w => aiWorkCard(w, aiWorkReasonFor(w, relaxed))),
+            chips: aiFollowChips(cond, 'work'), cond};
+        }
+      }
+      return {text: `${parts.join(' + ')} 조건에 맞는 작품을 찾지 못했어요. 대신 지금 인기 작품을 보여드릴게요.`,
+        cards: aiPopularCards([], 4), chips: aiFollowChips(cond, 'work'), cond};
+    }
+    const profile = getUser() ? tasteProfile() : null;
+    const tasteNote = profile && hasTasteSignal(profile)
+      ? ' 회원님 취향과 맞는 순서로 정렬했어요.' : '';
+    return {text: `${intro || `${parts.join(' + ')} 조건으로 ${list.length}개를 찾았어요.`}${tasteNote}`,
+      cards: list.slice(0, 8).map(w => aiWorkCard(w, aiWorkReasonFor(w, cond))),
+      chips: aiFollowChips(cond, 'work'), cond};
+  }
+  function aiCompareAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const wantsCompare = /비교|중에|차이|vs|대결|뭐가\s*더|어느\s*게|어떤\s*게/.test(q);
+    if (works.length >= 2 && wantsCompare) {
+      const [a, b] = works.slice(0, 2);
+      const metric = /가격|비싼|싼/.test(q) ? 'price' : /평점|별점|작품성/.test(q) ? 'rating'
+        : /기간|오래/.test(q) ? 'duration' : /캐스팅|배우/.test(q) ? 'cast' : 'rank';
+      const value = w => metric === 'price' ? aiMinPrice(w) : metric === 'rating' ? aiWorkRating(w)
+        : metric === 'duration' ? aiDurationDays(w) : metric === 'cast' ? castingNames(w).length : (w.rank || 99);
+      const better = metric === 'rank' || metric === 'price'
+        ? (value(a) <= value(b) ? a : b) : (value(a) >= value(b) ? a : b);
+      const describe = w => {
+        const bits = [];
+        if (w.rank) bits.push(`인기 ${w.rank}위`);
+        if (aiWorkRating(w)) bits.push(`평점 ${aiWorkRating(w).toFixed(1)}`);
+        if (aiMinPrice(w)) bits.push(`최저 ${money(aiMinPrice(w))}`);
+        if (aiDurationDays(w)) bits.push(`공연 기간 ${aiDurationDays(w)}일`);
+        bits.push(`캐스팅 ${castingNames(w).length}명`);
+        return bits.join(' · ');
+      };
+      const metricLabel = {price: '가격이 더 낮은 쪽', rating: '평점이 더 높은 쪽', duration: '공연 기간이 더 긴 쪽', cast: '캐스팅이 더 많은 쪽', rank: '인기 순위가 더 높은 쪽'}[metric];
+      return {text: `${metricLabel}은 '${better.title}'이에요.\n· ${a.title}: ${describe(a)}\n· ${b.title}: ${describe(b)}`,
+        cards: [a, b].map(w => aiWorkCard(w, describe(w))), chips: aiFollowChips({}, 'compare')};
+    }
+    // 최상급 질문
+    if (/가장|제일|최고|최저/.test(q)) {
+      const current = DATA.shows.filter(w => workStatus(w) !== 'ended');
+      let pool = current, label = '', score = null, note = null;
+      if (/비싼/.test(q)) { label = '가장 비싼 공연'; score = w => aiMinPrice(w); note = w => `최저 ${money(aiMinPrice(w))}`; }
+      else if (/싼|저렴/.test(q)) { label = '가장 저렴한 공연'; score = w => -(aiMinPrice(w) || Infinity); note = w => `최저 ${money(aiMinPrice(w))}`; }
+      else if (/평점|별점|작품성/.test(q)) { label = '평점이 가장 높은 공연'; score = w => aiWorkRating(w); note = w => `평점 ${aiWorkRating(w).toFixed(1)}`; }
+      else if (/오래|긴\s*기간|기간/.test(q)) { pool = DATA.shows; label = '공연 기간이 가장 긴 작품'; score = w => aiDurationDays(w); note = w => `${aiDurationDays(w)}일 공연`; }
+      else if (/캐스팅|배우.*많/.test(q)) { label = '캐스팅 배우가 가장 많은 작품'; score = w => castingNames(w).length; note = w => `캐스팅 ${castingNames(w).length}명`; }
+      else if (/인기|화제|핫/.test(q)) { label = '지금 가장 인기 있는 공연'; score = w => -(w.rank || 99); note = w => `인기 ${w.rank}위`; }
+      if (score) {
+        const ranked = pool.filter(w => score(w) > -Infinity && score(w) !== 0)
+          .sort((a, b) => score(b) - score(a)).slice(0, 3);
+        if (ranked.length) return {text: `${label}은 '${ranked[0].title}'이에요. (${note(ranked[0])})`,
+          cards: ranked.map(w => aiWorkCard(w, note(w))), chips: aiFollowChips({}, 'compare')};
+      }
+    }
+    return null;
+  }
+  function aiActorDeepAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    // 최근 활동 많은 배우
+    if (/최근.*활동.*많|요즘.*활발|활동.*많은\s*배우/.test(q)) {
+      const thisYear = new Date().getFullYear();
+      const ranked = allActors().map(a => {
+        const recent = (a.works || []).filter(w => Number(w[0]) >= thisYear - 4).length;
+        const current = aiAllWorks().filter(w => workStatus(w) !== 'ended' && castingNames(w).includes(a.name)).length;
+        return {a, recent, current, score: recent * 2 + current * 3};
+      }).filter(x => x.score > 0).sort((x, y) => y.score - x.score).slice(0, 8);
+      if (ranked.length) return {text: '최근 대표작과 현재 출연작을 합쳐 활동이 많은 배우를 골랐어요.',
+        cards: ranked.map(({a, recent, current}) => aiActorCard(a, `최근 대표작 ${recent}편 · 출연 중 ${current}편`)),
+        chips: aiFollowChips({}, 'actor')};
+    }
+    const actor = aiFindActorInQuery(compact);
+    // 같은 학교 출신 (배우 이름이 있을 때)
+    if (actor && !actor.castOnly && /같은\s*학교|동문/.test(q)) {
+      const schoolText = `${actor.education || ''} ${actor.school || ''}`;
+      const school = Object.values(SCHOOL_ALIASES).find(full => schoolText.includes(full))
+        || (schoolText.match(/([가-힣]+(?:대학교|예술대학교|고등학교))/) || [])[1];
+      if (school) {
+        const list = allActors().filter(a => a.name !== actor.name
+          && (`${a.education || ''} ${a.school || ''}`).includes(school));
+        return {text: list.length ? `${actor.name} 배우와 같은 ${school} 출신 배우 ${list.length}명이에요.` : `${school} 출신으로 등록된 다른 배우가 아직 없어요.`,
+          cards: list.slice(0, 8).map(a => aiActorCard(a, a.education || a.school || '')),
+          chips: aiFollowChips({}, 'actor')};
+      }
+      return {text: `${actor.name} 배우의 학교 정보가 등록되어 있지 않아 같은 학교 출신을 찾기 어려워요.`, cards: [aiActorCard(actor)], chips: aiFollowChips({}, 'actor')};
+    }
+    // 같이 출연한 배우
+    if (actor && /같이\s*출연|함께\s*출연|공동\s*출연|같이\s*나온|함께\s*나온/.test(q)) {
+      const together = {};
+      aiAllWorks().filter(w => castingNames(w).includes(actor.name)).forEach(w => {
+        castingNames(w).filter(name => name !== actor.name).forEach(name => {
+          if (!together[name]) together[name] = [];
+          together[name].push(w.title);
+        });
+      });
+      const ranked = Object.entries(together).sort((a, b) => b[1].length - a[1].length).slice(0, 8);
+      if (ranked.length) return {text: `${actor.name} 배우와 씬업 등록 작품에서 함께 출연한 배우들이에요.`,
+        cards: ranked.map(([name, titles]) => {
+          const found = allActors().find(a => a.name === name);
+          const note = `${titles.slice(0, 2).join(' · ')} 함께 출연`;
+          return found ? aiActorCard(found, note)
+            : `<button type="button" class="ai-result-card" data-ai-cast="${esc(name)}"><span class="ai-result-poster-fallback">${esc(name.slice(0, 1))}</span><span class="ai-result-main"><strong>${esc(name)}</strong><small>${esc(note)}</small></span></button>`;
+        }), chips: aiFollowChips({}, 'actor')};
+      return {text: `${actor.name} 배우와 함께 출연한 배우 정보가 아직 없어요.`, cards: [], chips: aiFollowChips({}, 'actor')};
+    }
+    // 필모그래피 / 카테고리별 작품
+    if (actor && !actor.castOnly && /필모그래피|작품\s*목록|뭐\s*나왔|출연작|작품들|뮤지컬\s*작품|연극\s*작품|영화\s*작품|드라마\s*작품|시리즈\s*작품|오페라\s*작품/.test(q)) {
+      const grouped = actorWorksByCategory(actor);
+      const category = ['뮤지컬', '연극', '오페라', '영화', '시리즈'].find(c => q.includes(c))
+        || (/드라마/.test(q) ? '시리즈' : '');
+      const summary = WORK_CATEGORIES.filter(c => grouped[c].length)
+        .map(c => `${c} ${grouped[c].length}편`).join(' · ');
+      if (category) {
+        const list = grouped[category] || [];
+        const titles = list.slice(0, 8).map(w => `${w.year} ${w.title}${w.part ? ` (${w.part})` : ''}`).join('\n· ');
+        return {text: `${actor.name} 배우의 ${category} 작품은 ${list.length}편이에요.${list.length ? `\n· ${titles}` : ''}`,
+          cards: [aiActorCard(actor, summary)], chips: aiFollowChips({}, 'actor')};
+      }
+      const current = aiAllWorks().filter(w => castingNames(w).includes(actor.name))
+        .sort((a, b) => (a.rank || 99) - (b.rank || 99)).slice(0, 4);
+      return {text: `${actor.name} 배우 필모그래피예요. ${summary || '등록된 대표작이 없어요.'}`,
+        cards: [aiActorCard(actor, summary), ...current.map(w => aiWorkCard(w, `${actor.name} 출연`))],
+        chips: aiFollowChips({}, 'actor')};
+    }
+    return null;
+  }
+  function aiPersonalRecommendAnswer(raw, q, cond) {
+    const wantsRecommend = /추천|골라|뭐\s*볼|볼만한|볼\s*만한|괜찮은\s*거|맞는\s*거/.test(q);
+    if (!wantsRecommend) return null;
+    const user = getUser();
+    const profile = user ? tasteProfile() : null;
+    const hasSignal = profile && hasTasteSignal(profile);
+    const condCount = Object.keys(cond).length;
+    if (condCount >= 1 && hasSignal) {
+      // 조건 + 취향: 조건으로 거른 뒤 취향 매칭 순으로 설명합니다.
+      const list = aiSortWorks(aiFilterWorks(cond), cond).slice(0, 6);
+      if (list.length) {
+        const topGenre = profile.topGenres[0] ? genreById(profile.topGenres[0][0]).name : '';
+        return {text: `${aiConditionParts(cond).join(' + ')} 조건에서, ${topGenre ? `${topGenre} 취향을 반영해 ` : ''}골랐어요.`,
+          cards: list.map(w => aiWorkCard(w, `${aiWorkReasonFor(w, cond)} · 취향 매칭 ${matchPercent(w, profile)}%`)),
+          chips: aiFollowChips(cond, 'work'), cond};
+      }
+    }
+    if (!hasSignal) return null; // 취향 신호가 없으면 기존 흐름(인기/장르 추천)이 답합니다.
+    const recs = recommendWorks(5);
+    const seenGenres = new Set(profile.topGenres.map(([id]) => id));
+    const exploration = aiAllWorks()
+      .filter(w => workStatus(w) === 'current' && !seenGenres.has(w.genre)
+        && !recs.some(r => r.work.id === w.id) && !favorites().includes(w.id))
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99)).slice(0, 2);
+    const favGenreNames = profile.topGenres.slice(0, 2).map(([id]) => genreById(id).name);
+    const favActorNames = favoriteActors().map(id => actorById(id)?.name).filter(Boolean);
+    const basis = [
+      favGenreNames.length ? `${favGenreNames.join('·')} 작품을 자주 찜·관람하셨어요` : '',
+      favActorNames.length ? `최애 배우는 ${favActorNames.slice(0, 2).join(', ')}` : ''
+    ].filter(Boolean).join(' · ');
+    return {text: `회원님 취향을 분석해서 골랐어요.${basis ? ` (${basis})` : ''}${exploration.length ? ' 마지막에는 안 보던 장르 탐색 추천도 섞었어요.' : ''}`,
+      cards: [...recs.map(r => aiWorkCard(r.work, `${r.reason} · 취향 매칭 ${r.match}%`)),
+        ...exploration.map(w => aiWorkCard(w, `새로운 장르 탐색 · ${genreById(w.genre).name}`))],
+      chips: ['더 싼 거 보여줘', '이번 주말에 볼 수 있는 거', '다른 장르도 보여줘', '인기 배우 보여줘'], cond};
+  }
+  function aiContextModifyAnswer(raw, q) {
+    const isModify = /거기서|그중에서|그\s*중에서|말고|바꿔|더\s*싼|더\s*저렴|가격\s*낮춰|더\s*비싼|더\s*인기|다른\s*지역|서울\s*말고|부산\s*말고/.test(q);
+    if (!isModify) return null;
+    const base = {...(aiContext.cond || {})};
+    const fresh = aiParseConditions(raw, q);
+    // "서울 말고 부산"처럼 부정 뒤에 오는 지역/유형/장르를 새 조건으로 씁니다.
+    const negRegion = q.match(/(서울|부산|대구|인천|광주|대전|울산|제주|성남)\s*말고\s*(서울|부산|대구|인천|광주|대전|울산|제주|성남)/);
+    if (negRegion) fresh.region = negRegion[2];
+    const negType = q.match(/(뮤지컬|연극|영화)\s*말고\s*(뮤지컬|연극|영화)/);
+    if (negType) fresh.type = negType[2];
+    const cond = {...base, ...fresh};
+    if (/더\s*싼|더\s*저렴|가격\s*낮춰/.test(q)) {
+      cond.sort = 'priceAsc';
+      const lastPrices = (aiContext.workIds || []).map(workById).filter(Boolean).map(aiMinPrice).filter(Boolean);
+      if (lastPrices.length && !fresh.priceMax) cond.priceMax = Math.max(...lastPrices);
+    }
+    if (/더\s*비싼/.test(q)) cond.sort = 'priceDesc';
+    if (/더\s*인기/.test(q)) cond.sort = 'rank';
+    if (!Object.keys(cond).length && !(aiContext.workIds || []).length) return null;
+    if (!Object.keys(base).length && (aiContext.workIds || []).length && !Object.keys(fresh).length) {
+      // 저장된 조건이 없으면 방금 목록 안에서 정렬만 바꿉니다.
+      const pool = aiContext.workIds.map(workById).filter(Boolean);
+      const sorted = aiSortWorks(pool, cond);
+      return {text: '방금 보여드린 작품을 조건에 맞게 다시 정렬했어요.',
+        cards: sorted.map(w => aiWorkCard(w, aiWorkReasonFor(w, cond))),
+        chips: aiFollowChips(cond, 'work'), cond};
+    }
+    return aiCompositeAnswer(raw, q, cond,
+      `이전 조건에서 ${aiConditionParts(fresh).join(' + ') || '정렬'}만 바꿔서 다시 찾았어요.`);
+  }
+  function aiAdvancedAnswer(raw, q) {
+    const compare = aiCompareAnswer(raw, q);
+    if (compare) return compare;
+    const modify = aiContextModifyAnswer(raw, q);
+    if (modify) return modify;
+    const actorDeep = aiActorDeepAnswer(raw, q);
+    if (actorDeep) return actorDeep;
+    const cond = aiParseConditions(raw, q);
+    const personal = aiPersonalRecommendAnswer(raw, q, cond);
+    if (personal) return personal;
+    const condCount = Object.keys(cond).filter(k => !['date', 'month', 'year'].includes(k)).length
+      + ((cond.date || cond.month) ? 1 : 0) + (cond.year ? 1 : 0);
+    const hasSpecial = cond.priceMax || cond.priceMin || cond.region || cond.ratingMin
+      || cond.runtimeMax || cond.gradeMax !== undefined || cond.sort || cond.beginner;
+    if (condCount >= 2 || hasSpecial) return aiCompositeAnswer(raw, q, cond);
+    return null;
+  }
+
   function aiAnswer(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -3699,6 +4431,10 @@
     if (/^(잘가|바이|종료|끝)$/.test(compact)) {
       return reply('또 만나요. 보고 싶은 공연이 생기면 언제든 물어보세요.', []);
     }
+
+    // 강화 레이어: 복합 조건·비교/순위·배우 심화·맥락 수정·개인 추천
+    const advanced = aiAdvancedAnswer(raw, q);
+    if (advanced) return aiRecordContext(advanced, raw);
 
     // 후속 질문: 더 보여줘 / 다른 거
     if (/더\s*보여|더\s*있|다른\s*거|다른거|또\s*보여|다음\s*거|말고/.test(q) && aiContext.shown.length) {
@@ -3786,14 +4522,14 @@
           <button type="button" id="aiPanelClose" aria-label="AI 검색 닫기">×</button>
         </div>
         <div class="ai-panel-chips">
-          ${['지금 공연 중','로맨스 추천해줘','이번 주말 공연','인기 배우','대학생 배우','동국대 출신 배우'].map(c =>
+          ${['이번 주말 데이트 뮤지컬','5만원 이하 공연','레베카랑 시카고 비교','내 취향 추천해줘','동국대 출신 배우','가장 인기 있는 공연'].map(c =>
             `<button type="button" data-ai-chip="${c}">${c}</button>`).join('')}
         </div>
         <div class="ai-panel-messages" id="aiMessages">
-          <div class="ai-msg ai-msg-bot">안녕하세요, 씬업 AI예요. 작품·배우·날짜·학교 출신까지, 궁금한 걸 편하게 물어보세요.</div>
+          <div class="ai-msg ai-msg-bot">안녕하세요, 씬업 AI예요. "5만원 이하 로맨스 뮤지컬", "레베카랑 시카고 중에 뭐가 더 인기 있어?"처럼 조건을 섞어서 물어보세요.</div>
         </div>
         <form class="ai-panel-form" id="aiForm">
-          <input id="aiInput" type="text" placeholder="예: 크리스마스에 볼 공연 있어?" autocomplete="off" aria-label="AI에게 질문하기">
+          <input id="aiInput" type="text" placeholder="예: 이번 주말에 데이트할 로맨스 뮤지컬" autocomplete="off" aria-label="AI에게 질문하기">
           <button type="submit" aria-label="질문 보내기">↑</button>
         </form>
         <p class="ai-panel-note">씬업에 등록된 작품·배우 데이터를 바탕으로 찾아드려요.</p>
@@ -3807,16 +4543,21 @@
     const ask = question => {
       const q = String(question || '').trim(); if (!q) return;
       messages.insertAdjacentHTML('beforeend', `<div class="ai-msg ai-msg-user">${esc(q)}</div>`);
-      const {text, cards} = aiAnswer(q);
+      const {text, cards, chips} = aiAnswer(q);
       messages.insertAdjacentHTML('beforeend',
-        `<div class="ai-msg ai-msg-bot">${esc(text).replace(/\n/g,'<br>')}${cards.length ? `<div class="ai-result-list">${cards.join('')}</div>` : ''}</div>`);
+        `<div class="ai-msg ai-msg-bot">${esc(text).replace(/\n/g,'<br>')}${cards.length ? `<div class="ai-result-list">${cards.join('')}</div>` : ''}${chips && chips.length ? `<div class="ai-follow-chips">${chips.map(c => `<button type="button" data-ai-follow="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}</div>`);
+      const botMsg = messages.lastElementChild;
       messages.scrollTop = messages.scrollHeight;
-      $$('[data-ai-work]', messages).forEach(btn => btn.addEventListener('click', () => {
+      $$('[data-ai-work]', botMsg).forEach(btn => btn.addEventListener('click', () => {
         closePanel(); openShow(btn.dataset.aiWork);
       }));
-      $$('[data-ai-actor]', messages).forEach(btn => btn.addEventListener('click', () => {
+      $$('[data-ai-actor]', botMsg).forEach(btn => btn.addEventListener('click', () => {
         closePanel(); openActorDetail(btn.dataset.aiActor);
       }));
+      $$('[data-ai-cast]', botMsg).forEach(btn => btn.addEventListener('click', () => {
+        closePanel(); openCastProfile(btn.dataset.aiCast, '', '');
+      }));
+      $$('[data-ai-follow]', botMsg).forEach(btn => btn.addEventListener('click', () => ask(btn.dataset.aiFollow)));
     };
     $('#aiForm').addEventListener('submit', e => {
       e.preventDefault();
@@ -4180,8 +4921,6 @@
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
     document.body.insertAdjacentHTML('beforeend', footerHTML());
     initAiPanel();
-    $('#mobileMenuBtn').addEventListener('click',()=>$('#mainNav').classList.toggle('open'));
-    $$('#mainNav a').forEach(a=>a.addEventListener('click',()=>$('#mainNav').classList.remove('open')));
     $('#searchOpenBtn').addEventListener('click',()=>{renderSearchKeywords();openOverlay('#searchOverlay');setTimeout(()=>$('#searchInput').focus(),50);});
     $('#noticeBtn').addEventListener('click',()=>{ if(getUser()) location.href='mypage.html'; else openAuth('login'); });
     checkUnreadNotificationBanner();
