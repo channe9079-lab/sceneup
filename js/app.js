@@ -22,6 +22,367 @@
     remove(key) { try { localStorage.removeItem(`sceneup:${key}`); } catch {} }
   };
   const getUser = () => storage.get('user', null) || (() => { try { return JSON.parse(sessionStorage.getItem('sceneup:user')); } catch { return null; } })();
+  // ---------- 언어 전환 (한국어 / English / 日本語) ----------
+  // UI 문구만 번역하고 작품명·배우명 등 고유명사와 소개글 본문은 그대로 둡니다.
+  // 선택한 언어는 localStorage(sceneup:language)에 저장돼 다음 방문에도 유지됩니다.
+  const I18N_LANGS = ['ko', 'en', 'ja'];
+  let currentLang = I18N_LANGS.includes(storage.get('language', 'ko')) ? storage.get('language', 'ko') : 'ko';
+  const I18N = {
+    '＋ 배우 등록하기':['＋ Register as an actor','＋ 俳優登録'], '＋ 배우 등록':['＋ Register','＋ 俳優登録'],
+    '＋ 배우 등록 신청하기':['＋ Apply as an actor','＋ 俳優登録を申請'], '배우 등록하기':['Register as an actor','俳優登録'],
+    '로그인':['Log in','ログイン'], '로그인하기':['Log in','ログイン'], '로그아웃':['Log out','ログアウト'],
+    '회원가입':['Sign up','会員登録'], '가입하기':['Sign up','登録する'], '프로필':['Profile','プロフィール'],
+    '검색':['Search','検索'], '검색 열기':['Open search','検索を開く'], '검색 닫기':['Close search','検索を閉じる'],
+    '알림':['Notifications','通知'], '닫기':['Close','閉じる'], '취소':['Cancel','キャンセル'],
+    '확인':['OK','確認'], '이전':['Back','戻る'], '다음':['Next','次へ'], '삭제':['Delete','削除'],
+    '수정':['Edit','編集'], '보기':['View','見る'], '상세 보기':['View details','詳細を見る'],
+    '공연, 배우, 장르를 검색해보세요':['Search shows, actors, and genres','公演・俳優・ジャンルを検索'],
+    '최근 검색어':['Recent searches','最近の検索'], '인기 검색어':['Popular searches','人気の検索'],
+    '최근 검색어가 없습니다.':['No recent searches.','最近の検索はありません。'],
+    '검색 결과가 없습니다.':['No results found.','検索結果がありません。'],
+    '씬업 계정으로 찜한 공연과 예매 내역을 확인하세요.':['See your saved shows and bookings with your scene up account.','scene upアカウントで保存した公演と予約を確認できます。'],
+    '이메일':['Email','メールアドレス'], '비밀번호':['Password','パスワード'],
+    '로그인 상태 유지':['Stay logged in','ログイン状態を維持'],
+    '이름':['Name','名前'], '닉네임':['Nickname','ニックネーム'], '생년월일':['Date of birth','生年月日'],
+    '연도':['Year','年'], '월':['Month','月'], '일':['Day','日'],
+    '성별':['Gender','性別'], '선택':['Optional','任意'], '선택 안 함':['Not selected','選択しない'],
+    '여성':['Female','女性'], '남성':['Male','男性'], '기타':['Other','その他'],
+    '휴대폰 번호':['Phone number','携帯電話番号'], '거주 지역':['Region','居住地域'],
+    '관심 분야':['Interests','関心分野'], '복수 선택 가능':['Multiple choices allowed','複数選択可'],
+    '전체 동의':['Agree to all','すべて同意'], '필수 및 선택 항목에 모두 동의합니다.':['Agree to required and optional items.','必須・任意項目すべてに同意します。'],
+    '[필수]':['[Required]','[必須]'], '[선택]':['[Optional]','[任意]'],
+    '이용약관 동의':['Terms of Service','利用規約への同意'], '개인정보 수집·이용 동의':['Privacy consent','個人情報の収集・利用への同意'],
+    '마케팅 정보 수신 동의':['Marketing consent','マーケティング情報の受信に同意'], '이메일·문자':['Email · SMS','メール・SMS'],
+    '실명을 입력하세요':['Enter your real name','本名を入力してください'],
+    '씬업에서 사용할 이름':['Name to use on scene up','scene upで使う名前'],
+    '8자 이상, 영문+숫자':['8+ characters, letters + numbers','8文字以上、英字＋数字'],
+    '비밀번호를 다시 입력하세요':['Enter your password again','パスワードを再入力してください'],
+    '로그인과 예매·알림 안내에 사용됩니다.':['Used for login, booking, and notification updates.','ログイン、予約・通知案内に使用します。'],
+    '오늘의 공연':["Today's shows",'今日の公演'], '전체 공연 보기':['View all shows','すべての公演を見る'],
+    '최근 뮤지컬':['Recent musicals','最近のミュージカル'], '장르별 보기':['Browse by genre','ジャンル別に見る'],
+    '영화':['Movies','映画'], '뮤지컬 배우':['Musical actors','ミュージカル俳優'],
+    '전체 배우 보기':['View all actors','すべての俳優を見る'],
+    '지금 예매 중인 공연을 순위별로 만나보세요. (NOL 티켓 2026.12.13 수집 기준)':['See currently booking shows by ranking. (NOL Ticket, collected Dec 13, 2026)','予約受付中の公演をランキングで紹介します。（NOLチケット 2026.12.13収集）'],
+    '지금 가장 사랑받는 공연을 순위별로 모았습니다.':['The most loved shows right now, ranked.','今いちばん愛されている公演をランキングで集めました。'],
+    '막 개막했거나 곧 개막하는 뮤지컬을 모았습니다. (NOL 티켓 2026.12.13 수집 기준)':['Musicals that just opened or open soon. (NOL Ticket, collected Dec 13, 2026)','開幕したばかり、またはまもなく開幕するミュージカルです。（NOLチケット 2026.12.13収集）'],
+    '지금 상영 중이거나 12월 개봉 예정인 영화를 모았습니다. (2026.12.13 수집 기준)':['Movies now showing or opening in December. (Collected Dec 13, 2026)','上映中または12月公開予定の映画です。（2026.12.13収集）'],
+    '공연과 배우, 그리고 당신의 취향을 연결합니다.':['Connecting shows, actors, and your taste.','公演と俳優、そしてあなたの好みをつなぎます。'],
+    '원하는 장르를 선택해주세요':['Choose a genre','ジャンルを選んでください'],
+    '씬업이 다 리스트했어요. 원하는 장르를 선택해주세요.':['scene up listed them all. Pick a genre you like.','scene upがすべてリストしました。好きなジャンルを選んでください。'],
+    '전체':['All','すべて'], '현재 공연 중':['Now playing','公演中'], '공연·개봉 예정':['Upcoming','公演・公開予定'],
+    '종료된 공연':['Ended','終了した公演'], '인기순':['Popular','人気順'], '최신순':['Newest','新着順'], '조회순':['Most viewed','閲覧順'],
+    '전체 장르':['All genres','全ジャンル'], '세분 장르 전체':['All sub-genres','すべてのサブジャンル'],
+    '남자 배우':['Male actors','男性俳優'], '여자 배우':['Female actors','女性俳優'],
+    '대학생 배우':['Student actors','大学生俳優'], '♥ 최애 배우':['♥ Favorite actors','♥ お気に入り俳優'],
+    '배우 더 보기':['Show more actors','俳優をもっと見る'], '당신의 최애는 누구인가요?':['Who is your favorite?','あなたのお気に入りは誰ですか？'],
+    '찾으시는 배우가 있으신가요?':['Looking for an actor?','お探しの俳優はいますか？'],
+    '배우 검색':['Search actors','俳優検索'], '초성 필터':['Initial filter','頭文字フィルター'],
+    '한국 배우 502명을 한곳에 모았습니다.':['502 Korean actors, all in one place.','韓国俳優502名を一か所に集めました。'],
+    '검색·초성·성별 필터로 찾고, 배우를 선택하면 프로필과 대표작을 확인할 수 있어요.':['Search by name, initial, or gender, then open a profile to see key works.','検索・頭文字・性別で探し、俳優を選ぶとプロフィールと代表作を確認できます。'],
+    '마이페이지':['My page','マイページ'], '마이페이지로':['Go to my page','マイページへ'],
+    '찜한 공연과 최애 배우, 예매 내역, 쿠폰과 후기를 한곳에서 관리하세요.':['Manage saved shows, favorite actors, bookings, coupons, and reviews in one place.','保存した公演、お気に入り俳優、予約、クーポン、レビューをまとめて管理できます。'],
+    '씬업에 아직 없는 배우를 신청해보세요.':['Apply to add an actor not yet on scene up.','scene upにまだいない俳優を申請してみましょう。'],
+    '신청한 배우는 관리자 검토 후 배우 목록·검색에 공개됩니다.':['After admin review, the actor appears in the actor list and search.','管理者の審査後、俳優リストと検索に公開されます。'],
+    '내 배우 프로필 수정':['Edit my actor profile','俳優プロフィールを編集'],
+    '등록한 배우 정보를 수정할 수 있습니다.':['You can edit your registered actor information.','登録した俳優情報を編集できます。'],
+    '일반 정보는 즉시 반영되고, 이름·사진 변경은 관리자 재검토 후 공개됩니다.':['General info updates instantly. Name and photo changes are published after admin review.','一般情報はすぐ反映され、名前・写真の変更は管理者の再審査後に公開されます。'],
+    '내 정보 수정':['Edit my info','会員情報を編集'],
+    '이름과 닉네임, 생년월일, 연락처, 거주 지역, 관심 분야와 알림 설정을 관리할 수 있습니다.':['Manage your name, nickname, birthdate, contact, region, interests, and notifications.','名前、ニックネーム、生年月日、連絡先、居住地域、関心分野、通知設定を管理できます。'],
+    '배우 프로필 수정과는 별개의 회원 정보입니다.':['This is member info, separate from your actor profile.','俳優プロフィールとは別の会員情報です。'],
+    '프로필 사진':['Profile photo','プロフィール写真'], '3:4 비율로 자동 크롭됩니다':['Auto-cropped to 3:4','3:4比率に自動で切り抜かれます'],
+    '＋ 프로필 사진 업로드':['＋ Upload profile photo','＋ プロフィール写真をアップロード'],
+    '얼굴이 가운데·위쪽에 오도록 찍힌 사진이 좋아요.':['A photo with your face centered near the top works best.','顔が中央・上寄りに写った写真がおすすめです。'],
+    '사진은 자동으로 줄여서 저장됩니다. (선택)':['Photos are resized automatically. (Optional)','写真は自動で縮小して保存されます。（任意）'],
+    '배우 구분':['Actor type','俳優区分'], '프로 배우':['Professional actor','プロ俳優'], '신인 배우':['Rookie actor','新人俳優'],
+    '학교명':['School','学校名'], '학과':['Department','学科'], '학년':['Year','学年'],
+    '1학년':['1st year','1年生'], '2학년':['2nd year','2年生'], '3학년':['3rd year','3年生'], '4학년':['4th year','4年生'],
+    '5학년 이상':['5th year or above','5年生以上'], '휴학 중':['On leave','休学中'], '졸업 예정':['Graduating soon','卒業予定'],
+    '대학생 배우로 등록하면 프로필에 대학생 배지와 학교 정보가 표시됩니다. (선택 입력)':['Student actors get a student badge and school info on their profile. (Optional)','大学生俳優として登録すると、プロフィールに大学生バッジと学校情報が表示されます。（任意入力）'],
+    '소속사':['Agency','所属事務所'], '활동 분야':['Field','活動分野'], '학력':['Education','学歴'],
+    '데뷔 연도':['Debut year','デビュー年'], '데뷔작':['Debut work','デビュー作'],
+    '키 (cm)':['Height (cm)','身長 (cm)'], '몸무게 (kg)':['Weight (kg)','体重 (kg)'],
+    '소개글':['Introduction','紹介文'], '대표작':['Key works','代表作'], '＋ 작품 추가':['＋ Add work','＋ 作品を追加'],
+    '연도 · 작품명 · 배역을 입력하세요. 작품명이 비어 있는 줄은 저장되지 않습니다.':['Enter year · title · role. Rows without a title are not saved.','年・作品名・役名を入力してください。作品名が空の行は保存されません。'],
+    '프로필 수정 저장':['Save profile changes','プロフィールの変更を保存'],
+    '예: 홍길동':['e.g. Hong Gil-dong','例：ホン・ギルドン'], '예: 한국예술종합학교':['e.g. Korea National University of Arts','例：韓国芸術総合学校'],
+    '예: 연극원 연기과':['e.g. School of Drama, Acting','例：演劇院 演技科'], '예: 씬업컴퍼니':['e.g. Scene Up Company','例：scene upカンパニー'],
+    '예: 뮤지컬 배우':['e.g. Musical actor','例：ミュージカル俳優'], '예: 한국예술종합학교 연기과':['e.g. Korea National University of Arts, Acting','例：韓国芸術総合学校 演技科'],
+    '예: 뮤지컬 《레미제라블》':['e.g. Musical 《Les Misérables》','例：ミュージカル《レ・ミゼラブル》'],
+    '배우를 소개하는 글을 적어주세요.':['Write an introduction for the actor.','俳優の紹介文を書いてください。'],
+    '씬업 관리자':['scene up admin','scene up管理者'],
+    '배우 등록 검토부터 배우·공연·영화, 예매·후기, 데이터까지 한곳에서 관리합니다.':['Manage actor applications, actors, shows, movies, bookings, reviews, and data in one place.','俳優登録の審査から俳優・公演・映画、予約・レビュー、データまで一か所で管理します。'],
+    '편하게 물어보세요':['Ask me anything','気軽に聞いてください'],
+    '안녕하세요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.':['Hello. What kind of show are you in the mood for today? Tell me your mood or a date and I will help you pick.','こんにちは。今日はどんな公演が気になりますか？気分や日付を教えてくれれば一緒に選びます。'],
+    '예: 오늘 좀 피곤한데 가볍게 볼 거 없을까?':['e.g. I am tired today. Anything light to watch?','例：今日は疲れているけど、気軽に見られるものはある？'],
+    '씬업에 등록된 작품·배우 데이터를 바탕으로 찾아드려요.':['I search using show and actor data registered on scene up.','scene upに登録された作品・俳優データをもとに探します。'],
+    '씬업 AI 검색 열기':['Open scene up AI search','scene up AI検索を開く'], '씬업 AI 검색':['scene up AI search','scene up AI検索'],
+    'AI 검색 닫기':['Close AI search','AI検索を閉じる'], 'AI에게 질문하기':['Ask the AI','AIに質問する'], '질문 보내기':['Send question','質問を送信'],
+    '로맨스':['Romance','ロマンス'], '코미디':['Comedy','コメディ'], '드라마':['Drama','ドラマ'],
+    '공포':['Horror','ホラー'], '스릴러':['Thriller','スリラー'], '판타지':['Fantasy','ファンタジー'],
+    '시대/역사':['Period / History','時代／歴史'], '뮤지컬':['Musical','ミュージカル'], '연극':['Play','演劇'],
+    '시리즈':['Series','シリーズ'], '오페라':['Opera','オペラ'], '기타':['Other','その他'],
+    '가족·어린이':['Family · Kids','家族・子ども'], '힐링':['Healing','ヒーリング'], '미스터리':['Mystery','ミステリー'],
+    '액션':['Action','アクション'], '범죄·누아르':['Crime · Noir','犯罪・ノワール'], '고전':['Classics','古典'],
+    '현대극':['Contemporary','現代劇'], '음악·콘서트형':['Music · Concert','音楽・コンサート型'],
+    '대극장':['Large theatre','大劇場'], '소극장':['Small theatre','小劇場'], '창작':['Original','創作'],
+    '라이선스·내한':['Licensed · Touring','ライセンス・来韓'], '애니메이션':['Animation','アニメーション'],
+    '실화·인물':['True story · Biography','実話・人物'], '청춘·성장':['Youth · Coming of age','青春・成長'],
+    '고딕':['Gothic','ゴシック'], '블랙코미디':['Black comedy','ブラックコメディ'], '다큐멘터리':['Documentary','ドキュメンタリー'],
+    '대서사·스펙터클':['Epic · Spectacle','大叙事・スペクタクル'], '시즌·연말':['Seasonal','シーズン・年末'],
+    '공연 중':['Now playing','公演中'], '상영 중':['Now showing','上映中'], '개봉 예정':['Coming soon','公開予定'],
+    '공연 예정':['Upcoming','公演予定'], '공연 종료':['Ended','公演終了'], '종영':['Ended','上映終了'],
+    '대학생':['Student','大学生'], '새 알림':['New','新着'], '검토 중':['Under review','審査中'],
+    '승인됨':['Approved','承認済み'], '반려됨':['Rejected','却下'], '등록됨':['Registered','登録済み'], '미등록':['Not registered','未登録'],
+    '♡ 찜하기':['♡ Save','♡ 保存'], '♥ 찜 취소':['♥ Saved','♥ 保存済み'],
+    '♡ 최애로 등록':['♡ Add favorite','♡ お気に入りに追加'], '♥ 최애 배우':['♥ Favorite actor','♥ お気に入り俳優'],
+    '♡ 후원하기':['♡ Donate','♡ 応援する'],
+    '문의하기':['Contact us','お問い合わせ'],
+    '실물 티켓 사진으로 자동 등록':['Auto-fill from a ticket photo','チケット写真で自動登録'],
+    '🎟 티켓 사진 올리기':['🎟 Upload ticket photo','🎟 チケット写真をアップロード'], '문의 남기기':['Send an inquiry','お問い合わせを送る'],
+    '내 문의 내역':['My inquiries','私のお問い合わせ'], '문의 유형':['Inquiry type','お問い合わせの種類'],
+    '일반 문의':['General inquiry','一般のお問い合わせ'], '공연 정보':['Show information','公演情報'],
+    '계정·로그인':['Account & login','アカウント・ログイン'], '제휴·제작':['Partnership & production','提携・制作'],
+    '오류 신고':['Report an error','エラー報告'], '문의 보내기':['Send inquiry','送信する'],
+    '답변 대기':['Awaiting reply','回答待ち'], '답변 완료':['Answered','回答済み'],
+    '씬업 답변':['Scene Up reply','scene upからの回答'],
+    '아직 남긴 문의가 없습니다.':['No inquiries yet.','まだお問い合わせがありません。'],
+    '배우와 관객을 잇는 무대':['A stage connecting actors and audiences','俳優と観客をつなぐ舞台'], '네이버지도에서 위치 확인 ↗':['View location on Naver Map ↗','NAVER地図で場所を確認 ↗'],
+    '공연장':['Venue','劇場'], '주소':['Address','住所'], '위치 확인':['View location','場所を確認'],
+    '기본 정보':['Basic info','基本情報'], '대표 작품':['Key works','代表作'], '주요 장면':['Key scenes','主なシーン'],
+    '씬업 AI 분석':['scene up AI analysis','scene up AI分析'], '핵심 인사이트':['Key insights','主なインサイト'],
+    '활동 분야 분포':['Field distribution','活動分野の分布'], '필모그래피 타임라인':['Filmography timeline','フィルモグラフィーの年表'],
+    '지금 출연 중인 작품':['Now appearing in','現在出演中の作品'], '함께 출연한 배우 · 비슷한 배우':['Co-stars · Similar actors','共演俳優・似た俳優'],
+    '비슷한 작품':['Similar works','似た作品'], '출연 작품':['Works','出演作品'], '배역':['Role','役名'],
+    '출생':['Born','生年月日'], '데뷔':['Debut','デビュー'], '신체':['Body','身体'],
+    '줄거리':['Synopsis','あらすじ'], '공연 소개':['About the show','公演紹介'], '캐스팅':['Cast','キャスト'],
+    '가격':['Prices','料金'], '좌석 안내':['Seat guide','座席案内'], '이용 안내':['Visitor info','利用案内'],
+    '취소 · 환불':['Cancellation · Refunds','キャンセル・払い戻し'], '장소':['Location','場所'],
+    '예매 안내':['Booking info','予約案内'], '할인 정보':['Discounts','割引情報'], '티켓 오픈':['Ticket opening','チケット発売'],
+    '관람객 평점':['Audience rating','観客評価'], '후기':['Reviews','レビュー'], '후기 등록':['Post review','レビューを投稿'],
+    '내 배우 프로필':['My actor profile','私の俳優プロフィール'], '내 취향':['My taste','私の好み'],
+    '찜한 작품':['Saved shows','保存した作品'], '최애 배우':['Favorite actors','お気に入り俳優'],
+    '예매 내역':['Bookings','予約履歴'], '관람 기록':['Viewing history','観覧記録'],
+    '내가 남긴 후기':['My reviews','私のレビュー'], '알림함':['Notifications','通知ボックス'],
+    '포인트 · 쿠폰':['Points · Coupons','ポイント・クーポン'], '보유 포인트':['Points','保有ポイント'], '보유 쿠폰':['Coupons','保有クーポン'],
+    '후원 내역':['Donations','応援履歴'], '내가 보낸 후원':['Donations sent','送った応援'], '내가 받은 후원':['Donations received','受け取った応援'],
+    '인스타 스토리용 이미지':['Instagram Story image','Instagramストーリー用画像'],
+    '선택한 티켓 이미지 저장':['Save selected ticket image','選択したチケット画像を保存'], '공유하기':['Share','共有'],
+    '관람 기록 등록':['Add viewing record','観覧記録を追加'], '기록 삭제':['Delete record','記録を削除'],
+    '그날의 장면을 기록했습니다.':['A scene from that day, saved.','あの日のシーンを記録しました。'],
+    '알림 보내기':['Send notification','通知を送信'], '받는 사람':['Recipients','受信者'], '제목':['Title','タイトル'], '내용':['Message','内容'],
+    '모두 읽음':['Mark all read','すべて既読'], '전체 지우기':['Delete all','すべて削除'],
+    '아직 받은 알림이 없어요.':['No notifications yet.','まだ通知はありません。'],
+    '공연 둘러보기':['Browse shows','公演を見る'], '배우 둘러보기':['Browse actors','俳優を見る'],
+    '그냥 보기':['Just browse','そのまま見る'], '회원가입하고 취향 고르기':['Sign up and pick your taste','登録して好みを選ぶ'],
+    '취향 고르기':['Pick your taste','好みを選ぶ'], '취향 다시 고르기':['Re-pick your taste','好みを選び直す'],
+    '맞춤 추천':['For you','おすすめ'], '취향 분석 기반':['Based on your taste','好み分析に基づく'],
+    '좋아하는 장르':['Favorite genres','好きなジャンル'], '좋아하는 배우':['Favorite actors','好きな俳優'],
+    '가나다 순':['Alphabetical','五十音順'], '최신 순':['Newest','新着順'], '오래된 순':['Oldest','古い順'],
+    '검색 결과 전체 선택':['Select all results','検索結果をすべて選択'], '선택 해제':['Clear selection','選択を解除'],
+    '작품 검색':['Search works','作品検索'], '다시 선택':['Choose again','選び直す'],
+    '별점 선택':['Choose a rating','評価を選択'], '한줄평 (선택)':['One-line review (optional)','一言レビュー（任意）'],
+    '좌석 (선택)':['Seat (optional)','座席（任意）'], '관람 날짜':['Viewing date','観覧日'],
+    '은행명':['Bank','銀行名'], '계좌번호':['Account number','口座番号'], '예금주':['Account holder','口座名義'],
+    '후원 정산 계좌':['Donation payout account','応援精算口座'], '후원 기능은 아직 준비 중입니다.':['Donations are coming soon.','応援機能はまだ準備中です。'],
+    '관리자 페이지':['Admin page','管理者ページ'], '회원 관리':['Members','会員管理'], '배우 관리':['Actors','俳優管理'],
+    '공연·영화 관리':['Shows & movies','公演・映画管理'], '예매 관리':['Bookings','予約管理'], '후기 관리':['Reviews','レビュー管理'],
+    '관람 기록 관리':['Viewing records','観覧記録管理'], '데이터 관리':['Data','データ管理'],
+    '데이터 내보내기':['Export data','データを書き出す'], '데이터 가져오기':['Import data','データを取り込む'],
+    '사용자 데이터 초기화':['Reset user data','ユーザーデータを初期化'], '전체 초기화':['Reset all','すべて初期化'],
+    '비밀번호 변경':['Change password','パスワード変更'], '현재 비밀번호':['Current password','現在のパスワード'],
+    '새 비밀번호':['New password','新しいパスワード'], '새 비밀번호 확인':['Confirm new password','新しいパスワード確認'],
+    '내 정보 저장':['Save my info','会員情報を保存'], '회원 탈퇴':['Delete account','退会'],
+    '알림 설정':['Notification settings','通知設定'], '관심 장르':['Favorite genres','関心ジャンル'],
+    '프로필 이미지 변경':['Change profile image','プロフィール画像を変更'],
+    '← 뒤로':['← Back','← 戻る'], '홈':['Home','ホーム'], '정보 준비 중':['Profile coming soon','情報準備中'],
+    '등록된 대표작이 없습니다.':['No key works registered.','登録された代表作がありません。'],
+    '등록된 관람 기록이 없습니다.':['No viewing records yet.','観覧記録はまだありません。'],
+    '찜한 작품이 없습니다.':['No saved shows yet.','保存した作品はまだありません。'],
+    '작성한 후기가 없습니다.':['No reviews yet.','レビューはまだありません。'],
+    '예매 내역이 없습니다.':['No bookings yet.','予約履歴はまだありません。'],
+    '아직 보낸 후원이 없습니다.':['No donations sent yet.','送った応援はまだありません。'],
+    '아직 후원 내역이 없습니다.':['No donations yet.','応援履歴はまだありません。'],
+    '다른 연도, 상태나 장르를 선택해보세요.':['Try another year, status, or genre.','別の年、状態、ジャンルを選んでみてください。'],
+    '언어':['Language','言語'], '한국어':['Korean','韓国語']
+  };
+  const I18N_PATTERNS = [
+    [/^한국 배우 (\d+)명을 만나고, 당신의 최애를 등록해보세요\.$/, 'Meet $1 Korean actors and save your favorites.', '韓国俳優$1名に出会い、お気に入りを登録してみましょう。'],
+    [/^한국 배우 (\d+)명을 한곳에 모았습니다\.$/, '$1 Korean actors, all in one place.', '韓国俳優$1名を一か所に集めました。'],
+    [/^취향 일치 (\d+)%$/, 'Taste match $1%', '好み一致 $1%'],
+    [/^조회 (\d+)회 · (.+)$/, '$1 views · $2', '閲覧 $1回 · $2'],
+    [/^검색 결과 (\d+)명$/, '$1 results', '検索結果 $1名'],
+    [/^안 읽음 (\d+)개$/, '$1 unread', '未読 $1件'],
+    [/^사진 (\d+)장 · 눌러서 크게 보기$/, '$1 photos · Tap to enlarge', '写真 $1枚 · タップで拡大'],
+    [/^(\d+)개의 작품$/, '$1 works', '$1作品'],
+    [/^(\d+)개 작품$/, '$1 works', '$1作品'],
+    [/^(\d+)편$/, '$1 works', '$1作品'],
+    [/^(\d+)명$/, '$1 people', '$1名'],
+    [/^(\d+)건$/, '$1 items', '$1件'],
+    [/^(\d+)개$/, '$1 items', '$1件'],
+    [/^(\d+)장$/, '$1 coupons', '$1枚'],
+    [/^(\d+)등급$/, 'Grade $1', '$1等級'],
+    [/^(\d+)위$/, 'No. $1', '$1位'],
+    [/^(\d+)점$/, '$1 pts', '$1点'],
+    [/^(\d+)년차$/, 'Year $1', '$1年目'],
+    [/^(\d+)일$/, '$1 days', '$1日'],
+    [/^예매율 ([\d.]+)%$/, 'Booking rate $1%', '予約率 $1%'],
+    [/^(.+) 작품 더 보기$/, 'More $1 works', '$1作品をもっと見る'],
+    [/^(.+) 바로가기$/, 'Go to $1', '$1へ移動'],
+    [/^(.+) 역$/, 'as $1', '$1役'],
+    [/^(.+)님 안녕하세요$/, 'Hello, $1', '$1さん、こんにちは'],
+    [/^(.+)님을 위한 추천$/, 'Recommended for $1', '$1さんへのおすすめ'],
+    [/^(.+)님, 어떤 작품을 좋아하세요\?$/, '$1, what works do you like?', '$1さん、どんな作品が好きですか？']
+  ];
+  // 긴 UI 구절부터 치환해 "뮤지컬 · 영화 · 드라마 배우" 같은 복합 라벨도 번역합니다.
+  const I18N_PHRASES = Object.keys(I18N).filter(k => k.length >= 2)
+    .sort((a, b) => b.length - a.length);
+  function i18nTranslateText(text) {
+    if (currentLang === 'ko' || !/[가-힣]/.test(text)) return text;
+    const idx = currentLang === 'en' ? 0 : 1;
+    const trimmed = text.trim();
+    if (I18N[trimmed]) return text.replace(trimmed, I18N[trimmed][idx]);
+    for (const [re, en, ja] of I18N_PATTERNS) {
+      if (re.test(trimmed)) return text.replace(trimmed, trimmed.replace(re, idx === 0 ? en : ja));
+    }
+    let out = text;
+    for (const phrase of I18N_PHRASES) {
+      if (out.includes(phrase)) out = out.split(phrase).join(I18N[phrase][idx]);
+    }
+    return out;
+  }
+  const i18nOriginals = new WeakMap();
+  const i18nAttrOriginals = new WeakMap();
+  function i18nSkipNode(node) {
+    const el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el) return true;
+    if (el.closest('script,style,textarea,[data-no-i18n],.ai-msg-user,.desc,.detail-lead,.detail-body,.terms-body')) return true;
+    const bot = el.closest('.ai-msg-bot');
+    if (bot && !bot.classList.contains('ai-msg-initial')
+      && !el.closest('.ai-result-card,.ai-follow-chips')) return true;
+    return false;
+  }
+  function i18nApplyTextNode(node) {
+    if (i18nSkipNode(node)) return;
+    const saved = i18nOriginals.get(node);
+    const original = (!saved || node.nodeValue !== saved.output) ? node.nodeValue : saved.original;
+    const output = currentLang === 'ko' ? original : i18nTranslateText(original);
+    i18nOriginals.set(node, {original, output});
+    if (node.nodeValue !== output) node.nodeValue = output;
+  }
+  function i18nApplyAttrs(el) {
+    if (i18nSkipNode(el)) return;
+    ['placeholder', 'aria-label', 'title'].forEach(attr => {
+      if (!el.hasAttribute?.(attr)) return;
+      let saved = i18nAttrOriginals.get(el);
+      if (!saved) { saved = {}; i18nAttrOriginals.set(el, saved); }
+      const current = el.getAttribute(attr);
+      const original = (!saved[attr] || current !== saved[attr].output) ? current : saved[attr].original;
+      const output = currentLang === 'ko' ? original : i18nTranslateText(original);
+      saved[attr] = {original, output};
+      if (current !== output) el.setAttribute(attr, output);
+    });
+  }
+  function applyLanguage(root = document.body) {
+    if (!root) return;
+    document.documentElement.lang = currentLang === 'ja' ? 'ja' : currentLang;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(i18nApplyTextNode);
+    if (root.nodeType === 1) i18nApplyAttrs(root);
+    root.querySelectorAll?.('[placeholder],[aria-label],[title]').forEach(i18nApplyAttrs);
+    const select = $('#langSelect');
+    if (select && select.value !== currentLang) select.value = currentLang;
+  }
+  let i18nObserver = null;
+  function initLanguage() {
+    applyLanguage(document.body);
+    if (i18nObserver || typeof MutationObserver === 'undefined') return;
+    i18nObserver = new MutationObserver(mutations => {
+      if (currentLang === 'ko') return;
+      i18nObserver.disconnect();
+      mutations.forEach(m => {
+        if (m.type === 'characterData') i18nApplyTextNode(m.target);
+        else if (m.type === 'attributes') i18nApplyAttrs(m.target);
+        else m.addedNodes.forEach(node => {
+          if (node.nodeType === 3) i18nApplyTextNode(node);
+          else if (node.nodeType === 1) applyLanguage(node);
+        });
+      });
+      i18nObserver.observe(document.body, {childList:true, subtree:true, characterData:true,
+        attributes:true, attributeFilter:['placeholder','aria-label','title']});
+    });
+    i18nObserver.observe(document.body, {childList:true, subtree:true, characterData:true,
+      attributes:true, attributeFilter:['placeholder','aria-label','title']});
+  }
+  function setLanguage(lang) {
+    if (!I18N_LANGS.includes(lang)) return;
+    currentLang = lang;
+    storage.set('language', lang);
+    applyLanguage(document.body);
+  }
+
+  // ---------- 생년월일 연도/월/일 스크롤 선택 ----------
+  // 연도는 최근 연도부터 과거로 스크롤해 고르고, 값은 숨은 입력에 YYYY-MM-DD로 동기화합니다.
+  function birthdateSelectsHTML(id) {
+    return `<span class="birthdate-selects" data-birthdate-for="${id}">
+      <select class="field" id="${id}Year" aria-label="연도" autocomplete="bday-year"></select>
+      <select class="field" id="${id}Month" aria-label="월" autocomplete="bday-month"></select>
+      <select class="field" id="${id}Day" aria-label="일" autocomplete="bday-day"></select>
+    </span>`;
+  }
+  function syncBirthdateSelects(id) {
+    const hidden = document.getElementById(id);
+    const year = document.getElementById(id + 'Year');
+    const month = document.getElementById(id + 'Month');
+    const day = document.getElementById(id + 'Day');
+    if (!hidden || !year || !month || !day) return;
+    const m = String(hidden.value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    year.value = m ? m[1] : '';
+    month.value = m ? String(Number(m[2])) : '';
+    day.value = m ? String(Number(m[3])) : '';
+  }
+  function bindBirthdateSelects(root = document) {
+    root.querySelectorAll('[data-birthdate-for]').forEach(box => {
+      if (box.dataset.boundBirthdate) return;
+      box.dataset.boundBirthdate = '1';
+      const id = box.dataset.birthdateFor;
+      const hidden = document.getElementById(id);
+      const year = document.getElementById(id + 'Year');
+      const month = document.getElementById(id + 'Month');
+      const day = document.getElementById(id + 'Day');
+      if (!hidden || !year || !month || !day) return;
+      const thisYear = new Date().getFullYear();
+      year.innerHTML = '<option value="">연도</option>'
+        + Array.from({length: 101}, (_, i) => thisYear - i)
+          .map(y => `<option value="${y}">${y}</option>`).join('');
+      month.innerHTML = '<option value="">월</option>'
+        + Array.from({length: 12}, (_, i) => i + 1)
+          .map(m => `<option value="${m}">${m}</option>`).join('');
+      const fillDays = () => {
+        const y = Number(year.value) || 2000;
+        const m = Number(month.value) || 1;
+        const last = new Date(y, m, 0).getDate();
+        const prev = day.value;
+        day.innerHTML = '<option value="">일</option>'
+          + Array.from({length: last}, (_, i) => i + 1)
+            .map(d => `<option value="${d}">${d}</option>`).join('');
+        if (prev && Number(prev) <= last) day.value = prev;
+      };
+      const syncHidden = () => {
+        fillDays();
+        hidden.value = (year.value && month.value && day.value)
+          ? `${year.value}-${String(month.value).padStart(2, '0')}-${String(day.value).padStart(2, '0')}` : '';
+        hidden.dispatchEvent(new Event('change', {bubbles:true}));
+        hidden.dispatchEvent(new Event('input', {bubbles:true}));
+      };
+      [year, month, day].forEach(sel => sel.addEventListener('change', syncHidden));
+      fillDays();
+      syncBirthdateSelects(id);
+      fillDays();
+      syncBirthdateSelects(id);
+    });
+  }
   // ---------- Supabase 연동 ----------
   // 로그인 상태에서는 DB가 원본이고 localStorage는 화면 렌더링용 미러입니다.
   // CDN 로드 실패·오프라인·비로그인이면 기존 localStorage 동작을 그대로 유지합니다.
@@ -1302,10 +1663,9 @@
       : `<span class="rating">${show.type} · ${show.genreLabel || genreById(show.genre).name}</span><span class="price">${show.rating ? (show.isMovie ? '예매율 ' + show.rating + '%' : '★ ' + Number(show.rating).toFixed(1)) : ''}</span>`;
     return `<article class="show-card" data-show-card="${show.id}"${options.match != null ? ` data-match="${options.match}"` : ''}>
       ${rank ? `<span class="rank-badge ${show.rank<=3?'top':''}">${show.rank}</span>` : ''}
-      ${workStatus(show) !== 'current' ? `<span class="work-badge">${workStatusLabel(show)}</span>` : (show.isMovie ? `<span class="work-badge">${show.status}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}
       ${options.match >= 60 ? `<span class="match-badge">취향 일치 ${options.match}%</span>` : ''}
       <button class="fav-btn ${fav?'active':''}" data-fav="${show.id}" aria-label="${show.title} 찜하기">${fav?'♥':'♡'}</button>
-      <button class="poster" style="${posterStyle(show)}" data-open-show="${show.id}" aria-label="${show.title} 상세 보기">${posterInner(show)}</button>
+      <button class="poster" style="${posterStyle(show)}" data-open-show="${show.id}" aria-label="${show.title} 상세 보기">${posterInner(show)}${workStatus(show) !== 'current' ? `<span class="work-badge">${workStatusLabel(show)}</span>` : (show.isMovie ? `<span class="work-badge">${show.status}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}</button>
       <div class="show-meta"><h3>${show.title}</h3><p>${show.venue || ''}</p><p>${show.date || ''}</p>
       <div class="show-foot">${foot}</div>${options.reason ? `<p class="recommend-reason">✦ ${esc(options.reason)}</p>` : ''}${options.showViews ? `<p class="work-views">조회 ${Number(workViews()[show.id]) || 0}회 · ${workStatusLabel(show)}</p>` : ''}</div>
     </article>`;
@@ -1347,7 +1707,7 @@
   }
   function headerHTML() {
     const user = getUser();
-    const nav = [['home','Home','index.html'],['genres','Genres','genres.html'],['actors','Actors','actors.html'],['mypage','Mypage','mypage.html']];
+    const nav = [['home','Home','index.html'],['genres','Genres','genres.html'],['actors','Actors','actors.html'],['mypage','Mypage','mypage.html'],['about','About','about.html']];
     return `<header class="site-header">
       <a class="logo" href="index.html">scene <span>up</span></a>
       <nav class="main-nav" id="mainNav">${nav.map(([id,label,href])=>`<a class="${page===id?'active':''}" href="${href}">${label}</a>`).join('')}<a class="nav-register ${page==='register'?'active':''}" href="register.html">＋ 배우 등록하기</a></nav>
@@ -1356,6 +1716,11 @@
         <button class="icon-btn" id="searchOpenBtn" aria-label="검색 열기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="15.9" y1="15.9" x2="21" y2="21"/></svg></button>
         <button class="icon-btn notice-btn" id="noticeBtn" aria-label="알림"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="notice-badge" id="noticeBadge" hidden>0</span></button>
         <button class="icon-btn profile-btn" id="profileBtn" aria-label="프로필">${user?`${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>`:'<span class="avatar-dot avatar-up">UP</span><span class="p-name">로그인</span>'}</button>
+        <label class="lang-switch"><span class="sr-only">언어</span><select id="langSelect" aria-label="언어" data-no-i18n>
+          <option value="ko" ${currentLang==='ko'?'selected':''}>한국어</option>
+          <option value="en" ${currentLang==='en'?'selected':''}>English</option>
+          <option value="ja" ${currentLang==='ja'?'selected':''}>日本語</option>
+        </select></label>
       </div>
     </header>
     <div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="검색">
@@ -1410,7 +1775,8 @@
           <div class="auth-step" id="authSignupStep2" hidden>
             <div class="auth-grid">
               <label class="form-field"><span>생년월일 <em class="req">*</em></span>
-                <input class="field" id="signupBirthdate" type="date" autocomplete="bday">
+                ${birthdateSelectsHTML('signupBirthdate')}
+                <input id="signupBirthdate" type="hidden" autocomplete="bday">
                 <small class="field-error" id="err-signupBirthdate"></small></label>
               <label class="form-field"><span>성별 <small class="optional">선택</small></span>
                 <select class="field" id="signupGender" autocomplete="sex">
@@ -1463,6 +1829,7 @@
   function footerHTML() {
     return `<footer class="footer"><div class="wrap">
       <div><strong>scene up</strong><br>공연과 배우, 그리고 당신의 취향을 연결합니다.</div>
+      <nav class="footer-links" aria-label="씬업 안내"><a href="about.html">About</a><a href="contact.html">문의하기</a><a href="register.html">배우 등록하기</a></nav>
     </div></footer>`;
   }
   function updateHeaderUser() {
@@ -1642,7 +2009,7 @@
       ? '계정 정보를 입력해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.'
       : '프로필 정보를 입력해주세요. 가입 후 좋아하는 공연·장르·배우를 고르면 맞춤 추천을 보여드려요.';
     syncGuardianBox();
-    const first = step === 1 ? $('#signupName') : $('#signupBirthdate');
+    const first = step === 1 ? $('#signupName') : $('#signupBirthdateYear');
     setTimeout(() => first?.focus(), 50);
   }
   function openAuth(mode='login') {
@@ -3226,6 +3593,7 @@
   }
   function bindRegisterForm() {
     const form = $('#registerForm'); if (!form) return;
+    bindBirthdateSelects(form);
     const isEdit = page === 'edit-profile';
     const editId = isEdit ? new URLSearchParams(location.search).get('id') : '';
     const existing = isEdit ? myCustomActors().find(a => a.id === editId) : null;
@@ -3256,7 +3624,7 @@
       const setVal = (id, value) => { const el = $(id); if (el) el.value = value || ''; };
       setVal('#regName', existing.name); setVal('#regGender', existing.gender);
       const birthMatch = String(existing.birth || '').match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/);
-      if (birthMatch) setVal('#regBirth', `${birthMatch[1]}-${birthMatch[2].padStart(2,'0')}-${birthMatch[3].padStart(2,'0')}`);
+      if (birthMatch) { setVal('#regBirth', `${birthMatch[1]}-${birthMatch[2].padStart(2,'0')}-${birthMatch[3].padStart(2,'0')}`); syncBirthdateSelects('regBirth'); }
       setVal('#regAgency', existing.agency); setVal('#regRole', existing.role); setVal('#regEducation', existing.education);
       const typeRadio = form.querySelector(`input[name="regActorType"][value="${actorTypeOf(existing)}"]`);
       if (typeRadio) typeRadio.checked = true;
@@ -3649,6 +4017,166 @@
       <div class="notif-target-summary" id="notifTargetSummary" aria-live="polite"></div>
     </fieldset>`;
   }
+
+  // ---------- 문의 (About/문의 페이지 + 관리자) ----------
+  const INQUIRY_CATEGORIES = ['일반 문의','배우 등록','공연 정보','계정·로그인','후원','제휴·제작','오류 신고','기타'];
+  const INQUIRY_STATUS = {pending:'답변 대기', answered:'답변 완료', closed:'종료'};
+  let dbInquiriesCache = null;
+  let inquiriesLoadTried = false;
+  const localInquiries = () => storage.get('inquiries', []);
+  function saveLocalInquiries(list) { return storage.set('inquiries', list); }
+  function inquiryFromDb(row) {
+    return {id: row.id, category: row.category || '일반 문의', title: row.title || '',
+      body: row.body || '', contact: row.contact || '', name: row.name || '',
+      email: row.email || '', userId: row.user_id || null,
+      status: row.status || 'pending', answer: row.answer || '',
+      createdAt: row.created_at || '', answeredAt: row.answered_at || '', source: 'db'};
+  }
+  function allInquiries() {
+    const db = dbInquiriesCache || [];
+    const dbIds = new Set(db.map(x => x.id));
+    const local = localInquiries().filter(x => !dbIds.has(x.id) && !x.dbSubmitted);
+    return [...db, ...local].sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  }
+  function myInquiries() {
+    const user = getUser();
+    if (!user) return localInquiries().slice().sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    return allInquiries().filter(x => (x.userId && x.userId === dbUserId())
+      || (x.email && user.email && x.email.toLowerCase() === user.email.toLowerCase()));
+  }
+  async function loadInquiriesFromDb() {
+    if (!dbAvailable() || !DB.client) return false;
+    try {
+      const {data, error} = await DB.client.from('inquiries').select('*')
+        .order('created_at', {ascending: false}).limit(500);
+      if (error) return false;
+      dbInquiriesCache = (data || []).map(inquiryFromDb);
+      return true;
+    } catch { return false; }
+  }
+  async function submitInquiry(input) {
+    const user = getUser();
+    const local = {id: 'inq-' + Date.now().toString(36) + Math.random().toString(36).slice(2,7),
+      ...input, email: user?.email || input.contact || '', userId: dbUserId(),
+      status: 'pending', answer: '', createdAt: new Date().toISOString(), source: 'local'};
+    let dbOk = false;
+    if (dbAvailable() && DB.client) {
+      const row = {user_id: dbUserId(), email: local.email, name: input.name || '',
+        category: input.category, title: input.title, body: input.body, contact: input.contact};
+      try {
+        const res = await DB.client.from('inquiries').insert(row).select().single();
+        if (!res.error && res.data) { Object.assign(local, inquiryFromDb(res.data)); dbOk = true; }
+        else {
+          const retry = await DB.client.from('inquiries').insert(row);
+          if (!retry.error) { local.dbSubmitted = true; dbOk = true; }
+        }
+      } catch {}
+    }
+    saveLocalInquiries([local, ...localInquiries().filter(x => x.id !== local.id)]);
+    if (dbOk && local.source === 'db') {
+      dbInquiriesCache = [local, ...(dbInquiriesCache || []).filter(x => x.id !== local.id)];
+    }
+    return {inquiry: local, dbOk};
+  }
+  async function updateInquiry(id, patch) {
+    let ok = true;
+    if (isDbId(id) && dbAvailable() && DB.client) {
+      try {
+        const {error} = await DB.client.from('inquiries').update({
+          status: patch.status, answer: patch.answer,
+          answered_at: patch.answer ? new Date().toISOString() : null,
+          updated_at: new Date().toISOString()
+        }).eq('id', id);
+        ok = !error;
+      } catch { ok = false; }
+    }
+    if (dbInquiriesCache) dbInquiriesCache = dbInquiriesCache.map(x =>
+      x.id === id ? {...x, ...patch, answeredAt: patch.answer ? new Date().toISOString() : ''} : x);
+    saveLocalInquiries(localInquiries().map(x => x.id === id ? {...x, ...patch} : x));
+    return ok;
+  }
+  async function deleteInquiry(id) {
+    if (isDbId(id) && dbAvailable() && DB.client) {
+      try { await DB.client.from('inquiries').delete().eq('id', id); } catch {}
+    }
+    if (dbInquiriesCache) dbInquiriesCache = dbInquiriesCache.filter(x => x.id !== id);
+    saveLocalInquiries(localInquiries().filter(x => x.id !== id));
+  }
+  function inquiryItemHTML(x, mode) {
+    const st = INQUIRY_STATUS[x.status] ? x.status : 'pending';
+    return `<article class="inquiry-item">
+      <div class="inquiry-head"><span class="badge">${esc(x.category)}</span>
+        <span class="status-badge status-${st === 'answered' ? 'approved' : st === 'closed' ? 'rejected' : 'pending'}">${INQUIRY_STATUS[st]}</span>
+        <span class="inquiry-date">${fmtDateTime(x.createdAt)}</span></div>
+      <h3>${esc(x.title)}</h3><p class="inquiry-body">${esc(x.body)}</p>
+      ${mode === 'admin' ? `<p class="inquiry-meta">${esc(x.name || '이름 없음')} · ${esc(x.contact || x.email || '연락처 없음')}${x.userId ? ' · 회원' : ' · 비회원'}</p>` : ''}
+      ${x.answer ? `<div class="inquiry-answer"><strong>씬업 답변</strong><p>${esc(x.answer)}</p></div>` : ''}
+      ${mode === 'admin' ? `<div class="inquiry-admin-actions">
+        <textarea class="field" rows="3" maxlength="2000" placeholder="답변을 입력하세요" data-inquiry-answer="${esc(x.id)}">${esc(x.answer || '')}</textarea>
+        <div class="inquiry-admin-row">
+          <select class="field" data-inquiry-status="${esc(x.id)}">
+            ${Object.entries(INQUIRY_STATUS).map(([v,l]) => `<option value="${v}" ${st===v?'selected':''}>${l}</option>`).join('')}
+          </select>
+          <button class="btn btn-purple btn-small" type="button" data-inquiry-save="${esc(x.id)}">답변·상태 저장</button>
+          <button class="btn btn-danger btn-small" type="button" data-inquiry-delete="${esc(x.id)}">삭제</button>
+        </div></div>` : ''}
+    </article>`;
+  }
+  function renderContact() {
+    const root = $('#contactRoot'); if (!root) return;
+    const user = getUser();
+    const mine = myInquiries();
+    root.innerHTML = `
+      <form id="inquiryForm" class="panel inquiry-form">
+        <div class="panel-head"><h2>문의 남기기</h2></div>
+        <p class="panel-note">${user ? '로그인 상태로 문의하면 아래 내 문의 내역에서 답변을 확인할 수 있어요.' : '비로그인으로도 문의할 수 있어요. 답변 확인을 위해 연락처를 남겨주세요. 로그인하면 내 문의 내역을 볼 수 있습니다.'}</p>
+        <div class="inquiry-grid">
+          <label class="form-field"><span>문의 유형 <em class="req">*</em></span>
+            <select class="field" id="inqCategory">${INQUIRY_CATEGORIES.map(c => `<option>${c}</option>`).join('')}</select></label>
+          <label class="form-field"><span>이름 <small class="optional">선택</small></span>
+            <input class="field" id="inqName" type="text" maxlength="30" value="${esc(user?.name || '')}" placeholder="이름 또는 닉네임"></label>
+        </div>
+        <label class="form-field"><span>제목 <em class="req">*</em></span>
+          <input class="field" id="inqTitle" type="text" maxlength="80" placeholder="문의 제목을 입력하세요" required></label>
+        <label class="form-field"><span>내용 <em class="req">*</em></span>
+          <textarea class="field" id="inqBody" rows="6" maxlength="3000" placeholder="궁금한 점이나 전하고 싶은 이야기를 적어주세요." required></textarea></label>
+        <label class="form-field"><span>연락처 <em class="req">*</em></span>
+          <input class="field" id="inqContact" type="text" maxlength="80" value="${esc(user?.email || '')}" placeholder="답변 받을 이메일 또는 전화번호" required></label>
+        <label class="check-row"><input id="inqConsent" type="checkbox"> 문의 답변을 위해 입력한 정보를 사용하는 데 동의합니다.</label>
+        <p class="form-error" id="inqError" role="alert"></p>
+        <button class="btn btn-purple inquiry-submit" type="submit" id="inqSubmitBtn">문의 보내기</button>
+      </form>
+      <section class="panel inquiry-mine">
+        <div class="panel-head"><h2>내 문의 내역</h2><span class="count">${mine.length}건</span></div>
+        ${user ? '' : '<p class="panel-note">로그인하면 서버에 저장된 내 문의와 답변을 확인할 수 있어요. 아래는 이 브라우저에서 보낸 문의입니다.</p>'}
+        ${mine.length ? mine.map(x => inquiryItemHTML(x, 'mine')).join('')
+          : '<div class="empty-state"><p>아직 남긴 문의가 없습니다.</p></div>'}
+      </section>`;
+    $('#inquiryForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = $('#inqError');
+      const input = {category: $('#inqCategory').value, name: $('#inqName').value.trim(),
+        title: $('#inqTitle').value.trim(), body: $('#inqBody').value.trim(),
+        contact: $('#inqContact').value.trim()};
+      if (!input.title || !input.body || !input.contact) { err.textContent = '제목, 내용, 연락처를 모두 입력해주세요.'; return; }
+      if (!$('#inqConsent').checked) { err.textContent = '정보 사용 동의에 체크해주세요.'; return; }
+      const btn = $('#inqSubmitBtn'); btn.disabled = true; btn.textContent = '보내는 중…';
+      const {dbOk} = await submitInquiry(input);
+      toast(dbOk ? '문의가 접수됐습니다. 관리자페이지에서 확인해 답변드릴게요.'
+        : '문의가 이 브라우저에 저장됐습니다. 서버 연결 후 관리자페이지에 표시됩니다.');
+      renderContact(); applyLanguage(root);
+    });
+    loadInquiriesFromDb().then(changed => {
+      if (changed && page === 'contact') { renderContact(); applyLanguage(root); }
+    }).catch(() => {});
+  }
+  function renderAboutCounts() {
+    const counts = {actors: allActors().length, shows: DATA.shows.length, movies: MOVIES.length};
+    $$('[data-about-count]').forEach(el => {
+      const key = el.dataset.aboutCount;
+      if (counts[key] != null) el.textContent = counts[key].toLocaleString('ko-KR');
+    });
+  }
   function renderAdmin() {
     const root = $('#adminRoot'); if (!root) return;
     if (!isAdminUser()) {
@@ -3664,7 +4192,7 @@
     }
     const stats = adminStats();
     const tabs = [['dashboard','대시보드'],['reviews',`등록 검토${stats.pending ? ` (${stats.pending})` : ''}`],
-      ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['activity','예매·후기'],['notifications','알림 보내기'],['data','데이터·설정']];
+      ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['inquiries',`문의 관리${allInquiries().filter(x=>x.status==='pending').length ? ` (${allInquiries().filter(x=>x.status==='pending').length})` : ''}`],['activity','예매·후기'],['notifications','알림 보내기'],['data','데이터·설정']];
     root.innerHTML = `
       <div class="admin-toolbar">
         <nav class="admin-tabs" aria-label="관리자 메뉴">${tabs.map(([id,label]) =>
@@ -3765,6 +4293,15 @@
         <p class="panel-note">후원 기능은 아직 준비 중이라 실제 돈이 오가지 않습니다. 활성화 후 흐름은 운영 계좌 수령 → 입금 확인 → 배우 정산(99%) → 수수료(1%) 순서입니다.</p>
         ${list.length ? `<div class="donation-list">${list.map(d => donationItemHTML(d, 'admin')).join('')}</div>`
           : '<div class="empty-state"><p>아직 후원 내역이 없습니다.</p></div>'}
+        </section>`;
+    }
+    if (adminTab === 'inquiries') {
+      const list = allInquiries();
+      const pendingCount = list.filter(x => x.status === 'pending').length;
+      return `<section class="panel admin-panel"><div class="panel-head"><h2>문의 관리</h2><span class="count">전체 ${list.length}건 · 답변 대기 ${pendingCount}건</span></div>
+        <p class="panel-note">문의 페이지에서 접수된 문의가 이곳에 모입니다. 답변을 저장하면 로그인한 회원은 문의 페이지의 내 문의 내역에서 확인할 수 있어요.${dbInquiriesCache ? '' : ' 서버 문의 목록을 불러오는 중이거나, 문의 테이블이 아직 준비되지 않아 이 브라우저의 문의만 표시됩니다.'}</p>
+        ${list.length ? list.map(x => inquiryItemHTML(x, 'admin')).join('')
+          : '<div class="empty-state"><p>아직 접수된 문의가 없습니다.</p></div>'}
         </section>`;
     }
     if (adminTab === 'notifications') {
@@ -3876,6 +4413,27 @@
   function bindAdminContent() {
     const root = $('#adminContent'); if (!root) return;
     bindDonationActions(root);
+    if (adminTab === 'inquiries' && dbInquiriesCache === null && !inquiriesLoadTried) {
+      inquiriesLoadTried = true;
+      loadInquiriesFromDb().then(changed => {
+        if (changed && page === 'admin' && adminTab === 'inquiries') renderAdmin();
+      }).catch(() => {});
+    }
+    $$('[data-inquiry-save]', root).forEach(btn => btn.addEventListener('click', async () => {
+      const id = btn.dataset.inquirySave;
+      const answer = $(`[data-inquiry-answer="${CSS.escape(id)}"]`, root)?.value.trim() || '';
+      let status = $(`[data-inquiry-status="${CSS.escape(id)}"]`, root)?.value || 'pending';
+      if (answer && status === 'pending') status = 'answered';
+      btn.disabled = true;
+      const ok = await updateInquiry(id, {answer, status});
+      toast(ok ? '문의 답변과 상태를 저장했습니다.' : '이 브라우저에는 저장했지만 서버 저장에 실패했습니다.');
+      renderAdmin();
+    }));
+    $$('[data-inquiry-delete]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!confirm('이 문의를 삭제할까요?')) return;
+      await deleteInquiry(btn.dataset.inquiryDelete);
+      toast('문의를 삭제했습니다.'); renderAdmin();
+    }));
     if (adminTab === 'donations') {
       loadDonationsForPage().then(changed => { if (changed && page === 'admin' && adminTab === 'donations') renderAdmin(); }).catch(() => {});
     }
@@ -4169,7 +4727,8 @@ ${parts}
               <input class="field" type="email" value="${esc(user.email)}" readonly>
               <small class="field-hint">이메일은 계정 식별자로 사용되어 변경할 수 없습니다.</small></label>
             <label class="form-field"><span>생년월일</span>
-              <input class="field" id="accountBirthdate" type="date" autocomplete="bday" value="${esc(account.birthdate || '')}">
+              ${birthdateSelectsHTML('accountBirthdate')}
+              <input id="accountBirthdate" type="hidden" autocomplete="bday" value="${esc(account.birthdate || '')}">
               <small class="field-error" id="err-accountBirthdate"></small></label>
             <label class="form-field"><span>성별 <small class="optional">선택</small></span>
               <select class="field" id="accountGender">
@@ -4257,6 +4816,7 @@ ${parts}
       };
       reader.readAsDataURL(file);
     });
+    bindBirthdateSelects(root);
     $('#accountPhone')?.addEventListener('input', e => { e.target.value = formatPhone(e.target.value); });
     $('#accountForm').addEventListener('submit', async e => {
       e.preventDefault();
@@ -4794,6 +5354,184 @@ ${parts}
         || String(workYearOf(b.work)).localeCompare(String(workYearOf(a.work))))
       .slice(0, limit).map(x => x.work);
   }
+
+  // ---------- 실물 티켓 사진 OCR (관람 기록 자동 채우기) ----------
+  // 사진은 브라우저 안에서만 분석합니다. 서버로 전송하지 않습니다.
+  let tesseractLoadPromise = null;
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (tesseractLoadPromise) return tesseractLoadPromise;
+    tesseractLoadPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+      script.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('ocr-load'));
+      script.onerror = () => { tesseractLoadPromise = null; reject(new Error('ocr-load')); };
+      document.head.appendChild(script);
+    });
+    return tesseractLoadPromise;
+  }
+  const ocrNorm = value => String(value || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+  function ocrBigramDice(a, b) {
+    if (!a || !b) return 0;
+    if (a === b) return 1;
+    const grams = text => {
+      const set = new Map();
+      for (let i = 0; i < text.length - 1; i++) {
+        const g = text.slice(i, i + 2);
+        set.set(g, (set.get(g) || 0) + 1);
+      }
+      return set;
+    };
+    const ga = grams(a), gb = grams(b);
+    let hit = 0;
+    ga.forEach((count, g) => { hit += Math.min(count, gb.get(g) || 0); });
+    const total = [...ga.values()].reduce((x,y)=>x+y,0) + [...gb.values()].reduce((x,y)=>x+y,0);
+    return total ? (2 * hit) / total : 0;
+  }
+  function matchWorkFromTicketText(text) {
+    const flat = ocrNorm(text);
+    if (flat.length < 4) return null;
+    let best = null;
+    [...DATA.shows, ...MOVIES].forEach(work => {
+      const title = ocrNorm(work.title);
+      if (title.length < 2) return;
+      let score = 0;
+      if (flat.includes(title)) score = 1;
+      else {
+        // 제목 일부(앞부분)가 읽힌 경우와 오인식(비슷한 글자)을 함께 봅니다.
+        const partial = title.length >= 5 && flat.includes(title.slice(0, Math.ceil(title.length * 0.7)));
+        score = Math.max(partial ? 0.82 : 0, ocrBigramDice(title, flat.slice(0, Math.max(title.length * 3, 30))));
+        // 줄 단위 비교가 더 정확할 때가 많습니다.
+        String(text).split(/\n+/).forEach(line => {
+          const ln = ocrNorm(line);
+          if (ln.length >= 2) score = Math.max(score, ocrBigramDice(title, ln));
+        });
+      }
+      if (!best || score > best.score) best = {work, score};
+    });
+    return best && best.score >= 0.62 ? best : null;
+  }
+  function parseTicketText(text) {
+    const raw = String(text || '');
+    const result = {work: null, date: '', venue: '', seat: '', time: ''};
+    const matched = matchWorkFromTicketText(raw);
+    if (matched) result.work = matched.work;
+    let m = raw.match(/(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/);
+    if (m) {
+      result.date = `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+    } else {
+      m = raw.match(/(?:^|\D)(\d{1,2})\s*[.\/월]\s*(\d{1,2})\s*(?:일|\(|\s|$)/);
+      if (m && Number(m[1]) >= 1 && Number(m[1]) <= 12 && Number(m[2]) >= 1 && Number(m[2]) <= 31) {
+        result.date = `${new Date().getFullYear()}-${String(m[1]).padStart(2,'0')}-${String(m[2]).padStart(2,'0')}`;
+      }
+    }
+    m = raw.match(/(\d{1,2})\s*[:시]\s*(\d{2})\s*분?/);
+    if (m && Number(m[1]) <= 24 && Number(m[2]) < 60) {
+      result.time = `${String(m[1]).padStart(2,'0')}:${m[2]}`;
+    }
+    const seatParts = [];
+    m = raw.match(/(\d+)\s*층/); if (m) seatParts.push(`${m[1]}층`);
+    m = raw.match(/([A-Za-z가-힣]?\d*)\s*구역/); if (m && m[1]) seatParts.push(`${m[1]}구역`);
+    m = raw.match(/(\d+)\s*열/); if (m) seatParts.push(`${m[1]}열`);
+    m = raw.match(/(\d+)\s*번/); if (m) seatParts.push(`${m[1]}번`);
+    if (!seatParts.length) {
+      m = raw.match(/(VIP석|R석|S석|A석|OP석|장애인석)/i);
+      if (m) seatParts.push(m[1].toUpperCase());
+    }
+    result.seat = seatParts.join(' ');
+    const flat = ocrNorm(raw);
+    const venues = [...new Set(DATA.shows.map(w => w.venue).filter(Boolean))];
+    const venueHit = venues.find(v => flat.includes(ocrNorm(v)));
+    if (venueHit) result.venue = venueHit;
+    else {
+      const line = raw.split(/\n+/).map(x => x.trim()).find(x =>
+        /(홀|극장|아트센터|공연장|CGV|메가박스|롯데시네마|시어터|theatre|theater)/i.test(x) && x.length <= 40);
+      if (line) result.venue = line.replace(/^[^가-힣A-Za-z0-9]+|[^가-힣A-Za-z0-9)]+$/g, '').slice(0, 60);
+    }
+    if (!result.venue && result.work && !result.work.isMovie) result.venue = result.work.venue || '';
+    return result;
+  }
+  function fillWatchedFormFromTicket(parsed) {
+    const filled = [];
+    if (parsed.work) {
+      const box = $('[data-work-picker="watched"]');
+      if (box) {
+        box.querySelector('input[type="hidden"]').value = parsed.work.id;
+        box.querySelector('.work-picker-input').value = parsed.work.title;
+        const selected = box.querySelector('.work-picker-selected');
+        selected.hidden = false;
+        selected.innerHTML = `${parsed.work.poster ? `<img src="${esc(parsed.work.poster)}" alt="">` : ''}
+          <span>${esc(parsed.work.title)}${workYearOf(parsed.work) ? ` (${esc(workYearOf(parsed.work))})` : ''} · ${esc(parsed.work.type)}</span>
+          <button type="button" data-work-clear>다시 선택</button>`;
+        selected.querySelector('[data-work-clear]').addEventListener('click', () => {
+          box.querySelector('input[type="hidden"]').value = '';
+          box.querySelector('.work-picker-input').value = '';
+          selected.hidden = true;
+          box.querySelector('.work-picker-input').focus();
+        });
+      }
+      filled.push('작품');
+    }
+    if (parsed.date && $('#watchedDate')) { $('#watchedDate').value = parsed.date; filled.push('날짜'); }
+    if (parsed.venue && $('#watchedVenue')) { $('#watchedVenue').value = parsed.venue; filled.push('공연장'); }
+    if (parsed.seat && $('#watchedSeat')) { $('#watchedSeat').value = parsed.seat; filled.push('좌석'); }
+    return filled;
+  }
+  function bindTicketOcr(root) {
+    const input = $('#ticketPhotoInput', root);
+    if (!input || input.dataset.bound) return;
+    input.dataset.bound = '1';
+    const status = $('#ticketOcrStatus', root);
+    const preview = $('#ticketPhotoPreview', root);
+    const setStatus = (message, kind) => {
+      if (!status) return;
+      status.hidden = false;
+      status.className = `ticket-ocr-status ${kind || ''}`;
+      status.textContent = message;
+    };
+    input.addEventListener('change', async () => {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+      if (!/^image\//.test(file.type || '')) {
+        setStatus('인식이 어려워요. 티켓 사진 파일로 올려주세요.', 'error');
+        return;
+      }
+      if (preview) {
+        try {
+          preview.src = URL.createObjectURL(file);
+          preview.hidden = false;
+        } catch {}
+      }
+      setStatus('티켓 사진을 읽고 있어요… 처음에는 조금 걸릴 수 있어요.', 'loading');
+      try {
+        const Tesseract = await loadTesseract();
+        const {data} = await Tesseract.recognize(file, 'kor+eng', {
+          logger: info => {
+            if (info && info.status === 'recognizing text' && typeof info.progress === 'number') {
+              setStatus(`티켓 사진을 읽고 있어요… ${Math.round(info.progress * 100)}%`, 'loading');
+            }
+          }
+        });
+        const text = (data && data.text) || '';
+        const parsed = parseTicketText(text);
+        const filled = fillWatchedFormFromTicket(parsed);
+        if (parsed.work && filled.length >= 2) {
+          setStatus(`티켓을 읽었어요. ${filled.join('·')}을(를) 채웠으니 내용을 확인하고 관람 기록 등록 버튼을 눌러주세요.`, 'success');
+          $('#watchedForm')?.scrollIntoView({behavior: 'smooth', block: 'center'});
+        } else if (filled.length) {
+          setStatus(`일부만 읽었어요(${filled.join('·')}). 작품명은 인식이 어려워요. 직접 검색해서 선택해주세요.`, 'error');
+          $('#watchedWorkSearch')?.focus();
+        } else {
+          setStatus('인식이 어려워요. 직접 입력해주세요. 밝은 곳에서 티켓 전체가 보이게 찍으면 더 잘 읽혀요.', 'error');
+          $('#watchedWorkSearch')?.focus();
+        }
+      } catch (error) {
+        setStatus('인식이 어려워요. 직접 입력해주세요. 네트워크 상태를 확인하고 다시 시도할 수도 있어요.', 'error');
+        $('#watchedWorkSearch')?.focus();
+      }
+    });
+  }
   function workPickerHTML(prefix, label) {
     return `<div class="work-picker" data-work-picker="${prefix}">
       <input class="field work-picker-input" id="${prefix}WorkSearch" type="search" maxlength="60"
@@ -4934,6 +5672,16 @@ ${parts}
 
           <section class="panel"><div class="panel-head"><h2>관람 기록</h2><span class="count">${watchedRecords().length + res.filter(r=>r.status==='관람 완료').length}건</span></div>
             <p class="panel-note">봤던 공연과 영화를 등록하면 씬업 탑승권 카드로 남습니다.</p>
+            <div class="ticket-ocr-box">
+              <div class="ticket-ocr-copy">
+                <strong>실물 티켓 사진으로 자동 등록</strong>
+                <span>티켓 사진을 올리면 작품·날짜·공연장·좌석을 읽어 아래 폼을 채워드려요. 사진은 이 기기의 브라우저에서만 분석되고 서버로 전송되지 않습니다.</span>
+              </div>
+              <label class="btn btn-purple ticket-ocr-btn" for="ticketPhotoInput">🎟 티켓 사진 올리기</label>
+              <input id="ticketPhotoInput" type="file" accept="image/*" hidden>
+              <img id="ticketPhotoPreview" class="ticket-photo-preview" alt="올린 티켓 사진 미리보기" hidden>
+              <p id="ticketOcrStatus" class="ticket-ocr-status" role="status" aria-live="polite" hidden></p>
+            </div>
             <form class="watched-form" id="watchedForm">
               <div class="watched-form-grid">
                 <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록')}</div>
@@ -5033,6 +5781,7 @@ ${parts}
     });
     bindWorkPicker(root, 'review');
     $('#watchedVenue')?.addEventListener('input', e => { e.target.dataset.auto = '0'; });
+    bindTicketOcr(root);
     $('#watchedForm')?.addEventListener('submit', e => {
       e.preventDefault();
       if (e.target.dataset.submitting) return;
@@ -5801,6 +6550,272 @@ ${parts}
     }
     return null;
   }
+  // ---------- AI 캐스팅 추천 (제작사 관점 배우 찾기) ----------
+  // 나이·성별·키/체형·분야·학교·경력·이미지 조건을 배우 데이터와 대조합니다.
+  // 거주 지역은 등록 데이터에 없어 추정하지 않습니다. 출생지가 확인될 때만 근거로 표시합니다.
+  const AI_CASTING_MOODS = [
+    {label:'청순한 이미지', query:/청순|순수한|맑은|청아한/, desc:['청순','순수','맑은','청아','소녀','소년'], genres:['romance','drama'], subs:['healing','youth']},
+    {label:'카리스마 있는 이미지', query:/카리스마|강렬한|압도적인|존재감/, desc:['카리스마','강렬','압도','존재감','폭발'], genres:['thriller','drama','history'], subs:['gothic','epic']},
+    {label:'코믹한 이미지', query:/코믹|웃긴|유쾌한|개그/, desc:['코믹','유쾌','웃음','개그','능청'], genres:['comedy'], subs:['blackcomedy']},
+    {label:'따뜻한 이미지', query:/따뜻한|포근한|힐링/, desc:['따뜻','포근','위로','다정'], genres:['drama','romance'], subs:['healing','family']},
+    {label:'도시적인 이미지', query:/도시적|세련된|시크한|냉철한/, desc:['도시','세련','시크','냉철','차가운'], genres:['thriller','drama'], subs:['modern','crime']},
+    {label:'발랄한 이미지', query:/귀여운|발랄한|밝은|사랑스러운/, desc:['귀여','발랄','밝은','사랑스'], genres:['comedy','romance'], subs:['youth']},
+    {label:'우아한 이미지', query:/우아한|고급스러운|품격/, desc:['우아','품격','고전적'], genres:['history','drama'], subs:['classic']},
+    {label:'매혹적인 이미지', query:/섹시한|매혹적인|치명적인/, desc:['섹시','매혹','치명'], genres:['romance','thriller'], subs:['gothic']},
+    {label:'신비로운 이미지', query:/신비로운|몽환적인/, desc:['신비','몽환'], genres:['fantasy','thriller'], subs:['gothic']},
+    {label:'중후한 이미지', query:/중후한|무게감|연륜/, desc:['중후','무게','연륜','깊이'], genres:['drama','history'], subs:['classic','biography']},
+    {label:'청춘 이미지', query:/소년|소녀|청춘|성장/, desc:['소년','소녀','청춘','성장'], genres:['romance','drama'], subs:['youth']},
+    {label:'악역 이미지', query:/악역|빌런/, desc:['악역','빌런'], genres:['thriller'], subs:['crime']},
+    {label:'액션 이미지', query:/액션|무술/, desc:['액션','무술'], genres:['thriller'], subs:['action']},
+    {label:'가창력', query:/가창|성량|노래\s*잘|보컬/, desc:['성량','가창','보컬','노래'], genres:['romance','drama'], subs:['music']},
+    {label:'춤·무용', query:/춤|무용|발레/, desc:['춤','무용','발레'], genres:['romance','fantasy'], subs:['music']}
+  ];
+  const AI_CASTING_REGIONS = [
+    ['경기도',/경기도|경기\s*(?:지역|쪽|출신|에\s*살|사는|거주)/], ['서울특별시',/서울(?:특별시|시|지역|쪽|출신|에\s*살|사는|거주)/],
+    ['부산광역시',/부산(?:광역시|지역|쪽|출신|에\s*살|사는|거주)/], ['인천광역시',/인천(?:광역시|지역|쪽|출신|에\s*살|사는|거주)/],
+    ['대구광역시',/대구(?:광역시|지역|쪽|출신|에\s*살|사는|거주)/], ['광주광역시',/광주(?:광역시|지역|쪽|출신|에\s*살|사는|거주)/],
+    ['대전광역시',/대전(?:광역시|지역|쪽|출신|에\s*살|사는|거주)/], ['울산광역시',/울산(?:광역시|지역|쪽|출신|에\s*살|사는|거주)/],
+    ['세종특별자치시',/세종(?:특별자치시|시|지역|쪽|출신|에\s*살|사는|거주)/], ['강원특별자치도',/강원(?:특별자치도|도|지역|쪽|출신|에\s*살|사는|거주)/],
+    ['충청북도',/충청북도|충북/], ['충청남도',/충청남도|충남/], ['전북특별자치도',/전북(?:특별자치도|지역|쪽|출신|에\s*살|사는|거주)/],
+    ['전라남도',/전라남도|전남/], ['경상북도',/경상북도|경북/], ['경상남도',/경상남도|경남/],
+    ['제주특별자치도',/제주(?:특별자치도|도|지역|쪽|출신|에\s*살|사는|거주)/]
+  ];
+  function aiActorAge(actor) {
+    const text = String(actor.birthdate || actor.birth || '');
+    const m = text.match(/(\d{4})(?:년|-)\s*(\d{1,2})?(?:월|-)?\s*(\d{1,2})?/);
+    if (!m) return null;
+    const now = new Date();
+    let age = now.getFullYear() - Number(m[1]);
+    if (m[2] && m[3] && (now.getMonth() + 1 < Number(m[2])
+      || (now.getMonth() + 1 === Number(m[2]) && now.getDate() < Number(m[3])))) age -= 1;
+    return age >= 0 && age < 120 ? age : null;
+  }
+  function aiActorHeight(actor) {
+    const m = String(actor.body || '').match(/(\d{3}(?:\.\d+)?)\s*cm/i);
+    return m ? Number(m[1]) : null;
+  }
+  function aiActorWeight(actor) {
+    const m = String(actor.body || '').match(/(\d{2,3}(?:\.\d+)?)\s*kg/i);
+    return m ? Number(m[1]) : null;
+  }
+  function aiActorBirthplace(actor) {
+    const birth = String(actor.birth || '');
+    const parts = birth.split(/[·,()]/).map(s => s.trim()).filter(Boolean);
+    return parts.find(p => /(?:특별시|광역시|특별자치시|특별자치도|경기도|강원도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주도)/.test(p)) || '';
+  }
+  function aiActorResidence(actor) {
+    return String(actor.residence || actor.activityRegion || actor.baseRegion || actor.region || '').trim();
+  }
+  function aiCastingAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const genderText = q.replace(/여자\s*친구|남자\s*친구|여친|남친/g, '');
+    const castingIntent = /캐스팅|제작사|섭외|오디션|배역|역에\s*어울|역할에\s*어울|주인공\s*역|후보/.test(q);
+    const actorSearch = /배우/.test(q) && /추천|찾아|찾고|골라|어울|있어|있을까|보여줘|알려줘/.test(q);
+    const similarMatch = q.match(/(.+?)(?:와|과|랑|이랑)?\s*비슷한\s*(?:느낌의\s*)?배우/);
+    const similarActor = similarMatch ? aiFindActorInQuery(compact) : null;
+
+    const cond = {};
+    if (/여배우|여자\s*배우|여성\s*배우|여자\s*(?:뮤지컬|연극|영화|드라마)\s*배우|여주인공|여주/.test(genderText)) cond.gender = 'female';
+    else if (/남배우|남자\s*배우|남성\s*배우|남자\s*(?:뮤지컬|연극|영화|드라마)\s*배우|남주인공|남주/.test(genderText)) cond.gender = 'male';
+
+    const decade = q.match(/(\d)0대\s*(초반|중반|후반)?/);
+    const exactAge = q.match(/(\d{1,2})\s*(?:세|살)(?:\s*(?:정도|쯤|배우|남자|여자))?/);
+    if (decade) {
+      const base = Number(decade[1]) * 10;
+      cond.ageLabel = `${base}대${decade[2] ? ' ' + decade[2] : ''}`;
+      cond.ageMin = decade[2] === '중반' ? base + 4 : decade[2] === '후반' ? base + 7 : base;
+      cond.ageMax = decade[2] === '초반' ? base + 3 : decade[2] === '중반' ? base + 6 : base + 9;
+    } else if (exactAge && Number(exactAge[1]) >= 5 && Number(exactAge[1]) <= 90) {
+      cond.ageLabel = `${exactAge[1]}세쯤`;
+      cond.ageMin = Number(exactAge[1]) - 2;
+      cond.ageMax = Number(exactAge[1]) + 2;
+    } else if (/아역|어린이\s*배우/.test(q)) { cond.ageLabel = '아역'; cond.ageMin = 5; cond.ageMax = 13; }
+    else if (/청소년\s*배우|고등학생\s*배우/.test(q)) { cond.ageLabel = '청소년'; cond.ageMin = 14; cond.ageMax = 19; }
+    else if (/청년\s*배우|젊은\s*배우/.test(q)) { cond.ageLabel = '청년'; cond.ageMin = 19; cond.ageMax = 34; }
+    else if (/중년\s*배우/.test(q)) { cond.ageLabel = '중년'; cond.ageMin = 40; cond.ageMax = 59; }
+    else if (/노년|시니어|어르신\s*배우/.test(q)) { cond.ageLabel = '노년'; cond.ageMin = 60; cond.ageMax = 99; }
+
+    const heightExact = q.match(/키\s*(?:가\s*)?(\d{3})\s*(?:cm)?\s*(이상|넘는|초과|이하|미만|정도|쯤)?/);
+    if (heightExact) {
+      const h = Number(heightExact[1]);
+      cond.heightLabel = `키 ${h}cm${heightExact[2] || '쯤'}`;
+      if (/이상|넘는|초과/.test(heightExact[2] || '')) cond.heightMin = h;
+      else if (/이하|미만/.test(heightExact[2] || '')) cond.heightMax = h;
+      else { cond.heightMin = h - 3; cond.heightMax = h + 3; }
+    } else if (/키\s*(?:가\s*)?(?:큰|크고)|장신/.test(q)) {
+      cond.heightMin = cond.gender === 'female' ? 168 : cond.gender === 'male' ? 180 : 175;
+      cond.heightLabel = '키 큰 편';
+    } else if (/키\s*(?:가\s*)?(?:작은|작고)|단신/.test(q)) {
+      cond.heightMax = cond.gender === 'female' ? 160 : cond.gender === 'male' ? 168 : 165;
+      cond.heightLabel = '키 작은 편';
+    }
+    if (/마른|슬림한|날씬한/.test(q)) cond.bodyType = 'slim';
+    else if (/근육|건장한|덩치|체격\s*좋은/.test(q)) cond.bodyType = 'sturdy';
+
+    const fields = ['뮤지컬','연극','영화','드라마','시리즈','오페라'].filter(f =>
+      new RegExp(`${f}\\s*(?:배우|쪽|분야|출신|경력)`).test(q) || (castingIntent && q.includes(f)));
+    if (fields.length) cond.fields = [...new Set(fields.map(f => f === '드라마' ? '시리즈' : f))];
+
+    if (/대학생\s*배우|대학생인\s*배우|재학생\s*배우/.test(q)) cond.actorType = 'student';
+    else if (/신인\s*배우|신인인\s*배우/.test(q)) cond.actorType = 'rookie';
+    else if (/프로\s*배우/.test(q)) cond.actorType = 'pro';
+
+    const schoolHit = Object.entries(SCHOOL_ALIASES).find(([alias]) => compact.includes(alias))
+      || (() => { const m = q.match(/([가-힣]+(?:대학교|예술대학교|고등학교))/); return m ? [m[1], m[1]] : null; })();
+    if (schoolHit && /출신|나온|졸업|학교|재학/.test(q)) cond.school = schoolHit[1];
+
+    const regionHit = AI_CASTING_REGIONS.find(([, re]) => re.test(q));
+    if (regionHit) {
+      cond.region = regionHit[0];
+      cond.regionResidence = /살고|사는|거주|활동\s*지역|지역\s*배우|쪽\s*배우/.test(q);
+    }
+    cond.moods = AI_CASTING_MOODS.filter(m => m.query.test(q));
+    if (/경력\s*(?:많은|풍부한)|베테랑|작품\s*많은|주연\s*경험/.test(q)) cond.career = 'experienced';
+    else if (/경력\s*(?:적은|짧은)|데뷔한\s*지\s*얼마/.test(q)) cond.career = 'new';
+    if (similarActor && !similarActor.castOnly) cond.similarActor = similarActor;
+
+    const attributeCount = [cond.gender, cond.ageLabel, cond.heightLabel, cond.bodyType,
+      cond.fields?.length, cond.actorType, cond.school, cond.region,
+      cond.moods.length, cond.career, cond.similarActor].filter(Boolean).length;
+    if (!castingIntent && !(actorSearch && attributeCount >= 1)) return null;
+    if (!attributeCount && !castingIntent) return null;
+
+    const worksByTitle = new Map(aiAllWorks().map(w => [w.title, w]));
+    const currentNames = new Set(aiAllWorks().filter(w => workStatus(w) !== 'ended')
+      .flatMap(w => castingNames(w)));
+    const scored = allActors().map((actor, index) => {
+      let score = 0;
+      const reasons = [];
+      const misses = [];
+      const age = aiActorAge(actor);
+      const height = aiActorHeight(actor);
+      const weight = aiActorWeight(actor);
+      const grouped = actorWorksByCategory(actor);
+      const actorWorks = (actor.works || []).map(w => worksByTitle.get(Array.isArray(w) ? w[1] : w.title)).filter(Boolean);
+
+      if (cond.gender) {
+        if (actor.gender === cond.gender) { score += 40; reasons.push(cond.gender === 'female' ? '여자 배우' : '남자 배우'); }
+        else score -= 120;
+      }
+      if (cond.ageLabel) {
+        if (age != null && age >= cond.ageMin && age <= cond.ageMax) { score += 34; reasons.push(`${age}세`); }
+        else if (age != null && age >= cond.ageMin - 3 && age <= cond.ageMax + 3) { score += 13; reasons.push(`${age}세로 나이대가 가까워요`); misses.push('age'); }
+        else { score -= age == null ? 5 : 28; misses.push('age'); }
+      }
+      if (cond.fields?.length) {
+        const matched = cond.fields.filter(f => String(actor.role || '').includes(f === '시리즈' ? '드라마' : f)
+          || (grouped[f]?.length || 0) > 0);
+        if (matched.length) {
+          score += 24 + matched.length * 5;
+          reasons.push(matched.map(f => `${f}${grouped[f]?.length ? ` 대표작 ${grouped[f].length}편` : ' 분야'}`).join(' · '));
+        } else { score -= 22; misses.push('field'); }
+      }
+      if (cond.actorType) {
+        if (actorTypeOf(actor) === cond.actorType) {
+          score += 38;
+          reasons.push(actorTypeLabel(actor) + (studentInfoText(actor) ? ` · ${studentInfoText(actor)}` : ''));
+        } else { score -= 38; misses.push('actorType'); }
+      }
+      if (cond.heightLabel) {
+        const inRange = height != null
+          && (cond.heightMin == null || height >= cond.heightMin)
+          && (cond.heightMax == null || height <= cond.heightMax);
+        const near = height != null
+          && (cond.heightMin == null || height >= cond.heightMin - 2)
+          && (cond.heightMax == null || height <= cond.heightMax + 2);
+        if (inRange) { score += 26; reasons.push(`키 ${height}cm`); }
+        else if (near) { score += 10; reasons.push(`키 ${height}cm로 가까워요`); misses.push('height'); }
+        else { score -= height == null ? 4 : 22; misses.push('height'); }
+      }
+      if (cond.bodyType) {
+        const bmi = height && weight ? weight / Math.pow(height / 100, 2) : null;
+        if (bmi && ((cond.bodyType === 'slim' && bmi < 20) || (cond.bodyType === 'sturdy' && bmi >= 24))) {
+          score += 16; reasons.push(`${height}cm · ${weight}kg`);
+        } else { score -= bmi ? 10 : 3; misses.push('bodyType'); }
+      }
+      if (cond.school) {
+        const schoolText = `${actor.education || ''} ${actor.school || ''}`;
+        if (schoolText.includes(cond.school)) { score += 32; reasons.push(`${cond.school} 출신`); }
+        else { score -= 24; misses.push('school'); }
+      }
+      if (cond.region) {
+        const residence = aiActorResidence(actor);
+        const birthplace = aiActorBirthplace(actor);
+        if (residence && residence.includes(cond.region.replace(/(특별시|광역시|특별자치시|특별자치도|도)$/, ''))) {
+          score += 34; reasons.push(`${residence} 거주·활동`);
+        } else if (birthplace && birthplace.includes(cond.region.replace(/(특별자치도|도)$/, ''))) {
+          score += 15; reasons.push(`출생지 ${birthplace}`);
+          if (cond.regionResidence) misses.push('residence');
+        } else { score -= 6; misses.push('region'); }
+      }
+      cond.moods.forEach(mood => {
+        let moodScore = 0;
+        const descHit = mood.desc.find(word => String(actor.desc || '').includes(word));
+        if (descHit) moodScore += 20;
+        const genreHits = actorWorks.filter(w => mood.genres.includes(w.genre)).length;
+        const subHits = actorWorks.filter(w => (w.subGenre || []).some(id => mood.subs.includes(id))).length;
+        moodScore += Math.min(14, genreHits * 5 + subHits * 7);
+        if (moodScore) {
+          score += Math.min(36, moodScore);
+          reasons.push(descHit ? `${mood.label} · 소개에 '${descHit}'` : `${mood.label} · 관련 장르 대표작`);
+        } else misses.push('mood');
+      });
+      if (cond.career === 'experienced') {
+        const years = Number((String(actor.debut || '').match(/(19|20)\d{2}/) || [])[0]);
+        const careerYears = years ? new Date().getFullYear() - years : 0;
+        score += Math.min(24, (actor.works || []).length * 2 + Math.min(10, careerYears / 2));
+        reasons.push(`대표작 ${(actor.works || []).length}편${careerYears ? ` · ${careerYears}년 경력` : ''}`);
+      } else if (cond.career === 'new') {
+        const years = Number((String(actor.debut || '').match(/(19|20)\d{2}/) || [])[0]);
+        const careerYears = years ? new Date().getFullYear() - years : 99;
+        if (careerYears <= 5) { score += 20; reasons.push(`${years}년 데뷔`); }
+        else { score -= 14; misses.push('career'); }
+      }
+      if (cond.similarActor && actor.name !== cond.similarActor.name) {
+        const sim = cond.similarActor;
+        if (actor.gender === sim.gender) score += 12;
+        const simAge = aiActorAge(sim);
+        if (age != null && simAge != null && Math.abs(age - simAge) <= 5) { score += 12; reasons.push(`${sim.name} 배우와 나이대가 가까워요`); }
+        const sharedField = ['뮤지컬','연극','영화','드라마'].find(f =>
+          String(actor.role || '').includes(f) && String(sim.role || '').includes(f));
+        if (sharedField) { score += 14; reasons.push(`${sharedField} 분야가 겹쳐요`); }
+      }
+      if (currentNames.has(actor.name)) { score += 4; reasons.push('현재 출연작 있음'); }
+      if (!reasons.length && actor.role) reasons.push(actor.role);
+      return {actor, index, score, reasons: [...new Set(reasons)].slice(0, 4), misses};
+    }).filter(x => !cond.similarActor || x.actor.name !== cond.similarActor.name)
+      .sort((a, b) => b.score - a.score || a.index - b.index);
+
+    const conditionLabels = [
+      cond.region ? `${cond.region}${cond.regionResidence ? ' 거주·활동' : ''}` : '',
+      cond.ageLabel || '',
+      cond.gender === 'female' ? '여자 배우' : cond.gender === 'male' ? '남자 배우' : '',
+      cond.fields?.join('·') || '',
+      cond.actorType ? ACTOR_TYPES[cond.actorType] : '',
+      cond.heightLabel || '',
+      cond.bodyType === 'slim' ? '슬림한 체형' : cond.bodyType === 'sturdy' ? '건장한 체형' : '',
+      cond.school ? `${cond.school} 출신` : '',
+      ...cond.moods.map(m => m.label),
+      cond.career === 'experienced' ? '경력 많은 배우' : cond.career === 'new' ? '데뷔한 지 얼마 안 된 배우' : '',
+      cond.similarActor ? `${cond.similarActor.name} 배우와 비슷한 느낌` : ''
+    ].filter(Boolean);
+    const hardMisses = new Set(['gender','age','field','actorType','height','school']);
+    const exactCount = scored.filter(x => !x.misses.some(m => hardMisses.has(m))).length;
+    const hasResidenceData = allActors().some(a => aiActorResidence(a));
+    const notes = [];
+    if (cond.region && cond.regionResidence && !hasResidenceData) {
+      notes.push('씬업에는 배우 거주 지역 정보가 등록돼 있지 않아서, 그 지역에 산다고 단정할 수는 없어요. 출생지가 확인되는 경우만 근거에 표시했고, 나머지 조건이 맞는 배우부터 골랐어요.');
+    }
+    if (cond.actorType === 'student' && !allActors().some(isStudentActor)) {
+      notes.push('대학생 배우로 등록된 분은 아직 없어서, 이미지와 나이대가 가까운 배우로 골랐어요.');
+    }
+    const intro = exactCount
+      ? `캐스팅 조건으로 보니 ${conditionLabels.join(' · ') || '말씀하신 느낌'}에 맞는 배우들이에요.`
+      : `모든 조건이 딱 맞는 배우는 없어서, ${conditionLabels.join(' · ') || '말씀하신 느낌'}에 가장 가까운 배우부터 보여드릴게요.`;
+    return {text: [intro, ...notes].join(' '),
+      cards: scored.slice(0, 8).map(({actor, reasons}) => aiActorCard(actor, reasons.join(' · '))),
+      chips: ['20대 남자 뮤지컬 배우 추천해줘', '청순한 대학생 배우 있어?', '키 큰 카리스마 있는 여배우 찾아줘']};
+  }
   function aiPersonalRecommendAnswer(raw, q, cond) {
     const wantsRecommend = /추천|골라|뭐\s*볼|볼만한|볼\s*만한|괜찮은\s*거|맞는\s*거/.test(q);
     if (!wantsRecommend) return null;
@@ -6228,6 +7243,9 @@ ${parts}
     // 내 기록 질문 ("내가 연극 몇 개 봤지?" 등)
     const records = aiMyRecordsAnswer(raw, q);
     if (records) return aiRecordContext(records, raw);
+    // 제작사 캐스팅 관점 배우 찾기 ("경기도 사는 20대 남자 뮤지컬 배우 추천해줘" 등)
+    const casting = aiCastingAnswer(raw, q);
+    if (casting) return aiRecordContext(casting, raw);
     // 작품/배우 정보·통계·사용법 질문
     const qa = aiQuestionAnswer(raw, q);
     if (qa) return aiRecordContext(qa, raw);
@@ -6342,7 +7360,7 @@ ${parts}
           <button type="button" id="aiPanelClose" aria-label="AI 검색 닫기">×</button>
         </div>
         <div class="ai-panel-messages" id="aiMessages">
-          <div class="ai-msg ai-msg-bot">안녕하세요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.</div>
+          <div class="ai-msg ai-msg-bot ai-msg-initial">안녕하세요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.</div>
         </div>
         <form class="ai-panel-form" id="aiForm">
           <input id="aiInput" type="text" placeholder="예: 오늘 좀 피곤한데 가볍게 볼 거 없을까?" autocomplete="off" aria-label="AI에게 질문하기">
@@ -6752,6 +7770,9 @@ ${parts}
     if (initialized) return; initialized = true;
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
     document.body.insertAdjacentHTML('beforeend', footerHTML());
+    bindBirthdateSelects(document);
+    $('#langSelect')?.addEventListener('change', e => setLanguage(e.target.value));
+    initLanguage();
     showSplashIntro();
     initAiPanel();
     $('#searchOpenBtn').addEventListener('click',()=>{renderSearchKeywords();openOverlay('#searchOverlay');setTimeout(()=>$('#searchInput').focus(),50);});
@@ -6791,6 +7812,8 @@ ${parts}
       if (hashActor && actorById(hashActor)) openActorDetail(hashActor);
     }
     if (page==='mypage') renderMypage();
+    if (page==='contact') renderContact();
+    if (page==='about') renderAboutCounts();
     if (page==='admin') renderAdmin();
     if (page==='edit-account') renderEditAccount();
     if (page==='register' || page==='edit-profile') bindRegisterForm();
@@ -6799,6 +7822,7 @@ ${parts}
       if(page==='genres' && DATA.genres.find(g=>g.id===id)) selectGenre(id,false);
       if(page==='actors' && actorById(id)) selectActor(id,false);
     });
+    applyLanguage(document.body);
     initDbSync();
   }
   document.addEventListener('DOMContentLoaded',init);
