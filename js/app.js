@@ -272,10 +272,69 @@
         else if (topHit) reason = `${topHit.name} 배우 출연작`;
         else if (genreW > 0) reason = `${genreById(work.genre).name} 작품을 자주 보시네요`;
         else reason = status === 'upcoming' ? '곧 개막하는 화제작' : '지금 인기 있는 작품';
-        return { work, score, reason };
+        return { work, score, reason, match: matchPercent(work, profile) };
       })
       .sort((a, b) => b.score - a.score);
     return scored.slice(0, limit);
+  }
+  // ---------- 작품별 프로필 · 취향 매칭 (홈 개인화 정렬) ----------
+  // 작품 특성 벡터: 장르·유형·캐스팅·공연 상태·인기 지표를 한 묶음으로 정리합니다.
+  function workVector(work) {
+    const popularity = work.isMovie
+      ? (Number(work.rating) ? Math.min(1, Number(work.rating) / 70) : 0.4)
+      : Math.max(0, 1 - ((Number(work.rank) || 25) - 1) / 25);
+    return {
+      genre: work.genre,
+      type: work.type,
+      cast: castingNames(work),
+      status: workStatus(work),
+      popularity,
+      recent: !!work.recent
+    };
+  }
+  // 개인화할 만큼의 취향 신호가 있는지: 가입 취향 선택 + 찜·최애·관람·예매·후기·조회 행동
+  function hasTasteSignal(profile) {
+    const user = getUser();
+    if (!user) return false;
+    const taste = (profile && profile.taste) || {};
+    const account = normalizeAccount(storage.get('accounts', {})[user.email] || {});
+    return !!((taste.works || []).length || (taste.genres || []).length || (taste.actors || []).length
+      || (account.interestTypes || []).length
+      || favorites().length || favoriteActors().length || watchedWorkIds().length
+      || reservations().some(r => r.status !== '취소') || reviews().length
+      || Object.keys(workViews()).length);
+  }
+  // 작품-취향 매칭도(0~99%): 장르 42 + 배우 26 + 유형 14 + 인기 10 + 상태 8 (+신작·직접 신호 보정)
+  function matchPercent(work, profile) {
+    const vector = workVector(work);
+    const maxGenre = profile.topGenres[0]?.[1] || 0;
+    const maxType = profile.topTypes[0]?.[1] || 0;
+    const maxActor = profile.topActors[0]?.[1] || 0;
+    const genreAffinity = maxGenre ? (profile.genre[vector.genre] || 0) / maxGenre : 0;
+    const typeAffinity = maxType ? (profile.type[vector.type] || 0) / maxType : 0;
+    const actorWeight = vector.cast.reduce((sum, name) => sum + (profile.actor[name] || 0), 0);
+    const actorAffinity = maxActor ? Math.min(1, actorWeight / (maxActor * 1.6)) : 0;
+    const statusScore = vector.status === 'current' ? 1 : vector.status === 'upcoming' ? 0.85 : 0.15;
+    let direct = 0;
+    if ((profile.taste.works || []).includes(work.id)) direct += 6;
+    if (favorites().includes(work.id)) direct += 8;
+    if (watchedWorkIds().includes(work.id)) direct += 3;
+    const raw = genreAffinity * 42 + actorAffinity * 26 + typeAffinity * 14
+      + vector.popularity * 10 + statusScore * 8 + (vector.recent ? 2 : 0) + direct;
+    return Math.max(0, Math.min(99, Math.round(raw)));
+  }
+  // 섹션 내부 순서 재배열: 취향 일치도 높은 작품 앞쪽, 종료된 작품은 뒤쪽으로.
+  // 개인화 대상이 아니면 원래 순서(인기순)를 그대로 유지합니다.
+  function personalizedWorks(works, profile, personalized) {
+    const scored = works.map((work, index) => ({
+      work, index, match: personalized ? matchPercent(work, profile) : null
+    }));
+    if (!personalized) return scored;
+    return scored.sort((a, b) => {
+      const aEnded = workStatus(a.work) === 'ended' ? 1 : 0;
+      const bEnded = workStatus(b.work) === 'ended' ? 1 : 0;
+      return aEnded - bEnded || b.match - a.match || a.index - b.index;
+    });
   }
   function tasteSummaryHTML(profile) {
     const total = profile.topGenres.reduce((s, [, w]) => s + w, 0) || 1;
@@ -309,7 +368,7 @@
     const recs = recommendWorks(10);
     const strip = (title, works, reason) => works.length ? `
       <div class="recommend-row-head"><h3>${title}</h3><span>${works.length}개</span></div>
-      <div class="recommend-strip">${works.map(w => showCard(w, false, { reason })).join('')}</div>` : '';
+      <div class="recommend-strip">${works.map(w => showCard(w, false, { reason, match: hasTaste ? matchPercent(w, profile) : null })).join('')}</div>` : '';
     root.innerHTML = `
       <div class="section-head recommend-head">
         <div><p class="eyebrow">For You</p><h2>${esc(user.name)}님을 위한 추천</h2>
@@ -320,7 +379,7 @@
       ${strip('보고 싶은 작품 · 찜한 작품', favWorks, '찜해둔 작품이에요')}
       ${strip('다시 보고 싶은 작품 · 관람 기록', watchedWorks, '이미 관람한 작품이에요')}
       <div class="recommend-row-head"><h3>맞춤 추천</h3><span>취향 분석 기반</span></div>
-      <div class="show-grid recommend-grid">${recs.map(r => showCard(r.work, false, { reason: r.reason })).join('')}</div>`;
+      <div class="show-grid recommend-grid">${recs.map(r => showCard(r.work, false, { reason: r.reason, match: hasTaste ? r.match : null })).join('')}</div>`;
     $('#tasteEditBtn')?.addEventListener('click', () => openTastePicker());
     bindShowCards(root);
   }
@@ -438,9 +497,10 @@
     const foot = show.price
       ? `<span class="rating">${show.rating ? '★ ' + Number(show.rating).toFixed(1) : show.type}</span><span class="price">${money(show.price)}~</span>`
       : `<span class="rating">${show.type} · ${show.genreLabel || genreById(show.genre).name}</span><span class="price">${show.rating ? (show.isMovie ? '예매율 ' + show.rating + '%' : '★ ' + Number(show.rating).toFixed(1)) : ''}</span>`;
-    return `<article class="show-card" data-show-card="${show.id}">
+    return `<article class="show-card" data-show-card="${show.id}"${options.match != null ? ` data-match="${options.match}"` : ''}>
       ${rank ? `<span class="rank-badge ${show.rank<=3?'top':''}">${show.rank}</span>` : ''}
       ${workStatus(show) !== 'current' ? `<span class="work-badge">${workStatusLabel(show)}</span>` : (show.isMovie ? `<span class="work-badge">${show.status}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}
+      ${options.match >= 60 ? `<span class="match-badge">취향 일치 ${options.match}%</span>` : ''}
       <button class="fav-btn ${fav?'active':''}" data-fav="${show.id}" aria-label="${show.title} 찜하기">${fav?'♥':'♡'}</button>
       <button class="poster" style="${posterStyle(show)}" data-open-show="${show.id}" aria-label="${show.title} 상세 보기">${posterInner(show)}</button>
       <div class="show-meta"><h3>${show.title}</h3><p>${show.venue || ''}</p><p>${show.date || ''}</p>
@@ -591,7 +651,6 @@
   function footerHTML() {
     return `<footer class="footer"><div class="wrap">
       <div><strong>scene up</strong><br>공연과 배우, 그리고 당신의 취향을 연결합니다.</div>
-      <div>Home · Genres · Actors · Mypage<br>씬업 기획 디자인 기반 웹사이트</div>
     </div></footer>`;
   }
   function updateHeaderUser() {
@@ -1138,24 +1197,54 @@
   }
 
   let movieFilter = '전체';
+  const HOME_SECTION_SUBS = {
+    todaySub: '지금 예매 중인 공연을 순위별로 만나보세요. (NOL 티켓 2026.12.13 수집 기준)',
+    topSub: '지금 가장 사랑받는 공연을 순위별로 모았습니다.',
+    recentSub: '막 개막했거나 곧 개막하는 뮤지컬을 모았습니다. (NOL 티켓 2026.12.13 수집 기준)',
+    movieSub: '지금 상영 중이거나 12월 개봉 예정인 영화를 모았습니다. (2026.12.13 수집 기준)'
+  };
+  function updateHomePersonalNotes(personalized, user) {
+    Object.entries(HOME_SECTION_SUBS).forEach(([id, fallback]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = personalized
+        ? `${user.name}님의 취향 분석으로 정렬했어요. 취향 일치도가 높은 작품부터 보여드립니다.${id === 'topSub' ? ' 숫자는 전체 순위예요.' : ''}`
+        : fallback;
+    });
+  }
   function renderHome() {
     renderRecommend();
+    const user = getUser();
+    const profile = tasteProfile();
+    const personalized = hasTasteSignal(profile);
+    updateHomePersonalNotes(personalized, user);
     const ranked = [...DATA.shows].sort((a,b)=>(a.rank||99)-(b.rank||99));
     const todayList = $('#todayList');
-    if (todayList) todayList.innerHTML = ranked.slice(1,6).map(s=>`<button class="today-item" data-open-show="${s.id}"><span class="today-rank">${s.rank||''}</span><span><h3>${s.title}</h3><p>${s.venue||''} · ${genreById(s.genre).name} · ${s.date||''}</p></span></button>`).join('');
+    if (todayList) {
+      // 개인화 시: 상위 10개 중 오늘의 메인 작품을 뺀 풀에서 취향 매칭 순으로 5개 선정
+      const todayPool = ranked.slice(0,10).filter(s=>s.id!=='phantom-of-the-opera');
+      const todayItems = personalized
+        ? personalizedWorks(todayPool, profile, true).slice(0,5)
+        : ranked.slice(1,6).map(work=>({work, match:null}));
+      todayList.innerHTML = todayItems.map(({work:s, match})=>`<button class="today-item" data-open-show="${s.id}"${match != null ? ` data-match="${match}"` : ''}><span class="today-rank">${s.rank||''}</span><span><h3>${s.title}${match >= 60 ? `<span class="match-chip">취향 일치 ${match}%</span>` : ''}</h3><p>${s.venue||''} · ${genreById(s.genre).name} · ${s.date||''}</p></span></button>`).join('');
+    }
     const topGrid = $('#topGrid');
-    if (topGrid) topGrid.innerHTML = ranked.slice(0,10).map(s=>showCard(s,true)).join('');
+    if (topGrid) topGrid.innerHTML = personalizedWorks(ranked.slice(0,10), profile, personalized)
+      .map(({work, match})=>showCard(work,true,{match})).join('');
     const chips = $('#genreChips');
     if (chips) chips.innerHTML = DATA.genres.map(g=>`<a class="chip chip-genre" href="genres.html#${g.id}"><img src="assets/genre-${g.id}.jpg" alt="" loading="lazy">${g.name}</a>`).join('');
     const recentGrid = $('#recentMusicalGrid');
-    if (recentGrid) recentGrid.innerHTML = DATA.shows.filter(s=>s.recent).map(s=>showCard(s)).join('');
+    if (recentGrid) recentGrid.innerHTML = personalizedWorks(DATA.shows.filter(s=>s.recent), profile, personalized)
+      .map(({work, match})=>showCard(work,false,{match})).join('');
     const movieChips = $('#movieChips');
     if (movieChips) {
       movieChips.innerHTML = ['전체','상영 중','개봉 예정'].map(f=>`<button type="button" class="chip ${movieFilter===f?'active':''}" data-movie-filter="${f}">${f}</button>`).join('');
       $$('[data-movie-filter]', movieChips).forEach(btn=>btn.addEventListener('click',()=>{ movieFilter = btn.dataset.movieFilter; renderHome(); }));
     }
     const movieGrid = $('#movieGrid');
-    if (movieGrid) movieGrid.innerHTML = MOVIES.filter(m=>movieFilter==='전체' || m.status===movieFilter).map(m=>showCard(m)).join('');
+    if (movieGrid) movieGrid.innerHTML = personalizedWorks(
+      MOVIES.filter(m=>movieFilter==='전체' || m.status===movieFilter), profile, personalized)
+      .map(({work, match})=>showCard(work,false,{match})).join('');
     const strip = $('#homeActors');
     if (strip) strip.innerHTML = allActors().slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${a.id}"><img src="${a.image}" alt="${a.name}" loading="lazy"><span>${a.name}</span><small>${(a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:''}</small></a>`).join('');
     bindShowCards();
