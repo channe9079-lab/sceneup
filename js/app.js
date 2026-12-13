@@ -616,6 +616,77 @@
     try { sessionStorage.setItem('sceneup:notifBannerShown', JSON.stringify([...shown, next.id])); } catch {}
     setTimeout(() => showNotificationBanner(next), 700);
   }
+
+  // ---------- 알림 종 패널 ----------
+  function notificationLink(n) {
+    return /^(index|genres|actors|mypage|register|admin|edit-profile|edit-account)\.html(#.*)?$/.test(n.link || '')
+      ? n.link : 'mypage.html';
+  }
+  function renderNotificationPanel() {
+    const panel = $('#notifPanel'); if (!panel) return;
+    const user = getUser();
+    const list = user ? [...myNotifications()]
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))) : [];
+    const unread = list.filter(n => !isNotificationRead(n)).length;
+    panel.innerHTML = `
+      <div class="notif-panel-head">
+        <strong>알림${unread ? ` <span class="notif-panel-count">${unread}</span>` : ''}</strong>
+        ${user && unread ? '<button type="button" class="notif-read-all" id="notifReadAll">모두 읽음</button>' : ''}
+      </div>
+      ${!user ? `<div class="notif-panel-empty">
+          <p>로그인하면 받은 알림을 여기서 볼 수 있어요.</p>
+          <button type="button" class="btn btn-purple btn-small" id="notifLoginBtn">로그인하기</button>
+        </div>`
+        : list.length ? `<div class="notif-panel-list">${list.map(n => `
+          <button type="button" class="notif-panel-item ${isNotificationRead(n) ? 'read' : 'unread'}"
+            data-notif-panel-item="${esc(n.id)}">
+            <span class="notice-dot" aria-hidden="true"></span>
+            <span class="notif-panel-main">
+              <strong>${esc(n.title)}</strong>
+              <span>${esc(n.body || '')}</span>
+              <small>${esc(fmtDateTime(n.createdAt))}</small>
+            </span>
+            ${isNotificationRead(n) ? '' : '<span class="badge">새 알림</span>'}
+          </button>`).join('')}</div>`
+        : '<div class="notif-panel-empty"><p>아직 받은 알림이 없어요.</p></div>'}`;
+    $('#notifLoginBtn', panel)?.addEventListener('click', () => { closeNotificationPanel(); openAuth('login'); });
+    $('#notifReadAll', panel)?.addEventListener('click', () => {
+      myNotifications().forEach(n => markNotificationRead(n.id));
+      renderNotificationPanel();
+      if (page === 'mypage') renderMypage();
+    });
+    $$('[data-notif-panel-item]', panel).forEach(btn => btn.addEventListener('click', () => {
+      const n = myNotifications().find(x => x.id === btn.dataset.notifPanelItem);
+      if (!n) return;
+      markNotificationRead(n.id);
+      closeNotificationPanel();
+      const link = notificationLink(n);
+      if (!location.pathname.endsWith(link.split('#')[0])) location.href = link;
+      else if (page === 'mypage') renderMypage();
+    }));
+  }
+  function closeNotificationPanel() {
+    const panel = $('#notifPanel');
+    if (panel) { panel.classList.remove('open'); panel.hidden = true; }
+    $('#noticeBtn')?.setAttribute('aria-expanded', 'false');
+  }
+  function toggleNotificationPanel() {
+    let panel = $('#notifPanel');
+    if (!panel) {
+      document.body.insertAdjacentHTML('beforeend',
+        '<section class="notif-panel" id="notifPanel" aria-label="받은 알림" hidden></section>');
+      panel = $('#notifPanel');
+      document.addEventListener('click', e => {
+        if (!panel.hidden && !panel.contains(e.target) && !e.target.closest('#noticeBtn'))
+          closeNotificationPanel();
+      });
+    }
+    if (!panel.hidden) { closeNotificationPanel(); return; }
+    renderNotificationPanel();
+    panel.hidden = false;
+    requestAnimationFrame(() => panel.classList.add('open'));
+    $('#noticeBtn')?.setAttribute('aria-expanded', 'true');
+  }
   function toast(message) {
     let el = $('.toast');
     if (!el) { el = document.createElement('div'); el.className='toast'; document.body.appendChild(el); }
@@ -1409,6 +1480,7 @@
             </div>
           </div>
         </div>
+        ${actorGalleryHTML({name, works: works.map(w => [workYear(w), w.title, roleOf(w)])})}
         ${works.length ? `<div class="works"><h3>출연 작품</h3><p class="sub">씬업에 등록된 작품 중 ${esc(name)} 배우가 캐스팅된 작품입니다.</p>
           <div class="works-list">${works.map(w => `<button class="work-item work-item-link" type="button" data-open-work="${esc(w.id)}"><span class="year">${esc(workYear(w) || '')}</span><span><span class="title">${esc(w.title)}</span><span class="part">${roleOf(w) ? esc(roleOf(w)) + ' 역 · ' : ''}${esc(w.venue || '')}</span></span></button>`).join('')}</div></div>` : ''}
         ${otherCast.length ? detailSection('같은 작품 다른 캐스팅', castingHTML(otherCast, mainWork)) : ''}
@@ -1419,6 +1491,7 @@
     $('#actorOverlay').scrollTop = 0;
     $$('[data-close-overlay]', $('#actorOverlay')).forEach(btn => btn.addEventListener('click', () => closeOneOverlay($('#actorOverlay'))));
     bindDetailLinks($('#actorOverlay'));
+    bindActorGallery({name, works: works.map(w => [workYear(w), w.title, roleOf(w)])}, $('#actorOverlay'));
   }
   function detailSection(title, body) {
     return body ? `<section class="detail-section"><h3>${title}</h3>${body}</section>` : '';
@@ -1850,6 +1923,129 @@
     $$('[data-open-cast]', root).forEach(btn => btn.addEventListener('click', () => openCastProfile(btn.dataset.openCast, btn.dataset.castRole, btn.dataset.castWork)));
     $$('[data-open-work]', root).forEach(btn => btn.addEventListener('click', () => openShow(btn.dataset.openWork)));
   }
+
+  // ---------- 배우 주요 장면 갤러리 + 라이트박스 ----------
+  function actorGalleryItems(actor) {
+    const items = [];
+    const seen = new Set();
+    const add = (src, title, caption, kind) => {
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      items.push({src, title: title || actor.name, caption: caption || '', kind: kind || ''});
+    };
+    // 프로필 사진 (여러 장이면 전부)
+    [actor.image, actor.photo, ...(actor.images || []), ...(actor.photos || [])]
+      .forEach((src, i) => add(src, actor.name, i === 0 ? '프로필 사진' : `프로필 사진 ${i + 1}`, '프로필'));
+    // 지금 출연 중인 작품 포스터
+    Object.keys(SHOW_INFO).forEach(id => {
+      const cast = (SHOW_INFO[id].casting || []).find(c => c.name === actor.name);
+      const work = cast && workById(id);
+      if (work?.poster) add(work.poster, work.title,
+        `${work.year || ''}${cast.role ? ' · ' + cast.role + ' 역' : ''} · 출연 중`, '출연 중');
+    });
+    // 대표작 중 씬업 DB에 포스터가 있는 작품 (최신순)
+    [...(actor.works || [])]
+      .map(w => Array.isArray(w) ? {year:w[0], title:w[1], part:w[2]} : w)
+      .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0))
+      .forEach(({year, title, part}) => {
+        const work = [...DATA.shows, ...MOVIES].find(w => w.title === title);
+        if (work?.poster) add(work.poster, title,
+          `${year || work.year || ''}${part ? ' · ' + part : ''}`, classifyActorWork(actor, [year, title, part]));
+      });
+    return items;
+  }
+  function actorGalleryHTML(actor) {
+    const items = actorGalleryItems(actor);
+    if (!items.length) return '';
+    return `<section class="actor-gallery" aria-label="${esc(actor.name)} 주요 장면">
+      <div class="actor-gallery-head">
+        <div><p class="eyebrow">Gallery</p><h3>주요 장면</h3></div>
+        <span class="actor-gallery-count">사진 ${items.length}장 · 눌러서 크게 보기</span>
+      </div>
+      <div class="actor-gallery-strip" role="list">
+        ${items.map((item, i) => `
+          <button type="button" class="actor-gallery-item" role="listitem" data-gallery-index="${i}"
+            aria-label="${esc(item.title)} 사진 크게 보기">
+            <img src="${esc(item.src)}" alt="${esc(item.title)}" loading="lazy" decoding="async">
+            <span class="actor-gallery-caption">
+              ${item.kind ? `<em>${esc(item.kind)}</em>` : ''}
+              <strong>${esc(item.title)}</strong>
+              ${item.caption ? `<small>${esc(item.caption)}</small>` : ''}
+            </span>
+          </button>`).join('')}
+      </div>
+    </section>`;
+  }
+  let lightboxState = null;
+  function openLightbox(items, index) {
+    if (!items.length) return;
+    let box = $('#sceneupLightbox');
+    if (!box) {
+      document.body.insertAdjacentHTML('beforeend', `
+        <div class="lightbox" id="sceneupLightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+          <button type="button" class="lightbox-close" aria-label="닫기">×</button>
+          <button type="button" class="lightbox-nav lightbox-prev" aria-label="이전 사진">‹</button>
+          <figure class="lightbox-figure">
+            <img class="lightbox-img" alt="">
+            <figcaption class="lightbox-caption"></figcaption>
+          </figure>
+          <button type="button" class="lightbox-nav lightbox-next" aria-label="다음 사진">›</button>
+          <span class="lightbox-counter" aria-live="polite"></span>
+        </div>`);
+      box = $('#sceneupLightbox');
+      box.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+      box.querySelector('.lightbox-prev').addEventListener('click', () => stepLightbox(-1));
+      box.querySelector('.lightbox-next').addEventListener('click', () => stepLightbox(1));
+      box.addEventListener('click', e => { if (e.target === box) closeLightbox(); });
+      let startX = null;
+      box.addEventListener('pointerdown', e => { startX = e.clientX; });
+      box.addEventListener('pointercancel', () => { startX = null; });
+      box.addEventListener('pointerup', e => {
+        if (startX === null) return;
+        const dx = e.clientX - startX; startX = null;
+        if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+      });
+    }
+    lightboxState = {items, index};
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add('open'));
+    document.body.style.overflow = 'hidden';
+    renderLightbox();
+  }
+  function renderLightbox() {
+    if (!lightboxState) return;
+    const {items, index} = lightboxState;
+    const item = items[index];
+    const box = $('#sceneupLightbox');
+    const img = box.querySelector('.lightbox-img');
+    img.src = item.src; // 원본 해상도 그대로 로드
+    img.alt = item.title;
+    box.querySelector('.lightbox-caption').innerHTML =
+      `<strong>${esc(item.title)}</strong>${item.caption ? `<span>${esc(item.caption)}</span>` : ''}`;
+    box.querySelector('.lightbox-counter').textContent = `${index + 1} / ${items.length}`;
+    box.querySelector('.lightbox-prev').style.visibility = items.length > 1 ? '' : 'hidden';
+    box.querySelector('.lightbox-next').style.visibility = items.length > 1 ? '' : 'hidden';
+  }
+  function stepLightbox(dir) {
+    if (!lightboxState) return;
+    const n = lightboxState.items.length;
+    lightboxState.index = ((lightboxState.index + dir) % n + n) % n;
+    renderLightbox();
+  }
+  function closeLightbox() {
+    const box = $('#sceneupLightbox');
+    if (!box || box.hidden) return;
+    box.classList.remove('open');
+    box.hidden = true;
+    lightboxState = null;
+    if (!$$('.overlay.open').length) document.body.style.overflow = '';
+  }
+  function bindActorGallery(actor, root) {
+    const items = actorGalleryItems(actor);
+    $$('[data-gallery-index]', root).forEach(btn =>
+      btn.addEventListener('click', () => openLightbox(items, Number(btn.dataset.galleryIndex))));
+  }
+
   function openActorDetail(id) {
     const actor = actorById(id); if (!actor) return;
     currentActor = id;
@@ -1887,12 +2083,13 @@
             </div>
           </div>
         </div>
-        ${aiActorSectionHTML(actor)}
+        ${actorGalleryHTML(actor)}
         <div class="works">
           <h3>대표 작품</h3>
           <p class="sub">${esc(actor.name)} 배우의 작품을 뮤지컬 · 연극 · 오페라 · 영화 · 시리즈로 나눠 보여드려요.</p>
           ${filmographyHTML(actor)}
         </div>
+        ${aiActorSectionHTML(actor)}
       </div>
     </article>`;
     // 작품 상세 등 다른 오버레이가 열려 있으면 닫아 겹쳐 보이지 않게 합니다.
@@ -1907,6 +2104,7 @@
     $$('#actorFavBtn, [data-actor-fav]', $('#actorOverlay')).forEach(btn =>
       btn.addEventListener('click', () => { if (toggleFavoriteActor(id)) syncFavButtons(); }));
     bindDetailLinks($('#actorOverlay'));
+    bindActorGallery(actor, $('#actorOverlay'));
   }
 
   function openShow(id) {
@@ -2162,6 +2360,7 @@
     // 스와이프/드래그
     let startX = null;
     root.onpointerdown = e => { startX = e.clientX; };
+    root.onpointercancel = () => { startX = null; };
     root.onpointerup = e => {
       if (startX === null) return;
       const dx = e.clientX - startX; startX = null;
@@ -3878,7 +4077,7 @@
     return reply('잘 찾지 못했어요. 이렇게 물어보세요: "로맨스 뮤지컬 추천해줘", "동국대 출신 배우", "이번 주말 공연", "2024년 작품", "대학생 배우 보여줘"', []);
   }
   // ---------- AI 자연어 이해 확장 (인사·동의어·감정·후속 질문·오타) ----------
-  let aiContext = { workIds: [], actorIds: [], genre: '', type: '', shown: [], cond: {} };
+  let aiContext = { workIds: [], actorIds: [], genre: '', type: '', shown: [], cond: {}, pendingCards: [], turns: 0 };
   const AI_GENRE_SYNONYMS = [
     [/사랑\s*이야기|연애|설레|달달|로맨틱|커플|데이트/, '로맨스'],
     [/무서운|무섭|오싹|귀신|호러|소름/, '공포'],
@@ -4409,7 +4608,273 @@
     return null;
   }
 
-  function aiAnswer(query) {
+
+  // ---------- AI 질문 분석: 작품/배우 정보 · 통계 · 사용법 · 내 기록 · 일상 대화 ----------
+  const aiCallName = () => {
+    const user = getUser();
+    return user ? (user.nickname || user.name || '') : '';
+  };
+  function aiMyRecordsAnswer(raw, q) {
+    const mine = /내가|내\s|내꺼|내\s*거|지금까지|저는|제가/.test(q)
+      || /관람\s*기록|찜한\s*거|최애\s*배우\s*누구|예매한\s*거/.test(q);
+    if (!mine) return null;
+    const isWatched = /봤|보았|관람|본\s*(거|작품|공연|뮤지컬|연극|영화)/.test(q);
+    const isFavWork = /찜/.test(q);
+    const isFavActor = /최애/.test(q);
+    const isReservation = /예매/.test(q);
+    const isReview = /후기|리뷰/.test(q);
+    const isWallet = /포인트|쿠폰/.test(q);
+    if (!isWatched && !isFavWork && !isFavActor && !isReservation && !isReview && !isWallet) return null;
+    if (!getUser()) {
+      return {text: '그건 로그인해야 볼 수 있어요. 로그인하시면 관람 기록이랑 찜, 예매 내역을 제가 바로 세어드릴게요.',
+        cards: [], chips: []};
+    }
+    const name = aiCallName();
+    if (isWatched) {
+      const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+      let records = watchedRecords();
+      if (type) records = records.filter(r => workById(r.workId)?.type === type);
+      const titles = records.map(r => r.workTitle || workById(r.workId)?.title).filter(Boolean);
+      if (!records.length) return {text: type
+        ? `아직 ${type} 관람 기록은 없어요. 보고 온 작품이 있으면 마이페이지에서 관람 기록으로 남겨보세요. 티켓 모양으로 예쁘게 쌓여요.`
+        : '아직 관람 기록이 없어요. 보고 온 작품을 마이페이지에서 기록하면, 다음에 제가 세어드릴게요.',
+        cards: [], chips: ['이번 주말 공연', '내 취향 추천해줘']};
+      return {text: `${name ? name + '님은 ' : ''}지금까지 ${type ? type + ' ' : '작품 '}${records.length}편 보셨어요. ${titles.slice(0, 4).join(', ')}${titles.length > 4 ? ' 같은 작품들이에요.' : ' 보셨네요.'}`,
+        cards: records.slice(0, 3).map(r => workById(r.workId)).filter(Boolean)
+          .map(w => aiWorkCard(w, '관람 기록')), chips: ['내 취향 추천해줘', '이번 주말 공연']};
+    }
+    if (isFavActor) {
+      const actors = favoriteActors().map(actorById).filter(Boolean);
+      if (!actors.length) return {text: '아직 최애 배우를 등록하지 않으셨어요. 배우 페이지에서 마음에 드는 배우를 최애로 눌러보세요.',
+        cards: [], chips: ['인기 배우 보여줘']};
+      return {text: `최애 배우는 ${actors.map(a => a.name).slice(0, 4).join(', ')}${actors.length > 4 ? ` 외 ${actors.length - 4}명` : ''}이에요. 총 ${actors.length}명 등록하셨어요.`,
+        cards: actors.slice(0, 3).map(a => aiActorCard(a, '최애 배우')), chips: ['내 취향 추천해줘']};
+    }
+    if (isFavWork) {
+      const works = favorites().map(workById).filter(Boolean);
+      if (!works.length) return {text: '아직 찜한 작품이 없어요. 보고 싶은 작품에 하트를 눌러두면 여기서 모아볼 수 있어요.',
+        cards: [], chips: ['이번 주말 공연', '내 취향 추천해줘']};
+      return {text: `찜해둔 작품이 ${works.length}개 있어요. ${works.slice(0, 3).map(w => w.title).join(', ')} 같은 작품들이에요.`,
+        cards: works.slice(0, 3).map(w => aiWorkCard(w, '찜한 작품')), chips: ['더 보여줘']};
+    }
+    if (isReservation) {
+      const list = reservations();
+      if (!list.length) return {text: '예매 내역은 아직 없어요. 마음에 드는 작품을 골라 예매해볼까요?',
+        cards: [], chips: ['이번 주말 공연', '내 취향 추천해줘']};
+      const titles = list.map(r => r.workTitle || workById(r.showId)?.title).filter(Boolean);
+      return {text: `예매 내역이 ${list.length}건 있어요. ${titles.slice(0, 3).join(', ')} 예매하셨네요. 자세한 건 마이페이지에서 볼 수 있어요.`,
+        cards: list.slice(0, 3).map(r => workById(r.showId)).filter(Boolean)
+          .map(w => aiWorkCard(w, '예매한 작품')), chips: []};
+    }
+    if (isReview) {
+      const list = reviews();
+      return {text: list.length ? `후기를 ${list.length}개 남기셨어요. 마이페이지에서 다시 볼 수 있어요.`
+        : '아직 남긴 후기가 없어요. 본 작품 후기를 남기면 포인트도 쌓여요.',
+        cards: [], chips: []};
+    }
+    if (isWallet) {
+      const wallet = getWallet();
+      const coupons = (wallet.coupons || []).filter(c => !c.used).length;
+      return {text: `포인트는 ${wallet.points || 0}P, 쓸 수 있는 쿠폰은 ${coupons}장 있어요. 예매하거나 후기를 남기면 쌓여요.`,
+        cards: [], chips: []};
+    }
+    return null;
+  }
+  function aiQuestionAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    // 통계
+    if (/배우\s*(몇|수)|몇\s*명.*배우|배우.*총/.test(q)) {
+      const students = allActors().filter(isStudentActor).length;
+      return {text: `씬업에는 지금 배우 ${allActors().length}명이 등록돼 있어요${students ? `. 그중에 대학생 배우가 ${students}명이에요` : ''}. 계속 늘어나고 있어요.`,
+        cards: [], chips: ['인기 배우 보여줘', '대학생 배우 보여줘']};
+    }
+    if (/작품\s*(몇|수)|공연\s*몇|몇\s*개.*작품/.test(q)) {
+      const current = aiAllWorks().filter(w => workStatus(w) === 'current').length;
+      return {text: `작품은 총 ${aiAllWorks().length}개 등록돼 있고, 지금 볼 수 있는 건 ${current}개예요. 과거 작품까지 연도별로 모아뒀어요.`,
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연']};
+    }
+    if (/인기.*장르|장르.*인기|어떤\s*장르/.test(q)) {
+      const counts = {};
+      aiAllWorks().filter(w => workStatus(w) !== 'ended')
+        .forEach(w => { counts[w.genre] = (counts[w.genre] || 0) + 1; });
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      return {text: `지금 볼 수 있는 작품 기준으로는 ${top.map(([id, n]) => `${genreById(id).name} ${n}개`).join(', ')} 순으로 많아요. 어떤 장르가 끌리세요?`,
+        cards: [], chips: top.map(([id]) => `${genreById(id).name} 추천해줘`)};
+    }
+    // 사이트 사용법
+    const howto = [
+      [/예매.*(어떻게|방법)|어떻게.*예매/, '작품 상세에서 날짜랑 매수를 고르고 예매하면 돼요. 실제 티켓은 작품 상세의 NOL 티켓 버튼에서도 확인할 수 있어요.'],
+      [/배우\s*등록.*(어떻게|방법)|어떻게.*배우\s*등록/, '위쪽 "＋ 배우 등록하기" 버튼에서 신청하면 돼요. 대학생이면 학교·학과도 같이 적을 수 있고, 관리자 검토를 거쳐 공개돼요.'],
+      [/포인트.*(뭐|어떻게|모으)|쿠폰.*(뭐|어떻게)/, '예매하면 1매당 100P, 후기를 남기면 100P가 쌓여요. 첫 예매랑 후기 3개마다 할인 쿠폰도 드려요.'],
+      [/찜.*(어떻게|방법)|최애.*(어떻게|방법)/, '작품 카드의 하트를 누르면 찜, 배우 상세에서 "최애로 등록"을 누르면 최애 배우가 돼요. 로그인해야 저장돼요.'],
+      [/회원가입.*(어떻게|방법)|가입.*어떻게/, '오른쪽 위 로그인 버튼을 누르고 회원가입으로 가면 돼요. 좋아하는 작품이랑 배우를 고르면 취향 추천도 해드려요.'],
+      [/관람\s*기록.*(어떻게|방법|남기)/, '마이페이지에서 본 작품을 기록하면 티켓 모양으로 쌓여요. 인스타 스토리용 이미지로 저장·공유도 할 수 있어요.'],
+      [/인스타.*스토리|스토리.*올리/, '관람 기록 티켓에서 "인스타 스토리용" 버튼을 누르면 9:16 이미지로 만들어져요. 저장하거나 바로 공유할 수 있어요.'],
+      [/알림.*(어디|어떻게|봐)/, '위쪽 종 버튼을 누르면 받은 알림을 볼 수 있어요. 마이페이지 알림함에서도 같은 내용을 볼 수 있어요.']
+    ].find(([re]) => re.test(q));
+    if (howto) return {text: howto[1], cards: [], chips: []};
+    // 작품 정보 질문
+    const works = aiFindWorksInQuery(compact);
+    const work = works[0];
+    if (work && !/비교|중에|추천/.test(q)) {
+      const extra = SHOW_INFO[work.id] || {};
+      const card = [aiWorkCard(work, aiReasonNote(work))];
+      if (/얼마|가격|티켓값|비용/.test(q)) {
+        const prices = (extra.prices && extra.prices.length) ? extra.prices
+          : (work.price ? [{grade: '기본가', price: work.price}] : []);
+        if (prices.length) return {text: `'${work.title}' 가격은 ${prices.map(p => `${p.grade} ${money(p.price)}`).join(', ')}이에요.`,
+          cards: card, chips: ['더 싼 거 보여줘', '이번 주말 공연']};
+        return {text: `'${work.title}' 가격 정보는 아직 등록돼 있지 않아요. 작품 상세에서 예매처를 확인해볼 수 있어요.`, cards: card, chips: []};
+      }
+      if (/언제까지|언제\s*끝|기간|언제\s*해|날짜/.test(q)) {
+        return {text: work.isMovie
+          ? `'${work.title}'은 ${work.releaseDate || '개봉일 정보 없음'} 개봉이에요. 지금 상태는 ${workStatusLabel(work)}예요.`
+          : `'${work.title}' 공연 기간은 ${work.date || '아직 정보가 없어요'}예요. ${work.venue ? work.venue + '에서 해요.' : ''}`,
+          cards: card, chips: ['이번 주말 공연']};
+      }
+      if (/어디서|장소|공연장|극장/.test(q)) {
+        return {text: work.venue ? `'${work.title}'은 ${work.venue}에서 해요.`
+          : `'${work.title}' 공연장 정보는 아직 없어요.`, cards: card, chips: []};
+      }
+      if (/러닝타임|몇\s*분|얼마나\s*길|시간/.test(q)) {
+        return {text: work.runtime ? `'${work.title}' 러닝타임은 ${work.runtime}${extra.intermission ? `, 인터미션은 ${extra.intermission}` : ''}이에요.`
+          : `'${work.title}' 러닝타임 정보는 아직 없어요.`, cards: card, chips: []};
+      }
+      if (/등급|몇\s*세|나이\s*제한|어린이/.test(q)) {
+        return {text: work.grade ? `'${work.title}' 관람 등급은 ${work.grade}예요.` : `'${work.title}' 관람 등급 정보는 아직 없어요.`,
+          cards: card, chips: []};
+      }
+      if (/캐스팅|누가\s*나와|출연/.test(q)) {
+        const cast = castingNames(work);
+        return {text: cast.length ? `'${work.title}'에는 ${cast.slice(0, 6).join(', ')}${cast.length > 6 ? ` 외 ${cast.length - 6}명` : ''}이 출연해요.`
+          : `'${work.title}' 캐스팅 정보는 아직 없어요.`, cards: card, chips: []};
+      }
+      if (/줄거리|내용|어떤\s*작품|뭐\s*하는|소개/.test(q)) {
+        const synopsis = extra.synopsis || work.long || work.desc || '';
+        return {text: synopsis ? `'${work.title}'은 ${synopsis}` : `'${work.title}' 줄거리는 아직 등록돼 있지 않아요. ${genreById(work.genre).name} ${work.type} 작품이에요.`,
+          cards: card, chips: ['비슷한 작품 추천해줘']};
+      }
+      if (/평점|별점|재밌|인기/.test(q)) {
+        const rating = aiWorkRating(work);
+        return {text: rating ? `'${work.title}' 평점은 ${rating.toFixed(1)}점이에요${work.rank ? `. 인기 순위는 ${work.rank}위예요` : ''}.`
+          : `'${work.title}' 평점 정보는 아직 없어요${work.rank ? `. 인기 순위는 ${work.rank}위예요` : ''}.`,
+          cards: card, chips: []};
+      }
+      if (/감독|제작|연출/.test(q)) {
+        const maker = extra.director || work.director || extra.producer || work.producer;
+        return {text: maker ? `'${work.title}' 제작·연출 쪽은 ${maker}예요.` : `'${work.title}' 제작 정보는 아직 없어요.`,
+          cards: card, chips: []};
+      }
+      if (/오픈|예매\s*시작|티켓\s*오픈/.test(q)) {
+        return {text: extra.ticketOpen ? `'${work.title}' 티켓 오픈은 ${extra.ticketOpen}예요.`
+          : `'${work.title}' 티켓 오픈 일정은 아직 공지가 없어요.`, cards: card, chips: []};
+      }
+    }
+    // 배우 정보 질문
+    const actor = aiFindActorInQuery(compact);
+    if (actor && !actor.castOnly) {
+      const card = [aiActorCard(actor, actor.education || actor.agency || '')];
+      if (/몇\s*살|나이|출생|생일|태어/.test(q)) {
+        const year = Number((String(actor.birth || '').match(/(19|20)\d{2}/) || [])[0]) || 0;
+        if (year) return {text: `${actor.name} 배우는 ${actor.birth}생이라 올해 ${new Date().getFullYear() - year + 1}세(한국 나이)예요.`,
+          cards: card, chips: [`${actor.name} 필모그래피`]};
+        return {text: `${actor.name} 배우 출생 정보는 아직 등록돼 있지 않아요.`, cards: card, chips: []};
+      }
+      if (/소속/.test(q)) return {text: actor.agency ? `${actor.name} 배우 소속사는 ${actor.agency}예요.`
+        : `${actor.name} 배우 소속사 정보는 아직 없어요.`, cards: card, chips: []};
+      if (/학교|학력|졸업|대학/.test(q)) return {text: (actor.education || actor.school)
+        ? `${actor.name} 배우는 ${actor.education || studentInfoText(actor)}예요.`
+        : `${actor.name} 배우 학력 정보는 아직 없어요.`, cards: card, chips: ['같은 학교 출신 배우']};
+      if (/데뷔/.test(q)) return {text: actor.debut ? `${actor.name} 배우 데뷔는 ${actor.debut}예요.`
+        : `${actor.name} 배우 데뷔 정보는 아직 없어요.`, cards: card, chips: [`${actor.name} 필모그래피`]};
+      if (/키|신체|몸무게/.test(q)) return {text: actor.body ? `${actor.name} 배우 신체 정보는 ${actor.body}예요.`
+        : `${actor.name} 배우 신체 정보는 아직 없어요.`, cards: card, chips: []};
+      if (/누구|소개|어떤\s*배우/.test(q)) return {text: actor.desc || `${actor.name} 배우예요. ${actor.role || ''}로 활동하고 있어요.`,
+        cards: card, chips: [`${actor.name} 필모그래피`, '같이 출연한 배우 보여줘']};
+    }
+    return null;
+  }
+  function aiSmallTalkAnswer(raw, q) {
+    const name = aiCallName();
+    const lightPicks = genreId => aiAllWorks()
+      .filter(w => workStatus(w) === 'current' && (!genreId || w.genre === genreId))
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99)).slice(0, 3)
+      .map(w => aiWorkCard(w, aiReasonNote(w)));
+    if (/피곤|지쳤|힘들|스트레스|녹초/.test(q) && !/추천|뮤지컬|연극|영화|로맨스|코미디|드라마/.test(q)) {
+      return {text: `오늘 좀 지치셨나 봐요${name ? ', ' + name + '님' : ''}. 무겁지 않게 웃고 나올 수 있는 걸로 골라봤어요. 이 중에 끌리는 거 있어요?`,
+        cards: lightPicks('comedy'), chips: ['더 보여줘', '울고 싶어', '이번 주말 공연']};
+    }
+    if (/우울|슬퍼|울고|눈물|마음이\s*무거/.test(q) && !/추천|뮤지컬|연극|영화/.test(q)) {
+      return {text: '마음이 좀 가라앉은 날인가 봐요. 조용히 위로받는 느낌의 작품으로 골라봤어요.',
+        cards: lightPicks('drama'), chips: ['더 보여줘', '신나는 거 보여줘']};
+    }
+    if (/심심|뭐하지|뭐\s*하지|할\s*거\s*없/.test(q)) {
+      return {text: '심심할 땐 공연 한 편이 딱이죠. 요즘 많이 보는 작품부터 보여드릴게요. 기분이랑 맞는 게 있으면 말해줘요.',
+        cards: lightPicks(''), chips: ['신나는 거 보여줘', '데이트할 때 볼 거', '이번 주말 공연']};
+    }
+    if (/기분\s*좋|행복|신나|즐거/.test(q) && !/추천|뮤지컬|연극|영화|공연/.test(q)) {
+      return {text: '기분 좋은 날이네요. 그 기분 이어갈 수 있게 신나는 작품으로 골라봤어요.',
+        cards: lightPicks('comedy'), chips: ['더 보여줘', '이번 주말 공연']};
+    }
+    if (/아무거나|아무\s*거나|맘대로\s*골라|알아서\s*골라/.test(q)) {
+      return {text: '그럼 제 맘대로 골라볼게요. 요즘 제일 많이 보는 작품들이에요.',
+        cards: lightPicks(''), chips: ['더 보여줘', '내 취향 추천해줘']};
+    }
+    // 막연한 추천 요청은 바로 목록을 던지지 않고 한 가지만 되묻습니다.
+    if (/뭐\s*볼까|뭐\s*보지|뭐\s*볼\s*거|추천해줘$|추천해\s*줘$|골라줘$/.test(q)
+        && !/뮤지컬|연극|영화|로맨스|코미디|드라마|공포|스릴러|판타지|주말|오늘|내일|데이트|만원/.test(q)) {
+      const profile = getUser() ? tasteProfile() : null;
+      if (!(profile && hasTasteSignal(profile))) {
+        return {text: `좋아요${name ? ', ' + name + '님' : ''}. 뮤지컬이랑 연극 중에 어느 쪽이 더 끌려요? 영화도 괜찮고요.`,
+          cards: [], chips: ['뮤지컬이 끌려요', '연극이 끌려요', '영화가 끌려요', '아무거나 골라줘']};
+      }
+    }
+    if (/날씨|밥\s*먹|배고파|졸려|잠\s*와/.test(q)) {
+      return {text: '그건 제가 잘 모르지만, 공연 고르는 건 자신 있어요. 오늘 기분만 말해주면 맞는 작품 골라볼게요.',
+        cards: [], chips: ['심심해', '이번 주말 공연']};
+    }
+    return null;
+  }
+  // 답변을 대화체로 다듬고 카드를 핵심 3개까지만 보여줍니다.
+  function aiConversationalize(result, raw, q) {
+    if (!result) return result;
+    let text = String(result.text || '');
+    text = text
+      .replace(/조건으로 \d+개를 찾았어요\./, '이 정도 어때요?')
+      .replace(/조건을 모두 만족하는 작품은 없어요\. 조건 하나를 풀어서 가장 가까운 작품을 보여드릴게요\./,
+        '딱 맞는 건 없었지만, 가까운 걸로 골라봤어요.')
+      .replace(/조건에 맞는 작품을 찾지 못했어요\. 대신 지금 인기 작품을 보여드릴게요\./,
+        '음, 그 조건으로는 딱 맞는 게 없네요. 대신 요즘 많이 보는 작품은 어때요?')
+      .replace(/회원님 취향과 맞는 순서로 정렬했어요\./, '취향에 맞을 만한 순서로 놓아봤어요.')
+      .replace(/회원님 취향을 분석해서 골랐어요\./, '취향 보고 골라봤어요.')
+      .replace(/이전 조건에서 (.+?)만 바꿔서 다시 찾았어요\./, '좋아요, $1만 바꿔서 다시 골라봤어요.')
+      .replace(/방금 보여드린 작품을 조건에 맞게 다시 정렬했어요\./, '방금 작품들 순서만 바꿔봤어요.')
+      .replace(/이어서 다른 작품도 보여드릴게요\./, '그럼 다른 작품도 보여드릴게요.')
+      .replace(/딱 맞는 결과를 찾지 못했어요\. 대신 지금 인기 있는 작품을 보여드릴게요\. .*/,
+        '음, 그건 제가 잘 못 찾겠어요. 대신 요즘 많이 보는 작품은 어때요? 기분이나 날짜로 말해줘도 돼요.');
+    const empathy = /피곤|지쳤|힘들|스트레스/.test(q) ? '오늘 좀 지치셨나 봐요. '
+      : /우울|슬퍼|울고/.test(q) ? '마음이 좀 가라앉은 날인가 봐요. '
+      : /데이트|커플|연인/.test(q) ? '데이트로 볼 거 찾으시는구나. '
+      : /심심/.test(q) ? '심심할 땐 공연 한 편이 딱이죠. ' : '';
+    if (empathy && !text.startsWith(empathy.trim().slice(0, 6))) text = empathy + text;
+    const name = aiCallName();
+    if (name && aiContext.turns > 1 && aiContext.turns % 3 === 0 && !text.includes(name)) {
+      text = `${name}님, ${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+    }
+    let cards = result.cards || [];
+    let chips = [...(result.chips || [])];
+    if (cards.length > 3) {
+      aiContext.pendingCards = cards.slice(3);
+      cards = cards.slice(0, 3);
+      if (!/더 볼까요|더 보여/.test(text)) text += ' 우선 이 세 개만 골라봤어요. 더 볼까요?';
+      chips = ['더 보여줘', ...chips.filter(c => c !== '더 보여줘')];
+    } else {
+      aiContext.pendingCards = [];
+    }
+    return {...result, text, cards, chips: [...new Set(chips)].slice(0, 3)};
+  }
+
+  function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
     const compact = q.replace(/\s/g, '');
@@ -4417,20 +4882,25 @@
 
     // 인사·능력·도움말·감사
     if (/^(안녕|하이|헬로|hi|hello)/.test(compact) || /뭐\s*할\s*수|무엇을\s*할|할\s*수\s*있는|도움말|사용법|기능|넌\s*누구|너는\s*누구|소개해/.test(q)) {
-      return reply('안녕하세요, 씬업 AI예요. 이런 걸 찾아드릴 수 있어요.\n'
-        + '· 취향·기분으로 추천: "데이트할 때 볼 뮤지컬", "울고 싶어", "신나는 거 추천해줘"\n'
-        + '· 날짜로 찾기: "이번 주말 공연", "크리스마스에 뭐 있어?"\n'
-        + '· 배우 찾기: "동국대 출신 배우", "김지우 배우 작품", "대학생 배우 보여줘"\n'
-        + '· 조건 검색: "2024년 작품", "로맨스 연극", "블루스퀘어 공연"\n'
-        + '결과를 본 뒤에는 "그중에 로맨스만", "더 보여줘", "다른 거"처럼 이어서 말해도 돼요.',
-        aiPopularCards([], 3));
+      const name = aiCallName();
+      return reply(`안녕하세요${name ? ', ' + name + '님' : ''}. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.`, []);
     }
     if (/고마워|감사|땡큐|최고|좋아$|굿/.test(compact)) {
-      return reply('천만에요! 다른 작품이나 배우도 편하게 물어보세요. "이번 주말 공연"처럼 날짜로도 찾을 수 있어요.', []);
+      return reply('천만에요. 또 보고 싶은 게 생기면 편하게 말해줘요.', []);
     }
     if (/^(잘가|바이|종료|끝)$/.test(compact)) {
-      return reply('또 만나요. 보고 싶은 공연이 생기면 언제든 물어보세요.', []);
+      return reply('또 만나요. 공연 보고 싶어지면 언제든 불러줘요.', []);
     }
+
+    // 내 기록 질문 ("내가 연극 몇 개 봤지?" 등)
+    const records = aiMyRecordsAnswer(raw, q);
+    if (records) return aiRecordContext(records, raw);
+    // 작품/배우 정보·통계·사용법 질문
+    const qa = aiQuestionAnswer(raw, q);
+    if (qa) return aiRecordContext(qa, raw);
+    // 일상 대화·감정·막연한 추천 되묻기
+    const smallTalk = aiSmallTalkAnswer(raw, q);
+    if (smallTalk) return aiRecordContext(smallTalk, raw);
 
     // 강화 레이어: 복합 조건·비교/순위·배우 심화·맥락 수정·개인 추천
     const advanced = aiAdvancedAnswer(raw, q);
@@ -4512,32 +4982,48 @@
       + '"로맨스 뮤지컬 추천해줘", "동국대 출신 배우", "이번 주말 공연"처럼 물어보면 더 정확히 찾아드려요.',
       aiPopularCards([], 4));
   }
+
+  function aiAnswer(query) {
+    const raw = String(query || '').trim();
+    const q = aiNorm(raw);
+    aiContext.turns += 1;
+    if (/더\s*보여|더\s*볼|계속\s*보여|또\s*보여/.test(q)
+        && !/더\s*싼|더\s*저렴|더\s*비싼|더\s*인기/.test(q)
+        && aiContext.pendingCards && aiContext.pendingCards.length) {
+      const next = aiContext.pendingCards.slice(0, 3);
+      const rest = aiContext.pendingCards.slice(3);
+      aiContext.pendingCards = rest;
+      const result = {text: rest.length ? '이어서 보여드릴게요. 더 볼까요?' : '여기까지예요. 마음에 드는 거 있었어요?',
+        cards: next, chips: rest.length ? ['더 보여줘'] : ['내 취향 추천해줘', '이번 주말 공연']};
+      return aiRecordContext(result, raw);
+    }
+    return aiConversationalize(aiAnswerInner(query), raw, q);
+  }
   function initAiPanel() {
     if ($('#aiFab')) return;
     document.body.insertAdjacentHTML('beforeend', `
       <button type="button" id="aiFab" aria-label="씬업 AI 검색 열기">AI</button>
       <aside id="aiPanel" aria-label="씬업 AI 검색" aria-hidden="true">
         <div class="ai-panel-head">
-          <div><p class="eyebrow">scene up AI</p><h2>무엇을 찾아드릴까요?</h2></div>
+          <div><p class="eyebrow">scene up AI</p><h2>편하게 물어보세요</h2></div>
           <button type="button" id="aiPanelClose" aria-label="AI 검색 닫기">×</button>
         </div>
-        <div class="ai-panel-chips">
-          ${['이번 주말 데이트 뮤지컬','5만원 이하 공연','레베카랑 시카고 비교','내 취향 추천해줘','동국대 출신 배우','가장 인기 있는 공연'].map(c =>
-            `<button type="button" data-ai-chip="${c}">${c}</button>`).join('')}
-        </div>
         <div class="ai-panel-messages" id="aiMessages">
-          <div class="ai-msg ai-msg-bot">안녕하세요, 씬업 AI예요. "5만원 이하 로맨스 뮤지컬", "레베카랑 시카고 중에 뭐가 더 인기 있어?"처럼 조건을 섞어서 물어보세요.</div>
+          <div class="ai-msg ai-msg-bot">안녕하세요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.</div>
         </div>
         <form class="ai-panel-form" id="aiForm">
-          <input id="aiInput" type="text" placeholder="예: 이번 주말에 데이트할 로맨스 뮤지컬" autocomplete="off" aria-label="AI에게 질문하기">
+          <input id="aiInput" type="text" placeholder="예: 오늘 좀 피곤한데 가볍게 볼 거 없을까?" autocomplete="off" aria-label="AI에게 질문하기">
           <button type="submit" aria-label="질문 보내기">↑</button>
         </form>
         <p class="ai-panel-note">씬업에 등록된 작품·배우 데이터를 바탕으로 찾아드려요.</p>
       </aside>`);
     const panel = $('#aiPanel'), messages = $('#aiMessages');
     const openPanel = () => { panel.classList.add('open'); panel.setAttribute('aria-hidden','false');
-      setTimeout(() => $('#aiInput')?.focus(), 60); };
-    const closePanel = () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); };
+      document.body.style.overflow = 'hidden';
+      // 모바일에서는 자동 포커스 시 키보드가 바로 올라와 화면이 튀므로 데스크톱에서만 포커스
+      if (window.innerWidth > 640) setTimeout(() => $('#aiInput')?.focus(), 60); };
+    const closePanel = () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden','true');
+      if (!$$('.overlay.open').length) document.body.style.overflow = ''; };
     $('#aiFab').addEventListener('click', openPanel);
     $('#aiPanelClose').addEventListener('click', closePanel);
     const ask = question => {
@@ -4563,7 +5049,6 @@
       e.preventDefault();
       const input = $('#aiInput'); ask(input.value); input.value = '';
     });
-    $$('[data-ai-chip]', panel).forEach(btn => btn.addEventListener('click', () => ask(btn.dataset.aiChip)));
   }
 
   // ---------- DB ↔ 로컬 형태 변환 ----------
@@ -4922,15 +5407,25 @@
     document.body.insertAdjacentHTML('beforeend', footerHTML());
     initAiPanel();
     $('#searchOpenBtn').addEventListener('click',()=>{renderSearchKeywords();openOverlay('#searchOverlay');setTimeout(()=>$('#searchInput').focus(),50);});
-    $('#noticeBtn').addEventListener('click',()=>{ if(getUser()) location.href='mypage.html'; else openAuth('login'); });
+    $('#noticeBtn').addEventListener('click', toggleNotificationPanel);
     checkUnreadNotificationBanner();
     $('#profileBtn').addEventListener('click',()=>{ if(getUser()) location.href='mypage.html'; else openAuth('login'); });
     $$('[data-close-overlay]').forEach(btn=>btn.addEventListener('click',()=>closeOneOverlay(btn.closest('.overlay'))));
     $$('.overlay').forEach(overlay=>overlay.addEventListener('click',e=>{if(e.target===overlay)closeOneOverlay(overlay);}));
     document.addEventListener('keydown',e=>{
+      const lightbox = $('#sceneupLightbox');
+      if (lightbox && !lightbox.hidden) {
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        else if (e.key === 'ArrowRight') stepLightbox(1);
+        return;
+      }
       if(e.key!=='Escape') return;
+      const notifPanel = $('#notifPanel');
+      if (notifPanel && !notifPanel.hidden) { closeNotificationPanel(); return; }
       const aiPanel = $('#aiPanel');
-      if (aiPanel?.classList.contains('open')) { aiPanel.classList.remove('open'); aiPanel.setAttribute('aria-hidden','true'); return; }
+      if (aiPanel?.classList.contains('open')) { aiPanel.classList.remove('open'); aiPanel.setAttribute('aria-hidden','true');
+        if (!$$('.overlay.open').length) document.body.style.overflow = ''; return; }
       closeTopOverlay();
     });
     $('#authForm').addEventListener('submit',handleAuth);
