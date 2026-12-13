@@ -771,7 +771,7 @@
       const script = document.createElement('script');
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
-      script.src = `${base}js/i18n-content.js?v=202612132155`;
+      script.src = `${base}js/i18n-content.js?v=202612132200`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -4373,8 +4373,8 @@
     popularKeywordIndex = 1;
     let snapTimer = null;
     const place = (index, animate) => {
-      track.style.transition = animate ? 'transform .45s cubic-bezier(.22,.9,.28,1)' : 'none';
-      track.style.transform = `translateX(-${index * 100}%)`;
+      track.style.transition = animate ? 'transform .55s cubic-bezier(.22,1,.36,1)' : 'none';
+      track.style.transform = `translate3d(-${index * 100}%,0,0)`;
     };
     place(popularKeywordIndex, false);
     const go = next => {
@@ -4385,7 +4385,7 @@
         snapTimer = setTimeout(() => {
           popularKeywordIndex = popularKeywordIndex <= 0 ? count : 1;
           place(popularKeywordIndex, false);
-        }, 470);
+        }, 580);
       }
     };
     const step = dir => {
@@ -4406,15 +4406,26 @@
     let swipeStartX = null;
     let swipeMoved = false;
     slider?.addEventListener('pointerdown', e => { swipeStartX = e.clientX; swipeMoved = false; });
+    slider?.addEventListener('pointermove', e => {
+      if (swipeStartX === null) return;
+      const dx = e.clientX - swipeStartX;
+      if (Math.abs(dx) < 6) return;
+      swipeMoved = true;
+      track.style.transition = 'none';
+      track.style.transform = `translate3d(calc(-${popularKeywordIndex * 100}% + ${dx}px),0,0)`;
+    });
     slider?.addEventListener('pointerup', e => {
       if (swipeStartX === null) return;
       const dx = e.clientX - swipeStartX;
       swipeStartX = null;
-      if (Math.abs(dx) < 40) return;
+      if (Math.abs(dx) < 40) { if (swipeMoved) place(popularKeywordIndex, true); return; }
       swipeMoved = true;
       step(dx < 0 ? 1 : -1);
     });
-    slider?.addEventListener('pointercancel', () => { swipeStartX = null; });
+    slider?.addEventListener('pointercancel', () => {
+      if (swipeStartX !== null && swipeMoved) place(popularKeywordIndex, true);
+      swipeStartX = null;
+    });
     slider?.addEventListener('click', e => {
       if (!swipeMoved) return;
       swipeMoved = false;
@@ -6036,7 +6047,7 @@
     heroSlideIds = ids; heroIndex = 0;
     slidesEl.innerHTML = works.map((w, i) => `
       <article class="hero-slide${i === 0 ? ' active' : ''}" data-hero-slide="${esc(w.id)}" aria-hidden="${i !== 0}">
-        <img class="hero-bg" src="${esc(w.poster || '')}" alt="${esc(w.title)} 포스터">
+        <img class="hero-bg" src="${esc(w.poster || '')}" alt="${esc(w.title)} 포스터" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
         <div class="hero-content">
           <span class="hero-badge">${esc(workStatusLabel(w))} · ${esc(genreById(w.genre).name)} ${esc(w.type)}</span>
           <h1>${esc(w.title)}${w.subtitle ? `<small>${esc(String(w.subtitle).toUpperCase())}</small>` : ''}</h1>
@@ -6073,15 +6084,35 @@
     root.onmouseleave = () => { heroPaused = false; };
     root.onfocusin = () => { heroPaused = true; };
     root.onfocusout = () => { heroPaused = false; };
-    // 스와이프/드래그
-    let startX = null;
-    root.onpointerdown = e => { startX = e.clientX; };
-    root.onpointercancel = () => { startX = null; };
+    // 스와이프/드래그: 손가락을 따라 살짝 움직이다 놓으면 전환됩니다.
+    let startX = null, startY = null, heroDragged = false;
+    const resetHeroDrag = animate => {
+      slidesEl.style.transition = animate ? 'transform .45s cubic-bezier(.22,1,.36,1)' : 'none';
+      slidesEl.style.transform = '';
+    };
+    root.onpointerdown = e => { startX = e.clientX; startY = e.clientY; heroDragged = false; };
+    root.onpointermove = e => {
+      if (startX === null) return;
+      const dx = e.clientX - startX, dy = e.clientY - startY;
+      if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
+      heroDragged = true;
+      slidesEl.style.transition = 'none';
+      slidesEl.style.transform = `translate3d(${dx * 0.18}px,0,0)`;
+    };
+    root.onpointercancel = () => { startX = null; startY = null; resetHeroDrag(true); };
     root.onpointerup = e => {
       if (startX === null) return;
-      const dx = e.clientX - startX; startX = null;
+      const dx = e.clientX - startX; startX = null; startY = null;
+      resetHeroDrag(true);
       if (Math.abs(dx) > 48) go(heroIndex + (dx < 0 ? 1 : -1), true);
     };
+    if (root._heroClickGuard) root.removeEventListener('click', root._heroClickGuard, true);
+    root._heroClickGuard = e => {
+      if (!heroDragged) return;
+      heroDragged = false;
+      e.preventDefault(); e.stopPropagation();
+    };
+    root.addEventListener('click', root._heroClickGuard, true);
     root.onkeydown = e => {
       if (e.key === 'ArrowLeft') go(heroIndex - 1, true);
       if (e.key === 'ArrowRight') go(heroIndex + 1, true);
@@ -9618,9 +9649,13 @@ ${parts}
 
     // 날짜 질문: 크리스마스/내일/이번 주말/다음 주/N월 N일/N월
     let targetDate = null, dateLabel = '';
-    const md = q.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    const md = q.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/)
+      || q.match(/(\d{1,2})\s*[\/.]\s*(\d{1,2})(?!\d)/);
     const monthOnly = !md && q.match(/(\d{1,2})\s*월/);
-    if (/크리스마스|성탄/.test(q)) { targetDate = new Date(today.getFullYear(), 11, 25); dateLabel = '크리스마스(12월 25일)'; }
+    if (/크리스마스\s*이브|성탄\s*이브/.test(q)) { targetDate = new Date(today.getFullYear(), 11, 24); dateLabel = '크리스마스 이브(12월 24일)'; }
+    else if (/크리스마스|성탄/.test(q)) { targetDate = new Date(today.getFullYear(), 11, 25); dateLabel = '크리스마스(12월 25일)'; }
+    else if (/글피/.test(q)) { targetDate = new Date(today.getTime() + 3 * 86400000); dateLabel = '글피'; }
+    else if (/모레/.test(q)) { targetDate = new Date(today.getTime() + 2 * 86400000); dateLabel = '모레'; }
     else if (/내일/.test(q)) { targetDate = new Date(today.getTime() + 86400000); dateLabel = '내일'; }
     else if (/오늘/.test(q)) { targetDate = today; dateLabel = '오늘'; }
     else if (/이번\s*주말|주말/.test(q)) {
@@ -9774,7 +9809,12 @@ ${parts}
     [/옛날|조선|역사|시대극|고전/, '시대/역사'],
     [/울고|울컥|감동|눈물|슬픈|슬퍼|인생/, '드라마']
   ];
-  const aiNorm = q => String(q || '').toLowerCase().replace(/[?!.,~…·'"“”‘’()]/g, ' ').replace(/\s+/g, ' ').trim();
+  const aiNorm = q => String(q || '').toLowerCase().replace(/[?!.,~…·'"“”‘’()]/g, ' ')
+    .replace(/로멘스|로맨쓰|로멘쓰/g, '로맨스').replace(/코메디|코미디이/g, '코미디')
+    .replace(/뮤지칼|뮤지컬이이/g, '뮤지컬').replace(/스릴라/g, '스릴러')
+    .replace(/판타쥐|판타지이/g, '판타지').replace(/추천해조|추천해죠|추천좀|추천점/g, '추천해줘')
+    .replace(/보구\s*싶/g, '보고 싶').replace(/볼거/g, '볼 거').replace(/뭐없/g, '뭐 없')
+    .replace(/\s+/g, ' ').trim();
   function aiEditDistance(a, b) {
     const dp = Array.from({length: a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]);
     for (let j = 1; j <= b.length; j++) dp[0][j] = j;
@@ -9825,8 +9865,10 @@ ${parts}
   }
   function aiRecordContext(result, query) {
     const html = (result.cards || []).join('');
-    aiContext.workIds = [...html.matchAll(/data-ai-work="([^"]+)"/g)].map(m => m[1]);
-    aiContext.actorIds = [...html.matchAll(/data-ai-actor="([^"]+)"/g)].map(m => m[1]);
+    const nextWorkIds = [...html.matchAll(/data-ai-work="([^"]+)"/g)].map(m => m[1]);
+    const nextActorIds = [...html.matchAll(/data-ai-actor="([^"]+)"/g)].map(m => m[1]);
+    if (nextWorkIds.length) aiContext.workIds = nextWorkIds;
+    if (nextActorIds.length) aiContext.actorIds = nextActorIds;
     aiContext.shown = [...new Set([...aiContext.shown, ...aiContext.workIds])];
     const genre = DATA.genres.find(g => query.includes(g.name));
     if (genre) aiContext.genre = genre.id;
@@ -9898,16 +9940,36 @@ ${parts}
       .sort((a, b) => b.title.length - a.title.length)
       .filter((w, i, arr) => arr.findIndex(x => x.title === w.title) === i);
   }
-  function aiParseDateCondition(q) {
+  function aiParseDateCondition(q, raw) {
     const today = new Date(); today.setHours(0, 0, 0, 0);
+    const slash = String(raw || q).match(/(\d{1,2})\s*[\/.]\s*(\d{1,2})(?!\d)/);
+    if (slash && Number(slash[1]) >= 1 && Number(slash[1]) <= 12 && Number(slash[2]) >= 1 && Number(slash[2]) <= 31) {
+      const d = new Date(today.getFullYear(), Number(slash[1]) - 1, Number(slash[2]));
+      if (d < today) d.setFullYear(d.getFullYear() + 1);
+      return {date: d, dateLabel: `${Number(slash[1])}월 ${Number(slash[2])}일`};
+    }
     const md = q.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
-    if (/크리스마스|성탄/.test(q)) return {date: new Date(today.getFullYear(), 11, 25), dateLabel: '크리스마스(12월 25일)'};
+    if (/크리스마스\s*이브|성탄\s*이브|이브/.test(q) && /크리스마스|성탄|이브/.test(q) && /크리스마스|성탄/.test(q)) return {date: new Date(today.getFullYear(), 11, 24), dateLabel: '크리스마스 이브(12월 24일)'};
+    if (/christmas eve/.test(q)) return {date: new Date(today.getFullYear(), 11, 24), dateLabel: '크리스마스 이브(12월 24일)'};
+    if (/크리스마스|성탄|christmas/.test(q)) return {date: new Date(today.getFullYear(), 11, 25), dateLabel: '크리스마스(12월 25일)'};
+    const weekday = q.match(/(이번\s*주|다음\s*주)?\s*(일|월|화|수|목|금|토)요일/);
+    if (weekday && /공연|뮤지컬|연극|영화|추천|볼|데이트|예매/.test(q)) {
+      const target = '일월화수목금토'.indexOf(weekday[2]);
+      let add = (target - today.getDay() + 7) % 7;
+      if (/다음\s*주/.test(weekday[1] || '')) add += add === 0 ? 7 : 7;
+      const d = new Date(today); d.setDate(d.getDate() + add);
+      return {date: d, dateLabel: `${weekday[1] ? weekday[1].replace(/\s/g, '') + ' ' : ''}${weekday[2]}요일`};
+    }
+    if (/글피/.test(q)) return {date: new Date(today.getTime() + 3 * 86400000), dateLabel: '글피'};
+    if (/모레/.test(q)) return {date: new Date(today.getTime() + 2 * 86400000), dateLabel: '모레'};
     if (/연말/.test(q)) return {date: new Date(today.getFullYear(), 11, 31), dateLabel: '연말(12월 31일)'};
-    if (/내일/.test(q)) return {date: new Date(today.getTime() + 86400000), dateLabel: '내일'};
-    if (/오늘/.test(q)) return {date: today, dateLabel: '오늘'};
-    if (/이번\s*주말|주말/.test(q)) {
-      const d = new Date(today); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
-      return {date: d, dateLabel: '이번 주말(토요일)'};
+    if (/내일|tomorrow/.test(q)) return {date: new Date(today.getTime() + 86400000), dateLabel: '내일'};
+    if (/오늘|today|tonight/.test(q)) return {date: today, dateLabel: '오늘'};
+    if (/이번\s*주말|주말|this weekend|weekend/.test(q)) {
+      const d = new Date(today);
+      const add = d.getDay() === 0 ? 0 : (6 - d.getDay() + 7) % 7;
+      d.setDate(d.getDate() + add);
+      return {date: d, dateLabel: d.getDay() === 0 ? '이번 주말(일요일)' : '이번 주말(토요일)'};
     }
     if (/다음\s*주/.test(q)) return {date: new Date(today.getTime() + 7 * 86400000), dateLabel: '다음 주'};
     if (/이번\s*달/.test(q)) return {month: today.getMonth() + 1, year: today.getFullYear(), dateLabel: '이번 달'};
@@ -9930,29 +9992,50 @@ ${parts}
   function aiParseConditions(raw, q) {
     const compact = q.replace(/\s/g, '');
     const cond = {};
-    const genreByName = DATA.genres.find(g => raw.includes(g.name) || (g.id === 'history' && /시대|역사/.test(q)));
+    // 부정 조건: "공포는 싫어", "로맨스 빼고 코미디", "뮤지컬 말고 연극"
+    const negAfter = name => new RegExp(`${name}(?:은|는|이|가)?\\s*(?:싫|빼고|제외|말고|아닌|안\\s*볼|안\\s*봐)`).test(q);
+    const excludedGenres = DATA.genres.filter(g => negAfter(g.name.split('/')[0]) || negAfter(g.name));
+    if (excludedGenres.length) cond.avoidGenres = excludedGenres.map(g => g.id);
+    const excludedTypes = ['뮤지컬', '연극', '영화'].filter(t => negAfter(t));
+    if (excludedTypes.length) cond.avoidTypes = excludedTypes;
+    const genreByName = DATA.genres.find(g => !excludedGenres.includes(g)
+      && (q.includes(g.name) || (g.id === 'history' && /시대|역사/.test(q) && !negAfter('시대') && !negAfter('역사'))));
     const english = AI_ENGLISH_GENRES.find(([re]) => re.test(q));
     const synonym = AI_GENRE_SYNONYMS.find(([re]) => re.test(q));
     const genreName = genreByName?.name || english?.[1] || synonym?.[1] || '';
     if (genreName) cond.genre = DATA.genres.find(g => g.name === genreName)?.id || '';
-    if (/뮤지컬|musical/.test(q)) cond.type = '뮤지컬';
-    else if (/연극|play\b/.test(q)) cond.type = '연극';
-    else if (/영화|movie|film/.test(q)) cond.type = '영화';
+    if (/뮤지컬|musical/.test(q) && !excludedTypes.includes('뮤지컬')) cond.type = '뮤지컬';
+    else if (/연극|play\b/.test(q) && !excludedTypes.includes('연극')) cond.type = '연극';
+    else if (/영화|movie|film/.test(q) && !excludedTypes.includes('영화')) cond.type = '영화';
+    // "뮤지컬 말고 연극"처럼 부정한 유형 뒤에 오는 유형이 진짜 원하는 유형입니다.
+    const typeAfterNeg = q.match(/(?:뮤지컬|연극|영화)\s*말고\s*(뮤지컬|연극|영화)/);
+    if (typeAfterNeg) cond.type = typeAfterNeg[1];
+    const genreAfterNeg = DATA.genres.find(g => new RegExp(`말고\\s*${g.name.split('/')[0]}`).test(q));
+    if (genreAfterNeg && !excludedGenres.includes(genreAfterNeg)) cond.genre = genreAfterNeg.id;
+    if ((cond.avoidGenres || cond.avoidTypes) && !cond.genre && !cond.type) {
+      cond.status = 'current'; cond.sort = 'rank';
+    }
     else if (/오페라|opera/.test(q)) cond.type = '오페라';
     if (/공연\s*중|상영\s*중|지금|현재|볼만한|볼\s*만한|핫한|뜨는/.test(q)) cond.status = 'current';
     else if (/예정|개막|개봉\s*예정|곧/.test(q)) cond.status = 'upcoming';
     else if (/종료|끝난|지난|과거|예전/.test(q)) cond.status = 'ended';
     const yearMatch = q.match(/(20\d{2})\s*년/);
     if (yearMatch && !/데뷔/.test(q)) cond.year = Number(yearMatch[1]);
-    const dateCond = aiParseDateCondition(q);
+    const dateCond = aiParseDateCondition(q, raw);
     if (dateCond) Object.assign(cond, dateCond);
     // 가격: "5만원 이하", "10만 원 아래", "80,000원 이하", "5만 이하", "저렴하게"
-    const manMax = q.match(/(\d+(?:\.\d+)?)\s*만\s*원?\s*(이하|아래|미만|까지|넘지|안쪽)/);
+    const priceRange = q.match(/(\d+(?:\.\d+)?)\s*만\s*원?\s*(?:에서|부터|~|-)\s*(\d+(?:\.\d+)?)\s*만\s*원?\s*(?:사이|까지|이하|안쪽)?/)
+      || q.match(/(\d+(?:\.\d+)?)\s*[~\-]\s*(\d+(?:\.\d+)?)\s*만\s*원/);
+    if (priceRange) {
+      cond.priceMin = Math.round(Math.min(Number(priceRange[1]), Number(priceRange[2])) * 10000);
+      cond.priceMax = Math.round(Math.max(Number(priceRange[1]), Number(priceRange[2])) * 10000);
+    }
+    const manMax = !priceRange && q.match(/(\d+(?:\.\d+)?)\s*만\s*원?\s*(이하|아래|미만|까지|넘지|안쪽)/);
     const wonMax = q.match(/([\d,]{4,})\s*원\s*(이하|아래|미만|까지)/);
     const manMin = q.match(/(\d+(?:\.\d+)?)\s*만\s*원?\s*(이상|넘는|초과)/);
     if (manMax) cond.priceMax = Math.round(Number(manMax[1]) * 10000);
     else if (wonMax) cond.priceMax = Number(wonMax[1].replace(/,/g, ''));
-    if (manMin) cond.priceMin = Math.round(Number(manMin[1]) * 10000);
+    if (manMin && !priceRange) cond.priceMin = Math.round(Number(manMin[1]) * 10000);
     if (!cond.priceMax && /저렴|싸게|싼\s*공연|가성비/.test(q)) { cond.priceMax = 80000; cond.priceLabel = '저렴한 편(최저가 8만원 이하)'; }
     const ratingMatch = q.match(/(?:평점|별점)\s*(\d(?:\.\d)?)\s*(?:점\s*)?(이상|넘는|높은)/);
     if (ratingMatch) cond.ratingMin = Number(ratingMatch[1]);
@@ -9969,6 +10052,21 @@ ${parts}
     const actor = aiFindActorInQuery(compact);
     if (actor) cond.actorName = actor.name;
     if (/짧은|짧게|가볍게/.test(q)) cond.runtimeMax = 110;
+    const hourRuntime = q.match(/(\d)\s*시간\s*(\d{1,2})?\s*분?\s*(넘는|이상|초과|이하|미만|안쪽|짜리)?/);
+    const minRuntime = q.match(/(\d{2,3})\s*분\s*(넘는|이상|초과|이하|미만|안쪽)/);
+    if (hourRuntime && hourRuntime[3]) {
+      const mins = Number(hourRuntime[1]) * 60 + Number(hourRuntime[2] || 0);
+      if (/넘는|이상|초과/.test(hourRuntime[3])) cond.runtimeMin = mins; else cond.runtimeMax = mins;
+    } else if (minRuntime) {
+      if (/넘는|이상|초과/.test(minRuntime[2])) cond.runtimeMin = Number(minRuntime[1]);
+      else cond.runtimeMax = Number(minRuntime[1]);
+    }
+    if (/인터미션\s*(없는|없이|없고)|쉬는\s*시간\s*없는/.test(q)) cond.noIntermission = true;
+    const areaHit = [['강남', /강남/], ['홍대', /홍대|상수|합정/], ['대학로', /대학로|혜화/],
+      ['잠실', /잠실/], ['서초', /서초|예술의전당/], ['용산', /용산|한남/],
+      ['광화문', /광화문/], ['종로', /종로/], ['신촌', /신촌/], ['건대', /건대/]]
+      .find(([, re]) => re.test(q));
+    if (areaHit && /공연|뮤지컬|연극|볼|추천|에서|쪽/.test(q)) cond.area = areaHit[0];
     if (/아이랑|아이와|가족|전체\s*관람|어린이/.test(q)) cond.gradeMax = 8;
     if (/부모님|어른|효도/.test(q)) { cond.gradeMax = 12; if (!cond.genre) cond.genre = 'drama'; }
     if (/입문|처음|초보/.test(q)) { cond.beginner = true; cond.status = cond.status || 'current'; cond.sort = cond.sort || 'rank'; }
@@ -10023,7 +10121,7 @@ ${parts}
   function aiConditionParts(cond) {
     const parts = [];
     if (cond.dateLabel) parts.push(cond.dateLabel);
-    if (cond.year) parts.push(`${cond.year}년`);
+    if (cond.year && !cond.month) parts.push(`${cond.year}년`);
     if (cond.region) parts.push(`${cond.region} 지역`);
     if (cond.venue) parts.push(cond.venue);
     if (cond.situation) parts.push({date:'데이트', parents:'부모님과 함께', family:'가족과 함께',
@@ -10037,6 +10135,11 @@ ${parts}
     if (cond.priceMin) parts.push(`최저가 ${money(cond.priceMin)} 이상`);
     if (cond.ratingMin) parts.push(`평점 ${cond.ratingMin} 이상`);
     if (cond.runtimeMax) parts.push(`${cond.runtimeMax}분 이하`);
+    if (cond.runtimeMin) parts.push(`${cond.runtimeMin}분 이상`);
+    if (cond.noIntermission) parts.push('인터미션 없음');
+    if (cond.area) parts.push(`${cond.area} 쪽`);
+    if (cond.avoidGenres) parts.push(`${cond.avoidGenres.map(id => genreById(id).name).join('·')} 제외`);
+    if (cond.avoidTypes) parts.push(`${cond.avoidTypes.join('·')} 제외`);
     if (cond.gradeMax !== undefined) parts.push(cond.gradeMax === 0 ? '전체 관람' : `${cond.gradeMax}세 이하 관람 가능`);
     if (cond.status) parts.push({current: '공연·상영 중', upcoming: '예정', ended: '종료'}[cond.status]);
     if (cond.sort) parts.push({rating: '평점 높은 순', rank: '인기순', newest: '최신순', priceAsc: '가격 낮은 순', priceDesc: '가격 높은 순'}[cond.sort]);
@@ -10060,6 +10163,15 @@ ${parts}
     return (pool || aiAllWorks()).filter(work => {
       if (cond.genre && work.genre !== cond.genre) return false;
       if (cond.avoidGenres && cond.avoidGenres.includes(work.genre)) return false;
+      if (cond.avoidTypes && cond.avoidTypes.includes(work.type)) return false;
+      if (cond.noIntermission && (SHOW_INFO[work.id] || {}).intermission !== '없음') return false;
+      if (cond.area) {
+        const addr = `${(SHOW_INFO[work.id] || {}).venueAddress || ''} ${work.venue || ''}`;
+        const areaKeys = {강남: ['강남구'], 홍대: ['마포구'], 대학로: ['대학로', '동숭'],
+          잠실: ['송파구'], 서초: ['서초구', '예술의전당'], 용산: ['용산구', '한남'],
+          광화문: ['세종대로', '광화문'], 종로: ['종로구'], 신촌: ['서대문구', '신촌'], 건대: ['광진구', '건대']}[cond.area] || [cond.area];
+        if (!areaKeys.some(k => addr.includes(k))) return false;
+      }
       if (cond.subGenre && !workHasSubGenre(work, cond.subGenre)) return false;
       if (cond.type === '오페라') return false; // 씬업 작품 DB에는 오페라 공연이 따로 없습니다.
       if (cond.type && work.type !== cond.type) return false;
@@ -10074,6 +10186,7 @@ ${parts}
       if (cond.priceMin && (!price || price < cond.priceMin)) return false;
       if (cond.ratingMin && aiWorkRating(work) < cond.ratingMin) return false;
       if (cond.runtimeMax && (!aiRuntimeMinutes(work) || aiRuntimeMinutes(work) > cond.runtimeMax)) return false;
+      if (cond.runtimeMin && aiRuntimeMinutes(work) < cond.runtimeMin) return false;
       if (cond.gradeMax !== undefined && aiGradeAge(work) > cond.gradeMax) return false;
       return true;
     });
@@ -10131,7 +10244,7 @@ ${parts}
     const parts = aiConditionParts(cond);
     if (!list.length) {
       // 조건을 하나씩 풀어 가장 가까운 대안을 제시합니다.
-      const relaxKeys = ['priceMax', 'date', 'month', 'region', 'ratingMin', 'runtimeMax', 'gradeMax', 'venue', 'year', 'status', 'subGenre', 'genre'];
+      const relaxKeys = ['priceMax', 'date', 'month', 'region', 'area', 'ratingMin', 'runtimeMax', 'runtimeMin', 'noIntermission', 'gradeMax', 'venue', 'year', 'status', 'subGenre', 'genre'];
       for (const key of relaxKeys) {
         if (cond[key] === undefined) continue;
         const relaxed = {...cond}; delete relaxed[key];
@@ -10156,7 +10269,7 @@ ${parts}
   function aiCompareAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
     const works = aiFindWorksInQuery(compact);
-    const wantsCompare = /비교|중에|차이|vs|대결|뭐가\s*더|어느\s*게|어떤\s*게/.test(q);
+    const wantsCompare = /비교|중에|중\s*뭐|중\s*어느|차이|vs|대결|뭐가\s*더|어느\s*게|어떤\s*게|뭐\s*볼까|뭐가\s*나아|골라줘/.test(q);
     if (works.length >= 2 && wantsCompare) {
       const [a, b] = works.slice(0, 2);
       const metric = /가격|비싼|싼/.test(q) ? 'price' : /평점|별점|작품성/.test(q) ? 'rating'
@@ -10610,7 +10723,9 @@ ${parts}
     const condCount = Object.keys(cond).filter(k => !['date', 'month', 'year'].includes(k)).length
       + ((cond.date || cond.month) ? 1 : 0) + (cond.year ? 1 : 0);
     const hasSpecial = cond.priceMax || cond.priceMin || cond.region || cond.ratingMin
-      || cond.runtimeMax || cond.gradeMax !== undefined || cond.sort || cond.beginner
+      || cond.runtimeMax || cond.runtimeMin || cond.noIntermission || cond.area
+      || cond.avoidGenres || cond.avoidTypes
+      || cond.gradeMax !== undefined || cond.sort || cond.beginner
       || cond.situation || cond.subGenre;
     if (condCount >= 2 || hasSpecial) return aiCompositeAnswer(raw, q, cond);
     return null;
