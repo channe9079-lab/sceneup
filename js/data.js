@@ -14613,6 +14613,224 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "The Throne",
       "title": "사도"
+    },
+    {
+      "cast": [
+        "김윤석",
+        "하정우",
+        "유해진",
+        "김태리",
+        "박희순",
+        "이희준"
+      ],
+      "desc": "박종철 고문치사 사건에서 6월 항쟁까지, 모두가 뜨거웠던 그해.",
+      "director": "장준환",
+      "genre": "history",
+      "genreLabel": "시대극 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "1987-2017",
+      "linkUrl": "",
+      "long": "1987년 1월, 서울대생 박종철이 경찰 조사 중 사망한 사건을 덮으려는 권력과 진실을 알리려는 검사·기자·교도관·학생들의 이야기가 6월 민주항쟁으로 이어지는 과정을 그린 작품입니다. 장준환 감독의 2017년 작품으로 약 723만 관객을 기록했습니다.",
+      "poster": "assets/movie-1987-2017.jpg",
+      "releaseDate": "2017.12.27",
+      "runtime": "129분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "epic"
+      ],
+      "subtitle": "1987: When the Day Comes",
+      "title": "1987"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "이성민",
+        "곽도원",
+        "이희준",
+        "김소진"
+      ],
+      "desc": "1979년 대통령 암살 사건으로 향하는 40일, 권력의 중심에 선 부장들.",
+      "director": "우민호",
+      "genre": "thriller",
+      "genreLabel": "정치 스릴러 · 시대극",
+      "grade": "15세이상관람가",
+      "id": "man-standing-next-2020",
+      "linkUrl": "",
+      "long": "1979년 10·26 사건 직전 약 40일 동안, 중앙정보부장 김규평과 대통령 경호실장 곽상천 등 권력 핵심 인물들의 갈등과 선택을 그린 이야기입니다. 김충식의 동명 논픽션을 바탕으로 한 우민호 감독의 2020년 작품으로 약 475만 관객을 기록했습니다.",
+      "poster": "assets/movie-man-standing-next-2020.jpg",
+      "releaseDate": "2020.01.22",
+      "runtime": "114분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "crime"
+      ],
+      "subtitle": "The Man Standing Next",
+      "title": "남산의 부장들"
+    },
+    {
+      "cast": [
+        "김윤석",
+        "조인성",
+        "허준호",
+        "구교환",
+        "김소진",
+        "정만식"
+      ],
+      "desc": "내전이 터진 소말리아, 남북 외교관들이 함께 탈출을 시도한다.",
+      "director": "류승완",
+      "genre": "drama",
+      "genreLabel": "액션 · 실화",
+      "grade": "15세이상관람가",
+      "id": "escape-from-mogadishu-2021",
+      "linkUrl": "",
+      "long": "1991년 소말리아 내전으로 고립된 수도 모가디슈에서, 대한민국과 북한 대사관 직원들이 서로를 의심하면서도 함께 탈출하기로 손을 잡는 실화 기반 이야기입니다. 류승완 감독의 2021년 작품으로 약 362만 관객을 기록했습니다.",
+      "poster": "assets/movie-escape-from-mogadishu-2021.jpg",
+      "releaseDate": "2021.07.28",
+      "runtime": "121분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "biography"
+      ],
+      "subtitle": "Escape from Mogadishu",
+      "title": "모가디슈"
+    },
+    {
+      "cast": [
+        "최민식",
+        "김고은",
+        "유해진",
+        "이도현"
+      ],
+      "desc": "험한 것이 나왔다. 풍수사와 무당이 파헤친 묘 아래의 비밀.",
+      "director": "장재현",
+      "genre": "horror",
+      "genreLabel": "오컬트 · 미스터리",
+      "grade": "15세이상관람가",
+      "id": "exhuma-2024",
+      "linkUrl": "",
+      "long": "미국에 사는 부유한 가족에게 기이한 일이 반복되자 무당 화림과 풍수사 상덕이 조상의 묘를 이장하기로 하고, 묘 아래에서 예상 못 한 존재가 드러나면서 벌어지는 오컬트 미스터리입니다. 장재현 감독의 2024년 작품으로 약 1,191만 관객을 기록한 천만 영화입니다.",
+      "poster": "assets/movie-exhuma-2024.jpg",
+      "releaseDate": "2024.02.22",
+      "runtime": "134분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "gothic"
+      ],
+      "subtitle": "Exhuma",
+      "title": "파묘"
+    },
+    {
+      "cast": [
+        "마동석",
+        "손석구",
+        "최귀화",
+        "박지환"
+      ],
+      "desc": "베트남으로 간 괴물형사 마석도, 무자비한 강해상과 맞붙는다.",
+      "director": "이상용",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "the-roundup-2022",
+      "linkUrl": "",
+      "long": "가리봉동 소탕 4년 뒤, 베트남에서 도주한 용의자를 인도받으러 간 마석도와 전일만이 현지에서 한국인들을 상대로 범죄를 저지르는 강해상의 존재를 알고 추격에 나서는 이야기입니다. 이상용 감독의 2022년 작품으로 약 1,269만 관객을 기록한 천만 영화입니다.",
+      "poster": "assets/movie-the-roundup-2022.jpg",
+      "releaseDate": "2022.05.18",
+      "runtime": "106분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "The Roundup",
+      "title": "범죄도시2"
+    },
+    {
+      "cast": [
+        "박해일",
+        "변요한",
+        "안성기",
+        "손현주",
+        "김성규",
+        "김향기"
+      ],
+      "desc": "명량 5년 전, 한산도 앞바다에서 펼쳐지는 이순신의 학익진.",
+      "director": "김한민",
+      "genre": "history",
+      "genreLabel": "사극 · 전쟁",
+      "grade": "12세이상관람가",
+      "id": "hansan-2022",
+      "linkUrl": "",
+      "long": "임진왜란 초기인 1592년, 연전연승으로 기세등등한 왜군이 조선을 점령하려 하자 이순신 장군이 한산도 앞바다에서 학익진 전술로 맞서는 한산도 대첩을 그린 이야기입니다. 김한민 감독 이순신 3부작의 두 번째 작품으로 약 726만 관객을 기록했습니다.",
+      "poster": "assets/movie-hansan-2022.jpg",
+      "releaseDate": "2022.07.27",
+      "runtime": "129분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "epic"
+      ],
+      "subtitle": "Hansan: Rising Dragon",
+      "title": "한산: 용의 출현"
+    },
+    {
+      "cast": [
+        "김윤석",
+        "백윤식",
+        "정재영",
+        "허준호",
+        "김성규",
+        "이규형"
+      ],
+      "desc": "퇴각하는 왜군을 끝까지 막아선 이순신의 마지막 전투.",
+      "director": "김한민",
+      "genre": "history",
+      "genreLabel": "사극 · 전쟁",
+      "grade": "12세이상관람가",
+      "id": "noryang-2023",
+      "linkUrl": "",
+      "long": "1598년 임진왜란의 마지막 해, 도요토미 히데요시의 죽음으로 조선에서 물러나려는 왜군을 이순신 장군이 노량 앞바다에서 끝까지 막아서는 최후의 전투를 그린 이야기입니다. 김한민 감독 이순신 3부작의 마지막 작품으로 약 457만 관객을 기록했습니다.",
+      "poster": "assets/movie-noryang-2023.jpg",
+      "releaseDate": "2023.12.20",
+      "runtime": "153분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "epic"
+      ],
+      "subtitle": "Noryang: Deadly Sea",
+      "title": "노량: 죽음의 바다"
+    },
+    {
+      "cast": [
+        "조인성",
+        "정우성",
+        "배성우",
+        "류준열",
+        "김아중"
+      ],
+      "desc": "권력을 쥐기 위해 검사가 된 남자, 그 판을 설계하는 선배 검사.",
+      "director": "한재림",
+      "genre": "drama",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "the-king-2017",
+      "linkUrl": "",
+      "long": "힘 있는 사람이 되고 싶어 검사가 된 박태수가 권력의 설계자 한강식의 눈에 들어 대한민국을 움직이는 핵심 라인에 합류하면서 벌어지는 이야기입니다. 한재림 감독의 2017년 작품으로 약 531만 관객을 기록했습니다.",
+      "poster": "assets/movie-the-king-2017.jpg",
+      "releaseDate": "2017.01.18",
+      "runtime": "134분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "The King",
+      "title": "더 킹"
     }
   ],
   "actors": [
