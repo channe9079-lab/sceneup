@@ -14553,6 +14553,260 @@ ${parts}
   // ---------- AI 강화 (2026-12-14 01:36 실행): 예산 구어체·역할 검색·맥락 후속·조건 필터 ----------
   // ---------- AI 강화: 순위·남은 일수·통계·제목 검색·3개 비교·관람 팁·영어 ----------
   // ---------- AI 강화: 맥락 순서 비교·초성·요일 회차·배우 범위 최상급 등 ----------
+  // 범위·차이·통계 질문: 작품 캐스팅 범위, 두 작품 차이, 성씨·제목 길이·남녀 비율 등
+  // 전체 통계로 오인하던 질문을 좁은 패턴으로 먼저 처리합니다.
+  function aiScopeAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const work = works[0] || null;
+    const actors = aiFindActorsInQuery(compact);
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) =>
+      (workStatus(a) === 'ended') - (workStatus(b) === 'ended') || (a.rank || 99) - (b.rank || 99));
+    const won = n => `${Number(n).toLocaleString('ko-KR')}원`;
+    const english = /[a-z]{3,}/i.test(raw) && !/[가-힣]/.test(raw);
+
+    // 영어 러닝타임 상한: "shows under 2 hours" (가격으로 오인하던 것)
+    if (english && /(under|less than|shorter than|within)/.test(q)
+        && /(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)/.test(q)) {
+      const m = q.match(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)/);
+      const limit = /hour|hr/.test(m[2]) ? Math.round(Number(m[1]) * 60) : Number(m[1]);
+      const hits = byRank(live().filter(w => aiRuntimeMinutes(w) > 0 && aiRuntimeMinutes(w) <= limit));
+      if (hits.length) return {text: `Here are shows running ${limit} minutes or less. `
+          + hits.slice(0, 3).map(w => `${w.title} (${aiRuntimeMinutes(w)} min)`).join(', ') + '.',
+        cards: hits.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['shows this weekend', 'recommend a musical']};
+      return {text: `I could not find a show running ${limit} minutes or less yet. Here are some popular picks instead.`,
+        cards: byRank(live()).slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['shows this weekend']};
+    }
+    // 영어 첫 데이트: 로맨스 작품으로
+    if (english && /(first date|date night|for a date)/.test(q)) {
+      const hits = byRank(live().filter(w => w.genre === 'romance'));
+      return {text: 'For a first date, something warm and romantic usually works best. Here are my picks.',
+        cards: hits.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['shows this weekend', 'cheap tickets']};
+    }
+    // 영어 아이 동반
+    if (english && /(bring my (kid|child|son|daughter)|kids? (allowed|okay|ok)|children)/.test(q)) {
+      const hits = byRank(live().filter(w => aiGradeAge(w) === 0));
+      return {text: 'It depends on the show age rating. These are open to all ages, so they are safe picks with kids. '
+          + 'For other shows, check the age rating on the show page before booking.',
+        cards: hits.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['shows for kids', 'shows this weekend']};
+    }
+
+    // 작품 캐스팅 범위 통계: "시카고 출연 배우 평균 나이", "레베카 캐스팅 중 가장 나이 많은 배우"
+    if (work && /(출연\s*배우|출연진|캐스팅)/.test(q)
+        && /(평균|가장|제일|몇\s*명|남자|여자|나이|키)/.test(q)) {
+      const names = castingNames(work);
+      const byName = new Map(allActors().map(a => [a.name, a]));
+      const cast = names.map(n => byName.get(n)).filter(Boolean);
+      const card = a => aiActorCard(a, a.agency || a.role || '');
+      if (/평균\s*나이/.test(q)) {
+        const ages = cast.map(aiActorAge).filter(v => v != null);
+        if (ages.length) return {text: `'${work.title}' 출연 배우 중 나이 정보가 등록된 ${ages.length}명의 평균 나이는 `
+            + `${(ages.reduce((s, v) => s + v, 0) / ages.length).toFixed(1)}세예요.`,
+          cards: [aiWorkCard(work, aiReasonNote(work))],
+          chips: [`${work.title} 캐스팅 보여줘`, `${work.title} 얼마야`]};
+      }
+      if (/평균\s*키/.test(q)) {
+        const hs = cast.map(aiActorHeight).filter(Boolean);
+        if (hs.length) return {text: `'${work.title}' 출연 배우 중 키 정보가 등록된 ${hs.length}명의 평균 키는 `
+            + `${(hs.reduce((s, v) => s + v, 0) / hs.length).toFixed(1)}cm예요.`,
+          cards: [aiWorkCard(work, aiReasonNote(work))],
+          chips: [`${work.title} 캐스팅 보여줘`]};
+      }
+      const extreme = (valid, score, label, note) => {
+        const pool = cast.filter(valid);
+        if (!pool.length) return null;
+        const ranked = [...pool].sort((a, b) => score(b) - score(a));
+        return {text: `'${work.title}' 출연 배우 중 ${label}는 ${ranked[0].name} 배우예요. (${note(ranked[0])})`,
+          cards: ranked.slice(0, 3).map(card),
+          chips: [`${work.title} 캐스팅 보여줘`, `${ranked[0].name} 보여줘`]};
+      };
+      if (/나이.*(많은|많)|연장자|고령/.test(q)) {
+        const r = extreme(a => aiActorAge(a) != null, a => aiActorAge(a), '나이가 가장 많은 배우', a => `${aiActorAge(a)}세`);
+        if (r) return r;
+      }
+      if (/나이.*(어린|적|젊은)|연소|가장\s*젊은/.test(q)) {
+        const r = extreme(a => aiActorAge(a) != null, a => -aiActorAge(a), '나이가 가장 어린 배우', a => `${aiActorAge(a)}세`);
+        if (r) return r;
+      }
+      if (/키.*(큰|크)|장신/.test(q)) {
+        const r = extreme(a => aiActorHeight(a), a => aiActorHeight(a), '키가 가장 큰 배우', a => `키 ${aiActorHeight(a)}cm`);
+        if (r) return r;
+      }
+      if (/키.*(작은|작)|단신/.test(q)) {
+        const r = extreme(a => aiActorHeight(a), a => -aiActorHeight(a), '키가 가장 작은 배우', a => `키 ${aiActorHeight(a)}cm`);
+        if (r) return r;
+      }
+      if (/몇\s*명|남자|여자|남녀/.test(q)) {
+        const male = cast.filter(a => a.gender === 'male').length;
+        const female = cast.filter(a => a.gender === 'female').length;
+        return {text: `'${work.title}' 등록된 출연 배우는 ${names.length}명이에요.`
+            + (male + female ? ` 성별이 등록된 배우 기준으로는 남자 ${male}명, 여자 ${female}명이에요.` : ''),
+          cards: [aiWorkCard(work, aiReasonNote(work))],
+          chips: [`${work.title} 캐스팅 보여줘`]};
+      }
+    }
+
+    // 배우 출연작 유형 필터: "조승우 출연작 중 연극만 보여줘"
+    const typeOnly = q.match(/(연극|뮤지컬|영화)\s*만/);
+    if (actors.length === 1 && typeOnly && /출연작|작품/.test(q)) {
+      const actor = actors[0];
+      const hits = byRank(aiAllWorks().filter(w =>
+        w.type === typeOnly[1] && castingNames(w).includes(actor.name)));
+      if (!hits.length) return {text: `${actor.name} 배우의 ${typeOnly[1]} 출연작은 씬업에 아직 등록된 게 없어요. `
+          + '다른 유형 출연작은 보여드릴 수 있어요.',
+        cards: [aiActorCard(actor, actor.agency || actor.role || '')],
+        chips: [`${actor.name} 출연작 보여줘`]};
+      const liveCount = hits.filter(w => workStatus(w) !== 'ended').length;
+      return {text: `${actor.name} 배우 출연작 중 ${typeOnly[1]}은 ${hits.length}개 등록돼 있어요`
+          + (liveCount ? `, 지금 볼 수 있는 건 ${liveCount}개예요.` : ' (지금 볼 수 있는 건 없어요).'),
+        cards: hits.slice(0, 3).map(w => aiWorkCard(w, `${actor.name} 출연`)),
+        chips: [`${actor.name} 출연작 보여줘`, '이번 주말 공연']};
+    }
+
+    // 가장 비싼/싼 작품 차이
+    if (/가장\s*비싼|제일\s*비싼/.test(q) && /가장\s*싼|제일\s*싼/.test(q) && /차이/.test(q)) {
+      const priced = live().filter(w => aiMinPrice(w) > 0);
+      if (priced.length > 1) {
+        const hi = [...priced].sort((a, b) => aiMinPrice(b) - aiMinPrice(a))[0];
+        const lo = [...priced].sort((a, b) => aiMinPrice(a) - aiMinPrice(b))[0];
+        return {text: `지금 볼 수 있는 작품 중 최저가 기준 가장 비싼 건 '${hi.title}' ${won(aiMinPrice(hi))}, `
+            + `가장 싼 건 '${lo.title}' ${won(aiMinPrice(lo))}이라 차이는 ${won(aiMinPrice(hi) - aiMinPrice(lo))}예요.`,
+          cards: [hi, lo].map(w => aiWorkCard(w, aiReasonNote(w))),
+          chips: ['싼 공연 추천해줘', '이번 주말 공연']};
+      }
+    }
+
+    // 두 작품 차이 직접 답: "레베카랑 시카고 가격 차이 얼마야"
+    if (works.length >= 2 && /차이/.test(q)
+        && !/(영화|연극|뮤지컬)\s*(랑|와|과)\s*(영화|연극|뮤지컬)\s*차이/.test(q)) {
+      const [a, b] = works;
+      const bits = [];
+      if (aiMinPrice(a) && aiMinPrice(b)) bits.push(`최저가는 '${a.title}' ${won(aiMinPrice(a))}, '${b.title}' ${won(aiMinPrice(b))}이라 `
+        + (aiMinPrice(a) === aiMinPrice(b) ? '같아요' : `${won(Math.abs(aiMinPrice(a) - aiMinPrice(b)))} 차이예요`));
+      if (aiRuntimeMinutes(a) && aiRuntimeMinutes(b)) bits.push(`러닝타임은 ${aiRuntimeMinutes(a)}분과 ${aiRuntimeMinutes(b)}분으로 `
+        + (aiRuntimeMinutes(a) === aiRuntimeMinutes(b) ? '같아요' : `${Math.abs(aiRuntimeMinutes(a) - aiRuntimeMinutes(b))}분 차이예요`));
+      if (aiWorkRating(a) && aiWorkRating(b)) bits.push(`평점은 ${aiWorkRating(a)}점과 ${aiWorkRating(b)}점으로 `
+        + (aiWorkRating(a) === aiWorkRating(b) ? '같아요' : `${Math.abs(aiWorkRating(a) - aiWorkRating(b)).toFixed(1)}점 차이예요`));
+      if (bits.length) {
+        const focus = /가격|얼마|비싸|싼|싸/.test(q) ? bits[0]
+          : /러닝타임|길이|시간/.test(q) ? bits.find(t => t.startsWith('러닝타임')) || bits[0]
+          : /평점/.test(q) ? bits.find(t => t.startsWith('평점')) || bits[0] : bits.join('. ');
+        return {text: `${focus}.`,
+          cards: [a, b].map(w => aiWorkCard(w, aiReasonNote(w))),
+          chips: [`${a.title} 줄거리`, `${b.title} 줄거리`]};
+      }
+    }
+
+    // 성씨 통계: "김씨 배우 몇 명이야", "가장 많은 성씨"
+    if (/가장\s*많은\s*성씨|제일\s*많은\s*성씨|성씨.*가장/.test(q)) {
+      const counts = {};
+      allActors().forEach(a => { const s = String(a.name || '')[0]; if (s) counts[s] = (counts[s] || 0) + 1; });
+      const top = Object.entries(counts).sort((x, y) => y[1] - x[1]).slice(0, 3);
+      return {text: `씬업 배우 중 가장 많은 성씨는 ${top.map(([s, n]) => `${s}씨 ${n}명`).join(', ')} 순이에요.`,
+        cards: [], chips: ['인기 배우 보여줘', '이번 주말 공연']};
+    }
+    const surname = q.match(/([가-힣])씨\s*배우/) || q.match(/([가-힣])(?:으로|로)\s*시작하는\s*배우/);
+    if (surname) {
+      const hits = allActors().filter(a => String(a.name || '').startsWith(surname[1]));
+      return {text: hits.length
+          ? `${surname[1]}씨 배우는 씬업에 ${hits.length}명 등록돼 있어요. 예를 들면 ${hits.slice(0, 3).map(a => a.name).join(', ')} 배우예요.`
+          : `${surname[1]}씨 배우는 씬업에서 찾지 못했어요.`,
+        cards: hits.slice(0, 3).map(a => aiActorCard(a, a.agency || a.role || '')),
+        chips: ['인기 배우 보여줘']};
+    }
+
+    // 배우 남녀 비율
+    if (/배우/.test(q) && /(남녀|남자.*여자|여자.*남자)/.test(q) && /(비율|몇\s*명|수는|수\b)/.test(q)) {
+      const male = allActors().filter(a => a.gender === 'male').length;
+      const female = allActors().filter(a => a.gender === 'female').length;
+      const known = male + female;
+      if (known) return {text: `성별이 등록된 배우 ${known}명 중 남자 배우 ${male}명(${Math.round(male / known * 100)}%), `
+          + `여자 배우 ${female}명(${Math.round(female / known * 100)}%)이에요.`,
+        cards: [], chips: ['인기 배우 보여줘', '여자 배우 추천해줘']};
+    }
+
+    // 유형별 개수 동시 질문: "뮤지컬 몇 개 연극 몇 개 있어"
+    const typeNames = ['뮤지컬', '연극', '영화'].filter(t => q.includes(t));
+    if (typeNames.length >= 2 && /몇\s*개|개수/.test(q)) {
+      const parts = typeNames.map(t => {
+        const all = aiAllWorks().filter(w => w.type === t);
+        const now = all.filter(w => workStatus(w) !== 'ended').length;
+        return `${t}${t === '영화' ? '는' : '은'} 총 ${all.length}개(지금 볼 수 있는 건 ${now}개)`;
+      });
+      return {text: `씬업에는 ${parts.join(', ')} 등록돼 있어요.`,
+        cards: [], chips: ['이번 주말 공연', '로맨스 뮤지컬 추천해줘']};
+    }
+
+    // 제목 길이: "제목이 두 글자인 공연", "가장 제목이 긴 공연"
+    if (/제목/.test(q) && /(글자|길|긴|짧)/.test(q)) {
+      const len = w => String(w.title || '').replace(/\s/g, '').length;
+      const numWord = {한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6, 일곱: 7};
+      const m = q.match(/(\d+|한|두|세|네|다섯|여섯|일곱)\s*글자/);
+      if (m) {
+        const n = numWord[m[1]] || Number(m[1]);
+        let hits = byRank(live().filter(w => len(w) === n));
+        const scope = hits.length ? '지금 볼 수 있는 작품 중' : '등록된 작품 중';
+        if (!hits.length) hits = byRank(aiAllWorks().filter(w => len(w) === n));
+        if (hits.length) return {text: `${scope} 제목이 ${n}글자인 작품이 ${hits.length}개 있어요. `
+            + hits.slice(0, 3).map(w => `'${w.title}'`).join(', ') + ' 같은 작품이에요.',
+          cards: hits.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+          chips: ['이번 주말 공연']};
+        return {text: `제목이 ${n}글자인 작품은 씬업에서 찾지 못했어요.`, cards: [],
+          chips: ['이번 주말 공연']};
+      }
+      if (/(가장|제일)/.test(q) && /(긴|길)/.test(q)) {
+        const top = [...live()].sort((a, b) => len(b) - len(a)).slice(0, 3);
+        if (top.length) return {text: `지금 볼 수 있는 작품 중 제목이 가장 긴 건 '${top[0].title}'(${len(top[0])}글자)이에요.`,
+          cards: top.map(w => aiWorkCard(w, aiReasonNote(w))), chips: ['이번 주말 공연']};
+      }
+      if (/(가장|제일)/.test(q) && /짧/.test(q)) {
+        const top = [...live()].sort((a, b) => len(a) - len(b) || (a.rank || 99) - (b.rank || 99)).slice(0, 3);
+        if (top.length) return {text: `지금 볼 수 있는 작품 중 제목이 가장 짧은 건 '${top[0].title}'(${len(top[0])}글자)이에요.`,
+          cards: top.map(w => aiWorkCard(w, aiReasonNote(w))), chips: ['이번 주말 공연']};
+      }
+    }
+
+    // 실화 여부: 등록 정보 없으면 정직 안내 (장르 추천으로 오인 방지)
+    if (work && /실화|실존\s*인물|실제\s*이야기|실제\s*사건/.test(q)) {
+      return {text: `'${work.title}' 작품이 실화 바탕인지는 씬업에 따로 등록돼 있지 않아서 지어내서 말씀드리긴 어려워요. `
+          + '줄거리나 캐스팅은 바로 알려드릴게요.',
+        cards: [aiWorkCard(work, aiReasonNote(work))],
+        chips: [`${work.title} 줄거리`, '실화 공연 추천해줘']};
+    }
+
+    // 공연장 시설 FAQ: 등록 정보가 없어 정직 안내
+    if (/물품\s*보관|짐\s*보관|락커|코트\s*보관/.test(q)) {
+      return {text: '물품 보관소나 락커는 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 큰 짐이 있으면 공연장 안내 데스크나 예매처 공지를 먼저 확인해줘요.',
+        cards: [], chips: ['이번 주말 공연']};
+    }
+    if (/와이파이|wifi/i.test(q)) {
+      return {text: '공연장 와이파이 제공 여부는 씬업에 등록돼 있지 않아요. 공연 중에는 휴대폰을 무음이나 비행기 모드로 두는 게 예절이라, 필요한 건 시작 전에 미리 확인해줘요.',
+        cards: [], chips: ['이번 주말 공연']};
+    }
+    if (/충전기|충전\s*할\s*수|배터리\s*충전/.test(q)) {
+      return {text: '공연장에서 충전기를 빌릴 수 있는지는 씬업에 등록돼 있지 않아요. 공연이 길면 보조배터리를 챙기는 게 안전해요.',
+        cards: [], chips: ['이번 주말 공연']};
+    }
+    if (/유모차/.test(q)) {
+      return {text: '유모차 대여나 보관 가능 여부는 공연장마다 달라서 씬업에 등록돼 있지 않아요. 아이와 함께라면 관람 등급부터 확인하고, 공연장에 미리 문의해줘요.',
+        cards: byRank(live().filter(w => aiGradeAge(w) === 0)).slice(0, 3)
+          .map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['아이랑 볼 공연 추천해줘']};
+    }
+
+    // 혼공 슬랭
+    if (/혼공|혼자\s*(공연|뮤지컬|연극)\s*(보|가|즐|다니)/.test(q)) {
+      return {text: '혼공 좋죠. 혼자 봐도 전혀 어색하지 않고 몰입하기 좋은 작품으로 골라봤어요.',
+        cards: byRank(live()).slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['이번 주말 공연', '힐링 공연 추천해줘']};
+    }
+    return null;
+  }
   function aiPulseAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
     const works = aiFindWorksInQuery(compact);
@@ -15485,6 +15739,8 @@ ${parts}
     const compact = q.replace(/\s/g, '');
     const reply = (text, cards) => aiRecordContext({text, cards: cards || []}, raw);
 
+    const scopeAnswer = aiScopeAnswer(raw, q);
+    if (scopeAnswer) return aiRecordContext(scopeAnswer, raw);
     const pulseAnswer = aiPulseAnswer(raw, q);
     if (pulseAnswer) return aiRecordContext(pulseAnswer, raw);
     const nowAnswer = aiNowAnswer(raw, q);
