@@ -159,6 +159,10 @@
     '취소 · 환불':['Cancellation · Refunds','キャンセル・払い戻し'], '장소':['Location','場所'],
     '예매 안내':['Booking info','予約案内'], '할인 정보':['Discounts','割引情報'], '티켓 오픈':['Ticket opening','チケット発売'],
     '관람객 평점':['Audience rating','観客評価'], '후기':['Reviews','レビュー'], '후기 등록':['Post review','レビューを投稿'],
+    '댓글':['Comments','コメント'], '댓글 남기기':['Post comment','コメントする'],
+    '아직 댓글이 없어요. 첫 댓글을 남겨보세요.':['No comments yet. Be the first to comment.','まだコメントがありません。最初のコメントをどうぞ。'],
+    '댓글을 남기려면 로그인해주세요.':['Please log in to leave a comment.','コメントするにはログインしてください。'],
+    '로그인하고 댓글 남기기':['Log in to comment','ログインしてコメント'], '댓글 삭제':['Delete comment','コメントを削除'],
     '내 배우 프로필':['My actor profile','私の俳優プロフィール'], '내 취향':['My taste','私の好み'],
     '찜한 작품':['Saved shows','保存した作品'], '최애 배우':['Favorite actors','お気に入り俳優'],
     '예매 내역':['Bookings','予約履歴'], '관람 기록':['Viewing history','観覧記録'],
@@ -2512,6 +2516,170 @@
       </a>
     </div>`;
   }
+
+  // ---------- 작품별 댓글 ----------
+  // Supabase comments 테이블(schema-comments.sql)이 준비되면 서버 댓글이 원본이고,
+  // 실행 전·오프라인에서는 이 브라우저(localStorage)에 저장해 동작합니다.
+  const COMMENT_MAX = 500;
+  const dbCommentsCache = {};   // workId -> 서버 댓글 배열
+  const commentsDbState = {};   // workId -> 'ok' | 'unavailable'
+  let commentSubmitting = false;
+  const localComments = () => storage.get('workComments', []);
+  function saveLocalComments(list) { return storage.set('workComments', list); }
+  function commentFromDb(row) {
+    return {id: row.id, workId: row.work_id, userId: row.user_id || null,
+      authorName: row.author_name || '씬업 멤버', body: row.body || '',
+      createdAt: row.created_at || '', source: 'db'};
+  }
+  function commentsFor(workId) {
+    const db = dbCommentsCache[workId] || [];
+    const dbIds = new Set(db.map(x => x.id));
+    const local = localComments().filter(x => x.workId === workId && !dbIds.has(x.id) && !x.dbSubmitted);
+    return [...db, ...local].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  }
+  async function loadCommentsFromDb(workId) {
+    if (!dbAvailable() || !DB.client) { commentsDbState[workId] = 'unavailable'; return false; }
+    try {
+      const {data, error} = await DB.client.from('comments').select('*')
+        .eq('work_id', workId).order('created_at', {ascending: false}).limit(200);
+      if (error) { commentsDbState[workId] = 'unavailable'; return false; }
+      dbCommentsCache[workId] = (data || []).map(commentFromDb);
+      commentsDbState[workId] = 'ok';
+      return true;
+    } catch { commentsDbState[workId] = 'unavailable'; return false; }
+  }
+  async function submitComment(workId, body) {
+    const user = getUser();
+    const local = {id: 'cmt-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      workId, userId: dbUserId(), email: user?.email || '',
+      authorName: user ? displayNameOf(user) : '씬업 멤버', body,
+      createdAt: new Date().toISOString(), source: 'local'};
+    let dbOk = false;
+    if (dbLoggedIn() && DB.client) {
+      const row = {work_id: workId, user_id: dbUserId(), author_name: local.authorName, body};
+      try {
+        const res = await DB.client.from('comments').insert(row).select().single();
+        if (!res.error && res.data) { Object.assign(local, commentFromDb(res.data)); dbOk = true; }
+        else {
+          const retry = await DB.client.from('comments').insert(row);
+          if (!retry.error) { local.dbSubmitted = true; dbOk = true; }
+        }
+      } catch {}
+      if (!dbOk) commentsDbState[workId] = 'unavailable';
+      else commentsDbState[workId] = 'ok';
+    }
+    saveLocalComments([local, ...localComments().filter(x => x.id !== local.id)]);
+    if (dbOk && local.source === 'db') {
+      dbCommentsCache[workId] = [local, ...(dbCommentsCache[workId] || []).filter(x => x.id !== local.id)];
+    }
+    return {comment: local, dbOk};
+  }
+  async function deleteComment(workId, id) {
+    if (isDbId(id) && dbAvailable() && DB.client) {
+      try { await DB.client.from('comments').delete().eq('id', id); } catch {}
+    }
+    if (dbCommentsCache[workId]) dbCommentsCache[workId] = dbCommentsCache[workId].filter(x => x.id !== id);
+    saveLocalComments(localComments().filter(x => x.id !== id));
+  }
+  const commentDateText = value => {
+    const d = new Date(value);
+    return isNaN(d) ? '' : d.toLocaleString('ko-KR', {dateStyle: 'medium', timeStyle: 'short'});
+  };
+  function canDeleteComment(c) {
+    const user = getUser();
+    if (!user) return false;
+    if (isAdminUser(user)) return true;
+    return (c.userId && dbUserId() && c.userId === dbUserId())
+      || (c.email && user.email && c.email.toLowerCase() === user.email.toLowerCase());
+  }
+  function commentItemHTML(c) {
+    return `<article class="comment-item">
+      <div class="comment-head"><span class="comment-avatar" aria-hidden="true">${esc((c.authorName || '씬').slice(0, 1))}</span>
+        <strong class="comment-author">${esc(c.authorName || '씬업 멤버')}</strong>
+        <span class="comment-date">${esc(commentDateText(c.createdAt))}</span>
+        ${canDeleteComment(c) ? `<button class="btn btn-small btn-ghost comment-delete" type="button" data-comment-delete="${esc(c.id)}">댓글 삭제</button>` : ''}
+      </div>
+      <p class="comment-body">${esc(c.body)}</p>
+    </article>`;
+  }
+  function commentsSectionHTML(show) {
+    const user = getUser();
+    return `<section class="detail-section comments-section" id="detailComments" data-comments-work="${esc(show.id)}">
+      <h3>댓글 <span class="count" data-comments-count></span></h3>
+      <p class="panel-note comments-note" data-comments-note hidden>서버 댓글을 불러오지 못해 이 브라우저에 저장된 댓글만 보여요. 댓글 테이블이 준비되면 모두에게 공개됩니다.</p>
+      ${user ? `<form class="comment-form" data-comment-form>
+        <label class="sr-only" for="commentInput">댓글 내용</label>
+        <textarea class="field comment-input" id="commentInput" rows="3" maxlength="${COMMENT_MAX}"
+          placeholder="이 작품에 대한 생각을 남겨보세요 (최대 ${COMMENT_MAX}자)"></textarea>
+        <div class="comment-form-row">
+          <span class="comment-count" data-comment-count>0 / ${COMMENT_MAX}</span>
+          <button class="btn btn-purple comment-submit" type="submit" data-comment-submit>댓글 남기기</button>
+        </div>
+      </form>` : `<div class="comment-login-box">
+        <p>댓글을 남기려면 로그인해주세요.</p>
+        <button class="btn btn-purple" type="button" data-comment-login>로그인하고 댓글 남기기</button>
+      </div>`}
+      <div class="comment-list" data-comment-list aria-live="polite"></div>
+    </section>`;
+  }
+  function renderCommentList(section, workId) {
+    const list = commentsFor(workId);
+    const listEl = section.querySelector('[data-comment-list]');
+    const countEl = section.querySelector('[data-comments-count]');
+    const noteEl = section.querySelector('[data-comments-note]');
+    if (countEl) countEl.textContent = list.length ? `${list.length}개` : '';
+    if (noteEl) noteEl.hidden = commentsDbState[workId] !== 'unavailable';
+    if (listEl) listEl.innerHTML = list.length ? list.map(commentItemHTML).join('')
+      : '<div class="empty-state"><p>아직 댓글이 없어요. 첫 댓글을 남겨보세요.</p></div>';
+  }
+  function bindComments(workId) {
+    const section = $('#detailComments');
+    if (!section || section.dataset.commentsWork !== workId) return;
+    renderCommentList(section, workId);
+    loadCommentsFromDb(workId).then(() => {
+      const current = $('#detailComments');
+      if (current && current.dataset.commentsWork === workId) renderCommentList(current, workId);
+    });
+    const form = section.querySelector('[data-comment-form]');
+    const input = section.querySelector('.comment-input');
+    const count = section.querySelector('[data-comment-count]');
+    input?.addEventListener('input', () => {
+      if (count) count.textContent = `${input.value.length} / ${COMMENT_MAX}`;
+    });
+    form?.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (commentSubmitting) return;
+      const body = (input?.value || '').trim().slice(0, COMMENT_MAX);
+      if (!body) { toast('댓글 내용을 입력해주세요.'); input?.focus(); return; }
+      if (!getUser()) { requireAuth('댓글을 남기려면 회원가입이 필요해요.'); return; }
+      commentSubmitting = true;
+      const btn = section.querySelector('[data-comment-submit]');
+      if (btn) { btn.disabled = true; btn.textContent = '등록 중…'; }
+      try {
+        const {dbOk} = await submitComment(workId, body);
+        if (input) input.value = '';
+        if (count) count.textContent = `0 / ${COMMENT_MAX}`;
+        renderCommentList(section, workId);
+        toast(dbOk || !dbAvailable() ? '댓글이 등록됐습니다.'
+          : '댓글이 이 브라우저에 저장됐습니다. 서버 연결 후 모두에게 공개됩니다.');
+      } finally {
+        commentSubmitting = false;
+        if (btn) { btn.disabled = false; btn.textContent = '댓글 남기기'; }
+      }
+    });
+    section.querySelector('[data-comment-login]')?.addEventListener('click', () => {
+      requireAuth('댓글을 남기려면 회원가입이 필요해요.', () => openShow(workId));
+    });
+    section.addEventListener('click', async e => {
+      const del = e.target.closest('[data-comment-delete]');
+      if (!del) return;
+      if (!confirm('이 댓글을 삭제할까요?')) return;
+      del.disabled = true;
+      await deleteComment(workId, del.dataset.commentDelete);
+      renderCommentList(section, workId);
+      toast('댓글을 삭제했습니다.');
+    });
+  }
   // ---------- 씬업 AI 분석 ----------
   // 외부 AI 모델 호출이 아니라, 씬업에 등록된 작품·배우 데이터(순위·평점·캐스팅·기간·필모그래피 등)에서
   // 직접 계산한 분석입니다. 없는 수치는 만들지 않고, 평점이 없는 작품은 같은 장르 평균으로 보정합니다.
@@ -3237,12 +3405,14 @@
         ${reserveSection}
         ${!show.isMovie && extra.cancelPolicy?detailSection('취소 · 환불 규정', `<p class="detail-body">${esc(extra.cancelPolicy)}</p>`):''}
         ${!show.isMovie?detailSection('장소', venueSectionHTML(show, extra)):''}
+        ${commentsSectionHTML(show)}
       </div>
     </article>`;
     $$('.overlay').forEach(o=>{ if (o.id !== 'showOverlay') o.classList.remove('open'); });
     openOverlay('#showOverlay');
     $('#showOverlay').scrollTop = 0;
     bindDetailLinks($('#showOverlay'));
+    bindComments(id);
     $$('[data-close-overlay]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click', () => closeOneOverlay($('#showOverlay'))));
     $$('[data-scroll-reserve]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click',()=>{
       $('#detailReserve')?.scrollIntoView({behavior:'smooth', block:'start'});
