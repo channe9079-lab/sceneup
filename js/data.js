@@ -15048,6 +15048,218 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Intimate Strangers",
       "title": "완벽한 타인"
+    },
+    {
+      "cast": [
+        "황정민",
+        "정해인",
+        "오달수",
+        "장윤주",
+        "오대환"
+      ],
+      "desc": "법이 놓친 악인을 처단하는 빌런 '해치', 베테랑 형사 서도철이 쫓는다.",
+      "director": "류승완",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "veteran-2-2024",
+      "linkUrl": "",
+      "long": "밤낮없이 범죄와 싸우는 베테랑 형사 서도철과 강력범죄수사대가, 법의 심판을 피한 악인들을 사적으로 처단하는 연쇄살인범 '해치'를 추적하는 이야기입니다. 류승완 감독의 2024년 작품으로 약 752만 관객을 기록했습니다.",
+      "poster": "assets/movie-veteran-2-2024.jpg",
+      "releaseDate": "2024.09.13",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "I, the Executioner",
+      "title": "베테랑2"
+    },
+    {
+      "cast": [
+        "마동석",
+        "김무열",
+        "박지환",
+        "이동휘"
+      ],
+      "desc": "온라인 불법 도박 조직을 쫓는 괴물형사 마석도, 거침없이 싹 쓸어버린다.",
+      "director": "허명행",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "roundup-punishment-2024",
+      "linkUrl": "",
+      "long": "필리핀에서 거점을 둔 온라인 불법 도박 조직과 그 배후의 특수부대 용병 출신 백창기를, 괴물형사 마석도와 광역수사대가 추적하는 이야기입니다. 허명행 감독의 2024년 작품으로 약 1,150만 관객을 기록하며 시리즈 세 번째 천만 영화가 됐습니다.",
+      "poster": "assets/movie-roundup-punishment-2024.jpg",
+      "releaseDate": "2024.04.24",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "The Roundup: Punishment",
+      "title": "범죄도시4"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "박서준",
+        "박보영",
+        "김선영",
+        "박지후",
+        "김도윤"
+      ],
+      "desc": "모든 것이 무너졌다, 우리 아파트만 제외하고.",
+      "director": "엄태화",
+      "genre": "thriller",
+      "genreLabel": "재난 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "concrete-utopia-2023",
+      "linkUrl": "",
+      "long": "대지진으로 폐허가 된 서울에서 유일하게 무너지지 않은 황궁아파트 주민들이 외부인을 배척하며 자기들만의 질서를 세우는 이야기입니다. 김숭늉의 웹툰을 원작으로 한 엄태화 감독의 2023년 작품으로 약 385만 관객을 기록했습니다.",
+      "poster": "assets/movie-concrete-utopia-2023.jpg",
+      "releaseDate": "2023.08.09",
+      "runtime": "130분",
+      "status": "상영 종료",
+      "subGenre": [
+        "drama",
+        "modern"
+      ],
+      "subtitle": "Concrete Utopia",
+      "title": "콘크리트 유토피아"
+    },
+    {
+      "cast": [
+        "탕웨이",
+        "박해일",
+        "이정현",
+        "고경표",
+        "김신영"
+      ],
+      "desc": "산 정상에서 추락한 남자의 아내, 형사는 의심과 끌림 사이에서 흔들린다.",
+      "director": "박찬욱",
+      "genre": "romance",
+      "genreLabel": "멜로 · 미스터리",
+      "grade": "15세이상관람가",
+      "id": "decision-to-leave-2022",
+      "linkUrl": "",
+      "long": "산에서 추락해 숨진 남자의 변사 사건을 수사하는 형사 해준이 사망자의 아내 서래를 만나며, 용의자를 향한 의심이 점점 끌림으로 번지는 이야기입니다. 박찬욱 감독의 2022년 작품으로 칸 영화제 감독상을 받았고 약 189만 관객을 기록했습니다.",
+      "poster": "assets/movie-decision-to-leave-2022.jpg",
+      "releaseDate": "2022.06.29",
+      "runtime": "138분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "drama"
+      ],
+      "subtitle": "Decision to Leave",
+      "title": "헤어질 결심"
+    },
+    {
+      "cast": [
+        "유아인",
+        "스티븐 연",
+        "전종서"
+      ],
+      "desc": "사라진 해미와 비닐하우스를 태운다는 남자, 종수는 진실을 쫓는다.",
+      "director": "이창동",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "burning-2018",
+      "linkUrl": "",
+      "long": "작가를 꿈꾸는 종수가 오랜만에 만난 해미와 그녀의 친구 벤을 알게 되고, 해미가 사라진 뒤 벤의 수상한 취미를 의심하며 진실을 파헤치는 이야기입니다. 무라카미 하루키의 단편을 원작으로 한 이창동 감독의 2018년 작품으로 칸 영화제 경쟁 부문에 초청됐습니다.",
+      "poster": "assets/movie-burning-2018.jpg",
+      "releaseDate": "2018.05.17",
+      "runtime": "148분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "drama"
+      ],
+      "subtitle": "Burning",
+      "title": "버닝"
+    },
+    {
+      "cast": [
+        "전도연",
+        "송강호"
+      ],
+      "desc": "비밀스러운 햇볕의 도시 밀양에서, 상실과 용서를 마주한 여인.",
+      "director": "이창동",
+      "genre": "drama",
+      "genreLabel": "드라마 · 멜로",
+      "grade": "15세이상관람가",
+      "id": "secret-sunshine-2007",
+      "linkUrl": "",
+      "long": "남편을 잃고 아들과 함께 남편의 고향 밀양으로 내려온 신애가 또 한 번의 비극을 겪으며 신앙과 용서, 분노 사이에서 무너지고 일어서는 이야기입니다. 이청준의 소설을 원작으로 한 이창동 감독의 2007년 작품으로 전도연이 칸 영화제 여우주연상을 받았습니다.",
+      "poster": "assets/movie-secret-sunshine-2007.jpg",
+      "releaseDate": "2007.05.23",
+      "runtime": "141분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "modern"
+      ],
+      "subtitle": "Secret Sunshine",
+      "title": "밀양"
+    },
+    {
+      "cast": [
+        "한석규",
+        "김윤진",
+        "최민식",
+        "송강호"
+      ],
+      "desc": "한국형 블록버스터의 시작, 남북 첩보전 한가운데 선 두 남녀.",
+      "director": "강제규",
+      "genre": "thriller",
+      "genreLabel": "첩보 · 액션",
+      "grade": "15세이상관람가",
+      "id": "shiri-1999",
+      "linkUrl": "",
+      "long": "북한 특수부대의 테러 계획을 막으려는 정보요원 유중원과, 정체를 숨긴 채 그 곁에 있는 명현의 사랑과 임무가 충돌하는 첩보 액션입니다. 강제규 감독의 1999년 작품으로 전국 약 620만 관객을 기록하며 한국형 블록버스터의 시대를 열었습니다.",
+      "poster": "assets/movie-shiri-1999.jpg",
+      "releaseDate": "1999.02.13",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "classic"
+      ],
+      "subtitle": "Shiri",
+      "title": "쉬리"
+    },
+    {
+      "cast": [
+        "현빈",
+        "박정민",
+        "조우진",
+        "전여빈",
+        "유재명",
+        "릴리 프랭키",
+        "이동욱"
+      ],
+      "desc": "1909년 하얼빈, 안중근과 독립군 동지들의 거사를 향한 여정.",
+      "director": "우민호",
+      "genre": "history",
+      "genreLabel": "사극 · 첩보",
+      "grade": "15세이상관람가",
+      "id": "harbin-2024",
+      "linkUrl": "",
+      "long": "1909년, 이토 히로부미를 처단하려는 안중근과 독립군 동지들이 하얼빈으로 향하며 밀정과 추격을 견디는 이야기입니다. 우민호 감독의 2024년 작품으로 약 491만 관객을 기록했습니다.",
+      "poster": "assets/movie-harbin-2024.jpg",
+      "releaseDate": "2024.12.24",
+      "runtime": "114분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "epic"
+      ],
+      "subtitle": "Harbin",
+      "title": "하얼빈"
     }
   ],
   "actors": [
