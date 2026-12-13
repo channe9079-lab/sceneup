@@ -15476,6 +15476,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Oasis",
       "title": "오아시스"
+    },
+    {
+      "cast": [
+        "이영애",
+        "최민식",
+        "권예영",
+        "김시후"
+      ],
+      "desc": "13년의 복역을 마친 금자, 친절한 얼굴 뒤에 오래 준비한 복수가 있다.",
+      "director": "박찬욱",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "lady-vengeance-2005",
+      "linkUrl": "",
+      "long": "자신이 저지르지 않은 죄로 13년을 복역한 이금자가 출소 후, 딸을 빼앗고 자신의 인생을 망친 진범 백 선생에게 복수를 준비하는 이야기입니다. 박찬욱 감독의 복수 3부작 마지막 작품으로 청룡영화상 작품상을 받았습니다.",
+      "poster": "assets/movie-lady-vengeance-2005.jpg",
+      "releaseDate": "2005.07.29",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "classic"
+      ],
+      "subtitle": "Lady Vengeance",
+      "title": "친절한 금자씨"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "김영철",
+        "신민아",
+        "황정민"
+      ],
+      "desc": "조직에 충성하던 남자, 단 한 번의 연민으로 모두의 표적이 된다.",
+      "director": "김지운",
+      "genre": "thriller",
+      "genreLabel": "느와르 · 액션",
+      "grade": "청소년관람불가",
+      "id": "bittersweet-life-2005",
+      "linkUrl": "",
+      "long": "호텔 총지배인이자 조직의 2인자 선우가 보스의 연인을 감시하다 끝내 살려 보내고, 그 선택으로 조직 전체와 맞서게 되는 이야기입니다. 김지운 감독의 2005년 느와르로 칸 영화제 비경쟁 부문에 초청됐습니다.",
+      "poster": "assets/movie-bittersweet-life-2005.jpg",
+      "releaseDate": "2005.04.01",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "A Bittersweet Life",
+      "title": "달콤한 인생"
+    },
+    {
+      "cast": [
+        "하정우",
+        "김윤석",
+        "조성하",
+        "곽도원"
+      ],
+      "desc": "바다를 건너자 모두가 적이 됐다, 빚에 몰린 남자의 목숨 건 밀항.",
+      "director": "나홍진",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "yellow-sea-2010",
+      "linkUrl": "",
+      "long": "연변에서 빚에 시달리던 택시기사 구남이 살인 청부를 받고 황해를 건너 한국에 오지만, 일이 틀어지며 쫓고 쫓기는 추격에 휘말리는 이야기입니다. 나홍진 감독의 2010년 작품으로 약 226만 관객을 기록했습니다.",
+      "poster": "assets/movie-yellow-sea-2010.jpg",
+      "releaseDate": "2010.12.22",
+      "runtime": "156분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "The Yellow Sea",
+      "title": "황해"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "최민식",
+        "전국환",
+        "천호진"
+      ],
+      "desc": "약혼녀를 잃은 요원, 살인마를 잡았다 놓으며 가장 잔혹한 복수를 시작한다.",
+      "director": "김지운",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "saw-the-devil-2010",
+      "linkUrl": "",
+      "long": "약혼녀를 연쇄살인마에게 잃은 국정원 요원 수현이 범인을 찾아내, 죽이지 않고 반복해 고통을 주는 복수를 이어 가는 이야기입니다. 김지운 감독의 2010년 작품으로 약 185만 관객을 기록했습니다.",
+      "poster": "assets/movie-saw-the-devil-2010.jpg",
+      "releaseDate": "2010.08.12",
+      "runtime": "144분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "I Saw the Devil",
+      "title": "악마를 보았다"
+    },
+    {
+      "cast": [
+        "강동원",
+        "김윤석",
+        "임수정",
+        "유해진"
+      ],
+      "desc": "조선 최고의 악동 도사, 500년 만에 깨어나 요괴와 맞선다.",
+      "director": "최동훈",
+      "genre": "fantasy",
+      "genreLabel": "판타지 · 액션",
+      "grade": "12세이상관람가",
+      "id": "jeon-woochi-2009",
+      "linkUrl": "",
+      "long": "조선시대 그림 족자에 봉인됐던 도사 전우치가 500년 뒤 현대 서울에서 깨어나, 풀려난 요괴들과 옛 라이벌 화담을 상대하는 이야기입니다. 최동훈 감독의 2009년 작품으로 약 614만 관객을 기록했습니다.",
+      "poster": "assets/movie-jeon-woochi-2009.jpg",
+      "releaseDate": "2009.12.23",
+      "runtime": "136분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "classic"
+      ],
+      "subtitle": "Jeon Woo-chi: The Taoist Wizard",
+      "title": "전우치"
+    },
+    {
+      "cast": [
+        "이정재",
+        "이범수",
+        "리암 니슨",
+        "진세연"
+      ],
+      "desc": "전쟁의 역사를 바꾼 단 하루, 상륙작전 뒤에 숨은 첩보전.",
+      "director": "이재한",
+      "genre": "history",
+      "genreLabel": "전쟁 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "operation-chromite-2016",
+      "linkUrl": "",
+      "long": "한국전쟁의 흐름을 바꾼 인천상륙작전을 앞두고, 장학수 대위와 첩보부대가 적진에 잠입해 상륙에 필요한 정보를 확보하려는 이야기입니다. 이재한 감독의 2016년 작품으로 약 705만 관객을 기록했습니다.",
+      "poster": "assets/movie-operation-chromite-2016.jpg",
+      "releaseDate": "2016.07.27",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "biography"
+      ],
+      "subtitle": "Operation Chromite",
+      "title": "인천상륙작전"
+    },
+    {
+      "cast": [
+        "조인성",
+        "남주혁",
+        "박성웅",
+        "배성우"
+      ],
+      "desc": "우리는 물러서는 법을 배우지 못했다, 안시성의 88일 공방전.",
+      "director": "김광식",
+      "genre": "history",
+      "genreLabel": "사극 · 전쟁",
+      "grade": "12세이상관람가",
+      "id": "great-battle-2018",
+      "linkUrl": "",
+      "long": "고구려 안시성의 성주 양만춘이 당나라 대군의 침공에 맞서 성민들과 함께 88일간 성을 지켜 낸 전투를 그린 작품입니다. 김광식 감독의 2018년 작품으로 약 544만 관객을 기록했습니다.",
+      "poster": "assets/movie-great-battle-2018.jpg",
+      "releaseDate": "2018.09.19",
+      "runtime": "135분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "action"
+      ],
+      "subtitle": "The Great Battle",
+      "title": "안시성"
+    },
+    {
+      "cast": [
+        "송강호",
+        "김옥빈",
+        "신하균",
+        "김해숙"
+      ],
+      "desc": "뱀파이어가 된 신부, 금기를 넘은 사랑 앞에서 무너져 간다.",
+      "director": "박찬욱",
+      "genre": "horror",
+      "genreLabel": "공포 · 멜로",
+      "grade": "청소년관람불가",
+      "id": "thirst-2009",
+      "linkUrl": "",
+      "long": "백신 실험에 자원했다가 뱀파이어가 된 신부 상현이 친구의 아내 태주와 사랑에 빠지며 신앙과 욕망 사이에서 흔들리는 이야기입니다. 박찬욱 감독의 2009년 작품으로 칸 영화제 심사위원상을 받았습니다.",
+      "poster": "assets/movie-thirst-2009.jpg",
+      "releaseDate": "2009.04.30",
+      "runtime": "133분",
+      "status": "상영 종료",
+      "subGenre": [
+        "gothic",
+        "classic"
+      ],
+      "subtitle": "Thirst",
+      "title": "박쥐"
     }
   ],
   "actors": [
