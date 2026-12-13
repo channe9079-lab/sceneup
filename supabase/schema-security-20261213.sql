@@ -238,3 +238,50 @@ begin
       )
   $p$;
 end $$;
+
+-- ------------------------------------------------------------
+-- 6. 비로그인(anon) 공개 조회 컬럼 최소화 (2026-12-13 추가)
+--    RLS는 행만 거르므로, 승인 행을 직접 API로 조회하면 소유자 이메일·
+--    담당자 연락처·반려 사유까지 받을 수 있습니다. anon에게는 화면에
+--    쓰는 공개 컬럼만 select 권한을 줍니다. (로그인 회원의 본인·관리자
+--    전체 조회는 그대로이며, 클라이언트도 공개 조회는 최소 컬럼만 요청)
+-- ------------------------------------------------------------
+do $$
+begin
+  if to_regclass('public.actor_applications') is not null then
+    execute 'revoke select on public.actor_applications from anon';
+    execute 'grant select (id, name, actor_type, school, department, grade,
+             gender, birthdate, agency, fields, education, debut, body, intro,
+             works, photo, status, created_at)
+             on public.actor_applications to anon';
+  end if;
+
+  if to_regclass('public.show_applications') is not null then
+    execute 'revoke select on public.show_applications from anon';
+    execute 'grant select (id, company_name, title, subtitle, show_type, genre,
+             sub_genres, start_date, end_date, venue, venue_address, poster,
+             description, synopsis, casting, price, prices, runtime, age_grade,
+             ticket_url, schedule, notices, performance_time, credits, status,
+             created_at)
+             on public.show_applications to anon';
+  end if;
+
+  if to_regclass('public.comments') is not null then
+    execute 'revoke select on public.comments from anon';
+    execute 'grant select (id, work_id, author_name, body, created_at)
+             on public.comments to anon';
+    -- 작성자 이름·작품 id 길이 제한 (본문 500자는 테이블 check가 담당)
+    execute 'drop policy if exists "comments_insert_own" on public.comments';
+    execute $p$
+      create policy "comments_insert_own"
+        on public.comments for insert to authenticated
+        with check (
+          user_id = auth.uid()
+          and char_length(btrim(author_name)) between 1 and 50
+          and char_length(work_id) between 1 and 100
+        )
+    $p$;
+  end if;
+end $$;
+
+notify pgrst, 'reload schema';
