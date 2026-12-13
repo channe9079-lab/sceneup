@@ -1167,8 +1167,9 @@ a.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
 .recommend-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,220px);gap:18px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
 .recommend-grid{grid-template-columns:repeat(5,1fr)}
 .recommend-reason{margin:8px 0 0;color:var(--purple2);font-size:12.5px;font-weight:700;line-height:1.45}
-.taste-overlay{align-items:flex-start;overflow-y:auto;padding:28px 16px}
-.taste-card{width:min(920px,100%);margin:auto;padding:38px;border:1px solid var(--line);border-radius:30px;
+.taste-overlay{align-items:flex-start;overflow-y:auto;overscroll-behavior:contain;
+  padding:28px 16px calc(36px + env(safe-area-inset-bottom))}
+.taste-card{width:min(920px,100%);margin:0 auto;padding:38px;border:1px solid var(--line);border-radius:30px;
   background:rgba(16,13,26,.94);backdrop-filter:blur(22px);box-shadow:0 30px 90px rgba(0,0,0,.55)}
 .taste-card h2{margin:8px 0 10px;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.04em}
 .taste-step{margin:30px 0 14px;font-size:17px;letter-spacing:-.02em}
@@ -1195,13 +1196,16 @@ a.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
 .taste-actor img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center 8%}
 .taste-actor span{font-size:13px;font-weight:700}
 .taste-actor.picked{border-color:var(--purple);background:rgba(139,92,246,.13)}
-.taste-actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:12px;margin-top:34px;padding:16px 0 2px;
-  background:linear-gradient(180deg,transparent,rgba(16,13,26,.97) 32%)}
+.taste-actions{position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;gap:12px;
+  margin:34px -38px -38px;padding:18px 38px calc(20px + env(safe-area-inset-bottom));
+  border-radius:0 0 30px 30px;
+  background:linear-gradient(180deg,rgba(16,13,26,.55),rgba(16,13,26,.98) 38%)}
 @media (max-width:900px){
   .recommend-grid{grid-template-columns:repeat(3,1fr)}
   .taste-work-grid{grid-template-columns:repeat(4,1fr)}
   .taste-actor-grid{grid-template-columns:repeat(4,1fr)}
   .taste-card{padding:26px 20px}
+  .taste-actions{margin:30px -20px -26px;padding:16px 20px calc(18px + env(safe-area-inset-bottom))}
 }
 @media (max-width:560px){
   .recommend-grid{grid-template-columns:repeat(2,1fr)}
@@ -1725,7 +1729,9 @@ img,video,canvas,svg{max-width:100%}
 
   /* 오버레이·모달: 화면 안에 들어오게 */
   .overlay{padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
-  .search-box,.modal-card,.taste-card{max-height:calc(100dvh - 28px);overflow-y:auto}
+  .search-box,.modal-card{max-height:calc(100dvh - 28px);overflow-y:auto}
+  /* 취향 화면은 오버레이 하나만 스크롤하게 해 아래 버튼·포스터가 잘리지 않게 합니다. */
+  .taste-card{max-height:none;overflow:visible}
   .auth-card,.terms-card{max-height:calc(100dvh - 28px)}
   .taste-overlay{padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
   .register-complete-overlay,.auth-prompt-overlay{align-items:center}
@@ -2265,6 +2271,7 @@ body.splash-active{overflow:hidden}
 .venue-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
   border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
 .venue-box>span{display:block;color:var(--muted);font-size:12px;margin-bottom:5px;font-weight:500}
+.venue-box>span[data-no-i18n]{color:inherit;font-size:inherit;margin-bottom:0;font-weight:inherit}
 .venue-map-btn{display:flex;flex-direction:column;justify-content:center;min-height:44px;
   color:#fff;text-decoration:none;cursor:pointer;
   background:linear-gradient(135deg,rgba(3,199,90,.22),rgba(3,199,90,.08));
@@ -2740,3 +2747,64 @@ fieldset.actor-customize-field{border:0;padding:0}
 .popular-slider-controls button{width:44px;height:44px;color:var(--muted);font-size:22px;line-height:1;border-radius:10px}
 .popular-slider-controls button:hover{background:rgba(255,255,255,.09);color:#fff}
 @media (prefers-reduced-motion:reduce){.popular-track{transition:none!important}}
+
+/* ---------- 태블릿 최적화 (아이패드·갤럭시 탭, 2026-12-13) ----------
+   아이패드 세로 768·820·834 / 가로 1024·1180, 갤럭시 탭 세로 800·853 / 가로 1280,
+   분할 화면(약 507px)까지. 터치 기기라 44px 터치 영역과 입력 16px를 유지합니다. */
+@media (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not(#searchInput),
+  select,textarea{font-size:16px!important}
+  .btn-small,.chip,.chip.small,.segmented button,.admin-tabs button{min-height:44px}
+  .icon-btn,.site-header .icon-btn{height:44px;min-width:44px}
+  .main-nav a{min-height:44px;display:inline-flex;align-items:center}
+}
+@media (min-width:561px) and (max-width:1180px){
+  .wrap,.hero-content{width:min(1120px,calc(100% - 48px))}
+  .site-header{gap:20px}
+  .main-nav{gap:20px}
+  .main-nav a{font-size:14px;white-space:nowrap}
+  .header-actions{gap:4px;flex:none}
+  .profile-btn .p-name{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .section{padding:60px 0}
+  .show-grid{grid-template-columns:repeat(4,1fr);gap:16px}
+  .genre-grid{grid-template-columns:repeat(3,1fr)}
+  .recommend-grid{grid-template-columns:repeat(4,1fr)}
+  .actor-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:26px 16px}
+  .cast-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+  .taste-work-grid{grid-template-columns:repeat(5,1fr)}
+  .taste-actor-grid{grid-template-columns:repeat(6,1fr)}
+  .ai-card{grid-template-columns:160px minmax(0,1fr);gap:24px}
+  .ai-card>*{min-width:0}
+  .admin-work-grid{grid-template-columns:repeat(2,1fr)}
+  .cast-picker-list{grid-template-columns:1fr 1fr}
+  .overlay{padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+  #showOverlay,#actorOverlay{padding:0}
+  .taste-overlay{padding:calc(20px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom))}
+  .search-box,.modal-card,.auth-card,.terms-card{max-height:calc(100dvh - 48px)}
+  .detail-wrap{width:calc(100% - 48px)}
+  .actor-gallery-item{width:min(300px,42vw)}
+}
+@media (min-width:561px) and (max-width:1024px){
+  .my-layout{grid-template-columns:1fr}
+  .admin-stat-grid{grid-template-columns:repeat(2,1fr)}
+  .today-strip{grid-template-columns:1fr}
+  .genre-layout{grid-template-columns:160px minmax(0,1fr);gap:28px}
+  .register-grid{grid-template-columns:240px minmax(0,1fr);gap:28px}
+  .account-layout{grid-template-columns:260px minmax(0,1fr)}
+  .hero{min-height:600px}
+  .hero h1{font-size:clamp(48px,8vw,76px)}
+}
+@media (min-width:561px) and (max-width:880px){
+  .genre-layout{grid-template-columns:1fr;gap:20px}
+  .register-grid,.account-layout{grid-template-columns:1fr}
+  .show-grid{grid-template-columns:repeat(3,1fr)}
+  .genre-grid{grid-template-columns:repeat(2,1fr)}
+  .recommend-grid{grid-template-columns:repeat(3,1fr)}
+  .taste-work-grid{grid-template-columns:repeat(4,1fr)}
+  .taste-actor-grid{grid-template-columns:repeat(4,1fr)}
+  .cast-picker-list{grid-template-columns:1fr}
+  .cast-selected-item{grid-template-columns:52px minmax(0,1fr) auto}
+  .cast-role-field{grid-column:2/-1}
+  .upload-grid{grid-template-columns:1fr 1fr}
+  .detail-wrap{width:calc(100% - 40px)}
+}
