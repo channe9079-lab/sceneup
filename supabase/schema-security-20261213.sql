@@ -719,4 +719,79 @@ begin
   end if;
 end $$;
 
+
+-- ------------------------------------------------------------
+-- 15. 배우·공연·본인확인 신청 도배 방지 (2026-12-14 추가)
+--     신청 3종(actor_applications·show_applications·actor_claims)은
+--     관리자 검토를 거치므로, 화면을 우회한 직접 API 요청으로
+--     검토함을 채우거나 같은 신청을 쌓지 못하게 막습니다.
+--     같은 회원이 10분에 5건을 넘겨 신청하거나, 검토 대기(pending)
+--     중인 같은 대상(이름·제목·배우)을 다시 신청하면 거부합니다.
+--     관리자가 직접 넣는 승인 데이터는 제한하지 않습니다.
+-- ------------------------------------------------------------
+create or replace function public.sceneup_application_rate_limit()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  recent_count int;
+  duplicate_pending boolean;
+begin
+  if new.user_id is null or public.is_admin() then
+    return new;
+  end if;
+  if tg_table_name = 'actor_applications' then
+    select count(*) into recent_count from public.actor_applications a
+     where a.user_id = new.user_id
+       and a.created_at > now() - interval '10 minutes';
+    duplicate_pending := coalesce(new.status, 'pending') = 'pending' and exists (
+      select 1 from public.actor_applications a
+       where a.user_id = new.user_id
+         and a.status = 'pending'
+         and a.name = new.name);
+  elsif tg_table_name = 'show_applications' then
+    select count(*) into recent_count from public.show_applications a
+     where a.user_id = new.user_id
+       and a.created_at > now() - interval '10 minutes';
+    duplicate_pending := coalesce(new.status, 'pending') = 'pending' and exists (
+      select 1 from public.show_applications a
+       where a.user_id = new.user_id
+         and a.status = 'pending'
+         and a.title = new.title);
+  else
+    select count(*) into recent_count from public.actor_claims a
+     where a.user_id = new.user_id
+       and a.created_at > now() - interval '10 minutes';
+    duplicate_pending := coalesce(new.status, 'pending') = 'pending' and exists (
+      select 1 from public.actor_claims a
+       where a.user_id = new.user_id
+         and a.status = 'pending'
+         and a.actor_key = new.actor_key);
+  end if;
+  if recent_count >= 5 then
+    raise exception 'application_rate_limited' using errcode = 'P0001';
+  end if;
+  if duplicate_pending then
+    raise exception 'application_duplicate_pending' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+
+do $$
+declare
+  t text;
+begin
+  foreach t in array array['actor_applications', 'show_applications', 'actor_claims'] loop
+    if to_regclass('public.' || t) is not null then
+      execute format('drop trigger if exists %I_rate_limit on public.%I', t, t);
+      execute format('create trigger %I_rate_limit
+                      before insert on public.%I
+                      for each row execute function public.sceneup_application_rate_limit()', t, t);
+    end if;
+  end loop;
+end $$;
+
 notify pgrst, 'reload schema';
