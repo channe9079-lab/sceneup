@@ -160,6 +160,213 @@ window.SCENEUP_DATA = {
   "shows": [
     {
       "cast": [
+        "박인배",
+        "제병진",
+        "안창용",
+        "김승용"
+      ],
+      "date": "2017.03.14 ~ 2017.05.28",
+      "desc": "두 배우가 13명의 인물을 연기하며 살인사건 범인을 찾는 코믹 추리 뮤지컬.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "murder-for-two-2017",
+      "long": "범죄 추리 소설가가 생일 파티에서 살해되자 순경 마커스가 용의자들을 취조하는 이야기로, 두 배우가 마커스와 13명의 인물을 오가며 피아노 연주와 마임까지 소화하는 2인극이다. 2011년 시카고에서 초연된 브로드웨이 뮤지컬로 한국에서는 오디컴퍼니 제작으로 2017년 3월 14일부터 5월 28일까지 DCF대명문화공장 2관 라이프웨이홀에서 국내 초연됐다.",
+      "poster": "assets/poster-murder-for-two-2017.jpg",
+      "price": 30000,
+      "producer": "오디컴퍼니",
+      "runtime": "약 100분",
+      "subGenre": [
+        "licensed",
+        "mystery",
+        "small"
+      ],
+      "subtitle": "MURDER FOR TWO",
+      "title": "머더 포 투",
+      "type": "뮤지컬",
+      "venue": "DCF대명문화공장 2관 라이프웨이홀",
+      "year": 2017
+    },
+    {
+      "cast": [],
+      "date": "2024.09.06 ~ 2024.09.15",
+      "desc": "독재 시절 고문당한 여인이 가해자로 의심되는 남자와 마주하는 심리 스릴러.",
+      "genre": "thriller",
+      "grade": "",
+      "id": "death-and-the-maiden-2024",
+      "long": "칠레 군부독재 시절 납치돼 고문을 당했던 빠울리나는 민주화 이후 남편 헤라르도와 살아가던 중, 우연히 집에 들른 로베르또의 목소리에서 과거 가해자를 떠올린다. 진실과 복수, 용서를 둘러싼 세 사람의 대립을 그린 아리엘 도르프만의 대표 희곡으로, 2024년 9월 6일부터 15일까지 서울 극장 봄에서 전석 30,000원으로 공연됐다.",
+      "poster": "assets/poster-death-and-the-maiden-2024.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "classic",
+        "small"
+      ],
+      "subtitle": "DEATH AND THE MAIDEN",
+      "title": "죽음과 소녀",
+      "type": "연극",
+      "venue": "극장 봄",
+      "year": 2024
+    },
+    {
+      "cast": [
+        "박해미",
+        "이수미",
+        "이지혜"
+      ],
+      "date": "2020.11.07 ~ 2020.11.29",
+      "desc": "수녀원에서 벌어진 영아 살해 사건을 둘러싼 세 여자의 심리 대결.",
+      "genre": "drama",
+      "grade": "",
+      "id": "agnes-of-god-2020",
+      "long": "존 필미어의 대표작으로, 아기를 낳아 죽인 혐의를 받는 수녀 아그네스와 그녀를 감싸는 미리암 원장수녀, 진실을 밝히려는 정신과 의사 닥터 리빙스턴의 심리 대결을 그린다. 한국에서는 1983년 윤석화·윤소정으로 초연된 뒤 신애라, 김혜수, 전미도 등이 거쳐 간 작품으로, 2020년 11월 7일부터 29일까지 예술의전당 CJ토월극장에서 박해미·이수미·이지혜 캐스팅으로 공연됐다.",
+      "poster": "assets/poster-agnes-of-god-2020.jpg",
+      "price": 0,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "classic",
+        "mystery"
+      ],
+      "subtitle": "AGNES OF GOD",
+      "title": "신의 아그네스",
+      "type": "연극",
+      "venue": "예술의전당 CJ토월극장",
+      "year": 2020
+    },
+    {
+      "cast": [],
+      "date": "2014.09.11 ~ 오픈런",
+      "desc": "호텔방에서 벌어지는 반전 가득한 코믹 추리 스릴러 오픈런 연극.",
+      "genre": "comedy",
+      "grade": "16세 이상",
+      "id": "hangover-2014",
+      "long": "대학로 대표 오픈런 연극으로, 호텔방을 배경으로 인물들의 거짓말과 반전이 꼬리를 무는 코믹 추리 스릴러다. 2014년 9월 11일 시작해 현재는 대학로 정극장에서 공연 중이며 러닝타임 90분, 정가 50,000원(평일·주말 할인가 별도)이다.",
+      "poster": "assets/poster-hangover-2014.jpg",
+      "price": 50000,
+      "producer": "",
+      "runtime": "90분",
+      "subGenre": [
+        "mystery",
+        "small",
+        "modern"
+      ],
+      "subtitle": "HANGOVER",
+      "title": "행오버",
+      "type": "연극",
+      "venue": "정극장",
+      "year": 2014
+    },
+    {
+      "cast": [
+        "민준호",
+        "성두섭",
+        "손수정",
+        "윤정선"
+      ],
+      "date": "2010.12.08 ~ 2011.02.27",
+      "desc": "옛 애인의 결혼식에서 만난 두 남녀의 황당한 하룻밤을 그린 로맨틱 코미디.",
+      "genre": "romance",
+      "grade": "",
+      "id": "dramatic-night-2010",
+      "long": "옛 애인의 결혼식에서 만난 정훈과 시후가 하룻밤을 함께 보내며 가까워지는 과정을 솔직하고 거침없이 그린 로맨틱 코미디 연극이다. 이재준 연출로 2010년 12월 8일부터 2011년 2월 27일까지 연우소극장에서 공연됐고, 이후 대학로에서 오랫동안 재공연되며 영화로도 만들어졌다.",
+      "poster": "assets/poster-dramatic-night-2010.jpg",
+      "price": 0,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "modern"
+      ],
+      "subtitle": "A DRAMATIC NIGHT",
+      "title": "극적인 하룻밤",
+      "type": "연극",
+      "venue": "연우소극장",
+      "year": 2010
+    },
+    {
+      "cast": [
+        "강태기",
+        "연운경",
+        "민경진",
+        "이영순"
+      ],
+      "date": "2008.04.08 ~ 2008.05.25",
+      "desc": "강풀 웹툰 원작, 인생의 끝자락에서 만난 네 노인의 사랑과 우정 이야기.",
+      "genre": "romance",
+      "grade": "",
+      "id": "i-love-you-2008",
+      "long": "강풀의 순정만화를 원작으로 우유배달 노인 김만석과 파지 줍는 송이뿐, 장군봉과 조순이 부부가 인생의 끝자락에서 인연을 맺고 사랑과 우정을 나누는 이야기다. 위성신 연출로 2008년 4월 8일 대학로 더굿씨어터에서 초연돼 흥행으로 연장 공연됐고, 이후 이순재·손숙 등 국민 배우들이 출연하며 오랫동안 재공연됐다.",
+      "poster": "assets/poster-i-love-you-2008.jpg",
+      "price": 0,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "healing",
+        "family",
+        "small"
+      ],
+      "subtitle": "I LOVE YOU",
+      "title": "그대를 사랑합니다",
+      "type": "연극",
+      "venue": "대학로 더굿씨어터",
+      "year": 2008
+    },
+    {
+      "cast": [],
+      "date": "2014.09.16 ~ 2015.01.11",
+      "desc": "말 못하는 일곱 번째 난쟁이 반달이의 헌신적인 사랑을 그린 가족 뮤지컬.",
+      "genre": "fantasy",
+      "grade": "",
+      "id": "snow-white-dwarf-2014",
+      "long": "백설공주를 헌신적으로 사랑한 말 못하는 일곱 번째 난쟁이 반달이의 아름답고 슬픈 사랑 이야기로, 2001년 초연 이후 30만 관객을 모은 가족극이 2013년 이화여대 삼성홀에서 뮤지컬로 다시 태어났다. 2014년 9월 16일부터 2015년 1월 11일까지 대학로 아트원씨어터 1관에서 공연됐다.",
+      "poster": "assets/poster-snow-white-dwarf-2014.jpg",
+      "price": 0,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "family",
+        "healing",
+        "original"
+      ],
+      "subtitle": "A DWARF WHO LOVED SNOW WHITE",
+      "title": "백설공주를 사랑한 난쟁이",
+      "type": "뮤지컬",
+      "venue": "대학로 아트원씨어터 1관",
+      "year": 2014
+    },
+    {
+      "cast": [
+        "송영창",
+        "김세동",
+        "김재범",
+        "박종복",
+        "이창용",
+        "조강현"
+      ],
+      "date": "2015.09.08 ~ 2015.11.22",
+      "desc": "괴짜 노교수와 슬럼프에 빠진 천재 피아니스트가 음악으로 소통하는 2인극.",
+      "genre": "drama",
+      "grade": "",
+      "id": "old-wicked-songs-2015",
+      "long": "존 마란스의 희곡을 원작으로, 오스트리아 빈의 괴짜 보컬 교수 요세프 마슈칸과 슬럼프에 빠진 미국인 영재 피아니스트 스티븐 호프만이 슈만의 연가곡 '시인의 사랑'을 매개로 이해와 화해에 이르는 음악극이다. 한국에서는 2015년 9월 8일부터 11월 22일까지 DCF대명문화공장 2관 라이프웨이홀에서 초연됐고 이후 여러 시즌 재공연됐다.",
+      "poster": "assets/poster-old-wicked-songs-2015.jpg",
+      "price": 0,
+      "producer": "",
+      "runtime": "140분",
+      "subGenre": [
+        "music",
+        "small",
+        "classic"
+      ],
+      "subtitle": "OLD WICKED SONGS",
+      "title": "올드위키드송",
+      "type": "연극",
+      "venue": "DCF대명문화공장 2관 라이프웨이홀",
+      "year": 2015
+    },
+    {
+      "cast": [
         "홍성원",
         "권태하",
         "박준형"
