@@ -13544,6 +13544,221 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Nameless Gangster: Rules of the Time",
       "title": "범죄와의 전쟁: 나쁜놈들 전성시대"
+    },
+    {
+      "cast": [
+        "송강호",
+        "변희봉",
+        "박해일",
+        "배두나",
+        "고아성"
+      ],
+      "desc": "한강에 나타난 괴물에게 딸을 빼앗긴 가족의 사투.",
+      "director": "봉준호",
+      "genre": "horror",
+      "genreLabel": "스릴러 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "the-host-2006",
+      "linkUrl": "",
+      "long": "한강 둔치 매점을 운영하는 강두 가족이 정체불명의 괴물에게 막내 현서를 빼앗긴 뒤, 정부의 격리와 무능을 뚫고 직접 딸을 구하러 나서는 이야기입니다. 봉준호 감독의 2006년 작품으로 누적 관객 약 1,302만 명을 기록하며 당시 한국영화 흥행 1위에 올랐습니다.",
+      "poster": "assets/movie-the-host-2006.jpg",
+      "releaseDate": "2006.07.27",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "blackcomedy",
+        "epic"
+      ],
+      "subtitle": "The Host",
+      "title": "괴물"
+    },
+    {
+      "cast": [
+        "김수현",
+        "박기웅",
+        "이현우",
+        "손현주"
+      ],
+      "desc": "달동네 바보로 위장한 북한 최정예 간첩들의 은밀한 임무.",
+      "director": "장철수",
+      "genre": "comedy",
+      "genreLabel": "액션 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "secretly-greatly-2013",
+      "linkUrl": "",
+      "long": "훈 작가의 웹툰을 원작으로, 남한 달동네에서 바보·가수 지망생·고등학생으로 위장해 살아가는 북한 5446 부대 간첩 세 명이 갑작스러운 제거 명령을 받는 이야기입니다. 장철수 감독의 2013년 작품으로 약 696만 관객을 모았습니다.",
+      "poster": "assets/movie-secretly-greatly-2013.jpg",
+      "releaseDate": "2013.06.05",
+      "runtime": "123분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "youth"
+      ],
+      "subtitle": "Secretly, Greatly",
+      "title": "은밀하게 위대하게"
+    },
+    {
+      "cast": [
+        "김혜자",
+        "원빈",
+        "진구"
+      ],
+      "desc": "살인 누명을 쓴 아들의 무죄를 밝히려는 엄마의 집요한 추적.",
+      "director": "봉준호",
+      "genre": "thriller",
+      "genreLabel": "스릴러 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "mother-2009",
+      "linkUrl": "",
+      "long": "시골 마을에서 살인사건의 범인으로 지목된 아들 도준의 무죄를 믿는 엄마가, 변호사와 경찰을 믿지 못하고 직접 진범을 찾아 나서는 이야기입니다. 봉준호 감독의 2009년 작품으로 칸영화제 주목할 만한 시선 부문에 초청됐고 약 301만 관객을 기록했습니다.",
+      "poster": "assets/movie-mother-2009.jpg",
+      "releaseDate": "2009.05.28",
+      "runtime": "128분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "family"
+      ],
+      "subtitle": "Mother",
+      "title": "마더"
+    },
+    {
+      "cast": [
+        "심은경",
+        "나문희",
+        "박인환",
+        "성동일",
+        "이진욱"
+      ],
+      "desc": "일흔 살 할머니가 스무 살 꽃처녀로 돌아가 누리는 제2의 전성기.",
+      "director": "황동혁",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "miss-granny-2014",
+      "linkUrl": "",
+      "long": "사진관에서 영정사진을 찍던 74세 오말순이 20세 오두리의 모습으로 돌아가, 못다 이룬 가수의 꿈과 청춘을 다시 살아가는 이야기입니다. 황동혁 감독의 2014년 작품으로 약 866만 관객을 모았고 여러 나라에서 리메이크됐습니다.",
+      "poster": "assets/movie-miss-granny-2014.jpg",
+      "releaseDate": "2014.01.22",
+      "runtime": "124분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing",
+        "music"
+      ],
+      "subtitle": "Miss Granny",
+      "title": "수상한 그녀"
+    },
+    {
+      "cast": [
+        "류승룡",
+        "이하늬",
+        "진선규",
+        "이동휘",
+        "공명"
+      ],
+      "desc": "잠복수사를 위해 차린 치킨집이 대박 나 버린 마약반 형사들.",
+      "director": "이병헌",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 액션",
+      "grade": "15세이상관람가",
+      "id": "extreme-job-2019",
+      "linkUrl": "",
+      "long": "해체 위기의 마약반이 범죄조직을 감시하려고 위장 창업한 치킨집이 맛집으로 소문나면서, 수사와 장사 사이에서 좌충우돌하는 이야기입니다. 이병헌 감독의 2019년 작품으로 약 1,627만 관객을 기록한 한국 코미디 흥행작입니다.",
+      "poster": "assets/movie-extreme-job-2019.jpg",
+      "releaseDate": "2019.01.23",
+      "runtime": "111분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "Extreme Job",
+      "title": "극한직업"
+    },
+    {
+      "cast": [
+        "설경구",
+        "안성기",
+        "허준호",
+        "정재영"
+      ],
+      "desc": "이름도 존재도 없이 길러진 684부대 실미도 사건의 비극.",
+      "director": "강우석",
+      "genre": "history",
+      "genreLabel": "액션 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "silmido-2003",
+      "linkUrl": "",
+      "long": "1968년 김일성 암살을 목적으로 실미도에 모인 684부대원들의 혹독한 훈련과, 임무가 취소된 뒤 벌어진 비극을 그린 작품입니다. 강우석 감독의 2003년 작품으로 한국영화 사상 처음 천만 관객을 돌파해 약 1,108만 명을 기록했습니다.",
+      "poster": "assets/movie-silmido-2003.jpg",
+      "releaseDate": "2003.12.24",
+      "runtime": "135분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "biography",
+        "epic"
+      ],
+      "subtitle": "Silmido",
+      "title": "실미도"
+    },
+    {
+      "cast": [
+        "황정민",
+        "김윤진",
+        "오달수",
+        "정진영",
+        "장영남"
+      ],
+      "desc": "흥남 철수부터 이산가족 찾기까지, 격변의 시대를 살아낸 아버지의 일생.",
+      "director": "윤제균",
+      "genre": "history",
+      "genreLabel": "드라마 · 시대극",
+      "grade": "12세이상관람가",
+      "id": "ode-to-my-father-2014",
+      "linkUrl": "",
+      "long": "1950년 흥남 철수에서 아버지와 헤어진 덕수가 부산 국제시장에 자리 잡고, 파독 광부와 베트남 전쟁을 거치며 가족을 위해 살아온 세월을 그린 작품입니다. 윤제균 감독의 2014년 작품으로 약 1,426만 관객을 기록했습니다.",
+      "poster": "assets/movie-ode-to-my-father-2014.jpg",
+      "releaseDate": "2014.12.17",
+      "runtime": "126분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "epic"
+      ],
+      "subtitle": "Ode to My Father",
+      "title": "국제시장"
+    },
+    {
+      "cast": [
+        "공유",
+        "정유미",
+        "마동석",
+        "김수안",
+        "최우식"
+      ],
+      "desc": "좀비 바이러스가 번진 KTX, 부산까지 살아남아야 하는 승객들.",
+      "director": "연상호",
+      "genre": "horror",
+      "genreLabel": "액션 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "train-to-busan-2016",
+      "linkUrl": "",
+      "long": "서울에서 부산으로 향하는 KTX 안에서 정체불명의 바이러스가 퍼지며, 딸을 지키려는 석우를 비롯한 승객들이 칸칸이 막힌 열차에서 생존을 위해 싸우는 이야기입니다. 연상호 감독의 첫 실사영화로 2016년 약 1,156만 관객을 기록했습니다.",
+      "poster": "assets/movie-train-to-busan-2016.jpg",
+      "releaseDate": "2016.07.20",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "family"
+      ],
+      "subtitle": "Train to Busan",
+      "title": "부산행"
     }
   ],
   "actors": [
