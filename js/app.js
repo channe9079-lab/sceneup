@@ -37,6 +37,14 @@
         && !v.startsWith('//') && !v.includes('\\') && !/^[a-z][a-z0-9+.-]*:/i.test(v)) return v;
     return safeExternalUrl(v);
   };
+  // 업로드 이미지: SVG(스크립트 포함 가능)는 받지 않고, 초대형 해상도
+  // (작은 파일로 메모리를 부풀리는 압축 폭탄)도 캔버스 처리 전에 막습니다.
+  // 통과한 이미지는 모두 캔버스로 JPEG 재인코딩되어 저장됩니다.
+  const isUploadableImage = file => !!file
+    && (!file.type || /^image\/(jpeg|png|webp|gif|heic|heif|avif|bmp)$/i.test(file.type));
+  const imageDimensionsOk = img => img.naturalWidth > 0 && img.naturalHeight > 0
+    && img.naturalWidth <= 12000 && img.naturalHeight <= 12000
+    && img.naturalWidth * img.naturalHeight <= 50000000;
   const storage = {
     get(key, fallback) { try { const v = localStorage.getItem(`sceneup:${key}`); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem(`sceneup:${key}`, JSON.stringify(value)); } catch {} },
@@ -6013,7 +6021,7 @@
         <div class="actor-customize-field"><span>사진 갤러리 (최대 8장)</span>
           <div class="actor-customize-gallery" data-customize-gallery></div>
           <label class="btn btn-ghost actor-customize-upload">＋ 사진 추가
-            <input type="file" accept="image/*" multiple data-customize-photos hidden></label>
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif" multiple data-customize-photos hidden></label>
         </div>
         <div class="actor-customize-grid">
           <label class="actor-customize-field">인스타그램
@@ -6056,11 +6064,12 @@
     panel.querySelector('[data-customize-close]').addEventListener('click', () => { panel.hidden = true; });
     panel.querySelector('[data-customize-photos]').addEventListener('change', e => {
       [...(e.target.files || [])].slice(0, 8 - gallery.length).forEach(file => {
-        if (!file.type.startsWith('image/') || file.size > 15 * 1024 * 1024) return;
+        if (!isUploadableImage(file) || file.size > 15 * 1024 * 1024) return;
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
+            if (!imageDimensionsOk(img)) return;
             const canvas = document.createElement('canvas');
             const scale = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
             canvas.width = Math.round(img.naturalWidth * scale);
@@ -6948,12 +6957,13 @@
       const file = e.target.files && e.target.files[0];
       const err = $('#photoError'); err.textContent = '';
       if (!file) return;
-      if (!file.type.startsWith('image/')) { err.textContent = '이미지 파일을 선택해주세요.'; return; }
+      if (!isUploadableImage(file)) { err.textContent = 'JPG·PNG 등 이미지 파일을 선택해주세요. (SVG는 올릴 수 없어요)'; return; }
       if (file.size > 15 * 1024 * 1024) { err.textContent = '사진 용량이 너무 큽니다. 15MB 이하 사진을 올려주세요.'; return; }
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
+          if (!imageDimensionsOk(img)) { err.textContent = '사진 해상도가 너무 큽니다. 더 작은 사진을 올려주세요.'; return; }
           // 얼굴 중심 3:4 크롭(위쪽 기준) 후 최대 600x800 JPEG로 축소 저장
           const targetRatio = 3 / 4;
           let cw = img.naturalWidth, ch = cw / targetRatio;
@@ -8601,7 +8611,7 @@ ${parts}
         <h2 id="accountSummaryName">${esc(displayNameOf(account))}</h2><p>${esc(user.email)}</p>
         ${account.region || account.interestTypes.length ? `<p class="account-summary-meta">${esc([account.region, account.interestTypes.join(' · ')].filter(Boolean).join(' · '))}</p>` : ''}
         <label class="btn btn-ghost btn-small" for="accountAvatarInput">프로필 이미지 변경</label>
-        <input id="accountAvatarInput" type="file" accept="image/*" hidden>
+        <input id="accountAvatarInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif" hidden>
         <p class="field-hint">정사각형으로 자동 크롭됩니다.</p>
         <p class="form-error" id="accountPhotoError"></p>
         <div class="profile-actions" style="justify-content:center">
@@ -8691,12 +8701,13 @@ ${parts}
       const file = e.target.files && e.target.files[0];
       const err = $('#accountPhotoError'); err.textContent = '';
       if (!file) return;
-      if (!file.type.startsWith('image/')) { err.textContent = '이미지 파일을 선택해주세요.'; return; }
+      if (!isUploadableImage(file)) { err.textContent = 'JPG·PNG 등 이미지 파일을 선택해주세요. (SVG는 올릴 수 없어요)'; return; }
       if (file.size > 15 * 1024 * 1024) { err.textContent = '사진 용량이 너무 큽니다. 15MB 이하 사진을 올려주세요.'; return; }
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
+          if (!imageDimensionsOk(img)) { err.textContent = '사진 해상도가 너무 큽니다. 더 작은 사진을 올려주세요.'; return; }
           const size = Math.min(img.naturalWidth, img.naturalHeight);
           const sx = (img.naturalWidth - size) / 2;
           const sy = Math.max(0, (img.naturalHeight - size) * 0.18);
@@ -9403,8 +9414,8 @@ ${parts}
       const file = input.files && input.files[0];
       input.value = '';
       if (!file) return;
-      if (!/^image\//.test(file.type || '')) {
-        setStatus('인식이 어려워요. 티켓 사진 파일로 올려주세요.', 'error');
+      if (!isUploadableImage(file)) {
+        setStatus('인식이 어려워요. JPG·PNG 등 티켓 사진 파일로 올려주세요. (SVG는 올릴 수 없어요)', 'error');
         return;
       }
       if (file.size > 15 * 1024 * 1024) {
@@ -9723,7 +9734,7 @@ ${parts}
             src="${esc(app.poster || placeholderImage(app.title || '공연'))}">
           <div class="upload-poster-fields">
             <label class="btn btn-purple photo-upload-btn" for="upPosterFile">＋ 포스터 사진 업로드</label>
-            <input id="upPosterFile" type="file" accept="image/*" hidden>
+            <input id="upPosterFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif" hidden>
             <label class="form-field"><span>또는 포스터 이미지 주소</span>
               <input class="field" id="upPosterUrl" type="url" maxlength="500"
                 value="${/^https?:\/\//.test(app.poster || '') ? esc(app.poster) : ''}" placeholder="https://..."></label>
@@ -9862,12 +9873,13 @@ ${parts}
       const file = e.target.files && e.target.files[0];
       const err = $('#upPosterError'); err.textContent = '';
       if (!file) return;
-      if (!file.type.startsWith('image/')) { err.textContent = '이미지 파일을 선택해주세요.'; return; }
+      if (!isUploadableImage(file)) { err.textContent = 'JPG·PNG 등 이미지 파일을 선택해주세요. (SVG는 올릴 수 없어요)'; return; }
       if (file.size > 15 * 1024 * 1024) { err.textContent = '포스터 용량이 너무 큽니다. 15MB 이하로 올려주세요.'; return; }
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
+          if (!imageDimensionsOk(img)) { err.textContent = '포스터 해상도가 너무 큽니다. 더 작은 사진을 올려주세요.'; return; }
           const scale = Math.min(1, 700 / img.naturalWidth, 1000 / img.naturalHeight);
           const canvas = document.createElement('canvas');
           canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
@@ -10113,7 +10125,7 @@ ${parts}
                 <span>티켓 사진을 올리면 작품·날짜·공연장·좌석을 읽어 아래 폼을 채워드려요. 사진은 이 기기의 브라우저에서만 분석되고 서버로 전송되지 않습니다.</span>
               </div>
               <label class="btn btn-purple ticket-ocr-btn" for="ticketPhotoInput">🎟 티켓 사진 올리기</label>
-              <input id="ticketPhotoInput" type="file" accept="image/*" hidden>
+              <input id="ticketPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif" hidden>
               <img id="ticketPhotoPreview" class="ticket-photo-preview" alt="올린 티켓 사진 미리보기" hidden>
               <p id="ticketOcrStatus" class="ticket-ocr-status" role="status" aria-live="polite" hidden></p>
             </div>
