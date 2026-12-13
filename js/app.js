@@ -794,7 +794,7 @@
       const appScript = [...document.scripts].find(s => /js\/app\.js/.test(s.src || ''));
       const base = appScript ? appScript.src.replace(/js\/app\.js.*$/, '') : '';
       script.referrerPolicy = 'strict-origin-when-cross-origin';
-      script.src = `${base}js/i18n-content.js?v=202612132145`;
+      script.src = `${base}js/i18n-content.js?v=202612132150`;
       script.onload = () => { applyLanguage(document.body); resolve(true); };
       script.onerror = () => resolve(false);
       document.head.appendChild(script);
@@ -6561,12 +6561,12 @@
   }
 
   const [hashGenre, hashSub] = location.hash.replace('#','').split('/');
-  let currentGenre = hashGenre || 'romance';
+  let currentGenre = hashGenre || 'all';
   let currentSubGenre = subGenreById(hashSub) ? hashSub : '';
   let genreStatusFilter = 'all';
   let genreYearFilter = 'all';
   let genreSort = 'popular';
-  if (currentGenre !== 'all' && !DATA.genres.find(g=>g.id===currentGenre)) currentGenre = 'romance';
+  if (currentGenre !== 'all' && !DATA.genres.find(g=>g.id===currentGenre)) currentGenre = 'all';
   function renderGenres() {
     $('#genreRail').innerHTML = DATA.genres.map(g=>{
       const count = [...DATA.shows, ...MOVIES].filter(s=>s.genre===g.id).length;
