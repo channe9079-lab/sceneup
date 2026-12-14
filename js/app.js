@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612144800';
+  const SCENEUP_BUILD = '202612144900';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -460,13 +460,22 @@
     '인증번호 보내기':['Send verification code','認証番号を送信'],
     '인증 확인':['Verify','認証する'],
     '이메일 다시 입력하기':['Re-enter email','メールを入力し直す'],
-    '입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 다음 단계로 넘어갈 수 있어요.':['We will email you a verification code. Enter it correctly to continue.','入力したメールに認証番号を送ります。正しく入力すると次へ進めます。'],
+    '입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 비밀번호를 입력할 수 있어요.':['We will email you a verification code. Enter it correctly to set your password.','入力したメールに認証番号を送ります。正しく入力するとパスワードを設定できます。'],
     '인증번호 보내기를 누르면 메일로 받은 번호를 여기에 입력해주세요.':['Tap “Send verification code”, then enter the code from your email here.','「認証番号を送信」を押して、メールで受け取った番号をここに入力してください。'],
     '인증번호를 보냈어요. 메일함을 확인해주세요. 메일이 안 보이면 스팸 메일함도 확인해주세요.':['Code sent. Check your inbox — and your spam folder if you do not see it.','認証番号を送信しました。受信箱を確認してください。見当たらない場合は迷惑メールも確認してください。'],
-    '✓ 이메일 인증이 완료됐어요. 다음 단계로 넘어가세요.':['✓ Email verified. Continue to the next step.','✓ メール認証が完了しました。次へ進んでください。'],
+    '✓ 이메일 인증이 완료됐어요. 이제 비밀번호를 입력해주세요.':['✓ Email verified. Now set your password.','✓ メール認証が完了しました。パスワードを入力してください。'],
+    '비밀번호 설정에 실패했어요. 잠시 후 다시 시도해주세요.':['Could not set your password. Please try again shortly.','パスワードを設定できませんでした。少し待ってからもう一度お試しください。'],
     '이메일 인증을 먼저 완료해주세요.':['Please verify your email first.','先にメール認証を完了してください。'],
+    '비밀번호를 잊으셨나요?':['Forgot your password?','パスワードをお忘れですか？'],
+    '비밀번호 찾기':['Find your password','パスワードを探す'],
+    '새 비밀번호 설정하기':['Set a new password','新しいパスワードを設定'],
+    '가입한 이메일로 인증번호를 보내드려요. 번호가 맞으면 새 비밀번호를 정할 수 있어요. 기존 비밀번호는 보안상 알려드릴 수 없어요.':['We will email a verification code to your account email. Enter it correctly to set a new password. For security, we cannot tell you your current password.','登録したメールに認証番号を送ります。正しく入力すると新しいパスワードを設定できます。セキュリティのため、現在のパスワードはお伝えできません。'],
+    '✓ 이메일 인증이 완료됐어요. 새 비밀번호를 입력해주세요.':['✓ Email verified. Enter a new password.','✓ メール認証が完了しました。新しいパスワードを入力してください。'],
+    '가입된 이메일이면 인증번호를 보냈어요. 메일함을 확인해주세요. 메일이 안 보이면 스팸 메일함도 확인해주세요.':['If that email is registered, we sent a code. Check your inbox — and your spam folder if you do not see it.','登録済みのメールであれば認証番号を送信しました。受信箱を確認してください。見当たらない場合は迷惑メールも確認してください。'],
+    '새 비밀번호가 설정됐어요.':['Your new password is set.','新しいパスワードを設定しました。'],
+    '로그인으로 돌아가기':['Back to login','ログインに戻る'],
     '가입 완료하기':['Finish signing up','登録を完了する'],
-    '계정 정보를 입력하고 이메일 인증번호까지 확인해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.':['Enter your account details and verify your email. Next, you can set up your profile and pick shows you like.','アカウント情報を入力し、メール認証番号まで確認してください。次にプロフィールと好きな公演を選べます。'],
+    '계정 정보를 입력하고 이메일 인증을 마친 뒤 비밀번호를 정해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.':['Enter your account details, verify your email, then set your password. Next, you can set up your profile and pick shows you like.','アカウント情報を入力し、メール認証を終えてからパスワードを設定してください。次にプロフィールと好きな公演を選べます。'],
     '프로필 정보를 입력해주세요. 입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 다음 단계로 넘어가요.':['Enter your profile. We will email you a verification code; enter it correctly to continue.','プロフィールを入力してください。入力したメールに認証番号を送ります。正しく入力すると次へ進みます。'],
     '메일로 받은 6자리 인증번호를 입력해주세요.':['Enter the 6-digit code from your email.','メールで受け取った6桁の認証番号を入力してください。'],
     '인증번호가 맞지 않거나 만료됐어요.':['That code is incorrect or has expired.','認証番号が違うか、有効期限が切れています。'],
@@ -583,6 +592,7 @@
     '문의 답변을 위해 입력한 정보를 사용하는 데 동의합니다.':['I agree to the use of the information I entered for replying to my inquiry.','お問い合わせへの回答のために入力した情報を使用することに同意します。'],
     '로그인하면 서버에 저장된 내 문의와 답변을 확인할 수 있어요. 아래는 이 브라우저에서 보낸 문의입니다.':['Log in to see your inquiries and replies saved on the server. Below are inquiries sent from this browser.','ログインするとサーバーに保存されたお問い合わせと回答を確認できます。下はこのブラウザから送ったお問い合わせです。'],
     '이름 또는 닉네임':['Name or nickname','名前またはニックネーム'],
+    '이미 사용 중인 닉네임입니다. 다른 닉네임을 입력해주세요.':['That nickname is already taken. Please choose another one.','そのニックネームはすでに使われています。別のニックネームを入力してください。'],
     '문의 제목을 입력하세요':['Enter an inquiry title','お問い合わせのタイトルを入力してください'],
     '궁금한 점이나 전하고 싶은 이야기를 적어주세요.':['Write your question or story.','気になる点や伝えたい話を書いてください。'],
     '답변 받을 이메일 또는 전화번호':['Email or phone number for our reply','回答を受け取るメールまたは電話番号'],
@@ -1258,25 +1268,32 @@
   const dbLoggedIn = () => dbAvailable() && !!dbUserId();
   function dbPush(promise) { try { Promise.resolve(promise).catch(() => {}); } catch {} }
   const isDbId = id => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ''));
-  // 관리자 지정 이메일 목록: 이 이메일로 회원가입하면 관리자 권한이 붙습니다.
-  // 비밀번호는 코드에 두지 않습니다. 가입할 때 본인이 정한 값만 브라우저에 저장됩니다.
-  const ADMIN_EMAILS = ['channe9079@gmail.com'];
-  // 최종 관리자: 관리자 권한 부여·회수와 데이터·설정은 이 계정만 할 수 있습니다.
-  const SUPER_ADMIN_EMAIL = 'channe9079@gmail.com';
-  const isSuperAdminUser = (user = getUser()) => !!user
-    && String(user.email || '').trim().toLowerCase() === SUPER_ADMIN_EMAIL;
-  const isAdminEmail = email => ADMIN_EMAILS.includes(String(email || '').trim().toLowerCase());
-  // 이미 만들어진 관리자 계정이 있으면 권한만 보장합니다. 계정을 새로 만들거나 비밀번호를 건드리지 않습니다.
-  (function ensureAdminRole() {
-    const stored = storage.get('accounts', {});
-    const accounts = (stored && typeof stored === 'object' && !Array.isArray(stored)) ? stored : {};
-    let changed = false;
-    ADMIN_EMAILS.forEach(email => {
-      if (accounts[email] && accounts[email].role !== 'admin') { accounts[email].role = 'admin'; changed = true; }
-    });
-    if (changed) storage.set('accounts', accounts);
-  })();
-  const isAdminUser = (user = getUser()) => !!user && (user.role === 'admin' || isAdminEmail(user.email));
+  // 관리자·최종 관리자 판정은 공개 코드에 개인 이메일을 적지 않고
+  // 서버(profiles.role / is_super_admin RPC)가 알려준 값으로만 합니다.
+  // 화면 표시용 판정일 뿐, 실제 권한 차단은 서버 RLS가 담당합니다.
+  let superAdminVerifiedFor = '';
+  try { superAdminVerifiedFor = sessionStorage.getItem('sceneup:superAdminFor') || ''; } catch {}
+  const isSuperAdminUser = (user = getUser()) => !!user && !!user.id
+    && superAdminVerifiedFor === user.id;
+  const isOwnSuperAdminEmail = email => isSuperAdminUser()
+    && String(email || '').trim().toLowerCase()
+      === String(getUser()?.email || '').trim().toLowerCase();
+  async function refreshSuperAdminFlag() {
+    let verified = '';
+    try {
+      if (dbLoggedIn() && DB.client) {
+        const res = await DB.client.rpc('is_super_admin');
+        if (!res.error && res.data === true) verified = dbUserId() || '';
+      }
+    } catch {}
+    superAdminVerifiedFor = verified;
+    try {
+      if (verified) sessionStorage.setItem('sceneup:superAdminFor', verified);
+      else sessionStorage.removeItem('sceneup:superAdminFor');
+    } catch {}
+    return !!verified;
+  }
+  const isAdminUser = (user = getUser()) => !!user && user.role === 'admin';
 
   // ---------- 방문 통계 (최종 관리자 전용 조회) ----------
   // IP·기기 지문 없이 무작위 방문자/세션 ID와 첫 페이지 경로만 서버에 남깁니다.
@@ -1517,7 +1534,7 @@
   }
   function markAccountDeleted(email, id = '') {
     const normalized = String(email || '').trim().toLowerCase();
-    if (!normalized || normalized === SUPER_ADMIN_EMAIL) return;
+    if (!normalized || isOwnSuperAdminEmail(normalized)) return;
     const all = deletedAccounts();
     all[normalized] = {id: id || all[normalized]?.id || '', deletedAt: new Date().toISOString()};
     storage.set('deletedAccounts', all);
@@ -2043,15 +2060,14 @@
           .eq('status', 'approved').order('created_at', {ascending:false}).limit(500)
       ];
       // 본인·관리자 전체 조회(담당자 연락처·소유자 이메일 포함)는 RPC로만
-      // 합니다. 로그인 회원에게도 직접 조회로는 공개 컬럼만 열려 있어
-      // (schema-security-20261214-columns.sql) 남의 연락처를 긁어갈 수
-      // 없습니다. RPC가 아직 없으면 기존 조회로 폴백합니다.
+      // 합니다. RPC가 실패하면 전체 컬럼 조회로 폴백하지 않고(연락처 노출
+      // 방지) 공개 컬럼만 다시 받아 목록은 유지합니다.
+      const publicShowCols = 'id,company_name,title,subtitle,show_type,genre,sub_genres,start_date,end_date,venue,venue_address,poster,description,synopsis,casting,price,prices,runtime,age_grade,ticket_url,schedule,notices,performance_time,credits,status,created_at,booking_enabled,booking_price,booking_payment_method,booking_capacity,booking_note,daily_casting';
       const ownShows = rpc => DB.client.rpc(rpc).then(res => res.error
         ? (options.admin
-          ? DB.client.from('show_applications').select('*')
+          ? DB.client.from('show_applications').select(publicShowCols)
               .order('created_at', {ascending:false}).limit(500)
-          : DB.client.from('show_applications').select('*')
-              .eq('user_id', dbUserId()).order('created_at', {ascending:false}).limit(500))
+          : {data: [], error: null})
         : {data: (res.data || []).slice(0, 500), error: null});
       if (options.admin) {
         queries.push(ownShows('admin_show_applications'));
@@ -2600,7 +2616,7 @@
   const sessionFromAccount = account => {
     const a = normalizeAccount(account);
     return {id:a.id || '', name:displayNameOf(a), realName:a.name || '', nickname:a.nickname || '', email:a.email,
-      role:isAdminEmail(a.email) ? 'admin' : (a.role || 'member'), avatar:a.avatar || '',
+      role:a.role === 'admin' ? 'admin' : 'member', avatar:a.avatar || '',
       memberType:a.memberType, companyName:a.companyName, companyContactName:a.companyContactName,
       companyPhone:a.companyPhone, companyEmail:a.companyEmail, companyWebsite:a.companyWebsite,
       companyIntro:a.companyIntro, producerStatus:a.producerStatus,
@@ -2970,7 +2986,7 @@
         // actor_key와 소유자 id만 있으면 됩니다. 보안 SQL 실행 후에는 최소 정보만
         // 돌려주는 RPC를 쓰고, 실행 전에는 최소 컬럼 조회로 폴백합니다.
         queries.push(DB.client.rpc('approved_actor_claim_keys').then(r => r.error
-          ? DB.client.from('actor_claims').select('id,actor_key,actor_name,user_id,status')
+          ? DB.client.from('actor_claims').select('id,actor_key,user_id,status')
               .eq('status', 'approved').order('created_at', {ascending:false}).limit(500)
           : {data: (r.data || []).filter(row => row.user_id !== dbUserId())
               .map(row => ({id: `approved-${row.actor_key}`, actor_key: row.actor_key,
@@ -4677,6 +4693,42 @@
               <input class="field" id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password">
               <small class="field-error" id="err-authPassword"></small></label>
             <label class="check-row auto-login-row"><input id="rememberMe" type="checkbox"> 자동로그인 <small class="check-hint">선택하지 않으면 다시 접속할 때 로그아웃됩니다.</small></label>
+            <div class="forgot-password-row">
+              <button class="consent-view forgot-password-btn" type="button" id="forgotPasswordBtn">비밀번호를 잊으셨나요?</button>
+            </div>
+            <div class="password-reset-box" id="passwordResetBox" hidden>
+              <div class="signup-email-verify-row">
+                <button class="btn btn-ghost btn-small" type="button" id="passwordResetSendBtn">인증번호 보내기</button>
+                <p class="field-hint" id="passwordResetHint">가입한 이메일로 인증번호를 보내드려요. 번호가 맞으면 새 비밀번호를 정할 수 있어요. 기존 비밀번호는 보안상 알려드릴 수 없어요.</p>
+              </div>
+              <div class="signup-otp-entry" id="passwordResetEntry" hidden>
+                <label class="form-field"><span>인증번호 <em class="req">*</em></span>
+                  <span class="signup-otp-row">
+                    <input class="field signup-otp-input" id="passwordResetCode" type="text" inputmode="numeric"
+                      autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000"
+                      aria-label="비밀번호 재설정 인증번호 6자리" disabled>
+                    <button class="btn btn-purple btn-small" type="button" id="passwordResetVerifyBtn" disabled>인증 확인</button>
+                  </span>
+                  <small class="field-error" id="err-passwordResetCode"></small></label>
+                <div class="signup-otp-sub" id="passwordResetSub" hidden>
+                  <button class="consent-view" type="button" id="passwordResetResendBtn">인증번호 다시 받기</button>
+                  <button class="consent-view" type="button" id="passwordResetEditBtn">이메일 다시 입력하기</button>
+                </div>
+                <p class="field-hint" id="passwordResetStatus">인증번호 보내기를 누르면 메일로 받은 번호를 여기에 입력해주세요.</p>
+              </div>
+              <p class="signup-otp-done" id="passwordResetDone" hidden>✓ 이메일 인증이 완료됐어요. 새 비밀번호를 입력해주세요.</p>
+              <div class="auth-grid" id="passwordResetPasswordFields" hidden>
+                <label class="form-field"><span>새 비밀번호 <em class="req">*</em></span>
+                  <input class="field" id="passwordResetNewPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password" disabled>
+                  <small class="field-error" id="err-passwordResetNewPassword"></small></label>
+                <label class="form-field"><span>새 비밀번호 확인 <em class="req">*</em></span>
+                  <input class="field" id="passwordResetNewPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password" disabled>
+                  <small class="field-error" id="err-passwordResetNewPasswordConfirm"></small></label>
+              </div>
+              <div class="password-reset-back">
+                <button class="consent-view" type="button" id="passwordResetCloseBtn">로그인으로 돌아가기</button>
+              </div>
+            </div>
           </div>
 
           <div class="auth-step" id="authSignupStep1" hidden>
@@ -4703,7 +4755,7 @@
             <div class="signup-email-verify" id="signupEmailVerify" hidden>
               <div class="signup-email-verify-row">
                 <button class="btn btn-ghost btn-small" type="button" id="signupOtpSendBtn">인증번호 보내기</button>
-                <p class="field-hint" id="signupOtpHint">입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 다음 단계로 넘어갈 수 있어요.</p>
+                <p class="field-hint" id="signupOtpHint">입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 비밀번호를 입력할 수 있어요.</p>
               </div>
               <div class="signup-otp-entry" id="signupOtpEntry" hidden>
                 <label class="form-field"><span>인증번호 <em class="req">*</em></span>
@@ -4720,14 +4772,14 @@
                 </div>
                 <p class="field-hint" id="signupOtpStatus">인증번호 보내기를 누르면 메일로 받은 번호를 여기에 입력해주세요.</p>
               </div>
-              <p class="signup-otp-done" id="signupOtpDone" hidden>✓ 이메일 인증이 완료됐어요. 다음 단계로 넘어가세요.</p>
+              <p class="signup-otp-done" id="signupOtpDone" hidden>✓ 이메일 인증이 완료됐어요. 이제 비밀번호를 입력해주세요.</p>
             </div>
-            <div class="auth-grid">
+            <div class="auth-grid" id="signupPasswordFields" hidden>
               <label class="form-field"><span>비밀번호 <em class="req">*</em></span>
-                <input class="field" id="signupPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password">
+                <input class="field" id="signupPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password" disabled>
                 <small class="field-error" id="err-signupPassword"></small></label>
               <label class="form-field"><span>비밀번호 확인 <em class="req">*</em></span>
-                <input class="field" id="signupPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password">
+                <input class="field" id="signupPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password" disabled>
                 <small class="field-error" id="err-signupPasswordConfirm"></small></label>
             </div>
           </div>
@@ -4868,7 +4920,9 @@
   let signupStep = 1;
   // 계정 정보 단계 이메일 인증 상태. 인증번호를 보낸 이메일과 확인된 사용자만 보관합니다.
   // (비밀번호는 보관하지 않습니다)
-  let signupOtpState = {email:'', sent:false, verified:false, user:null, attempts:0, busy:false};
+  let signupOtpState = {email:'', sent:false, verified:false, user:null, attempts:0, busy:false, passwordSet:false};
+  // 비밀번호 찾기 상태. 기존 비밀번호는 알려주지 않고, 이메일 인증 후 새 비밀번호를 정합니다.
+  let passwordResetState = {open:false, email:'', sent:false, verified:false, user:null, attempts:0, busy:false};
   const TERMS_DOCS = {
     terms: {
       title:'씬업 이용약관', checkbox:'consentTerms',
@@ -4991,6 +5045,7 @@
     });
     clearAuthErrors();
     resetSignupOtp();
+    resetPasswordReset();
     syncConsentAll();
     syncGuardianBox();
     syncSignupMemberType();
@@ -5040,6 +5095,7 @@
       radio.addEventListener('change', syncSignupMemberType));
     syncSignupMemberType();
     bindSignupOtp();
+    bindPasswordReset();
     $('#authBackBtn')?.addEventListener('click', () => { if (authMode === 'signup' && signupStep === 2) setSignupStep(1); });
     $$('#authForm input, #authForm select').forEach(el => el.addEventListener('input', () => {
       if (el.id) setFieldError(el.id, '');
@@ -5055,7 +5111,7 @@
     $('#authStepIndicator').innerHTML = stepIndicatorHTML(step);
     $('#authDesc').textContent = step === 1
       ? dbAvailable()
-        ? '계정 정보를 입력하고 이메일 인증번호까지 확인해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.'
+        ? '계정 정보를 입력하고 이메일 인증을 마친 뒤 비밀번호를 정해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.'
         : '계정 정보를 입력해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.'
       : '프로필 정보를 입력해주세요. 가입 후 좋아하는 공연·장르·배우를 고르면 맞춤 추천을 보여드려요.';
     syncSignupOtpBox();
@@ -5140,11 +5196,25 @@
     $('#authPromptOverlay')?.classList.remove('open');
     if (!$$('.overlay.open').length) document.body.style.overflow = '';
   }
-  function validateSignupStep1() {
+  // 닉네임 중복 기준: 앞뒤 공백 제거 + 연속 공백 축소 + 대소문자 무시.
+  // 서버(schema-nickname-unique-20261214.sql)도 같은 기준으로 막습니다.
+  const cleanNickname = value => String(value || '').normalize('NFC').trim().replace(/\s+/g, ' ');
+  const nicknameKey = value => cleanNickname(value).toLowerCase();
+  const NICKNAME_TAKEN_MESSAGE = '이미 사용 중인 닉네임입니다. 다른 닉네임을 입력해주세요.';
+  // 서버에 사용 가능 여부만 묻습니다. true=사용 가능, false=이미 사용 중,
+  // null=확인 불가(SQL 미실행·오프라인 — 이때는 막지 않고 서버 트리거에 맡김).
+  async function checkNicknameAvailable(nickname) {
+    if (!dbAvailable() || !DB.nicknameAvailable) return null;
+    try {
+      const result = await DB.nicknameAvailable(cleanNickname(nickname));
+      return result ? result.available : null;
+    } catch { return null; }
+  }
+  function validateSignupStep1(options = {}) {
     clearAuthErrors();
     const accounts = storage.get('accounts', {});
     const name = $('#signupName').value.trim();
-    const nickname = $('#signupNickname').value.trim();
+    const nickname = cleanNickname($('#signupNickname').value);
     const email = $('#signupEmail').value.trim().toLowerCase();
     const password = $('#signupPassword').value;
     const confirm = $('#signupPasswordConfirm').value;
@@ -5153,18 +5223,21 @@
     ok = setFieldError('signupNickname',
       !nickname ? '닉네임을 입력해주세요.'
       : nickname.length < 2 ? '닉네임은 2자 이상 입력해주세요.'
-      : !dbAvailable() && Object.values(accounts).some(a => (a.nickname || a.name) === nickname) ? '이미 사용 중인 닉네임입니다.'
+      : !dbAvailable() && Object.values(accounts).some(a => nicknameKey(a.nickname || a.name) === nicknameKey(nickname)) ? NICKNAME_TAKEN_MESSAGE
       : '') && ok;
     ok = setFieldError('signupEmail',
       !email ? '이메일을 입력해주세요.'
       : !validEmail(email) ? '이메일 형식을 확인해주세요. 예: you@example.com'
       : !dbAvailable() && accounts[email] ? '이미 가입된 이메일입니다. 로그인해주세요.'
       : '') && ok;
-    ok = setFieldError('signupPassword', passwordError(password)) && ok;
-    ok = setFieldError('signupPasswordConfirm',
-      !confirm ? '비밀번호 확인을 입력해주세요.'
-      : confirm !== password ? '비밀번호가 일치하지 않습니다.'
-      : '') && ok;
+    // 비밀번호는 이메일 인증이 끝난 뒤에 입력하므로, 인증 전 검증에서는 제외합니다.
+    if (options.requirePassword !== false) {
+      ok = setFieldError('signupPassword', passwordError(password)) && ok;
+      ok = setFieldError('signupPasswordConfirm',
+        !confirm ? '비밀번호 확인을 입력해주세요.'
+        : confirm !== password ? '비밀번호가 일치하지 않습니다.'
+        : '') && ok;
+    }
     if (!ok) $('#authForm .invalid')?.focus();
     return ok ? {name, nickname, email, password, memberType: signupMemberType()} : null;
   }
@@ -5303,7 +5376,7 @@
           claimed_actor_id: meta.claimed_actor_id || null,
           claimed_actor_name: meta.claimed_actor_name || '',
           actor_claim_status: meta.actor_claim_status || null,
-          role: isAdminEmail(authUser.email) ? 'admin' : 'member'
+          role: 'member'
         };
         profile = await DB.upsertProfile(row);
         if (!profile) {
@@ -5332,6 +5405,15 @@
       storage.set('accounts', accounts);
       const remember = options.remember ?? autoLoginEnabled();
       setUser(sessionFromAccount(account), remember);
+      if (await refreshSuperAdminFlag() && account.role !== 'admin') {
+        account.role = 'admin';
+        const latest = storage.get('accounts', {});
+        if (latest[account.email]) {
+          latest[account.email] = {...latest[account.email], role: 'admin'};
+          storage.set('accounts', latest);
+        }
+        setUser(sessionFromAccount(account), remember);
+      }
       await syncWithDB();
       dbSyncedFor = authUser.id;
       return account;
@@ -5409,10 +5491,9 @@
   }
   // 계정 정보 단계(1단계) 이메일 아래 인증번호 발송/입력/확인.
   // 입력칸은 보내기 전에는 숨기고, 인증번호를 보내면 아래에 나타납니다.
-  // 번호가 맞아야
-  // 다음 단계(프로필)로 넘어갑니다. 발송은 signUp으로 이뤄지므로 이름·닉네임·
-  // 비밀번호까지 입력돼 있어야 하고, 보낸 뒤에는 이메일·비밀번호를 잠급니다
-  // (계정에 실제로 설정된 값과 폼 값이 어긋나지 않게).
+  // 비밀번호 칸은 이메일 인증이 끝나야 나타나고, 그때 사용자가 정한
+  // 비밀번호로 계정 비밀번호를 교체한 뒤 다음 단계(프로필)로 넘어갑니다.
+  // 인증번호를 보낸 뒤에는 이메일을 잠급니다(인증한 주소와 폼 값이 어긋나지 않게).
   function syncSignupOtpBox() {
     const box = $('#signupEmailVerify');
     if (!box) return;
@@ -5429,15 +5510,26 @@
     const sub = $('#signupOtpSub');
     if (sub) sub.hidden = !(sent && !verified);
     $('#signupOtpDone').hidden = !verified;
-    ['signupEmail','signupPassword','signupPasswordConfirm'].forEach(id => {
+    const emailEl = document.getElementById('signupEmail');
+    if (emailEl) emailEl.disabled = sent || verified;
+    // 비밀번호는 인증 완료 후에만 입력합니다. 서버 연결이 없을 때(로컬 가입)만 처음부터 보입니다.
+    const showPassword = !dbAvailable() || verified;
+    const passwordFields = document.getElementById('signupPasswordFields');
+    if (passwordFields) passwordFields.hidden = !showPassword;
+    ['signupPassword','signupPasswordConfirm'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.disabled = sent || verified;
+      if (el) el.disabled = !showPassword;
     });
   }
   function resetSignupOtp() {
-    signupOtpState = {email:'', sent:false, verified:false, user:null, attempts:0, busy:false};
+    signupOtpState = {email:'', sent:false, verified:false, user:null, attempts:0, busy:false, passwordSet:false};
     const code = $('#signupOtpCode');
     if (code) code.value = '';
+    ['signupPassword','signupPasswordConfirm'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+      setFieldError(id, '');
+    });
     const status = $('#signupOtpStatus');
     if (status) status.textContent = '인증번호 보내기를 누르면 메일로 받은 번호를 여기에 입력해주세요.';
     setFieldError('signupOtpCode', '');
@@ -5460,15 +5552,33 @@
       btn.textContent = '인증번호 다시 받기';
     }
   }
+  // 인증 전에는 사용자가 비밀번호를 정하지 않으므로, 계정 생성과 인증 메일
+  // 발송에만 쓰는 무작위 임시 비밀번호를 만듭니다. 어디에도 저장하지 않고,
+  // 인증이 끝나면 사용자가 입력한 비밀번호로 교체합니다.
+  function temporarySignupPassword() {
+    const bytes = new Uint8Array(18);
+    if (window.crypto?.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    return 'Su1!' + Array.from(bytes, b => b.toString(36).padStart(2, '0')).join('');
+  }
   async function sendSignupOtp() {
     if (signupOtpState.busy || signupOtpState.verified) return;
-    const step1 = validateSignupStep1();
+    const step1 = validateSignupStep1({requirePassword: false});
     if (!step1) return;
     const sendBtn = $('#signupOtpSendBtn');
     signupOtpState.busy = true;
-    sendBtn.disabled = true; sendBtn.textContent = '보내는 중…';
+    sendBtn.disabled = true; sendBtn.textContent = '닉네임 확인 중…';
+    // 인증번호를 보내기 전에 닉네임 중복부터 확인합니다.
+    if (await checkNicknameAvailable(step1.nickname) === false) {
+      signupOtpState.busy = false;
+      sendBtn.disabled = false; sendBtn.textContent = '인증번호 보내기';
+      setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE);
+      $('#signupNickname')?.focus();
+      return;
+    }
+    sendBtn.textContent = '보내는 중…';
     applyAutoLoginChoice(false);
-    const result = await DB.signUp(step1.email, step1.password, {
+    const result = await DB.signUp(step1.email, temporarySignupPassword(), {
       name: step1.name, nickname: step1.nickname, member_type: step1.memberType
     }, {emailRedirectTo: emailRedirectUrl()});
     signupOtpState.busy = false;
@@ -5476,8 +5586,8 @@
     if (result.error) {
       const msg = String(result.error?.message || '');
       if (result.offline) toast('서버 연결이 불안정해 인증번호를 보내지 못했습니다. 잠시 후 다시 시도해주세요.');
+      else if (/nickname_taken/i.test(msg)) { setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE); $('#signupNickname')?.focus(); }
       else if (/already|registered|exists/i.test(msg)) setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.');
-      else if (/password/i.test(msg)) setFieldError('signupPassword', '비밀번호 조건을 확인해주세요. (8자 이상, 영문+숫자)');
       else if (/rate|too many|seconds/i.test(msg)) toast('잠시 후 다시 시도해주세요. 인증번호는 짧은 시간에 여러 번 보낼 수 없어요.');
       else toast('인증번호 발송에 실패했습니다. 잠시 후 다시 시도해주세요.');
       return;
@@ -5496,7 +5606,7 @@
       signupOtpState.user = result.user;
       syncSignupOtpBox();
       toast('이메일 인증이 완료됐어요.');
-      $('#authSubmit')?.focus();
+      setTimeout(() => $('#signupPassword')?.focus(), 50);
       return;
     }
     signupOtpState.sent = true;
@@ -5556,7 +5666,7 @@
       setFieldError('signupOtpCode', '');
       syncSignupOtpBox();
       toast('이메일 인증이 완료됐어요.');
-      $('#authSubmit')?.focus();
+      setTimeout(() => $('#signupPassword')?.focus(), 50);
       return;
     }
     signupOtpState.attempts += 1;
@@ -5580,6 +5690,15 @@
     }
   }
   function bindSignupOtp() {
+    // 닉네임 칸을 벗어나면 중복 여부를 바로 알려줍니다.
+    $('#signupNickname')?.addEventListener('blur', async e => {
+      const nickname = cleanNickname(e.target.value);
+      if (nickname.length < 2) return;
+      if (await checkNicknameAvailable(nickname) === false
+          && cleanNickname(e.target.value) === nickname) {
+        setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE);
+      }
+    });
     $('#signupOtpSendBtn')?.addEventListener('click', sendSignupOtp);
     $('#signupOtpResendBtn')?.addEventListener('click', resendSignupOtp);
     $('#signupOtpVerifyBtn')?.addEventListener('click', verifySignupOtpInline);
@@ -5588,6 +5707,7 @@
       resetSignupOtp();
       $('#signupEmail')?.focus();
     });
+    $('#signupPassword')?.addEventListener('input', () => { signupOtpState.passwordSet = false; });
     const codeInput = $('#signupOtpCode');
     codeInput?.addEventListener('input', () => {
       codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
@@ -5598,6 +5718,201 @@
       if (e.key === 'Enter') { e.preventDefault(); verifySignupOtpInline(); }
     });
     syncSignupOtpBox();
+  }
+
+  // ---------- 비밀번호 찾기 ----------
+  // 로그인 화면에서 이메일 인증번호를 확인한 뒤 새 비밀번호를 정합니다.
+  // 기존 비밀번호는 평문으로 보관하지 않아 알려줄 수 없습니다.
+  let passwordResetCooldownUntil = 0;
+  function syncPasswordResetBox() {
+    const box = $('#passwordResetBox');
+    if (!box) return;
+    const {open, sent, verified} = passwordResetState;
+    box.hidden = !open;
+    $('#passwordResetSendBtn').hidden = sent || verified;
+    $('#passwordResetHint').hidden = sent || verified;
+    // 입력칸은 인증번호를 보낸 뒤에만 나타나고, 인증 완료 후에는 새 비밀번호 칸으로 바뀝니다.
+    $('#passwordResetEntry').hidden = !(sent && !verified);
+    const codeInput = $('#passwordResetCode');
+    if (codeInput) codeInput.disabled = !sent || verified;
+    const verifyBtn = $('#passwordResetVerifyBtn');
+    if (verifyBtn) verifyBtn.disabled = !sent || verified || passwordResetState.attempts >= 5;
+    const sub = $('#passwordResetSub');
+    if (sub) sub.hidden = !(sent && !verified);
+    $('#passwordResetDone').hidden = !verified;
+    const passwordFields = document.getElementById('passwordResetPasswordFields');
+    if (passwordFields) passwordFields.hidden = !verified;
+    ['passwordResetNewPassword','passwordResetNewPasswordConfirm'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = !verified;
+    });
+    // 인증번호를 보낸 뒤에는 이메일을 잠급니다(인증한 주소와 폼 값이 어긋나지 않게).
+    const emailEl = document.getElementById('authEmail');
+    if (emailEl) emailEl.disabled = open && (sent || verified);
+    const loginPasswordEl = document.getElementById('authPassword');
+    if (loginPasswordEl) loginPasswordEl.disabled = open && verified;
+    if (authMode === 'login') {
+      const submit = $('#authSubmit');
+      if (submit) submit.textContent = open && verified ? '새 비밀번호 설정하기' : '로그인';
+    }
+  }
+  function resetPasswordReset(keepOpen = false) {
+    passwordResetState = {open: keepOpen, email:'', sent:false, verified:false, user:null, attempts:0, busy:false};
+    const code = $('#passwordResetCode');
+    if (code) code.value = '';
+    ['passwordResetNewPassword','passwordResetNewPasswordConfirm'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+      setFieldError(id, '');
+    });
+    const status = $('#passwordResetStatus');
+    if (status) status.textContent = '인증번호 보내기를 누르면 메일로 받은 번호를 여기에 입력해주세요.';
+    setFieldError('passwordResetCode', '');
+    const verifyBtn = $('#passwordResetVerifyBtn');
+    if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.textContent = '인증 확인'; }
+    const sendBtn = $('#passwordResetSendBtn');
+    if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = '인증번호 보내기'; }
+    syncPasswordResetBox();
+  }
+  function tickPasswordResetResend() {
+    const btn = $('#passwordResetResendBtn');
+    if (!btn || !passwordResetState.sent || passwordResetState.verified) return;
+    const left = Math.ceil((passwordResetCooldownUntil - Date.now()) / 1000);
+    if (left > 0) {
+      btn.disabled = true;
+      btn.textContent = `인증번호 다시 받기 (${left}초 후)`;
+      setTimeout(tickPasswordResetResend, 1000);
+    } else {
+      btn.disabled = false;
+      btn.textContent = '인증번호 다시 받기';
+    }
+  }
+  async function sendPasswordResetCode(isResend = false) {
+    if (passwordResetState.busy || passwordResetState.verified) return;
+    if (isResend && Date.now() < passwordResetCooldownUntil) return;
+    const email = (isResend ? passwordResetState.email
+      : $('#authEmail').value.trim().toLowerCase());
+    if (!email || !validEmail(email)) {
+      setFieldError('authEmail', !email ? '이메일을 입력해주세요.' : '이메일 형식을 확인해주세요.');
+      $('#authEmail')?.focus();
+      return;
+    }
+    if (!dbAvailable() || !DB.sendPasswordReset) {
+      toast('서버 연결이 불안정해 인증번호를 보내지 못했습니다. 잠시 후 다시 시도해주세요.');
+      return;
+    }
+    const btn = isResend ? $('#passwordResetResendBtn') : $('#passwordResetSendBtn');
+    passwordResetState.busy = true;
+    if (btn) { btn.disabled = true; btn.textContent = '보내는 중…'; }
+    const result = await DB.sendPasswordReset(email, emailRedirectUrl());
+    passwordResetState.busy = false;
+    if (btn) { btn.disabled = false; btn.textContent = isResend ? '인증번호 다시 받기' : '인증번호 보내기'; }
+    if (!result.ok) {
+      if (result.offline) toast('서버 연결이 불안정해 인증번호를 보내지 못했습니다. 잠시 후 다시 시도해주세요.');
+      else if (/rate|too many|seconds/i.test(result.message || '')) toast('잠시 후 다시 시도해주세요. 인증번호는 짧은 시간에 여러 번 보낼 수 없어요.');
+      else toast('인증번호 발송에 실패했습니다. 잠시 후 다시 시도해주세요.');
+      if (isResend) { passwordResetCooldownUntil = Date.now() + 10 * 1000; tickPasswordResetResend(); }
+      return;
+    }
+    // 가입 여부와 관계없이 같은 안내를 보여줘 이메일 존재 여부가 드러나지 않게 합니다.
+    passwordResetState.email = email;
+    passwordResetState.sent = true;
+    passwordResetState.verified = false;
+    passwordResetState.attempts = 0;
+    passwordResetCooldownUntil = Date.now() + 60 * 1000;
+    const code = $('#passwordResetCode');
+    if (code) code.value = '';
+    setFieldError('passwordResetCode', '');
+    syncPasswordResetBox();
+    $('#passwordResetStatus').textContent = '가입된 이메일이면 인증번호를 보냈어요. 메일함을 확인해주세요. 메일이 안 보이면 스팸 메일함도 확인해주세요.';
+    tickPasswordResetResend();
+    setTimeout(() => $('#passwordResetCode')?.focus(), 50);
+  }
+  async function verifyPasswordResetCode() {
+    if (passwordResetState.busy || !passwordResetState.sent || passwordResetState.verified) return;
+    const codeInput = $('#passwordResetCode');
+    const code = codeInput.value.replace(/\D/g, '');
+    if (code.length !== 6) {
+      setFieldError('passwordResetCode', '메일로 받은 6자리 인증번호를 입력해주세요.');
+      codeInput.focus();
+      return;
+    }
+    const verifyBtn = $('#passwordResetVerifyBtn');
+    passwordResetState.busy = true;
+    verifyBtn.disabled = true; verifyBtn.textContent = '확인 중…';
+    const result = DB.verifyRecoveryOtp
+      ? await DB.verifyRecoveryOtp(passwordResetState.email, code)
+      : {user: null, session: null, error: new Error('verify unavailable'), offline: false};
+    passwordResetState.busy = false;
+    if (!result.error && result.user && result.session) {
+      passwordResetState.verified = true;
+      passwordResetState.user = result.user;
+      setFieldError('passwordResetCode', '');
+      syncPasswordResetBox();
+      toast('이메일 인증이 완료됐어요.');
+      setTimeout(() => $('#passwordResetNewPassword')?.focus(), 50);
+      return;
+    }
+    passwordResetState.attempts += 1;
+    verifyBtn.textContent = '인증 확인';
+    const msg = String(result.error?.message || '');
+    if (result.offline) {
+      $('#passwordResetStatus').textContent = '서버 연결이 불안정해 인증번호를 확인하지 못했습니다. 잠시 후 다시 시도해주세요.';
+      verifyBtn.disabled = false;
+    } else if (/rate|too many/i.test(msg)) {
+      $('#passwordResetStatus').textContent = '인증 시도가 많아 잠시 막혔어요. 조금 기다렸다가 다시 시도해주세요.';
+      verifyBtn.disabled = false;
+    } else if (passwordResetState.attempts >= 5) {
+      setFieldError('passwordResetCode', '인증번호가 맞지 않거나 만료됐어요.');
+      $('#passwordResetStatus').textContent = '시도가 많아 이 번호로는 더 확인할 수 없어요. 인증번호를 다시 받아주세요.';
+      verifyBtn.disabled = true;
+    } else {
+      setFieldError('passwordResetCode',
+        `인증번호가 맞지 않거나 만료됐어요. 메일의 숫자를 다시 확인해주세요. (${passwordResetState.attempts}/5회)`);
+      verifyBtn.disabled = false;
+      codeInput.select();
+    }
+  }
+  function bindPasswordReset() {
+    $('#forgotPasswordBtn')?.addEventListener('click', () => {
+      passwordResetState.open = true;
+      syncPasswordResetBox();
+      const email = $('#authEmail').value.trim();
+      setTimeout(() => (validEmail(email) ? $('#passwordResetSendBtn') : $('#authEmail'))?.focus(), 50);
+    });
+    $('#passwordResetCloseBtn')?.addEventListener('click', () => {
+      resetPasswordReset();
+      $('#authPassword')?.focus();
+    });
+    $('#passwordResetSendBtn')?.addEventListener('click', () => sendPasswordResetCode(false));
+    $('#passwordResetResendBtn')?.addEventListener('click', () => sendPasswordResetCode(true));
+    $('#passwordResetVerifyBtn')?.addEventListener('click', verifyPasswordResetCode);
+    $('#passwordResetEditBtn')?.addEventListener('click', () => {
+      resetPasswordReset(true);
+      $('#authEmail')?.focus();
+    });
+    const codeInput = $('#passwordResetCode');
+    codeInput?.addEventListener('input', () => {
+      codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
+      setFieldError('passwordResetCode', '');
+      if (codeInput.value.length === 6 && !$('#passwordResetVerifyBtn').disabled) verifyPasswordResetCode();
+    });
+    codeInput?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); verifyPasswordResetCode(); }
+    });
+    syncPasswordResetBox();
+  }
+  // 메일의 재설정 링크로 돌아온 경우: 이미 인증된 상태로 새 비밀번호 칸을 엽니다.
+  function openPasswordResetVerified(email, user) {
+    openAuth('login');
+    const emailEl = $('#authEmail');
+    if (emailEl) emailEl.value = email || '';
+    passwordResetState = {open:true, email: email || '', sent:true, verified:true,
+      user: user || null, attempts:0, busy:false};
+    $('#authTitle').textContent = '비밀번호 찾기';
+    $('#authDesc').textContent = '이메일 인증이 완료됐어요. 새 비밀번호를 입력해주세요.';
+    syncPasswordResetBox();
+    setTimeout(() => $('#passwordResetNewPassword')?.focus(), 80);
   }
   // 가입 인증번호 입력 화면. signUp/resend로 발송된 6자리 코드를
   // verifyOtp(type:'signup')로 확인해야 다음 단계(온보딩·취향)로 넘어갑니다.
@@ -5749,7 +6064,7 @@
   // 1단계에서 이메일 인증을 마친 경우, 2단계 프로필 정보를 DB 프로필 행에 채웁니다.
   // (인증 시점에 이미 세션이 생겨 프로필 행이 이름·닉네임만으로 만들어져 있을 수 있습니다)
   async function saveSignupProfileStep2(userId, step1, step2) {
-    if (!userId || !dbAvailable()) return;
+    if (!userId || !dbAvailable()) return {ok: false, duplicate: false};
     const patch = {
       name: step1.name, nickname: step1.nickname,
       birthdate: step2.birthdate || null, gender: step2.gender, phone: step2.phone,
@@ -5761,12 +6076,16 @@
       company_website: step2.companyWebsite, company_intro: step2.companyIntro,
       producer_status: step2.producerStatus || null
     };
-    if (await DB.updateProfile(userId, patch)) return;
+    const update = DB.updateProfileResult
+      ? patchRow => DB.updateProfileResult(userId, patchRow)
+      : async patchRow => ({ok: await DB.updateProfile(userId, patchRow), duplicate: false});
+    const first = await update(patch);
+    if (first.ok || first.duplicate) return first;
     // 제작사 컬럼(schema-producer.sql) 실행 전이면 기본 컬럼만으로 다시 시도합니다.
     const basic = {...patch};
     ['member_type','company_name','company_contact_name','company_phone',
       'company_email','company_website','company_intro','producer_status'].forEach(k => delete basic[k]);
-    await DB.updateProfile(userId, basic);
+    return update(basic);
   }
 
   // DB 가입 완료 후 다음 단계: 프로필 미러링 → 환영 → 온보딩·취향 선택.
@@ -5810,9 +6129,10 @@
     const setBusy = busy => { if (submitBtn) submitBtn.disabled = busy; };
     if (authMode === 'signup') {
       if (signupStep === 1) {
-        const step1 = validateSignupStep1();
+        const emailVerified = signupOtpState.verified;
+        const step1 = validateSignupStep1({requirePassword: !dbAvailable() || emailVerified});
         if (!step1) return;
-        // 이메일 인증번호가 맞아야 다음 단계(프로필)로 넘어갑니다.
+        // 이메일 인증번호가 맞아야 비밀번호를 입력하고 다음 단계로 넘어갑니다.
         if (dbAvailable() && !(signupOtpState.verified && signupOtpState.email === step1.email)) {
           if (signupOtpState.sent && signupOtpState.email === step1.email) {
             setFieldError('signupOtpCode', '메일로 받은 6자리 인증번호를 입력해주세요.');
@@ -5822,6 +6142,26 @@
             $('#signupOtpSendBtn')?.focus();
           }
           return;
+        }
+        // 인증 뒤 닉네임을 바꿨을 수 있으니 다음 단계로 가기 전에 다시 확인합니다.
+        // 본인 닉네임은 서버 확인에서 제외되므로 그대로 두면 통과합니다.
+        if (dbAvailable() && signupOtpState.verified
+            && await checkNicknameAvailable(step1.nickname) === false) {
+          setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE);
+          $('#signupNickname')?.focus();
+          return;
+        }
+        if (dbAvailable() && signupOtpState.verified && !signupOtpState.passwordSet) {
+          // 인증 후 입력한 비밀번호를 계정에 설정합니다(임시 비밀번호 교체).
+          setBusy(true);
+          const passwordSaved = DB.updatePassword ? await DB.updatePassword(step1.password) : false;
+          setBusy(false);
+          if (!passwordSaved) {
+            setFieldError('signupPassword', '비밀번호 설정에 실패했어요. 잠시 후 다시 시도해주세요.');
+            $('#signupPassword')?.focus();
+            return;
+          }
+          signupOtpState.passwordSet = true;
         }
         setSignupStep(2);
         return;
@@ -5849,9 +6189,22 @@
         if (signupOtpState.verified && signupOtpState.user
             && signupOtpState.email === step1.email) {
           setBusy(true);
-          await saveSignupProfileStep2(signupOtpState.user.id, step1, step2);
+          const saved = await saveSignupProfileStep2(signupOtpState.user.id, step1, step2);
           setBusy(false);
+          if (saved?.duplicate) {
+            setSignupStep(1);
+            setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE);
+            $('#signupNickname')?.focus();
+            return;
+          }
           await completeDbSignup(step1, step2, signupOtpState.user, {forceSync: true});
+          return;
+        }
+        // 가입 직전 닉네임 중복을 마지막으로 확인합니다.
+        if (await checkNicknameAvailable(step1.nickname) === false) {
+          setSignupStep(1);
+          setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE);
+          $('#signupNickname')?.focus();
           return;
         }
         const prevAutoLogin = storage.get('autoLogin', null);
@@ -5904,7 +6257,11 @@
         if (!result.offline) {
           if (prevAutoLogin === null) storage.remove('autoLogin'); else storage.set('autoLogin', prevAutoLogin);
           const msg = String(result.error?.message || '');
-          if (/already|registered|exists/i.test(msg)) {
+          if (/nickname_taken/i.test(msg)) {
+            setSignupStep(1);
+            setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE);
+            $('#signupNickname')?.focus();
+          } else if (/already|registered|exists/i.test(msg)) {
             setSignupStep(1);
             setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.');
           } else if (/password/i.test(msg)) {
@@ -5919,12 +6276,17 @@
         // 오프라인이면 아래 로컬 가입으로 폴백
       }
       if (accounts[step1.email]) { setSignupStep(1); setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.'); return; }
+      if (Object.entries(accounts).some(([email, a]) => email !== step1.email
+          && nicknameKey(a.nickname || a.name) === nicknameKey(step1.nickname))) {
+        setSignupStep(1); setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE);
+        $('#signupNickname')?.focus(); return;
+      }
       const now = new Date().toISOString();
       const account = normalizeAccount({
         name:step1.name, nickname:step1.nickname, email:step1.email,
         passwordHash: await hashLocalPassword(step1.password),
         birthdate:step2.birthdate, gender:step2.gender, phone:step2.phone, region:step2.region,
-        interestTypes:step2.interestTypes, interests:[], avatar:'', role:isAdminEmail(step1.email) ? 'admin' : 'member',
+        interestTypes:step2.interestTypes, interests:[], avatar:'', role:'member',
         memberType:step2.memberType, companyName:step2.companyName,
         companyContactName:step2.companyContactName, companyPhone:step2.companyPhone,
         companyEmail:step2.companyEmail, companyWebsite:step2.companyWebsite,
@@ -5950,6 +6312,36 @@
           if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname, step2.memberType);
           else openTaste();
         });
+      if (page === 'edit-account') renderEditAccount();
+      return;
+    }
+    if (passwordResetState.open && passwordResetState.verified) {
+      const newPassword = $('#passwordResetNewPassword').value;
+      const confirmPassword = $('#passwordResetNewPasswordConfirm').value;
+      let resetOk = true;
+      resetOk = setFieldError('passwordResetNewPassword', passwordError(newPassword)) && resetOk;
+      resetOk = setFieldError('passwordResetNewPasswordConfirm',
+        !confirmPassword ? '비밀번호 확인을 입력해주세요.'
+        : confirmPassword !== newPassword ? '비밀번호가 일치하지 않습니다.' : '') && resetOk;
+      if (!resetOk) return;
+      setBusy(true);
+      const saved = DB.updatePassword ? await DB.updatePassword(newPassword) : false;
+      setBusy(false);
+      if (!saved) {
+        setFieldError('passwordResetNewPassword', '비밀번호 설정에 실패했어요. 잠시 후 다시 시도해주세요.');
+        $('#passwordResetNewPassword')?.focus();
+        return;
+      }
+      clearLoginFails(passwordResetState.email);
+      const resetUser = passwordResetState.user;
+      resetPasswordReset();
+      toast('새 비밀번호가 설정됐어요.');
+      closeOverlays();
+      if (resetUser) await afterDbLogin(resetUser, {remember: false});
+      refreshDynamic(); rerenderAfterSync();
+      checkUnreadNotificationBanner();
+      const resetAction = pendingAuthAction; pendingAuthAction = null;
+      if (resetAction) setTimeout(resetAction, 0);
       if (page === 'edit-account') renderEditAccount();
       return;
     }
@@ -6019,7 +6411,7 @@
     if (!account) {
       accounts[email] = normalizeAccount({name, nickname:name, email,
         passwordHash: await hashLocalPassword(password),
-        role:isAdminEmail(email) ? 'admin' : 'member', createdAt:new Date().toISOString()});
+        role:'member', createdAt:new Date().toISOString()});
       storage.set('accounts',accounts);
       initializeNewMemberRecords(email);
     } else if (account.password && !account.passwordHash) {
@@ -6067,6 +6459,8 @@
   }
   function logout() {
     resetAuthForm();
+    superAdminVerifiedFor = '';
+    try { sessionStorage.removeItem('sceneup:superAdminFor'); } catch {}
     clearAccountCaches();
     storage.remove('user');
     storage.set('autoLogin', false);
@@ -9360,7 +9754,8 @@
     inquiriesLoadedFor = loadFor;
     inquiriesLoadPromise = (async () => {
       try {
-        const {data, error} = await DB.client.from('inquiries').select('*')
+        const {data, error} = await DB.client.from('inquiries')
+          .select('id,user_id,email,name,category,title,body,contact,status,answer,answered_at,created_at')
           .order('created_at', {ascending: false}).limit(500);
         if (error) { inquiriesLoadTried = false; return false; }
         if (inquiriesLoadedFor !== loadFor) return false;
@@ -11769,7 +12164,7 @@
     const accountList = Object.values(accounts)
       .filter(raw => !isDeletedAccount(raw?.email, raw?.id));
     const adminAccounts = accountList.map(raw => normalizeAccount(raw))
-      .filter(a => a.role === 'admin' || isAdminEmail(a.email));
+      .filter(a => a.role === 'admin');
     return `<section class="panel admin-panel"><div class="panel-head"><h2>관리자 권한 관리</h2><span class="count">관리자 ${adminAccounts.length}명</span></div>
       <p class="panel-note">최종 관리자만 관리자 권한을 부여·회수할 수 있습니다. 부여받은 관리자는 검토·문의 답변 등 일반 관리 기능을 사용할 수 있지만, 데이터·설정은 최종 관리자만 사용할 수 있습니다.</p>
       <form class="admin-search" id="adminGrantForm">
@@ -11777,7 +12172,7 @@
         <button class="btn btn-purple" type="submit">관리자 권한 부여</button>
       </form>
       <div class="admin-role-list">${adminAccounts.length ? adminAccounts.map(a => {
-        const isSuper = String(a.email || '').toLowerCase() === SUPER_ADMIN_EMAIL;
+        const isSuper = !!a.id && a.id === superAdminVerifiedFor;
         return `<div class="list-item"><div class="list-main"><span class="avatar-dot">${esc((displayNameOf(a) || '?').slice(0,1))}</span>
           <div><h3>${esc(displayNameOf(a))} <span class="status-badge status-approved">${isSuper ? '최종 관리자' : '관리자'}</span></h3>
           <p>${esc(a.email || '')}</p></div></div>
@@ -11847,7 +12242,7 @@
     if (!isSuperAdminUser()) return {ok:false, reason:'not-super'};
     const target = String(email || '').trim().toLowerCase();
     if (!target) return {ok:false, reason:'empty'};
-    if (target === SUPER_ADMIN_EMAIL) return {ok:false, reason:'super'};
+    if (isOwnSuperAdminEmail(target)) return {ok:false, reason:'super'};
     const accounts = storage.get('accounts', {});
     let account = accounts[target] ? normalizeAccount(accounts[target]) : null;
     let dbOk = false;
@@ -11875,7 +12270,7 @@
   // 계정 id가 로컬에 없으면 서버 삭제 자체를 건너뛰었습니다.
   async function deleteMemberAccount(email) {
     const normalized = String(email || '').trim().toLowerCase();
-    if (!normalized || normalized === SUPER_ADMIN_EMAIL) return {ok:false, server:'none'};
+    if (!normalized || isOwnSuperAdminEmail(normalized)) return {ok:false, server:'none'};
     const accounts = storage.get('accounts', {});
     const localKey = Object.keys(accounts)
       .find(key => String(key).trim().toLowerCase() === normalized);
@@ -12287,7 +12682,7 @@ ${parts}
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       const email = String(btn.dataset.adminDeleteAccount || '').trim().toLowerCase();
       if (!email) return;
-      if (email === SUPER_ADMIN_EMAIL) { toast('최종 관리자 계정은 삭제할 수 없습니다.'); return; }
+      if (isOwnSuperAdminEmail(email)) { toast('최종 관리자 계정은 삭제할 수 없습니다.'); return; }
       if (!confirm(`${email} 계정을 삭제할까요?\n회원 정보와 찜·예매·후기 등 기록이 함께 삭제되며, 다시 로그인할 수 없게 됩니다.`)) return;
       btn.disabled = true;
       btn.textContent = '삭제 중…';
@@ -13392,7 +13787,7 @@ ${parts}
         </ul>
         <p class="panel-note">위 내용은 아직 씬업에서 확인하지 못했어요. 지원 전에 원문에서 꼭 확인하세요.${sourceHomeOnly ? ' 원문 개별 주소가 확인되지 않아 출처 사이트로 이동해요.' : ''}</p>
         <div class="casting-actions">
-          <a class="btn btn-purple" href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">원문으로 가기 ↗</a>
+          <a class="btn btn-purple" href="${esc(safeExternalUrl(post.url) || '#')}" target="_blank" rel="noopener noreferrer">원문으로 가기 ↗</a>
         </div>
       </article>
       ${others.length ? `<h4 class="audition-others-title">다른 외부 공고</h4>
@@ -13603,11 +13998,20 @@ ${parts}
     });
     bindBirthdateSelects(root);
     $('#accountPhone')?.addEventListener('input', e => { e.target.value = formatPhone(e.target.value); });
+    // 닉네임을 바꿔 칸을 벗어나면 중복 여부를 바로 알려줍니다.
+    $('#accountNickname')?.addEventListener('blur', async e => {
+      const nickname = cleanNickname(e.target.value);
+      if (nickname.length < 2 || nicknameKey(nickname) === nicknameKey(account.nickname)) return;
+      if (await checkNicknameAvailable(nickname) === false
+          && cleanNickname(e.target.value) === nickname) {
+        setFieldError('accountNickname', NICKNAME_TAKEN_MESSAGE);
+      }
+    });
     $('#accountForm').addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('#accountError'); err.textContent = '';
       const name = $('#accountName').value.trim();
-      const nickname = $('#accountNickname').value.trim();
+      const nickname = cleanNickname($('#accountNickname').value);
       const birthdate = $('#accountBirthdate').value;
       const phone = formatPhone($('#accountPhone').value);
       $('#accountPhone').value = phone;
@@ -13617,11 +14021,19 @@ ${parts}
       valid = setFieldError('accountNickname',
         !nickname ? '닉네임을 입력해주세요.'
         : nickname.length < 2 ? '닉네임은 2자 이상 입력해주세요.'
-        : !dbLoggedIn() && Object.entries(latestForCheck).some(([email,a]) => email !== user.email && (a.nickname || a.name) === nickname) ? '이미 사용 중인 닉네임입니다.'
+        : !dbLoggedIn() && Object.entries(latestForCheck).some(([email,a]) => email !== user.email && nicknameKey(a.nickname || a.name) === nicknameKey(nickname)) ? NICKNAME_TAKEN_MESSAGE
         : '') && valid;
       valid = setFieldError('accountBirthdate', birthdate ? birthdateError(birthdate) : '') && valid;
       valid = setFieldError('accountPhone', validPhone(phone) ? '' : '휴대폰 번호 형식을 확인해주세요. 예: 010-1234-5678') && valid;
       if (!valid) { err.textContent = '입력 내용을 확인해주세요.'; $('#accountForm .invalid')?.focus(); return; }
+      // 닉네임을 바꾼 경우 저장 전에 서버에서 중복을 확인합니다.
+      if (dbLoggedIn() && nicknameKey(nickname) !== nicknameKey(account.nickname)
+          && await checkNicknameAvailable(nickname) === false) {
+        setFieldError('accountNickname', NICKNAME_TAKEN_MESSAGE);
+        err.textContent = '입력 내용을 확인해주세요.';
+        $('#accountNickname')?.focus();
+        return;
+      }
       const currentPassword = $('#accountCurrentPassword').value;
       const newPassword = $('#accountNewPassword').value;
       const confirmPassword = $('#accountNewPasswordConfirm').value;
@@ -13653,21 +14065,34 @@ ${parts}
         ...(newPassword && !dbLoggedIn()
           ? {passwordHash: await hashLocalPassword(newPassword)} : {})
       });
-      latestAccounts[user.email] = savedAccount;
-      storage.set('accounts', latestAccounts);
+      // 서버 저장을 먼저 확인합니다. 닉네임이 중복이면 로컬에도 저장하지 않습니다.
+      let serverSaved = true;
       if (dbLoggedIn()) {
-        dbPush(DB.updateProfile(dbUserId(), {
+        const patch = {
           name, nickname, birthdate: birthdate || null,
           gender: savedAccount.gender, phone, region: savedAccount.region,
           interests: [...nextInterestTypes, ...nextInterests],
           marketing_agree: nextNotifications.marketing
-        }));
+        };
+        const result = DB.updateProfileResult
+          ? await DB.updateProfileResult(dbUserId(), patch)
+          : {ok: await DB.updateProfile(dbUserId(), patch), duplicate: false};
+        if (result.duplicate) {
+          setFieldError('accountNickname', NICKNAME_TAKEN_MESSAGE);
+          err.textContent = '입력 내용을 확인해주세요.';
+          $('#accountNickname')?.focus();
+          return;
+        }
+        serverSaved = result.ok;
       }
+      latestAccounts[user.email] = savedAccount;
+      storage.set('accounts', latestAccounts);
       setUser(sessionFromAccount({...savedAccount, role:user.role || savedAccount.role}), autoLoginEnabled());
       updateHeaderUser();
       $('#accountSummaryName').textContent = nickname;
       $('#accountCurrentPassword').value = ''; $('#accountNewPassword').value = ''; $('#accountNewPasswordConfirm').value = '';
-      toast('내 정보가 저장되었습니다.');
+      toast(serverSaved ? '내 정보가 저장되었습니다.'
+        : '내 정보가 이 기기에 저장됐어요. 서버 연결을 확인해주세요.');
     });
     $('#deleteAccountBtn').addEventListener('click', () => {
       $('#deleteAccountConfirm').classList.add('open');
@@ -25338,7 +25763,9 @@ function aiCurrentAnswer(raw, q) {
       } catch {}
     };
     DB.onAuthChange((event, session, user) => {
-      if (event === 'SIGNED_OUT') {
+      if (event === 'PASSWORD_RECOVERY' && user) {
+        setTimeout(() => openPasswordResetVerified(user.email, user), 0);
+      } else if (event === 'SIGNED_OUT') {
         dbSyncedFor = '';
         if (getUser()?.id) {
           storage.remove('user');

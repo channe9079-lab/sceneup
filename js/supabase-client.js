@@ -163,6 +163,31 @@
       });
       return sub && sub.data && sub.data.subscription;
     },
+    // 비밀번호 찾기: 가입한 이메일로 재설정 인증번호 메일을 보냅니다.
+    // 기존 비밀번호는 어디에도 평문으로 없어 알려줄 수 없고, 인증 후 새 비밀번호를 정합니다.
+    // 메일 템플릿(Reset password)에 {{ .Token }}이 있어야 6자리 번호가 표시됩니다.
+    sendPasswordReset: function (email, redirectTo) {
+      if (!client) return Promise.resolve({ ok: false, message: 'offline', offline: true });
+      return client.auth.resetPasswordForEmail(email, { redirectTo: redirectTo })
+        .then(function (res) {
+          if (res.error) return { ok: false, message: res.error.message || 'reset failed', offline: isOfflineError(res.error) };
+          return { ok: true };
+        }).catch(function (e) { return { ok: false, message: (e && e.message) || 'reset failed', offline: true }; });
+    },
+    // 비밀번호 재설정 인증번호 확인: 성공하면 세션이 생겨 새 비밀번호를 설정할 수 있습니다.
+    verifyRecoveryOtp: function (email, token) {
+      if (!client) return Promise.resolve({ user: null, session: null, error: new Error('offline'), offline: true });
+      return client.auth.verifyOtp({ email: email, token: token, type: 'recovery' })
+        .then(function (res) {
+          if (res.error) return { user: null, session: null, error: res.error, offline: isOfflineError(res.error) };
+          var user = res.data && res.data.user;
+          var session = res.data && res.data.session;
+          if (session && user) SceneUpDB.currentUserId = user.id;
+          return { user: user || null, session: session || null, error: null, offline: false };
+        }).catch(function (e) {
+          return { user: null, session: null, error: e, offline: true };
+        });
+    },
     updatePassword: function (password) {
       if (!client) return Promise.resolve(false);
       return client.auth.updateUser({ password: password }).then(function (res) {
@@ -177,9 +202,11 @@
         return c.from('profiles').select('*').eq('id', userId).limit(1);
       }, 'fetchProfile');
     },
+    // 알림 수신자 지정 등 id만 필요한 조회입니다. 이름·연락처 등
+    // 다른 개인정보 컬럼은 받지 않습니다.
     findProfileByEmail: function (email) {
       return selectOne(function (c) {
-        return c.from('profiles').select('*').eq('email', email).limit(1);
+        return c.from('profiles').select('id').eq('email', email).limit(1);
       }, 'findProfileByEmail');
     },
     upsertProfile: function (row) {
@@ -192,6 +219,42 @@
     },
     updateProfile: function (userId, patch) {
       return updateRows('profiles', patch, 'id', userId, 'updateProfile');
+    },
+    // 실패 사유까지 돌려주는 프로필 수정. 닉네임 중복처럼 사용자에게
+    // 이유를 알려야 하는 곳에서 씁니다. duplicate=true면 닉네임 중복입니다.
+    updateProfileResult: function (userId, patch) {
+      if (!client) return Promise.resolve({ ok: false, duplicate: false, offline: true });
+      return Promise.resolve(client.from('profiles').update(patch).eq('id', userId))
+        .then(function (res) {
+          if (!res.error) return { ok: true, duplicate: false, offline: false };
+          warn('updateProfileResult', res.error);
+          var msg = String(res.error.message || '');
+          return {
+            ok: false,
+            duplicate: res.error.code === '23505' || msg.indexOf('nickname_taken') >= 0,
+            offline: isOfflineError(res.error)
+          };
+        }).catch(function (e) {
+          warn('updateProfileResult', e);
+          return { ok: false, duplicate: false, offline: true };
+        });
+    },
+    // 닉네임 사용 가능 여부만 확인합니다(다른 회원 정보는 받지 않음).
+    // schema-nickname-unique-20261214.sql 실행 전이면 available=null(확인 불가)로
+    // 돌려줘, 호출 쪽이 가입·저장을 막지 않고 서버 트리거에 맡깁니다.
+    nicknameAvailable: function (nickname) {
+      if (!client) return Promise.resolve({ available: null, offline: true });
+      return Promise.resolve(client.rpc('nickname_available', { p_nickname: nickname }))
+        .then(function (res) {
+          if (res.error) {
+            warn('nicknameAvailable', res.error);
+            return { available: null, offline: isOfflineError(res.error) };
+          }
+          return { available: res.data === true, offline: false };
+        }).catch(function (e) {
+          warn('nicknameAvailable', e);
+          return { available: null, offline: true };
+        });
     },
     deleteProfile: function (userId) {
       return deleteRows('profiles', 'id', userId, 'deleteProfile');
@@ -207,9 +270,16 @@
         return true;
       }).catch(function (e) { warn('deleteMyAccount', e); return false; });
     },
+    // 관리자 회원 목록용: 화면에 쓰는 컬럼만 받습니다.
+    // 포인트·쿠폰 등 쓰지 않는 개인정보는 제외합니다.
     listProfiles: function () {
       return selectRows(function (c) {
-        return c.from('profiles').select('*');
+        return c.from('profiles').select(
+          'id,email,name,nickname,birthdate,gender,phone,region,interests,'
+          + 'marketing_agree,role,member_type,company_name,company_contact_name,'
+          + 'company_phone,company_email,company_website,company_intro,'
+          + 'producer_status,producer_reject_reason,producer_reviewed_at,'
+          + 'claimed_actor_id,claimed_actor_name,actor_claim_status,created_at');
       }, 'listProfiles');
     },
 
@@ -224,27 +294,21 @@
       }, 'listApprovedActors');
     },
     // 본인·관리자 전체 조회(소유자 이메일·반려 사유 포함)는 RPC로만 합니다.
-    // 로그인 회원에게도 테이블 직접 조회로는 공개 컬럼만 열려 있어
-    // (schema-security-20261214-columns.sql), 남의 연락처를 API로
-    // 긁어갈 수 없습니다. RPC가 아직 없으면 기존 조회로 폴백합니다.
+    // RPC가 실패하면 전체 컬럼 직접 조회로 폴백하지 않습니다.
+    // (폴백이 있으면 권한 설정이 느슨해지는 순간 남의 연락처까지
+    //  한 번에 받아오는 경로가 됩니다. 실패 시 null로 닫습니다.)
     listMyApplications: function (userId) {
       if (!client) return Promise.resolve(null);
       return Promise.resolve(client.rpc('my_actor_applications')).then(function (res) {
-        if (!res.error) return res.data || [];
-        return selectRows(function (c) {
-          return c.from('actor_applications').select('*').eq('user_id', userId)
-            .order('created_at', { ascending: false });
-        }, 'listMyApplications');
+        if (res.error) { warn('listMyApplications', res.error); return null; }
+        return res.data || [];
       }).catch(function () { return null; });
     },
     listAllApplications: function () {
       if (!client) return Promise.resolve(null);
       return Promise.resolve(client.rpc('admin_actor_applications')).then(function (res) {
-        if (!res.error) return res.data || [];
-        return selectRows(function (c) {
-          return c.from('actor_applications').select('*')
-            .order('created_at', { ascending: false });
-        }, 'listAllApplications');
+        if (res.error) { warn('listAllApplications', res.error); return null; }
+        return res.data || [];
       }).catch(function () { return null; });
     },
     insertApplication: function (row) {
