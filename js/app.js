@@ -22298,7 +22298,181 @@ ${parts}
   // "청순한 이미지 여자 배우"가 이미숙 배우로, "키 작은 여자 배우"·"대표작 많은 배우"가
   // 못 찾음으로, "연극도 하고 뮤지컬도 하는 30대 남자 배우"가 나이대를 무시하던 것 수정.
   // 추천·찾아줘 같은 동사가 없어도 배우 조건으로 읽고, 성별·나이대는 엄격히 지킵니다.
-  function aiCurrentAnswer(raw, q) {
+    // 2026-12-14 14:21 강화: 씬업 예매·날짜별 캐스팅·공고 공개 범위·거주지 캐스팅 등
+  // 새로 생긴 기능을 AI가 옛 안내(외부 예매만 가능 등)로 답하지 않게 합니다.
+  function aiStreamAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const work = works[0];
+    const gender = /여배우|여자|여성|actress/.test(q) ? 'female'
+      : /남배우|남자|남성/.test(q) ? 'male' : '';
+    const genderLabel = gender === 'female' ? '여자 ' : gender === 'male' ? '남자 ' : '';
+    const decade = q.match(/(\d)0대/);
+    const ageMin = decade ? Number(decade[1]) * 10 : null;
+    const ageMax = decade ? ageMin + 9 : null;
+    const ageLabel = decade ? `${ageMin}대` : '';
+    const inAge = a => {
+      if (!decade) return true;
+      const age = aiActorAge(a);
+      return age != null && age >= ageMin && age <= ageMax;
+    };
+    const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+      aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
+    const byWorks = (x, y) => (y.works || []).length - (x.works || []).length;
+    const condLabel = [ageLabel, genderLabel.trim()].filter(Boolean).join(' ');
+
+    // 날짜별 캐스팅: "날짜마다 캐스팅 달라?", "오늘 캐스팅 누구야", "레베카 내일 캐스팅"
+    if (/캐스팅/.test(q) && /(날짜마다|날마다|회차마다|날짜별|회차별|오늘|내일)/.test(q)
+        && !/(뜻|뭐야|정의|공고)/.test(q)) {
+      if (work) {
+        const daily = normalizeDailyCasting((SHOW_INFO[work.id] || {}).dailyCasting || work.dailyCasting);
+        if (daily.length) {
+          const base = new Date(Date.now() + 9 * 60 * 60 * 1000);
+          if (/내일/.test(q)) base.setUTCDate(base.getUTCDate() + 1);
+          const target = base.toISOString().slice(0, 10);
+          const entry = daily.find(x => x.date === target)
+            || daily.find(x => x.date >= target) || daily[daily.length - 1];
+          const castText = entry.cast.slice(0, 8)
+            .map(c => `${c.name}${c.role ? `(${c.role})` : ''}`).join(' · ');
+          return {text: `'${work.title}' ${entry.date}${entry.time ? ` ${entry.time} 회차` : ''} 캐스팅은 ${castText} 배우예요. 날짜·회차마다 달라질 수 있으니, 다른 날짜는 작품 상세의 "날짜별 캐스팅"에서 골라 확인해줘요.`,
+            cards: [aiWorkCard(work, '날짜별 캐스팅 확인')], chips: ['이번 주말 공연', '인기 배우 보여줘']};
+        }
+        return {text: `'${work.title}'은 날짜별 캐스팅표가 씬업에 아직 등록돼 있지 않아서, 오늘·내일 누가 나오는지는 제가 지어내지 않을게요. 작품 상세의 "날짜별 캐스팅" 안내와 예매처의 회차별 캐스팅을 확인해줘요.`,
+          cards: [aiWorkCard(work, aiReasonNote(work))], chips: ['이번 주말 공연', '인기 배우 보여줘']};
+      }
+      return {text: '네, 같은 역할도 날짜·회차마다 배우가 달라질 수 있어요. 작품 상세의 "날짜별 캐스팅"에서 보고 싶은 날짜를 고르면 그날 배우를 확인할 수 있고, 표가 아직 등록되지 않은 작품은 예매처의 회차별 캐스팅을 확인해야 해요. 어떤 작품인지 말해주면 그 작품 기준으로 찾아볼게요.',
+        cards: [], chips: ['이번 주말 공연', '인기 배우 보여줘']};
+    }
+
+    // 배우 모집 공고 공개 범위·나에게 맞는 공고
+    if (/(배우\s*모집\s*공고|캐스팅\s*공고)/.test(q)
+        && /(누가|볼\s*수|공개|일반\s*회원|비회원|어디서)/.test(q)
+        && !/(올리|작성|등록하)/.test(q)) {
+      return {text: '배우 모집 공고는 배우 회원과 제작사 회원에게만 공개돼요. 일반 회원과 비회원은 볼 수 없어요. 배우 회원이면 제작사 전용 페이지의 "나에게 맞는 공연을 찾아보세요"에서 프로필 조건에 맞는 공고가 이유와 함께 먼저 보이고, 바로 지원할 수 있어요.',
+        cards: [], chips: ['배우 신청 어떻게 해', '제작사 전용 페이지 뭐야']};
+    }
+    if (/나에게\s*맞는\s*(공고|공연)/.test(q) && /(어디|봐|찾|보여)/.test(q)) {
+      return {text: '배우 회원이라면 제작사 전용 페이지에 들어가면 "나에게 맞는 공연을 찾아보세요" 화면에서 프로필 조건에 맞는 배우 모집 공고가 이유와 함께 먼저 보여요. 마음에 드는 공고에서 바로 지원할 수 있어요. 일반 회원은 공고를 볼 수 없어서, 먼저 배우 등록이 필요해요.',
+        cards: [], chips: ['배우 신청 어떻게 해', '인기 배우 보여줘']};
+    }
+
+    // 승인된 제작사 공연은 검토 없이 바로 공개
+    if (/제작사/.test(q) && /(공연|업로드)/.test(q)
+        && /(바로\s*공개|검토\s*없이|승인\s*없이|바로\s*등록|바로\s*올라|즉시\s*공개)/.test(q)) {
+      return {text: '승인된 제작사가 공연을 업로드하면 관리자 검토 없이 바로 공개 등록돼요. 아직 승인 전인 제작사의 업로드는 공개되지 않고 검토 대기 상태로 남아요.',
+        cards: [], chips: ['제작사 전용 페이지 뭐야', '공연 업로드 어떻게 해']};
+    }
+
+    // 특정 작품 씬업 예매 가능 여부 (켜진 공연만 버튼이 보입니다)
+    if (work && /(예매|현장\s*결제|계좌이체|카드\s*결제)/.test(q)
+        && !/(취소|환불|양도|수수료|예매율|예매\s*링크)/.test(q)) {
+      if (work.bookingEnabled) {
+        const method = work.bookingPaymentMethod === 'onsite' ? '현장 결제' : '계좌이체';
+        const price = Number(work.bookingPrice) || 0;
+        return {text: `'${work.title}'은 씬업에서 바로 예매할 수 있어요. 작품 상세에서 "씬업에서 예매하기"를 누르고 날짜·인원을 골라 신청하면 돼요(로그인 필요). 결제는 ${method} 방식${price ? `이고 1매 ${price.toLocaleString()}원이에요` : '이에요'}.`,
+          cards: [aiWorkCard(work, '씬업에서 예매 가능')], chips: ['내 예약 보여줘', '이번 주말 공연']};
+      }
+      return {text: `'${work.title}'은 씬업에서 바로 예매할 수 있게 켜진 공연은 아니에요. 작품 상세의 예매 버튼으로 외부 예매처에서 예매해줘요. 씬업 예매는 제작사가 켠 공연에만 "씬업에서 예매하기" 버튼이 보여요.`,
+        cards: [aiWorkCard(work, aiReasonNote(work))], chips: ['이번 주말 공연', '인기 배우 보여줘']};
+    }
+
+    // 씬업 예매 방법·입금 확인·카드 결제
+    if (/(예매\s*어떻게|씬업에서\s*예매|씬업\s*예매|계좌이체|입금\s*확인|현장\s*결제|카드\s*결제|예매\s*신청하면|예매하면\s*알림)/.test(q)
+        && !/(취소|환불)/.test(q)) {
+      if (/카드/.test(q)) {
+        return {text: '씬업 예매는 카드 결제가 없어요. 제작사가 정한 방식대로 계좌이체(제작사 계좌로 직접 입금)하거나 공연 당일 현장 결제해요. 씬업은 신청과 확인만 중개해요.',
+          cards: [], chips: ['이번 주말 공연', '내 예약 보여줘']};
+      }
+      if (/입금\s*확인/.test(q)) {
+        return {text: '입금 확인은 제작사가 해요. 신청 후 안내되는 제작사 계좌로 입금하면, 제작사가 제작사 전용 페이지에서 입금을 확인하고 예약을 확정해요. 확정되면 회원에게 알림이 가고, 마이페이지 "씬업 예매 내역"에서도 상태를 볼 수 있어요.',
+          cards: [], chips: ['내 예약 보여줘', '이번 주말 공연']};
+      }
+      return {text: '제작사가 씬업 예매를 켠 공연은 작품 상세에 "씬업에서 예매하기" 버튼이 보여요. 로그인하고 날짜·회차·인원을 골라 신청하면 돼요. 계좌이체 공연은 신청 후 안내되는 제작사 계좌로 입금하고 제작사가 확인하면 예약이 확정돼서 알림이 가요. 현장 결제 공연은 신청하면 확정되고 당일 현장에서 결제해요. 버튼이 없는 공연은 외부 예매처에서 예매해줘요.',
+        cards: [], chips: ['이번 주말 공연', '내 예약 보여줘']};
+    }
+
+    // 거주지 캐스팅: 거주지는 프로필에 없어서 출생지 기준으로 정직하게 안내
+    const regionHit = [
+      ['서울', '서울특별시'], ['경기', '경기도'], ['인천', '인천광역시'],
+      ['부산', '부산광역시'], ['대구', '대구광역시'], ['대전', '대전광역시'],
+      ['광주', '광주광역시'], ['울산', '울산광역시'], ['세종', '세종특별자치시'],
+      ['제주', '제주'], ['강원', '강원'], ['충청', '충청'], ['전라', '전라'], ['경상', '경상'],
+    ].find(([label]) => new RegExp(`${label}(?:도|특별시|광역시|특별자치도|특별자치시)?(에)?\\s*(사는|거주|살고)`).test(q));
+    if (regionHit && /배우/.test(q)) {
+      const [label, birthplace] = regionHit;
+      const pool = allActors()
+        .filter(a => (!gender || a.gender === gender) && inAge(a)
+          && String(a.birth || '').includes(birthplace))
+        .sort(byWorks);
+      aiContext.lastCasting = {gender, ageMin, ageMax, ageLabel, heightTall: false, heightShort: false, hair: ''};
+      if (pool.length) return {text: `거주지는 씬업 프로필에 등록돼 있지 않아서 지금 사는 곳으로는 정확히 못 골라요. 대신 출생지가 ${label}인 ${condLabel ? condLabel + ' ' : ''}배우 ${pool.length}명으로 보여드릴게요. 실제 거주지는 프로필에서 확인해줘요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, `${noteOf(a)} · ${aiActorBirthplace(a) || label} 출생`)),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `거주지는 씬업 프로필에 등록돼 있지 않고, 출생지가 ${label}인 ${condLabel ? condLabel + ' ' : ''}배우도 찾지 못했어요. 조건을 넓혀서 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+
+    // 분야 + 조건: "뮤지컬 배우인데 노래도 잘하는 여자", "연극 배우 중에 40대 남자"
+    const fieldHit = q.match(/(뮤지컬|연극|영화|드라마)\s*배우\s*(인데|중에|중에서|중)/);
+    if (fieldHit && (gender || decade || /노래|연기|춤/.test(q))) {
+      const field = fieldHit[1];
+      const skill = /노래\s*(도\s*)?(잘|잘하는)/.test(q) ? '노래'
+        : /연기\s*(도\s*)?(잘|잘하는)/.test(q) ? '연기'
+        : /춤\s*(도\s*)?(잘|잘\s*추는)/.test(q) ? '춤' : '';
+      const skillOk = a => !skill
+        || (skill === '노래' && (/가수/.test(a.role || '') || /가창력|보컬|성량/.test(a.desc || '')))
+        || (skill === '연기' && /연기력/.test(a.desc || ''))
+        || (skill === '춤' && /춤|무용|안무/.test(a.desc || ''));
+      const pool = allActors()
+        .filter(a => String(a.role || '').includes(field)
+          && (!gender || a.gender === gender) && inAge(a) && skillOk(a))
+        .sort(byWorks);
+      aiContext.lastCasting = {gender, ageMin, ageMax, ageLabel, heightTall: false, heightShort: false, hair: ''};
+      const label = `${field} 분야 ${condLabel ? condLabel + ' ' : ''}배우`;
+      if (pool.length) return {text: `${label} ${pool.length}명 중에서${skill ? ` ${skill} 관련 언급이 있는 배우부터` : ''} 보여드릴게요. 분야는 프로필에 등록된 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, `${noteOf(a)} · ${a.role || ''}`)),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `${label}는 조건에 맞게 찾지 못했어요. 나이대나 분야를 넓혀서 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+
+    // 가격대: "만원대 공연 추천", "2만원대 뮤지컬"
+    const band = q.match(/(?:([1-9])\s*)?만원대/);
+    if (band && /(공연|뮤지컬|연극|영화|추천|볼)/.test(q)) {
+      const bandNum = Number(band[1] || 1);
+      const low = bandNum * 10000;
+      const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+      const pool = aiAllWorks()
+        .filter(w => workStatus(w) !== 'ended' && (!type || w.type === type)
+          && aiMinPrice(w) >= low && aiMinPrice(w) < low + 10000)
+        .sort((x, y) => (x.rank || 99) - (y.rank || 99));
+      if (pool.length) return {text: `최저가가 ${bandNum}만원대인 ${type || '공연'} ${pool.length}개를 찾았어요. 할인에 따라 실제 결제 금액은 달라질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `최저 ${aiMinPrice(w).toLocaleString()}원부터`)),
+        chips: ['더 저렴한 공연', '이번 주말 공연']};
+      const cheapest = aiAllWorks()
+        .filter(w => workStatus(w) !== 'ended' && (!type || w.type === type) && aiMinPrice(w) > 0)
+        .sort((x, y) => aiMinPrice(x) - aiMinPrice(y));
+      return {text: `최저가가 딱 ${bandNum}만원대인 ${type || '공연'}은 찾지 못했어요. 대신 가장 저렴한 쪽부터 보여드릴게요.`,
+        cards: cheapest.slice(0, 3).map(w => aiWorkCard(w, `최저 ${aiMinPrice(w).toLocaleString()}원부터`)),
+        chips: ['이번 주말 공연', '인기 배우 보여줘']};
+    }
+
+    // 함께 보기: "두 명이서 보기 좋은 코미디" (이서 배우로 오인 방지)
+    const party = q.match(/(두|세|네|2|3|4)\s*명이서/);
+    if (party && /(공연|뮤지컬|연극|영화|코미디|로맨스|드라마|스릴러|공포)/.test(q)) {
+      const genre = DATA.genres.find(g => q.includes(g.name));
+      const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+      const pool = aiAllWorks()
+        .filter(w => workStatus(w) !== 'ended' && (!genre || w.genre === genre.id)
+          && (!type || w.type === type))
+        .sort((x, y) => (x.rank || 99) - (y.rank || 99));
+      if (pool.length) return {text: `${party[1]}명이서 함께 보기 좋은 ${[genre?.name, type].filter(Boolean).join(' ') || '공연'} 작품으로 골라봤어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['더 보여줘', '이번 주말 공연']};
+    }
+    return null;
+  }
+function aiCurrentAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
     const actors = aiFindActorsInQuery(compact);
     // "작품 많이 한 배우"의 많이+한이 배우 이름 이한으로 잡히는 경우만 예외로 둡니다.
@@ -22433,6 +22607,8 @@ ${parts}
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const streamAnswer = aiStreamAnswer(raw, q);
+  	if (streamAnswer) return aiRecordContext(streamAnswer, raw);
     const currentAnswer = aiCurrentAnswer(raw, q);
     if (currentAnswer) return aiRecordContext(currentAnswer, raw);
     const vortexAnswer = aiVortexAnswer(raw, q);
