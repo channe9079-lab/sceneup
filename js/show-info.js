@@ -1761,7 +1761,7 @@ window.SCENEUP_SHOW_INFO = {
   "bookingDeadline": "관람 1시간 전까지(NOL 기준)",
   "ticketPickup": "공연 당일 현장수령만 가능(배송 불가)",
   "discounts": [
-   "조기예매 할인: 12/13까지 예매 시 R·OP·S석 10%, A·B석 20%(1인 4매)",
+   "EMK와 함께하는 문화가 있는 날: 12/14~12/29 예매 시 R·OP·S석 10%, A·B석 20%",
    "초·중·고생 할인 A·B석 20%(2009~2020년생 본인, 증빙 필수)",
    "장애인 할인 전 좌석 30%(중증은 동반 1인까지, 경증은 본인)",
    "국가유공자 할인 전 좌석 30%(본인)"
@@ -2970,5 +2970,29 @@ window.SCENEUP_SHOW_INFO = {
  },
  "mahagonny-2026": {
   "gallery": [{"src": "assets/gallery-mahagonny-2026-1.jpg", "caption": "피처링 데이 포토타임의 호스트 이종석과 게스트 이진혁"}, {"src": "assets/gallery-mahagonny-2026-2.jpg", "caption": "커튼콜 무대의 게스트 김찬종"}, {"src": "assets/gallery-mahagonny-2026-3.jpg", "caption": "커튼콜에서 인사하는 게스트 선한국"}]
+ },
+ "nanta": {
+  "gallery": [{"src": "assets/gallery-nanta-1.jpg", "caption": "도마 위 양배추를 신나게 써는 요리사들"}, {"src": "assets/gallery-nanta-2.jpg", "caption": "불꽃을 일으키며 웍을 흔드는 요리 장면"}, {"src": "assets/gallery-nanta-3.jpg", "caption": "김치통과 항아리를 두드리는 타악 장면"}]
+ },
+ "v-ever-after-2026": {
+  "gallery": [{"src": "assets/gallery-v-ever-after-2026-1.jpg", "caption": "스페셜 커튼콜에서 미소 짓는 프란체스 이승준"}, {"src": "assets/gallery-v-ever-after-2026-2.jpg", "caption": "꽃 화관을 쓰고 노래하는 레미 정단비"}, {"src": "assets/gallery-v-ever-after-2026-3.jpg", "caption": "십자가 의상을 입고 두 팔을 펼친 스페셜 커튼콜 무대"}]
+ },
+ "kimdonghee-rpg-2027": {
+  "ticketOpen": "티켓 오픈 2026년 12월 14일(월) 오전 10시 (티켓링크 단독)"
+ },
+ "the-classic-2027": {
+  "ticketOpen": "티켓 오픈 2026년 12월 15일(화) 오후 2시 (티켓링크)"
+ },
+ "jangsutang-fairy-2027": {
+  "ticketOpen": "티켓 오픈 2026년 12월 15일(화) 오후 2시 (NOL 티켓)"
+ },
+ "dazzling-shadow-2027": {
+  "ticketOpen": "1차 티켓 오픈 2026년 12월 15일(화) 오후 2시 (NOL 티켓·티켓링크)"
+ },
+ "along-with-gods-underworld-2027": {
+  "ticketOpen": "일반 예매 2026년 12월 15일(화) 오후 2시 (NOL 티켓), 서울예술단 유료회원 선예매 12월 14일 오후 2시~15일 오전 11시"
+ },
+ "okay-andersen-2025": {
+  "ticketOpen": "성남 공연 티켓 오픈 2026년 12월 16일(수) 오전 9시 (예스24)"
  }
 };
