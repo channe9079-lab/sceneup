@@ -21403,6 +21403,212 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "The Policeman's Lineage",
       "title": "경관의 피"
+    },
+    {
+      "cast": [
+        "신시아",
+        "박은빈",
+        "서은수",
+        "진구"
+      ],
+      "desc": "비밀 연구소에서 깨어난 소녀를 둘러싼 추격전.",
+      "director": "박훈정",
+      "genre": "action",
+      "genreLabel": "액션 · SF",
+      "grade": "15세이상관람가",
+      "id": "the-witch-part-2-2022",
+      "linkUrl": "",
+      "long": "비밀 연구소에서 홀로 살아남은 소녀가 세상 밖으로 나온 뒤, 그녀를 노리는 세력들의 추격이 시작되는 액션 영화입니다. 박훈정 감독이 연출하고 신시아·박은빈·서은수·진구가 출연했습니다.",
+      "poster": "assets/movie-the-witch-part-2-2022.jpg",
+      "releaseDate": "2022.06.15",
+      "runtime": "137분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "sf"
+      ],
+      "subtitle": "The Witch: Part 2. The Other One",
+      "title": "마녀(魔女) Part2. The Other One"
+    },
+    {
+      "cast": [
+        "주원",
+        "이성재",
+        "정소리",
+        "김보민"
+      ],
+      "desc": "기억을 잃은 요원의 멈추지 않는 원테이크 액션.",
+      "director": "정병길",
+      "genre": "action",
+      "genreLabel": "액션 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "carter-2022",
+      "linkUrl": "",
+      "long": "기억을 잃은 채 깨어난 요원이 귀에 꽂힌 장치의 지시를 따라 임무를 수행하는 액션 영화입니다. 정병길 감독이 연출하고 주원·이성재·정소리가 출연했습니다.",
+      "poster": "assets/movie-carter-2022.jpg",
+      "releaseDate": "2022.08.05",
+      "runtime": "132분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "modern"
+      ],
+      "subtitle": "Carter",
+      "title": "카터"
+    },
+    {
+      "cast": [
+        "설경구",
+        "박해수",
+        "양동근",
+        "이엘"
+      ],
+      "desc": "선양에서 벌어지는 국정원 블랙팀의 첩보 작전.",
+      "director": "나현",
+      "genre": "action",
+      "genreLabel": "액션 · 첩보",
+      "grade": "15세이상관람가",
+      "id": "yaksha-2022",
+      "linkUrl": "",
+      "long": "중국 선양에서 활동하는 국정원 블랙팀과 검사 출신 감찰관의 공조를 그린 첩보 액션입니다. 나현 감독이 연출하고 설경구·박해수·양동근·이엘이 출연했습니다.",
+      "poster": "assets/movie-yaksha-2022.jpg",
+      "releaseDate": "2022.04.08",
+      "runtime": "125분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "Yaksha: Ruthless Operations",
+      "title": "야차"
+    },
+    {
+      "cast": [
+        "서인국",
+        "장동윤",
+        "최귀화",
+        "성동일"
+      ],
+      "desc": "범죄자들을 태운 화물선에서 벌어지는 사투.",
+      "director": "김홍선",
+      "genre": "thriller",
+      "genreLabel": "액션 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "project-wolf-hunting-2022",
+      "linkUrl": "",
+      "long": "필리핀에서 한국으로 범죄자들을 이송하는 화물선 안에서 벌어지는 생존 사투를 그린 액션 스릴러입니다. 김홍선 감독이 연출하고 서인국·장동윤·최귀화·성동일이 출연했습니다.",
+      "poster": "assets/movie-project-wolf-hunting-2022.jpg",
+      "releaseDate": "2022.09.21",
+      "runtime": "121분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "Project Wolf Hunting",
+      "title": "늑대사냥"
+    },
+    {
+      "cast": [
+        "김래원",
+        "이종석",
+        "정상훈",
+        "박병은"
+      ],
+      "desc": "소리에 반응하는 폭탄을 막기 위한 사투.",
+      "director": "황인호",
+      "genre": "thriller",
+      "genreLabel": "액션 · 스릴러",
+      "grade": "12세이상관람가",
+      "id": "decibel-2022",
+      "linkUrl": "",
+      "long": "도심 곳곳에 설치된 소음 반응 폭탄을 막으려는 전직 해군 부함장과 폭탄 설계자의 대결을 그린 액션 스릴러입니다. 황인호 감독이 연출하고 김래원·이종석·정상훈·박병은이 출연했습니다.",
+      "poster": "assets/movie-decibel-2022.jpg",
+      "releaseDate": "2022.11.16",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "modern"
+      ],
+      "subtitle": "Decibel",
+      "title": "데시벨"
+    },
+    {
+      "cast": [
+        "이성민",
+        "남주혁",
+        "박근형",
+        "정만식"
+      ],
+      "desc": "80대 노인의 60년 만의 복수 계획.",
+      "director": "이일형",
+      "genre": "drama",
+      "genreLabel": "드라마 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "remember-2022",
+      "linkUrl": "",
+      "long": "일제강점기에 가족을 잃은 80대 노인이 60년간 준비한 복수를 실행하는 이야기를 그린 드라마입니다. 이일형 감독이 연출하고 이성민·남주혁이 출연했습니다.",
+      "poster": "assets/movie-remember-2022.jpg",
+      "releaseDate": "2022.10.26",
+      "runtime": "128분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "mystery"
+      ],
+      "subtitle": "Remember",
+      "title": "리멤버"
+    },
+    {
+      "cast": [
+        "주지훈",
+        "박성웅",
+        "최성은"
+      ],
+      "desc": "흥신소 사장이 누명을 벗기 위해 벌이는 작전.",
+      "director": "김경원",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "gentleman-2022",
+      "linkUrl": "",
+      "long": "의뢰인의 실종과 함께 살인 누명을 쓴 흥신소 사장이 검사 행세를 하며 진실을 파헤치는 범죄 드라마입니다. 김경원 감독이 연출하고 주지훈·박성웅·최성은이 출연했습니다.",
+      "poster": "assets/movie-gentleman-2022.jpg",
+      "releaseDate": "2022.12.28",
+      "runtime": "123분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Gentleman",
+      "title": "젠틀맨"
+    },
+    {
+      "cast": [
+        "천우희",
+        "신하균",
+        "이혜영"
+      ],
+      "desc": "생방송 직전 걸려온 전화 한 통이 흔드는 앵커의 일상.",
+      "director": "정지연",
+      "genre": "thriller",
+      "genreLabel": "스릴러 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "anchor-2022",
+      "linkUrl": "",
+      "long": "뉴스 앵커가 생방송을 앞두고 걸려온 제보 전화를 계기로 사건에 휘말리는 스릴러입니다. 정지연 감독이 연출하고 천우희·신하균·이혜영이 출연했습니다.",
+      "poster": "assets/movie-anchor-2022.jpg",
+      "releaseDate": "2022.04.20",
+      "runtime": "111분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "Anchor",
+      "title": "앵커"
     }
   ],
   "actors": [

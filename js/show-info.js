@@ -2114,6 +2114,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 대학로12길 83"
  },
  "hamilton-seoul": {
+  "gallery": [{"src": "assets/gallery-hamilton-seoul-1.jpg", "caption": "해밀턴을 중심으로 앙상블이 역동적으로 춤추는 군무 장면"}, {"src": "assets/gallery-hamilton-seoul-2.jpg", "caption": "엘라이자와 해밀턴이 손을 맞잡고 마주 보는 장면"}, {"src": "assets/gallery-hamilton-seoul-3.jpg", "caption": "왕관과 망토를 두른 킹 조지 3세가 홀을 들고 노래하는 장면"}],
   "cancelPolicy": "클립서비스 기준 예매 후 7일 이내 취소수수료 없음(공연일이 가까운 경우 예외 적용 가능), 예매 후 8일부터 취소 마감까지 티켓 금액의 10%. 취소 마감은 원칙적으로 공연 전날 17:00, 일요일·월요일 공연은 토요일 12:00까지(예매처별 규정 확인).",
   "casting": [
    {
@@ -2875,6 +2876,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 강남구 논현로 508(역삼동)"
  },
  "pungwolju-2026": {
+  "ticketOpen": "2차 티켓 오픈 12월 16일(수) 오전 11시 (예스24 티켓·티켓링크)",
   "gallery": [{"src": "assets/gallery-pungwolju-2026-1.jpg", "caption": "진성 전성민, 열 이석준, 사담 백동현의 캐릭터 프로필 사진"}, {"src": "assets/gallery-pungwolju-2026-2.jpg", "caption": "보름달이 뜬 운루 무대 위에서 마주 선 열과 사담의 공연 장면"}, {"src": "assets/gallery-pungwolju-2026-3.jpg", "caption": "커다란 달 아래 바위에 앉아 있는 사담 최하람의 캐릭터 사진"}],
   "prices": [
    {
@@ -2959,5 +2961,8 @@ window.SCENEUP_SHOW_INFO = {
  },
  "old-thief-story": {
   "gallery": [{"src": "assets/gallery-old-thief-story-1.jpg", "caption": "지팡이를 든 두 도둑이 익살스러운 표정으로 포즈를 취하는 장면"}, {"src": "assets/gallery-old-thief-story-2.jpg", "caption": "술잔을 들고 마주 보며 크게 웃는 두 도둑의 장면"}, {"src": "assets/gallery-old-thief-story-3.jpg", "caption": "공연을 마치고 관객에게 인사하는 배우들의 커튼콜"}]
+ },
+ "mamma-mia-2023": {
+  "gallery": [{"src": "assets/gallery-mamma-mia-2023-1.jpg", "caption": "화려한 70년대 의상을 입은 도나와 친구들이 앙상블과 함께 노래하는 장면"}, {"src": "assets/gallery-mamma-mia-2023-2.jpg", "caption": "도나가 섬 주민들과 함께 신나게 노래하는 앙상블 장면"}, {"src": "assets/gallery-mamma-mia-2023-3.jpg", "caption": "도나와 친구들이 춤추며 노래하는 피날레 분위기의 장면"}]
  }
 };
