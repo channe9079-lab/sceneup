@@ -4070,12 +4070,12 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
   .auth-prompt-actions{grid-template-columns:1fr}
 }
 
-/* ---------- 모바일 헤더: 언어 선택은 아래 메뉴 행으로, 로그인은 크게 (2026-12-14) ----------
-   데스크톱(881px 이상)은 기존 그대로입니다.
-   모바일에서는 header-actions를 display:contents로 풀어 자식들을 헤더
-   플렉스 항목으로 만들고 order로 재배치합니다.
+/* ---------- 모바일 헤더: 언어 변경은 없애고, 로그인은 크게 (2026-12-14) ----------
+   데스크톱(881px 이상)은 언어 선택 포함 기존 그대로입니다.
+   모바일에서는 언어 선택을 아예 숨기고, header-actions를 display:contents로
+   풀어 자식들을 헤더 플렉스 항목으로 만들고 order로 재배치합니다.
    윗줄: 로고 · (배우 등록) · 검색 · 알림 · 로그인/프로필 · 로그아웃
-   아랫줄: 메뉴(가로 스크롤) · 언어 선택(오른쪽 끝) */
+   아랫줄: 메뉴(가로 스크롤, 전체 너비) */
 @media(max-width:880px){
   .site-header{column-gap:8px}
   .site-header .header-actions{display:contents}
@@ -4085,12 +4085,10 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
   .site-header #noticeBtn{order:4}
   .site-header #profileBtn{order:5}
   .site-header #headerLogoutBtn{order:6}
-  /* 메뉴는 언어 선택(104px)+간격(8px)을 뺀 너비로 아랫줄에 들어가고,
-     언어 선택이 그 오른쪽 끝에 붙습니다. */
-  .site-header .main-nav{order:7;flex:1 1 calc(100% - 112px);width:auto;min-width:0}
-  .site-header .lang-switch{order:8;flex:none}
-  .site-header .lang-switch select{width:104px;max-width:104px;min-height:40px}
-  /* 비로그인: 언어 선택이 있던 윗줄 오른쪽 자리에 큰 로그인 버튼 */
+  /* 메뉴는 아랫줄 전체 너비를 씁니다. 언어 선택은 모바일에서 숨깁니다. */
+  .site-header .main-nav{order:7;flex:1 1 100%;width:auto;min-width:0}
+  .site-header .lang-switch{display:none}
+  /* 비로그인: 윗줄 오른쪽 자리에 큰 로그인 버튼 */
   .site-header .profile-btn.is-logged-out{height:44px;min-width:0;padding:0 22px;
     border-radius:999px;background:linear-gradient(135deg,#bf5af2,#7d3ff2);color:#fff;
     font-size:15.5px;font-weight:750;box-shadow:0 6px 18px rgba(139,92,246,.35)}
@@ -4111,6 +4109,14 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
   .site-header .icon-btn{min-width:40px;padding:0 6px}
   .site-header .profile-btn.is-logged-out{padding:0 16px;font-size:15px}
   .site-header .header-logout{padding:0 13px;font-size:14.5px}
-  .site-header .main-nav{flex-basis:calc(100% - 97px)}
-  .site-header .lang-switch select{width:92px;max-width:92px;padding-left:8px}
 }
+
+/* ---------- 예매 탑승권 (씬업 예매 완료·마이페이지 예매 내역) ---------- */
+.booking-ticket-list{gap:16px}
+.booking-ticket-wrap{display:grid;gap:10px;min-width:0}
+.booking-ticket-actions{display:flex;justify-content:flex-end}
+.booking-ticket .ticket-route .badge{margin-left:2px}
+.booking-ticket-cancelled{opacity:.55;filter:grayscale(.7)}
+.booking-ticket-cancelled:hover{transform:none}
+.booking-card:has(.booking-ticket){width:min(680px,100%)}
+.booking-card .booking-ticket{margin:16px 0 4px;text-align:left}
