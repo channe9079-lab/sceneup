@@ -3578,3 +3578,47 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
   .community-form-actions .btn{flex:1}
   .community-post-actions .btn{flex:1 1 auto}
 }
+
+/* ---------- 창 너비 자동 맞춤 (좁은 크롬창 대응, 2026-12-14) ---------- */
+html,body{overflow-x:hidden}
+img,video{max-width:100%}
+.show-grid,.genre-grid,.recommend-grid{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+.genre-year{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.genre-year::-webkit-scrollbar{display:none}
+.genre-year button{flex:none;white-space:nowrap}
+.segmented{max-width:100%}
+@media (max-width:1180px){
+  .genre-layout{grid-template-columns:150px minmax(0,1fr);gap:28px}
+  .genre-grid{grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
+}
+@media (max-width:980px){
+  .genre-layout{grid-template-columns:1fr;gap:20px}
+  .genre-side{position:static;display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
+  .genre-side::-webkit-scrollbar{display:none}
+  .genre-side button{flex:none;white-space:nowrap}
+  .actor-card{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+  .my-grid{grid-template-columns:1fr}
+  .profile-card{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .show-grid,.genre-grid,.recommend-grid{grid-template-columns:repeat(auto-fill,minmax(min(158px,100%),1fr));gap:14px}
+  .actor-card{grid-template-columns:1fr}
+  .actor-photo{min-height:0;aspect-ratio:3/4}
+  .info-table{grid-template-columns:1fr}
+  .works-list{grid-template-columns:1fr}
+  .genre-heading{flex-wrap:wrap}
+  .genre-heading h2{font-size:30px}
+  h1,h2,h3,p,li,td,th{overflow-wrap:break-word;word-break:keep-all}
+}
+@media (max-width:480px){
+  .show-grid,.genre-grid,.recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .profile-card{grid-template-columns:1fr}
+  .coupon-grid{grid-template-columns:1fr}
+  .panel{padding:22px 18px}
+}
+
+/* ---------- 작품 상세 공연·영화 사진 갤러리 ---------- */
+.work-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px;margin-top:18px}
+.work-gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#14111d}
+.work-gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.work-gallery figcaption{padding:10px 12px;font-size:12px;color:var(--muted)}
