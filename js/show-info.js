@@ -3104,5 +3104,26 @@ window.SCENEUP_SHOW_INFO = {
  },
  "othello-and-iago-2027": {
   "ticketOpen": "1차 티켓 오픈 2026년 12월 18일(금) 오전 11시 (NOL 티켓·티켓링크), 오픈 기간 2027년 1월 14일~1월 31일"
+ },
+ "pride-2025": {
+  "gallery": [{"src": "assets/gallery-pride-2025-1.jpg", "caption": "줄무늬 정장을 입은 필립(김경남)이 무대에서 손을 펼쳐 말하는 장면"}, {"src": "assets/gallery-pride-2025-2.jpg", "caption": "흰 셔츠를 입고 앉아 옆을 바라보는 필립(김경남)"}, {"src": "assets/gallery-pride-2025-3.jpg", "caption": "올리버가 필립의 가슴에 손을 얹고 마주 보는 장면"}]
+ },
+ "orphans-2026": {
+  "gallery": [{"src": "assets/gallery-orphans-2026-1.jpg", "caption": "낡은 분홍 소파에 앉아 장신구를 들어 보이며 웃는 트릿(문근영)"}, {"src": "assets/gallery-orphans-2026-2.jpg", "caption": "분홍 소파에 앉아 신문을 받아 드는 트릿(문근영)"}, {"src": "assets/gallery-orphans-2026-3.jpg", "caption": "소파에 앉은 트릿과 탁자 위에 올라선 필립이 마주한 장면"}]
+ },
+ "wuthering-heights-2027": {
+  "ticketOpen": "1차 티켓 오픈 2026년 12월 11일(금) 오전 11시 완료 (NOL 티켓·티켓링크·예술의전당·예스24), 대상 공연 2027년 1월 26일~2월 9일, 월드 프리미어 특별 할인 20%는 12월 17일 예매분까지"
+ },
+ "billy-elliot-2026": {
+  "gallery": [{"src": "assets/gallery-billy-elliot-2026-1.jpg", "caption": "발레 소녀들과 광부·경찰이 함께한 앙상블 장면"}, {"src": "assets/gallery-billy-elliot-2026-2.jpg", "caption": "'BRITISH COAL' 벽 앞 붉은 조명 속 빌리의 춤"}, {"src": "assets/gallery-billy-elliot-2026-3.jpg", "caption": "화려한 의상을 입고 다리를 든 빌리와 마이클"}]
+ },
+ "fan-letter-2026": {
+  "gallery": [{"src": "assets/gallery-fan-letter-2026-1.jpg", "caption": "10주년 공연, 문인들(칠인회)이 모인 서재 장면"}, {"src": "assets/gallery-fan-letter-2026-2.jpg", "caption": "10주년 공연, 푸른 조명 아래 책상 앞의 두 인물"}, {"src": "assets/gallery-fan-letter-2026-3.jpg", "caption": "10주년 공연, 편지를 들고 놀란 표정의 세훈"}]
+ },
+ "journey-into-the-wind-2026": {
+  "gallery": [{"src": "assets/gallery-journey-into-the-wind-2026-1.jpg", "caption": "대학가요제 무대에서 밴드 '바람'이 기타와 키보드 연주에 맞춰 노래하는 장면"}, {"src": "assets/gallery-journey-into-the-wind-2026-2.jpg", "caption": "서인대학교 대동제 무대에 밴드 멤버들이 나란히 앉아 연주하는 장면"}, {"src": "assets/gallery-journey-into-the-wind-2026-3.jpg", "caption": "푸른 조명의 무대 중앙에서 주인공이 기타를 치며 노래하고 밴드가 뒤에서 연주하는 장면"}]
+ },
+ "pan-2025": {
+  "gallery": [{"src": "assets/gallery-pan-2025-1.jpg", "caption": "푸른 조명 아래 한복 차림의 이야기꾼들이 부채를 들고 신명나게 춤추는 장면"}, {"src": "assets/gallery-pan-2025-2.jpg", "caption": "이야기꾼들이 나무로 만든 인형극 무대 앞에 모여 인형을 조종하는 장면"}, {"src": "assets/gallery-pan-2025-3.jpg", "caption": "여섯 명의 이야기꾼이 책을 품에 안고 무대 위에 나란히 선 장면"}]
  }
 };
