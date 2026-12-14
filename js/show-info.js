@@ -3089,5 +3089,20 @@ window.SCENEUP_SHOW_INFO = {
  },
  "marie-curie-2025": {
   "gallery": [{"src": "assets/gallery-marie-curie-2025-1.jpg", "caption": "2025 사연 광림아트센터 BBCH홀 프레스콜, 마리 역 김소향의 열연"}, {"src": "assets/gallery-marie-curie-2025-2.jpg", "caption": "2025 사연 광림아트센터 BBCH홀, 연구실 무대 전경과 마리"}, {"src": "assets/gallery-marie-curie-2025-3.jpg", "caption": "2025 사연 광림아트센터 BBCH홀, 계단 위 스포트라이트 속 두 인물"}]
+ },
+ "elephant-song-2019": {
+  "gallery": [{"src": "assets/gallery-elephant-song-2019-1.jpg", "caption": "소파에 누워 인형을 안은 환자 마이클"}, {"src": "assets/gallery-elephant-song-2019-2.jpg", "caption": "병원장 그린버그와 마주 선 마이클의 심리 대결"}, {"src": "assets/gallery-elephant-song-2019-3.jpg", "caption": "창가 책상 앞 그린버그와 소파의 마이클"}]
+ },
+ "bunker-trilogy-2025": {
+  "gallery": [{"src": "assets/gallery-bunker-trilogy-2025-1.jpg", "caption": "2025 시즌 홍익대 대학로 아트센터 소극장 공연, 참호 속 인물들의 대치"}, {"src": "assets/gallery-bunker-trilogy-2025-2.jpg", "caption": "2025 시즌 공연, 군복 차림 인물들이 모인 장면"}, {"src": "assets/gallery-bunker-trilogy-2025-3.jpg", "caption": "2025 시즌 공연, 계단 무대에서 벌어지는 몸싸움 장면"}]
+ },
+ "b-class-2024": {
+  "gallery": [{"src": "assets/gallery-b-class-2024-1.jpg", "caption": "2018 재연, 대학로 수현재씨어터 커튼콜에서 인사하는 배우들"}, {"src": "assets/gallery-b-class-2024-2.jpg", "caption": "2019 삼연 여배우 버전, 대학로 자유극장 커튼콜에서 서로를 안아주는 배우들"}, {"src": "assets/gallery-b-class-2024-3.jpg", "caption": "2019 삼연 여배우 버전, 대학로 자유극장 커튼콜 포옹 장면"}]
+ },
+ "six-oclock-off-work-2024": {
+  "gallery": [{"src": "assets/gallery-six-oclock-off-work-2024-1.jpg", "caption": "2018 삼연, 대학로 드림아트센터 2관 직장인 밴드 공연 장면"}, {"src": "assets/gallery-six-oclock-off-work-2024-2.jpg", "caption": "2018 삼연, 대학로 드림아트센터 2관 프레스콜 전 출연진 단체 사진"}, {"src": "assets/gallery-six-oclock-off-work-2024-3.jpg", "caption": "2018 삼연, 대학로 드림아트센터 2관 공연 중인 고유진"}]
+ },
+ "othello-and-iago-2027": {
+  "ticketOpen": "1차 티켓 오픈 2026년 12월 18일(금) 오전 11시 (NOL 티켓·티켓링크), 오픈 기간 2027년 1월 14일~1월 31일"
  }
 };
