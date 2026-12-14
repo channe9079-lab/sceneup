@@ -333,7 +333,7 @@
     '배우 회원입니다. 가입 후 배우 등록 신청으로 프로필을 공개할 수 있어요.':['For actors. After signing up, apply to publish your actor profile.','俳優会員です。登録後、俳優登録申請でプロフィールを公開できます。'],
     '공연을 만드는 제작사 회원입니다. 대학생도 가능해요. 소속을 대학교로 해서 가입하면 관리자 승인 후 제작사로 표시됩니다.':['For production companies — university students are welcome too. State your university as your affiliation when signing up; show uploads are reviewed by an admin before publishing.','公演を制作する制作会社向けです。大学生も可能です。所属を大学として登録してください。公演アップロードは管理者の承認後に公開されます。'],
     '제작사 정보':['Production company info','制作会社情報'],
-    '소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 대학생은 소속을 대학교로 해서 가입해주세요. 공연 업로드는 제작사 회원만 신청할 수 있고, 관리자 승인 후 공개됩니다.':['State your production company when signing up. University students should enter their university as their affiliation. Only production-company members can submit a show; it is published after admin approval.','所属制作会社を明記して登録してください。大学生は所属に大学名を入力してください。公演は制作会社会員のみ申請でき、管理者の承認後に公開されます。'],
+    '소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 대학생은 소속을 대학교로 해서 가입해주세요. 공연 업로드는 제작사 회원만 할 수 있고, 승인된 제작사가 올린 공연은 검토 없이 바로 등록됩니다.':['State your production company when signing up. University students should enter their university as their affiliation. Only production-company members can upload a show; shows from approved companies are published right away, with no review.','所属制作会社を明記して登録してください。大学生は所属に大学名を入力してください。公演は制作会社会員のみ登録でき、承認された制作会社の公演は審査なしですぐに公開されます。'],
     '제작사명':['Company name','制作会社名'], '담당자 이름':['Contact name','担当者名'],
     '담당자 연락처':['Contact phone','担当者連絡先'], '담당자':['Contact person','担当者'],
     '제작사 이메일':['Company email','制作会社メール'], '웹사이트':['Website','ウェブサイト'],
@@ -450,9 +450,9 @@
     '찜한 공연, 최애 배우, 예매 내역, 쿠폰과 후기를 한곳에서 관리할 수 있습니다.':['Manage saved shows, favorite actors, bookings, coupons, and reviews in one place.','保存した公演、お気に入り俳優、予約履歴、クーポン、レビューをまとめて管理できます。'],
     '♥ 찜한 공연':['♥ Saved shows','♥ 保存した公演'], '활동 포인트':['Activity points','活動ポイント'],
     '배우 등록 신청하기':['Apply for actor registration','俳優登録を申請する'],
-    '제작사 공연을 업로드하세요. 공연 일시·장소·시간, 출연 배우와 제작진까지 입력하면 관리자 승인 후 공개됩니다.':['Upload a show. Enter the date, venue, time, cast, and crew — it will be published after admin approval.','公演をアップロードしてください。日時・場所・時間、出演俳優と制作陣まで入力すると、管理者の承認後に公開されます。'],
+    '제작사 공연을 업로드하세요. 공연 일시·장소·시간, 출연 배우와 제작진까지 입력하면 검토 없이 바로 등록됩니다.':['Upload a show. Enter the date, venue, time, cast, and crew — it will be published right away, with no review.','公演をアップロードしてください。日時・場所・時間、出演俳優と制作陣まで入力すると、審査なしですぐに公開されます。'],
     '로그인해주세요':['Please log in','ログインしてください'],
-    '공연 업로드는 제작사 회원만 신청할 수 있습니다. 신청한 공연은 관리자 승인 후 공개됩니다.':['Only production-company members can submit a show. Submitted shows are published after admin approval.','公演は制作会社会員のみ申請できます。申請した公演は管理者の承認後に公開されます。'],
+    '공연 업로드는 제작사 회원만 할 수 있습니다. 승인된 제작사가 올린 공연은 검토 없이 바로 등록됩니다.':['Only production-company members can upload a show. Shows from approved companies are published right away, with no review.','公演は制作会社会員のみ登録できます。承認された制作会社の公演は審査なしですぐに公開されます。'],
     '제작사 회원만 가능해요':['Production-company members only','制作会社会員のみ利用できます'],
     '공연 업로드는 제작사로 회원가입한 회원에게만 열려 있습니다.':['Show upload is open only to members who signed up as a production company.','公演アップロードは制作会社として登録した会員のみ利用できます。'],
     '회원가입':['Sign up','会員登録'],
@@ -480,7 +480,7 @@
     '분장':['Makeup','メイク'], '영상':['Video','映像'], '소품':['Props','小道具'],
     '무대감독':['Stage manager','舞台監督'], '기획':['Planning','企画'], '홍보·마케팅':['PR / Marketing','広報・マーケティング'],
     '기타 제작진':['Other crew','その他制作陣'], '기본 가격 (원)':['Base price (KRW)','基本料金（ウォン）'],
-    '등급별 가격':['Prices by grade','等級別料金'], '공연 등록 신청하기':['Submit show','公演登録を申請する'],
+    '등급별 가격':['Prices by grade','等級別料金'], '공연 등록하기':['Publish show','公演を登録する'], '수정 내용 등록하기':['Publish changes','修正内容を登録する'],
     '내 공연':['My shows','私の公演'], '등록 신청':['Applications','登録申請'],
     '아직 업로드한 공연이 없습니다.':['No shows uploaded yet.','まだアップロードした公演がありません。'],
     '영문 제목·시즌명 등':['English title, season name, etc.','英語タイトル・シーズン名など'],
@@ -505,7 +505,8 @@
     '한 줄에 하나씩 예: 조연출 홍길동':['One per line, e.g. Assistant director Hong Gil-dong','1行に1つずつ 例：演出助手 ホン・ギルドン'],
     '예: 90000':['e.g. 90000','例：90000'],
     '포인트':['Points','ポイント'], '제작사 · 내 공연':['My shows','私の公演'],
-    '제작사 회원만 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.':['Only production-company members can submit a show from Upload; it is published after admin approval.','制作会社会員のみUploadから公演を申請でき、管理者の承認後に公開されます。'],
+    '승인된 제작사가 올린 공연은 검토 없이 바로 등록됩니다.':['Shows uploaded by approved production companies are published right away, with no review.','承認された制作会社が登録した公演は、審査なしですぐに公開されます。'],
+    '제작사 승인이 끝나면 올린 공연이 검토 없이 바로 등록됩니다.':['Once your production company is approved, your shows will be published right away, with no review.','制作会社の承認が終われば、登録した公演は審査なしですぐに公開されます。'],
     '가입할 때 고른 작품·장르·배우와 찜·최애·관람·조회·검색 기록을 분석한 결과입니다. 메인 페이지 추천에 반영됩니다.':['Based on the works, genres, and actors you picked at signup, plus saves, favorites, viewing, browsing, and search history. It shapes recommendations on the home page.','登録時に選んだ作品・ジャンル・俳優と、保存・お気に入り・観覧・閲覧・検索記録を分析した結果です。メインページのおすすめに反映されます。'],
     '아직 취향 데이터가 없어요. 좋아하는 작품을 골라보세요.':['No taste data yet. Pick some works you like.','まだ好みデータがありません。好きな作品を選んでみてください。'],
     '아직 취향 데이터가 없어요. 좋아하는 작품을 고르거나, 찜·관람·검색 기록이 쌓이면 취향이 만들어져요.':['No taste data yet. Pick works you like, or your taste will form as saves, viewing, and search history build up.','まだ好みデータがありません。好きな作品を選ぶか、保存・観覧・検索記録が積み重なると好みが作られます。'],
@@ -1591,7 +1592,8 @@
     : isRookieActor(a) ? '<span class="student-badge rookie-badge">신인</span>' : '';
 
   // ---------- 제작사 공연 등록 신청 ----------
-  // 제작사 회원이 등록한 공연은 관리자 승인 후에만 공개 작품 목록에 들어갑니다.
+  // 승인된 제작사가 등록한 공연은 검토 없이 바로 공개 작품 목록에 들어갑니다.
+  // 제작사 승인 전 회원이 올린 공연은 pending으로 남아 공개되지 않습니다.
   // Supabase show_applications 테이블(schema-producer.sql)이 준비되면 서버가 원본이고,
   // 실행 전·오프라인에서는 이 브라우저(localStorage)에 저장해 동작합니다.
   let dbShowApplicationsCache = null;
@@ -1804,7 +1806,9 @@
       id: existing?.id || `show-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
       ownerId: existing?.ownerId || dbUserId() || '',
       ownerEmail: existing?.ownerEmail || user?.email || '',
-      status: 'pending', rejectionReason: '', reviewedAt: '',
+      // 승인된 제작사(또는 관리자)는 검토 없이 바로 등록(approved)됩니다.
+      status: (isAdminUser(user) || producerStatusOf(user) === 'approved') ? 'approved' : 'pending',
+      rejectionReason: '', reviewedAt: '',
       submittedAt: now, source: existing?.source || 'local', dbSubmitted: false
     });
     let dbOk = false;
@@ -1876,7 +1880,8 @@
   const producerStatusLabel = account => ({pending:'제작사 승인 검토 중',
     approved:'제작사 승인됨', rejected:'제작사 승인 반려'}[producerStatusOf(account)] || '');
   // 공연 업로드는 제작사로 회원가입한 회원에게만 보입니다(관리자 제외).
-  // 제작사 승인 검토 중이어도 가입 유형이 제작사면 보이고, 신청한 공연은 관리자 승인 후에만 공개됩니다.
+  // 제작사 승인 검토 중이어도 가입 유형이 제작사면 보입니다. 승인된 제작사가
+  // 올린 공연은 검토 없이 바로 등록되고, 승인 전에는 pending으로 공개되지 않습니다.
   const canUploadShow = (user = getUser()) => isProducerUser(user);
   const normalizeAccount = (account = {}) => ({
     id:'', name:'', nickname:'', email:'', password:'', passwordHash:'', role:'member', avatar:'',
@@ -9533,7 +9538,7 @@
       const decided = allShowApplications().filter(x => showApplicationStatus(x) !== 'pending');
       return `<section class="panel admin-panel"><div class="panel-head"><h2>제작사 공연 검토</h2>
         <span class="count">대기 ${pending.length}건</span></div>
-        <p class="panel-note">승인한 공연만 홈·장르·검색에 공개됩니다.${showApplicationsDbState === 'unavailable'
+        <p class="panel-note">승인된 제작사가 올린 공연은 검토 없이 바로 공개됩니다. 아래 대기 건은 제작사 승인 전이거나 이전에 접수된 공연이에요.${showApplicationsDbState === 'unavailable'
           ? ' 서버 공연 테이블이 아직 준비되지 않아 이 브라우저의 신청만 표시됩니다.' : ''}</p>
         ${pending.length ? pending.map(app => `<article class="admin-review-card">
           <div class="admin-review-main"><img src="${esc(app.poster || placeholderImage(app.title))}" alt="${esc(app.title)} 포스터">
@@ -10851,7 +10856,7 @@ ${parts}
       ${producer ? `<section class="panel producer-panel">
         <div class="panel-head"><div><p class="eyebrow">Producer</p><h2>${esc(user.companyName || displayNameOf(user))}</h2></div>
         ${producerStatusOf(user) ? `<span class="status-badge status-${producerStatusOf(user)}">${esc(producerStatusLabel(user))}</span>` : ''}</div>
-        <p class="panel-note">직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택할 수 있어요. 배우 모집 공고를 올리면 지원한 배우들과 이곳에서 소통할 수 있어요.</p>
+        <p class="panel-note">직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택할 수 있어요. 승인된 제작사가 올린 공연은 검토 없이 바로 등록됩니다. 배우 모집 공고를 올리면 지원한 배우들과 이곳에서 소통할 수 있어요.</p>
         <div class="complete-actions producer-panel-actions">
           <a class="btn btn-purple" href="upload.html">Upload · 공연 업로드</a>
           <a class="btn btn-ghost" href="actors.html">배우 찾아보기</a>
@@ -12000,7 +12005,7 @@ ${parts}
     const user = getUser();
     if (!user) return `<section class="panel producer-gate">
       <p class="eyebrow">Upload</p><h2>로그인해주세요</h2>
-      <p>공연 업로드는 제작사 회원만 신청할 수 있습니다. 신청한 공연은 관리자 승인 후 공개됩니다.</p>
+      <p>공연 업로드는 제작사 회원만 할 수 있습니다. 승인된 제작사가 올린 공연은 검토 없이 바로 등록됩니다.</p>
       <div class="complete-actions"><button class="btn btn-purple" type="button" id="uploadLoginBtn">로그인</button>
       <button class="btn btn-ghost" type="button" id="uploadSignupBtn">회원가입</button></div></section>`;
     if (!canUploadShow(user)) return `<section class="panel producer-gate">
@@ -12021,7 +12026,7 @@ ${parts}
         <p>${esc([formatShowDate(app.startDate), formatShowDate(app.endDate)].filter(Boolean).join(' ~ '))}
           ${app.performanceTime ? ` · ${esc(app.performanceTime)}` : ''}${app.venue ? ` · ${esc(app.venue)}` : ''}</p>
         ${app.cast?.length ? `<p>출연 ${app.cast.map(c => esc(c.name) + (c.role ? `(${esc(c.role)})` : '')).join(' · ')}</p>` : ''}
-        ${st === 'pending' ? '<p>관리자 승인 후 공연 목록·검색에 공개됩니다.</p>' : ''}
+        ${st === 'pending' ? '<p>아직 공개되지 않았어요. 제작사 승인이 끝나면 공연을 바로 등록할 수 있어요.</p>' : ''}
         ${st === 'rejected' ? `<p class="reject-reason">반려 사유: ${esc(app.rejectionReason || '사유가 입력되지 않았습니다.')}</p>` : ''}
       </div>
       <div class="producer-show-actions">
@@ -12038,7 +12043,7 @@ ${parts}
     return `<section class="panel producer-panel" id="producerPanel">
       <div class="panel-head"><div><p class="eyebrow">Upload</p><h2>내 공연</h2></div>
       ${st ? `<span class="status-badge status-${st}">${esc(producerStatusLabel(user))}</span>` : ''}</div>
-      <p class="panel-note">${user.companyName ? `${esc(user.companyName)}${user.companyContactName ? ` · 담당 ${esc(user.companyContactName)}` : ''} · ` : ''}제작사 회원만 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.</p>
+      <p class="panel-note">${user.companyName ? `${esc(user.companyName)}${user.companyContactName ? ` · 담당 ${esc(user.companyContactName)}` : ''} · ` : ''}${st === 'approved' || isAdminUser(user) ? '승인된 제작사가 올린 공연은 검토 없이 바로 등록됩니다.' : '제작사 승인이 끝나면 올린 공연이 검토 없이 바로 등록됩니다.'}</p>
       ${st === 'rejected' ? `<p class="reject-reason">제작사 신청이 반려됐어요${user.producerRejectReason ? `: ${esc(user.producerRejectReason)}` : ''}. 제작사 정보를 확인하고 다시 신청할 수 있어요.</p>
       <div class="complete-actions"><button class="btn btn-purple" type="button" id="producerReapplyBtn">제작사 다시 신청하기</button></div>` : ''}
       <div class="complete-actions producer-panel-actions">
@@ -12168,7 +12173,9 @@ ${parts}
         <div class="panel-head"><div><p class="eyebrow">Upload</p>
           <h2>${existing ? '공연 신청 수정' : '공연 업로드'}</h2></div>
           <span class="status-badge status-approved">${esc(producerStatusLabel(user) || '관리자')}</span></div>
-        <p class="panel-note">신청한 공연은 관리자 승인 후 홈·장르·검색에 공개됩니다.
+        <p class="panel-note">${producerStatusOf(user) === 'approved' || isAdminUser(user)
+          ? '등록하면 검토 없이 바로 홈·장르·검색에 공개됩니다.'
+          : '제작사 승인이 끝나면 등록한 공연이 검토 없이 바로 공개됩니다. 승인 전에는 공개되지 않아요.'}
           ${showApplicationsDbState === 'unavailable' ? '서버 공연 테이블이 아직 준비되지 않아 이 브라우저에 저장될 수 있어요.' : ''}</p>
 
         <h3 class="upload-section-title">공연 기본 정보</h3>
@@ -12284,7 +12291,7 @@ ${parts}
         <div class="register-actions">
           <a class="btn btn-ghost" href="mypage.html">마이페이지로</a>
           <button class="btn btn-purple" type="submit" id="upSubmitBtn">
-            ${existing ? '수정 내용 다시 신청하기' : '공연 등록 신청하기'}</button>
+            ${existing ? '수정 내용 등록하기' : '공연 등록하기'}</button>
         </div>
       </form>
       ${producerPanelHTML()}`;
@@ -12420,9 +12427,9 @@ ${parts}
         image: c.image || '', actorInfo: c.actorInfo || ''
       })).filter(c => c.name);
       form.dataset.submitting = '1';
-      const btn = $('#upSubmitBtn'); btn.disabled = true; btn.textContent = '신청 중…';
+      const btn = $('#upSubmitBtn'); btn.disabled = true; btn.textContent = '등록 중…';
       try {
-        const {dbOk, saved} = await submitShowApplication({
+        const {dbOk, saved, application} = await submitShowApplication({
           title, subtitle: val('#upSubtitle'), type: val('#upType'), genre: val('#upGenre'),
           subGenre: $$('input[name="upSubGenre"]:checked', form).map(x => x.value),
           startDate, endDate, performanceTime: val('#upPerformanceTime'),
@@ -12436,9 +12443,11 @@ ${parts}
           contactPhone: formatPhone(val('#upContactPhone')), contactEmail, credits
         }, existing);
         if (!saved) { err.textContent = '저장 공간이 부족합니다. 포스터를 더 작은 파일로 바꿔주세요.'; return; }
-        toast(dbOk || !dbLoggedIn()
-          ? '공연 등록 신청이 접수됐습니다. 관리자 승인 후 공개됩니다.'
-          : '공연 신청이 이 브라우저에 저장됐습니다. 서버 연결 후 관리자페이지에 표시됩니다.');
+        toast(!(dbOk || !dbLoggedIn())
+          ? '공연이 이 브라우저에 저장됐습니다. 서버 연결 후 표시됩니다.'
+          : application?.status === 'approved'
+            ? '공연이 바로 등록됐습니다. 홈·장르·검색에서 확인할 수 있어요.'
+            : '공연이 접수됐습니다. 제작사 승인이 끝나면 바로 등록할 수 있어요.');
         history.replaceState(null, '', 'upload.html');
         renderUploadPage();
         window.scrollTo({top:0, behavior:'smooth'});
@@ -14075,7 +14084,7 @@ ${parts}
         ['내 배우 등록 상태 알려줘', '회원가입 어떻게 해?', '문의 어떻게 해?']);
     }
     if (/공연\s*(업로드|등록|올리)|업로드.*공연|upload/.test(q)) {
-      return answer('공연 업로드는 제작사로 회원가입한 회원만 신청할 수 있어요. 제작사 회원이면 마이페이지에 Upload가 보이고, 거기서 공연 일시·장소·출연 배우·제작진·포스터를 입력하면 관리자 승인 후 공개돼요.',
+      return answer('공연 업로드는 제작사로 회원가입한 회원만 신청할 수 있어요. 제작사 회원이면 마이페이지에 Upload가 보이고, 거기서 공연 일시·장소·출연 배우·제작진·포스터를 입력하면, 승인된 제작사는 검토 없이 바로 등록돼요.',
         ['내 공연 신청 상태 알려줘', '회원가입 어떻게 해?', '문의 어떻게 해?']);
     }
     if (/후원/.test(q)) {
