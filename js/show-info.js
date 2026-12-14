@@ -3817,5 +3817,29 @@ window.SCENEUP_SHOW_INFO = {
  },
  "the-priests-2015": {
   "gallery": [{"src": "assets/gallery-the-priests-2015-1.jpg", "caption": "어두운 골목에서 검은 사제복의 최부제가 서 있고, 김신부는 옆에 앉아 담배를 피우며 그를 바라본다."}, {"src": "assets/gallery-the-priests-2015-2.jpg", "caption": "교복 차림 영신의 이마와 뺨에 상처가 난 채 어둠 속에서 멍하니 앞을 응시하고 있다."}, {"src": "assets/gallery-the-priests-2015-3.jpg", "caption": "사제복 칼라를 한 최부제가 땀에 젖은 얼굴로 긴장한 채 어둠 속을 바라보고 있다."}]
+ },
+ "oasis-2002": {
+  "gallery": [{"src": "assets/gallery-oasis-2002-1.jpg", "caption": "지하철 승강장에서 설경구가 문소리를 업고 환하게 웃고 있다."}, {"src": "assets/gallery-oasis-2002-2.jpg", "caption": "좁은 집 안에서 설경구가 대야에 빨래를 하며 웃는 문소리를 바라보고 있다."}, {"src": "assets/gallery-oasis-2002-3.jpg", "caption": "거리의 차들 사이에서 설경구가 문소리를 품에 안아 들고 웃고 있다."}]
+ },
+ "radio-star-2006": {
+  "gallery": [{"src": "assets/gallery-radio-star-2006-1.jpg", "caption": "라디오 방송국 스튜디오에서 헤드폰을 쓴 안성기와 박중훈이 사연을 읽으며 함께 웃고 있다."}, {"src": "assets/gallery-radio-star-2006-2.jpg", "caption": "방송국 사무실에서 원고를 든 안성기가 동료들과 함께 환하게 웃고 있다."}, {"src": "assets/gallery-radio-star-2006-3.jpg", "caption": "비에 젖은 안성기와 박중훈이 우산 아래에서 서로를 보며 웃고 있다."}]
+ },
+ "bittersweet-life-2005": {
+  "gallery": [{"src": "assets/gallery-bittersweet-life-2005-1.jpg", "caption": "젖은 머리의 선우(이병헌)가 불붙은 물건을 들어 올리며 조직원들과 대치하고 있다."}, {"src": "assets/gallery-bittersweet-life-2005-2.jpg", "caption": "희수(신민아)와 선우(이병헌)가 실내 복도에서 굳은 표정으로 나란히 서 있다."}, {"src": "assets/gallery-bittersweet-life-2005-3.jpg", "caption": "얼굴에 피가 묻은 선우(이병헌)가 상대에게 권총을 겨누고 있다."}]
+ },
+ "yellow-sea-2010": {
+  "gallery": [{"src": "assets/gallery-yellow-sea-2010-1.jpg", "caption": "구남(하정우)이 밤거리에서 아내의 사진을 내밀며 사람을 찾고 있다."}, {"src": "assets/gallery-yellow-sea-2010-2.jpg", "caption": "구남(하정우)이 경찰차가 지나는 밤의 교차로를 가로질러 달리고 있다."}, {"src": "assets/gallery-yellow-sea-2010-3.jpg", "caption": "초록 모자를 쓴 구남(하정우)이 거리에서 뒤를 돌아보며 놀란 표정을 짓고 있다."}]
+ },
+ "sea-fog-2014": {
+  "gallery": [{"src": "assets/gallery-sea-fog-2014-1.jpg", "caption": "전진호 선원 여섯 명이 갑판의 밧줄과 어구 사이에 앉고 서서 카메라 쪽을 바라보고 있다."}, {"src": "assets/gallery-sea-fog-2014-2.jpg", "caption": "비가 쏟아지는 밤, 밀항자들이 배 난간을 넘어 전진호로 옮겨 타고 있다."}, {"src": "assets/gallery-sea-fog-2014-3.jpg", "caption": "홍매(한예리)가 갑판 나무 바닥에 엎드려 두 손을 모으고 눈을 감고 있다."}]
+ },
+ "unbowed-2012": {
+  "gallery": [{"src": "assets/gallery-unbowed-2012-1.jpg", "caption": "김경호 교수(안성기)가 수의를 입고 법정에서 두꺼운 책을 들어 보이며 변론하고 있다."}, {"src": "assets/gallery-unbowed-2012-2.jpg", "caption": "박준 변호사(박원상)가 법원 앞에서 기자들의 마이크와 카메라에 둘러싸여 말하고 있다."}, {"src": "assets/gallery-unbowed-2012-3.jpg", "caption": "판사가 법복을 입고 재판석에 앉아 서류를 내려다보고 있다."}]
+ },
+ "berlin-file-2013": {
+  "gallery": [{"src": "assets/gallery-berlin-file-2013-1.jpg", "caption": "표종성(하정우)이 베를린 거리 한복판에서 두 손으로 권총을 겨누고 있다."}, {"src": "assets/gallery-berlin-file-2013-2.jpg", "caption": "련정희(전지현)의 불안한 얼굴이 유리창에 비친 거리 풍경과 겹쳐 보인다."}, {"src": "assets/gallery-berlin-file-2013-3.jpg", "caption": "동명수(류승범)가 권총을 든 채 낡은 목조 건물 안 기둥 뒤에 몸을 숨기고 있다."}]
+ },
+ "saw-the-devil-2010": {
+  "gallery": [{"src": "assets/gallery-saw-the-devil-2010-1.jpg", "caption": "피가 튄 얼굴의 장경철(최민식)이 어둠 속에서 고개를 숙인 채 날카롭게 노려보고 있다."}, {"src": "assets/gallery-saw-the-devil-2010-2.jpg", "caption": "팔에 깁스를 한 장경철(최민식)이 녹색 타일 벽의 병원에서 휠체어에 앉아 앞사람을 올려다보고 있다."}, {"src": "assets/gallery-saw-the-devil-2010-3.jpg", "caption": "김수현(이병헌)이 밤의 어둠 속에서 피투성이가 된 장경철(최민식)과 얼굴을 마주하고 있다."}]
  }
 };
