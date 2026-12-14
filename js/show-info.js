@@ -3281,5 +3281,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "seopyeonje-2026": {
   "gallery": [{"src": "assets/gallery-seopyeonje-2026-1.jpg", "caption": "붉게 물든 산 배경 아래 흰 옷의 송화가 탁자 위에 앉아 눈을 감고 소리를 내는 장면"}, {"src": "assets/gallery-seopyeonje-2026-2.jpg", "caption": "흰 한복 차림의 송화가 북을 앞에 두고 앉아 노래하고 뒤로 두 인물이 북과 함께 앉은 장면"}, {"src": "assets/gallery-seopyeonje-2026-3.jpg", "caption": "푸른 조명과 한 줄기 빛 아래 탁자를 중심으로 출연진 전원이 서 있는 서편제 무대 전경"}]
+ },
+ "oedipus-2026": {
+  "gallery": [{"src": "assets/gallery-oedipus-2026-1.jpg", "caption": "어두운 신전 같은 무대에서 긴 코트의 오이디푸스와 지팡이를 든 예언자가 멀리 떨어져 마주 선 장면"}, {"src": "assets/gallery-oedipus-2026-2.jpg", "caption": "회색 로브 차림의 두 인물이 무릎을 꿇고 얼굴을 마주한 채 대화하고 한 인물이 뒤에서 지켜보는 장면"}, {"src": "assets/gallery-oedipus-2026-3.jpg", "caption": "붉은 막 앞에 그림자가 드리운 채 오이디푸스가 두 손을 들어 올리며 절규하는 장면"}]
+ },
+ "turandot-2026": {
+  "gallery": [{"src": "assets/gallery-turandot-2026-1.jpg", "caption": "푸른 조명 아래 높은 탑 위의 투란도트를 올려다보며 앙상블이 팔을 펼친 가운데 칼라프가 서 있는 장면"}, {"src": "assets/gallery-turandot-2026-2.jpg", "caption": "보랏빛 계단 조명 앞에서 은빛 드레스의 투란도트가 무릎을 꿇고 가슴에 손을 얹은 장면"}, {"src": "assets/gallery-turandot-2026-3.jpg", "caption": "붉은 드레스의 투란도트가 계단 위 높은 단에 서고 궁정 사람들이 양쪽에서 팔을 들어 올린 무대 전경"}]
+ },
+ "iron-mask-2018": {
+  "gallery": [{"src": "assets/gallery-iron-mask-2018-1.jpg", "caption": "태양 모양 가면을 쓴 루이가 화려한 궁정 무도회에서 귀족들 사이에서 팔을 펼친 장면"}, {"src": "assets/gallery-iron-mask-2018-2.jpg", "caption": "금실 자수가 화려한 파란 궁정복 차림의 인물이 두 팔을 벌리고 노래하는 장면"}, {"src": "assets/gallery-iron-mask-2018-3.jpg", "caption": "어두운 무대에서 총사 복장의 네 남자가 나란히 서서 함께 노래하는 장면"}]
+ },
+ "hairspray-2007": {
+  "gallery": [{"src": "assets/gallery-hairspray-2007-1.jpg", "caption": "붉은 드레스의 에드나가 반짝이는 계단 위에서 양쪽 남자들의 부축을 받으며 웃는 장면"}, {"src": "assets/gallery-hairspray-2007-2.jpg", "caption": "분홍 원피스의 트레이시가 씨위드와 페니 사이에서 팔을 벌리고 춤추는 장면"}, {"src": "assets/gallery-hairspray-2007-3.jpg", "caption": "화려한 드레스와 정장 차림의 출연진들이 무대에 모여 피날레를 장식하는 장면"}]
+ },
+ "hedwig-2024": {
+  "gallery": [{"src": "assets/gallery-hedwig-2024-1.jpg", "caption": "붉은 애니메이션 영상이 펼쳐진 무대 중앙에 금발 가발을 쓴 헤드윅이 앉아 노래하고 양옆에 밴드가 연주하는 장면"}, {"src": "assets/gallery-hedwig-2024-2.jpg", "caption": "황금빛 조명 아래 헤드윅이 한 팔을 높이 들고 마이크를 잡고 노래하며 뒤에서 밴드가 연주하는 장면"}, {"src": "assets/gallery-hedwig-2024-3.jpg", "caption": "주황빛 곱슬 가발과 파란 레이스 의상을 입은 헤드윅이 마이크를 들고 노래하는 클로즈업 장면"}]
+ },
+ "les-miserables-2023": {
+  "gallery": [{"src": "assets/gallery-les-miserables-2023-1.jpg", "caption": "카페 뮈쟁 간판 앞 무대에서 혁명을 꿈꾸는 청년들이 모여 두 사람이 악수하는 장면"}, {"src": "assets/gallery-les-miserables-2023-2.jpg", "caption": "연기와 푸른 조명 속 바리케이드 위에서 붉은 깃발을 높이 흔들며 싸우는 혁명군의 장면"}, {"src": "assets/gallery-les-miserables-2023-3.jpg", "caption": "붉은 깃발 아래 앙상블 전원이 무대에 모여 함께 노래하는 웅장한 군중 장면"}]
  }
 };
