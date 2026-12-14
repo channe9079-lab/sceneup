@@ -2947,5 +2947,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "evita-2025": {
   "gallery": [{"src": "assets/gallery-evita-2025-1.jpg", "caption": "에바 페론이 후안 페론과 함께 발코니에서 군중을 향해 노래하고 있어요."}, {"src": "assets/gallery-evita-2025-2.jpg", "caption": "꽃을 든 군중에게 둘러싸여 높이 들어 올려진 에바 페론의 모습이에요."}, {"src": "assets/gallery-evita-2025-3.jpg", "caption": "보랏빛 조명 아래 앙상블이 역동적인 군무를 펼치는 장면이에요."}]
+ },
+ "doctor-dolittle-2026": {
+  "gallery": [{"src": "assets/gallery-doctor-dolittle-2026-1.jpg", "caption": "큰 창이 있는 두리틀의 집 무대에서 배우들이 함께 연기하는 장면"}, {"src": "assets/gallery-doctor-dolittle-2026-2.jpg", "caption": "바다를 배경으로 배 갑판 구조물에 선 두리틀과 일행"}, {"src": "assets/gallery-doctor-dolittle-2026-3.jpg", "caption": "보랏빛 숲속에서 기린·코끼리·하마 등 동물들과 마주한 두리틀"}]
+ },
+ "william-williams-2026": {
+  "gallery": [{"src": "assets/gallery-william-williams-2026-1.jpg", "caption": "지팡이를 짚고 의자에 앉은 윌리엄 사무엘 아일랜드(원종환) 캐릭터 사진"}, {"src": "assets/gallery-william-williams-2026-2.jpg", "caption": "검은 모자를 들고 의자에 앉은 미지의 신사 H(박민성) 캐릭터 사진"}, {"src": "assets/gallery-william-williams-2026-3.jpg", "caption": "투구와 원고를 앞에 두고 턱을 괸 윌리엄 헨리 아일랜드(이진우) 캐릭터 사진"}]
  }
 };

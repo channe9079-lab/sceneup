@@ -20990,6 +20990,211 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "The First Ride",
       "title": "퍼스트 라이드"
+    },
+    {
+      "cast": [
+        "김병철",
+        "송지효",
+        "김히어라"
+      ],
+      "desc": "교회의 구원자를 둘러싼 의심과 진실.",
+      "director": "신준",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "the-favor-2025",
+      "linkUrl": "",
+      "long": "한 교회를 중심으로 벌어지는 사건과 구원자를 둘러싼 의심을 그린 미스터리 스릴러입니다. 신준 감독이 연출하고 김병철·송지효·김히어라가 출연했습니다.",
+      "poster": "assets/movie-the-favor-2025.jpg",
+      "releaseDate": "2025.11.05",
+      "runtime": "103분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "The Favor",
+      "title": "구원자"
+    },
+    {
+      "cast": [
+        "신시아 에리보",
+        "아리아나 그란데",
+        "조너선 베일리",
+        "제프 골드블룸"
+      ],
+      "desc": "엘파바와 글린다, 우정의 마지막 장.",
+      "director": "존 M. 추",
+      "genre": "fantasy",
+      "genreLabel": "판타지 · 뮤지컬",
+      "grade": "전체관람가",
+      "id": "wicked-for-good-2025",
+      "linkUrl": "",
+      "long": "오즈의 마녀 엘파바와 글린다의 이야기가 절정으로 치닫는 뮤지컬 판타지 후편입니다. 존 M. 추 감독이 연출하고 신시아 에리보·아리아나 그란데가 출연했습니다.",
+      "poster": "assets/movie-wicked-for-good-2025.jpg",
+      "releaseDate": "2025.11.19",
+      "runtime": "137분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "family"
+      ],
+      "subtitle": "Wicked: For Good",
+      "title": "위키드: 포 굿"
+    },
+    {
+      "cast": [
+        "지니퍼 굿윈",
+        "제이슨 베이트먼",
+        "키 호이 콴",
+        "포춘 페임스터"
+      ],
+      "desc": "주디와 닉이 다시 뭉친 동물 도시 수사극.",
+      "director": "재러드 부시, 바이런 하워드",
+      "genre": "comedy",
+      "genreLabel": "애니메이션 · 코미디",
+      "grade": "전체관람가",
+      "id": "zootopia-2-2025",
+      "linkUrl": "",
+      "long": "토끼 경찰 주디와 여우 닉이 새로운 사건을 쫓는 애니메이션 속편입니다. 재러드 부시·바이런 하워드 감독이 연출하고 지니퍼 굿윈·제이슨 베이트먼이 목소리로 출연했습니다.",
+      "poster": "assets/movie-zootopia-2-2025.jpg",
+      "releaseDate": "2025.11.26",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "mystery"
+      ],
+      "subtitle": "Zootopia 2",
+      "title": "주토피아 2"
+    },
+    {
+      "cast": [
+        "하정우",
+        "공효진",
+        "김동욱",
+        "이하늬"
+      ],
+      "desc": "윗집 부부와의 저녁 식사가 불러온 소동.",
+      "director": "하정우",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "the-people-upstairs-2025",
+      "linkUrl": "",
+      "long": "층간소음으로 얽힌 아래층 부부와 윗집 부부의 저녁 식사를 그린 코미디입니다. 하정우 감독이 연출하고 하정우·공효진·김동욱·이하늬가 출연했습니다.",
+      "poster": "assets/movie-the-people-upstairs-2025.jpg",
+      "releaseDate": "2025.12.03",
+      "runtime": "107분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "healing"
+      ],
+      "subtitle": "The People Upstairs",
+      "title": "윗집 사람들"
+    },
+    {
+      "cast": [
+        "허성태",
+        "조복래",
+        "서민주",
+        "차순배"
+      ],
+      "desc": "정보원과 형사의 좌충우돌 공조 수사.",
+      "director": "김석",
+      "genre": "comedy",
+      "genreLabel": "액션 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "the-informant-2025",
+      "linkUrl": "",
+      "long": "경찰 정보원과 형사가 얽히며 벌어지는 액션 코미디입니다. 김석 감독이 연출하고 허성태·조복래·서민주·차순배가 출연했습니다.",
+      "poster": "assets/movie-the-informant-2025.jpg",
+      "releaseDate": "2025.12.03",
+      "runtime": "102분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "The Informant",
+      "title": "정보원"
+    },
+    {
+      "cast": [
+        "샘 워딩턴",
+        "조 샐다나",
+        "시고니 위버",
+        "스티븐 랭"
+      ],
+      "desc": "불의 부족과 마주한 설리 가족의 여정.",
+      "director": "제임스 카메론",
+      "genre": "fantasy",
+      "genreLabel": "SF · 판타지",
+      "grade": "",
+      "id": "avatar-fire-and-ash-2025",
+      "linkUrl": "",
+      "long": "판도라에서 불과 재의 부족과 마주하게 된 설리 가족의 이야기를 그린 SF 판타지입니다. 제임스 카메론 감독이 연출하고 샘 워딩턴·조 샐다나·시고니 위버가 출연했습니다.",
+      "poster": "assets/movie-avatar-fire-and-ash-2025.jpg",
+      "releaseDate": "2025.12.17",
+      "runtime": "197분",
+      "status": "상영 종료",
+      "subGenre": [
+        "sf",
+        "action"
+      ],
+      "subtitle": "Avatar: Fire and Ash",
+      "title": "아바타: 불과 재"
+    },
+    {
+      "cast": [
+        "추영우",
+        "신시아",
+        "조유정",
+        "진호은"
+      ],
+      "desc": "매일 기억이 사라지는 소녀와의 사랑.",
+      "director": "김혜영",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 드라마",
+      "grade": "",
+      "id": "even-if-this-love-disappears-tonight-2025",
+      "linkUrl": "",
+      "long": "자고 일어나면 전날의 기억이 사라지는 소녀와 그녀를 사랑하는 소년의 이야기를 그린 로맨스입니다. 김혜영 감독이 연출하고 추영우·신시아가 출연했습니다.",
+      "poster": "assets/movie-even-if-this-love-disappears-tonight-2025.jpg",
+      "releaseDate": "2025.12.24",
+      "runtime": "106분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "family"
+      ],
+      "subtitle": "Even If This Love Disappears Tonight",
+      "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도"
+    },
+    {
+      "cast": [
+        "구교환",
+        "문가영"
+      ],
+      "desc": "헤어진 연인이 다시 마주한 어느 날.",
+      "director": "김도영",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "once-we-were-us-2025",
+      "linkUrl": "",
+      "long": "오랜 시간이 지나 우연히 다시 만난 옛 연인의 이야기를 그린 로맨스입니다. 김도영 감독이 연출하고 구교환·문가영이 출연했습니다.",
+      "poster": "assets/movie-once-we-were-us-2025.jpg",
+      "releaseDate": "2025.12.31",
+      "runtime": "114분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "modern"
+      ],
+      "subtitle": "Once We Were Us",
+      "title": "만약에 우리"
     }
   ],
   "actors": [
