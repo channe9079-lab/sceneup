@@ -19153,6 +19153,167 @@ ${parts}
     }
     return null;
   }
+  // ---------- AI 강화 (2026-12-14 10:09 실행): 나이차·내일 생일·유형별 러닝타임 최상급·무대인사·캐스팅 변경 환불·취업 공감·분야 한정 배우·영어 유사작/무료 ----------
+  function aiCycloneAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const work = works.length === 1 ? works[0] : null;
+    const actors = aiFindActorsInQuery(compact);
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const lightCards = () => byRank(live().filter(w =>
+      w.genre === 'comedy' || (w.subGenre || []).includes('healing')))
+      .slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w)));
+
+    // 두 배우 나이차·데뷔 연차: "조승우랑 김준수 나이차 몇 살이야" (기존엔 한 명 나이만 답하던 것 수정)
+    if (actors.length >= 2 && /(나이차|나이\s*차이|몇\s*살\s*차이|연령\s*차이)/.test(q)) {
+      const [a, b] = actors.slice(0, 2);
+      const ageA = aiActorAge(a), ageB = aiActorAge(b);
+      if (ageA == null || ageB == null) return {text: `한쪽 나이 정보가 등록돼 있지 않아 나이차를 정확히 말하기 어려워요.\n· ${a.name}: ${ageA != null ? ageA + '세' : '나이 정보 없음'}\n· ${b.name}: ${ageB != null ? ageB + '세' : '나이 정보 없음'}`,
+        cards: [a, b].map(x => aiActorCard(x, aiActorAge(x) != null ? `${aiActorAge(x)}세` : '')), chips: ['인기 배우 보여줘']};
+      const diff = Math.abs(ageA - ageB);
+      const older = ageA === ageB ? null : (ageA > ageB ? a : b);
+      return {text: diff === 0
+          ? `${a.name} 배우와 ${b.name} 배우는 둘 다 만 ${ageA}세로 동갑이에요.`
+          : `${a.name} 배우는 만 ${ageA}세, ${b.name} 배우는 만 ${ageB}세라 차이는 ${diff}세예요. ${older.name} 배우가 ${diff}살 연상이에요.`,
+        cards: [a, b].map(x => aiActorCard(x, `만 ${aiActorAge(x)}세`)),
+        chips: [`${a.name} 필모그래피`, `${b.name} 필모그래피`]};
+    }
+    if (actors.length >= 2 && /(데뷔|경력)/.test(q) && /(차이|몇\s*년\s*차)/.test(q)) {
+      const [a, b] = actors.slice(0, 2);
+      const yearOf = x => Number((String(x.debut || '').match(/(19|20)\d{2}/) || [])[0]) || 0;
+      const yearA = yearOf(a), yearB = yearOf(b);
+      if (!yearA || !yearB) return {text: `한쪽 데뷔 정보가 등록돼 있지 않아 연차를 정확히 말하기 어려워요.\n· ${a.name}: ${a.debut || '데뷔 정보 없음'}\n· ${b.name}: ${b.debut || '데뷔 정보 없음'}`,
+        cards: [a, b].map(x => aiActorCard(x, x.debut || '')), chips: ['인기 배우 보여줘']};
+      const diff = Math.abs(yearA - yearB);
+      const earlier = yearA === yearB ? null : (yearA < yearB ? a : b);
+      return {text: diff === 0
+          ? `${a.name} 배우와 ${b.name} 배우는 둘 다 ${yearA}년에 데뷔한 것으로 등록돼 있어요.`
+          : `${a.name} 배우는 ${yearA}년, ${b.name} 배우는 ${yearB}년 데뷔로 등록돼 있어 ${diff}년 차이예요. ${earlier.name} 배우가 먼저 데뷔했어요.`,
+        cards: [a, b].map(x => aiActorCard(x, x.debut || '')),
+        chips: [`${a.name} 필모그래피`, `${b.name} 필모그래피`]};
+    }
+
+    // 내일·모레·어제 생일 배우: "내일 생일인 배우" (기존엔 기념일 추천으로 오인하던 것 수정)
+    if (!actors.length && /생일/.test(q) && /(내일|모레|어제)/.test(q) && /(배우|누구)/.test(q)) {
+      const label = /모레/.test(q) ? '모레' : /어제/.test(q) ? '어제' : '내일';
+      const offset = label === '모레' ? 2 : label === '어제' ? -1 : 1;
+      const target = new Date(); target.setDate(target.getDate() + offset);
+      const month = target.getMonth() + 1, day = target.getDate();
+      const pool = allActors().filter(a => {
+        const m = String(a.birthdate || a.birth || '').match(/(\d{4})(?:년|-)\s*(\d{1,2})(?:월|-)\s*(\d{1,2})/);
+        return m && Number(m[2]) === month && Number(m[3]) === day;
+      });
+      if (pool.length) return {text: `${label}(${month}월 ${day}일) 생일인 배우가 ${pool.length}명 있어요. ${pool.slice(0, 4).map(a => a.name).join(', ')}${pool.length > 4 ? ' 같은 분들이에요.' : ' 배우예요.'}`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, `${month}월 ${day}일 생일`)),
+        chips: ['오늘 생일인 배우', '이번 주 생일인 배우']};
+      return {text: `${label}(${month}월 ${day}일) 생일인 배우로 등록된 분은 찾지 못했어요. 생일 정보가 등록된 배우 기준이에요.`,
+        cards: [], chips: ['오늘 생일인 배우', '이번 주 생일인 배우']};
+    }
+
+    // 유형 한정 러닝타임 최상급: "영화 중 러닝타임 가장 긴 거" (기존엔 공연으로 답하던 것 수정)
+    const typeMatch = q.match(/(영화|뮤지컬|연극)/);
+    if (!work && typeMatch && /(러닝타임|상영\s*시간|공연\s*시간)/.test(q)
+      && /(가장|제일)/.test(q) && /(긴|길|짧은|짧)/.test(q)) {
+      const type = typeMatch[1];
+      const runtimeOf = w => Number((String(w.runtime || '').match(/(\d+)\s*분/) || [])[1]) || 0;
+      const longest = /(긴|길)/.test(q) && !/짧/.test(q);
+      const pool = live().filter(w => w.type === type && runtimeOf(w) > 0)
+        .sort((a, b) => longest ? runtimeOf(b) - runtimeOf(a) : runtimeOf(a) - runtimeOf(b));
+      if (pool.length) return {text: `지금 볼 수 있는 ${type} 중 러닝타임이 가장 ${longest ? '긴' : '짧은'} 건 '${pool[0].title}'이에요. (${runtimeOf(pool[0])}분) 씬업에 등록된 러닝타임 기준이에요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `${runtimeOf(w)}분`)),
+        chips: [`${type} 추천해줘`, '이번 주말 공연']};
+    }
+
+    // 무대인사·관객과의 대화: 일정 미등록 정직 안내
+    if (/(무대\s*인사|관객과의\s*대화|stage\s*greeting|audience\s*talk)/.test(q)) {
+      if (/stage\s*greeting|audience\s*talk/.test(q)) return {text: 'Stage greetings and audience talks are not listed on scene up yet, since they depend on the date and cast. Please check the booking page notice for the exact schedule.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : aiPopularCards([], 3),
+        chips: ['shows this weekend', 'recommend a musical']};
+      return {text: work
+          ? `'${work.title}' 무대인사·관객과의 대화 일정은 씬업에 따로 등록돼 있지 않아요. 날짜와 캐스팅마다 달라서 예매처 공지에서 확인해줘요.`
+          : '무대인사·관객과의 대화 일정은 작품과 날짜마다 달라서 씬업에 따로 등록돼 있지 않아요. 보고 싶은 작품명을 말해주면 공연 기간과 예매 링크는 찾아드릴게요.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['이번 주말 공연', '인기 공연 보여줘']};
+    }
+
+    // 캐스팅 변경 시 환불: 캐스팅 추천으로 오인하지 않고 예매처 규정 안내
+    if (((/(캐스팅|출연\s*배우|배우)/.test(q) && /(바뀌|변경|교체|대체)/.test(q))
+        || /(환불|취소)/.test(q) && /(캐스팅|배우\s*변경)/.test(q))
+      && /(환불|취소|돌려|돈)/.test(q)) {
+      return {text: work
+          ? `'${work.title}' 캐스팅이 바뀌었을 때 환불·취소가 되는지는 씬업에 등록돼 있지 않아요. 작품과 예매처 규정마다 달라서, 실제 예매한 예매처 공지와 취소 수수료 안내를 먼저 확인해줘요.`
+          : '캐스팅이 바뀌었을 때 환불·취소가 되는지는 작품과 예매처 규정마다 달라서 씬업에서 확정해 말하기 어려워요. 실제 예매한 예매처 공지와 취소 수수료 안내를 먼저 확인해줘요.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['예매 취소 수수료 얼마야', '이번 주말 공연']};
+    }
+
+    // 분야 한정 배우: "뮤지컬만 하는 배우", "영화에만 나온 배우 몇 명이야" (프로필 역할 표기 기준)
+    const onlyField = q.match(/(뮤지컬|연극|영화)(에만|만)\s*(나온|출연한|출연하는|하는)?\s*배우/);
+    if (onlyField && !actors.length) {
+      const field = onlyField[1];
+      const others = ['뮤지컬', '연극', '영화', '드라마'].filter(f => f !== field);
+      const pool = allActors().filter(a => String(a.role || '').includes(field)
+        && !others.some(f => String(a.role || '').includes(f)))
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      if (pool.length) return {text: `프로필 역할 표기 기준으로 ${field} 배우로만 등록된 분이 ${pool.length}명이에요. ${pool.slice(0, 4).map(a => a.name).join(', ')} 같은 분들이에요. 다른 분야 출연이 프로필에 적히지 않은 경우도 있을 수 있어요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, a.role || '')),
+        chips: ['인기 배우 보여줘', `${field} 추천해줘`]};
+      return {text: `프로필 역할 표기 기준으로 ${field} 배우로만 등록된 분은 찾지 못했어요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+
+    // 취업 걱정·혼밥 공감: 추천으로 흘리지 않고 먼저 공감
+    if (/(job\s*hunting|looking\s*for\s*a\s*job|unemployed)/.test(q)) {
+      return {text: 'Job hunting can wear you down. Take a breather first — here are some light, easy picks for when you want a break.',
+        cards: lightCards(), chips: ['recommend a musical', 'shows this weekend']};
+    }
+    if (/(취업|구직|취준)/.test(q) && /(걱정|힘들|불안|스트레스|안\s*돼|못|막막|준비)/.test(q)) {
+      return {text: '취업 걱정되면 마음이 계속 무겁죠. 오늘은 잠깐 머리 식히면서 볼 수 있는, 가볍게 웃거나 마음이 풀리는 작품으로 골라봤어요. 천천히 가도 돼요.',
+        cards: lightCards(), chips: ['코미디 추천해줘', '이번 주말 공연']};
+    }
+    if (/혼밥/.test(q) && !work) {
+      return {text: '혼밥도 나쁘지 않죠. 맛있게 먹고 나서 가볍게 볼 수 있는 작품으로 골라봤어요. 혼자 봐도 편한 쪽이에요.',
+        cards: lightCards(), chips: ['혼자 볼 공연 추천해줘', '코미디 추천해줘']};
+    }
+
+    // 영어 무료 공연: "free shows" (기존엔 일반 추천으로 답하던 것 수정)
+    if (/\bfree\b/.test(q) && /(show|musical|play|movie|ticket|performance)/.test(q)) {
+      const explicitFree = aiAllWorks().filter(w => {
+        const prices = ((SHOW_INFO[w.id] || {}).prices || []).map(p => Number(p.price));
+        return prices.length && prices.every(p => p === 0);
+      });
+      if (explicitFree.length) return {text: 'Yes, these are listed as free on scene up.',
+        cards: explicitFree.slice(0, 3).map(w => aiWorkCard(w, 'free')), chips: ['shows this weekend']};
+      const cheapest = live().filter(w => aiMinPrice(w) > 0)
+        .sort((a, b) => aiMinPrice(a) - aiMinPrice(b)).slice(0, 3);
+      return {text: 'No shows are listed as free on scene up yet. A missing price does not mean free, so here are the most affordable ones you can catch now instead.',
+        cards: cheapest.map(w => aiWorkCard(w, `from ${Number(aiMinPrice(w)).toLocaleString('ko-KR')}원`)),
+        chips: ['cheapest musical', 'shows this weekend']};
+    }
+
+    // 영어 유사작: "similar to Rebecca", "shows like Chicago"
+    const enWork = aiAllWorks().find(w => {
+      const sub = String(w.subtitle || '').toLowerCase().trim();
+      return sub.length >= 3 && /^[a-z0-9][a-z0-9 ]*$/.test(sub)
+        && new RegExp(`(^|[^a-z])${sub}([^a-z]|$)`).test(q);
+    }) || null;
+    const similarBase = enWork || work;
+    if (similarBase && /(similar\s*to|shows?\s*like|musicals?\s*like|plays?\s*like|movies?\s*like|something\s*like)/.test(q)) {
+      const subIds = new Set(similarBase.subGenre || []);
+      const similar = live().filter(w => w.id !== similarBase.id)
+        .map(w => ({w, score: (w.genre === similarBase.genre ? 2 : 0)
+          + (w.type === similarBase.type ? 1 : 0)
+          + (w.subGenre || []).filter(id => subIds.has(id)).length * 2}))
+        .filter(x => x.score >= 3)
+        .sort((a, b) => b.score - a.score || (a.w.rank || 99) - (b.w.rank || 99))
+        .map(x => x.w).slice(0, 3);
+      if (similar.length) return {text: `If you liked '${similarBase.title}', try these. I picked ones with a similar mood and genre that you can catch now.`,
+        cards: similar.map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['shows this weekend', 'cheapest musical']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -19169,6 +19330,8 @@ ${parts}
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const cycloneAnswer = aiCycloneAnswer(raw, q);
+    if (cycloneAnswer) return aiRecordContext(cycloneAnswer, raw);
     const typhoonAnswer = aiTyphoonAnswer(raw, q);
     if (typhoonAnswer) return aiRecordContext(typhoonAnswer, raw);
     const monsoonAnswer = aiMonsoonAnswer(raw, q);
