@@ -5692,6 +5692,7 @@
   function saveLocalComments(list) { return storage.set('workComments', list); }
   function commentFromDb(row) {
     return {id: row.id, workId: row.work_id, userId: row.user_id || null,
+      mine: !!row._mine,
       authorName: row.author_name || '씬업 멤버', body: row.body || '',
       createdAt: row.created_at || '', source: 'db'};
   }
@@ -5704,14 +5705,34 @@
   async function loadCommentsFromDb(workId) {
     if (!dbAvailable() || !DB.client) { commentsDbState[workId] = 'unavailable'; return false; }
     try {
-      // 비로그인 방문자에게는 댓글 작성자 회원 id(user_id)를 받지 않습니다.
-      // 로그인 시에만 본인 댓글 삭제 버튼 판정을 위해 포함합니다.
-      const cols = dbLoggedIn() ? 'id,work_id,user_id,author_name,body,created_at'
-        : 'id,work_id,author_name,body,created_at';
-      const {data, error} = await DB.client.from('comments').select(cols)
+      // 작성자 회원 id(user_id)는 누구에게도 받지 않습니다. 내 댓글 여부는
+      // 본인 것만 돌려주는 RPC(comment_my_ids)로 확인합니다.
+      const {data, error} = await DB.client.from('comments')
+        .select('id,work_id,author_name,body,created_at')
         .eq('work_id', workId).order('created_at', {ascending: false}).limit(200);
       if (error) { commentsDbState[workId] = 'unavailable'; return false; }
-      dbCommentsCache[workId] = (data || []).map(commentFromDb);
+      const rows = data || [];
+      if (dbLoggedIn() && rows.length) {
+        try {
+          const ids = rows.map(r => r.id).filter(Boolean);
+          const mineRes = await DB.client.rpc('comment_my_ids', {p_ids: ids});
+          if (!mineRes.error) {
+            const mine = new Set((mineRes.data || [])
+              .map(r => r?.comment_my_ids || r?.id || r));
+            rows.forEach(r => { r._mine = mine.has(r.id); });
+          } else {
+            // RPC가 아직 없는 환경(SQL 실행 전)에서는 기존 방식으로 폴백합니다.
+            const legacy = await DB.client.from('comments')
+              .select('id,user_id').in('id', ids);
+            if (!legacy.error) {
+              const mine = new Set((legacy.data || [])
+                .filter(r => r.user_id === dbUserId()).map(r => r.id));
+              rows.forEach(r => { r._mine = mine.has(r.id); });
+            }
+          }
+        } catch { /* 내 댓글 표시만 생략하고 목록은 그대로 보여줍니다. */ }
+      }
+      dbCommentsCache[workId] = rows.map(commentFromDb);
       commentsDbState[workId] = 'ok';
       return true;
     } catch { commentsDbState[workId] = 'unavailable'; return false; }
@@ -5726,8 +5747,12 @@
     if (dbLoggedIn() && DB.client) {
       const row = {work_id: workId, user_id: dbUserId(), author_name: local.authorName, body};
       try {
-        const res = await DB.client.from('comments').insert(row).select().single();
-        if (!res.error && res.data) { Object.assign(local, commentFromDb(res.data)); dbOk = true; }
+        const res = await DB.client.from('comments').insert(row)
+          .select('id,work_id,author_name,body,created_at').single();
+        if (!res.error && res.data) {
+          Object.assign(local, commentFromDb(res.data));
+          local.userId = dbUserId(); local.mine = true; dbOk = true;
+        }
         else {
           const retry = await DB.client.from('comments').insert(row);
           if (!retry.error) { local.dbSubmitted = true; dbOk = true; }
@@ -5757,7 +5782,8 @@
     const user = getUser();
     if (!user) return false;
     if (isAdminUser(user)) return true;
-    return (c.userId && dbUserId() && c.userId === dbUserId())
+    return !!c.mine
+      || (c.userId && dbUserId() && c.userId === dbUserId())
       || (c.email && user.email && c.email.toLowerCase() === user.email.toLowerCase());
   }
   function commentItemHTML(c) {
