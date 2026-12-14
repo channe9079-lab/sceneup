@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612149600';
+  const SCENEUP_BUILD = '202612149700';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -1508,6 +1508,14 @@
       storage.set('notifications', localNotifications.filter(n =>
         String(n?.targetId || '').trim().toLowerCase() !== normalizedEmail));
     }
+    // 같은 이메일로 다시 가입해도 이전 오디션 맞춤 조건을 물려받지 않습니다.
+    const auditionFilters = storage.get('auditionMatchFilters', {});
+    if (auditionFilters && typeof auditionFilters === 'object' && !Array.isArray(auditionFilters)) {
+      Object.keys(auditionFilters).forEach(key => {
+        if (String(key).trim().toLowerCase() === normalizedEmail) delete auditionFilters[key];
+      });
+      storage.set('auditionMatchFilters', auditionFilters);
+    }
     const localCustomActors = storage.get('customActors', []);
     if (Array.isArray(localCustomActors)) {
       storage.set('customActors', localCustomActors.filter(a =>
@@ -1578,6 +1586,15 @@
     dropKey('recentSearchesByOwner', `member:${normalized}`);
     dropKey('hiddenNotifications', normalized);
     dropKey('loginFails', normalized);
+    // 오디션 맞춤 조건(성별·나이대·지역·키워드)도 이메일별로 저장되므로
+    // 탈퇴 시 함께 지웁니다. 저장 키의 대소문자가 다를 수 있어 모두 대조합니다.
+    const auditionFilters = storage.get('auditionMatchFilters', {});
+    if (auditionFilters && typeof auditionFilters === 'object' && !Array.isArray(auditionFilters)) {
+      Object.keys(auditionFilters).forEach(key => {
+        if (String(key).trim().toLowerCase() === normalized) delete auditionFilters[key];
+      });
+      storage.set('auditionMatchFilters', auditionFilters);
+    }
     if (id) dropKey('dbMigrated', id);
     const dropRows = (storeKey, match) => {
       const rows = storage.get(storeKey, []);
@@ -6170,6 +6187,12 @@
         socialState.myApplications = new Set(); socialState.applicants = {};
         if (socialState.chatTimer) { clearInterval(socialState.chatTimer); socialState.chatTimer = null; }
       }
+    } catch {}
+    // 메모리에 남은 오디션 맞춤 조건도 비워, 같은 탭에서 다른 계정이나
+    // 같은 이메일 재가입 시 이전 조건이 그대로 보이지 않게 합니다.
+    try {
+      auditionMatchFilter = auditionFilterBlank();
+      auditionFilterLoadedFor = '';
     } catch {}
   }
   function setUser(user, remember) {
@@ -26169,6 +26192,153 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+  // 공연장 편의·관람 예절·입장 실용 질문 (2026-12-15 강화):
+  // "옷 맡길 수 있어?"·"포토카드 팔아?"·"응원봉 가져가도 돼?"·
+  // "입장 몇 분 전부터 가능해?"를 인기작으로 흘리거나, "공연장 안에
+  // 카페 있어?"를 작품 '카페인'으로, "박수는 언제 쳐?"를 박수진
+  // 배우로, "캐스팅 보드 사진 찍어도 돼?"를 캐스팅 조건 검색으로,
+  // "객석 추워요"를 날씨로, "스마트워치 알림 꺼야 해?"를 사이트
+  // 알림 설정으로 오인하던 것을 공연장마다 다름을 정직하게 알리고
+  // 일반적인 예절 기준으로 답합니다. 임산부·쌍둥이 역할 캐스팅은
+  // 관람 안내와 구분해 조건을 되묻습니다.
+  function aiVenueComfortAnswer(raw, q) {
+    // 옷·짐·우산 맡기기 (물품보관소 기존 답과 같은 기준)
+    if (/(옷|짐|우산|가방|캐리어|코트|외투)/.test(q)
+        && /(맡길|맡겨|맡아|보관|클로크)/.test(q)
+        || /클로크\s*룸/.test(q)) {
+      return {text: '옷·짐·우산, 캐리어나 큰 짐은 맡길 수 있는지가 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 물품 보관소나 클로크룸이 있는 공연장도 있고, 로비 안내 데스크에서 맡아주는 곳도 있어요. 큰 짐이 있으면 공연장 안내나 예매처 공지를 먼저 확인해줘요.',
+        cards: [], chips: ['물품보관소 있어?', '공연장에 주차 있어?']};
+    }
+    // 포토카드 등 MD 품목 (굿즈 기존 답으로 연결)
+    if (/(포토카드|포카|아크릴\s*스탠드|키링|뱃지|배지)/.test(q)
+        && /(팔아|판매|사|살|있어|구매|어디)/.test(q)) {
+      return {text: '포토카드 같은 MD 품목 판매 여부는 작품마다 달라서 씬업에 따로 등록돼 있지 않아요. 굿즈를 파는 공연은 보통 공연장 로비 MD 부스에서 팔고, 품목과 재고는 회차마다 달라질 수 있어요. 예매처 공지의 MD 안내를 확인해줘요.',
+        cards: [], chips: ['굿즈 어디서 사?', '프로그램북 팔아?']};
+    }
+    // 공연장 카페·매점 (작품 '카페인' 오인 방지)
+    if (/(공연장|로비|극장)/.test(q) && /(카페|매점|편의점|음료\s*파|커피\s*파)/.test(q)) {
+      return {text: '공연장 안에 카페나 매점이 있는지는 공연장 건물마다 달라서 씬업에 등록돼 있지 않아요. 큰 공연장은 로비에 카페가 있는 경우도 많고, 대학로 소극장은 근처 카페를 이용하는 경우가 많아요. 객석 안 음료 반입은 대부분 제한되니 로비에서 마시고 들어가는 게 안전해요.',
+        cards: [], chips: ['음식 반입 돼?', '물 마셔도 돼?']};
+    }
+    // 캐스팅 보드 사진 (캐스팅 조건 검색 오인 방지)
+    if (/캐스팅\s*보드/.test(q)) {
+      return {text: '로비 캐스팅 보드는 보통 사진 찍어도 돼요. 다만 공연장마다 안내가 다를 수 있고, 공연 중 객석 촬영은 대부분 금지예요. 커튼콜 촬영 허용 여부도 작품마다 달라서 시작 전 안내 방송을 확인해줘요.',
+        cards: [], chips: ['커튼콜 촬영 돼?', '오늘 캐스팅 누구야?']};
+    }
+    // 보조배터리 대여·충전 (충전기 기존 답과 같은 기준)
+    if (/보조\s*배터리/.test(q) && /(대여|빌릴|빌려|충전|있어|돼)/.test(q)) {
+      return {text: '공연장에서 보조배터리를 빌릴 수 있는지는 씬업에 등록돼 있지 않아요. 대여 서비스가 있는 건물도 있지만 공연장마다 달라요. 공연이 길면 보조배터리를 챙겨오는 게 안전하고, 공연 중에는 휴대폰을 무음이나 비행기 모드로 두는 게 예절이에요.',
+        cards: [], chips: ['충전기 빌릴 수 있어?', '공연 중 휴대폰 봐도 돼?']};
+    }
+    // 계단·무장애 동선 (엘리베이터 기존 답과 구분)
+    if (/계단/.test(q) && /(많아|많|힘들|오르|내려|있어|동선)/.test(q)) {
+      return {text: '계단이 얼마나 많은지, 무장애 동선이 있는지는 공연장 건물마다 달라서 씬업에 등록돼 있지 않아요. 대학로 소극장은 지하에 있는 곳도 많아서 계단을 오르내리는 경우가 있어요. 휠체어나 유모차 동선이 필요하면 공연장 안내나 예매처 공지에서 층별 동선을 먼저 확인해줘요.',
+        cards: [], chips: ['엘리베이터 있어?', '휠체어석 있어?']};
+    }
+    // 객석 온도·옷차림 (날씨 오인 방지)
+    if (/(객석|공연장|극장)/.test(q) && /(추워|춥|더워|덥|에어컨|난방|온도)/.test(q)
+        || /(에어컨|난방)/.test(q) && /(세게|틀어|켜|약하게)/.test(q)) {
+      return {text: '객석 온도는 공연장마다 달라서 씬업에 등록돼 있지 않아요. 에어컨이 강해서 춥게 느껴지는 공연장이 많으니, 얇은 겉옷이나 무릎담요를 챙기면 편해요. 반대로 사람이 많으면 더울 수도 있어서 벗기 쉬운 옷차림이 좋아요.',
+        cards: [], chips: ['옷 맡길 수 있어?', '공연 중 화장실 갈 수 있어?']};
+    }
+    // 향수·모자·머리·뒤 사람 시야 예절
+    if (/향수/.test(q) && /(뿌려|뿌리|돼|괜찮|민폐)/.test(q)) {
+      return {text: '향수는 객석에서 냄새가 퍼지기 쉬워서, 진한 향수는 피하는 게 예절이에요. 옆 사람이 냄새에 민감할 수 있거든요. 가볍게 뿌리는 정도는 보통 괜찮지만, 공연 직전에 객석에서 뿌리는 건 피해줘요.',
+        cards: [], chips: ['모자 쓰고 봐도 돼?', '공연 중 휴대폰 봐도 돼?']};
+    }
+    if (/(모자|머리)/.test(q) && /(쓰고|묶고|묶어야|풀고|봐도|민폐|시야)/.test(q)
+        || /뒤\s*사람/.test(q) && /(민폐|시야|안\s*보|가려)/.test(q)) {
+      return {text: '모자나 큰 머리 장식은 뒤 사람 시야를 가릴 수 있어서 벗고 보는 게 예절이에요. 머리가 길면 낮게 묶으면 뒤 사람도 편해요. 몸을 앞으로 숙이거나 좌우로 크게 움직이는 것도 시야를 가리니, 등받이에 기대서 보는 게 좋아요.',
+        cards: [], chips: ['향수 뿌려도 돼?', '박수는 언제 쳐?']};
+    }
+    // 응원봉·야광봉
+    if (/(응원봉|야광봉|라이트\s*스틱)/.test(q)) {
+      return {text: '응원봉·야광봉 사용 가능 여부는 작품마다 달라요. 콘서트형 공연은 허용되는 경우도 있지만, 연극·뮤지컬은 빛과 움직임이 무대와 옆 관객에게 방해돼서 대부분 제한돼요. 예매처 공지에서 응원 도구 안내를 먼저 확인해줘요.',
+        cards: [], chips: ['박수는 언제 쳐?', '커튼콜 촬영 돼?']};
+    }
+    // 박수·기립박수 (박수진 배우 오인 방지)
+    if (!/박수진|박수아|박수현/.test(q)
+        && /(기립\s*박수|박수)/.test(q)
+        && /(언제|쳐|쳐도|칠|돼|괜찮|어떻게)/.test(q)) {
+      return {text: '박수는 노래나 장면이 끝날 때, 커튼콜 때 치면 돼요. 뮤지컬은 큰 넘버가 끝나면 박수가 나오는 경우가 많고, 연극은 막이 내릴 때 주로 쳐요. 기립박수는 커튼콜에서 감동이 클 때 일어나는 경우가 많으니, 주변 분위기를 보고 함께 일어나면 돼요. 대사 중간에 치는 건 피해줘요.',
+        cards: [], chips: ['앵콜 외쳐도 돼?', '커튼콜 촬영 돼?']};
+    }
+    // 스마트워치 알림 (사이트 알림 설정 오인 방지)
+    if (/스마트\s*워치/.test(q)) {
+      return {text: '네, 공연 중에는 스마트워치 알림도 꺼두거나 방해금지 모드로 해두는 게 예절이에요. 진동 소리와 화면 불빛이 조용한 장면에서 옆 사람에게 방해될 수 있어요. 휴대폰도 무음이나 비행기 모드로 함께 확인해줘요.',
+        cards: [], chips: ['공연 중 휴대폰 봐도 돼?', '박수는 언제 쳐?']};
+    }
+    // 입장 시작·로비 대기·공연장 층 (작품·배우 오인 방지)
+    if (/(입장|객석\s*입장)/.test(q) && /(몇\s*분\s*전|언제부터|시작|가능|열어|열려)/.test(q)
+        && !/늦|지연|마감/.test(q)) {
+      return {text: '객석 입장은 보통 공연 시작 20~30분 전부터 여는 경우가 많지만, 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 티켓 수령과 화장실까지 생각하면 시작 20분 전 도착이 안전해요. 정확한 입장 시간은 예매처 공지를 확인해줘요.',
+        cards: [], chips: ['늦으면 입장할 수 있어?', '티켓 수령 어떻게 해?']};
+    }
+    if (/로비/.test(q) && /(기다릴|기다려|앉아|머물|있을\s*수)/.test(q)) {
+      return {text: '로비에서 기다릴 수 있는지는 공연장마다 달라요. 큰 공연장은 로비 좌석에서 기다리는 경우가 많고, 소극장은 공간이 좁아 밖에서 기다려야 할 때도 있어요. 입장 시작 시간보다 너무 일찍 가면 기다릴 곳이 없을 수 있으니 예매처 공지를 확인해줘요.',
+        cards: [], chips: ['입장 몇 분 전부터 가능해?', '공연장 안에 카페 있어?']};
+    }
+    if (/(공연장|극장)/.test(q) && /(몇\s*층|층이야|층에\s*있|지하\s*몇\s*층)/.test(q)) {
+      return {text: '공연장이 몇 층인지는 씬업에 따로 등록돼 있지 않아요. 작품명을 말해주면 공연장 이름을 알려드릴게요. 그 이름으로 지도 앱이나 공연장 안내에서 층과 출입구를 확인할 수 있어요. 대학로 소극장은 지하인 곳도 많아요.',
+        cards: [], chips: ['계단 많아?', '엘리베이터 있어?']};
+    }
+    if (/(공연장|극장|객석)\s*(문|입장)/.test(q) && /(몇\s*시|언제|열어|열려)/.test(q)) {
+      return {text: '공연장·객석 문 여는 시간은 공연장마다 달라서 씬업에 등록돼 있지 않아요. 보통 시작 20~30분 전부터 객석 입장이 열리는 경우가 많아요. 정확한 시간은 예매처 공지를 확인해줘요.',
+        cards: [], chips: ['입장 몇 분 전부터 가능해?', '늦으면 입장할 수 있어?']};
+    }
+    // 임산부·쌍둥이 역할 캐스팅 (임산부 관람 안내와 구분)
+    if (/(임산부|쌍둥이)/.test(q) && /(역할|역|캐스팅|배우|맞는|추천)/.test(q)) {
+      const role = /쌍둥이/.test(q) ? '쌍둥이' : '임산부';
+      return {text: `${role} 역할만 따로 분류된 배우 정보는 씬업에 없어서, 그 역할에 맞는다고 단정해서 골라드리긴 어려워요. 성별·나이대·분야 같은 조건을 말해주면 그 조건으로 배우를 좁혀서 보여드릴게요. 예를 들어 "20대 여자 배우 캐스팅 추천해줘"처럼 말해줘요.`,
+        cards: [], chips: ['30대 여자 배우 캐스팅 추천해줘', '신인 배우 추천해줘']};
+    }
+    return null;
+  }
+  function aiStageTermsAnswer(raw, q) {
+    // 학교·학급 단체 관람 (단체 예매 기존 안내와 같은 기준, 인기작 폴백 방지)
+    if (/(학교|학급|반\s*전체|동아리|회사|기업|직장)/.test(q)
+        && /(단체|다\s*같이|전부|모두)/.test(q)
+        && /(가도|갈|관람|예매|공연|연극|뮤지컬|봐도|보러)/.test(q)) {
+      return {text: '단체로 보러 가는 것도 가능해요. 다만 씬업 예매 신청은 한 번에 1명부터 10명까지만 고를 수 있어서, 10명이 넘으면 문의하기 페이지로 공연명과 인원, 희망 날짜를 알려줘요. 제작사 확인을 도와드릴게요. 학교 단체면 관람 등급과 러닝타임도 먼저 확인해줘요.',
+        cards: [], chips: ['단체 예매 할인 있어?', '관람 등급 어떻게 확인해?']};
+    }
+    // 심야 공연 (마티네 낮 회차와 구분, 없는 분류는 없다고 안내)
+    if (/(심야|밤\s*늦게|늦은\s*밤|자정)/.test(q) && /(공연|연극|뮤지컬|회차|볼|봐)/.test(q)) {
+      return {text: '심야 회차만 따로 분류해둔 정보는 씬업에 없어서, 밤늦게 시작하는 공연만 골라드리긴 어려워요. 작품마다 회차 시간이 달라서, 보고 싶은 작품명을 말해주면 공연 시간부터 확인해드릴게요. 끝나고 돌아갈 막차 시간도 같이 봐줘요.',
+        cards: [], chips: ['마티네 공연 있어?', '이번 주말 공연']};
+    }
+    // 예매 선물 (티켓 양도 기존 안내와 같은 기준)
+    if (/(예매|티켓|공연\s*표|표)/.test(q) && /선물/.test(q)) {
+      return {text: '씬업 예매를 선물로 넘기는 기능은 따로 없어요. 예매한 이름만 바꿔 전달하는 것도 안 돼서, 선물할 상대와 날짜를 정해서 함께 예매하는 쪽이 안전해요. 외부 예매처는 선물하기 기능이 있는 곳도 있으니, 그 공연의 예매처 안내를 확인해줘요.',
+        cards: [], chips: ['예매한 티켓 친구한테 줄 수 있어?', '이번 주말 공연']};
+    }
+    // 초대권 (씬업에 신청·발급 기능 없음)
+    if (/초대권|초대\s*티켓|무료\s*초대/.test(q)) {
+      return {text: '씬업에서 초대권을 신청하거나 발급하는 기능은 없어요. 초대권은 보통 제작사나 예매처 이벤트로 나눠주는 경우가 많아서, 보고 싶은 작품의 예매처 공지와 제작사 SNS 이벤트를 확인해줘요.',
+        cards: [], chips: ['무료 공연 있어?', '학생 할인 있어?']};
+    }
+    // 공연 용어 뜻 (작품·배우 오인 방지, 추천 질문은 제외)
+    if (/프레스콜/.test(q) && /(뭐야|뭔데|뜻|무슨|왜)/.test(q)) {
+      return {text: '프레스콜은 공연 개막 전후에 언론과 사진기자를 초대해서 주요 장면을 보여주는 행사예요. 일반 관객이 예매해서 보는 회차는 아니고, 그때 찍힌 사진과 기사가 홍보에 쓰여요.',
+        cards: [], chips: ['시츠프로브가 뭐야?', '무대인사 언제 해?']};
+    }
+    if (/시츠\s*프로브|시츠/.test(q) && /(뭐야|뭔데|뜻|무슨)/.test(q)) {
+      return {text: '시츠프로브는 뮤지컬에서 오케스트라와 배우가 처음 맞춰보는 음악 리허설이에요. 무대 장치 없이 노래와 연주를 맞추는 자리라, 개막이 가까워졌다는 신호로 보기도 해요. 일반 관객이 보는 공연은 아니에요.',
+        cards: [], chips: ['프레스콜이 뭐야?', '오픈런이 뭐야?']};
+    }
+    if (/라이선스/.test(q) && /(뭐야|뭔데|뜻|무슨|차이)/.test(q)
+        && !/(추천|보여|찾아)/.test(q)) {
+      return {text: '라이선스 뮤지컬은 해외에서 만든 작품의 공연 권리를 사 와서, 한국 배우와 한국어로 올리는 공연이에요. 반대로 처음부터 한국에서 만든 작품은 창작 뮤지컬이라고 해요. 해외 배우가 직접 와서 공연하면 내한 공연이에요.',
+        cards: [], chips: ['창작 뮤지컬 추천해줘', '오픈런이 뭐야?']};
+    }
+    // 공연 실황 영상 (배우 오인 방지)
+    if (/(실황|공연\s*영상|무대\s*영상|공연\s*녹화)/.test(q)
+        && /(있어|볼|봐|어디|틀어|공개|스트리밍)/.test(q)) {
+      return {text: '공연 실황 영상이 공개됐는지는 작품마다 달라서 씬업에 따로 등록돼 있지 않아요. 실황을 공개하는 작품은 보통 제작사 공지나 영상 플랫폼에서 볼 수 있어요. 작품명을 말해주면 공연 정보와 갤러리 사진은 찾아드릴게요.',
+        cards: [], chips: ['OST 들을 수 있어?', '커튼콜 촬영 돼?']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -26195,6 +26365,10 @@ function aiCurrentAnswer(raw, q) {
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const stageTerms = aiStageTermsAnswer(raw, q);
+    if (stageTerms) return aiRecordContext(stageTerms, raw);
+    const venueComfort = aiVenueComfortAnswer(raw, q);
+    if (venueComfort) return aiRecordContext(venueComfort, raw);
     const passportHelp = aiPassportHelpAnswer(raw, q);
     if (passportHelp) return aiRecordContext(passportHelp, raw);
     const ticketChangeHelp = aiTicketChangeHelpAnswer(raw, q);

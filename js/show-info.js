@@ -3805,5 +3805,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "marathon-2005": {
   "gallery": [{"src": "assets/gallery-marathon-2005-1.jpg", "caption": "1024번 배번호를 단 초원이 다른 주자들 사이에서 하늘을 보며 환하게 웃으며 달리고 있다."}, {"src": "assets/gallery-marathon-2005-2.jpg", "caption": "운동장 한쪽에서 땀에 젖은 초원이 눈을 감고 하늘을 향해 고개를 젖힌 채 웃고 있다."}, {"src": "assets/gallery-marathon-2005-3.jpg", "caption": "갈대밭 사이 길을 달리던 초원이 한 팔을 옆으로 뻗은 채 웃고 있다."}]
+ },
+ "lady-vengeance-2005": {
+  "gallery": [{"src": "assets/gallery-lady-vengeance-2005-1.jpg", "caption": "눈발이 흩날리는 거리에서 분홍·파랑 물방울무늬 옷을 입은 금자가 굳은 표정으로 앞을 응시하고 있다."}, {"src": "assets/gallery-lady-vengeance-2005-2.jpg", "caption": "산 그림이 그려진 벽 앞에서 금자가 웃으며 내민 접시 위 흰 두부를 무표정하게 받아 들고 있다."}, {"src": "assets/gallery-lady-vengeance-2005-3.jpg", "caption": "어두운 배경 속에서 눈가에 멍이 든 금자와 두 손으로 턱을 받친 어린 딸이 서로 마주 보고 있다."}]
+ },
+ "my-sassy-girl-2001": {
+  "gallery": [{"src": "assets/gallery-my-sassy-girl-2001-1.jpg", "caption": "강의실 책상에 앉은 그녀가 한 손을 번쩍 들고, 옆자리의 민트색 스웨터 차림 견우가 어리둥절하게 앞을 본다."}, {"src": "assets/gallery-my-sassy-girl-2001-2.jpg", "caption": "레스토랑 테이블에 정장 차림으로 나란히 앉아, 그녀는 시선을 떨구고 견우는 그녀 쪽을 돌아보고 있다."}, {"src": "assets/gallery-my-sassy-girl-2001-3.jpg", "caption": "밤거리에서 견우가 눈을 감은 그녀를 등에 업은 채 힘겹게 입을 벌리고 있다."}]
+ },
+ "beauty-inside-2015": {
+  "gallery": [{"src": "assets/gallery-beauty-inside-2015-1.jpg", "caption": "황갈색 재킷을 입은 우진과 회색 목도리를 두른 이수가 거리에서 마주 보며 활짝 웃고 있다."}, {"src": "assets/gallery-beauty-inside-2015-2.jpg", "caption": "밤 버스정류장 벤치에 나란히 앉은 이수와 코트 차림 우진이 서로를 바라보며 이야기하고 있다."}, {"src": "assets/gallery-beauty-inside-2015-3.jpg", "caption": "이수가 정장 차림 우진의 옆얼굴을 올려다보며 놀란 듯 눈을 크게 뜨고 있다."}]
+ },
+ "the-priests-2015": {
+  "gallery": [{"src": "assets/gallery-the-priests-2015-1.jpg", "caption": "어두운 골목에서 검은 사제복의 최부제가 서 있고, 김신부는 옆에 앉아 담배를 피우며 그를 바라본다."}, {"src": "assets/gallery-the-priests-2015-2.jpg", "caption": "교복 차림 영신의 이마와 뺨에 상처가 난 채 어둠 속에서 멍하니 앞을 응시하고 있다."}, {"src": "assets/gallery-the-priests-2015-3.jpg", "caption": "사제복 칼라를 한 최부제가 땀에 젖은 얼굴로 긴장한 채 어둠 속을 바라보고 있다."}]
  }
 };
