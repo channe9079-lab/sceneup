@@ -3974,3 +3974,57 @@ main.swipe-enter-prev{animation:swipeEnterPrev .34s cubic-bezier(.22,1,.36,1) bo
   .work-item-thumb{width:38px;height:54px;border-radius:8px}
   .work-item-thumb .year{font-size:11.5px}
 }
+
+/* ---------- 이중 스크롤바 방지 · 필모그래피 썸네일 고정 (2026-12-14) ----------
+   원인: html/body 양쪽 overflow-x 지정과, 오버레이(fixed·overflow:auto)가
+   열렸을 때 body만 잠그고 html 스크롤이 남아 세로 스크롤바가 2개 보였습니다.
+   또 모달 오버레이와 카드가 각각 스크롤해 중첩 스크롤이 생겼습니다.
+   정리: 페이지 세로 스크롤은 html 하나만, 오버레이가 열리면 html·body 모두
+   잠그고, 스크롤은 오버레이 또는 카드 중 한 곳에서만 일어납니다. */
+html{overflow-x:clip;overflow-y:auto}
+body{overflow-x:clip;overflow-y:visible}
+html:has(body.splash-active),html:has(.overlay.open),html:has(#sceneupOnboarding),
+html:has(.lightbox.open),html:has(#aiPanel.open),html:has(.notif-panel.open),
+body.splash-active,body:has(.overlay.open),body:has(#sceneupOnboarding),
+body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){overflow:hidden}
+/* 전체 화면 상세·취향 고르기는 오버레이 자체가 유일한 스크롤 영역 */
+#showOverlay,#actorOverlay,.overlay.taste-overlay{
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch}
+/* 그 외 모달은 오버레이를 잠그고 카드 안에서만 스크롤 */
+.overlay:not(#showOverlay):not(#actorOverlay):not(.taste-overlay){
+  overflow:hidden;overscroll-behavior:contain}
+.overlay:not(#showOverlay):not(#actorOverlay):not(.taste-overlay)>*{
+  max-height:100%;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch}
+.overlay .terms-card{overflow:hidden}
+.overlay .terms-body{min-height:0}
+/* 가로 행은 세로 스크롤·스크롤바 없이 가로로만 넘기기 */
+.actor-strip,.recommend-strip,.genre-row-track,.actor-gallery-strip,
+.work-gallery,.genre-side,.genre-year,.community-chips,.segmented,
+.site-header .main-nav,.admin-tabs,.genre-sub-filter,.story-picker-list{
+  overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+.actor-strip::-webkit-scrollbar,.recommend-strip::-webkit-scrollbar,
+.genre-row-track::-webkit-scrollbar,.actor-gallery-strip::-webkit-scrollbar,
+.work-gallery::-webkit-scrollbar,.genre-side::-webkit-scrollbar,
+.genre-year::-webkit-scrollbar,.community-chips::-webkit-scrollbar,
+.segmented::-webkit-scrollbar,.site-header .main-nav::-webkit-scrollbar,
+.admin-tabs::-webkit-scrollbar,.genre-sub-filter::-webkit-scrollbar,
+.story-picker-list::-webkit-scrollbar{display:none;width:0;height:0}
+/* 필모그래피: 포스터는 작은 썸네일로 고정, 텍스트가 정상 너비를 갖게 */
+.works-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.work-item-link{min-width:0}
+.work-item-thumb{flex:0 0 42px;width:42px;height:60px;max-width:42px}
+.work-item-thumb img{width:100%!important;height:100%!important;
+  max-width:42px;max-height:60px;object-fit:cover}
+.work-item-main{flex:1 1 auto;min-width:0;
+  overflow-wrap:break-word;word-break:keep-all}
+.work-item-main .title,.work-item-main .part,.work-item-status{
+  overflow-wrap:break-word;word-break:keep-all}
+@media (max-width:880px){
+  .works-list{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .work-item-thumb{flex-basis:38px;width:38px;height:54px;max-width:38px}
+  .work-item-thumb img{max-width:38px;max-height:54px}
+}
