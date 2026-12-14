@@ -1924,6 +1924,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 세종대로 175"
  },
  "agatha": {
+  "gallery": [{"src": "assets/gallery-agatha-1.jpg", "caption": "푸른 조명 아래 식탁을 둘러싼 다섯 인물이 찻잔을 들고 마주 선 장면"}, {"src": "assets/gallery-agatha-2.jpg", "caption": "흰 블라우스와 검은 조끼 차림의 여성이 푸른 무대 배경 앞에서 놀란 표정으로 서 있는 장면"}, {"src": "assets/gallery-agatha-3.jpg", "caption": "책장이 가득한 서재에서 붉은 책과 붉은 실을 든 세 명의 아가사가 나란히 담긴 컨셉 사진"}],
   "cancelPolicy": "예매 당일 23:59까지 취소 시 취소수수료가 없으며 예매 수수료가 환불됩니다(취소기한 내). 관람일 10일 전까지는 장당 4,000원(티켓 금액의 10% 이내)의 취소수수료가 적용됩니다.",
   "casting": [
    {
@@ -2191,6 +2192,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 세종대로 175"
  },
  "midnight-actor-musician": {
+  "gallery": [{"src": "assets/gallery-midnight-actor-musician-1.jpg", "caption": "더블베이스와 바이올린을 든 연주자들 사이에서 배우들이 악기와 소품을 들고 무대에 선 장면"}, {"src": "assets/gallery-midnight-actor-musician-2.jpg", "caption": "붉은 드레스의 여성이 의자에 앉고 종이를 든 남성과 더블베이스·바이올린 연주자들이 둘러싼 장면"}, {"src": "assets/gallery-midnight-actor-musician-3.jpg", "caption": "기타를 든 남성을 중심으로 붉은 드레스의 여성과 바이올린·더블베이스 연주자들이 함께한 장면"}],
   "bookingDeadline": "관람 2시간 전까지",
   "cancelPolicy": "취소마감은 공연 전일 17:00(일요일 공연은 전일 11:00)까지이며, 예매 당일 밤 12시 이전 취소 시 취소수수료가 없습니다(취소기한 내 한함).",
   "casting": [
