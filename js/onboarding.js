@@ -6,7 +6,8 @@
 (function () {
   'use strict';
 
-  var SEEN_PREFIX = 'sceneup-onboarding-seen:';
+  var SEEN_PREFIX = 'sceneup:onboardingSeen:';
+  var LEGACY_SEEN_PREFIX = 'sceneup-onboarding-seen:';
 
   var SLIDES = [
     {
@@ -53,18 +54,40 @@
     }
   ];
 
+  // 이메일 원문을 localStorage 키에 남기지 않도록 해시(FNV-1a 2중)로만 저장합니다.
   function seenKey(email) {
-    return SEEN_PREFIX + String(email || '').trim().toLowerCase();
+    var value = String(email || '').trim().toLowerCase();
+    var h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (var i = 0; i < value.length; i++) {
+      h1 = Math.imul(h1 ^ value.charCodeAt(i), 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (value.charCodeAt(i) + i), 0x811c9dc5) >>> 0;
+    }
+    return SEEN_PREFIX + h1.toString(36) + '-' + h2.toString(36);
+  }
+  function legacySeenKey(email) {
+    return LEGACY_SEEN_PREFIX + String(email || '').trim().toLowerCase();
   }
 
   function hasSeen(email) {
     if (!email) return false;
-    try { return localStorage.getItem(seenKey(email)) === '1'; } catch (e) { return false; }
+    try {
+      if (localStorage.getItem(seenKey(email)) === '1') return true;
+      if (localStorage.getItem(legacySeenKey(email)) === '1') {
+        // 예전 원문 이메일 키는 해시 키로 옮기고 지웁니다.
+        localStorage.setItem(seenKey(email), '1');
+        localStorage.removeItem(legacySeenKey(email));
+        return true;
+      }
+      return false;
+    } catch (e) { return false; }
   }
 
   function markSeen(email) {
     if (!email) return;
-    try { localStorage.setItem(seenKey(email), '1'); } catch (e) {}
+    try {
+      localStorage.setItem(seenKey(email), '1');
+      localStorage.removeItem(legacySeenKey(email));
+    } catch (e) {}
   }
 
   function currentEmail() {

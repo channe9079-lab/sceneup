@@ -7763,21 +7763,40 @@
     if (diff < 7 * 86400000) return `${Math.floor(diff / 86400000)}일 전`;
     return new Date(value).toLocaleDateString('ko-KR', {dateStyle:'medium'});
   }
+  // 제어문자·양방향 텍스트 조작 문자(U+202A~202E 등)는 표시 단계에서 제거합니다.
+  const communityCleanText = value => String(value ?? '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '');
+  const communityCleanRow = row => {
+    if (!row || typeof row !== 'object') return row;
+    ['title', 'body', 'author_name', 'work_title', 'actor_name', 'detail'].forEach(key => {
+      if (typeof row[key] === 'string') row[key] = communityCleanText(row[key]);
+    });
+    return row;
+  };
   function communityBodyHTML(text) {
     // 일반 텍스트만: 이스케이프 후 https 링크만 연결하고 줄바꿈을 유지합니다.
-    const escaped = esc(text);
+    // 자격 증명(@)이 박힌 주소나 점 없는 호스트는 링크로 만들지 않습니다(피싱 방지).
+    const escaped = esc(communityCleanText(text));
     const linked = escaped.replace(/https:\/\/[^\s<]+/g, url => {
       const clean = url.replace(/[.,!?)\]]+$/, '');
       const tail = url.slice(clean.length);
-      return `<a href="${clean}" target="_blank" rel="noreferrer">${clean}</a>${tail}`;
+      const host = clean.slice('https://'.length).split(/[/?#]/)[0];
+      if (!host.includes('.') || host.includes('@')
+          || clean.includes('&quot;') || clean.includes('&#39;')) return url;
+      return `<a href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${tail}`;
     });
     return linked.replace(/\n/g, '<br>');
   }
   const communityLinkCount = text => (String(text || '').match(/https?:\/\//gi) || []).length;
-  const communityHasPersonalPattern = text =>
-    /01[016789][-\s]?\d{3,4}[-\s]?\d{4}/.test(String(text || ''))
-    || /\b\d{2,6}-\d{2,6}-\d{4,}\b/.test(String(text || ''))
-    || /(카카오톡|카톡)\s*(아이디|id)/i.test(String(text || ''));
+  const communityHasPersonalPattern = text => {
+    const t = String(text || '');
+    return /01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)
+      || /\b\d{6}\s*-\s*[1-4]\d{6}\b/.test(t)
+      || /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)
+      || /\b\d{2,6}-\d{2,6}-\d{4,}\b/.test(t)
+      || /(카카오톡|카톡)\s*(아이디|id|오픈채팅)/i.test(t)
+      || /open\.kakao\.com/i.test(t);
+  };
   function communityErrorText(error) {
     const msg = String(error?.message || '');
     if (msg.includes('community_post_rate_limited')) return '글은 60초 간격으로 남길 수 있어요. 잠시 후 다시 시도해주세요.';
@@ -7787,22 +7806,50 @@
     if (msg.includes('community_report_rate_limited')) return '신고는 30초 간격으로 할 수 있어요.';
     if (msg.includes('community_link_limit')) return '링크는 최대 2개까지 넣을 수 있어요.';
     if (msg.includes('community_new_account_link')) return '가입 후 24시간이 지나면 링크를 넣을 수 있어요.';
+    if (msg.includes('community_post_hidden')) return '숨겨진 글에는 댓글·좋아요를 남길 수 없어요.';
+    if (msg.includes('community_hidden_edit')) return '숨겨진 글은 수정할 수 없어요. 운영자 확인 후 복원되면 수정할 수 있어요.';
+    if (msg.includes('community_report_self')) return '내 글·댓글은 신고할 수 없어요.';
+    if (msg.includes('community_report_target')) return '신고 대상을 찾을 수 없어요.';
     if (msg.includes('duplicate key') || msg.includes('unique')) return '이미 처리된 요청이에요.';
     return '요청을 처리하지 못했어요. 잠시 후 다시 시도해주세요.';
   }
-  const communityPostCols = () => dbLoggedIn()
-    ? 'id,user_id,author_name,category,title,body,work_id,work_title,actor_id,actor_name,status,hidden_reason,like_count,comment_count,created_at,updated_at'
+  // 작성자 회원 id(user_id)는 조회하지 않습니다. 내 글 여부는 본인 것만
+  // 돌려주는 RPC(community_my_ids)로 확인해 다른 회원의 식별자가 새지 않게 합니다.
+  const communityPostCols = () => isAdminUser()
+    ? 'id,author_name,category,title,body,work_id,work_title,actor_id,actor_name,status,hidden_reason,like_count,comment_count,created_at,updated_at'
     : 'id,author_name,category,title,body,work_id,work_title,actor_id,actor_name,status,like_count,comment_count,created_at,updated_at';
-  const communityCommentCols = () => dbLoggedIn()
-    ? 'id,post_id,user_id,author_name,body,status,hidden_reason,created_at'
+  const communityCommentCols = () => isAdminUser()
+    ? 'id,post_id,author_name,body,status,hidden_reason,created_at'
     : 'id,post_id,author_name,body,status,created_at';
-  const communityIsMine = row => !!(row && row.user_id && dbUserId() && row.user_id === dbUserId());
+  const communityIsMine = row => !!(row && row._mine);
+  async function communityMarkMine(kind, rows) {
+    if (!dbLoggedIn() || !DB.client || !rows?.length) return;
+    const ids = rows.map(r => r.id).filter(Boolean);
+    if (!ids.length) return;
+    try {
+      const {data, error} = await DB.client.rpc('community_my_ids',
+        {p_kind: kind, p_ids: ids});
+      if (!error) {
+        const mine = new Set((data || []).map(r => r?.community_my_ids || r?.id || r));
+        rows.forEach(r => { r._mine = mine.has(r.id); });
+        return;
+      }
+      // RPC가 아직 없는 환경(SQL 실행 전)에서는 기존 방식으로 폴백합니다.
+      const table = kind === 'post' ? 'community_posts' : 'community_comments';
+      const res = await DB.client.from(table).select('id,user_id').in('id', ids);
+      if (!res.error) {
+        const mine = new Set((res.data || [])
+          .filter(r => r.user_id === dbUserId()).map(r => r.id));
+        rows.forEach(r => { r._mine = mine.has(r.id); });
+      }
+    } catch { /* 내 글 표시만 생략하고 목록은 그대로 보여줍니다. */ }
+  }
   const communityCanManage = row => communityIsMine(row) || isAdminUser();
 
   function communityParseHash() {
     const params = new URLSearchParams(location.hash.replace(/^#/, ''));
-    return {post: params.get('post') || '', cat: params.get('cat') || 'all',
-      sort: params.get('sort') || 'latest', q: params.get('q') || ''};
+    return {post: (params.get('post') || '').slice(0, 64), cat: params.get('cat') || 'all',
+      sort: params.get('sort') || 'latest', q: (params.get('q') || '').slice(0, 60)};
   }
   function communitySetHash(params) {
     const qs = new URLSearchParams();
@@ -7818,7 +7865,7 @@
       let query = DB.client.from('community_posts').select(communityPostCols());
       if (communityState.cat !== 'all') query = query.eq('category', communityState.cat);
       if (communityState.q) {
-        const safe = communityState.q.replace(/[%_,()]/g, ' ').trim();
+        const safe = communityState.q.replace(/[%_,()\\*]/g, ' ').trim().slice(0, 60);
         if (safe) query = query.or(`title.ilike.%${safe}%,body.ilike.%${safe}%`);
       }
       query = communityState.sort === 'popular'
@@ -7827,7 +7874,8 @@
       const {data, error} = await query.limit(communityState.limit);
       if (error) { communityState.unavailable = true; return false; }
       communityState.unavailable = false;
-      communityState.posts = data || [];
+      communityState.posts = (data || []).map(communityCleanRow);
+      await communityMarkMine('post', communityState.posts);
       communityState.liked = new Set();
       if (dbLoggedIn() && communityState.posts.length) {
         const likes = await DB.client.from('community_likes').select('post_id')
@@ -7840,9 +7888,13 @@
   }
 
   function communityTagHTML(post) {
+    // 저장된 태그 이름은 직접 API로 위조할 수 있어, 씬업 데이터의 정식
+    // 작품·배우 이름으로만 표시하고 모르는 id의 태그는 보여주지 않습니다.
     const tags = [];
-    if (post.work_id) tags.push(`<button type="button" class="community-tag" data-community-work="${esc(post.work_id)}">🎭 ${esc(post.work_title || '작품')}</button>`);
-    if (post.actor_id) tags.push(`<button type="button" class="community-tag" data-community-actor="${esc(post.actor_id)}">✦ ${esc(post.actor_name || '배우')}</button>`);
+    const work = post.work_id ? workById(post.work_id) : null;
+    const actor = post.actor_id ? actorById(post.actor_id) : null;
+    if (work) tags.push(`<button type="button" class="community-tag" data-community-work="${esc(work.id)}">🎭 ${esc(work.title)}</button>`);
+    if (actor) tags.push(`<button type="button" class="community-tag" data-community-actor="${esc(actor.id)}">✦ ${esc(actor.name)}</button>`);
     return tags.length ? `<span class="community-tags">${tags.join('')}</span>` : '';
   }
   function communityPostCardHTML(post) {
@@ -8002,13 +8054,20 @@
   }
 
   async function loadCommunityDetail(postId) {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(postId || ''))) {
+      communityState.unavailable = false;
+      communityState.post = null;
+      communityState.comments = [];
+      return true;
+    }
     if (!dbAvailable() || !DB.client) { communityState.unavailable = true; return false; }
     try {
       const postRes = await DB.client.from('community_posts')
         .select(communityPostCols()).eq('id', postId).maybeSingle();
       if (postRes.error) { communityState.unavailable = true; return false; }
       communityState.unavailable = false;
-      communityState.post = postRes.data || null;
+      communityState.post = postRes.data ? communityCleanRow(postRes.data) : null;
+      if (communityState.post) await communityMarkMine('post', [communityState.post]);
       communityState.comments = [];
       communityState.liked = new Set();
       if (!communityState.post) return true;
@@ -8020,7 +8079,10 @@
               .eq('user_id', dbUserId()).eq('post_id', postId)
           : Promise.resolve({data: []})
       ]);
-      if (!commentsRes.error) communityState.comments = commentsRes.data || [];
+      if (!commentsRes.error) {
+        communityState.comments = (commentsRes.data || []).map(communityCleanRow);
+        await communityMarkMine('comment', communityState.comments);
+      }
       if (!likeRes.error && (likeRes.data || []).length) communityState.liked.add(postId);
       return true;
     } catch { communityState.unavailable = true; return false; }
@@ -8113,7 +8175,7 @@
     if (!body || body.length > 3000) { toast('내용은 1~3000자로 입력해주세요.'); return; }
     if (communityLinkCount(`${title} ${body}`) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
     if (communityHasPersonalPattern(`${title} ${body}`)
-        && !confirm('전화번호·계좌·카카오톡 아이디로 보이는 내용이 있어요. 공개 글에 개인정보를 적으면 누구나 볼 수 있습니다. 그래도 올릴까요?')) return;
+        && !confirm('전화번호·이메일·계좌로 보이는 내용이 있어요. 공개 글에서는 자동으로 가려져서 올라갑니다. 그래도 올릴까요?')) return;
     if (!f.id) {
       const blocked = submitGuardBlock('communityPost', 60000, 600000, `${title}\n${body}`, '글');
       if (blocked) { toast(blocked); return; }
@@ -8121,9 +8183,11 @@
     if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 글을 올릴 수 있어요.'); return; }
     const btn = form.querySelector('[data-community-submit]');
     btn.disabled = true; btn.textContent = '올리는 중…';
+    const workId = f.work_id && String(f.work_id).length <= 120 ? String(f.work_id) : null;
+    const actorId = f.actor_id && String(f.actor_id).length <= 120 ? String(f.actor_id) : null;
     const row = {category, title, body,
-      work_id: f.work_id || null, work_title: f.work_id ? (f.work_title || null) : null,
-      actor_id: f.actor_id || null, actor_name: f.actor_id ? (f.actor_name || null) : null};
+      work_id: workId, work_title: workId ? (f.work_title || null) : null,
+      actor_id: actorId, actor_name: actorId ? (f.actor_name || null) : null};
     try {
       let result;
       if (f.id) {
@@ -8154,6 +8218,11 @@
       return;
     }
     const [targetType, targetId] = String(target || '').split(':');
+    if (!['post', 'comment'].includes(targetType)
+        || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(targetId || '')) {
+      toast('신고 대상을 찾을 수 없어요.');
+      return;
+    }
     let overlay = $('#communityReportOverlay');
     if (!overlay) {
       overlay = document.createElement('div');
@@ -8343,7 +8412,7 @@
         if (!body) { toast('댓글 내용을 입력해주세요.'); return; }
         if (communityLinkCount(body) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
         if (communityHasPersonalPattern(body)
-            && !confirm('전화번호·계좌·카카오톡 아이디로 보이는 내용이 있어요. 공개 댓글에 개인정보를 적으면 누구나 볼 수 있습니다. 그래도 남길까요?')) return;
+            && !confirm('전화번호·이메일·계좌로 보이는 내용이 있어요. 공개 댓글에서는 자동으로 가려져서 올라갑니다. 그래도 남길까요?')) return;
         const blocked = submitGuardBlock('communityComment', 10000, 60000, body, '댓글');
         if (blocked) { toast(blocked); return; }
         if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 댓글을 남길 수 있어요.'); return; }
@@ -8391,13 +8460,13 @@
         const res = await DB.client.from('community_posts')
           .select('id,author_name,category,title,body,status,hidden_reason,created_at')
           .in('id', postIds);
-        (res.data || []).forEach(p => { targets[`post:${p.id}`] = p; });
+        (res.data || []).forEach(p => { targets[`post:${p.id}`] = communityCleanRow(p); });
       }
       if (commentIds.length) {
         const res = await DB.client.from('community_comments')
           .select('id,post_id,author_name,body,status,hidden_reason,created_at')
           .in('id', commentIds);
-        (res.data || []).forEach(c => { targets[`comment:${c.id}`] = c; });
+        (res.data || []).forEach(c => { targets[`comment:${c.id}`] = communityCleanRow(c); });
       }
       communityReportsCache = {reports, targets};
       return true;
@@ -9756,6 +9825,15 @@ ${parts}
       storage.set('recentSearchesByOwner', searches);
       ['user','favorites','favoriteActors','reservations','reviews','watchedRecords','workViews','customActors','recentSearches']
         .forEach(key => storage.remove(key));
+      try {
+        const staleKeys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && (key.startsWith('sceneup-onboarding-seen:')
+              || key.startsWith('sceneup:onboardingSeen:'))) staleKeys.push(key);
+        }
+        staleKeys.forEach(key => localStorage.removeItem(key));
+      } catch {}
       storage.set('autoLogin', false);
       try { sessionStorage.removeItem('sceneup:user'); sessionStorage.removeItem('sceneup:sessionAlive'); } catch {}
       toast('회원 탈퇴가 완료되었습니다.');
