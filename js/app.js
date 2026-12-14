@@ -3900,6 +3900,9 @@
     const logoutBtn = $('#headerLogoutBtn');
     if (logoutBtn) logoutBtn.hidden = !user;
   }
+  let detailReturnActor = null; // 작품 상세에서 뒤로 갈 배우
+  let detailReturnShow = null;  // 배우 상세에서 뒤로 갈 작품
+  let currentShowId = null;
   function openOverlay(id) { $(id)?.classList.add('open'); document.body.style.overflow='hidden'; }
   function closeOverlays() { $$('.overlay').forEach(o=>o.classList.remove('open')); document.body.style.overflow=''; }
   // 맨 위 오버레이 하나만 닫습니다(약관→가입폼, 인증→상세처럼 아래 화면 유지).
@@ -6031,8 +6034,33 @@
   }
   function bindActorGallery(actor, root) {
     const items = actorGalleryItems(actor);
+    const strip = $('.actor-gallery-strip', root);
+    let dragged = false;
+    if (strip) {
+      // 마우스로 잡아서 넘기기 (터치는 기본 스크롤 그대로)
+      let down = false, startX = 0, startScroll = 0;
+      strip.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse') return;
+        down = true; dragged = false;
+        startX = e.clientX; startScroll = strip.scrollLeft;
+        strip.classList.add('dragging');
+      });
+      strip.addEventListener('pointermove', e => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 6) dragged = true;
+        strip.scrollLeft = startScroll - dx;
+      });
+      const endDrag = () => { down = false; strip.classList.remove('dragging'); };
+      strip.addEventListener('pointerup', endDrag);
+      strip.addEventListener('pointerleave', endDrag);
+      strip.addEventListener('pointercancel', endDrag);
+    }
     $$('[data-gallery-index]', root).forEach(btn =>
-      btn.addEventListener('click', () => openLightbox(items, Number(btn.dataset.galleryIndex))));
+      btn.addEventListener('click', () => {
+        if (dragged) { dragged = false; return; }
+        openLightbox(items, Number(btn.dataset.galleryIndex));
+      }));
   }
 
   // ---------- 배우 페이지 꾸미기 ----------
@@ -6273,6 +6301,7 @@
 
   function openActorDetail(id) {
     const actor = actorById(id); if (!actor) return;
+    if ($('#showOverlay')?.classList.contains('open')) detailReturnShow = detailReturnShow || currentShowId;
     currentActor = id;
     actorSeo(actor);
     if (page === 'actors') {
@@ -6340,6 +6369,9 @@
       btn.addEventListener('click', () => { if (toggleFavoriteActor(id)) syncFavButtons(); }));
     bindDetailLinks($('#actorOverlay'));
     bindActorGallery(actor, $('#actorOverlay'));
+    $$('[data-close-overlay]', $('#actorOverlay')).forEach(btn => btn.addEventListener('click', () => {
+      if (detailReturnShow) { const back = detailReturnShow; detailReturnShow = null; openShow(back); }
+    }));
     $$('[data-donate-actor]', $('#actorOverlay')).forEach(btn =>
       btn.addEventListener('click', () => openDonationModal(btn.dataset.donateActor)));
     applyActorStyleToDetail(actor);
@@ -6351,6 +6383,8 @@
 
   function openShow(id) {
     const show = workById(id); if (!show) return;
+    if ($('#actorOverlay')?.classList.contains('open')) detailReturnActor = currentActor;
+    currentShowId = id;
     updateSeo({
       title: t3(`${show.title} ${show.type || ''} | 씬업 scene up`,
         `${show.title} | scene up`, `${show.title} | scene up`),
@@ -6511,7 +6545,10 @@
     $('#showOverlay').scrollTop = 0;
     bindDetailLinks($('#showOverlay'));
     bindComments(id);
-    $$('[data-close-overlay]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click', () => closeOneOverlay($('#showOverlay'))));
+    $$('[data-close-overlay]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click', () => {
+      closeOneOverlay($('#showOverlay'));
+      if (detailReturnActor) { const back = detailReturnActor; detailReturnActor = null; openActorDetail(back); }
+    }));
     $$('[data-scroll-reserve]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click',()=>{
       $('#detailReserve')?.scrollIntoView({behavior:'smooth', block:'start'});
     }));
