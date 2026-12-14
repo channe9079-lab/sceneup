@@ -3233,5 +3233,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "nature-of-forgetting-2023": {
   "gallery": [{"src": "assets/gallery-nature-of-forgetting-2023-1.jpg", "caption": "옷걸이 옆에 선 톰이 보라색 천을 손에 들고 기억을 더듬듯 바라보는 장면이에요."}, {"src": "assets/gallery-nature-of-forgetting-2023-2.jpg", "caption": "교복 차림의 네 배우가 빛나는 책상 위로 손을 흔들며 환하게 웃는 학창 시절 장면이에요."}, {"src": "assets/gallery-nature-of-forgetting-2023-3.jpg", "caption": "의자들이 놓인 무대에서 신랑과 신부가 포옹하고 꽃다발을 든 인물이 지켜보는 결혼식 장면이에요."}]
+ },
+ "avenue-q-2013": {
+  "gallery": [{"src": "assets/gallery-avenue-q-2013-1.jpg", "caption": "벽돌 건물 앞 무대에서 남녀 배우가 각각 퍼펫을 들고 입을 벌려 노래하는 장면이에요."}, {"src": "assets/gallery-avenue-q-2013-2.jpg", "caption": "퍼펫과 배우들이 무대 위에 일렬로 서서 서로를 향해 몸을 기울이며 연기하는 장면이에요."}, {"src": "assets/gallery-avenue-q-2013-3.jpg", "caption": "분홍 털 코트를 입은 퍼펫과 털북숭이 퍼펫이 마주 보고 배우들이 곁에서 연기하는 장면이에요."}]
+ },
+ "secret-garden-2023": {
+  "gallery": [{"src": "assets/gallery-secret-garden-2023-1.jpg", "caption": "꽃이 핀 정원 울타리 앞 벤치에 앉은 남자와 바닥에 무릎 꿇고 웃는 여자가 있는 장면이에요."}, {"src": "assets/gallery-secret-garden-2023-2.jpg", "caption": "꽃으로 가득한 벽이 무대를 채우고 배우들이 색색의 조명 아래 앉아 있는 장면이에요."}, {"src": "assets/gallery-secret-garden-2023-3.jpg", "caption": "인형과 장난감이 놓인 방에서 네 배우가 책을 펼쳐 보며 이야기를 나누는 장면이에요."}]
+ },
+ "frankenstein-2024": {
+  "gallery": [{"src": "assets/gallery-frankenstein-2024-1.jpg", "caption": "푸른 조명 속 거대한 생명 창조 실험 장치 앞에서 양팔을 벌린 빅터의 장면"}, {"src": "assets/gallery-frankenstein-2024-2.jpg", "caption": "유리 캡슐 속 실험체들 사이에서 푸른 조명을 받으며 서 있는 인물의 장면"}, {"src": "assets/gallery-frankenstein-2024-3.jpg", "caption": "철창 속 실험체들을 배경으로 두 인물이 마주 서 있는 실험실 장면"}]
+ },
+ "kinky-boots-2024": {
+  "gallery": [{"src": "assets/gallery-kinky-boots-2024-1.jpg", "caption": "붉은 의상을 입은 엔젤들이 무대 위에서 익살스러운 표정으로 포즈를 취하는 장면"}, {"src": "assets/gallery-kinky-boots-2024-2.jpg", "caption": "붉은 커튼과 조명 패널 앞에서 전 출연진이 붉은 부츠를 신고 환호하는 피날레 장면"}, {"src": "assets/gallery-kinky-boots-2024-3.jpg", "caption": "구두공장 컨베이어벨트 위에서 롤라와 찰리가 붉은 부츠를 함께 들어 올리는 장면"}]
+ },
+ "jersey-boys-2014": {
+  "gallery": [{"src": "assets/gallery-jersey-boys-2014-1.jpg", "caption": "검은 정장 차림의 포시즌스 네 멤버가 나란히 서서 마이크를 들고 노래하는 장면"}, {"src": "assets/gallery-jersey-boys-2014-2.jpg", "caption": "붉은 재킷을 입은 네 멤버가 키보드와 기타, 베이스를 연주하며 노래하는 장면"}, {"src": "assets/gallery-jersey-boys-2014-3.jpg", "caption": "네 멤버가 한 손을 높이 들고 관객을 향해 노래하는 피날레 장면"}]
+ },
+ "school-of-rock-2019": {
+  "gallery": [{"src": "assets/gallery-school-of-rock-2019-1.jpg", "caption": "교실 무대에서 듀이가 기타를 높이 들고 뛰어오르고 교복 차림의 학생들이 록 제스처를 취하는 장면"}, {"src": "assets/gallery-school-of-rock-2019-2.jpg", "caption": "푸른 조명 아래 듀이와 스쿨밴드 학생들이 악기를 들고 무대 위에서 공연하는 장면"}, {"src": "assets/gallery-school-of-rock-2019-3.jpg", "caption": "듀이가 마이크 앞에서 기타를 연주하고 양옆에서 학생들이 기타와 베이스를 연주하는 장면"}]
  }
 };
