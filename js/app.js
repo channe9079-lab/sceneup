@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612144500';
+  const SCENEUP_BUILD = '202612144600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -16562,10 +16562,7 @@ ${parts}
 
 
   // ---------- AI 질문 분석: 작품/배우 정보 · 통계 · 사용법 · 내 기록 · 일상 대화 ----------
-  const aiCallName = () => {
-    const user = getUser();
-    return user ? (user.nickname || user.name || '') : '';
-  };
+  // AI 답변에서는 로그인한 사용자 이름·닉네임을 부르지 않습니다.
   // ---------- AI 강화: 씬업 자체 · 내 정보/마이페이지 질문 ----------
   // 작품 추천으로 흘려보내지 않고, 씬업 안내와 로그인한 본인의 실제 데이터로 답합니다.
   function aiSceneUpAnswer(raw, q) {
@@ -16575,7 +16572,7 @@ ${parts}
 
     if (/누가\s*만들|만든\s*사람|제작자|개발자|운영자|주인(?!공)/.test(q)
         && (/너|씬업|scene|사이트|서비스|여기/.test(q) || compact.length <= 12)) {
-      return answer('씬업은 오병찬님이 만들었어요. 저도 그 안에서 작품이랑 배우를 찾아드리는 안내 역할이에요. 공연 정보나 배우 프로필을 흩어지지 않게 한곳에 모아보려고 만든 플랫폼이에요.',
+      return answer('씬업은 공연과 배우를 한곳에 모으려고 만든 플랫폼이에요. 저도 그 안에서 작품이랑 배우를 찾아드리는 안내 역할이에요. 공연 정보나 배우 프로필을 흩어지지 않게 한곳에 모아보려고 만든 플랫폼이에요.',
         ['씬업이 뭐야?', '왜 만들었어?', '어떻게 써?']);
     }
     if (/너는\s*누구|넌\s*누구|너\s*뭐야|ai가\s*뭐|ai는\s*뭐|인공지능/.test(q)
@@ -16703,7 +16700,6 @@ ${parts}
         ['회원가입 어떻게 해?', '씬업이 뭐야?']);
     }
     const account = normalizeAccount(storage.get('accounts', {})[user.email] || user);
-    const displayName = withHonorific(displayNameOf(account)).replace(/님$/, '');
     const wallet = getWallet(user.email);
     const activeCoupons = (wallet.coupons || []).filter(c => !c.used);
     const watchedCount = watchedRecords().length
@@ -16712,7 +16708,7 @@ ${parts}
     if (wantsTaste) {
       const profile = tasteProfile();
       if (!hasTasteSignal(profile)) {
-        return answer(`${displayName}님은 아직 취향 데이터가 없어요. 가입 취향을 건너뛰었거나 찜·최애·관람 기록이 아직 없는 상태예요. 좋아하는 작품을 고르거나 하트를 눌러두면, 그때부터 취향을 분석해드릴게요. `
+        return answer(`아직 취향 데이터가 없어요. 가입 취향을 건너뛰었거나 찜·최애·관람 기록이 아직 없는 상태예요. 좋아하는 작품을 고르거나 하트를 눌러두면, 그때부터 취향을 분석해드릴게요. `
           + '지금은 요즘 많이 보는 작품부터 보여드릴게요.',
           ['이번 주말 공연', '인기 배우 보여줘'],
           wantsTasteWorks ? aiPopularCards([], 3) : []);
@@ -16733,7 +16729,7 @@ ${parts}
       if (types.length) parts.push(`주로 ${types.join('·')}을 보시는 편이고요`);
       if (actors.length) parts.push(`좋아하는 배우로는 ${actors.join(', ')}가 보여요`);
       if (pickedWorks.length) parts.push(`고른 작품은 ${pickedWorks.join(', ')}예요`);
-      const summary = `${displayName}님 취향을 분석해봤어요${basis ? ` (${basis} 기준)` : ''}. ${parts.join('. ')}.`;
+      const summary = `취향을 분석해봤어요${basis ? ` (${basis} 기준)` : ''}. ${parts.join('. ')}.`;
       if (wantsTasteWorks) {
         const recs = recommendWorks(6);
         return answer(`${summary} 이 취향으로 아직 안 본 작품 중에서 골라봤어요.`,
@@ -16745,7 +16741,7 @@ ${parts}
     }
     if (wantsWallet) {
       const couponNames = activeCoupons.slice(0, 3).map(c => c.title).filter(Boolean);
-      return answer(`${displayName}님 포인트는 ${(wallet.points || 0).toLocaleString('ko-KR')}P, 쓸 수 있는 쿠폰은 ${activeCoupons.length}장이에요${couponNames.length ? `. 쿠폰은 ${couponNames.join(', ')}${activeCoupons.length > 3 ? ' 등이에요' : '예요'}` : ''}. 포인트와 쿠폰은 가입 때 주는 게 아니라 예매와 후기 같은 활동으로 쌓여요.`,
+      return answer(`포인트는 ${(wallet.points || 0).toLocaleString('ko-KR')}P, 쓸 수 있는 쿠폰은 ${activeCoupons.length}장이에요${couponNames.length ? `. 쿠폰은 ${couponNames.join(', ')}${activeCoupons.length > 3 ? ' 등이에요' : '예요'}` : ''}. 포인트와 쿠폰은 가입 때 주는 게 아니라 예매와 후기 같은 활동으로 쌓여요.`,
         ['내 기록 알려줘', '이번 주말 공연']);
     }
     if (wantsNotifications) {
@@ -16753,8 +16749,8 @@ ${parts}
       const unread = unreadNotificationCount();
       const titles = list.slice(0, 3).map(n => n.title).filter(Boolean);
       return answer(list.length
-        ? `${displayName}님 알림은 전체 ${list.length}개, 안 읽은 건 ${unread}개예요${titles.length ? `. 최근 알림은 ${titles.join(', ')}예요` : ''}. 위쪽 종 버튼이나 마이페이지 알림함에서 볼 수 있어요.`
-        : `${displayName}님은 아직 받은 알림이 없어요. 새 소식이 오면 위쪽 종 버튼에 표시돼요.`,
+        ? `알림은 전체 ${list.length}개, 안 읽은 건 ${unread}개예요${titles.length ? `. 최근 알림은 ${titles.join(', ')}예요` : ''}. 위쪽 종 버튼이나 마이페이지 알림함에서 볼 수 있어요.`
+        : `아직 받은 알림이 없어요. 새 소식이 오면 위쪽 종 버튼에 표시돼요.`,
         ['내 정보 알려줘']);
     }
     if (wantsApplications) {
@@ -16762,27 +16758,27 @@ ${parts}
       const showApps = myShowApplications();
       const lines = [];
       if (account.claimedActorName) {
-        lines.push(`연결된 배우 페이지는 ${account.claimedActorName} 배우예요. 상태는 ${statusLabel(account.actorClaimStatus || 'approved')}예요.`);
+        lines.push(`연결된 배우 페이지가 있어요. 상태는 ${statusLabel(account.actorClaimStatus || 'approved')}예요.`);
       }
       actorApps.slice(0, 3).forEach(a => lines.push(
-        `배우 등록 신청 ${a.name}: ${statusLabel(actorStatus(a))}${actorStatus(a) === 'rejected' && a.rejectionReason ? ` (사유: ${a.rejectionReason})` : ''}`));
+        `배우 등록 신청: ${statusLabel(actorStatus(a))}${actorStatus(a) === 'rejected' && a.rejectionReason ? ` (사유: ${a.rejectionReason})` : ''}`));
       showApps.slice(0, 3).forEach(a => lines.push(
         `공연 신청 ${a.title}: ${statusLabel(showApplicationStatus(a))}${showApplicationStatus(a) === 'rejected' && a.rejectionReason ? ` (사유: ${a.rejectionReason})` : ''}`));
       return answer(lines.length ? lines.join('\n')
-        : `${displayName}님은 아직 배우 등록이나 공연 신청 기록이 없어요. 배우 등록은 회원만, 공연 업로드는 제작사 회원만 신청할 수 있어요.`,
+        : `아직 배우 등록이나 공연 신청 기록이 없어요. 배우 등록은 회원만, 공연 업로드는 제작사 회원만 신청할 수 있어요.`,
         ['배우 등록 어떻게 해?', '공연 업로드 어떻게 해?']);
     }
     if (wantsDonations) {
       const sent = sentDonations(); const received = receivedDonations();
-      return answer(`${displayName}님 후원 내역은 보낸 후원 ${sent.length}건, 받은 후원 ${received.length}건이에요. 후원 기능은 아직 준비 중이라 지금은 실제 돈이 오가지 않아요.`,
+      return answer(`후원 내역은 보낸 후원 ${sent.length}건, 받은 후원 ${received.length}건이에요. 후원 기능은 아직 준비 중이라 지금은 실제 돈이 오가지 않아요.`,
         ['내 정보 알려줘', '후원 어떻게 해?']);
     }
     if (wantsField && !wantsSummary) {
-      if (/이메일/.test(q)) return answer(`${displayName}님 이메일은 ${maskEmailForAi(user.email)}예요. 전체 주소는 내 정보 수정에서 확인할 수 있어요.`, ['내 정보 알려줘']);
-      if (/닉네임/.test(q)) return answer(`닉네임은 ${account.nickname || displayName}이에요.`, ['내 정보 알려줘']);
-      if (/이름/.test(q)) return answer(`등록된 이름은 ${account.name || displayName}이에요. 화면에는 ${displayName}님으로 보여요.`, ['내 정보 알려줘']);
+      if (/이메일/.test(q)) return answer(`이메일은 ${maskEmailForAi(user.email)}예요. 전체 주소는 내 정보 수정에서 확인할 수 있어요.`, ['내 정보 알려줘']);
+      if (/닉네임/.test(q)) return answer('닉네임은 제가 여기서 말하지 않을게요. 마이페이지 내 정보 수정에서 확인할 수 있어요.', ['내 정보 알려줘']);
+      if (/이름/.test(q)) return answer('이름은 제가 여기서 말하지 않을게요. 마이페이지 내 정보 수정에서 확인할 수 있어요.', ['내 정보 알려줘']);
       if (/지역/.test(q)) return answer(account.region ? `등록된 지역은 ${account.region}이에요.` : '등록된 지역은 아직 없어요. 마이페이지 내 정보 수정에서 정할 수 있어요.', ['내 정보 알려줘']);
-      if (/회원\s*유형|어떤\s*회원/.test(q)) return answer(`${displayName}님은 ${isAdminUser(user) ? '씬업 관리자' : memberTypeLabel(user)}예요${memberTypeOf(user) === 'producer' ? `. 제작사 상태는 ${producerStatusLabel(user)}예요` : ''}.`, ['내 정보 알려줘']);
+      if (/회원\s*유형|어떤\s*회원/.test(q)) return answer(`${isAdminUser(user) ? '씬업 관리자' : memberTypeLabel(user)}예요${memberTypeOf(user) === 'producer' ? `. 제작사 상태는 ${producerStatusLabel(user)}예요` : ''}.`, ['내 정보 알려줘']);
       if (/가입일/.test(q)) return answer(account.createdAt ? `가입일은 ${String(account.createdAt).slice(0, 10)}예요.` : '가입일 정보는 아직 확인되지 않아요.', ['내 정보 알려줘']);
       if (/전화|휴대폰/.test(q)) {
         const digits = String(account.phone || '').replace(/\D/g, '');
@@ -16798,7 +16794,7 @@ ${parts}
     const favWorks = favorites().map(workById).filter(Boolean);
     const favActors = favoriteActors().map(actorById).filter(Boolean);
     const lines = [
-      `${displayName}님 마이페이지예요.`,
+      `마이페이지예요.`,
       `계정: ${maskEmailForAi(user.email)} · ${isAdminUser(user) ? '씬업 관리자' : memberTypeLabel(user)}${account.region ? ` · ${account.region}` : ''}`,
       `포인트 ${(wallet.points || 0).toLocaleString('ko-KR')}P · 쿠폰 ${activeCoupons.length}장 · 안 읽은 알림 ${unreadNotificationCount()}개`,
       `찜한 작품 ${favWorks.length}개 · 최애 배우 ${favActors.length}명 · 관람 기록 ${watchedCount}건 · 예매 ${reservations().length}건 · 후기 ${reviews().length}개`
@@ -16831,14 +16827,13 @@ ${parts}
       return {text: '그건 로그인해야 볼 수 있어요. 로그인하시면 관람 기록이랑 찜, 예매 내역을 제가 바로 세어드릴게요.',
         cards: [], chips: []};
     }
-    const name = aiCallName();
     if (isRating) {
       const ratings = [...watchedRecords(), ...reviews()]
         .map(r => Number(r.rating)).filter(v => v > 0);
       if (!ratings.length) return {text: '아직 평점을 남긴 기록이 없어요. 본 작품에 평점을 남기면 평균을 계산해드릴게요.',
         cards: [], chips: ['이번 주말 공연', '내 취향 추천해줘']};
       const avg = ratings.reduce((x, y) => x + y, 0) / ratings.length;
-      return {text: `${name ? name + '님이 ' : ''}남긴 평점은 ${ratings.length}개, 평균 ${avg.toFixed(1)}점이에요.`,
+      return {text: `남긴 평점은 ${ratings.length}개, 평균 ${avg.toFixed(1)}점이에요.`,
         cards: [], chips: ['내 취향 추천해줘']};
     }
     if (isWatched) {
@@ -16850,7 +16845,7 @@ ${parts}
         ? `아직 ${type} 관람 기록은 없어요. 보고 온 작품이 있으면 마이페이지에서 관람 기록으로 남겨보세요. 티켓 모양으로 예쁘게 쌓여요.`
         : '아직 관람 기록이 없어요. 보고 온 작품을 마이페이지에서 기록하면, 다음에 제가 세어드릴게요.',
         cards: [], chips: ['이번 주말 공연', '내 취향 추천해줘']};
-      return {text: `${name ? name + '님은 ' : ''}지금까지 ${type ? type + ' ' : '작품 '}${records.length}편 보셨어요. ${titles.slice(0, 4).join(', ')}${titles.length > 4 ? ' 같은 작품들이에요.' : ' 보셨네요.'}`,
+      return {text: `지금까지 ${type ? type + ' ' : '작품 '}${records.length}편 보셨어요. ${titles.slice(0, 4).join(', ')}${titles.length > 4 ? ' 같은 작품들이에요.' : ' 보셨네요.'}`,
         cards: records.slice(0, 3).map(r => workById(r.workId)).filter(Boolean)
           .map(w => aiWorkCard(w, '관람 기록')), chips: ['내 취향 추천해줘', '이번 주말 공연']};
     }
@@ -17261,13 +17256,12 @@ ${parts}
     return null;
   }
   function aiSmallTalkAnswer(raw, q) {
-    const name = aiCallName();
     const lightPicks = genreId => aiAllWorks()
       .filter(w => workStatus(w) === 'current' && (!genreId || w.genre === genreId))
       .sort((a, b) => (a.rank || 99) - (b.rank || 99)).slice(0, 3)
       .map(w => aiWorkCard(w, aiReasonNote(w)));
     if (/피곤|지쳤|힘들|스트레스|녹초/.test(q) && !/추천|뮤지컬|연극|영화|로맨스|코미디|드라마/.test(q)) {
-      return {text: `오늘 좀 지치셨나 봐요${name ? ', ' + name + '님' : ''}. 무겁지 않게 웃고 나올 수 있는 걸로 골라봤어요. 이 중에 끌리는 거 있어요?`,
+      return {text: `오늘 좀 지치셨나 봐요. 무겁지 않게 웃고 나올 수 있는 걸로 골라봤어요. 이 중에 끌리는 거 있어요?`,
         cards: lightPicks('comedy'), chips: ['더 보여줘', '울고 싶어', '이번 주말 공연']};
     }
     if (/우울|슬퍼|울고|눈물|마음이\s*무거/.test(q) && !/추천|뮤지컬|연극|영화/.test(q)) {
@@ -17307,7 +17301,7 @@ ${parts}
         && !/뮤지컬|연극|영화|로맨스|코미디|드라마|공포|스릴러|판타지|주말|오늘|내일|데이트|만원|비슷한|또\s*추천/.test(q)) {
       const profile = getUser() ? tasteProfile() : null;
       if (!(profile && hasTasteSignal(profile))) {
-        return {text: `좋아요${name ? ', ' + name + '님' : ''}. 뮤지컬이랑 연극 중에 어느 쪽이 더 끌려요? 영화도 괜찮고요.`,
+        return {text: `좋아요. 뮤지컬이랑 연극 중에 어느 쪽이 더 끌려요? 영화도 괜찮고요.`,
           cards: [], chips: ['뮤지컬이 끌려요', '연극이 끌려요', '영화가 끌려요', '아무거나 골라줘']};
       }
     }
@@ -17409,10 +17403,6 @@ ${parts}
       : /기념일|내\s*생일|생일이야|생일인데/.test(q) ? '특별한 날이네요. '
       : /심심/.test(q) ? '심심할 땐 공연 한 편이 딱이죠. ' : '';
     if (empathy && !text.startsWith(empathy.trim().slice(0, 6))) text = empathy + text;
-    const name = aiCallName();
-    if (name && aiContext.turns > 1 && aiContext.turns % 3 === 0 && !text.includes(name)) {
-      text = `${withHonorific(name)}, ${text.charAt(0).toLowerCase()}${text.slice(1)}`;
-    }
     let cards = result.cards || [];
     let chips = [...(result.chips || [])];
     if (cards.length > 3) {
@@ -19935,8 +19925,7 @@ ${parts}
         chips: ['웃긴 공연 추천해줘', '힐링 공연 추천해줘']};
     }
     if (/^ㅎㅇ$/.test(compact)) {
-      const name = aiCallName();
-      return {text: `하이${name ? ', ' + name + '님' : ''}. 오늘은 어떤 공연이 끌리세요?`, cards: [],
+      return {text: '하이. 오늘은 어떤 공연이 끌리세요?', cards: [],
         chips: ['이번 주말 공연', '로맨스 뮤지컬 추천해줘']};
     }
 
@@ -20523,7 +20512,7 @@ ${parts}
     const nameIntro = raw.match(/내\s*이름은\s*([가-힣]{2,4})(?:이야|예요|이에요|입니다|라고)/)
       || raw.match(/나는\s*([가-힣]{2,4})(?:이야|예요|이에요|입니다)(?!\s*(?:좋아|싫어))/);
     if (nameIntro && !/로맨스|코미디|뮤지컬|연극|영화|공연|배우/.test(nameIntro[1])) {
-      return {text: `반가워요, ${nameIntro[1]}님. 이름 알려줘서 고마워요. 로그인하면 마이페이지 이름으로도 불러드릴 수 있어요. 오늘은 어떤 공연이 끌리세요?`,
+      return {text: '반가워요. 오늘은 어떤 공연이 끌리세요?',
         cards: [], chips: ['이번 주말 공연', '로맨스 뮤지컬 추천해줘']};
     }
     return null;
@@ -22699,7 +22688,7 @@ ${parts}
 
     // 영어: 제작자·문의·배역·회차 시간
     if (/who (made|created|runs) scene ?up|who is behind scene ?up/.test(q)) {
-      return {text: 'scene up was made by 오병찬. I help you find shows and actors registered on scene up, without making up information that is not listed.',
+      return {text: 'scene up is a platform for finding shows and actors in one place. I help you find shows and actors registered on scene up, without making up information that is not listed.',
         cards: [], chips: ['씬업이 뭐야?', '인기 공연 보여줘']};
     }
     if (/(how can i|how do i) contact|contact scene ?up|scene ?up (email|phone|contact)/.test(q)) {
@@ -24474,8 +24463,7 @@ function aiCurrentAnswer(raw, q) {
       return reply('Hello! What kind of show are you in the mood for today? You can tell me a genre, a date, or just how you feel.', []);
     }
     if (/^(안녕|하이|헬로)/.test(compact)) {
-      const name = aiCallName();
-      return reply(`안녕하세요${name ? ', ' + name + '님' : ''}. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.`, []);
+      return reply('안녕하세요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.', []);
     }
     if (/^(thank|thanks)/.test(compact)) {
       return reply("You're welcome. Let me know whenever you want to find a show.", []);
