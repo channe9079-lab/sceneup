@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612142600';
+  const SCENEUP_BUILD = '202612142700';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -6272,8 +6272,13 @@
         <h4>${category} <span>${grouped[category].length}편</span></h4>
         <div class="works-list">${grouped[category].map(({year, title, part}) => {
           const registeredWork = registeredWorkForActorWork({year, title, category});
-          const inner = `<span class="year">${esc(year || '')}</span>
-            <span class="work-item-main"><span class="title">${esc(title)}</span>
+          // 포스터가 있는 작품은 연도 자리에 포스터 썸네일을 넣고 연도는 제목 옆으로 옮깁니다.
+          // 포스터가 없거나 파일이 깨지면 기존 연도 표시가 그대로 보입니다.
+          const poster = safeImageSrc(registeredWork?.poster);
+          const inner = `<span class="work-item-thumb"><span class="year">${esc(year || '')}</span>${poster
+              ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
+            <span class="work-item-main"><span class="title">${esc(title)}${poster && year
+              ? ` <small class="work-item-year">${esc(year)}</small>` : ''}</span>
             ${part ? `<span class="part">${esc(part)}</span>` : ''}
             <span class="work-item-status">${registeredWork ? '작품 상세 보기' : '작품 정보 준비 중'}</span></span>
             <span class="work-item-arrow" aria-hidden="true">›</span>`;
@@ -6556,6 +6561,66 @@
     })));
   }
 
+  // ---------- 가로 슬라이드 좌우 화살표 (주요 장면·작품 사진 공통) ----------
+  // 슬라이드인 줄 모를 수 있어 양쪽에 ‹ › 버튼을 항상 눈에 띄게 보여줍니다.
+  // 끝에 닿으면 그 방향만 흐리게 비활성화하고, 다 들어가면 화살표를 숨깁니다.
+  function slideArrowsHTML(prevLabel, nextLabel) {
+    const arrow = (dir, label) => `<button type="button" class="slide-arrow slide-arrow-${dir < 0 ? 'prev' : 'next'}"
+      data-slide-scroll="${dir}" aria-label="${esc(label)}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg></button>`;
+    return arrow(-1, prevLabel) + arrow(1, nextLabel);
+  }
+  function bindSlideArrows(viewport, track) {
+    if (!viewport || !track || track.dataset.boundSlideArrows) return;
+    track.dataset.boundSlideArrows = '1';
+    const prev = $('.slide-arrow-prev', viewport);
+    const next = $('.slide-arrow-next', viewport);
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      viewport.classList.toggle('slide-can-scroll', max > 8);
+      if (prev) prev.disabled = track.scrollLeft <= 8;
+      if (next) next.disabled = track.scrollLeft >= max - 8;
+    };
+    let raf = 0;
+    track.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; sync(); });
+    }, {passive: true});
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(track);
+    window.addEventListener('resize', sync, {passive: true});
+    requestAnimationFrame(sync);
+    setTimeout(sync, 350); // 이미지 로딩 뒤 폭이 확정되면 한 번 더
+    $$('[data-slide-scroll]', viewport).forEach(btn => btn.addEventListener('click', () => {
+      const dir = Number(btn.dataset.slideScroll);
+      const first = track.firstElementChild;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
+      const one = first ? first.getBoundingClientRect().width + gap : track.clientWidth;
+      // 한 화면에 여러 장이 보이면 한 화면씩, 한 장이 크면 한 장씩 넘깁니다.
+      const amount = track.clientWidth > one * 2 ? track.clientWidth * 0.85 : one;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({left: dir * amount, behavior: reduced ? 'auto' : 'smooth'});
+    }));
+  }
+  // 마우스로 잡아서 끌기 (터치는 기본 가로 스크롤 그대로)
+  function bindSlideDrag(track) {
+    if (!track || track.dataset.boundSlideDrag) return;
+    track.dataset.boundSlideDrag = '1';
+    let down = false, startX = 0, startScroll = 0;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') return;
+      down = true; startX = e.clientX; startScroll = track.scrollLeft;
+      track.classList.add('dragging');
+    });
+    track.addEventListener('pointermove', e => {
+      if (down) track.scrollLeft = startScroll - (e.clientX - startX);
+    });
+    const end = () => { down = false; track.classList.remove('dragging'); };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointerleave', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('dragstart', e => e.preventDefault());
+  }
+
   // ---------- 배우 주요 장면 갤러리 + 라이트박스 ----------
   function actorGalleryItems(actor) {
     const items = [];
@@ -6593,9 +6658,10 @@
     return `<section class="actor-gallery" aria-label="${esc(actor.name)} 주요 장면">
       <div class="actor-gallery-head">
         <div><p class="eyebrow">Gallery</p><h3>주요 장면</h3></div>
-        <span class="actor-gallery-count">사진 ${items.length}장 · 눌러서 크게 보기</span>
+        <span class="actor-gallery-count">사진 ${items.length}장 · 좌우로 넘겨 보기 · 눌러서 크게 보기</span>
       </div>
-      <div class="actor-gallery-strip" role="list">
+      <div class="slide-viewport actor-gallery-viewport">
+      <div class="actor-gallery-strip" role="list" data-no-page-swipe>
         ${items.map((item, i) => `
           <button type="button" class="actor-gallery-item" role="listitem" data-gallery-index="${i}"
             aria-label="${esc(item.title)} 사진 크게 보기">
@@ -6606,6 +6672,8 @@
               ${item.caption ? `<small>${esc(item.caption)}</small>` : ''}
             </span>
           </button>`).join('')}
+      </div>
+      ${slideArrowsHTML('이전 사진 보기', '다음 사진 보기')}
       </div>
     </section>`;
   }
@@ -6676,6 +6744,7 @@
   function bindActorGallery(actor, root) {
     const items = actorGalleryItems(actor);
     const strip = $('.actor-gallery-strip', root);
+    bindSlideArrows($('.actor-gallery-viewport', root), strip);
     let dragged = false;
     if (strip) {
       // 마우스로 잡아서 넘기기 (터치는 기본 스크롤 그대로)
@@ -7179,7 +7248,7 @@
             const caption = typeof g === 'string' ? '' : (g.caption || '');
             return `<figure><img src="${esc(src)}" alt="${esc(show.title)} ${show.isMovie ? '영화' : '공연'} 사진" loading="lazy" decoding="async">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
           }).join('');
-          return figures ? detailSection(show.isMovie ? '영화 사진' : '공연 사진', `<div class="work-gallery">${figures}</div>`) : '';
+          return figures ? detailSection(show.isMovie ? '영화 사진' : '공연 사진', `<div class="slide-viewport work-gallery-viewport"><div class="work-gallery" data-no-page-swipe>${figures}</div>${slideArrowsHTML('이전 사진 보기', '다음 사진 보기')}</div>`) : '';
         })()}
         ${aiWorkSectionHTML(show)}
         ${detailSection(show.isMovie?'출연 · 제작진':'캐스팅', castingHTML(casting, show))}
@@ -7197,6 +7266,8 @@
     openOverlay('#showOverlay');
     $('#showOverlay').scrollTop = 0;
     bindDetailLinks($('#showOverlay'));
+    bindSlideArrows($('.work-gallery-viewport', $('#showOverlay')), $('.work-gallery', $('#showOverlay')));
+    bindSlideDrag($('.work-gallery', $('#showOverlay')));
     $('#dailyCastSelect', $('#showOverlay'))?.addEventListener('change', e => {
       $$('[data-daily-cast-panel]', $('#showOverlay')).forEach(panel => {
         panel.hidden = panel.dataset.dailyCastPanel !== e.target.value;
