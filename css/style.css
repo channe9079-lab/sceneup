@@ -4031,3 +4031,21 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
 
 /* 그룹 목록 카드의 탈퇴·삭제 버튼은 오른쪽 끝에 */
 .group-card-action{margin-left:auto}
+
+/* ---------- 마이페이지 기록 묶음 (2026-12-14) ----------
+   외부 예매 기록·관람 기록·내가 남긴 후기는 본문 열에서 빼서
+   왼쪽 메뉴 아래, 셸 전체 너비의 별도 섹션으로 쌓습니다.
+   좁은 메뉴 칸(190px)에 넣으면 관람 폼·티켓이 찌그러지므로
+   너비는 살리고 위치만 아래로 분리합니다. */
+.mypage-records{grid-column:1/-1;display:grid;gap:22px;min-width:0}
+.mypage-records>.panel{margin:0;min-width:0;scroll-margin-top:110px}
+.mypage-records .empty-state{min-height:168px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center}
+.mypage-records .empty-state p{margin-bottom:16px}
+.mypage-record-menu-item{margin-left:10px;min-height:44px;font-size:14px}
+@media(max-width:880px){
+  /* 모바일: 메뉴는 가로 스크롤, 기록 묶음은 본문 아래로 자연스럽게 쌓임 */
+  .mypage-records{grid-column:auto;gap:18px}
+  .mypage-records>.panel{scroll-margin-top:calc(122px + env(safe-area-inset-top))}
+  .mypage-record-menu-item{margin-left:0}
+}
