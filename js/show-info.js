@@ -3341,5 +3341,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "cinderella-2015": {
   "gallery": [{"src": "assets/gallery-cinderella-2015-1.jpg", "caption": "푸른 드레스의 앙상블 사이에서 손을 잡고 춤추는 신데렐라와 크리스토퍼 왕자"}, {"src": "assets/gallery-cinderella-2015-2.jpg", "caption": "별빛이 빛나는 무도회장에서 왈츠를 추는 윤하 신데렐라와 엄기준 왕자"}, {"src": "assets/gallery-cinderella-2015-3.jpg", "caption": "책을 들고 백성들 앞에 선 크리스토퍼 왕자 양요섭"}]
+ },
+ "dramatic-night-2010": {
+  "gallery": [{"src": "assets/gallery-dramatic-night-2010-1.jpg", "caption": "침대 가장자리에 앉은 정훈과 바닥에 앉아 마주 보는 시후"}, {"src": "assets/gallery-dramatic-night-2010-2.jpg", "caption": "기타를 치는 정훈과 보라색 후드티 차림으로 서 있는 시후"}, {"src": "assets/gallery-dramatic-night-2010-3.jpg", "caption": "베개를 사이에 두고 서로를 바라보는 정훈과 시후"}]
+ },
+ "i-love-you-2008": {
+  "gallery": [{"src": "assets/gallery-i-love-you-2008-1.jpg", "caption": "눈 쌓인 골목에서 오토바이와 리어카를 사이에 두고 마주 선 두 노인"}, {"src": "assets/gallery-i-love-you-2008-2.jpg", "caption": "밤 골목에서 오토바이에 앉은 김만석과 마주 선 송이뿐"}, {"src": "assets/gallery-i-love-you-2008-3.jpg", "caption": "어두운 무대에서 대화를 나누는 세 노인"}]
+ },
+ "caffeine-2008": {
+  "gallery": [{"src": "assets/gallery-caffeine-2008-1.jpg", "caption": "카페 무대에서 두 팔 들고 노래하는 세진과 테이블에 앉아 바라보는 지민"}, {"src": "assets/gallery-caffeine-2008-2.jpg", "caption": "벽돌 벽 앞에서 입 맞추는 세진과 지민"}, {"src": "assets/gallery-caffeine-2008-3.jpg", "caption": "빨간 테이블보 옆에서 책을 들고 앉은 지민"}]
+ },
+ "snow-white-dwarf-2014": {
+  "gallery": [{"src": "assets/gallery-snow-white-dwarf-2014-1.jpg", "caption": "노란 드레스의 백설공주가 앉은 반달이 볼에 입 맞추고 난장이들이 둘러싼 장면"}, {"src": "assets/gallery-snow-white-dwarf-2014-2.jpg", "caption": "작은 병을 든 난장이를 중심으로 일곱 난장이가 놀란 표정으로 모인 장면"}, {"src": "assets/gallery-snow-white-dwarf-2014-3.jpg", "caption": "무대 단 위에 선 난장이들과 가운데 선 반달이"}]
+ },
+ "dear-evan-hansen-2024": {
+  "gallery": [{"src": "assets/gallery-dear-evan-hansen-2024-1.jpg", "caption": "SNS 화면이 가득한 무대 한가운데 깁스한 에반(박강현)이 서 있고 학생들이 스쳐 지나가는 장면"}, {"src": "assets/gallery-dear-evan-hansen-2024-2.jpg", "caption": "에반(임규형)·재러드(조용휘)·코너(임지섭)가 서로를 가리키며 장난스럽게 춤추는 장면"}, {"src": "assets/gallery-dear-evan-hansen-2024-3.jpg", "caption": "식탁에 둘러앉은 머피 가족(조이·래리·신시아·코너)이 각자 다른 곳을 바라보는 장면"}]
+ },
+ "moulin-rouge-2022": {
+  "gallery": [{"src": "assets/gallery-moulin-rouge-2022-1.jpg", "caption": "붉고 푸른 천막과 'L'amour' 네온 아래 사틴과 크리스티안(이충주)이 마주 선 장면"}, {"src": "assets/gallery-moulin-rouge-2022-2.jpg", "caption": "붉은 조명의 물랑루즈 무대에서 긴 코트를 입은 크리스티안(이충주)이 홀로 서 있는 장면"}, {"src": "assets/gallery-moulin-rouge-2022-3.jpg", "caption": "보랏빛 조명과 달빛 아래 사틴과 크리스티안이 춤추며 입맞춤하는 장면"}]
  }
 };
