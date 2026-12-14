@@ -1,9 +1,11 @@
 -- 씬업 페이지 내 예매 (2026-12-14)
+-- 보안 보강(시간 정규화·중복 차단·계좌 형식·알림 계좌 제거)은
+-- schema-security-20261214-booking.sql을 이 파일 뒤에 실행하세요.
 -- 제작사가 공연 업로드 시 "씬업 페이지에서 예매 가능"을 켜면 회원이
 -- 공연 상세에서 회차·인원을 골라 예매를 신청할 수 있습니다.
 -- 결제는 카드가 아니라 제작사 계좌로 직접 입금(계좌이체)하거나 현장 결제이며,
 -- 씬업은 예매 신청·확인만 중개합니다. 실제 돈은 씬업을 거치지 않습니다.
--- 제작사가 입금을 확인하고 "예약 완료 확인"을 누르면 예약이 확정됩니다.
+-- 제작사가 입금을 확인하고 "입금 확인 · 예약 완료"를 누르면 예약이 확정됩니다.
 --
 -- Supabase SQL Editor에서 schema.sql, schema-producer.sql 실행 후 이 파일을
 -- 실행하세요. 재실행해도 안전합니다(idempotent).
@@ -237,7 +239,7 @@ begin
       format('"%s" %s · %s매(%s) 예매 신청이 들어왔어요. %s제작사 전용 페이지의 공연별 예매 관리에서 확인해주세요.',
         new.show_title, v_when, new.quantity, v_amount,
         case when new.payment_method = 'bank_transfer' and new.status = 'pending_payment'
-             then format('입금자명: %s. 입금이 확인되면 "예약 완료 확인"을 눌러주세요. ',
+             then format('입금자명: %s. 입금이 확인되면 "입금 확인 · 예약 완료"를 눌러주세요. ',
                coalesce(nullif(btrim(new.depositor_name), ''), new.member_name))
              else '' end),
       'producer.html');
@@ -253,9 +255,8 @@ begin
     else
       perform public.notify_member(new.member_id,
         '예매 신청이 완료됐어요',
-        format('"%s" %s · %s매 예매를 신청했어요. 아래 계좌로 %s을 입금해주세요. %s %s (예금주 %s). 제작사가 입금을 확인하면 예약이 확정되고 다시 알려드릴게요.',
-          new.show_title, v_when, new.quantity, v_amount,
-          new.bank_name, new.account_number, new.account_holder),
+        format('"%s" %s · %s매 예매를 신청했어요. 마이페이지 예매 내역에서 입금 계좌를 확인하고 %s을 입금해주세요. 제작사가 입금을 확인하면 예약이 확정되고 다시 알려드릴게요.',
+          new.show_title, v_when, new.quantity, v_amount),
         'mypage.html');
     end if;
   elsif tg_op = 'UPDATE' and old.status is distinct from new.status then
