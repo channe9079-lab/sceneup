@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612148000';
+  const SCENEUP_BUILD = '202612148100';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -25750,6 +25750,110 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+  function aiComfortAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    // '포토타임' 속 '타임', '캐리어' 속 '리어'처럼 키워드에 포함된 제목은 작품 언급이 아님
+    const works = aiFindWorksInQuery(compact).filter(w => {
+      const t = String(w.title || '').replace(/\s/g, '');
+      return !(t.length >= 2 && '포토타임캐리어엘리베이터커피꽃다발보청기'.includes(t));
+    });
+    const contextWork = aiContext.workIds.map(workById).filter(Boolean)[0] || null;
+    const work = works[0] || contextWork;
+    const card = () => work ? [aiWorkCard(work, work.venue || aiReasonNote(work))] : [];
+    const venueBit = work && work.venue ? ` '${work.title}' 공연장은 ${work.venue}예요.` : '';
+
+    // 장애인석·휠체어석 예매 (일반 예매 안내로 새지 않게)
+    if (/(장애인석|휠체어석|휠체어\s*좌석|배리어프리\s*좌석)/.test(q)
+        && /(예매|신청|어떻게|방법|전화|문의|할인)/.test(q)) {
+      return {text: `장애인석·휠체어석은 온라인 좌석 선택에서 바로 고르기 어려운 경우가 많아서, 보통 예매처나 공연장에 전화로 문의해 배정받아요.${venueBit} 씬업에는 장애인석 잔여나 배정 방법이 등록돼 있지 않으니, 예매처 공지의 장애인석 안내와 필요 증빙을 먼저 확인해줘요.`,
+        cards: card(), chips: ['휠체어석 있어?', '주차할 수 있어?']};
+    }
+    // 캐리어·큰 짐 보관 ("캐리어 맡길 수 있어?"가 '리어왕'으로 새지 않게)
+    if (/(캐리어|큰\s*짐|짐\s*가방|백팩|쇼핑백)/.test(q)
+        && /(맡|보관|들고|가져|반입|돼|되|있어)/.test(q)) {
+      return {text: `캐리어나 큰 짐은 객석에 들고 들어가기 어려운 경우가 많아서 물품보관소나 락커를 이용해야 해요. 보관 가능 여부와 요금은 공연장마다 달라서 씬업에 등록돼 있지 않아요.${venueBit} 짐이 크면 공연장 안내 데스크나 예매처 공지를 먼저 확인해줘요.`,
+        cards: card(), chips: ['물품보관소 있어?', '주차할 수 있어?']};
+    }
+    // 엘리베이터·계단·무장애 동선 ("엘리베이터 있어?" 배우 오인 방지)
+    if (/(엘리베이터|승강기)/.test(q) && !/배우|작품|추천|보여줘/.test(q)) {
+      return {text: `엘리베이터 유무와 무장애 동선은 공연장 건물마다 달라서 씬업에 등록돼 있지 않아요.${venueBit} 휠체어나 유모차 동선이 필요하면 공연장 안내나 예매처 공지에서 층별 동선을 먼저 확인해줘요.`,
+        cards: card(), chips: ['휠체어석 있어?', '화장실 어디야?']};
+    }
+    // 커피·음료 반입 ("커피 들고 들어가도 돼?" 폴백 방지, 작품명은 제외)
+    if (/(커피|음료|텀블러|맥주|와인|술)/.test(q)
+        && /(들고|반입|마셔|마시|들어가|가져가|돼|되|가능)/.test(q)
+        && !/보여줘|추천|줄거리|배우/.test(q)) {
+      return {text: '객석 안에는 커피·음료 반입이 대부분 제한되고, 뚜껑 있는 생수만 허용되는 경우가 많아요. 로비에서 다 마시거나 보관하고 들어가는 게 안전해요. 공연장마다 다르니 입장 전 안내를 확인해줘요.',
+        cards: [], chips: ['음식 반입 가능해?', '물 마셔도 돼?']};
+    }
+    // 꽃다발·선물 전달 ("꽃다발 전달할 수 있어?" 폴백 방지)
+    if (/(꽃다발|꽃\s*선물|화환)/.test(q)
+        && /(전달|줄\s*수|줘도|건네|보내|가능|돼|되)/.test(q)) {
+      return {text: '꽃다발을 배우에게 전달할 수 있는지는 작품과 제작사마다 달라요. 로비 안내 데스크에서 맡아주는 곳도 있고, 꽃·선물 반입 자체를 제한하는 곳도 있어요. 씬업에는 전달 방법이 등록돼 있지 않으니 예매처·제작사 공지를 먼저 확인해줘요.',
+        cards: card(), chips: ['배우한테 선물 줄 수 있어?', '퇴근길 볼 수 있어?']};
+    }
+    // 포토타임 ("포토타임 있어?"가 작품 '타임'으로 새지 않게)
+    if (/포토\s*타임/.test(q)) {
+      return {text: `포토타임이 있는지는 작품과 회차마다 달라서 씬업에 등록돼 있지 않아요. 커튼콜 때만 촬영을 허용하는 경우가 있으니, 예매처 공지의 촬영 안내를 확인해줘요. 공지가 없으면 공연 중 촬영은 금지라고 생각하면 돼요.`,
+        cards: card(), chips: ['커튼콜 촬영 가능해?', '포토존 있어?']};
+    }
+    // 보청기·청각 보조 ("보청기 대여 돼?" 폴백 방지)
+    if (/(보청기|청각\s*보조|히어링\s*루프|음성\s*증폭|이어폰\s*대여)/.test(q)) {
+      return {text: `보청기·청각 보조 기기 대여 여부는 공연장마다 달라서 씬업에 등록돼 있지 않아요.${venueBit} 자막·수어·음성해설 회차가 따로 있는 작품도 있으니, 예매처 공지의 접근성 안내를 확인해줘요.`,
+        cards: card(), chips: ['자막 제공해?', '점자 안내 있어?']};
+    }
+    // OST·음원 구매 (순위 질문과 구분)
+    if (/(ost|음원|넘버\s*cd|사운드트랙)/i.test(q)
+        && /(살\s*수|사려면|구매|어디서\s*사|팔아|판매|들을\s*수)/.test(q)
+        && !/순위|인기|추천|가장|제일/.test(q)) {
+      return {text: `OST·음원 판매 여부는 작품마다 달라서 씬업에 따로 등록돼 있지 않아요. 공연장 로비 MD 부스에서 파는 경우도 있고, 음원 사이트에 올라온 작품도 있어요.${work ? ` '${work.title}'은 예매처 공지의 MD 안내를 확인해줘요.` : ' 작품명을 말해주면 예매처 공지 확인을 도와드릴게요.'}`,
+        cards: card(), chips: ['프로그램북 팔아?', '굿즈 있어?']};
+    }
+    // 퇴근길·사인회 (인기작 카드가 붙지 않게 맥락 작품만)
+    if (/(퇴근길|사인회|사인\s*받|팬미팅)/.test(q)
+        && /(볼\s*수|있어|가능|받을|언제|어디|돼|되)/.test(q)
+        && !/추천|보여줘/.test(q)) {
+      return {text: '공연이 끝난 뒤 배우를 만날 수 있는지는 씬업에 등록돼 있지 않아요. 퇴근길·사인회 같은 행사는 작품과 제작사 공지로만 알 수 있고, 배우 일정과 안전 때문에 제한되는 경우가 많아요. 예매처와 제작사 공지를 확인해줘요.',
+        cards: card(), chips: ['배우한테 선물 줄 수 있어?', '이번 주말 공연']};
+    }
+    // 아기·영유아 동반 (맥락 작품 등급으로 답하기)
+    if (/(아기|영유아|유아|돌\s*지난|두\s*돌|세\s*살|네\s*살|다섯\s*살)/.test(q)
+        && /(같이|함께|데려가|봐도|볼\s*수|입장|관람|가능|돼|되)/.test(q)
+        && !/추천|배우|캐스팅/.test(q)) {
+      if (work) {
+        const age = aiGradeAge(work);
+        return {text: age === 0
+          ? `'${work.title}' 관람 등급은 ${work.grade}이라 연령 제한은 없어요. 다만 큰 소리나 어두운 장면이 아기에게 부담될 수 있으니, 통로 쪽 좌석을 고르고 러닝타임도 확인해줘요.`
+          : age < 99
+          ? `'${work.title}' 관람 등급은 ${work.grade}이라 아기와 함께 보기는 어려워요. 전체관람가 작품 쪽이 안전해요.`
+          : `'${work.title}' 관람 등급 정보는 씬업에 아직 없어서 아기 동반 가능 여부를 확인하긴 어려워요. 예매처 공지의 관람 등급을 먼저 확인해줘요.`,
+          cards: [aiWorkCard(work, work.grade || aiReasonNote(work))],
+          chips: ['전체관람가 공연 몇 개야', '아이랑 볼 공연 추천해줘']};
+      }
+      const pool = aiAllWorks().filter(w => workStatus(w) !== 'ended' && aiGradeAge(w) === 0)
+        .sort((a, b) => (a.rank || 99) - (b.rank || 99));
+      return {text: pool.length
+        ? `아기와 함께라면 전체관람가 작품부터 보는 게 안전해요. 지금 볼 수 있는 전체관람가 작품이 ${pool.length}개 있어요. 큰 소리·섬광이 있는지는 예매처 공지를 확인해줘요.`
+        : '아기와 함께라면 전체관람가 작품부터 보는 게 안전해요. 관람 등급이 등록된 작품이 아직 많지 않으니 예매처 공지를 확인해줘요.',
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, w.grade || '전체관람가')),
+        chips: ['전체관람가 공연 몇 개야', '유모차 가져가도 돼?']};
+    }
+    // 공연 중 몸 상태·주변 관객 매너 (기침·졸림·옆 사람 소음)
+    if (/기침/.test(q) && /(나면|나와|어떡|공연|봐도|들어가|걱정)/.test(q)) {
+      return {text: '기침이 나면 마스크를 쓰고, 사탕이나 물을 미리 챙겨두면 도움이 돼요. 계속 기침이 심하면 조용한 장면에서는 잠깐 로비로 나가는 것도 방법이에요. 다만 재입장이 제한될 수 있으니 안내 직원에게 먼저 말해줘요. 몸이 많이 안 좋으면 무리하지 않는 게 좋아요.',
+        cards: [], chips: ['공연 중에 나가도 돼?', '물 마셔도 돼?']};
+    }
+    if (/(졸리면|졸려서|잠이\s*오|졸음)/.test(q) && /(어떡|공연|봐도|걱정|중간|자도)/.test(q)) {
+      return {text: '공연 중에 졸리면 억지로 버티기보다 인터미션에 일어나서 몸을 움직이고 물을 마셔봐요. 시작 전에 커피 한 잔이나 가벼운 산책도 도움이 돼요. 코골이까지 가면 옆 사람에게 방해가 될 수 있으니, 너무 피곤한 날은 러닝타임이 짧은 작품이 나아요.',
+        cards: [], chips: ['러닝타임 가장 짧은 공연', '이번 주말 공연']};
+    }
+    if (/(옆\s*사람|앞\s*사람|뒷\s*사람|관객)/.test(q)
+        && /(시끄|떠들|소음|휴대폰|핸드폰|빛|발로|차서|방해|냄새|향수)/.test(q)) {
+      return {text: '옆 사람 소음이나 휴대폰 불빛이 방해되면, 직접 부딪히기보다 인터미션에 안내 직원에게 조용히 말하는 게 안전해요. 직원 안내로 자리 이동이 가능한 경우도 있어요. 공연 중에는 작은 목소리도 크게 들리니, 급한 말은 인터미션에 해줘요.',
+        cards: [], chips: ['핸드폰 꺼야 해?', '공연 중에 나가도 돼?']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -25782,6 +25886,8 @@ function aiCurrentAnswer(raw, q) {
     if (entryAnswer) return aiRecordContext(entryAnswer, raw);
     const seatViewAnswer = aiSeatViewAnswer(raw, q);
     if (seatViewAnswer) return aiRecordContext(seatViewAnswer, raw);
+    const comfortAnswer = aiComfortAnswer(raw, q);
+    if (comfortAnswer) return aiRecordContext(comfortAnswer, raw);
     const showerAnswer = aiShowerAnswer(raw, q);
     if (showerAnswer) return aiRecordContext(showerAnswer, raw);
     const profileCondition = aiProfileConditionAnswer(raw, q);

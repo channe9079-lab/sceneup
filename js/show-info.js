@@ -3549,5 +3549,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "train-to-busan-2016": {
   "gallery": [{"src": "assets/gallery-train-to-busan-2016-1.jpg", "caption": "석우와 상화가 열차 객실에서 긴장한 표정으로 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-train-to-busan-2016-2.jpg", "caption": "야구방망이를 든 영국이 열차 좌석 옆에서 엄지를 치켜세우는 장면이에요."}, {"src": "assets/gallery-train-to-busan-2016-3.jpg", "caption": "석우가 탈선한 열차 옆 자갈밭에서 딸 수안을 끌어안고 있는 장면이에요."}]
+ },
+ "extreme-job-2019": {
+  "gallery": [{"src": "assets/gallery-extreme-job-2019-1.jpg", "caption": "앞치마를 두른 마 형사가 치킨집 주방에서 생닭을 손질하는 장면이에요."}, {"src": "assets/gallery-extreme-job-2019-2.jpg", "caption": "마약반 다섯 형사가 치킨집 안에서 주먹을 쥐고 환호하는 장면이에요."}, {"src": "assets/gallery-extreme-job-2019-3.jpg", "caption": "다섯 형사가 수원왕갈비통닭 가게 앞에서 풍선 아치 아래 홍보 춤을 추는 장면이에요."}]
+ },
+ "veteran-2015": {
+  "gallery": [{"src": "assets/gallery-veteran-2015-1.jpg", "caption": "서도철과 조태오가 밤거리에서 사람들 앞에 마주 서서 대치하는 장면이에요."}, {"src": "assets/gallery-veteran-2015-2.jpg", "caption": "서도철이 대리석 복도에서 조태오와 몸싸움을 벌이는 장면이에요."}, {"src": "assets/gallery-veteran-2015-3.jpg", "caption": "서도철이 좁은 골목 마당에서 한 남자와 마주 서서 이야기하는 장면이에요."}]
+ },
+ "myeongryang-2014": {
+  "gallery": [{"src": "assets/gallery-myeongryang-2014-1.jpg", "caption": "갑옷을 입은 이순신이 장수들과 함께 결연한 표정으로 서 있는 장면이에요."}, {"src": "assets/gallery-myeongryang-2014-2.jpg", "caption": "불길과 연기 속에서 피 묻은 검을 든 이순신이 전투를 지휘하는 장면이에요."}, {"src": "assets/gallery-myeongryang-2014-3.jpg", "caption": "좁은 해협을 가득 메운 수많은 전선들이 해전을 앞둔 긴장감을 보여주는 장면이에요."}]
+ },
+ "seoul-spring-2023": {
+  "gallery": [{"src": "assets/gallery-seoul-spring-2023-1.jpg", "caption": "반란군과 맞서기 위해 한밤중 서울 거리에 선 이태신과 진압군 장병들의 모습이에요."}, {"src": "assets/gallery-seoul-spring-2023-2.jpg", "caption": "복도를 걸어오는 전두광의 단호한 표정이 긴장감을 자아내는 장면이에요."}, {"src": "assets/gallery-seoul-spring-2023-3.jpg", "caption": "작전 지도 앞에 선 이태신이 장병들과 함께 반란 진압을 논의하는 장면이에요."}]
  }
 };
