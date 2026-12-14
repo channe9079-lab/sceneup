@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612146200';
+  const SCENEUP_BUILD = '202612146300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -17901,7 +17901,7 @@ ${parts}
     const empathy = /피곤|지쳤|힘들|스트레스/.test(q) ? '오늘 좀 지치셨나 봐요. '
       : /우울|슬퍼|울고/.test(q) ? '마음이 좀 가라앉은 날인가 봐요. '
       : /여자\s*친구|남자\s*친구|여친|남친|데이트|커플|연인/.test(q) ? '데이트로 볼 거 찾으시는구나. '
-      : /부모님|엄마|아빠/.test(q) ? '부모님 모시고 볼 거 찾으시는구나. '
+      : /부모님|엄마|아빠/.test(q) && !/(역할|역\s*(가능|배우)|캐스팅)/.test(q) ? '부모님 모시고 볼 거 찾으시는구나. '
       : /기념일|내\s*생일|생일이야|생일인데/.test(q) ? '특별한 날이네요. '
       : /심심/.test(q) ? '심심할 땐 공연 한 편이 딱이죠. ' : '';
     if (empathy && !text.startsWith(empathy.trim().slice(0, 6))) text = empathy + text;
@@ -24035,12 +24035,14 @@ ${parts}
         cards: [], chips: ['인기 배우 보여줘']};
     }
 
-    // 외모 특징 캐스팅: "안경 쓴 배우", "수염 있는 남자 배우"
+    // 외모 특징 캐스팅: "안경 쓴 배우", "수염 있는 남자 배우", "문신 있는 배우",
+    // "대머리 배우", "곱슬머리 배우", "보조개 있는 배우"
     // (프로필에 없는 정보라 단정하지 않고, 성별·나이대 조건으로 좁혀 사진 확인을 안내합니다)
     const traitMatch = !actors.length
-      && q.match(/(안경)\s*(?:쓴|낀|쓰는)|(수염)\s*(?:있는|기른|난)/);
+      && q.match(/(안경)\s*(?:쓴|낀|쓰는)|(수염|문신|보조개|주근깨)\s*(?:있는|기른|난|보이는)|(대머리|삭발|곱슬머리|곱슬\s*머리)/);
     if (traitMatch && /배우|남자|여자|사람/.test(q)) {
-      const trait = traitMatch[1] ? '안경 착용' : '수염';
+      const trait = traitMatch[1] ? '안경 착용'
+        : (traitMatch[2] || traitMatch[3].replace(/\s/g, ''));
       const g = genderOf();
       const decade = q.match(/(\d)0대/);
       const ageMinM = q.match(/(\d{1,3})\s*(?:세|살)\s*이상/);
@@ -24995,6 +24997,109 @@ function aiCurrentAnswer(raw, q) {
     if (/(연기|뮤지컬|보컬|댄스)\s*(학원|레슨|과외)/.test(q)) {
       return {text: '씬업에는 연기 학원이나 레슨 정보가 등록돼 있지 않아서 특정 학원을 추천하긴 어려워요. 대신 배우 모집 공고를 보면서 지금 어떤 배역을 뽑는지, 어떤 경력을 보는지 감을 잡을 수 있어요. 신인 배우 프로필을 둘러보는 것도 도움이 돼요.',
         cards: [], chips: ['나에게 맞는 추천 공고', '신인 배우 보여줘']};
+    }
+    // 강화(2026-12-14 21:36): 지원·신청 취소, 그룹 나가기, 채팅 삭제, 포인트 위치,
+    // 역할·사극 캐스팅, 감기·두통·공부·커피 일상 공감을 작품/배우로 오인하거나
+    // 인기작으로 흘리던 것 수정. 없는 기능은 없다고 정직하게 말합니다.
+    if (/(공고|오디션)/.test(q) && /지원/.test(q) && /(취소|철회|취소할|물릴)/.test(q)
+        || /^지원\s*(취소|철회)/.test(q)) {
+      return {text: '배우 모집 공고에 한 지원을 취소하는 버튼은 아직 없어요. 지원한 공고에서 "제작사에게 메시지"로 사정을 알려주세요. 제작사는 지원자 목록에서 메시지를 확인할 수 있어요.',
+        cards: [], chips: ['나에게 맞는 추천 공고', '배우 모집 공고에 지원하려면?']};
+    }
+    if (/배우\s*(등록\s*)?신청/.test(q) && /(취소|철회|삭제|지우|없애)/.test(q)) {
+      return {text: '배우 등록 신청은 마이페이지의 내 배우 신청 목록에서 "삭제" 버튼으로 지울 수 있어요. 승인된 뒤에도 같은 자리에서 프로필 수정과 삭제를 할 수 있어요. 삭제하면 되돌릴 수 없으니, 내용만 바꾸는 거라면 "신청 내용 수정" 쪽이 나아요.',
+        cards: [], chips: ['배우 등록 어떻게 해?', '내 배우 등록 상태 알려줘']};
+    }
+    if (/그룹|동아리/.test(q) && /(나가|나갈|탈퇴|그만둘|빠져나)/.test(q)) {
+      return {text: '그룹에서 나가려면 커뮤니티 "그룹 · 동아리"에서 그 그룹을 열고 "그룹 탈퇴하기"를 누르면 돼요. 나가면 멤버 전용 글과 그룹 채팅을 볼 수 없게 돼요. 내가 만든 그룹을 없애는 삭제 기능은 따로 없어요.',
+        cards: [], chips: ['동아리 만들 수 있어?', '커뮤니티 설명해줘']};
+    }
+    if (/(채팅|메시지|대화)/.test(q) && /(삭제|지우|없애)/.test(q)) {
+      return {text: '1대1 채팅 메시지를 지우는 기능은 아직 없어요. 잘못 보낸 내용이 있으면 바로 다음 메시지로 정정해줘요. 그룹 채팅에서는 내가 쓴 메시지 옆 × 버튼으로 그 메시지만 지울 수 있어요.',
+        cards: [], chips: ['친구 추가 어떻게 해?', '신고 어떻게 해?']};
+    }
+    if (/포인트/.test(q) && /(어디서|어디에|어디\s*있|봐|확인|조회)/.test(q)
+        && !/(색상|얼마|몇)/.test(q)) {
+      return {text: '보유 포인트는 마이페이지 "포인트 · 쿠폰"에서 확인할 수 있어요. 포인트는 가입할 때 주는 게 아니라 예매 완료나 후기 작성 같은 활동으로 쌓이고, 현금으로 바꿀 수는 없어요.',
+        cards: [], chips: ['쿠폰 어디서 써?', '인기 공연 보여줘']};
+    }
+    if (/쿠폰/.test(q) && /(사용|써|쓰는|쓸\s*수)/.test(q)) {
+      return {text: '쿠폰은 마이페이지 "포인트 · 쿠폰"에서 각 쿠폰의 "사용하기" 버튼으로 쓸 수 있어요. 사용 조건은 쿠폰마다 적힌 내용을 따라요. 쿠폰은 가입만으로는 지급되지 않고 예매나 후기 같은 활동으로 모을 수 있어요.',
+        cards: [], chips: ['포인트 어디서 봐?', '인기 공연 보여줘']};
+    }
+    // 역할 캐스팅: "엄마 역할 배우", "학생 역할 가능한 배우"
+    // (등록 캐스팅에서 그 역할을 맡은 배우를 근거로 제시하고, 없으면 조건을 되묻습니다)
+    const roleAsk = q.match(/(엄마|어머니|할머니|할아버지|아버지|아빠|학생|선생님|의사|경찰|왕|공주|왕자)\s*(?:역할|역)\s*(?:가능한\s*)?(?:배우|사람)/);
+    if (roleAsk) {
+      const roleWord = roleAsk[1];
+      const roleAliases = {'엄마': ['엄마', '어머니'], '어머니': ['어머니', '엄마'],
+        '아빠': ['아빠', '아버지'], '아버지': ['아버지', '아빠']}[roleWord] || [roleWord];
+      const hits = new Map();
+      aiAllWorks().forEach(w => {
+        ((SHOW_INFO[w.id] || {}).casting || []).forEach(c => {
+          if (c.name && c.role && roleAliases.some(a => c.role.includes(a))
+              && !hits.has(c.name)) hits.set(c.name, `${w.title} · ${c.role} 역`);
+        });
+      });
+      const byName = new Map(allActors().map(a => [a.name, a]));
+      const pool = [...hits.keys()].map(n => byName.get(n)).filter(Boolean)
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      aiContext.lastCasting = {gender: '', ageMin: null, ageMax: null, ageLabel: '',
+        heightTall: false, heightShort: false, hair: ''};
+      if (pool.length) return {text: `씬업 등록 캐스팅에서 ${roleWord} 역할을 맡은 배우가 ${pool.length}명 있어요. 맡았던 작품 기준으로 골라봤어요. 나이대나 성별 조건을 더 말해주면 좁혀드릴게요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, hits.get(a.name))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      const fallbackCond = {'엄마': ['female', 40, 59, '40~50대 여자'], '어머니': ['female', 40, 59, '40~50대 여자'],
+        '할머니': ['female', 60, 99, '60대 이상 여자'], '할아버지': ['male', 60, 99, '60대 이상 남자'],
+        '아버지': ['male', 40, 59, '40~50대 남자'], '아빠': ['male', 40, 59, '40~50대 남자'],
+        '학생': ['', 10, 29, '10~20대'], '선생님': ['', 30, 49, '30~40대'],
+        '의사': ['', 30, 49, '30~40대'], '경찰': ['', 20, 49, '20~40대'],
+        '왕': ['male', 30, 59, '30~50대 남자'], '공주': ['female', 10, 29, '10~20대 여자'],
+        '왕자': ['male', 10, 29, '10~20대 남자']}[roleWord] || ['', null, null, ''];
+      const [fg, fMin, fMax, fLabel] = fallbackCond;
+      const fallback = allActors()
+        .filter(a => (!fg || a.gender === fg)
+          && (fMin == null || (aiActorAge(a) != null && aiActorAge(a) >= fMin && aiActorAge(a) <= fMax)))
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      aiContext.lastCasting = {gender: fg, ageMin: fMin, ageMax: fMax, ageLabel: fLabel,
+        heightTall: false, heightShort: false, hair: ''};
+      return {text: `${roleWord} 역할만 따로 분류돼 있지는 않아서, 씬업 등록 캐스팅에서 그 역할을 맡은 배우는 찾지 못했어요. 대신 보통 찾는 나이대인 ${fLabel} 배우 ${fallback.length}명 중에서 보여드릴게요. 원하는 나이대가 다르면 말해줘요.`,
+        cards: fallback.slice(0, 3).map(a => aiActorCard(a,
+          aiActorAge(a) != null ? `${aiActorAge(a)}세` : (a.role || '씬업 등록 배우'))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+    }
+    // 사극 경험 캐스팅: "사극 경험 있는 배우" (소개 문구 언급 기준)
+    if (/사극/.test(q) && /배우|사람/.test(q)
+        && /(경험|출연|해본|했던|나온|가능)/.test(q)) {
+      const g = /여자|여성/.test(q) ? 'female' : /남자|남성/.test(q) ? 'male' : '';
+      const pool = allActors()
+        .filter(a => (!g || a.gender === g) && /사극/.test(a.desc || ''))
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      aiContext.lastCasting = {gender: g, ageMin: null, ageMax: null, ageLabel: '',
+        heightTall: false, heightShort: false, hair: ''};
+      if (pool.length) return {text: `사극 출연이 따로 분류돼 있지는 않지만, 소개 문구에 사극 관련 내용이 언급된 ${g === 'female' ? '여자 ' : g === 'male' ? '남자 ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, a.role || '씬업 등록 배우')),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: '소개 문구에 사극이 언급된 배우를 찾지 못했어요. 나이대나 성별을 말해주면 그 조건으로 좁혀드릴게요.',
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+    // 일상 공감: 감기·두통·공부·커피 (작품 제목·배우 이름으로 오인하던 것 수정)
+    if (/(감기\s*(걸렸|걸린|기운|몸살)|몸살)/.test(q) && !/(공연|뮤지컬|연극|영화|추천|보여)/.test(q)) {
+      return {text: '감기 걸리면 몸이 축 처지죠. 오늘은 무리하지 말고 따뜻하게 쉬어요. 열이 높거나 오래 가면 병원도 꼭 가봐요. 다 나으면 가볍게 볼 공연 골라드릴게요.',
+        cards: [], chips: ['코미디 추천해줘', '이번 주말 공연']};
+    }
+    if (/(머리\s*(가\s*)?아파|머리\s*(가\s*)?아프|두통)/.test(q) && !/(공연|뮤지컬|연극|영화|추천|보여)/.test(q)) {
+      return {text: '머리 아프면 화면 보는 것도 힘들죠. 잠깐 눈 감고 쉬고, 물도 한 잔 마셔봐요. 계속 아프면 병원에 가보는 게 좋아요. 괜찮아지면 볼 공연은 제가 골라둘게요.',
+        cards: [], chips: ['코미디 추천해줘', '이번 주말 공연']};
+    }
+    if (/(공부|숙제|과제)(하기)?\s*(가\s*)?싫/.test(q)) {
+      return {text: '공부하기 싫은 마음, 너무 이해해요. 딱 조금만 하고 쉬는 것도 방법이에요. 끝나고 가볍게 웃으면서 볼 수 있는 작품으로 골라봤어요.',
+        cards: aiPopularCards([], 3), chips: ['코미디 추천해줘', '이번 주말 공연']};
+    }
+    if (/(커피|아메리카노|라떼)\s*(마시고\s*싶|땡겨|땡긴|한잔|한\s*잔)/.test(q)
+        && !/(공연|뮤지컬|연극|영화|추천|보여|카페\s*공연)/.test(q)) {
+      return {text: '커피 한 잔 생각나는 날이죠. 공연 보러 가는 길에 카페 들르는 것도 좋아요. 커피 들고 가볍게 보기 좋은 작품도 골라볼까요?',
+        cards: [], chips: ['코미디 추천해줘', '이번 주말 공연']};
     }
     // 실제 질문 학습 큐(2026-12-14, 아쉬워요): 배우가 지원할 공고를 찾는 말을
     // 작품 제목으로 오인하거나("괜찮은 공고 없나"→'괜찮아, 안데르센') 못 찾던 것 수정.

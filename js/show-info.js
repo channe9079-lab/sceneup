@@ -3197,5 +3197,29 @@ window.SCENEUP_SHOW_INFO = {
  },
  "red-book-2025": {
   "gallery": [{"src": "assets/gallery-red-book-2025-1.jpg", "caption": "2025 시즌 유니버설아트센터 공연에서 책방을 배경으로 여행 가방과 책을 안고 미소 짓는 안나"}, {"src": "assets/gallery-red-book-2025-2.jpg", "caption": "2025 시즌 유니버설아트센터 공연에서 런던 거리 세트 앞에 붉은 책을 들고 선 앙상블"}, {"src": "assets/gallery-red-book-2025-3.jpg", "caption": "2025 시즌 유니버설아트센터 공연에서 파란 롱코트와 실크햇 차림으로 넥타이를 매만지는 브라운"}]
+ },
+ "clover-2024": {
+  "gallery": [{"src": "assets/gallery-clover-2024-1.jpg", "caption": "2024년 초연, 대학로 자유극장 공연 사진 — 헬렐이 정인에게 카드를 건네는 장면"}, {"src": "assets/gallery-clover-2024-2.jpg", "caption": "2024년 초연, 대학로 자유극장 공연 사진 — 상자를 든 정인과 헬렐"}, {"src": "assets/gallery-clover-2024-3.jpg", "caption": "2024년 초연, 대학로 자유극장 공연 사진 — 꽃밭 영상을 배경으로 선 헬렐과 정인"}]
+ },
+ "the-creature-2025": {
+  "gallery": [{"src": "assets/gallery-the-creature-2025-1.jpg", "caption": "2025년 초연, 대학로 자유극장 공연 사진 — 박사와 괴물의 대면 장면"}, {"src": "assets/gallery-the-creature-2025-2.jpg", "caption": "2025년 초연, 대학로 자유극장 공연 사진 — 쓰러진 박사에게 손을 내미는 괴물"}, {"src": "assets/gallery-the-creature-2025-3.jpg", "caption": "2025년 초연, 대학로 자유극장 공연 사진 — 마주 앉아 손을 잡은 박사와 괴물"}]
+ },
+ "anarchist-2025": {
+  "gallery": [{"src": "assets/gallery-anarchist-2025-1.jpg", "caption": "푸른 조명 아래 자전거에 올라 노래하는 무혁"}, {"src": "assets/gallery-anarchist-2025-2.jpg", "caption": "정장 차림으로 무대에서 익살스러운 표정을 짓는 배우"}, {"src": "assets/gallery-anarchist-2025-3.jpg", "caption": "모자를 손에 들고 먼 곳을 응시하는 덕형 문태유"}]
+ },
+ "normal-like-this-2019": {
+  "gallery": [{"src": "assets/gallery-normal-like-this-2019-1.jpg", "caption": "푸른 별빛 무대에서 나란히 서서 올려다보는 제이와 은기"}, {"src": "assets/gallery-normal-like-this-2019-2.jpg", "caption": "상자 세트 옆 바닥에 나란히 앉아 마주 보는 제이와 은기"}, {"src": "assets/gallery-normal-like-this-2019-3.jpg", "caption": "무지갯빛 격자 벽 앞에 손잡고 선 제이와 은기의 뒷모습"}]
+ },
+ "your-wedding-2025": {
+  "gallery": [{"src": "assets/gallery-your-wedding-2025-1.jpg", "caption": "의자 곁에 선 우연과 앉아 있는 승희가 어긋난 시선을 나누는 장면"}, {"src": "assets/gallery-your-wedding-2025-2.jpg", "caption": "교복 차림의 우연이 바닥에 앉아 서 있는 승희를 올려다보는 장면"}, {"src": "assets/gallery-your-wedding-2025-3.jpg", "caption": "교복 차림의 배우들이 건물 세트 앞에서 함께 춤추는 장면"}]
+ },
+ "fighters-of-joseon-2025": {
+  "gallery": [{"src": "assets/gallery-fighters-of-joseon-2025-1.jpg", "caption": "손을 감싼 두 복서가 무대 바닥에 앉아 웃으며 대화하는 장면"}, {"src": "assets/gallery-fighters-of-joseon-2025-2.jpg", "caption": "붉은 조명 아래 앉은 마리아와 종이를 든 장명이 마주 보는 장면"}, {"src": "assets/gallery-fighters-of-joseon-2025-3.jpg", "caption": "푸른 조명 속 샌드백이 매달린 권투구락부 무대 전경"}]
+ },
+ "stravinsky-2025": {
+  "gallery": [{"src": "assets/gallery-stravinsky-2025-1.jpg", "caption": "황금빛 조명 아래 두 대의 피아노를 사이에 두고 이고르와 슘이 마주한 무대 전경이에요."}, {"src": "assets/gallery-stravinsky-2025-2.jpg", "caption": "체스와 와인병이 놓인 테이블 곁에서 슘이 먼 곳을 응시하는 장면이에요."}, {"src": "assets/gallery-stravinsky-2025-3.jpg", "caption": "푸른 조명의 무대에서 흰 의상의 슘이 피아노 곁에 서 있는 장면이에요."}]
+ },
+ "wasted-2025": {
+  "gallery": [{"src": "assets/gallery-wasted-2025-1.jpg", "caption": "2022~2023년 초연 시즌 사진으로, 브랜웰과 샬롯이 작은 병을 들어 올리며 마주 보는 장면이에요."}, {"src": "assets/gallery-wasted-2025-2.jpg", "caption": "2022~2023년 초연 시즌 사진으로, 세 자매가 테이블 위에서 원고를 높이 들어 올리는 장면이에요."}, {"src": "assets/gallery-wasted-2025-3.jpg", "caption": "2022~2023년 초연 시즌 사진으로, 원고가 흩어진 바닥에서 샬롯이 편지를 읽는 장면이에요."}]
  }
 };
