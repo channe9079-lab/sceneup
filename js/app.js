@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612147900';
+  const SCENEUP_BUILD = '202612148000';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -25443,6 +25443,71 @@ function aiCurrentAnswer(raw, q) {
   // 좌석·매표소 실용 질문 (2026-12-15): "VIP석 있어?"·"좌석 배치도 보여줘"·
   // "앞자리에서 보고 싶어"·"2층에서 봐도 잘 보여?"·"매표소 몇 시에 열어?"가
   // 인기작 폴백이나 현재 시각 답변으로 새던 것 수정. 잔여석·배치도는 지어내지 않음.
+  // 입장·티켓 실용 질문 (2026-12-15): QR 티켓이 배우 오인으로, 막차·입장 마감·
+  // 본인 확인이 인기작 폴백으로 새던 것을 막고, 맥락 작품 러닝타임으로 종료 시각을 계산합니다.
+  function aiEntryAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const contextWork = aiContext.workIds.map(workById).filter(Boolean)[0] || null;
+    const work = works[0] || contextWork;
+    const card = () => work ? [aiWorkCard(work, work.venue || aiReasonNote(work))] : [];
+
+    // QR·모바일 티켓 입장, 종이 티켓 교환 ("QR 티켓으로 입장해?" 배우 오인 방지)
+    if (/(qr|큐알)\s*(티켓|입장|코드)?/.test(q) && /(티켓|입장|들어가|찍|스캔|보여)/.test(q)
+        || /모바일\s*티켓[^?]*(입장|들어가|보여|찍)/.test(q)) {
+      return {text: `QR·모바일 티켓 입장은 예매처와 작품마다 달라서 씬업에 따로 등록돼 있지 않아요.${work ? ` '${work.title}'은 예매처 안내에서 입장 방식을 확인해줘요.` : ' 작품명을 말해주면 등록된 티켓 수령 방법은 찾아드릴게요.'} 모바일 티켓이면 공연 당일 데이터가 안 터질 수도 있으니 미리 화면을 열어두거나 캡처 가능 여부를 확인해두면 안심이에요.`,
+        cards: card(), chips: ['티켓 현장 수령 돼?', '신분증 필요해?']};
+    }
+    if (/종이\s*티켓[^?]*(바꿔|바꾸|바꿀|교환|변경|발권|출력|뽑)|실물\s*티켓[^?]*(바꿔|바꿀|교환|발권)/.test(q)) {
+      return {text: '모바일 티켓을 종이 티켓으로 바꿀 수 있는지는 예매처와 공연장마다 달라요. 현장 키오스크나 매표소에서 발권해주는 곳도 있고, 모바일 티켓만으로 입장하는 곳도 있어요. 예매처 안내에서 발권 방식을 확인해줘요.',
+        cards: card(), chips: ['티켓 현장 수령 돼?', '이번 주말 공연']};
+    }
+    // 예매자 본인 확인·대리 수령 (배우 본인 확인 신청과는 구분)
+    if (/(예매자|티켓|입장|수령)[^?]*(본인\s*확인|신분증\s*확인)|본인\s*확인[^?]*(해|하나|필요|입장|수령)|대리\s*수령|남이\s*받아|대신\s*받아/.test(q)
+        && !/배우|프로필|페이지|신청/.test(q)) {
+      return {text: '일반 예매 티켓은 보통 예매 번호나 모바일 티켓으로 수령하고, 매번 본인 확인을 하지는 않아요. 다만 학생·복지 할인처럼 자격 확인이 필요한 할인, 일부 인기 공연은 예매자 본인 확인이나 신분증을 요구할 수 있어요. 대리 수령 가능 여부도 예매처마다 다르니 예매처 공지를 확인해줘요.',
+        cards: card(), chips: ['신분증 필요해?', '티켓 양도 가능해?']};
+    }
+    // 입장 마감·지연 입장 ("입장 마감 몇 분 전까지야?", "늦으면 입장할 수 있어?")
+    if (/입장\s*마감|몇\s*분\s*(전|전까지)[^?]*(입장|도착|가야)|늦으면[^?]*(입장|들어가)|지각하면|늦게\s*도착/.test(q)) {
+      return {text: `입장 마감 시간은 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 보통 시작 10~20분 전까지 도착하는 게 안전하고, 시작 후에는 지연 입장이 제한되거나 지정된 장면에서만 들여보내는 지연 입장 타이밍이 있는 경우가 많아요.${work && work.venue ? ` '${work.title}' 공연장은 ${work.venue}예요.` : ''} 정확한 지연 입장 규정은 예매처 공지를 확인해줘요.`,
+        cards: card(), chips: ['매표소 몇 시에 열어?', '이번 주말 공연']};
+    }
+    // 재입장·공연 중 퇴장
+    if (/재입장|공연\s*중[^?]*(나가|화장실|퇴장|나갔다)|중간에\s*나가|나갔다\s*(들어|다시)/.test(q)) {
+      return {text: '공연 중 퇴장하면 재입장이 제한되는 경우가 많아요. 인터미션이 있는 작품이면 그때 화장실에 다녀오는 게 좋고, 급하면 안내 직원에게 먼저 말해줘요. 재입장 규정은 공연장마다 달라서 예매처 공지를 확인해줘요.',
+        cards: card(), chips: ['인터미션 몇 분이야?', '화장실 어디야?']};
+    }
+    // 휴대폰 매너
+    if (/(핸드폰|휴대폰|전화기)[^?]*(꺼야|꺼야\s*해|무음|진동|켜도|사용|봐도)|공연\s*중[^?]*(핸드폰|휴대폰)/.test(q)
+        && !/예매|결제|사진|촬영/.test(q)) {
+      return {text: '공연 중에는 휴대폰을 무음이나 비행기 모드로 해두는 게 매너예요. 진동 소리도 조용한 장면에서는 잘 들리거든요. 화면 불빛도 옆 사람에게 방해가 될 수 있어서 공연 중 확인은 피해줘요.',
+        cards: [], chips: ['공연 중 촬영 가능해?', '이번 주말 공연']};
+    }
+    // 막차·종료 시각 ("막차 시간 걱정돼", "공연 끝나고 몇 시야?", "7시 반 공연 끝나면 몇 시")
+    if (/막차|끝나고\s*몇\s*시|끝나면\s*몇\s*시|종료\s*(시간|시각)|끝나는\s*(시간|시각)|몇\s*시에\s*끝나/.test(q)) {
+      const mins = work ? aiRuntimeMinutes(work) : 0;
+      const extra = work ? (SHOW_INFO[work.id] || {}) : {};
+      const startM = q.match(/(오후|저녁|밤)?\s*(\d{1,2})\s*시\s*(반|(\d{1,2})\s*분)?/)
+        || q.match(/(\d{1,2}):(\d{2})/);
+      let endText = '';
+      if (work && mins && startM) {
+        let h = Number(startM[2] || startM[1]);
+        const m = startM[3] === '반' ? 30 : Number(startM[4] || (startM[2] && startM[0].includes(':') ? startM[2] : 0) || 0);
+        if (h < 12 && /(오후|저녁|밤)/.test(q)) h += 12;
+        if (h < 12 && h <= 8) h += 12; // 저녁 회차로 추정
+        const end = h * 60 + m + mins;
+        const eh = Math.floor(end / 60) % 24, em = end % 60;
+        const eh12 = eh % 12 === 0 ? 12 : eh % 12;
+        endText = ` ${h}시${m ? ` ${m}분` : ''} 시작이면 러닝타임 ${mins}분 기준으로 대략 ${eh >= 12 ? '오후' : '오전'} ${eh12}시${em ? ` ${em}분` : ''}쯤 끝나요.`;
+      }
+      return {text: work
+        ? `'${work.title}' 러닝타임은 ${work.runtime || '등록돼 있지 않아요'}${extra.intermission ? `, 인터미션은 ${extra.intermission}` : ''}예요.${endText || (extra.schedule ? ` 회차는 ${extra.schedule}이고, 시작 시간을 말해주면 끝나는 시간까지 계산해드릴게요.` : ' 시작 시간을 말해주면 끝나는 시간까지 계산해드릴게요.')} 러닝타임에 인터미션이 포함됐는지는 작품 공지마다 다를 수 있고, 막차 시간은 노선마다 달라서 지도 앱에서 공연장 출발로 확인해줘요.`
+        : '끝나는 시간은 작품 러닝타임과 시작 회차에 따라 달라요. 작품명과 시작 시간을 말해주면 대략 계산해드릴게요. 막차 시간은 노선과 공연장 위치마다 달라서, 공연장 이름으로 지도 앱에서 막차 경로를 확인하는 게 정확해요.',
+        cards: card(), chips: work ? [`${work.title} 러닝타임`, `${work.title} 공연장 주소`] : ['레베카 끝나면 몇 시야?', '이번 주말 공연']};
+    }
+    return null;
+  }
   function aiSeatViewAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
     const works = aiFindWorksInQuery(compact);
@@ -25713,6 +25778,8 @@ function aiCurrentAnswer(raw, q) {
 
     const producerUsage = aiProducerUsageAnswer(raw, q);
     if (producerUsage) return aiRecordContext(producerUsage, raw);
+    const entryAnswer = aiEntryAnswer(raw, q);
+    if (entryAnswer) return aiRecordContext(entryAnswer, raw);
     const seatViewAnswer = aiSeatViewAnswer(raw, q);
     if (seatViewAnswer) return aiRecordContext(seatViewAnswer, raw);
     const showerAnswer = aiShowerAnswer(raw, q);

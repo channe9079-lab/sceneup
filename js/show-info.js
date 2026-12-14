@@ -3525,5 +3525,29 @@ window.SCENEUP_SHOW_INFO = {
  },
  "catch-me-if-you-can-2012": {
   "gallery": [{"src": "assets/gallery-catch-me-if-you-can-2012-1.jpg", "caption": "정장 차림의 프랭크가 팬암 항공사 승무원 복장의 앙상블 배우들과 마주 선 장면이에요."}, {"src": "assets/gallery-catch-me-if-you-can-2012-2.jpg", "caption": "기장 복장의 프랭크들과 승무원 앙상블이 다리를 차올리며 화려한 군무를 추는 장면이에요."}, {"src": "assets/gallery-catch-me-if-you-can-2012-3.jpg", "caption": "기장 복장의 프랭크가 분홍 원피스를 입은 브렌다와 마주 보며 웃는 장면이에요."}]
+ },
+ "brothers-were-brave-2015": {
+  "gallery": [{"src": "assets/gallery-brothers-were-brave-2015-1.jpg", "caption": "검은 정장 차림의 두 형제가 한복 입은 가족들 앞에서 주먹을 쥐고 마주 선 장면이에요."}, {"src": "assets/gallery-brothers-were-brave-2015-2.jpg", "caption": "상복 차림의 두 형제와 한복 입은 가족들이 팔을 들어 올리며 함께 노래하는 장면이에요."}, {"src": "assets/gallery-brothers-were-brave-2015-3.jpg", "caption": "한복 입은 노부부가 나란히 앉아 아내가 남편의 어깨에 기대는 장면이에요."}]
+ },
+ "radio-star-2008": {
+  "gallery": [{"src": "assets/gallery-radio-star-2008-1.jpg", "caption": "가죽 재킷 차림의 가수가 횃불을 들고 마을 사람들과 함께 환호하는 장면이에요."}, {"src": "assets/gallery-radio-star-2008-2.jpg", "caption": "마을 골목 세트에서 한 남자가 가죽 재킷 차림의 가수에게 우산을 씌워주는 장면이에요."}, {"src": "assets/gallery-radio-star-2008-3.jpg", "caption": "별이 빛나는 밤하늘 배경과 망원경 옆에서 두 남자가 나란히 서 있는 장면이에요."}]
+ },
+ "chess-2015": {
+  "gallery": [{"src": "assets/gallery-chess-2015-1.jpg", "caption": "프레디와 아나톨리의 대결을 알리는 배경판 앞에서 흰 정장 차림의 배우가 기자들 사이에서 팔을 벌려 노래하는 장면이에요."}, {"src": "assets/gallery-chess-2015-2.jpg", "caption": "붉은 의상의 무용수들이 부채를 들고 춤추는 가운데 흰 바지 차림의 프레디가 손을 치켜든 장면이에요."}, {"src": "assets/gallery-chess-2015-3.jpg", "caption": "흰 코트를 입은 플로렌스와 녹색 코트 차림의 아나톨리가 어깨를 감싸고 나란히 선 장면이에요."}]
+ },
+ "crown-prince-rudolf-2012": {
+  "gallery": [{"src": "assets/gallery-crown-prince-rudolf-2012-1.jpg", "caption": "무도회장에서 붉은 띠를 두른 군복 차림의 루돌프가 드레스 입은 마리의 손을 잡고 춤을 청하는 장면이에요."}, {"src": "assets/gallery-crown-prince-rudolf-2012-2.jpg", "caption": "촛불이 켜진 침실 세트와 눈 내리는 밤하늘 배경 앞에서 루돌프와 마리가 서로를 끌어안은 장면이에요."}, {"src": "assets/gallery-crown-prince-rudolf-2012-3.jpg", "caption": "황금빛 아치 세트 앞에서 군복 차림의 루돌프가 궁정 사람들과 마주 선 단체 장면이에요."}]
+ },
+ "little-prince-2023": {
+  "gallery": [{"src": "assets/gallery-little-prince-2023-1.jpg", "caption": "무릎을 꿇은 생텍쥐페리가 유리돔 속 붉은 장미를 어린왕자에게 내밀고 두 사람이 마주 보는 장면이에요."}, {"src": "assets/gallery-little-prince-2023-2.jpg", "caption": "별이 뜬 밤하늘 아래 유리돔 속 장미 앞에 어린왕자가 무릎 꿇고 고개를 숙인 장면이에요."}, {"src": "assets/gallery-little-prince-2023-3.jpg", "caption": "커다란 달이 뜬 밤하늘 배경 앞에서 어린왕자와 비행사 차림의 생텍쥐페리가 마주 앉아 손을 맞대는 장면이에요."}]
+ },
+ "oasis-laundry-2020": {
+  "gallery": [{"src": "assets/gallery-oasis-laundry-2020-1.jpg", "caption": "세탁소 탁자 위에 올라선 주인이 옷 보따리를 끌어안고, 아래에서 가족들이 손을 뻗으며 몰려드는 장면이에요."}, {"src": "assets/gallery-oasis-laundry-2020-2.jpg", "caption": "붕대를 감은 가족들이 피켓을 들고 세탁소 주인 앞에 모여 항의하는 장면이에요."}, {"src": "assets/gallery-oasis-laundry-2020-3.jpg", "caption": "목격자를 찾는 피켓과 사건 진상 규명을 요구하는 팻말을 든 가족들이 세탁소 안에서 소동을 벌이는 장면이에요."}]
+ },
+ "parasite-2019": {
+  "gallery": [{"src": "assets/gallery-parasite-2019-1.jpg", "caption": "반지하 방에서 기택과 충숙이 마주 앉아 이야기를 나누는 장면이에요."}, {"src": "assets/gallery-parasite-2019-2.jpg", "caption": "기우와 기정이 화장실에서 휴대폰으로 와이파이 신호를 찾는 장면이에요."}, {"src": "assets/gallery-parasite-2019-3.jpg", "caption": "동익과 연교가 밤의 주방 식탁에서 긴장한 표정으로 앉아 있는 장면이에요."}]
+ },
+ "train-to-busan-2016": {
+  "gallery": [{"src": "assets/gallery-train-to-busan-2016-1.jpg", "caption": "석우와 상화가 열차 객실에서 긴장한 표정으로 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-train-to-busan-2016-2.jpg", "caption": "야구방망이를 든 영국이 열차 좌석 옆에서 엄지를 치켜세우는 장면이에요."}, {"src": "assets/gallery-train-to-busan-2016-3.jpg", "caption": "석우가 탈선한 열차 옆 자갈밭에서 딸 수안을 끌어안고 있는 장면이에요."}]
  }
 };
