@@ -3143,5 +3143,29 @@ window.SCENEUP_SHOW_INFO = {
  },
  "the-father-2024": {
   "gallery": [{"src": "assets/gallery-the-father-2024-1.jpg", "caption": "앙드레(전무송)와 안느(전현아)의 포옹 — 2023 세종문화회관 S씨어터 공연 장면"}, {"src": "assets/gallery-the-father-2024-2.jpg", "caption": "앉아 있는 앙드레(전무송)와 그를 지켜보는 가족들 — 2023 세종문화회관 S씨어터 공연 장면"}, {"src": "assets/gallery-the-father-2024-3.jpg", "caption": "무대 위 앙드레(전무송)와 안느(전현아) — 2023 세종문화회관 S씨어터 공연 장면"}]
+ },
+ "jamie-2020": {
+  "gallery": [{"src": "assets/gallery-jamie-2020-1.jpg", "caption": "드랙퀸 룩으로 무대에 선 제이미(조권) — 2020년 프레스콜"}, {"src": "assets/gallery-jamie-2020-2.jpg", "caption": "교복 차림의 제이미 네 명(조권·신주협·MJ·렌) — 2020년 프레스콜"}, {"src": "assets/gallery-jamie-2020-3.jpg", "caption": "제이미 역 네 배우의 단체 포즈 — 2020년 프레스콜"}]
+ },
+ "oz-2023": {
+  "gallery": [{"src": "assets/gallery-oz-2023-1.jpg", "caption": "준 역 강찬의 스페셜 커튼콜 — 2023년 초연"}, {"src": "assets/gallery-oz-2023-2.jpg", "caption": "큐브 위에 앉은 양철과 준 — 2024년 앵콜 공연"}, {"src": "assets/gallery-oz-2023-3.jpg", "caption": "준·양철·맥스·버튼 네 배우의 커튼콜 인사"}]
+ },
+ "rachmaninoff-2025": {
+  "gallery": [{"src": "assets/gallery-rachmaninoff-2025-1.jpg", "caption": "2025 시즌 공연 스틸 — 피아노 앞에 선 라흐마니노프에게 손을 내미는 니콜라이 달"}, {"src": "assets/gallery-rachmaninoff-2025-2.jpg", "caption": "2025 시즌 공연 스틸 — 악보가 붙은 벽 앞에서 마주 앉아 대화하는 달과 라흐마니노프"}, {"src": "assets/gallery-rachmaninoff-2025-3.jpg", "caption": "2025 시즌 공연 스틸 — 바이올린을 들고 지휘하듯 팔을 펼친 달과 피아노 앞의 라흐마니노프"}]
+ },
+ "swag-age-2025": {
+  "gallery": [{"src": "assets/gallery-swag-age-2025-1.jpg", "caption": "2025 시즌 공연 스틸 — 부채를 들고 무대에 선 골빈당과 백성들"}, {"src": "assets/gallery-swag-age-2025-2.jpg", "caption": "2023 시즌 공연 스틸 — 시조 종이를 흩뿌리며 환호하는 백성들의 군무 장면"}, {"src": "assets/gallery-swag-age-2025-3.jpg", "caption": "2023 시즌 공연 스틸 — 부채를 높이 들고 외치는 장면과 달려드는 백성들"}]
+ },
+ "death-and-the-maiden-2024": {
+  "gallery": [{"src": "assets/gallery-death-and-the-maiden-2024-1.jpg", "caption": "테이블 뒤에 숨어 총을 든 빠울리나(양조아) — 2012년 양손프로젝트 두산아트센터 공연"}, {"src": "assets/gallery-death-and-the-maiden-2024-2.jpg", "caption": "남편 헤라르도에게 안긴 빠울리나(산드라 오) — 2014년 시카고 빅토리 가든스 공연"}, {"src": "assets/gallery-death-and-the-maiden-2024-3.jpg", "caption": "묶인 로베르또의 머리에 총을 겨눈 빠울리나 — 1992년 문예회관 대극장 공연"}]
+ },
+ "our-town-2024": {
+  "gallery": [{"src": "assets/gallery-our-town-2024-1.jpg", "caption": "조지와 에밀리의 결혼식 단체 장면 — 2024년 경기도극단 공연"}, {"src": "assets/gallery-our-town-2024-2.jpg", "caption": "달 아래 마을 사람들과 해설하는 무대감독 — 2024년 경기도극단 공연"}, {"src": "assets/gallery-our-town-2024-3.jpg", "caption": "묘지에서 죽은 자들과 산 자들 사이에 선 에밀리 — 2024년 경기도극단 공연"}]
+ },
+ "a-mirror-2025": {
+  "gallery": [{"src": "assets/gallery-a-mirror-2025-1.jpg", "caption": "부케를 든 신부와 신랑을 중심으로 선 네 인물, 위장 결혼식 장면 — 2025년 예스24아트원 1관 한국 초연 공연"}, {"src": "assets/gallery-a-mirror-2025-2.jpg", "caption": "결혼식장 세트 한가운데 책상과 의자를 두고 선 남녀 두 인물 — 2025년 예스24아트원 1관 한국 초연 공연"}, {"src": "assets/gallery-a-mirror-2025-3.jpg", "caption": "스테인드글라스 창 앞, 의자와 소파에 떨어져 앉아 마주 보는 남녀 — 2025년 예스24아트원 1관 한국 초연 공연"}]
+ },
+ "deungdeunggok-2025": {
+  "gallery": [{"src": "assets/gallery-deungdeunggok-2025-1.jpg", "caption": "부채 모양 탈을 쓴 인물을 중심으로 양쪽에서 고개 숙여 절하는 등등회 선비들 — 2024년 대학로 TOM 1관 초연 공연"}, {"src": "assets/gallery-deungdeunggok-2025-2.jpg", "caption": "푸른 조명 아래 흰 도포를 입고 마주 선 두 선비의 긴장된 대면 — 2024년 대학로 TOM 1관 초연 공연"}, {"src": "assets/gallery-deungdeunggok-2025-3.jpg", "caption": "귀신 탈을 쓰고 붉고 푸른 조명 속에서 뒤엉켜 춤추는 등등곡 놀이 장면 — 2024년 대학로 TOM 1관 초연 공연"}]
  }
 };
