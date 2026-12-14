@@ -5,6 +5,22 @@
 (() => {
   const DATA = window.SCENEUP_DATA;
   const page = document.body.dataset.page || 'home';
+  // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
+  // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
+  const SCENEUP_BUILD = '202612142200';
+  function checkBuildMismatch() {
+    try {
+      const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
+      if (!meta || meta === SCENEUP_BUILD) return false;
+      const key = `sceneup:buildReload:${meta}:${SCENEUP_BUILD}:${location.pathname}`;
+      if (sessionStorage.getItem(key)) return false; // 무한 새로고침 방지: 조합당 1회만
+      sessionStorage.setItem(key, String(Date.now()));
+      const url = new URL(location.href);
+      url.searchParams.set('refresh', SCENEUP_BUILD);
+      location.replace(url.href);
+      return true;
+    } catch { return false; }
+  }
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const money = n => n ? `${Number(n).toLocaleString('ko-KR')}원` : '';
@@ -46,11 +62,31 @@
     && img.naturalWidth <= 12000 && img.naturalHeight <= 12000
     && img.naturalWidth * img.naturalHeight <= 50000000;
   const storage = {
-    get(key, fallback) { try { const v = localStorage.getItem(`sceneup:${key}`); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
+    // 옛 버전·캐시가 남긴 다른 형태의 저장값이 .filter/.map 등에서
+    // 페이지 전체를 깨지 않게, 기본값과 같은 형태일 때만 돌려줍니다.
+    get(key, fallback) {
+      try {
+        const raw = localStorage.getItem(`sceneup:${key}`);
+        if (!raw) return fallback;
+        const value = JSON.parse(raw);
+        if (Array.isArray(fallback)) return Array.isArray(value) ? value : fallback;
+        if (fallback && typeof fallback === 'object')
+          return (value && typeof value === 'object' && !Array.isArray(value)) ? value : fallback;
+        if (fallback !== null && fallback !== undefined && typeof value !== typeof fallback)
+          return fallback;
+        return value;
+      } catch { return fallback; }
+    },
     set(key, value) { try { localStorage.setItem(`sceneup:${key}`, JSON.stringify(value)); } catch {} },
     remove(key) { try { localStorage.removeItem(`sceneup:${key}`); } catch {} }
   };
-  const getUser = () => storage.get('user', null) || (() => { try { return JSON.parse(sessionStorage.getItem('sceneup:user')); } catch { return null; } })();
+  const getUser = () => {
+    const raw = storage.get('user', null)
+      || (() => { try { return JSON.parse(sessionStorage.getItem('sceneup:user')); } catch { return null; } })();
+    // 옛 캐시·손상된 저장값(문자열 등)이 마이페이지를 깨지 않게 형태를 검증합니다.
+    return (raw && typeof raw === 'object' && !Array.isArray(raw) && typeof raw.email === 'string' && raw.email)
+      ? raw : null;
+  };
   // ---------- 자동로그인 ----------
   // 로그인 화면에서 자동로그인을 선택하면 다음 접속에도 로그인 유지(localStorage 미러),
   // 선택하지 않으면 이 탭 세션에서만 유지(sessionStorage 미러)되고 다시 접속하면 로그아웃됩니다.
@@ -1107,7 +1143,8 @@
   const isAdminEmail = email => ADMIN_EMAILS.includes(String(email || '').trim().toLowerCase());
   // 이미 만들어진 관리자 계정이 있으면 권한만 보장합니다. 계정을 새로 만들거나 비밀번호를 건드리지 않습니다.
   (function ensureAdminRole() {
-    const accounts = storage.get('accounts', {});
+    const stored = storage.get('accounts', {});
+    const accounts = (stored && typeof stored === 'object' && !Array.isArray(stored)) ? stored : {};
     let changed = false;
     ADMIN_EMAILS.forEach(email => {
       if (accounts[email] && accounts[email].role !== 'admin') { accounts[email].role = 'admin'; changed = true; }
@@ -1231,7 +1268,12 @@
       return fallback;
     }
     const value = personalByOwner()[owner]?.[key];
-    return value === undefined ? fallback : value;
+    if (value === undefined) return fallback;
+    // 옛 버전이 남긴 다른 형태의 값이 .filter/.map에서 페이지를 깨지 않게 합니다.
+    if (Array.isArray(fallback)) return Array.isArray(value) ? value : fallback;
+    if (fallback && typeof fallback === 'object')
+      return (value && typeof value === 'object' && !Array.isArray(value)) ? value : fallback;
+    return value;
   }
   function personalSet(key, value) {
     const owner = personalOwnerKey();
@@ -1408,7 +1450,8 @@
   }
   const workStatusLabel = work => ({current:work.isMovie ? '상영 중' : '공연 중', upcoming:work.isMovie ? '개봉 예정' : '공연 예정', ended:work.isMovie ? '종영' : '공연 종료'}[workStatus(work)]);
   // 포인트·쿠폰은 가입 시 지급하지 않고, 예매·후기 같은 활동으로만 쌓입니다.
-  const wallets = () => storage.get('wallets', {});
+  const wallets = () => { const w = storage.get('wallets', {});
+    return (w && typeof w === 'object' && !Array.isArray(w)) ? w : {}; };
   function getWallet(email = getUser()?.email) {
     storage.remove('points'); storage.remove('coupons'); // 과거 가입 지급분으로 보이는 전역 값 정리
     if (!email) return {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0, rewardedReviewShows:[], reviewRewardDay:'', reviewRewardCount:0};
@@ -1482,7 +1525,7 @@
   let dbActorsCache = [];
   const customActors = () => {
     const merged = [...dbActorsCache];
-    storage.get('customActors', []).forEach(a => {
+    (Array.isArray(storage.get('customActors', [])) ? storage.get('customActors', []) : []).forEach(a => {
       if (a && a.id && !merged.some(x => x.id === a.id)) merged.push(a);
     });
     // 승인 배우 사진은 회원 입력이라 렌더링 전에 형식을 검증합니다(SVG·스크립트 주소 차단).
@@ -1600,7 +1643,10 @@
   let showApplicationsDbState = 'unknown'; // 'ok' | 'unavailable' | 'unknown'
   let showApplicationsLoadTriedFor = '';
   const injectedShowIds = new Set();
-  const localShowApplications = () => storage.get('showApplications', []);
+  const localShowApplications = () => {
+    const rows = storage.get('showApplications', []);
+    return Array.isArray(rows) ? rows.filter(r => r && typeof r === 'object') : [];
+  };
   function saveLocalShowApplications(list) {
     try { storage.set('showApplications', list); return true; }
     catch { toast('저장 공간이 부족해 공연 신청을 저장하지 못했습니다. 포스터를 더 작은 파일로 바꿔주세요.'); return false; }
@@ -2900,7 +2946,8 @@
     </div>`;
 
   // ---------- 취향 선택 · 분석 · 추천 ----------
-  const tastesAll = () => storage.get('tastes', {});
+  const tastesAll = () => { const t = storage.get('tastes', {});
+    return (t && typeof t === 'object' && !Array.isArray(t)) ? t : {}; };
   const getTaste = (email = getUser()?.email) => (email && tastesAll()[email]) || null;
   function saveTaste(taste, email = getUser()?.email) {
     if (!email) return;
@@ -21569,6 +21616,170 @@ ${parts}
     }
     return null;
   }
+  function aiVortexAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const work = works.length === 1 ? works[0] : null;
+    const actors = aiFindActorsInQuery(compact);
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const debutYear = a => {
+      const m = String(a.debut || '').match(/(19|20)\d{2}/);
+      const y = m ? Number(m[0]) : 0;
+      return y >= 1940 && y <= new Date().getFullYear() ? y : 0;
+    };
+    const genderOf = () => /여자|여성/.test(q) ? 'female' : /남자|남성/.test(q) ? 'male' : '';
+    const genderLabel = g => g === 'female' ? '여자 ' : g === 'male' ? '남자 ' : '';
+
+    // 좌석 명당·앞뒤 비교 구어체: "좌석 어디가 좋아?", "앞자리랑 뒷자리 뭐가 나아"
+    if (!/(등급|가격|얼마|몇\s*(개|석)|바꾸|변경|비싼|싼\s*자리)/.test(q)
+        && (/(좌석|자리).*(어디|뭐가\s*나아|뭐가\s*좋아|명당|추천)/.test(q)
+          || /명당|어디\s*앉|좋은\s*자리|앞자리.*뒷자리.*(나아|좋아|어디)/.test(q))) {
+      return {text: (work ? `'${work.title}' 좌석별 시야 정보는 씬업에 등록돼 있지 않지만, ` : '')
+          + '보통은 무대 전체가 한눈에 들어오는 중앙 블록이 무난해요. 앞자리는 배우 표정이 잘 보이는 대신 무대 전체를 보기 어렵고, 뒷자리는 전체 그림은 좋지만 표정은 오페라글라스가 있으면 편해요. 대극장은 1층 중앙 뒤쪽, 소극장은 앞쪽 중앙이 인기 있는 편이에요. 단차와 시야는 공연장마다 다르니 예매처 좌석 배치도를 함께 확인해줘요.',
+        cards: work ? [aiWorkCard(work, work.venue || work.date || '')] : [],
+        chips: ['이번 주말 공연', '인기 공연 보여줘']};
+    }
+    if (/best\s*seats?|where\s*should\s*i\s*sit/.test(q)) {
+      return {text: 'Center seats usually give the best overall view. Front rows are great for facial expressions but can make the full stage hard to see, while back rows show the whole picture and pair well with opera glasses. Seat views vary by venue, so check the seating chart on the booking page.',
+        cards: work ? [aiWorkCard(work, work.venue || work.date || '')] : [],
+        chips: ['shows this weekend', 'recommend a musical']};
+    }
+
+    // MD·굿즈 추천: "MD 뭐 사면 좋아?" (가격·재고는 미등록이라 정직 안내)
+    if (/(md|굿즈|프로그램북)/i.test(q) && /(뭐\s*사|뭐가\s*좋|추천|살까|사면\s*좋|뭘\s*사)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '') + 'MD·굿즈 종류와 가격, 재고는 씬업에 등록돼 있지 않아서 딱 집어 추천하긴 어려워요. 처음이라면 프로그램북이 그날의 기록으로 남기기 좋고, 실용적인 걸 원하면 평소에도 쓸 수 있는 굿즈 쪽이 후회가 적어요. 판매 품목은 공연장 로비와 예매처 공지에서 확인해줘요.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['이번 주말 공연', '인기 공연 보여줘']};
+    }
+
+    // 팬카페·팬클럽: "조승우 팬카페 있어?" (기존엔 프로필만 보여주던 것 수정)
+    if (/팬카페|팬클럽|공식\s*팬/.test(q)) {
+      if (actors.length === 1) {
+        const actor = actors[0];
+        return {text: `${actor.name} 배우 팬카페·팬클럽 정보는 씬업 프로필에 등록돼 있지 않아서 제가 지어내서 알려드리긴 어려워요.${actor.agency ? ` 소속사는 ${actor.agency} 쪽으로 등록돼 있으니 소속사 공식 채널에서 확인해줘요.` : ' 소속사 공식 채널에서 확인해줘요.'} 출연작은 바로 보여드릴게요.`,
+          cards: [aiActorCard(actor, actor.role || '씬업 등록 배우')],
+          chips: [`${actor.name} 출연작`, '인기 공연 보여줘']};
+      }
+      return {text: '배우 팬카페·팬클럽 정보는 씬업에 등록돼 있지 않아요. 찾고 싶은 배우 이름을 말해주면 프로필과 출연작은 바로 보여드릴게요.',
+        cards: [], chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+
+    // 경력 많은 배우: 데뷔 연도가 이른 순 (등록 정보 기준)
+    if (!actors.length && /배우/.test(q)
+        && /(경력\s*(이\s*)?많은|경력\s*오래|오래\s*활동|데뷔\s*오래|원로\s*배우|베테랑)/.test(q)) {
+      const g = genderOf();
+      const pool = allActors().filter(a => debutYear(a) && (!g || a.gender === g))
+        .sort((a, b) => debutYear(a) - debutYear(b) || a.name.localeCompare(b.name, 'ko'));
+      if (pool.length) return {text: `데뷔 연도가 등록된 ${genderLabel(g)}배우 중 가장 이른 쪽부터 보여드릴게요. ${pool.slice(0, 4).map(a => `${a.name}(${debutYear(a)}년 데뷔)`).join(', ')} 같은 분들이에요. 데뷔 정보가 등록된 배우 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, `${debutYear(a)}년 데뷔`)),
+        chips: ['신인 배우 추천해줘', '인기 공연 보여줘']};
+    }
+    // 최근 데뷔 배우: "데뷔한 지 얼마 안 된 배우" (기존엔 맥락 배우 한 명으로 답하던 것 수정)
+    if (!actors.length && /(데뷔한\s*지\s*얼마\s*안|데뷔\s*얼마\s*안|최근에?\s*데뷔|막\s*데뷔)/.test(q)) {
+      const g = genderOf();
+      const pool = allActors().filter(a => debutYear(a) && (!g || a.gender === g))
+        .sort((a, b) => debutYear(b) - debutYear(a) || a.name.localeCompare(b.name, 'ko'));
+      if (pool.length && /가장|누구/.test(q)) return {text: `가장 최근에 데뷔한 배우는 ${pool[0].name} 배우예요. ${debutYear(pool[0])}년 데뷔로 등록돼 있어요. 데뷔 정보가 등록된 배우 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, `${debutYear(a)}년 데뷔`)),
+        chips: ['경력 많은 배우', '인기 공연 보여줘']};
+      if (pool.length) return {text: `데뷔 연도가 가장 최근으로 등록된 ${genderLabel(g)}배우부터 보여드릴게요. ${pool.slice(0, 4).map(a => `${a.name}(${debutYear(a)}년 데뷔)`).join(', ')} 같은 분들이에요. 데뷔 정보가 등록된 배우 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, `${debutYear(a)}년 데뷔`)),
+        chips: ['경력 많은 배우', '인기 공연 보여줘']};
+    }
+
+    // 상 받은 배우·작품: 수상 분류가 없어 소개 문구에 언급된 경우만 근거로 제시
+    if (/(상\s*받은|수상한|수상작|대상\s*받은|연기상|작품상)/.test(q) && !actors.length) {
+      const awardRe = /(수상작|수상했|수상을|수상한\s*바|대상\s*수상|작품상|연기상|남우주연상|여우주연상|토니상|백상예술대상|한국뮤지컬어워즈)/;
+      if (/배우/.test(q)) {
+        const g = genderOf();
+        const pool = allActors().filter(a => (!g || a.gender === g) && awardRe.test(String(a.desc || '')));
+        if (pool.length) return {text: `수상 이력이 따로 분류돼 있지는 않지만, 씬업 소개 문구에 수상 언급이 있는 ${genderLabel(g)}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 전체 수상 이력과는 다를 수 있어요.`,
+          cards: pool.slice(0, 3).map(a => aiActorCard(a, a.role || '씬업 등록 배우')),
+          chips: ['경력 많은 배우', '인기 공연 보여줘']};
+        return {text: '배우 수상 이력은 씬업에 따로 분류돼 있지 않아서 상 받은 배우만 골라드리긴 어려워요. 배우 이름을 말해주면 프로필과 출연작은 바로 보여드릴게요.',
+          cards: [], chips: ['경력 많은 배우', '인기 공연 보여줘']};
+      }
+      const awardType = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+      const pool = byRank(aiAllWorks().filter(w => (!awardType || w.type === awardType)
+        && awardRe.test(`${w.desc || ''} ${w.long || ''}`)));
+      if (pool.length) return {text: `수상 여부가 따로 분류돼 있지는 않지만, 씬업 소개 문구에 수상 언급이 있는 작품이 ${pool.length}개 있어요. 소개에 적힌 내용 기준이에요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['이번 주말 공연', '인기 공연 보여줘']};
+      return {text: '작품 수상 여부는 씬업에 따로 분류돼 있지 않아서 상 받은 작품만 골라드리긴 어려워요. 대신 지금 인기 있는 작품부터 보여드릴게요.',
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연', '인기 공연 보여줘']};
+    }
+
+    // 해외에서 온 공연: 내한과 같은 정직 안내 (기존엔 전체 목록으로 흘리던 것 수정)
+    if (/(해외에서\s*온|외국에서\s*온|해외\s*팀|외국\s*팀|해외\s*공연단)/.test(q)
+        && /(공연|뮤지컬|연극|작품)/.test(q)) {
+      return {text: '해외 공연단이 내한한 작품인지는 씬업에 따로 분류돼 있지 않아서 해외에서 온 작품만 골라드리긴 어려워요. 대신 지금 볼 수 있는 인기 뮤지컬부터 보여드릴게요.',
+        cards: byRank(live().filter(w => w.type === '뮤지컬')).slice(0, 3)
+          .map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['이번 주말 공연', '인기 공연 보여줘']};
+    }
+
+    // 영화로도 나온 무대 작품 / 무대로도 나온 영화: 제목이 겹치는 등록 작품끼리 연결
+    const normTitle = t => String(t || '').replace(/[\s·:：!?'’"“”\-–—]/g, '').toLowerCase();
+    if (/(영화로도|영화로\s*도|영화\s*버전도)/.test(q) && /(뮤지컬|연극|공연|작품)/.test(q)) {
+      const movieTitles = new Set(MOVIES.map(m => normTitle(m.title)));
+      const pool = byRank(live().filter(w => !w.isMovie && movieTitles.has(normTitle(w.title))));
+      if (pool.length) return {text: `씬업에 같은 제목의 영화도 등록된 무대 작품이 ${pool.length}개 있어요. 제목이 같은 작품끼리 연결한 거라 원작·각색 관계까지는 보장하지 않아요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, '같은 제목의 영화도 등록됨')),
+        chips: ['이번 주말 공연', '인기 공연 보여줘']};
+      return {text: '같은 제목의 영화가 함께 등록된 무대 작품은 찾지 못했어요. 원작·각색 관계는 씬업에 따로 분류돼 있지 않아요.',
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연', '인기 공연 보여줘']};
+    }
+    if (/((뮤지컬|연극|무대)로도|무대\s*버전도)/.test(q) && /영화/.test(q)) {
+      const stageTitles = new Set(DATA.shows.map(w => normTitle(w.title)));
+      const pool = MOVIES.filter(m => stageTitles.has(normTitle(m.title)));
+      if (pool.length) return {text: `씬업에 같은 제목의 무대 작품도 등록된 영화가 ${pool.length}개 있어요. 제목이 같은 작품끼리 연결한 거라 원작·각색 관계까지는 보장하지 않아요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, '같은 제목의 무대 작품도 등록됨')),
+        chips: ['이번 주말 공연', '인기 공연 보여줘']};
+      return {text: '같은 제목의 무대 작품이 함께 등록된 영화는 찾지 못했어요. 원작·각색 관계는 씬업에 따로 분류돼 있지 않아요.',
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연', '인기 공연 보여줘']};
+    }
+
+    // 장르 연기 잘하는 배우: "코미디 연기 잘하는 여자 배우" (기존엔 작품 목록으로 답하던 것 수정)
+    const genreHit = DATA.genres.find(g => q.includes(g.name));
+    if (!actors.length && genreHit && /배우/.test(q)
+        && /(연기\s*잘|잘하는|잘\s*어울|어울리는|능한)/.test(q)) {
+      const counts = new Map();
+      DATA.shows.filter(w => w.genre === genreHit.id).forEach(w =>
+        castingNames(w).forEach(name => counts.set(name, (counts.get(name) || 0) + 1)));
+      const g = genderOf();
+      const pool = allActors().filter(a => counts.has(a.name) && (!g || a.gender === g))
+        .sort((a, b) => counts.get(b.name) - counts.get(a.name) || a.name.localeCompare(b.name, 'ko'));
+      if (pool.length) return {text: `연기 실력을 순위로 매긴 정보는 없어요. 대신 씬업에 ${genreHit.name} 작품 출연이 등록된 ${genderLabel(g)}배우 중 출연작이 많은 쪽부터 보여드릴게요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, `${genreHit.name} 작품 ${counts.get(a.name)}개 출연 등록`)),
+        chips: [`${genreHit.name} 추천해줘`, '인기 공연 보여줘']};
+      return {text: `씬업에 ${genreHit.name} 작품 출연이 등록된 ${genderLabel(g)}배우는 찾지 못했어요.`,
+        cards: [], chips: [`${genreHit.name} 추천해줘`, '인기 공연 보여줘']};
+    }
+
+    // 혼자 보기 좋은 유형 지정: "혼자 보기 좋은 연극"에서 유형을 지키기
+    const soloType = /연극/.test(q) ? '연극' : /뮤지컬/.test(q) ? '뮤지컬' : /영화/.test(q) ? '영화' : '';
+    if (!actors.length && soloType && /혼자/.test(q) && /(보기\s*좋|추천|볼|어때|괜찮)/.test(q)) {
+      const pool = byRank(live().filter(w => w.type === soloType));
+      if (pool.length) return {text: `혼자 봐도 전혀 어색하지 않아요. 오히려 몰입하기 좋죠. 지금 볼 수 있는 ${soloType} 중 인기 있는 쪽부터 골라봤어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['이번 주말 공연', '더 보여줘']};
+    }
+
+    // 다시 보고 싶은 공연: "다시 보고 싶은 공연" (기존엔 못 찾던 것 수정)
+    if (/(다시\s*보고\s*싶|또\s*보고\s*싶|재관람하고\s*싶|한\s*번\s*더\s*보고\s*싶)/.test(q)) {
+      if (work) {
+        const similar = byRank(live().filter(w => w.id !== work.id && w.genre === work.genre)).slice(0, 2);
+        return {text: `'${work.title}' 다시 보고 싶은 마음 이해해요. 공연 기간은 ${work.date || '등록 정보 없음'}이에요. 비슷한 분위기 작품도 함께 보여드릴게요.`,
+          cards: [aiWorkCard(work, work.date || ''),
+            ...similar.map(w => aiWorkCard(w, '비슷한 분위기'))],
+          chips: ['이번 주말 공연', '인기 공연 보여줘']};
+      }
+      return {text: '다시 보고 싶어지는 작품이 있죠. 여러 번 봐도 좋다는 반응이 많은 인기 작품부터 골라봤어요. 예전에 본 작품 제목을 말해주면 비슷한 분위기로도 찾아드릴게요.',
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연', '코미디 추천해줘']};
+    }
+    return null;
+  }
   function aiHurricaneAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
     const works = aiFindWorksInQuery(compact);
@@ -21732,6 +21943,8 @@ ${parts}
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const vortexAnswer = aiVortexAnswer(raw, q);
+    if (vortexAnswer) return aiRecordContext(vortexAnswer, raw);
     const hurricaneAnswer = aiHurricaneAnswer(raw, q);
     if (hurricaneAnswer) return aiRecordContext(hurricaneAnswer, raw);
     const cycloneAnswer = aiCycloneAnswer(raw, q);
@@ -22424,22 +22637,43 @@ ${parts}
   }
 
   let initialized = false;
+  // 한 패널/렌더링 오류가 페이지 전체를 빈 화면으로 만들지 않게 격리합니다.
+  function safeRender(label, fn) {
+    try { fn(); } catch (e) {
+      try { console.error('[scene up] ' + label, e); } catch {}
+      const main = document.querySelector('main');
+      if (main && !main.querySelector('.sceneup-render-fallback')) {
+        const box = document.createElement('section');
+        box.className = 'wrap sceneup-render-fallback';
+        box.innerHTML = '<div class="panel empty-state"><p>화면을 불러오는 중 문제가 생겼어요.<br>'
+          + '새로고침하면 최신 화면으로 다시 열립니다.</p>'
+          + '<button type="button" class="btn btn-purple" data-sceneup-reload>새로고침하기</button></div>';
+        box.querySelector('[data-sceneup-reload]')?.addEventListener('click', () => {
+          const url = new URL(location.href);
+          url.searchParams.set('refresh', String(Date.now()));
+          location.replace(url.href);
+        });
+        main.appendChild(box);
+      }
+    }
+  }
   function init() {
     if (initialized) return; initialized = true;
+    if (checkBuildMismatch()) return;
     console.warn('[scene up] 개발자 도구에 코드를 붙여넣지 마세요. 계정과 개인정보가 탈취될 수 있습니다.');
     migrateLocalPasswords().catch(() => {});
     try { migrateLocalDonationAccounts(); } catch {}
     // AI 버튼은 모든 페이지에서 보여야 하므로 다른 렌더링보다 먼저 띄웁니다.
-    initAiPanel();
+    safeRender('ai-panel', initAiPanel);
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
     document.body.insertAdjacentHTML('beforeend', footerHTML());
     bindBirthdateSelects(document);
     $('#langSelect')?.addEventListener('change', e => setLanguage(e.target.value));
-    initLanguage();
-    showSplashIntro();
+    safeRender('language-init', initLanguage);
+    safeRender('splash', showSplashIntro);
     $('#searchOpenBtn').addEventListener('click',()=>{renderSearchKeywords();openOverlay('#searchOverlay');setTimeout(()=>$('#searchInput').focus(),50);});
     $('#noticeBtn').addEventListener('click', toggleNotificationPanel);
-    checkUnreadNotificationBanner();
+    safeRender('notification-banner', checkUnreadNotificationBanner);
     $('#profileBtn').addEventListener('click',()=>{ if(getUser()) location.href='mypage.html'; else openAuth('login'); });
     $('#headerLogoutBtn')?.addEventListener('click',confirmLogout);
     $$('[data-close-overlay]').forEach(btn=>btn.addEventListener('click',()=>closeOneOverlay(btn.closest('.overlay'))));
@@ -22470,34 +22704,42 @@ ${parts}
     searchInput.addEventListener('input',()=>runSearch(searchInput.value,false));
     searchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch(searchInput.value,true);}});
     if (page==='home') {
-      renderHome();
+      safeRender('home', renderHome);
       $('#todayMainBtn')?.addEventListener('click',()=>openShow('phantom-of-the-opera'));
     }
-    if (page==='genres') renderGenres();
+    if (page==='genres') safeRender('genres', renderGenres);
     if (page==='actors') {
-      renderActors(); bindActorControls();
+      safeRender('actors', () => { renderActors(); bindActorControls(); });
       const hashActor = location.hash.replace('#','');
       if (hashActor && actorById(hashActor)) openActorDetail(hashActor);
     }
-    if (page==='mypage') renderMypage();
-    if (page==='upload') renderUploadPage();
-    if (page==='contact') renderContact();
-    if (page==='community') renderCommunity();
-    if (page==='producer') renderProducerPage();
-    if (page==='about') renderAboutCounts();
-    if (page==='admin') renderAdmin();
-    if (page==='edit-account') renderEditAccount();
-    if (page==='register') bindRegisterMemberGate();
-    if (page==='edit-profile') bindRegisterForm();
+    if (page==='mypage') safeRender('mypage', renderMypage);
+    if (page==='upload') safeRender('upload', renderUploadPage);
+    if (page==='contact') safeRender('contact', renderContact);
+    if (page==='community') safeRender('community', renderCommunity);
+    if (page==='producer') safeRender('producer', renderProducerPage);
+    if (page==='about') safeRender('about', renderAboutCounts);
+    if (page==='admin') safeRender('admin', renderAdmin);
+    if (page==='edit-account') safeRender('edit-account', renderEditAccount);
+    if (page==='register') safeRender('register', bindRegisterMemberGate);
+    if (page==='edit-profile') safeRender('edit-profile', bindRegisterForm);
     window.addEventListener('hashchange',()=>{
       const id=location.hash.replace('#','');
       if(page==='genres' && DATA.genres.find(g=>g.id===id)) selectGenre(id,false);
       if(page==='actors' && actorById(id)) selectActor(id,false);
       if(page==='community' && !['form','groupForm','groupPostForm'].includes(communityState.view)) renderCommunity();
     });
-    applyLanguage(document.body);
-    initAnalytics();
-    initDbSync();
+    safeRender('language', () => applyLanguage(document.body));
+    safeRender('analytics', initAnalytics);
+    safeRender('db-sync', initDbSync);
+    // 맥 Safari 뒤로가기 캐시(bfcache)로 옛 화면이 복원되면 최신 상태로 다시 그립니다.
+    window.addEventListener('pageshow', e => {
+      if (!e.persisted) return;
+      if (checkBuildMismatch()) return;
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      if (page === 'mypage') safeRender('mypage', renderMypage);
+    });
     // 스크롤 잠금 안전장치: 열린 오버레이·모달이 없으면 잠금을 푼다.
     setInterval(() => {
       const locked = document.querySelector('.overlay.open, .auth-modal.open, #sceneupOnboarding, .taste-overlay.open, .modal.open');
