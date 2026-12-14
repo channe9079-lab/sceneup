@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612143900';
+  const SCENEUP_BUILD = '202612144100';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -137,6 +137,10 @@
   const I18N_LANGS = ['ko', 'en', 'ja'];
   let currentLang = I18N_LANGS.includes(storage.get('language', 'ko')) ? storage.get('language', 'ko') : 'ko';
   const I18N = {
+    '씬업 공고':['Scene Up postings','scene upの募集'], '외부 공고':['External postings','外部の募集'],
+    '배우 회원만 볼 수 있어요':['For actor members only','俳優会員のみ閲覧できます'],
+    '원문에서 확인하기':['View original posting','元の投稿を見る'],
+    '배우로 회원가입':['Sign up as an actor','俳優として会員登録'],
     '＋ 배우 등록하기':['＋ Register as an actor','＋ 俳優登録'], '＋ 배우 등록':['＋ Register','＋ 俳優登録'],
     '＋ 배우 등록 신청하기':['＋ Apply as an actor','＋ 俳優登録を申請'], '배우 등록하기':['Register as an actor','俳優登録'],
     '회원만 가능해요':['Members only','会員のみ利用できます'],
@@ -4421,6 +4425,7 @@
     if (page === 'mypage') renderMypage();
     if (page === 'community' && !['form','groupForm','groupPostForm'].includes(communityState.view)) renderCommunity();
     if (page === 'producer') renderProducerPage();
+    if (page === 'audition') renderAuditionPage();
     if (page === 'register') syncRegisterMemberGate();
     updateHeaderUser();
   }
@@ -4432,6 +4437,8 @@
   function headerHTML() {
     const user = getUser();
     const nav = [['home','Home','index.html'],['genres','Genres','genres.html'],['actors','Actors','actors.html'],['community','Community','community.html'],['mypage','Mypage','mypage.html'],['about','About','about.html']];
+    // Audition 메뉴는 배우 회원(관리자 포함)에게만 보입니다.
+    if (isActorUser(user) || isAdminUser(user)) nav.splice(4, 0, ['audition','Audition','audition.html']);
     return `<header class="site-header">
       <a class="logo" href="index.html">scene <span>up</span></a>
       <nav class="main-nav" id="mainNav">${nav.map(([id,label,href])=>`<a class="${page===id?'active':''}" href="${href}">${label}</a>`).join('')}<a class="nav-register ${page==='register'?'active':''}" href="register.html">＋ 배우 등록하기</a></nav>
@@ -4598,6 +4605,19 @@
     btn.setAttribute('aria-label', user ? '프로필' : '로그인');
     const logoutBtn = $('#headerLogoutBtn');
     if (logoutBtn) logoutBtn.hidden = !user;
+    // 로그인/로그아웃 직후에도 Audition 메뉴 노출을 맞춥니다.
+    const nav = $('#mainNav');
+    if (nav) {
+      const showAudition = isActorUser(user) || isAdminUser(user);
+      const existing = nav.querySelector('a[href="audition.html"]');
+      if (showAudition && !existing) {
+        const link = document.createElement('a');
+        link.href = 'audition.html'; link.textContent = 'Audition';
+        if (page === 'audition') link.className = 'active';
+        const mypageLink = nav.querySelector('a[href="mypage.html"]');
+        nav.insertBefore(link, mypageLink || nav.querySelector('.nav-register'));
+      } else if (!showAudition && existing) existing.remove();
+    }
   }
   let detailReturnActor = null; // 작품 상세에서 뒤로 갈 배우
   let detailReturnShow = null;  // 배우 상세에서 뒤로 갈 작품
@@ -12236,6 +12256,95 @@ ${parts}
         if (changed && page === 'producer') renderProducerPage();
       }).catch(() => {});
     }
+  }
+
+
+  // ----- Audition 페이지 (audition.html) -----
+  // 배우 회원 전용. 씬업 공고(casting_posts)와 외부 공고를 탭으로 분류합니다.
+  // 외부 공고는 출처에서 실제 확인한 제목·게시일만 적고, 마감일 등 확인 안 된
+  // 정보는 지어내지 않습니다. 원문 링크가 확인되지 않은 항목은 출처 홈으로 연결합니다.
+  // 수집·갱신: OTR 오디션(배우) 게시판 https://otr.co.kr/ 에서 제목·게시일을
+  // 확인해 아래 배열을 교체하세요(확인일 함께 갱신). 자동 수집은 하지 않습니다.
+  const EXTERNAL_AUDITIONS_CHECKED_AT = '2026-12-14';
+  const EXTERNAL_AUDITIONS = [
+    {category:'뮤지컬', title:'(주)스파클링플래닛·드림어스에듀테인먼트 창작 교육뮤지컬 <YOUTH_FE...>', author:'김태준', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {category:'연극', title:'안양괴담 <수박등>에서 배우를 모집합니다!', author:'이보미', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {category:'뮤지컬', title:'뮤지컬 [고양이 해결사 깜냥] 배우 모집', author:'이석호', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {category:'연극', title:'<아이가온다>초연/전배역모집', author:'홍그라운드', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {category:'연극', title:'2027 극단 이리떼고찰소 신입단원 모집 예고', author:'이리떼고찰소', postedAt:'2026-12-13', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {category:'연극', title:'셰익스피어 로망스 비희극 <두 귀족 친척> 남.여 주/조연 포함 모든 배...', author:'estc', postedAt:'2026-12-13', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {category:'뮤지컬', title:'뮤직드라마 <삐삐> 시즌3 배우 모집합니다.', author:'이몽춘', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {category:'연극', title:'2027 연극 <맨 끝줄 소년> 오디션 공고', author:'아리', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {category:'단원', title:'2027 극단 야간비행 신입단원을 모집합니다.', author:'야간비행', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'}
+  ];
+  let auditionTab = 'sceneup';
+  function externalAuditionListHTML() {
+    if (!EXTERNAL_AUDITIONS.length)
+      return '<div class="empty-state"><p>아직 등록된 외부 오디션 공고가 없어요.</p></div>';
+    return `<p class="panel-note">외부 사이트에서 ${esc(EXTERNAL_AUDITIONS_CHECKED_AT)}에 확인한 공고예요. 마감일·지원 방법 등 자세한 내용은 원문에서 꼭 확인하세요.</p>
+      <div class="casting-list">${EXTERNAL_AUDITIONS.map(post => `
+        <article class="casting-card audition-external-card">
+          <div class="casting-card-head">
+            <span class="badge">${esc(post.category || '외부 공고')}</span>
+            <span class="casting-deadline">${esc(post.postedAt || '')} 게시</span>
+          </div>
+          <h3>${esc(post.title)}</h3>
+          <p class="casting-meta">${esc([post.author, post.source].filter(Boolean).join(' · '))}</p>
+          <div class="casting-actions">
+            <a class="btn btn-small btn-purple" href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">원문에서 확인하기</a>
+          </div>
+        </article>`).join('')}</div>`;
+  }
+  async function renderAuditionPage() {
+    const root = $('#auditionRoot'); if (!root) return;
+    const token = ++socialRenderToken;
+    const user = getUser();
+    if (!user) {
+      root.innerHTML = `<section class="panel producer-gate">
+        <p class="eyebrow">Audition</p><h2>배우 회원만 볼 수 있어요</h2>
+        <p>Audition은 배우로 가입한 회원에게만 공개돼요. 배우로 가입하거나 배우 등록을 하면 씬업 공고와 외부 오디션 공고를 분류해서 볼 수 있어요.</p>
+        <div class="complete-actions"><button class="btn btn-purple" type="button" id="auditionLoginBtn">로그인</button>
+        <button class="btn btn-ghost" type="button" id="auditionSignupBtn">배우로 회원가입</button></div></section>`;
+      $('#auditionLoginBtn', root)?.addEventListener('click', () => openAuth('login'));
+      $('#auditionSignupBtn', root)?.addEventListener('click', () => openAuth('signup'));
+      applyLanguage(root);
+      return;
+    }
+    if (!isActorUser(user) && !isAdminUser(user)) {
+      root.innerHTML = `<section class="panel producer-gate">
+        <p class="eyebrow">Audition</p><h2>배우 회원만 볼 수 있어요</h2>
+        <p>지금은 배우 회원이 아니라 Audition 공고를 볼 수 없어요. 배우 등록을 하면 씬업 공고와 외부 오디션 공고를 분류해서 볼 수 있어요.</p>
+        <div class="complete-actions"><a class="btn btn-purple" href="register.html">배우 등록하기</a>
+        <a class="btn btn-ghost" href="mypage.html">마이페이지로</a></div></section>`;
+      applyLanguage(root);
+      return;
+    }
+    root.innerHTML = `
+      <div class="community-tabs audition-tabs" role="tablist" aria-label="오디션 공고 분류">
+        <button type="button" role="tab" data-audition-tab="sceneup" class="${auditionTab === 'sceneup' ? 'active' : ''}" aria-selected="${auditionTab === 'sceneup'}">씬업 공고</button>
+        <button type="button" role="tab" data-audition-tab="external" class="${auditionTab === 'external' ? 'active' : ''}" aria-selected="${auditionTab === 'external'}">외부 공고</button>
+      </div>
+      <section class="panel"><div class="panel-head"><div><p class="eyebrow">Audition</p>
+        <h2>${auditionTab === 'sceneup' ? '씬업 공고' : '외부 공고'}</h2></div></div>
+        <p class="panel-note">${auditionTab === 'sceneup'
+          ? '씬업 제작사가 올린 배우 모집 공고예요. 내 프로필과 맞는 공고가 위에 먼저 나와요.'
+          : '씬업 밖 외부 사이트의 오디션 공고예요. 지원은 원문에서 진행해주세요.'}</p>
+        <div id="auditionListArea">${auditionTab === 'sceneup' ? castingListHTML() : externalAuditionListHTML()}</div>
+      </section>
+      <div id="auditionChatArea">${socialState.chatWith && socialState.chatFor === dbUserId() ? chatBoxHTML() : ''}</div>`;
+    $$('[data-audition-tab]', root).forEach(btn => btn.addEventListener('click', () => {
+      auditionTab = btn.dataset.auditionTab;
+      renderAuditionPage();
+    }));
+    const area = $('#auditionListArea', root);
+    if (area && auditionTab === 'sceneup') bindCasting(area, renderAuditionPage);
+    if (socialState.chatWith && socialState.chatFor === dbUserId()) bindChatBox(root);
+    applyLanguage(root);
+    if (auditionTab !== 'sceneup') return;
+    await loadCastingPosts();
+    if (token !== socialRenderToken || auditionTab !== 'sceneup') return;
+    const freshArea = $('#auditionListArea');
+    if (freshArea) { freshArea.innerHTML = castingListHTML(); bindCasting(freshArea, renderAuditionPage); applyLanguage(freshArea); }
   }
 
   // ---------- 내 정보 수정 ----------
@@ -23979,6 +24088,7 @@ function aiCurrentAnswer(raw, q) {
     if (page === 'mypage') renderMypage();
     if (page === 'community' && communityState.view !== 'form') renderCommunity();
     if (page === 'producer') renderProducerPage();
+    if (page === 'audition') renderAuditionPage();
     if (page === 'register') syncRegisterMemberGate();
     if (page === 'admin') renderAdmin();
     if (page === 'edit-account' && getUser()) renderEditAccount();

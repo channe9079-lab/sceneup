@@ -5,8 +5,45 @@
 (function () {
   'use strict';
   // 오프라인 페이지 재시도 버튼 (인라인 onclick 대신 CSP script-src 'self' 유지)
+  // 단순 reload는 오프라인 페이지 자체를 다시 불러올 수 있어, 원래 주소에
+  // 캐시 우회 파라미터를 붙여 새로고침한다. 오프라인 페이지 주소로 직접
+  // 들어온 경우에는 홈으로 보낸다.
   var retry = document.getElementById('offlineRetry');
-  if (retry) retry.addEventListener('click', function () { location.reload(); });
+  if (retry) {
+    var retrying = false;
+    var goRetry = function () {
+      if (retrying) return;
+      retrying = true;
+      var url;
+      try {
+        url = new URL(location.href);
+        if (/\/offline\.html$/.test(url.pathname)) url = new URL('/', location.origin);
+        url.searchParams.set('cb', String(Date.now()));
+      } catch (e) {
+        location.reload();
+        return;
+      }
+      location.replace(url.href);
+    };
+    retry.addEventListener('click', goRetry);
+    // 연결이 돌아오면 자동으로 원래 페이지로 복귀한다.
+    window.addEventListener('online', goRetry);
+    // 온라인인데 오프라인 화면이 뜬 경우(배포 중 일시 실패 등) 스스로 복구한다.
+    // 서비스워커를 우회하는 probe로 실제 연결을 확인한 뒤에만 이동하고,
+    // 1분에 한 번으로 제한해 실패가 반복돼도 새로고침 루프가 되지 않게 한다.
+    try {
+      var lastAutoRetry = Number(sessionStorage.getItem('sceneup:offlineAutoRetry') || 0);
+      if (navigator.onLine && window.fetch && Date.now() - lastAutoRetry > 60000) {
+        fetch('/?sceneup-probe=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' })
+          .then(function (response) {
+            if (!response || !response.ok) return;
+            try { sessionStorage.setItem('sceneup:offlineAutoRetry', String(Date.now())); } catch (e) {}
+            goRetry();
+          })
+          .catch(function () {});
+      }
+    } catch (e) {}
+  }
   if (!('serviceWorker' in navigator)) return;
   // HTTPS(또는 localhost)에서만 등록됩니다. HTTP에서는 조용히 건너뜁니다.
   // 새 서비스워커가 제어권을 넘겨받으면 한 번만 새로고침해 옛 캐시 화면을 버립니다.
@@ -131,8 +168,8 @@
   if (window.SceneUpOnboarding) return;
   var script = document.currentScript;
   var src = script && script.src
-    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612143900')
-    : 'js/onboarding.js?v=202612143900';
+    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612144100')
+    : 'js/onboarding.js?v=202612144100';
   var el = document.createElement('script');
   el.src = src;
   el.defer = true;
