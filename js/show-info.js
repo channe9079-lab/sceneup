@@ -3627,5 +3627,29 @@ window.SCENEUP_SHOW_INFO = {
  },
  "hwangjini-2006": {
   "gallery": [{"src": "assets/gallery-hwangjini-2006-1.jpg", "caption": "푸른 저고리를 입은 진이가 꽃병이 놓인 창가에서 밖을 내다보는 장면이에요."}, {"src": "assets/gallery-hwangjini-2006-2.jpg", "caption": "소나무가 보이는 바위 위에서 진이가 울며 나이 든 여인을 끌어안는 장면이에요."}, {"src": "assets/gallery-hwangjini-2006-3.jpg", "caption": "어두운 밤에 머리를 풀어헤친 노미가 사람들과 맞서며 소리치는 장면이에요."}]
+ },
+ "silmido-2003": {
+  "gallery": [{"src": "assets/gallery-silmido-2003-1.jpg", "caption": "눈가에 피가 흐르는 강인찬이 동료들과 함께 굳은 표정으로 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-silmido-2003-2.jpg", "caption": "빗속에서 위장모를 쓴 대원이 젖은 얼굴로 상대를 응시하는 장면이에요."}, {"src": "assets/gallery-silmido-2003-3.jpg", "caption": "바닷가 모래사장에서 대원들이 줄지어 달리는 훈련 장면이에요."}]
+ },
+ "the-thieves-2012": {
+  "gallery": [{"src": "assets/gallery-the-thieves-2012-1.jpg", "caption": "뽀빠이가 소파에 앉아 담배를 문 채 영자 신문을 펼쳐 읽는 장면이에요."}, {"src": "assets/gallery-the-thieves-2012-2.jpg", "caption": "옥상에 모인 도둑들이 깨진 둥근 탁자를 사이에 두고 작전을 듣는 장면이에요."}, {"src": "assets/gallery-the-thieves-2012-3.jpg", "caption": "펩시가 장갑을 끼고 금고 다이얼에 도구를 넣어 여는 장면이에요."}]
+ },
+ "king-and-the-clown-2005": {
+  "gallery": [{"src": "assets/gallery-king-and-the-clown-2005-1.jpg", "caption": "분홍 저고리에 장구를 멘 공길이 마을 사람들 앞에서 신명나게 공연하고, 구경꾼들이 손뼉 치며 웃는 장면이에요."}, {"src": "assets/gallery-king-and-the-clown-2005-2.jpg", "caption": "푸른 곤룡포를 입고 활을 든 연산군이 궁궐 마루에 서 있고, 그 발치에 붉은 옷의 공길이 엎드려 올려다보는 장면이에요."}, {"src": "assets/gallery-king-and-the-clown-2005-3.jpg", "caption": "흰 머리띠를 두른 공길이 용무늬 곤룡포를 입은 연산군과 마주 앉아 긴장한 눈빛으로 바라보는 장면이에요."}]
+ },
+ "taegukgi-2004": {
+  "gallery": [{"src": "assets/gallery-taegukgi-2004-1.jpg", "caption": "징집 열차 창밖으로 얼굴을 내민 진태와 진석 형제가 겁에 질린 표정으로 밖을 바라보는 장면이에요."}, {"src": "assets/gallery-taegukgi-2004-2.jpg", "caption": "철모를 쓴 두 병사가 폭발로 흙먼지가 치솟는 전장에서 소총을 들고 몸을 숙인 채 돌진하는 장면이에요."}, {"src": "assets/gallery-taegukgi-2004-3.jpg", "caption": "진흙투성이 전장에서 철모를 쓴 병사가 쓰러진 전우 곁에 무릎을 꿇고 절규하며 그를 붙잡는 장면이에요."}]
+ },
+ "cold-eyes-2013": {
+  "gallery": [{"src": "assets/gallery-cold-eyes-2013-1.jpg", "caption": "회색 후드를 쓴 하윤주가 붐비는 지하철 안에서 뒤를 돌아보며 감시 대상을 살피고, 뒤편 남자가 전화 통화를 하는 장면이에요."}, {"src": "assets/gallery-cold-eyes-2013-2.jpg", "caption": "헤드폰을 목에 건 하윤주가 음료 상자가 쌓인 골목에서 다람쥐와 손을 맞잡고 마주 보며 웃는 장면이에요."}, {"src": "assets/gallery-cold-eyes-2013-3.jpg", "caption": "검은 코트를 입은 제임스가 청계천 산책로에서 사람들 사이를 걸으며 전화 통화를 하고 주위를 경계하는 장면이에요."}]
+ },
+ "war-of-arrows-2011": {
+  "gallery": [{"src": "assets/gallery-war-of-arrows-2011-1.jpg", "caption": "큰 바위 뒤에 몸을 숨긴 궁수가 피 묻은 소매로 활과 화살을 움켜쥔 채 이를 악물고 적을 노려보는 장면이에요."}, {"src": "assets/gallery-war-of-arrows-2011-2.jpg", "caption": "쇠사슬 갑옷을 입은 청나라 장수 쥬신타가 숲속에서 활시위를 팽팽히 당기며 과녁을 응시하는 장면이에요."}, {"src": "assets/gallery-war-of-arrows-2011-3.jpg", "caption": "분홍 한복을 입은 자인이 어두운 숲속에서 활에 화살을 메기고, 뒤에서 서군이 긴장한 얼굴로 지켜보는 장면이에요."}]
+ },
+ "along-with-gods-2017": {
+  "gallery": [{"src": "assets/gallery-along-with-gods-2017-1.jpg", "caption": "용암이 흐르는 저승 풍경을 배경으로 강림(하정우), 덕춘(김향기), 해원맥(주지훈)이 나란히 서 있는 장면이에요."}, {"src": "assets/gallery-along-with-gods-2017-2.jpg", "caption": "소방복 차림의 김자홍(차태현)이 등불이 켜진 저승 재판장 앞에서 손을 내밀며 호소하는 장면이에요."}, {"src": "assets/gallery-along-with-gods-2017-3.jpg", "caption": "강림(하정우)이 뒤집힌 군용 트럭 앞에서 나무패를 들고 굳은 표정으로 서 있는 장면이에요."}]
+ },
+ "along-with-gods-2018": {
+  "gallery": [{"src": "assets/gallery-along-with-gods-2018-1.jpg", "caption": "허춘삼의 방에서 성주신(마동석)이 침상에 누워 있고 강림(하정우)과 덕춘(김향기)이 바닥에 무릎 꿇고 앉은 장면이에요."}, {"src": "assets/gallery-along-with-gods-2018-2.jpg", "caption": "수홍(김동욱)이 어지럽혀진 마당에 쓰러진 성주신(마동석)을 붙잡고 놀란 표정으로 바라보는 장면이에요."}, {"src": "assets/gallery-along-with-gods-2018-3.jpg", "caption": "모래로 뒤덮인 저승 재판장에서 해원맥(주지훈), 수홍(김동욱), 강림(하정우), 덕춘(김향기)이 차사들 사이에 무릎 꿇고 앉은 장면이에요."}]
  }
 };
