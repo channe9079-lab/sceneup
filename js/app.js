@@ -1499,6 +1499,11 @@
       ? !!user.id && a.ownerId === user.id
       : String(a.ownerEmail || '').trim().toLowerCase() === email);
   };
+  // 배우 등록 신청은 회원당 1개만: 검토 중/승인 상태 신청이 있으면 새 신청을 막습니다.
+  // 반려된 신청은 수정 후 다시 제출할 수 있어 활성 신청으로 치지 않습니다.
+  const activeMyActorApplication = () => myCustomActors()
+    .filter(a => ['pending', 'approved'].includes(actorStatus(a)))
+    .sort((a, b) => String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')))[0] || null;
   const approvedCustomActors = () => customActors().filter(a => actorStatus(a) === 'approved');
   const pendingCustomActors = () => customActors().filter(a => actorStatus(a) === 'pending');
   const allActors = () => {
@@ -2933,9 +2938,10 @@
   let expandedNotificationId = '';
   const NOTIF_LINK_LABELS = {'index.html':'홈', 'genres.html':'장르·공연', 'actors.html':'배우',
     'mypage.html':'마이페이지', 'register.html':'배우 등록', 'admin.html':'관리자',
-    'edit-profile.html':'프로필 수정', 'edit-account.html':'계정 설정'};
+    'edit-profile.html':'프로필 수정', 'edit-account.html':'계정 설정',
+    'producer.html':'제작사 전용 페이지', 'upload.html':'공연 업로드', 'community.html':'커뮤니티'};
   function notificationLink(n) {
-    return /^(index|genres|actors|mypage|register|admin|edit-profile|edit-account)\.html(#.*)?$/.test(n?.link || '')
+    return /^(index|genres|actors|mypage|register|admin|edit-profile|edit-account|producer|upload|community)\.html(#.*)?$/.test(n?.link || '')
       ? n.link : '';
   }
   function notificationGoHTML(n) {
@@ -7118,9 +7124,37 @@
     const form = $('#registerForm');
     if (!gate || !form) return;
     const isMember = !!getUser();
+    // 이미 검토 중/승인 신청이 있는 회원은 새 신청 폼 대신 상태 안내를 봅니다.
+    // 관리자 대리 등록 흐름은 막지 않습니다.
+    const activeApp = isMember && !isAdminUser() ? activeMyActorApplication() : null;
+    let existingGate = $('#registerExistingGate');
+    if (activeApp && !existingGate) {
+      existingGate = document.createElement('section');
+      existingGate.id = 'registerExistingGate';
+      existingGate.className = 'panel register-member-gate';
+      existingGate.setAttribute('aria-labelledby', 'registerExistingGateTitle');
+      form.before(existingGate);
+    }
+    if (existingGate) {
+      existingGate.hidden = !activeApp;
+      if (activeApp) {
+        const st = actorStatus(activeApp);
+        existingGate.innerHTML = `<span class="gate-icon" aria-hidden="true">🎭</span>
+          <p class="eyebrow">Already applied</p>
+          <h2 id="registerExistingGateTitle">이미 배우 신청이 있어요</h2>
+          <p>배우 등록 신청은 회원당 1개만 할 수 있습니다.<br>
+          <strong>${esc(activeApp.name)}</strong> 배우 신청이 현재
+          <span class="status-badge status-${st}">${statusLabel(st)}</span> 상태입니다.
+          ${st === 'approved' ? '공개 프로필은 마이페이지에서 수정할 수 있습니다.' : '검토 결과는 마이페이지와 알림으로 알려드립니다.'}</p>
+          <div class="register-member-gate-actions">
+            <a class="btn btn-purple" href="mypage.html#myArtistPanel">마이페이지에서 상태 확인</a>
+            <a class="btn btn-ghost" href="edit-profile.html?id=${encodeURIComponent(activeApp.id)}">${st === 'approved' ? '프로필 수정하기' : '신청 내용 수정하기'}</a>
+          </div>`;
+      }
+    }
     gate.hidden = isMember;
-    form.hidden = !isMember;
-    if (isMember) bindRegisterForm();
+    form.hidden = !isMember || !!activeApp;
+    if (isMember && !activeApp) bindRegisterForm();
   }
   function bindRegisterMemberGate() {
     if (page !== 'register') return;
@@ -7248,6 +7282,18 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('#registerError'); err.textContent = '';
+      // 회원당 활성 신청 1개 제한: 새 신청이거나, 넘겨받은 페이지 수정으로
+      // 새 신청 행이 생기는 경우 다른 활성 신청이 이미 있으면 막습니다.
+      // (반려 건 수정·재제출과 관리자 대리 등록은 허용)
+      if (!isAdminUser()) {
+        const activeApp = activeMyActorApplication();
+        const createsNewApplication = !existing || !isDbId(existing.id);
+        if (activeApp && createsNewApplication && activeApp.id !== existing?.id) {
+          err.textContent = `이미 ${activeApp.name} 배우 신청(${statusLabel(actorStatus(activeApp))})이 있어 다른 배우는 신청할 수 없습니다. 마이페이지에서 상태를 확인해주세요.`;
+          if (page === 'register') syncRegisterMemberGate();
+          return;
+        }
+      }
       const val = id => ($(id).value || '').trim();
       const name = val('#regName');
       if (!name) { err.textContent = '이름은 필수입니다. 배우 이름을 입력해주세요.'; $('#regName').focus(); return; }
@@ -7350,16 +7396,10 @@
       if (nextStatus !== 'approved') {
         personalSet('favoriteActors', personalGet('favoriteActors', []).filter(x => x !== actor.id));
       }
-      showRegisterComplete(name, () => {
-        form.reset(); photoDataUrl = ''; photoChanged = false;
-        const preview = $('#photoPreviewImg'); preview.hidden = true; preview.removeAttribute('src');
-        $('#photoPlaceholder').hidden = false;
-        worksRows.innerHTML = ''; addWorkRow(); syncStudentFields();
-        window.scrollTo({top:0, behavior:'smooth'}); $('#regName').focus();
-      }, {isEdit, status: nextStatus, coreChanged, previousStatus});
+      showRegisterComplete(name, {isEdit, status: nextStatus, coreChanged, previousStatus});
     });
   }
-  function showRegisterComplete(name, onAgain, options = {}) {
+  function showRegisterComplete(name, options = {}) {
     let overlay = $('#registerCompleteOverlay');
     if (!overlay) {
       overlay = document.createElement('div');
@@ -7377,7 +7417,7 @@
       ? `<strong>${esc(name)}</strong> 배우 프로필 수정이 공개 목록·검색·상세에 즉시 반영되었습니다.`
       : options.isEdit && options.previousStatus === 'approved'
         ? `<strong>${esc(name)}</strong> 배우의 이름 또는 사진이 변경되어 관리자 재검토 대기로 전환되었습니다.<br>재검토가 끝나기 전까지 공개 목록과 검색에는 표시되지 않습니다.`
-        : `<strong>${esc(name)}</strong> 배우 정보는 관리자 검토 후 배우 목록에 공개됩니다.<br>검토 상태는 마이페이지의 ‘내 배우 프로필’에서 확인할 수 있습니다.`;
+        : `<strong>${esc(name)}</strong> 배우 정보는 관리자 검토 후 배우 목록에 공개됩니다.<br>검토 상태는 마이페이지의 ‘내 배우 프로필’에서 확인할 수 있습니다. 배우 등록 신청은 회원당 1개만 할 수 있어요.`;
     overlay.innerHTML = `<div class="modal-card register-complete-card">
       <span class="complete-icon" aria-hidden="true">✓</span>
       <p class="eyebrow">${approvedEdit ? 'Profile updated' : 'Application received'}</p>
@@ -7386,16 +7426,17 @@
       <div class="complete-status"><span class="status-badge status-${options.status || 'pending'}">${statusLabel(options.status || 'pending')}</span><span>${approvedEdit ? '공개 프로필에 바로 반영됐습니다.' : '아직 공개 목록과 검색에는 표시되지 않습니다.'}</span></div>
       <div class="complete-actions">
         <a class="btn btn-purple" href="mypage.html">마이페이지에서 상태 확인</a>
-        ${options.isEdit ? '' : '<button class="btn btn-ghost" type="button" id="registerAgainBtn">다른 배우 신청하기</button>'}
         <a class="btn btn-ghost" href="actors.html">배우 목록으로</a>
+        <button class="btn btn-ghost" type="button" id="registerCompleteCloseBtn">닫기</button>
       </div>
     </div>`;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
-    $('#registerAgainBtn')?.addEventListener('click', () => {
+    $('#registerCompleteCloseBtn')?.addEventListener('click', () => {
       overlay.classList.remove('open');
       document.body.style.overflow = '';
-      if (onAgain) onAgain();
+      // 신청 직후에는 등록 폼 대신 상태 안내가 보이게 갱신합니다.
+      if (page === 'register') syncRegisterMemberGate();
     });
   }
   function deleteCustomActor(id) {
@@ -11998,6 +12039,8 @@ ${parts}
       <div class="panel-head"><div><p class="eyebrow">Upload</p><h2>내 공연</h2></div>
       ${st ? `<span class="status-badge status-${st}">${esc(producerStatusLabel(user))}</span>` : ''}</div>
       <p class="panel-note">${user.companyName ? `${esc(user.companyName)}${user.companyContactName ? ` · 담당 ${esc(user.companyContactName)}` : ''} · ` : ''}제작사 회원만 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.</p>
+      ${st === 'rejected' ? `<p class="reject-reason">제작사 신청이 반려됐어요${user.producerRejectReason ? `: ${esc(user.producerRejectReason)}` : ''}. 제작사 정보를 확인하고 다시 신청할 수 있어요.</p>
+      <div class="complete-actions"><button class="btn btn-purple" type="button" id="producerReapplyBtn">제작사 다시 신청하기</button></div>` : ''}
       <div class="complete-actions producer-panel-actions">
         <a class="btn btn-purple" href="upload.html">Upload · 공연 업로드</a>
         <a class="btn btn-ghost" href="producer.html">제작사 전용 페이지 · 배우 모집 공고</a>
@@ -12009,6 +12052,35 @@ ${parts}
   }
   function bindProducerPanel(root) {
     bindShowCards(root);
+    $('#producerReapplyBtn', root)?.addEventListener('click', async e => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      let ok = false;
+      if (dbLoggedIn() && DB.client) {
+        try {
+          const {data, error} = await DB.client.rpc('reapply_producer');
+          ok = !error && data === 'reapplied';
+        } catch { ok = false; }
+      }
+      if (!ok) {
+        btn.disabled = false;
+        toast('다시 신청하지 못했어요. 잠시 후 다시 시도해주세요.');
+        return;
+      }
+      const user = getUser();
+      if (user) {
+        const accounts = storage.get('accounts', {});
+        if (accounts[user.email]) {
+          accounts[user.email] = {...normalizeAccount(accounts[user.email]),
+            producerStatus:'pending', producerRejectReason:'', producerReviewedAt:''};
+          storage.set('accounts', accounts);
+        }
+        setUser({...user, producerStatus:'pending', producerRejectReason:'', producerReviewedAt:''},
+          !!storage.get('autoLogin', false));
+      }
+      toast('제작사 신청을 다시 접수했어요. 관리자 검토 후 알림으로 알려드릴게요.');
+      if (page === 'mypage') renderMypage();
+    });
     $$('[data-delete-show-application]', root).forEach(btn =>
       btn.addEventListener('click', async () => {
         const app = allShowApplications().find(x => x.id === btn.dataset.deleteShowApplication);
@@ -12517,7 +12589,7 @@ ${parts}
         <div class="panel-head"><div><p class="eyebrow">My Artist</p><h2>내 배우 프로필</h2></div><span class="count">신청 ${myActors.length}명</span></div>
         <p class="panel-note">배우 등록 신청 상태와 공개 프로필을 관리할 수 있습니다. 승인된 배우의 일반 정보 수정은 즉시 반영되고, 이름·사진 변경은 관리자 재검토 후 공개됩니다.</p>
         ${myActors.map(a=>{const st=actorStatus(a);return `<div class="my-artist-block"><div class="list-item my-artist-item"><div class="list-main"><img class="thumb actor-thumb" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a)?` · ${esc(studentInfoText(a))}`:''} · ${esc(a.role||'')}${a.agency?` · ${esc(a.agency)}`:''}</p>${st==='rejected'?`<p class="reject-reason">반려 사유: ${esc(a.rejectionReason||'사유가 입력되지 않았습니다.')}</p>`:''}${st==='pending'?'<p>관리자 검토 후 배우 목록에 공개됩니다.</p>':''}</div></div><span class="list-actions">${st==='approved'?`<a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">공개 프로필 보기</a>`:''}<a class="btn btn-small btn-purple" href="edit-profile.html?id=${encodeURIComponent(a.id)}">${st==='approved'?'프로필 수정':st==='rejected'?'수정 후 다시 제출':'신청 내용 수정'}</a><button class="btn btn-small btn-danger" data-delete-actor="${esc(a.id)}">삭제</button></span></div>${donationAccountFormHTML(a)}</div>`}).join('')}
-        <div class="my-account-row"><p>새 배우를 더 신청할 수 있어요.</p><a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a></div>
+        <div class="my-account-row"><p>배우 등록은 회원당 1개만 신청할 수 있어요.</p></div>
       </section>`:''}
 
       ${donationPanelHTML()}
@@ -21377,7 +21449,11 @@ ${parts}
       // 내 신청이 DB에 없고 로컬에만 있으면 한 번 업로드
       if (myAppRows && !myAppRows.length && !alreadyMigrated) {
         const localMine = myCustomActors().filter(a => !isDbId(a.id));
+        let uploadedActiveApp = false;
         for (const actor of localMine) {
+          // 회원당 활성 신청 1개 제한: 로컬에 여러 건이 있어도 활성 신청은 1건만 올립니다.
+          const isActiveApp = ['pending', 'approved'].includes(actorStatus(actor));
+          if (isActiveApp && uploadedActiveApp) continue;
           actor.ownerEmail = email;
           actor.ownerId = uid;
           let row = await DB.insertApplication(actorToDb(actor));
@@ -21385,6 +21461,7 @@ ${parts}
             row = await DB.insertApplication({...actorToDb(actor), status: 'pending'});
           }
           if (row?.id) {
+            if (isActiveApp) uploadedActiveApp = true;
             dbActorsCache = [{...actor, id: row.id, dbId: row.id},
               ...dbActorsCache.filter(a => a.id !== row.id)];
           } else uploadFailed = true;
