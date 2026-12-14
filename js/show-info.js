@@ -3663,5 +3663,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "silenced-2011": {
   "gallery": [{"src": "assets/gallery-silenced-2011-1.jpg", "caption": "교실에서 인호가 그림을 그리는 학생에게 엄지를 들어 격려하는 장면이에요."}, {"src": "assets/gallery-silenced-2011-2.jpg", "caption": "캠코더가 놓인 사무실에서 인호가 손짓하며 이야기하고 유진이 수첩을 든 채 서 있는 장면이에요."}, {"src": "assets/gallery-silenced-2011-3.jpg", "caption": "인호가 두 학생 사이에 앉아 고개를 들어 다정하게 바라보는 장면이에요."}]
+ },
+ "architecture-101-2012": {
+  "gallery": [{"src": "assets/gallery-architecture-101-2012-1.jpg", "caption": "나무 그늘 아래 나란히 앉은 서연이 승민을 바라보고 승민은 앞을 응시하는 장면이에요."}, {"src": "assets/gallery-architecture-101-2012-2.jpg", "caption": "배낭을 멘 승민과 빨간 가디건을 입은 서연이 햇살 아래 마주 보며 환하게 웃는 장면이에요."}, {"src": "assets/gallery-architecture-101-2012-3.jpg", "caption": "나무 기둥을 사이에 두고 문턱에 나란히 앉은 서연과 승민이 같은 곳을 바라보는 장면이에요."}]
+ },
+ "werewolf-boy-2012": {
+  "gallery": [{"src": "assets/gallery-werewolf-boy-2012-1.jpg", "caption": "오름이 보이는 들판에서 순이와 철수가 마주 서서 서로를 바라보는 장면이에요."}, {"src": "assets/gallery-werewolf-boy-2012-2.jpg", "caption": "숲속 나무를 사이에 두고 순이와 철수가 마주 서 있는 장면이에요."}, {"src": "assets/gallery-werewolf-boy-2012-3.jpg", "caption": "기타를 안은 순이의 머리에 철수가 조심스럽게 손을 얹는 장면이에요."}]
+ },
+ "man-from-nowhere-2010": {
+  "gallery": [{"src": "assets/gallery-man-from-nowhere-2010-1.jpg", "caption": "소미가 길가에서 태식을 꼭 안고 있는 장면이에요."}, {"src": "assets/gallery-man-from-nowhere-2010-2.jpg", "caption": "빨간 후드를 입은 소미가 전당포 창구 너머로 태식을 바라보는 장면이에요."}, {"src": "assets/gallery-man-from-nowhere-2010-3.jpg", "caption": "태식과 소미가 물건이 가득한 가게 안에 함께 서 있는 장면이에요."}]
+ },
+ "the-wailing-2016": {
+  "gallery": [{"src": "assets/gallery-the-wailing-2016-1.jpg", "caption": "검은 개 곁에 쪼그려 앉아 이쪽을 바라보는 외지인의 장면이에요."}, {"src": "assets/gallery-the-wailing-2016-2.jpg", "caption": "한옥 마당에서 종구와 무속인 일광이 마주 선 장면이에요."}, {"src": "assets/gallery-the-wailing-2016-3.jpg", "caption": "불길이 솟는 마당에서 일광이 굿을 벌이는 장면이에요."}]
  }
 };
