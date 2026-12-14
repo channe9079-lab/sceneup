@@ -82,3 +82,18 @@
     if (el) el.remove();
   });
 })();
+
+/* 신규 회원 온보딩 로더: 가입 직후 app.js가 SceneUpOnboarding.open()을 호출합니다.
+ * 표시 여부는 onboarding.js가 계정별로 한 번만으로 제한합니다. */
+(function () {
+  'use strict';
+  if (window.SceneUpOnboarding) return;
+  var script = document.currentScript;
+  var src = script && script.src
+    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=20261214-onboarding')
+    : 'js/onboarding.js?v=20261214-onboarding';
+  var el = document.createElement('script');
+  el.src = src;
+  el.defer = true;
+  (document.head || document.documentElement).appendChild(el);
+})();

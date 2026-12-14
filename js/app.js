@@ -523,7 +523,7 @@
     '오픈예정 · 공지사항':['Opening soon · Notices','発売予定・お知らせ'],
     '종합 점수':['Overall score','総合スコア'], '인기':['Popularity','人気'], '작품성':['Artistry','作品性'],
     '접근성':['Accessibility','アクセス'], '화제성':['Buzz','話題性'],
-    '로그인하고 취향을 고르면 취향 매칭도를 보여드려요.':['Log in and pick your taste to see your match score.','ログインして好みを選ぶと、好みマッチ度を表示します。'],
+    '로그인하고 취향을 고르면 취향에 맞는 이유를 보여드려요.':['Log in and pick your taste to see why a work fits you.','ログインして好みを選ぶと、合う理由を表示します。'],
     '씬업에 등록된 작품 데이터(순위·평점·캐스팅·기간·가격 등)를 바탕으로 계산한 분석입니다.':['Analysis calculated from show data registered on scene up (ranking, ratings, cast, period, prices, etc.).','scene upに登録された作品データ（ランキング・評価・キャスト・期間・料金など）をもとに計算した分析です。'],
     '무대':['Stage','舞台'],
     '위 배치도는 좌석등급 구성을 보여주는 예시 도식입니다. 실제 좌석 위치와 회차별 잔여석은 예매처에서 실시간으로 확인하세요.':['This chart is an example diagram of seat grades. Check actual seat locations and live availability at the booking site.','この配置図は座席等級の構成を示す例示図です。実際の座席位置と回次ごとの残席は予約サイトでリアルタイムに確認してください。'],
@@ -588,7 +588,7 @@
     '대학생 배우로 등록되어 있어요':['Registered as a student actor','大学生俳優として登録されています'],
     '대표작':['Key works','代表作'],
     '이 등록된 필모그래피가 탄탄한 배우예요.':['registered — a solid filmography.','が登録された、フィルモグラフィーの厚い俳優です。'],
-    '배우가 출연해 취향 일치도가 높아요.':['appears in it, so your taste match is high.','が出演しているため好みマッチ度が高いです。'],
+    '배우가 출연해 취향에 맞아요.':['appears in it, so it fits your taste.','が出演しているため、好みに合います。'],
     '씬업에 등록된 배우':['Actors registered on scene up','scene upに登録された俳優'],
     '이 출연하는 캐스팅이 탄탄한 작품이에요.':['in the cast — a strong lineup.','が出演する、キャスティングの厚い作品です。'],
     '개막까지':['until opening','開幕まで'], '개봉까지':['until release','公開まで'],
@@ -655,8 +655,8 @@
     '예매처 링크를 준비 중입니다. 공연장·예매처 공지를 확인해주세요.':['The booking link is being prepared. Please check notices from the venue and booking site.','予約リンクを準備中です。劇場・予約サイトのお知らせを確認してください。'],
     '종영된 작품이에요':['This movie has ended','上映終了した作品です'],
     '공연이 종료된 작품이에요':['This show has ended','公演終了した作品です'],
-    '좋아하는 작품을 고르면 내 취향 매칭도를 보여드려요.':['Pick works you like to see your taste match score.','好きな作品を選ぶと、好みマッチ度を表示します。'],
-    '로그인하고 취향을 고르면 내 취향 매칭도를 보여드려요.':['Log in and pick your taste to see your match score.','ログインして好みを選ぶと、好みマッチ度を表示します。'],
+    '좋아하는 작품을 고르면 취향에 맞는 이유를 보여드려요.':['Pick works you like to see why a work fits you.','好きな作品を選ぶと、合う理由を表示します。'],
+    '로그인하고 취향을 고르면 취향에 맞는 이유를 보여드려요.':['Log in and pick your taste to see why a work fits you.','ログインして好みを選ぶと、合う理由を表示します。'],
     '평점이 없는 작품은 같은 장르 평균으로 보정했어요.':['Works without a rating are adjusted using the genre average.','評価のない作品は同じジャンルの平均で補正しました。'],
     '씬업에 등록된 배우 데이터(데뷔·대표작·활동 분야·현재 출연작 등)를 바탕으로 계산한 분석입니다.':['Analysis calculated from actor data registered on scene up (debut, key works, fields, current works, etc.).','scene upに登録された俳優データ（デビュー・代表作・活動分野・現在出演作など）をもとに計算した分析です。'],
     '등록된 활동 분야가 없습니다.':['No fields registered.','登録された活動分野がありません。'],
@@ -669,7 +669,11 @@
     '예: 오페라의 유령':['e.g. The Phantom of the Opera','例：オペラ座の怪人'],
     'PD 이름':['PD name','PD名'],
     '한 줄에 하나씩\nVIP | 170000\nR석 | 150000':['One per line\nVIP | 170000\nR seat | 150000','1行に1つずつ\nVIP | 170000\nR席 | 150000'],
-    '내 취향 매칭도':['My taste match','私の好みマッチ度'],
+    '취향 맞춤':['For your taste','好みにぴったり'], '왜 취향에 맞을까요?':['Why it fits your taste','好みに合う理由'],
+    '씬업 여권':['scene up Passport','scene up パスポート'],
+    '첫 공연을 보고 첫 스탬프를 받아보세요':['See your first show and get your first stamp','最初の公演を見て、最初のスタンプをもらいましょう'],
+    '아직 스탬프가 없어요. 관람 기록을 남기면 여권에 스탬프가 찍혀요.':['No stamps yet. Add a viewing record and a stamp will appear in your passport.','まだスタンプがありません。観覧記録を残すとパスポートにスタンプが押されます。'],
+    '관람한 작품마다 스탬프가 하나씩 찍혀요. 스탬프를 누르면 작품 상세로 이동합니다.':['Every work you watch adds a stamp. Tap a stamp to open the work.','観覧した作品ごとにスタンプが一つ押されます。スタンプを押すと作品詳細へ移動します。'],
     '취향 데이터와 작품 특성을 비교했어요':['We compared your taste data with this work.','好みデータと作品の特徴を比較しました。'],
     '이전 사진':['Previous photo','前の写真'], '다음 사진':['Next photo','次の写真'],
     '지우기':['Delete','削除'], '읽음':['Read','既読'],
@@ -689,7 +693,7 @@
     [/^(\d{4})년 데뷔$/, 'Debuted in $1', '$1年デビュー'],
     [/^한국 배우 (\d+)명을 만나고, 당신의 최애를 등록해보세요\.$/, 'Meet $1 Korean actors and save your favorites.', '韓国俳優$1名に出会い、お気に入りを登録してみましょう。'],
     [/^한국 배우 (\d+)명을 한곳에 모았습니다\.$/, '$1 Korean actors, all in one place.', '韓国俳優$1名を一か所に集めました。'],
-    [/^취향 일치 (\d+)%$/, 'Taste match $1%', '好み一致 $1%'],
+    [/^취향 일치 (\d+)%$/, 'For your taste', '好みにぴったり'],
     [/^조회 (\d+)회 · (.+)$/, '$1 views · $2', '閲覧 $1回 · $2'],
     [/^검색 결과 (\d+)명$/, '$1 results', '検索結果 $1名'],
     [/^안 읽음 (\d+)개$/, '$1 unread', '未読 $1件'],
@@ -779,7 +783,8 @@
     [/\b([A-Z]{1,2})형/g, 'Type $1', '$1型'],
     [/(\d+)개의 작품/g, '$1 works', '$1作品'],
     [/(\d+)개 작품/g, '$1 works', '$1作品'],
-    [/취향 일치 (\d+)%/g, 'Taste match $1%', '好み一致 $1%'],
+    [/취향 일치 (\d+)%/g, 'For your taste', '好みにぴったり'],
+    [/취향 매칭 (\d+)%/g, 'For your taste', '好みにぴったり'],
     [/예매율 ([\d.]+)%/g, 'Booking rate $1%', '予約率 $1%'],
     [/조회 (\d+)회/g, '$1 views', '閲覧 $1回'],
     [/([\d,]+)원/g, 'KRW $1', '$1ウォン'],
@@ -2666,7 +2671,7 @@
     const bars = enoughGenreSignal ? profile.topGenres.slice(0, 4).map(([id, w]) => {
       const pct = Math.round((w / total) * 100);
       const g = genreById(id);
-      return `<div class="taste-bar-row"><span>${g.name}</span><span class="taste-bar"><i style="width:${pct}%;background:${g.accent}"></i></span><strong>${pct}%</strong></div>`;
+      return `<div class="taste-bar-row"><span>${g.name}</span><span class="taste-bar"><i style="width:${pct}%;background:${g.accent}"></i></span></div>`;
     }).join('') : '';
     const actors = profile.topActors.filter(([, w]) => w >= 2).slice(0, 5)
       .map(([name]) => `<span class="taste-chip">${esc(name)}</span>`).join('');
@@ -3013,8 +3018,8 @@
     return sendNotification({
       title:'회원가입을 환영합니다',
       body: memberType === 'producer'
-        ? '씬업에 오신 것을 환영합니다. 제작사 승인 검토가 끝나면 Upload에서 공연을 올릴 수 있어요.'
-        : `${nickname}님, 씬업에 오신 것을 환영합니다. 좋아하는 공연과 배우를 골라 맞춤 추천을 받아보세요.`,
+        ? '씬업에 탑승하신 것을 환영합니다. 제작사 승인 검토가 끝나면 Upload에서 공연을 올릴 수 있어요.'
+        : `${nickname}님, 씬업에 탑승하신 것을 환영합니다. 좋아하는 공연과 배우를 골라 오늘의 공연 여행을 시작해보세요.`,
       targetType:'member', targetId:user.email, link:'mypage.html'
     });
   }
@@ -3644,9 +3649,9 @@
     const foot = show.price
       ? `<span class="rating">${show.rating ? '★ ' + Number(show.rating).toFixed(1) : esc(show.type)}</span><span class="price">${money(show.price)}~</span>`
       : `<span class="rating">${esc(show.type)} · ${esc(show.genreLabel || genreById(show.genre).name)}</span><span class="price">${show.rating ? (show.isMovie ? '예매율 ' + esc(show.rating) + '%' : '★ ' + Number(show.rating).toFixed(1)) : ''}</span>`;
-    return `<article class="show-card" data-show-card="${esc(show.id)}"${options.match != null ? ` data-match="${Number(options.match) || 0}"` : ''}>
+    return `<article class="show-card" data-show-card="${esc(show.id)}">
       ${rank ? `<span class="rank-badge ${show.rank<=3?'top':''}">${esc(show.rank)}</span>` : ''}
-      ${options.match >= 60 ? `<span class="match-badge">취향 일치 ${Number(options.match) || 0}%</span>` : ''}
+      ${options.match >= 60 ? `<span class="match-badge">취향 맞춤</span>` : ''}
       <button class="fav-btn ${fav?'active':''}" data-fav="${esc(show.id)}" aria-label="${esc(show.title)} 찜하기">${fav?'♥':'♡'}</button>
       <button class="poster" style="${posterStyle(show)}" data-open-show="${esc(show.id)}" aria-label="${esc(show.title)} 상세 보기">${posterInner(show)}${workStatus(show) !== 'current' ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.isMovie ? `<span class="work-badge">${esc(show.status)}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}</button>
       <div class="show-meta"><h3>${esc(show.title)}</h3><p>${esc(show.venue || '')}</p><p>${esc(show.date || '')}</p>
@@ -4531,8 +4536,12 @@
           maybeOpenActorClaimPicker(
             {name: step1.name, birthdate: step2.birthdate, gender: step2.gender,
              region: step2.region, memberType: step2.memberType},
-            () => openTastePicker({ signupStep:true,
-              onDone: () => { if (signupAction) signupAction(); } }));
+            () => {
+              const openTaste = () => openTastePicker({ signupStep:true,
+                onDone: () => { if (signupAction) signupAction(); } });
+              if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname);
+              else openTaste();
+            });
           if (page === 'edit-account') renderEditAccount();
           return;
         }
@@ -4572,15 +4581,19 @@
       accounts[step1.email] = account; storage.set('accounts', accounts);
       initializeNewMemberRecords(step1.email);
       setUser(sessionFromAccount(account), false);
-      sendNotification({title:'회원가입을 환영합니다', body:`${account.nickname}님, 씬업에 오신 것을 환영합니다. 좋아하는 공연과 배우를 골라 맞춤 추천을 받아보세요.`, targetType:'member', targetId:step1.email, link:'mypage.html'});
+      sendNotification({title:'회원가입을 환영합니다', body:`${account.nickname}님, 씬업에 탑승하신 것을 환영합니다. 좋아하는 공연과 배우를 골라 오늘의 공연 여행을 시작해보세요.`, targetType:'member', targetId:step1.email, link:'mypage.html'});
       toast(`${account.nickname}님, 씬업에 오신 것을 환영합니다.`);
       closeOverlays(); refreshDynamic();
       const signupAction = pendingAuthAction; pendingAuthAction = null;
       maybeOpenActorClaimPicker(
         {name: step1.name, birthdate: step2.birthdate, gender: step2.gender,
          region: step2.region, memberType: step2.memberType},
-        () => openTastePicker({ signupStep:true,
-          onDone: () => { if (signupAction) signupAction(); } }));
+        () => {
+          const openTaste = () => openTastePicker({ signupStep:true,
+            onDone: () => { if (signupAction) signupAction(); } });
+          if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname);
+          else openTaste();
+        });
       if (page === 'edit-account') renderEditAccount();
       return;
     }
@@ -5328,9 +5341,9 @@
       `Audience rating <strong>${rating.toFixed(1)}</strong>, ${rating >= peerRating ? 'higher than' : 'about the same as'} the ${genreLabel} genre average (${peerRating.toFixed(1)}).`,
       `観客評価<strong>${rating.toFixed(1)}点</strong>で、${genreLabel}ジャンル平均（${peerRating.toFixed(1)}点）${rating >= peerRating ? 'より高いです' : 'と同程度です'}。`)});
     if (favCast.length) insights.push({w:96, text:t3(
-      `최애 배우 <strong>${esc(favCast[0])}</strong> 배우가 출연해 취향 일치도가 높아요.`,
-      `Your favorite actor <strong>${esc(favCast[0])}</strong> appears in it, so your taste match is high.`,
-      `お気に入り俳優<strong>${esc(favCast[0])}</strong>が出演しているため、好みマッチ度が高いです。`)});
+      `최애 배우 <strong>${esc(favCast[0])}</strong> 배우가 출연해 취향에 맞아요.`,
+      `Your favorite actor <strong>${esc(favCast[0])}</strong> appears in it, so it fits your taste.`,
+      `お気に入り俳優<strong>${esc(favCast[0])}</strong>が出演しているため、好みに合います。`)});
     else if (dbCast.length >= 3) insights.push({w:70, text:t3(
       `씬업에 등록된 배우 <strong>${dbCast.length}명</strong>이 출연하는 캐스팅이 탄탄한 작품이에요.`,
       `A strong cast, with <strong>${dbCast.length} actors</strong> registered on scene up.`,
@@ -5398,18 +5411,31 @@
     const user = getUser();
     const profile = tasteProfile();
     const personalized = hasTasteSignal(profile);
-    const match = personalized ? matchPercent(work, profile) : null;
-    const topGenre = profile.topGenres[0] && genreById(profile.topGenres[0][0]).name;
     const cast = castingNames(work);
     const favCast = cast.filter(name => favoriteActors().some(id => actorById(id)?.name === name));
-    const matchReason = favCast.length ? t3(`최애 배우 ${favCast[0]} 출연`, `Featuring your favorite, ${favCast[0]}`, `お気に入り俳優${favCast[0]}が出演`)
-      : topGenre && profile.topGenres[0][0] === work.genre ? t3(`${topGenre} 취향에 딱 맞아요`, `A great fit for your ${i18nWord(topGenre)} taste`, `${i18nWord(topGenre)}の好みにぴったりです`)
-      : t3('취향 데이터와 작품 특성을 비교했어요', 'We compared your taste data with this work.', '好みデータと作品の特徴を比較しました。');
+    const pickedCast = cast.filter(name => (profile.taste.actors || [])
+      .some(id => actorById(id)?.name === name) && !favCast.includes(name));
+    const genreName2 = genreById(work.genre).name;
+    const likedSimilar = [...(profile.taste.works || []), ...favorites()]
+      .map(workById).filter(w => w && w.id !== work.id && w.genre === work.genre);
+    const matchReasons = [];
+    if (favCast.length) matchReasons.push(t3(`최애 배우 ${favCast[0]} 배우가 출연해서`, `Your favorite actor ${favCast[0]} appears in it`, `お気に入り俳優${favCast[0]}が出演しているから`));
+    else if (pickedCast.length) matchReasons.push(t3(`좋아하는 배우 ${pickedCast[0]} 배우가 출연해서`, `An actor you like, ${pickedCast[0]}, appears in it`, `好きな俳優${pickedCast[0]}が出演しているから`));
+    if (profile.topGenres[0]?.[0] === work.genre && (profile.genre[work.genre] || 0) > 0) {
+      matchReasons.push(t3(`${genreName2} 장르를 좋아하셔서`, `You like the ${i18nWord(genreName2)} genre`, `${i18nWord(genreName2)}ジャンルが好きだから`));
+    } else if (likedSimilar.length) {
+      const favSimilar = likedSimilar.find(w => favorites().includes(w.id));
+      matchReasons.push(favSimilar
+        ? t3(`찜한 '${favSimilar.title}'와 같은 ${genreName2} 장르라서`, `Same ${i18nWord(genreName2)} genre as '${favSimilar.title}', which you saved`, `保存した「${favSimilar.title}」と同じ${i18nWord(genreName2)}ジャンルだから`)
+        : t3(`좋아하는 '${likedSimilar[0].title}'와 같은 ${genreName2} 장르라서`, `Same ${i18nWord(genreName2)} genre as '${likedSimilar[0].title}', which you picked`, `選んだ「${likedSimilar[0].title}」と同じ${i18nWord(genreName2)}ジャンルだから`));
+    }
+    if (matchReasons.length < 2 && profile.topTypes[0]?.[0] === work.type && (profile.type[work.type] || 0) > 0) {
+      matchReasons.push(t3(`${work.type} 작품을 자주 보셔서`, `You often watch ${i18nWord(work.type)} works`, `${i18nWord(work.type)}作品をよく見るから`));
+    }
     const matchHTML = personalized
-      ? `<div class="ai-match"><div class="ai-match-head"><span>내 취향 매칭도</span><strong>${match}%</strong></div>
-           <div class="ai-bar ai-match-bar"><i style="width:${match}%"></i></div>
-           <p>${esc(matchReason)}</p></div>`
-      : `<div class="ai-match ai-match-empty"><p>${user ? '좋아하는 작품을 고르면 내 취향 매칭도를 보여드려요.' : '로그인하고 취향을 고르면 내 취향 매칭도를 보여드려요.'}</p></div>`;
+      ? `<div class="ai-match"><div class="ai-match-head"><span>왜 취향에 맞을까요?</span></div>
+           <p>${matchReasons.length ? esc(matchReasons.slice(0, 2).join(' · ')) : '취향 데이터와 작품 특성을 비교했어요'}</p></div>`
+      : `<div class="ai-match ai-match-empty"><p>${user ? '좋아하는 작품을 고르면 취향에 맞는 이유를 보여드려요.' : '로그인하고 취향을 고르면 취향에 맞는 이유를 보여드려요.'}</p></div>`;
     return `<section class="detail-section ai-section" aria-label="씬업 AI 분석">
       <div class="ai-head">
         <div><p class="eyebrow">Scene Up AI</p><h3>씬업 AI 분석</h3></div>
@@ -6479,7 +6505,7 @@
       const el = document.getElementById(id);
       if (!el) return;
       el.textContent = personalized
-        ? `${user.name}님의 취향 분석으로 정렬했어요. 취향 일치도가 높은 작품부터 보여드립니다.${id === 'topSub' ? ' 숫자는 전체 순위예요.' : ''}`
+        ? `${user.name}님의 취향 분석으로 정렬했어요. 취향에 맞는 작품부터 보여드립니다.${id === 'topSub' ? ' 숫자는 전체 순위예요.' : ''}`
         : fallback;
     });
   }
@@ -6732,7 +6758,7 @@
       const todayItems = personalized
         ? personalizedWorks(todayPool, profile, true).slice(0,5)
         : ranked.slice(1,6).map(work=>({work, match:null}));
-      todayList.innerHTML = todayItems.map(({work:s, match})=>`<button class="today-item" data-open-show="${esc(s.id)}"${match != null ? ` data-match="${Number(match) || 0}"` : ''}><span class="today-rank">${esc(s.rank||'')}</span><span><h3>${esc(s.title)}${match >= 60 ? `<span class="match-chip">취향 일치 ${Number(match) || 0}%</span>` : ''}</h3><p>${esc(s.venue||'')} · ${esc(genreById(s.genre).name)} · ${esc(s.date||'')}</p></span></button>`).join('');
+      todayList.innerHTML = todayItems.map(({work:s, match})=>`<button class="today-item" data-open-show="${esc(s.id)}"><span class="today-rank">${esc(s.rank||'')}</span><span><h3>${esc(s.title)}${match >= 60 ? `<span class="match-chip">취향 맞춤</span>` : ''}</h3><p>${esc(s.venue||'')} · ${esc(genreById(s.genre).name)} · ${esc(s.date||'')}</p></span></button>`).join('');
     }
     const topGrid = $('#topGrid');
     if (topGrid) topGrid.innerHTML = personalizedWorks(ranked.slice(0,10), profile, personalized)
@@ -9281,6 +9307,69 @@ ${parts}
           seat:r.seat, rating:0, comment:''})).find(r => r.id === id)
       || null;
   }
+
+  // ---------- 씬업 여권 (관람 기록 스탬프) ----------
+  function passportRecords() {
+    return [
+      ...watchedRecords().map(r => ({...r})),
+      ...reservations().filter(r => r.status === '관람 완료')
+        .map(r => ({id:r.id, workId:r.showId, date:r.date}))
+    ].filter(r => workById(r.workId))
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  }
+  function passportHTML(user) {
+    const records = passportRecords();
+    const nickname = displayNameOf(user || {});
+    const typeCounts = {};
+    records.forEach(r => {
+      const type = workById(r.workId)?.type || '기타';
+      typeCounts[type] = (typeCounts[type] || 0) + 1;
+    });
+    const typeSummary = Object.entries(typeCounts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([type, n]) => `<span class="passport-type-chip">${esc(type)} <strong>${n}</strong></span>`).join('');
+    const stampHTML = record => {
+      const work = workById(record.workId);
+      const genre = genreById(work.genre);
+      const seedText = `${work.id}:${record.id || record.date || ''}`;
+      let hash = 0;
+      for (let i = 0; i < seedText.length; i++) hash = (hash * 31 + seedText.charCodeAt(i)) >>> 0;
+      const angle = (hash % 17) - 8;
+      const shape = hash % 3 === 0 ? 'passport-stamp-rect' : 'passport-stamp-round';
+      return `<button type="button" class="passport-stamp ${shape}" data-passport-work="${esc(work.id)}"
+        style="--stamp-color:${esc(genre.accent || '#a78bfa')};transform:rotate(${angle}deg)"
+        aria-label="${esc(work.title)} ${esc(record.date || '')} 관람 스탬프, 작품 상세 보기">
+        <span class="passport-stamp-top">SCENE UP</span>
+        <strong class="passport-stamp-title">${esc(work.title)}</strong>
+        <span class="passport-stamp-meta">${esc(work.type)} · ${esc(genre.name)}</span>
+        <span class="passport-stamp-date">${esc(record.date || '')}</span>
+      </button>`;
+    };
+    return `<section class="panel passport-panel" id="myPassportPanel">
+      <div class="passport-cover">
+        <div>
+          <p class="passport-cover-brand">scene up</p>
+          <h2>PASSPORT</h2>
+          <p class="passport-cover-sub">씬업 여권</p>
+        </div>
+        <div class="passport-cover-meta">
+          <span>Passenger · 소지자</span><strong>${esc(nickname)}님</strong>
+          <span>Stamps · 스탬프</span><strong>${records.length}개</strong>
+        </div>
+      </div>
+      ${typeSummary ? `<div class="passport-type-summary">${typeSummary}</div>` : ''}
+      <p class="panel-note">관람한 작품마다 스탬프가 하나씩 찍혀요. 스탬프를 누르면 작품 상세로 이동합니다.</p>
+      ${records.length
+        ? `<div class="passport-stamp-grid">${records.map(stampHTML).join('')}</div>`
+        : `<div class="passport-empty">
+             <span class="passport-empty-mark" aria-hidden="true">✈</span>
+             <p><strong>첫 공연을 보고 첫 스탬프를 받아보세요</strong></p>
+             <p>아직 스탬프가 없어요. 관람 기록을 남기면 여권에 스탬프가 찍혀요.</p>
+             <a class="btn btn-purple btn-small" href="genres.html">작품 둘러보기</a>
+           </div>`}
+    </section>`;
+  }
+
   function boardingTicketHTML(record, deletable=false) {
     const work = workById(record.workId); if (!work) return '';
     const rating = Number(record.rating) || 0;
@@ -10201,6 +10290,8 @@ ${parts}
             ${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" src="${esc(s.poster)}" alt="">`:''}<div><span class="badge">${esc(r.status)}</span><h3 style="margin-top:8px">${esc(s?.title||'공연')}</h3><p>${esc(r.date)} ${esc(r.time||'')} · ${esc(r.qty)}매 · ${esc(r.seat)}</p></div></div>${r.status!=='취소'?`<button class="btn btn-small btn-danger" data-cancel-res="${esc(r.id)}">예매 취소</button>`:''}</div>`}).join(''):empty('🎟','예매 내역이 없습니다.<br>예매를 완료하면 포인트가 적립됩니다.','index.html','공연 예매하기')}
           </section>
 
+          ${passportHTML(user)}
+
           <section class="panel"><div class="panel-head"><h2>관람 기록</h2><span class="count">${watchedRecords().length + res.filter(r=>r.status==='관람 완료').length}건</span></div>
             <p class="panel-note">봤던 공연과 영화를 등록하면 씬업 탑승권 카드로 남습니다.</p>
             <div class="ticket-ocr-box">
@@ -10375,6 +10466,9 @@ ${parts}
     };
     $('#storyDownloadBtn',root)?.addEventListener('click', () => runStory('download'));
     $('#storyShareBtn',root)?.addEventListener('click', () => runStory('share'));
+    $$('[data-passport-work]',root).forEach(stamp=>{
+      stamp.addEventListener('click',()=>openShow(stamp.dataset.passportWork));
+    });
     $$('[data-ticket-work]',root).forEach(card=>{
       card.addEventListener('click',()=>openShow(card.dataset.ticketWork));
       card.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); openShow(card.dataset.ticketWork); } });
@@ -11522,7 +11616,7 @@ ${parts}
       if (list.length) {
         const topGenre = profile.topGenres[0] ? genreById(profile.topGenres[0][0]).name : '';
         return {text: `${aiConditionParts(cond).join(' + ')} 조건에서, ${topGenre ? `${topGenre} 취향을 반영해 ` : ''}골랐어요.`,
-          cards: list.map(w => aiWorkCard(w, `${aiWorkReasonFor(w, cond)} · 취향 매칭 ${matchPercent(w, profile)}%`)),
+          cards: list.map(w => aiWorkCard(w, aiWorkReasonFor(w, cond))),
           chips: aiFollowChips(cond, 'work'), cond};
       }
     }
@@ -11540,7 +11634,7 @@ ${parts}
       favActorNames.length ? `최애 배우는 ${favActorNames.slice(0, 2).join(', ')}` : ''
     ].filter(Boolean).join(' · ');
     return {text: `회원님 취향을 분석해서 골랐어요.${basis ? ` (${basis})` : ''}${exploration.length ? ' 마지막에는 안 보던 장르 탐색 추천도 섞었어요.' : ''}`,
-      cards: [...recs.map(r => aiWorkCard(r.work, `${r.reason} · 취향 매칭 ${r.match}%`)),
+      cards: [...recs.map(r => aiWorkCard(r.work, r.reason)),
         ...exploration.map(w => aiWorkCard(w, `새로운 장르 탐색 · ${genreById(w.genre).name}`))],
       chips: ['더 싼 거 보여줘', '이번 주말에 볼 수 있는 거', '다른 장르도 보여줘', '인기 배우 보여줘'], cond};
   }
