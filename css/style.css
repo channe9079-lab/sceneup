@@ -3354,7 +3354,9 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
 }
 
 /* About 광고 가격표 */
-.about-ads .ad-table-wrap{margin-top:26px;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:rgba(255,255,255,.03)}
+.ad-unconfirmed{margin:20px 0 0;padding:14px 16px;border:1px solid rgba(246,211,101,.38);border-radius:16px;background:rgba(246,211,101,.1);color:#f6d365;line-height:1.65;overflow-wrap:anywhere}
+.ad-unconfirmed strong{color:#ffe08a}
+.about-ads .ad-table-wrap{margin-top:18px;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:rgba(255,255,255,.03)}
 .ad-table{width:100%;min-width:620px;border-collapse:collapse;font-size:14.5px}
 .ad-table th,.ad-table td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.08)}
 .ad-table thead th{color:#d8b4fe;font-size:12.5px;letter-spacing:.04em;background:rgba(162,89,230,.12)}
@@ -3364,4 +3366,50 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
 .ad-notes li+li{margin-top:4px}
 .about-ads .complete-actions{justify-content:flex-start}
 .about-ads .btn{min-height:44px}
-@media(max-width:560px){.ad-table{min-width:560px;font-size:13.5px}.ad-table th,.ad-table td{padding:14px}.about-ads .complete-actions .btn{width:100%}}
+@media(max-width:560px){.ad-unconfirmed{padding:13px 14px;font-size:14px}.ad-table{min-width:560px;font-size:13.5px}.ad-table th,.ad-table td{padding:14px}.about-ads .complete-actions .btn{width:100%}}
+
+/* ---------- 씬업 여권 (관람 스탬프) ---------- */
+.passport-panel{overflow:hidden}
+.passport-cover{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  margin:-4px -4px 16px;padding:22px;border-radius:18px;color:#f5eeda;
+  background:radial-gradient(120% 140% at 15% 0%,#3b2a63 0%,#1d1836 55%,#12101f 100%);
+  border:1px solid rgba(212,175,55,.45);box-shadow:inset 0 0 0 1px rgba(212,175,55,.18)}
+.passport-cover-brand{margin:0;font-size:15px;font-weight:800;letter-spacing:.08em;color:#e8cf8a}
+.passport-cover h2{margin:4px 0 2px;font-size:clamp(28px,6vw,40px);letter-spacing:.28em;font-weight:800;color:#f5eeda}
+.passport-cover-sub{margin:0;font-size:13px;letter-spacing:.3em;color:rgba(245,238,218,.75)}
+.passport-cover-meta{display:grid;grid-template-columns:auto auto;gap:3px 14px;font-size:13px;text-align:left}
+.passport-cover-meta span{color:rgba(245,238,218,.65);letter-spacing:.06em}
+.passport-cover-meta strong{color:#fff}
+.passport-type-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.passport-type-chip{font-size:13px;padding:6px 12px;border-radius:999px;
+  border:1px solid rgba(167,139,250,.45);background:rgba(139,92,246,.14);color:inherit}
+.passport-type-chip strong{margin-left:2px}
+.passport-stamp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:18px 14px;
+  padding:14px 6px 8px;background:
+  repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(167,139,250,.07) 28px);
+  border-radius:14px}
+.passport-stamp{--stamp-color:#a78bfa;appearance:none;background:transparent;cursor:pointer;
+  font-family:inherit;color:var(--stamp-color);opacity:.92;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  width:128px;height:128px;margin:0 auto;padding:12px;box-sizing:border-box;text-align:center;
+  border:2.5px solid var(--stamp-color);outline:1.5px solid var(--stamp-color);outline-offset:-8px;
+  transition:opacity .2s ease}
+.passport-stamp:hover,.passport-stamp:focus-visible{opacity:1}
+.passport-stamp-round{border-radius:50%}
+.passport-stamp-rect{border-radius:14px}
+.passport-stamp-top{font-size:9px;font-weight:800;letter-spacing:.3em}
+.passport-stamp-title{font-size:14.5px;font-weight:800;line-height:1.25;max-width:100%;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.passport-stamp-meta{font-size:10.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.passport-stamp-date{font-size:11px;font-weight:700;letter-spacing:.08em}
+.passport-empty{text-align:center;padding:28px 16px;border:1.5px dashed rgba(167,139,250,.45);border-radius:16px}
+.passport-empty-mark{display:block;font-size:30px;color:#a78bfa;margin-bottom:10px}
+.passport-empty p{margin:6px 0}
+.passport-empty .btn{margin-top:12px}
+@media (max-width:420px){
+  .passport-stamp-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px 8px}
+  .passport-stamp{width:112px;height:112px;padding:10px}
+  .passport-stamp-title{font-size:13px}
+  .passport-cover{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){.passport-stamp{transition:none}}
