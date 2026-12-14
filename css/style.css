@@ -3663,3 +3663,44 @@ img,video{max-width:100%}
 /* 여권 가로 박스 비율 더 납작하게 */
 .passport-book.open{width:min(640px,96vw);aspect-ratio:125/70}
 @media (max-width:560px){.passport-book.open{aspect-ratio:88/104}}
+
+/* ---------- 친구·채팅·배우 모집 공고·제작사 전용 페이지 (2026-12-14) ---------- */
+.producer-page{padding-top:110px;padding-bottom:80px}
+.producer-head{max-width:760px;margin:0 auto 28px;text-align:center}
+.producer-head h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.03em;margin:8px 0 12px}
+.social-subhead{font-size:15px;font-weight:800;margin:20px 0 10px}
+.social-friend-form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:14px 0 6px}
+.social-friend-form .form-field{flex:1;min-width:min(260px,100%)}
+.social-friend-item .list-actions,.social-applicant-item .list-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.social-chat{margin-top:18px;border:1px solid rgba(167,139,250,.35);border-radius:18px;
+  background:rgba(255,255,255,.04);overflow:hidden}
+.social-chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.social-chat-messages{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;padding:16px}
+.social-chat-empty{color:var(--muted,#9a93b8);text-align:center;margin:18px 0}
+.social-msg{max-width:min(78%,520px);padding:9px 13px;border-radius:16px;line-height:1.5;word-break:break-word}
+.social-msg p{margin:0;font-size:14.5px}
+.social-msg small{display:block;margin-top:3px;font-size:11px;opacity:.65}
+.social-msg.mine{align-self:flex-end;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-bottom-right-radius:6px}
+.social-msg.theirs{align-self:flex-start;background:rgba(255,255,255,.09);border-bottom-left-radius:6px}
+.social-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+.social-chat-form .field{flex:1;min-width:0}
+.casting-list{display:grid;gap:14px;margin-top:14px}
+.casting-card{border:1px solid rgba(167,139,250,.3);border-radius:18px;padding:18px;
+  background:rgba(255,255,255,.04)}
+.casting-card h3{margin:10px 0 6px;font-size:19px;letter-spacing:-.02em;word-break:keep-all}
+.casting-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.casting-deadline{font-size:12.5px;font-weight:800;color:#c4b5fd}
+.casting-meta{margin:0 0 8px;font-size:13px;color:var(--muted,#9a93b8);font-weight:700}
+.casting-body{margin:0;line-height:1.65;color:rgba(255,255,255,.86);word-break:keep-all}
+.casting-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.casting-applicants{margin-top:6px}
+.casting-apply-message{margin-top:6px;line-height:1.55;color:rgba(255,255,255,.85)}
+.casting-form-panel .form-field{display:block;margin-bottom:14px}
+#producerChatArea{margin-top:18px}
+@media (max-width:560px){
+  .producer-page{padding-top:96px}
+  .social-msg{max-width:88%}
+  .social-friend-form{align-items:stretch}
+  .social-friend-form .btn{width:100%}
+}
