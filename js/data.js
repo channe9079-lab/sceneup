@@ -20029,6 +20029,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Revolver",
       "title": "리볼버"
+    },
+    {
+      "cast": [
+        "조정석",
+        "이선균",
+        "유재명",
+        "우현"
+      ],
+      "desc": "대통령 암살 사건에 연루된 군인의 변호를 맡은 변호사 이야기.",
+      "director": "추창민",
+      "genre": "drama",
+      "genreLabel": "드라마 · 법정",
+      "grade": "12세이상관람가",
+      "id": "land-of-happiness-2024",
+      "linkUrl": "",
+      "long": "10·26 사건에 연루돼 재판에 넘겨진 군인 박태주의 변호를 맡은 변호사 정인후가, 정해진 판결에 맞서 싸우는 이야기입니다. 추창민 감독이 연출하고 조정석과 이선균이 주연을 맡았습니다.",
+      "poster": "assets/movie-land-of-happiness-2024.jpg",
+      "releaseDate": "2024.08.14",
+      "runtime": "124분",
+      "status": "상영 종료",
+      "subGenre": [
+        "history",
+        "modern"
+      ],
+      "subtitle": "Land of Happiness",
+      "title": "행복의 나라"
+    },
+    {
+      "cast": [
+        "김우빈",
+        "김성균",
+        "이현걸",
+        "이해영"
+      ],
+      "desc": "전자발찌 대상자를 감시하는 무도실무관의 활약.",
+      "director": "김주환",
+      "genre": "action",
+      "genreLabel": "액션 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "officer-black-belt-2024",
+      "linkUrl": "",
+      "long": "무술 유단자 이정도가 보호관찰관 김선민과 함께 전자발찌 착용자를 감시·제압하는 무도실무관으로 일하며 범죄에 맞서는 액션 영화입니다. 김주환 감독이 연출하고 김우빈과 김성균이 주연을 맡았습니다.",
+      "poster": "assets/movie-officer-black-belt-2024.jpg",
+      "releaseDate": "2024.09.13",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "comedy"
+      ],
+      "subtitle": "Officer Black Belt",
+      "title": "무도실무관"
+    },
+    {
+      "cast": [
+        "설경구",
+        "장동건",
+        "김희애",
+        "수현"
+      ],
+      "desc": "자녀의 범죄를 알게 된 두 형제 가족의 균열.",
+      "director": "허진호",
+      "genre": "drama",
+      "genreLabel": "드라마 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "a-normal-family-2024",
+      "linkUrl": "",
+      "long": "성공한 변호사 재완과 의사 재규 형제의 자녀들이 범죄에 연루된 사실을 알게 되면서, 두 가족의 믿음과 도덕이 흔들리는 이야기입니다. 허진호 감독이 연출하고 설경구·장동건·김희애가 출연했습니다.",
+      "poster": "assets/movie-a-normal-family-2024.jpg",
+      "releaseDate": "2024.10.16",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "mystery"
+      ],
+      "subtitle": "A Normal Family",
+      "title": "보통의 가족"
+    },
+    {
+      "cast": [
+        "김고은",
+        "노상현",
+        "정휘",
+        "오동민"
+      ],
+      "desc": "서로의 비밀을 지켜주는 두 청춘의 동거 이야기.",
+      "director": "이언희",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "love-in-the-big-city-2024",
+      "linkUrl": "",
+      "long": "자유로운 재희와 비밀을 간직한 흥수가 한집에 살며 서로의 연애와 삶을 응원하는 청춘 이야기입니다. 이언희 감독이 연출하고 김고은과 노상현이 주연을 맡았습니다.",
+      "poster": "assets/movie-love-in-the-big-city-2024.jpg",
+      "releaseDate": "2024.10.01",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "healing"
+      ],
+      "subtitle": "Love in the Big City",
+      "title": "대도시의 사랑법"
+    },
+    {
+      "cast": [
+        "홍경",
+        "노윤서",
+        "김민주",
+        "정용주"
+      ],
+      "desc": "수화로 마음을 전하는 청춘들의 여름 이야기.",
+      "director": "조선호",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 드라마",
+      "grade": "전체관람가",
+      "id": "hear-me-our-summer-2024",
+      "linkUrl": "",
+      "long": "도시락 배달을 하던 용준이 수영장에서 여름을 만난 뒤 수화로 마음을 전하며 가까워지는 청춘 로맨스입니다. 조선호 감독이 연출하고 홍경과 노윤서가 주연을 맡았습니다.",
+      "poster": "assets/movie-hear-me-our-summer-2024.jpg",
+      "releaseDate": "2024.11.06",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "healing"
+      ],
+      "subtitle": "Hear Me: Our Summer",
+      "title": "청설"
+    },
+    {
+      "cast": [
+        "송승헌",
+        "조여정",
+        "박지현",
+        "박지영"
+      ],
+      "desc": "사라진 약혼녀와 그 자리를 차지한 여자의 비밀.",
+      "director": "김대우",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "hidden-face-2024",
+      "linkUrl": "",
+      "long": "지휘자 성진의 약혼녀 수연이 실종된 뒤, 첼리스트 미주가 그 자리를 대신하면서 숨겨진 비밀이 드러나는 미스터리 스릴러입니다. 김대우 감독이 연출하고 송승헌·조여정·박지현이 출연했습니다.",
+      "poster": "assets/movie-hidden-face-2024.jpg",
+      "releaseDate": "2024.11.20",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "crime"
+      ],
+      "subtitle": "Hidden Face",
+      "title": "히든페이스"
+    },
+    {
+      "cast": [
+        "주원",
+        "곽도원",
+        "유재명",
+        "이유영"
+      ],
+      "desc": "홍제동 화재 현장에 뛰어든 소방관들의 이야기.",
+      "director": "곽경택",
+      "genre": "drama",
+      "genreLabel": "드라마 · 재난",
+      "grade": "12세이상관람가",
+      "id": "the-firefighters-2024",
+      "linkUrl": "",
+      "long": "2001년 홍제동 화재 참사를 모티브로, 열악한 환경 속에서도 생명을 구하기 위해 불길에 뛰어드는 소방관들의 이야기를 그렸습니다. 곽경택 감독이 연출하고 주원과 곽도원이 주연을 맡았습니다.",
+      "poster": "assets/movie-the-firefighters-2024.jpg",
+      "releaseDate": "2024.12.04",
+      "runtime": "106분",
+      "status": "상영 종료",
+      "subGenre": [
+        "history",
+        "modern"
+      ],
+      "subtitle": "The Firefighters",
+      "title": "소방관"
+    },
+    {
+      "cast": [
+        "송강호",
+        "박정민",
+        "장윤주",
+        "신윤주"
+      ],
+      "desc": "만년 꼴찌 여자배구팀의 단 한 번의 승리를 향한 도전.",
+      "director": "신연식",
+      "genre": "comedy",
+      "genreLabel": "스포츠 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "one-win-2024",
+      "linkUrl": "",
+      "long": "해체 위기의 프로 여자배구단 핑크스톰이, 구단주의 제안으로 단 한 번의 승리를 목표로 뭉치는 스포츠 드라마입니다. 신연식 감독이 연출하고 송강호와 박정민이 주연을 맡았습니다.",
+      "poster": "assets/movie-one-win-2024.jpg",
+      "releaseDate": "2024.12.04",
+      "runtime": "107분",
+      "status": "상영 종료",
+      "subGenre": [
+        "comedy",
+        "modern"
+      ],
+      "subtitle": "One Win",
+      "title": "1승"
     }
   ],
   "actors": [

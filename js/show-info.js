@@ -2917,5 +2917,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "inconvenient-store-2023": {
   "gallery": [{"src": "assets/gallery-inconvenient-store-2023-1.jpg", "caption": "노란 편의점 세트 안에서 세 인물이 마주 선 장면이에요."}, {"src": "assets/gallery-inconvenient-store-2023-2.jpg", "caption": "편의점 앞 테이블에 앉은 인물과 서 있는 두 인물이 함께 있는 장면이에요."}, {"src": "assets/gallery-inconvenient-store-2023-3.jpg", "caption": "편의점 세트 앞에 배우들이 나란히 서서 인사하는 장면이에요."}]
+ },
+ "mother-2nights-2026": {
+  "gallery": [{"src": "assets/gallery-mother-2nights-2026-1.jpg", "caption": "엄마와 딸이 방바닥에 마주 앉아 환하게 웃으며 이야기 나누는 장면이에요."}, {"src": "assets/gallery-mother-2nights-2026-2.jpg", "caption": "딸이 엄마 품에 기대어 포근히 안겨 있는 장면이에요."}, {"src": "assets/gallery-mother-2nights-2026-3.jpg", "caption": "엄마가 딸을 꼭 끌어안고 눈물 섞인 미소를 짓는 장면이에요."}]
+ },
+ "finding-kim-jongwook-2026": {
+  "gallery": [{"src": "assets/gallery-finding-kim-jongwook-2026-1.jpg", "caption": "세 배우가 보랏빛 조명 아래 무대 위에서 노래하며 춤추는 장면이에요."}, {"src": "assets/gallery-finding-kim-jongwook-2026-2.jpg", "caption": "세 사람이 택시에 올라타 신나게 노래하는 장면이에요."}, {"src": "assets/gallery-finding-kim-jongwook-2026-3.jpg", "caption": "배낭을 멘 두 사람이 푸른 조명 아래 입 맞추는 장면이에요."}]
  }
 };
