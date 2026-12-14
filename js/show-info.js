@@ -3251,5 +3251,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "school-of-rock-2019": {
   "gallery": [{"src": "assets/gallery-school-of-rock-2019-1.jpg", "caption": "교실 무대에서 듀이가 기타를 높이 들고 뛰어오르고 교복 차림의 학생들이 록 제스처를 취하는 장면"}, {"src": "assets/gallery-school-of-rock-2019-2.jpg", "caption": "푸른 조명 아래 듀이와 스쿨밴드 학생들이 악기를 들고 무대 위에서 공연하는 장면"}, {"src": "assets/gallery-school-of-rock-2019-3.jpg", "caption": "듀이가 마이크 앞에서 기타를 연주하고 양옆에서 학생들이 기타와 베이스를 연주하는 장면"}]
+ },
+ "singin-in-the-rain-2014": {
+  "gallery": [{"src": "assets/gallery-singin-in-the-rain-2014-1.jpg", "caption": "돈 락우드가 쏟아지는 빗속에서 우산을 들고 한쪽 다리를 차올리며 춤추는 대표 장면"}, {"src": "assets/gallery-singin-in-the-rain-2014-2.jpg", "caption": "흰 의상의 돈 락우드(규현)가 안개 낀 무대에서 캐시 샐든(최수진)의 손등에 입 맞추며 마주 보는 장면"}, {"src": "assets/gallery-singin-in-the-rain-2014-3.jpg", "caption": "분홍 프릴 드레스의 캐시 샐든(써니)이 앙상블과 함께 팔을 뻗으며 춤추는 장면"}]
+ },
+ "la-cage-2012": {
+  "gallery": [{"src": "assets/gallery-la-cage-2012-1.jpg", "caption": "흰 드레스의 앨빈(정성화)이 무릎 꿇은 조지(남경주)의 손을 잡고 팔을 활짝 펴며 춤추는 장면"}, {"src": "assets/gallery-la-cage-2012-2.jpg", "caption": "파란 드레스의 앨빈이 화려한 깃털 의상의 라카지걸들 사이 무대 중앙에서 노래하는 장면"}, {"src": "assets/gallery-la-cage-2012-3.jpg", "caption": "'라카지오폴' 네온사인 아래 라카지걸들이 한 줄로 다리를 차올리며 캉캉 춤을 추는 장면"}]
+ },
+ "benjamin-button-2024": {
+  "gallery": [{"src": "assets/gallery-benjamin-button-2024-1.jpg", "caption": "휠체어에 앉은 노인 벤자민 퍼펫과 그 곁에 선 젊은 벤자민이 파란 조명 아래 마주 보는 장면"}, {"src": "assets/gallery-benjamin-button-2024-2.jpg", "caption": "네이비 피어 간판과 매달린 전등 아래, 원형 단상 위 벤자민과 블루를 앙상블이 둘러싸고 팔을 벌린 장면"}, {"src": "assets/gallery-benjamin-button-2024-3.jpg", "caption": "짙은 파란 빛줄기 속 철제 구조물 단상 위에서 팔을 벌린 블루와, 왼쪽에서 손을 뻗는 벤자민의 실루엣 장면"}]
+ },
+ "trace-u-2025": {
+  "gallery": [{"src": "assets/gallery-trace-u-2025-1.jpg", "caption": "2025 시즌 커튼콜, 파란 조명 아래 클럽 드바이 무대 양쪽에서 검은 코트의 우빈과 흰 옷의 본하가 마주 보며 노래하고 유리벽 뒤로 라이브 밴드가 보이는 장면"}, {"src": "assets/gallery-trace-u-2025-2.jpg", "caption": "2025 시즌 커튼콜, 초록 조명 아래 검은 옷의 우빈과 흰 셔츠의 본하가 한쪽 팔을 치켜들고 열창하는 장면"}, {"src": "assets/gallery-trace-u-2025-3.jpg", "caption": "2025 시즌 커튼콜, 보라빛 조명 아래 우빈 역 박준형이 마이크를 객석 쪽으로 내밀며 노래하는 클로즈업 (세로 영상 썸네일이라 양옆에 블러 바 있음, 병합 시 중앙 크롭 권장)"}]
  }
 };
