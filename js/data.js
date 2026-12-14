@@ -20652,6 +20652,162 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "The Old Woman with the Knife",
       "title": "파과"
+    },
+    {
+      "cast": [
+        "배두나",
+        "김윤석",
+        "장기하",
+        "손석구"
+      ],
+      "desc": "사랑에 빠지는 바이러스에 감염된 번역가의 이야기.",
+      "director": "강이관",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "virus-2025",
+      "linkUrl": "",
+      "long": "치사율 100% 톡소 바이러스에 감염되면 사랑에 빠지는 증상이 나타나는 설정의 로맨틱 코미디입니다. 강이관 감독이 연출하고 배두나·김윤석·장기하·손석구가 출연했습니다.",
+      "poster": "assets/movie-virus-2025.jpg",
+      "releaseDate": "2025.05.07",
+      "runtime": "98분",
+      "status": "상영 종료",
+      "subGenre": [
+        "comedy",
+        "healing"
+      ],
+      "subtitle": "Virus",
+      "title": "바이러스"
+    },
+    {
+      "cast": [
+        "이재인",
+        "안재홍",
+        "라미란",
+        "김희원"
+      ],
+      "desc": "장기 이식으로 초능력을 얻은 다섯 사람의 팀플레이.",
+      "director": "강형철",
+      "genre": "comedy",
+      "genreLabel": "액션 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "hi-five-2025",
+      "linkUrl": "",
+      "long": "장기 이식 후 각기 다른 초능력을 얻게 된 다섯 명이 팀을 이뤄 악당과 맞서는 코믹 액션입니다. 강형철 감독이 연출하고 이재인·안재홍·라미란·김희원이 출연했습니다.",
+      "poster": "assets/movie-hi-five-2025.jpg",
+      "releaseDate": "2025.05.30",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "fantasy"
+      ],
+      "subtitle": "Hi-Five",
+      "title": "하이파이브"
+    },
+    {
+      "cast": [
+        "유해진",
+        "이제훈",
+        "손현주",
+        "최영준"
+      ],
+      "desc": "IMF 시기 소주 회사를 둘러싼 인수 전쟁.",
+      "director": "최윤진",
+      "genre": "drama",
+      "genreLabel": "드라마 · 실화",
+      "grade": "15세이상관람가",
+      "id": "soju-war-2025",
+      "linkUrl": "",
+      "long": "외환위기 시절 소주 제조사를 인수하려는 글로벌 투자사와 회사를 지키려는 재무이사의 대결을 그린 드라마입니다. 유해진과 이제훈이 주연을 맡았습니다.",
+      "poster": "assets/movie-soju-war-2025.jpg",
+      "releaseDate": "2025.05.30",
+      "runtime": "104분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "crime"
+      ],
+      "subtitle": "Big Deal",
+      "title": "소주전쟁"
+    },
+    {
+      "cast": [
+        "이선빈",
+        "김민석",
+        "한수아",
+        "류경수"
+      ],
+      "desc": "층간소음에서 시작되는 아파트 공포.",
+      "director": "김수진",
+      "genre": "horror",
+      "genreLabel": "공포 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "noise-2025",
+      "linkUrl": "",
+      "long": "실종된 동생을 찾아 아파트로 돌아온 주영이 층간소음과 얽힌 비밀에 다가가는 공포 스릴러입니다. 김수진 감독이 연출하고 이선빈·김민석·한수아·류경수가 출연했습니다.",
+      "poster": "assets/movie-noise-2025.jpg",
+      "releaseDate": "2025.06.25",
+      "runtime": "93분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "Noise",
+      "title": "노이즈"
+    },
+    {
+      "cast": [
+        "안효섭",
+        "이민호",
+        "채수빈",
+        "신승호"
+      ],
+      "desc": "읽던 웹소설 세계가 현실이 된 독자의 생존기.",
+      "director": "김병우",
+      "genre": "fantasy",
+      "genreLabel": "판타지 · 액션",
+      "grade": "15세이상관람가",
+      "id": "omniscient-reader-2025",
+      "linkUrl": "",
+      "long": "10년 넘게 읽어 온 웹소설이 현실이 되자 유일한 완독자 김독자가 소설 속 주인공과 함께 멸망한 세계에서 살아남는 판타지 액션입니다. 김병우 감독이 연출하고 안효섭·이민호·채수빈·신승호가 출연했습니다.",
+      "poster": "assets/movie-omniscient-reader-2025.jpg",
+      "releaseDate": "2025.07.23",
+      "runtime": "117분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "sf"
+      ],
+      "subtitle": "Omniscient Reader: The Prophecy",
+      "title": "전지적 독자 시점"
+    },
+    {
+      "cast": [
+        "조정석",
+        "최유리",
+        "이정은",
+        "조여정"
+      ],
+      "desc": "좀비가 된 딸을 지키려는 아빠의 극비 훈련.",
+      "director": "필감성",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 가족",
+      "grade": "",
+      "id": "my-daughter-is-a-zombie-2025",
+      "linkUrl": "",
+      "long": "세상 마지막 좀비가 된 딸 수아를 숨기고 사람처럼 훈련시키려는 아빠 정환의 이야기를 그린 가족 코미디입니다. 필감성 감독이 연출하고 조정석·최유리·이정은·조여정이 출연했습니다.",
+      "poster": "assets/movie-my-daughter-is-a-zombie-2025.jpg",
+      "releaseDate": "2025.07.30",
+      "runtime": "114분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "My Daughter Is a Zombie",
+      "title": "좀비딸"
     }
   ],
   "actors": [

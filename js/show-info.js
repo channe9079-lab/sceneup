@@ -2935,5 +2935,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "aladdin-2025": {
   "gallery": [{"src": "assets/gallery-aladdin-2025-1.jpg", "caption": "지니와 알라딘이 황금빛 동굴 무대에서 앙상블과 함께 화려한 쇼 넘버를 펼쳐요."}, {"src": "assets/gallery-aladdin-2025-2.jpg", "caption": "알라딘과 자스민이 별이 빛나는 밤하늘에서 마법 양탄자를 타고 날아가요."}, {"src": "assets/gallery-aladdin-2025-3.jpg", "caption": "알라딘과 자스민이 아그라바의 지붕 위에서 함께 노래해요."}]
+ },
+ "jekyll-and-hyde-2025": {
+  "gallery": [{"src": "assets/gallery-jekyll-and-hyde-2025-1.jpg", "caption": "루시 역 아이비가 화려한 의상으로 무대에서 노래하고 있어요."}, {"src": "assets/gallery-jekyll-and-hyde-2025-2.jpg", "caption": "루시 역 아이비가 '그의 눈에서'를 부르며 애절한 감정을 전하고 있어요."}, {"src": "assets/gallery-jekyll-and-hyde-2025-3.jpg", "caption": "지킬 역 김성철이 실험실에서 약물을 들고 긴장감 있게 연기하고 있어요."}]
+ },
+ "phantom-2025": {
+  "gallery": [{"src": "assets/gallery-phantom-2025-1.jpg", "caption": "가면을 쓴 팬텀이 검은 망토를 휘날리며 무대에 서 있어요."}, {"src": "assets/gallery-phantom-2025-2.jpg", "caption": "파리오페라극장 식구들이 한데 모여 흥겹게 노래하는 장면이에요."}, {"src": "assets/gallery-phantom-2025-3.jpg", "caption": "팬텀이 크리스틴에게 몰래 노래를 가르치는 모습과 오페라 공연 장면이 한 무대에 펼쳐져요."}]
  }
 };
