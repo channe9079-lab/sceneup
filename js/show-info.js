@@ -1,6 +1,7 @@
 // 씬업 공연·영화 상세 정보 (2026-12-13 수집, 출처: shows-research/show-info-sources.md)
 window.SCENEUP_SHOW_INFO = {
  "chicago": {
+  "gallery": [{"src": "assets/gallery-chicago-1.jpg", "caption": "오케스트라를 배경으로 계단 위에서 노래하는 배우"}, {"src": "assets/gallery-chicago-2.jpg", "caption": "황금빛 커튼 앞 스포트라이트 속에서 등을 맞댄 벨마와 록시"}, {"src": "assets/gallery-chicago-3.jpg", "caption": "반짝이는 커튼 앞에서 모자를 쓰고 노래하는 두 주인공"}],
   "bookingDeadline": "관람 3시간 전까지",
   "cancelPolicy": "관람일 10일전까지 장당 4,000원(티켓 금액의 10% 이내), 9~7일전 티켓금액의 10%, 6~3일전 20%, 2일전~취소기한까지 30%. 예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내)",
   "casting": [
@@ -105,6 +106,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울시 강서구 마곡중앙로 136"
  },
  "frozen": {
+  "gallery": [{"src": "assets/gallery-frozen-1.jpg", "caption": "안나·크리스토프·올라프와 마주 앉은 엘사"}, {"src": "assets/gallery-frozen-2.jpg", "caption": "얼음 궁전 한가운데 선 엘사"}, {"src": "assets/gallery-frozen-3.jpg", "caption": "등나무 아래에서 춤추는 안나와 한스"}],
   "bookingDeadline": "관람 4시간 전까지",
   "cancelPolicy": "관람일 10일전까지 장당 4,000원(티켓 금액의 10% 이내), 9~7일전 티켓금액의 10%, 6~3일전 20%, 2일전~취소기한까지 30%. 예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내)",
   "casting": [
@@ -196,6 +198,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 송파구 올림픽로 240 (잠실동)"
  },
  "hamilton-busan": {
+  "gallery": [{"src": "assets/gallery-hamilton-busan-1.jpg", "caption": "목조 무대 전경과 앙상블"}, {"src": "assets/gallery-hamilton-busan-2.jpg", "caption": "손을 높이 든 해밀턴과 동료들"}, {"src": "assets/gallery-hamilton-busan-3.jpg", "caption": "중앙 인물을 둘러싼 앙상블의 군무"}],
   "bookingDeadline": "월~토요일 관람시 전일 17시까지 / 일요일 관람시 전일 11시까지",
   "cancelPolicy": "관람일 10일전까지 장당 4,000원(티켓 금액의 10% 이내), 9~7일전 티켓금액의 10%, 6~3일전 20%, 2일전~취소기한까지 30%. 예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내)",
   "casting": [
@@ -279,6 +282,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "부산광역시 남구 전포대로 133 (문현동)"
  },
  "mrs-doubtfire": {
+  "gallery": [{"src": "assets/gallery-mrs-doubtfire-1.jpg", "caption": "요리사 앙상블에게 들려 접시를 치켜든 미세스 다웃파이어의 군무 장면"}, {"src": "assets/gallery-mrs-doubtfire-2.jpg", "caption": "집 모양 세트 앞에서 앙상블이 손을 들고 선 단체 장면"}, {"src": "assets/gallery-mrs-doubtfire-3.jpg", "caption": "거실에서 아이들과 신나게 춤추는 다니엘"}],
   "bookingDeadline": "관람 3시간 전까지",
   "cancelPolicy": "관람일 10일전까지 장당 4,000원(티켓 금액의 10% 이내), 9~7일전 티켓금액의 10%, 6~3일전 20%, 2일전~취소기한까지 30%. 예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내)",
   "casting": [
@@ -378,6 +382,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 강남구 논현로 508(역삼동)"
  },
  "phantom-of-the-opera": {
+  "gallery": [{"src": "assets/gallery-phantom-of-the-opera-1.jpg", "caption": "가면무도회 계단에 모인 앙상블 전경"}, {"src": "assets/gallery-phantom-of-the-opera-2.jpg", "caption": "촛불과 안개 속 지하 호수에서 배를 젓는 유령과 크리스틴"}, {"src": "assets/gallery-phantom-of-the-opera-3.jpg", "caption": "흰 드레스의 크리스틴을 뒤에서 감싸 안은 유령"}],
   "bookingDeadline": "월~토요일 관람시 전일 17시까지 / 일요일 관람시 전일 11시까지",
   "cancelPolicy": "관람일 10일전까지 장당 4,000원(티켓 금액의 10% 이내), 9~7일전 티켓금액의 10%, 6~3일전 20%, 2일전~취소기한까지 30%. 예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내)",
   "casting": [
@@ -466,6 +471,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 용산구 이태원로 294 블루스퀘어(한남동)"
  },
  "rebecca": {
+  "gallery": [{"src": "assets/gallery-rebecca-1.jpg", "caption": "쓰러진 남자를 둘러싸고 놀라는 가면무도회 앙상블"}, {"src": "assets/gallery-rebecca-2.jpg", "caption": "보랏빛 맨덜리 저택 발코니에 선 두 여성"}, {"src": "assets/gallery-rebecca-3.jpg", "caption": "맨덜리 저택 내부 전경과 줄지어 선 하인들"}],
   "bookingDeadline": "관람 4시간 전까지",
   "cancelPolicy": "관람일 10일전까지 장당 4,000원(티켓 금액의 10% 이내), 9~7일전 티켓금액의 10%, 6~3일전 20%, 2일전~취소기한까지 30%. 예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내)",
   "casting": [
@@ -569,6 +575,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울시 중구 퇴계로 387"
  },
  "choir-of-man": {
+  "gallery": [{"src": "assets/gallery-choir-of-man-1.jpg", "caption": "펍 바 위에 올라선 배우와 군무하는 앙상블"}, {"src": "assets/gallery-choir-of-man-2.jpg", "caption": "기타·밴조 연주에 맞춰 춤추는 배우들"}, {"src": "assets/gallery-choir-of-man-3.jpg", "caption": "피아노를 둘러싸고 노래하는 배우들"}],
   "bookingDeadline": "관람 3시간 전까지",
   "cancelPolicy": "예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내). 관람일 10일 전까지 장당 4,000원(티켓금액 10% 이내), 9~7일 전 10%, 6~3일 전 20%, 2일 전~취소기한까지 30%. 예매 후 7일 이내 취소 시 티켓금액 전액 환불(예매수수료 제외)이나 취소수수료 규정이 우선 적용됩니다.",
   "casting": [
@@ -682,6 +689,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 동숭길 100 NOL 씨어터 대학로 우리투자증권홀"
  },
  "goddess-is-watching": {
+  "gallery": [{"src": "assets/gallery-goddess-is-watching-1.jpg", "caption": "분홍 드레스의 여신과 병사들이 함께 춤추는 장면"}, {"src": "assets/gallery-goddess-is-watching-2.jpg", "caption": "붉은 숲 배경에서 여신과 병사들이 펼치는 군무 전경"}, {"src": "assets/gallery-goddess-is-watching-3.jpg", "caption": "여신을 둘러싸고 무릎 꿇은 병사들"}],
   "casting": [
    {
     "name": "조성윤",
@@ -1020,6 +1028,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울시 서초구 효령로72길 60 (서초2동 1355) 한전아트센터"
  },
  "sweeney-todd": {
+  "gallery": [{"src": "assets/gallery-sweeney-todd-1.jpg", "caption": "나란히 선 스위니 토드와 러빗 부인"}, {"src": "assets/gallery-sweeney-todd-2.jpg", "caption": "어두운 무대, 테이블 너머 앉은 스위니에게 손을 뻗는 러빗 부인"}, {"src": "assets/gallery-sweeney-todd-3.jpg", "caption": "면도칼을 들고 선 스위니 토드 단독 장면"}],
   "bookingDeadline": "관람 5시간 전까지",
   "cancelPolicy": "예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내). 관람일 10일 전까지 장당 4,000원(티켓금액 10% 이내), 9~7일 전 10%, 6~3일 전 20%, 2일 전~취소기한까지 30%. 예매 후 7일 이내 취소 시 티켓금액 전액 환불(예매수수료 제외)이나 취소수수료 규정이 우선 적용됩니다.",
   "casting": [
@@ -1122,6 +1131,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 구로구 경인로 662 (신도림동, 디큐브시티) 디큐브 링크아트센터"
  },
  "tale-of-two-cities": {
+  "gallery": [{"src": "assets/gallery-tale-of-two-cities-1.jpg", "caption": "양손에 술병을 든 시드니 카튼"}, {"src": "assets/gallery-tale-of-two-cities-2.jpg", "caption": "푸른 조명과 도시 실루엣 세트 아래 홀로 팔을 벌린 인물 전경"}, {"src": "assets/gallery-tale-of-two-cities-3.jpg", "caption": "루시·카튼·드파르주 부인 세 인물의 클로즈업"}],
   "bookingDeadline": "관람 4시간 전까지",
   "ticketOpen": "4차 티켓 오픈 12월 11일(금) 오후 2시 완료, 대상 공연 기간 2027년 1월 5일~1월 24일 (NOL 티켓·멜론티켓)",
   "cancelPolicy": "예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내). 관람일 10일 전까지 장당 4,000원(티켓금액 10% 이내), 9~7일 전 10%, 6~3일 전 20%, 2일 전~취소기한까지 30%. 예매 후 7일 이내 취소 시 티켓금액 전액 환불(예매수수료 제외)이나 취소수수료 규정이 우선 적용됩니다.",
