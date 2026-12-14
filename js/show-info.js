@@ -2941,5 +2941,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "phantom-2025": {
   "gallery": [{"src": "assets/gallery-phantom-2025-1.jpg", "caption": "가면을 쓴 팬텀이 검은 망토를 휘날리며 무대에 서 있어요."}, {"src": "assets/gallery-phantom-2025-2.jpg", "caption": "파리오페라극장 식구들이 한데 모여 흥겹게 노래하는 장면이에요."}, {"src": "assets/gallery-phantom-2025-3.jpg", "caption": "팬텀이 크리스틴에게 몰래 노래를 가르치는 모습과 오페라 공연 장면이 한 무대에 펼쳐져요."}]
+ },
+ "bonnie-and-clyde-2025": {
+  "gallery": [{"src": "assets/gallery-bonnie-and-clyde-2025-1.jpg", "caption": "보니와 클라이드가 자동차 곁에서 긴장감 넘치는 장면을 연기하고 있어요."}, {"src": "assets/gallery-bonnie-and-clyde-2025-2.jpg", "caption": "감옥 철창 안팎으로 마주 선 인물들의 긴장감 있는 장면이에요."}, {"src": "assets/gallery-bonnie-and-clyde-2025-3.jpg", "caption": "보니와 클라이드가 자동차에 나란히 앉아 다정한 순간을 보여줘요."}]
+ },
+ "evita-2025": {
+  "gallery": [{"src": "assets/gallery-evita-2025-1.jpg", "caption": "에바 페론이 후안 페론과 함께 발코니에서 군중을 향해 노래하고 있어요."}, {"src": "assets/gallery-evita-2025-2.jpg", "caption": "꽃을 든 군중에게 둘러싸여 높이 들어 올려진 에바 페론의 모습이에요."}, {"src": "assets/gallery-evita-2025-3.jpg", "caption": "보랏빛 조명 아래 앙상블이 역동적인 군무를 펼치는 장면이에요."}]
  }
 };
