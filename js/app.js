@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612148500';
+  const SCENEUP_BUILD = '202612148600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -26638,6 +26638,34 @@ function aiCurrentAnswer(raw, q) {
   // 세션 복원: 저장된 Supabase 세션이 있으면 프로필 미러링 + 동기화,
   // 없으면 승인 배우 공개 목록만 불러옵니다.
   async function initDbSync() {
+    // 인증 링크로 돌아온 주소에는 access_token·refresh_token·code·token_hash가
+    // 남을 수 있어, 세션 처리가 끝난 뒤 주소창·방문 기록에서 지웁니다
+    // (링크 복사·캡처로 계정이 새는 것 방지). 배우 id 같은 일반 해시와
+    // id·ai 같은 일반 쿼리는 그대로 둡니다.
+    const scrubAuthUrl = () => {
+      try {
+        const AUTH_KEYS = ['code', 'token_hash', 'access_token', 'refresh_token',
+          'provider_token', 'provider_refresh_token', 'error_code'];
+        const AUTH_META_KEYS = ['type', 'expires_at', 'expires_in', 'token_type',
+          'error', 'error_description'];
+        const params = new URLSearchParams(location.search);
+        const hashBody = (location.hash || '').replace(/^#/, '');
+        const hashParams = hashBody.includes('=') ? new URLSearchParams(hashBody) : null;
+        const hasAuthSearch = AUTH_KEYS.some(k => params.has(k));
+        const hasAuthHash = !!hashParams && (AUTH_KEYS.some(k => hashParams.has(k))
+          || /^(?:signup|email_change|recovery|magiclink|invite)$/.test(hashParams.get('type') || ''));
+        if (!hasAuthSearch && !hasAuthHash) return;
+        if (hasAuthSearch) [...AUTH_KEYS, ...AUTH_META_KEYS].forEach(k => params.delete(k));
+        let nextHash = location.hash || '';
+        if (hasAuthHash) {
+          [...AUTH_KEYS, ...AUTH_META_KEYS].forEach(k => hashParams.delete(k));
+          const rest = hashParams.toString();
+          nextHash = rest ? `#${rest}` : '';
+        }
+        const qs = params.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + nextHash);
+      } catch {}
+    };
     if (shouldBlockSessionRestore()) {
       // 자동로그인을 선택하지 않은 상태로 다시 접속: 로그아웃 상태로 시작합니다.
       storage.remove('user');
@@ -26650,29 +26678,20 @@ function aiCurrentAnswer(raw, q) {
         try { await loadPublicActors(); } catch {}
         rerenderAfterSync();
       }
+      // 자동로그인 꺼짐으로 세션을 버린 경우에도 인증 토큰이 주소에
+      // 남아 새로고침·링크 복사로 되살아나지 않게 지웁니다.
+      scrubAuthUrl();
       return;
     }
-    if (!dbAvailable()) return;
+    if (!dbAvailable()) {
+      // 연결이 없어 인증 링크를 처리할 수 없어도 토큰 원문은 주소에 남기지 않습니다.
+      scrubAuthUrl();
+      return;
+    }
     const isEmailConfirmReturn = /type=signup|type=email_change/.test(location.hash || '');
     if (isEmailConfirmReturn) {
       toast('이메일 인증이 완료됐습니다. 씬업에 오신 것을 환영합니다.');
     }
-    // 인증 링크로 돌아온 주소에는 access_token·refresh_token·code가 남을 수 있어
-    // 세션 복원이 끝난 뒤 주소창·방문 기록에서 지웁니다(링크 복사·캡처로 새는 것 방지).
-    const scrubAuthUrl = () => {
-      try {
-        const hash = location.hash || '';
-        const params = new URLSearchParams(location.search);
-        const hasAuthHash = /(?:^#|&)type=(?:signup|email_change|recovery|magiclink|invite)\b/.test(hash)
-          || /(?:^#|&)(?:access_token|refresh_token|provider_token|error_code)=/.test(hash);
-        const hasAuthCode = params.has('code') && !params.has('id');
-        if (!hasAuthHash && !hasAuthCode) return;
-        if (hasAuthCode) params.delete('code');
-        const qs = params.toString();
-        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '')
-          + (hasAuthHash ? '' : hash));
-      } catch {}
-    };
     DB.onAuthChange((event, session, user) => {
       if (event === 'PASSWORD_RECOVERY' && user) {
         setTimeout(() => openPasswordResetVerified(user.email, user), 0);
@@ -26703,7 +26722,8 @@ function aiCurrentAnswer(raw, q) {
       rerenderAfterSync();
       checkUnreadNotificationBanner();
     } catch {
-      // 연결 실패 시 로컬 데이터로 계속 동작
+      // 연결 실패 시 로컬 데이터로 계속 동작하되, 인증 토큰은 주소에 남기지 않습니다.
+      scrubAuthUrl();
     }
   }
 

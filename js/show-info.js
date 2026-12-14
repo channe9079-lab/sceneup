@@ -3651,5 +3651,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "along-with-gods-2018": {
   "gallery": [{"src": "assets/gallery-along-with-gods-2018-1.jpg", "caption": "허춘삼의 방에서 성주신(마동석)이 침상에 누워 있고 강림(하정우)과 덕춘(김향기)이 바닥에 무릎 꿇고 앉은 장면이에요."}, {"src": "assets/gallery-along-with-gods-2018-2.jpg", "caption": "수홍(김동욱)이 어지럽혀진 마당에 쓰러진 성주신(마동석)을 붙잡고 놀란 표정으로 바라보는 장면이에요."}, {"src": "assets/gallery-along-with-gods-2018-3.jpg", "caption": "모래로 뒤덮인 저승 재판장에서 해원맥(주지훈), 수홍(김동욱), 강림(하정우), 덕춘(김향기)이 차사들 사이에 무릎 꿇고 앉은 장면이에요."}]
+ },
+ "1987-2017": {
+  "gallery": [{"src": "assets/gallery-1987-2017-1.jpg", "caption": "낡은 장롱이 있는 방 안에서 마주 앉아 서로의 손을 잡고 진지하게 이야기하는 삼촌과 조카이에요."}, {"src": "assets/gallery-1987-2017-2.jpg", "caption": "붉은 줄무늬 셔츠에 청바지를 입고 가방을 멘 채 거리를 걷는 연희이에요."}, {"src": "assets/gallery-1987-2017-3.jpg", "caption": "서류 더미가 쌓인 어두운 사무실에서 턱을 괴고 생각에 잠긴 검사이에요."}]
+ },
+ "veteran-2-2024": {
+  "gallery": [{"src": "assets/gallery-veteran-2-2024-1.jpg", "caption": "밤거리 인파 사이를 다급한 표정으로 헤치고 달리는 서도철 형사이에요."}, {"src": "assets/gallery-veteran-2-2024-2.jpg", "caption": "고깃집 식탁에서 경찰 조끼를 입은 막내 형사의 어깨에 팔을 두른 서도철 형사이에요."}, {"src": "assets/gallery-veteran-2-2024-3.jpg", "caption": "폭우가 쏟아지는 밤, 물에 잠긴 거리에서 미끄러지며 격투를 벌이는 두 남자이에요."}]
+ },
+ "scandal-makers-2008": {
+  "gallery": [{"src": "assets/gallery-scandal-makers-2008-1.jpg", "caption": "강아지 케이지가 보이는 공간의 흰 소파에 현수와 정남, 강아지를 안은 기동이 나란히 앉아 있는 장면이에요."}, {"src": "assets/gallery-scandal-makers-2008-2.jpg", "caption": "집 거실 소파에 앉은 정남과 기동이 환하게 웃고 현수는 어색한 표정으로 바라보는 장면이에요."}, {"src": "assets/gallery-scandal-makers-2008-3.jpg", "caption": "흰 셔츠를 입은 기동이 살짝 미소 지으며 옆을 바라보는 장면이에요."}]
+ },
+ "silenced-2011": {
+  "gallery": [{"src": "assets/gallery-silenced-2011-1.jpg", "caption": "교실에서 인호가 그림을 그리는 학생에게 엄지를 들어 격려하는 장면이에요."}, {"src": "assets/gallery-silenced-2011-2.jpg", "caption": "캠코더가 놓인 사무실에서 인호가 손짓하며 이야기하고 유진이 수첩을 든 채 서 있는 장면이에요."}, {"src": "assets/gallery-silenced-2011-3.jpg", "caption": "인호가 두 학생 사이에 앉아 고개를 들어 다정하게 바라보는 장면이에요."}]
  }
 };
