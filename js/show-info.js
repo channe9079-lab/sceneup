@@ -3895,5 +3895,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "my-tutor-friend-2003": {
   "gallery": [{"src": "assets/gallery-my-tutor-friend-2003-1.jpg", "caption": "두 주인공이 낙엽 위에 나란히 누워 서로를 힐끗 바라보고 있다."}, {"src": "assets/gallery-my-tutor-friend-2003-2.jpg", "caption": "두 주인공이 소파에 나란히 앉아 팔짱을 낀 채 앞을 바라보고 있다."}, {"src": "assets/gallery-my-tutor-friend-2003-3.jpg", "caption": "책과 노트가 놓인 책상 앞에서 남학생이 웃으며 몸을 기울이고 여주인공이 그를 바라보고 있다."}]
+ },
+ "steel-rain-2017": {
+  "gallery": [{"src": "assets/gallery-steel-rain-2017-1.jpg", "caption": "들판에서 곽철우가 엄철우의 멱살을 잡고 다그치고 있다."}, {"src": "assets/gallery-steel-rain-2017-2.jpg", "caption": "수갑으로 연결된 두 철우가 식당 테이블에 마주 앉아 서로를 바라보고 있다."}, {"src": "assets/gallery-steel-rain-2017-3.jpg", "caption": "상처 입은 엄철우가 붕대 감은 손으로 코트를 여미고 곽철우가 뒤에서 지켜보고 있다."}]
+ },
+ "believer-2018": {
+  "gallery": [{"src": "assets/gallery-believer-2018-1.jpg", "caption": "원호가 차 옆에 선 락의 턱을 잡고 얼굴을 살피고 있다."}, {"src": "assets/gallery-believer-2018-2.jpg", "caption": "줄무늬 정장을 입은 진하림이 식탁 너머 상대를 노려보고 있다."}, {"src": "assets/gallery-believer-2018-3.jpg", "caption": "원호와 락이 가죽 소파에 나란히 앉아 긴장한 표정으로 앞을 바라보고 있다."}]
  }
 };

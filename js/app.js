@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612150300';
+  const SCENEUP_BUILD = '202612150400';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -6167,6 +6167,10 @@
           personalSessionKeys.push(key);
       }
       personalSessionKeys.forEach(key => sessionStorage.removeItem(key));
+      // AI 질문 수집용 세션 ID(sceneup-ai-session, supabase-client.js)도 함께
+      // 지웁니다. 남으면 같은 탭에서 다음 계정·비회원이 던진 질문이 이전
+      // 사용자의 질문과 같은 세션으로 서버 학습 로그에 묶입니다.
+      sessionStorage.removeItem('sceneup-ai-session');
     } catch {}
     // 화면에 떠 있는 이전 사용자의 알림 배너(메시지 제목·본문)도 즉시 내립니다.
     try { document.querySelector('.notif-banner')?.remove(); } catch {}
@@ -16196,6 +16200,13 @@ ${parts}
       if (!/[가-힣]/.test(prev)) return i;
       // "옥주현이랑 이랑 같이"처럼 조사 뒤에 이름이 다시 오는 경우
       if (prev === '랑') return i;
+      // 이랑은 조사와 똑같아서 더 엄격하게 봅니다. "옥주현이랑 나이 같은 배우"의
+      // 이랑 뒤 나이·작품·출연 같은 말은 이름 뒤가 아니라 조사 뒤예요.
+      if (name === '이랑') {
+        if (/^(배우보여|배우알려|배우필모|보여|알려|필모|의작품|의필모)/.test(rest)) return i;
+        from = i + 1;
+        continue;
+      }
       if (/^(배우|보여|알려|찾아|검색|필모|작품|공연|출연|나이|몇살|키몇|소속|학교|학력|데뷔|생일|고향|혈액형|몸무게|프로필|정보|추천|의작품|의필모|이출연|이나오|가출연|가나오|이랑|랑|와|과)/.test(rest)) return i;
       from = i + 1;
     }
