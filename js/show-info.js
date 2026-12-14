@@ -3263,5 +3263,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "trace-u-2025": {
   "gallery": [{"src": "assets/gallery-trace-u-2025-1.jpg", "caption": "2025 시즌 커튼콜, 파란 조명 아래 클럽 드바이 무대 양쪽에서 검은 코트의 우빈과 흰 옷의 본하가 마주 보며 노래하고 유리벽 뒤로 라이브 밴드가 보이는 장면"}, {"src": "assets/gallery-trace-u-2025-2.jpg", "caption": "2025 시즌 커튼콜, 초록 조명 아래 검은 옷의 우빈과 흰 셔츠의 본하가 한쪽 팔을 치켜들고 열창하는 장면"}, {"src": "assets/gallery-trace-u-2025-3.jpg", "caption": "2025 시즌 커튼콜, 보라빛 조명 아래 우빈 역 박준형이 마이크를 객석 쪽으로 내밀며 노래하는 클로즈업 (세로 영상 썸네일이라 양옆에 블러 바 있음, 병합 시 중앙 크롭 권장)"}]
+ },
+ "beasty-2026": {
+  "gallery": [{"src": "assets/gallery-beasty-2026-1.jpg", "caption": "2026 시즌 스페셜 커튼콜 '굿바이, 개츠비', 술병 진열장 앞 개츠비에서 선글라스를 쓴 인물과 줄무늬 정장의 인물이 나란히 선 장면"}, {"src": "assets/gallery-beasty-2026-2.jpg", "caption": "2026 시즌 스페셜 커튼콜 '마담은 알아', 푸른 조명 아래 아르데코 벽 앞에서 위스키 잔을 든 인물의 옆모습 클로즈업"}, {"src": "assets/gallery-beasty-2026-3.jpg", "caption": "2026 시즌 스페셜 커튼콜 '마담은 알아', 황금빛 아르데코 벽 앞에서 검은 정장 차림으로 술잔을 들어 올린 인물의 장면"}]
+ },
+ "hongryeon-2026": {
+  "gallery": [{"src": "assets/gallery-hongryeon-2026-1.jpg", "caption": "2026 시즌, 붉고 푸른 조명 아래 큰 원형 구조물 앞 천도정에서 흰 옷의 바리와 붉은 끈을 맨 홍련이 마주 서고 차사들이 양옆에서 지켜보는 장면"}, {"src": "assets/gallery-hongryeon-2026-2.jpg", "caption": "2026 시즌, 초록빛 원형 구조물 앞에서 홍련이 붉은 마이크를 바리에게 들이밀며 맞서는 장면"}, {"src": "assets/gallery-hongryeon-2026-3.jpg", "caption": "2026 시즌, 분홍빛 원과 푸른 스포트라이트 아래 흰 날개 천을 양팔에 펼친 인물이 등을 보이고 선 씻김굿 장면"}]
+ },
+ "hadestown-2024": {
+  "gallery": [{"src": "assets/gallery-hadestown-2024-1.jpg", "caption": "기타를 든 오르페우스를 중심으로 헤르메스와 페르세포네 등 출연진이 모인 무대"}, {"src": "assets/gallery-hadestown-2024-2.jpg", "caption": "푸른 조명 속 발코니의 운명의 여신들이 내려다보는 가운데 일꾼들이 춤추는 하데스타운 장면"}, {"src": "assets/gallery-hadestown-2024-3.jpg", "caption": "매달린 조명과 연기 아래 일꾼들이 서 있는 하데스타운 지하세계 무대"}]
+ },
+ "wicked-2016": {
+  "gallery": [{"src": "assets/gallery-wicked-2016-1.jpg", "caption": "붉은 하늘 아래 옥수수밭에서 빗자루를 든 엘파바와 글린다가 마주 보는 장면"}, {"src": "assets/gallery-wicked-2016-2.jpg", "caption": "침대에 나란히 앉은 엘파바를 글린다가 다정하게 감싸 안는 장면"}, {"src": "assets/gallery-wicked-2016-3.jpg", "caption": "초록빛 에메랄드 시티 시민들 사이로 글린다와 엘파바가 마주 선 장면"}]
+ },
+ "beethoven-2026": {
+  "gallery": [{"src": "assets/gallery-beethoven-2026-1.jpg", "caption": "샹들리에와 붉은 창 아래 피아노를 중심으로 귀족들이 둘러선 베토벤 무도회 장면"}, {"src": "assets/gallery-beethoven-2026-2.jpg", "caption": "검은 코트의 베토벤을 향해 시민들이 손을 들어 외치는 거리 장면"}, {"src": "assets/gallery-beethoven-2026-3.jpg", "caption": "사과 수레를 중심으로 시장 사람들이 사과를 들어 올리며 노래하는 베토벤 앙상블 장면"}]
+ },
+ "seopyeonje-2026": {
+  "gallery": [{"src": "assets/gallery-seopyeonje-2026-1.jpg", "caption": "붉게 물든 산 배경 아래 흰 옷의 송화가 탁자 위에 앉아 눈을 감고 소리를 내는 장면"}, {"src": "assets/gallery-seopyeonje-2026-2.jpg", "caption": "흰 한복 차림의 송화가 북을 앞에 두고 앉아 노래하고 뒤로 두 인물이 북과 함께 앉은 장면"}, {"src": "assets/gallery-seopyeonje-2026-3.jpg", "caption": "푸른 조명과 한 줄기 빛 아래 탁자를 중심으로 출연진 전원이 서 있는 서편제 무대 전경"}]
  }
 };

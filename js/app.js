@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612146600';
+  const SCENEUP_BUILD = '202612146700';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -24078,11 +24078,11 @@ ${parts}
     //  따로 분류된 정보가 아니라 소개 문구 언급을 근거로만 제시하고, 쌍꺼풀은 사진 확인을 안내합니다.
     //  특정 배우를 지목한 질문("조승우 운전 가능해?")은 여기서 가로채지 않습니다)
     const talentRaw = /배우|남자|여자|사람/.test(q) && (
-      /(악기|피아노|바이올린|첼로|플루트|기타)\s*(연주|치는|켜는|다루는|할\s*수|가능)/.test(q) ? '악기'
+      /(악기|피아노|바이올린|첼로|플루트|기타|드럼)\s*(연주|치는|칠\s*수|칠|켜는|다루는|다룰\s*수|할\s*수|가능)/.test(q) ? '악기'
       : /(외국어|영어|일본어|중국어|프랑스어|독일어|스페인어).{0,6}(되는|가능|잘하는|할\s*수|구사)/.test(q) ? '외국어'
       : /(사투리|방언).{0,6}(가능|되는|잘하는|할\s*수|쓰는)/.test(q) ? '사투리'
       : /목소리\s*(낮은|높은|굵은|허스키|중저음|저음|고음)|저음의|중저음의|허스키한/.test(q) ? '목소리'
-      : /(운전|면허).{0,6}(가능|되는|잘하는|할\s*수|하는)/.test(q) ? '운전'
+      : /(운전|면허).{0,6}(가능|되는|잘하는|할\s*수|하는|있는|소지|보유)/.test(q) ? '운전'
       : /수영.{0,6}(가능|되는|잘하는|할\s*수|하는)/.test(q) ? '수영'
       : /(랩|힙합).{0,6}(잘하는|가능|되는|하는|할\s*수)/.test(q) ? '랩'
       : /요리.{0,6}(잘하는|가능|되는|하는|할\s*수)/.test(q) ? '요리'
@@ -24100,7 +24100,11 @@ ${parts}
       const ageMin = decade ? Number(decade[1]) * 10 : null;
       const ageMax = decade ? Number(decade[1]) * 10 + 9 : null;
       const ageLabel = decade ? `${decade[1]}0대` : '';
-      const mentionRe = {
+      // 특정 악기를 말하면("피아노 칠 수 있는 배우") 그 악기 언급만 근거로 좁힙니다.
+      const instrument = talentMatch === '악기'
+        ? ['피아노', '바이올린', '첼로', '플루트', '드럼'].find(name => q.includes(name)) || ''
+        : '';
+      const mentionRe = instrument ? new RegExp(instrument) : {
         '악기': /악기|피아노|바이올린|첼로|플루트|드럼|기타\s*연주|기타를/,
         '외국어': /외국어|영어|일본어|중국어|프랑스어|독일어|스페인어/,
         '사투리': /사투리|방언/,
@@ -24136,7 +24140,7 @@ ${parts}
       const pool = allActors()
         .filter(a => inCond(a) && mentionRe.test(`${a.desc || ''} ${a.education || ''}`))
         .sort((a, b) => (b.works || []).length - (a.works || []).length);
-      const basisLabel = {'악기': '악기·피아노 등', '외국어': '외국어', '사투리': '사투리',
+      const basisLabel = {'악기': instrument || '악기·피아노 등', '외국어': '외국어', '사투리': '사투리',
         '목소리': '목소리·저음', '운전': '운전·면허', '수영': '수영', '랩': '랩·힙합',
         '요리': '요리', '승마': '승마', '검술': '검술·펜싱', '요가': '요가·필라테스',
         '발레': '발레', '무술': '무술·태권도'}[talentMatch] || talentMatch;
@@ -24869,6 +24873,182 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+  // 프로필 조건 캐스팅 (2026-12-14 22:43 강화): 몸무게·혈액형·별자리·띠 조건을
+  // 인기작으로 흘리거나 배우 이름으로 오인하던 것("50kg 이하"→이하늬,
+  // "사자자리 배우"→리사) 수정. 몸무게·혈액형은 프로필 등록값, 별자리·띠는
+  // 생일에서 계산하고, MBTI·반려동물·왼손잡이는 미등록이라 정직하게 말합니다.
+  // 특정 배우를 지목한 질문("조승우 혈액형 뭐야")은 기존 답변이 맡습니다.
+  function aiProfileConditionAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (aiFindActorsInQuery(compact).length) return null;
+    if (!/배우|사람/.test(q)) return null;
+    const gender = /여배우|여자|여성|actress/.test(q) ? 'female'
+      : /남배우|남자|남성/.test(q) ? 'male' : '';
+    const genderLabel = gender === 'female' ? '여자' : gender === 'male' ? '남자' : '';
+    const decade = q.match(/(\d)0대/);
+    const ageMin = decade ? Number(decade[1]) * 10 : null;
+    const ageMax = decade ? ageMin + 9 : null;
+    const ageLabel = decade ? `${ageMin}대` : '';
+    const condLabel = [ageLabel, genderLabel].filter(Boolean).join(' ');
+    const inCond = a => (!gender || a.gender === gender)
+      && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin && aiActorAge(a) <= ageMax));
+    const byWorks = (x, y) => (y.works || []).length - (x.works || []).length;
+    const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+      aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
+    const setCasting = () => {
+      aiContext.lastCasting = {gender, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, hair: ''};
+    };
+    const fallbackCards = () => allActors().filter(inCond).sort(byWorks)
+      .slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우'));
+
+    // 몸무게·체중 조건: "몸무게 50kg 이하 여자 배우", "50키로 이하 배우",
+    // "몸무게 가벼운 배우" (키 조건이 함께 있으면 같이 적용합니다)
+    const weightNum = q.match(/(\d{2,3})\s*(?:kg|키로|킬로그램)?\s*(이하|미만|이상|초과|넘는|안\s*넘는)/);
+    const weightAsk = /(몸무게|체중)/.test(q) || /\d{2,3}\s*(kg|키로|킬로그램)/.test(q);
+    if (weightAsk && (weightNum || /가벼운|적은|적게\s*나가는|무거운|많이\s*나가는/.test(q))) {
+      const heightNum = q.match(/키\s*(\d{3})\s*(?:cm)?\s*(이상|이하|넘는|미만)/);
+      const heightOk = a => {
+        if (!heightNum) return true;
+        const h = aiActorHeight(a);
+        if (h == null) return false;
+        const v = Number(heightNum[1]);
+        return /이상|넘는/.test(heightNum[2]) ? h >= v : h <= v;
+      };
+      const registered = allActors().filter(a => inCond(a) && heightOk(a) && aiActorWeight(a) != null);
+      setCasting();
+      const weightNote = a => [`${aiActorWeight(a)}kg`,
+        aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : '',
+        aiActorAge(a) != null ? `${aiActorAge(a)}세` : ''].filter(Boolean).join(' · ');
+      if (weightNum) {
+        const v = Number(weightNum[1]);
+        const under = /이하|미만|안\s*넘는/.test(weightNum[2]);
+        const pool = registered
+          .filter(a => under ? aiActorWeight(a) <= v : aiActorWeight(a) >= v)
+          .sort((x, y) => under ? aiActorWeight(x) - aiActorWeight(y)
+            : aiActorWeight(y) - aiActorWeight(x));
+        const label = `몸무게 ${v}kg ${under ? '이하' : '이상'}${heightNum ? `, 키 ${heightNum[1]}cm ${heightNum[2]}` : ''}`;
+        if (pool.length) return {text: `${label}인 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 프로필에 등록된 몸무게 기준이라 실제와 다를 수 있어요.`,
+          cards: pool.slice(0, 3).map(a => aiActorCard(a, weightNote(a))),
+          chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+        const closest = registered.sort((x, y) => under
+          ? aiActorWeight(x) - aiActorWeight(y) : aiActorWeight(y) - aiActorWeight(x));
+        return {text: `${label}인 ${condLabel ? condLabel + ' ' : ''}배우는 몸무게가 등록된 배우 중에서 찾지 못했어요. 대신 ${under ? '가장 가벼운' : '가장 무거운'} 쪽부터 보여드릴게요. 등록된 몸무게 기준이에요.`,
+          cards: closest.slice(0, 3).map(a => aiActorCard(a, weightNote(a))),
+          chips: ['인기 배우 보여줘', '이번 주말 공연']};
+      }
+      const light = /가벼운|적은|적게\s*나가는/.test(q);
+      const pool = registered.sort((x, y) => light
+        ? aiActorWeight(x) - aiActorWeight(y) : aiActorWeight(y) - aiActorWeight(x));
+      if (pool.length) return {text: `몸무게가 등록된 ${condLabel ? condLabel + ' ' : ''}배우 ${pool.length}명 중에서 ${light ? '가벼운' : '무거운'} 쪽부터 보여드릴게요. 프로필 등록값 기준이라 실제와 다를 수 있어요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, weightNote(a))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `몸무게가 등록된 ${condLabel ? condLabel + ' ' : ''}배우를 찾지 못했어요. 조건을 넓혀서 말해줘도 돼요.`,
+        cards: fallbackCards(), chips: ['인기 배우 보여줘']};
+    }
+
+    // 혈액형 조건: "혈액형 O형 배우", "AB형 여자 배우" (프로필 등록값 기준)
+    const bloodMatch = q.match(/(?<![a-z])(ab|a|b|o)\s*형/);
+    if (bloodMatch || /혈액형/.test(q)) {
+      if (!bloodMatch) return {text: '혈액형으로 찾으려면 A·B·O·AB 중 어떤 형인지 말해줘요. 예를 들면 "O형 여자 배우"처럼요. 혈액형이 프로필에 등록된 배우 기준으로 찾아드릴게요.',
+        cards: [], chips: ['O형 배우', 'A형 여자 배우']};
+      const blood = bloodMatch[1].toUpperCase();
+      const bloodOf = a => {
+        const m = String(a.body || '').match(/(?<![A-Z])(AB|A|B|O)형/);
+        return m ? m[1] : '';
+      };
+      const pool = allActors().filter(a => inCond(a) && bloodOf(a) === blood).sort(byWorks);
+      setCasting();
+      if (pool.length) return {text: `혈액형이 ${blood}형으로 등록된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a,
+          [noteOf(a), `${blood}형`].filter(Boolean).join(' · '))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `혈액형이 ${blood}형으로 등록된 ${condLabel ? condLabel + ' ' : ''}배우는 찾지 못했어요. 혈액형이 등록되지 않은 배우도 많아서, 조건을 넓혀서 말해줘도 돼요.`,
+        cards: fallbackCards(), chips: ['인기 배우 보여줘']};
+    }
+
+    // 별자리·띠 조건: "사자자리 배우", "원숭이띠 남자 배우" (생일에서 계산)
+    const birthParts = a => {
+      const m = String(a.birthdate || a.birth || '')
+        .match(/(\d{4})(?:년|-)\s*(\d{1,2})(?:월|-)\s*(\d{1,2})/);
+      return m ? m.slice(1).map(Number) : null;
+    };
+    const signRanges = [[1,19,'염소자리'],[2,18,'물병자리'],[3,20,'물고기자리'],[4,19,'양자리'],
+      [5,20,'황소자리'],[6,21,'쌍둥이자리'],[7,22,'게자리'],[8,22,'사자자리'],[9,22,'처녀자리'],
+      [10,22,'천칭자리'],[11,22,'전갈자리'],[12,21,'사수자리'],[12,31,'염소자리']];
+    const signOf = a => {
+      const p = birthParts(a);
+      if (!p) return '';
+      return signRanges.find(([sm, sd]) => p[1] < sm || (p[1] === sm && p[2] <= sd))[2];
+    };
+    const signAsk = signRanges.map(r => r[2]).find(s => q.includes(s));
+    if (signAsk || /별자리/.test(q)) {
+      if (!signAsk) return {text: '어떤 별자리 배우를 찾고 있어요? 사자자리, 물고기자리처럼 별자리 이름을 말해주면 생일이 등록된 배우 중에서 계산해서 찾아드릴게요.',
+        cards: [], chips: ['사자자리 배우', '물고기자리 여자 배우']};
+      const pool = allActors().filter(a => inCond(a) && signOf(a) === signAsk).sort(byWorks);
+      setCasting();
+      if (pool.length) return {text: `생일 기준으로 ${signAsk}인 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 생일이 등록된 배우만 계산한 거예요.`,
+        cards: pool.slice(0, 3).map(a => {
+          const p = birthParts(a);
+          return aiActorCard(a, `${p[1]}월 ${p[2]}일생 · ${signAsk}`);
+        }),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `생일 기준으로 ${signAsk}인 ${condLabel ? condLabel + ' ' : ''}배우는 찾지 못했어요. 생일이 등록되지 않은 배우는 계산에서 빠져요.`,
+        cards: fallbackCards(), chips: ['인기 배우 보여줘']};
+    }
+    const zodiacNames = ['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+    const zodiacAsk = zodiacNames.find(z => q.includes(`${z}띠`));
+    if (zodiacAsk) {
+      const pool = allActors().filter(a => {
+        const p = birthParts(a);
+        return inCond(a) && p && zodiacNames[(p[0] - 4) % 12] === zodiacAsk;
+      }).sort(byWorks);
+      setCasting();
+      if (pool.length) return {text: `생년 기준으로 ${zodiacAsk}띠인 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 생일이 등록된 배우만 계산한 거예요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a,
+          `${birthParts(a)[0]}년생 · ${zodiacAsk}띠`)),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `생년 기준으로 ${zodiacAsk}띠인 ${condLabel ? condLabel + ' ' : ''}배우는 찾지 못했어요. 생일이 등록되지 않은 배우는 계산에서 빠져요.`,
+        cards: fallbackCards(), chips: ['인기 배우 보여줘']};
+    }
+
+    // MBTI 조건: 프로필에 등록돼 있지 않아서 단정하지 않고 조건 배우를 보여줍니다.
+    const mbtiMatch = q.match(/\b([ei][sn][tf][jp])\b/);
+    if (mbtiMatch || /mbti|엠비티아이/.test(q)) {
+      setCasting();
+      return {text: `MBTI${mbtiMatch ? ` ${mbtiMatch[1].toUpperCase()}` : ''} 정보는 씬업 배우 프로필에 등록돼 있지 않아서, 그 유형인 배우를 단정해서 골라드리긴 어려워요. `
+          + (condLabel
+            ? `대신 ${condLabel} 배우 중에서 보여드릴게요. 성향은 소개 문구와 프로필로 확인해줘요.`
+            : '대신 성별이나 나이대를 말해주면 그 조건으로 좁혀드릴게요. 우선 많이 찾는 배우부터 보여드릴게요.'),
+        cards: fallbackCards(), chips: ['20대 여자 배우 찾아줘', '인기 배우 보여줘']};
+    }
+
+    // 반려동물·왼손잡이 조건: 등록 정보가 없어 소개 문구 언급만 근거로 제시합니다.
+    if (/반려동물|반려견|반려묘/.test(q) && !/(데려|동반|공연장|객석)/.test(q)) {
+      const pool = allActors()
+        .filter(a => inCond(a) && /반려동물|반려견|반려묘/.test(a.desc || ''))
+        .sort(byWorks);
+      setCasting();
+      if (pool.length) return {text: `반려동물 정보가 따로 등록돼 있지는 않지만, 소개 문구에 반려동물 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우')),
+        chips: ['인기 배우 보여줘', '이번 주말 공연']};
+      return {text: '반려동물 키우는지는 씬업 프로필에 등록돼 있지 않아서 단정해서 골라드리긴 어려워요. '
+          + (condLabel
+            ? `대신 ${condLabel} 배우 중에서 보여드릴게요.`
+            : '성별이나 나이대를 말해주면 그 조건으로 좁혀드릴게요. 우선 많이 찾는 배우부터 보여드릴게요.'),
+        cards: fallbackCards(), chips: ['인기 배우 보여줘', '이번 주말 공연']};
+    }
+    if (/왼손잡이|오른손잡이|양손잡이/.test(q)) {
+      const hand = q.match(/왼손잡이|오른손잡이|양손잡이/)[0];
+      setCasting();
+      return {text: `${hand} 여부는 씬업 프로필에 등록돼 있지 않아서 단정해서 골라드리긴 어려워요. `
+          + (condLabel
+            ? `대신 ${condLabel} 배우 중에서 보여드릴게요. ${hand}인지는 프로필 사진이나 지원서로 확인해줘요.`
+            : `성별이나 나이대를 말해주면 그 조건으로 좁혀드릴게요. 우선 많이 찾는 배우부터 보여드릴게요. ${hand}인지는 프로필 사진이나 지원서로 확인해줘요.`),
+        cards: fallbackCards(), chips: ['인기 배우 보여줘', '이번 주말 공연']};
+    }
+    return null;
+  }
   // 제작사 사용법 질문 (2026-12-14 15:21 강화): 캐스팅 배우 추천·작품 검색으로
   // 새던 제작사 운영 질문을 먼저 받아 실제 기능 기준으로 답합니다.
   function aiProducerUsageAnswer(raw, q) {
@@ -25228,6 +25408,8 @@ function aiCurrentAnswer(raw, q) {
 
     const producerUsage = aiProducerUsageAnswer(raw, q);
     if (producerUsage) return aiRecordContext(producerUsage, raw);
+    const profileCondition = aiProfileConditionAnswer(raw, q);
+    if (profileCondition) return aiRecordContext(profileCondition, raw);
     const streamAnswer = aiStreamAnswer(raw, q);
   	if (streamAnswer) return aiRecordContext(streamAnswer, raw);
     const currentAnswer = aiCurrentAnswer(raw, q);
