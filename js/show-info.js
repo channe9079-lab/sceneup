@@ -3399,5 +3399,35 @@ window.SCENEUP_SHOW_INFO = {
  },
  "hedda-gabler-2025": {
   "gallery": [{"src": "assets/gallery-hedda-gabler-2025-1.jpg", "caption": "검은 드레스의 헤다가 판사와 대치하며 가슴에 손을 얹는 장면이에요."}, {"src": "assets/gallery-hedda-gabler-2025-2.jpg", "caption": "물방울무늬 원피스를 입은 인물이 손수건을 쥐고 감정을 토로하는 장면이에요."}, {"src": "assets/gallery-hedda-gabler-2025-3.jpg", "caption": "보라색 의상의 헤다가 피아노 곁에 서 있고, 권총을 겨눈 클로즈업이 무대 뒤에 크게 투사되는 장면이에요."}]
+ },
+ "don-juan-2025": {
+  "gallery": [{"src": "assets/gallery-don-juan-2025-1.jpg", "caption": "커다란 보름달 아래 창을 든 경비대원들이 대열을 이루고, 뒤편에서 연인이 포옹하는 장면이에요."}, {"src": "assets/gallery-don-juan-2025-2.jpg", "caption": "붉은 조명 아래 플라멩코 의상의 댄서들이 손을 높이 들어 군무를 펼치는 장면이에요."}, {"src": "assets/gallery-don-juan-2025-3.jpg", "caption": "화려한 스커트를 입은 댄서가 치맛자락을 휘날리며 파트너와 춤추는 장면이에요."}]
+ },
+ "yun-dongju-2025": {
+  "gallery": [{"src": "assets/gallery-yun-dongju-2025-1.jpg", "caption": "교차하는 스포트라이트 아래 수의 차림의 윤동주가 무대 앞으로 걸어 나오는 장면이에요."}, {"src": "assets/gallery-yun-dongju-2025-2.jpg", "caption": "어두운 무대에서 책상 앞에 앉은 윤동주 곁에 동료가 서 있는 장면이에요."}, {"src": "assets/gallery-yun-dongju-2025-3.jpg", "caption": "형무소 수의 차림의 두 청년이 무릎을 꿇고 손을 맞잡은 채 마주 보는 장면이에요."}]
+ },
+ "faust-2023": {
+  "gallery": [{"src": "assets/gallery-faust-2023-1.jpg", "caption": "메피스토와 검은 형상들이 노학자 파우스트를 둘러싸고 유혹하는 장면이에요."}, {"src": "assets/gallery-faust-2023-2.jpg", "caption": "파우스트가 연기가 피어오르는 책을 들고 놀란 표정을 짓는 장면이에요."}, {"src": "assets/gallery-faust-2023-3.jpg", "caption": "젊은 파우스트와 그레첸이 커다란 시계 아래에서 마주 앉은 장면이에요."}]
+ },
+ "rose-of-versailles-2024": {
+  "gallery": [{"src": "assets/gallery-rose-of-versailles-2024-1.jpg", "caption": "붉은 장미 무대 앞에서 오스칼과 근위대원들이 도열한 장면이에요."}, {"src": "assets/gallery-rose-of-versailles-2024-2.jpg", "caption": "근위대 제복을 입은 오스칼이 칼을 쥐고 서 있는 장면이에요."}, {"src": "assets/gallery-rose-of-versailles-2024-3.jpg", "caption": "오스칼이 두 팔을 활짝 벌리고 열창하는 장면이에요."}]
+ },
+ "black-priests-2021": {
+  "gallery": [{"src": "assets/gallery-black-priests-2021-1.jpg", "caption": "두 사제가 빛줄기가 쏟아지는 무대 양쪽에서 마주 서 있는 장면이에요."}, {"src": "assets/gallery-black-priests-2021-2.jpg", "caption": "푸른 빛 속 제단 위 영신을 여러 인물이 둘러싸고 있는 구마 장면이에요."}, {"src": "assets/gallery-black-priests-2021-3.jpg", "caption": "보랏빛 스테인드글라스 아래 후드를 쓴 인물들이 의식을 치르는 장면이에요."}]
+ },
+ "mary-shelley-2021": {
+  "gallery": [{"src": "assets/gallery-mary-shelley-2021-1.jpg", "caption": "푸른 조명의 별장 무대에 다섯 인물이 모여 앉아 이야기를 나누는 장면이에요."}, {"src": "assets/gallery-mary-shelley-2021-2.jpg", "caption": "메리가 책상에 앉아 원고를 쓰고 곁의 남성이 이를 지켜보는 장면이에요."}, {"src": "assets/gallery-mary-shelley-2021-3.jpg", "caption": "어두운 방에서 메리가 촛불빛 아래 홀로 원고를 쓰는 장면이에요."}]
+ },
+ "great-comet-2024": {
+  "gallery": [{"src": "assets/gallery-great-comet-2024-1.jpg", "caption": "붉은 원형 무대 위에서 배우 전원이 팔을 들어 올리며 관객을 맞이하는 장면이에요."}, {"src": "assets/gallery-great-comet-2024-2.jpg", "caption": "여러 겹의 원형 무대를 오가며 배우들이 춤추고 연주하는 이머시브 무대 전경이에요."}, {"src": "assets/gallery-great-comet-2024-3.jpg", "caption": "연기와 조명 속에서 피에르가 무대 중앙 계단에 앉아 있는 장면이에요."}]
+ },
+ "lion-king-2022": {
+  "gallery": [{"src": "assets/gallery-lion-king-2022-1.jpg", "caption": "프라이드 록 위에 아기 심바를 들어 올리며 동물들이 모여드는 오프닝 'Circle of Life' 장면이에요."}, {"src": "assets/gallery-lion-king-2022-2.jpg", "caption": "붉은 태양을 배경으로 주술사 라피키가 힘차게 노래하는 장면이에요."}, {"src": "assets/gallery-lion-king-2022-3.jpg", "caption": "어른이 된 심바와 날라가 나란히 앉아 서로를 바라보는 장면이에요."}]
+ },
+ "another-country-2020": {
+  "gallery": [{"src": "assets/gallery-another-country-2020-1.jpg", "caption": "푸른 조명 아래 연미복 차림의 세 학생이 팔짱을 끼고 나란히 서 있는 장면이에요."}, {"src": "assets/gallery-another-country-2020-2.jpg", "caption": "찻잔이 놓인 탁자를 사이에 두고 학생들과 선생이 마주 앉아 대화하는 장면이에요."}, {"src": "assets/gallery-another-country-2020-3.jpg", "caption": "탁자에 두 손을 짚고 몸을 기울이며 강하게 말하는 학생의 장면이에요."}]
+ },
+ "twelfth-night-2025": {
+  "gallery": [{"src": "assets/gallery-twelfth-night-2025-1.jpg", "caption": "같은 청록 도포를 입은 쌍둥이가 무대 양쪽에서 서로를 가리키고, 마을 사람들이 가운데서 지켜보는 장면이에요."}, {"src": "assets/gallery-twelfth-night-2025-2.jpg", "caption": "책을 든 신부가 손을 들어 올리고, 양옆의 두 인물이 무릎 꿇어 기도하는 장면이에요."}, {"src": "assets/gallery-twelfth-night-2025-3.jpg", "caption": "탁자 위에 올라선 인물을 향해 네 인물이 놀란 표정으로 손을 들어 올리는 소동 장면이에요."}]
  }
 };

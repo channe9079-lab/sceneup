@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612147500';
+  const SCENEUP_BUILD = '202612147600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -22719,7 +22719,7 @@ ${parts}
     // 두 작품 러닝타임 합산: "레베카랑 시카고 러닝타임 합치면 몇 분이야" (나열만 하던 것 수정)
     if (works.length >= 2 && /러닝타임|몇\s*분|상영\s*시간|공연\s*시간/.test(q)
       && /합치|합산|합하면|다\s*합/.test(q)) {
-      const picked = works.slice(0, 3);
+      const picked = works.filter(w => !'러닝타임공연시간상영시간'.includes(String(w.title || '').replace(/\s/g, ''))).slice(0, 3);
       const parts = picked.map(w => ({w, min: aiRuntimeMinutes(w)}));
       const known = parts.filter(x => x.min > 0);
       if (known.length) {
@@ -25440,6 +25440,99 @@ function aiCurrentAnswer(raw, q) {
   // ---------- AI 강화 (2026-12-15 00:35 실행): 관람 등급 연령·시작 시간·제목 없는 러닝타임·포토존 ----------
   // "청소년도 볼 수 있어?"가 김소년 배우로, "7세 이상 관람가"가 이상엽 배우로,
   // "러닝타임 얼마나 돼?"가 작품 '타임'으로 새던 것을 바로잡습니다.
+  // 좌석·매표소 실용 질문 (2026-12-15): "VIP석 있어?"·"좌석 배치도 보여줘"·
+  // "앞자리에서 보고 싶어"·"2층에서 봐도 잘 보여?"·"매표소 몇 시에 열어?"가
+  // 인기작 폴백이나 현재 시각 답변으로 새던 것 수정. 잔여석·배치도는 지어내지 않음.
+  function aiSeatViewAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const contextWork = aiContext.workIds.map(workById).filter(Boolean)[0] || null;
+    const work = works[0] || contextWork;
+    const won = n => `${Number(n).toLocaleString('ko-KR')}원`;
+    const pricesOf = w => {
+      const extra = (SHOW_INFO[w.id] || {}).prices || [];
+      const own = Array.isArray(w.prices) ? w.prices : [];
+      return (extra.length ? extra : own).filter(x => x && x.grade);
+    };
+    const priceText = w => pricesOf(w).map(x =>
+      `${x.grade}${Number(x.price) ? ` ${won(x.price)}` : ''}`).join(', ');
+
+    // 매표소 운영 시간·위치 ("매표소 몇 시에 열어?"가 현재 시각으로 새지 않게)
+    if (/매표소/.test(q) && /(몇\s*시|열어|운영|언제|어디|위치)/.test(q)) {
+      return {text: `매표소 운영 시간과 위치는 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요.${work && work.venue ? ` '${work.title}' 공연장은 ${work.venue}이고요.` : ''} 보통 공연 시작 전부터 현장 수령이 가능하지만, 정확한 시간은 예매처 공지나 공연장 안내를 확인해줘요.`,
+        cards: work ? [aiWorkCard(work, work.venue || aiReasonNote(work))] : [],
+        chips: ['티켓 현장 수령 돼?', '이번 주말 공연']};
+    }
+    // 좌석 배치도 (제목 없이 물어도 폴백으로 새지 않게)
+    if (/좌석\s*(배치도|배치표|배치|표)/.test(q) && !/몇\s*석|좌석\s*수/.test(q)) {
+      const prices = work ? priceText(work) : '';
+      return {text: work
+        ? `'${work.title}' 좌석 배치도는 씬업에 이미지로 등록돼 있지 않아서 여기서 보여드리긴 어려워요.${work.venue ? ` 공연장은 ${work.venue}이고,` : ''}${prices ? ` 등록된 좌석 등급은 ${prices}예요.` : ''} 실제 배치와 잔여석은 예매처 좌석 선택 화면에서 확인해줘요.`
+        : '좌석 배치도는 작품과 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 작품명을 말해주면 공연장과 등록된 좌석 등급은 찾아드릴게요. 실제 배치와 잔여석은 예매처 좌석 선택 화면에서 확인하는 게 정확해요.',
+        cards: work ? [aiWorkCard(work, work.venue || aiReasonNote(work))] : [],
+        chips: work ? [`${work.title} 좌석 추천`, `${work.title} 얼마야`] : ['레베카 좌석 배치도', '이번 주말 공연']};
+    }
+    // 등급석 존재 여부 ("레베카 VIP석 있어?", 맥락 작품 "R석 남아있어?")
+    const gradeAsk = q.match(/(vip|op|r|s|a|b)\s*석|전석/);
+    if (gradeAsk && /(있어|있나|있어요|남아|남았|예매\s*(가능|돼|되)|팔아|구할\s*수)/.test(q)
+        && !/차이|얼마|가격|추천|좋아|어때/.test(q)) {
+      const grade = gradeAsk[1] ? gradeAsk[1].toUpperCase() + '석' : '전석';
+      if (!work) return {text: `${grade}이 있는지는 작품마다 달라요. 작품명을 말해주면 등록된 좌석 등급과 가격을 바로 확인해드릴게요. 잔여석은 예매처에서 확인해야 해요.`,
+        cards: [], chips: ['레베카 VIP석 있어?', '이번 주말 공연']};
+      const prices = pricesOf(work);
+      const hit = prices.find(x => String(x.grade).replace(/\s/g, '').toUpperCase()
+        .startsWith(grade.replace('석', '')));
+      if (hit) return {text: `'${work.title}'에는 ${hit.grade}이 있어요.${Number(hit.price) ? ` 가격은 ${won(hit.price)}이고요.` : ''} 지금 자리가 남아 있는지는 씬업에서 확인할 수 없어서 예매처 잔여석을 확인해줘요.`,
+        cards: [aiWorkCard(work, priceText(work) || aiReasonNote(work))],
+        chips: [`${work.title} 좌석 배치도`, `${work.title} 할인`]};
+      return {text: prices.length
+        ? `'${work.title}' 등록된 좌석 등급은 ${priceText(work)}예요. ${grade}은 따로 등록돼 있지 않아요. 실제 판매 등급은 예매처에서 확인해줘요.`
+        : `'${work.title}' 좌석 등급 정보는 씬업에 아직 등록돼 있지 않아서 ${grade}이 있는지 확인하긴 어려워요. 예매처 좌석 배치도를 확인해줘요.`,
+        cards: [aiWorkCard(work, aiReasonNote(work))],
+        chips: [`${work.title} 얼마야`, '이번 주말 공연']};
+    }
+    // 시야 방해석·제한석 뜻
+    if (/시야\s*(방해|제한)석|시야가\s*(가려|막혀)/.test(q)) {
+      return {text: '시야 방해석(제한석)은 기둥이나 난간, 무대 장치 때문에 무대 일부가 가려질 수 있는 좌석이에요. 보통 가격이 조금 낮은 대신, 배우 동선이나 자막이 일부 안 보일 수 있어요. 어느 쪽이 가려지는지는 공연장마다 달라서 예매처 배치도 안내를 꼭 확인해줘요.',
+        cards: [],
+        chips: ['좌석 배치도 보여줘', '이번 주말 공연']};
+    }
+    // 층별 시야 ("2층에서 봐도 잘 보여?")
+    const floorAsk = q.match(/([123])\s*층/);
+    if (floorAsk && /(잘\s*보여|시야|어때|괜찮|추천|봐도|보이나|멀어)/.test(q)
+        && !/화장실|매표소|주차|로비|엘리베이터|계단/.test(q)) {
+      const floor = floorAsk[1];
+      return {text: `${floor}층 시야는 공연장 구조마다 달라서 단정하긴 어려워요. ${floor === '1' ? '1층은 무대와 가까워 표정이 잘 보이는 대신, 앞사람 머리에 가릴 수 있어 중앙 쪽이 무난해요.' : `${floor}층은 무대 전체와 안무가 한눈에 들어오는 대신 배우 표정은 멀게 느껴질 수 있어요. 앞쪽 열일수록 좋고, 오페라글라스가 있으면 도움이 돼요.`} 정확한 위치는 예매처 좌석 배치도를 확인해줘요.`,
+        cards: work ? [aiWorkCard(work, work.venue || aiReasonNote(work))] : [],
+        chips: ['오페라글라스 빌릴 수 있어?', '좌석 배치도 보여줘']};
+    }
+    // 앞자리·뒷자리·중앙 선호 ("앞자리에서 보고 싶어"가 작품 오인으로 새지 않게)
+    if (/(앞자리|맨\s*앞|앞줄|뒷자리|맨\s*뒤|중앙\s*자리|가운데\s*자리|중앙에서|가운데서)/.test(q)
+        && /(보고\s*싶|좋아|좋을|추천|어때|앉고|자리|볼까|봐야)/.test(q)
+        && !/배우|캐스팅|추천해줘.*(공연|작품|뮤지컬|연극)/.test(q)) {
+      const front = /앞자리|맨\s*앞|앞줄/.test(q);
+      const back = /뒷자리|맨\s*뒤/.test(q);
+      return {text: front
+        ? '앞자리는 배우 표정이 잘 보이는 게 매력이에요. 숨소리까지 가까이 느껴지고요. 다만 너무 앞이면 무대 전체나 자막을 보기 위해 고개를 많이 움직여야 할 수 있어서, 표정 위주면 앞쪽 중앙, 전체 그림 위주면 조금 뒤 중앙이 무난해요. 실제 열 위치는 공연장마다 달라서 예매처 배치도를 확인해줘요.'
+        : back
+        ? '뒷자리는 무대 전체와 조명·안무 그림이 한눈에 들어와요. 대신 배우 표정은 멀게 느껴질 수 있으니 오페라글라스가 있으면 도움이 돼요. 실제 거리감은 공연장마다 달라서 예매처 배치도를 확인해줘요.'
+        : '중앙 자리는 무대 전체가 좌우 균형 있게 보여서 처음 보는 작품에 무난해요. 너무 앞보다 몇 열 뒤 중앙이 전체 그림과 표정을 함께 보기 좋아요. 실제 위치는 공연장마다 달라서 예매처 배치도를 확인해줘요.',
+        cards: work ? [aiWorkCard(work, work.venue || aiReasonNote(work))] : [],
+        chips: ['좌석 배치도 보여줘', '통로석이 좋아?']};
+    }
+    // 연석·붙은 자리, 좌석 변경
+    if (/(연석|붙어\s*있는\s*자리|붙은\s*자리|두\s*자리\s*붙|옆자리\s*붙)/.test(q)) {
+      return {text: `붙어 있는 연석이 남아 있는지는 날짜와 회차마다 달라서 씬업에서 확인할 수 없어요.${work ? ` '${work.title}'은 예매처 좌석 선택 화면에서 연석 잔여를 바로 확인할 수 있어요.` : ' 작품명을 말해주면 예매 링크는 찾아드릴게요.'}`,
+        cards: work ? [aiWorkCard(work, aiReasonNote(work))] : [],
+        chips: ['이번 주말 공연']};
+    }
+    if (/좌석\s*(변경|바꿔|바꾸)|자리\s*(변경|바꿔|바꾸)/.test(q)) {
+      return {text: '예매한 좌석 변경은 예매처 규정을 따라요. 가능 여부는 예매처 정책마다 달라요. 보통 취소 후 재예매 방식이 많고, 수수료가 붙을 수 있어요. 예매 내역에서 변경·취소 규정을 먼저 확인해줘요.',
+        cards: work ? [aiWorkCard(work, aiReasonNote(work))] : [],
+        chips: ['티켓 취소 수수료 얼마야?', '이번 주말 공연']};
+    }
+    return null;
+  }
   function aiShowerAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
     // '러닝타임' 안의 '타임'처럼 질문 키워드에 포함된 제목은 작품 언급으로 보지 않음
@@ -25620,6 +25713,8 @@ function aiCurrentAnswer(raw, q) {
 
     const producerUsage = aiProducerUsageAnswer(raw, q);
     if (producerUsage) return aiRecordContext(producerUsage, raw);
+    const seatViewAnswer = aiSeatViewAnswer(raw, q);
+    if (seatViewAnswer) return aiRecordContext(seatViewAnswer, raw);
     const showerAnswer = aiShowerAnswer(raw, q);
     if (showerAnswer) return aiRecordContext(showerAnswer, raw);
     const profileCondition = aiProfileConditionAnswer(raw, q);
