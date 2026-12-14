@@ -203,6 +203,149 @@
         imgWrap.appendChild(mark);
         imgWrap.appendChild(tagline);
         imgWrap.appendChild(domain);
+      } else if (slideIndex === 1) {
+        // 배우 슬라이드: 실제 배우 리스트가 흐릿하게 있다가 차례로 샤악 나타난다.
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
+        var actors = (window.SCENEUP_DATA && window.SCENEUP_DATA.actors || []).slice(0, 5);
+        if (!actors.length) actors = [{ name: '조승우', role: '뮤지컬 배우' }, { name: '김소현', role: '뮤지컬 배우' }];
+        actors.forEach(function (actor, rowIndex) {
+          var row = document.createElement('div');
+          row.className = 'ob-actor-row';
+          row.setAttribute('style', 'display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(196,181,253,.28);border-radius:14px;padding:8px 12px;opacity:.18;transform:translateY(10px);transition:opacity .55s ease ' + (rowIndex * 130) + 'ms, transform .55s ease ' + (rowIndex * 130) + 'ms');
+          var photo = document.createElement('img');
+          photo.alt = '';
+          photo.setAttribute('draggable', 'false');
+          if (actor.image) photo.src = actor.image;
+          photo.setAttribute('style', 'width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 8%;flex:none;background:#3b2a63;pointer-events:none');
+          var text = document.createElement('div');
+          text.setAttribute('style', 'min-width:0');
+          var nameEl = document.createElement('div');
+          nameEl.textContent = actor.name || '';
+          nameEl.setAttribute('style', 'font-size:14.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis');
+          var roleEl = document.createElement('div');
+          roleEl.textContent = actor.role || '배우';
+          roleEl.setAttribute('style', 'font-size:11.5px;color:rgba(255,255,255,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis');
+          text.appendChild(nameEl);
+          text.appendChild(roleEl);
+          row.appendChild(photo);
+          row.appendChild(text);
+          imgWrap.appendChild(row);
+        });
+      } else if (slideIndex === 2) {
+        // 환승 슬라이드: 작품 카드와 배우 카드가 슉슉 오가는 모션.
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;position:relative;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
+        var data = window.SCENEUP_DATA || {};
+        var work = (data.shows || [])[0] || {};
+        var actor2 = (data.actors || [])[0] || {};
+        function miniCard(kind, image, title, sub) {
+          var card = document.createElement('div');
+          card.className = 'ob-transfer-card ob-transfer-' + kind;
+          card.setAttribute('style', 'position:absolute;top:50%;left:50%;width:158px;border-radius:16px;overflow:hidden;background:#1e1738;border:1px solid rgba(196,181,253,.4);box-shadow:0 18px 40px rgba(0,0,0,.5);text-align:left;will-change:transform,opacity;transform:' + (kind === 'work' ? 'translate(-50%,-54%) scale(1.04)' : 'translate(18%,-50%) scale(.92)') + (kind === 'actor' ? ';opacity:.55' : ''));
+          var pic = document.createElement('img');
+          pic.alt = '';
+          pic.setAttribute('draggable', 'false');
+          if (image) pic.src = image;
+          pic.setAttribute('style', 'width:100%;height:150px;object-fit:cover;object-position:center 12%;display:block;pointer-events:none;background:#3b2a63');
+          var cap = document.createElement('div');
+          cap.setAttribute('style', 'padding:9px 12px 11px');
+          var capTitle = document.createElement('div');
+          capTitle.textContent = title || '';
+          capTitle.setAttribute('style', 'font-size:13.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis');
+          var capSub = document.createElement('div');
+          capSub.textContent = sub || '';
+          capSub.setAttribute('style', 'font-size:11px;color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis');
+          cap.appendChild(capTitle);
+          cap.appendChild(capSub);
+          card.appendChild(pic);
+          card.appendChild(cap);
+          return card;
+        }
+        var workCard = miniCard('work', work.poster || work.image, work.title || '오페라의 유령', '작품 페이지');
+        var actorCard = miniCard('actor', actor2.image, actor2.name || '조승우', '배우 페이지');
+        var arrow = document.createElement('div');
+        arrow.className = 'ob-transfer-arrow';
+        arrow.textContent = '⇄';
+        arrow.setAttribute('style', 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-size:20px;font-weight:900;box-shadow:0 12px 28px rgba(109,40,217,.55)');
+        imgWrap.appendChild(workCard);
+        imgWrap.appendChild(actorCard);
+        imgWrap.appendChild(arrow);
+      } else if (slideIndex === 3) {
+        // AI 크루 슬라이드: 사진 대신 귀여운 씬업 AI 캐릭터만 모션으로.
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 90% at 50% 30%,#33205e 0%,#1a1332 60%,#120d24 100%)');
+        var mascot = document.createElement('div');
+        mascot.className = 'ob-mascot';
+        mascot.setAttribute('style', 'width:min(250px,68%);will-change:transform');
+        mascot.innerHTML = ''
+          + '<svg viewBox="0 0 260 250" width="100%" role="img" aria-label="씬업 AI 크루 캐릭터">'
+          + '<ellipse cx="130" cy="232" rx="62" ry="10" fill="rgba(0,0,0,.35)"/>'
+          + '<g class="ob-mascot-arm-l"><path d="M62 150 Q34 138 30 112" stroke="#8b5cf6" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="30" cy="108" r="12" fill="#c4b5fd"/></g>'
+          + '<g class="ob-mascot-arm-r"><path d="M198 148 Q228 132 232 104" stroke="#8b5cf6" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="233" cy="100" r="12" fill="#c4b5fd"/></g>'
+          + '<rect x="58" y="58" width="144" height="158" rx="62" fill="url(#obBody)"/>'
+          + '<defs><linearGradient id="obBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs>'
+          + '<path d="M58 92 Q130 40 202 92 L202 76 Q130 26 58 76 Z" fill="#2b1b4d"/>'
+          + '<rect x="104" y="34" width="52" height="30" rx="10" fill="#2b1b4d"/>'
+          + '<text x="130" y="55" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="inherit">UP</text>'
+          + '<circle cx="52" cy="118" r="15" fill="#2b1b4d"/><circle cx="208" cy="118" r="15" fill="#2b1b4d"/>'
+          + '<path d="M208 128 Q206 152 184 156" stroke="#2b1b4d" stroke-width="7" stroke-linecap="round" fill="none"/>'
+          + '<circle cx="180" cy="157" r="7" fill="#e8cf8a"/>'
+          + '<g class="ob-mascot-eyes"><circle cx="102" cy="122" r="10" fill="#1c1233"/><circle cx="158" cy="122" r="10" fill="#1c1233"/>'
+          + '<circle cx="105" cy="118" r="3.4" fill="#fff"/><circle cx="161" cy="118" r="3.4" fill="#fff"/></g>'
+          + '<ellipse cx="84" cy="146" rx="11" ry="7" fill="#f9a8d4" opacity=".85"/>'
+          + '<ellipse cx="176" cy="146" rx="11" ry="7" fill="#f9a8d4" opacity=".85"/>'
+          + '<path d="M114 148 Q130 162 146 148" stroke="#1c1233" stroke-width="6" stroke-linecap="round" fill="none"/>'
+          + '<path d="M104 186 L130 204 L156 186 L146 178 L130 190 L114 178 Z" fill="#e8cf8a"/>'
+          + '<g class="ob-mascot-dots"><circle cx="196" cy="52" r="5" fill="#c4b5fd"/><circle cx="214" cy="42" r="6.5" fill="#c4b5fd"/><circle cx="235" cy="30" r="8" fill="#c4b5fd"/></g>'
+          + '</svg>';
+        imgWrap.appendChild(mascot);
+      } else if (slideIndex === 4) {
+        // 여정 기록 슬라이드: 우리가 만든 탑승권 디자인이 흐릿하게 있다가 올라온다.
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:radial-gradient(90% 90% at 50% 20%,#33205e 0%,#1a1332 60%,#120d24 100%)');
+        var ticket = document.createElement('div');
+        ticket.className = 'ob-ticket';
+        ticket.setAttribute('style', 'width:min(360px,100%);border-radius:18px;overflow:hidden;text-align:left;color:#221a3d;background:linear-gradient(160deg,#fdfbff,#ece5fb);box-shadow:0 22px 44px rgba(0,0,0,.45);opacity:.18;transform:translateY(34px) rotate(-2deg);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.28,1);will-change:transform,opacity');
+        ticket.innerHTML = ''
+          + '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(90deg,#6d28d9,#8b5cf6);color:#fff">'
+          + '<span style="font-size:11px;font-weight:900;letter-spacing:.24em">SCENE UP · BOARDING PASS</span>'
+          + '<span style="font-size:11px;font-weight:800">SU 2026</span></div>'
+          + '<div style="padding:14px 16px 6px">'
+          + '<div style="font-size:9.5px;font-weight:800;letter-spacing:.22em;color:#8a7bb8">DESTINATION · 목적지</div>'
+          + '<div style="font-size:21px;font-weight:900;letter-spacing:-.02em">오페라의 유령</div>'
+          + '<div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">'
+          + '<div><div style="font-size:9px;font-weight:800;letter-spacing:.18em;color:#8a7bb8">PASSENGER</div><div style="font-size:13px;font-weight:800">' + (nickname ? nickname.replace(/[<>&"']/g, '') : '새 회원') + '</div></div>'
+          + '<div><div style="font-size:9px;font-weight:800;letter-spacing:.18em;color:#8a7bb8">DATE</div><div style="font-size:13px;font-weight:800">오늘</div></div>'
+          + '<div><div style="font-size:9px;font-weight:800;letter-spacing:.18em;color:#8a7bb8">SEAT</div><div style="font-size:13px;font-weight:800">1층 A열</div></div>'
+          + '</div></div>'
+          + '<div style="margin:12px 0 0;border-top:2px dashed rgba(109,40,217,.35);position:relative">'
+          + '<span style="position:absolute;left:-11px;top:-11px;width:20px;height:20px;border-radius:50%;background:#1a1332"></span>'
+          + '<span style="position:absolute;right:-11px;top:-11px;width:20px;height:20px;border-radius:50%;background:#1a1332"></span></div>'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px 14px">'
+          + '<span style="font-size:10px;font-weight:900;letter-spacing:.3em;color:#6d28d9">STUB · 관람 완료</span>'
+          + '<span aria-hidden="true" style="display:inline-block;height:26px;width:96px;background:repeating-linear-gradient(90deg,#221a3d 0 2px,transparent 2px 5px,#221a3d 5px 6px,transparent 6px 10px)"></span>'
+          + '</div>';
+        imgWrap.appendChild(ticket);
+      } else if (slideIndex === 5) {
+        // 목적지 슬라이드: 좌석 도식표에서 취향 좌석을 고르는 모습.
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
+        var stage = document.createElement('div');
+        stage.textContent = 'STAGE · 무대';
+        stage.setAttribute('style', 'width:min(300px,86%);text-align:center;font-size:10px;font-weight:900;letter-spacing:.3em;color:#c4b5fd;border:1px solid rgba(196,181,253,.5);border-radius:999px;padding:7px 0;background:rgba(139,92,246,.16)');
+        imgWrap.appendChild(stage);
+        var seatGrid = document.createElement('div');
+        seatGrid.setAttribute('style', 'display:grid;grid-template-columns:repeat(8,1fr);gap:7px;width:min(300px,86%)');
+        var picked = { 9: 1, 10: 1, 19: 1, 26: 1, 27: 1 };
+        for (var s = 0; s < 40; s++) {
+          var seat = document.createElement('div');
+          seat.className = 'ob-seat';
+          var isPicked = !!picked[s];
+          seat.textContent = isPicked ? '✓' : '';
+          seat.setAttribute('style', 'aspect-ratio:1;border-radius:7px 7px 3px 3px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;opacity:.25;transform:scale(.7);transition:opacity .45s ease ' + (s * 28) + 'ms, transform .45s cubic-bezier(.34,1.56,.64,1) ' + (s * 28) + 'ms;background:' + (isPicked ? 'linear-gradient(135deg,#a855f7,#6d28d9)' : 'rgba(255,255,255,.13)') + ';border:1px solid ' + (isPicked ? 'rgba(196,181,253,.9)' : 'rgba(255,255,255,.18)'));
+          seatGrid.appendChild(seat);
+        }
+        imgWrap.appendChild(seatGrid);
+        var legend = document.createElement('div');
+        legend.innerHTML = '<span style="color:#c4b5fd">■</span> 내 취향 좌석 &nbsp; <span style="color:rgba(255,255,255,.4)">■</span> 다른 좌석';
+        legend.setAttribute('style', 'font-size:11.5px;font-weight:700;color:rgba(255,255,255,.78)');
+        imgWrap.appendChild(legend);
       } else {
         var img = document.createElement('img');
         img.src = slide.image;
@@ -300,6 +443,95 @@
       index = Math.max(0, Math.min(SLIDES.length - 1, i));
       track.style.transition = reduced ? 'none' : 'transform .45s cubic-bezier(.22,.9,.28,1)';
       paint();
+      if (index === 5) {
+        setTimeout(function () {
+          overlay.querySelectorAll('.ob-seat').forEach(function (seat) {
+            seat.style.opacity = '1';
+            seat.style.transform = 'scale(1)';
+          });
+        }, reduced ? 0 : 140);
+      }
+      if (index === 4) {
+        var ticketEl = overlay.querySelector('.ob-ticket');
+        if (ticketEl) setTimeout(function () {
+          ticketEl.style.opacity = '1';
+          ticketEl.style.transform = 'translateY(0) rotate(0deg)';
+        }, reduced ? 0 : 160);
+      }
+      if (index === 3 && !reduced) {
+        var mascotEl = overlay.querySelector('.ob-mascot');
+        if (mascotEl && !mascotEl.dataset.animated) {
+          mascotEl.dataset.animated = '1';
+          mascotEl.animate([
+            { transform: 'translateY(0) rotate(-1.2deg)' },
+            { transform: 'translateY(-12px) rotate(1.2deg)' },
+            { transform: 'translateY(0) rotate(-1.2deg)' }
+          ], { duration: 2200, iterations: Infinity, easing: 'ease-in-out' });
+          var armR = mascotEl.querySelector('.ob-mascot-arm-r');
+          if (armR) {
+            armR.style.transformOrigin = '198px 148px';
+            armR.animate([
+              { transform: 'rotate(0deg)' }, { transform: 'rotate(-16deg)' },
+              { transform: 'rotate(6deg)' }, { transform: 'rotate(0deg)' }
+            ], { duration: 1400, iterations: Infinity, easing: 'ease-in-out' });
+          }
+          var eyes = mascotEl.querySelector('.ob-mascot-eyes');
+          if (eyes) {
+            eyes.style.transformOrigin = '130px 122px';
+            eyes.animate([
+              { transform: 'scaleY(1)', offset: 0 }, { transform: 'scaleY(1)', offset: .92 },
+              { transform: 'scaleY(.12)', offset: .96 }, { transform: 'scaleY(1)', offset: 1 }
+            ], { duration: 3400, iterations: Infinity });
+          }
+          var dots = mascotEl.querySelector('.ob-mascot-dots');
+          if (dots) dots.animate([
+            { opacity: .25, transform: 'translateY(4px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+            { opacity: .25, transform: 'translateY(4px)' }
+          ], { duration: 1800, iterations: Infinity, easing: 'ease-in-out' });
+        }
+      }
+      if (index === 2 && !reduced) {
+        // 작품 ↔ 배우 카드가 좌우로 슉슉 오간다.
+        var workCard = overlay.querySelector('.ob-transfer-work');
+        var actorCard = overlay.querySelector('.ob-transfer-actor');
+        var arrowEl = overlay.querySelector('.ob-transfer-arrow');
+        if (workCard && !workCard.dataset.animated) {
+          workCard.dataset.animated = '1';
+          actorCard.dataset.animated = '1';
+          var left = 'translate(-118%,-50%) scale(.92)';
+          var right = 'translate(18%,-50%) scale(.92)';
+          var front = 'translate(-50%,-54%) scale(1.04)';
+          workCard.animate([
+            { transform: front, opacity: 1, zIndex: 2, offset: 0 },
+            { transform: front, opacity: 1, zIndex: 2, offset: .32 },
+            { transform: left, opacity: .55, zIndex: 1, offset: .5 },
+            { transform: left, opacity: .55, zIndex: 1, offset: .82 },
+            { transform: front, opacity: 1, zIndex: 2, offset: 1 }
+          ], { duration: 3200, iterations: Infinity, easing: 'cubic-bezier(.3,.7,.25,1)' });
+          actorCard.animate([
+            { transform: right, opacity: .55, zIndex: 1, offset: 0 },
+            { transform: right, opacity: .55, zIndex: 1, offset: .32 },
+            { transform: front, opacity: 1, zIndex: 2, offset: .5 },
+            { transform: front, opacity: 1, zIndex: 2, offset: .82 },
+            { transform: right, opacity: .55, zIndex: 1, offset: 1 }
+          ], { duration: 3200, iterations: Infinity, easing: 'cubic-bezier(.3,.7,.25,1)' });
+          if (arrowEl) arrowEl.animate([
+            { transform: 'translate(-50%,-50%) rotate(0deg)' },
+            { transform: 'translate(-50%,-50%) rotate(180deg)' },
+            { transform: 'translate(-50%,-50%) rotate(360deg)' }
+          ], { duration: 3200, iterations: Infinity, easing: 'ease-in-out' });
+        }
+      }
+      if (index === 1) {
+        // 배우 리스트가 흐릿한 상태에서 차례로 또렷하게 나타난다.
+        setTimeout(function () {
+          overlay.querySelectorAll('.ob-actor-row').forEach(function (row) {
+            row.style.opacity = '1';
+            row.style.transform = 'translateY(0)';
+          });
+        }, reduced ? 0 : 180);
+      }
     }
 
     function finish() {

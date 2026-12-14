@@ -10256,17 +10256,20 @@ ${parts}
     const mrzName = (nickname || 'MEMBER').toUpperCase().replace(/[^A-Z0-9]+/g, '<').replace(/^<+|<+$/g, '') || 'MEMBER';
     const field = (label, value) => `<div class="passport-id-field"><span>${label}</span><strong>${esc(value || '—')}</strong></div>`;
     return `<section class="panel passport-panel" id="myPassportPanel">
-      <div class="passport-cover">
-        <div>
-          <p class="passport-cover-brand">scene up</p>
-          <h2>PASSPORT</h2>
-          <p class="passport-cover-sub">씬업 여권</p>
-        </div>
-        <div class="passport-cover-meta">
-          <span>Stamps · 스탬프</span><strong>${records.length}개</strong>
-        </div>
-      </div>
-      <div class="passport-id" aria-label="씬업 여권 신원 정보">
+      <div class="passport-book-wrap">
+        <button type="button" class="passport-book" id="passportBook" aria-pressed="false"
+          aria-label="씬업 여권 열기, 누르면 개인정보 페이지가 나옵니다">
+          <span class="passport-book-inner">
+            <span class="passport-face passport-face-front">
+              <span class="passport-front-top">SCENE UP</span>
+              <span class="passport-front-mark" aria-hidden="true">UP</span>
+              <span class="passport-front-title">PASSPORT</span>
+              <span class="passport-front-sub">씬업 여권</span>
+              <span class="passport-front-owner">${esc(nickname)}님 · 스탬프 ${records.length}개</span>
+              <span class="passport-front-hint">눌러서 열기</span>
+            </span>
+            <span class="passport-face passport-face-back">
+      <span class="passport-id" aria-label="씬업 여권 신원 정보">
         <div class="passport-id-head">
           <span>SCENE UP · 공연 여행</span>
           <span>PASSPORT</span>
@@ -10298,6 +10301,11 @@ ${parts}
           <div>P&lt;SUP${esc(mrzName)}&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
           <div>${esc(passportNo)}&lt;SUP&lt;${esc((account.birthdate || '').replace(/-/g, '').slice(2) || '000000')}&lt;&lt;${esc(expiry.replace(/-/g, '').slice(2) || '000000')}&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
         </div>
+      </span>
+            </span>
+          </span>
+        </button>
+        <p class="passport-book-hint">여권을 누르면 가로로 돌아가며 개인정보 페이지가 열려요. 다시 누르면 표지로 돌아갑니다.</p>
       </div>
       ${typeSummary ? `<div class="passport-type-summary">${typeSummary}</div>` : ''}
       <p class="panel-note">관람한 작품마다 스탬프가 하나씩 찍혀요. 스탬프를 누르면 작품 상세로 이동합니다.</p>
@@ -11410,6 +11418,12 @@ ${parts}
     $('#storyShareBtn',root)?.addEventListener('click', () => runStory('share'));
     $$('[data-passport-work]',root).forEach(stamp=>{
       stamp.addEventListener('click',()=>openShow(stamp.dataset.passportWork));
+    });
+    $('#passportBook',root)?.addEventListener('click',e=>{
+      const book = e.currentTarget;
+      const open = book.classList.toggle('open');
+      book.setAttribute('aria-pressed', open ? 'true' : 'false');
+      book.setAttribute('aria-label', open ? '씬업 여권 개인정보 페이지, 누르면 표지로 돌아갑니다' : '씬업 여권 열기, 누르면 개인정보 페이지가 나옵니다');
     });
     $$('[data-ticket-work]',root).forEach(card=>{
       card.addEventListener('click',()=>openShow(card.dataset.ticketWork));
@@ -19113,6 +19127,16 @@ ${parts}
     const q = aiNorm(raw);
     const compact = q.replace(/\s/g, '');
     const reply = (text, cards) => aiRecordContext({text, cards: cards || []}, raw);
+
+    // 위기 표현은 어떤 추천보다 먼저, 공연 카드 없이 안전하게 답합니다.
+    // (작품 줄거리·주인공을 묻는 말은 제외)
+    if (/(죽고\s*싶|자살|목숨을\s*끊|스스로\s*목숨|살기\s*싫|사라지고\s*싶|kill\s*myself|want\s*to\s*die|suicid)/.test(q)
+        && !/(주인공|등장인물|줄거리|작품|연극|뮤지컬|영화|공연).*(추천|보여|알려|뭐|어떤)/.test(q)) {
+      return reply('그렇게 느낄 만큼 지금 많이 힘든가 봐요. 혼자 견디지 않아도 돼요. '
+        + '지금 곁에 있는 사람이나 믿을 수 있는 사람에게 이 마음을 바로 말해줘요. '
+        + '24시간 상담전화 109(자살예방 상담전화)로 전화하면 익명으로도 이야기할 수 있고, '
+        + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
+    }
 
     const typhoonAnswer = aiTyphoonAnswer(raw, q);
     if (typhoonAnswer) return aiRecordContext(typhoonAnswer, raw);
