@@ -4,13 +4,15 @@
  *       (cache:'no-store') 항상 최신을 먼저 받는다. 새로고침하면 최신
  *       HTML/JS/CSS 조합을 확실히 가져오고, 옛 캐시는 오프라인 폴백으로만 쓴다.
  *       회원·개인 데이터(Supabase 등 외부 출처, POST)는 절대 캐시하지 않는다.
+ * 오프라인 화면은 네트워크 요청이 재시도까지 모두 실패했을 때만 보여준다.
+ * 서버가 응답한 경우(404/5xx 포함)는 온라인이므로 오프라인이라고 하지 않는다.
  */
 'use strict';
 
 // 캐시 이름이 바뀌면 activate에서 옛 캐시를 전부 지운다.
-var CACHE = 'sceneup-v3';
+var CACHE = 'sceneup-v4';
 var OFFLINE_URL = '/offline.html';
-var PRECACHE = [OFFLINE_URL, '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png'];
+var PRECACHE = [OFFLINE_URL, '/index.html', '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
@@ -41,13 +43,42 @@ self.addEventListener('activate', function (event) {
 });
 
 // HTTP 캐시를 우회해 네트워크에서 최신 응답을 받는다.
-// cache:'no-store'를 모르는 옛 브라우저에서는 일반 fetch로 폴백한다.
+// navigate 모드 요청에 옵션을 덧붙이면 브라우저에 따라 실패할 수 있어
+// 주소·헤더만 복사한 새 GET 요청으로 받는다.
 function fetchFresh(request) {
   try {
-    return fetch(request, { cache: 'no-store' });
+    return fetch(new Request(request.url, {
+      method: 'GET',
+      cache: 'no-store',
+      credentials: request.credentials || 'same-origin',
+      headers: request.headers,
+      redirect: 'follow',
+      referrer: request.referrer || undefined
+    }));
   } catch (e) {
     return fetch(request);
   }
+}
+
+function delay(ms) {
+  return new Promise(function (resolve) { setTimeout(resolve, ms); });
+}
+
+// 한 번의 일시적 실패(배포 중 연결 끊김 등)로 오프라인 화면을 띄우지 않게
+// 네트워크 실패와 게이트웨이 오류(502/503/504)만 잠깐 쉬고 재시도한다.
+// 404 같은 확정 응답은 재시도하지 않는다.
+function fetchWithRetry(request, attemptsLeft) {
+  return fetchFresh(request).then(function (response) {
+    if (attemptsLeft > 1 && response && response.status >= 502 && response.status <= 504) {
+      return delay(600).then(function () { return fetchWithRetry(request, attemptsLeft - 1); });
+    }
+    return response;
+  }).catch(function (error) {
+    if (attemptsLeft > 1) {
+      return delay(600).then(function () { return fetchWithRetry(request, attemptsLeft - 1); });
+    }
+    throw error;
+  });
 }
 
 self.addEventListener('fetch', function (event) {
@@ -58,6 +89,10 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(request.url); } catch (e) { return; }
   // Supabase 등 외부 출처(회원 데이터 포함)는 브라우저 기본 동작 그대로
   if (url.origin !== self.location.origin) return;
+
+  // 오프라인 페이지의 연결 확인용 probe는 서비스워커를 거치지 않게 한다.
+  // (캐시된 응답이 200으로 돌아와 온라인으로 오인하는 것을 방지)
+  if (url.searchParams.has('sceneup-probe')) return;
 
   // 인증 복귀 주소(?code=, 토큰 등)는 캐시에 남기지 않는다.
   if (/[?&#](code|access_token|refresh_token|token_hash|error_code)=/.test(url.search + url.hash)) return;
@@ -72,7 +107,7 @@ self.addEventListener('fetch', function (event) {
           var network = fetch(request).then(function (response) {
             if (response && response.ok) cache.put(request, response.clone());
             return response;
-          }).catch(function () { return cached; });
+          }).catch(function () { return cached || Response.error(); });
           return cached || network;
         });
       })
@@ -80,29 +115,36 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
+  var isNavigate = request.mode === 'navigate';
+  // 캐시 우회용 파라미터가 붙은 주소는 캐시에 따로 쌓지 않는다.
+  var bypassCacheStore = url.searchParams.has('cb') || url.searchParams.has('refresh');
+
+  function cachedFallback() {
+    // 페이지 이동은 ?cb= 같은 파라미터 차이로 캐시를 놓치지 않게 한다.
+    return caches.match(request, { ignoreSearch: isNavigate });
+  }
+
   // HTML/JS/CSS/기타: HTTP 캐시 우회 network-first.
-  // 네트워크가 실패하거나 배포 중 404/5xx면 캐시로 폴백하고,
-  // 그래도 없으면 오프라인 페이지를 보여준다.
   event.respondWith(
-    fetchFresh(request).then(function (response) {
+    fetchWithRetry(request, isNavigate ? 3 : 2).then(function (response) {
       if (response && response.ok) {
-        var copy = response.clone();
-        caches.open(CACHE).then(function (cache) { cache.put(request, copy); });
-        return response;
-      }
-      return caches.match(request).then(function (cached) {
-        if (cached) return cached;
-        if (request.mode === 'navigate') {
-          return caches.match(OFFLINE_URL).then(function (offline) {
-            return offline || response;
-          });
+        if (!bypassCacheStore) {
+          var copy = response.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(request, copy); });
         }
         return response;
+      }
+      // 서버가 응답했다는 것은 온라인이라는 뜻이다. 배포 중 일시 오류면
+      // 캐시된 같은 페이지를 보여주되, 캐시가 없으면 실제 응답을 그대로
+      // 돌려준다. 온라인인데 "인터넷 연결이 없어요"를 띄우지 않는다.
+      return cachedFallback().then(function (cached) {
+        return cached || response;
       });
     }).catch(function () {
-      return caches.match(request).then(function (cached) {
+      // 재시도까지 모두 네트워크 실패한 경우에만 오프라인으로 본다.
+      return cachedFallback().then(function (cached) {
         if (cached) return cached;
-        if (request.mode === 'navigate') return caches.match(OFFLINE_URL);
+        if (isNavigate) return caches.match(OFFLINE_URL);
         return Response.error();
       });
     })
