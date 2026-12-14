@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612150000';
+  const SCENEUP_BUILD = '202612150100';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -6260,11 +6260,18 @@
   }
   function recentSearchesByOwner() {
     const byOwner = storage.get('recentSearchesByOwner', null);
-    if (byOwner && typeof byOwner === 'object') return byOwner;
-    // 예전 공용 최근 검색어는 비로그인(guest) 기록으로 옮깁니다.
+    if (byOwner && typeof byOwner === 'object' && !Array.isArray(byOwner)) {
+      // 회원별 저장으로 바뀐 뒤 남은 예전 공용 키는 소유자를 알 수 없는
+      // 잔여 기록이므로, 비회원·다음 회원에게 되살아나지 않게 지웁니다.
+      if (storage.get('recentSearches', null) !== null) storage.remove('recentSearches');
+      return byOwner;
+    }
+    // 예전 공용 최근 검색어는 지금 로그인한 회원이 있으면 그 회원 기록으로,
+    // 없으면 비로그인(guest) 기록으로 옮기고 공용 키는 지웁니다.
     const legacy = storage.get('recentSearches', []);
-    const migrated = {guest: Array.isArray(legacy) ? legacy : []};
+    const migrated = {[recentSearchOwnerKey()]: Array.isArray(legacy) ? legacy : []};
     storage.set('recentSearchesByOwner', migrated);
+    storage.remove('recentSearches');
     return migrated;
   }
   function myRecentSearches() {

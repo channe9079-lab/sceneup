@@ -3859,5 +3859,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "may-18-2007": {
   "gallery": [{"src": "assets/gallery-may-18-2007-1.jpg", "caption": "박흥수가 주먹을 치켜든 시민군 앞에 서서 그들을 바라보는 장면."}, {"src": "assets/gallery-may-18-2007-2.jpg", "caption": "계엄군이 극장 앞 거리에서 붉은 옷을 입은 시민을 쫓고 쓰러진 사람을 끌고 가는 장면."}, {"src": "assets/gallery-may-18-2007-3.jpg", "caption": "버스 위에 오른 시민들이 태극기와 팻말을 들고 계엄군과 마주 서서 외치는 장면."}]
+ },
+ "200-pounds-beauty-2006": {
+  "gallery": [{"src": "assets/gallery-200-pounds-beauty-2006-1.jpg", "caption": "무대 뒤에서 눈을 감고 간절히 노래하는 강한나."}, {"src": "assets/gallery-200-pounds-beauty-2006-2.jpg", "caption": "빨간 옷을 입고 카메라를 바라보는 강한나."}, {"src": "assets/gallery-200-pounds-beauty-2006-3.jpg", "caption": "조명 아래 무대에서 마이크를 두 손으로 잡은 제니."}]
+ },
+ "marrying-mafia-2002": {
+  "gallery": [{"src": "assets/gallery-marrying-mafia-2002-1.jpg", "caption": "한옥에서 진경 가족과 함께 식사하는 대서와 진경."}, {"src": "assets/gallery-marrying-mafia-2002-2.jpg", "caption": "기차 안에서 삶은 달걀을 먹는 진경과 옆자리의 대서."}, {"src": "assets/gallery-marrying-mafia-2002-3.jpg", "caption": "야구 배트를 들고 긴장한 표정으로 서 있는 대서와 경태."}]
+ },
+ "pirates-2014": {
+  "gallery": [{"src": "assets/gallery-pirates-2014-1.jpg", "caption": "배 위에서 칼을 들고 소리치는 여월."}, {"src": "assets/gallery-pirates-2014-2.jpg", "caption": "칼을 들고 앞으로 달려오는 장사정."}, {"src": "assets/gallery-pirates-2014-3.jpg", "caption": "숲속에서 산적 무리 앞에 무릎을 꿇은 철봉."}]
+ },
+ "midnight-runners-2017": {
+  "gallery": [{"src": "assets/gallery-midnight-runners-2017-1.jpg", "caption": "경찰대학 제복 차림으로 나란히 서서 웃는 기준과 희열."}, {"src": "assets/gallery-midnight-runners-2017-2.jpg", "caption": "체육관에서 마주 서서 주먹을 맞대는 기준과 희열."}, {"src": "assets/gallery-midnight-runners-2017-3.jpg", "caption": "중국집 안에서 범인들과 몸싸움을 벌이는 기준과 희열."}]
+ },
+ "20th-century-girl-2022": {
+  "gallery": [{"src": "assets/gallery-20th-century-girl-2022-1.jpg", "caption": "푸른 들판에서 카메라를 들고 웃는 보라와 운호."}, {"src": "assets/gallery-20th-century-girl-2022-2.jpg", "caption": "공중전화 부스에서 수화기를 들고 환하게 웃는 보라."}, {"src": "assets/gallery-20th-century-girl-2022-3.jpg", "caption": "밤 공원에 나란히 앉아 있는 운호와 보라, 현진."}]
+ },
+ "pawn-2020": {
+  "gallery": [{"src": "assets/gallery-pawn-2020-1.jpg", "caption": "두석과 종배 사이에 서서 앞을 바라보는 어린 승이."}, {"src": "assets/gallery-pawn-2020-2.jpg", "caption": "초코파이로 만든 생일 케이크의 촛불을 바라보는 어린 승이."}, {"src": "assets/gallery-pawn-2020-3.jpg", "caption": "실내에서 마주 서서 서로를 바라보는 두석과 어른이 된 승이."}]
  }
 };
