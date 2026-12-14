@@ -20237,6 +20237,213 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "One Win",
       "title": "1승"
+    },
+    {
+      "cast": [
+        "송중기",
+        "이희준",
+        "권해효",
+        "박지환"
+      ],
+      "desc": "콜롬비아 보고타에서 살아남으려는 한국인들의 이야기.",
+      "director": "김성제",
+      "genre": "drama",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "bogota-2024",
+      "linkUrl": "",
+      "long": "IMF 직후 콜롬비아 보고타로 건너간 국희가 한인 사회의 실세 수영과 박 병장을 만나며 위험한 거래에 휘말리는 범죄 드라마입니다. 김성제 감독이 연출하고 송중기·이희준·권해효가 주연을 맡았습니다.",
+      "poster": "assets/movie-bogota-2024.jpg",
+      "releaseDate": "2024.12.31",
+      "runtime": "107분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Bogota: City of the Lost",
+      "title": "보고타: 마지막 기회의 땅"
+    },
+    {
+      "cast": [
+        "박지현",
+        "최시원",
+        "성동일"
+      ],
+      "desc": "성인 웹소설 작가가 된 동화 작가의 소동.",
+      "director": "이종석",
+      "genre": "comedy",
+      "genreLabel": "코미디",
+      "grade": "청소년관람불가",
+      "id": "secret-horny-diaries-2025",
+      "linkUrl": "",
+      "long": "동화 작가를 꿈꾸던 단비가 생계를 위해 성인 웹소설을 쓰게 되면서 벌어지는 소동을 그린 코미디입니다. 이종석 감독이 연출하고 박지현·최시원·성동일이 출연했습니다.",
+      "poster": "assets/movie-secret-horny-diaries-2025.jpg",
+      "releaseDate": "2025.01.08",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "comedy",
+        "modern"
+      ],
+      "subtitle": "Forbidden Fairytale",
+      "title": "동화지만 청불입니다"
+    },
+    {
+      "cast": [
+        "권상우",
+        "정준호",
+        "이이경",
+        "황우슬혜"
+      ],
+      "desc": "돌아온 전직 요원 웹툰 작가의 테러 누명 소동.",
+      "director": "최원섭",
+      "genre": "comedy",
+      "genreLabel": "액션 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "hitman-2-2025",
+      "linkUrl": "",
+      "long": "전직 국정원 요원 출신 웹툰 작가 준이 자신의 웹툰을 모방한 테러의 범인으로 몰리며 벌어지는 액션 코미디입니다. 최원섭 감독이 연출하고 권상우·정준호·이이경·황우슬혜가 출연했습니다.",
+      "poster": "assets/movie-hitman-2-2025.jpg",
+      "releaseDate": "2025.01.22",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "comedy"
+      ],
+      "subtitle": "Hitman 2",
+      "title": "히트맨2"
+    },
+    {
+      "cast": [
+        "송혜교",
+        "전여빈",
+        "이진욱",
+        "문우진"
+      ],
+      "desc": "악령에 사로잡힌 소년을 구하려는 두 수녀의 이야기.",
+      "director": "권혁재",
+      "genre": "horror",
+      "genreLabel": "오컬트 · 미스터리",
+      "grade": "15세이상관람가",
+      "id": "dark-nuns-2025",
+      "linkUrl": "",
+      "long": "악령에 사로잡힌 소년 희준을 구하기 위해 유니아 수녀와 미카엘라 수녀가 금기를 깨고 의식에 나서는 오컬트 영화입니다. 권혁재 감독이 연출하고 송혜교와 전여빈이 주연을 맡았습니다.",
+      "poster": "assets/movie-dark-nuns-2025.jpg",
+      "releaseDate": "2025.01.24",
+      "runtime": "114분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "gothic"
+      ],
+      "subtitle": "Dark Nuns",
+      "title": "검은 수녀들"
+    },
+    {
+      "cast": [
+        "도경수",
+        "원진아",
+        "신예은",
+        "배성우"
+      ],
+      "desc": "피아노 선율로 이어진 두 청춘의 비밀스러운 만남.",
+      "director": "서유민",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 판타지",
+      "grade": "전체관람가",
+      "id": "secret-untold-melody-2025",
+      "linkUrl": "",
+      "long": "교환학생 유준이 캠퍼스 연습실에서 신비로운 연주를 하는 정아를 만나 가까워지면서, 오래된 비밀이 드러나는 로맨스입니다. 서유민 감독이 연출하고 도경수와 원진아가 주연을 맡았습니다.",
+      "poster": "assets/movie-secret-untold-melody-2025.jpg",
+      "releaseDate": "2025.01.27",
+      "runtime": "103분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "healing"
+      ],
+      "subtitle": "Secret: Untold Melody",
+      "title": "말할 수 없는 비밀"
+    },
+    {
+      "cast": [
+        "하정우",
+        "김남길",
+        "유다인",
+        "정만식"
+      ],
+      "desc": "동생의 죽음의 진실을 쫓는 형의 추적.",
+      "director": "김진황",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "broken-2025",
+      "linkUrl": "",
+      "long": "동생의 시신이 발견된 뒤, 형 민태가 동생의 아내 문영과 소설가 호령을 쫓으며 사건의 진실에 다가가는 범죄 스릴러입니다. 김진황 감독이 연출하고 하정우와 김남길이 주연을 맡았습니다.",
+      "poster": "assets/movie-broken-2025.jpg",
+      "releaseDate": "2025.02.05",
+      "runtime": "99분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "Nocturnal",
+      "title": "브로큰"
+    },
+    {
+      "cast": [
+        "경수진",
+        "고규필",
+        "이지훈",
+        "김주령"
+      ],
+      "desc": "층간소음 범인을 찾는 오지라퍼 백수의 수사극.",
+      "director": "이루다",
+      "genre": "comedy",
+      "genreLabel": "미스터리 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "baeksu-apartment-2025",
+      "linkUrl": "",
+      "long": "취업준비생 거울이 매일 밤 울리는 층간소음의 범인을 찾기 위해 아파트 주민들을 수사하는 미스터리 코미디입니다. 이루다 감독이 연출하고 경수진과 고규필이 주연을 맡았습니다.",
+      "poster": "assets/movie-baeksu-apartment-2025.jpg",
+      "releaseDate": "2025.02.26",
+      "runtime": "98분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "comedy"
+      ],
+      "subtitle": "The Noisy Mansion",
+      "title": "백수아파트"
+    },
+    {
+      "cast": [
+        "이레",
+        "진서연",
+        "정수빈",
+        "이정하"
+      ],
+      "desc": "무용수 소녀와 예술단 감독의 특별한 동행.",
+      "director": "김혜영",
+      "genre": "drama",
+      "genreLabel": "드라마 · 청춘",
+      "grade": "12세이상관람가",
+      "id": "its-okay-2025",
+      "linkUrl": "",
+      "long": "엄마를 잃고 혼자 남은 무용수 인영이 한국예술단의 감독 설아와 얽히며 서로의 상처를 보듬는 청춘 드라마입니다. 김혜영 감독이 연출하고 이레와 진서연이 주연을 맡았습니다.",
+      "poster": "assets/movie-its-okay-2025.jpg",
+      "releaseDate": "2025.02.26",
+      "runtime": "102분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "healing"
+      ],
+      "subtitle": "It's Okay!",
+      "title": "괜찮아 괜찮아 괜찮아!"
     }
   ],
   "actors": [

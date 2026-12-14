@@ -2923,5 +2923,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "finding-kim-jongwook-2026": {
   "gallery": [{"src": "assets/gallery-finding-kim-jongwook-2026-1.jpg", "caption": "세 배우가 보랏빛 조명 아래 무대 위에서 노래하며 춤추는 장면이에요."}, {"src": "assets/gallery-finding-kim-jongwook-2026-2.jpg", "caption": "세 사람이 택시에 올라타 신나게 노래하는 장면이에요."}, {"src": "assets/gallery-finding-kim-jongwook-2026-3.jpg", "caption": "배낭을 멘 두 사람이 푸른 조명 아래 입 맞추는 장면이에요."}]
+ },
+ "life-of-pi-2025": {
+  "gallery": [{"src": "assets/gallery-life-of-pi-2025-1.jpg", "caption": "폭우가 쏟아지는 바다 위 구명보트에서 파이가 리처드 파커와 마주하는 장면이에요."}, {"src": "assets/gallery-life-of-pi-2025-2.jpg", "caption": "붉은 조명 아래 침대 위에 선 파이가 막대기를 들고 호랑이 리처드 파커와 대치하는 장면이에요."}, {"src": "assets/gallery-life-of-pi-2025-3.jpg", "caption": "별이 빛나는 밤하늘 아래 침대 위의 파이가 호랑이 리처드 파커와 마주하는 장면이에요."}]
+ },
+ "maybe-happy-ending-2025": {
+  "gallery": [{"src": "assets/gallery-maybe-happy-ending-2025-1.jpg", "caption": "반딧불이 빛나는 숲속에서 올리버와 클레어가 마주 서 있는 장면이에요."}, {"src": "assets/gallery-maybe-happy-ending-2025-2.jpg", "caption": "노을 진 서울 풍경을 배경으로 올리버와 클레어가 캐리어 앞에 나란히 앉아 있는 장면이에요."}, {"src": "assets/gallery-maybe-happy-ending-2025-3.jpg", "caption": "무지갯빛 조명 아래 올리버와 클레어가 우산을 함께 쓰고 서 있는 장면이에요."}]
  }
 };
