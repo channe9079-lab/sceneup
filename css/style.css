@@ -1642,7 +1642,7 @@ button.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3p
    ============================================================ */
 
 /* 공통: 넘침·스크롤 전파 방지, 동적 뷰포트 높이 */
-html,body{overflow-x:clip;overscroll-behavior-y:none}
+html,body{overflow-x:clip}
 main{min-height:100dvh}
 .hero{height:94svh}
 img,video,canvas,svg{max-width:100%}
