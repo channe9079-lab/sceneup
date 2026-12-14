@@ -3793,5 +3793,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "hero-2022": {
   "gallery": [{"src": "assets/gallery-hero-2022-1.jpg", "caption": "김고은이 헤드폰을 끼고 가방 속 장치를 들여다보며 정보를 듣고 있다."}, {"src": "assets/gallery-hero-2022-2.jpg", "caption": "정성화가 전장에서 소총을 겨누며 동료들과 함께 싸우고 있다."}, {"src": "assets/gallery-hero-2022-3.jpg", "caption": "정성화가 흰 한복 차림으로 두 간수 사이에서 감옥 복도를 걷고 있다."}]
+ },
+ "okja-2017": {
+  "gallery": [{"src": "assets/gallery-okja-2017-1.jpg", "caption": "미자가 옥자의 얼굴에 손을 얹고 커다란 눈을 가까이서 바라보고 있다."}, {"src": "assets/gallery-okja-2017-2.jpg", "caption": "숲속에서 미자가 옥자 곁에 서서 환하게 웃고 있다."}, {"src": "assets/gallery-okja-2017-3.jpg", "caption": "루시 미란도가 무대 위에서 팔을 뻗으며 관객을 향해 미소 짓고 있다."}]
+ },
+ "pilot-2024": {
+  "gallery": [{"src": "assets/gallery-pilot-2024-1.jpg", "caption": "조종석에 앉아 헤드셋을 낀 파일럿이 진지한 표정으로 앞을 바라보고 있다."}, {"src": "assets/gallery-pilot-2024-2.jpg", "caption": "한정미 명찰을 단 조정석이 정장 차림으로 정면을 바라보고 있다."}, {"src": "assets/gallery-pilot-2024-3.jpg", "caption": "한정미로 변신한 조정석이 캐리어를 끌고 건물 로비를 걷고 있다."}]
+ },
+ "welcome-dongmakgol-2005": {
+  "gallery": [{"src": "assets/gallery-welcome-dongmakgol-2005-1.jpg", "caption": "마을 마당에 팝콘이 눈처럼 흩날리는 가운데 여일과 마을 사람들이 환하게 웃으며 하늘을 올려다보고 있다."}, {"src": "assets/gallery-welcome-dongmakgol-2005-2.jpg", "caption": "마을 마당 평상에 둘러앉은 사람들 주위로 남북 군인들이 총을 겨누며 대치하고 있다."}, {"src": "assets/gallery-welcome-dongmakgol-2005-3.jpg", "caption": "마을 마당 평상 주위에 군인들이 쓰러져 누워 있고 마을 사람들이 멀찍이 앉아 지켜보고 있다."}]
+ },
+ "marathon-2005": {
+  "gallery": [{"src": "assets/gallery-marathon-2005-1.jpg", "caption": "1024번 배번호를 단 초원이 다른 주자들 사이에서 하늘을 보며 환하게 웃으며 달리고 있다."}, {"src": "assets/gallery-marathon-2005-2.jpg", "caption": "운동장 한쪽에서 땀에 젖은 초원이 눈을 감고 하늘을 향해 고개를 젖힌 채 웃고 있다."}, {"src": "assets/gallery-marathon-2005-3.jpg", "caption": "갈대밭 사이 길을 달리던 초원이 한 팔을 옆으로 뻗은 채 웃고 있다."}]
  }
 };
