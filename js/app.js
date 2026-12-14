@@ -17960,12 +17960,126 @@ ${parts}
     }
     return null;
   }
+
+  // 부정·후속 거절·상대 가격·요일 회차 등 (aiTyphoonAnswer)
+  function aiTyphoonAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const work = works.length === 1 ? works[0] : null;
+    const extraOf = w => SHOW_INFO[w.id] || {};
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const won = n => `${Number(n).toLocaleString('ko-KR')}원`;
+
+    // 작품 제외 추천: "레베카 말고 다른 거", "레베카 빼고 추천해줘"
+    if (work && /(말고|빼고|제외하고|제외한)/.test(q)
+      && /(다른|추천|뭐|볼|있)/.test(q)
+      && !/(지역|장르|배우|비교|중에서|중에|랑|와|과)/.test(q)) {
+      const sameKind = byRank(live().filter(w => w.id !== work.id
+        && w.genre === work.genre && w.type === work.type));
+      const pool = sameKind.length ? sameKind
+        : byRank(live().filter(w => w.id !== work.id && w.type === work.type));
+      if (pool.length) return {text: `알겠어요, '${work.title}'은 빼고 골라봤어요. 같은 ${genreById(work.genre).name} ${work.type} 중에서 지금 볼 수 있는 작품이에요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['더 싼 거 없어?', '이번 주말 공연']};
+    }
+    // 영어 작품 제외: "anything except Rebecca" (제목이 영문 부제인 작품)
+    const enWork = aiAllWorks().find(w => {
+      const sub = String(w.subtitle || '').toLowerCase().trim();
+      return sub.length >= 3 && /^[a-z0-9][a-z0-9 ]*$/.test(sub)
+        && new RegExp(`(^|[^a-z])${sub}([^a-z]|$)`).test(q);
+    }) || null;
+    if (enWork && /\b(except|other than|not|without)\b/.test(q) && /anything|something|other|else|recommend/.test(q)) {
+      const pool = byRank(live().filter(w => w.id !== enWork.id && w.type === enWork.type));
+      if (pool.length) return {text: `Got it, leaving out '${enWork.title}'. Here are other ${enWork.type === '뮤지컬' ? 'musicals' : 'shows'} you can catch now.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['cheaper one please', 'shows this weekend']};
+    }
+
+    // 특정 작품 주말/평일 회차: "레베카 주말에 해?", "시카고 평일 공연 있어?"
+    if (work && /(주말|평일)/.test(q) && /(해|있|공연|회차|볼\s*수|가능)/.test(q)
+      && !/(추천|뭐\s*볼|골라|비교)/.test(q)) {
+      const schedule = extraOf(work).schedule || '';
+      const weekend = /주말/.test(q);
+      if (!schedule) return {text: `'${work.title}' ${weekend ? '주말' : '평일'} 회차 정보는 씬업에 따로 등록돼 있지 않아서 확정해 말씀드리긴 어려워요.${work.date ? ` 공연 기간은 ${work.date}이고요.` : ''} 예매처에서 그날 회차를 확인해줘요.`,
+        cards: [aiWorkCard(work, work.date || '')], chips: [`${work.title} 얼마야`, `${work.title} 어디서 해`]};
+      const hasWeekend = /(^|[^가-힣])(토|일)([^가-힣]|$)|토요일|일요일|공휴일/.test(schedule);
+      const hasWeekday = /(^|[^가-힣])(월|화|수|목|금)([^가-힣]|$)|평일/.test(schedule.replace(/월\s*공연\s*없음/g, ''));
+      const yes = weekend ? hasWeekend : hasWeekday;
+      return {text: yes
+          ? `네, '${work.title}'은 ${weekend ? '주말' : '평일'} 공연이 등록돼 있어요. 공연 시간은 ${schedule}예요. 날짜별 캐스팅과 잔여석은 예매처에서 확인해줘요.`
+          : `'${work.title}' 등록된 공연 시간에는 ${weekend ? '주말' : '평일'} 회차가 보이지 않아요. 공연 시간은 ${schedule}예요. 정확한 회차는 예매처에서 확인해줘요.`,
+        cards: [aiWorkCard(work, schedule)], chips: [`${work.title} 얼마야`, `${work.title} 캐스팅 알려줘`]};
+    }
+    if (enWork && /weekend|weekday/.test(q) && /play|show|on|perform/.test(q)) {
+      const schedule = extraOf(enWork).schedule || '';
+      const weekend = /weekend/.test(q);
+      return {text: schedule
+          ? `'${enWork.title}' show times are: ${schedule}. That includes ${weekend ? 'weekend' : 'weekday'} performances as listed; please check the booking page for the exact date and remaining seats.`
+          : `${weekend ? 'Weekend' : 'Weekday'} show times for '${enWork.title}' are not listed on scene up yet. Please check the booking page.`,
+        cards: [aiWorkCard(enWork, schedule || 'show times')], chips: ['shows this weekend']};
+    }
+
+    // 후속 거절: "그건 별로야", "마음에 안 들어", "취향 아니야"
+    if (!works.length && /(그건|그거|이건|이거)?\s*(별로야|별로예요|별로인데|마음에\s*안\s*들어|취향\s*아니야|내\s*취향\s*아니|안\s*끌려|별로\s*안\s*끌려)/.test(q)
+      && !/(배우|가격|날씨|음식|밥)/.test(q)) {
+      const exclude = new Set([...(aiContext.workIds || []), ...(aiContext.shown || [])]);
+      let pool = byRank(live().filter(w => !exclude.has(w.id)
+        && (!aiContext.genre || w.genre === aiContext.genre)
+        && (!aiContext.type || w.type === aiContext.type)));
+      if (!pool.length) pool = byRank(live().filter(w => !exclude.has(w.id)));
+      if (pool.length) return {text: '알겠어요, 방금 보여드린 건 빼고 다른 쪽으로 골라봤어요. 이 중에는 끌리는 게 있을까요?',
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['더 싼 거 없어?', '이번 주말 공연']};
+      return {text: '알겠어요. 그럼 어떤 분위기가 끌려요? 장르나 기분으로 말해주면 그쪽으로 다시 골라볼게요.',
+        cards: [], chips: ['로맨스 추천해줘', '코미디 추천해줘']};
+    }
+    if (/(not for me|not my (taste|style)|don't like (it|that|those))/.test(q)) {
+      const exclude = new Set([...(aiContext.workIds || []), ...(aiContext.shown || [])]);
+      const pool = byRank(live().filter(w => !exclude.has(w.id)));
+      if (pool.length) return {text: 'No problem, I left those out and picked different ones. Any of these feel right?',
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['cheaper one please', 'shows this weekend']};
+    }
+
+    // 상대 가격 후속: "더 싼 거 없어?", "더 저렴한 거 보여줘" (작품명 없이)
+    if (!works.length && /(더\s*싼|더\s*저렴|싼\s*거\s*없|저렴한\s*거\s*없|cheaper)/.test(q)
+      && !/(비슷|같은|장르|지역|대학로|강남|서울|부산)/.test(q)) {
+      const focus = aiContext.focusWorkId ? workById(aiContext.focusWorkId) : null;
+      const focusPrice = focus ? aiMinPrice(focus) : 0;
+      const exclude = new Set(aiContext.workIds || []);
+      let pool = live().filter(w => aiMinPrice(w) > 0 && !exclude.has(w.id)
+        && (!focusPrice || aiMinPrice(w) < focusPrice));
+      pool.sort((a, b) => aiMinPrice(a) - aiMinPrice(b) || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) return {text: focus && focusPrice
+          ? `방금 본 '${focus.title}' 최저가 ${won(focusPrice)}보다 저렴한 쪽으로 골라봤어요. 가장 저렴한 건 '${pool[0].title}' ${won(aiMinPrice(pool[0]))}부터예요.`
+          : `저렴한 쪽으로 골라봤어요. 가장 저렴한 건 '${pool[0].title}' ${won(aiMinPrice(pool[0]))}부터예요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `최저가 ${won(aiMinPrice(w))}`)),
+        chips: ['이번 주말 공연', '인기 공연 보여줘']};
+      return {text: focus && focusPrice
+          ? `방금 본 '${focus.title}' 최저가 ${won(focusPrice)}보다 저렴하게 등록된 지금 볼 수 있는 작품은 찾지 못했어요. 할인 정보가 있는 작품으로 다시 골라볼까요?`
+          : '저렴한 작품을 찾지 못했어요. 장르나 날짜를 말해주면 그 안에서 다시 골라볼게요.',
+        cards: [], chips: ['할인 있는 공연', '인기 공연 보여줘']};
+    }
+
+    // 가장 큰 공연장 (지역 없이): 좌석 수 미등록 정직 안내
+    if (/(공연장|극장)/.test(q) && /(제일|가장)\s*(큰|넓은)|크기\s*순위/.test(q) && !works.length) {
+      const venues = [...new Set(aiAllWorks().map(w => w.venue).filter(Boolean))];
+      const big = byRank(live().filter(w => /대극장|아트센터|문화회관|예술의전당/.test(w.venue || '')));
+      return {text: `공연장 좌석 수나 크기는 씬업에 등록돼 있지 않아서 가장 큰 공연장을 정확히 말하기는 어려워요. 씬업 작품에 등록된 공연장은 ${venues.length}곳이에요. 대신 큰 무대에서 하는 작품을 보여드릴게요.`,
+        cards: big.slice(0, 3).map(w => aiWorkCard(w, w.venue || '')),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
     const compact = q.replace(/\s/g, '');
     const reply = (text, cards) => aiRecordContext({text, cards: cards || []}, raw);
 
+    const typhoonAnswer = aiTyphoonAnswer(raw, q);
+    if (typhoonAnswer) return aiRecordContext(typhoonAnswer, raw);
     const monsoonAnswer = aiMonsoonAnswer(raw, q);
     if (monsoonAnswer) return aiRecordContext(monsoonAnswer, raw);
     const tempestAnswer = aiTempestAnswer(raw, q);
