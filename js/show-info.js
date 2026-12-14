@@ -3173,5 +3173,29 @@ window.SCENEUP_SHOW_INFO = {
  },
  "true-west-2025": {
   "gallery": [{"src": "assets/gallery-true-west-2025-1.jpg", "caption": "타자기가 놓인 책상에서 원고를 든 형과 이를 지켜보는 동생 (2025 예스24아트원 2관)"}, {"src": "assets/gallery-true-west-2025-2.jpg", "caption": "어머니의 집 거실에서 코앞까지 마주 서서 맞서는 두 형제 (2025 예스24아트원 2관)"}, {"src": "assets/gallery-true-west-2025-3.jpg", "caption": "책상에 앉은 동생에게 병을 들어 보이는 형 (2025 예스24아트원 2관)"}]
+ },
+ "contact-2025": {
+  "gallery": [{"src": "assets/gallery-contact-2025-1.jpg", "caption": "두 시간대가 겹치는 무대, 영덕과 청 그리고 레나윤과 빈 (2025 극장 온)"}, {"src": "assets/gallery-contact-2025-2.jpg", "caption": "노을 지는 해운대에서 마주 선 영덕과 청 (2025 극장 온)"}, {"src": "assets/gallery-contact-2025-3.jpg", "caption": "갈지자 길 무대 위 서로 다른 시간의 인물들 (2025 극장 온)"}]
+ },
+ "treadmill-2025": {
+  "gallery": [{"src": "assets/gallery-treadmill-2025-1.jpg", "caption": "세차장 워싱존에서 일하는 A (2025 링크아트센터드림 드림1관)"}, {"src": "assets/gallery-treadmill-2025-2.jpg", "caption": "철골 구조물 위의 B와 아래에서 올려다보는 A (2025 링크아트센터드림 드림1관)"}, {"src": "assets/gallery-treadmill-2025-3.jpg", "caption": "보라색 슈트의 B와 손을 맞잡는 A (2025 링크아트센터드림 드림1관)"}]
+ },
+ "club-debai-2024": {
+  "gallery": [{"src": "assets/gallery-club-debai-2024-1.jpg", "caption": "보라빛 클럽 조명 아래 마이크를 들고 노래하는 배우 (2024 예스24스테이지 2관 커튼콜)"}, {"src": "assets/gallery-club-debai-2024-2.jpg", "caption": "파란 조명 아래 무릎을 꿇고 노래하는 배우 (2024 예스24스테이지 2관 커튼콜)"}, {"src": "assets/gallery-club-debai-2024-3.jpg", "caption": "팔을 벌리고 함께 노래하는 두 배우 (2024 예스24스테이지 2관 커튼콜)"}]
+ },
+ "kiss-of-spider-woman-2024": {
+  "gallery": [{"src": "assets/gallery-kiss-of-spider-woman-2024-1.jpg", "caption": "푸른 스카프와 꽃무늬 가운 차림의 몰리나 (2024 예그린씨어터)"}, {"src": "assets/gallery-kiss-of-spider-woman-2024-2.jpg", "caption": "스카프를 가슴에 안고 웃는 몰리나 (2024 예그린씨어터)"}, {"src": "assets/gallery-kiss-of-spider-woman-2024-3.jpg", "caption": "감방 침대에 무릎을 끌어안고 앉은 몰리나 (2024 예그린씨어터)"}]
+ },
+ "posh-2026": {
+  "gallery": [{"src": "assets/gallery-posh-2026-1.jpg", "caption": "긴 식탁에 둘러앉아 웃고 떠드는 라이엇 클럽 멤버들, 재연 시즌 링크아트센터 드림 공연 사진"}, {"src": "assets/gallery-posh-2026-2.jpg", "caption": "젠더 프리 캐스팅으로 식탁에 앉은 클럽 멤버들과 펍 직원, 재연 시즌 링크아트센터 드림 공연 사진"}, {"src": "assets/gallery-posh-2026-3.jpg", "caption": "앉은 멤버에게 종이를 내밀며 놀리는 클럽 멤버들, 재연 시즌 링크아트센터 드림 공연 사진"}]
+ },
+ "equus-2025": {
+  "gallery": [{"src": "assets/gallery-equus-2025-1.jpg", "caption": "소년 알런이 정신과 의사 다이사트에게 몸을 기울여 이야기하는 장면, 한국 초연 50주년 기념공연 대학로 예그린씨어터"}, {"src": "assets/gallery-equus-2025-2.jpg", "caption": "말 가면을 쓴 배우들 사이에서 두 팔을 벌린 알런, 한국 초연 50주년 기념공연 대학로 예그린씨어터"}, {"src": "assets/gallery-equus-2025-3.jpg", "caption": "어두운 무대 조명 아래 나란히 앉은 알런과 다이사트, 한국 초연 50주년 기념공연 대학로 예그린씨어터"}]
+ },
+ "memphis-2025": {
+  "gallery": [{"src": "assets/gallery-memphis-2025-1.jpg", "caption": "2025 시즌 충무아트센터 대극장 공연에서 롤링록스 클럽 무대 위 알파벳 팻말을 든 앙상블과 무릎 꿇은 휴이"}, {"src": "assets/gallery-memphis-2025-2.jpg", "caption": "2025 시즌 충무아트센터 대극장 공연에서 언더그라운드 클럽 조명 아래 마이크를 들고 마주 선 펠리샤와 휴이"}, {"src": "assets/gallery-memphis-2025-3.jpg", "caption": "2025 시즌 충무아트센터 대극장 공연에서 레코드숍 카운터 너머 음반을 건네며 환하게 웃는 휴이"}]
+ },
+ "red-book-2025": {
+  "gallery": [{"src": "assets/gallery-red-book-2025-1.jpg", "caption": "2025 시즌 유니버설아트센터 공연에서 책방을 배경으로 여행 가방과 책을 안고 미소 짓는 안나"}, {"src": "assets/gallery-red-book-2025-2.jpg", "caption": "2025 시즌 유니버설아트센터 공연에서 런던 거리 세트 앞에 붉은 책을 들고 선 앙상블"}, {"src": "assets/gallery-red-book-2025-3.jpg", "caption": "2025 시즌 유니버설아트센터 공연에서 파란 롱코트와 실크햇 차림으로 넥타이를 매만지는 브라운"}]
  }
 };
