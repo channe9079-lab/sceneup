@@ -10240,6 +10240,21 @@ ${parts}
         <span class="passport-stamp-date">${esc(record.date || '')}</span>
       </button>`;
     };
+    const account = normalizeAccount(user || {});
+    const seed = String(account.id || account.email || nickname || 'sceneup');
+    let seedHash = 0;
+    for (let i = 0; i < seed.length; i++) seedHash = (seedHash * 33 + seed.charCodeAt(i)) >>> 0;
+    const passportNo = 'SUP' + String(seedHash % 100000000).padStart(8, '0');
+    const issued = String(account.createdAt || '').slice(0, 10);
+    const expiry = issued ? `${Number(issued.slice(0, 4)) + 10}${issued.slice(4)}` : '';
+    const fmtDate = value => {
+      const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return m ? `${m[1]}. ${m[2]}. ${m[3]}.` : '—';
+    };
+    const sexLabel = account.gender === 'female' || account.gender === '여성' ? 'F · 여성'
+      : account.gender === 'male' || account.gender === '남성' ? 'M · 남성' : '—';
+    const mrzName = (nickname || 'MEMBER').toUpperCase().replace(/[^A-Z0-9]+/g, '<').replace(/^<+|<+$/g, '') || 'MEMBER';
+    const field = (label, value) => `<div class="passport-id-field"><span>${label}</span><strong>${esc(value || '—')}</strong></div>`;
     return `<section class="panel passport-panel" id="myPassportPanel">
       <div class="passport-cover">
         <div>
@@ -10248,8 +10263,40 @@ ${parts}
           <p class="passport-cover-sub">씬업 여권</p>
         </div>
         <div class="passport-cover-meta">
-          <span>Passenger · 소지자</span><strong>${esc(nickname)}님</strong>
           <span>Stamps · 스탬프</span><strong>${records.length}개</strong>
+        </div>
+      </div>
+      <div class="passport-id" aria-label="씬업 여권 신원 정보">
+        <div class="passport-id-head">
+          <span>SCENE UP · 공연 여행</span>
+          <span>PASSPORT</span>
+        </div>
+        <div class="passport-id-main">
+          <div class="passport-id-photo">
+            ${account.avatar
+              ? `<img src="${esc(account.avatar)}" alt="">`
+              : `<span aria-hidden="true">${esc((nickname || 'S').slice(0, 1).toUpperCase())}</span>`}
+            <small>PHOTO</small>
+          </div>
+          <div class="passport-id-fields">
+            ${field('Type · 종류', 'P')}
+            ${field('Country code · 국가 코드', 'SUP')}
+            ${field('Passport No. · 여권번호', passportNo)}
+            ${field('Name · 이름', account.name || nickname)}
+            ${field('Nickname · 닉네임', nickname)}
+            ${field('Nationality · 국적', 'SCENE UP')}
+            ${field('Date of birth · 생년월일', fmtDate(account.birthdate))}
+            ${field('Sex · 성별', sexLabel)}
+            ${field('Member type · 회원 구분', memberTypeLabel(account))}
+            ${field('Region · 거주 지역', account.region)}
+            ${field('Date of issue · 발급일', fmtDate(issued))}
+            ${field('Date of expiry · 만료일', fmtDate(expiry))}
+            ${field('Authority · 발급 기관', 'scene up')}
+          </div>
+        </div>
+        <div class="passport-id-mrz" aria-hidden="true">
+          <div>P&lt;SUP${esc(mrzName)}&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+          <div>${esc(passportNo)}&lt;SUP&lt;${esc((account.birthdate || '').replace(/-/g, '').slice(2) || '000000')}&lt;&lt;${esc(expiry.replace(/-/g, '').slice(2) || '000000')}&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
         </div>
       </div>
       ${typeSummary ? `<div class="passport-type-summary">${typeSummary}</div>` : ''}

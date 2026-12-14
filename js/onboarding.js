@@ -181,15 +181,36 @@
 
     SLIDES.forEach(function (slide, slideIndex) {
       var page = document.createElement('section');
-      page.setAttribute('style', 'flex:0 0 100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 28px;box-sizing:border-box');
+      page.setAttribute('style', 'flex:0 0 100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 24px;box-sizing:border-box');
       var imgWrap = document.createElement('div');
-      imgWrap.setAttribute('style', 'width:min(420px,100%);aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);background:#1c1630;flex:none');
-      var img = document.createElement('img');
-      img.src = slide.image;
-      img.alt = '';
-      img.setAttribute('draggable', 'false');
-      img.setAttribute('style', 'width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-select:none');
-      imgWrap.appendChild(img);
+      imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);background:#1c1630;flex:none');
+      if (slideIndex === 0) {
+        // 첫 장은 OG 이미지를 자르지 않고, 가운데 정렬된 워드마크 카드로 보여준다.
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:28px 24px;box-sizing:border-box;background:radial-gradient(120% 120% at 50% 0%, #4c1d95 0%, #241547 52%, #120d24 100%)');
+        var badge = document.createElement('div');
+        badge.textContent = 'UP';
+        badge.setAttribute('style', 'width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#a855f7,#6d28d9);font-size:26px;font-weight:900;letter-spacing:-.02em;color:#fff;box-shadow:0 14px 34px rgba(109,40,217,.55)');
+        var mark = document.createElement('div');
+        mark.innerHTML = 'scene <span style="color:#c4b5fd">up</span>';
+        mark.setAttribute('style', 'font-size:clamp(34px,9vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1;color:#fff');
+        var tagline = document.createElement('div');
+        tagline.textContent = '공연과 배우, 그리고 당신의 취향을 연결해요';
+        tagline.setAttribute('style', 'font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.82);word-break:keep-all');
+        var domain = document.createElement('div');
+        domain.textContent = 'sceneup.kro.kr';
+        domain.setAttribute('style', 'font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#c4b5fd');
+        imgWrap.appendChild(badge);
+        imgWrap.appendChild(mark);
+        imgWrap.appendChild(tagline);
+        imgWrap.appendChild(domain);
+      } else {
+        var img = document.createElement('img');
+        img.src = slide.image;
+        img.alt = '';
+        img.setAttribute('draggable', 'false');
+        img.setAttribute('style', 'width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;user-select:none;-webkit-user-select:none');
+        imgWrap.appendChild(img);
+      }
       if (slideIndex > 0 && slide.label) {
         var gateLabel = document.createElement('div');
         gateLabel.textContent = slide.label;
