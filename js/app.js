@@ -1883,6 +1883,12 @@
   // 제작사 승인 검토 중이어도 가입 유형이 제작사면 보입니다. 승인된 제작사가
   // 올린 공연은 검토 없이 바로 등록되고, 승인 전에는 pending으로 공개되지 않습니다.
   const canUploadShow = (user = getUser()) => isProducerUser(user);
+  // 배우 모집 공고는 배우·제작사 회원만 볼 수 있습니다(관리자 포함).
+  // 배우로 가입했거나 배우 등록 신청(검토 중/승인)이 있는 회원을 배우로 봅니다.
+  const isActorUser = (user = getUser()) => !!user
+    && (memberTypeOf(user) === 'actor' || !!activeMyActorApplication());
+  const canViewCasting = (user = getUser()) => !!user
+    && (isAdminUser(user) || isActorUser(user) || memberTypeOf(user) === 'producer');
   const normalizeAccount = (account = {}) => ({
     id:'', name:'', nickname:'', email:'', password:'', passwordHash:'', role:'member', avatar:'',
     memberType:'general', companyName:'', companyContactName:'', companyPhone:'',
@@ -8052,6 +8058,7 @@
         <span class="community-time">${esc(communityRelativeTime(post.created_at))}</span>
       </div>
       <h3>${esc(post.title)}</h3>
+      ${match ? `<p class="casting-match">나에게 맞아요 · ${esc(match.reasons.join(' · '))}</p>` : ''}
       <p class="community-excerpt">${esc(excerpt)}${String(post.body || '').length > 110 ? '…' : ''}</p>
       <div class="community-card-foot">
         <span class="community-author">${esc(post.author_name || '씬업 멤버')}</span>
@@ -10652,10 +10659,14 @@ ${parts}
   }
 
   // ----- 배우 모집 공고 -----
-  const castingCols = () => dbLoggedIn()
-    ? 'id,producer_id,company_name,title,body,role_wanted,headcount,region,deadline,status,created_at,updated_at'
-    : 'id,company_name,title,body,role_wanted,headcount,region,deadline,status,created_at,updated_at';
+  const castingCols = () =>
+    'id,producer_id,company_name,title,body,role_wanted,headcount,region,deadline,status,created_at,updated_at';
   async function loadCastingPosts() {
+    if (!canViewCasting()) {
+      socialState.casting = []; socialState.castingLoaded = true;
+      socialState.castingUnavailable = false; socialState.myApplications = new Set();
+      return false;
+    }
     if (!dbAvailable() || !DB.client) { socialState.castingUnavailable = true; return false; }
     try {
       const {data, error} = await DB.client.from('casting_posts').select(castingCols())
@@ -10687,7 +10698,53 @@ ${parts}
   };
   const castingIsClosed = post => post.status !== 'open'
     || (post.deadline && post.deadline < new Date().toISOString().slice(0,10));
-  function castingPostHTML(post) {
+  // 배우 프로필(성별·나이대·분야·지역)과 공고 조건이 맞는 정도와 이유를 계산합니다.
+  function castingMatchFor(post) {
+    const user = getUser();
+    if (!user || canUploadShow(user) || !isActorUser(user)) return null;
+    const profile = activeMyActorApplication() || myCustomActors()[0] || {};
+    const account = normalizeAccount(storage.get('accounts', {})[user.email] || user);
+    const gender = profile.gender || account.gender || '';
+    const birthYear = Number((String(profile.birth || account.birthdate || '')
+      .match(/(19|20)\d{2}/) || [])[0]) || 0;
+    const age = birthYear ? new Date().getFullYear() - birthYear : null;
+    const fields = [...new Set(String(profile.role || '').split('·')
+      .map(x => x.trim()).filter(Boolean))];
+    const region = String(account.region || '').replace(/특별시|광역시|특별자치시|특별자치도|도$/g, '');
+    const text = `${post.title || ''} ${post.role_wanted || ''} ${post.body || ''}`;
+    const reasons = [];
+    let score = 0;
+    const wantsFemale = /여주인공|여배우|여성|여자/.test(text);
+    const wantsMale = /남주인공|남배우|남성|남자/.test(text);
+    if (gender === 'female' && wantsFemale && !wantsMale) { score += 3; reasons.push('여성 배역'); }
+    if (gender === 'male' && wantsMale && !wantsFemale) { score += 3; reasons.push('남성 배역'); }
+    if ((gender === 'female' && wantsMale && !wantsFemale)
+        || (gender === 'male' && wantsFemale && !wantsMale)) score -= 3;
+    if (age != null) {
+      const decade = Math.floor(age / 10) * 10;
+      if (new RegExp(`${decade}대`).test(text)) { score += 3; reasons.push(`${decade}대 모집`); }
+      const range = text.match(/(\d{1,2})\s*[~\-]\s*(\d{1,2})\s*세/);
+      if (range && age >= Number(range[1]) && age <= Number(range[2])) {
+        score += 3; reasons.push('나이 조건 일치');
+      }
+    }
+    fields.forEach(f => {
+      const key = ['뮤지컬','연극','영화','드라마','오페라','무용','콘서트']
+        .find(k => f.includes(k));
+      if (key && text.includes(key)) { score += 2; reasons.push(`${key} 분야`); }
+    });
+    if (region && String(post.region || '').includes(region)) {
+      score += 2; reasons.push(`${region} 지역`);
+    }
+    if (isStudentActor(profile) && /대학생|학생/.test(text)) {
+      score += 2; reasons.push('대학생 모집');
+    }
+    if (actorTypeOf(profile) === 'rookie' && /신인/.test(text)) {
+      score += 2; reasons.push('신인 모집');
+    }
+    return score > 0 ? {score, reasons:[...new Set(reasons)]} : null;
+  }
+  function castingPostHTML(post, match = null) {
     const mine = castingIsMine(post);
     const applied = socialState.myApplications.has(post.id);
     const closed = castingIsClosed(post);
@@ -10719,7 +10776,16 @@ ${parts}
     if (!socialState.castingLoaded) return '<div class="empty-state"><p>공고를 불러오는 중이에요…</p></div>';
     if (!socialState.casting.length)
       return '<div class="empty-state"><p>아직 올라온 배우 모집 공고가 없어요.</p></div>';
-    return `<div class="casting-list">${socialState.casting.map(castingPostHTML).join('')}</div>`;
+    const scored = socialState.casting.map(post => ({post, match:castingMatchFor(post)}));
+    const recommended = scored.filter(x => x.match && !castingIsClosed(x.post))
+      .sort((a, b) => b.match.score - a.match.score);
+    if (!recommended.length)
+      return `<div class="casting-list">${scored.map(x => castingPostHTML(x.post, x.match)).join('')}</div>`;
+    const rest = scored.filter(x => !recommended.includes(x));
+    return `<h3 class="social-subhead">나에게 맞는 공연 ${recommended.length}건</h3>
+      <div class="casting-list">${recommended.map(x => castingPostHTML(x.post, x.match)).join('')}</div>
+      ${rest.length ? `<h3 class="social-subhead">전체 공고</h3>
+      <div class="casting-list">${rest.map(x => castingPostHTML(x.post, x.match)).join('')}</div>` : ''}`;
   }
   async function loadApplicants(postId, area) {
     area.innerHTML = '<p class="panel-note">지원자를 불러오는 중이에요…</p>';
@@ -10746,7 +10812,11 @@ ${parts}
   function bindCasting(root, rerender) {
     $$('[data-casting-apply]', root).forEach(btn => btn.addEventListener('click', async () => {
       if (!getUser()) {
-        requireAuth('공고에 지원하려면 회원가입이 필요해요.', () => rerender());
+        requireAuth('공고에 지원하려면 배우 회원가입이 필요해요.', () => rerender());
+        return;
+      }
+      if (!canViewCasting()) {
+        toast('배우 모집 공고는 배우·제작사 회원만 볼 수 있어요.');
         return;
       }
       const message = prompt('제작사에게 전할 한마디를 적어주세요. (선택, 1000자 이내)', '');
@@ -10802,7 +10872,7 @@ ${parts}
       <button type="button" class="btn btn-purple" id="castingFormOpenBtn">＋ 배우 모집 공고 올리기</button></div>`;
     return `<section class="panel casting-form-panel">
       <div class="panel-head"><div><p class="eyebrow">Casting</p><h2>배우 모집 공고 올리기</h2></div></div>
-      <p class="panel-note">공고는 모든 회원과 방문자에게 공개돼요. 연락처·이메일은 공개 본문에 적지 마세요. 지원한 배우와는 지원자 목록에서 메시지로 소통할 수 있어요.</p>
+      <p class="panel-note">공고는 배우·제작사 회원에게만 공개돼요. 연락처·이메일은 본문에 적지 마세요. 지원한 배우와는 지원자 목록에서 메시지로 소통할 수 있어요.</p>
       <form id="castingForm">
         <label class="form-field"><span>공고 제목 <em class="req">*</em></span>
           <input class="field" id="castingTitle" type="text" maxlength="80" required
@@ -10833,24 +10903,47 @@ ${parts}
     const root = $('#producerRoot'); if (!root) return;
     const token = ++socialRenderToken;
     const user = getUser();
+    const setProducerHead = (eyebrow, title, lead) => {
+      const head = $('.producer-head');
+      if (!head) return;
+      const e = $('p.eyebrow', head), h = $('h1', head), l = $('p.lead', head);
+      if (e) e.textContent = eyebrow;
+      if (h) h.textContent = title;
+      if (l) l.textContent = lead;
+    };
     if (!user) {
+      setProducerHead('Casting · 배우 모집 공고', '배우 모집 공고',
+        '배우 모집 공고는 배우·제작사 회원만 볼 수 있어요.');
       root.innerHTML = `<section class="panel producer-gate">
-        <p class="eyebrow">Producer</p><h2>로그인해주세요</h2>
-        <p>제작사 전용 페이지에서는 직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택하고, 배우 모집 공고를 올릴 수 있어요.</p>
+        <p class="eyebrow">Casting</p><h2>배우·제작사 회원만 볼 수 있어요</h2>
+        <p>배우 모집 공고는 배우 회원과 제작사 회원에게만 공개돼요. 배우로 가입하거나 배우 등록을 하면 나에게 맞는 공연을 찾아보고 바로 지원할 수 있어요.</p>
         <div class="complete-actions"><button class="btn btn-purple" type="button" id="producerLoginBtn">로그인</button>
-        <button class="btn btn-ghost" type="button" id="producerSignupBtn">회원가입</button></div></section>
-        <section class="panel"><div class="panel-head"><div><p class="eyebrow">Casting</p><h2>배우 모집 공고</h2></div></div>
-        <div id="castingListArea">${castingListHTML()}</div></section>`;
+        <button class="btn btn-ghost" type="button" id="producerSignupBtn">배우로 회원가입</button></div></section>`;
       $('#producerLoginBtn')?.addEventListener('click', () => openAuth('login'));
       $('#producerSignupBtn')?.addEventListener('click', () => openAuth('signup'));
-      await loadCastingPosts();
-      if (token !== socialRenderToken) return;
-      const area = $('#castingListArea');
-      if (area) { area.innerHTML = castingListHTML(); bindCasting(area, renderProducerPage); }
       applyLanguage(root);
       return;
     }
     const producer = canUploadShow(user);
+    const actor = !producer && isActorUser(user);
+    if (!producer && !actor) {
+      setProducerHead('Casting · 배우 모집 공고', '배우 모집 공고',
+        '배우 모집 공고는 배우·제작사 회원만 볼 수 있어요.');
+      root.innerHTML = `<section class="panel producer-gate">
+        <p class="eyebrow">Casting</p><h2>배우·제작사 회원만 볼 수 있어요</h2>
+        <p>지금은 일반 회원이라 배우 모집 공고를 볼 수 없어요. 배우 등록을 하면 나에게 맞는 공연을 찾아보고 제작사 공고에 지원할 수 있어요.</p>
+        <div class="complete-actions"><a class="btn btn-purple" href="register.html">배우 등록하기</a>
+        <a class="btn btn-ghost" href="mypage.html">마이페이지로</a></div></section>`;
+      applyLanguage(root);
+      return;
+    }
+    if (actor) {
+      setProducerHead('Casting · 배우 모집 공고', '나에게 맞는 공연을 찾아보세요',
+        '제작사가 올린 배우 모집 공고예요. 내 배우 프로필과 맞는 공고를 위에 먼저 보여드려요.');
+    } else {
+      setProducerHead('Producer · 제작사 전용', '제작사 전용 페이지',
+        '직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택할 수 있어요. 배우 모집 공고를 올리고 지원한 배우들과 소통해보세요.');
+    }
     const mine = myShowApplications();
     root.innerHTML = `
       ${producer ? `<section class="panel producer-panel">
@@ -10867,12 +10960,18 @@ ${parts}
       </section>
       ${producerCastingFormHTML(user)}`
       : `<section class="panel producer-gate">
-        <p class="eyebrow">Producer</p><h2>제작사 회원 전용 페이지예요</h2>
-        <p>제작사로 회원가입하면 직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택하고, 배우 모집 공고도 올릴 수 있어요. 아래 공고는 누구나 볼 수 있고, 로그인하면 지원할 수 있어요.</p>
-        <div class="complete-actions"><a class="btn btn-purple" href="mypage.html">마이페이지로</a></div></section>`}
+        <p class="eyebrow">For Actors</p><h2>나에게 맞는 공연을 찾아보세요</h2>
+        <p>${activeMyActorApplication()
+          ? '내 배우 프로필의 성별·나이대·분야·지역과 맞는 공고를 위에 먼저 보여드려요. 마음에 드는 공고에 지원하면 제작사가 지원자 목록에서 확인하고 메시지를 보낼 수 있어요.'
+          : '아직 배우 프로필이 없어 전체 공고를 보여드려요. 배우 등록을 하면 내 프로필과 맞는 공고를 위에 먼저 보여드려요.'}</p>
+        <div class="complete-actions">${activeMyActorApplication()
+          ? '<a class="btn btn-ghost" href="mypage.html#myArtistPanel">내 배우 프로필 보기</a>'
+          : '<a class="btn btn-purple" href="register.html">배우 등록하기</a>'}</div></section>`}
       <section class="panel"><div class="panel-head"><div><p class="eyebrow">Casting</p>
-        <h2>${producer ? '배우 모집 공고 · 내 공고와 전체 공고' : '배우 모집 공고'}</h2></div></div>
-        <p class="panel-note">마음에 드는 공고에 지원해보세요. 지원하면 제작사가 지원자 목록에서 확인하고 메시지를 보낼 수 있어요.</p>
+        <h2>${producer ? '배우 모집 공고 · 내 공고와 전체 공고' : '나에게 맞는 공연을 찾아보세요'}</h2></div></div>
+        <p class="panel-note">${producer
+          ? '배우 모집 공고는 배우·제작사 회원에게만 공개돼요. 지원자가 생기면 내 공고의 "지원자 보기"에서 확인하세요.'
+          : '내 프로필과 맞는 공고가 위에 먼저 나와요. 마음에 드는 공고에 지원해보세요.'}</p>
         <div id="castingListArea">${castingListHTML()}</div>
       </section>
       <div id="producerChatArea">${socialState.chatWith ? chatBoxHTML() : ''}</div>`;
@@ -10890,7 +10989,7 @@ ${parts}
       const body = $('#castingBody').value.trim();
       if (title.length < 2 || !body) { toast('제목과 공고 내용을 입력해주세요.'); return; }
       if (communityHasPersonalPattern(`${title} ${body}`)) {
-        toast('공개 공고에는 연락처·이메일을 적을 수 없어요. 지원자와는 메시지로 소통해주세요.');
+        toast('공고에는 연락처·이메일을 적을 수 없어요. 지원자와는 메시지로 소통해주세요.');
         return;
       }
       const headcount = Number($('#castingHeadcount').value) || null;
@@ -12558,7 +12657,8 @@ ${parts}
             ? esc(producerStatusLabel(user)) : '공연 업로드'}</small></a>
         <a class="mypage-menu-item producer-menu-item" href="producer.html">
           <span>제작사 전용 페이지</span><small>배우 모집 공고 · 배우와 소통</small></a>` : ''}
-        <a class="mypage-menu-item" href="producer.html">배우 모집 공고 보기</a>
+        ${canViewCasting(user) && !canUploadShow(user)
+          ? '<a class="mypage-menu-item" href="producer.html">나에게 맞는 공연 찾기</a>' : ''}
         <a class="mypage-menu-item" href="#friendsPanel">친구 · 1대1 채팅</a>
         ${myActors.length ? '<a class="mypage-menu-item" href="#myArtistPanel">내 배우 프로필</a>' : ''}
         <a class="mypage-menu-item" href="edit-account.html">내 정보 수정</a>
@@ -20537,6 +20637,56 @@ ${parts}
         cards: [], chips: ['커뮤니티에 글 쓰려면 로그인 해야 해?', '인기 공연 보여줘']};
     }
 
+    // 실제 질문 학습 큐(2026-12-14): "반가워" 인사를 못 알아듣고 인기작으로 흘리던 것 수정
+    // ("하이"도 작품명 '하이 스쿨 뮤지컬'로 오인하던 것 함께 수정)
+    if (/^(반가워요?|반갑습니다|하이요?|헬로우?|안녕하십니까|좋은\s*(아침|저녁|밤)(이에요|입니다)?|굿모닝|굿이브닝)$/.test(compact)) {
+      return {text: '반가워요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.',
+        cards: [], chips: ['이번 주말 공연', '로맨스 뮤지컬 추천해줘']};
+    }
+
+    // 제작사 공고·지원·친구·채팅 사용법 (기존엔 작품 검색으로 오인하거나 인기작으로 흘리던 것 수정)
+    if (!actors.length && /(공고|모집)/.test(q)
+        && /(올리|등록|어떻게|어디|지원|보기|보는|찾)/.test(q)) {
+      if (/지원/.test(q) && !/(올리|등록)/.test(q)) {
+        return {text: '배우 모집 공고는 배우·제작사 회원만 볼 수 있어요. 배우 회원으로 로그인하면 '
+          + '마이페이지의 "나에게 맞는 공연 찾기"에서 내 프로필과 맞는 공고를 먼저 보고, 마음에 드는 공고에서 "지원하기"를 누르면 돼요. '
+          + '제작사에게 전할 한마디를 적을 수 있고, 지원이 끝나면 제작사가 지원자 목록에서 확인해요. '
+          + '지원한 뒤에는 공고에서 제작사에게 메시지도 보낼 수 있어요.',
+          cards: [], chips: ['친구 추가 어떻게 해?', '인기 배우 보여줘']};
+      }
+      return {text: '배우 모집 공고는 승인된 제작사 회원이 제작사 전용 페이지(Producer)에서 올려요. '
+        + '"＋ 배우 모집 공고 올리기"를 눌러 제목, 모집 배역, 인원, 지역, 마감일, 공고 내용을 적으면 돼요. '
+        + '공고는 배우·제작사 회원에게만 공개돼요. 연락처·이메일은 본문에 적지 마세요. '
+        + '지원자가 생기면 내 공고의 "지원자 보기"에서 확인하고 메시지를 보낼 수 있어요. '
+        + '아직 제작사 승인 전이면 승인 후부터 올릴 수 있어요.',
+        cards: [], chips: ['배우 모집 공고에 지원하려면?', '20대 여자 뮤지컬 배우 찾아줘']};
+    }
+    if (!actors.length && /(지원자)/.test(q) && /(보기|보는|확인|어디|어떻게)/.test(q)) {
+      return {text: '내가 올린 공고에 지원한 배우는 제작사 전용 페이지(Producer)에서 내 공고의 "지원자 보기"를 누르면 볼 수 있어요. '
+        + '지원자 이름과 전한 한마디가 보이고, "메시지 보내기"로 바로 1대1 대화를 시작할 수 있어요.',
+        cards: [], chips: ['제작사인데 공고 어떻게 올려?', '인기 배우 보여줘']};
+    }
+    if (!actors.length && /친구/.test(q)
+        && /(추가|요청|어떻게|맺|만들|신청)/.test(q)) {
+      return {text: '친구 추가는 마이페이지의 "친구 · 1대1 채팅"에서 이메일로 해요. '
+        + '상대의 가입 이메일을 입력하고 "친구 요청 보내기"를 누르면 요청이 가고, 상대가 수락하면 친구가 돼요. '
+        + '이메일 주소는 상대에게 공개되지 않아요. 친구가 되면 1대1 채팅을 할 수 있어요.',
+        cards: [], chips: ['1대1 채팅 어떻게 해?', '인기 공연 보여줘']};
+    }
+    if (!actors.length && /(1대1|일대일)?\s*채팅|메시지\s*보내/.test(q)
+        && /(어떻게|어디|하는|하려면|보내|시작)/.test(q)) {
+      return {text: '1대1 채팅은 친구가 된 회원끼리 할 수 있어요. 마이페이지의 "친구 · 1대1 채팅"에서 '
+        + '친구 목록의 "채팅하기"를 누르면 대화가 열려요. 아직 친구가 아니면 먼저 이메일로 친구 요청을 보내고 상대 수락을 기다려줘요. '
+        + '공고에 지원한 배우나 제작사와는 지원자 목록·공고 화면의 메시지 버튼으로도 바로 대화할 수 있어요.',
+        cards: [], chips: ['친구 추가 어떻게 해?', '인기 공연 보여줘']};
+    }
+    if (!actors.length && /제작사\s*(전용\s*)?페이지/.test(q)) {
+      return {text: '제작사 전용 페이지(Producer)에서는 승인된 제작사가 배우 모집 공고를 올리고, '
+        + '지원한 배우를 확인하고, 메시지로 소통할 수 있어요. 배우 모집 공고는 배우·제작사 회원만 볼 수 있고, '
+        + '배우 회원은 나에게 맞는 공연을 찾아 지원할 수 있어요. 공연 업로드는 Upload에서 제작사 회원만 할 수 있어요.',
+        cards: [], chips: ['제작사인데 공고 어떻게 올려?', '배우 모집 공고에 지원하려면?']};
+    }
+
     // 외모·조건 구어체 배우 찾기: "머리 짧고 여자인데, 50세 이상", "좀 키그고 머리 긴 남자"
     // (기존엔 '여자 배우' 형태만 인식해 이상엽 배우로 오인하거나 못 찾던 것 수정.
     //  머리 길이는 프로필에 등록돼 있지 않으므로 단정하지 않고 사진 확인을 안내합니다)
@@ -20630,17 +20780,51 @@ ${parts}
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
     }
 
-    // 조건 다듬기 후속 질문: "더 어린 사람 보여줘"
-    if (aiContext.lastCasting && /(더\s*어린|더\s*젊은|어린\s*사람|나이\s*더\s*많은|더\s*나이\s*많은)/.test(q)
-        && !actors.length) {
-      const younger = /어린|젊은/.test(q);
+    // 조건 다듬기 후속 질문: "더 어린 사람 보여줘", "더 키 큰 사람으로"
+    // (캐스팅 검색이 다른 경로로 답해 lastCasting이 없을 때도, 방금 보여준 배우 기준으로 이어갑니다.
+    //  기존엔 "더 어린 사람으로"를 작품 '어린왕자'로 오인하던 것 수정)
+    const refineAge = /(더\s*어린|더\s*젊은|어린\s*사람|나이\s*더\s*많은|더\s*나이\s*많은|나이\s*많은\s*사람)/.test(q);
+    const refineHeight = /(더\s*키\s*(큰|작은)|키\s*더\s*(큰|작은)|키\s*(큰|작은)\s*사람)/.test(q);
+    if ((refineAge || refineHeight) && !actors.length
+        && (aiContext.lastCasting || (aiContext.actorIds || []).length)) {
       const shownIds = new Set(aiContext.actorIds || []);
-      const {pool} = castingPool(aiContext.lastCasting);
-      const fresh = pool.filter(a => !shownIds.has(a.id) && aiActorAge(a) != null)
-        .sort((x, y) => younger ? aiActorAge(x) - aiActorAge(y) : aiActorAge(y) - aiActorAge(x));
-      if (fresh.length) return {text: `${castingLabels(aiContext.lastCasting)} 배우 중에서 ${younger ? '더 어린' : '나이 많은'} 쪽으로 골라봤어요.`,
-        cards: fresh.slice(0, 3).map(a => aiActorCard(a, castingNote(a))),
-        chips: ['인기 배우 보여줘', '이번 주말 공연']};
+      const shownActors = (aiContext.actorIds || []).map(actorById).filter(Boolean);
+      let cond = aiContext.lastCasting;
+      if (!cond) {
+        const genders = [...new Set(shownActors.map(a => a.gender).filter(Boolean))];
+        cond = {gender: genders.length === 1 ? genders[0] : '',
+          ageMin: null, ageMax: null, ageLabel: '', heightTall: false, heightShort: false, hair: ''};
+        const shownAges = shownActors.map(aiActorAge).filter(a => a != null);
+        if (shownAges.length) {
+          const decade = Math.floor(Math.min(...shownAges) / 10) * 10;
+          if (Math.max(...shownAges) < decade + 10) {
+            cond.ageMin = decade; cond.ageMax = decade + 9; cond.ageLabel = `${decade}대`;
+          }
+        }
+      }
+      const {pool} = castingPool(cond);
+      let fresh = pool.filter(a => !shownIds.has(a.id));
+      let label = '';
+      if (refineHeight) {
+        const taller = /큰/.test(q);
+        fresh = fresh.filter(a => aiActorHeight(a) != null)
+          .sort((x, y) => taller ? aiActorHeight(y) - aiActorHeight(x)
+            : aiActorHeight(x) - aiActorHeight(y));
+        label = taller ? '키가 더 큰' : '키가 더 작은';
+      } else {
+        const younger = /어린|젊은/.test(q);
+        fresh = fresh.filter(a => aiActorAge(a) != null)
+          .sort((x, y) => younger ? aiActorAge(x) - aiActorAge(y)
+            : aiActorAge(y) - aiActorAge(x));
+        label = younger ? '더 어린' : '나이 많은';
+      }
+      if (fresh.length) {
+        aiContext.lastCasting = cond;
+        const base = castingLabels(cond);
+        return {text: `${base ? base + ' 배우 중에서 ' : '방금 보여드린 배우들과 같은 조건에서 '}${label} 쪽으로 골라봤어요.`,
+          cards: fresh.slice(0, 3).map(a => aiActorCard(a, castingNote(a))),
+          chips: ['인기 배우 보여줘', '이번 주말 공연']};
+      }
     }
 
     const appearanceTrigger = !actors.length && !work
