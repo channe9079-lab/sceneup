@@ -21552,7 +21552,9 @@ ${parts}
         ? Math.floor(Math.min(...shownAges) / 10) * 10 : null;
       let cond = aiContext.lastCasting;
       const condStale = cond && shownDecade != null
-        && (cond.ageMin == null || shownDecade < cond.ageMin || shownDecade > (cond.ageMax ?? 999));
+        && ((cond.ageMin == null && cond.ageMax == null)
+          || shownAges.some(a => (cond.ageMin != null && a < cond.ageMin)
+            || (cond.ageMax != null && a > cond.ageMax)));
       if (!cond || condStale) {
         const genders = [...new Set(shownActors.map(a => a.gender).filter(Boolean))];
         cond = {gender: genders.length === 1 ? genders[0] : '',
@@ -22002,6 +22004,123 @@ ${parts}
       }
       return {text: '다시 보고 싶어지는 작품이 있죠. 여러 번 봐도 좋다는 반응이 많은 인기 작품부터 골라봤어요. 예전에 본 작품 제목을 말해주면 비슷한 분위기로도 찾아드릴게요.',
         cards: aiPopularCards([], 3), chips: ['이번 주말 공연', '코미디 추천해줘']};
+    }
+
+    // 캐스팅 조건 정밀 검색 (2026-12-14 13:09 실행 자체 테스트에서 찾은 빈틈):
+    // "30대 초반 남자 배우"의 초반, "키 165에서 170 사이", "180 이상 남자 배우"(이상엽 오인),
+    // "2000년 이후 출생 배우"(작품 오인), "뮤지컬도 하고 영화도 나온 여자 배우"의 성별을 지킵니다.
+    if (!actors.length && /배우/.test(q)) {
+      const g = /여배우|여자|여성/.test(q) ? 'female'
+        : /남배우|남자|남성/.test(q) ? 'male' : '';
+      const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+        aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
+      const byWorks = (x, y) => (y.works || []).length - (x.works || []).length;
+
+      const fields = ['뮤지컬', '연극', '영화', '드라마'].filter(f => q.includes(f));
+      if (fields.length >= 2 && /도\s*(하|나오)|겸|중에|둘\s*다|하고/.test(q)) {
+        const pool = allActors()
+          .filter(a => (!g || a.gender === g)
+            && fields.every(f => String(a.role || '').includes(f)))
+          .sort(byWorks);
+        aiContext.lastCasting = {gender: g, ageMin: null, ageMax: null, ageLabel: '',
+          heightTall: false, heightShort: false, hair: ''};
+        if (pool.length) return {text: `${fields.join('·')} 분야가 함께 등록된 ${genderLabel(g)}배우 ${pool.length}명이에요.`,
+          cards: pool.slice(0, 3).map(a => aiActorCard(a, a.role || '씬업 등록 배우')),
+          chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+        return {text: `${fields.join('·')} 분야가 함께 등록된 ${genderLabel(g)}배우는 씬업에서 찾지 못했어요. 조건을 넓혀서 말해줘도 돼요.`,
+          cards: [], chips: ['인기 배우 보여줘']};
+      }
+
+      const birthRange = (/출생|태어난|년생/.test(q)
+        && q.match(/(19\d{2}|20\d{2})\s*년(?:생)?\s*(이후|부터|이전|전에|까지)/)) || null;
+      if (birthRange) {
+        const year = Number(birthRange[1]);
+        const mode = birthRange[2];
+        const birthYearOf = a => {
+          const m = String(a.birth || '').match(/(19\d{2}|20\d{2})년/);
+          return m ? Number(m[1]) : null;
+        };
+        const pool = allActors().filter(a => {
+          const y = birthYearOf(a);
+          if (!y || (g && a.gender !== g)) return false;
+          return /이후|부터/.test(mode) ? y >= year : mode === '까지' ? y <= year : y < year;
+        }).sort(byWorks);
+        const thisYear = new Date().getFullYear();
+        aiContext.lastCasting = {gender: g,
+          ageMin: /이후|부터/.test(mode) ? null : thisYear - year,
+          ageMax: /이후|부터/.test(mode) ? thisYear - year : null,
+          ageLabel: `${year}년 ${mode} 출생`,
+          heightTall: false, heightShort: false, hair: ''};
+        if (pool.length) return {text: `${year}년 ${mode} 출생 ${genderLabel(g)}배우가 ${pool.length}명 있어요. 출생 연도가 등록된 배우 기준이에요.`,
+          cards: pool.slice(0, 3).map(a => aiActorCard(a, `${birthYearOf(a)}년생 · ${noteOf(a)}`)),
+          chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+        return {text: `${year}년 ${mode} 출생 ${genderLabel(g)}배우는 씬업에서 찾지 못했어요. 출생 연도가 등록된 배우 기준이에요.`,
+          cards: [], chips: ['인기 배우 보여줘']};
+      }
+
+      const decadeSub = q.match(/(\d)0대\s*(초반|중반|후반)/)
+        || (/(?:키\s*)?(?:1[4-9]\d)\s*(?:cm)?\s*(?:이상|넘는|초과|이하|미만|에서|부터|~|-)/.test(q)
+          ? q.match(/(\d)0대/) : null);
+      const heightRange = q.match(/키\s*(?:가\s*)?(1[4-9]\d)\s*(?:cm)?\s*(?:에서|부터|~|-)\s*(1[4-9]\d)/)
+        || q.match(/(1[4-9]\d)\s*(?:cm)?\s*(?:에서|부터|~|-)\s*(1[4-9]\d)\s*(?:cm)?\s*사이/);
+      const heightBare = !heightRange
+        && q.match(/(?<![\d.])(1[4-9]\d)\s*(cm)?\s*(이상|넘는|초과|이하|미만)/);
+      if (decadeSub || heightRange || (heightBare && (g || heightBare[2]))) {
+        let ageMin = null, ageMax = null, ageLabel = '';
+        if (decadeSub) {
+          const base = Number(decadeSub[1]) * 10;
+          ageLabel = decadeSub[2] ? `${base}대 ${decadeSub[2]}` : `${base}대`;
+          ageMin = decadeSub[2] === '중반' ? base + 4 : decadeSub[2] === '후반' ? base + 7 : base;
+          ageMax = decadeSub[2] === '초반' ? base + 3 : decadeSub[2] === '중반' ? base + 6 : base + 9;
+        }
+        let heightMin = null, heightMax = null, heightLabel = '';
+        if (heightRange) {
+          heightMin = Math.min(Number(heightRange[1]), Number(heightRange[2]));
+          heightMax = Math.max(Number(heightRange[1]), Number(heightRange[2]));
+          heightLabel = `키 ${heightMin}~${heightMax}cm`;
+        } else if (heightBare) {
+          const h = Number(heightBare[1]);
+          if (/이상|넘는|초과/.test(heightBare[3])) heightMin = h; else heightMax = h;
+          heightLabel = `키 ${h}cm ${heightBare[3]}`;
+        }
+        const pool = allActors().filter(a => {
+          if (g && a.gender !== g) return false;
+          if (ageLabel) {
+            const age = aiActorAge(a);
+            if (age == null || age < ageMin || age > ageMax) return false;
+          }
+          if (heightLabel) {
+            const h = aiActorHeight(a);
+            if (h == null || (heightMin != null && h < heightMin)
+              || (heightMax != null && h > heightMax)) return false;
+          }
+          return true;
+        }).sort(heightMin != null && heightMax == null
+          ? (x, y) => aiActorHeight(y) - aiActorHeight(x)
+          : heightMax != null && heightMin == null
+            ? (x, y) => aiActorHeight(x) - aiActorHeight(y) : byWorks);
+        const labels = [ageLabel, genderLabel(g).trim(), heightLabel].filter(Boolean).join(' ');
+        aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
+          heightTall: false, heightShort: false, hair: ''};
+        if (pool.length) return {text: `${labels} 배우가 ${pool.length}명 있어요.`,
+          cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a))),
+          chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+        return {text: `${labels} 배우는 씬업에서 찾지 못했어요. 조건을 넓혀서 말해줘도 돼요.`,
+          cards: [], chips: ['인기 배우 보여줘']};
+      }
+    }
+
+    // 영어 인터미션 길이: "how long is the intermission" (기존엔 엉뚱한 작품 러닝타임으로 답하던 것 수정)
+    if (/intermission/.test(q) && /how\s*long|minutes?|length/.test(q)) {
+      if (work) {
+        const im = (SHOW_INFO[work.id] || {}).intermission;
+        return {text: im === '없음' ? `'${work.title}' has no intermission.`
+            : im ? `'${work.title}' has an intermission of ${im}.`
+            : `Intermission info for '${work.title}' is not listed on scene up.`,
+          cards: [aiWorkCard(work, im && im !== '없음' ? `intermission ${im}` : '')], chips: []};
+      }
+      return {text: 'Intermissions vary by show, usually around 15 to 20 minutes when there is one. Tell me a show title and I can check what is listed for it.',
+        cards: [], chips: ['shows this weekend', 'recommend a musical']};
     }
     return null;
   }
