@@ -3853,5 +3853,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "take-off-2009": {
   "gallery": [{"src": "assets/gallery-take-off-2009-1.jpg", "caption": "차헌태(하정우)가 나무에 매달린 스키 위에서 점프 자세를 연습하는 훈련 장면."}, {"src": "assets/gallery-take-off-2009-2.jpg", "caption": "헬멧을 쓰고 스키를 든 선수들이 빗속에서 훈련 차례를 기다리는 장면."}, {"src": "assets/gallery-take-off-2009-3.jpg", "caption": "스키점프 대표팀 선수들이 실내에서 팔을 들고 환호하며 기뻐하는 장면."}]
+ },
+ "great-battle-2018": {
+  "gallery": [{"src": "assets/gallery-great-battle-2018-1.jpg", "caption": "갑옷을 입은 양만춘이 불꽃이 튀는 성벽 위에서 병사들을 향해 외치는 장면."}, {"src": "assets/gallery-great-battle-2018-2.jpg", "caption": "추수지가 얼굴에 흙과 피를 묻힌 채 하늘을 향해 크게 외치는 장면."}, {"src": "assets/gallery-great-battle-2018-3.jpg", "caption": "농기구를 든 안시성의 백성들이 성을 지키기 위해 모여 먼 곳을 바라보는 장면."}]
+ },
+ "may-18-2007": {
+  "gallery": [{"src": "assets/gallery-may-18-2007-1.jpg", "caption": "박흥수가 주먹을 치켜든 시민군 앞에 서서 그들을 바라보는 장면."}, {"src": "assets/gallery-may-18-2007-2.jpg", "caption": "계엄군이 극장 앞 거리에서 붉은 옷을 입은 시민을 쫓고 쓰러진 사람을 끌고 가는 장면."}, {"src": "assets/gallery-may-18-2007-3.jpg", "caption": "버스 위에 오른 시민들이 태극기와 팻말을 들고 계엄군과 마주 서서 외치는 장면."}]
  }
 };
