@@ -3125,5 +3125,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "pan-2025": {
   "gallery": [{"src": "assets/gallery-pan-2025-1.jpg", "caption": "푸른 조명 아래 한복 차림의 이야기꾼들이 부채를 들고 신명나게 춤추는 장면"}, {"src": "assets/gallery-pan-2025-2.jpg", "caption": "이야기꾼들이 나무로 만든 인형극 무대 앞에 모여 인형을 조종하는 장면"}, {"src": "assets/gallery-pan-2025-3.jpg", "caption": "여섯 명의 이야기꾼이 책을 품에 안고 무대 위에 나란히 선 장면"}]
+ },
+ "dive-2026": {
+  "gallery": [{"src": "assets/gallery-dive-2026-1.jpg", "caption": "푸른 조명의 무대 위 여러 층에 인물들이 흩어져 앉고 서서 각자의 상실을 마주하는 장면"}, {"src": "assets/gallery-dive-2026-2.jpg", "caption": "물꾼 선율이 잠수 하네스를 차고 푸른 물속 영상 앞에서 양팔을 활짝 벌린 장면"}, {"src": "assets/gallery-dive-2026-3.jpg", "caption": "물결치는 영상과 푸른 조명으로 물에 잠긴 서울을 표현한 무대 전경"}]
+ },
+ "long-long-night-2024": {
+  "gallery": [{"src": "assets/gallery-long-long-night-2024-1.jpg", "caption": "배낭을 멘 어린 펭귄과 노든이 초록빛 무대에서 마주 보며 손을 잡고 웃는 장면"}, {"src": "assets/gallery-long-long-night-2024-2.jpg", "caption": "붉은 조명 아래 세 배우가 코뿔소의 뿔을 상징하는 소품을 서로 맞대는 장면"}, {"src": "assets/gallery-long-long-night-2024-3.jpg", "caption": "갈대밭 앞 푸른 무대에 쪼그려 앉아 펭귄 알을 상징하는 축구공을 품은 배우들의 장면"}]
+ },
+ "cherry-orchard-2024": {
+  "gallery": [{"src": "assets/gallery-cherry-orchard-2024-1.jpg", "caption": "투명한 2층 집 세트 전경과 등장인물들 — 2024 LG아트센터 사이먼 스톤 연출 공연 장면"}, {"src": "assets/gallery-cherry-orchard-2024-2.jpg", "caption": "계단 세트에 앉고 선 세 인물 — 2024 LG아트센터 사이먼 스톤 연출 공연 장면"}, {"src": "assets/gallery-cherry-orchard-2024-3.jpg", "caption": "유리벽을 사이에 두고 마주 앉은 두 인물 — 2024 LG아트센터 사이먼 스톤 연출 공연 장면"}]
+ },
+ "macbeth-2024": {
+  "gallery": [{"src": "assets/gallery-macbeth-2024-1.jpg", "caption": "피 묻은 손으로 절규하는 맥베스(황정민) — 2024 국립극장 해오름 공연 장면"}, {"src": "assets/gallery-macbeth-2024-2.jpg", "caption": "왕좌에 앉은 맥베스와 곁에 선 맥베스 부인 — 2024 국립극장 해오름 공연 장면"}, {"src": "assets/gallery-macbeth-2024-3.jpg", "caption": "붉은 조명 아래 마녀들과 마주한 맥베스 — 2024 국립극장 해오름 공연 장면"}]
+ },
+ "othello-2023": {
+  "gallery": [{"src": "assets/gallery-othello-2023-1.jpg", "caption": "오셀로와 이아고의 대면 — 2023 예술의전당 CJ토월극장 공연 장면"}, {"src": "assets/gallery-othello-2023-2.jpg", "caption": "오셀로(박호산)와 데스데모나(이설) — 2023 예술의전당 CJ토월극장 공연 장면"}, {"src": "assets/gallery-othello-2023-3.jpg", "caption": "오셀로 역 박호산·유태웅 — 2023 예술의전당 CJ토월극장 공연 장면"}]
+ },
+ "the-father-2024": {
+  "gallery": [{"src": "assets/gallery-the-father-2024-1.jpg", "caption": "앙드레(전무송)와 안느(전현아)의 포옹 — 2023 세종문화회관 S씨어터 공연 장면"}, {"src": "assets/gallery-the-father-2024-2.jpg", "caption": "앉아 있는 앙드레(전무송)와 그를 지켜보는 가족들 — 2023 세종문화회관 S씨어터 공연 장면"}, {"src": "assets/gallery-the-father-2024-3.jpg", "caption": "무대 위 앙드레(전무송)와 안느(전현아) — 2023 세종문화회관 S씨어터 공연 장면"}]
  }
 };
