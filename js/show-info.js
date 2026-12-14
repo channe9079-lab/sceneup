@@ -3675,5 +3675,29 @@ window.SCENEUP_SHOW_INFO = {
  },
  "the-wailing-2016": {
   "gallery": [{"src": "assets/gallery-the-wailing-2016-1.jpg", "caption": "검은 개 곁에 쪼그려 앉아 이쪽을 바라보는 외지인의 장면이에요."}, {"src": "assets/gallery-the-wailing-2016-2.jpg", "caption": "한옥 마당에서 종구와 무속인 일광이 마주 선 장면이에요."}, {"src": "assets/gallery-the-wailing-2016-3.jpg", "caption": "불길이 솟는 마당에서 일광이 굿을 벌이는 장면이에요."}]
+ },
+ "the-chaser-2008": {
+  "gallery": [{"src": "assets/gallery-the-chaser-2008-1.jpg", "caption": "모자와 선글라스를 쓴 남자가 상품 진열대 앞에 서 있는 장면이에요."}, {"src": "assets/gallery-the-chaser-2008-2.jpg", "caption": "밤에 차 안에 앉은 남자의 얼굴이 창에 비치는 장면이에요."}, {"src": "assets/gallery-the-chaser-2008-3.jpg", "caption": "줄무늬 셔츠를 입은 남자가 책상에 손을 모으고 맞은편 사람을 바라보는 장면이에요."}]
+ },
+ "the-outlaws-2017": {
+  "gallery": [{"src": "assets/gallery-the-outlaws-2017-1.jpg", "caption": "밤 시장 골목에서 검은 가죽 재킷을 입은 남자가 서 있는 장면이에요."}, {"src": "assets/gallery-the-outlaws-2017-2.jpg", "caption": "타일 벽 옆에서 긴 머리의 남자가 몸을 기울여 바라보는 장면이에요."}, {"src": "assets/gallery-the-outlaws-2017-3.jpg", "caption": "네온 간판이 가득한 밤거리를 검은 옷의 남성 무리가 걸어오는 장면이에요."}]
+ },
+ "exit-2019": {
+  "gallery": [{"src": "assets/gallery-exit-2019-1.jpg", "caption": "연회장에서 쓰러진 여성을 사이에 두고 두 사람이 놀란 표정으로 바라보는 장면이에요."}, {"src": "assets/gallery-exit-2019-2.jpg", "caption": "밤에 난간을 붙잡은 두 사람이 무언가를 가리키며 놀라는 장면이에요."}, {"src": "assets/gallery-exit-2019-3.jpg", "caption": "네온 간판 옆 건물 외벽에 손을 짚고 뒤를 돌아보는 여성의 장면이에요."}]
+ },
+ "violent-prosecutor-2016": {
+  "gallery": [{"src": "assets/gallery-violent-prosecutor-2016-1.jpg", "caption": "교도소 감방 안에서 침대에 앉은 남자와 마주 앉은 남자가 이야기를 나누는 장면이에요."}, {"src": "assets/gallery-violent-prosecutor-2016-2.jpg", "caption": "법정 피고인석에 앉은 남자가 서류를 펼쳐 두고 정면을 바라보는 장면이에요."}, {"src": "assets/gallery-violent-prosecutor-2016-3.jpg", "caption": "죄수복을 입은 두 남자가 나란히 서서 같은 방향을 바라보는 장면이에요."}]
+ },
+ "confidential-assignment-2017": {
+  "gallery": [{"src": "assets/gallery-confidential-assignment-2017-1.jpg", "caption": "골목에서 휴대전화를 귀에 대고 상대와 마주 선 남자가 긴장한 표정으로 통화하는 장면이에요."}, {"src": "assets/gallery-confidential-assignment-2017-2.jpg", "caption": "주차장의 차에 기대어 한 손을 주머니에 넣은 남자가 휴대전화로 통화하는 장면이에요."}, {"src": "assets/gallery-confidential-assignment-2017-3.jpg", "caption": "가죽 소파에 앉은 정장 차림의 남자가 맞은편 사람을 보며 옅게 미소 짓는 장면이에요."}]
+ },
+ "age-of-shadows-2016": {
+  "gallery": [{"src": "assets/gallery-age-of-shadows-2016-1.jpg", "caption": "어두운 부엌에 주저앉은 피 묻은 손의 남자가 총을 겨누며 정면을 노려보는 장면이에요."}, {"src": "assets/gallery-age-of-shadows-2016-2.jpg", "caption": "서류와 책이 쌓인 사무실 책상 뒤에 제복 차림의 남자가 두 손을 모으고 앉아 있는 장면이에요."}, {"src": "assets/gallery-age-of-shadows-2016-3.jpg", "caption": "가방을 든 정장 차림의 남자가 사진관 앞 거리에서 사람들 사이를 지나며 뒤를 돌아보는 장면이에요."}]
+ },
+ "exhuma-2024": {
+  "gallery": [{"src": "assets/gallery-exhuma-2024-1.jpg", "caption": "숲속 비석 앞에서 쪼그려 앉은 남자와 허리를 굽혀 들여다보는 남자가 긴장한 얼굴로 같은 곳을 바라보는 장면이에요."}, {"src": "assets/gallery-exhuma-2024-2.jpg", "caption": "푸른 한복 차림의 여자가 양손에 칼을 들고 옷자락을 휘날리며 굿판을 벌이는 장면이에요."}, {"src": "assets/gallery-exhuma-2024-3.jpg", "caption": "양팔에 경문이 새겨진 남자가 두 손을 모아 기도하듯 서 있는 장면이에요."}]
+ },
+ "the-roundup-2022": {
+  "gallery": [{"src": "assets/gallery-the-roundup-2022-1.jpg", "caption": "편의점 안에서 정장 차림의 남자가 달려드는 상대의 팔을 붙잡고 버티는 장면이에요."}, {"src": "assets/gallery-the-roundup-2022-2.jpg", "caption": "서류가 쌓인 사무실에서 팔짱을 낀 남자가 수갑을 찬 남자를 내려다보며 이야기하는 장면이에요."}, {"src": "assets/gallery-the-roundup-2022-3.jpg", "caption": "밤거리에서 붉은 재킷을 입은 남자가 주황빛 조명을 받으며 위를 올려다보고 웃는 장면이에요."}]
  }
 };
