@@ -2028,19 +2028,23 @@ body.splash-active{overflow:hidden}
 .splash-runway-line{position:absolute;left:0;right:0;top:26px;height:5px;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 46px,transparent 46px 86px)}
 .sceneup-splash.splash-in .splash-runway{opacity:1}
-.sceneup-splash.splash-in .splash-runway-line{animation:splashRunway 1.5s cubic-bezier(.3,.6,.4,1) both}
+.sceneup-splash.splash-in .splash-runway-line{animation:splashRunway 1.6s cubic-bezier(.42,.12,.28,1) both}
 @keyframes splashRunway{from{background-position:0 0}to{background-position:688px 0}}
 .splash-plane{position:absolute;left:50%;bottom:calc(15% + 26px);width:min(320px,68vw);
   pointer-events:none;opacity:0;will-change:transform,opacity;
-  transform:translate(38vw,0) scale(.92)}
-.sceneup-splash.splash-in .splash-plane{animation:splashTakeoff 1.6s cubic-bezier(.3,.55,.35,1) both}
+  transform:translate(46vw,0) scale(.94)}
+.sceneup-splash.splash-in .splash-plane{animation:splashTakeoff 1.6s cubic-bezier(.42,.12,.28,1) both}
 @keyframes splashTakeoff{
-  0%{opacity:0;transform:translate(38vw,0) scale(.92)}
-  14%{opacity:1}
-  42%{opacity:1;transform:translate(-6vw,-1.5vh) rotate(3deg) scale(.98)}
-  62%{opacity:1;transform:translate(-30vw,-16vh) rotate(11deg) scale(.9)}
-  100%{opacity:0;transform:translate(-62vw,-52vh) rotate(16deg) scale(.68)}
+  0%{opacity:0;transform:translate(46vw,0) rotate(0deg) scale(.94)}
+  12%{opacity:1;transform:translate(34vw,0) rotate(0deg) scale(.96)}
+  30%{opacity:1;transform:translate(14vw,0) rotate(0deg) scale(.98)}
+  46%{opacity:1;transform:translate(-2vw,-.8vh) rotate(-4deg) scale(1)}
+  64%{opacity:1;transform:translate(-21vw,-7vh) rotate(-10deg) scale(.96)}
+  82%{opacity:1;transform:translate(-42vw,-21vh) rotate(-14deg) scale(.86)}
+  100%{opacity:0;transform:translate(-64vw,-42vh) rotate(-16deg) scale(.72)}
 }
+.sceneup-splash.splash-in .splash-gear{animation:splashGear 1.6s ease both}
+@keyframes splashGear{0%,44%{opacity:1}62%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
   .sceneup-splash,.splash-glow,.splash-logo,.splash-tagline{transition:none}
   .splash-logo{opacity:1;transform:none;filter:none}
