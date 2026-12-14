@@ -2765,6 +2765,19 @@ fieldset.actor-customize-field{border:0;padding:0}
 .email-otp-input{text-align:center;font-size:28px;font-weight:800;letter-spacing:.42em;text-indent:.42em;padding:14px 10px}
 .email-otp-actions{margin-top:18px}
 .email-otp-actions .btn{min-height:48px}
+.signup-email-verify{display:grid;gap:12px;margin-top:-4px}
+.signup-email-verify[hidden]{display:none}
+.signup-email-verify-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.signup-email-verify-row .field-hint{margin:0;flex:1;min-width:min(240px,100%)}
+.signup-otp-entry{display:grid;gap:8px;padding:14px 16px;border:1px solid rgba(191,90,242,.35);border-radius:16px;background:rgba(191,90,242,.07)}
+.signup-otp-entry[hidden]{display:none}
+.signup-otp-row{display:flex;gap:10px;align-items:stretch}
+.signup-otp-input{flex:1;min-width:0;text-align:center;font-size:22px;font-weight:800;letter-spacing:.38em;text-indent:.38em}
+.signup-otp-row .btn{flex:none;min-height:48px}
+.signup-otp-sub{display:flex;gap:16px;flex-wrap:wrap}
+.signup-otp-entry .field-hint{margin:0}
+.signup-otp-done{margin:0;color:#7ee2a8;font-size:13.5px;font-weight:700}
+.signup-otp-done[hidden]{display:none}
 .auth-verify-resend{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6}
 .auth-verify-resend .consent-view{min-height:44px;padding:0 6px;font-size:13.5px}
 @media(max-width:560px){
