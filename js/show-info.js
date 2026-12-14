@@ -3329,5 +3329,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "werther-2025": {
   "gallery": [{"src": "assets/gallery-werther-2025-1.jpg", "caption": "꽃다발을 든 베르테르가 유리문 앞에 서서 롯데를 기다리는 장면"}, {"src": "assets/gallery-werther-2025-2.jpg", "caption": "하얀 드레스의 롯데가 소파에 앉아 편지를 읽는 장면"}, {"src": "assets/gallery-werther-2025-3.jpg", "caption": "꽃이 가득한 창가 무대에서 베르테르와 롯데가 무릎을 꿇고 손을 맞댄 장면"}]
+ },
+ "paganini-2026": {
+  "gallery": [{"src": "assets/gallery-paganini-2026-1.jpg", "caption": "푸른 연기 속에서 눈을 감고 바이올린을 연주하는 파가니니의 클로즈업"}, {"src": "assets/gallery-paganini-2026-2.jpg", "caption": "십자가를 든 수도사들에 둘러싸여 부러진 활을 손에 든 루치오 신부"}, {"src": "assets/gallery-paganini-2026-3.jpg", "caption": "붉은 조명과 철골 구조 무대 위 높은 발코니에서 연주하는 파가니니"}]
+ },
+ "secretly-greatly-2026": {
+  "gallery": [{"src": "assets/gallery-secretly-greatly-2026-1.jpg", "caption": "붉은 별 깃발 아래 2층 철골 무대에서 군복 앙상블이 군무를 펼치는 장면"}, {"src": "assets/gallery-secretly-greatly-2026-2.jpg", "caption": "달동네 골목 세트에서 초록 트레이닝복의 원류환과 동료들이 수건을 당기며 장난치는 장면"}, {"src": "assets/gallery-secretly-greatly-2026-3.jpg", "caption": "붉은 조명 아래 달동네 세트 앞에서 군복 앙상블이 일렬로 선 군무 장면"}]
+ },
+ "arirang-2015": {
+  "gallery": [{"src": "assets/gallery-arirang-2015-1.jpg", "caption": "LED 배경 앞에서 한복 차림의 두 인물이 손을 맞잡고 환하게 웃는 장면"}, {"src": "assets/gallery-arirang-2015-2.jpg", "caption": "격자 무대 앞에서 무릎 꿇고 머리를 감싸 쥔 인물과 뒤에서 의자를 치켜든 인물"}, {"src": "assets/gallery-arirang-2015-3.jpg", "caption": "붉은 천을 휘날리며 격렬한 군무를 펼치는 앙상블"}]
+ },
+ "cinderella-2015": {
+  "gallery": [{"src": "assets/gallery-cinderella-2015-1.jpg", "caption": "푸른 드레스의 앙상블 사이에서 손을 잡고 춤추는 신데렐라와 크리스토퍼 왕자"}, {"src": "assets/gallery-cinderella-2015-2.jpg", "caption": "별빛이 빛나는 무도회장에서 왈츠를 추는 윤하 신데렐라와 엄기준 왕자"}, {"src": "assets/gallery-cinderella-2015-3.jpg", "caption": "책을 들고 백성들 앞에 선 크리스토퍼 왕자 양요섭"}]
  }
 };
