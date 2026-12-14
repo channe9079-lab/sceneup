@@ -1,11 +1,14 @@
 /* 씬업 service worker
  * 목적: PWA 설치 요건 충족 + 오프라인 최소 대응.
- * 원칙: 사이트가 자주 갱신되므로 HTML/JS/CSS는 network-first로 항상 최신을 먼저 받는다.
+ * 원칙: 사이트가 자주 갱신되므로 HTML/JS/CSS는 HTTP 캐시까지 우회해
+ *       (cache:'no-store') 항상 최신을 먼저 받는다. 새로고침하면 최신
+ *       HTML/JS/CSS 조합을 확실히 가져오고, 옛 캐시는 오프라인 폴백으로만 쓴다.
  *       회원·개인 데이터(Supabase 등 외부 출처, POST)는 절대 캐시하지 않는다.
  */
 'use strict';
 
-var CACHE = 'sceneup-v2';
+// 캐시 이름이 바뀌면 activate에서 옛 캐시를 전부 지운다.
+var CACHE = 'sceneup-v3';
 var OFFLINE_URL = '/offline.html';
 var PRECACHE = [OFFLINE_URL, '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png'];
 
@@ -13,9 +16,14 @@ self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE)
       .then(function (cache) {
-        // 일부 파일이 아직 배포 전이어도 설치 전체가 실패하지 않게 개별 캐시
+        // 일부 파일이 아직 배포 전이어도 설치 전체가 실패하지 않게 개별 캐시.
+        // HTTP 캐시에 남은 옛 파일이 아니라 최신 파일을 받는다.
         return Promise.all(PRECACHE.map(function (url) {
-          return cache.add(url).catch(function () {});
+          return fetch(url, { cache: 'no-store' })
+            .then(function (response) {
+              if (response && response.ok) return cache.put(url, response);
+            })
+            .catch(function () {});
         }));
       })
       .then(function () { return self.skipWaiting(); })
@@ -31,6 +39,16 @@ self.addEventListener('activate', function (event) {
     }).then(function () { return self.clients.claim(); })
   );
 });
+
+// HTTP 캐시를 우회해 네트워크에서 최신 응답을 받는다.
+// cache:'no-store'를 모르는 옛 브라우저에서는 일반 fetch로 폴백한다.
+function fetchFresh(request) {
+  try {
+    return fetch(request, { cache: 'no-store' });
+  } catch (e) {
+    return fetch(request);
+  }
+}
 
 self.addEventListener('fetch', function (event) {
   var request = event.request;
@@ -62,14 +80,25 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // HTML/JS/CSS/기타: network-first, 실패 시 캐시, 그래도 없으면 오프라인 페이지
+  // HTML/JS/CSS/기타: HTTP 캐시 우회 network-first.
+  // 네트워크가 실패하거나 배포 중 404/5xx면 캐시로 폴백하고,
+  // 그래도 없으면 오프라인 페이지를 보여준다.
   event.respondWith(
-    fetch(request).then(function (response) {
+    fetchFresh(request).then(function (response) {
       if (response && response.ok) {
         var copy = response.clone();
         caches.open(CACHE).then(function (cache) { cache.put(request, copy); });
+        return response;
       }
-      return response;
+      return caches.match(request).then(function (cached) {
+        if (cached) return cached;
+        if (request.mode === 'navigate') {
+          return caches.match(OFFLINE_URL).then(function (offline) {
+            return offline || response;
+          });
+        }
+        return response;
+      });
     }).catch(function () {
       return caches.match(request).then(function (cached) {
         if (cached) return cached;
