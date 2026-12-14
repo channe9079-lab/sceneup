@@ -2751,6 +2751,10 @@ fieldset.actor-customize-field{border:0;padding:0}
 .actor-claim-actions{margin-top:18px}
 .actor-claim-actions .btn,.email-verify-card .btn{min-height:48px}
 .email-verify-card{width:min(520px,100%);text-align:center;padding:42px 38px}
+.email-otp-field{max-width:280px;margin:22px auto 4px;text-align:left}
+.email-otp-input{text-align:center;font-size:28px;font-weight:800;letter-spacing:.42em;text-indent:.42em;padding:14px 10px}
+.email-otp-actions{margin-top:18px}
+.email-otp-actions .btn{min-height:48px}
 .auth-verify-resend{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6}
 .auth-verify-resend .consent-view{min-height:44px;padding:0 6px;font-size:13.5px}
 @media(max-width:560px){
@@ -4033,19 +4037,39 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
 .group-card-action{margin-left:auto}
 
 /* ---------- 마이페이지 기록 묶음 (2026-12-14) ----------
-   외부 예매 기록·관람 기록·내가 남긴 후기는 본문 열에서 빼서
-   왼쪽 메뉴 아래, 셸 전체 너비의 별도 섹션으로 쌓습니다.
-   좁은 메뉴 칸(190px)에 넣으면 관람 폼·티켓이 찌그러지므로
-   너비는 살리고 위치만 아래로 분리합니다. */
-.mypage-records{grid-column:1/-1;display:grid;gap:22px;min-width:0}
-.mypage-records>.panel{margin:0;min-width:0;scroll-margin-top:110px}
+   외부 예매 기록·관람 기록·내가 남긴 후기는 .mypage-shell 아래 별도
+   섹션이되, 너비·정렬은 본문 열(.mypage-content)과 똑같이 맞춥니다.
+   셸 그리드가 190px 메뉴 열 + 22px 간격 + 본문 열이므로, 기록 묶음을
+   212px 들여쓰면 왼쪽 sticky 메뉴와 가로로 전혀 겹치지 않고 패널
+   왼쪽·오른쪽 끝이 위 본문 패널들과 한 줄로 맞습니다. 전체 너비로
+   깔면 메뉴 아래까지 패널이 넓어져 사이즈가 틀려 보이고, 반투명
+   sticky 메뉴가 스크롤 중 패널 제목 위로 겹쳐 보입니다. */
+.mypage-records{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;
+  width:calc(100% - 212px);max-width:calc(100% - 212px);min-width:0;
+  margin:22px 0 0 212px;clear:both}
+/* 왼쪽 메뉴는 화면보다 길어지지 않게 제한하고, 배경을 불투명하게 해
+   스크롤 중 아래 내용이 비쳐 겹쳐 보이지 않게 합니다. */
+.mypage-side-menu{max-height:calc(100dvh - 112px);overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-width:thin;background:var(--panel)}
+.mypage-records>.panel{margin:0;width:100%;max-width:100%;min-width:0;
+  position:static;scroll-margin-top:110px}
+.mypage-records .panel-head{min-width:0}
+.mypage-records .panel-head h2{min-width:0;overflow-wrap:break-word;word-break:keep-all}
+.mypage-records .panel-note{overflow-wrap:break-word;word-break:keep-all}
 .mypage-records .empty-state{min-height:168px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center}
-.mypage-records .empty-state p{margin-bottom:16px}
+  align-items:center;justify-content:center;min-width:0;text-align:center}
+.mypage-records .empty-state p{margin-bottom:16px;overflow-wrap:break-word;word-break:keep-all}
 .mypage-record-menu-item{margin-left:10px;min-height:44px;font-size:14px}
+/* 찜 등 비로그인 안내 모달: 그냥 보기·로그인·회원가입 3버튼 */
+.auth-prompt-actions{grid-template-columns:1fr 1fr 1fr}
 @media(max-width:880px){
-  /* 모바일: 메뉴는 가로 스크롤, 기록 묶음은 본문 아래로 자연스럽게 쌓임 */
-  .mypage-records{grid-column:auto;gap:18px}
+  /* 모바일: 셸이 1열이라 메뉴는 가로 스크롤, 기록 묶음은 들여쓰기 없이
+     본문과 같은 전체 너비로 쌓임 */
+  .mypage-records{gap:18px;width:100%;max-width:100%;margin:18px 0 0}
   .mypage-records>.panel{scroll-margin-top:calc(122px + env(safe-area-inset-top))}
   .mypage-record-menu-item{margin-left:0}
+  .mypage-side-menu{max-height:none;overflow-y:hidden}
+}
+@media(max-width:520px){
+  .auth-prompt-actions{grid-template-columns:1fr}
 }
