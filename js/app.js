@@ -9647,7 +9647,7 @@ ${parts}
   // (schema-social.sql)이 원본입니다. 테이블이 아직 없거나 연결이 끊기면
   // "준비 중" 안내로 우아하게 폴백하고 페이지는 깨지지 않습니다.
   // 친구 추가는 이메일로만 하며, 상대 이메일은 화면에 노출하지 않습니다.
-  let socialState = {friends:[], friendsLoaded:false, friendsUnavailable:false,
+  let socialState = {friends:[], friendsLoaded:false, friendsUnavailable:false, friendsFor:null, friendsTimer:null,
     chatWith:null, chatName:'', messages:[], chatTimer:null,
     casting:[], castingLoaded:false, castingUnavailable:false,
     myApplications:new Set(), applicants:{}, showCastingForm:false};
@@ -9674,6 +9674,7 @@ ${parts}
   // ----- 친구 -----
   async function loadFriends() {
     if (!dbLoggedIn() || !DB.client) { socialState.friendsUnavailable = true; return false; }
+    socialState.friendsFor = dbUserId();
     try {
       const {data, error} = await DB.client.rpc('my_friends');
       if (error) { socialState.friendsUnavailable = true; return false; }
@@ -9805,8 +9806,21 @@ ${parts}
   }
   function bindFriendsPanel(root) {
     if (!$('#friendsPanel', root)) return;
-    if (!socialState.friendsLoaded && !socialState.friendsUnavailable) {
+    // 계정이 바뀌었거나 아직 못 불러왔으면 다시 불러옵니다. 받은 요청이
+    // 새로 와도 보이도록 마이페이지에 있는 동안 주기적으로 갱신합니다.
+    if (!socialState.friendsLoaded || socialState.friendsFor !== dbUserId()) {
+      socialState.friendsLoaded = false;
       loadFriends().then(() => { if (page === 'mypage') renderMypage(); });
+    }
+    if (!socialState.friendsTimer) {
+      socialState.friendsTimer = setInterval(async () => {
+        if (page !== 'mypage' || document.hidden || !dbLoggedIn()) return;
+        const before = JSON.stringify(socialState.friends.map(f => [f.request_id, f.status, f.direction]));
+        if (await loadFriends()) {
+          const after = JSON.stringify(socialState.friends.map(f => [f.request_id, f.status, f.direction]));
+          if (before !== after) renderMypage();
+        }
+      }, 8000);
     }
     $('#friendAddForm', root)?.addEventListener('submit', async e => {
       e.preventDefault();
