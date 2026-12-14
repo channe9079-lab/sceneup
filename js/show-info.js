@@ -3459,5 +3459,35 @@ window.SCENEUP_SHOW_INFO = {
  },
  "four-minutes-2021": {
   "gallery": [{"src": "assets/gallery-four-minutes-2021-1.jpg", "caption": "어두운 무대 스포트라이트 아래 제니가 그랜드피아노에 기대어 연주하는 장면이에요."}, {"src": "assets/gallery-four-minutes-2021-2.jpg", "caption": "그랜드피아노 앞에서 쓰러진 제니 곁에 크뤼거가 앉아 있는 장면이에요."}, {"src": "assets/gallery-four-minutes-2021-3.jpg", "caption": "창살 모양 빛을 배경으로 제니가 힘차게 노래하는 장면이에요."}]
+ },
+ "gone-tomorrow-2026": {
+  "gallery": [{"src": "assets/gallery-gone-tomorrow-2026-1.jpg", "caption": "성곽 그림이 비치는 무대에서 두 인물이 마주 서고 양옆 무용수들이 부채를 들어 춤추는 장면이에요."}, {"src": "assets/gallery-gone-tomorrow-2026-2.jpg", "caption": "흰 곤룡포를 입은 고종이 두 팔을 벌리고 서서 노래하는 장면이에요."}, {"src": "assets/gallery-gone-tomorrow-2026-3.jpg", "caption": "푸른 조명 아래 흰 옷의 인물이 가운데 서고 앙상블이 양옆에 웅크려 있는 장면이에요."}]
+ },
+ "midnight-antlers-2026": {
+  "gallery": [{"src": "assets/gallery-midnight-antlers-2026-1.jpg", "caption": "거대한 사슴뿔 장식 뒤 이층 난간에서 비지터가 창을 등지고 서 있는 장면이에요."}, {"src": "assets/gallery-midnight-antlers-2026-2.jpg", "caption": "사슴뿔 아래 거실에서 우먼과 맨이 소파에 앉은 비지터를 바라보는 장면이에요."}, {"src": "assets/gallery-midnight-antlers-2026-3.jpg", "caption": "푸른 조명 아래 비지터가 부부 사이에 서고 멀티플레이어들이 양옆 바닥에 앉아 있는 장면이에요."}]
+ },
+ "merchant-of-venice-2026": {
+  "gallery": [{"src": "assets/gallery-merchant-of-venice-2026-1.jpg", "caption": "지팡이를 쥔 샤일록이 분노에 찬 표정으로 외치는 장면이에요."}, {"src": "assets/gallery-merchant-of-venice-2026-2.jpg", "caption": "법정에서 샤일록이 변론하고 뒤편 높은 자리에서 베니스 공작이 지켜보는 장면이에요."}, {"src": "assets/gallery-merchant-of-venice-2026-3.jpg", "caption": "화려한 망토를 두른 배우들이 베니스의 카니발처럼 춤추는 오프닝 장면이에요."}]
+ },
+ "uncle-vanya-2026": {
+  "gallery": [{"src": "assets/gallery-uncle-vanya-2026-1.jpg", "caption": "분노한 바냐가 손가락질하며 소리치고 소냐와 가족이 그를 말리는 장면이에요."}, {"src": "assets/gallery-uncle-vanya-2026-2.jpg", "caption": "장미 꽃다발을 든 여인이 단 위에 선 바냐를 올려다보는 장면이에요."}, {"src": "assets/gallery-uncle-vanya-2026-3.jpg", "caption": "가방을 끌어안은 소냐와 아스트로프가 어두운 무대에서 마주 선 장면이에요."}]
+ },
+ "bangya-2026": {
+  "gallery": [{"src": "assets/gallery-bangya-2026-1.jpg", "caption": "낡은 외투를 입은 빵야가 장총을 겨누며 긴장한 표정으로 바라보는 장면이에요."}, {"src": "assets/gallery-bangya-2026-2.jpg", "caption": "나나가 상자에서 꺼낸 장총 빵야를 두 손으로 조심스럽게 살펴보는 장면이에요."}, {"src": "assets/gallery-bangya-2026-3.jpg", "caption": "빵야가 어두운 무대에서 한쪽 팔을 뻗으며 자신의 이야기를 들려주는 장면이에요."}]
+ },
+ "the-last-man-2026": {
+  "gallery": [{"src": "assets/gallery-the-last-man-2026-1.jpg", "caption": "생존자가 고깔모자를 쓴 곰 인형 존버 옆에 앉아 위를 올려다보는 장면이에요."}, {"src": "assets/gallery-the-last-man-2026-2.jpg", "caption": "푸른 조명 아래 생존자가 책상에 앉아 무전기를 곁에 두고 생각에 잠긴 장면이에요."}, {"src": "assets/gallery-the-last-man-2026-3.jpg", "caption": "생존자가 침대맡에 앉아 곰 인형 존버와 머그잔을 안고 있는 장면이에요."}]
+ },
+ "line2-tenant-2019": {
+  "gallery": [{"src": "assets/gallery-line2-tenant-2019-1.jpg", "caption": "지하철 객실 무대 앞에서 세입자 네 명이 놀란 표정으로 서로에게 매달리는 장면이에요."}, {"src": "assets/gallery-line2-tenant-2019-2.jpg", "caption": "지하철 좌석에 앉은 호선과 역삼이 막걸리병을 맞부딪치며 건배하는 장면이에요."}, {"src": "assets/gallery-line2-tenant-2019-3.jpg", "caption": "방배와 역삼이 지하철 무대에서 손을 들고 춤추고, 호선이 앉아서 박수치는 장면이에요."}]
+ },
+ "someday-2023": {
+  "gallery": [{"src": "assets/gallery-someday-2023-1.jpg", "caption": "푸른 조명 아래 'SOMEDAY' 네온사인 앞에서 배우가 두 손을 머리 위로 모아 노래하는 장면이에요."}, {"src": "assets/gallery-someday-2023-2.jpg", "caption": "키보드 앞에 앉은 이암이 생각에 잠기고, 뒤편 바에 앉은 배우가 노래하는 장면이에요."}, {"src": "assets/gallery-someday-2023-3.jpg", "caption": "초록 조명이 비치는 썸데이 바 무대에서 다섯 배우가 함께 노래하는 장면이에요."}]
+ },
+ "notre-dame-de-paris-2024": {
+  "gallery": [{"src": "assets/gallery-notre-dame-de-paris-2024-1.jpg", "caption": "보랏빛 성당 벽 앞에서 댄서들이 대형 종에 매달려 흔들리고, 아래에서 앙상블이 춤추는 '성당의 종들' 장면이에요."}, {"src": "assets/gallery-notre-dame-de-paris-2024-2.jpg", "caption": "붉은 옷의 콰지모도(정성화)가 바닥에 누운 에스메랄다 곁에서 두 손을 들고 절규하듯 노래하는 장면이에요."}, {"src": "assets/gallery-notre-dame-de-paris-2024-3.jpg", "caption": "분홍빛 조명의 발다무르 카바레에서 그랭구와르(노윤)가 무릎을 꿇고 춤추는 여인을 향해 손을 뻗는 장면이에요."}]
+ },
+ "kinky-boots-2022": {
+  "gallery": [{"src": "assets/gallery-kinky-boots-2022-1.jpg", "caption": "파란 드레스의 롤라(최재림)와 엔젤들이 각양각색 부츠 디자인 그림을 머리 위로 들어 올리며 노래하는 장면이에요."}, {"src": "assets/gallery-kinky-boots-2022-2.jpg", "caption": "붉은 커튼과 반짝이는 조명 앞에서 전 출연진이 두 팔을 벌리고 '레이즈 유 업'을 부르는 피날레 장면이에요."}, {"src": "assets/gallery-kinky-boots-2022-3.jpg", "caption": "찰리(이석훈)가 완성된 빨간 롱부츠 한 켤레를 양어깨에 걸치고 활짝 웃는 장면이에요."}]
  }
 };
