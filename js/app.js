@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612142500';
+  const SCENEUP_BUILD = '202612142600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -186,6 +186,11 @@
     '전체':['All','すべて'], '현재 공연 중':['Now playing','公演中'], '공연·개봉 예정':['Upcoming','公演・公開予定'],
     '종료된 공연':['Ended','終了した公演'], '인기순':['Popular','人気順'], '최신순':['Newest','新着順'], '조회순':['Most viewed','閲覧順'],
     '전체 장르':['All genres','全ジャンル'], '세분 장르 전체':['All sub-genres','すべてのサブジャンル'],
+    '지금 인기 있는 공연':['Popular shows right now','今人気の公演'],
+    '곧 시작하는 공연':['Opening soon','まもなく開幕する公演'],
+    '예매율 높은 영화':['Movies with the highest booking rate','予約率の高い映画'],
+    '지금 인기 있는':['Popular now','今人気の'], '곧 시작하는':['Coming soon','まもなく始まる'],
+    '전체 보기':['See all','すべて見る'], '기타 공연':['Other shows','その他の公演'],
     '남자 배우':['Male actors','男性俳優'], '여자 배우':['Female actors','女性俳優'],
     '대학생 배우':['Student actors','大学生俳優'], '♥ 최애 배우':['♥ Favorite actors','♥ お気に入り俳優'],
     '배우 더 보기':['Show more actors','俳優をもっと見る'], '당신의 최애는 누구인가요?':['Who is your favorite?','あなたのお気に入りは誰ですか？'],
@@ -7595,6 +7600,108 @@
       selectGenre(currentGenre, false, true);
     }));
   }
+
+  // 넷플릭스식 장르 행: 분류별 가로 행 + 마우스 드래그(관성)·터치 스와이프.
+  // 전체 장르에서는 인기 공연/곧 시작/예매율 영화/장르별 행(행당 30개, 전체 보기로 진입),
+  // 특정 장르·세분 장르에서는 인기/곧 시작 행 + 유형별(뮤지컬·연극·영화) 행에 전부 담습니다.
+  let genreRowsSignature = '';
+  function genreRowHTML(row, favSet, views) {
+    const title = row.titleParts.map(part => `<span>${esc(part)}</span>`).join(' ');
+    const arrow = dir => `<button type="button" class="genre-row-arrow genre-row-${dir < 0 ? 'prev' : 'next'}"
+      data-row-scroll="${dir}" aria-label="${dir < 0 ? '이전' : '다음'} 작품 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg></button>`;
+    return `<section class="genre-row" data-genre-row="${esc(row.key)}">
+      <div class="genre-row-head"><h3>${title}</h3>${row.copy ? `<span class="genre-row-copy">${esc(row.copy)}</span>` : ''}
+        <span class="genre-row-count">${row.total}개의 작품</span>
+        ${row.moreGenre ? `<button type="button" class="genre-row-more" data-genre-more="${esc(row.moreGenre)}">전체 보기 <span aria-hidden="true">›</span></button>` : ''}
+      </div>
+      <div class="genre-row-viewport">
+        <div class="genre-row-track" data-no-page-swipe tabindex="0"
+          aria-label="${esc(row.titleParts.join(' '))} 작품 목록, 옆으로 끌어서 넘길 수 있어요">${row.items.map(w => showCard(w, false, {showViews:true, favSet, views})).join('')}</div>
+        ${arrow(-1)}${arrow(1)}
+      </div>
+    </section>`;
+  }
+  function bindGenreRows(root) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    $$('.genre-row', root).forEach(rowEl => {
+      const track = $('.genre-row-track', rowEl);
+      const viewport = $('.genre-row-viewport', rowEl);
+      if (!track || !viewport || track.dataset.boundRow) return;
+      track.dataset.boundRow = '1';
+      const syncArrows = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        viewport.classList.toggle('can-prev', track.scrollLeft > 8);
+        viewport.classList.toggle('can-next', track.scrollLeft < max - 8);
+      };
+      let arrowRaf = 0;
+      track.addEventListener('scroll', () => {
+        if (arrowRaf) return;
+        arrowRaf = requestAnimationFrame(() => { arrowRaf = 0; syncArrows(); });
+      }, {passive: true});
+      requestAnimationFrame(syncArrows);
+      $$('[data-row-scroll]', rowEl).forEach(btn => btn.addEventListener('click', () => {
+        track.scrollBy({left: Number(btn.dataset.rowScroll) * track.clientWidth * 0.85,
+          behavior: reduced.matches ? 'auto' : 'smooth'});
+      }));
+      // 마우스로 잡아서 끌기 (터치는 기본 가로 스크롤 그대로)
+      let down = false, moved = false, startX = 0, startScroll = 0;
+      let lastX = 0, lastTime = 0, velocity = 0, inertiaRaf = 0, suppressUntil = 0;
+      const stopInertia = () => { if (inertiaRaf) cancelAnimationFrame(inertiaRaf); inertiaRaf = 0; };
+      track.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'touch' || (e.button !== undefined && e.button !== 0)) return;
+        stopInertia();
+        down = true; moved = false; velocity = 0;
+        startX = lastX = e.clientX; startScroll = track.scrollLeft; lastTime = performance.now();
+      });
+      track.addEventListener('pointermove', e => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) <= 6) return;
+        if (!moved) {
+          moved = true;
+          track.classList.add('dragging');
+          try { track.setPointerCapture(e.pointerId); } catch {}
+        }
+        const now = performance.now();
+        velocity = -(e.clientX - lastX) / Math.max(now - lastTime, 1); // px/ms, 스크롤 방향
+        lastX = e.clientX; lastTime = now;
+        track.scrollLeft = startScroll - dx;
+      });
+      const endDrag = () => {
+        if (!down) return;
+        down = false;
+        track.classList.remove('dragging');
+        if (!moved) return;
+        moved = false;
+        suppressUntil = Date.now() + 400;
+        if (performance.now() - lastTime > 80) velocity = 0; // 멈췄다 놓으면 관성 없음
+        if (reduced.matches || Math.abs(velocity) < 0.08) return;
+        let v = velocity, prev = performance.now();
+        const step = now => {
+          const dt = Math.min(now - prev, 32); prev = now;
+          track.scrollLeft += v * dt;
+          v *= Math.pow(0.94, dt / 16.7);
+          const max = track.scrollWidth - track.clientWidth;
+          if (Math.abs(v) > 0.02 && track.scrollLeft > 0 && track.scrollLeft < max) {
+            inertiaRaf = requestAnimationFrame(step);
+          } else inertiaRaf = 0;
+        };
+        inertiaRaf = requestAnimationFrame(step);
+      };
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+      track.addEventListener('pointerleave', () => { if (down && !moved) down = false; });
+      track.addEventListener('dragstart', e => e.preventDefault());
+      // 드래그 직후 카드·찜 클릭이 같이 눌리지 않게 한 번 막습니다.
+      track.addEventListener('click', e => {
+        if (Date.now() >= suppressUntil) return;
+        e.preventDefault(); e.stopPropagation();
+      }, true);
+    });
+    $$('[data-genre-more]', root).forEach(btn =>
+      btn.addEventListener('click', () => selectGenre(btn.dataset.genreMore, true)));
+  }
   function renderGenreShows(id) {
     renderSubGenreChips(id);
     const all = [...DATA.shows, ...MOVIES]
@@ -7619,9 +7726,69 @@
     const sortText = {popular:'인기순', latest:'최신순', views:'조회순'}[genreSort];
     const subName = subGenreById(currentSubGenre)?.name;
     $('#genreCount').textContent = `${subName ? subName + ' · ' : ''}${genreYearFilter==='all'?'':genreYearFilter+'년 · '}${statusText} ${list.length}개의 작품 · ${sortText}`;
-    $('#genreGrid').innerHTML = list.length ? list.map(s=>showCard(s,false,{showViews:true,favSet,views})).join('')
-      : `<div class="empty genre-empty"><strong>${statusText} 작품이 없습니다.</strong><span>다른 연도, 상태나 장르를 선택해보세요.</span></div>`;
-    bindShowCards($('#genreGrid'));
+    const grid = $('#genreGrid');
+    if (!list.length) {
+      genreRowsSignature = '';
+      grid.innerHTML = `<div class="empty genre-empty"><strong>${statusText} 작품이 없습니다.</strong><span>다른 연도, 상태나 장르를 선택해보세요.</span></div>`;
+      return;
+    }
+    const byPopularity = arr => [...arr].sort((a,b) => popularity(b) - popularity(a) || startTime(b) - startTime(a));
+    const upcomingOf = arr => arr.filter(w => workStatus(w) === 'upcoming')
+      .sort((a,b) => (startTime(a) || Infinity) - (startTime(b) || Infinity));
+    const ROW_LIMIT = 30;
+    const rows = [];
+    const pushRow = (key, titleParts, items, total = items.length, moreGenre = '', copy = '') => {
+      if (items.length) rows.push({key, titleParts, items, total, moreGenre, copy});
+    };
+    if (id === 'all' && !currentSubGenre) {
+      const shows = list.filter(w => !w.isMovie);
+      const movies = list.filter(w => w.isMovie);
+      const upcomingShows = upcomingOf(shows);
+      pushRow('popular-shows', ['지금 인기 있는 공연'], byPopularity(shows).slice(0, ROW_LIMIT), undefined, '', '순위 높은 공연부터');
+      pushRow('upcoming-shows', ['곧 시작하는 공연'], upcomingShows.slice(0, ROW_LIMIT), undefined, '', '개막이 가까운 순');
+      // 영화 rating은 예매율입니다. 근거 있는 작품이 충분할 때만 예매율 행을 만들고,
+      // 적으면(현재 2편) 최근 개봉 순 영화 행으로 대체합니다. 수치를 지어내지 않습니다.
+      const ratedMovies = movies.filter(w => Number(w.rating) > 0)
+        .sort((a,b) => Number(b.rating) - Number(a.rating));
+      if (ratedMovies.length >= 8) {
+        pushRow('movie-booking-rate', ['예매율 높은 영화'], ratedMovies.slice(0, ROW_LIMIT), undefined, '', '영화 예매율 기준');
+      } else {
+        const recentMovies = [...movies].sort((a,b) => startTime(b) - startTime(a));
+        pushRow('movies', ['영화'], recentMovies.slice(0, ROW_LIMIT), undefined, '', '최근 개봉·개봉 예정 순');
+      }
+      DATA.genres.forEach(g => {
+        const items = list.filter(w => w.genre === g.id);
+        pushRow('genre-' + g.id, [g.name], items.slice(0, ROW_LIMIT), items.length, g.id, g.copy);
+      });
+    } else {
+      const label = subName || genreById(id).name;
+      const upcoming = upcomingOf(list);
+      pushRow('popular', ['지금 인기 있는', label], byPopularity(list).slice(0, ROW_LIMIT), undefined, '', '순위·예매율 높은 순');
+      pushRow('upcoming', ['곧 시작하는', label], upcoming.slice(0, ROW_LIMIT), undefined, '', '시작이 가까운 순');
+      ['뮤지컬', '연극', '영화'].forEach(type => {
+        pushRow('type-' + type, [label, type], list.filter(w => w.type === type));
+      });
+      pushRow('type-etc', [label, '기타 공연'],
+        list.filter(w => !['뮤지컬', '연극', '영화'].includes(w.type)));
+    }
+    // 찜 토글 같은 재렌더에서는 행 스크롤 위치를 유지하고, 필터가 바뀌면 처음부터 봅니다.
+    const signature = [id, currentSubGenre, genreStatusFilter, genreYearFilter, genreSort].join('|');
+    const savedScroll = {};
+    if (signature === genreRowsSignature) {
+      $$('.genre-row', grid).forEach(el => {
+        const t = $('.genre-row-track', el);
+        if (t) savedScroll[el.dataset.genreRow] = t.scrollLeft;
+      });
+    }
+    genreRowsSignature = signature;
+    grid.innerHTML = rows.map(row => genreRowHTML(row, favSet, views)).join('');
+    bindShowCards(grid);
+    bindGenreRows(grid);
+    $$('.genre-row', grid).forEach(el => {
+      const t = $('.genre-row-track', el);
+      const left = savedScroll[el.dataset.genreRow];
+      if (t && left) t.scrollLeft = left;
+    });
   }
   let currentActor = location.hash.replace('#','') || (DATA.actors[0] && DATA.actors[0].id);
   if (!actorById(currentActor)) currentActor = DATA.actors[0].id;
