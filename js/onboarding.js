@@ -43,7 +43,7 @@
       eyebrow: 'Journey Log · 여정 기록',
       label: 'STUB · 탑승권 기록',
       title: '본 공연은 탑승권처럼 기록돼요',
-      body: '찜해두고, 관람한 공연은 티켓 스텁 모양으로 기록하고, 후기도 남길 수 있어요. 내 공연 여정이 마이페이지에 차곡차곡 쌓여요.'
+      body: '스탬프는 이렇게 찍혀요. 마이페이지에서 관람 기록을 남기거나, 예매한 공연이 관람 완료되면 씬업 여권에 도장처럼 하나씩 찍혀요. 본 작품마다 색이 다른 스탬프가 쌓여요.'
     },
     {
       image: 'assets/hero-frozen.jpg',
@@ -337,13 +337,19 @@
           var seat = document.createElement('div');
           seat.className = 'ob-seat';
           var isPicked = !!picked[s];
+          var row = Math.floor(s / 8);
+          var seatClass = row === 0 ? 'first' : row <= 2 ? 'business' : 'economy';
+          var classColor = seatClass === 'first' ? 'rgba(232,207,138,.4)'
+            : seatClass === 'business' ? 'rgba(96,165,250,.38)' : 'rgba(255,255,255,.13)';
+          var classBorder = seatClass === 'first' ? 'rgba(232,207,138,.85)'
+            : seatClass === 'business' ? 'rgba(147,197,253,.8)' : 'rgba(255,255,255,.18)';
           seat.textContent = isPicked ? '✓' : '';
-          seat.setAttribute('style', 'aspect-ratio:1;border-radius:7px 7px 3px 3px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;opacity:.25;transform:scale(.7);transition:opacity .45s ease ' + (s * 28) + 'ms, transform .45s cubic-bezier(.34,1.56,.64,1) ' + (s * 28) + 'ms;background:' + (isPicked ? 'linear-gradient(135deg,#a855f7,#6d28d9)' : 'rgba(255,255,255,.13)') + ';border:1px solid ' + (isPicked ? 'rgba(196,181,253,.9)' : 'rgba(255,255,255,.18)'));
+          seat.setAttribute('style', 'aspect-ratio:1;border-radius:7px 7px 3px 3px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;opacity:.25;transform:scale(.7);transition:opacity .45s ease ' + (s * 28) + 'ms, transform .45s cubic-bezier(.34,1.56,.64,1) ' + (s * 28) + 'ms;background:' + (isPicked ? 'linear-gradient(135deg,#a855f7,#6d28d9)' : classColor) + ';border:1px solid ' + (isPicked ? 'rgba(196,181,253,.9)' : classBorder));
           seatGrid.appendChild(seat);
         }
         imgWrap.appendChild(seatGrid);
         var legend = document.createElement('div');
-        legend.innerHTML = '<span style="color:#c4b5fd">■</span> 내 취향 좌석 &nbsp; <span style="color:rgba(255,255,255,.4)">■</span> 다른 좌석';
+        legend.innerHTML = '<span style="color:#e8cf8a">■</span> 퍼스트 &nbsp; <span style="color:#93c5fd">■</span> 비즈니스 &nbsp; <span style="color:rgba(255,255,255,.45)">■</span> 이코노미 &nbsp; <span style="color:#c4b5fd">✓</span> 내 취향 좌석';
         legend.setAttribute('style', 'font-size:11.5px;font-weight:700;color:rgba(255,255,255,.78)');
         imgWrap.appendChild(legend);
       } else {
