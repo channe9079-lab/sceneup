@@ -3009,5 +3009,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "rooftop-cat": {
   "gallery": [{"src": "assets/gallery-rooftop-cat-1.jpg", "caption": "옥탑 평상에 앉은 남녀 주인공, 여자가 캔맥주 두 개를 들고 웃는 장면"}, {"src": "assets/gallery-rooftop-cat-2.jpg", "caption": "고양이 분장을 한 배우가 무대에서 두 손을 머리 위로 모아 포즈를 취하는 커튼콜 장면"}, {"src": "assets/gallery-rooftop-cat-3.jpg", "caption": "달과 도시 야경이 그려진 옥탑방 무대 세트 전경, 평상과 제목 조명이 보이는 장면"}]
+ },
+ "anne-2025": {
+  "gallery": [{"src": "assets/gallery-anne-2025-1.jpg", "caption": "초록 지붕 집 세트 앞에서 출연 배우들이 함께 인사하는 커튼콜 장면"}, {"src": "assets/gallery-anne-2025-2.jpg", "caption": "세 명의 앤이 나란히 서서 손을 모으고 웃는 커튼콜 장면"}, {"src": "assets/gallery-anne-2025-3.jpg", "caption": "전 출연진이 초록 지붕 집 무대에 모여 관객에게 인사하는 커튼콜 전경"}]
+ },
+ "tempest-2025": {
+  "gallery": [{"src": "assets/gallery-tempest-2025-1.jpg", "caption": "푸른 이끼 언덕에 앉은 프로스페라(예수정)와 정령 에어리얼(이경민)"}, {"src": "assets/gallery-tempest-2025-2.jpg", "caption": "축제처럼 빛나는 조명 아래 정령들의 축복을 받는 미란다와 페르디낭 장면"}, {"src": "assets/gallery-tempest-2025-3.jpg", "caption": "칼리반이 스테파노·트린큘로와 음모를 꾸미는 장면"}]
  }
 };
