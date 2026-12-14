@@ -2775,6 +2775,8 @@ fieldset.actor-customize-field{border:0;padding:0}
 .signup-otp-input{flex:1;min-width:0;text-align:center;font-size:22px;font-weight:800;letter-spacing:.38em;text-indent:.38em}
 .signup-otp-row .btn{flex:none;min-height:48px}
 .signup-otp-sub{display:flex;gap:16px;flex-wrap:wrap}
+.signup-otp-sub[hidden]{display:none}
+.signup-otp-input:disabled,.signup-otp-row .btn:disabled{opacity:.45;cursor:not-allowed}
 .signup-otp-entry .field-hint{margin:0}
 .signup-otp-done{margin:0;color:#7ee2a8;font-size:13.5px;font-weight:700}
 .signup-otp-done[hidden]{display:none}
