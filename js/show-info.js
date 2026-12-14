@@ -3047,5 +3047,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "m-butterfly-2026": {
   "gallery": [{"src": "assets/gallery-m-butterfly-2026-1.jpg", "caption": "2024 시즌 공연 사진 — 르네 역 배수빈, 송 릴링 역 김바다 (제공 연극열전)"}, {"src": "assets/gallery-m-butterfly-2026-2.jpg", "caption": "2024 시즌 공연 사진 — 르네 역 이동하, 송 릴링 역 최정우 (제공 연극열전)"}, {"src": "assets/gallery-m-butterfly-2026-3.jpg", "caption": "2024 시즌 공연 사진 — 르네 역 이재균, 송 릴링 역 정재환 (제공 연극열전)"}]
+ },
+ "dwarfs-2025": {
+  "gallery": [{"src": "assets/gallery-dwarfs-2025-1.jpg", "caption": "2025 10주년 시즌 무대 — 무릎 꿇은 난쟁이 찰리와 빅, 찰리가 공주 그림 카드를 내미는 장면"}, {"src": "assets/gallery-dwarfs-2025-2.jpg", "caption": "2025 10주년 시즌 무대 — 금발 가발을 쓴 이웃나라 왕자 세 명이 나란히 포즈를 취하는 장면"}, {"src": "assets/gallery-dwarfs-2025-3.jpg", "caption": "2025 10주년 시즌 무대 — 무릎 꿇은 찰리가 하늘색 드레스의 신데렐라 손을 잡는 무도회 장면"}]
+ },
+ "sugar-2025": {
+  "gallery": [{"src": "assets/gallery-sugar-2025-1.jpg", "caption": "2025 한국 초연 무대 — 풀먼 열차 앞에서 콘트라베이스와 색소폰을 든 여장한 조·제리와 여성 밴드 앙상블이 함께 춤추는 장면"}, {"src": "assets/gallery-sugar-2025-2.jpg", "caption": "2025 한국 초연 무대 — 'DIXIE FLYER' 열차 창문마다 얼굴을 내민 여성 밴드 단원들이 노래하는 장면"}, {"src": "assets/gallery-sugar-2025-3.jpg", "caption": "2025 한국 초연 무대 — 붉은 소파에 앉은 오스굿과 여장한 제리, 뒤에 선 슈가와 조가 샴페인 잔을 든 요트 장면"}]
  }
 };

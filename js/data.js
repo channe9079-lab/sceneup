@@ -23900,6 +23900,213 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "71: Into the Fire",
       "title": "포화 속으로"
+    },
+    {
+      "cast": [
+        "강하나",
+        "최리",
+        "손숙",
+        "서미지"
+      ],
+      "desc": "1943년, 열네 살 소녀 정민이 끌려간 곳에서 겪은 이야기.",
+      "director": "조정래",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "15세이상관람가",
+      "id": "spirits-homecoming-2016",
+      "linkUrl": "",
+      "long": "조정래 감독의 드라마로, 일본군 위안부 피해자들의 실화를 바탕으로 합니다. 1943년 열네 살 정민이 일본군에 끌려가 겪는 고통과, 수십 년 뒤 할머니가 된 정민의 기억이 교차하며 아픔과 치유를 그립니다. 시민들의 크라우드펀딩으로 제작됐습니다.",
+      "poster": "assets/movie-spirits-homecoming-2016.jpg",
+      "releaseDate": "2016.02.24",
+      "runtime": "127분",
+      "status": "상영 종료",
+      "subGenre": [
+        "history",
+        "biography"
+      ],
+      "subtitle": "Spirits' Homecoming",
+      "title": "귀향"
+    },
+    {
+      "cast": [
+        "장동건",
+        "김명민",
+        "박희순",
+        "이종석"
+      ],
+      "desc": "북한 고위층 아들을 둘러싼 남북 정보기관의 추격전.",
+      "director": "박훈정",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "vip-2017",
+      "linkUrl": "",
+      "long": "박훈정 감독의 범죄 스릴러로, 연쇄살인 용의자로 지목된 북한 고위층의 아들 김광일을 둘러싸고 국정원과 경찰, CIA가 얽히는 이야기입니다. 외교적 이해관계 속에서 진실을 쫓는 형사 채이도의 집념이 긴장감 있게 펼쳐집니다.",
+      "poster": "assets/movie-vip-2017.jpg",
+      "releaseDate": "2017.08.23",
+      "runtime": "128분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "V.I.P.",
+      "title": "브이아이피"
+    },
+    {
+      "cast": [
+        "현빈",
+        "유지태",
+        "배성우",
+        "박성웅"
+      ],
+      "desc": "사기꾼을 잡는 사기꾼, 희대의 사기극을 뒤집는 한 판.",
+      "director": "장창원",
+      "genre": "thriller",
+      "genreLabel": "범죄",
+      "grade": "15세이상관람가",
+      "id": "the-swindlers-2017",
+      "linkUrl": "",
+      "long": "장창원 감독의 범죄 영화로, 사기꾼만 골라 속이는 지능범 황지성이 검사 박희수와 손잡고 희대의 사기꾼 장두칠을 잡으려는 이야기입니다. 속고 속이는 반전의 연속 속에서 누가 진짜 꾼인지 끝까지 알 수 없습니다.",
+      "poster": "assets/movie-the-swindlers-2017.jpg",
+      "releaseDate": "2017.11.22",
+      "runtime": "117분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "The Swindlers",
+      "title": "꾼"
+    },
+    {
+      "cast": [
+        "강동원",
+        "한효주",
+        "정우성",
+        "김무열"
+      ],
+      "desc": "통일을 앞둔 2029년, 특수부대 인랑과 반정부 조직의 대결.",
+      "director": "김지운",
+      "genre": "fantasy",
+      "genreLabel": "SF · 액션",
+      "grade": "15세이상관람가",
+      "id": "illang-2018",
+      "linkUrl": "",
+      "long": "김지운 감독의 SF 액션으로, 오시이 마모루의 애니메이션 인랑을 실사화했습니다. 남북 통일을 앞둔 2029년, 특수경찰조직 특기대의 요원 임중경이 반정부 무장단체 섹트와 얽히며 인간성과 명령 사이에서 흔들립니다.",
+      "poster": "assets/movie-illang-2018.jpg",
+      "releaseDate": "2018.07.25",
+      "runtime": "138분",
+      "status": "상영 종료",
+      "subGenre": [
+        "sf",
+        "action"
+      ],
+      "subtitle": "Illang: The Wolf Brigade",
+      "title": "인랑"
+    },
+    {
+      "cast": [
+        "김명민",
+        "김인권",
+        "이혜리",
+        "최우식"
+      ],
+      "desc": "조선 중종 시대, 인왕산에 나타난 괴물 물괴를 쫓는 수색대.",
+      "director": "허종호",
+      "genre": "fantasy",
+      "genreLabel": "사극 · 액션",
+      "grade": "15세이상관람가",
+      "id": "monstrum-2018",
+      "linkUrl": "",
+      "long": "허종호 감독의 사극 액션으로, 조선왕조실록에 기록된 괴물 목격담에서 출발합니다. 역병과 흉흉한 소문이 도는 한양에서 전직 무관 윤겸이 수색대를 이끌고 인왕산의 괴물 물괴를 추적합니다.",
+      "poster": "assets/movie-monstrum-2018.jpg",
+      "releaseDate": "2018.09.12",
+      "runtime": "105분",
+      "status": "상영 종료",
+      "subGenre": [
+        "history",
+        "action"
+      ],
+      "subtitle": "Monstrum",
+      "title": "물괴"
+    },
+    {
+      "cast": [
+        "공효진",
+        "류준열",
+        "조정석",
+        "염정아"
+      ],
+      "desc": "뺑소니 전담반과 F1 출신 사업가의 속도감 넘치는 추격.",
+      "director": "한준희",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "hit-and-run-squad-2019",
+      "linkUrl": "",
+      "long": "한준희 감독의 범죄 액션으로, 뺑소니 사건 전담반에 좌천된 엘리트 형사 은시연이 천재 레이서 서민재와 함께 F1 출신 사업가 정재철의 범죄를 파헤치는 이야기입니다. 도심 카체이싱이 속도감 있게 펼쳐집니다.",
+      "poster": "assets/movie-hit-and-run-squad-2019.jpg",
+      "releaseDate": "2019.01.30",
+      "runtime": "133분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Hit-and-Run Squad",
+      "title": "뺑반"
+    },
+    {
+      "cast": [
+        "한석규",
+        "설경구",
+        "천우희"
+      ],
+      "desc": "아들의 뺑소니 사고로 무너지는 정치인과 진실을 쫓는 아버지.",
+      "director": "이수진",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "idol-2019",
+      "linkUrl": "",
+      "long": "이수진 감독의 범죄 스릴러로, 도지사 후보 구명회의 아들이 뺑소니 사고를 내면서 벌어지는 이야기입니다. 피해자의 아버지 유중식과 사라진 목격자 련화를 둘러싸고 권력과 진실이 충돌합니다.",
+      "poster": "assets/movie-idol-2019.jpg",
+      "releaseDate": "2019.03.20",
+      "runtime": "144분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "Idol",
+      "title": "우상"
+    },
+    {
+      "cast": [
+        "설경구",
+        "전도연",
+        "김보민",
+        "윤찬영"
+      ],
+      "desc": "세월호 참사 이후, 남겨진 가족의 조용한 애도와 회복.",
+      "director": "이종언",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "전체관람가",
+      "id": "birthday-2019",
+      "linkUrl": "",
+      "long": "이종언 감독의 드라마로, 세월호 참사로 아들을 잃은 가족의 이야기입니다. 베트남에서 돌아온 아빠 정일과 엄마 순남이 아들 수호의 생일을 앞두고 서로의 상처를 마주하며 조금씩 회복해 갑니다.",
+      "poster": "assets/movie-birthday-2019.jpg",
+      "releaseDate": "2019.04.03",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Birthday",
+      "title": "생일"
     }
   ],
   "actors": [
