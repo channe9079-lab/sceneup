@@ -3221,5 +3221,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "wasted-2025": {
   "gallery": [{"src": "assets/gallery-wasted-2025-1.jpg", "caption": "2022~2023년 초연 시즌 사진으로, 브랜웰과 샬롯이 작은 병을 들어 올리며 마주 보는 장면이에요."}, {"src": "assets/gallery-wasted-2025-2.jpg", "caption": "2022~2023년 초연 시즌 사진으로, 세 자매가 테이블 위에서 원고를 높이 들어 올리는 장면이에요."}, {"src": "assets/gallery-wasted-2025-3.jpg", "caption": "2022~2023년 초연 시즌 사진으로, 원고가 흩어진 바닥에서 샬롯이 편지를 읽는 장면이에요."}]
+ },
+ "pride-and-prejudice-2022": {
+  "gallery": [{"src": "assets/gallery-pride-and-prejudice-2022-1.jpg", "caption": "의자에 나란히 앉은 두 배우가 손수건을 들고 놀란 표정으로 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-pride-and-prejudice-2022-2.jpg", "caption": "분홍빛 조명 아래 부채를 든 배우와 긴 코트 차림의 배우가 창틀 세트 앞에 서 있는 장면이에요."}, {"src": "assets/gallery-pride-and-prejudice-2022-3.jpg", "caption": "따뜻한 조명 아래 상자에 앉아 편지를 읽는 배우의 장면이에요."}]
+ },
+ "touching-the-void-2022": {
+  "gallery": [{"src": "assets/gallery-touching-the-void-2022-1.jpg", "caption": "눈 덮인 산을 배경으로 배낭을 멘 조와 사이먼이 나란히 앉아 이야기를 나누는 장면이에요."}, {"src": "assets/gallery-touching-the-void-2022-2.jpg", "caption": "푸른 조명 아래 로프에 매달린 조가 절벽에서 버티는 장면이에요."}, {"src": "assets/gallery-touching-the-void-2022-3.jpg", "caption": "텐트 옆에 앉아 먼 곳을 바라보는 초록 재킷 차림의 배우 장면이에요."}]
+ },
+ "invisible-hand-2022": {
+  "gallery": [{"src": "assets/gallery-invisible-hand-2022-1.jpg", "caption": "투자 정보가 붙은 감옥 벽 앞 책상에 마주 앉아 닉과 바시르가 이야기를 나누는 장면이에요."}, {"src": "assets/gallery-invisible-hand-2022-2.jpg", "caption": "재킷이 걸린 어두운 감옥 바닥에 앉은 닉이 고개를 젖히고 있는 장면이에요."}, {"src": "assets/gallery-invisible-hand-2022-3.jpg", "caption": "철창 창문 아래 철제 침대 곁 바닥에 쇠사슬에 묶인 닉이 웅크려 앉은 장면이에요."}]
+ },
+ "nature-of-forgetting-2023": {
+  "gallery": [{"src": "assets/gallery-nature-of-forgetting-2023-1.jpg", "caption": "옷걸이 옆에 선 톰이 보라색 천을 손에 들고 기억을 더듬듯 바라보는 장면이에요."}, {"src": "assets/gallery-nature-of-forgetting-2023-2.jpg", "caption": "교복 차림의 네 배우가 빛나는 책상 위로 손을 흔들며 환하게 웃는 학창 시절 장면이에요."}, {"src": "assets/gallery-nature-of-forgetting-2023-3.jpg", "caption": "의자들이 놓인 무대에서 신랑과 신부가 포옹하고 꽃다발을 든 인물이 지켜보는 결혼식 장면이에요."}]
  }
 };
