@@ -11,7 +11,8 @@
 
 // 캐시 이름이 바뀌면 activate에서 옛 캐시를 전부 지운다.
 // v5: 개인 페이지·쿼리 붙은 주소가 옛 캐시에 남아 있을 수 있어 전부 비운다.
-var CACHE = 'sceneup-v5';
+// v6: 이미지 캐시 키에 쿼리가 붙어 남아 있을 수 있어 전부 비운다.
+var CACHE = 'sceneup-v6';
 var OFFLINE_URL = '/offline.html';
 var PRECACHE = [OFFLINE_URL, '/index.html', '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png'];
 
@@ -101,12 +102,18 @@ self.addEventListener('fetch', function (event) {
   var isImage = request.destination === 'image' || /\.(?:png|jpe?g|webp|gif|svg|ico)$/i.test(url.pathname);
 
   if (isImage) {
+    // 공개 자산(/assets/·파비콘)만 캐시하고, 캐시 키는 쿼리를 뗀 경로만 쓴다.
+    // 쿼리에 개인 입력·토큰성 값이 섞여도 Cache Storage에 주소 원문이 남지 않고,
+    // 그 밖의 같은 출처 이미지는 캐시에 남기지 않는다.
+    var cacheableImage = url.pathname.indexOf('/assets/') === 0 || url.pathname === '/favicon.ico';
+    if (!cacheableImage) return;
+    var imageKey = url.pathname;
     // 이미지: 캐시 먼저 보여주고 뒤에서 갱신 (포스터·배우 사진이 많아 체감 속도용)
     event.respondWith(
       caches.open(CACHE).then(function (cache) {
-        return cache.match(request).then(function (cached) {
+        return cache.match(imageKey).then(function (cached) {
           var network = fetch(request).then(function (response) {
-            if (response && response.ok) cache.put(request, response.clone());
+            if (response && response.ok) cache.put(imageKey, response.clone());
             return response;
           }).catch(function () { return cached || Response.error(); });
           return cached || network;
