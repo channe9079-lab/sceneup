@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612142900';
+  const SCENEUP_BUILD = '202612143100';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -34,7 +34,7 @@
   const showIndex = new Map((DATA.shows || []).map(s => [s.id, s]));
   const showById = id => showIndex.get(id);
   const MOVIES = (DATA.movies || []).map(m => ({ ...m, type: '영화', isMovie: true,
-    venue: `${m.status} · ${m.genreLabel || genreById(m.genre).name}`,
+    venue: `${m.status === '종영' ? '상영 종료' : m.status} · ${m.genreLabel || genreById(m.genre).name}`,
     date: `${m.releaseDate} 개봉`, ticketUrl: m.linkUrl || '' }));
   const movieIndex = new Map(MOVIES.map(m => [m.id, m]));
   const workById = id => showIndex.get(id) || movieIndex.get(id);
@@ -191,6 +191,27 @@
     '예매율 높은 영화':['Movies with the highest booking rate','予約率の高い映画'],
     '지금 인기 있는':['Popular now','今人気の'], '곧 시작하는':['Coming soon','まもなく始まる'],
     '전체 보기':['See all','すべて見る'], '기타 공연':['Other shows','その他の公演'],
+    '순위 높은 공연부터':['Highest-ranked shows first','ランキング上位の公演から'],
+    '개막이 가까운 순':['Opening soonest first','開幕が近い順'],
+    '영화 예매율 기준':['By movie booking rate','映画の予約率順'],
+    '최근 개봉·개봉 예정 순':['Recent and upcoming releases','最近公開・公開予定順'],
+    '순위·예매율 높은 순':['By ranking and booking rate','ランキング・予約率順'],
+    '시작이 가까운 순':['Starting soonest first','開始が近い順'],
+    '이전 작품 보기':['See previous works','前の作品を見る'],
+    '다음 작품 보기':['See next works','次の作品を見る'],
+    '이전 사진 보기':['See previous photo','前の写真を見る'],
+    '다음 사진 보기':['See next photo','次の写真を見る'],
+    '그룹에 가입했어요. 반가워요!':['You joined the group. Welcome!','グループに参加しました。ようこそ！'],
+    '서버 연결 후 가입할 수 있어요.':['You can join once connected to the server.','サーバー接続後に参加できます。'],
+    '서버 연결 후 탈퇴할 수 있어요.':['You can leave once connected to the server.','サーバー接続後に退会できます。'],
+    '서버 연결 후 삭제할 수 있어요.':['You can delete once connected to the server.','サーバー接続後に削除できます。'],
+    '그룹을 삭제할 권한이 없어요. 그룹장만 삭제할 수 있어요.':['You do not have permission to delete this group. Only the group leader can.','このグループを削除する権限がありません。グループ長のみ削除できます。'],
+    '멤버를 내보냈어요.':['Member removed.','メンバーを退出させました。'],
+    '상영 종료':['Ended','上映終了'],
+    '그룹에서 탈퇴했어요.':['You left the group.','グループを退会しました。'],
+    '그룹을 삭제했어요.':['Group deleted.','グループを削除しました。'],
+    '좌우로 넘겨 보기 · 눌러서 크게 보기':['Swipe or use arrows · Tap to enlarge','左右にめくる・タップで拡大'],
+    '씬업 앱 설치하기':['Install the scene up app','scene upアプリをインストール'],
     '남자 배우':['Male actors','男性俳優'], '여자 배우':['Female actors','女性俳優'],
     '대학생 배우':['Student actors','大学生俳優'], '♥ 최애 배우':['♥ Favorite actors','♥ お気に入り俳優'],
     '배우 더 보기':['Show more actors','俳優をもっと見る'], '당신의 최애는 누구인가요?':['Who is your favorite?','あなたのお気に入りは誰ですか？'],
@@ -340,7 +361,7 @@
     '내 배우 프로필':['My actor profile','私の俳優プロフィール'], '내 취향':['My taste','私の好み'],
     '찜한 작품':['Saved shows','保存した作品'], '최애 배우':['Favorite actors','お気に入り俳優'],
     '예매 내역':['Bookings','予約履歴'], '관람 기록':['Viewing history','観覧記録'],
-    '내가 남긴 후기':['My reviews','私のレビュー'], '알림함':['Notifications','通知ボックス'],
+    '외부 예매 기록':['External bookings','外部予約記録'], '내가 남긴 후기':['My reviews','私のレビュー'], '알림함':['Notifications','通知ボックス'],
     '포인트 · 쿠폰':['Points · Coupons','ポイント・クーポン'], '보유 포인트':['Points','保有ポイント'], '보유 쿠폰':['Coupons','保有クーポン'],
     '후원 내역':['Donations','応援履歴'], '내가 보낸 후원':['Donations sent','送った応援'], '내가 받은 후원':['Donations received','受け取った応援'],
     '인스타 스토리용 이미지':['Instagram Story image','Instagramストーリー用画像'],
@@ -816,6 +837,10 @@
     [/^검색 결과 (\d+)명$/, '$1 results', '検索結果 $1名'],
     [/^안 읽음 (\d+)개$/, '$1 unread', '未読 $1件'],
     [/^사진 (\d+)장 · 눌러서 크게 보기$/, '$1 photos · Tap to enlarge', '写真 $1枚 · タップで拡大'],
+    [/^사진 (\d+)장 · 좌우로 넘겨 보기 · 눌러서 크게 보기$/, '$1 photos · Swipe or use arrows · Tap to enlarge', '写真 $1枚 · 左右にめくる・タップで拡大'],
+    [/^'(.+)' 그룹에서 탈퇴할까요\? 남긴 글과 댓글은 그대로 남아요\.$/, 'Leave the group “$1”? Your posts and comments will stay.', '「$1」グループを退会しますか？投稿とコメントは残ります。'],
+    [/^'(.+)' 그룹을 삭제할까요\? 그룹 안의 글과 댓글이 모두 사라지고 되돌릴 수 없어요\.$/, 'Delete the group “$1”? All posts and comments in it will be removed and cannot be restored.', '「$1」グループを削除しますか？グループ内の投稿とコメントもすべて削除され、元に戻せません。'],
+    [/^(.+)님을 그룹에서 내보낼까요\?$/, 'Remove $1 from the group?', '$1さんをグループから退出させますか？'],
     [/^(\d+)개의 작품$/, '$1 works', '$1作品'],
     [/^(\d+)개 작품$/, '$1 works', '$1作品'],
     [/^(\d+)편$/, '$1 works', '$1作品'],
@@ -1449,6 +1474,8 @@
   const reservations = () => personalGet('reservations', []);
   const reviews = () => personalGet('reviews', []);
   const watchedRecords = () => personalGet('watchedRecords', []);
+  // workViews는 회원 개인의 열람 기록(추천·정렬용)일 뿐 전체 조회수가 아닙니다.
+  // 비회원에게는 항상 비어 있어 "조회 0회"로 보이므로 카드에 숫자로 표시하지 않습니다.
   const workViews = () => personalGet('workViews', {});
   const parseWorkDate = value => {
     const m = String(value || '').match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
@@ -1466,7 +1493,8 @@
     const day = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     const {start, end} = workDateRange(work);
     if (work.isMovie) {
-      if (work.status === '종영') return 'ended';
+      // 데이터 상태값은 '상영 종료'입니다. 옛 표기 '종영'도 함께 인정합니다.
+      if (work.status === '상영 종료' || work.status === '종영') return 'ended';
       if ((start && start > day) || work.status === '개봉 예정') return 'upcoming';
       return 'current';
     }
@@ -1479,7 +1507,7 @@
     const {start} = workDateRange(work);
     return start ? start.getFullYear() : null;
   }
-  const workStatusLabel = work => ({current:work.isMovie ? '상영 중' : '공연 중', upcoming:work.isMovie ? '개봉 예정' : '공연 예정', ended:work.isMovie ? '종영' : '공연 종료'}[workStatus(work)]);
+  const workStatusLabel = work => ({current:work.isMovie ? '상영 중' : '공연 중', upcoming:work.isMovie ? '개봉 예정' : '공연 예정', ended:work.isMovie ? '상영 종료' : '공연 종료'}[workStatus(work)]);
   // 포인트·쿠폰은 가입 시 지급하지 않고, 예매·후기 같은 활동으로만 쌓입니다.
   const wallets = () => { const w = storage.get('wallets', {});
     return (w && typeof w === 'object' && !Array.isArray(w)) ? w : {}; };
@@ -1802,8 +1830,10 @@
       director: a.credits?.director || '',
       isMovie: a.type === '영화',
       releaseDate: formatShowDate(a.startDate),
-      status: a.startDate && a.startDate > new Date().toISOString().slice(0,10)
-        ? '개봉 예정' : '상영 중',
+      status: a.endDate && a.endDate < new Date().toISOString().slice(0,10)
+        ? '상영 종료'
+        : a.startDate && a.startDate > new Date().toISOString().slice(0,10)
+          ? '개봉 예정' : '상영 중',
       startDate: a.startDate, endDate: a.endDate, performanceTime: a.performanceTime,
       bookingEnabled: a.bookingEnabled, bookingPrice: a.bookingPrice,
       bookingPaymentMethod: a.bookingPaymentMethod,
@@ -2763,7 +2793,9 @@
     return claim;
   }
   async function loadActorClaimsFromDb(options = {}) {
-    if (!dbAvailable() || !DB.client) { actorClaimsDbState = 'unavailable'; return false; }
+    // actor_claims는 로그인 회원 전용(RLS)이라 비로그인/세션 만료 상태에서는
+    // 호출 자체를 하지 않습니다. (anon 호출은 401/403만 남깁니다.)
+    if (!dbAvailable() || !DB.client || !dbLoggedIn()) { actorClaimsDbState = 'unavailable'; return false; }
     try {
       const queries = [];
       if (options.admin) {
@@ -4242,9 +4274,9 @@
       ${rank ? `<span class="rank-badge ${show.rank<=3?'top':''}">${esc(show.rank)}</span>` : ''}
       ${options.match >= 60 ? `<span class="match-badge">취향 맞춤</span>` : ''}
       <button class="fav-btn ${fav?'active':''}" data-fav="${esc(show.id)}" aria-label="${esc(show.title)} 찜하기">${fav?'♥':'♡'}</button>
-      <button class="poster" style="${posterStyle(show)}" data-open-show="${esc(show.id)}" aria-label="${esc(show.title)} 상세 보기">${posterInner(show)}${workStatus(show) !== 'current' ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.isMovie ? `<span class="work-badge">${esc(show.status)}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}</button>
+      <button class="poster" style="${posterStyle(show)}" data-open-show="${esc(show.id)}" aria-label="${esc(show.title)} 상세 보기">${posterInner(show)}${workStatus(show) !== 'current' ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.isMovie ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}</button>
       <div class="show-meta"><h3>${esc(show.title)}</h3><p>${esc(show.venue || '')}</p><p>${esc(show.date || '')}</p>
-      <div class="show-foot">${foot}</div>${options.reason ? `<p class="recommend-reason">✦ ${esc(options.reason)}</p>` : ''}${options.showViews ? `<p class="work-views">조회 ${Number((options.views || workViews())[show.id]) || 0}회 · ${workStatusLabel(show)}</p>` : ''}</div>
+      <div class="show-foot">${foot}</div>${options.reason ? `<p class="recommend-reason">✦ ${esc(options.reason)}</p>` : ''}${options.showViews ? `<p class="work-views">${workStatusLabel(show)}</p>` : ''}</div>
     </article>`;
   }
   function bindShowCards(root=document) {
@@ -4456,12 +4488,14 @@
   let detailReturnShow = null;  // 배우 상세에서 뒤로 갈 작품
   let currentShowId = null;
   function openOverlay(id) { $(id)?.classList.add('open'); document.body.style.overflow='hidden'; }
-  function closeOverlays() { $$('.overlay').forEach(o=>o.classList.remove('open')); document.body.style.overflow=''; }
+  function closeOverlays() { $$('.overlay').forEach(o=>o.classList.remove('open')); document.body.style.overflow='';
+    if (typeof resetAuthForm === 'function') resetAuthForm(); }
   // 맨 위 오버레이 하나만 닫습니다(약관→가입폼, 인증→상세처럼 아래 화면 유지).
   function closeOneOverlay(el) {
     if (!el) return;
     if (el.id === 'tasteOverlay' && typeof el._finish === 'function') { el._finish(false); return; }
     if (el.id === 'authOverlay' || el.id === 'authPromptOverlay') pendingAuthAction = null;
+    if (el.id === 'authOverlay' && typeof resetAuthForm === 'function') resetAuthForm();
     el.classList.remove('open');
     if (!$$('.overlay.open').length) document.body.style.overflow = '';
   }
@@ -4586,6 +4620,21 @@
     $$('#authForm .invalid').forEach(el => { el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); });
     $('#authError').textContent = '';
   }
+  // 가입/로그인 입력값이 모달을 다시 열 때나 로그아웃 뒤에 남지 않게 폼 전체를 비웁니다.
+  // (비밀번호·이름·이메일·연락처·동의 체크까지 초기화)
+  function resetAuthForm() {
+    const form = $('#authForm');
+    if (!form) return;
+    $$('input, select, textarea', form).forEach(el => {
+      if (el.type === 'radio') el.checked = el.name === 'signupMemberType' && el.value === 'general';
+      else if (el.type === 'checkbox') el.checked = false;
+      else el.value = '';
+    });
+    clearAuthErrors();
+    syncConsentAll();
+    syncGuardianBox();
+    syncSignupMemberType();
+  }
   function syncConsentAll() {
     const boxes = ['consentTerms','consentPrivacy','consentMarketing'].map(id => document.getElementById(id)).filter(Boolean);
     const all = $('#consentAll');
@@ -4654,7 +4703,7 @@
   function openAuth(mode='login') {
     authMode = mode;
     bindAuthExtras();
-    clearAuthErrors();
+    resetAuthForm();
     const card = $('#authOverlay .auth-card');
     card?.classList.toggle('signup-mode', mode === 'signup');
     $('#authOverlay').setAttribute('aria-label', mode === 'login' ? '로그인' : '회원가입');
@@ -5303,6 +5352,7 @@
     else { storage.remove('user'); try{sessionStorage.setItem('sceneup:user', JSON.stringify(user));}catch{} }
   }
   function logout() {
+    resetAuthForm();
     clearAccountCaches();
     storage.remove('user');
     storage.set('autoLogin', false);
@@ -7123,7 +7173,7 @@
     const runtimeText = show.runtime
       ? `${show.runtime}${extra.intermission ? ` (인터미션 ${extra.intermission}${extra.intermission==='없음'?'':' 포함'})` : ''}` : '';
     const heroMeta = show.isMovie ? [
-      ['개봉일', show.releaseDate ? `${show.releaseDate} (${show.status||''})` : ''],
+      ['개봉일', show.releaseDate ? `${show.releaseDate} (${workStatusLabel(show)})` : ''],
       ['감독', extra.director || show.director],
       ['장르', show.genreLabel || genreById(show.genre).name],
       ['러닝타임', show.runtime],
@@ -7605,7 +7655,7 @@
     }
     const movieGrid = $('#movieGrid');
     if (movieGrid) movieGrid.innerHTML = personalizedWorks(
-      MOVIES.filter(m=>movieFilter==='전체' || m.status===movieFilter), profile, personalized)
+      MOVIES.filter(m=>movieFilter==='전체' || workStatusLabel(m)===movieFilter), profile, personalized)
       .map(({work, match})=>showCard(work,false,{match})).join('');
     const strip = $('#homeActors');
     if (strip) strip.innerHTML = listedActors().slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${esc(a.id)}"><span class="strip-photo"><img src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy" decoding="async">${studentBadgeHTML(a)}</span><span>${esc(a.name)}</span><small>${esc(studentInfoText(a) || ((a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:''))}</small></a>`).join('');
@@ -7865,8 +7915,9 @@
       if (t && left) t.scrollLeft = left;
     });
   }
-  let currentActor = location.hash.replace('#','') || (DATA.actors[0] && DATA.actors[0].id);
-  if (!actorById(currentActor)) currentActor = DATA.actors[0].id;
+  // 기본 상태에서는 어떤 배우도 선택(보라색 강조)하지 않습니다. 해시로 특정 배우를 연 경우에만 선택 상태입니다.
+  let currentActor = location.hash.replace('#','');
+  if (!actorById(currentActor)) currentActor = '';
   let actorFilter = 'all';
   let actorQuery = '';
   let actorInitial = '전체';
@@ -9855,7 +9906,7 @@
       const groupId = btn.dataset.groupLeave || groupState.group?.id;
       const groupName = btn.dataset.groupName || groupState.group?.name || '이 그룹';
       if (!groupId || !dbLoggedIn() || !DB.client) { toast('서버 연결 후 탈퇴할 수 있어요.'); return; }
-      if (!confirm(`'${groupName}' 그룹에서 탈퇴할까요? 남긴 글과 댓글은 그대로 남아요.`)) return;
+      if (!confirm(i18nTranslateText(`'${groupName}' 그룹에서 탈퇴할까요? 남긴 글과 댓글은 그대로 남아요.`))) return;
       btn.disabled = true;
       const {error} = await DB.client.from('group_members').delete()
         .eq('group_id', groupId).eq('user_id', dbUserId());
@@ -9871,7 +9922,7 @@
       const groupId = btn.dataset.groupDelete || groupState.group?.id;
       const groupName = btn.dataset.groupName || groupState.group?.name || '이 그룹';
       if (!groupId || !dbLoggedIn() || !DB.client) { toast('서버 연결 후 삭제할 수 있어요.'); return; }
-      if (!confirm(`'${groupName}' 그룹을 삭제할까요? 그룹 안의 글과 댓글이 모두 사라지고 되돌릴 수 없어요.`)) return;
+      if (!confirm(i18nTranslateText(`'${groupName}' 그룹을 삭제할까요? 그룹 안의 글과 댓글이 모두 사라지고 되돌릴 수 없어요.`))) return;
       btn.disabled = true;
       const {data, error} = await DB.client.from('groups').delete()
         .eq('id', groupId).select('id');
@@ -9886,7 +9937,7 @@
       renderCommunity();
     }));
     $$('[data-group-kick]', root).forEach(btn => btn.addEventListener('click', async () => {
-      if (!confirm(`${btn.dataset.groupKickName || '이 멤버'}님을 그룹에서 내보낼까요?`)) return;
+      if (!confirm(i18nTranslateText(`${btn.dataset.groupKickName || '이 멤버'}님을 그룹에서 내보낼까요?`))) return;
       btn.disabled = true;
       const {error} = await DB.client.from('group_members').delete()
         .eq('group_id', groupState.group.id).eq('user_id', btn.dataset.groupKick);
@@ -11572,7 +11623,8 @@ ${parts}
       socialState.castingUnavailable = false; socialState.myApplications = new Set();
       return false;
     }
-    if (!dbAvailable() || !DB.client) { socialState.castingUnavailable = true; return false; }
+    // 로컬 세션만 있고 Supabase 세션이 없으면 anon 호출이 되어 401/403이 납니다.
+    if (!dbAvailable() || !DB.client || !dbLoggedIn()) { socialState.castingUnavailable = true; return false; }
     try {
       const {data, error} = await DB.client.from('casting_posts').select(castingCols())
         .order('created_at', {ascending:false}).limit(100);
@@ -13710,10 +13762,83 @@ ${parts}
     const wallet = getWallet(user.email);
     const activeCoupons = wallet.coupons.filter(c => !c.used);
     const totalPurchase = res.filter(r => r.status !== '취소').reduce((sum,r) => sum + ((workById(r.showId)?.price || 0) * (Number(r.qty) || 0)), 0);
+    // 외부 예매 기록·관람 기록·내가 남긴 후기는 왼쪽 메뉴 아래 별도 묶음으로 뺍니다.
+    const externalBookingsHTML = `
+        <section class="panel mypage-record-panel" id="externalBookingsPanel"><div class="panel-head"><h2>외부 예매 기록</h2><span class="count">${res.length}건</span></div>
+          <p class="panel-note">NOL 등 외부 예매처에서 예매한 기록입니다. 씬업에서 신청한 예약은 위 씬업 예매 내역에서 확인하세요.</p>
+          ${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<div><span class="badge">${esc(r.status)}</span><h3 style="margin-top:8px">${esc(s?.title||'공연')}</h3><p>${esc(r.date)} ${esc(r.time||'')} · ${esc(r.qty)}매 · ${esc(r.seat)}</p></div></div>${r.status!=='취소'?`<button class="btn btn-small btn-danger" data-cancel-res="${esc(r.id)}">예매 취소</button>`:''}</div>`}).join(''):empty('🎟','외부 예매 기록이 없습니다.','index.html','공연 둘러보기')}
+        </section>`;
+    const watchedRecordsHTML = `
+        <section class="panel mypage-record-panel" id="watchedRecordsPanel"><div class="panel-head"><h2>관람 기록</h2><span class="count">${watchedRecords().length + res.filter(r=>r.status==='관람 완료').length}건</span></div>
+          <p class="panel-note">봤던 공연과 영화를 등록하면 씬업 탑승권 카드로 남습니다.</p>
+          <div class="ticket-ocr-box">
+            <div class="ticket-ocr-copy">
+              <strong>실물 티켓 사진으로 자동 등록</strong>
+              <span>티켓 사진을 올리면 작품·날짜·공연장·좌석을 읽어 아래 폼을 채워드려요. 사진은 이 기기의 브라우저에서만 분석되고 서버로 전송되지 않습니다.</span>
+            </div>
+            <label class="btn btn-purple ticket-ocr-btn" for="ticketPhotoInput">🎟 티켓 사진 올리기</label>
+            <input id="ticketPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif" hidden>
+            <img id="ticketPhotoPreview" class="ticket-photo-preview" alt="올린 티켓 사진 미리보기" hidden>
+            <p id="ticketOcrStatus" class="ticket-ocr-status" role="status" aria-live="polite" hidden></p>
+          </div>
+          <form class="watched-form" id="watchedForm">
+            <div class="watched-form-grid">
+              <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록')}</div>
+              <label class="form-field"><span>관람 날짜</span><input class="field" id="watchedDate" type="date" value="${new Date().toISOString().slice(0,10)}" required></label>
+              <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" placeholder="예: 블루스퀘어 우리은행홀"></label>
+            </div>
+            <div class="watched-form-grid second">
+              <label class="form-field"><span>좌석 (선택)</span><input class="field" id="watchedSeat" type="text" maxlength="40" placeholder="예: 1층 8열 12번"></label>
+              <label class="form-field"><span>별점 (선택)</span><select class="field" id="watchedRating">
+                <option value="0">선택 안 함</option><option value="5">★★★★★</option><option value="4">★★★★☆</option>
+                <option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label>
+              <label class="form-field"><span>한줄평 (선택)</span><input class="field" id="watchedComment" type="text" maxlength="100" placeholder="그날의 장면을 한 줄로 남겨보세요"></label>
+              <button class="btn btn-purple" type="submit">관람 기록 등록</button>
+            </div>
+          </form>
+          ${(() => {
+            const tickets = [
+              ...watchedRecords().map(r => ({...r, deletable:true})),
+              ...res.filter(r=>r.status==='관람 완료').map(r => ({id:r.id, workId:r.showId, date:r.date, venue:workById(r.showId)?.venue || '', seat:r.seat, rating:0, comment:'예매 내역에서 관람 완료된 작품입니다.', deletable:false}))
+            ].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+            if (!tickets.length) return empty('🎟','아직 관람 기록이 없습니다.<br>봤던 작품을 등록해 탑승권으로 남겨보세요.','','');
+            const selected = tickets.find(r => r.id === selectedStoryRecordId) || tickets[0];
+            selectedStoryRecordId = selected.id;
+            const picker = `<div class="story-picker">
+              <div class="story-picker-head"><strong>인스타 스토리용 이미지</strong>
+                <span>티켓을 선택하면 그 티켓의 스토리 이미지를 저장·공유할 수 있어요.</span></div>
+              <div class="story-picker-list" role="radiogroup" aria-label="스토리 이미지로 만들 티켓 선택">
+                ${tickets.map(r => { const w = workById(r.workId); return w ? `<button type="button" role="radio" aria-checked="${r.id === selected.id}" class="story-pick ${r.id === selected.id ? 'active' : ''}" data-story-pick="${esc(r.id)}">
+                  ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : ''}
+                  <span><strong>${esc(w.title)}</strong><small>${esc(r.date || '')}${r.seat ? ' · ' + esc(r.seat) : ''}</small></span>
+                  <i aria-hidden="true">${r.id === selected.id ? '✓' : ''}</i></button>` : ''; }).join('')}
+              </div>
+              <div class="story-picker-actions">
+                <button type="button" class="btn btn-purple" id="storyDownloadBtn">선택한 티켓 이미지 저장</button>
+                <button type="button" class="btn btn-ghost" id="storyShareBtn">공유하기</button>
+              </div>
+            </div>`;
+            return picker + `<div class="ticket-list">${tickets.map(r=>boardingTicketHTML(r, r.deletable)).join('')}</div>`;
+          })()}
+        </section>`;
+    const myReviewsHTML = `
+        <section class="panel mypage-record-panel" id="myReviewsPanel"><div class="panel-head"><h2>내가 남긴 후기</h2><span class="count">${revs.length}개</span></div>
+          <p class="panel-note">후기를 작성하면 100P가 적립되고, 후기 3개마다 감사 쿠폰이 지급됩니다.</p>
+          <form class="review-form" id="reviewForm">${workPickerHTML('review', '후기')}
+          <textarea class="field" id="reviewText" placeholder="관람 후기를 남겨주세요" maxlength="1000" required></textarea>
+          <div class="form-row"><select class="field" id="reviewSort"><option value="new">최신 순</option><option value="old">오래된 순</option><option value="name">가나다 순</option></select><button class="btn btn-purple" type="submit">후기 등록</button></div></form>
+          <div id="reviewList"></div>
+        </section>`;
     root.innerHTML = `
     <div class="mypage-shell">
       <aside class="mypage-side-menu" aria-label="마이페이지 메뉴">
         <a class="mypage-menu-item active" href="mypage.html">마이페이지</a>
+        <a class="mypage-menu-item mypage-record-menu-item" href="#externalBookingsPanel">
+          <span>외부 예매 기록</span><small>${res.length}건</small></a>
+        <a class="mypage-menu-item mypage-record-menu-item" href="#watchedRecordsPanel">
+          <span>관람 기록</span><small>${watchedRecords().length + res.filter(r=>r.status==='관람 완료').length}건</small></a>
+        <a class="mypage-menu-item mypage-record-menu-item" href="#myReviewsPanel">
+          <span>내가 남긴 후기</span><small>${revs.length}개</small></a>
         ${canUploadShow(user) ? `<a class="mypage-menu-item upload-menu-item" href="upload.html">
           <span>Upload</span><small>${memberTypeOf(user) === 'producer'
             ? esc(producerStatusLabel(user)) : '공연 업로드'}</small></a>
@@ -13773,73 +13898,11 @@ ${parts}
 
           ${myBookingsPanelHTML()}
 
-          <section class="panel"><div class="panel-head"><h2>외부 예매 기록</h2><span class="count">${res.length}건</span></div>
-            <p class="panel-note">NOL 등 외부 예매처에서 예매한 기록입니다. 씬업에서 신청한 예약은 위 씬업 예매 내역에서 확인하세요.</p>
-            ${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<div><span class="badge">${esc(r.status)}</span><h3 style="margin-top:8px">${esc(s?.title||'공연')}</h3><p>${esc(r.date)} ${esc(r.time||'')} · ${esc(r.qty)}매 · ${esc(r.seat)}</p></div></div>${r.status!=='취소'?`<button class="btn btn-small btn-danger" data-cancel-res="${esc(r.id)}">예매 취소</button>`:''}</div>`}).join(''):empty('🎟','외부 예매 기록이 없습니다.','index.html','공연 둘러보기')}
-          </section>
 
           ${passportHTML(user)}
 
-          <section class="panel"><div class="panel-head"><h2>관람 기록</h2><span class="count">${watchedRecords().length + res.filter(r=>r.status==='관람 완료').length}건</span></div>
-            <p class="panel-note">봤던 공연과 영화를 등록하면 씬업 탑승권 카드로 남습니다.</p>
-            <div class="ticket-ocr-box">
-              <div class="ticket-ocr-copy">
-                <strong>실물 티켓 사진으로 자동 등록</strong>
-                <span>티켓 사진을 올리면 작품·날짜·공연장·좌석을 읽어 아래 폼을 채워드려요. 사진은 이 기기의 브라우저에서만 분석되고 서버로 전송되지 않습니다.</span>
-              </div>
-              <label class="btn btn-purple ticket-ocr-btn" for="ticketPhotoInput">🎟 티켓 사진 올리기</label>
-              <input id="ticketPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif" hidden>
-              <img id="ticketPhotoPreview" class="ticket-photo-preview" alt="올린 티켓 사진 미리보기" hidden>
-              <p id="ticketOcrStatus" class="ticket-ocr-status" role="status" aria-live="polite" hidden></p>
-            </div>
-            <form class="watched-form" id="watchedForm">
-              <div class="watched-form-grid">
-                <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록')}</div>
-                <label class="form-field"><span>관람 날짜</span><input class="field" id="watchedDate" type="date" value="${new Date().toISOString().slice(0,10)}" required></label>
-                <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" placeholder="예: 블루스퀘어 우리은행홀"></label>
-              </div>
-              <div class="watched-form-grid second">
-                <label class="form-field"><span>좌석 (선택)</span><input class="field" id="watchedSeat" type="text" maxlength="40" placeholder="예: 1층 8열 12번"></label>
-                <label class="form-field"><span>별점 (선택)</span><select class="field" id="watchedRating">
-                  <option value="0">선택 안 함</option><option value="5">★★★★★</option><option value="4">★★★★☆</option>
-                  <option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label>
-                <label class="form-field"><span>한줄평 (선택)</span><input class="field" id="watchedComment" type="text" maxlength="100" placeholder="그날의 장면을 한 줄로 남겨보세요"></label>
-                <button class="btn btn-purple" type="submit">관람 기록 등록</button>
-              </div>
-            </form>
-            ${(() => {
-              const tickets = [
-                ...watchedRecords().map(r => ({...r, deletable:true})),
-                ...res.filter(r=>r.status==='관람 완료').map(r => ({id:r.id, workId:r.showId, date:r.date, venue:workById(r.showId)?.venue || '', seat:r.seat, rating:0, comment:'예매 내역에서 관람 완료된 작품입니다.', deletable:false}))
-              ].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-              if (!tickets.length) return empty('🎟','아직 관람 기록이 없습니다.<br>봤던 작품을 등록해 탑승권으로 남겨보세요.','','');
-              const selected = tickets.find(r => r.id === selectedStoryRecordId) || tickets[0];
-              selectedStoryRecordId = selected.id;
-              const picker = `<div class="story-picker">
-                <div class="story-picker-head"><strong>인스타 스토리용 이미지</strong>
-                  <span>티켓을 선택하면 그 티켓의 스토리 이미지를 저장·공유할 수 있어요.</span></div>
-                <div class="story-picker-list" role="radiogroup" aria-label="스토리 이미지로 만들 티켓 선택">
-                  ${tickets.map(r => { const w = workById(r.workId); return w ? `<button type="button" role="radio" aria-checked="${r.id === selected.id}" class="story-pick ${r.id === selected.id ? 'active' : ''}" data-story-pick="${esc(r.id)}">
-                    ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : ''}
-                    <span><strong>${esc(w.title)}</strong><small>${esc(r.date || '')}${r.seat ? ' · ' + esc(r.seat) : ''}</small></span>
-                    <i aria-hidden="true">${r.id === selected.id ? '✓' : ''}</i></button>` : ''; }).join('')}
-                </div>
-                <div class="story-picker-actions">
-                  <button type="button" class="btn btn-purple" id="storyDownloadBtn">선택한 티켓 이미지 저장</button>
-                  <button type="button" class="btn btn-ghost" id="storyShareBtn">공유하기</button>
-                </div>
-              </div>`;
-              return picker + `<div class="ticket-list">${tickets.map(r=>boardingTicketHTML(r, r.deletable)).join('')}</div>`;
-            })()}
-          </section>
 
-          <section class="panel"><div class="panel-head"><h2>내가 남긴 후기</h2><span class="count">${revs.length}개</span></div>
-            <p class="panel-note">후기를 작성하면 100P가 적립되고, 후기 3개마다 감사 쿠폰이 지급됩니다.</p>
-            <form class="review-form" id="reviewForm">${workPickerHTML('review', '후기')}
-            <textarea class="field" id="reviewText" placeholder="관람 후기를 남겨주세요" maxlength="1000" required></textarea>
-            <div class="form-row"><select class="field" id="reviewSort"><option value="new">최신 순</option><option value="old">오래된 순</option><option value="name">가나다 순</option></select><button class="btn btn-purple" type="submit">후기 등록</button></div></form>
-            <div id="reviewList"></div>
-          </section>
+
         </div>
 
         <aside class="my-side-column">
@@ -13862,6 +13925,11 @@ ${parts}
           </section>
         </aside>
       </div>
+      </div>
+      <div class="mypage-records" aria-label="외부 예매 기록, 관람 기록, 내가 남긴 후기">
+        ${externalBookingsHTML}
+        ${watchedRecordsHTML}
+        ${myReviewsHTML}
       </div>
     </div>`;
     bindShowCards(root);
