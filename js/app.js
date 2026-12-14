@@ -1358,6 +1358,16 @@
     });
     window.addEventListener('pagehide', trackHeartbeat);
   }
+  // 로그아웃·회원 탈퇴 시 방문 통계 식별자를 새로 바꿉니다. 그대로 두면
+  // 같은 브라우저에서 다음 계정이 로그인했을 때 이전 계정의 방문 기록과
+  // 같은 방문자 ID로 연결될 수 있습니다.
+  function rotateAnalyticsIdentity() {
+    analyticsVisitorId = analyticsRandomId();
+    storage.set('analyticsVisitor', analyticsVisitorId);
+    analyticsSessionId = analyticsRandomId();
+    try { sessionStorage.setItem('sceneup:analyticsSession', analyticsSessionId); } catch {}
+    analyticsLastBeat = Date.now();
+  }
   // 개인 기록(찜·최애·예매·후기·관람·조회)은 로그인한 회원별로만 분리해 저장합니다.
   // 비회원은 개인 기록을 읽지도 저장하지도 않습니다. 예전 전역 키나 guest 기록을
   // 그대로 쓰면 로그아웃 뒤에도 이전 회원의 하트가 비회원 화면에 남았습니다.
@@ -6170,6 +6180,7 @@
   }
   function logout() {
     resetAuthForm();
+    try { rotateAnalyticsIdentity(); } catch {}
     superAdminVerifiedFor = '';
     try { sessionStorage.removeItem('sceneup:superAdminFor'); } catch {}
     clearAccountCaches();
@@ -13876,6 +13887,9 @@ ${parts}
         staleKeys.forEach(key => localStorage.removeItem(key));
       } catch {}
       storage.set('autoLogin', false);
+      // 탈퇴한 계정의 방문 통계 식별자가 브라우저에 남아 다음 계정과
+      // 연결되지 않게 새 식별자로 바꿉니다.
+      try { rotateAnalyticsIdentity(); } catch {}
       // 탈퇴 후 같은 탭에서 다른 계정이 로그인해도 이전 채팅 상대(openChat)·
       // 알림 배너 기록·관리자 검증 흔적이 남지 않게 패턴으로 모두 지웁니다.
       try { clearAccountCaches(); } catch {}
