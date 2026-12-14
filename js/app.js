@@ -20087,6 +20087,12 @@ ${parts}
     applyLanguage(document.body);
     initAnalytics();
     initDbSync();
+    // 스크롤 잠금 안전장치: 열린 오버레이·모달이 없으면 잠금을 푼다.
+    setInterval(() => {
+      const locked = document.querySelector('.overlay.open, .auth-modal.open, #sceneupOnboarding, .taste-overlay.open, .modal.open');
+      if (!locked && document.body.style.overflow === 'hidden') document.body.style.overflow = '';
+      if (!locked && document.documentElement.style.overflow === 'hidden') document.documentElement.style.overflow = '';
+    }, 800);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init);
   else init();
