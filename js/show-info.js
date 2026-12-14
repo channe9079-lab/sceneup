@@ -3723,5 +3723,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "noryang-2023": {
   "gallery": [{"src": "assets/gallery-noryang-2023-1.jpg", "caption": "긴 수염의 이순신이 부하 장수와 함께 선실 안에서 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-noryang-2023-2.jpg", "caption": "지도를 붙잡은 이순신이 칼을 뻗으며 명령을 외치는 장면이에요."}, {"src": "assets/gallery-noryang-2023-3.jpg", "caption": "군선 갑판 위에서 조선 수군과 왜군이 뒤엉켜 백병전을 벌이는 장면이에요."}]
+ },
+ "along-with-gods-1-2017": {
+  "gallery": [{"src": "assets/gallery-along-with-gods-1-2017-1.jpg", "caption": "화재 현장에서 덕춘과 해원맥이 소방복 차림의 자홍을 맞이하는 장면이에요."}, {"src": "assets/gallery-along-with-gods-1-2017-2.jpg", "caption": "강림·덕춘·해원맥 삼차사가 저승 풍경을 배경으로 나란히 선 장면이에요."}, {"src": "assets/gallery-along-with-gods-1-2017-3.jpg", "caption": "군복 차림의 수홍과 강림이 나란히 서서 앞을 바라보는 장면이에요."}]
+ },
+ "roundup-punishment-2024": {
+  "gallery": [{"src": "assets/gallery-roundup-punishment-2024-1.jpg", "caption": "마석도가 오토바이에 탄 남성을 붙잡고 대치하는 장면이에요."}, {"src": "assets/gallery-roundup-punishment-2024-2.jpg", "caption": "마석도가 쇠창살을 움켜쥐고 밖을 노려보는 장면이에요."}, {"src": "assets/gallery-roundup-punishment-2024-3.jpg", "caption": "백창기와 일행이 건물 밖으로 걸어 나오는 장면이에요."}]
+ },
+ "decision-to-leave-2022": {
+  "gallery": [{"src": "assets/gallery-decision-to-leave-2022-1.jpg", "caption": "유리문 너머로 서래와 해준이 칫솔을 사이에 두고 마주 보고 있어요이에요."}, {"src": "assets/gallery-decision-to-leave-2022-2.jpg", "caption": "비 오는 날 서래와 해준이 한 우산 아래에서 서로를 바라보고 있어요이에요."}, {"src": "assets/gallery-decision-to-leave-2022-3.jpg", "caption": "서래가 바위와 모래사장이 펼쳐진 바닷가를 홀로 걷고 있어요이에요."}]
+ },
+ "snowpiercer-2013": {
+  "gallery": [{"src": "assets/gallery-snowpiercer-2013-1.jpg", "caption": "커티스와 길리엄을 비롯한 꼬리칸 사람들이 좁은 객차 안에 모여 있어요이에요."}, {"src": "assets/gallery-snowpiercer-2013-2.jpg", "caption": "메이슨이 검은 단백질 블록을 베어 물며 앞을 노려보고 있어요이에요."}, {"src": "assets/gallery-snowpiercer-2013-3.jpg", "caption": "설국열차가 눈 덮인 협곡 옆을 빠르게 달리고 있어요이에요."}]
  }
 };
