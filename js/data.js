@@ -18183,6 +18183,188 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "C'est Si Bon",
       "title": "쎄시봉"
+    },
+    {
+      "cast": [
+        "차태현",
+        "강예원",
+        "이문수",
+        "고창석"
+      ],
+      "desc": "죽으려던 남자에게 네 명의 귀신이 붙어 소원을 들어달라고 조른다.",
+      "director": "김영탁",
+      "genre": "comedy",
+      "genreLabel": "코미디",
+      "grade": "12세이상관람가",
+      "id": "hello-ghost-2010",
+      "linkUrl": "",
+      "long": "외롭게 살아온 상만은 자살 시도에 실패한 뒤 네 명의 귀신이 보이기 시작한다. 귀신들을 떼어내려면 각자의 소원을 들어줘야 하는데, 그 과정에서 상만은 조금씩 사람들과 어울리는 법을 배운다. 웃음 뒤에 따뜻한 반전이 숨어 있는 코미디다.",
+      "poster": "assets/movie-hello-ghost-2010.jpg",
+      "releaseDate": "2010.12.22",
+      "runtime": "111분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Hello Ghost",
+      "title": "헬로우 고스트"
+    },
+    {
+      "cast": [
+        "김명민",
+        "오달수",
+        "한지민",
+        "이재용"
+      ],
+      "desc": "조선 제일의 명탐정과 개장수 서필이 공납 비리의 배후를 쫓는다.",
+      "director": "김석윤",
+      "genre": "comedy",
+      "genreLabel": "사극 코미디",
+      "grade": "12세이상관람가",
+      "id": "detective-k-2011",
+      "linkUrl": "",
+      "long": "정조의 밀명을 받은 명탐정은 수사 첫날 자객의 습격을 받고 개장수 서필의 도움으로 목숨을 건진다. 두 사람은 결정적 단서인 각시투구꽃을 따라 상단을 주름잡는 한객주를 만나고, 사건 뒤에 숨은 거대한 음모에 다가간다. 김탁환의 소설을 원작으로 한 조선명탐정 시리즈의 첫 편이다.",
+      "poster": "assets/movie-detective-k-2011.jpg",
+      "releaseDate": "2011.01.27",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "crime"
+      ],
+      "subtitle": "Detective K: Secret of the Virtuous Widow",
+      "title": "조선명탐정: 각시투구꽃의 비밀"
+    },
+    {
+      "cast": [
+        "김윤진",
+        "나문희",
+        "강예원",
+        "이다희"
+      ],
+      "desc": "여자교도소 재소자들이 합창단을 꾸려 단 하루의 만남을 위해 노래한다.",
+      "director": "강대규",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "12세이상관람가",
+      "id": "harmony-2010",
+      "linkUrl": "",
+      "long": "교도소에서 아들을 낳은 정혜는 아이와 하루라도 함께하기 위해 재소자 합창단 결성을 제안한다. 전직 음대 교수 문옥의 지휘 아래 제각각인 단원들이 반년 동안 연습하며 서로의 상처를 보듬는다. 청주여자교도소를 배경으로 한 실화 바탕의 휴먼 드라마다.",
+      "poster": "assets/movie-harmony-2010.jpg",
+      "releaseDate": "2010.01.28",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "music",
+        "family"
+      ],
+      "subtitle": "Harmony",
+      "title": "하모니"
+    },
+    {
+      "cast": [
+        "이민기",
+        "강예원",
+        "김인권",
+        "고창석"
+      ],
+      "desc": "퀵서비스 라이더가 폭탄 배달 협박에 휘말려 도심을 질주한다.",
+      "director": "조범구",
+      "genre": "comedy",
+      "genreLabel": "액션 코미디",
+      "grade": "15세이상관람가",
+      "id": "quick-2011",
+      "linkUrl": "",
+      "long": "한때 폭주족이던 기수는 이제 이름난 퀵서비스맨으로 살아간다. 어느 날 정체불명의 목소리가 폭탄이 든 소포를 제한 시간 안에 배달하라고 협박하고, 옛 연인 아롬까지 휘말리며 질주가 시작된다. 오토바이 액션과 코미디를 섞은 여름 영화다.",
+      "poster": "assets/movie-quick-2011.jpg",
+      "releaseDate": "2011.07.20",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Quick",
+      "title": "퀵"
+    },
+    {
+      "cast": [
+        "한석규",
+        "손예진",
+        "고수",
+        "이민정"
+      ],
+      "desc": "14년 전 미제 사건과 닮은 살인이 다시 시작되며 형사가 두 남녀를 의심한다.",
+      "director": "박신우",
+      "genre": "thriller",
+      "genreLabel": "미스터리 스릴러",
+      "grade": "청소년관람불가",
+      "id": "white-night-2009",
+      "linkUrl": "",
+      "long": "히가시노 게이고의 소설 '백야행'을 영화화한 미스터리 스릴러다. 14년 전 사건을 맡았던 형사 동수는 새로운 살인이 그때와 닮았다고 느끼고, 성공한 사업가 미호와 그 곁을 맴도는 요한의 관계를 파고든다. 두 사람이 숨겨온 과거가 서서히 드러난다.",
+      "poster": "assets/movie-white-night-2009.jpg",
+      "releaseDate": "2009.11.19",
+      "runtime": "135분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "White Night",
+      "title": "백야행: 하얀 어둠 속을 걷다"
+    },
+    {
+      "cast": [
+        "조재현",
+        "차인표",
+        "안성기",
+        "문성근"
+      ],
+      "desc": "통일을 앞둔 한반도, 사라진 대한제국의 진짜 국새를 찾아 나선다.",
+      "director": "강우석",
+      "genre": "thriller",
+      "genreLabel": "정치 스릴러",
+      "grade": "15세이상관람가",
+      "id": "hanbando-2006",
+      "linkUrl": "",
+      "long": "경의선 철도 개통을 앞둔 시점, 일본이 100년 전 조약을 근거로 압박해 오자 대통령은 역사학자 최민재와 함께 진짜 국새의 행방을 쫓는다. 국새가 가짜였다는 가설을 바탕으로 한 정치 스릴러로, 강우석 감독의 대작이다. 안성기, 조재현, 차인표, 문성근이 한자리에 모였다.",
+      "poster": "assets/movie-hanbando-2006.jpg",
+      "releaseDate": "2006.07.13",
+      "runtime": "147분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "crime"
+      ],
+      "subtitle": "Hanbando",
+      "title": "한반도"
+    },
+    {
+      "cast": [
+        "차승원",
+        "박용우",
+        "지성",
+        "윤세아"
+      ],
+      "desc": "1808년 외딴 섬에서 연쇄살인이 벌어지고 수사관이 진실을 파헤친다.",
+      "director": "김대승",
+      "genre": "thriller",
+      "genreLabel": "사극 스릴러",
+      "grade": "청소년관람불가",
+      "id": "blood-rain-2005",
+      "linkUrl": "",
+      "long": "조선 후기, 육지와 떨어진 섬 동화도에서 방화 사건을 조사하러 온 수사관 원규는 잇따른 살인과 마주한다. 섬사람들이 숨기는 과거와 신분 질서의 그늘이 사건과 얽혀 있다. 백상예술대상 작품상을 받은 사극 미스터리 스릴러다.",
+      "poster": "assets/movie-blood-rain-2005.jpg",
+      "releaseDate": "2005.05.04",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "crime"
+      ],
+      "subtitle": "Blood Rain",
+      "title": "혈의 누"
     }
   ],
   "actors": [

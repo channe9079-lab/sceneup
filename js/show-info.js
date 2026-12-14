@@ -818,6 +818,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 대학로12길 64 (동숭동) NOL 유니플렉스 1관"
  },
  "let-me-fly": {
+  "gallery": [{"src": "assets/gallery-let-me-fly-1.jpg", "caption": "젊은 남원·선희와 노년의 두 사람이 한 무대에 선 장면"}, {"src": "assets/gallery-let-me-fly-2.jpg", "caption": "바늘을 들고 마주 선 노년의 선희와 남원"}, {"src": "assets/gallery-let-me-fly-3.jpg", "caption": "별빛 아래 춤추는 젊은 남원과 선희"}],
   "bookingDeadline": "관람 3시간 전까지",
   "cancelPolicy": "예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내). 관람일 10일 전까지 장당 4,000원(티켓금액 10% 이내), 9~7일 전 10%, 6~3일 전 20%, 2일 전~취소기한까지 30%. 예매 후 7일 이내 취소 시 티켓금액 전액 환불(예매수수료 제외)이나 취소수수료 규정이 우선 적용됩니다.",
   "casting": [
@@ -908,6 +909,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 종로33길 15 두산아트센터 연강홀"
  },
  "romeo-and-juliet": {
+  "gallery": [{"src": "assets/gallery-romeo-and-juliet-1.jpg", "caption": "가면무도회에서 처음 만난 로미오와 줄리엣"}, {"src": "assets/gallery-romeo-and-juliet-2.jpg", "caption": "줄리엣의 방에서 마주한 두 연인"}, {"src": "assets/gallery-romeo-and-juliet-3.jpg", "caption": "가면을 쓴 채 춤추는 무도회 장면"}],
   "bookingDeadline": "관람 5시간 전까지",
   "cancelPolicy": "예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내). 관람일 10일 전까지 장당 4,000원(티켓금액 10% 이내), 9~7일 전 10%, 6~3일 전 20%, 2일 전~취소기한까지 30%. 예매 후 7일 이내 취소 시 티켓금액 전액 환불(예매수수료 제외)이나 취소수수료 규정이 우선 적용됩니다.",
   "casting": [
