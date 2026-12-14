@@ -3579,5 +3579,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "the-host-2006": {
   "gallery": [{"src": "assets/gallery-the-host-2006-1.jpg", "caption": "강두가 현서의 손을 잡고 한강변을 달아나는 장면이에요."}, {"src": "assets/gallery-the-host-2006-2.jpg", "caption": "괴물이 트럭 사이에서 사람을 입에 문 채 달려가는 장면이에요."}, {"src": "assets/gallery-the-host-2006-3.jpg", "caption": "강두가 긴 막대를 들고 괴물과 맞서는 장면이에요."}]
+ },
+ "memories-of-murder-2003": {
+  "gallery": [{"src": "assets/gallery-memories-of-murder-2003-1.jpg", "caption": "박두만이 좁은 배수로 입구에 쪼그려 앉아 안쪽을 들여다보는 장면이에요."}, {"src": "assets/gallery-memories-of-murder-2003-2.jpg", "caption": "서태윤이 키 큰 갈대밭 속에서 수색하는 장면이에요."}, {"src": "assets/gallery-memories-of-murder-2003-3.jpg", "caption": "빗속에서 흠뻑 젖은 박두만이 상대에게 소리치는 장면이에요."}]
+ },
+ "oldboy-2003": {
+  "gallery": [{"src": "assets/gallery-oldboy-2003-1.jpg", "caption": "오대수가 복도에서 망치를 높이 들고 정면을 노려보는 장면이에요."}, {"src": "assets/gallery-oldboy-2003-2.jpg", "caption": "눈 내리는 가운데 빨간 모자와 장갑을 낀 미도가 오대수를 끌어안는 장면이에요."}, {"src": "assets/gallery-oldboy-2003-3.jpg", "caption": "얼굴에 상처를 입은 오대수가 가게 앞에서 메모를 내밀고 미도가 뒤에 서 있는 장면이에요."}]
+ },
+ "a-taxi-driver-2017": {
+  "gallery": [{"src": "assets/gallery-a-taxi-driver-2017-1.jpg", "caption": "김만섭이 초록색 택시 운전석 창밖으로 몸을 내밀고 활짝 웃는 장면이에요."}, {"src": "assets/gallery-a-taxi-driver-2017-2.jpg", "caption": "피터가 트럭 위에 탄 광주 시민들을 카메라로 촬영하고, 구재식이 옆에서 바라보는 장면이에요."}, {"src": "assets/gallery-a-taxi-driver-2017-3.jpg", "caption": "만섭과 피터가 초록색 택시 앞유리 너머로 긴장한 얼굴로 앞을 바라보는 장면이에요."}]
+ },
+ "joint-security-area-2000": {
+  "gallery": [{"src": "assets/gallery-joint-security-area-2000-1.jpg", "caption": "흑백 화면 속 헌병이 판문점 건물 앞에서 손을 들어 앞을 막고, 뒤로 남북 군인들이 서 있는 장면이에요."}, {"src": "assets/gallery-joint-security-area-2000-2.jpg", "caption": "오경필과 이수혁, 정우진이 어깨동무를 하고 환하게 웃으며 함께 사진을 찍는 장면이에요."}, {"src": "assets/gallery-joint-security-area-2000-3.jpg", "caption": "소피가 몸을 숙여 이수혁의 얼굴을 가까이 들여다보며 조사하는 장면이에요."}]
+ },
+ "mother-2009": {
+  "gallery": [{"src": "assets/gallery-mother-2009-1.jpg", "caption": "엄마가 물방울 맺힌 유리 너머로 손을 뻗으며 간절한 얼굴로 바라보는 장면이에요."}, {"src": "assets/gallery-mother-2009-2.jpg", "caption": "좁은 부엌 식탁에서 도준이 엄마에게 작은 음식을 건네고, 엄마가 그를 바라보는 장면이에요."}, {"src": "assets/gallery-mother-2009-3.jpg", "caption": "엄마가 황금빛 갈대밭 한가운데서 홀로 춤추듯 두 팔을 들어 올리는 장면이에요."}]
+ },
+ "the-handmaiden-2016": {
+  "gallery": [{"src": "assets/gallery-the-handmaiden-2016-1.jpg", "caption": "비 내리는 정원에서 숙희가 히데코에게 양산을 받쳐 들고 나란히 서 있는 장면이에요."}, {"src": "assets/gallery-the-handmaiden-2016-2.jpg", "caption": "붓과 팔레트를 든 히데코 뒤로 백작이 바짝 몸을 기울여 그녀를 바라보는 장면이에요."}, {"src": "assets/gallery-the-handmaiden-2016-3.jpg", "caption": "어두운 침실에서 히데코가 긴 의자에 누워 있고, 숙희가 그 발을 두 손으로 감싸는 장면이에요."}]
  }
 };
