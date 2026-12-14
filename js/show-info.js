@@ -3317,5 +3317,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "rent-2020": {
   "gallery": [{"src": "assets/gallery-rent-2020-1.jpg", "caption": "20주년 홈커밍 데이에 역대 배우들과 현 시즌 배우들이 무대에 함께 서서 노래하는 장면"}, {"src": "assets/gallery-rent-2020-2.jpg", "caption": "배우들이 한 줄로 서서 스포트라이트 아래 'Seasons of Love'를 부르는 장면"}, {"src": "assets/gallery-rent-2020-3.jpg", "caption": "달과 전구가 걸린 무대에서 친구들이 긴 테이블에 둘러앉아 'La Vie Bohème'을 부르는 장면"}]
+ },
+ "black-mary-poppins-2026": {
+  "gallery": [{"src": "assets/gallery-black-mary-poppins-2026-1.jpg", "caption": "붉은 벽 무대 위 네 남매가 팔을 벌리고 검은 드레스의 메리가 의자에 앉아 바라보는 장면"}, {"src": "assets/gallery-black-mary-poppins-2026-2.jpg", "caption": "타자기가 놓인 책상 곁에서 책을 든 남자를 중심으로 세 인물이 긴장감 있게 마주 선 장면"}, {"src": "assets/gallery-black-mary-poppins-2026-3.jpg", "caption": "푸른 조명 아래 뒤틀린 액자형 무대 위에 메리와 네 남매가 한 줄로 서 있는 장면"}]
+ },
+ "glass-menagerie-2026": {
+  "gallery": [{"src": "assets/gallery-glass-menagerie-2026-1.jpg", "caption": "레이스 식탁보가 깔린 식탁에 둘러앉아 손을 맞잡고 기도하는 아만다와 두 남자의 장면"}, {"src": "assets/gallery-glass-menagerie-2026-2.jpg", "caption": "보랏빛 커튼 앞 소파에 앉아 마주 보며 이야기를 나누는 남녀의 장면"}, {"src": "assets/gallery-glass-menagerie-2026-3.jpg", "caption": "노란 꽃다발을 든 아만다가 소파에 앉아 미소 짓고 뒤편에 로라가 서 있는 장면"}]
+ },
+ "the-man-who-laughs-2025": {
+  "gallery": [{"src": "assets/gallery-the-man-who-laughs-2025-1.jpg", "caption": "달빛과 등불 아래 이동식 무대 위에서 그윈플렌 일행이 유랑극단 공연을 펼치는 장면"}, {"src": "assets/gallery-the-man-who-laughs-2025-2.jpg", "caption": "초록빛 아치 정원 무대에서 화려한 궁정 의상의 귀족들이 한자리에 모인 장면"}, {"src": "assets/gallery-the-man-who-laughs-2025-3.jpg", "caption": "붉은 등불 아래 그윈플렌과 데아, 우르수스가 손을 맞잡고 환호하는 유랑극단 장면"}]
+ },
+ "werther-2025": {
+  "gallery": [{"src": "assets/gallery-werther-2025-1.jpg", "caption": "꽃다발을 든 베르테르가 유리문 앞에 서서 롯데를 기다리는 장면"}, {"src": "assets/gallery-werther-2025-2.jpg", "caption": "하얀 드레스의 롯데가 소파에 앉아 편지를 읽는 장면"}, {"src": "assets/gallery-werther-2025-3.jpg", "caption": "꽃이 가득한 창가 무대에서 베르테르와 롯데가 무릎을 꿇고 손을 맞댄 장면"}]
  }
 };
