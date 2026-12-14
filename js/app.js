@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612145500';
+  const SCENEUP_BUILD = '202612145600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -24833,7 +24833,10 @@ function aiCurrentAnswer(raw, q) {
     // 이미지·분위기 캐스팅: "청순한 이미지 여자 배우", "시크한 남자 배우",
     // "분위기 밝은 20대 여자 배우" (대학생·신인·학교 등 다른 조건은 기존 캐스팅이 맡습니다)
     const mood = AI_CASTING_MOODS
-      .filter(m => !/가창력|춤·무용/.test(m.label))
+      .filter(m => !/가창력|춤·무용/.test(m.label)
+        // "무술 잘하는 배우"는 액션 이미지가 아니라 특기 캐스팅으로 답합니다
+        && !(m.label === '액션 이미지'
+          && /(무술|태권도|합기도|복싱|격투).{0,6}(잘하는|가능|되는|하는|할\s*수)/.test(q)))
       .find(m => m.query.test(q));
     if (mood && /배우|사람/.test(q)
         && !/대학생|신인|프로\s*배우|출신|졸업|몇\s*명|평균|비율|주인공|캐스팅|추천|찾아|골라|섭외|어울/.test(q)) {

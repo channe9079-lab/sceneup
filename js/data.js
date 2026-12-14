@@ -13362,6 +13362,485 @@ window.SCENEUP_DATA = {
       "type": "연극",
       "venue": "대학로 드림아트센터 2관 더블케이씨어터",
       "year": 2017
+    },
+    {
+      "cast": [
+        "한종호",
+        "박정윤",
+        "강성락",
+        "박영아"
+      ],
+      "date": "2010.04.06 ~ 2026.02.01 (오픈런)",
+      "desc": "옥탑방을 두고 벌어지는 경민과 정은의 로맨틱 코미디.",
+      "genre": "romance",
+      "grade": "13세이상관람가",
+      "id": "oktapbang-cat-2010",
+      "long": "김유리 작가의 동명 소설을 원작으로, 옥탑방 계약을 두고 만난 경민과 정은의 동거 소동을 그린 로맨틱 코미디 연극입니다. 2010년 초연 후 대학로 틴틴홀에서 장기 오픈런 공연 중입니다.",
+      "poster": "assets/poster-oktapbang-cat-2010.jpg",
+      "price": 35000,
+      "producer": "악어컴퍼니",
+      "runtime": "약 100분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "우린 그냥 룸메이트지, 우린 소울메이트야",
+      "title": "옥탑방고양이",
+      "type": "연극",
+      "venue": "대학로 틴틴홀",
+      "year": 2010
+    },
+    {
+      "cast": [
+        "한시원",
+        "권정현",
+        "김민태",
+        "방현주"
+      ],
+      "date": "2015.11.05 초연 / 대학로 해피씨어터 오픈런",
+      "desc": "라면집에서 만나는 두 커플의 레트로 일상 코미디.",
+      "genre": "comedy",
+      "grade": "만9세이상관람가",
+      "id": "ramen-play-2015",
+      "long": "1990년대를 배경으로 라면집을 찾은 두 커플의 사랑과 우정을 그린 레트로 코믹 연극입니다. 2015년 초연 후 대학로 해피씨어터에서 오픈런 공연 중입니다.",
+      "poster": "assets/poster-ramen-play-2015.jpg",
+      "price": 60000,
+      "producer": "엠컬쳐컴퍼니",
+      "runtime": "약 90분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "일상코미디 · 레트로코믹극",
+      "title": "연극 라면",
+      "type": "연극",
+      "venue": "대학로 해피씨어터",
+      "year": 2015
+    },
+    {
+      "cast": [
+        "지인규",
+        "김태인",
+        "오승영",
+        "한서희"
+      ],
+      "date": "2010 ~ 오픈런 (대학로)",
+      "desc": "감옥에 갇힌 락 밴드 연습생들의 코믹 락 뮤지컬.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "prison-2010",
+      "long": "컬투 정찬우가 만든 코믹 락 뮤지컬로, 감옥에 갇힌 락 밴드 연습생들의 탈출 소동을 라이브 연주와 함께 그립니다. 2010년부터 대학로에서 장기 공연 중입니다.",
+      "poster": "assets/poster-prison-2010.jpg",
+      "price": 0,
+      "producer": "아이짬컴퍼니",
+      "runtime": "약 90분",
+      "subGenre": [
+        "original",
+        "small",
+        "music"
+      ],
+      "subtitle": "락 밴드 연습생들 감옥 가다!",
+      "title": "프리즌",
+      "type": "뮤지컬",
+      "venue": "대학로 H씨어터",
+      "year": 2010
+    },
+    {
+      "cast": [
+        "정병배",
+        "김은규",
+        "조현익",
+        "유병현"
+      ],
+      "date": "2017.09.14 ~ 오픈런",
+      "desc": "연인들의 달콤 야릇한 사랑 이야기.",
+      "genre": "romance",
+      "grade": "19세이상관람가",
+      "id": "hot-six-2017",
+      "long": "연인 사이의 사랑과 욕망을 솔직하고 코믹하게 그린 성인 연극입니다. 2017년부터 대학로 도토리씨어터에서 오픈런 공연 중입니다.",
+      "poster": "assets/poster-hot-six-2017.jpg",
+      "price": 80000,
+      "producer": "설컴퍼니",
+      "runtime": "약 120분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "달콤 야릇한 사랑이야기",
+      "title": "핫식스",
+      "type": "연극",
+      "venue": "대학로 도토리씨어터",
+      "year": 2017
+    },
+    {
+      "cast": [],
+      "date": "2022.02.11 ~ 오픈런 (아스가르드 씨어터)",
+      "desc": "어둠 속에서 벌어지는 4D 공포연극.",
+      "genre": "horror",
+      "grade": "만11세이상관람가",
+      "id": "switch-2022",
+      "long": "극단 아루또의 공포연극으로, 어둠과 음향 효과를 활용한 4D 연출이 특징입니다. 대학로 아스가르드 씨어터에서 오픈런 공연 중입니다.",
+      "poster": "assets/poster-switch-2022.jpg",
+      "price": 50000,
+      "producer": "극단 아루또",
+      "runtime": "약 90분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "4D공포연극",
+      "title": "스위치",
+      "type": "연극",
+      "venue": "대학로 아스가르드 씨어터",
+      "year": 2022
+    },
+    {
+      "cast": [
+        "진선규",
+        "이희준",
+        "김지현",
+        "정연"
+      ],
+      "date": "2024.06.08 ~ 2024.08.18",
+      "desc": "상처를 안고 살아가는 이들의 위로를 건네는 이야기.",
+      "genre": "drama",
+      "grade": "중학생이상관람가",
+      "id": "flower-star-2024",
+      "long": "공연배달서비스 간다 20주년 신작으로 민준호 작·연출, 상실의 아픔을 안고 살아가는 사람들의 삶을 따뜻하게 그립니다. 2024년 6월 8일부터 8월 18일까지 서경대학교 공연예술센터 스콘1관에서 공연됐습니다.",
+      "poster": "assets/poster-flower-star-2024.jpg",
+      "price": 66000,
+      "producer": "공연배달서비스 간다",
+      "runtime": "약 100분",
+      "subGenre": [
+        "original",
+        "small",
+        "healing"
+      ],
+      "subtitle": "예쁜 꽃이 되고, 빛나는 별이 되는 거야",
+      "title": "꽃, 별이 지나",
+      "type": "연극",
+      "venue": "서경대학교 공연예술센터 스콘1관",
+      "year": 2024
+    },
+    {
+      "cast": [
+        "김민정",
+        "김진태",
+        "박기선",
+        "김계선"
+      ],
+      "date": "2016.05.19 ~ 2016.06.12",
+      "desc": "부모님의 황혼 사랑을 그린 가족 연극.",
+      "genre": "drama",
+      "grade": "",
+      "id": "dongchimi-2016",
+      "long": "2009년 초연한 가족 연극으로, 자식들을 다 키워낸 노부부의 황혼 사랑과 가족의 정을 따뜻하게 그립니다. 2016년 대학로 예그린씨어터에서 공연됐습니다.",
+      "poster": "assets/poster-dongchimi-2016.jpg",
+      "price": 0,
+      "producer": "극단글로브극장",
+      "runtime": "약 90분",
+      "subGenre": [
+        "original",
+        "small",
+        "family",
+        "healing"
+      ],
+      "subtitle": "세상에서 가장 아름다운 사랑이야기",
+      "title": "동치미",
+      "type": "연극",
+      "venue": "대학로 예그린씨어터",
+      "year": 2016
+    },
+    {
+      "cast": [
+        "류영찬",
+        "김재원",
+        "한승호",
+        "심혜림"
+      ],
+      "date": "2017.10.01 ~ 2018.08.12",
+      "desc": "그남자의 속마음과 그여자의 내숭, 연애 심리 로맨틱 코미디.",
+      "genre": "romance",
+      "grade": "만8세이상관람가",
+      "id": "geunamja-geuyeoja-2017",
+      "long": "MBC 라디오 이미나 작가의 이야기를 바탕으로, 연인 사이 남녀의 속마음을 코믹하게 풀어낸 로맨틱 코미디 연극입니다. 대학로 파랑씨어터에서 장기 오픈런 공연됐습니다.",
+      "poster": "assets/poster-geunamja-geuyeoja-2017.jpg",
+      "price": 35000,
+      "producer": "파랑컴퍼니",
+      "runtime": "약 100분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "그남자의 속마음! 그여자의 내숭!",
+      "title": "그남자 그여자",
+      "type": "연극",
+      "venue": "대학로 파랑씨어터",
+      "year": 2017
+    },
+    {
+      "cast": [
+        "박건형",
+        "김민교",
+        "김도현",
+        "남보라"
+      ],
+      "date": "2015.09.01 ~ 2015.11.22",
+      "desc": "택시 회사를 배경으로 한 장진의 코믹 연극.",
+      "genre": "comedy",
+      "grade": "만12세이상관람가",
+      "id": "taxi-dribeol-2015",
+      "long": "장진 작·연출, 1997년 초연한 코믹 연극으로 김수로프로젝트 12탄으로 2015년 두산아트센터 연강홀에서 공연됐고 이듬해 대학로 유니플렉스에서 앙코르 공연됐습니다.",
+      "poster": "assets/poster-taxi-dribeol-2015.jpg",
+      "price": 0,
+      "producer": "김수로프로젝트",
+      "runtime": "약 110분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "김수로프로젝트 12탄",
+      "title": "택시 드리벌",
+      "type": "연극",
+      "venue": "두산아트센터 연강홀",
+      "year": 2015
+    },
+    {
+      "cast": [],
+      "date": "2024.02.03 ~ 2026.12.31",
+      "desc": "잘못 걸린 전화 한 통에서 시작되는 솔직 화끈 코미디연극.",
+      "genre": "romance",
+      "grade": "만18세이상관람가",
+      "id": "my-ps-partner-2024",
+      "long": "동명 영화를 원작으로 한 연극판으로, 잘못 걸린 전화로 연결된 남녀의 솔직하고 화끈한 이야기를 그립니다. 대학로 마루아트홀에서 오픈런 공연 중입니다.",
+      "poster": "assets/poster-my-ps-partner-2024.jpg",
+      "price": 65000,
+      "producer": "",
+      "runtime": "약 90분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "리얼 폰스캔들! 솔직 화끈 코미디연극",
+      "title": "나의 PS 파트너",
+      "type": "연극",
+      "venue": "대학로 마루아트홀",
+      "year": 2024
+    },
+    {
+      "cast": [],
+      "date": "2021.07.10 ~ 오픈런",
+      "desc": "비가 울리면 누군가의 향기가 기억난다, 감성 로맨스 연극.",
+      "genre": "romance",
+      "grade": "",
+      "id": "binuhyanggi-2021",
+      "long": "2021년 대학로 서연아트홀에서 개막한 감성 로맨스 연극입니다. 이후 수상한 룸메이트라는 이름으로 개명해 공연이 이어지고 있습니다.",
+      "poster": "assets/poster-binuhyanggi-2021.jpg",
+      "price": 0,
+      "producer": "주식회사 파릇",
+      "runtime": "약 110분",
+      "subGenre": [
+        "original",
+        "small",
+        "healing"
+      ],
+      "subtitle": "비가 울리면 누군가의 향기가 기억난다",
+      "title": "비누향기",
+      "type": "연극",
+      "venue": "대학로 서연아트홀",
+      "year": 2021
+    },
+    {
+      "cast": [],
+      "date": "2025.04.05 ~ 2025.05.25",
+      "desc": "실화 바탕의 음악에세이 뮤지컬.",
+      "genre": "romance",
+      "grade": "",
+      "id": "geudaewa-yeongwonhi-2025",
+      "long": "2014년 처음 소개돼 대학로 한성아트홀 등에서 장기 공연한 음악에세이 뮤지컬입니다. 2025년 대전 상상아트홀 앵콜 시즌 포스터 기준으로 등록했습니다.",
+      "poster": "assets/poster-geudaewa-yeongwonhi-2025.jpg",
+      "price": 40000,
+      "producer": "",
+      "runtime": "약 100분",
+      "subGenre": [
+        "original",
+        "small",
+        "music",
+        "healing"
+      ],
+      "subtitle": "음악에세이 뮤지컬",
+      "title": "그대와 영원히",
+      "type": "뮤지컬",
+      "venue": "대전 상상아트홀",
+      "year": 2025
+    },
+    {
+      "cast": [
+        "맹승지",
+        "이지운",
+        "주현우",
+        "조은호"
+      ],
+      "date": "2024.03.08 ~ 2024.09.08",
+      "desc": "무명 연극배우가 전설의 킬러로 변신하는 코믹 느와르 연극.",
+      "genre": "comedy",
+      "grade": "만11세이상관람가",
+      "id": "killer-is-coming-2024",
+      "long": "조직을 속여야 하는 무명 연극배우의 좌충우돌을 그린 코믹 느와르 연극입니다. 2024년 대학로 아트포레스트 2관에서 공연됐습니다.",
+      "poster": "assets/poster-killer-is-coming-2024.jpg",
+      "price": 0,
+      "producer": "",
+      "runtime": "약 100분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "조직을 속여라!! 코믹 느와르 — 무명 연극배우가 전설의 킬러로 변신",
+      "title": "킬러가 온다",
+      "type": "연극",
+      "venue": "대학로 아트포레스트 2관",
+      "year": 2024
+    },
+    {
+      "cast": [
+        "선경준",
+        "김지후",
+        "김채율",
+        "김철규"
+      ],
+      "date": "2026.06.05 ~ 2027.01.31",
+      "desc": "모태솔로에게 귀신이 보이기 시작하는 코믹 호러 로맨스 연극.",
+      "genre": "horror",
+      "grade": "만12세이상관람가",
+      "id": "new-oh-my-ghost-2026",
+      "long": "모태솔로 재림에게 귀신 선화가 보이기 시작하면서 벌어지는 코믹 호러 로맨스 연극입니다. 대학로 아루또소극장에서 공연됩니다.",
+      "poster": "assets/poster-new-oh-my-ghost-2026.jpg",
+      "price": 50000,
+      "producer": "",
+      "runtime": "약 90분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "코믹 호러 로맨스 — 모태솔로 재림에게 귀신 선화가 보이기 시작한다",
+      "title": "NEW 오! 나의 귀신님",
+      "type": "연극",
+      "venue": "대학로 아루또소극장",
+      "year": 2026
+    },
+    {
+      "cast": [
+        "황미선",
+        "김중",
+        "김보람",
+        "주현우"
+      ],
+      "date": "2023.10.03 ~ 2023.10.31",
+      "desc": "16년 지기 친구의 수상한 하룻밤, 제세동기 로맨스 연극.",
+      "genre": "romance",
+      "grade": "만13세이상관람가",
+      "id": "that-night-you-and-i-2023",
+      "long": "수상한 흥신소 제작진이 전하는 로맨스 연극으로, 16년 지기 친구 사이의 수상한 하룻밤을 그립니다. 2023년 대학로 소극장 선물 2관에서 공연됐습니다.",
+      "poster": "assets/poster-that-night-you-and-i-2023.jpg",
+      "price": 35000,
+      "producer": "(주)이엠에프",
+      "runtime": "약 100분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern",
+        "healing"
+      ],
+      "subtitle": "수상한 흥신소 제작진이 전하는 제세동기 로맨스 — 16년 지기 친구의 수상한 하룻밤",
+      "title": "그날밤, 너랑나",
+      "type": "연극",
+      "venue": "대학로 소극장 선물 2관",
+      "year": 2023
+    },
+    {
+      "cast": [
+        "김소년",
+        "조수하",
+        "윤채린",
+        "김가람"
+      ],
+      "date": "2026.11.06 ~ 2027.01.10",
+      "desc": "김광석의 노래로 엮은 어쿠스틱 뮤지컬.",
+      "genre": "drama",
+      "grade": "만7세이상관람가",
+      "id": "journey-into-the-wind-2026",
+      "long": "2012년 초연한 어쿠스틱 뮤지컬로, 김광석의 노래들을 엮어 청춘의 이야기를 전합니다. 구 제목은 바람이 불어오는 곳이며 대학로 스튜디오 블루에서 공연됩니다.",
+      "poster": "assets/poster-journey-into-the-wind-2026.jpg",
+      "price": 50000,
+      "producer": "엘피스토리",
+      "runtime": "약 125분",
+      "subGenre": [
+        "original",
+        "small",
+        "music",
+        "healing"
+      ],
+      "subtitle": "김광석 노래로 엮은 어쿠스틱 뮤지컬 (구 '바람이 불어오는 곳', 2012년 초연)",
+      "title": "바람으로의 여행",
+      "type": "뮤지컬",
+      "venue": "대학로 스튜디오 블루",
+      "year": 2026
+    },
+    {
+      "cast": [],
+      "date": "2024.11.07 ~ 2025.01.05",
+      "desc": "배우 2명이 1인 3역 퀵체인지로 펼치는 삼대의 코믹 사랑 이야기.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "sinbaram-samdae-2024",
+      "long": "배우 두 명이 1인 3역을 오가며 삼대의 삼색 사랑 이야기를 펼치는 코믹 연극입니다. 2024년 대학로 큐씨어터에서 공연됐습니다.",
+      "poster": "assets/poster-sinbaram-samdae-2024.jpg",
+      "price": 50000,
+      "producer": "",
+      "runtime": "약 80분",
+      "subGenre": [
+        "original",
+        "small",
+        "family",
+        "modern"
+      ],
+      "subtitle": "코믹 무차 체력극 — 배우 2명이 1인 3역 퀵체인지, 삼대의 삼색 사랑 이야기",
+      "title": "신바람 삼대",
+      "type": "연극",
+      "venue": "대학로 큐씨어터 (구. 수상한흥신소전용관)",
+      "year": 2024
+    },
+    {
+      "cast": [],
+      "date": "2026.02.06 ~ 오픈런",
+      "desc": "창작 연극 최초 좀비 연극, 코믹 공포 연극.",
+      "genre": "horror",
+      "grade": "14세이상관람가",
+      "id": "oh-my-god-2026",
+      "long": "좀비를 소재로 한 코믹 공포 연극으로, 대학로 오마이갓 전용관에서 장기 오픈런 공연 중입니다.",
+      "poster": "assets/poster-oh-my-god-2026.jpg",
+      "price": 80000,
+      "producer": "설앤수컴퍼니",
+      "runtime": "약 75분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "코믹 공포 도파민 폭발 — 창작 연극 최초 좀비 연극",
+      "title": "오마이갓",
+      "type": "연극",
+      "venue": "대학로 오마이갓 전용관",
+      "year": 2026
     }
   ],
   "movies": [

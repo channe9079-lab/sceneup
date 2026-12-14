@@ -3071,5 +3071,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "tick-tick-boom-2024": {
   "gallery": [{"src": "assets/gallery-tick-tick-boom-2024-1.jpg", "caption": "2024년 코엑스 신한카드 아티움 프레스콜, 소파에 앉아 전화기를 들고 노래하는 존과 곁의 수잔"}, {"src": "assets/gallery-tick-tick-boom-2024-2.jpg", "caption": "2024년 코엑스 신한카드 아티움 프레스콜, 가슴에 손을 얹고 노래하는 존과 마이클·수잔"}, {"src": "assets/gallery-tick-tick-boom-2024-3.jpg", "caption": "2024-2025 시즌 코엑스 신한카드 아티움 공연, 푸른 조명 아래 정글짐 구조물에 앉은 존"}]
+ },
+ "frankenstein-2015": {
+  "gallery": [{"src": "assets/gallery-frankenstein-2015-1.jpg", "caption": "2024년 블루스퀘어 신한카드홀 10주년 공연, 생명 창조 장치 앞에서 두 팔을 벌린 빅터 프랑켄슈타인"}, {"src": "assets/gallery-frankenstein-2015-2.jpg", "caption": "2024년 블루스퀘어 신한카드홀 10주년 공연, 사슴 머리 장식이 걸린 술집 무대에서 두 주인공과 앙상블이 펼치는 군무 장면"}, {"src": "assets/gallery-frankenstein-2015-3.jpg", "caption": "2024년 블루스퀘어 신한카드홀 10주년 공연, 별이 빛나는 북극의 얼음길 위에서 마주 선 두 인물"}]
+ },
+ "capone-trilogy-2015": {
+  "gallery": [{"src": "assets/gallery-capone-trilogy-2015-1.jpg", "caption": "2025년 홍익대 대학로 아트센터 소극장 공연 '로키' 편, 의자 위에 선 쇼걸 롤라 킨과 두 광대"}, {"src": "assets/gallery-capone-trilogy-2015-2.jpg", "caption": "2025년 홍익대 대학로 아트센터 소극장 공연 '루시퍼' 편, 렉싱턴 호텔 661호 침대 위에서 신문을 읽는 말린"}, {"src": "assets/gallery-capone-trilogy-2015-3.jpg", "caption": "2025년 홍익대 대학로 아트센터 소극장 공연 '빈디치' 편, 침대와 빨간 풍선이 있는 661호에서 대치하는 세 인물"}]
+ },
+ "come-from-away-2023": {
+  "gallery": [{"src": "assets/gallery-come-from-away-2023-1.jpg", "caption": "2023 한국 초연, 광림아트센터 BBCH홀 — 갠더에 불시착한 비행기 안 승객들"}, {"src": "assets/gallery-come-from-away-2023-2.jpg", "caption": "2023 한국 초연, 광림아트센터 BBCH홀 — 기장 비벌리를 연기하는 차지연"}, {"src": "assets/gallery-come-from-away-2023-3.jpg", "caption": "2023 한국 초연, 광림아트센터 BBCH홀 — 교회에서 함께 기도하는 랍비와 갠더 주민 고창석"}]
+ },
+ "toc-toc-2024": {
+  "gallery": [{"src": "assets/gallery-toc-toc-2024-1.jpg", "caption": "2024 오연, 대학로 TOM 2관 — 스텐 박사의 대기실에 모인 여섯 명의 강박증 환자들"}, {"src": "assets/gallery-toc-toc-2024-2.jpg", "caption": "2024 오연, 대학로 TOM 2관 — 보드게임을 하며 서로의 강박을 마주하는 환자들"}, {"src": "assets/gallery-toc-toc-2024-3.jpg", "caption": "2024 오연, 대학로 TOM 2관 — 그룹 치료 끝에 서로를 끌어안고 응원하는 장면"}]
+ },
+ "bare-2025": {
+  "gallery": [{"src": "assets/gallery-bare-2025-1.jpg", "caption": "2024 육연 두산아트센터 연강홀, 성당 무대에서 마주 선 피터와 제이슨"}, {"src": "assets/gallery-bare-2025-2.jpg", "caption": "2024 육연 두산아트센터 연강홀, 십자가 아래 원형으로 앉은 학생들"}, {"src": "assets/gallery-bare-2025-3.jpg", "caption": "2016 재연 두산아트센터 연강홀, 기숙사 이층침대 장면"}]
+ },
+ "marie-curie-2025": {
+  "gallery": [{"src": "assets/gallery-marie-curie-2025-1.jpg", "caption": "2025 사연 광림아트센터 BBCH홀 프레스콜, 마리 역 김소향의 열연"}, {"src": "assets/gallery-marie-curie-2025-2.jpg", "caption": "2025 사연 광림아트센터 BBCH홀, 연구실 무대 전경과 마리"}, {"src": "assets/gallery-marie-curie-2025-3.jpg", "caption": "2025 사연 광림아트센터 BBCH홀, 계단 위 스포트라이트 속 두 인물"}]
  }
 };
