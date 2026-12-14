@@ -1,5 +1,11 @@
 // 씬업 공연·영화 상세 정보 (2026-12-13 수집, 출처: shows-research/show-info-sources.md)
 window.SCENEUP_SHOW_INFO = {
+ "luck-key-2016": {
+  "gallery": [{"src": "assets/gallery-luck-key-2016-1.jpg", "caption": "요트 앞에 나란히 선 형욱과 재성."}, {"src": "assets/gallery-luck-key-2016-2.jpg", "caption": "두 손을 들어 보이며 환하게 웃는 형욱."}, {"src": "assets/gallery-luck-key-2016-3.jpg", "caption": "반짝이는 조명 앞에서 돌아보는 리나."}]
+ },
+ "master-2016": {
+  "gallery": [{"src": "assets/gallery-master-2016-1.jpg", "caption": "골목에서 긴장한 표정으로 앞을 보는 박장군과 김재명."}, {"src": "assets/gallery-master-2016-2.jpg", "caption": "총을 겨누며 노란 복도를 살피는 김재명."}, {"src": "assets/gallery-master-2016-3.jpg", "caption": "노트북을 사이에 두고 마주한 김재명과 진회장."}]
+ },
  "chicago": {
   "gallery": [{"src": "assets/gallery-chicago-1.jpg", "caption": "오케스트라를 배경으로 계단 위에서 노래하는 배우"}, {"src": "assets/gallery-chicago-2.jpg", "caption": "황금빛 커튼 앞 스포트라이트 속에서 등을 맞댄 벨마와 록시"}, {"src": "assets/gallery-chicago-3.jpg", "caption": "반짝이는 커튼 앞에서 모자를 쓰고 노래하는 두 주인공"}],
   "bookingDeadline": "관람 3시간 전까지",
