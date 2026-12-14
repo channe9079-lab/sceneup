@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612144200';
+  const SCENEUP_BUILD = '202612144300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -138,6 +138,14 @@
   let currentLang = I18N_LANGS.includes(storage.get('language', 'ko')) ? storage.get('language', 'ko') : 'ko';
   const I18N = {
     '씬업 공고':['Scene Up postings','scene upの募集'], '외부 공고':['External postings','外部の募集'],
+    '나에게 맞는 공고 찾기':['Find postings for me','自分に合う募集を探す'],
+    '전체 공고 보기':['Show all postings','すべての募集を見る'],
+    '초기화':['Reset','リセット'], '전체':['All','すべて'],
+    '나이대':['Age range','年代'], '분야':['Field','分野'], '지역':['Region','地域'],
+    '배우 구분':['Actor type','俳優区分'], '키워드':['Keyword','キーワード'],
+    '대학생':['University student','大学生'], '신인':['Rookie','新人'],
+    '조건이 적히지 않은 공고도 포함하기':['Include postings without stated conditions','条件が書かれていない募集も含める'],
+    '예: 앙상블, 주인공':['e.g. ensemble, lead role','例：アンサンブル、主役'],
     '배우 회원만 볼 수 있어요':['For actor members only','俳優会員のみ閲覧できます'],
     '원문에서 확인하기':['View original posting','元の投稿を見る'],
     '내용 정리 보기':['View summary','内容のまとめを見る'], '외부 공고 내용 정리':['External posting summary','外部募集のまとめ'],
@@ -12019,12 +12027,20 @@ ${parts}
       <div class="casting-applicants" id="applicants-${esc(post.id)}"></div>
     </article>`;
   }
-  function castingListHTML() {
+  function castingListHTML(options = {}) {
     if (socialState.castingUnavailable) return socialUnavailableHTML('배우 모집 공고');
     if (!socialState.castingLoaded) return '<div class="empty-state"><p>공고를 불러오는 중이에요…</p></div>';
     if (!socialState.casting.length)
       return '<div class="empty-state"><p>아직 올라온 배우 모집 공고가 없어요.</p></div>';
-    const scored = socialState.casting.map(post => ({post, match:castingMatchFor(post)}));
+    const posts = options.posts || socialState.casting;
+    if (options.filtered && !posts.length)
+      return '<div class="empty-state"><p>입력한 정보에 맞는 씬업 공고가 없어요. 조건을 조금 줄이거나, 조건이 적히지 않은 공고도 포함해보세요.</p></div>';
+    const scored = posts.map(post => {
+      const base = castingMatchFor(post);
+      const extra = options.reasons?.get(post.id) || [];
+      const reasons = [...new Set([...(base?.reasons || []), ...extra])];
+      return {post, match:reasons.length ? {score:base?.score || 0, reasons} : null};
+    });
     const recommended = scored.filter(x => x.match && !castingIsClosed(x.post))
       .sort((a, b) => b.match.score - a.match.score);
     if (!recommended.length)
@@ -12032,7 +12048,7 @@ ${parts}
     const rest = scored.filter(x => !recommended.includes(x));
     return `<h3 class="social-subhead">나에게 맞는 공연 ${recommended.length}건</h3>
       <div class="casting-list">${recommended.map(x => castingPostHTML(x.post, x.match)).join('')}</div>
-      ${rest.length ? `<h3 class="social-subhead">전체 공고</h3>
+      ${rest.length ? `<h3 class="social-subhead">${options.filtered ? '조건에 맞는 공고' : '전체 공고'}</h3>
       <div class="casting-list">${rest.map(x => castingPostHTML(x.post, x.match)).join('')}</div>` : ''}`;
   }
   async function loadApplicants(postId, area) {
@@ -12304,6 +12320,270 @@ ${parts}
     {id:'otr-9', category:'단원', title:'2027 극단 야간비행 신입단원을 모집합니다.', author:'야간비행', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'}
   ];
   let auditionTab = 'sceneup';
+
+  // ----- 나에게 맞는 공고 찾기 -----
+  // 배우가 입력한 성별·나이대·분야·지역·구분·키워드로 씬업/외부 공고를
+  // 모두 추립니다. 공고에 조건이 적혀 있지 않으면 기본적으로 제외하고,
+  // "조건이 적히지 않은 공고도 포함"을 켜면 함께 보여줍니다.
+  // 기존 프로필 기반 추천(castingMatchFor) 정렬·이유 표시는 그대로 유지됩니다.
+  const AUDITION_FIELDS = ['뮤지컬','연극','영화','드라마','오페라','무용','콘서트','단원'];
+  const AUDITION_REGIONS = ['서울','경기','인천','부산','대구','광주','대전','울산','세종',
+    '강원','충북','충남','전북','전남','경북','경남','제주'];
+  const AUDITION_REGION_ALIASES = {
+    '서울':['서울','대학로','혜화','강남','홍대','마포','종로'],
+    '경기':['경기','안양','수원','성남','용인','고양','부천','안산','평택','의정부','남양주','화성','파주','김포','광명','군포','시흥','하남','오산','이천','양주','구리','안성','포천','의왕','양평'],
+    '인천':['인천'], '부산':['부산'], '대구':['대구'], '광주':['광주'], '대전':['대전'],
+    '울산':['울산'], '세종':['세종'], '강원':['강원','춘천','원주','강릉'],
+    '충북':['충북','청주','충주'], '충남':['충남','천안','아산','공주'],
+    '전북':['전북','전주','익산','군산'], '전남':['전남','목포','여수','순천'],
+    '경북':['경북','포항','경주','구미','안동'], '경남':['경남','창원','김해','진주','양산'],
+    '제주':['제주']
+  };
+  const auditionFilterBlank = () => ({gender:'', age:'', field:'', region:'',
+    type:'', keyword:'', includeUnspecified:false, active:false});
+  let auditionMatchFilter = auditionFilterBlank();
+  let auditionFilterLoadedFor = '';
+  function auditionFilterDefaults(user) {
+    const filter = auditionFilterBlank();
+    const profile = activeMyActorApplication() || myCustomActors()[0] || {};
+    const account = normalizeAccount(storage.get('accounts', {})[user?.email] || user || {});
+    const gender = profile.gender || account.gender || '';
+    if (gender === 'female' || gender === 'male') filter.gender = gender;
+    const birthYear = Number((String(profile.birth || account.birthdate || '')
+      .match(/(19|20)\d{2}/) || [])[0]) || 0;
+    if (birthYear) {
+      const age = new Date().getFullYear() - birthYear;
+      if (age >= 10) filter.age = String(Math.min(60, Math.floor(age / 10) * 10));
+    }
+    const field = AUDITION_FIELDS.find(f => String(profile.role || '').includes(f));
+    if (field) filter.field = field;
+    const region = AUDITION_REGIONS.find(r =>
+      (AUDITION_REGION_ALIASES[r] || [r]).some(a => String(account.region || '').includes(a)));
+    if (region) filter.region = region;
+    if (isStudentActor(profile)) filter.type = 'student';
+    else if (actorTypeOf(profile) === 'rookie') filter.type = 'rookie';
+    return filter;
+  }
+  function loadAuditionMatchFilter(user) {
+    const email = user?.email || '';
+    if (auditionFilterLoadedFor === email) return;
+    auditionFilterLoadedFor = email;
+    const saved = storage.get('auditionMatchFilters', {})[email];
+    auditionMatchFilter = saved && typeof saved === 'object'
+      ? {...auditionFilterBlank(), ...saved} : auditionFilterDefaults(user);
+  }
+  function saveAuditionMatchFilter() {
+    const email = getUser()?.email;
+    if (!email) return;
+    const all = storage.get('auditionMatchFilters', {});
+    all[email] = {...auditionMatchFilter};
+    storage.set('auditionMatchFilters', all);
+  }
+  const auditionFilterHasCondition = f => !!(f.gender || f.age || f.field
+    || f.region || f.type || String(f.keyword || '').trim());
+  // 공고 텍스트를 입력 조건과 대조합니다. 조건마다 일치/불일치/미표시를 가립니다.
+  function auditionFilterEvaluate(text, extra = {}) {
+    const f = auditionMatchFilter;
+    const body = String(text || '');
+    const reasons = [], unspecified = [];
+    let mismatch = false;
+    if (f.gender) {
+      const wantsFemale = /여주인공|여배우|여성|여자|여역/.test(body);
+      const wantsMale = /남주인공|남배우|남성|남자|남역/.test(body);
+      const wantsAll = /전배역|남녀|남\.여|남\/여|모든 배역|성별 ?무관/.test(body);
+      const wanted = f.gender === 'female' ? wantsFemale : wantsMale;
+      const opposite = f.gender === 'female' ? wantsMale : wantsFemale;
+      if (wantsAll || (wanted && opposite)) reasons.push('남녀 모두 모집');
+      else if (wanted) reasons.push(f.gender === 'female' ? '여성 배역' : '남성 배역');
+      else if (opposite) mismatch = true;
+      else unspecified.push('성별');
+    }
+    if (f.age) {
+      const selected = Number(f.age);
+      const decades = new Set();
+      for (const m of body.matchAll(/(\d)0대\s*[~\-–]\s*(\d)0대/g))
+        for (let d = Number(m[1]) * 10; d <= Number(m[2]) * 10; d += 10) decades.add(d);
+      for (const m of body.matchAll(/(\d)0대/g)) decades.add(Number(m[1]) * 10);
+      let rangeMatch = false, rangeSeen = false;
+      for (const m of body.matchAll(/(\d{1,2})\s*[~\-–]\s*(\d{1,2})\s*세/g)) {
+        rangeSeen = true;
+        const lo = Number(m[1]), hi = Number(m[2]);
+        const selHi = selected >= 60 ? 99 : selected + 9;
+        if (hi >= selected && lo <= selHi) rangeMatch = true;
+      }
+      if (/청소년/.test(body)) decades.add(10);
+      if (/어린이|아동/.test(body)) decades.add(0);
+      if (/성인/.test(body)) [20,30,40,50,60].forEach(d => decades.add(d));
+      if (/중년/.test(body)) [40,50].forEach(d => decades.add(d));
+      if (/노년|어르신|시니어/.test(body)) decades.add(60);
+      const decadeMatch = selected >= 60
+        ? [...decades].some(d => d >= 60) : decades.has(selected);
+      if (decadeMatch || rangeMatch)
+        reasons.push(selected >= 60 ? '60대 이상' : `${selected}대 모집`);
+      else if (decades.size || rangeSeen) mismatch = true;
+      else unspecified.push('나이대');
+    }
+    if (f.field) {
+      const present = AUDITION_FIELDS.filter(x =>
+        x === extra.category || body.includes(x));
+      if (present.includes(f.field)) reasons.push(`${f.field} 분야`);
+      else if (present.length) mismatch = true;
+      else unspecified.push('분야');
+    }
+    if (f.region) {
+      const regionText = `${extra.region || ''} ${body}`;
+      const found = AUDITION_REGIONS.filter(r =>
+        (AUDITION_REGION_ALIASES[r] || [r]).some(a => regionText.includes(a)));
+      if (found.includes(f.region)) reasons.push(`${f.region} 지역`);
+      else if (found.length) mismatch = true;
+      else unspecified.push('지역');
+    }
+    if (f.type) {
+      const pattern = f.type === 'student' ? /대학생|학생/ : /신인/;
+      const opposite = f.type === 'student' ? /신인/ : /대학생/;
+      if (pattern.test(body)) reasons.push(f.type === 'student' ? '대학생 모집' : '신인 모집');
+      else if (opposite.test(body)) mismatch = true;
+      else unspecified.push('배우 구분');
+    }
+    const keyword = String(f.keyword || '').trim();
+    if (keyword) {
+      if (body.toLowerCase().includes(keyword.toLowerCase())) reasons.push(`‘${keyword}’ 포함`);
+      else mismatch = true;
+    }
+    const matched = !mismatch && (f.includeUnspecified || !unspecified.length);
+    if (matched && unspecified.length) reasons.push('일부 조건 미표시');
+    return {matched, reasons, unspecified};
+  }
+  function auditionFilteredCasting() {
+    if (!auditionMatchFilter.active || !auditionFilterHasCondition(auditionMatchFilter))
+      return {posts:socialState.casting, reasons:new Map(), filtered:false};
+    const posts = [], reasons = new Map();
+    socialState.casting.forEach(post => {
+      const result = auditionFilterEvaluate(
+        `${post.title || ''} ${post.role_wanted || ''} ${post.body || ''} ${post.company_name || ''}`,
+        {region:post.region || ''});
+      if (result.matched) { posts.push(post); reasons.set(post.id, result.reasons); }
+    });
+    return {posts, reasons, filtered:true};
+  }
+  function auditionFilteredExternal() {
+    if (!auditionMatchFilter.active || !auditionFilterHasCondition(auditionMatchFilter))
+      return EXTERNAL_AUDITIONS.map(post => ({post, reasons:[]}));
+    return EXTERNAL_AUDITIONS.map(post => {
+      const result = auditionFilterEvaluate(
+        `${post.title || ''} ${post.author || ''} ${post.category || ''}`,
+        {category:post.category || ''});
+      return result.matched ? {post, reasons:result.reasons} : null;
+    }).filter(Boolean);
+  }
+  function auditionFilterSummaryText() {
+    const f = auditionMatchFilter;
+    if (!f.active || !auditionFilterHasCondition(f))
+      return '내 정보를 넣고 찾으면, 조건에 맞는 공고만 씬업 공고와 외부 공고에서 추려드려요.';
+    const labels = [
+      f.gender === 'female' ? '여성' : f.gender === 'male' ? '남성' : '',
+      f.age ? (Number(f.age) >= 60 ? '60대 이상' : `${f.age}대`) : '',
+      f.field, f.region,
+      f.type === 'student' ? '대학생' : f.type === 'rookie' ? '신인' : '',
+      String(f.keyword || '').trim() ? `‘${String(f.keyword).trim()}’` : ''
+    ].filter(Boolean).join(' · ');
+    const sceneupCount = socialState.castingLoaded ? auditionFilteredCasting().posts.length : null;
+    const externalCount = auditionFilteredExternal().length;
+    const counts = sceneupCount === null
+      ? `외부 공고 ${externalCount}건` : `씬업 공고 ${sceneupCount}건 · 외부 공고 ${externalCount}건`;
+    return `${labels} 조건으로 추리는 중이에요. ${counts}이 맞아요.${f.includeUnspecified ? ' 조건이 적히지 않은 공고도 포함했어요.' : ''}`;
+  }
+  function auditionMatchFilterHTML() {
+    const f = auditionMatchFilter;
+    const option = (value, label, current) =>
+      `<option value="${esc(value)}" ${String(current) === String(value) ? 'selected' : ''}>${esc(label)}</option>`;
+    return `<form class="audition-filter" id="auditionMatchForm">
+      <div class="audition-filter-head">
+        <h3>나에게 맞는 공고 찾기</h3>
+        <p class="panel-note" id="auditionFilterSummary">${esc(auditionFilterSummaryText())}</p>
+      </div>
+      <div class="audition-filter-grid">
+        <label class="form-field"><span>성별</span><select class="field" id="auditionFilterGender">
+          ${option('', '전체', f.gender)}${option('female', '여성', f.gender)}${option('male', '남성', f.gender)}
+        </select></label>
+        <label class="form-field"><span>나이대</span><select class="field" id="auditionFilterAge">
+          ${option('', '전체', f.age)}${[10,20,30,40,50].map(d => option(d, `${d}대`, f.age)).join('')}${option(60, '60대 이상', f.age)}
+        </select></label>
+        <label class="form-field"><span>분야</span><select class="field" id="auditionFilterField">
+          ${option('', '전체', f.field)}${AUDITION_FIELDS.map(x => option(x, x, f.field)).join('')}
+        </select></label>
+        <label class="form-field"><span>지역</span><select class="field" id="auditionFilterRegion">
+          ${option('', '전체', f.region)}${AUDITION_REGIONS.map(x => option(x, x, f.region)).join('')}
+        </select></label>
+        <label class="form-field"><span>배우 구분</span><select class="field" id="auditionFilterType">
+          ${option('', '전체', f.type)}${option('student', '대학생', f.type)}${option('rookie', '신인', f.type)}
+        </select></label>
+        <label class="form-field"><span>키워드</span>
+          <input class="field" id="auditionFilterKeyword" type="search" maxlength="30"
+            placeholder="예: 앙상블, 주인공" value="${esc(f.keyword || '')}"></label>
+      </div>
+      <label class="audition-filter-check">
+        <input type="checkbox" id="auditionFilterUnspecified" ${f.includeUnspecified ? 'checked' : ''}>
+        <span>조건이 적히지 않은 공고도 포함하기</span>
+      </label>
+      <div class="casting-actions audition-filter-actions">
+        <button class="btn btn-purple" type="submit">나에게 맞는 공고 찾기</button>
+        <button class="btn btn-ghost" type="button" id="auditionFilterAllBtn">전체 공고 보기</button>
+        <button class="btn btn-ghost" type="button" id="auditionFilterResetBtn">초기화</button>
+      </div>
+    </form>`;
+  }
+  function auditionListHTML() {
+    if (auditionTab === 'external') return externalAuditionListHTML();
+    const {posts, reasons, filtered} = auditionFilteredCasting();
+    return castingListHTML({posts, reasons, filtered});
+  }
+  function refreshAuditionList(root) {
+    const area = $('#auditionListArea', root || document);
+    if (area) {
+      area.innerHTML = auditionListHTML();
+      if (auditionTab === 'sceneup') bindCasting(area, renderAuditionPage);
+      applyLanguage(area);
+    }
+    const summary = $('#auditionFilterSummary', root || document);
+    if (summary) { summary.textContent = auditionFilterSummaryText(); applyLanguage(summary); }
+  }
+  function bindAuditionMatchFilter(root) {
+    const form = $('#auditionMatchForm', root);
+    if (!form) return;
+    const read = () => {
+      auditionMatchFilter = {
+        gender:$('#auditionFilterGender', root).value,
+        age:$('#auditionFilterAge', root).value,
+        field:$('#auditionFilterField', root).value,
+        region:$('#auditionFilterRegion', root).value,
+        type:$('#auditionFilterType', root).value,
+        keyword:$('#auditionFilterKeyword', root).value.trim().slice(0, 30),
+        includeUnspecified:$('#auditionFilterUnspecified', root).checked,
+        active:true
+      };
+      saveAuditionMatchFilter();
+    };
+    form.addEventListener('submit', e => { e.preventDefault(); read(); refreshAuditionList(root); });
+    $$('select, input', form).forEach(el => el.addEventListener('change', () => {
+      read(); refreshAuditionList(root);
+    }));
+    let keywordTimer = null;
+    $('#auditionFilterKeyword', root)?.addEventListener('input', () => {
+      clearTimeout(keywordTimer);
+      keywordTimer = setTimeout(() => { read(); refreshAuditionList(root); }, 250);
+    });
+    $('#auditionFilterAllBtn', root)?.addEventListener('click', () => {
+      auditionMatchFilter.active = false;
+      saveAuditionMatchFilter();
+      refreshAuditionList(root);
+    });
+    $('#auditionFilterResetBtn', root)?.addEventListener('click', () => {
+      auditionMatchFilter = auditionFilterBlank();
+      saveAuditionMatchFilter();
+      renderAuditionPage();
+    });
+  }
   // 외부 공고 상세: #external-<id> 해시로 열립니다. 목록(#external)으로 돌아갈 수 있어요.
   function auditionExternalDetailPost() {
     const match = location.hash.match(/^#external-(.+)$/);
@@ -12313,14 +12593,19 @@ ${parts}
   function externalAuditionListHTML() {
     if (!EXTERNAL_AUDITIONS.length)
       return '<div class="empty-state"><p>아직 등록된 외부 오디션 공고가 없어요.</p></div>';
+    const filtered = auditionMatchFilter.active && auditionFilterHasCondition(auditionMatchFilter);
+    const items = auditionFilteredExternal();
+    if (filtered && !items.length)
+      return '<div class="empty-state"><p>입력한 정보에 맞는 외부 공고가 없어요. 조건을 조금 줄이거나, 조건이 적히지 않은 공고도 포함해보세요.</p></div>';
     return `<p class="panel-note">외부 사이트에서 ${esc(EXTERNAL_AUDITIONS_CHECKED_AT)}에 확인한 공고예요. 공고를 누르면 확인된 내용을 먼저 정리해서 보여드리고, 원문으로 가는 버튼도 함께 있어요.</p>
-      <div class="casting-list">${EXTERNAL_AUDITIONS.map(post => `
+      <div class="casting-list">${items.map(({post, reasons}) => `
         <article class="casting-card audition-external-card">
           <div class="casting-card-head">
             <span class="badge">${esc(post.category || '외부 공고')}</span>
             <span class="casting-deadline">${esc(post.postedAt || '')} 게시</span>
           </div>
           <h3><a class="audition-external-title" href="#external-${esc(post.id)}">${esc(post.title)}</a></h3>
+          ${reasons.length ? `<p class="casting-match">나에게 맞아요 · ${esc(reasons.join(' · '))}</p>` : ''}
           <p class="casting-meta">${esc([post.author, post.source].filter(Boolean).join(' · '))}</p>
           <div class="casting-actions">
             <a class="btn btn-small btn-purple" href="#external-${esc(post.id)}">내용 정리 보기</a>
@@ -12398,6 +12683,7 @@ ${parts}
       applyLanguage(root);
       return;
     }
+    loadAuditionMatchFilter(user);
     const externalDetail = auditionExternalDetailPost();
     if (externalDetail || location.hash === '#external' || location.hash.startsWith('#external-')) auditionTab = 'external';
     root.innerHTML = `
@@ -12410,7 +12696,8 @@ ${parts}
         ${externalDetail ? '' : `<p class="panel-note">${auditionTab === 'sceneup'
           ? '씬업 제작사가 올린 배우 모집 공고예요. 내 프로필과 맞는 공고가 위에 먼저 나와요.'
           : '씬업 밖 외부 사이트의 오디션 공고예요. 공고를 누르면 내용을 먼저 정리해서 보여드려요.'}</p>`}
-        <div id="auditionListArea">${externalDetail ? externalAuditionDetailHTML(externalDetail) : auditionTab === 'sceneup' ? castingListHTML() : externalAuditionListHTML()}</div>
+        ${externalDetail ? '' : auditionMatchFilterHTML()}
+        <div id="auditionListArea">${externalDetail ? externalAuditionDetailHTML(externalDetail) : auditionListHTML()}</div>
       </section>
       <div id="auditionChatArea">${socialState.chatWith && socialState.chatFor === dbUserId() ? chatBoxHTML() : ''}</div>`;
     $$('[data-audition-tab]', root).forEach(btn => btn.addEventListener('click', () => {
@@ -12423,6 +12710,7 @@ ${parts}
       history.pushState(null, '', '#external');
       renderAuditionPage();
     });
+    bindAuditionMatchFilter(root);
     const area = $('#auditionListArea', root);
     if (area && auditionTab === 'sceneup') bindCasting(area, renderAuditionPage);
     if (socialState.chatWith && socialState.chatFor === dbUserId()) bindChatBox(root);
@@ -12431,7 +12719,9 @@ ${parts}
     await loadCastingPosts();
     if (token !== socialRenderToken || auditionTab !== 'sceneup') return;
     const freshArea = $('#auditionListArea');
-    if (freshArea) { freshArea.innerHTML = castingListHTML(); bindCasting(freshArea, renderAuditionPage); applyLanguage(freshArea); }
+    if (freshArea) { freshArea.innerHTML = auditionListHTML(); bindCasting(freshArea, renderAuditionPage); applyLanguage(freshArea); }
+    const summary = $('#auditionFilterSummary');
+    if (summary) { summary.textContent = auditionFilterSummaryText(); applyLanguage(summary); }
   }
 
   // ---------- 내 정보 수정 ----------
