@@ -17348,6 +17348,217 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Crying Fist",
       "title": "주먹이 운다"
+    },
+    {
+      "cast": [
+        "김명곤",
+        "오정해",
+        "김규철"
+      ],
+      "desc": "한을 소리로 풀어내는 판소리 가족의 여정.",
+      "director": "임권택",
+      "genre": "drama",
+      "genreLabel": "드라마 · 음악",
+      "grade": "12세이상관람가",
+      "id": "seopyeonje-1993",
+      "linkUrl": "",
+      "long": "소리꾼 유봉과 양녀 송화, 아들 동호가 전국을 떠돌며 판소리에 삶을 거는 이야기입니다. 임권택 감독의 작품으로 한국영화 최초로 서울 관객 100만을 넘겼고, 대종상·청룡영화상 최우수 작품상을 받았습니다.",
+      "poster": "assets/movie-seopyeonje-1993.jpg",
+      "releaseDate": "1993.04.10",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "music",
+        "epic"
+      ],
+      "subtitle": "Seopyeonje",
+      "title": "서편제"
+    },
+    {
+      "cast": [
+        "한석규",
+        "심혜진",
+        "진희경",
+        "신현준"
+      ],
+      "desc": "천 년을 건너 다시 만난 사랑과 질투의 판타지.",
+      "director": "강제규",
+      "genre": "romance",
+      "genreLabel": "판타지 · 멜로",
+      "grade": "청소년관람불가",
+      "id": "gingko-bed-1996",
+      "linkUrl": "",
+      "long": "조각가 수현과 약혼녀 미단 앞에 전생의 연인 선영의 혼령과 황장군의 그림자가 나타나며 천 년의 인연이 얽히는 판타지 멜로입니다. 강제규 감독의 데뷔작으로 청룡영화상 신인감독상을 받았습니다.",
+      "poster": "assets/movie-gingko-bed-1996.jpg",
+      "releaseDate": "1996.02.17",
+      "runtime": "88분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "gothic"
+      ],
+      "subtitle": "The Gingko Bed",
+      "title": "은행나무 침대"
+    },
+    {
+      "cast": [
+        "정우성",
+        "고소영",
+        "유오성",
+        "임창정"
+      ],
+      "desc": "거리에서 자유를 찾던 청춘들의 방황과 질주.",
+      "director": "김성수",
+      "genre": "drama",
+      "genreLabel": "액션 · 청춘",
+      "grade": "15세이상관람가",
+      "id": "beat-1997",
+      "linkUrl": "",
+      "long": "학교를 떠난 민과 조직에서 성공을 꿈꾸는 태수, 소박한 꿈을 버리지 않는 환규가 싸움과 혼돈 속에서 10대를 보내는 이야기입니다. 김성수 감독의 작품으로 정우성을 청춘 스타로 만든 1990년대 대표 청춘영화입니다.",
+      "poster": "assets/movie-beat-1997.jpg",
+      "releaseDate": "1997.05.03",
+      "runtime": "113분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "youth",
+        "classic"
+      ],
+      "subtitle": "Beat",
+      "title": "비트"
+    },
+    {
+      "cast": [
+        "최진실",
+        "박신양",
+        "최용민"
+      ],
+      "desc": "떠난 남편이 남긴 편지로 이어지는 사랑.",
+      "director": "이정국",
+      "genre": "romance",
+      "genreLabel": "멜로 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "letter-1997",
+      "linkUrl": "",
+      "long": "대학원생 정인과 식물연구원 환유는 행복한 결혼생활을 시작하지만, 환유가 병으로 세상을 떠나며 아내를 위로할 편지들을 남깁니다. 이정국 감독의 작품으로 그해 한국영화 흥행 1위를 기록했습니다.",
+      "poster": "assets/movie-letter-1997.jpg",
+      "releaseDate": "1997.11.22",
+      "runtime": "102분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "healing"
+      ],
+      "subtitle": "The Letter",
+      "title": "편지"
+    },
+    {
+      "cast": [
+        "박신양",
+        "전도연",
+        "정진영"
+      ],
+      "desc": "조직 보스와 여의사의 사랑, 그리고 지켜야 할 약속.",
+      "director": "김유진",
+      "genre": "romance",
+      "genreLabel": "멜로 · 범죄",
+      "grade": "청소년관람불가",
+      "id": "promise-1998",
+      "linkUrl": "",
+      "long": "카지노 사업체를 운영하는 공상두가 부상 치료를 맡은 의사 채희주와 사랑에 빠지지만, 조직의 복수와 자수를 둘러싼 선택 앞에 서는 이야기입니다. 김유진 감독의 작품으로 1998년 한국영화 흥행 1위를 기록했고 박신양이 청룡영화상 남우주연상을 받았습니다.",
+      "poster": "assets/movie-promise-1998.jpg",
+      "releaseDate": "1998.11.14",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "classic"
+      ],
+      "subtitle": "A Promise",
+      "title": "약속"
+    },
+    {
+      "cast": [
+        "이성재",
+        "유오성",
+        "강성진",
+        "유지태",
+        "박영규"
+      ],
+      "desc": "돈이 없어 주유소를 직접 운영하게 된 네 청년의 하룻밤.",
+      "director": "김상진",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 범죄",
+      "grade": "청소년관람불가",
+      "id": "gas-station-1999",
+      "linkUrl": "",
+      "long": "이유 없이 주유소를 털러 온 네 청년이 금고에 돈이 없자 밤새 주유소를 운영하며 벌어지는 소동을 그린 코미디입니다. 김상진 감독의 작품으로 전국 약 231만 관객을 모으며 1999년 한국영화 흥행 2위를 기록했습니다.",
+      "poster": "assets/movie-gas-station-1999.jpg",
+      "releaseDate": "1999.10.02",
+      "runtime": "117분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action",
+        "classic"
+      ],
+      "subtitle": "Attack the Gas Station",
+      "title": "주유소 습격사건"
+    },
+    {
+      "cast": [
+        "송강호",
+        "장진영",
+        "장항선",
+        "송영창"
+      ],
+      "desc": "낮에는 은행원, 밤에는 반칙 레슬러의 인생 역전 도전.",
+      "director": "김지운",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 스포츠",
+      "grade": "12세이상관람가",
+      "id": "foul-king-2000",
+      "linkUrl": "",
+      "long": "상사에게 헤드록을 당하며 지내던 소심한 은행원 임대호가 프로레슬링 체육관을 찾아가 반칙 전문 레슬러로 데뷔하며 자신감을 찾아가는 이야기입니다. 김지운 감독의 작품으로 송강호의 첫 주연작입니다.",
+      "poster": "assets/movie-foul-king-2000.jpg",
+      "releaseDate": "2000.02.04",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "healing"
+      ],
+      "subtitle": "The Foul King",
+      "title": "반칙왕"
+    },
+    {
+      "cast": [
+        "박신양",
+        "정진영",
+        "박상면",
+        "강성진",
+        "김수로"
+      ],
+      "desc": "절에 숨어든 조폭들과 스님들의 유쾌한 동거.",
+      "director": "박철관",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 액션",
+      "grade": "12세이상관람가",
+      "id": "dharma-2001",
+      "linkUrl": "",
+      "long": "조직의 추격을 피해 산사에 숨어든 재규 일당이 스님들과 함께 지내며 벌어지는 소동과 변화를 그린 코미디입니다. 박철관 감독의 작품으로 약 376만 관객을 모았습니다.",
+      "poster": "assets/movie-dharma-2001.jpg",
+      "releaseDate": "2001.11.09",
+      "runtime": "95분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "family",
+        "classic"
+      ],
+      "subtitle": "Let's Play Dharma",
+      "title": "달마야 놀자"
     }
   ],
   "actors": [
