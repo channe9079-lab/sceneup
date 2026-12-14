@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612144700';
+  const SCENEUP_BUILD = '202612144800';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -461,6 +461,7 @@
     '인증 확인':['Verify','認証する'],
     '이메일 다시 입력하기':['Re-enter email','メールを入力し直す'],
     '입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 다음 단계로 넘어갈 수 있어요.':['We will email you a verification code. Enter it correctly to continue.','入力したメールに認証番号を送ります。正しく入力すると次へ進めます。'],
+    '인증번호 보내기를 누르면 메일로 받은 번호를 여기에 입력해주세요.':['Tap “Send verification code”, then enter the code from your email here.','「認証番号を送信」を押して、メールで受け取った番号をここに入力してください。'],
     '인증번호를 보냈어요. 메일함을 확인해주세요. 메일이 안 보이면 스팸 메일함도 확인해주세요.':['Code sent. Check your inbox — and your spam folder if you do not see it.','認証番号を送信しました。受信箱を確認してください。見当たらない場合は迷惑メールも確認してください。'],
     '✓ 이메일 인증이 완료됐어요. 다음 단계로 넘어가세요.':['✓ Email verified. Continue to the next step.','✓ メール認証が完了しました。次へ進んでください。'],
     '이메일 인증을 먼저 완료해주세요.':['Please verify your email first.','先にメール認証を完了してください。'],
@@ -4709,15 +4710,15 @@
                   <span class="signup-otp-row">
                     <input class="field signup-otp-input" id="signupOtpCode" type="text" inputmode="numeric"
                       autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000"
-                      aria-label="이메일 인증번호 6자리">
-                    <button class="btn btn-purple btn-small" type="button" id="signupOtpVerifyBtn">인증 확인</button>
+                      aria-label="이메일 인증번호 6자리" disabled>
+                    <button class="btn btn-purple btn-small" type="button" id="signupOtpVerifyBtn" disabled>인증 확인</button>
                   </span>
                   <small class="field-error" id="err-signupOtpCode"></small></label>
-                <div class="signup-otp-sub">
+                <div class="signup-otp-sub" id="signupOtpSub" hidden>
                   <button class="consent-view" type="button" id="signupOtpResendBtn">인증번호 다시 받기</button>
                   <button class="consent-view" type="button" id="signupOtpEditBtn">이메일 다시 입력하기</button>
                 </div>
-                <p class="field-hint" id="signupOtpStatus"></p>
+                <p class="field-hint" id="signupOtpStatus">인증번호 보내기를 누르면 메일로 받은 번호를 여기에 입력해주세요.</p>
               </div>
               <p class="signup-otp-done" id="signupOtpDone" hidden>✓ 이메일 인증이 완료됐어요. 다음 단계로 넘어가세요.</p>
             </div>
@@ -5407,7 +5408,8 @@
     } catch (e) { return {ok:false, message: e?.message || '재발송에 실패했습니다.'}; }
   }
   // 계정 정보 단계(1단계) 이메일 아래 인증번호 발송/입력/확인.
-  // 인증번호를 보내면 입력칸이 이메일 바로 아래에 뜨고, 번호가 맞아야
+  // 입력칸은 보내기 전에는 숨기고, 인증번호를 보내면 아래에 나타납니다.
+  // 번호가 맞아야
   // 다음 단계(프로필)로 넘어갑니다. 발송은 signUp으로 이뤄지므로 이름·닉네임·
   // 비밀번호까지 입력돼 있어야 하고, 보낸 뒤에는 이메일·비밀번호를 잠급니다
   // (계정에 실제로 설정된 값과 폼 값이 어긋나지 않게).
@@ -5418,7 +5420,14 @@
     const {sent, verified} = signupOtpState;
     $('#signupOtpSendBtn').hidden = sent || verified;
     $('#signupOtpHint').hidden = sent || verified;
+    // 입력칸은 인증번호를 보낸 뒤에만 나타나고, 인증 완료 후에는 완료 문구로 바뀝니다.
     $('#signupOtpEntry').hidden = !(sent && !verified);
+    const codeInput = $('#signupOtpCode');
+    if (codeInput) codeInput.disabled = !sent || verified;
+    const verifyBtn = $('#signupOtpVerifyBtn');
+    if (verifyBtn) verifyBtn.disabled = !sent || verified || signupOtpState.attempts >= 5;
+    const sub = $('#signupOtpSub');
+    if (sub) sub.hidden = !(sent && !verified);
     $('#signupOtpDone').hidden = !verified;
     ['signupEmail','signupPassword','signupPasswordConfirm'].forEach(id => {
       const el = document.getElementById(id);
@@ -5430,7 +5439,7 @@
     const code = $('#signupOtpCode');
     if (code) code.value = '';
     const status = $('#signupOtpStatus');
-    if (status) status.textContent = '';
+    if (status) status.textContent = '인증번호 보내기를 누르면 메일로 받은 번호를 여기에 입력해주세요.';
     setFieldError('signupOtpCode', '');
     const verifyBtn = $('#signupOtpVerifyBtn');
     if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.textContent = '인증 확인'; }
