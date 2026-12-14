@@ -3029,5 +3029,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "agnes-of-god-2020": {
   "gallery": [{"src": "assets/gallery-agnes-of-god-2020-1.jpg", "caption": "스테인드글라스 창을 배경으로 원장 수녀와 무릎 꿇은 아그네스, 닥터 리빙스턴이 대치하는 무대 전경 (공연 사진)"}, {"src": "assets/gallery-agnes-of-god-2020-2.jpg", "caption": "원장 수녀 옆에서 아그네스가 손을 들고 노래하듯 말하는 장면 (공연 사진)"}, {"src": "assets/gallery-agnes-of-god-2020-3.jpg", "caption": "원장 수녀가 아그네스의 손을 붙잡고 닥터 리빙스턴이 지켜보는 장면 (공연 사진)"}]
+ },
+ "mio-fratello-2022": {
+  "gallery": [{"src": "assets/gallery-mio-fratello-2022-1.jpg", "caption": "어두운 뉴욕 거리 세트에서 세 남자가 멀찍이 떨어져 서로를 마주 보는 무대 전경 (공연 사진)"}, {"src": "assets/gallery-mio-fratello-2022-2.jpg", "caption": "베이지 슈트의 남자가 핀스트라이프 슈트의 남자에게 권총을 겨누는 대치 장면 (공연 사진)"}, {"src": "assets/gallery-mio-fratello-2022-3.jpg", "caption": "베이지색 스리피스 슈트를 입은 남자가 고개를 숙인 채 서 있고 뒤에서 다른 남자가 지켜보는 장면 (공연 사진)"}]
+ },
+ "story-of-aesop-2024": {
+  "gallery": [{"src": "assets/gallery-story-of-aesop-2024-1.jpg", "caption": "푸른 상자 위에 올라선 티모스가 주먹을 쥐고 뛰며 동료들과 다나에가 응원하는 장면 (공연 사진)"}, {"src": "assets/gallery-story-of-aesop-2024-2.jpg", "caption": "원형 무대 한가운데 앉은 페테고레의 이야기를 티모스와 동료들이 둘러앉아 듣는 장면 (공연 사진)"}, {"src": "assets/gallery-story-of-aesop-2024-3.jpg", "caption": "보랏빛 조명 아래 원형 무대에서 여섯 배우가 손을 뻗으며 함께 노래하는 장면 (공연 사진)"}]
  }
 };
