@@ -107,6 +107,58 @@
     }
   ];
 
+  // 배우 회원 전용 슬라이드: 가입 구분이 배우일 때만 보여줍니다.
+  var ACTOR_SLIDES = [
+    {
+      visual: 'passport',
+      image: 'assets/og-sceneup.jpg',
+      eyebrow: 'scene up · 배우 탑승 안내',
+      label: 'GATE · 배우',
+      title: '환영해요!',
+      body: '씬업에 탑승하신 것을 환영합니다. 배우 회원은 내 페이지를 가지고 관객과 제작사를 만나는 여정을 시작할 수 있어요.'
+    },
+    {
+      visual: 'actors',
+      image: 'assets/hero-phantom-of-the-opera.jpg',
+      eyebrow: 'Register · 배우 등록',
+      label: 'CREW · 내 배우 페이지',
+      title: '배우로 등록하면 내 페이지가 생겨요',
+      body: '프로필과 출연작을 등록하면 배우 페이지가 만들어져요. 신인·대학생 배우도 검색과 캐스팅에서 발견될 수 있어요.'
+    },
+    {
+      visual: 'transfer',
+      image: 'assets/hero-chicago.jpg',
+      eyebrow: 'Casting · 제작사와 컨택',
+      label: 'CASTING · 모집 공고 지원',
+      title: '제작사가 나를 찾고 연락할 수 있어요',
+      body: '제작사가 배우 페이지에서 나를 발견해 컨택할 수 있고, 배우 모집 공고가 올라오면 직접 지원할 수도 있어요.'
+    },
+    {
+      visual: 'image',
+      image: 'assets/hero-rebecca.jpg',
+      eyebrow: 'My Page · 페이지 꾸미기',
+      label: 'STAGE · 내 무대',
+      title: '배우 페이지를 내 취향대로 꾸며보세요',
+      body: '테마·한줄 소개·사진으로 내 배우 페이지를 꾸밀 수 있어요. 나만의 색깔이 담긴 페이지로 관객에게 기억돼요.'
+    },
+    {
+      visual: 'ticket',
+      image: 'assets/genre-romance.jpg',
+      eyebrow: 'Community · 대중과 소통',
+      label: 'LOUNGE · 관객과 소통',
+      title: '커뮤니티에서 관객과 소통하세요',
+      body: '커뮤니티 글과 작품 댓글로 관객과 이야기할 수 있어요. 응원받는 배우로 조금씩 알려지는 여정이에요.'
+    },
+    {
+      visual: 'mascot',
+      image: 'assets/hero-frozen.jpg',
+      eyebrow: 'Support · 후원 안내',
+      label: 'CREW · 후원 준비 중',
+      title: '후원은 준비 중이에요',
+      body: '관객이 배우에게 후원할 수 있는 기능을 준비하고 있어요. 아직은 이용할 수 없고, 열리면 가장 먼저 알려드릴게요.'
+    }
+  ];
+
   // 이메일 원문을 localStorage 키에 남기지 않도록 해시(FNV-1a 2중)로만 저장합니다.
   function seenKey(email) {
     var value = String(email || '').trim().toLowerCase();
@@ -162,7 +214,7 @@
       return;
     }
     markSeen(accountEmail);
-    render(done, String(nickname || '').trim(), memberType === 'producer');
+    render(done, String(nickname || '').trim(), memberType);
   }
 
   function playChime() {
@@ -190,8 +242,10 @@
     } catch (e) { /* 소리가 막혀도 온보딩은 그대로 진행합니다. */ }
   }
 
-  function render(done, nickname, isProducer) {
-    var slides = isProducer ? PRODUCER_SLIDES : SLIDES;
+  function render(done, nickname, memberType) {
+    var isProducer = memberType === 'producer';
+    var isActor = memberType === 'actor';
+    var slides = isProducer ? PRODUCER_SLIDES : isActor ? ACTOR_SLIDES : SLIDES;
     var reduced = false;
     try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
@@ -475,6 +529,7 @@
 
     var index = 0;
     var finished = false;
+    var introTimers = [];
 
     function paint() {
       track.style.transform = 'translateX(' + (-index * 100) + '%)';
@@ -483,7 +538,7 @@
         dot.style.background = i === index ? '#a78bfa' : 'rgba(255,255,255,.32)';
       });
       prevBtn.style.visibility = index === 0 ? 'hidden' : 'visible';
-      nextBtn.textContent = index === slides.length - 1 ? (isProducer ? '씬업 시작하기' : '취향 고르고 출발하기') : '다음';
+      nextBtn.textContent = index === slides.length - 1 ? ((isProducer || isActor) ? '씬업 시작하기' : '취향 고르고 출발하기') : '다음';
     }
 
     function goTo(i) {
@@ -497,7 +552,7 @@
           passportEl.dataset.animated = '1';
           passportEl.animate([
             { transform: 'translateY(0) rotate(-1deg)' },
-            { transform: 'translateY(-14px) rotate(1deg)' },
+            { transform: 'translateY(-14px) rotate(-1deg)' },
             { transform: 'translateY(0) rotate(-1deg)' }
           ], { duration: 3000, iterations: Infinity, easing: 'ease-in-out' });
         }
@@ -531,7 +586,7 @@
             armR.style.transformOrigin = '198px 148px';
             armR.animate([
               { transform: 'rotate(0deg)' }, { transform: 'rotate(-16deg)' },
-              { transform: 'rotate(6deg)' }, { transform: 'rotate(0deg)' }
+              { transform: 'rotate(-6deg)' }, { transform: 'rotate(0deg)' }
             ], { duration: 1400, iterations: Infinity, easing: 'ease-in-out' });
           }
           var eyes = mascotEl.querySelector('.ob-mascot-eyes');
@@ -596,6 +651,8 @@
     function finish() {
       if (finished) return;
       finished = true;
+      introTimers.forEach(function (t) { clearTimeout(t); });
+      introTimers = [];
       document.removeEventListener('keydown', onKey, true);
       document.documentElement.style.overflow = prevOverflow;
       if (document.body) document.body.style.overflow = prevBodyOverflow;
@@ -663,9 +720,86 @@
 
     openState = { finish: finish };
     paint();
-    if (!reduced) playChime();
     requestAnimationFrame(function () { overlay.style.opacity = '1'; });
-    try { nextBtn.focus({ preventScroll: true }); } catch (e) {}
+    if (reduced) {
+      try { nextBtn.focus({ preventScroll: true }); } catch (e) {}
+    } else {
+      // 착륙 인트로: 비행기가 오른쪽 위에서 슝 내려와 활주로에 닿은 뒤 첫 슬라이드로 넘어갑니다.
+      var intro = document.createElement('div');
+      intro.className = 'ob-landing-intro';
+      intro.setAttribute('aria-hidden', 'true');
+      intro.setAttribute('style', 'position:absolute;inset:0;z-index:5;overflow:hidden;cursor:pointer;'
+        + 'background:radial-gradient(120% 90% at 50% 0%, #2b1b4d 0%, #14101f 55%, #0b0b12 100%);'
+        + 'transition:opacity .4s ease');
+      var stars = '';
+      for (var si = 0; si < 26; si++) {
+        stars += '<span style="position:absolute;left:' + ((si * 37) % 100) + '%;top:' + ((si * 23) % 52)
+          + '%;width:' + (si % 3 + 2) + 'px;height:' + (si % 3 + 2)
+          + 'px;border-radius:50%;background:rgba(255,255,255,' + (0.25 + (si % 4) * 0.14) + ')"></span>';
+      }
+      intro.innerHTML = stars
+        + '<div style="position:absolute;left:0;right:0;bottom:16%;height:64px;background:linear-gradient(180deg,rgba(139,92,246,.16),rgba(0,0,0,.35));border-top:2px solid rgba(196,181,253,.55)"></div>'
+        + '<div class="ob-runway-line" style="position:absolute;left:0;right:0;bottom:calc(16% + 30px);height:5px;'
+        + 'background:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 46px,transparent 46px 86px)"></div>'
+        + '<div style="position:absolute;left:0;right:0;bottom:calc(16% - 14px);display:flex;justify-content:space-around">'
+        + '<span style="width:7px;height:7px;border-radius:50%;background:#e8cf8a;box-shadow:0 0 12px #e8cf8a"></span>'.repeat(9)
+        + '</div>'
+        + '<div class="ob-plane" style="position:absolute;left:50%;bottom:calc(16% + 34px);width:min(340px,72vw);will-change:transform,opacity">'
+        + '<svg viewBox="0 0 340 150" width="100%" role="img" aria-label="씬업 비행기">'
+        + '<defs><linearGradient id="obPlaneBody" x1="0" y1="0" x2="0" y2="1">'
+        + '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d2f2"/></linearGradient></defs>'
+        + '<path d="M292 34 L322 12 Q330 6 328 20 L322 62 L296 66 Z" fill="#7c3aed"/>'
+        + '<path d="M18 92 Q16 72 52 66 L238 52 Q300 48 322 62 Q330 68 320 76 Q296 92 226 96 L64 102 Q26 104 18 92 Z" fill="url(#obPlaneBody)"/>'
+        + '<path d="M52 66 L238 52 Q292 49 316 60 L318 66 Q240 62 66 74 Q40 76 34 84 Q36 70 52 66 Z" fill="#8b5cf6" opacity=".9"/>'
+        + '<path d="M150 94 L196 138 Q204 146 190 146 L150 146 Q142 146 140 136 L132 98 Z" fill="#6d28d9"/>'
+        + '<path d="M288 88 L318 112 Q324 118 314 118 L286 116 Q280 116 278 108 L276 92 Z" fill="#7c3aed"/>'
+        + '<ellipse cx="176" cy="112" rx="17" ry="10" fill="#3b2a63"/>'
+        + '<circle cx="52" cy="80" r="4" fill="#241547"/>'
+        + '<g fill="#6d28d9">'
+        + [86,108,130,152,174,196,218,240,262].map(function (x) {
+            return '<circle cx="' + x + '" cy="' + (76 - (x - 86) * 0.045) + '" r="4.2"/>';
+          }).join('')
+        + '</g>'
+        + '<text x="96" y="96" font-size="13" font-weight="900" letter-spacing="3" fill="#6d28d9">SCENE UP</text>'
+        + '</svg></div>'
+        + '<div style="position:absolute;left:0;right:0;bottom:7%;text-align:center;font-size:13px;font-weight:700;letter-spacing:.28em;color:rgba(221,214,254,.85)">씬업에 착륙 중</div>';
+      overlay.appendChild(intro);
+
+      var plane = intro.querySelector('.ob-plane');
+      var runwayLine = intro.querySelector('.ob-runway-line');
+      if (plane && plane.animate) {
+        plane.animate([
+          { transform: 'translate(58vw,-46vh) rotate(-14deg) scale(.72)', opacity: 0, offset: 0 },
+          { transform: 'translate(34vw,-30vh) rotate(-11deg) scale(.86)', opacity: 1, offset: .22 },
+          { transform: 'translate(8vw,-13vh) rotate(-6deg) scale(1)', opacity: 1, offset: .52 },
+          { transform: 'translate(-42%,-2.2vh) rotate(-1deg) scale(1.04)', opacity: 1, offset: .72 },
+          { transform: 'translate(-50%,0) rotate(0deg) scale(1.04)', opacity: 1, offset: .8 },
+          { transform: 'translate(-54%,-6px) rotate(.6deg) scale(1.04)', opacity: 1, offset: .86 },
+          { transform: 'translate(-62%,0) rotate(0deg) scale(1.04)', opacity: 1, offset: 1 }
+        ], { duration: 2000, easing: 'cubic-bezier(.25,.7,.3,1)', fill: 'forwards' });
+      }
+      if (runwayLine && runwayLine.animate) {
+        runwayLine.animate([
+          { backgroundPosition: '0 0' }, { backgroundPosition: '-688px 0' }
+        ], { duration: 2000, easing: 'cubic-bezier(.2,.8,.35,1)', fill: 'forwards' });
+      }
+
+      var introDone = false;
+      var endIntro = function () {
+        if (introDone || finished) return;
+        introDone = true;
+        introTimers.forEach(function (t) { clearTimeout(t); });
+        introTimers = [];
+        playChime();
+        intro.style.opacity = '0';
+        intro.style.pointerEvents = 'none';
+        setTimeout(function () { intro.remove(); }, 420);
+        goTo(0);
+        try { nextBtn.focus({ preventScroll: true }); } catch (e) {}
+      };
+      intro.addEventListener('click', endIntro);
+      introTimers.push(setTimeout(endIntro, 2050));
+    }
   }
 
   window.SceneUpOnboarding = { open: open, hasSeen: hasSeen };
