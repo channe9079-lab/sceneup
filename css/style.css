@@ -3906,3 +3906,71 @@ main.swipe-enter-prev{animation:swipeEnterPrev .34s cubic-bezier(.22,1,.36,1) bo
   .genre-row-track{gap:12px;padding:10px 2px 20px}
   .genre-row-track .show-card{flex-basis:clamp(146px,42vw,176px)}
 }
+
+/* ---------- 가로 슬라이드 좌우 화살표 (2026-12-14) ----------
+   주요 장면·작품 사진이 슬라이드인 줄 알 수 있게 양쪽에 ‹ › 버튼을
+   반투명 원형 배경으로 항상 눈에 띄게 보여줍니다. 끝에 닿으면 그 방향만
+   흐리게 비활성화되고, 사진이 다 들어가면 화살표가 숨습니다. */
+.slide-viewport{position:relative;min-width:0}
+.slide-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:48px;height:48px;border-radius:50%;display:none;place-items:center;
+  background:rgba(12,10,20,.68);border:1px solid rgba(255,255,255,.28);color:#fff;
+  box-shadow:0 10px 28px rgba(0,0,0,.5);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:opacity .2s,background .2s,transform .2s}
+.slide-arrow svg{width:24px;height:24px}
+.slide-arrow-prev{left:8px}
+.slide-arrow-next{right:8px}
+.slide-viewport.slide-can-scroll .slide-arrow{display:grid}
+.slide-arrow:hover:not(:disabled){background:rgba(120,60,200,.78);transform:translateY(-50%) scale(1.07)}
+.slide-arrow:active:not(:disabled){transform:translateY(-50%) scale(.96)}
+.slide-arrow:disabled{opacity:.28;cursor:default}
+.slide-arrow:focus-visible{outline:2px solid var(--accent,#bf5af2);outline-offset:2px}
+/* 작품 상세 공연·영화 사진도 가로 슬라이드로 (격자 → 한 줄 넘기기) */
+.work-gallery-viewport{margin-top:18px}
+.work-gallery{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;margin-top:0;
+  padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;cursor:grab}
+.work-gallery::-webkit-scrollbar{display:none}
+.work-gallery.dragging{cursor:grabbing;scroll-snap-type:none}
+.work-gallery figure{flex:0 0 min(430px,86%);scroll-snap-align:start}
+.work-gallery img{-webkit-user-drag:none;user-select:none}
+.work-gallery-viewport .slide-arrow{top:calc(50% - 7px)}
+/* 장르 행 화살표도 모바일에서 보이게, 데스크톱에서도 더 또렷하게 */
+@media (hover:hover){
+  .genre-row-viewport.can-prev .genre-row-prev,
+  .genre-row-viewport.can-next .genre-row-next{opacity:.85}
+}
+@media (hover:none){
+  .genre-row-arrow{display:grid;width:38px;height:60px;opacity:0;pointer-events:none}
+  .genre-row-viewport.can-prev .genre-row-prev,
+  .genre-row-viewport.can-next .genre-row-next{opacity:.85;pointer-events:auto}
+}
+@media (max-width:640px){
+  .slide-arrow{width:42px;height:42px}
+  .slide-arrow svg{width:21px;height:21px}
+  .slide-arrow-prev{left:4px}
+  .slide-arrow-next{right:4px}
+  .work-gallery figure{flex-basis:86%}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide-arrow{transition:none}
+  .slide-arrow:hover:not(:disabled),.slide-arrow:active:not(:disabled){transform:translateY(-50%)}
+}
+
+/* 배우 대표작 연도 자리 포스터 썸네일 (2026-12-14)
+   포스터 유무와 상관없이 같은 크기 자리라 카드 높이·정렬이 흐트러지지 않습니다. */
+.work-item-link{min-height:88px;padding-top:14px;padding-bottom:14px}
+.work-item-thumb{position:relative;flex:none;width:42px;height:60px;border-radius:9px;
+  overflow:hidden;background:rgba(191,90,242,.12);
+  border:1px solid rgba(255,255,255,.1)}
+.work-item-thumb .year{position:absolute;inset:0;display:grid;place-items:center;
+  font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-align:center;padding:0 2px}
+.work-item-thumb img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 12%;display:block}
+.work-item-year{color:var(--purple2);font-size:12.5px;font-weight:750;margin-left:2px;white-space:nowrap}
+@media (max-width:560px){
+  .work-item-link{min-height:84px}
+  .work-item-thumb{width:38px;height:54px;border-radius:8px}
+  .work-item-thumb .year{font-size:11.5px}
+}
