@@ -3793,12 +3793,11 @@ img,video{max-width:100%}
 }
 
 /* ---------- 부드러운 구동 (성능, 2026-12-14) ---------- */
-/* 긴 목록: 화면 밖 카드는 렌더링을 건너뛰어 스크롤을 가볍게 합니다.
-   contain-intrinsic-size의 auto는 한 번 그린 실제 크기를 기억해 흔들림을 막습니다. */
-#genreGrid .show-card{content-visibility:auto;contain-intrinsic-size:auto 430px}
-#actorGrid .actor-cell{content-visibility:auto;contain-intrinsic-size:auto 230px}
-.recommend-strip .show-card,.actor-strip .strip-actor{content-visibility:auto;contain-intrinsic-size:auto 200px}
-.list-item{content-visibility:auto;contain-intrinsic-size:auto 76px}
+/* 긴 목록 카드에 content-visibility:auto를 쓰지 않습니다 (2026-12-14 장르 잘림 수정).
+   자리 예약 높이(430px 등)가 실제 카드 높이(데스크톱·태블릿 장르 카드 약 500px)보다
+   작아, 화면 밖에서 건너뛴 카드가 스크롤 중 아래쪽이 잘린 채 보이거나
+   행 높이가 뒤늦게 바뀌는 문제가 있었습니다. 배우 셀·추천 스트립·목록 항목도
+   같은 이유로 제외하고, 가벼움은 이미지 lazy 로딩으로 유지합니다. */
 /* 이미지 자리 예약: 로딩 중 레이아웃 흔들림 방지 */
 .thumb{aspect-ratio:3/4;object-fit:cover}
 .r-poster,.r-thumb{aspect-ratio:3/4;object-fit:cover}
@@ -3828,4 +3827,29 @@ main.swipe-enter-prev{animation:swipeEnterPrev .34s cubic-bezier(.22,1,.36,1) bo
 @media (prefers-reduced-motion:reduce){
   main.swipe-enter-next,main.swipe-enter-prev{animation:none}
   .swipe-nav-hint{transition:none}
+}
+
+/* ---------- 장르 페이지 잘림 방지 (2026-12-14) ----------
+   카드 잘림의 주원인인 content-visibility 자리 예약은 위에서 제거했고,
+   여기서는 장르 레이아웃이 어느 너비에서도 화면 밖으로 밀리지 않게 막습니다. */
+.genre-layout{grid-template-columns:180px minmax(0,1fr)}
+.genre-layout>*{min-width:0;max-width:100%}
+.genre-heading{flex-wrap:wrap}
+.genre-heading>div{min-width:0}
+.genre-heading strong{white-space:normal;min-width:0;overflow-wrap:anywhere;text-align:right}
+.genre-controls>*{min-width:0;max-width:100%}
+.genre-sub-filter{max-width:100%}
+.show-card,.show-meta{min-width:0}
+.show-foot{flex-wrap:wrap;gap:4px 8px}
+.show-foot>*{min-width:0;overflow-wrap:anywhere}
+@media (max-width:1180px){
+  .genre-layout{grid-template-columns:150px minmax(0,1fr)}
+}
+@media (max-width:980px){
+  .genre-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:880px){
+  /* 두 줄 고정 헤더 아래로 장르 제목이 잘려 들어가지 않게 스크롤 여백 확보 */
+  html{scroll-padding-top:calc(122px + env(safe-area-inset-top))}
+  #genreResults{scroll-margin-top:calc(122px + env(safe-area-inset-top))}
 }
