@@ -2276,6 +2276,12 @@ body.splash-active{overflow:hidden}
 .boarding-ticket:has(.ticket-delete) .ticket-stub{padding-bottom:68px}
 .ticket-delete{position:absolute;right:14px;bottom:14px;z-index:3;min-height:44px;border-radius:999px;
   background:rgba(255,69,58,.14);color:#ff8a80;border:1px solid rgba(255,69,58,.3)}
+.ticket-actions{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;gap:8px}
+.ticket-actions .ticket-delete{position:static}
+.ticket-edit{min-height:44px;border-radius:999px;background:rgba(191,90,242,.14);
+  color:#d8a7ff;border:1px solid rgba(191,90,242,.35)}
+.watched-form-actions{display:flex;gap:8px;flex-wrap:wrap}
+.watched-edit-note{color:#d8a7ff}
 @media(max-width:760px){
   .ticket-body{grid-template-columns:1fr}
   .ticket-main{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:18px}
@@ -4173,4 +4179,26 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
   .audition-filter{padding:15px}
   .audition-filter-grid{grid-template-columns:1fr 1fr;gap:10px}
   .audition-filter-actions .btn{flex:1;text-align:center}
+}
+
+/* ---------- 그룹 채팅방 (2026-12-14) ---------- */
+.group-detail-tabs{margin-top:18px}
+.group-chat{min-width:0}
+.group-chat-box{margin-top:0}
+.group-chat-messages{max-height:min(56vh,520px)}
+.group-chat-row{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.group-chat-row.mine{justify-content:flex-end}
+.group-chat-row .comment-avatar{flex:none;margin-bottom:2px}
+.group-chat-bubble-wrap{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:min(78%,520px)}
+.group-chat-row.mine .group-chat-bubble-wrap{align-items:flex-end}
+.group-chat-author{font-size:12.5px;font-weight:800;color:#c4b5fd;padding-left:4px}
+.group-chat-bubble-wrap .social-msg{max-width:100%}
+.group-chat-delete{flex:none;width:26px;height:26px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--muted);font-size:15px;line-height:1;cursor:pointer}
+.group-chat-delete:hover{color:#fff;border-color:rgba(248,113,113,.6)}
+.group-chat-more{display:block;margin:10px auto 0}
+.group-chat-more[hidden]{display:none}
+@media (max-width:560px){
+  .group-chat-bubble-wrap{max-width:84%}
+  .group-chat-messages{max-height:52vh;padding:12px}
 }
