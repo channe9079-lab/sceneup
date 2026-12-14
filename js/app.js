@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612147300';
+  const SCENEUP_BUILD = '202612147400';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -25436,6 +25436,119 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+
+  // ---------- AI 강화 (2026-12-15 00:35 실행): 관람 등급 연령·시작 시간·제목 없는 러닝타임·포토존 ----------
+  // "청소년도 볼 수 있어?"가 김소년 배우로, "7세 이상 관람가"가 이상엽 배우로,
+  // "러닝타임 얼마나 돼?"가 작품 '타임'으로 새던 것을 바로잡습니다.
+  function aiShowerAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    // '러닝타임' 안의 '타임'처럼 질문 키워드에 포함된 제목은 작품 언급으로 보지 않음
+    const works = aiFindWorksInQuery(compact).filter(w => {
+      const t = String(w.title || '').replace(/\s/g, '');
+      return !(t.length >= 2 && '러닝타임공연시간시작시간관람등급'.includes(t));
+    });
+    const contextWork = aiContext.workIds.map(workById).filter(Boolean)[0] || null;
+    const work = works[0] || contextWork;
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) =>
+      (workStatus(a) === 'ended') - (workStatus(b) === 'ended') || (a.rank || 99) - (b.rank || 99));
+    const gradeMin = w => {
+      const g = String(w.grade || '');
+      if (/청소년\s*관람\s*불가/.test(g)) return 19;
+      if (/전체/.test(g)) return 0;
+      const m = g.match(/(\d{1,2})\s*세/);
+      return m ? Number(m[1]) : null;
+    };
+    const gradeText = w => w.grade || '관람 등급 정보 없음';
+
+    // 포토존 ("포토존 있어?", "인증샷 찍을 곳 있어?")
+    if (/포토존|포토\s*월|인증샷/.test(q) && !/커튼콜|촬영\s*(가능|금지|돼|되)/.test(q)) {
+      return {text: `포토존 설치 여부는 작품과 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요.${work && work.venue ? ` '${work.title}' 공연장은 ${work.venue}이고요.` : ''} 큰 공연은 로비에 포토존을 두는 경우가 많으니 예매처 공지나 공연장 안내를 확인해줘요. 공연 중 촬영은 대부분 금지예요.`,
+        cards: work ? [aiWorkCard(work, work.venue || aiReasonNote(work))] : [],
+        chips: ['커튼콜 촬영 가능해?', '이번 주말 공연']};
+    }
+    // 시작 시간·회차 시간 ("공연 몇 시에 시작해?", "레베카 몇 시 회차 있어?")
+    if (/(몇\s*시[^?]*(시작|회차|공연)|시작\s*시간|회차\s*시간|몇\s*시\s*공연)/.test(q)
+        && !/러닝타임|얼마나\s*(길|돼|걸려)|몇\s*분/.test(q)) {
+      return {text: work
+        ? `'${work.title}' 회차별 시작 시간은 씬업에 등록돼 있지 않아서 정확히 말씀드리긴 어려워요.${work.date ? ` 공연 기간은 ${work.date}` : ''}${work.venue ? `${work.date ? ', ' : ' '}공연장은 ${work.venue}예요.` : work.date ? '예요.' : ''} 날짜별 회차 시간은 예매처에서 확인해줘요.`
+        : '공연 시작 시간은 작품과 날짜, 회차마다 달라서 씬업에 따로 등록돼 있지 않아요. 작품명을 말해주면 공연 기간과 공연장은 찾아드릴게요. 회차 시간은 예매처에서 확인하는 게 정확해요.',
+        cards: work ? [aiWorkCard(work, work.date || aiReasonNote(work))] : [],
+        chips: work ? [`${work.title} 러닝타임`, `${work.title} 얼마야`] : ['이번 주말 공연', '인기 작품 보여줘']};
+    }
+    // 제목 없는 러닝타임 ("러닝타임 얼마나 돼?", "공연 시간 얼마나 걸려?")
+    if (/러닝타임|공연\s*시간[^?]*(얼마나|몇\s*분|길|걸려)|몇\s*분\s*(짜리|공연)/.test(q)
+        && !/가장|제일|비교|짧은\s*(거|공연|작품)|긴\s*(거|공연|작품)/.test(q)) {
+      if (work) {
+        const extra = SHOW_INFO[work.id] || {};
+        return {text: work.runtime
+          ? `'${work.title}' 러닝타임은 ${work.runtime}${extra.intermission ? `, 인터미션은 ${extra.intermission}` : ''}이에요.`
+          : `'${work.title}' 러닝타임 정보는 아직 없어요. 예매처 공지에서 확인해줘요.`,
+          cards: [aiWorkCard(work, work.runtime ? `러닝타임 ${work.runtime}` : aiReasonNote(work))],
+          chips: [`${work.title} 얼마야`, '러닝타임 가장 짧은 공연']};
+      }
+      const mins = live().map(w => aiRuntimeMinutes(w)).filter(n => n > 0).sort((a, b) => a - b);
+      const median = mins.length ? mins[Math.floor(mins.length / 2)] : null;
+      return {text: `러닝타임은 작품마다 달라요.${median ? ` 지금 볼 수 있는 작품 중 러닝타임이 등록된 ${mins.length}개 기준으로는 가운데 값이 ${median}분 정도예요.` : ''} 작품명을 말해주면 그 작품 러닝타임을 바로 찾아드릴게요.`,
+        cards: [], chips: ['러닝타임 가장 짧은 공연', '이번 주말 공연']};
+    }
+    // 몇 세부터·관람 등급 ("레베카 몇 세부터 볼 수 있어?", "관람 등급 뭐야?")
+    if (/(몇\s*세부터|몇\s*살부터|연령\s*제한|관람\s*등급|등급이?\s*(뭐|어떻게|몇))/.test(q)
+        && !/배우|캐스팅/.test(q)) {
+      if (work) return {text: gradeMin(work) != null
+        ? `'${work.title}' 관람 등급은 ${gradeText(work)}예요.${gradeMin(work) === 0 ? ' 연령 제한 없이 볼 수 있어요.' : ` 만 ${gradeMin(work)}세부터 볼 수 있어요.`}`
+        : `'${work.title}' 관람 등급 정보는 씬업에 아직 없어요. 예매처 공지에서 확인해줘요.`,
+        cards: [aiWorkCard(work, gradeText(work))],
+        chips: [`${work.title} 러닝타임`, '전체관람가 공연 몇 개야']};
+      return {text: '관람 등급은 작품마다 달라요. 전체관람가부터 19세 이상까지 있고, 작품명을 말해주면 그 작품 등급을 바로 찾아드릴게요.',
+        cards: [], chips: ['전체관람가 공연 몇 개야', '아이랑 볼 공연 추천해줘']};
+    }
+    // N세 이상 관람가 작품 찾기 ("7세 이상 관람가 공연 있어?", "12세 이상 볼 수 있는 공연")
+    const ageAsk = q.match(/(\d{1,2})\s*세\s*이상/);
+    if (ageAsk && Number(ageAsk[1]) < 19 && !/배우|캐스팅|할인/.test(q)
+        && /(관람|공연|작품|뮤지컬|연극|영화|볼\s*수|봐도)/.test(q)) {
+      const n = Number(ageAsk[1]);
+      if (works[0]) {
+        const gm = gradeMin(works[0]);
+        return {text: gm == null
+          ? `'${works[0].title}' 관람 등급 정보는 씬업에 아직 없어서 ${n}세 관람 가능 여부를 확인하긴 어려워요. 예매처 공지를 확인해줘요.`
+          : `'${works[0].title}' 관람 등급은 ${gradeText(works[0])}이라 ${n}세${gm <= n ? '도 볼 수 있어요.' : '는 아직 볼 수 없어요.'}`,
+          cards: [aiWorkCard(works[0], gradeText(works[0]))],
+          chips: [`${works[0].title} 러닝타임`, '전체관람가 공연 몇 개야']};
+      }
+      const exact = live().filter(w => gradeMin(w) === n);
+      const pool = exact.length ? exact : live().filter(w => gradeMin(w) != null && gradeMin(w) <= n);
+      if (pool.length) return {text: exact.length
+        ? `지금 볼 수 있는 작품 중 ${n}세 이상 관람가로 등록된 작품은 ${pool.length}개예요. 관람 등급이 등록된 작품 기준이에요.`
+        : `${n}세 이상 관람가로 딱 등록된 작품은 찾지 못했어요. 대신 ${n}세도 볼 수 있는 등급의 작품이 ${pool.length}개 있어요.`,
+        cards: byRank(pool).slice(0, 3).map(w => aiWorkCard(w, gradeText(w))),
+        chips: ['전체관람가 공연 몇 개야', '이번 주말 공연']};
+      return {text: `지금 볼 수 있는 작품 중 ${n}세 관람 등급으로 등록된 작품을 찾지 못했어요. 관람 등급이 등록된 작품이 아직 많지 않아요.`,
+        cards: aiPopularCards([], 3), chips: ['전체관람가 공연 몇 개야', '이번 주말 공연']};
+    }
+    // 청소년·아이 관람 가능 여부 ("청소년도 볼 수 있어?", "초등학생 볼 수 있는 공연")
+    const kidAsk = /(청소년|중학생|고등학생|미성년자)/.test(q) ? '청소년'
+      : /(초등학생|어린이|아이|유아)/.test(q) ? '아이' : null;
+    if (kidAsk && /(볼\s*수|봐도|관람|입장|데려가|함께|가능)/.test(q)
+        && !/할인|배우|캐스팅|혼자|추천/.test(q)) {
+      const limit = kidAsk === '청소년' ? 13 : 8;
+      if (work && !/(공연|작품)\s*(있|보여|찾)/.test(q)) {
+        const gm = gradeMin(work);
+        return {text: gm == null
+          ? `'${work.title}' 관람 등급 정보는 씬업에 아직 없어서 ${kidAsk} 관람 가능 여부를 확인하긴 어려워요. 예매처 공지를 확인해줘요.`
+          : `'${work.title}' 관람 등급은 ${gradeText(work)}이라 ${kidAsk}${gm <= limit ? '도 볼 수 있어요.' : '는 보기 어려워요.'}`,
+          cards: [aiWorkCard(work, gradeText(work))],
+          chips: [`${work.title} 러닝타임`, '전체관람가 공연 몇 개야']};
+      }
+      const pool = live().filter(w => gradeMin(w) != null && gradeMin(w) <= limit);
+      if (pool.length) return {text: `${kidAsk}도 볼 수 있는 등급으로 등록된 작품이 ${pool.length}개 있어요. 관람 등급이 등록된 작품 기준이고, 실제 입장은 예매처 안내를 확인해줘요.`,
+        cards: byRank(pool).slice(0, 3).map(w => aiWorkCard(w, gradeText(w))),
+        chips: ['전체관람가 공연 몇 개야', '아이랑 볼 공연 추천해줘']};
+      return {text: `${kidAsk} 관람 등급으로 등록된 작품을 찾지 못했어요. 작품명을 말해주면 등급을 확인해드릴게요.`,
+        cards: aiPopularCards([], 3), chips: ['전체관람가 공연 몇 개야', '이번 주말 공연']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -25464,6 +25577,8 @@ function aiCurrentAnswer(raw, q) {
 
     const producerUsage = aiProducerUsageAnswer(raw, q);
     if (producerUsage) return aiRecordContext(producerUsage, raw);
+    const showerAnswer = aiShowerAnswer(raw, q);
+    if (showerAnswer) return aiRecordContext(showerAnswer, raw);
     const profileCondition = aiProfileConditionAnswer(raw, q);
     if (profileCondition) return aiRecordContext(profileCondition, raw);
     const streamAnswer = aiStreamAnswer(raw, q);

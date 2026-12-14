@@ -3384,5 +3384,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "urinetown-2002": {
   "gallery": [{"src": "assets/gallery-urinetown-2002-1.jpg", "caption": "체크 셔츠의 바비와 노란 옷의 호프가 손을 맞잡고 돌아보며 뒤편 인물들이 지켜보는 장면"}, {"src": "assets/gallery-urinetown-2002-2.jpg", "caption": "낡은 계단형 무대에서 바비가 노란 드레스의 호프 허리를 감싸 안고 함께 노래하는 장면"}, {"src": "assets/gallery-urinetown-2002-3.jpg", "caption": "줄무늬 슈트의 클로드웰이 두 팔을 벌려 노래하고 곁의 호프가 웃으며 바라보는 장면"}]
+ },
+ "hundred-year-old-man-2018": {
+  "gallery": [{"src": "assets/gallery-hundred-year-old-man-2018-1.jpg", "caption": "서랍장 무대 위 다섯 명의 알란이 각자의 자리에서 포즈를 취한 장면"}, {"src": "assets/gallery-hundred-year-old-man-2018-2.jpg", "caption": "돈가방을 열어본 배우들이 환호하는 코믹한 장면"}, {"src": "assets/gallery-hundred-year-old-man-2018-3.jpg", "caption": "창문 틀을 넘어 탈출하는 알란과 이를 지켜보는 배우들"}]
+ },
+ "boys-over-flowers-2017": {
+  "gallery": [{"src": "assets/gallery-boys-over-flowers-2017-1.jpg", "caption": "에이토쿠 학원 학생들과 F4가 무대에 함께 선 장면"}, {"src": "assets/gallery-boys-over-flowers-2017-2.jpg", "caption": "앙상블이 역동적인 군무를 펼치는 장면"}, {"src": "assets/gallery-boys-over-flowers-2017-3.jpg", "caption": "츠카사와 츠쿠시가 마주 서서 대화하는 장면"}]
  }
 };
