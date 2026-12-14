@@ -3003,5 +3003,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "seaside-diary-2026": {
   "gallery": [{"src": "assets/gallery-seaside-diary-2026-1.jpg", "caption": "옛집 마루에 모인 네 자매의 스틸 (2025년 시즌)"}, {"src": "assets/gallery-seaside-diary-2026-2.jpg", "caption": "꽃잎이 흩날리는 무대에서 자전거를 타는 두 학생의 공연 장면 (2025년 시즌)"}, {"src": "assets/gallery-seaside-diary-2026-3.jpg", "caption": "창가에 앉아 옆을 바라보는 장녀 사치의 스틸 (2025년 시즌)"}]
+ },
+ "hanbbeom-sai": {
+  "gallery": [{"src": "assets/gallery-hanbbeom-sai-1.jpg", "caption": "청록색 복도 세트에서 정장 차림 남녀와 분홍 모자를 쓴 여자가 마주 보는 장면"}, {"src": "assets/gallery-hanbbeom-sai-2.jpg", "caption": "남자 배우가 현관문을 열고 장바구니를 든 채 복도를 살피는 장면"}, {"src": "assets/gallery-hanbbeom-sai-3.jpg", "caption": "다섯 배우가 복도 세트 앞에 나란히 서서 관객에게 인사하는 커튼콜 장면"}]
+ },
+ "rooftop-cat": {
+  "gallery": [{"src": "assets/gallery-rooftop-cat-1.jpg", "caption": "옥탑 평상에 앉은 남녀 주인공, 여자가 캔맥주 두 개를 들고 웃는 장면"}, {"src": "assets/gallery-rooftop-cat-2.jpg", "caption": "고양이 분장을 한 배우가 무대에서 두 손을 머리 위로 모아 포즈를 취하는 커튼콜 장면"}, {"src": "assets/gallery-rooftop-cat-3.jpg", "caption": "달과 도시 야경이 그려진 옥탑방 무대 세트 전경, 평상과 제목 조명이 보이는 장면"}]
  }
 };

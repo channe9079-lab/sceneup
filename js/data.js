@@ -22229,6 +22229,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "The Villainess",
       "title": "악녀"
+    },
+    {
+      "cast": [
+        "장혁",
+        "수애",
+        "박민하",
+        "유해진"
+      ],
+      "desc": "치사율 100% 바이러스가 덮친 도시, 봉쇄가 시작된다.",
+      "director": "김성수",
+      "genre": "thriller",
+      "genreLabel": "재난 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "the-flu-2013",
+      "linkUrl": "",
+      "long": "호흡기로 감염되는 치명적인 바이러스가 분당에 퍼지며 도시 전체가 봉쇄 위기에 놓이고, 구조대원과 감염병 전문의가 딸을 지키기 위해 사투를 벌이는 재난 드라마입니다. 김성수 감독이 연출하고 장혁·수애·박민하·유해진이 출연했습니다.",
+      "poster": "assets/movie-the-flu-2013.jpg",
+      "releaseDate": "2013.08.14",
+      "runtime": "121분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "modern"
+      ],
+      "subtitle": "The Flu",
+      "title": "감기"
+    },
+    {
+      "cast": [
+        "설경구",
+        "엄지원",
+        "이레",
+        "김해숙"
+      ],
+      "desc": "가장 아픈 곳에서 피어난 가장 따뜻한 이야기.",
+      "director": "이준익",
+      "genre": "drama",
+      "genreLabel": "드라마 · 가족",
+      "grade": "12세이상관람가",
+      "id": "hope-2013",
+      "linkUrl": "",
+      "long": "끔찍한 사건으로 상처 입은 어린 딸 소원이와 그 가족이 서로를 보듬으며 일상으로 돌아가려 애쓰는 과정을 그린 작품입니다. 이준익 감독이 연출하고 설경구·엄지원·이레·김해숙이 출연했습니다.",
+      "poster": "assets/movie-hope-2013.jpg",
+      "releaseDate": "2013.10.02",
+      "runtime": "122분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Hope",
+      "title": "소원"
+    },
+    {
+      "cast": [
+        "김명민",
+        "문정희",
+        "김동완",
+        "이하늬"
+      ],
+      "desc": "인간의 뇌를 숙주로 삼는 살인 기생충의 습격.",
+      "director": "박정우",
+      "genre": "thriller",
+      "genreLabel": "재난 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "deranged-2012",
+      "linkUrl": "",
+      "long": "변종 연가시에 감염된 사람들이 물에 뛰어드는 기이한 사건이 전국에서 벌어지고, 가족을 지키려는 한 남자가 치료제를 찾아 나서는 재난 스릴러입니다. 박정우 감독이 연출하고 김명민·문정희·김동완·이하늬가 출연했습니다.",
+      "poster": "assets/movie-deranged-2012.jpg",
+      "releaseDate": "2012.07.05",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "Deranged",
+      "title": "연가시"
+    },
+    {
+      "cast": [
+        "정재영",
+        "박시후",
+        "김영애",
+        "최원영"
+      ],
+      "desc": "공소시효가 끝난 연쇄살인, 범인이 책을 냈다.",
+      "director": "정병길",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "청소년관람불가",
+      "id": "confession-of-murder-2012",
+      "linkUrl": "",
+      "long": "15년 전 연쇄살인 사건의 공소시효가 만료된 뒤 범인을 자처하는 남자가 자서전을 내며 스타가 되고, 그를 쫓던 형사와 유가족이 진실을 파헤치는 액션 스릴러입니다. 정병길 감독이 연출하고 정재영·박시후·김영애·최원영이 출연했습니다.",
+      "poster": "assets/movie-confession-of-murder-2012.jpg",
+      "releaseDate": "2012.11.08",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Confession of Murder",
+      "title": "내가 살인범이다"
+    },
+    {
+      "cast": [
+        "천우희",
+        "정인선",
+        "김소영",
+        "이영란"
+      ],
+      "desc": "상처를 안고 전학 온 소녀의 조용한 재시작.",
+      "director": "이수진",
+      "genre": "drama",
+      "genreLabel": "드라마 · 청춘",
+      "grade": "청소년관람불가",
+      "id": "han-gong-ju-2014",
+      "linkUrl": "",
+      "long": "아픈 사건 이후 낯선 동네로 전학 온 공주가 새 친구와 아카펠라 동아리를 만나며 조금씩 마음을 여는 과정을 그린 작품입니다. 이수진 감독이 연출하고 천우희·정인선·김소영·이영란이 출연했습니다.",
+      "poster": "assets/movie-han-gong-ju-2014.jpg",
+      "releaseDate": "2014.04.17",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "biography"
+      ],
+      "subtitle": "Han Gong-ju",
+      "title": "한공주"
+    },
+    {
+      "cast": [
+        "위하준",
+        "박지현",
+        "오아연",
+        "문예원"
+      ],
+      "desc": "폐쇄된 정신병원에서 벌어진 공포 생방송.",
+      "director": "정범식",
+      "genre": "horror",
+      "genreLabel": "공포 · 미스터리",
+      "grade": "15세이상관람가",
+      "id": "gonjiam-2018",
+      "linkUrl": "",
+      "long": "조회수를 노리고 곤지암 정신병원에 들어간 공포 체험단이 설명할 수 없는 현상과 마주하며 벌어지는 파운드 푸티지 공포 영화입니다. 정범식 감독이 연출하고 위하준·박지현·오아연·문예원이 출연했습니다.",
+      "poster": "assets/movie-gonjiam-2018.jpg",
+      "releaseDate": "2018.03.28",
+      "runtime": "94분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "gothic"
+      ],
+      "subtitle": "Gonjiam: Haunted Asylum",
+      "title": "곤지암"
+    },
+    {
+      "cast": [
+        "김고은",
+        "정해인",
+        "박해준",
+        "김국희"
+      ],
+      "desc": "라디오 음악처럼, 엇갈리고 다시 만나는 두 사람.",
+      "director": "정지우",
+      "genre": "romance",
+      "genreLabel": "멜로 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "tune-in-for-love-2019",
+      "linkUrl": "",
+      "long": "1994년 라디오 프로그램 유열의 음악앨범이 시작된 날 만난 미수와 현우가 오랜 시간 엇갈리고 다시 만나며 이어지는 인연을 그린 멜로입니다. 정지우 감독이 연출하고 김고은·정해인·박해준·김국희가 출연했습니다.",
+      "poster": "assets/movie-tune-in-for-love-2019.jpg",
+      "releaseDate": "2019.08.28",
+      "runtime": "122분",
+      "status": "상영 종료",
+      "subGenre": [
+        "music",
+        "healing"
+      ],
+      "subtitle": "Tune in for Love",
+      "title": "유열의 음악앨범"
+    },
+    {
+      "cast": [
+        "김래원",
+        "공효진",
+        "강기영",
+        "정웅인"
+      ],
+      "desc": "전 연인에게 상처받은 두 남녀의 솔직한 연애 소동.",
+      "director": "김한결",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "crazy-romance-2019",
+      "linkUrl": "",
+      "long": "같은 회사에서 일하는 재훈과 선영이 각자 전 연인과의 이별 후유증을 겪으며 티격태격 가까워지는 로맨틱 코미디입니다. 김한결 감독이 연출하고 김래원·공효진·강기영·정웅인이 출연했습니다.",
+      "poster": "assets/movie-crazy-romance-2019.jpg",
+      "releaseDate": "2019.10.02",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "blackcomedy"
+      ],
+      "subtitle": "Crazy Romance",
+      "title": "가장 보통의 연애"
     }
   ],
   "actors": [
