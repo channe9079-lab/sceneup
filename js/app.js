@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612144200';
+  const SCENEUP_BUILD = '202612144100';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -390,7 +390,7 @@
     '검색 결과 전체 선택':['Select all results','検索結果をすべて選択'], '선택 해제':['Clear selection','選択を解除'],
     '작품 검색':['Search works','作品検索'], '다시 선택':['Choose again','選び直す'],
     '별점 선택':['Choose a rating','評価を選択'], '한줄평 (선택)':['One-line review (optional)','一言レビュー（任意）'],
-    '좌석 (선택)':['Seat (optional)','座席（任意）'], '관람 날짜':['Viewing date','観覧日'], '관람 연도':['Viewing year','観覧年'], '관람 월':['Viewing month','観覧月'], '관람 일':['Viewing day','観覧日'],
+    '좌석 (선택)':['Seat (optional)','座席（任意）'], '관람 날짜':['Viewing date','観覧日'],
     '은행명':['Bank','銀行名'], '계좌번호':['Account number','口座番号'], '예금주':['Account holder','口座名義'],
     '후원 정산 계좌':['Donation payout account','応援精算口座'], '후원 기능은 아직 준비 중입니다.':['Donations are coming soon.','応援機能はまだ準備中です。'],
     '관리자 페이지':['Admin page','管理者ページ'], '회원 관리':['Members','会員管理'], '배우 관리':['Actors','俳優管理'],
@@ -1140,17 +1140,13 @@
     applyLanguage(document.body);
   }
 
-  // ---------- 날짜 연도/월/일 드롭다운 선택 (생년월일·관람 날짜 공용) ----------
-  // 연도를 누르면 최근 연도부터 과거로 목록이 아래로 펼쳐져 고를 수 있고(월·일도 동일),
-  // 고른 값은 숨은 입력에 YYYY-MM-DD로 동기화합니다.
-  function birthdateSelectsHTML(id, kind) {
-    const watched = kind === 'watched';
-    const label = watched ? '관람 ' : '';
-    const auto = part => watched ? 'off' : `bday-${part}`;
-    return `<span class="birthdate-selects${watched ? ' date-selects' : ''}" data-birthdate-for="${id}">
-      <select class="field" id="${id}Year" aria-label="${label}연도" autocomplete="${auto('year')}"></select>
-      <select class="field" id="${id}Month" aria-label="${label}월" autocomplete="${auto('month')}"></select>
-      <select class="field" id="${id}Day" aria-label="${label}일" autocomplete="${auto('day')}"></select>
+  // ---------- 생년월일 연도/월/일 스크롤 선택 ----------
+  // 연도는 최근 연도부터 과거로 스크롤해 고르고, 값은 숨은 입력에 YYYY-MM-DD로 동기화합니다.
+  function birthdateSelectsHTML(id) {
+    return `<span class="birthdate-selects" data-birthdate-for="${id}">
+      <select class="field" id="${id}Year" aria-label="연도" autocomplete="bday-year"></select>
+      <select class="field" id="${id}Month" aria-label="월" autocomplete="bday-month"></select>
+      <select class="field" id="${id}Day" aria-label="일" autocomplete="bday-day"></select>
     </span>`;
   }
   function syncBirthdateSelects(id) {
@@ -1160,15 +1156,6 @@
     const day = document.getElementById(id + 'Day');
     if (!hidden || !year || !month || !day) return;
     const m = String(hidden.value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (m && year.options.length && ![...year.options].some(o => o.value === m[1])) {
-      year.insertAdjacentHTML('beforeend', `<option value="${m[1]}">${m[1]}</option>`);
-    }
-    if (m && day.options.length) {
-      const last = new Date(Number(m[1]), Number(m[2]), 0).getDate();
-      day.innerHTML = '<option value="">일</option>'
-        + Array.from({length: last}, (_, i) => i + 1)
-          .map(d => `<option value="${d}">${d}</option>`).join('');
-    }
     year.value = m ? m[1] : '';
     month.value = m ? String(Number(m[2])) : '';
     day.value = m ? String(Number(m[3])) : '';
@@ -7515,7 +7502,7 @@
         `${show.year ? show.year + '년 ' : ''}${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + '에서 ' : ''}${show.isMovie?'상영이 끝난 작품입니다.':'공연이 끝난 작품입니다.'} 관람하셨다면 기록으로 남겨보세요.`,
         `This ${show.isMovie ? 'movie has finished its run' : 'show has ended'}${show.date ? ` (${show.date})` : ''}${show.venue ? ` at ${show.venue}` : ''}. If you saw it, save it as a viewing record.`,
         `${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + 'で' : ''}${show.isMovie ? '上映が終了した作品です。' : '公演が終了した作品です。'}観覧した場合は記録に残してみてください。`))}</p>
-      <div class="reserve-row">${birthdateSelectsHTML('watchedDetailDate', 'watched')}<input id="watchedDetailDate" type="hidden"><select class="field" id="watchedDetailRating" aria-label="별점"><option value="">별점 선택</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
+      <div class="reserve-row"><input class="field" id="watchedDetailDate" type="date" aria-label="관람 날짜"><select class="field" id="watchedDetailRating" aria-label="별점"><option value="">별점 선택</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
       <div class="detail-actions">
         <button class="btn btn-purple" id="watchedDetailBtn">관람 기록 등록</button>
         <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
@@ -7604,7 +7591,6 @@
         panel.hidden = panel.dataset.dailyCastPanel !== e.target.value;
       });
     });
-    bindBirthdateSelects($('#showOverlay'));
     bindComments(id);
     $$('[data-close-overlay]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click', () => {
       closeOneOverlay($('#showOverlay'));
@@ -7621,13 +7607,6 @@
       $$('[data-detail-fav]', $('#showOverlay')).forEach(b=>b.textContent = nowFav?'♥ 찜 취소':'♡ 찜하기');
     }));
     $('#watchedDetailBtn')?.addEventListener('click',()=>{
-      const dateParts = ['watchedDetailDateYear','watchedDetailDateMonth','watchedDetailDateDay']
-        .map(partId => document.getElementById(partId));
-      if (dateParts.some(sel => sel?.value) && dateParts.some(sel => !sel?.value)) {
-        toast('관람 날짜를 연도·월·일까지 모두 선택해주세요.');
-        dateParts.find(sel => !sel?.value)?.focus();
-        return;
-      }
       const saveWatched = () => {
         const list = watchedRecords();
         list.unshift({
@@ -13288,7 +13267,7 @@ ${parts}
       }
       filled.push('작품');
     }
-    if (parsed.date && $('#watchedDate')) { $('#watchedDate').value = parsed.date; syncBirthdateSelects('watchedDate'); filled.push('날짜'); }
+    if (parsed.date && $('#watchedDate')) { $('#watchedDate').value = parsed.date; filled.push('날짜'); }
     if (parsed.venue && $('#watchedVenue')) { $('#watchedVenue').value = parsed.venue; filled.push('공연장'); }
     if (parsed.seat && $('#watchedSeat')) { $('#watchedSeat').value = parsed.seat; filled.push('좌석'); }
     return filled;
@@ -14159,7 +14138,7 @@ ${parts}
           <form class="watched-form" id="watchedForm">
             <div class="watched-form-grid">
               <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록')}</div>
-              <div class="form-field"><span>관람 날짜</span>${birthdateSelectsHTML('watchedDate', 'watched')}<input id="watchedDate" type="hidden" value="${new Date().toISOString().slice(0,10)}"></div>
+              <label class="form-field"><span>관람 날짜</span><input class="field" id="watchedDate" type="date" value="${new Date().toISOString().slice(0,10)}" required></label>
               <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" placeholder="예: 블루스퀘어 우리은행홀"></label>
             </div>
             <div class="watched-form-grid second">
@@ -14362,7 +14341,6 @@ ${parts}
       }
     });
     bindWorkPicker(root, 'review');
-    bindBirthdateSelects(root);
     $('#watchedVenue')?.addEventListener('input', e => { e.target.dataset.auto = '0'; });
     bindTicketOcr(root);
     $('#watchedForm')?.addEventListener('submit', e => {
@@ -14370,12 +14348,6 @@ ${parts}
       if (e.target.dataset.submitting) return;
       const work = workById($('#watchedWork').value);
       if (!work) { toast('작품을 검색해서 목록에서 선택해주세요.'); $('#watchedWorkSearch')?.focus(); return; }
-      if (!$('#watchedDate').value) {
-        toast('관람 날짜를 연도·월·일까지 모두 선택해주세요.');
-        ['watchedDateYear','watchedDateMonth','watchedDateDay']
-          .map(partId => document.getElementById(partId)).find(sel => !sel?.value)?.focus();
-        return;
-      }
       e.target.dataset.submitting = '1';
       const list = watchedRecords();
       list.unshift({
