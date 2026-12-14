@@ -2911,5 +2911,11 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "producer": "에스앤코",
   "synopsis": "젤리클 고양이들이 일 년에 한 번 모여 새 삶을 얻을 한 마리를 뽑는 밤을 그린 앤드루 로이드 웨버의 뮤지컬. 2026~2027 인터내셔널 투어 내한공연이다."
+ },
+ "shear-madness": {
+  "gallery": [{"src": "assets/gallery-shear-madness-1.jpg", "caption": "노란 문이 있는 미용실 세트에서 등장인물들이 마주 선 장면이에요."}, {"src": "assets/gallery-shear-madness-2.jpg", "caption": "샴푸대에서 거품 가득한 머리를 감기며 활짝 웃는 장면이에요."}, {"src": "assets/gallery-shear-madness-3.jpg", "caption": "정장 차림의 남자가 앞을 가리키고 다른 인물들이 지켜보는 장면이에요."}]
+ },
+ "inconvenient-store-2023": {
+  "gallery": [{"src": "assets/gallery-inconvenient-store-2023-1.jpg", "caption": "노란 편의점 세트 안에서 세 인물이 마주 선 장면이에요."}, {"src": "assets/gallery-inconvenient-store-2023-2.jpg", "caption": "편의점 앞 테이블에 앉은 인물과 서 있는 두 인물이 함께 있는 장면이에요."}, {"src": "assets/gallery-inconvenient-store-2023-3.jpg", "caption": "편의점 세트 앞에 배우들이 나란히 서서 인사하는 장면이에요."}]
  }
 };

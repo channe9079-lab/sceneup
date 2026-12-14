@@ -19821,6 +19821,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Dead Man",
       "title": "데드맨"
+    },
+    {
+      "cast": [
+        "마동석",
+        "이희준",
+        "이준영",
+        "노정의"
+      ],
+      "desc": "폐허가 된 서울에서 사냥꾼이 납치된 소녀를 구하러 나선다.",
+      "director": "허명행",
+      "genre": "action",
+      "genreLabel": "액션 · SF",
+      "grade": "청소년관람불가",
+      "id": "badland-hunters-2024",
+      "linkUrl": "",
+      "long": "대지진으로 폐허가 된 서울을 배경으로, 사냥꾼 남산이 미친 과학자에게 납치된 소녀 수나를 구하기 위해 사투를 벌이는 액션 영화입니다. 허명행 감독이 연출하고 마동석이 주연을 맡았습니다.",
+      "poster": "assets/movie-badland-hunters-2024.jpg",
+      "releaseDate": "2024.01.26",
+      "runtime": "107분",
+      "status": "상영 종료",
+      "subGenre": [
+        "sf",
+        "action"
+      ],
+      "subtitle": "Badland Hunters",
+      "title": "황야"
+    },
+    {
+      "cast": [
+        "손석구",
+        "김성철",
+        "김동휘",
+        "홍경"
+      ],
+      "desc": "여론 조작의 실체를 파헤치는 기자와 댓글부대의 이야기.",
+      "director": "안국진",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "troll-factory-2024",
+      "linkUrl": "",
+      "long": "대기업의 여론 조작을 폭로했다가 정직된 기자 임상진이, 온라인 여론을 움직이는 댓글부대의 실체를 제보받고 진실을 추적하는 이야기입니다. 안국진 감독이 연출하고 손석구가 주연을 맡았습니다.",
+      "poster": "assets/movie-troll-factory-2024.jpg",
+      "releaseDate": "2024.03.27",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "Troll Factory",
+      "title": "댓글부대"
+    },
+    {
+      "cast": [
+        "변요한",
+        "신혜선",
+        "이엘",
+        "윤병희"
+      ],
+      "desc": "남의 집을 훔쳐보던 공인중개사가 살인 용의자로 몰린다.",
+      "director": "김세휘",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "following-2024",
+      "linkUrl": "",
+      "long": "고객의 집에 몰래 들어가 일상을 엿보는 취미를 가진 공인중개사 구정태가, 인플루언서 한소라의 죽음과 얽히며 살인 용의자로 몰리는 미스터리 스릴러입니다. 김세휘 감독이 연출하고 변요한과 신혜선이 주연을 맡았습니다.",
+      "poster": "assets/movie-following-2024.jpg",
+      "releaseDate": "2024.05.15",
+      "runtime": "103분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "crime"
+      ],
+      "subtitle": "Following",
+      "title": "그녀가 죽었다"
+    },
+    {
+      "cast": [
+        "강동원",
+        "이무생",
+        "이미숙",
+        "이현욱"
+      ],
+      "desc": "청부살인을 사고로 위장하는 설계자의 마지막 의뢰.",
+      "director": "이요섭",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "the-plot-2024",
+      "linkUrl": "",
+      "long": "청부살인을 완벽한 사고로 위장하는 설계자 영일이 마지막 의뢰를 수행하던 중 예상치 못한 변수와 마주하는 범죄 스릴러입니다. 이요섭 감독이 연출하고 강동원이 주연을 맡았습니다.",
+      "poster": "assets/movie-the-plot-2024.jpg",
+      "releaseDate": "2024.05.29",
+      "runtime": "99분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "The Plot",
+      "title": "설계자"
+    },
+    {
+      "cast": [
+        "탕웨이",
+        "박보검",
+        "배수지",
+        "정유미"
+      ],
+      "desc": "떠난 사람을 AI로 다시 만나는 서비스, 원더랜드.",
+      "director": "김태용",
+      "genre": "romance",
+      "genreLabel": "드라마 · SF",
+      "grade": "12세이상관람가",
+      "id": "wonderland-2024",
+      "linkUrl": "",
+      "long": "세상을 떠난 사람을 인공지능으로 복원해 영상통화로 다시 만날 수 있는 서비스 원더랜드를 이용하는 사람들의 이야기를 그린 드라마입니다. 김태용 감독이 연출하고 탕웨이·박보검·배수지가 출연했습니다.",
+      "poster": "assets/movie-wonderland-2024.jpg",
+      "releaseDate": "2024.06.05",
+      "runtime": "113분",
+      "status": "상영 종료",
+      "subGenre": [
+        "sf",
+        "healing"
+      ],
+      "subtitle": "Wonderland",
+      "title": "원더랜드"
+    },
+    {
+      "cast": [
+        "이성민",
+        "이희준",
+        "공승연",
+        "박지환"
+      ],
+      "desc": "새집으로 이사 온 두 남자에게 벌어지는 소동.",
+      "director": "남동협",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 호러",
+      "grade": "15세이상관람가",
+      "id": "handsome-guys-2024",
+      "linkUrl": "",
+      "long": "꿈에 그리던 새집으로 이사 온 재필과 상구가 불청객들과 악령까지 얽힌 소동에 휘말리는 코미디 영화입니다. 남동협 감독이 연출하고 이성민과 이희준이 주연을 맡았습니다.",
+      "poster": "assets/movie-handsome-guys-2024.jpg",
+      "releaseDate": "2024.06.26",
+      "runtime": "101분",
+      "status": "상영 종료",
+      "subGenre": [
+        "comedy",
+        "modern"
+      ],
+      "subtitle": "Handsome Guys",
+      "title": "핸섬가이즈"
+    },
+    {
+      "cast": [
+        "이제훈",
+        "구교환",
+        "홍사빈",
+        "서현우"
+      ],
+      "desc": "자유를 찾아 탈주를 감행하는 북한 병사의 이야기.",
+      "director": "이종필",
+      "genre": "thriller",
+      "genreLabel": "액션 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "escape-2024",
+      "linkUrl": "",
+      "long": "미래 없는 삶을 벗어나기 위해 탈주를 결심한 북한 병사 규남과, 그를 쫓는 보위부 장교 현상의 추격을 그린 영화입니다. 이종필 감독이 연출하고 이제훈과 구교환이 주연을 맡았습니다.",
+      "poster": "assets/movie-escape-2024.jpg",
+      "releaseDate": "2024.07.03",
+      "runtime": "94분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "history"
+      ],
+      "subtitle": "Escape",
+      "title": "탈주"
+    },
+    {
+      "cast": [
+        "전도연",
+        "지창욱",
+        "임지연",
+        "김준한"
+      ],
+      "desc": "모든 죄를 뒤집어쓴 전직 경찰의 복수.",
+      "director": "오승욱",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "revolver-2024",
+      "linkUrl": "",
+      "long": "비리에 연루돼 모든 죄를 뒤집어쓰고 복역한 전직 경찰 하수영이 출소 후 약속된 보상을 받기 위해 진실을 쫓는 범죄 드라마입니다. 오승욱 감독이 연출하고 전도연이 주연을 맡았습니다.",
+      "poster": "assets/movie-revolver-2024.jpg",
+      "releaseDate": "2024.08.07",
+      "runtime": "114분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "Revolver",
+      "title": "리볼버"
     }
   ],
   "actors": [
