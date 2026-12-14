@@ -2987,6 +2987,7 @@ window.SCENEUP_SHOW_INFO = {
   "ticketOpen": "티켓 오픈 2026년 12월 14일(월) 오전 10시 (티켓링크 단독)"
  },
  "the-classic-2027": {
+  "gallery": [{"src": "assets/gallery-the-classic-2027-1.jpg", "caption": "갑작스러운 비에 상민이 재킷을 펼쳐 지혜와 함께 비를 피하는 장면."}, {"src": "assets/gallery-the-classic-2027-2.jpg", "caption": "눈물을 흘리는 지혜의 얼굴을 상민이 조심스럽게 감싸는 장면."}, {"src": "assets/gallery-the-classic-2027-3.jpg", "caption": "강가에 있는 작은 배에 홀로 앉아 있는 준하의 장면."}],
   "ticketOpen": "티켓 오픈 2026년 12월 15일(화) 오후 2시 (티켓링크)"
  },
  "jangsutang-fairy-2027": {
@@ -3777,5 +3778,20 @@ window.SCENEUP_SHOW_INFO = {
  },
  "seopyeonje-1993": {
   "gallery": [{"src": "assets/gallery-seopyeonje-1993-1.jpg", "caption": "시골길에서 소리를 하며 춤추는 송화와 북을 든 동호, 유봉이 함께 어우러지는 장면."}, {"src": "assets/gallery-seopyeonje-1993-2.jpg", "caption": "북을 곁에 두고 마루에 앉은 유봉과 송화가 나란히 있는 장면."}, {"src": "assets/gallery-seopyeonje-1993-3.jpg", "caption": "붉게 물든 가을 나무 아래에서 북장단에 맞춰 소리를 하는 장면."}]
+ },
+ "namhansanseong-2009": {
+  "gallery": [{"src": "assets/gallery-namhansanseong-2009-1.jpg", "caption": "연기 자욱한 실내에서 고개를 숙인 채 생각에 잠긴 최명길의 모습."}, {"src": "assets/gallery-namhansanseong-2009-2.jpg", "caption": "눈 내리는 숲에서 조총을 겨누며 전투를 준비하는 조선군 병사들의 장면."}, {"src": "assets/gallery-namhansanseong-2009-3.jpg", "caption": "눈 덮인 남한산성 성벽 위에 나란히 서서 멀리 바라보는 두 인물의 장면."}]
+ },
+ "night-owl-2022": {
+  "gallery": [{"src": "assets/gallery-night-owl-2022-1.jpg", "caption": "궁 안에서 긴장한 표정으로 앞을 바라보는 침술사 경수의 모습."}, {"src": "assets/gallery-night-owl-2022-2.jpg", "caption": "책상 앞의 인조 뒤에 경수가 서 있는 궁궐 장면."}, {"src": "assets/gallery-night-owl-2022-3.jpg", "caption": "촛불이 켜진 어두운 궁궐에서 책상 앞에 앉은 인조의 모습."}]
+ },
+ "smugglers-2023": {
+  "gallery": [{"src": "assets/gallery-smugglers-2023-1.jpg", "caption": "상대와 마주 앉아 날카로운 눈빛으로 바라보는 조춘자의 모습."}, {"src": "assets/gallery-smugglers-2023-2.jpg", "caption": "항구의 배 위에서 바다를 바라보며 작업하는 엄진숙의 모습."}, {"src": "assets/gallery-smugglers-2023-3.jpg", "caption": "무늬 셔츠를 입고 몸을 기울인 채 상대를 응시하는 권 상사의 모습."}]
+ },
+ "roundup-no-way-out-2023": {
+  "gallery": [{"src": "assets/gallery-roundup-no-way-out-2023-1.jpg", "caption": "마동석이 소화기 옆 벽에 몸을 숨긴 채 긴장한 표정으로 상황을 살피고 있다."}, {"src": "assets/gallery-roundup-no-way-out-2023-2.jpg", "caption": "마동석이 지하주차장에서 차량에 손을 얹고 상대를 노려보고 있다."}, {"src": "assets/gallery-roundup-no-way-out-2023-3.jpg", "caption": "마동석이 사무실 책상에 앉아 심각한 표정으로 앞을 바라보고 있다."}]
+ },
+ "hero-2022": {
+  "gallery": [{"src": "assets/gallery-hero-2022-1.jpg", "caption": "김고은이 헤드폰을 끼고 가방 속 장치를 들여다보며 정보를 듣고 있다."}, {"src": "assets/gallery-hero-2022-2.jpg", "caption": "정성화가 전장에서 소총을 겨누며 동료들과 함께 싸우고 있다."}, {"src": "assets/gallery-hero-2022-3.jpg", "caption": "정성화가 흰 한복 차림으로 두 간수 사이에서 감옥 복도를 걷고 있다."}]
  }
 };
