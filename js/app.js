@@ -2038,7 +2038,8 @@
     } catch { return false; }
   }
   function myBookingsPanelHTML() {
-    const list = myBookingsCache;
+    // 계정 전환 직후 이전 사용자의 예매(계좌 정보 포함)가 보이지 않게 합니다.
+    const list = myBookingsLoadedFor === dbUserId() ? myBookingsCache : [];
     return `<section class="panel" id="myBookingsPanel">
       <div class="panel-head"><h2>씬업 예매 내역</h2><span class="count">${list.length}건</span></div>
       <p class="panel-note">씬업 페이지에서 신청한 공연 예약입니다. 계좌이체는 제작사 계좌로 직접 입금하고, 제작사가 입금을 확인하면 예약이 확정돼요. 아래 외부 예매 기록과는 별개예요.</p>
@@ -2065,15 +2066,16 @@
     </section>`;
   }
   function producerBookingsPanelHTML(mine) {
+    const bookings = producerBookingsLoadedFor === dbUserId() ? producerBookingsCache : [];
     const shows = (mine || []).filter(a => a.bookingEnabled
-      || producerBookingsCache.some(b => b.show_application_id === a.id));
+      || bookings.some(b => b.show_application_id === a.id));
     if (!shows.length) return '';
     return `<section class="panel" id="producerBookingsPanel">
       <div class="panel-head"><div><p class="eyebrow">Booking</p><h2>공연별 예매 관리</h2></div>
-      <span class="count">예매 ${producerBookingsCache.filter(b => b.status !== 'cancelled').length}건</span></div>
-      <p class="panel-note">씬업 페이지에서 들어온 예매 신청입니다. 계좌이체는 입금이 확인되면 "예약 완료 확인"을 눌러 예약을 확정해주세요. 확정·취소 시 회원에게 알림이 가요.</p>
+      <span class="count">예매 ${bookings.filter(b => b.status !== 'cancelled').length}건</span></div>
+      <p class="panel-note">씬업 페이지에서 들어온 예매 신청입니다. 계좌이체는 입금이 확인되면 "입금 확인 · 예약 완료"를 눌러 예약을 확정해주세요. 확정·취소 시 회원에게 알림이 가요.</p>
       ${shows.map(app => {
-        const list = producerBookingsCache.filter(b => b.show_application_id === app.id);
+        const list = bookings.filter(b => b.show_application_id === app.id);
         const active = list.filter(b => b.status !== 'cancelled');
         const pending = list.filter(b => b.status === 'pending_payment');
         const confirmed = list.filter(b => b.status === 'confirmed');
@@ -2151,7 +2153,7 @@
       document.body.appendChild(overlay);
       overlay.addEventListener('click', e => { if (e.target === overlay) closeBookingModal(); });
     }
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10); // 한국 날짜 기준
     const minDate = show.startDate && show.startDate > today ? show.startDate : today;
     const unitPrice = Number(show.bookingPrice) || 0;
     const bank = show.bookingPaymentMethod !== 'onsite';
@@ -2182,8 +2184,9 @@
           <strong id="bookingTotal">${unitPrice ? money(unitPrice) : '무료'}</strong></div>
       </div>
       ${show.bookingNote ? `<p class="donation-note">${esc(show.bookingNote)}</p>` : ''}
-      <p class="donation-note">${bank
+      <p class="donation-note">${bank && unitPrice
         ? '씬업은 예매 신청만 중개해요. 신청 후 안내되는 제작사 계좌로 직접 입금해주세요. 제작사가 입금을 확인하면 예약이 확정되고 알림이 가요.'
+        : bank ? '무료 공연이라 신청하면 바로 예약이 확정돼요.'
         : '씬업은 예매 신청만 중개해요. 신청하면 예약이 확정되고, 공연 당일 현장에서 결제해주세요.'}</p>
       <p class="form-error" id="bookingError" role="alert"></p>
       <div class="complete-actions">
@@ -2316,6 +2319,11 @@
     notifications:{shows:true, actors:true, marketing:!!account.marketingConsent, ...(account.notifications || {})}
   });
   const displayNameOf = account => normalizeAccount(account).nickname || normalizeAccount(account).name || String(account?.email || '').split('@')[0];
+  // 닉네임이 이미 "님"으로 끝나면 "○○님님"이 되지 않게 한 번만 붙입니다.
+  const withHonorific = value => {
+    const name = String(value || '').trim();
+    return !name || name.endsWith('님') ? name : `${name}님`;
+  };
   const sessionFromAccount = account => {
     const a = normalizeAccount(account);
     return {id:a.id || '', name:displayNameOf(a), realName:a.name || '', nickname:a.nickname || '', email:a.email,
@@ -3163,7 +3171,7 @@
       <div class="recommend-strip">${works.map(w => showCard(w, false, { reason, match: hasTaste ? matchPercent(w, profile) : null })).join('')}</div>` : '';
     root.innerHTML = `
       <div class="section-head recommend-head">
-        <div><p class="eyebrow">For You</p><h2>${esc(user.name)}님을 위한 추천</h2>
+        <div><p class="eyebrow">For You</p><h2>${esc(withHonorific(user.name))}을 위한 추천</h2>
         <p class="section-sub">${hasTaste ? '고른 작품과 찜·관람 기록을 분석해 골랐어요.' : '아직 취향 정보가 없어 인기작 중심으로 보여드려요. 취향을 고르면 더 정확해집니다.'}</p></div>
         <button class="btn btn-ghost btn-small" id="tasteEditBtn" type="button">${hasTaste ? '취향 다시 고르기' : '취향 고르기'}</button>
       </div>
@@ -3204,7 +3212,7 @@
     overlay.innerHTML = `<div class="taste-card">
       ${options.signupStep ? stepIndicatorHTML(3) : ''}
       <p class="eyebrow">scene up taste</p>
-      <h2>${esc(user.name)}님, 어떤 작품을 좋아하세요?</h2>
+      <h2>${esc(withHonorific(user.name))}, 어떤 작품을 좋아하세요?</h2>
       <p class="muted">좋아하는 작품을 3개 이상 고르면 취향을 분석해 맞춤 공연을 추천해드려요. 장르와 배우도 함께 고를 수 있습니다.</p>
       <h3 class="taste-step">좋아하는 장르</h3>
       <div class="chips taste-genre-chips">${DATA.genres.map(g => `<button type="button" class="chip ${picked.genres.has(g.id) ? 'active' : ''}" data-taste-genre="${esc(g.id)}" aria-pressed="${picked.genres.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>
@@ -3481,8 +3489,8 @@
     return sendNotification({
       title:'회원가입을 환영합니다',
       body: memberType === 'producer'
-        ? '씬업에 탑승하신 것을 환영합니다. 제작사 승인 검토가 끝나면 Upload에서 공연을 올릴 수 있어요.'
-        : `${nickname}님, 씬업에 탑승하신 것을 환영합니다. 좋아하는 공연과 배우를 골라 오늘의 공연 여행을 시작해보세요.`,
+        ? '씬업에 탑승하신 것을 환영합니다. Upload에서 공연을 올릴 수 있고, 제작사 승인이 끝나면 올린 공연이 검토 없이 바로 공개돼요.'
+        : `${withHonorific(nickname)}, 씬업에 탑승하신 것을 환영합니다. 좋아하는 공연과 배우를 골라 오늘의 공연 여행을 시작해보세요.`,
       targetType:'member', targetId:user.email, link:'mypage.html'
     });
   }
@@ -5034,7 +5042,7 @@
               companyIntro: step2.companyIntro, producerStatus: step2.producerStatus,
               marketingConsent: step2.marketingConsent}
           });
-          toast(`${account?.nickname || step1.nickname}님, 씬업에 오신 것을 환영합니다.`);
+          toast(`${withHonorific(account?.nickname || step1.nickname)}, 씬업에 오신 것을 환영합니다.`);
           closeOverlays(); refreshDynamic(); rerenderAfterSync();
           ensureWelcomeNotification(account || {nickname: step1.nickname, memberType: step2.memberType});
           const signupAction = pendingAuthAction; pendingAuthAction = null;
@@ -5086,8 +5094,8 @@
       accounts[step1.email] = account; storage.set('accounts', accounts);
       initializeNewMemberRecords(step1.email);
       setUser(sessionFromAccount(account), false);
-      sendNotification({title:'회원가입을 환영합니다', body:`${account.nickname}님, 씬업에 탑승하신 것을 환영합니다. 좋아하는 공연과 배우를 골라 오늘의 공연 여행을 시작해보세요.`, targetType:'member', targetId:step1.email, link:'mypage.html'});
-      toast(`${account.nickname}님, 씬업에 오신 것을 환영합니다.`);
+      sendNotification({title:'회원가입을 환영합니다', body:`${withHonorific(account.nickname)}, 씬업에 탑승하신 것을 환영합니다. 좋아하는 공연과 배우를 골라 오늘의 공연 여행을 시작해보세요.`, targetType:'member', targetId:step1.email, link:'mypage.html'});
+      toast(`${withHonorific(account.nickname)}, 씬업에 오신 것을 환영합니다.`);
       closeOverlays(); refreshDynamic();
       const signupAction = pendingAuthAction; pendingAuthAction = null;
       maybeOpenActorClaimPicker(
@@ -5123,7 +5131,7 @@
       if (!result.error && result.user) {
         clearLoginFails(email);
         const account = await afterDbLogin(result.user, {remember: $('#rememberMe').checked});
-        toast(`${displayNameOf(account || {email})}님, 로그인되었습니다.`);
+        toast(`${withHonorific(displayNameOf(account || {email}))}, 로그인되었습니다.`);
         closeOverlays(); refreshDynamic(); rerenderAfterSync();
         checkUnreadNotificationBanner();
         const action = pendingAuthAction; pendingAuthAction = null;
@@ -5177,7 +5185,7 @@
       storage.set('accounts',accounts);
     }
     setUser(sessionFromAccount(accounts[email]), $('#rememberMe').checked);
-    toast(`${name}님, 로그인되었습니다.`);
+    toast(`${withHonorific(name)}, 로그인되었습니다.`);
     closeOverlays(); refreshDynamic();
     if (isNewLocalAccount) ensureWelcomeNotification(accounts[email]);
     else checkUnreadNotificationBanner();
@@ -5186,12 +5194,35 @@
     checkActorClaimAfterLogin();
     if (page === 'edit-account') renderEditAccount();
   }
+  // 계정이 바뀌면 이전 사용자의 친구·채팅·예매 캐시가 화면에 남지 않게 비웁니다.
+  function clearAccountCaches() {
+    try {
+      myBookingsCache = []; myBookingsLoadedFor = ''; myBookingsUnavailable = false;
+      producerBookingsCache = []; producerBookingsLoadedFor = '';
+      dbInquiriesCache = null; inquiriesLoadTried = false;
+      inquiriesLoadedFor = ''; inquiriesLoadPromise = null;
+    } catch {}
+    try {
+      if (typeof socialState !== 'undefined') {
+        socialState.friends = []; socialState.friendsLoaded = false;
+        socialState.friendsUnavailable = false; socialState.friendsFor = null;
+        socialState.friendsLoadTriedFor = null;
+        socialState.chatWith = null; socialState.chatFor = null;
+        socialState.chatName = ''; socialState.messages = [];
+        socialState.casting = []; socialState.castingLoaded = false;
+        socialState.myApplications = new Set(); socialState.applicants = {};
+        if (socialState.chatTimer) { clearInterval(socialState.chatTimer); socialState.chatTimer = null; }
+      }
+    } catch {}
+  }
   function setUser(user, remember) {
+    if (getUser()?.email !== user?.email) clearAccountCaches();
     applyAutoLoginChoice(remember);
     if (remember) { storage.set('user', user); try{sessionStorage.removeItem('sceneup:user');}catch{} }
     else { storage.remove('user'); try{sessionStorage.setItem('sceneup:user', JSON.stringify(user));}catch{} }
   }
   function logout() {
+    clearAccountCaches();
     storage.remove('user');
     storage.set('autoLogin', false);
     try{sessionStorage.removeItem('sceneup:user'); sessionStorage.removeItem('sceneup:sessionAlive');}catch{}
@@ -5439,8 +5470,9 @@
     if (show.isMovie) return '';
     const daily = normalizeDailyCasting(extra.dailyCasting || show.dailyCasting);
     if (daily.length) {
-      const today = new Date().toISOString().slice(0, 10);
-      const firstIdx = Math.max(0, daily.findIndex(x => x.date >= today));
+      const today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10); // 한국 날짜 기준
+      const upcomingIdx = daily.findIndex(x => x.date >= today);
+      const firstIdx = upcomingIdx >= 0 ? upcomingIdx : daily.length - 1;
       const options = daily.map((x, i) =>
         `<option value="${i}" ${i === firstIdx ? 'selected' : ''}>${esc(dailyCastingDateLabel(x.date))}${x.time ? ` ${esc(x.time)}` : ''}</option>`).join('');
       const panels = daily.map((x, i) => `<div class="daily-cast-panel" data-daily-cast-panel="${i}" ${i === firstIdx ? '' : 'hidden'}>
@@ -7115,7 +7147,7 @@
       const el = document.getElementById(id);
       if (!el) return;
       el.textContent = personalized
-        ? `${user.name}님의 취향 분석으로 정렬했어요. 취향에 맞는 작품부터 보여드립니다.${id === 'topSub' ? ' 숫자는 전체 순위예요.' : ''}`
+        ? `${withHonorific(user.name)}의 취향 분석으로 정렬했어요. 취향에 맞는 작품부터 보여드립니다.${id === 'topSub' ? ' 숫자는 전체 순위예요.' : ''}`
         : fallback;
     });
   }
@@ -8106,6 +8138,8 @@
   const INQUIRY_STATUS = {pending:'답변 대기', answered:'답변 완료', closed:'종료'};
   let dbInquiriesCache = null;
   let inquiriesLoadTried = false;
+  let inquiriesLoadedFor = '';
+  let inquiriesLoadPromise = null;
   const localInquiries = () => storage.get('inquiries', []);
   function saveLocalInquiries(list) { return storage.set('inquiries', list); }
   function inquiryFromDb(row) {
@@ -8129,13 +8163,31 @@
   }
   async function loadInquiriesFromDb() {
     if (!dbAvailable() || !DB.client) return false;
-    try {
-      const {data, error} = await DB.client.from('inquiries').select('*')
-        .order('created_at', {ascending: false}).limit(500);
-      if (error) return false;
-      dbInquiriesCache = (data || []).map(inquiryFromDb);
-      return true;
-    } catch { return false; }
+    const loadFor = dbUserId() || 'guest';
+    // renderContact()가 불러오기 완료 후 다시 렌더링하므로, 같은 계정에서는
+    // 한 번만 불러와 무한 렌더링·네트워크 반복을 막습니다.
+    if (inquiriesLoadTried && inquiriesLoadedFor === loadFor) return false;
+    if (inquiriesLoadPromise && inquiriesLoadedFor === loadFor) return inquiriesLoadPromise;
+    inquiriesLoadTried = true;
+    inquiriesLoadedFor = loadFor;
+    inquiriesLoadPromise = (async () => {
+      try {
+        const {data, error} = await DB.client.from('inquiries').select('*')
+          .order('created_at', {ascending: false}).limit(500);
+        if (error) { inquiriesLoadTried = false; return false; }
+        if (inquiriesLoadedFor !== loadFor) return false;
+        const next = (data || []).map(inquiryFromDb);
+        const changed = JSON.stringify(dbInquiriesCache || []) !== JSON.stringify(next);
+        dbInquiriesCache = next;
+        return changed;
+      } catch {
+        inquiriesLoadTried = false;
+        return false;
+      } finally {
+        if (inquiriesLoadedFor === loadFor) inquiriesLoadPromise = null;
+      }
+    })();
+    return inquiriesLoadPromise;
   }
   async function submitInquiry(input) {
     const user = getUser();
@@ -8514,7 +8566,6 @@
         <span class="community-time">${esc(communityRelativeTime(post.created_at))}</span>
       </div>
       <h3>${esc(post.title)}</h3>
-      ${match ? `<p class="casting-match">나에게 맞아요 · ${esc(match.reasons.join(' · '))}</p>` : ''}
       <p class="community-excerpt">${esc(excerpt)}${String(post.body || '').length > 110 ? '…' : ''}</p>
       <div class="community-card-foot">
         <span class="community-author">${esc(post.author_name || '씬업 멤버')}</span>
@@ -9016,6 +9067,7 @@
         DB.client.from('group_posts').select(groupPostCols)
           .eq('group_id', groupId).order('created_at', {ascending:false}).limit(50),
         loadGroupMemberships()]);
+      if (membersRes.error || postsRes.error) { groupState.unavailable = true; return false; }
       groupState.members = (membersRes.data || []).map(communityCleanRow);
       groupState.posts = (postsRes.data || []).map(communityCleanRow);
       await groupMarkMine('post', groupState.posts);
@@ -9049,6 +9101,7 @@
           ? DB.client.from('group_likes').select('post_id')
               .eq('post_id', postId).eq('user_id', dbUserId())
           : Promise.resolve({data: [], error: null})]);
+      if (commentsRes.error) { groupState.unavailable = true; return false; }
       groupState.comments = (commentsRes.data || []).map(communityCleanRow);
       await groupMarkMine('comment', groupState.comments);
       if (!likeRes.error && (likeRes.data || []).length) groupState.liked.add(postId);
@@ -9180,7 +9233,7 @@
         <div class="community-post-body">${group.description
           ? communityBodyHTML(group.description) : '아직 소개가 없어요.'}</div>
         <div class="community-post-actions">
-          ${isOwner ? `<button type="button" class="btn btn-ghost" data-group-edit>그룹 수정</button>
+          ${isOwner || isAdminUser() ? `<button type="button" class="btn btn-ghost" data-group-edit>그룹 수정</button>
             <button type="button" class="btn btn-ghost" data-group-delete>그룹 삭제</button>`
             : isMember ? '<button type="button" class="btn btn-ghost" data-group-leave>그룹 탈퇴</button>'
             : group.is_public ? '<button type="button" class="btn btn-purple" data-group-join>그룹 가입하기</button>'
@@ -10885,7 +10938,7 @@ ${parts}
   // (schema-social.sql)이 원본입니다. 테이블이 아직 없거나 연결이 끊기면
   // "준비 중" 안내로 우아하게 폴백하고 페이지는 깨지지 않습니다.
   // 친구 추가는 이메일로만 하며, 상대 이메일은 화면에 노출하지 않습니다.
-  let socialState = {friends:[], friendsLoaded:false, friendsUnavailable:false, friendsFor:null, friendsTimer:null,
+  let socialState = {friends:[], friendsLoaded:false, friendsUnavailable:false, friendsFor:null, friendsLoadTriedFor:null, friendsTimer:null,
     chatWith:null, chatName:'', messages:[], chatTimer:null,
     casting:[], castingLoaded:false, castingUnavailable:false,
     myApplications:new Set(), applicants:{}, showCastingForm:false};
@@ -10904,7 +10957,7 @@ ${parts}
     if (msg.includes('social_casting_self_apply')) return '내 공고에는 지원할 수 없어요.';
     if (msg.includes('social_casting_not_found')) return '공고를 찾을 수 없어요.';
     if (msg.includes('duplicate key') || msg.includes('unique')) return '이미 처리된 요청이에요.';
-    if (msg.includes('row-level security')) return '권한이 없어요. 제작사 승인 상태를 확인해주세요.';
+    if (msg.includes('row-level security')) return '이 작업을 할 권한이 없어요. 회원 구분과 승인 상태를 확인해주세요.';
     return '요청을 처리하지 못했어요. 잠시 후 다시 시도해주세요.';
   }
   const socialUnavailableHTML = label => `<div class="empty-state"><p>${esc(label)} 기능을 준비 중이에요. 잠시 후 다시 찾아주세요.</p></div>`;
@@ -10923,9 +10976,11 @@ ${parts}
     } catch { socialState.friendsUnavailable = true; return false; }
   }
   function friendsPanelHTML() {
-    const accepted = socialState.friends.filter(f => f.status === 'accepted');
-    const received = socialState.friends.filter(f => f.status === 'pending' && f.direction === 'received');
-    const sent = socialState.friends.filter(f => f.status === 'pending' && f.direction === 'sent');
+    const mine = socialState.friendsFor === dbUserId();
+    const friendRows = mine ? socialState.friends : [];
+    const accepted = friendRows.filter(f => f.status === 'accepted');
+    const received = friendRows.filter(f => f.status === 'pending' && f.direction === 'received');
+    const sent = friendRows.filter(f => f.status === 'pending' && f.direction === 'sent');
     const row = (f, actions) => `<div class="list-item social-friend-item">
       <div class="list-main"><span class="avatar-dot">${esc((f.nickname || '?').slice(0,1))}</span>
       <div><h3>${esc(f.nickname)}</h3><p>${esc(socialMemberLabel(f.member_type))}</p></div></div>
@@ -10956,12 +11011,12 @@ ${parts}
           : '<div class="empty-state"><p>아직 친구가 없어요. 이메일로 친구를 추가해보세요.</p></div>'}
         `}
       </div>
-      <div id="chatArea">${socialState.chatWith ? chatBoxHTML() : ''}</div>
+      <div id="chatArea">${socialState.chatWith && socialState.chatFor === dbUserId() ? chatBoxHTML() : ''}</div>
     </section>`;
   }
   function chatBoxHTML() {
     return `<div class="social-chat" id="socialChat">
-      <div class="social-chat-head"><strong>${esc(socialState.chatName)}님과의 채팅</strong>
+      <div class="social-chat-head"><strong>${esc(withHonorific(socialState.chatName))}과의 채팅</strong>
         <button type="button" class="btn btn-small btn-ghost" data-chat-close>닫기</button></div>
       <div class="social-chat-messages" id="chatMessages" aria-live="polite">
         ${socialState.messages.length ? socialState.messages.map(m => {
@@ -10983,12 +11038,15 @@ ${parts}
       const me = dbUserId(), other = socialState.chatWith;
       const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
       if (!uuidRe.test(me || '') || !uuidRe.test(other || '')) return false;
+      const seq = (socialState.chatSeq = (socialState.chatSeq || 0) + 1);
       const {data, error} = await DB.client.from('messages')
         .select('id,sender_id,recipient_id,body,read_at,created_at')
         .or(`and(sender_id.eq.${me},recipient_id.eq.${other}),and(sender_id.eq.${other},recipient_id.eq.${me})`)
-        .order('created_at', {ascending:true}).limit(200);
+        .order('created_at', {ascending:false}).limit(200);
       if (error) return false;
-      socialState.messages = data || [];
+      // 채팅방을 빠르게 바꿨을 때 늦게 도착한 이전 방 메시지가 섞이지 않게 합니다.
+      if (seq !== socialState.chatSeq || socialState.chatWith !== other) return false;
+      socialState.messages = (data || []).slice().reverse();
       const unread = socialState.messages.filter(m => m.recipient_id === me && !m.read_at);
       if (unread.length) {
         DB.client.from('messages').update({read_at:new Date().toISOString()})
@@ -11009,6 +11067,7 @@ ${parts}
     if (socialState.chatTimer) { clearInterval(socialState.chatTimer); socialState.chatTimer = null; }
   }
   async function openChat(friendId, name) {
+    socialState.chatFor = dbUserId();
     socialState.chatWith = friendId;
     socialState.chatName = name || '씬업 멤버';
     socialState.messages = [];
@@ -11048,7 +11107,10 @@ ${parts}
     if (!$('#friendsPanel', root)) return;
     // 계정이 바뀌었거나 아직 못 불러왔으면 다시 불러옵니다. 받은 요청이
     // 새로 와도 보이도록 마이페이지에 있는 동안 주기적으로 갱신합니다.
-    if (!socialState.friendsLoaded || socialState.friendsFor !== dbUserId()) {
+    // 서버 오류 때 렌더링→불러오기→렌더링이 무한 반복되지 않게 계정당 한 번만
+    // 자동 불러오고, 이후 갱신은 아래 8초 폴링이 맡습니다.
+    if (socialState.friendsLoadTriedFor !== dbUserId()) {
+      socialState.friendsLoadTriedFor = dbUserId();
       socialState.friendsLoaded = false;
       loadFriends().then(() => { if (page === 'mypage') renderMypage(); });
     }
@@ -11115,7 +11177,7 @@ ${parts}
       btn.addEventListener('click', () => removeRow(btn.dataset.friendRemove, '친구를 끊을까요? 채팅 기록은 남아요.')));
     $$('[data-chat-open]', root).forEach(btn =>
       btn.addEventListener('click', () => openChat(btn.dataset.chatOpen, btn.dataset.chatName)));
-    if (socialState.chatWith) bindChatBox(root);
+    if (socialState.chatWith && socialState.chatFor === dbUserId()) bindChatBox(root);
   }
 
   // ----- 배우 모집 공고 -----
@@ -11217,6 +11279,7 @@ ${parts}
         <span class="casting-deadline">${esc(closed ? '모집 마감' : castingDeadlineLabel(post))}</span>
       </div>
       <h3>${esc(post.title)}</h3>
+      ${match ? `<p class="casting-match">나에게 맞아요 · ${esc(match.reasons.join(' · '))}</p>` : ''}
       ${meta ? `<p class="casting-meta">${esc(meta)}</p>` : ''}
       <p class="casting-body">${esc(post.body).replace(/\n/g, '<br>')}</p>
       <div class="casting-actions">
@@ -11435,7 +11498,7 @@ ${parts}
           : '내 프로필과 맞는 공고가 위에 먼저 나와요. 마음에 드는 공고에 지원해보세요.'}</p>
         <div id="castingListArea">${castingListHTML()}</div>
       </section>
-      <div id="producerChatArea">${socialState.chatWith ? chatBoxHTML() : ''}</div>`;
+      <div id="producerChatArea">${socialState.chatWith && socialState.chatFor === dbUserId() ? chatBoxHTML() : ''}</div>`;
     bindProducerPanel(root);
     bindBookingActions(root, () => renderProducerPage());
     $('#castingFormOpenBtn', root)?.addEventListener('click', () => {
@@ -11454,6 +11517,9 @@ ${parts}
         toast('공고에는 연락처·이메일을 적을 수 없어요. 지원자와는 메시지로 소통해주세요.');
         return;
       }
+      const deadline = $('#castingDeadline').value || null;
+      const todayKst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      if (deadline && deadline < todayKst) { toast('모집 마감일은 오늘 이후로 선택해주세요.'); return; }
       const headcount = Number($('#castingHeadcount').value) || null;
       const btn = e.target.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
@@ -11463,7 +11529,7 @@ ${parts}
           role_wanted:$('#castingRole').value.trim() || null,
           headcount: headcount && headcount >= 1 && headcount <= 100 ? headcount : null,
           region:$('#castingRegion').value.trim() || null,
-          deadline:$('#castingDeadline').value || null});
+          deadline});
         if (error) { toast(socialErrorText(error)); if (btn) btn.disabled = false; return; }
         toast('배우 모집 공고가 올라갔어요.');
         socialState.showCastingForm = false;
@@ -11473,7 +11539,7 @@ ${parts}
     });
     const area = $('#castingListArea', root);
     if (area) bindCasting(area, renderProducerPage);
-    if (socialState.chatWith) bindChatBox(root);
+    if (socialState.chatWith && socialState.chatFor === dbUserId()) bindChatBox(root);
     applyLanguage(root);
     await loadCastingPosts();
     if (token !== socialRenderToken) return;
@@ -12592,7 +12658,7 @@ ${parts}
         <p>${esc([formatShowDate(app.startDate), formatShowDate(app.endDate)].filter(Boolean).join(' ~ '))}
           ${app.performanceTime ? ` · ${esc(app.performanceTime)}` : ''}${app.venue ? ` · ${esc(app.venue)}` : ''}</p>
         ${app.cast?.length ? `<p>출연 ${app.cast.map(c => esc(c.name) + (c.role ? `(${esc(c.role)})` : '')).join(' · ')}</p>` : ''}
-        ${st === 'pending' ? '<p>아직 공개되지 않았어요. 제작사 승인이 끝나면 공연을 바로 등록할 수 있어요.</p>' : ''}
+        ${st === 'pending' ? '<p>아직 공개되지 않았어요. 제작사 승인 후 이 공연을 수정해 다시 등록하면 검토 없이 바로 공개돼요.</p>' : ''}
         ${st === 'rejected' ? `<p class="reject-reason">반려 사유: ${esc(app.rejectionReason || '사유가 입력되지 않았습니다.')}</p>` : ''}
       </div>
       <div class="producer-show-actions">
@@ -13273,7 +13339,7 @@ ${parts}
       <div class="mypage-content">
       <section class="profile-card">
         <div class="profile-main">${avatarHTML(user)}
-          <div><h2>${esc(displayNameOf(myAccount))}님 안녕하세요</h2><p>${esc(user.email)}${profileMeta ? ` · ${esc(profileMeta)}` : ''}</p><span class="grade">${isAdminUser(user) ? '씬업 관리자' : esc(memberTypeLabel(user))}</span>
+          <div><h2>${esc(withHonorific(displayNameOf(myAccount)))} 안녕하세요</h2><p>${esc(user.email)}${profileMeta ? ` · ${esc(profileMeta)}` : ''}</p><span class="grade">${isAdminUser(user) ? '씬업 관리자' : esc(memberTypeLabel(user))}</span>
           ${memberTypeOf(user) === 'producer' ? `<span class="status-badge status-${producerStatusOf(user)}">${esc(producerStatusLabel(user))}</span>` : ''}
           <div class="profile-actions">${isAdminUser(user) ? '<a class="btn btn-purple btn-small" href="admin.html">관리자 페이지</a>' : ''}<a class="btn btn-purple btn-small" href="edit-account.html">내 정보 수정</a>${myActors.length?'<a class="btn btn-ghost btn-small" href="#myArtistPanel">내 배우 프로필 수정</a>':'<a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a>'}</div></div>
           <button class="btn btn-ghost btn-small profile-logout" id="logoutBtn">로그아웃</button>
@@ -14874,7 +14940,7 @@ ${parts}
         ['회원가입 어떻게 해?', '씬업이 뭐야?']);
     }
     const account = normalizeAccount(storage.get('accounts', {})[user.email] || user);
-    const displayName = displayNameOf(account);
+    const displayName = withHonorific(displayNameOf(account)).replace(/님$/, '');
     const wallet = getWallet(user.email);
     const activeCoupons = (wallet.coupons || []).filter(c => !c.used);
     const watchedCount = watchedRecords().length
@@ -15562,7 +15628,7 @@ ${parts}
     if (empathy && !text.startsWith(empathy.trim().slice(0, 6))) text = empathy + text;
     const name = aiCallName();
     if (name && aiContext.turns > 1 && aiContext.turns % 3 === 0 && !text.includes(name)) {
-      text = `${name}님, ${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+      text = `${withHonorific(name)}, ${text.charAt(0).toLowerCase()}${text.slice(1)}`;
     }
     let cards = result.cards || [];
     let chips = [...(result.chips || [])];
@@ -21630,6 +21696,89 @@ ${parts}
     };
     const genderOf = () => /여자|여성/.test(q) ? 'female' : /남자|남성/.test(q) ? 'male' : '';
     const genderLabel = g => g === 'female' ? '여자 ' : g === 'male' ? '남자 ' : '';
+
+    // 시야 방해석 정의: "시야 방해석이 뭐야" (기존엔 못 찾고 인기작으로 흘리던 것 수정)
+    if (/시야\s*(방해|제한)석|시야방해|obstructed\s*view/i.test(q)) {
+      return {text: '시야 방해석은 기둥이나 무대 장치, 앞사람 머리 때문에 무대 일부가 가려질 수 있는 좌석이에요. '
+          + '그래서 보통 일반석보다 싸게 팔려요. 어느 쪽이 얼마나 가려지는지는 공연장마다 달라서, '
+          + '예매할 때 좌석 배치도와 시야 안내 문구를 꼭 확인해줘요. 표정이 중요하면 중앙 블록이 더 무난해요.',
+        cards: work ? [aiWorkCard(work, work.venue || work.date || '')] : [],
+        chips: ['좌석 어디가 좋아?', '이번 주말 공연']};
+    }
+
+    // 공연 옷차림·드레스코드: "공연 보러 갈 때 옷 뭐 입어야 해"
+    // (기존엔 배우 이름으로 오인하던 것 수정)
+    if (/(드레스\s*코드|옷\s*(뭐|어떻게)\s*입|뭐\s*입고\s*(가|갈|와)|복장\s*(규정|제한|어떻게))/.test(q)) {
+      return {text: '대부분의 공연은 정해진 드레스코드가 없어서 편한 옷으로 가면 돼요. '
+          + '다만 뒤 사람 시야를 가리는 모자나 큰 머리 장식은 피하는 게 좋고, 극장 안은 에어컨이 강할 수 있어 가벼운 겉옷을 챙기면 편해요. '
+          + '부스럭거리는 옷이나 비닐 소리도 조용한 장면에선 크게 들리니 참고해줘요. 특별한 복장 안내는 예매처 공지에 따로 적혀요.',
+        cards: [], chips: ['좌석 어디가 좋아?', '이번 주말 공연']};
+    }
+
+    // 특기 배우: "노래 잘하는 여자 배우", "춤 잘 추는 배우", "연기 잘하는 남자 배우"
+    // (기존엔 성별 조건을 무시하고 남자 카드를 보여주거나, 춤은 못 찾던 것 수정.
+    //  장르 연기("코미디 연기 잘하는 배우")는 아래 장르 핸들러가 맡습니다)
+    const skillMatch = !actors.length && /배우|사람/.test(q)
+      && !DATA.genres.some(g => q.includes(g.name))
+      && q.match(/(노래|춤|연기|가창력|성량|보컬)(?:를|을)?\s*(?:잘|뛰어나|최고)/);
+    if (skillMatch) {
+      const skill = /춤/.test(skillMatch[1]) ? '춤' : /연기/.test(skillMatch[1]) ? '연기' : '노래';
+      const g = genderOf();
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : '';
+      const skillHit = a => skill === '노래'
+        ? /가수/.test(a.role || '') || /가창력|보컬|성량/.test(a.desc || '')
+        : skill === '춤'
+          ? /무용|댄서/.test(a.role || '') || /춤|무용|안무|댄스/.test(`${a.desc || ''} ${a.education || ''}`)
+          : /연기력|연기파/.test(a.desc || '');
+      const pool = allActors()
+        .filter(a => (!g || a.gender === g) && (!field || String(a.role || '').includes(field)) && skillHit(a))
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      const basis = skill === '노래' ? '가수·배우로 등록됐거나 프로필에 가창력이 언급된'
+        : skill === '춤' ? '프로필·학력에 춤·무용·안무가 언급된'
+        : '프로필에 연기력이 언급된';
+      aiContext.lastCasting = {gender: g, ageMin: null, ageMax: null, ageLabel: '',
+        heightTall: false, heightShort: false, hair: ''};
+      if (pool.length) return {text: `${skill} 실력을 순위로 매긴 정보는 없어요. 대신 ${basis} ${field ? field + ' ' : ''}${genderLabel(g)}배우가 ${pool.length}명 있어요. 등록된 정보 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, a.role || '씬업 등록 배우')),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `${basis} ${genderLabel(g)}배우는 씬업에서 찾지 못했어요. 조건을 넓혀서 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+
+    // 외모 특징 캐스팅: "안경 쓴 배우", "수염 있는 남자 배우"
+    // (프로필에 없는 정보라 단정하지 않고, 성별·나이대 조건으로 좁혀 사진 확인을 안내합니다)
+    const traitMatch = !actors.length
+      && q.match(/(안경)\s*(?:쓴|낀|쓰는)|(수염)\s*(?:있는|기른|난)/);
+    if (traitMatch && /배우|남자|여자|사람/.test(q)) {
+      const trait = traitMatch[1] ? '안경 착용' : '수염';
+      const g = genderOf();
+      const decade = q.match(/(\d)0대/);
+      const ageMinM = q.match(/(\d{1,3})\s*(?:세|살)\s*이상/);
+      const ageMaxM = q.match(/(\d{1,3})\s*(?:세|살)\s*(이하|미만)/);
+      const ageMin = ageMinM ? Number(ageMinM[1]) : decade ? Number(decade[1]) * 10 : null;
+      const ageMax = ageMaxM ? Number(ageMaxM[1]) - (ageMaxM[2] === '미만' ? 1 : 0)
+        : decade && !ageMinM ? Number(decade[1]) * 10 + 9 : null;
+      const ageLabel = ageMinM || ageMaxM
+        ? [ageMinM ? `${ageMinM[1]}세 이상` : '', ageMaxM ? `${ageMaxM[1]}세 ${ageMaxM[2]}` : ''].filter(Boolean).join(' ')
+        : decade ? `${decade[1]}0대` : '';
+      const pool = allActors()
+        .filter(a => (!g || a.gender === g)
+          && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin))
+          && (ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= ageMax)))
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, hair: ''};
+      const condLabel = `${ageLabel ? ageLabel + ' ' : ''}${genderLabel(g)}`.trim();
+      return {text: `${trait} 여부는 씬업 프로필에 등록돼 있지 않아서 제가 단정해서 골라드리긴 어려워요. `
+          + (condLabel
+            ? `대신 ${condLabel} 배우 ${pool.length}명 중에서 보여드릴게요. ${trait} 여부는 프로필 사진으로 확인해줘요.`
+            : `성별이나 나이대를 말해주면 그 조건으로 좁혀서 보여드릴게요. 우선 많이 찾는 배우부터 보여드릴게요. ${trait} 여부는 프로필 사진으로 확인해줘요.`),
+        cards: pool.slice(0, 3).map(a => aiActorCard(a,
+          [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+            aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · '))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+    }
 
     // 좌석 명당·앞뒤 비교 구어체: "좌석 어디가 좋아?", "앞자리랑 뒷자리 뭐가 나아"
     if (!/(등급|가격|얼마|몇\s*(개|석)|바꾸|변경|비싼|싼\s*자리)/.test(q)

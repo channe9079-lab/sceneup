@@ -9,10 +9,26 @@
   if (retry) retry.addEventListener('click', function () { location.reload(); });
   if (!('serviceWorker' in navigator)) return;
   // HTTPS(또는 localhost)에서만 등록됩니다. HTTP에서는 조용히 건너뜁니다.
+  // 새 서비스워커가 제어권을 넘겨받으면 한 번만 새로고침해 옛 캐시 화면을 버립니다.
+  // 첫 설치(기존 컨트롤러 없음)에서는 새로고침하지 않고, 세션당 1회로 제한합니다.
+  var hadController = !!navigator.serviceWorker.controller;
+  var swReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController || swReloaded) return;
+    try {
+      if (sessionStorage.getItem('sceneup:swReloaded')) return;
+      sessionStorage.setItem('sceneup:swReloaded', String(Date.now()));
+    } catch (e) {}
+    swReloaded = true;
+    location.reload();
+  });
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/service-worker.js', { scope: '/' }).catch(function () {
-      /* 등록 실패해도 사이트 이용에는 영향 없음 */
-    });
+    // updateViaCache:'none'으로 서비스워커 스크립트 자체는 HTTP 캐시를 거치지 않습니다.
+    navigator.serviceWorker.register('/service-worker.js', { scope: '/', updateViaCache: 'none' })
+      .then(function (reg) { if (reg && reg.update) reg.update().catch(function () {}); })
+      .catch(function () {
+        /* 등록 실패해도 사이트 이용에는 영향 없음 */
+      });
   });
 })();
 
@@ -90,8 +106,8 @@
   if (window.SceneUpOnboarding) return;
   var script = document.currentScript;
   var src = script && script.src
-    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612141600')
-    : 'js/onboarding.js?v=202612141600';
+    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612142200')
+    : 'js/onboarding.js?v=202612142200';
   var el = document.createElement('script');
   el.src = src;
   el.defer = true;

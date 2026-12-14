@@ -71,7 +71,7 @@
       eyebrow: 'Upload · 공연 올리기',
       label: 'UPLOAD · 직접 공연 등록',
       title: '직접 공연을 올릴 수 있어요',
-      body: '제작사 전용 페이지와 Upload에서 공연 일시·장소·출연 배우까지 입력하면, 관리자 승인 후 홈과 검색에 공개돼요.'
+      body: '제작사 전용 페이지와 Upload에서 공연 일시·장소·출연 배우까지 입력할 수 있어요. 제작사 승인이 끝나면 올린 공연이 검토 없이 바로 홈과 검색에 공개돼요.'
     },
     {
       visual: 'actors',
@@ -213,8 +213,17 @@
       done();
       return;
     }
-    markSeen(accountEmail);
-    render(done, String(nickname || '').trim(), memberType);
+    try {
+      render(done, String(nickname || '').trim(), memberType, accountEmail);
+    } catch (e) {
+      // 렌더링이 실패하면 본 것으로 기록하지 않고, 스크롤 잠금도 풀어 다음 가입 흐름을 막지 않습니다.
+      var broken = document.getElementById('sceneupOnboarding');
+      if (broken) broken.remove();
+      document.documentElement.style.overflow = '';
+      if (document.body) document.body.style.overflow = '';
+      openState = null;
+      done();
+    }
   }
 
   function playChime() {
@@ -242,7 +251,7 @@
     } catch (e) { /* 소리가 막혀도 온보딩은 그대로 진행합니다. */ }
   }
 
-  function render(done, nickname, memberType) {
+  function render(done, nickname, memberType, accountEmail) {
     var isProducer = memberType === 'producer';
     var isActor = memberType === 'actor';
     var slides = isProducer ? PRODUCER_SLIDES : isActor ? ACTOR_SLIDES : SLIDES;
@@ -538,7 +547,7 @@
         dot.style.background = i === index ? '#a78bfa' : 'rgba(255,255,255,.32)';
       });
       prevBtn.style.visibility = index === 0 ? 'hidden' : 'visible';
-      nextBtn.textContent = index === slides.length - 1 ? ((isProducer || isActor) ? '씬업 시작하기' : '취향 고르고 출발하기') : '다음';
+      nextBtn.textContent = index === slides.length - 1 ? '취향 고르고 출발하기' : '다음';
     }
 
     function goTo(i) {
@@ -819,6 +828,8 @@
       intro.addEventListener('click', endIntro);
       introTimers.push(setTimeout(endIntro, 2050));
     }
+    // 화면 구성이 끝난 뒤에만 본 것으로 기록합니다.
+    markSeen(accountEmail);
   }
 
   window.SceneUpOnboarding = { open: open, hasSeen: hasSeen };
