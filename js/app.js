@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612143300';
+  const SCENEUP_BUILD = '202612143400';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -23096,6 +23096,62 @@ function aiCurrentAnswer(raw, q) {
   // 제작사 사용법 질문 (2026-12-14 15:21 강화): 캐스팅 배우 추천·작품 검색으로
   // 새던 제작사 운영 질문을 먼저 받아 실제 기능 기준으로 답합니다.
   function aiProducerUsageAnswer(raw, q) {
+    // 실제 질문 학습 큐(2026-12-14, 아쉬워요): 배우가 지원할 공고를 찾는 말을
+    // 작품 제목으로 오인하거나("괜찮은 공고 없나"→'괜찮아, 안데르센') 못 찾던 것 수정.
+    // 공고 목록이 이미 불러와진 화면에서는 실제 열린 공고를, 아니면 보는 위치와
+    // 자격·지원 방법을 안내합니다. 없는 공고를 지어내지 않습니다.
+    const castingBoardFollowUp = aiContext.lastTopic === 'casting-board'
+      && /^(어디서\s*봐|어디\s*있|지원은\s*어떻게|지원\s*어떻게|어떻게\s*지원|할\s*만한|마감\s*임박|뮤지컬만|연극만|영화만)/.test(q)
+      && !/(배우|인터미션|지원자|지원한\s*배우)/.test(q);
+    const castingBoardAsk = /(공고|오디션)/.test(q)
+      && /(없나|없을까|있어|있나|추천|보여|찾|뭐|괜찮|할\s*만|지원할|어디|최신|새로|올라온|목록|리스트|마감\s*임박)/.test(q)
+      && !/(올리|등록하|작성|마감일\s*정|지원자|지원한\s*배우|누가.*볼\s*수|공개|일반\s*회원|비회원)/.test(q);
+    if (castingBoardAsk || castingBoardFollowUp) {
+      aiContext.lastTopic = 'casting-board';
+      const field = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+      const user = getUser();
+      if (socialState.castingLoaded && !socialState.castingUnavailable && canViewCasting(user)) {
+        let open = socialState.casting.filter(post => !castingIsClosed(post));
+        if (field) open = open.filter(post =>
+          `${post.title || ''} ${post.role_wanted || ''} ${post.body || ''}`.includes(field));
+        const scored = open.map(post => ({post, match: castingMatchFor(post)}))
+          .sort((a, b) => ((b.match?.score || 0) - (a.match?.score || 0))
+            || String(b.post.created_at || '').localeCompare(String(a.post.created_at || '')));
+        if (!scored.length) return {text: `지금 열려 있는${field ? ' ' + field : ''} 배우 모집 공고는 찾지 못했어요. `
+            + '제작사 전용 페이지의 "나에게 맞는 공연을 찾아보세요"에서 새 공고가 올라왔는지 확인할 수 있어요. '
+            + '프로필 조건과 맞는 공고는 이유와 함께 위에 먼저 보여요.',
+          cards: [], chips: ['배우 모집 공고에 지원하려면?', '인기 배우 보여줘']};
+        const lines = scored.slice(0, 3).map(({post, match}) =>
+          `'${post.title}'${post.role_wanted ? ` (${post.role_wanted})` : ''} · ${castingDeadlineLabel(post)}`
+          + `${match ? ` · 나에게 맞아요: ${match.reasons.join(', ')}` : ''}`).join(' / ');
+        return {text: `네, 지금 열려 있는${field ? ' ' + field : ''} 공고가 ${scored.length}건 있어요. ${lines}. `
+            + '제작사 전용 페이지에서 공고를 열어 "지원하기"를 누르면 바로 지원할 수 있어요.',
+          cards: [], chips: ['배우 모집 공고에 지원하려면?', '마감 임박 공고 있어?']};
+      }
+      const eligibility = !user
+        ? '공고는 배우·제작사 회원만 볼 수 있어서, 먼저 배우 회원으로 로그인하거나 배우 등록이 필요해요.'
+        : canViewCasting(user)
+          ? '배우 회원으로 로그인돼 있어서 바로 볼 수 있어요.'
+          : '지금은 일반 회원이라 공고를 볼 수 없어서, 먼저 배우 등록이 필요해요.';
+      return {text: `배우로 지원할 공고 찾으시는 거죠. ${eligibility} `
+          + '제작사 전용 페이지(Producer)에 들어가면 "나에게 맞는 공연을 찾아보세요" 화면에서 '
+          + '내 배우 프로필(성별·나이대·분야·지역)과 맞는 공고가 이유와 함께 먼저 보이고, 전체 공고도 함께 볼 수 있어요. '
+          + `마음에 드는${field ? ' ' + field : ''} 공고를 열어 "지원하기"를 누르고 제작사에게 전할 한마디를 적으면 지원이 끝나고, `
+          + '지원한 뒤에는 제작사에게 메시지도 보낼 수 있어요. 제가 여기서 공고 목록을 직접 불러오지는 못해서, 실제 열린 공고는 그 화면에서 확인해줘요.',
+        cards: [], chips: ['배우 모집 공고에 지원하려면?', '배우 신청 어떻게 해']};
+    }
+    // 실제 질문 학습 큐(2026-12-14): "친구 찾고 싶어"를 작품으로 오인하던 것 수정.
+    // 아는 사람을 추가하는 경우와 같이 볼 사람을 구하는 경우를 나눠 안내합니다.
+    if (/친구/.test(q) && /(찾고\s*싶|찾아|구해|구하|만들고\s*싶|사귀고\s*싶|없어|없는데)/.test(q)
+        && !/(여자\s*친구|남자\s*친구|여친|남친|친구랑|친구와|친구들)/.test(q)
+        && !/(공연|뮤지컬|연극|영화).*(추천|보여|볼)/.test(q)) {
+      aiContext.lastTopic = 'friends';
+      return {text: '어떤 친구를 찾고 있어요? 이미 아는 사람이라면 마이페이지의 "친구 · 1대1 채팅"에서 '
+          + '상대의 가입 이메일로 친구 요청을 보낼 수 있어요. 상대가 수락하면 1대1 채팅을 할 수 있고, 이메일은 공개되지 않아요. '
+          + '같이 공연 볼 사람을 새로 구하는 거라면 커뮤니티의 "같이 볼 사람" 카테고리에 글을 올려보세요. '
+          + '보고 싶은 작품과 날짜를 적으면 같이 볼 사람을 찾기 쉬워요.',
+        cards: [], chips: ['친구 추가 어떻게 해?', '커뮤니티 설명해줘']};
+    }
     // 대학생 제작사 ("대학생 제작사도 공연 올릴 수 있어?"가 작품 '사도'로 오인되던 것)
     if (/대학생/.test(q) && /(제작사|공연\s*(올리|등록|업로드))/.test(q)) {
       return {text: '네, 대학생도 제작사로 공연을 올릴 수 있어요. 회원가입할 때 제작사로 골라 소속을 대학교로 적으면, 관리자 승인 후 제작사로 표시돼요. 승인된 뒤에는 Upload에서 공연을 올릴 수 있고, 승인된 제작사가 올린 공연은 검토 없이 바로 공개돼요.',
@@ -23144,6 +23200,16 @@ function aiCurrentAnswer(raw, q) {
     const q = aiNorm(raw);
     const compact = q.replace(/\s/g, '');
     const reply = (text, cards) => aiRecordContext({text, cards: cards || []}, raw);
+
+    // 실제 질문 학습 큐(2026-12-14): "살려줘"를 못 알아듣고 인기작으로 흘리던 것 수정.
+    // 장난 섞인 말투(ㅋㅋ)나 작품을 찾는 말은 제외하고, 공감과 도움 안내를 먼저 합니다.
+    if (/(살려\s*줘|살려\s*주세요|살려\s*주세여|도와\s*줘\s*살려)/.test(q)
+        && !/(ㅋㅋ|ㅎㅎ|주인공|줄거리|작품|연극|뮤지컬|영화|공연|추천|보여줘|찾아줘)/.test(q)) {
+      return reply('괜찮아요, 저 여기 있어요. 무슨 일이 있었는지 천천히 말해줘도 돼요. '
+        + '지금 당장 위험한 상황이면 119에 먼저 전화해줘요. '
+        + '마음이 너무 힘들어서 그런 거라면 24시간 상담전화 109(자살예방 상담전화)로 익명으로도 이야기할 수 있어요. '
+        + '혼자 견디지 않아도 돼요. 지금 어떤 도움이 필요해요?', []);
+    }
 
     // 위기 표현은 어떤 추천보다 먼저, 공연 카드 없이 안전하게 답합니다.
     // (작품 줄거리·주인공을 묻는 말은 제외)
