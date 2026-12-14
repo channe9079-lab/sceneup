@@ -1859,6 +1859,7 @@ window.SCENEUP_SHOW_INFO = {
   "cancelPolicy": "관람일 10일 전까지 장당 4,000원, 9~7일 전 티켓금액의 10%, 6~3일 전 20%, 2일 전부터 30%의 취소수수료가 안내됨."
  },
  "a-christmas-carol": {
+  "gallery": [{"src": "assets/gallery-a-christmas-carol-1.jpg", "caption": "붉은 제복의 장난감 병정들과 푸른 드레스의 정령이 무대 중앙에서 군무를 펼치는 장면이에요."}, {"src": "assets/gallery-a-christmas-carol-2.jpg", "caption": "분홍 드레스의 정령이 스크루지를 향해 팔을 벌리며 노래하는 장면이에요."}, {"src": "assets/gallery-a-christmas-carol-3.jpg", "caption": "크리스마스트리를 배경으로 전 출연진이 손을 들고 피날레를 장식하는 장면이에요."}],
   "bookingDeadline": "공연시간 2시간 전까지",
   "cancelPolicy": "세종문화회관 예매 기준 관람일 10일 전 자정까지 취소수수료 없음, 관람일 9일 전~1일 전 17:00까지 티켓 금액의 10%, 이후 취소 불가(예매처별 규정은 예매처 안내 확인).",
   "casting": [
@@ -2332,6 +2333,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 대학로12길 64"
  },
  "under-moonbow": {
+  "gallery": [{"src": "assets/gallery-under-moonbow-1.jpg", "caption": "가죽 재킷을 입은 윤지성의 최인하 역 흑백 캐릭터 사진이에요."}, {"src": "assets/gallery-under-moonbow-2.jpg", "caption": "흰 셔츠에 넥타이를 맨 김우석의 최인하 역 프로필 사진이에요."}, {"src": "assets/gallery-under-moonbow-3.jpg", "caption": "최인하와 길모현을 비롯한 전 출연진의 흑백 프로필 사진 모음이에요."}],
   "bookingDeadline": "관람 2시간 전까지",
   "cancelPolicy": "예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내). 관람일 10일 전까지 장당 4,000원(티켓 금액의 10% 이내), 9~7일 전 10%, 6~3일 전 20%, 2일 전~취소기한까지 30%.",
   "casting": [

@@ -19405,6 +19405,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Honey Sweet",
       "title": "달짝지근해: 7510"
+    },
+    {
+      "cast": [
+        "설경구",
+        "도경수",
+        "김희애",
+        "박병은"
+      ],
+      "desc": "달에 홀로 남겨진 우주비행사를 구하려는 지구와의 교신.",
+      "director": "김용화",
+      "genre": "drama",
+      "genreLabel": "드라마 · SF",
+      "grade": "12세이상관람가",
+      "id": "the-moon-2023",
+      "linkUrl": "",
+      "long": "사고로 달에 홀로 남겨진 우주비행사 선우와, 그를 구하기 위해 사투를 벌이는 전 우주센터장 재국의 이야기를 그립니다. 김용화 감독이 연출하고 설경구와 도경수가 주연을 맡은 우주 생존 드라마입니다.",
+      "poster": "assets/movie-the-moon-2023.jpg",
+      "releaseDate": "2023.08.02",
+      "runtime": "129분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "family"
+      ],
+      "subtitle": "The Moon",
+      "title": "더 문"
+    },
+    {
+      "cast": [
+        "정우성",
+        "김남길",
+        "박성웅",
+        "김준한"
+      ],
+      "desc": "출소한 킬러가 딸을 지키려 조직과 맞선다.",
+      "director": "정우성",
+      "genre": "thriller",
+      "genreLabel": "액션 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "a-man-of-reason-2023",
+      "linkUrl": "",
+      "long": "10년 만에 출소한 청부살인업자 수혁이 딸을 지키며 평범하게 살려 하지만, 조직이 보낸 추격자들이 그를 다시 범죄의 세계로 끌어들입니다. 정우성이 직접 연출하고 주연을 맡은 액션 드라마입니다.",
+      "poster": "assets/movie-a-man-of-reason-2023.jpg",
+      "releaseDate": "2023.08.15",
+      "runtime": "97분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "A Man of Reason",
+      "title": "보호자"
+    },
+    {
+      "cast": [
+        "신혜선",
+        "김성균",
+        "임성재",
+        "임철수"
+      ],
+      "desc": "중고거래로 산 물건 때문에 살인자와 얽힌 여자의 공포.",
+      "director": "박희곤",
+      "genre": "thriller",
+      "genreLabel": "스릴러",
+      "grade": "15세이상관람가",
+      "id": "target-2023",
+      "linkUrl": "",
+      "long": "중고거래로 세탁기를 산 수현이 사기 판매자를 신고한 뒤, 정체불명의 남자에게 일상이 침범당하는 공포를 겪습니다. 박희곤 감독이 연출하고 신혜선과 김성균이 주연을 맡은 스릴러입니다.",
+      "poster": "assets/movie-target-2023.jpg",
+      "releaseDate": "2023.08.30",
+      "runtime": "101분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Target",
+      "title": "타겟"
+    },
+    {
+      "cast": [
+        "정유미",
+        "이선균",
+        "김금순",
+        "김국희"
+      ],
+      "desc": "잠들면 낯선 사람이 되는 남편과 아내의 불안.",
+      "director": "유재선",
+      "genre": "horror",
+      "genreLabel": "미스터리 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "sleep-2023",
+      "linkUrl": "",
+      "long": "잠들면 다른 사람이 된 것처럼 행동하는 남편 현수와, 그 비밀을 파헤치려는 아내 수진의 이야기를 그립니다. 유재선 감독의 장편 데뷔작으로 정유미와 이선균이 부부로 출연했습니다.",
+      "poster": "assets/movie-sleep-2023.jpg",
+      "releaseDate": "2023.09.06",
+      "runtime": "94분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "Sleep",
+      "title": "잠"
+    },
+    {
+      "cast": [
+        "송강호",
+        "임수정",
+        "오정세",
+        "전여빈"
+      ],
+      "desc": "검열 시대, 결말을 다시 찍으려는 감독의 광기 어린 촬영장.",
+      "director": "김지운",
+      "genre": "comedy",
+      "genreLabel": "드라마 · 블랙코미디",
+      "grade": "15세이상관람가",
+      "id": "cobweb-2023",
+      "linkUrl": "",
+      "long": "1970년대, 이미 촬영을 마친 영화의 결말을 바꾸면 걸작이 된다고 믿는 김 감독이 검열과 제작사의 반대를 무릅쓰고 재촬영을 강행합니다. 김지운 감독이 연출하고 송강호가 주연을 맡았습니다.",
+      "poster": "assets/movie-cobweb-2023.jpg",
+      "releaseDate": "2023.09.27",
+      "runtime": "132분",
+      "status": "상영 종료",
+      "subGenre": [
+        "blackcomedy",
+        "history"
+      ],
+      "subtitle": "Cobweb",
+      "title": "거미집"
+    },
+    {
+      "cast": [
+        "하정우",
+        "임시완",
+        "배성우",
+        "김상호"
+      ],
+      "desc": "해방 직후 태극마크를 달고 보스턴 마라톤에 선 선수들.",
+      "director": "강제규",
+      "genre": "drama",
+      "genreLabel": "드라마 · 스포츠",
+      "grade": "12세이상관람가",
+      "id": "road-to-boston-2023",
+      "linkUrl": "",
+      "long": "1947년, 손기정 감독과 서윤복 선수가 태극마크를 달고 보스턴 마라톤에 출전하기까지의 여정을 그립니다. 강제규 감독이 실화를 바탕으로 연출하고 하정우와 임시완이 주연을 맡았습니다.",
+      "poster": "assets/movie-road-to-boston-2023.jpg",
+      "releaseDate": "2023.09.27",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "history",
+        "youth"
+      ],
+      "subtitle": "Road to Boston",
+      "title": "1947 보스톤"
+    },
+    {
+      "cast": [
+        "강동원",
+        "허준호",
+        "이솜",
+        "이동휘"
+      ],
+      "desc": "귀신을 믿지 않는 가짜 퇴마사와 진짜 사건의 만남.",
+      "director": "김성식",
+      "genre": "fantasy",
+      "genreLabel": "판타지 · 코미디 · 미스터리",
+      "grade": "12세이상관람가",
+      "id": "dr-cheon-2023",
+      "linkUrl": "",
+      "long": "귀신을 믿지 않으면서 퇴마사로 돈 버는 천박사가 거액의 의뢰를 받아 마을로 향하며 진짜 사건과 마주합니다. 김성식 감독이 연출하고 강동원과 이솜이 주연을 맡은 오컬트 코미디입니다.",
+      "poster": "assets/movie-dr-cheon-2023.jpg",
+      "releaseDate": "2023.09.27",
+      "runtime": "98분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "Dr. Cheon and Lost Talisman",
+      "title": "천박사 퇴마 연구소: 설경의 비밀"
+    },
+    {
+      "cast": [
+        "홍사빈",
+        "송중기",
+        "김형서",
+        "정재광"
+      ],
+      "desc": "지옥 같은 동네를 벗어나려 조직에 발을 들인 소년.",
+      "director": "김창훈",
+      "genre": "drama",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "hopeless-2023",
+      "linkUrl": "",
+      "long": "폭력적인 가정과 동네를 벗어나고 싶은 소년 연규가 조직 중간보스 치건을 만나며 위험한 세계로 끌려 들어갑니다. 김창훈 감독의 장편 데뷔작으로 홍사빈과 송중기가 주연을 맡았습니다.",
+      "poster": "assets/movie-hopeless-2023.jpg",
+      "releaseDate": "2023.10.11",
+      "runtime": "124분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "youth"
+      ],
+      "subtitle": "Hopeless",
+      "title": "화란"
     }
   ],
   "actors": [
