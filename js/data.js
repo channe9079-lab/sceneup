@@ -18365,6 +18365,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Blood Rain",
       "title": "혈의 누"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "하정우",
+        "마동석",
+        "전혜진"
+      ],
+      "desc": "백두산 폭발을 막기 위해 남북 요원이 한 팀이 되는 재난 액션.",
+      "director": "이해준, 김병서",
+      "genre": "thriller",
+      "genreLabel": "재난 · 액션",
+      "grade": "12세이상관람가",
+      "id": "baekdu-2019",
+      "linkUrl": "",
+      "long": "백두산의 마지막 폭발을 막으려면 북한 지하의 핵무기를 이용한 작전이 필요합니다. 남한 특전사 대위 조인창과 북한 무력부 소속 리준평이 사상 처음으로 한 팀이 되어 작전에 나섭니다. 이해준·김병서 감독이 연출한 재난 액션입니다.",
+      "poster": "assets/movie-baekdu-2019.jpg",
+      "releaseDate": "2019.12.19",
+      "runtime": "128분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "modern"
+      ],
+      "subtitle": "Ashfall",
+      "title": "백두산"
+    },
+    {
+      "cast": [
+        "송강호",
+        "조정석",
+        "배두나",
+        "김대명"
+      ],
+      "desc": "1970년대 부산, 밀수꾼에서 마약왕으로 올라선 한 남자의 흥망.",
+      "director": "우민호",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "drug-king-2018",
+      "linkUrl": "",
+      "long": "1970년대 부산을 배경으로, 밀수에 손댄 이두삼이 마약 제조와 유통으로 거대한 부를 쌓았다가 무너지는 과정을 그린 작품입니다. 실존 인물을 모티브로 우민호 감독이 연출하고 송강호가 주연을 맡았습니다.",
+      "poster": "assets/movie-drug-king-2018.jpg",
+      "releaseDate": "2018.12.19",
+      "runtime": "139분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "classic"
+      ],
+      "subtitle": "The Drug King",
+      "title": "마약왕"
+    },
+    {
+      "cast": [
+        "이정재",
+        "박정민",
+        "이재인",
+        "유지태"
+      ],
+      "desc": "신흥 종교를 쫓던 목사가 연쇄 살인과 맞닥뜨리는 오컬트 스릴러.",
+      "director": "장재현",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "svaha-2019",
+      "linkUrl": "",
+      "long": "사이비 종교를 폭로하는 목사 박웅재가 사슴동산이라는 단체를 조사하던 중 여학생 실종·살인 사건과 얽히게 됩니다. 장재현 감독이 불교와 기독교의 상징을 엮어 만든 오컬트 미스터리입니다.",
+      "poster": "assets/movie-svaha-2019.jpg",
+      "releaseDate": "2019.02.20",
+      "runtime": "122분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "gothic"
+      ],
+      "subtitle": "Svaha: The Sixth Finger",
+      "title": "사바하"
+    },
+    {
+      "cast": [
+        "마동석",
+        "김무열",
+        "김성규",
+        "유승목"
+      ],
+      "desc": "조폭 두목과 형사가 연쇄살인범을 잡기 위해 손을 잡는다.",
+      "director": "이원태",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "청소년관람불가",
+      "id": "gangster-cop-devil-2019",
+      "linkUrl": "",
+      "long": "연쇄살인범의 습격을 받고 살아남은 조직 보스 장동수와 범인을 쫓는 형사 정태석이 각자의 이유로 공조에 나섭니다. 천안 연쇄살인 실화를 모티브로 한 이원태 감독의 범죄 액션입니다.",
+      "poster": "assets/movie-gangster-cop-devil-2019.jpg",
+      "releaseDate": "2019.05.15",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "The Gangster, the Cop, the Devil",
+      "title": "악인전"
+    },
+    {
+      "cast": [
+        "마동석",
+        "박정민",
+        "정해인",
+        "염정아"
+      ],
+      "desc": "가출 소년이 군산 중국집에서 만난 단발머리 주방장의 인생 수업.",
+      "director": "최정열",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "start-up-2019",
+      "linkUrl": "",
+      "long": "학교를 때려치우고 군산으로 가출한 택일이 중국집 배달원으로 취직해 수상한 주방장 거석이형을 만납니다. 조기석 작가의 동명 웹툰을 최정열 감독이 영화화한 청춘 코미디입니다.",
+      "poster": "assets/movie-start-up-2019.jpg",
+      "releaseDate": "2019.12.18",
+      "runtime": "102분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "family"
+      ],
+      "subtitle": "Start-Up",
+      "title": "시동"
+    },
+    {
+      "cast": [
+        "최민식",
+        "한석규",
+        "신구",
+        "김홍파"
+      ],
+      "desc": "세종과 장영실, 신분을 넘어 같은 하늘을 꿈꾼 두 사람의 이야기.",
+      "director": "허진호",
+      "genre": "drama",
+      "genreLabel": "사극 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "forbidden-dream-2019",
+      "linkUrl": "",
+      "long": "조선의 하늘을 열고자 했던 세종과 천재 과학자 장영실의 우정과 갈등을 그린 사극입니다. 허진호 감독이 연출하고 최민식과 한석규가 21년 만에 재회했습니다.",
+      "poster": "assets/movie-forbidden-dream-2019.jpg",
+      "releaseDate": "2019.12.26",
+      "runtime": "132분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "biography"
+      ],
+      "subtitle": "Forbidden Dream",
+      "title": "천문: 하늘에 묻는다"
+    },
+    {
+      "cast": [
+        "강동원",
+        "이정현",
+        "이레",
+        "권해효"
+      ],
+      "desc": "부산행 그 후 4년, 폐허가 된 한반도로 다시 들어간 남자의 탈출기.",
+      "director": "연상호",
+      "genre": "thriller",
+      "genreLabel": "액션 · 재난",
+      "grade": "15세이상관람가",
+      "id": "peninsula-2020",
+      "linkUrl": "",
+      "long": "좀비 사태 이후 고립된 한반도에 돈이 실린 트럭을 회수하러 들어간 전직 군인 정석이 생존자 가족과 함께 탈출을 시도합니다. 연상호 감독의 부산행 후속작입니다.",
+      "poster": "assets/movie-peninsula-2020.jpg",
+      "releaseDate": "2020.07.15",
+      "runtime": "116분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "modern"
+      ],
+      "subtitle": "Peninsula",
+      "title": "반도"
+    },
+    {
+      "cast": [
+        "유아인",
+        "유재명",
+        "문승아",
+        "이가은"
+      ],
+      "desc": "범죄 조직의 뒤처리를 맡은 두 남자에게 유괴된 아이가 맡겨진다.",
+      "director": "홍의정",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "voice-of-silence-2020",
+      "linkUrl": "",
+      "long": "말을 하지 않는 태인과 신앙심 깊은 창복은 범죄 조직의 시신 처리를 맡아 살아갑니다. 어느 날 유괴된 아이를 맡게 되면서 두 사람의 일상이 흔들립니다. 홍의정 감독의 장편 데뷔작으로 유아인이 청룡영화상 남우주연상을 받았습니다.",
+      "poster": "assets/movie-voice-of-silence-2020.jpg",
+      "releaseDate": "2020.10.15",
+      "runtime": "99분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Voice of Silence",
+      "title": "소리도 없이"
     }
   ],
   "actors": [
