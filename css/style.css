@@ -3413,3 +3413,111 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
   .passport-cover{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){.passport-stamp{transition:none}}
+
+/* ---------- 커뮤니티 (Scene Up Lounge) ---------- */
+.community-page{padding:calc(var(--header) + 48px) 0 96px;max-width:860px}
+.community-head{margin-bottom:28px}
+.community-head h1{font-size:clamp(32px,5vw,48px);margin:0 0 12px;letter-spacing:-.03em}
+.community-head .lead{color:var(--muted);line-height:1.65;margin:0;max-width:640px}
+.community-toolbar{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.community-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.community-chips::-webkit-scrollbar{display:none}
+.community-chip{flex:none;padding:9px 16px;border:1px solid var(--line);border-radius:999px;
+  color:#ddd9ec;background:rgba(255,255,255,.04);font-weight:700;font-size:14px;transition:.2s;white-space:nowrap}
+.community-chip:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.community-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.community-toolbar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.community-search{display:flex;gap:8px;flex:1 1 220px;min-width:0}
+.community-search .field{flex:1;min-width:0}
+.community-sort{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.community-sort button{padding:10px 16px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap}
+.community-sort button.active{background:rgba(139,92,246,.25);color:#fff}
+.community-safety{margin:0 0 16px;padding:13px 16px;border-radius:14px;line-height:1.6;font-size:14px;
+  background:rgba(255,193,7,.1);border:1px solid rgba(255,193,7,.35);color:#ffe9a8}
+.community-list{display:flex;flex-direction:column;gap:12px}
+.community-card{padding:18px 20px;border:1px solid var(--line);border-radius:18px;
+  background:rgba(255,255,255,.03);cursor:pointer;transition:.2s;min-width:0}
+.community-card:hover{border-color:rgba(167,139,250,.55);background:rgba(139,92,246,.07)}
+.community-card:focus-visible{outline:2px solid var(--purple2);outline-offset:2px}
+.community-card h3{margin:8px 0 6px;font-size:18px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.community-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.community-cat{font-size:12px;font-weight:800;color:var(--purple2);
+  background:rgba(139,92,246,.16);border:1px solid rgba(167,139,250,.4);
+  padding:4px 10px;border-radius:999px;white-space:nowrap}
+.community-hidden-badge{font-size:12px;font-weight:700;color:#ffb3c1;
+  background:rgba(255,92,122,.12);border:1px solid rgba(255,92,122,.4);
+  padding:4px 10px;border-radius:999px;white-space:nowrap}
+.community-time{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.community-excerpt{margin:0;color:var(--muted);line-height:1.6;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.community-card-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.community-author{font-weight:700;font-size:14px}
+.community-tags{display:inline-flex;gap:6px;flex-wrap:wrap;min-width:0}
+.community-tag{font-size:13px;font-weight:700;color:#ddd9ec;background:rgba(255,255,255,.07);
+  border:1px solid var(--line);border-radius:999px;padding:5px 11px;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.community-tag:hover{border-color:rgba(167,139,250,.6);color:#fff}
+.community-counts{margin-left:auto;display:inline-flex;gap:14px;color:var(--muted);font-size:14px;white-space:nowrap}
+.community-more{display:flex;margin:20px auto 0}
+.community-detail{display:flex;flex-direction:column;gap:18px}
+.community-post{padding:26px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.03);min-width:0}
+.community-post h2{margin:12px 0 8px;font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;overflow-wrap:anywhere}
+.community-post-meta{margin:0 0 18px;color:var(--muted);font-size:14px}
+.community-post-body{line-height:1.8;overflow-wrap:anywhere;white-space:normal}
+.community-post-body a{color:var(--purple2);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.community-linked-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:20px;
+  padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);transition:.2s;min-width:0}
+.community-linked-card:hover{border-color:rgba(167,139,250,.55)}
+.community-linked-card img{width:52px;height:70px;object-fit:cover;border-radius:10px;flex:none}
+.community-linked-card span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.community-linked-card strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.community-linked-card small{color:var(--muted)}
+.community-post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.community-comments h3{margin:6px 0 14px}
+.community-comment-actions{margin-left:auto;display:inline-flex;gap:6px;flex-wrap:wrap}
+.community-form{display:flex;flex-direction:column;gap:16px;padding:26px;
+  border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.03)}
+.community-form-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.community-form-head h2{margin:0;font-size:26px;letter-spacing:-.02em}
+.community-cat-field{border:0;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.community-cat-field legend{font-weight:800;margin-bottom:10px}
+.community-cat-option{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;cursor:pointer;
+  border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-weight:700;font-size:14px}
+.community-cat-option:has(input:checked){background:rgba(139,92,246,.25);border-color:rgba(167,139,250,.65);color:#fff}
+.community-form-count{text-align:right;color:var(--muted);font-size:13px;margin-top:-8px}
+.community-tag-picker{display:flex;flex-direction:column;gap:8px}
+.community-tag-results{display:flex;flex-direction:column;gap:6px}
+.community-tag-result{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 14px;
+  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);min-width:0}
+.community-tag-result:hover{border-color:rgba(167,139,250,.55)}
+.community-tag-result strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.community-tag-result small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.community-tag-empty{margin:0;color:var(--muted);font-size:14px}
+.community-selected-tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  padding:7px 8px 7px 13px;border-radius:999px;font-weight:700;font-size:14px;
+  background:rgba(139,92,246,.2);border:1px solid rgba(167,139,250,.55)}
+.community-selected-tag button{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.14);
+  display:grid;place-items:center;font-size:15px;line-height:1}
+.community-form-note{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.community-form-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.community-report-card{max-width:480px;width:calc(100% - 32px)}
+.community-report-card h2{margin-top:0}
+.community-report-reasons{border:0;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}
+.community-report-reasons legend{font-weight:800;margin-bottom:10px}
+.community-report-reasons label{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:650}
+.community-report-item{margin-bottom:12px}
+.community-report-detail{color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+@media (max-width:560px){
+  .community-page{padding-top:calc(var(--header) + 28px);padding-bottom:72px}
+  .community-toolbar-row{gap:8px}
+  .community-search{flex-basis:100%}
+  .community-sort{flex:1}
+  .community-sort button{flex:1}
+  .community-toolbar-row>[data-community-write]{flex:1}
+  .community-card{padding:16px}
+  .community-post,.community-form{padding:18px}
+  .community-counts{margin-left:0}
+  .community-time{margin-left:0}
+  .community-form-actions .btn{flex:1}
+  .community-post-actions .btn{flex:1 1 auto}
+}
