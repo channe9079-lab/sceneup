@@ -3167,5 +3167,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "deungdeunggok-2025": {
   "gallery": [{"src": "assets/gallery-deungdeunggok-2025-1.jpg", "caption": "부채 모양 탈을 쓴 인물을 중심으로 양쪽에서 고개 숙여 절하는 등등회 선비들 — 2024년 대학로 TOM 1관 초연 공연"}, {"src": "assets/gallery-deungdeunggok-2025-2.jpg", "caption": "푸른 조명 아래 흰 도포를 입고 마주 선 두 선비의 긴장된 대면 — 2024년 대학로 TOM 1관 초연 공연"}, {"src": "assets/gallery-deungdeunggok-2025-3.jpg", "caption": "귀신 탈을 쓰고 붉고 푸른 조명 속에서 뒤엉켜 춤추는 등등곡 놀이 장면 — 2024년 대학로 TOM 1관 초연 공연"}]
+ },
+ "gutenberg-2025": {
+  "gallery": [{"src": "assets/gallery-gutenberg-2025-1.jpg", "caption": "녹색 재킷을 입은 배우가 배역 모자들이 놓인 테이블 앞에서 연기하는 장면 (2025 플러스씨어터)"}, {"src": "assets/gallery-gutenberg-2025-2.jpg", "caption": "체크 베스트를 입은 배우가 배역 모자를 들어 올리며 미소 짓는 장면 (2025 플러스씨어터)"}, {"src": "assets/gallery-gutenberg-2025-3.jpg", "caption": "노란 배역 모자를 쓴 두 배우가 무대에서 마주 보고 연기하는 장면 (2025 플러스씨어터)"}]
+ },
+ "true-west-2025": {
+  "gallery": [{"src": "assets/gallery-true-west-2025-1.jpg", "caption": "타자기가 놓인 책상에서 원고를 든 형과 이를 지켜보는 동생 (2025 예스24아트원 2관)"}, {"src": "assets/gallery-true-west-2025-2.jpg", "caption": "어머니의 집 거실에서 코앞까지 마주 서서 맞서는 두 형제 (2025 예스24아트원 2관)"}, {"src": "assets/gallery-true-west-2025-3.jpg", "caption": "책상에 앉은 동생에게 병을 들어 보이는 형 (2025 예스24아트원 2관)"}]
  }
 };
