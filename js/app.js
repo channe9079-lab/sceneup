@@ -1903,12 +1903,21 @@
           .select('id,company_name,title,subtitle,show_type,genre,sub_genres,start_date,end_date,venue,venue_address,poster,description,synopsis,casting,price,prices,runtime,age_grade,ticket_url,schedule,notices,performance_time,credits,status,created_at,booking_enabled,booking_price,booking_payment_method,booking_capacity,booking_note,daily_casting')
           .eq('status', 'approved').order('created_at', {ascending:false}).limit(500)
       ];
+      // 본인·관리자 전체 조회(담당자 연락처·소유자 이메일 포함)는 RPC로만
+      // 합니다. 로그인 회원에게도 직접 조회로는 공개 컬럼만 열려 있어
+      // (schema-security-20261214-columns.sql) 남의 연락처를 긁어갈 수
+      // 없습니다. RPC가 아직 없으면 기존 조회로 폴백합니다.
+      const ownShows = rpc => DB.client.rpc(rpc).then(res => res.error
+        ? (options.admin
+          ? DB.client.from('show_applications').select('*')
+              .order('created_at', {ascending:false}).limit(500)
+          : DB.client.from('show_applications').select('*')
+              .eq('user_id', dbUserId()).order('created_at', {ascending:false}).limit(500))
+        : {data: (res.data || []).slice(0, 500), error: null});
       if (options.admin) {
-        queries.push(DB.client.from('show_applications').select('*')
-          .order('created_at', {ascending:false}).limit(500));
+        queries.push(ownShows('admin_show_applications'));
       } else if (dbLoggedIn()) {
-        queries.push(DB.client.from('show_applications').select('*')
-          .eq('user_id', dbUserId()).order('created_at', {ascending:false}).limit(500));
+        queries.push(ownShows('my_show_applications'));
       }
       let results = await Promise.all(queries);
       if (results[0]?.error) {
@@ -1971,23 +1980,37 @@
            'booking_capacity','booking_note','daily_casting'].forEach(k => delete copy[k]);
           return copy;
         };
+        // returning은 공개 컬럼만 받습니다(연락처 등 전체 컬럼은 권한에서
+        // 막힘). 본인 정보는 제출한 값으로 채워 로컬 기록을 유지합니다.
+        const returnCols = 'id,company_name,title,subtitle,show_type,genre,sub_genres,start_date,end_date,venue,venue_address,poster,description,synopsis,casting,price,prices,runtime,age_grade,ticket_url,schedule,notices,performance_time,credits,status,created_at,booking_enabled,booking_price,booking_payment_method,booking_capacity,booking_note,daily_casting';
+        const mergeReturned = data => {
+          const fromDb = showApplicationFromDb(data);
+          app = {...fromDb, ownerId: app.ownerId, ownerEmail: app.ownerEmail,
+            contactName: app.contactName, contactPhone: app.contactPhone,
+            contactEmail: app.contactEmail,
+            rejectionReason: fromDb.rejectionReason || app.rejectionReason};
+          dbOk = true;
+        };
         if (existing && isDbId(existing.id)) {
           const row = showApplicationToDb(app, {forUpdate:true});
           let res = await DB.client.from('show_applications')
-            .update(row).eq('id', existing.id).select().single();
+            .update(row).eq('id', existing.id).select(returnCols).single();
           if (res.error) {
             res = await DB.client.from('show_applications')
-              .update(stripBooking(row)).eq('id', existing.id).select().single();
+              .update(stripBooking(row)).eq('id', existing.id)
+              .select(returnCols.replace(/,booking_enabled.*$/, '')).single();
           }
-          if (!res.error && res.data) { app = showApplicationFromDb(res.data); dbOk = true; }
+          if (!res.error && res.data) mergeReturned(res.data);
         } else {
           const row = showApplicationToDb(app);
-          let res = await DB.client.from('show_applications').insert(row).select().single();
+          let res = await DB.client.from('show_applications')
+            .insert(row).select(returnCols).single();
           if (res.error) {
             res = await DB.client.from('show_applications')
-              .insert(stripBooking(row)).select().single();
+              .insert(stripBooking(row))
+              .select(returnCols.replace(/,booking_enabled.*$/, '')).single();
           }
-          if (!res.error && res.data) { app = showApplicationFromDb(res.data); dbOk = true; }
+          if (!res.error && res.data) mergeReturned(res.data);
           else {
             const retry = await DB.client.from('show_applications').insert(stripBooking(row));
             if (!retry.error) { app.dbSubmitted = true; dbOk = true; }
