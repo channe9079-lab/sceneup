@@ -1,5 +1,5 @@
 /* 씬업 신규 회원 온보딩
- * 회원가입 직후에만 전체 화면 슬라이드로 씬업의 차별화된 기능을 보여줍니다.
+ * 회원가입과 취향 선택을 마친 뒤에만 전체 화면 슬라이드로 씬업의 차별화된 기능을 보여줍니다.
  * 계정(이메일)별로 한 번만 표시하고, 이후 로그인에서는 다시 보여주지 않습니다.
  * app.js의 회원가입 성공 경로에서 window.SceneUpOnboarding.open(onDone, email)로 호출합니다.
  */
@@ -47,10 +47,10 @@
     },
     {
       image: 'assets/hero-frozen.jpg',
-      eyebrow: 'Destination · 목적지 고르기',
+      eyebrow: 'Destination · 출발 준비',
       label: 'SEAT · 취향 좌석',
-      title: '목적지를 골라볼까요?',
-      body: '좋아하는 장르·작품·배우를 고르면 홈이 취향에 맞게 바뀌어요. 건너뛰어도 괜찮아요, 나중에 다시 고를 수 있어요.'
+      title: '이제 출발해볼까요?',
+      body: '취향을 골랐다면 홈이 맞춤 공연으로 바뀌어요. 건너뛰었어도 괜찮아요, 마이페이지에서 언제든 다시 고를 수 있어요.'
     }
   ];
 
@@ -547,7 +547,7 @@
         dot.style.background = i === index ? '#a78bfa' : 'rgba(255,255,255,.32)';
       });
       prevBtn.style.visibility = index === 0 ? 'hidden' : 'visible';
-      nextBtn.textContent = index === slides.length - 1 ? '취향 고르고 출발하기' : '다음';
+      nextBtn.textContent = index === slides.length - 1 ? '씬업 시작하기' : '다음';
     }
 
     function goTo(i) {

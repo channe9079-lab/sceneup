@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612145100';
+  const SCENEUP_BUILD = '202612145200';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -3514,8 +3514,8 @@
       <div class="taste-actor-grid" id="tasteActorGrid">${actorPickHTML(popularActors)}</div>
     </div>
     <div class="taste-actions">
-      <button class="btn btn-ghost" type="button" id="tasteSkipBtn">${options.signupStep ? '건너뛰고 가입 완료' : '건너뛰기'}</button>
-      <button class="btn btn-purple" type="button" id="tasteDoneBtn">${options.signupStep ? '가입 완료하고 추천 보기' : '취향 저장하고 추천 보기'}</button>
+      <button class="btn btn-ghost" type="button" id="tasteSkipBtn">'건너뛰기'</button>
+      <button class="btn btn-purple" type="button" id="tasteDoneBtn">${options.signupStep ? '취향 저장하고 계속하기' : '취향 저장하고 추천 보기'}</button>
     </div>`;
     const syncCount = () => {
       const el = $('#tasteWorkCount', overlay);
@@ -3544,7 +3544,8 @@
     const finish = save => {
       if (save) {
         saveTaste({ works: [...picked.works], genres: [...picked.genres], actors: [...picked.actors], onboarded: true });
-        toast(options.signupStep ? '회원가입이 완료되었습니다. 맞춤 추천을 확인해보세요.' : '취향이 저장되었습니다. 맞춤 추천을 확인해보세요.');
+        // 가입 흐름에서는 뒤이어 환영 슬라이드와 환영 문구가 나오므로 여기서 토스트를 띄우지 않습니다.
+        if (!options.signupStep) toast('취향이 저장되었습니다. 맞춤 추천을 확인해보세요.');
       } else if (!getTaste()) {
         saveTaste({ works: [], genres: [], actors: [], onboarded: true });
       }
@@ -5804,7 +5805,17 @@
     setTimeout(() => codeInput.focus(), 50);
   }
 
-  // DB 가입 완료 후 다음 단계: 프로필 미러링 → 환영 → 온보딩·취향 선택.
+  // 가입 순서: 계정·프로필 입력 → 취향 선택 → 환영 온보딩 슬라이드 → 환영 문구/알림.
+  // 환영 슬라이드를 이미 봤거나 불러오지 못한 경우에도 환영 문구는 취향 선택 뒤에 나옵니다.
+  function openSignupTasteThenWelcome({email, nickname, memberType, onWelcome}) {
+    openTastePicker({ signupStep:true, onDone: () => {
+      const finishWelcome = () => { if (typeof onWelcome === 'function') onWelcome(); };
+      if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(finishWelcome, email, nickname, memberType);
+      else finishWelcome();
+    }});
+  }
+
+  // DB 가입 완료 후 다음 단계: 프로필 미러링 → 취향 선택 → 환영 온보딩 슬라이드.
   // 가입 직후 세션이 생긴 경우에 씁니다(이메일 인증 없음).
   async function completeDbSignup(step1, step2, authUser, options = {}) {
     initializeNewMemberRecords(step1.email);
@@ -5820,19 +5831,19 @@
         companyIntro: step2.companyIntro, producerStatus: step2.producerStatus,
         marketingConsent: step2.marketingConsent}
     });
-    toast(`${withHonorific(account?.nickname || step1.nickname)}, 씬업에 오신 것을 환영합니다.`);
     closeOverlays(); refreshDynamic(); rerenderAfterSync();
-    ensureWelcomeNotification(account || {nickname: step1.nickname, memberType: step2.memberType});
     const signupAction = pendingAuthAction; pendingAuthAction = null;
     maybeOpenActorClaimPicker(
       {name: step1.name, birthdate: step2.birthdate, gender: step2.gender,
        region: step2.region, memberType: step2.memberType},
-      () => {
-        const openTaste = () => openTastePicker({ signupStep:true,
-          onDone: () => { if (signupAction) signupAction(); } });
-        if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname, step2.memberType);
-        else openTaste();
-      });
+      () => openSignupTasteThenWelcome({
+        email: step1.email, nickname: step1.nickname, memberType: step2.memberType,
+        onWelcome: () => {
+          ensureWelcomeNotification(account || {nickname: step1.nickname, memberType: step2.memberType});
+          toast(`${withHonorific(account?.nickname || step1.nickname)}, 씬업에 오신 것을 환영합니다.`);
+          if (signupAction) signupAction();
+        }
+      }));
     if (page === 'edit-account') renderEditAccount();
   }
 
@@ -5975,19 +5986,19 @@
       accounts[step1.email] = account; storage.set('accounts', accounts);
       initializeNewMemberRecords(step1.email);
       setUser(sessionFromAccount(account), false);
-      sendNotification({title:'회원가입을 환영합니다', body:`${withHonorific(account.nickname)}, 씬업에 탑승하신 것을 환영합니다. 좋아하는 공연과 배우를 골라 오늘의 공연 여행을 시작해보세요.`, targetType:'member', targetId:step1.email, link:'mypage.html'});
-      toast(`${withHonorific(account.nickname)}, 씬업에 오신 것을 환영합니다.`);
       closeOverlays(); refreshDynamic();
       const signupAction = pendingAuthAction; pendingAuthAction = null;
       maybeOpenActorClaimPicker(
         {name: step1.name, birthdate: step2.birthdate, gender: step2.gender,
          region: step2.region, memberType: step2.memberType},
-        () => {
-          const openTaste = () => openTastePicker({ signupStep:true,
-            onDone: () => { if (signupAction) signupAction(); } });
-          if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname, step2.memberType);
-          else openTaste();
-        });
+        () => openSignupTasteThenWelcome({
+          email: step1.email, nickname: step1.nickname, memberType: step2.memberType,
+          onWelcome: () => {
+            sendNotification({title:'회원가입을 환영합니다', body:`${withHonorific(account.nickname)}, 씬업에 탑승하신 것을 환영합니다. 오늘의 공연 여행을 시작해보세요.`, targetType:'member', targetId:step1.email, link:'mypage.html'});
+            toast(`${withHonorific(account.nickname)}, 씬업에 오신 것을 환영합니다.`);
+            if (signupAction) signupAction();
+          }
+        }));
       if (page === 'edit-account') renderEditAccount();
       return;
     }
