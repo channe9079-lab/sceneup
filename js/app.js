@@ -12488,7 +12488,17 @@ ${parts}
         if (key && key.startsWith('sceneup:')) keys.push(key);
       }
       keys.forEach(k => localStorage.removeItem(k));
-      try { sessionStorage.removeItem('sceneup:user'); } catch {}
+      // 초기화 뒤에도 채팅 상대·알림·관리자 검증 흔적이 같은 탭에 남지 않게 지웁니다.
+      try { clearAccountCaches(); } catch {}
+      try {
+        const staleSessionKeys = [];
+        for (let i = 0; i < sessionStorage.length; i++) {
+          const key = sessionStorage.key(i);
+          if (key && /^sceneup:(user|sessionAlive|openChat|notifBannerShown|superAdminFor|analyticsSession|[a-zA-Z]+Guard)$/.test(key))
+            staleSessionKeys.push(key);
+        }
+        staleSessionKeys.forEach(key => sessionStorage.removeItem(key));
+      } catch {}
       adminEditingActorId = ''; renderAdmin();
     };
     $('#adminResetUserBtn')?.addEventListener('click', () => {
@@ -13866,11 +13876,17 @@ ${parts}
         staleKeys.forEach(key => localStorage.removeItem(key));
       } catch {}
       storage.set('autoLogin', false);
+      // 탈퇴 후 같은 탭에서 다른 계정이 로그인해도 이전 채팅 상대(openChat)·
+      // 알림 배너 기록·관리자 검증 흔적이 남지 않게 패턴으로 모두 지웁니다.
+      try { clearAccountCaches(); } catch {}
       try {
-        ['user', 'sessionAlive', 'commentGuard', 'reviewGuard', 'inquiryGuard',
-         'communityPostGuard', 'communityCommentGuard', 'communityReportGuard',
-         'groupPostGuard', 'groupCommentGuard']
-          .forEach(key => sessionStorage.removeItem(`sceneup:${key}`));
+        const staleSessionKeys = [];
+        for (let i = 0; i < sessionStorage.length; i++) {
+          const key = sessionStorage.key(i);
+          if (key && /^sceneup:(user|sessionAlive|openChat|notifBannerShown|superAdminFor|analyticsSession|[a-zA-Z]+Guard)$/.test(key))
+            staleSessionKeys.push(key);
+        }
+        staleSessionKeys.forEach(key => sessionStorage.removeItem(key));
       } catch {}
       toast('회원 탈퇴가 완료되었습니다.');
       location.href = 'index.html';
