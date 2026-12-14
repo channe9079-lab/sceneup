@@ -3717,5 +3717,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "man-standing-next-2020": {
   "gallery": [{"src": "assets/gallery-man-standing-next-2020-1.jpg", "caption": "대통령 초상화가 걸린 집무실에서 두 남자가 마주 서서 대치하는 장면이에요."}, {"src": "assets/gallery-man-standing-next-2020-2.jpg", "caption": "정장을 입은 남자가 실내에서 긴장한 표정으로 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-man-standing-next-2020-3.jpg", "caption": "중앙정보부장 명패가 놓인 책상에 앉은 남자가 전화기 옆에서 생각에 잠긴 장면이에요."}]
+ },
+ "hansan-2022": {
+  "gallery": [{"src": "assets/gallery-hansan-2022-1.jpg", "caption": "갑옷을 입은 이순신이 활시위를 당기며 과녁을 응시하는 장면이에요."}, {"src": "assets/gallery-hansan-2022-2.jpg", "caption": "이순신이 장수들과 함께 군선 위에 서서 바다를 바라보는 장면이에요."}, {"src": "assets/gallery-hansan-2022-3.jpg", "caption": "전투로 얼굴에 상처를 입은 와키자카가 연기 속에서 고개를 숙인 장면이에요."}]
+ },
+ "noryang-2023": {
+  "gallery": [{"src": "assets/gallery-noryang-2023-1.jpg", "caption": "긴 수염의 이순신이 부하 장수와 함께 선실 안에서 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-noryang-2023-2.jpg", "caption": "지도를 붙잡은 이순신이 칼을 뻗으며 명령을 외치는 장면이에요."}, {"src": "assets/gallery-noryang-2023-3.jpg", "caption": "군선 갑판 위에서 조선 수군과 왜군이 뒤엉켜 백병전을 벌이는 장면이에요."}]
  }
 };

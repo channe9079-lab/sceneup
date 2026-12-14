@@ -30613,6 +30613,153 @@ window.SCENEUP_DATA = {
       "type": "연극",
       "venue": "코델아트홀",
       "year": 2025
+    },
+    {
+      "cast": [
+        "경지은",
+        "권지숙",
+        "김하람",
+        "남명렬"
+      ],
+      "date": "2026.09.04 ~ 2026.09.13",
+      "desc": "가난한 청년 강과 현이 초저속 노화 센터에 들어가기 위해 5년씩 번갈아 고된 경제 활동으로 센터비를 감당하기로 하면서 벌어지는 이야기다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "neukji-anneun-maeum-2026",
+      "long": "문화포털 공연소개는 한 사람이 초저속 노화 상태로 센터 생활을 하는 동안 다른 한 사람은 노동과 스트레스로 인한 급속 노화를 견뎌야 하며, 약속한 5년이 10년을 넘어선 뒤 다시 만난 두 사람의 관계를 묻는다고 안내한다. 서동민 작, 박혜선 연출, 경지은·권지숙·김하람·남명렬 출연으로 2026년 9월 4일부터 13일까지 대학로 아르코예술극장 소극장에서 균일석 40,000원으로 공연된다.",
+      "poster": "assets/poster-neukji-anneun-maeum-2026.jpg",
+      "price": 40000,
+      "producer": "극단 사개탐사",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "",
+      "title": "늙지 않는 마음",
+      "type": "연극",
+      "venue": "아르코예술극장 소극장",
+      "year": 2026
+    },
+    {
+      "cast": [
+        "강희제",
+        "백종승"
+      ],
+      "date": "2024.10.04 ~ 2024.10.13",
+      "desc": "화성 탐사를 위해 편도행 우주선에 몸을 실었다가 착륙 사고로 고립된 두 사람의 이야기다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "days-on-mars-part1-2024",
+      "long": "문화포털 공연소개는 화성 탐사 및 개발을 위해 돌아올 수 없는 편도행 우주선에 몸을 실었던 환과 욱이 착륙 사고로 통신도 이동도 할 수 없는 상태에 놓인다고 안내한다. 윤성호 작·연출, 강희제·백종승 출연으로 2024년 10월 4일부터 13일까지 대학로 선돌극장에서 전석 40,000원으로 공연됐다.",
+      "poster": "assets/poster-days-on-mars-part1-2024.jpg",
+      "price": 40000,
+      "producer": "제12언어연극스튜디오",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "",
+      "title": "화성에서의 나날 : 파트 1",
+      "type": "연극",
+      "venue": "선돌극장",
+      "year": 2024
+    },
+    {
+      "cast": [
+        "이진호",
+        "이상희",
+        "이슬기",
+        "이향요",
+        "한규혁",
+        "이소희"
+      ],
+      "date": "2026.02.24 ~ 2026.03.01",
+      "desc": "이수영·김봉주 작, 이수영 연출의 연극으로 대학로 창조소극장에서 공연된다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "neoreul-saraganda-2026",
+      "long": "포스터는 이진호·이상희·이슬기·이향요·한규혁·이소희 출연과 이수영·김봉주 작, 이수영 연출을 표기한다. 2026년 2월 24일부터 3월 1일까지 다케이씨어터(창조소극장)에서 전석 40,000원으로 공연된다.",
+      "poster": "assets/poster-neoreul-saraganda-2026.jpg",
+      "price": 40000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "",
+      "title": "너를 살아간다",
+      "type": "연극",
+      "venue": "창조소극장 (구. 민아트홀)",
+      "year": 2026
+    },
+    {
+      "cast": [],
+      "date": "2026.09.18 ~ 2026.09.20",
+      "desc": "sn@log 작·연출의 연극으로 대학로 동숭무대소극장에서 공연된다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "two-snails-ep8-2026",
+      "long": "포스터는 영문 부제 'EPIPHRAGM'과 작·연출 sn@log를 표기한다. 2026년 9월 18일부터 20일까지 동숭무대소극장에서 전석 22,000원으로 공연된다.",
+      "poster": "assets/poster-two-snails-ep8-2026.jpg",
+      "price": 22000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "EPIPHRAGM",
+      "title": "두마리달팽이 EP.8",
+      "type": "연극",
+      "venue": "동숭무대소극장",
+      "year": 2026
+    },
+    {
+      "cast": [],
+      "date": "2026.09.29 ~ 2026.09.30",
+      "desc": "문화체육관광부와 한국문화예술위원회, 서울문화재단의 K-Art청년창작자지원사업에 선정돼 지원받은 연극이다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "bedtime-story-2026",
+      "long": "포스터는 '배가 지나간다 어둠 위 가만히'라는 문구와 함께 이 사업이 K-Art청년창작자지원사업에 선정돼 지원받았다고 표기한다. 2026년 9월 29일부터 30일까지 동숭무대소극장에서 전석 30,000원으로 공연된다.",
+      "poster": "assets/poster-bedtime-story-2026.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "BEDTIME STORY",
+      "title": "베드타임 스토리",
+      "type": "연극",
+      "venue": "동숭무대소극장",
+      "year": 2026
+    },
+    {
+      "cast": [
+        "강민수",
+        "김동욱",
+        "박소영",
+        "신이나",
+        "한이지"
+      ],
+      "date": "2026.10.10 ~ 2026.10.11",
+      "desc": "이선주 작·연출의 전래동화 범벅 음악극으로 대학로 동숭무대소극장에서 공연된다.",
+      "genre": "family",
+      "grade": "",
+      "id": "beom-beombeok-2026",
+      "long": "포스터는 영등포문화재단 2026 포커스 아티스트 크라우드 펀딩 제작 지원과 주최·주관 PLAY?PLAY!, 강민수·김동욱·박소영·신이나·한이지 출연을 표기한다. 2026년 10월 10일부터 11일까지 동숭무대소극장에서 전석 30,000원으로 공연된다.",
+      "poster": "assets/poster-beom-beombeok-2026.jpg",
+      "price": 30000,
+      "producer": "PLAY?PLAY!",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "범이 뒤섞여버린 전래동화 범벅 음악극",
+      "title": "범, 범, 범벅",
+      "type": "연극",
+      "venue": "동숭무대소극장",
+      "year": 2026
     }
   ],
   "movies": [
@@ -295505,6 +295652,3001 @@ window.SCENEUP_DATA = {
           2023,
           "콘크리트 유토피아",
           "감독·각본"
+        ]
+      ]
+    },
+    {
+      "id": "kim-gahyun",
+      "name": "김가현",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-gahyun.jpg",
+      "desc": "연극 체인지 로그인에서 수정엄마 역을 맡고 나의 빈틈메이트를 연출·출연한 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "가장자리",
+          ""
+        ],
+        [
+          2026,
+          "체인지 로그인",
+          "수정엄마"
+        ],
+        [
+          2025,
+          "나의 빈틈메이트",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jeong-hwiuk",
+      "name": "정휘욱",
+      "gender": "male",
+      "role": "연극 · 드라마 배우",
+      "image": "assets/actor-jeong-hwiuk.jpg",
+      "desc": "연극 《쉬어 매드니스》, 《뷰티풀라이프》 등 무대에서 활동해 왔고 드라마 《미스 몬테크리스토》, 《우아한 제국》에도 출연한 배우.",
+      "birth": "1989년 12월 18일",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2015,
+          "쉬어 매드니스",
+          ""
+        ],
+        [
+          2016,
+          "뷰티풀라이프",
+          "김춘식"
+        ],
+        [
+          2021,
+          "미스 몬테크리스토",
+          "김강호"
+        ],
+        [
+          2023,
+          "우아한 제국",
+          "지호석"
+        ],
+        [
+          2024,
+          "델타 보이즈",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "hwang-hae",
+      "name": "황해",
+      "gender": "male",
+      "role": "연극 · 영화 배우",
+      "image": "assets/actor-hwang-hae.jpg",
+      "desc": "액션 영화에서 빛나며 '한국의 제임스 캐그니'로 불린 한국 영화 황금기의 대표 배우.",
+      "birth": "1921년 3월 6일 · 강원도 고성군",
+      "agency": "",
+      "debut": "1939년 성보악극단 연극배우·가수 데뷔",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          1949,
+          "성벽을 뚫고",
+          ""
+        ],
+        [
+          1961,
+          "마부",
+          "창수"
+        ],
+        [
+          1969,
+          "독 짓는 늙은이",
+          ""
+        ],
+        [
+          1990,
+          "그들도 우리처럼",
+          "심씨"
+        ]
+      ]
+    },
+    {
+      "id": "park-hyun-sook",
+      "name": "박현숙",
+      "gender": "female",
+      "role": "드라마 · 영화 배우",
+      "image": "assets/actor-park-hyun-sook.jpg",
+      "desc": "1986년부터 현재까지 드라마와 영화를 오가며 꾸준히 활약하는 베테랑 배우.",
+      "birth": "1967년 5월 5일",
+      "agency": "블레스이엔티",
+      "debut": "1986년 데뷔",
+      "education": "송곡여자고등학교, 인천전문대학 경영과",
+      "body": "",
+      "works": [
+        [
+          2002,
+          "겨울 연가",
+          "정아"
+        ],
+        [
+          2008,
+          "에덴의 동쪽",
+          "옥희"
+        ],
+        [
+          2020,
+          "담보",
+          "원장 수녀"
+        ],
+        [
+          2024,
+          "용감무쌍 용수정",
+          "캘리 정"
+        ]
+      ]
+    },
+    {
+      "id": "lee-geum-joo",
+      "name": "이금주",
+      "gender": "female",
+      "role": "연극 · 영화 · 드라마 배우",
+      "image": "assets/actor-lee-geum-joo.jpg",
+      "desc": "연극으로 데뷔해 영화와 드라마에서 어머니·이모 등 생활감 있는 역할을 맡아온 배우.",
+      "birth": "1960년 9월 4일 · 강원도",
+      "agency": "",
+      "debut": "1982년 연극배우 데뷔",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          1996,
+          "축제",
+          ""
+        ],
+        [
+          2002,
+          "취화선",
+          ""
+        ],
+        [
+          2008,
+          "온에어",
+          "은석의 어머니"
+        ],
+        [
+          2012,
+          "유령",
+          "신효정의 이모"
+        ]
+      ]
+    },
+    {
+      "id": "lee-jongnam",
+      "name": "이종남",
+      "gender": "female",
+      "role": "영화 · 드라마 배우",
+      "image": "assets/actor-lee-jongnam.jpg",
+      "desc": "1982년 KBS 공채로 데뷔해 오랜 세월 드라마의 어머니·조연 자리를 지켜 온 배우.",
+      "birth": "1963년 4월 26일 · 경상북도 성주군",
+      "agency": "",
+      "debut": "1982년 KBS 9기 공채 탤런트",
+      "education": "숭신여자고등학교",
+      "body": "163cm",
+      "works": [
+        [
+          1995,
+          "장희빈",
+          "김 상궁"
+        ],
+        [
+          2017,
+          "황금빛 내 인생",
+          "신해자"
+        ],
+        [
+          2021,
+          "결혼작사 이혼작곡",
+          "소예정"
+        ],
+        [
+          2023,
+          "7인의 탈출",
+          "정미소"
+        ]
+      ]
+    },
+    {
+      "id": "nam-seongnam",
+      "name": "남성남",
+      "gender": "male",
+      "role": "희극인 · 배우",
+      "image": "assets/actor-nam-seongnam.jpg",
+      "desc": "남철과 전설적인 콤비를 이뤄 1960~70년대 코미디 전성기를 이끈 1세대 코미디언.",
+      "birth": "",
+      "agency": "",
+      "debut": "1957년 영화 《봉이 김선달》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          1957,
+          "봉이 김선달",
+          ""
+        ],
+        [
+          1992,
+          "베스트극장 - 기찻길옆 오막살이",
+          ""
+        ],
+        [
+          1994,
+          "테마극장",
+          ""
+        ],
+        [
+          2010,
+          "곡예사의 첫사랑",
+          "특별출연"
+        ]
+      ]
+    },
+    {
+      "id": "kim-jonggyeol",
+      "name": "김종결",
+      "gender": "male",
+      "role": "영화 · 드라마 배우",
+      "image": "assets/actor-kim-jonggyeol.jpg",
+      "desc": "사극 출연 경력이 압도적으로 많은, 수십 년간 대하드라마를 지켜 온 베테랑 배우.",
+      "birth": "1944년 5월 2일",
+      "agency": "",
+      "debut": "1966년 연극배우, 1967년 TBC 4기 공채 탤런트",
+      "education": "연세대학교 수학과",
+      "body": "",
+      "works": [
+        [
+          1995,
+          "모래시계",
+          "민 변호사"
+        ],
+        [
+          2001,
+          "여인천하",
+          "김안로"
+        ],
+        [
+          2003,
+          "무인시대",
+          "문극겸"
+        ],
+        [
+          2004,
+          "불멸의 이순신",
+          "사이쇼 죠타이"
+        ],
+        [
+          2013,
+          "궁중잔혹사 - 꽃들의 전쟁",
+          "김류"
+        ]
+      ]
+    },
+    {
+      "id": "choi-gilho",
+      "name": "최길호",
+      "gender": "male",
+      "role": "영화 배우",
+      "image": "assets/actor-choi-gilho.jpg",
+      "desc": "1960~70년대 한국영화에서 조연으로 활동한 영화배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          1974,
+          "증언",
+          "이 장군"
+        ],
+        [
+          1977,
+          "야행",
+          ""
+        ],
+        [
+          1994,
+          "해적",
+          "특별출연"
+        ]
+      ]
+    },
+    {
+      "id": "park-sangjo",
+      "name": "박상조",
+      "gender": "male",
+      "role": "영화 · 드라마 배우",
+      "image": "assets/actor-park-sangjo.jpg",
+      "desc": "MBC 공채 1기 출신으로 사극과 현대극을 오가며 선 굵은 연기를 선보인 베테랑 배우이다.",
+      "birth": "1945년 12월 24일",
+      "agency": "",
+      "debut": "1964년 연극배우, 1969년 MBC 공채 1기 탤런트",
+      "education": "중앙대학교 연극영화학과 학사",
+      "body": "",
+      "works": [
+        [
+          1980,
+          "전원일기",
+          "방앗간 임씨, 이장 박봉삼"
+        ],
+        [
+          1996,
+          "용의 눈물",
+          "왕득명"
+        ],
+        [
+          2000,
+          "태조 왕건",
+          "은부"
+        ],
+        [
+          2008,
+          "대왕 세종",
+          "이종무"
+        ],
+        [
+          2021,
+          "태종 이방원",
+          "조민수"
+        ]
+      ]
+    },
+    {
+      "id": "kim-chilseong",
+      "name": "김칠성",
+      "gender": "male",
+      "role": "영화 배우",
+      "image": "assets/actor-kim-chilseong.jpg",
+      "desc": "1950~70년대 한국영화에서 수많은 작품에 조연으로 출연한 배우이다.",
+      "birth": "1918년 1월 1일",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          1956,
+          "시집가는 날",
+          "방앗간 주인"
+        ],
+        [
+          1968,
+          "카인의 후예",
+          "남이부 농민 위원장"
+        ],
+        [
+          1968,
+          "절벽",
+          ""
+        ],
+        [
+          1972,
+          "며느리",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kwon-eunseong",
+      "name": "권은성",
+      "gender": "male",
+      "role": "드라마 · 영화 배우",
+      "image": "assets/actor-kwon-eunseong.jpg",
+      "desc": "아역으로 데뷔해 드라마와 영화에서 어린 시절 역과 조연을 맡아온 배우.",
+      "birth": "2014년 12월 13일",
+      "agency": "",
+      "debut": "2019년 KBS2 드라마 《동백꽃 필 무렵》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2019,
+          "동백꽃 필 무렵",
+          "어린 혜훈"
+        ],
+        [
+          2020,
+          "하이바이, 마마!",
+          "계하준"
+        ],
+        [
+          2023,
+          "콘크리트 유토피아",
+          "주몽"
+        ],
+        [
+          2025,
+          "전지적 독자 시점",
+          "이길영"
+        ]
+      ]
+    },
+    {
+      "id": "kim-ayoon-2010",
+      "name": "김아윤",
+      "gender": "female",
+      "role": "드라마 · 영화 배우",
+      "image": "assets/actor-kim-ayoon-2010.jpg",
+      "desc": "어린이 방송과 드라마, 영화에 출연한 아역 출신 배우.",
+      "birth": "2010년 3월 10일",
+      "agency": "",
+      "debut": "2016년 채널A 《도플갱어쇼 별을 닮은 그대》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2018,
+          "설렘주의보",
+          "어린 서은별"
+        ],
+        [
+          2020,
+          "피원에이치: 새로운 세계의 시작",
+          "어린 누나"
+        ]
+      ]
+    },
+    {
+      "id": "kim-nayeon-2006",
+      "name": "김나연",
+      "gender": "female",
+      "role": "드라마 · 영화 배우",
+      "image": "assets/actor-kim-nayeon-2006.jpg",
+      "desc": "아역으로 영화와 드라마에 출연한 배우.",
+      "birth": "2006년 4월 15일",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2016,
+          "덕혜옹주",
+          "보육원 아이"
+        ],
+        [
+          2019,
+          "우리집",
+          "하나"
+        ],
+        [
+          2024,
+          "괴기열차",
+          "이민주"
+        ]
+      ]
+    },
+    {
+      "id": "lee-kyunghoon-2010",
+      "name": "이경훈",
+      "gender": "male",
+      "role": "드라마 · 영화 배우",
+      "image": "assets/actor-lee-kyunghoon-2010.jpg",
+      "desc": "아역으로 다수의 드라마에서 어린 시절 역을 맡은 배우.",
+      "birth": "2010년 9월 29일",
+      "agency": "",
+      "debut": "2018년 tvN 드라마 《크로스》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2021,
+          "엉클",
+          "민지후"
+        ],
+        [
+          2023,
+          "나쁜엄마",
+          "어린 최강호"
+        ],
+        [
+          2024,
+          "옥씨부인전",
+          "어린 성도겸"
+        ]
+      ]
+    },
+    {
+      "id": "jeon-jinseo",
+      "name": "전진서",
+      "gender": "male",
+      "role": "드라마 배우",
+      "image": "assets/actor-jeon-jinseo.jpg",
+      "desc": "아역으로 데뷔해 성인 배우로 활동을 이어가는 배우.",
+      "birth": "2006년 5월 28일 · 경기도 안산시",
+      "agency": "피크제이",
+      "debut": "2012년 MBC 드라마 《사랑했나봐》",
+      "education": "중앙대학교 공연영상창작학부 연극전공",
+      "body": "",
+      "works": [
+        [
+          2013,
+          "상속자들",
+          "어린 김탄"
+        ],
+        [
+          2018,
+          "미스터 션샤인",
+          "어린 최유진"
+        ],
+        [
+          2020,
+          "부부의 세계",
+          "이준영"
+        ],
+        [
+          2025,
+          "서초동",
+          "문찬영"
+        ]
+      ]
+    },
+    {
+      "id": "shin-yeonwoo-2012",
+      "name": "신연우",
+      "gender": "female",
+      "role": "드라마 배우",
+      "image": "assets/actor-shin-yeonwoo-2012.jpg",
+      "desc": "키즈모델 출신으로 단편영화와 드라마에 출연한 배우.",
+      "birth": "2012년 9월 5일",
+      "agency": "",
+      "debut": "2020년 단편영화 《태어나버린 자들의 사랑》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2021,
+          "우리는 서로 사랑해야 한다",
+          "연우"
+        ],
+        [
+          2025,
+          "견우와 선녀",
+          "어린 박성아"
+        ]
+      ]
+    },
+    {
+      "id": "kim-dain-2006",
+      "name": "김다인",
+      "gender": "female",
+      "role": "드라마 · 영화 배우",
+      "image": "assets/actor-kim-dain-2006.jpg",
+      "desc": "아역으로 드라마와 영화에 출연한 배우.",
+      "birth": "2006년 7월 9일 · 경기도 안산시",
+      "agency": "",
+      "debut": "2018년 KBS2 드라마 《당신의 하우스헬퍼》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2018,
+          "당신의 하우스헬퍼",
+          "어린 윤상아"
+        ],
+        [
+          2019,
+          "리갈하이",
+          "어린 서재인"
+        ],
+        [
+          2022,
+          "인생은 아름다워",
+          "강예진"
+        ]
+      ]
+    },
+    {
+      "id": "kim-shana",
+      "name": "김샤나",
+      "gender": "female",
+      "role": "드라마 배우",
+      "image": "assets/actor-kim-shana.jpg",
+      "desc": "젊은 신인 배우로 드라마에 출연한 배우.",
+      "birth": "1999년 12월 29일 · 서울특별시",
+      "agency": "",
+      "debut": "2012년 데뷔",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2023,
+          "사장돌 마트",
+          "김지나"
+        ],
+        [
+          2025,
+          "러브 미",
+          "윤솔"
+        ]
+      ]
+    },
+    {
+      "id": "han-seoyu",
+      "name": "한서유",
+      "gender": "female",
+      "role": "드라마 배우",
+      "image": "assets/actor-han-seoyu.jpg",
+      "desc": "드라마로 데뷔한 젊은 신인 배우.",
+      "birth": "2003년 2월 22일",
+      "agency": "",
+      "debut": "2022년 tvN 드라마 《작은 아씨들》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2022,
+          "작은 아씨들",
+          ""
+        ],
+        [
+          2025,
+          "사랑받는 엄마는 참지않아",
+          "박이진"
+        ]
+      ]
+    },
+    {
+      "id": "lee-chaebin",
+      "name": "이채빈",
+      "gender": "female",
+      "role": "드라마 배우",
+      "image": "assets/actor-lee-chaebin.jpg",
+      "desc": "아역·모델로 드라마에 출연한 배우.",
+      "birth": "2012년 11월 8일",
+      "agency": "",
+      "debut": "2019년 OCN 드라마 《빙의》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2019,
+          "악마가 너의 이름을 부를 때",
+          "강 과장 딸"
+        ],
+        [
+          2021,
+          "그림자 미녀",
+          "어린 구애진"
+        ]
+      ]
+    },
+    {
+      "id": "han-chaerin",
+      "name": "한채린",
+      "gender": "female",
+      "role": "드라마 배우",
+      "image": "assets/actor-han-chaerin.jpg",
+      "desc": "웹드라마로 데뷔한 젊은 신인 배우.",
+      "birth": "2001년 3월 20일 · 서울특별시",
+      "agency": "",
+      "debut": "2024년 웹드라마 《0교시는 인싸타임》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2024,
+          "0교시는 인싸타임",
+          "민설희"
+        ],
+        [
+          2025,
+          "미지의 서울",
+          "민예림"
+        ],
+        [
+          2025,
+          "라이딩 인생",
+          "유소연"
+        ]
+      ]
+    },
+    {
+      "id": "kim-yoonwoo",
+      "name": "김윤우",
+      "gender": "male",
+      "role": "드라마 · 영화 배우",
+      "image": "assets/actor-kim-yoonwoo.jpg",
+      "desc": "영화로 데뷔해 웹드라마와 드라마에서 주목받은 배우.",
+      "birth": "2000년 12월 28일 · 서울특별시",
+      "agency": "",
+      "debut": "2021년 넷플릭스 영화 《새콤달콤》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2022,
+          "미미쿠스",
+          "지수빈"
+        ],
+        [
+          2023,
+          "연인",
+          "량음"
+        ],
+        [
+          2023,
+          "경성크리처",
+          "최영관"
+        ]
+      ]
+    },
+    {
+      "id": "min-chaeeun",
+      "name": "민채은",
+      "gender": "female",
+      "role": "드라마 배우",
+      "image": "assets/actor-min-chaeeun.jpg",
+      "desc": "아역 출신으로 드라마에 출연한 배우.",
+      "birth": "2000년 1월 23일",
+      "agency": "",
+      "debut": "2012년 드라마 《사랑비》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2022,
+          "굿잡",
+          "한수아"
+        ],
+        [
+          2023,
+          "진짜가 나타났다!",
+          "송송이"
+        ],
+        [
+          2024,
+          "수지맞은 우리",
+          "어린 강명자"
+        ]
+      ]
+    },
+    {
+      "id": "lee-yewon-2010",
+      "name": "이예원",
+      "gender": "female",
+      "role": "드라마 · 영화 배우",
+      "image": "assets/actor-lee-yewon-2010.jpg",
+      "desc": "아역으로 드라마와 영화에 출연한 배우.",
+      "birth": "2010년 9월 24일",
+      "agency": "",
+      "debut": "2016년 MBC 드라마 《아버님 제가 모실게요》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2018,
+          "미스 마: 복수의 여신",
+          "장민서"
+        ],
+        [
+          2020,
+          "반도",
+          "유진"
+        ],
+        [
+          2023,
+          "소년들",
+          "어린 황해미"
+        ]
+      ]
+    },
+    {
+      "id": "jeon-chaeeun",
+      "name": "전채은",
+      "gender": "female",
+      "role": "드라마 · 영화 배우",
+      "image": "assets/actor-jeon-chaeeun.jpg",
+      "desc": "독립영화로 데뷔해 드라마에서 주목받은 젊은 배우.",
+      "birth": "2005년 10월 15일 · 경기도 남양주시",
+      "agency": "",
+      "debut": "2020년 영화 《돌멩이》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2020,
+          "돌멩이",
+          "장은지"
+        ],
+        [
+          2021,
+          "악마판사",
+          "강엘리야"
+        ],
+        [
+          2022,
+          "작은 아씨들",
+          "박효린"
+        ]
+      ]
+    },
+    {
+      "id": "dongheon",
+      "name": "동헌",
+      "gender": "male",
+      "role": "가수 (베리베리 리더, 메인래퍼, 메인댄서)",
+      "image": "assets/actor-dongheon.jpg",
+      "desc": "본명 이동헌. 젤리피쉬엔터테인먼트 소속 보이그룹 베리베리의 리더이자 메인래퍼·메인댄서로 활동하는 가수다.",
+      "birth": "1995년 8월 4일",
+      "agency": "젤리피쉬엔터테인먼트",
+      "debut": "2019년 1월 9일 베리베리 미니 1집 VERI-US",
+      "education": "경안고등학교 졸업",
+      "body": "179cm, 58kg, B형",
+      "works": [
+        [
+          2019,
+          "VERI-US",
+          "베리베리 미니 1집"
+        ],
+        [
+          2019,
+          "VERI-ABLE",
+          "베리베리 미니 2집"
+        ],
+        [
+          2025,
+          "보이즈 2 플래닛",
+          "출연"
+        ]
+      ]
+    },
+    {
+      "id": "hoyoung",
+      "name": "호영",
+      "gender": "male",
+      "role": "가수 (베리베리 메인댄서, 리드래퍼)",
+      "image": "assets/actor-hoyoung.jpg",
+      "desc": "본명 배호영. 젤리피쉬엔터테인먼트 소속 보이그룹 베리베리의 메인댄서이자 리드래퍼로 활동하는 가수다.",
+      "birth": "1998년 8월 10일",
+      "agency": "젤리피쉬엔터테인먼트",
+      "debut": "2019년 1월 9일 베리베리 미니 1집 VERI-US",
+      "education": "청주고등학교 졸업",
+      "body": "178cm, 54kg, A형",
+      "works": [
+        [
+          2019,
+          "VERI-US",
+          "베리베리 미니 1집"
+        ],
+        [
+          2019,
+          "VERI-ABLE",
+          "베리베리 미니 2집"
+        ]
+      ]
+    },
+    {
+      "id": "minchan",
+      "name": "민찬",
+      "gender": "male",
+      "role": "가수 (베리베리 리드보컬)",
+      "image": "assets/actor-minchan.jpg",
+      "desc": "본명 홍민찬. 젤리피쉬엔터테인먼트 소속 보이그룹 베리베리의 리드보컬로 활동하는 가수다.",
+      "birth": "1998년 8월 27일",
+      "agency": "젤리피쉬엔터테인먼트",
+      "debut": "2019년 1월 9일 베리베리 미니 1집 VERI-US",
+      "education": "대학교 재학",
+      "body": "181cm, 58kg, A형",
+      "works": [
+        [
+          2019,
+          "VERI-US",
+          "베리베리 미니 1집"
+        ],
+        [
+          2019,
+          "어쩌다 발견한 하루 OST My Beauty",
+          "OST 가창"
+        ],
+        [
+          2019,
+          "VERI-ABLE",
+          "베리베리 미니 2집"
+        ]
+      ]
+    },
+    {
+      "id": "gyehyeon",
+      "name": "계현",
+      "gender": "male",
+      "role": "가수 (베리베리 리드보컬)",
+      "image": "assets/actor-gyehyeon.jpg",
+      "desc": "본명 조계현. 젤리피쉬엔터테인먼트 소속 보이그룹 베리베리의 리드보컬로 활동하는 가수다.",
+      "birth": "1999년 5월 14일",
+      "agency": "젤리피쉬엔터테인먼트",
+      "debut": "2019년 1월 9일 베리베리 미니 1집 VERI-US",
+      "education": "계남고등학교 졸업",
+      "body": "177.6cm, B형",
+      "works": [
+        [
+          2019,
+          "VERI-US",
+          "베리베리 미니 1집"
+        ],
+        [
+          2019,
+          "어쩌다 발견한 하루 OST My Beauty",
+          "OST 가창"
+        ],
+        [
+          2025,
+          "보이즈 2 플래닛",
+          "출연"
+        ]
+      ]
+    },
+    {
+      "id": "yeonho",
+      "name": "연호",
+      "gender": "male",
+      "role": "가수·뮤지컬배우 (베리베리 메인보컬)",
+      "image": "assets/actor-yeonho.jpg",
+      "desc": "본명 주연호. 젤리피쉬엔터테인먼트 소속 보이그룹 베리베리의 메인보컬이며 뮤지컬 무대에도 출연한 가수다.",
+      "birth": "2000년 5월 31일",
+      "agency": "젤리피쉬엔터테인먼트",
+      "debut": "2019년 1월 9일 베리베리 미니 1집 VERI-US",
+      "education": "리라아트고등학교 디지털사운드콘텐츠과 졸업",
+      "body": "176cm, A형",
+      "works": [
+        [
+          2026,
+          "걸프렌드",
+          "윌 역"
+        ],
+        [
+          2019,
+          "어쩌다 발견한 하루 OST My Beauty",
+          "OST 가창"
+        ],
+        [
+          2019,
+          "VERI-US",
+          "베리베리 미니 1집"
+        ]
+      ]
+    },
+    {
+      "id": "kangmin",
+      "name": "강민",
+      "gender": "male",
+      "role": "가수 (베리베리 리드댄서, 서브보컬, 막내)",
+      "image": "assets/actor-kangmin.jpg",
+      "desc": "본명 유강민. 젤리피쉬엔터테인먼트 소속 보이그룹 베리베리의 막내이자 리드댄서·서브보컬로 활동하는 가수다.",
+      "birth": "2003년 1월 25일",
+      "agency": "젤리피쉬엔터테인먼트",
+      "debut": "2019년 1월 9일 베리베리 미니 1집 VERI-US",
+      "education": "한림연예예술고등학교 실용무용과 졸업",
+      "body": "173cm, 59kg, O형",
+      "works": [
+        [
+          2019,
+          "VERI-US",
+          "베리베리 미니 1집"
+        ],
+        [
+          2025,
+          "보이즈 2 플래닛",
+          "출연"
+        ],
+        [
+          2026,
+          "Free Falling",
+          "솔로 싱글 앨범"
+        ]
+      ]
+    },
+    {
+      "id": "lee-hyeop",
+      "name": "협",
+      "gender": "male",
+      "role": "가수 · 드리핀(DRIPPIN) 메인보컬",
+      "image": "assets/actor-lee-hyeop.jpg",
+      "desc": "본명 이협. 울림엔터테인먼트 보이그룹 드리핀의 메인보컬로, 개인 연습생으로 프로듀스 X 101에 출연한 뒤 데뷔했다.",
+      "birth": "1999-08-13",
+      "agency": "울림엔터테인먼트",
+      "debut": "2020-10-28 드리핀 미니 1집 Boyager",
+      "education": "호원대학교 KPOP학과",
+      "body": "177cm, 59~60kg, B형",
+      "works": [
+        [
+          2020,
+          "Boyager",
+          "드리핀 데뷔 미니앨범"
+        ],
+        [
+          2022,
+          "Villain",
+          "드리핀 미니 3집"
+        ],
+        [
+          2019,
+          "프로듀스 X 101",
+          "출연 (최종 24위)"
+        ]
+      ]
+    },
+    {
+      "id": "eunchan-tempest",
+      "name": "은찬",
+      "gender": "male",
+      "role": "가수·배우 · 템페스트(TEMPEST) 서브보컬",
+      "image": "assets/actor-eunchan-tempest.jpg",
+      "desc": "본명 최병섭. 템페스트의 서브보컬로 데뷔한 뒤 KBS2 시트콤 빌런의 나라와 드라마 퍼스트 러브에 출연하며 연기 활동을 시작했다.",
+      "birth": "2001-02-27",
+      "agency": "YH엔터테인먼트",
+      "debut": "2022-03-02 템페스트 미니 1집 It's ME, It's WE",
+      "education": "한림연예예술고등학교 패션모델과 졸업",
+      "body": "188cm, 62kg, B형",
+      "works": [
+        [
+          2025,
+          "빌런의 나라",
+          "송강 역"
+        ],
+        [
+          2025,
+          "퍼스트 러브",
+          "이파란 역"
+        ],
+        [
+          2022,
+          "It's ME, It's WE",
+          "템페스트 데뷔 미니앨범"
+        ]
+      ]
+    },
+    {
+      "id": "lew-tempest",
+      "name": "LEW",
+      "gender": "male",
+      "role": "가수 · 템페스트(TEMPEST) 리더·리드래퍼",
+      "image": "assets/actor-lew-tempest.jpg",
+      "desc": "본명 이의웅. 프로듀스 101 시즌2 출연 후 형섭X의웅으로 먼저 데뷔했고, 2022년 템페스트의 리더로 재데뷔했다.",
+      "birth": "2001-04-05",
+      "agency": "무소속",
+      "debut": "2017-11-02 형섭X의웅 싱글 눈부시게 찬란한",
+      "education": "한림연예예술고등학교 연예과 졸업, 글로벌사이버대학교 방송연예학과",
+      "body": "171cm, AB형",
+      "works": [
+        [
+          2017,
+          "눈부시게 찬란한",
+          "형섭X의웅 데뷔 싱글"
+        ],
+        [
+          2022,
+          "It's ME, It's WE",
+          "템페스트 데뷔 미니앨범"
+        ],
+        [
+          2017,
+          "프로듀스 101 시즌2",
+          "출연 (최종 23위)"
+        ]
+      ]
+    },
+    {
+      "id": "hwi-ciipher",
+      "name": "휘",
+      "gender": "male",
+      "role": "가수 · 싸이퍼(Ciipher) 메인댄서·서브보컬",
+      "image": "assets/actor-hwi-ciipher.jpg",
+      "desc": "본명 김병근. 레인컴퍼니 보이그룹 싸이퍼의 메인댄서이자 서브보컬로 2021년 데뷔했다.",
+      "birth": "1999-02-04",
+      "agency": "레인컴퍼니",
+      "debut": "2021-03-15 싸이퍼 미니 1집 안꿀려",
+      "education": "풍동고등학교 졸업",
+      "body": "172cm, 61kg, A형",
+      "works": [
+        [
+          2021,
+          "안꿀려",
+          "싸이퍼 데뷔 미니앨범"
+        ],
+        [
+          2021,
+          "BLIND",
+          "싸이퍼 미니 2집"
+        ],
+        [
+          2022,
+          "THE CODE",
+          "싸이퍼 미니 3집"
+        ]
+      ]
+    },
+    {
+      "id": "dohwan-ciipher",
+      "name": "도환",
+      "gender": "male",
+      "role": "가수 · 싸이퍼(Ciipher) 전 멤버, 메인보컬",
+      "image": "assets/actor-dohwan-ciipher.jpg",
+      "desc": "본명 길도환. YG보석함 출연 후 2021년 싸이퍼의 메인보컬로 데뷔했으며, 2023년 팀을 떠났다.",
+      "birth": "2003-08-26",
+      "agency": "무소속",
+      "debut": "2021-03-15 싸이퍼 미니 1집 안꿀려",
+      "education": "국립전통예술중학교 한국음악과 해금 전공 졸업, 명지고등학교 졸업, 동아방송예술대학교 재학",
+      "body": "175cm, 59kg, B형",
+      "works": [
+        [
+          2021,
+          "안꿀려",
+          "싸이퍼 데뷔 미니앨범"
+        ],
+        [
+          2022,
+          "THE CODE",
+          "싸이퍼 미니 3집"
+        ],
+        [
+          2018,
+          "YG보석함",
+          "출연"
+        ]
+      ]
+    },
+    {
+      "id": "haram-billlie",
+      "name": "하람",
+      "gender": "female",
+      "role": "가수 · 빌리 메인보컬",
+      "image": "assets/actor-haram-billlie.jpg",
+      "desc": "본명 김하람. 미스틱스토리 걸그룹 빌리(Billlie)의 메인보컬로, SM엔터테인먼트 연습생 출신이다.",
+      "birth": "2001-01-13",
+      "agency": "미스틱스토리",
+      "debut": "2021-11-10 빌리 미니 1집 'the Billage of perception : chapter one'",
+      "education": "중원고등학교 졸업, 동아방송예술대학교 방송연예계열 K-POP전공 재학",
+      "body": "167cm, A형",
+      "works": [
+        [
+          2021,
+          "the Billage of perception : chapter one",
+          "빌리 데뷔 앨범 · 메인보컬"
+        ],
+        [
+          2022,
+          "the collective soul and unconscious: chapter one",
+          "빌리 미니앨범 활동"
+        ]
+      ]
+    },
+    {
+      "id": "lee-soojin-weeekly",
+      "name": "이수진",
+      "gender": "female",
+      "role": "가수 · 전 위클리 리더",
+      "image": "assets/actor-lee-soojin-weeekly.jpg",
+      "desc": "걸그룹 위클리의 리더·메인댄서로 활동했으며, 웹드라마와 TV 드라마에도 출연했다. 2025년 IST엔터테인먼트와 계약이 종료됐다.",
+      "birth": "2001-12-12",
+      "agency": "",
+      "debut": "2020-06-30 위클리 미니앨범 'We Are'",
+      "education": "영파여자고등학교 졸업, 동국대학교 연극학부 휴학",
+      "body": "171cm",
+      "works": [
+        [
+          2021,
+          "나의 아저씨, 꼰대희",
+          "심청 역 (주연)"
+        ],
+        [
+          2025,
+          "모범택시 3",
+          "아라 역 (게스트)"
+        ],
+        [
+          2020,
+          "We Are",
+          "위클리 데뷔 앨범 · 리더·메인댄서"
+        ]
+      ]
+    },
+    {
+      "id": "jihan-weeekly",
+      "name": "지한",
+      "gender": "female",
+      "role": "가수 · 전 위클리 리드보컬",
+      "image": "assets/actor-jihan-weeekly.jpg",
+      "desc": "본명 한지효. 위클리의 리드보컬·리드댄서로 활동했고 웹드라마에도 출연했다. 2025년 IST엔터테인먼트와 계약이 종료됐다.",
+      "birth": "2004-07-12",
+      "agency": "",
+      "debut": "2020-06-30 위클리 미니앨범 'We Are'",
+      "education": "한림연예예술고등학교 뮤지컬과 졸업",
+      "body": "164.7cm, A형",
+      "works": [
+        [
+          2021,
+          "소녀의 세계 2",
+          "임선지 역"
+        ],
+        [
+          2020,
+          "We Are",
+          "위클리 데뷔 앨범 · 리드보컬·리드댄서"
+        ]
+      ]
+    },
+    {
+      "id": "swan-purple-kiss",
+      "name": "수안",
+      "gender": "female",
+      "role": "가수 · 퍼플키스 메인보컬",
+      "image": "assets/actor-swan-purple-kiss.jpg",
+      "desc": "본명 박수진, 활동명 SWAN(수안). 퍼플키스의 메인보컬·막내로 활동했고 2023년 솔로 데뷔했다.",
+      "birth": "2003-07-11",
+      "agency": "RBW",
+      "debut": "2021-03-15 퍼플키스 미니앨범 'INTO VIOLET'",
+      "education": "고등학교 졸업학력 검정고시 합격",
+      "body": "165.5cm, B형",
+      "works": [
+        [
+          2021,
+          "INTO VIOLET",
+          "퍼플키스 데뷔 앨범 · 메인보컬"
+        ],
+        [
+          2023,
+          "Twenty",
+          "솔로 데뷔 싱글앨범"
+        ]
+      ]
+    },
+    {
+      "id": "sangah-lightsum",
+      "name": "상아",
+      "gender": "female",
+      "role": "가수 · 라잇썸 리더",
+      "image": "assets/actor-sangah-lightsum.jpg",
+      "desc": "본명 윤상아. 큐브엔터테인먼트 걸그룹 라잇썸의 리더이자 메인래퍼·리드댄서다.",
+      "birth": "2002-09-04",
+      "agency": "큐브엔터테인먼트",
+      "debut": "2021-06-10 라잇썸 싱글 'Vanilla'",
+      "education": "인성여자고등학교 졸업",
+      "body": "167cm, B형",
+      "works": [
+        [
+          2021,
+          "Vanilla",
+          "라잇썸 데뷔 싱글 · 래퍼·리드댄서"
+        ],
+        [
+          2023,
+          "퀸덤퍼즐",
+          "참가자"
+        ]
+      ]
+    },
+    {
+      "id": "chowon-lightsum",
+      "name": "초원",
+      "gender": "female",
+      "role": "가수 · 라잇썸 메인보컬",
+      "image": "assets/actor-chowon-lightsum.jpg",
+      "desc": "본명 한초원. 라잇썸의 메인보컬로, 데뷔 전 프로듀스 48에 참가했다.",
+      "birth": "2002-09-16",
+      "agency": "큐브엔터테인먼트",
+      "debut": "2021-06-10 라잇썸 싱글 'Vanilla'",
+      "education": "한림연예예술고등학교 실용음악과 졸업",
+      "body": "168cm, O형",
+      "works": [
+        [
+          2018,
+          "프로듀스 48",
+          "참가자"
+        ],
+        [
+          2021,
+          "Vanilla",
+          "라잇썸 데뷔 싱글 · 메인보컬"
+        ]
+      ]
+    },
+    {
+      "id": "peniel-btob",
+      "name": "프니엘",
+      "gender": "male",
+      "role": "래퍼 · 비투비 멤버",
+      "image": "assets/actor-peniel-btob.jpg",
+      "desc": "한국명 신동근. 미국 시카고 출신으로 비투비의 래퍼·리드댄서이며, 비투비 컴퍼니 소속이다.",
+      "birth": "1993-03-10",
+      "agency": "비투비 컴퍼니",
+      "debut": "2012-03-21 비투비",
+      "education": "청담고등학교 졸업, 한양대학교 국제학부 중퇴",
+      "body": "174cm, B형",
+      "works": [
+        [
+          2012,
+          "비투비 데뷔",
+          "래퍼·리드댄서"
+        ],
+        [
+          2017,
+          "THAT GIRL",
+          "솔로 디지털 싱글"
+        ],
+        [
+          2020,
+          "비투비 포유(BTOB 4U)",
+          "유닛 데뷔"
+        ]
+      ]
+    },
+    {
+      "id": "park-hyungmin",
+      "name": "박형민",
+      "gender": "male",
+      "role": "개그맨 · 방송인",
+      "image": "assets/actor-park-hyungmin.jpg",
+      "desc": "SBS 공채 15기 개그맨 출신으로 웃찾사와 개그콘서트, 유튜브 개그 콘텐츠로 활동한다.",
+      "birth": "1987년 2월 25일",
+      "agency": "",
+      "debut": "2015년 SBS 15기 공채 개그맨",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2015,
+          "웃찾사",
+          "개그맨"
+        ],
+        [
+          2021,
+          "개승자",
+          "출연"
+        ],
+        [
+          2023,
+          "개그콘서트",
+          "개그맨"
+        ]
+      ]
+    },
+    {
+      "id": "hong-hyeonho",
+      "name": "홍현호",
+      "gender": "male",
+      "role": "개그맨",
+      "image": "assets/actor-hong-hyeonho.jpg",
+      "desc": "KBS 공채 29기 개그맨으로 개그콘서트에서 활동했다.",
+      "birth": "1992년 1월 10일",
+      "agency": "",
+      "debut": "2014년 KBS 29기 공채 개그맨",
+      "education": "인덕대학교 방송연예과",
+      "body": "",
+      "works": [
+        [
+          2014,
+          "개그콘서트",
+          "개그맨"
+        ],
+        [
+          2016,
+          "KBS 연예대상",
+          "코미디부문 남자 신인상"
+        ]
+      ]
+    },
+    {
+      "id": "an-somi",
+      "name": "안소미",
+      "gender": "female",
+      "role": "개그우먼 · 가수",
+      "image": "assets/actor-an-somi.jpg",
+      "desc": "KBS 공채 24기 개그우먼으로 데뷔해 개그콘서트와 트로트 가수로 활동한다.",
+      "birth": "1990년 1월 1일",
+      "agency": "",
+      "debut": "2009년 KBS 24기 공채 개그우먼",
+      "education": "",
+      "body": "160cm",
+      "works": [
+        [
+          2009,
+          "개그콘서트",
+          "개그우먼"
+        ],
+        [
+          2019,
+          "미스트롯",
+          "출연"
+        ]
+      ]
+    },
+    {
+      "id": "lee-heegyeong",
+      "name": "이희경",
+      "gender": "female",
+      "role": "개그우먼",
+      "image": "assets/actor-lee-heegyeong.jpg",
+      "desc": "연극배우로 데뷔한 뒤 KBS 공채 25기 개그우먼이 되어 개그콘서트 헬스걸로 알려졌다.",
+      "birth": "1984년 5월 10일",
+      "agency": "",
+      "debut": "2010년 KBS 25기 공채 개그맨",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2010,
+          "개그콘서트",
+          "개그우먼"
+        ],
+        [
+          2011,
+          "개그콘서트 헬스걸",
+          "출연"
+        ]
+      ]
+    },
+    {
+      "id": "kim-jinwoong-announcer",
+      "name": "김진웅",
+      "gender": "male",
+      "role": "아나운서",
+      "image": "assets/actor-kim-jinwoong-announcer.jpg",
+      "desc": "부산MBC와 SPOTV를 거쳐 KBS 아나운서로 뉴스·스포츠·예능 프로그램을 맡고 있다.",
+      "birth": "1988년 7월 8일",
+      "agency": "KBS",
+      "debut": "2015년 부산MBC 아나운서",
+      "education": "서울대학교 성악과 졸업",
+      "body": "183cm",
+      "works": [
+        [
+          2015,
+          "부산MBC",
+          "아나운서"
+        ],
+        [
+          2019,
+          "KBS",
+          "아나운서"
+        ],
+        [
+          2024,
+          "사장님 귀는 당나귀 귀",
+          "출연"
+        ]
+      ]
+    },
+    {
+      "id": "jeong-jiwon-announcer",
+      "name": "정지원",
+      "gender": "female",
+      "role": "아나운서",
+      "image": "assets/actor-jeong-jiwon-announcer.jpg",
+      "desc": "KBS 38기 아나운서로 스포츠 중계와 뉴스 진행을 맡고 있다.",
+      "birth": "1985년 6월 20일",
+      "agency": "KBS",
+      "debut": "2010년 KBS N SPORTS 아나운서",
+      "education": "연세대학교 신문방송학과 졸업",
+      "body": "",
+      "works": [
+        [
+          2010,
+          "KBS N SPORTS",
+          "아나운서"
+        ],
+        [
+          2011,
+          "KBS",
+          "아나운서"
+        ],
+        [
+          2022,
+          "베이징 동계올림픽 중계",
+          "스포츠 캐스터"
+        ]
+      ]
+    },
+    {
+      "id": "ju-sieun",
+      "name": "주시은",
+      "gender": "female",
+      "role": "아나운서",
+      "image": "assets/actor-ju-sieun.jpg",
+      "desc": "SBS 공채 22기 아나운서로 SBS 8뉴스 주말 앵커 등을 맡았다.",
+      "birth": "1992년 11월 28일",
+      "agency": "SBS",
+      "debut": "2016년 SBS 22기 아나운서",
+      "education": "서울여자대학교 언론영상학부 졸업",
+      "body": "169cm",
+      "works": [
+        [
+          2016,
+          "김태욱의 기분좋은 밤",
+          "아나운서"
+        ],
+        [
+          2020,
+          "SBS 8뉴스",
+          "주말 앵커"
+        ]
+      ]
+    },
+    {
+      "id": "ha-ilseong",
+      "name": "하일성",
+      "gender": "male",
+      "role": "야구해설가 · 방송인",
+      "image": "assets/actor-ha-ilseong.jpg",
+      "desc": "프로야구 해설위원과 KBO 사무총장을 지낸 야구 해설가다.",
+      "birth": "1949년 2월 18일",
+      "agency": "",
+      "debut": "1979년 청룡기 야구 해설",
+      "education": "경희대학교 체육학과 졸업",
+      "body": "",
+      "works": [
+        [
+          1979,
+          "청룡기 고교야구 중계",
+          "해설위원"
+        ],
+        [
+          1982,
+          "프로야구 중계",
+          "해설위원"
+        ]
+      ]
+    },
+    {
+      "id": "lee-byeonggeon",
+      "name": "이병건",
+      "gender": "male",
+      "role": "방송인 · 웹툰 작가",
+      "image": "assets/actor-lee-byeonggeon.jpg",
+      "desc": "웹툰 작가 이말년이자 인터넷 방송인 침착맨으로 활동한다.",
+      "birth": "1983년 12월 5일",
+      "agency": "",
+      "debut": "2009년 웹툰 《이말년씨리즈》",
+      "education": "건국대학교 시각디자인과 졸업",
+      "body": "",
+      "works": [
+        [
+          2009,
+          "이말년씨리즈",
+          "작가"
+        ],
+        [
+          2013,
+          "이말년 서유기",
+          "작가"
+        ],
+        [
+          2014,
+          "침착맨",
+          "인터넷 방송인"
+        ]
+      ]
+    },
+    {
+      "id": "hwang-won",
+      "name": "황원",
+      "gender": "male",
+      "role": "성우",
+      "image": "assets/actor-hwang-won.jpg",
+      "desc": "연극 배우를 거쳐 TBC 2기 성우로 입사한 성우다.",
+      "birth": "1940년 6월 26일",
+      "agency": "한국방송 성우극회",
+      "debut": "1966년 TBC 2기 성우",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          1966,
+          "TBC 성우극회",
+          "2기 성우"
+        ],
+        [
+          2005,
+          "몬스터",
+          "헤니히"
+        ]
+      ]
+    },
+    {
+      "id": "gang-saebom",
+      "name": "강새봄",
+      "gender": "female",
+      "role": "성우",
+      "image": "assets/actor-gang-saebom.jpg",
+      "desc": "CJ ENM 성우극회 공채 10기 성우다.",
+      "birth": "1992년 6월 25일",
+      "agency": "CJ ENM 성우극회",
+      "debut": "2018년 CJ ENM 10기 성우",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2018,
+          "CJ ENM 성우극회",
+          "10기 성우"
+        ],
+        [
+          2019,
+          "귀멸의 칼날",
+          "마코모"
+        ],
+        [
+          2017,
+          "보루토",
+          "사루토비 미라이"
+        ]
+      ]
+    },
+    {
+      "id": "lee-daseul",
+      "name": "이다슬",
+      "gender": "female",
+      "role": "성우",
+      "image": "assets/actor-lee-daseul.jpg",
+      "desc": "KBS 공채 41기 성우다.",
+      "birth": "1987년 11월 18일",
+      "agency": "한국방송 성우극회",
+      "debut": "2016년 KBS 41기 성우",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2016,
+          "KBS 성우극회",
+          "41기 성우"
+        ],
+        [
+          2014,
+          "요괴워치",
+          "지바냥"
+        ]
+      ]
+    },
+    {
+      "id": "cha-bumkun",
+      "name": "차범근",
+      "gender": "male",
+      "role": "축구 선수 · 해설가",
+      "image": "assets/actor-cha-bumkun.jpg",
+      "desc": "한국인 최초 분데스리가 진출로 '차붐' 열풍을 일으킨 공격수. 은퇴 후 감독과 해설가로 방송에서 활약했다.",
+      "birth": "1953년 5월 22일 · 경기도 화성시",
+      "agency": "분데스리가 레전드 네트워크 앰버서더",
+      "debut": "1978년 다름슈타트",
+      "education": "경신고등학교, 고려대학교",
+      "body": "179cm",
+      "works": [
+        [
+          1979,
+          "아인트라흐트 프랑크푸르트",
+          "공격수"
+        ],
+        [
+          1983,
+          "바이어 레버쿠젠",
+          "공격수"
+        ],
+        [
+          1986,
+          "대한민국 축구 국가대표팀",
+          "공격수"
+        ]
+      ]
+    },
+    {
+      "id": "choo-sunghoon",
+      "name": "추성훈",
+      "gender": "male",
+      "role": "유도 · 종합격투기 선수 · 방송인",
+      "image": "assets/actor-choo-sunghoon.jpg",
+      "desc": "재일교포 출신 유도 선수에서 종합격투기 선수로 전향해 UFC에서 활약했고 예능 방송인으로도 사랑받는다.",
+      "birth": "1975년 7월 29일 · 일본 오사카부",
+      "agency": "본엔터테인먼트",
+      "debut": "1994년 유도 국가대표",
+      "education": "일본체육대학",
+      "body": "178cm",
+      "works": [
+        [
+          2001,
+          "부산 아시안게임 유도",
+          "81kg급 금메달"
+        ],
+        [
+          2009,
+          "UFC",
+          "웰터급 선수"
+        ],
+        [
+          2013,
+          "슈퍼맨이 돌아왔다",
+          "출연"
+        ]
+      ]
+    },
+    {
+      "id": "son-aseop",
+      "name": "손아섭",
+      "gender": "male",
+      "role": "야구 선수",
+      "image": "assets/actor-son-aseop.jpg",
+      "desc": "KBO 역대 최다 안타 기록을 보유한 꾸준함의 상징인 외야수. 롯데, NC, 한화 등을 거쳤다.",
+      "birth": "1988년 3월 18일 · 부산광역시",
+      "agency": "두산 베어스",
+      "debut": "2007년 롯데 자이언츠",
+      "education": "부산고등학교",
+      "body": "174cm, 84kg",
+      "works": [
+        [
+          2007,
+          "롯데 자이언츠",
+          "외야수"
+        ],
+        [
+          2022,
+          "NC 다이노스",
+          "외야수"
+        ],
+        [
+          2023,
+          "KBO 리그",
+          "최다 안타 기록"
+        ]
+      ]
+    },
+    {
+      "id": "oh-seunghwan",
+      "name": "오승환",
+      "gender": "male",
+      "role": "야구 선수 · 방송인",
+      "image": "assets/actor-oh-seunghwan.jpg",
+      "desc": "'돌부처' 마무리 투수로 한일미 프로야구를 모두 경험했고 삼성 라이온즈 영구결번 선수이다.",
+      "birth": "1982년 7월 15일 · 전라북도 정읍시",
+      "agency": "",
+      "debut": "2005년 삼성 라이온즈",
+      "education": "경기고등학교, 단국대학교",
+      "body": "178cm, 93kg",
+      "works": [
+        [
+          2005,
+          "삼성 라이온즈",
+          "투수"
+        ],
+        [
+          2014,
+          "한신 타이거스",
+          "투수"
+        ],
+        [
+          2016,
+          "세인트루이스 카디널스",
+          "투수"
+        ]
+      ]
+    },
+    {
+      "id": "yoon-sukmin",
+      "name": "윤석민",
+      "gender": "male",
+      "role": "야구 선수 · 해설가",
+      "image": "assets/actor-yoon-sukmin.jpg",
+      "desc": "KIA 타이거즈 에이스로 2011년 MVP와 투수 3관왕을 차지했고 베이징 올림픽 금메달리스트이다.",
+      "birth": "1986년 7월 24일 · 경기도 구리시",
+      "agency": "TVING 야구해설위원",
+      "debut": "2005년 KIA 타이거즈",
+      "education": "야탑고등학교",
+      "body": "185cm, 90kg",
+      "works": [
+        [
+          2005,
+          "KIA 타이거즈",
+          "투수"
+        ],
+        [
+          2008,
+          "베이징 올림픽 야구",
+          "금메달"
+        ],
+        [
+          2011,
+          "KBO 리그",
+          "MVP"
+        ]
+      ]
+    },
+    {
+      "id": "na-sungbum",
+      "name": "나성범",
+      "gender": "male",
+      "role": "야구 선수",
+      "image": "assets/actor-na-sungbum.jpg",
+      "desc": "NC 다이노스와 KIA 타이거즈의 중심 타자로 활약하는 좌타 거포 외야수이다.",
+      "birth": "1989년 10월 3일 · 광주광역시",
+      "agency": "KIA 타이거즈",
+      "debut": "2012년 NC 다이노스",
+      "education": "연세대학교 체육교육학과",
+      "body": "183cm, 100kg",
+      "works": [
+        [
+          2012,
+          "NC 다이노스",
+          "외야수"
+        ],
+        [
+          2022,
+          "KIA 타이거즈",
+          "외야수"
+        ],
+        [
+          2024,
+          "한국시리즈",
+          "우승"
+        ]
+      ]
+    },
+    {
+      "id": "go-woosuk",
+      "name": "고우석",
+      "gender": "male",
+      "role": "야구 선수",
+      "image": "assets/actor-go-woosuk.jpg",
+      "desc": "LG 트윈스 마무리 투수로 한국시리즈 우승을 이끌고 미국 무대에 도전했다.",
+      "birth": "1998년 8월 6일 · 인천광역시 강화군",
+      "agency": "LG 트윈스",
+      "debut": "2017년 LG 트윈스",
+      "education": "충암고등학교",
+      "body": "182cm, 90kg",
+      "works": [
+        [
+          2017,
+          "LG 트윈스",
+          "투수"
+        ],
+        [
+          2023,
+          "한국시리즈",
+          "우승"
+        ],
+        [
+          2024,
+          "샌디에이고 파드리스",
+          "투수"
+        ]
+      ]
+    },
+    {
+      "id": "lee-euiri",
+      "name": "이의리",
+      "gender": "male",
+      "role": "야구 선수",
+      "image": "assets/actor-lee-euiri.jpg",
+      "desc": "KIA 타이거즈 좌완 선발투수로 신인왕을 수상하며 차세대 에이스로 주목받았다.",
+      "birth": "2002년 6월 16일 · 광주광역시",
+      "agency": "KIA 타이거즈",
+      "debut": "2021년 KIA 타이거즈",
+      "education": "광주제일고등학교",
+      "body": "185cm",
+      "works": [
+        [
+          2021,
+          "KIA 타이거즈",
+          "투수 · 신인왕"
+        ],
+        [
+          2022,
+          "항저우 아시안게임 야구",
+          "금메달"
+        ],
+        [
+          2024,
+          "한국시리즈",
+          "우승"
+        ]
+      ]
+    },
+    {
+      "id": "hwang-sunhong",
+      "name": "황선홍",
+      "gender": "male",
+      "role": "축구 선수 · 감독",
+      "image": "assets/actor-hwang-sunhong.jpg",
+      "desc": "2002 한일 월드컵 첫 골의 주인공인 공격수 출신으로 감독으로도 활약했다.",
+      "birth": "1968년 7월 14일 · 충청남도 예산군",
+      "agency": "",
+      "debut": "1988년 포항제철 아톰즈",
+      "education": "건국대학교",
+      "body": "183cm",
+      "works": [
+        [
+          1992,
+          "포항 스틸러스",
+          "공격수"
+        ],
+        [
+          2002,
+          "한일 월드컵",
+          "공격수"
+        ],
+        [
+          2022,
+          "항저우 아시안게임 축구",
+          "감독 · 금메달"
+        ]
+      ]
+    },
+    {
+      "id": "hong-myungbo",
+      "name": "홍명보",
+      "gender": "male",
+      "role": "축구 선수 · 감독",
+      "image": "assets/actor-hong-myungbo.jpg",
+      "desc": "2002 월드컵 4강 신화의 주장이자 리베로로, 이후 국가대표 감독을 맡았다.",
+      "birth": "1969년 2월 12일 · 서울특별시",
+      "agency": "대한민국 축구 국가대표팀",
+      "debut": "1992년 포항 스틸러스",
+      "education": "동북고등학교, 고려대학교",
+      "body": "181cm",
+      "works": [
+        [
+          1992,
+          "포항 스틸러스",
+          "수비수"
+        ],
+        [
+          2002,
+          "한일 월드컵",
+          "주장"
+        ],
+        [
+          2012,
+          "런던 올림픽 축구",
+          "감독 · 동메달"
+        ]
+      ]
+    },
+    {
+      "id": "choi-yongsoo",
+      "name": "최용수",
+      "gender": "male",
+      "role": "축구 선수 · 감독 · 해설가",
+      "image": "assets/actor-choi-yongsoo.jpg",
+      "desc": "'독수리' 공격수로 FC서울 감독 시절 리그 우승을 이끌었고 해설가로도 활약한다.",
+      "birth": "1973년 9월 10일 · 부산광역시",
+      "agency": "",
+      "debut": "1994년 상무 축구단",
+      "education": "연세대학교",
+      "body": "184cm",
+      "works": [
+        [
+          1995,
+          "LG 치타스",
+          "공격수"
+        ],
+        [
+          2002,
+          "한일 월드컵",
+          "공격수"
+        ],
+        [
+          2012,
+          "FC 서울",
+          "감독 · 우승"
+        ]
+      ]
+    },
+    {
+      "id": "seol-kihyeon",
+      "name": "설기현",
+      "gender": "male",
+      "role": "축구 선수 · 감독",
+      "image": "assets/actor-seol-kihyeon.jpg",
+      "desc": "2002 월드컵 이탈리아전 동점골의 주인공으로 프리미어리그에서도 활약한 공격수이다.",
+      "birth": "1979년 1월 8일 · 강원도 정선군",
+      "agency": "",
+      "debut": "2000년 로열 앤트워프",
+      "education": "광운대학교",
+      "body": "187cm",
+      "works": [
+        [
+          2000,
+          "안더레흐트",
+          "공격수"
+        ],
+        [
+          2002,
+          "한일 월드컵",
+          "공격수"
+        ],
+        [
+          2006,
+          "레딩 FC",
+          "공격수"
+        ]
+      ]
+    },
+    {
+      "id": "seol-youngwoo",
+      "name": "설영우",
+      "gender": "male",
+      "role": "축구 선수",
+      "image": "assets/actor-seol-youngwoo.jpg",
+      "desc": "울산 HD 출신 풀백으로 유럽 무대에 진출한 대한민국 국가대표 수비수이다.",
+      "birth": "1998년 12월 5일 · 울산광역시",
+      "agency": "FC 아우크스부르크",
+      "debut": "2020년 울산 현대",
+      "education": "울산대학교",
+      "body": "180cm, 72kg",
+      "works": [
+        [
+          2020,
+          "울산 HD",
+          "수비수"
+        ],
+        [
+          2022,
+          "항저우 아시안게임 축구",
+          "금메달"
+        ],
+        [
+          2024,
+          "츠르베나 즈베즈다",
+          "수비수"
+        ]
+      ]
+    },
+    {
+      "id": "kim-joohyung",
+      "name": "김주형",
+      "gender": "male",
+      "role": "골프 선수",
+      "image": "assets/actor-kim-joohyung.jpg",
+      "desc": "PGA 투어에서 활약하는 차세대 한국 남자 골프의 간판으로 최연소 기록들을 세웠다.",
+      "birth": "2002년 6월 21일 · 서울특별시",
+      "agency": "PGA 투어",
+      "debut": "2018년 프로 전향",
+      "education": "",
+      "body": "180cm",
+      "works": [
+        [
+          2022,
+          "윈덤 챔피언십",
+          "우승"
+        ],
+        [
+          2022,
+          "슈라이너스 칠드런스 오픈",
+          "우승"
+        ],
+        [
+          2023,
+          "디 오픈",
+          "준우승"
+        ]
+      ]
+    },
+    {
+      "id": "park-gyeol",
+      "name": "박결",
+      "gender": "female",
+      "role": "골프 선수",
+      "image": "assets/actor-park-gyeol.jpg",
+      "desc": "인천 아시안게임 개인전 금메달리스트로 KLPGA에서 활약하는 골퍼이다.",
+      "birth": "1996년 1월 9일 · 전라남도 순천시",
+      "agency": "두산건설 We've 골프단",
+      "debut": "2014년 KLPGA 입회",
+      "education": "동일전자정보고등학교, 세종대학교",
+      "body": "167cm",
+      "works": [
+        [
+          2014,
+          "인천 아시안게임 골프",
+          "개인전 금메달"
+        ],
+        [
+          2018,
+          "SK네트웍스·서울경제 레이디스 클래식",
+          "우승"
+        ],
+        [
+          2024,
+          "KLPGA 투어",
+          "선수"
+        ]
+      ]
+    },
+    {
+      "id": "yoon-ina",
+      "name": "윤이나",
+      "gender": "female",
+      "role": "골프 선수",
+      "image": "assets/actor-yoon-ina.jpg",
+      "desc": "장타와 화려한 플레이로 KLPGA에서 주목받는 차세대 스타 골퍼이다.",
+      "birth": "2003년 5월 2일 · 서울특별시",
+      "agency": "하이트진로",
+      "debut": "2022년 KLPGA 입회",
+      "education": "",
+      "body": "170cm",
+      "works": [
+        [
+          2022,
+          "에버콜라겐 퀸즈크라운",
+          "우승"
+        ],
+        [
+          2024,
+          "KLPGA 투어",
+          "상금왕"
+        ],
+        [
+          2024,
+          "KLPGA 투어",
+          "대상"
+        ]
+      ]
+    },
+    {
+      "id": "bang-shinsil",
+      "name": "방신실",
+      "gender": "female",
+      "role": "골프 선수",
+      "image": "assets/actor-bang-shinsil.jpg",
+      "desc": "KLPGA 장타자로 신인왕을 차지하며 차세대 에이스로 떠오른 골퍼이다.",
+      "birth": "2004년 9월 13일 · 경기도 용인시",
+      "agency": "KB금융그룹",
+      "debut": "2023년 KLPGA 입회",
+      "education": "",
+      "body": "175cm",
+      "works": [
+        [
+          2023,
+          "E1 채리티 오픈",
+          "우승"
+        ],
+        [
+          2023,
+          "KLPGA 투어",
+          "신인왕"
+        ],
+        [
+          2024,
+          "KLPGA 투어",
+          "선수"
+        ]
+      ]
+    },
+    {
+      "id": "kim-gilli",
+      "name": "김길리",
+      "gender": "female",
+      "role": "쇼트트랙 선수",
+      "image": "assets/actor-kim-gilli.jpg",
+      "desc": "세계선수권 종합 우승을 차지한 한국 쇼트트랙 여자 대표팀의 에이스이다.",
+      "birth": "2004년 7월 1일 · 경기도 성남시",
+      "agency": "성남시청",
+      "debut": "",
+      "education": "서현고등학교, 고려대학교",
+      "body": "160cm",
+      "works": [
+        [
+          2023,
+          "세계 쇼트트랙 선수권",
+          "종합 우승"
+        ],
+        [
+          2024,
+          "세계 쇼트트랙 선수권",
+          "1500m 금메달"
+        ],
+        [
+          2025,
+          "하얼빈 동계 아시안게임",
+          "금메달"
+        ]
+      ]
+    },
+    {
+      "id": "ryu-seungmin",
+      "name": "유승민",
+      "gender": "male",
+      "role": "탁구 선수 · 체육행정인",
+      "image": "assets/actor-ryu-seungmin.jpg",
+      "desc": "2004 아테네 올림픽 탁구 남자 단식 금메달리스트로 대한체육회장을 맡았다.",
+      "birth": "1982년 8월 5일 · 서울특별시",
+      "agency": "대한체육회",
+      "debut": "",
+      "education": "경기대학교",
+      "body": "175cm",
+      "works": [
+        [
+          2004,
+          "아테네 올림픽 탁구",
+          "단식 금메달"
+        ],
+        [
+          2008,
+          "베이징 올림픽 탁구",
+          "단체전 동메달"
+        ],
+        [
+          2012,
+          "런던 올림픽 탁구",
+          "단체전 은메달"
+        ]
+      ]
+    },
+    {
+      "id": "kang-je-gyu",
+      "name": "강제규",
+      "gender": "male",
+      "role": "영화 감독 · 각본가",
+      "image": "assets/actor-kang-je-gyu.jpg",
+      "desc": "《쉬리》와 《태극기 휘날리며》로 한국형 블록버스터의 문을 연 감독. 분단과 전쟁이라는 소재를 대중영화의 스케일로 끌어올렸습니다.",
+      "birth": "1962년 11월 27일 · 경상남도 마산시",
+      "agency": "",
+      "debut": "1996년 영화 《은행나무 침대》 감독",
+      "education": "중앙대학교 연극영화과",
+      "body": "",
+      "works": [
+        [
+          1996,
+          "은행나무 침대",
+          "감독·각본"
+        ],
+        [
+          1999,
+          "쉬리",
+          "감독·공동각본"
+        ],
+        [
+          2004,
+          "태극기 휘날리며",
+          "감독·공동각본"
+        ],
+        [
+          2011,
+          "마이 웨이",
+          "감독"
+        ]
+      ]
+    },
+    {
+      "id": "han-jae-rim",
+      "name": "한재림",
+      "gender": "male",
+      "role": "영화 감독 · 각본가",
+      "image": "assets/actor-han-jae-rim.jpg",
+      "desc": "장르를 바꿔가며 인간과 사회를 파고드는 감독. 《관상》, 《더 킹》, 《비상선언》으로 묵직한 상업영화를 만들어 왔습니다.",
+      "birth": "1975년 7월 14일 · 제주특별자치도",
+      "agency": "",
+      "debut": "2005년 영화 《연애의 목적》 감독",
+      "education": "서울예술대학 영화과",
+      "body": "",
+      "works": [
+        [
+          2005,
+          "연애의 목적",
+          "감독·각본"
+        ],
+        [
+          2013,
+          "관상",
+          "감독"
+        ],
+        [
+          2017,
+          "더 킹",
+          "감독·각본"
+        ],
+        [
+          2022,
+          "비상선언",
+          "감독·각본"
+        ],
+        [
+          2024,
+          "The 8 Show",
+          "감독·각본"
+        ]
+      ]
+    },
+    {
+      "id": "woo-min-ho",
+      "name": "우민호",
+      "gender": "male",
+      "role": "영화 감독 · 각본가",
+      "image": "assets/actor-woo-min-ho.jpg",
+      "desc": "권력과 욕망의 이면을 집요하게 파고드는 감독. 《내부자들》과 《남산의 부장들》로 한국 정치 스릴러의 대표 주자가 됐습니다.",
+      "birth": "1971년 · 서울특별시",
+      "agency": "",
+      "debut": "2010년 영화 《파괴된 사나이》 감독",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2010,
+          "파괴된 사나이",
+          "감독·각본"
+        ],
+        [
+          2015,
+          "내부자들",
+          "감독·각본"
+        ],
+        [
+          2018,
+          "마약왕",
+          "감독·공동각본"
+        ],
+        [
+          2020,
+          "남산의 부장들",
+          "감독·공동각본"
+        ],
+        [
+          2024,
+          "하얼빈",
+          "감독·각본"
+        ]
+      ]
+    },
+    {
+      "id": "jeong-seo-kyeong",
+      "name": "정서경",
+      "gender": "female",
+      "role": "영화 · 드라마 각본가",
+      "image": "assets/actor-jeong-seo-kyeong.jpg",
+      "desc": "박찬욱 감독과의 협업으로 한국영화의 명장면들을 써온 작가. 《아가씨》와 《헤어질 결심》의 정교한 서사가 대표적입니다.",
+      "birth": "1975년",
+      "agency": "",
+      "debut": "2005년 영화 《친절한 금자씨》 공동각본",
+      "education": "한국예술종합학교 영상원",
+      "body": "",
+      "works": [
+        [
+          2005,
+          "친절한 금자씨",
+          "공동각본"
+        ],
+        [
+          2016,
+          "아가씨",
+          "공동각본"
+        ],
+        [
+          2018,
+          "마더",
+          "극본"
+        ],
+        [
+          2022,
+          "헤어질 결심",
+          "공동각본"
+        ],
+        [
+          2022,
+          "작은 아씨들",
+          "극본"
+        ]
+      ]
+    },
+    {
+      "id": "seo-sook-hyang",
+      "name": "서숙향",
+      "gender": "female",
+      "role": "드라마 작가",
+      "image": "assets/actor-seo-sook-hyang.jpg",
+      "desc": "주방과 뉴스룸 같은 일터의 로맨스를 통통 튀는 대사로 그려온 작가. 《파스타》와 《질투의 화신》이 대표작입니다.",
+      "birth": "",
+      "agency": "",
+      "debut": "2002년 KBS 드라마시티 《나의 가장 사랑스러운 적》",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2010,
+          "파스타",
+          "극본"
+        ],
+        [
+          2013,
+          "미스코리아",
+          "극본"
+        ],
+        [
+          2016,
+          "질투의 화신",
+          "극본"
+        ],
+        [
+          2018,
+          "기름진 멜로",
+          "극본"
+        ],
+        [
+          2025,
+          "별들에게 물어봐",
+          "극본"
+        ]
+      ]
+    },
+    {
+      "id": "lia-kim",
+      "name": "리아킴",
+      "gender": "female",
+      "role": "안무가 · 댄서",
+      "image": "assets/actor-lia-kim.jpg",
+      "desc": "원밀리언 댄스 스튜디오 공동창립자이자 수석 안무가. 트와이스와 선미 등 K팝 대표 안무를 만들었습니다.",
+      "birth": "1984년 5월 24일 · 전라북도 전주시",
+      "agency": "원밀리언 댄스 스튜디오",
+      "debut": "댄스 크루 위너스 활동",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2016,
+          "TT (트와이스)",
+          "안무"
+        ],
+        [
+          2016,
+          "너무너무너무 (아이오아이)",
+          "안무"
+        ],
+        [
+          2017,
+          "가시나 (선미)",
+          "안무"
+        ],
+        [
+          2023,
+          "스트릿 우먼 파이터 2",
+          "원밀리언 리더"
+        ]
+      ]
+    },
+    {
+      "id": "honey-j",
+      "name": "허니제이",
+      "gender": "female",
+      "role": "안무가 · 댄서",
+      "image": "assets/actor-honey-j.jpg",
+      "desc": "댄스 크루 홀리뱅의 리더. 《스트릿 우먼 파이터》 초대 우승을 이끌며 걸스힙합의 대표 얼굴이 됐습니다.",
+      "birth": "1987년 8월 26일 · 충청북도 청주시",
+      "agency": "홀리뱅",
+      "debut": "퍼플로우 활동",
+      "education": "백제예술대학교 실용댄스학과",
+      "body": "159cm, O형",
+      "works": [
+        [
+          2017,
+          "홀리뱅 결성",
+          "리더"
+        ],
+        [
+          2021,
+          "스트릿 우먼 파이터",
+          "홀리뱅 리더·우승"
+        ]
+      ]
+    },
+    {
+      "id": "monika-shin",
+      "name": "모니카",
+      "gender": "female",
+      "role": "안무가 · 댄서",
+      "image": "assets/actor-monika-shin.jpg",
+      "desc": "프라우드먼의 리더로 정교한 디렉팅과 카리스마를 보여주는 댄서. 스트릿 댄스를 공연 예술의 경지로 끌어올렸다는 평가를 받습니다.",
+      "birth": "1986년 6월 22일",
+      "agency": "프라우드먼",
+      "debut": "",
+      "education": "서경대학교 패션디자인학과",
+      "body": "",
+      "works": [
+        [
+          2021,
+          "스트릿 우먼 파이터",
+          "프라우드먼 리더"
+        ],
+        [
+          2021,
+          "RUN RUN",
+          "퍼포먼스"
+        ],
+        [
+          2023,
+          "프라우드먼 단독 콘서트",
+          "리더"
+        ]
+      ]
+    },
+    {
+      "id": "aiki",
+      "name": "아이키",
+      "gender": "female",
+      "role": "안무가 · 댄서",
+      "image": "assets/actor-aiki.jpg",
+      "desc": "훅(HOOK)의 리더이자 안무가. 밝은 에너지와 힙합·댄스스포츠를 넘나드는 스타일로 대중에게 사랑받습니다.",
+      "birth": "1989년 9월 7일 · 충청남도 당진시",
+      "agency": "에스팀",
+      "debut": "2019년 월드 오브 댄스 출연",
+      "education": "성신여자대학교 스포츠레저학과",
+      "body": "158cm",
+      "works": [
+        [
+          2020,
+          "DON'T TOUCH ME (환불원정대)",
+          "안무"
+        ],
+        [
+          2021,
+          "스트릿 우먼 파이터",
+          "훅 리더·준우승"
+        ]
+      ]
+    },
+    {
+      "id": "gabee",
+      "name": "가비",
+      "gender": "female",
+      "role": "안무가 · 댄서",
+      "image": "assets/actor-gabee.jpg",
+      "desc": "라치카의 리더로 청하 등 수많은 K팝 안무를 만든 안무가. 하이텐션의 입담으로도 방송에서 활약합니다.",
+      "birth": "1993년 11월 3일 · 경기도 수원시",
+      "agency": "그리고엔터테인먼트",
+      "debut": "",
+      "education": "한림연예예술고등학교 실용무용과, 서울예술대학교 공연학부 무용전공",
+      "body": "",
+      "works": [
+        [
+          2019,
+          "벌써 12시 (청하)",
+          "안무"
+        ],
+        [
+          2021,
+          "스트릿 우먼 파이터",
+          "라치카 리더"
+        ]
+      ]
+    },
+    {
+      "id": "noze",
+      "name": "노제",
+      "gender": "female",
+      "role": "안무가 · 댄서",
+      "image": "assets/actor-noze.jpg",
+      "desc": "웨이비(WAYB)의 리더. 《스트릿 우먼 파이터》의 Hey Mama 안무로 큰 화제를 모았습니다.",
+      "birth": "1996년 2월 12일 · 대전광역시",
+      "agency": "키다스엔터테인먼트",
+      "debut": "",
+      "education": "한림연예예술고등학교 실용무용과",
+      "body": "164cm, B형",
+      "works": [
+        [
+          2020,
+          "음 (Mmmh) (카이)",
+          "백업 댄서"
+        ],
+        [
+          2021,
+          "스트릿 우먼 파이터",
+          "웨이비 리더"
+        ]
+      ]
+    },
+    {
+      "id": "choi-so-ra-model",
+      "name": "최소라",
+      "gender": "female",
+      "role": "패션 모델",
+      "image": "assets/actor-choi-so-ra-model.jpg",
+      "desc": "세계 4대 컬렉션을 누비는 한국 대표 톱모델. 루이비통을 비롯한 럭셔리 브랜드 쇼의 단골 얼굴입니다.",
+      "birth": "1992년 9월 5일 · 경기도 부천시",
+      "agency": "고스트에이전시",
+      "debut": "2010년 F/W 서울패션위크 진태옥 컬렉션",
+      "education": "동덕여자대학교 모델과 중퇴",
+      "body": "179cm, A형",
+      "works": [
+        [
+          2012,
+          "도전! 수퍼모델 코리아 시즌3",
+          "우승"
+        ],
+        [
+          2014,
+          "루이비통 크루즈 쇼",
+          "모델"
+        ]
+      ]
+    },
+    {
+      "id": "anh-sung-jae",
+      "name": "안성재",
+      "gender": "male",
+      "role": "셰프",
+      "image": "assets/actor-anh-sung-jae.jpg",
+      "desc": "국내 유일 미쉐린 3스타 레스토랑 모수 서울의 오너 셰프. 《흑백요리사》 심사위원으로 대중에게도 널리 알려졌습니다.",
+      "birth": "1982년 · 서울특별시",
+      "agency": "모수 서울",
+      "debut": "",
+      "education": "르 꼬르동 블루 LA 캠퍼스",
+      "body": "",
+      "works": [
+        [
+          2017,
+          "모수 서울 오픈",
+          "오너 셰프"
+        ],
+        [
+          2024,
+          "흑백요리사: 요리 계급 전쟁",
+          "심사위원"
+        ]
+      ]
+    },
+    {
+      "id": "na-yoon-sun",
+      "name": "나윤선",
+      "gender": "female",
+      "role": "재즈 가수",
+      "image": "assets/actor-na-yoon-sun.jpg",
+      "desc": "프랑스와 한국을 오가며 세계 재즈 무대에서 활동하는 보컬리스트. 《지하철 1호선》으로 데뷔해 재즈의 길로 들어섰습니다.",
+      "birth": "1969년 8월 28일 · 서울특별시",
+      "agency": "",
+      "debut": "1994년 뮤지컬 《지하철 1호선》 옌볜 처녀 역",
+      "education": "건국대학교 불어불문학과, 프랑스 CIM 재즈스쿨",
+      "body": "",
+      "works": [
+        [
+          1994,
+          "지하철 1호선",
+          "옌볜 처녀"
+        ],
+        [
+          2001,
+          "Reflet",
+          "앨범"
+        ],
+        [
+          2010,
+          "Same Girl",
+          "앨범"
+        ],
+        [
+          2013,
+          "Lento",
+          "앨범"
+        ]
+      ]
+    },
+    {
+      "id": "woongsan",
+      "name": "웅산",
+      "gender": "female",
+      "role": "재즈 가수",
+      "image": "assets/actor-woongsan.jpg",
+      "desc": "법명 웅산을 예명으로 쓰는 재즈 보컬리스트. 한국과 일본을 오가며 블루스와 재즈를 노래해 왔습니다.",
+      "birth": "1973년 4월 18일 · 경상북도 문경시",
+      "agency": "",
+      "debut": "2003년 1집 《Love Letters》",
+      "education": "",
+      "body": "168cm",
+      "works": [
+        [
+          2003,
+          "Love Letters",
+          "앨범"
+        ],
+        [
+          2005,
+          "The Blues",
+          "앨범"
+        ],
+        [
+          2007,
+          "Yesterday",
+          "앨범"
+        ],
+        [
+          2010,
+          "Close Your Eyes",
+          "앨범"
+        ]
+      ]
+    },
+    {
+      "id": "eun-hee-kyung",
+      "name": "은희경",
+      "gender": "female",
+      "role": "소설가",
+      "image": "assets/actor-eun-hee-kyung.jpg",
+      "desc": "《새의 선물》로 문단에 이름을 알린 소설가. 냉소와 위트를 오가는 문체로 일상의 진실을 파고듭니다.",
+      "birth": "1959년 10월 27일 · 전라북도 고창군",
+      "agency": "",
+      "debut": "1995년 동아일보 신춘문예 중편 《이중주》 당선",
+      "education": "숙명여자대학교 국어국문학과, 연세대학교 대학원 국어국문학과",
+      "body": "",
+      "works": [
+        [
+          1995,
+          "새의 선물",
+          "장편소설"
+        ],
+        [
+          1996,
+          "타인에게 말 걸기",
+          "소설집"
+        ],
+        [
+          2021,
+          "빛의 과거",
+          "장편소설"
+        ]
+      ]
+    },
+    {
+      "id": "gong-ji-young",
+      "name": "공지영",
+      "gender": "female",
+      "role": "소설가",
+      "image": "assets/actor-gong-ji-young.jpg",
+      "desc": "시대의 아픔을 정면으로 다뤄온 소설가. 《우리들의 행복한 시간》과 《도가니》는 영화로도 큰 울림을 남겼습니다.",
+      "birth": "1963년 1월 31일 · 서울특별시",
+      "agency": "",
+      "debut": "1988년 중편 《동트는 새벽》",
+      "education": "연세대학교 영어영문학과",
+      "body": "",
+      "works": [
+        [
+          1993,
+          "무소의 뿔처럼 혼자서 가라",
+          "장편소설"
+        ],
+        [
+          2005,
+          "우리들의 행복한 시간",
+          "장편소설"
+        ],
+        [
+          2009,
+          "도가니",
+          "장편소설"
+        ]
+      ]
+    },
+    {
+      "id": "yi-mun-yol",
+      "name": "이문열",
+      "gender": "male",
+      "role": "소설가",
+      "image": "assets/actor-yi-mun-yol.jpg",
+      "desc": "《사람의 아들》과 《우리들의 일그러진 영웅》으로 한국 현대소설의 한 축을 이룬 작가입니다.",
+      "birth": "1948년 6월 24일 · 서울특별시 종로구",
+      "agency": "",
+      "debut": "1977년 대구매일신문 신춘문예 《나자레를 아십니까》 당선",
+      "education": "서울대학교 국어교육과 중퇴",
+      "body": "",
+      "works": [
+        [
+          1979,
+          "사람의 아들",
+          "중편소설"
+        ],
+        [
+          1981,
+          "젊은 날의 초상",
+          "장편소설"
+        ],
+        [
+          1987,
+          "우리들의 일그러진 영웅",
+          "중편소설"
+        ]
+      ]
+    },
+    {
+      "id": "oh-tae-seok",
+      "name": "오태석",
+      "gender": "male",
+      "role": "극작가 · 연출가",
+      "image": "assets/actor-oh-tae-seok.jpg",
+      "desc": "목화레퍼토리컴퍼니를 창단한 한국 연극의 거장. 전통 연희와 실험극을 결합한 독자적인 연극 세계를 구축했습니다.",
+      "birth": "1940년 10월 11일 · 충청남도 서천군",
+      "agency": "목화레퍼토리컴퍼니",
+      "debut": "1967년 희곡 《웨딩드레스》 조선일보 신춘문예 당선",
+      "education": "연세대학교 철학과",
+      "body": "",
+      "works": [
+        [
+          1974,
+          "태",
+          "작·연출"
+        ],
+        [
+          1976,
+          "춘풍의 처",
+          "작·연출"
+        ],
+        [
+          1984,
+          "아프리카",
+          "작·연출"
+        ]
+      ]
+    },
+    {
+      "id": "lee-youn-taek",
+      "name": "이윤택",
+      "gender": "male",
+      "role": "극작가 · 연출가",
+      "image": "assets/actor-lee-youn-taek.jpg",
+      "desc": "연희단거리패를 창단해 전통 연희를 현대 연극으로 재해석한 연출가. 《오구-죽음의 형식》이 대표작입니다.",
+      "birth": "1952년 7월 9일 · 부산광역시",
+      "agency": "",
+      "debut": "1979년 시인으로 데뷔",
+      "education": "한국방송통신대학교 초등교육과",
+      "body": "",
+      "works": [
+        [
+          1989,
+          "오구-죽음의 형식",
+          "작·연출"
+        ],
+        [
+          1989,
+          "시민K",
+          "연출"
+        ],
+        [
+          2003,
+          "오구",
+          "영화 감독·각본"
+        ]
+      ]
+    },
+    {
+      "id": "sohn-jin-chaek",
+      "name": "손진책",
+      "gender": "male",
+      "role": "연출가",
+      "image": "assets/actor-sohn-jin-chaek.jpg",
+      "desc": "극단 미추를 창단해 마당놀이를 연극 장르로 정착시킨 연출가. 전통 연희의 현대화에 앞장서 왔습니다.",
+      "birth": "1947년",
+      "agency": "극단 미추",
+      "debut": "1973년 《서울말뚝이》 연출 데뷔",
+      "education": "서라벌예술대학 연극과",
+      "body": "",
+      "works": [
+        [
+          1981,
+          "마당놀이 허생전",
+          "연출"
+        ],
+        [
+          1986,
+          "극단 미추 창단",
+          "대표"
+        ],
+        [
+          2002,
+          "한일월드컵 개막식",
+          "총연출"
+        ]
+      ]
+    },
+    {
+      "id": "kim-joo-won-ballerina",
+      "name": "김주원",
+      "gender": "female",
+      "role": "발레리나",
+      "image": "assets/actor-kim-joo-won-ballerina.jpg",
+      "desc": "국립발레단 수석무용수로 15년간 활동한 한국 대표 발레리나. 볼쇼이 발레학교 출신으로 드라마 발레에 강점을 보였습니다.",
+      "birth": "1977년 5월 8일 · 부산광역시",
+      "agency": "국립발레단",
+      "debut": "1998년 국립발레단 《해적》 주역 데뷔",
+      "education": "모스크바 국립 발레 아카데미 졸업",
+      "body": "166cm",
+      "works": [
+        [
+          1998,
+          "해적",
+          "메도라"
+        ],
+        [
+          2006,
+          "브누아 드 라 당스 최우수 여성무용수상",
+          "수상"
+        ]
+      ]
+    },
+    {
+      "id": "lip-j",
+      "name": "립제이",
+      "gender": "female",
+      "role": "안무가 · 댄서",
+      "image": "assets/actor-lip-j.jpg",
+      "desc": "왁킹을 대표하는 댄서로 프라우드먼의 주축 멤버. 팔과 몸의 선으로 만드는 날렵한 춤이 특징입니다.",
+      "birth": "1988년 7월 30일 · 인천광역시",
+      "agency": "프라우드먼",
+      "debut": "",
+      "education": "서울종합예술실용학교 방송안무과",
+      "body": "161cm",
+      "works": [
+        [
+          2021,
+          "스트릿 우먼 파이터",
+          "프라우드먼 멤버"
+        ],
+        [
+          2021,
+          "RUN RUN",
+          "퍼포먼스"
+        ]
+      ]
+    },
+    {
+      "id": "hyojin-choi",
+      "name": "효진초이",
+      "gender": "female",
+      "role": "안무가 · 댄서",
+      "image": "assets/actor-hyojin-choi.jpg",
+      "desc": "원밀리언 댄스 스튜디오 창립 멤버이자 안무가. 《스트릿 우먼 파이터》 원트의 리더로 국민 엄마라는 별명을 얻었습니다.",
+      "birth": "1992년 1월 20일 · 부산광역시",
+      "agency": "원밀리언 댄스 스튜디오",
+      "debut": "",
+      "education": "",
+      "body": "169cm, O형",
+      "works": [
+        [
+          2021,
+          "스트릿 우먼 파이터",
+          "원트 리더"
+        ],
+        [
+          2021,
+          "스트릿 댄스 걸스 파이터",
+          "멘토"
+        ]
+      ]
+    },
+    {
+      "id": "won-taein",
+      "name": "원태인",
+      "gender": "male",
+      "role": "야구 선수",
+      "image": "assets/actor-won-taein.jpg",
+      "desc": "삼성 라이온즈 토종 에이스 선발투수로 국가대표 마운드를 지켜왔다.",
+      "birth": "2000년 4월 6일 · 대구광역시",
+      "agency": "삼성 라이온즈",
+      "debut": "2019년 삼성 라이온즈",
+      "education": "경북고등학교",
+      "body": "183cm, 92kg",
+      "works": [
+        [
+          2019,
+          "삼성 라이온즈",
+          "투수"
+        ],
+        [
+          2021,
+          "도쿄 올림픽 야구",
+          "국가대표"
+        ],
+        [
+          2024,
+          "KBO 리그",
+          "다승왕"
         ]
       ]
     }
