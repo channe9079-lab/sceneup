@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612144100';
+  const SCENEUP_BUILD = '202612144200';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -140,6 +140,11 @@
     '씬업 공고':['Scene Up postings','scene upの募集'], '외부 공고':['External postings','外部の募集'],
     '배우 회원만 볼 수 있어요':['For actor members only','俳優会員のみ閲覧できます'],
     '원문에서 확인하기':['View original posting','元の投稿を見る'],
+    '내용 정리 보기':['View summary','内容のまとめを見る'], '외부 공고 내용 정리':['External posting summary','外部募集のまとめ'],
+    '← 외부 공고 목록으로':['← Back to external postings','← 外部募集一覧へ'], '원문으로 가기 ↗':['Go to original ↗','元の投稿へ ↗'],
+    '확인된 정보':['Confirmed information','確認済みの情報'], '원문에서 확인할 것':['Check in the original posting','元の投稿で確認すること'],
+    '다른 외부 공고':['Other external postings','他の外部募集'], '분야':['Category','分野'], '게시자':['Posted by','投稿者'],
+    '게시일':['Posted on','投稿日'], '출처':['Source','出典'], '씬업 확인일':['Checked by Scene Up','scene up確認日'],
     '배우로 회원가입':['Sign up as an actor','俳優として会員登録'],
     '＋ 배우 등록하기':['＋ Register as an actor','＋ 俳優登録'], '＋ 배우 등록':['＋ Register','＋ 俳優登録'],
     '＋ 배우 등록 신청하기':['＋ Apply as an actor','＋ 俳優登録を申請'], '배우 등록하기':['Register as an actor','俳優登録'],
@@ -390,7 +395,7 @@
     '검색 결과 전체 선택':['Select all results','検索結果をすべて選択'], '선택 해제':['Clear selection','選択を解除'],
     '작품 검색':['Search works','作品検索'], '다시 선택':['Choose again','選び直す'],
     '별점 선택':['Choose a rating','評価を選択'], '한줄평 (선택)':['One-line review (optional)','一言レビュー（任意）'],
-    '좌석 (선택)':['Seat (optional)','座席（任意）'], '관람 날짜':['Viewing date','観覧日'],
+    '좌석 (선택)':['Seat (optional)','座席（任意）'], '관람 날짜':['Viewing date','観覧日'], '관람 연도':['Viewing year','観覧年'], '관람 월':['Viewing month','観覧月'], '관람 일':['Viewing day','観覧日'],
     '은행명':['Bank','銀行名'], '계좌번호':['Account number','口座番号'], '예금주':['Account holder','口座名義'],
     '후원 정산 계좌':['Donation payout account','応援精算口座'], '후원 기능은 아직 준비 중입니다.':['Donations are coming soon.','応援機能はまだ準備中です。'],
     '관리자 페이지':['Admin page','管理者ページ'], '회원 관리':['Members','会員管理'], '배우 관리':['Actors','俳優管理'],
@@ -1140,13 +1145,17 @@
     applyLanguage(document.body);
   }
 
-  // ---------- 생년월일 연도/월/일 스크롤 선택 ----------
-  // 연도는 최근 연도부터 과거로 스크롤해 고르고, 값은 숨은 입력에 YYYY-MM-DD로 동기화합니다.
-  function birthdateSelectsHTML(id) {
-    return `<span class="birthdate-selects" data-birthdate-for="${id}">
-      <select class="field" id="${id}Year" aria-label="연도" autocomplete="bday-year"></select>
-      <select class="field" id="${id}Month" aria-label="월" autocomplete="bday-month"></select>
-      <select class="field" id="${id}Day" aria-label="일" autocomplete="bday-day"></select>
+  // ---------- 날짜 연도/월/일 드롭다운 선택 (생년월일·관람 날짜 공용) ----------
+  // 연도를 누르면 최근 연도부터 과거로 목록이 아래로 펼쳐져 고를 수 있고(월·일도 동일),
+  // 고른 값은 숨은 입력에 YYYY-MM-DD로 동기화합니다.
+  function birthdateSelectsHTML(id, kind) {
+    const watched = kind === 'watched';
+    const label = watched ? '관람 ' : '';
+    const auto = part => watched ? 'off' : `bday-${part}`;
+    return `<span class="birthdate-selects${watched ? ' date-selects' : ''}" data-birthdate-for="${id}">
+      <select class="field" id="${id}Year" aria-label="${label}연도" autocomplete="${auto('year')}"></select>
+      <select class="field" id="${id}Month" aria-label="${label}월" autocomplete="${auto('month')}"></select>
+      <select class="field" id="${id}Day" aria-label="${label}일" autocomplete="${auto('day')}"></select>
     </span>`;
   }
   function syncBirthdateSelects(id) {
@@ -1156,6 +1165,15 @@
     const day = document.getElementById(id + 'Day');
     if (!hidden || !year || !month || !day) return;
     const m = String(hidden.value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m && year.options.length && ![...year.options].some(o => o.value === m[1])) {
+      year.insertAdjacentHTML('beforeend', `<option value="${m[1]}">${m[1]}</option>`);
+    }
+    if (m && day.options.length) {
+      const last = new Date(Number(m[1]), Number(m[2]), 0).getDate();
+      day.innerHTML = '<option value="">일</option>'
+        + Array.from({length: last}, (_, i) => i + 1)
+          .map(d => `<option value="${d}">${d}</option>`).join('');
+    }
     year.value = m ? m[1] : '';
     month.value = m ? String(Number(m[2])) : '';
     day.value = m ? String(Number(m[3])) : '';
@@ -7502,7 +7520,7 @@
         `${show.year ? show.year + '년 ' : ''}${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + '에서 ' : ''}${show.isMovie?'상영이 끝난 작품입니다.':'공연이 끝난 작품입니다.'} 관람하셨다면 기록으로 남겨보세요.`,
         `This ${show.isMovie ? 'movie has finished its run' : 'show has ended'}${show.date ? ` (${show.date})` : ''}${show.venue ? ` at ${show.venue}` : ''}. If you saw it, save it as a viewing record.`,
         `${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + 'で' : ''}${show.isMovie ? '上映が終了した作品です。' : '公演が終了した作品です。'}観覧した場合は記録に残してみてください。`))}</p>
-      <div class="reserve-row"><input class="field" id="watchedDetailDate" type="date" aria-label="관람 날짜"><select class="field" id="watchedDetailRating" aria-label="별점"><option value="">별점 선택</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
+      <div class="reserve-row">${birthdateSelectsHTML('watchedDetailDate', 'watched')}<input id="watchedDetailDate" type="hidden"><select class="field" id="watchedDetailRating" aria-label="별점"><option value="">별점 선택</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
       <div class="detail-actions">
         <button class="btn btn-purple" id="watchedDetailBtn">관람 기록 등록</button>
         <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
@@ -7591,6 +7609,7 @@
         panel.hidden = panel.dataset.dailyCastPanel !== e.target.value;
       });
     });
+    bindBirthdateSelects($('#showOverlay'));
     bindComments(id);
     $$('[data-close-overlay]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click', () => {
       closeOneOverlay($('#showOverlay'));
@@ -7607,6 +7626,13 @@
       $$('[data-detail-fav]', $('#showOverlay')).forEach(b=>b.textContent = nowFav?'♥ 찜 취소':'♡ 찜하기');
     }));
     $('#watchedDetailBtn')?.addEventListener('click',()=>{
+      const dateParts = ['watchedDetailDateYear','watchedDetailDateMonth','watchedDetailDateDay']
+        .map(partId => document.getElementById(partId));
+      if (dateParts.some(sel => sel?.value) && dateParts.some(sel => !sel?.value)) {
+        toast('관람 날짜를 연도·월·일까지 모두 선택해주세요.');
+        dateParts.find(sel => !sel?.value)?.focus();
+        return;
+      }
       const saveWatched = () => {
         const list = watchedRecords();
         list.unshift({
@@ -12267,33 +12293,86 @@ ${parts}
   // 확인해 아래 배열을 교체하세요(확인일 함께 갱신). 자동 수집은 하지 않습니다.
   const EXTERNAL_AUDITIONS_CHECKED_AT = '2026-12-14';
   const EXTERNAL_AUDITIONS = [
-    {category:'뮤지컬', title:'(주)스파클링플래닛·드림어스에듀테인먼트 창작 교육뮤지컬 <YOUTH_FE...>', author:'김태준', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {category:'연극', title:'안양괴담 <수박등>에서 배우를 모집합니다!', author:'이보미', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {category:'뮤지컬', title:'뮤지컬 [고양이 해결사 깜냥] 배우 모집', author:'이석호', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {category:'연극', title:'<아이가온다>초연/전배역모집', author:'홍그라운드', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {category:'연극', title:'2027 극단 이리떼고찰소 신입단원 모집 예고', author:'이리떼고찰소', postedAt:'2026-12-13', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {category:'연극', title:'셰익스피어 로망스 비희극 <두 귀족 친척> 남.여 주/조연 포함 모든 배...', author:'estc', postedAt:'2026-12-13', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {category:'뮤지컬', title:'뮤직드라마 <삐삐> 시즌3 배우 모집합니다.', author:'이몽춘', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {category:'연극', title:'2027 연극 <맨 끝줄 소년> 오디션 공고', author:'아리', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {category:'단원', title:'2027 극단 야간비행 신입단원을 모집합니다.', author:'야간비행', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'}
+    {id:'otr-1', category:'뮤지컬', title:'(주)스파클링플래닛·드림어스에듀테인먼트 창작 교육뮤지컬 <YOUTH_FE...>', author:'김태준', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {id:'otr-2', category:'연극', title:'안양괴담 <수박등>에서 배우를 모집합니다!', author:'이보미', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {id:'otr-3', category:'뮤지컬', title:'뮤지컬 [고양이 해결사 깜냥] 배우 모집', author:'이석호', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {id:'otr-4', category:'연극', title:'<아이가온다>초연/전배역모집', author:'홍그라운드', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {id:'otr-5', category:'연극', title:'2027 극단 이리떼고찰소 신입단원 모집 예고', author:'이리떼고찰소', postedAt:'2026-12-13', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {id:'otr-6', category:'연극', title:'셰익스피어 로망스 비희극 <두 귀족 친척> 남.여 주/조연 포함 모든 배...', author:'estc', postedAt:'2026-12-13', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {id:'otr-7', category:'뮤지컬', title:'뮤직드라마 <삐삐> 시즌3 배우 모집합니다.', author:'이몽춘', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {id:'otr-8', category:'연극', title:'2027 연극 <맨 끝줄 소년> 오디션 공고', author:'아리', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
+    {id:'otr-9', category:'단원', title:'2027 극단 야간비행 신입단원을 모집합니다.', author:'야간비행', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'}
   ];
   let auditionTab = 'sceneup';
+  // 외부 공고 상세: #external-<id> 해시로 열립니다. 목록(#external)으로 돌아갈 수 있어요.
+  function auditionExternalDetailPost() {
+    const match = location.hash.match(/^#external-(.+)$/);
+    if (!match) return null;
+    return EXTERNAL_AUDITIONS.find(post => post.id === match[1]) || null;
+  }
   function externalAuditionListHTML() {
     if (!EXTERNAL_AUDITIONS.length)
       return '<div class="empty-state"><p>아직 등록된 외부 오디션 공고가 없어요.</p></div>';
-    return `<p class="panel-note">외부 사이트에서 ${esc(EXTERNAL_AUDITIONS_CHECKED_AT)}에 확인한 공고예요. 마감일·지원 방법 등 자세한 내용은 원문에서 꼭 확인하세요.</p>
+    return `<p class="panel-note">외부 사이트에서 ${esc(EXTERNAL_AUDITIONS_CHECKED_AT)}에 확인한 공고예요. 공고를 누르면 확인된 내용을 먼저 정리해서 보여드리고, 원문으로 가는 버튼도 함께 있어요.</p>
       <div class="casting-list">${EXTERNAL_AUDITIONS.map(post => `
         <article class="casting-card audition-external-card">
           <div class="casting-card-head">
             <span class="badge">${esc(post.category || '외부 공고')}</span>
             <span class="casting-deadline">${esc(post.postedAt || '')} 게시</span>
           </div>
-          <h3>${esc(post.title)}</h3>
+          <h3><a class="audition-external-title" href="#external-${esc(post.id)}">${esc(post.title)}</a></h3>
           <p class="casting-meta">${esc([post.author, post.source].filter(Boolean).join(' · '))}</p>
           <div class="casting-actions">
-            <a class="btn btn-small btn-purple" href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">원문에서 확인하기</a>
+            <a class="btn btn-small btn-purple" href="#external-${esc(post.id)}">내용 정리 보기</a>
           </div>
         </article>`).join('')}</div>`;
+  }
+  // 확인된 정보만 정리합니다. 마감일·배역·지원 방법처럼 확인 안 된 내용은
+  // 지어내지 않고 "원문에서 확인할 것"으로 안내만 합니다.
+  function externalAuditionDetailHTML(post) {
+    const titleTruncated = /\.\.\.$|…$/.test(post.title || '');
+    let sourceHomeOnly = false;
+    try { sourceHomeOnly = new URL(post.url).pathname === '/'; } catch (e) { sourceHomeOnly = false; }
+    const rows = [
+      ['분야', post.category],
+      ['게시자', post.author],
+      ['게시일', post.postedAt],
+      ['출처', post.source],
+      ['씬업 확인일', EXTERNAL_AUDITIONS_CHECKED_AT]
+    ].filter(([, value]) => value);
+    const others = EXTERNAL_AUDITIONS.filter(item => item.id !== post.id).slice(0, 3);
+    return `
+      <button class="btn btn-small btn-ghost audition-back-btn" type="button" id="auditionExternalBack">← 외부 공고 목록으로</button>
+      <article class="audition-detail">
+        <div class="casting-card-head">
+          <span class="badge">${esc(post.category || '외부 공고')}</span>
+          <span class="casting-deadline">${esc(post.postedAt || '')} 게시</span>
+        </div>
+        <h3 class="audition-detail-title">${esc(post.title)}</h3>
+        ${titleTruncated ? '<p class="panel-note">제목이 출처 목록에서 잘려 표시됐어요. 전체 제목은 원문에서 확인하세요.</p>' : ''}
+        <h4>확인된 정보</h4>
+        <dl class="audition-detail-grid">
+          ${rows.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}
+        </dl>
+        <h4>원문에서 확인할 것</h4>
+        <ul class="audition-detail-checklist">
+          <li>모집 배역과 지원 자격</li>
+          <li>지원 마감일과 오디션 일정</li>
+          <li>지원 방법과 제출 자료</li>
+          <li>연습·공연 일정과 장소</li>
+        </ul>
+        <p class="panel-note">위 내용은 아직 씬업에서 확인하지 못했어요. 지원 전에 원문에서 꼭 확인하세요.${sourceHomeOnly ? ' 원문 개별 주소가 확인되지 않아 출처 사이트로 이동해요.' : ''}</p>
+        <div class="casting-actions">
+          <a class="btn btn-purple" href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">원문으로 가기 ↗</a>
+        </div>
+      </article>
+      ${others.length ? `<h4 class="audition-others-title">다른 외부 공고</h4>
+      <div class="audition-others">${others.map(item => `
+        <a class="audition-other-card" href="#external-${esc(item.id)}">
+          <span class="badge">${esc(item.category || '외부 공고')}</span>
+          <strong>${esc(item.title)}</strong>
+          <small>${esc([item.author, item.postedAt ? item.postedAt + ' 게시' : ''].filter(Boolean).join(' · '))}</small>
+        </a>`).join('')}</div>` : ''}`;
   }
   async function renderAuditionPage() {
     const root = $('#auditionRoot'); if (!root) return;
@@ -12319,23 +12398,31 @@ ${parts}
       applyLanguage(root);
       return;
     }
+    const externalDetail = auditionExternalDetailPost();
+    if (externalDetail || location.hash === '#external' || location.hash.startsWith('#external-')) auditionTab = 'external';
     root.innerHTML = `
       <div class="community-tabs audition-tabs" role="tablist" aria-label="오디션 공고 분류">
         <button type="button" role="tab" data-audition-tab="sceneup" class="${auditionTab === 'sceneup' ? 'active' : ''}" aria-selected="${auditionTab === 'sceneup'}">씬업 공고</button>
         <button type="button" role="tab" data-audition-tab="external" class="${auditionTab === 'external' ? 'active' : ''}" aria-selected="${auditionTab === 'external'}">외부 공고</button>
       </div>
       <section class="panel"><div class="panel-head"><div><p class="eyebrow">Audition</p>
-        <h2>${auditionTab === 'sceneup' ? '씬업 공고' : '외부 공고'}</h2></div></div>
-        <p class="panel-note">${auditionTab === 'sceneup'
+        <h2>${externalDetail ? '외부 공고 내용 정리' : auditionTab === 'sceneup' ? '씬업 공고' : '외부 공고'}</h2></div></div>
+        ${externalDetail ? '' : `<p class="panel-note">${auditionTab === 'sceneup'
           ? '씬업 제작사가 올린 배우 모집 공고예요. 내 프로필과 맞는 공고가 위에 먼저 나와요.'
-          : '씬업 밖 외부 사이트의 오디션 공고예요. 지원은 원문에서 진행해주세요.'}</p>
-        <div id="auditionListArea">${auditionTab === 'sceneup' ? castingListHTML() : externalAuditionListHTML()}</div>
+          : '씬업 밖 외부 사이트의 오디션 공고예요. 공고를 누르면 내용을 먼저 정리해서 보여드려요.'}</p>`}
+        <div id="auditionListArea">${externalDetail ? externalAuditionDetailHTML(externalDetail) : auditionTab === 'sceneup' ? castingListHTML() : externalAuditionListHTML()}</div>
       </section>
       <div id="auditionChatArea">${socialState.chatWith && socialState.chatFor === dbUserId() ? chatBoxHTML() : ''}</div>`;
     $$('[data-audition-tab]', root).forEach(btn => btn.addEventListener('click', () => {
       auditionTab = btn.dataset.auditionTab;
+      history.pushState(null, '', auditionTab === 'external' ? '#external' : location.pathname + location.search);
       renderAuditionPage();
     }));
+    $('#auditionExternalBack', root)?.addEventListener('click', () => {
+      auditionTab = 'external';
+      history.pushState(null, '', '#external');
+      renderAuditionPage();
+    });
     const area = $('#auditionListArea', root);
     if (area && auditionTab === 'sceneup') bindCasting(area, renderAuditionPage);
     if (socialState.chatWith && socialState.chatFor === dbUserId()) bindChatBox(root);
@@ -12959,11 +13046,25 @@ ${parts}
 
   // ---------- 씬업 여권 (관람 기록 스탬프) ----------
   function passportRecords() {
-    return [
+    // 관람 기록과 관람 완료 예매가 같은 작품을 가리키면 스탬프 하나로 합칩니다.
+    // 시즌이 달라 작품 항목이 따로 있어도 제목·유형이 같으면 같은 작품으로 봅니다.
+    const byWork = new Map();
+    [
       ...watchedRecords().map(r => ({...r})),
       ...reservations().filter(r => r.status === '관람 완료')
         .map(r => ({id:r.id, workId:r.showId, date:r.date}))
-    ].filter(r => workById(r.workId))
+    ].filter(r => workById(r.workId)).forEach(r => {
+      const work = workById(r.workId);
+      const key = `${String(work.title || '').trim()}|${work.type || ''}`;
+      const prev = byWork.get(key);
+      if (!prev) { byWork.set(key, {...r, count:1}); return; }
+      prev.count += 1;
+      // 날짜가 있는 기록, 그중 가장 최근 관람을 대표 스탬프로 남깁니다.
+      if (String(r.date || '') > String(prev.date || '')) {
+        byWork.set(key, {...r, count:prev.count});
+      }
+    });
+    return [...byWork.values()]
       .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   }
   function passportHTML(user) {
@@ -12991,7 +13092,7 @@ ${parts}
         <span class="passport-stamp-top">SCENE UP</span>
         <strong class="passport-stamp-title">${esc(work.title)}</strong>
         <span class="passport-stamp-meta">${esc(work.type)} · ${esc(genre.name)}</span>
-        <span class="passport-stamp-date">${esc(record.date || '')}</span>
+        <span class="passport-stamp-date">${esc([record.date || '', record.count > 1 ? `${record.count}회 관람` : ''].filter(Boolean).join(' · '))}</span>
       </button>`;
     };
     const account = normalizeAccount(user || {});
@@ -13059,7 +13160,7 @@ ${parts}
         <p class="passport-book-hint">여권을 누르면 가로로 돌아가며 개인정보 페이지가 열려요. 다시 누르면 표지로 돌아갑니다.</p>
       </div>
       ${typeSummary ? `<div class="passport-type-summary">${typeSummary}</div>` : ''}
-      <p class="panel-note">스탬프 찍는 법: 왼쪽 메뉴 나의 관람에서 관람 기록에 본 작품을 남기거나, 예매 내역이 관람 완료되면 여권에 도장처럼 하나씩 찍혀요. 같은 작품을 또 보면 스탬프도 또 찍힙니다. 스탬프를 누르면 작품 상세로 이동합니다.</p>
+      <p class="panel-note">스탬프 찍는 법: 왼쪽 메뉴 나의 관람에서 관람 기록에 본 작품을 남기거나, 예매 내역이 관람 완료되면 여권에 도장처럼 하나씩 찍혀요. 같은 작품은 스탬프 하나로 합쳐지고, 여러 번 봤으면 횟수가 함께 표시돼요. 스탬프를 누르면 작품 상세로 이동합니다.</p>
       ${records.length
         ? `<div class="passport-stamp-grid">${records.map(stampHTML).join('')}</div>`
         : `<div class="passport-empty">
@@ -13267,7 +13368,7 @@ ${parts}
       }
       filled.push('작품');
     }
-    if (parsed.date && $('#watchedDate')) { $('#watchedDate').value = parsed.date; filled.push('날짜'); }
+    if (parsed.date && $('#watchedDate')) { $('#watchedDate').value = parsed.date; syncBirthdateSelects('watchedDate'); filled.push('날짜'); }
     if (parsed.venue && $('#watchedVenue')) { $('#watchedVenue').value = parsed.venue; filled.push('공연장'); }
     if (parsed.seat && $('#watchedSeat')) { $('#watchedSeat').value = parsed.seat; filled.push('좌석'); }
     return filled;
@@ -14138,7 +14239,7 @@ ${parts}
           <form class="watched-form" id="watchedForm">
             <div class="watched-form-grid">
               <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록')}</div>
-              <label class="form-field"><span>관람 날짜</span><input class="field" id="watchedDate" type="date" value="${new Date().toISOString().slice(0,10)}" required></label>
+              <div class="form-field"><span>관람 날짜</span>${birthdateSelectsHTML('watchedDate', 'watched')}<input id="watchedDate" type="hidden" value="${new Date().toISOString().slice(0,10)}"></div>
               <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" placeholder="예: 블루스퀘어 우리은행홀"></label>
             </div>
             <div class="watched-form-grid second">
@@ -14341,6 +14442,7 @@ ${parts}
       }
     });
     bindWorkPicker(root, 'review');
+    bindBirthdateSelects(root);
     $('#watchedVenue')?.addEventListener('input', e => { e.target.dataset.auto = '0'; });
     bindTicketOcr(root);
     $('#watchedForm')?.addEventListener('submit', e => {
@@ -14348,6 +14450,12 @@ ${parts}
       if (e.target.dataset.submitting) return;
       const work = workById($('#watchedWork').value);
       if (!work) { toast('작품을 검색해서 목록에서 선택해주세요.'); $('#watchedWorkSearch')?.focus(); return; }
+      if (!$('#watchedDate').value) {
+        toast('관람 날짜를 연도·월·일까지 모두 선택해주세요.');
+        ['watchedDateYear','watchedDateMonth','watchedDateDay']
+          .map(partId => document.getElementById(partId)).find(sel => !sel?.value)?.focus();
+        return;
+      }
       e.target.dataset.submitting = '1';
       const list = watchedRecords();
       list.unshift({
@@ -24399,6 +24507,7 @@ function aiCurrentAnswer(raw, q) {
       if(page==='genres' && DATA.genres.find(g=>g.id===id)) selectGenre(id,false);
       if(page==='actors' && actorById(id)) selectActor(id,false);
       if(page==='community' && !['form','groupForm','groupPostForm'].includes(communityState.view)) renderCommunity();
+      if(page==='audition' && (id==='external' || id.startsWith('external-'))) { renderAuditionPage(); window.scrollTo({top:0}); }
     });
     safeRender('language', () => applyLanguage(document.body));
     safeRender('analytics', initAnalytics);
