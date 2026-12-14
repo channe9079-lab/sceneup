@@ -3561,5 +3561,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "seoul-spring-2023": {
   "gallery": [{"src": "assets/gallery-seoul-spring-2023-1.jpg", "caption": "반란군과 맞서기 위해 한밤중 서울 거리에 선 이태신과 진압군 장병들의 모습이에요."}, {"src": "assets/gallery-seoul-spring-2023-2.jpg", "caption": "복도를 걸어오는 전두광의 단호한 표정이 긴장감을 자아내는 장면이에요."}, {"src": "assets/gallery-seoul-spring-2023-3.jpg", "caption": "작전 지도 앞에 선 이태신이 장병들과 함께 반란 진압을 논의하는 장면이에요."}]
+ },
+ "inside-men-2015": {
+  "gallery": [{"src": "assets/gallery-inside-men-2015-1.jpg", "caption": "긴 머리의 안상구가 어두운 실내에서 옆 사람을 노려보는 장면이에요."}, {"src": "assets/gallery-inside-men-2015-2.jpg", "caption": "붉은 정장의 안상구가 부하들과 좁은 골목을 걸어오는 장면이에요."}, {"src": "assets/gallery-inside-men-2015-3.jpg", "caption": "검사 우장훈과 수감복 차림의 안상구가 조사실에서 마주 앉은 장면이에요."}]
+ },
+ "sunny-2011": {
+  "gallery": [{"src": "assets/gallery-sunny-2011-1.jpg", "caption": "두 소녀가 침대에 엎드려 라디오와 턴테이블을 들여다보는 장면이에요."}, {"src": "assets/gallery-sunny-2011-2.jpg", "caption": "칠공주 멤버들이 흰 셔츠 차림으로 교실 창가에 모여 웃는 장면이에요."}, {"src": "assets/gallery-sunny-2011-3.jpg", "caption": "칠공주 멤버들이 거실에서 각자 개성 있는 옷차림으로 춤추는 장면이에요."}]
+ },
+ "miracle-cell7-2013": {
+  "gallery": [{"src": "assets/gallery-miracle-cell7-2013-1.jpg", "caption": "용구와 예승이 이불 속에 나란히 누워 마주 보는 장면이에요."}, {"src": "assets/gallery-miracle-cell7-2013-2.jpg", "caption": "7번방 재소자들이 방 안에 둘러앉아 종이를 바라보는 장면이에요."}, {"src": "assets/gallery-miracle-cell7-2013-3.jpg", "caption": "예승이 출근하는 용구의 바짓단을 잡아주는 장면이에요."}]
+ },
+ "tazza-2006": {
+  "gallery": [{"src": "assets/gallery-tazza-2006-1.jpg", "caption": "고니와 고광렬이 돈이 깔린 도박판에서 웃음을 터뜨리는 장면이에요."}, {"src": "assets/gallery-tazza-2006-2.jpg", "caption": "정 마담이 책상에 기대어 여유롭게 앉아 있는 장면이에요."}, {"src": "assets/gallery-tazza-2006-3.jpg", "caption": "아귀가 칩이 쌓인 도박 테이블 앞에 앉아 있는 장면이에요."}]
+ },
+ "nameless-gangster-2012": {
+  "gallery": [{"src": "assets/gallery-nameless-gangster-2012-1.jpg", "caption": "최익현과 최형배가 조직원들과 함께 어두운 실내로 들어서는 장면이에요."}, {"src": "assets/gallery-nameless-gangster-2012-2.jpg", "caption": "정장 차림의 일행이 극장 좌석 사이 통로를 걸어 나오는 장면이에요."}, {"src": "assets/gallery-nameless-gangster-2012-3.jpg", "caption": "선글라스를 쓴 최형배가 차창 밖으로 몸을 내밀고 바라보는 장면이에요."}]
+ },
+ "the-host-2006": {
+  "gallery": [{"src": "assets/gallery-the-host-2006-1.jpg", "caption": "강두가 현서의 손을 잡고 한강변을 달아나는 장면이에요."}, {"src": "assets/gallery-the-host-2006-2.jpg", "caption": "괴물이 트럭 사이에서 사람을 입에 문 채 달려가는 장면이에요."}, {"src": "assets/gallery-the-host-2006-3.jpg", "caption": "강두가 긴 막대를 들고 괴물과 맞서는 장면이에요."}]
  }
 };
