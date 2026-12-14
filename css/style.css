@@ -3810,3 +3810,22 @@ img{max-width:100%}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* ---------- 모바일 스와이프 페이지 이동 (2026-12-14) ---------- */
+.swipe-nav-hint{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));
+  transform:translate(-50%,10px);z-index:90;padding:9px 16px;border-radius:999px;
+  background:rgba(28,24,44,.88);border:1px solid rgba(216,180,254,.45);color:#f3eaff;
+  font-size:14px;font-weight:700;letter-spacing:-.01em;pointer-events:none;opacity:0;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:opacity .18s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+.swipe-nav-hint.show{opacity:1;transform:translate(-50%,0)}
+@keyframes swipeEnterNext{from{transform:translate3d(38px,0,0);opacity:.35}
+  to{transform:translate3d(0,0,0);opacity:1}}
+@keyframes swipeEnterPrev{from{transform:translate3d(-38px,0,0);opacity:.35}
+  to{transform:translate3d(0,0,0);opacity:1}}
+main.swipe-enter-next{animation:swipeEnterNext .34s cubic-bezier(.22,1,.36,1) both}
+main.swipe-enter-prev{animation:swipeEnterPrev .34s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){
+  main.swipe-enter-next,main.swipe-enter-prev{animation:none}
+  .swipe-nav-hint{transition:none}
+}
