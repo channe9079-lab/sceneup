@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612150400';
+  const SCENEUP_BUILD = '202612150500';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -16488,7 +16488,8 @@ ${parts}
       if (cond.status && workStatus(work) !== cond.status) return false;
       if (cond.year && workYear(work) !== cond.year) return false;
       if ((cond.date || cond.month) && !aiWorkMatchesDate(work, cond)) return false;
-      if (cond.region && aiWorkRegion(work) !== cond.region) return false;
+      if (cond.region && aiWorkRegion(work) !== cond.region
+        && !(cond.region === '경기' && ['경기', '성남', '수원', '고양'].includes(aiWorkRegion(work)))) return false;
       if (cond.venue && !(work.venue || '').startsWith(cond.venue.split(' ')[0])) return false;
       if (cond.actorName && !castingNames(work).includes(cond.actorName)) return false;
       const price = aiMinPrice(work);
@@ -22507,6 +22508,19 @@ ${parts}
     if (negRegion && /공연|작품|뮤지컬|연극|볼|추천/.test(q) && !work) {
       const excluded = negRegion[1];
       const isDaehakro = /대학로|혜화/.test(excluded);
+      // "서울 말고 경기 공연"처럼 뒤에 원하는 지역이 있으면 그 지역만 골라줍니다.
+      const wanted = (q.slice(negRegion.index + negRegion[0].length)
+        .match(/(서울|부산|대구|인천|광주|대전|울산|세종|제주|성남|수원|고양|경기)/) || [])[1];
+      const inRegion = (w, region) => region === '경기'
+        ? ['경기', '성남', '수원', '고양'].includes(aiWorkRegion(w))
+        : aiWorkRegion(w) === region;
+      if (wanted && wanted !== excluded) {
+        const wantedPool = byRank(live().filter(w => !w.isMovie && w.venue && inRegion(w, wanted)));
+        if (wantedPool.length) return {text: `${excluded} 말고 ${wanted} 쪽 작품으로 골라봤어요. ${wanted} 쪽 공연장으로 등록된 작품이에요.`,
+          cards: wantedPool.slice(0, 6).map(w => aiWorkCard(w, `${w.venue || ''}`)), chips: ['이번 주말 공연', '5만원 이하 공연']};
+        return {text: `${wanted} 쪽으로 등록된 공연이 지금은 없어요. 씬업 등록 공연장은 대부분 서울 쪽이라, 다른 지역명을 말해주면 그쪽으로 찾아볼게요.`,
+          cards: [], chips: ['부산 공연', '이번 주말 공연']};
+      }
       const pool = byRank(live().filter(w => !w.isMovie && w.venue
         && (isDaehakro ? !/대학로|혜화/.test(w.venue)
           : excluded === '강남' || excluded === '홍대' ? !String(w.venue).includes(excluded)
@@ -22588,6 +22602,55 @@ ${parts}
         return start && start <= target && (!end || end >= target);
       }));
       const label = `${target.getMonth() + 1}월 ${target.getDate()}일 ${targetDow === 6 ? '토요일' : '일요일'}`;
+      // "토요일 저녁 7시 이후"처럼 시작 시각 조건이 있으면 일정표의 그 요일 회차로 거릅니다.
+      const timeM = q.match(/(\d{1,2})\s*시\s*(이후|부터)/);
+      let minHour = 0;
+      if (timeM) {
+        minHour = Number(timeM[1]);
+        const beforeTime = q.slice(Math.max(0, timeM.index - 4), timeM.index);
+        if (minHour < 12 && !/오전|아침/.test(beforeTime)) minHour += 12;
+      } else if (/저녁|밤/.test(q)) minHour = 17;
+      if (minHour && pool.length) {
+        const dayChar = targetDow === 6 ? '토' : '일';
+        const dayTimes = schedule => {
+          const text = String(schedule || '').replace(/\([^)]*\)/g, '').replace(/단,.*$/, '');
+          const order = '월화수목금토일';
+          let days = [], seenTime = false, prevEnd = 0;
+          const times = [];
+          const re = /(평일|주말|공휴일|[월화수목금토일])(?:요일)?|(\d{1,2})(?::(\d{2})|시\s*(\d{1,2})?\s*분?)/g;
+          let m;
+          while ((m = re.exec(text))) {
+            if (m[1]) {
+              if (seenTime) { days = []; seenTime = false; }
+              const between = text.slice(prevEnd, m.index);
+              if (m[1] === '평일') days.push(...'월화수목금');
+              else if (m[1] === '주말') days.push('토', '일');
+              else if (m[1] === '공휴일') days.push('공');
+              else if (/[~\-]/.test(between) && days.length) {
+                const a = order.indexOf(days[days.length - 1]), b = order.indexOf(m[1]);
+                for (let i = a + 1; i <= b; i++) days.push(order[i]);
+              } else days.push(m[1]);
+            } else {
+              seenTime = true;
+              let hour = Number(m[2]);
+              const minute = Number(m[3] || m[4] || 0);
+              if (hour >= 1 && hour <= 9) hour += 12;
+              if (days.includes(dayChar)) times.push(hour + minute / 60);
+            }
+            prevEnd = re.lastIndex;
+          }
+          return times;
+        };
+        const timed = pool.filter(w => dayTimes((SHOW_INFO[w.id] || {}).schedule)
+          .some(t => t >= minHour));
+        const hourLabel = `${minHour >= 17 ? '저녁' : '오후'} ${minHour > 12 ? minHour - 12 : minHour}시 이후`;
+        if (timed.length) return {text: `${label} ${hourLabel} 회차가 등록된 작품으로 골라봤어요. 일정표에 적힌 회차 기준이라, 정확한 잔여석은 예매처에서 확인해줘요.`,
+          cards: timed.slice(0, 6).map(w => aiWorkCard(w, (SHOW_INFO[w.id] || {}).schedule || aiReasonNote(w))),
+          chips: ['이번 주말 공연', '5만원 이하 공연']};
+        return {text: `${label} ${hourLabel} 회차가 등록된 작품은 찾지 못했어요. 회차 시간이 등록되지 않은 작품이 많아서, 대신 그날 볼 수 있는 작품부터 보여드릴게요.`,
+          cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+          chips: ['이번 주말 공연', '5만원 이하 공연']};
+      }
       if (pool.length) return {text: `${label}에 볼 수 있는 작품으로 골라봤어요. 회차 시간은 예매처에서 확인해줘요.`,
         cards: pool.slice(0, 6).map(w => aiWorkCard(w, aiReasonNote(w))),
         chips: ['이번 주말 공연', '5만원 이하 공연']};
@@ -22597,10 +22660,25 @@ ${parts}
     // 유사작: "레베카처럼 슬픈 뮤지컬", "시카고 비슷한 작품"
     if (work && /비슷한|처럼|같은\s*(분위기|느낌|장르)|유사한/.test(q)
         && /추천|작품|공연|뮤지컬|연극|영화|볼|뭐|있/.test(q)) {
+      // "레베카랑 비슷한 영화"처럼 다른 유형을 원하면 그 유형 안에서 골라줍니다.
+      const wantType = (q.match(/비슷한\s*(영화|뮤지컬|연극)/) || [])[1] || '';
+      if (wantType && wantType !== work.type) {
+        const typed = live().filter(w => w.id !== work.id && w.type === wantType)
+          .sort((a, b) => {
+            const score = w => (w.genre === work.genre ? 2 : 0)
+              + (w.subGenre || []).filter(x => (work.subGenre || []).includes(x)).length;
+            return score(b) - score(a) || (a.rank || 99) - (b.rank || 99);
+          });
+        if (typed.length) return {text: `'${work.title}'와 장르·분위기가 비슷한 ${wantType}${wantType === '연극' ? '으로' : '로'} 골라봤어요.`,
+          cards: typed.slice(0, 6).map(w => aiWorkCard(w, '비슷한 분위기')),
+          chips: [`${work.title} 얼마야`, '이번 주말 공연']};
+        return {text: `'${work.title}'와 비슷한 ${wantType}로 등록된 작품을 찾지 못했어요.`,
+          cards: [], chips: ['이번 주말 공연']};
+      }
       const pool = byRank(live().filter(w => w.id !== work.id
         && w.genre === work.genre && w.type === work.type));
       const fallback = pool.length ? pool : byRank(live().filter(w => w.id !== work.id && w.genre === work.genre));
-      if (fallback.length) return {text: `'${work.title}'와 같은 ${genreById(work.genre).name} ${work.type} 중에서 골라봤어요. 분위기가 비슷한 쪽이에요.`,
+      if (fallback.length) return {text: `'${work.title}'이랑 비슷한 분위기예요. '${work.title}'와 같은 ${genreById(work.genre).name} ${work.type} 중에서 골라봤어요.`,
         cards: fallback.slice(0, 6).map(w => aiWorkCard(w, aiReasonNote(w))),
         chips: [`${work.title} 얼마야`, '이번 주말 공연']};
     }
@@ -22618,7 +22696,9 @@ ${parts}
         const note = w => /싼|저렴/.test(q) && aiMinPrice(w) ? `최저가 ${won(aiMinPrice(w))}`
           : /평점/.test(q) && aiWorkRating(w) ? `평점 ${aiWorkRating(w).toFixed(1)}`
           : aiReasonNote(w);
-        return {text: `${actor.name} 배우 출연작 중 지금 볼 수 있는 작품을 ${/싼|저렴/.test(q) ? '저렴한' : /평점/.test(q) ? '평점 높은' : '인기'} 순서로 놓아봤어요.`,
+        const cheapestLead = /싼|저렴/.test(q) && aiMinPrice(list[0])
+          ? ` ${actor.name} 배우 최저가가 가장 낮은 작품은 '${list[0].title}'이에요 (최저가 ${won(aiMinPrice(list[0]))}).` : '';
+        return {text: `${actor.name} 배우 출연작 중 지금 볼 수 있는 작품을 ${/싼|저렴/.test(q) ? '저렴한' : /평점/.test(q) ? '평점 높은' : '인기'} 순서로 놓아봤어요.${cheapestLead}`,
           cards: list.slice(0, 6).map(w => aiWorkCard(w, note(w))),
           chips: [`${actor.name} 출연작`, '이번 주말 공연']};
       }
@@ -22627,7 +22707,8 @@ ${parts}
     }
     // 할인 적용 예시 금액: "시카고 할인 받으면 얼마"
     if (work && /할인/.test(q) && /받으면|적용하면|하면\s*얼마|얼마/.test(q)
-        && !/제일|가장|최대/.test(q)) {
+        && !/제일|가장|최대/.test(q)
+        && !/(\d{1,2})\s*%\s*(할인|적용)|반값|학생|초중고|청소년/.test(q)) {
       const discounts = ((SHOW_INFO[work.id] || {}).discounts || []).map(d => String(d.name || d));
       const pct = Math.max(0, ...discounts.flatMap(d => [...d.matchAll(/(\d+)\s*%/g)].map(m => Number(m[1]))));
       const min = aiMinPrice(work);
@@ -22644,6 +22725,17 @@ ${parts}
       const type = /\bmusical\b/.test(q) ? '뮤지컬' : /\bplay\b/.test(q) ? '연극' : '';
       let pool = live().filter(w => !w.isMovie && (!type || w.type === type));
       if (/\bseoul\b/.test(q)) pool = pool.filter(w => aiWorkRegion(w) === '서울');
+      const thisWeekend = /\bthis weekend\b|\bweekend\b/.test(q);
+      if (thisWeekend) {
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const sat = new Date(today);
+        sat.setDate(today.getDate() + (today.getDay() === 0 ? -1 : (6 - today.getDay() + 7) % 7));
+        const sun = new Date(sat); sun.setDate(sat.getDate() + 1);
+        pool = pool.filter(w => {
+          const {start, end} = workDateRange(w);
+          return start && start <= sun && (!end || end >= sat);
+        });
+      }
       const kind = q.match(/\b(longest|shortest|cheapest|most expensive)\b/)[1];
       const get = kind === 'longest' || kind === 'shortest' ? w => aiRuntimeMinutes(w)
         : kind === 'cheapest' ? w => aiMinPrice(w) : w => maxPrice(w);
@@ -22651,7 +22743,9 @@ ${parts}
         .sort((a, b) => (kind === 'shortest' || kind === 'cheapest') ? get(a) - get(b) : get(b) - get(a));
       if (sorted.length) {
         const fmt = v => kind === 'longest' || kind === 'shortest' ? `${v} minutes` : won(v);
-        return {text: `The ${kind} ${type === '뮤지컬' ? 'musical' : type === '연극' ? 'play' : 'show'}${/\bseoul\b/.test(q) ? ' in Seoul' : ''} on scene up is '${sorted[0].title}' (${fmt(get(sorted[0]))}).`,
+        return {text: thisWeekend
+          ? `The ${kind} ${type === '뮤지컬' ? 'musical' : type === '연극' ? 'play' : 'show'} this weekend is '${sorted[0].title}' (${fmt(get(sorted[0]))}).`
+          : `The ${kind} ${type === '뮤지컬' ? 'musical' : type === '연극' ? 'play' : 'show'}${/\bseoul\b/.test(q) ? ' in Seoul' : ''} on scene up is '${sorted[0].title}' (${fmt(get(sorted[0]))}).`,
           cards: sorted.slice(0, 3).map(w => aiWorkCard(w, fmt(get(w)))),
           chips: ['이번 주말 공연']};
       }

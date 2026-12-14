@@ -3901,5 +3901,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "believer-2018": {
   "gallery": [{"src": "assets/gallery-believer-2018-1.jpg", "caption": "원호가 차 옆에 선 락의 턱을 잡고 얼굴을 살피고 있다."}, {"src": "assets/gallery-believer-2018-2.jpg", "caption": "줄무늬 정장을 입은 진하림이 식탁 너머 상대를 노려보고 있다."}, {"src": "assets/gallery-believer-2018-3.jpg", "caption": "원호와 락이 가죽 소파에 나란히 앉아 긴장한 표정으로 앞을 바라보고 있다."}]
+ },
+ "hunt-2022": {
+  "gallery": [{"src": "assets/gallery-hunt-2022-1.jpg", "caption": "박평호와 김정도가 공항 건물 앞을 나란히 걸으며 서로 다른 곳을 바라보고 있다."}, {"src": "assets/gallery-hunt-2022-2.jpg", "caption": "박평호와 김정도가 건물 계단 앞에서 마주 서서 팽팽하게 대치하고 있다."}, {"src": "assets/gallery-hunt-2022-3.jpg", "caption": "안경을 쓴 김정도가 어두운 사무실에서 긴장한 표정으로 정면을 노려보고 있다."}]
+ },
+ "witch-2018": {
+  "gallery": [{"src": "assets/gallery-witch-2018-1.jpg", "caption": "자윤이 거울 속 자신의 모습과 마주하며 작은 파란 약병을 들어 올리고 있다."}, {"src": "assets/gallery-witch-2018-2.jpg", "caption": "어린 자윤이 먼지 낀 차창 너머로 운전대를 잡고 앞을 바라보고 있다."}, {"src": "assets/gallery-witch-2018-3.jpg", "caption": "자윤이 머리에 총구가 겨눠진 채 차분한 표정으로 정면을 바라보고 있다."}]
  }
 };
