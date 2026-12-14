@@ -115,6 +115,21 @@
         return { ok: true };
       }).catch(function (e) { return { ok: false, message: (e && e.message) || 'resend failed' }; });
     },
+    // 가입 인증번호 확인: Confirm signup 메일 템플릿의 {{ .Token }} 6자리 코드.
+    // 성공하면 이메일이 확인되고 세션이 생깁니다.
+    verifySignupOtp: function (email, token) {
+      if (!client) return Promise.resolve({ user: null, session: null, error: new Error('offline'), offline: true });
+      return client.auth.verifyOtp({ email: email, token: token, type: 'signup' })
+        .then(function (res) {
+          if (res.error) return { user: null, session: null, error: res.error, offline: isOfflineError(res.error) };
+          var user = res.data && res.data.user;
+          var session = res.data && res.data.session;
+          if (session && user) SceneUpDB.currentUserId = user.id;
+          return { user: user || null, session: session || null, error: null, offline: false };
+        }).catch(function (e) {
+          return { user: null, session: null, error: e, offline: true };
+        });
+    },
     signIn: function (email, password) {
       if (!client) return Promise.resolve({ user: null, session: null, error: new Error('offline'), offline: true });
       return client.auth.signInWithPassword({ email: email, password: password }).then(function (res) {
@@ -208,7 +223,7 @@
           .order('created_at', { ascending: false });
       }, 'listApprovedActors');
     },
-// 본인·관리자 전체 조회(소유자 이메일·반려 사유 포함)는 RPC로만 합니다.
+    // 본인·관리자 전체 조회(소유자 이메일·반려 사유 포함)는 RPC로만 합니다.
     // 로그인 회원에게도 테이블 직접 조회로는 공개 컬럼만 열려 있어
     // (schema-security-20261214-columns.sql), 남의 연락처를 API로
     // 긁어갈 수 없습니다. RPC가 아직 없으면 기존 조회로 폴백합니다.

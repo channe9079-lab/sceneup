@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612143100';
+  const SCENEUP_BUILD = '202612143200';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -416,6 +416,17 @@
     '인증 메일을 못 받으셨나요?':["Didn't get the verification email?",'認証メールが届きませんか？'],
     '인증 메일 다시 받기':['Resend verification email','認証メールを再送'],
     '인증 메일을 보냈어요':['Verification email sent','認証メールを送信しました'],
+    '인증번호를 입력해주세요':['Enter the verification code','認証番号を入力してください'],
+    '인증번호':['Verification code','認証番号'],
+    '인증하고 다음으로':['Verify and continue','認証して次へ'],
+    '인증번호 다시 받기':['Resend code','認証番号を再送'],
+    '로그인하러 가기':['Go to login','ログインへ'],
+    '인증번호 받고 가입하기':['Get a code and sign up','認証番号を受け取って登録'],
+    '프로필 정보를 입력해주세요. 입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 다음 단계로 넘어가요.':['Enter your profile. We will email you a verification code; enter it correctly to continue.','プロフィールを入力してください。入力したメールに認証番号を送ります。正しく入力すると次へ進みます。'],
+    '메일로 받은 6자리 인증번호를 입력해주세요.':['Enter the 6-digit code from your email.','メールで受け取った6桁の認証番号を入力してください。'],
+    '인증번호가 맞지 않거나 만료됐어요.':['That code is incorrect or has expired.','認証番号が違うか、有効期限が切れています。'],
+    '새 인증번호를 보냈습니다. 메일함을 확인해주세요.':['A new code was sent. Check your inbox.','新しい認証番号を送信しました。受信箱を確認してください。'],
+    '이메일 인증이 완료됐어요.':['Email verified.','メール認証が完了しました。'],
     '회원 유형':['Member type','会員タイプ'], '일반 회원':['General member','一般会員'],
     '공연을 보고 찜·후기·관람 기록을 남기는 회원입니다.':['For audience members who save shows, write reviews, and keep viewing records.','公演を見て、保存・レビュー・観覧記録を残す会員です。'],
     '배우 회원입니다. 가입 후 배우 등록 신청으로 프로필을 공개할 수 있어요.':['For actors. After signing up, apply to publish your actor profile.','俳優会員です。登録後、俳優登録申請でプロフィールを公開できます。'],
@@ -4689,11 +4700,14 @@
     $('#authSignupStep1').hidden = step !== 1;
     $('#authSignupStep2').hidden = step !== 2;
     $('#authBackBtn').hidden = step !== 2;
-    $('#authSubmit').textContent = step === 1 ? '다음' : '가입하고 취향 고르기';
+    $('#authSubmit').textContent = step === 1 ? '다음'
+      : dbAvailable() ? '인증번호 받고 가입하기' : '가입하고 취향 고르기';
     $('#authStepIndicator').innerHTML = stepIndicatorHTML(step);
     $('#authDesc').textContent = step === 1
       ? '계정 정보를 입력해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.'
-      : '프로필 정보를 입력해주세요. 가입 후 좋아하는 공연·장르·배우를 고르면 맞춤 추천을 보여드려요.';
+      : dbAvailable()
+        ? '프로필 정보를 입력해주세요. 입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 다음 단계로 넘어가요.'
+        : '프로필 정보를 입력해주세요. 가입 후 좋아하는 공연·장르·배우를 고르면 맞춤 추천을 보여드려요.';
     syncGuardianBox();
     syncSignupMemberType();
     const first = step === 1 ? $('#signupName')
@@ -4746,12 +4760,20 @@
       <p>회원가입하면 찜한 작품과 최애 배우, 예매와 관람 기록을 마이페이지에서 이어서 관리할 수 있어요.</p>
       <div class="auth-prompt-actions">
         <button class="btn btn-ghost" type="button" id="authPromptBrowseBtn">그냥 보기</button>
+        <button class="btn btn-ghost" type="button" id="authPromptLoginBtn">로그인</button>
         <button class="btn btn-purple" type="button" id="authPromptSignupBtn">회원가입</button>
       </div>
     </div>`;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     $('#authPromptBrowseBtn').addEventListener('click', closeAuthPrompt);
+    $('#authPromptLoginBtn').addEventListener('click', () => {
+      overlay.classList.remove('open');
+      openAuth('login');
+      overlay.classList.remove('open');
+      $('#authOverlay')?.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
     $('#authPromptSignupBtn').addEventListener('click', () => {
       overlay.classList.remove('open');
       openAuth('signup');
@@ -5015,7 +5037,7 @@
 
   // ---------- 이메일 인증 ----------
   // Supabase Auth의 Confirm email이 켜져 있으면 가입 직후 세션이 생기지 않고
-  // 인증 메일이 발송됩니다. 인증 링크를 누른 뒤 로그인할 수 있습니다.
+  // 인증번호 메일이 발송됩니다. 6자리 번호를 확인해야 가입이 완료됩니다.
   const emailRedirectUrl = () => {
     try {
       if (/^https?:$/.test(location.protocol)) return `${location.origin}${location.pathname}`;
@@ -5034,7 +5056,11 @@
       return {ok:true};
     } catch (e) { return {ok:false, message: e?.message || '재발송에 실패했습니다.'}; }
   }
-  function openEmailVerifyPending(email) {
+  // 가입 인증번호 입력 화면. signUp/resend로 발송된 6자리 코드를
+  // verifyOtp(type:'signup')로 확인해야 다음 단계(온보딩·취향)로 넘어갑니다.
+  // options.onVerified(user): 인증 성공 후 실행할 다음 단계.
+  // options.justSent: 방금 발송했으면 재발송 쿨다운(60초)부터 시작합니다.
+  function openEmailVerifyPending(email, options = {}) {
     let overlay = $('#emailVerifyOverlay');
     if (!overlay) {
       overlay = document.createElement('div');
@@ -5042,25 +5068,40 @@
       overlay.className = 'overlay email-verify-overlay';
       overlay.setAttribute('role', 'dialog');
       overlay.setAttribute('aria-modal', 'true');
-      overlay.setAttribute('aria-label', '이메일 인증 안내');
+      overlay.setAttribute('aria-label', '이메일 인증번호 입력');
       document.body.appendChild(overlay);
     }
+    if (options.justSent) resendCooldownUntil = Math.max(resendCooldownUntil, Date.now() + 60 * 1000);
     overlay.innerHTML = `<div class="modal-card email-verify-card">
       <span class="complete-icon" aria-hidden="true">✉</span>
       <p class="eyebrow">Verify your email</p>
-      <h2>인증 메일을 보냈어요</h2>
-      <p class="complete-copy"><strong>${esc(email)}</strong> 로 인증 메일을 보냈습니다.<br>
-        메일 속 인증 링크를 누르면 가입이 완료되고 로그인할 수 있어요.<br>
-        메일이 안 보이면 스팸 메일함도 확인해주세요.</p>
-      <p class="form-error" id="emailVerifyError" role="alert"></p>
-      <div class="complete-actions">
-        <button class="btn btn-purple" type="button" id="emailVerifyResendBtn">인증 메일 다시 받기</button>
-        <button class="btn btn-ghost" type="button" id="emailVerifyLoginBtn">로그인하러 가기</button>
-        <button class="btn btn-ghost" type="button" id="emailVerifyCloseBtn">닫기</button>
-      </div>
+      <h2>인증번호를 입력해주세요</h2>
+      <p class="complete-copy"><strong>${esc(email)}</strong> 로 인증번호를 보냈습니다.<br>
+        메일에 적힌 6자리 숫자를 입력하면 가입이 완료돼요.<br>
+        메일이 안 보이면 스팸 메일함도 확인해주세요. 시간이 지나면 번호가 만료되니, 만료됐으면 새 번호를 받아주세요.</p>
+      <form id="emailVerifyForm" novalidate>
+        <label class="form-field email-otp-field"><span>인증번호</span>
+          <input class="field email-otp-input" id="emailVerifyCode" type="text" inputmode="numeric"
+            autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000"
+            aria-label="이메일 인증번호 6자리">
+          <small class="field-error" id="err-emailVerifyCode"></small></label>
+        <p class="form-error" id="emailVerifyError" role="alert"></p>
+        <div class="complete-actions email-otp-actions">
+          <button class="btn btn-purple" type="submit" id="emailVerifySubmitBtn">인증하고 다음으로</button>
+          <button class="btn btn-ghost" type="button" id="emailVerifyResendBtn">인증번호 다시 받기</button>
+          <button class="btn btn-ghost" type="button" id="emailVerifyLoginBtn">로그인하러 가기</button>
+          <button class="btn btn-ghost" type="button" id="emailVerifyCloseBtn">닫기</button>
+        </div>
+      </form>
     </div>`;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
+    const codeInput = $('#emailVerifyCode', overlay);
+    const submitBtn = $('#emailVerifySubmitBtn', overlay);
+    const resendBtn = $('#emailVerifyResendBtn', overlay);
+    const errBox = $('#emailVerifyError', overlay);
+    let attempts = 0;
+    let verifying = false;
     const close = () => {
       overlay.classList.remove('open');
       if (!$$('.overlay.open').length) document.body.style.overflow = '';
@@ -5070,16 +5111,16 @@
       close(); openAuth('login');
       const input = $('#authEmail'); if (input) input.value = email;
     });
-    const resendBtn = $('#emailVerifyResendBtn', overlay);
     const tickCooldown = () => {
+      if (!overlay.classList.contains('open')) return;
       const left = Math.ceil((resendCooldownUntil - Date.now()) / 1000);
       if (left > 0) {
         resendBtn.disabled = true;
-        resendBtn.textContent = `인증 메일 다시 받기 (${left}초 후)`;
+        resendBtn.textContent = `인증번호 다시 받기 (${left}초 후)`;
         setTimeout(tickCooldown, 1000);
       } else {
         resendBtn.disabled = false;
-        resendBtn.textContent = '인증 메일 다시 받기';
+        resendBtn.textContent = '인증번호 다시 받기';
       }
     };
     tickCooldown();
@@ -5087,19 +5128,110 @@
       if (Date.now() < resendCooldownUntil) return;
       resendBtn.disabled = true; resendBtn.textContent = '보내는 중…';
       const result = await resendVerificationEmail(email);
-      const err = $('#emailVerifyError', overlay);
       if (result.ok) {
-        err.textContent = '';
+        errBox.textContent = '';
+        setFieldError('emailVerifyCode', '');
+        attempts = 0;
+        submitBtn.disabled = false;
+        codeInput.value = '';
+        codeInput.focus();
         resendCooldownUntil = Date.now() + 60 * 1000;
-        toast('인증 메일을 다시 보냈습니다. 메일함을 확인해주세요.');
+        toast('새 인증번호를 보냈습니다. 메일함을 확인해주세요.');
       } else {
-        err.textContent = /rate|too many|seconds/i.test(result.message || '')
-          ? '잠시 후 다시 시도해주세요. 인증 메일은 짧은 시간에 여러 번 보낼 수 없어요.'
-          : '인증 메일 재발송에 실패했습니다. 이메일 주소를 확인하고 다시 시도해주세요.';
+        errBox.textContent = /rate|too many|seconds/i.test(result.message || '')
+          ? '잠시 후 다시 시도해주세요. 인증번호는 짧은 시간에 여러 번 보낼 수 없어요.'
+          : '인증번호 재발송에 실패했습니다. 이메일 주소를 확인하고 다시 시도해주세요.';
         resendCooldownUntil = Date.now() + 10 * 1000;
       }
       tickCooldown();
     });
+    const verify = async () => {
+      if (verifying) return;
+      const code = codeInput.value.replace(/\D/g, '');
+      if (code.length !== 6) {
+        setFieldError('emailVerifyCode', '메일로 받은 6자리 인증번호를 입력해주세요.');
+        codeInput.focus();
+        return;
+      }
+      verifying = true;
+      submitBtn.disabled = true; submitBtn.textContent = '확인 중…';
+      errBox.textContent = '';
+      const result = DB.verifySignupOtp
+        ? await DB.verifySignupOtp(email, code)
+        : {user: null, session: null, error: new Error('verify unavailable'), offline: false};
+      verifying = false;
+      if (!result.error && result.user && result.session) {
+        close();
+        toast('이메일 인증이 완료됐어요.');
+        if (typeof options.onVerified === 'function') await options.onVerified(result.user);
+        else {
+          const account = await afterDbLogin(result.user, {remember: false});
+          toast(`${withHonorific(displayNameOf(account || {email}))}, 로그인되었습니다.`);
+          refreshDynamic(); rerenderAfterSync();
+          checkUnreadNotificationBanner();
+          checkActorClaimAfterLogin();
+        }
+        return;
+      }
+      attempts += 1;
+      submitBtn.textContent = '인증하고 다음으로';
+      const msg = String(result.error?.message || '');
+      if (result.offline) {
+        errBox.textContent = '서버 연결이 불안정해 인증번호를 확인하지 못했습니다. 잠시 후 다시 시도해주세요.';
+        submitBtn.disabled = false;
+      } else if (/rate|too many/i.test(msg)) {
+        errBox.textContent = '인증 시도가 많아 잠시 막혔어요. 조금 기다렸다가 다시 시도해주세요.';
+        submitBtn.disabled = false;
+      } else if (attempts >= 5) {
+        // 틀린 번호를 계속 찍어보지 못하게, 새 번호를 받아야 다시 시도할 수 있습니다.
+        setFieldError('emailVerifyCode', '인증번호가 맞지 않거나 만료됐어요.');
+        errBox.textContent = '시도가 많아 이 번호로는 더 확인할 수 없어요. 인증번호를 다시 받아주세요.';
+        submitBtn.disabled = true;
+      } else {
+        setFieldError('emailVerifyCode',
+          `인증번호가 맞지 않거나 만료됐어요. 메일의 숫자를 다시 확인해주세요. (${attempts}/5회)`);
+        submitBtn.disabled = false;
+        codeInput.select();
+      }
+    };
+    $('#emailVerifyForm', overlay).addEventListener('submit', e => { e.preventDefault(); verify(); });
+    codeInput.addEventListener('input', () => {
+      codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
+      setFieldError('emailVerifyCode', '');
+      if (codeInput.value.length === 6 && !submitBtn.disabled) verify();
+    });
+    setTimeout(() => codeInput.focus(), 50);
+  }
+
+  // DB 가입 완료 후 다음 단계: 프로필 미러링 → 환영 → 온보딩·취향 선택.
+  // 인증번호 확인 성공 시와, Confirm email이 꺼져 세션이 바로 생긴 경우 모두 씁니다.
+  async function completeDbSignup(step1, step2, authUser) {
+    initializeNewMemberRecords(step1.email);
+    const account = await afterDbLogin(authUser, {
+      remember: false,
+      fallback: {name: step1.name, nickname: step1.nickname, email: step1.email,
+        birthdate: step2.birthdate, gender: step2.gender, phone: step2.phone,
+        region: step2.region, interestTypes: step2.interestTypes,
+        memberType: step2.memberType, companyName: step2.companyName,
+        companyContactName: step2.companyContactName, companyPhone: step2.companyPhone,
+        companyEmail: step2.companyEmail, companyWebsite: step2.companyWebsite,
+        companyIntro: step2.companyIntro, producerStatus: step2.producerStatus,
+        marketingConsent: step2.marketingConsent}
+    });
+    toast(`${withHonorific(account?.nickname || step1.nickname)}, 씬업에 오신 것을 환영합니다.`);
+    closeOverlays(); refreshDynamic(); rerenderAfterSync();
+    ensureWelcomeNotification(account || {nickname: step1.nickname, memberType: step2.memberType});
+    const signupAction = pendingAuthAction; pendingAuthAction = null;
+    maybeOpenActorClaimPicker(
+      {name: step1.name, birthdate: step2.birthdate, gender: step2.gender,
+       region: step2.region, memberType: step2.memberType},
+      () => {
+        const openTaste = () => openTastePicker({ signupStep:true,
+          onDone: () => { if (signupAction) signupAction(); } });
+        if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname, step2.memberType);
+        else openTaste();
+      });
+    if (page === 'edit-account') renderEditAccount();
   }
 
   let signupClaimCheckDoneFor = '';
@@ -5153,39 +5285,30 @@
         }, {emailRedirectTo: emailRedirectUrl()});
         setBusy(false);
         if (!result.error) {
-          initializeNewMemberRecords(step1.email);
-          if (!result.session) {
-            // 이메일 인증이 켜져 있어 세션이 생기지 않은 경우:
-            // 인증 메일의 링크를 누른 뒤 로그인할 수 있습니다.
-            closeOverlays();
-            openEmailVerifyPending(step1.email);
+          // 이미 인증까지 마친 이메일이면 Supabase가 열거 방지용으로
+          // identities가 빈 사용자를 돌려주고 메일을 보내지 않습니다.
+          if (result.user && Array.isArray(result.user.identities)
+              && result.user.identities.length === 0) {
+            if (prevAutoLogin === null) storage.remove('autoLogin'); else storage.set('autoLogin', prevAutoLogin);
+            setSignupStep(1);
+            setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.');
             return;
           }
-          const account = await afterDbLogin(result.user, {
-            remember: false,
-            fallback: {name: step1.name, nickname: step1.nickname, email: step1.email,
-              birthdate: step2.birthdate, gender: step2.gender, phone: step2.phone,
-              region: step2.region, interestTypes: step2.interestTypes,
-              memberType: step2.memberType, companyName: step2.companyName,
-              companyContactName: step2.companyContactName, companyPhone: step2.companyPhone,
-              companyEmail: step2.companyEmail, companyWebsite: step2.companyWebsite,
-              companyIntro: step2.companyIntro, producerStatus: step2.producerStatus,
-              marketingConsent: step2.marketingConsent}
-          });
-          toast(`${withHonorific(account?.nickname || step1.nickname)}, 씬업에 오신 것을 환영합니다.`);
-          closeOverlays(); refreshDynamic(); rerenderAfterSync();
-          ensureWelcomeNotification(account || {nickname: step1.nickname, memberType: step2.memberType});
-          const signupAction = pendingAuthAction; pendingAuthAction = null;
-          maybeOpenActorClaimPicker(
-            {name: step1.name, birthdate: step2.birthdate, gender: step2.gender,
-             region: step2.region, memberType: step2.memberType},
-            () => {
-              const openTaste = () => openTastePicker({ signupStep:true,
-                onDone: () => { if (signupAction) signupAction(); } });
-              if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname, step2.memberType);
-              else openTaste();
+          if (!result.session) {
+            // Confirm email이 켜져 있어 인증번호 메일이 발송된 경우:
+            // 6자리 번호가 맞아야 온보딩·취향 단계로 넘어갑니다.
+            // 비밀번호는 인증 대기에 보관하지 않습니다.
+            const pendingStep1 = {name: step1.name, nickname: step1.nickname, email: step1.email};
+            closeOverlays();
+            openEmailVerifyPending(step1.email, {
+              justSent: true,
+              onVerified: user => completeDbSignup(pendingStep1, step2, user)
             });
-          if (page === 'edit-account') renderEditAccount();
+            return;
+          }
+          // Confirm email이 꺼진 설정에서는 세션이 바로 생겨 기존처럼 진행합니다.
+          // 인증번호를 강제하려면 Supabase 대시보드에서 Confirm email을 켜야 합니다.
+          await completeDbSignup(step1, step2, result.user);
           return;
         }
         if (!result.offline) {
@@ -5274,7 +5397,7 @@
         if (prevAutoLogin === null) storage.remove('autoLogin'); else storage.set('autoLogin', prevAutoLogin);
         const msg = String(result.error?.message || '');
         if (/confirm/i.test(msg)) {
-          setFieldError('authEmail', '이메일 인증 후 로그인해주세요. 인증 메일을 확인하세요.');
+          setFieldError('authEmail', '이메일 인증 후 로그인해주세요. 인증번호를 입력해주세요.');
           closeOverlays();
           openEmailVerifyPending(email);
         } else {
@@ -13926,11 +14049,11 @@ ${parts}
         </aside>
       </div>
       </div>
-      <div class="mypage-records" aria-label="외부 예매 기록, 관람 기록, 내가 남긴 후기">
-        ${externalBookingsHTML}
-        ${watchedRecordsHTML}
-        ${myReviewsHTML}
-      </div>
+    </div>
+    <div class="mypage-records" aria-label="외부 예매 기록, 관람 기록, 내가 남긴 후기">
+      ${externalBookingsHTML}
+      ${watchedRecordsHTML}
+      ${myReviewsHTML}
     </div>`;
     bindShowCards(root);
     bindProducerPanel(root);
