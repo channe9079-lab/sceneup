@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612144900';
+  const SCENEUP_BUILD = '202612145000';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -5581,20 +5581,73 @@
     const result = await DB.signUp(step1.email, temporarySignupPassword(), {
       name: step1.name, nickname: step1.nickname, member_type: step1.memberType
     }, {emailRedirectTo: emailRedirectUrl()});
-    signupOtpState.busy = false;
-    sendBtn.disabled = false; sendBtn.textContent = '인증번호 보내기';
     if (result.error) {
       const msg = String(result.error?.message || '');
+      try { console.warn('[scene up] signup otp send failed:', result.error?.code || '', msg); } catch {}
+      // 이미 만들어졌지만 인증이 끝나지 않은 계정이면 signUp이 막힐 수 있습니다.
+      // 이때는 새 인증번호 재발송으로 이어서 인증할 수 있게 합니다.
+      if (!result.offline && /already|registered|exists/i.test(msg)) {
+        const resent = await resendVerificationEmail(step1.email);
+        signupOtpState.busy = false;
+        sendBtn.disabled = false; sendBtn.textContent = '인증번호 보내기';
+        if (resent.ok) {
+          signupOtpState.email = step1.email;
+          signupOtpState.attempts = 0;
+          signupOtpState.sent = true;
+          signupOtpState.verified = false;
+          signupOtpState.user = null;
+          resendCooldownUntil = Math.max(resendCooldownUntil, Date.now() + 60 * 1000);
+          syncSignupOtpBox();
+          $('#signupOtpStatus').textContent = '인증이 끝나지 않은 계정이라 새 인증번호를 보냈어요. 가장 최근 메일의 번호를 입력해주세요. 이미 가입을 마친 이메일이면 로그인해주세요.';
+          tickSignupOtpResend();
+          setTimeout(() => $('#signupOtpCode')?.focus(), 50);
+        } else {
+          setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.');
+        }
+        return;
+      }
+      signupOtpState.busy = false;
+      sendBtn.disabled = false; sendBtn.textContent = '인증번호 보내기';
       if (result.offline) toast('서버 연결이 불안정해 인증번호를 보내지 못했습니다. 잠시 후 다시 시도해주세요.');
       else if (/nickname_taken/i.test(msg)) { setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE); $('#signupNickname')?.focus(); }
-      else if (/already|registered|exists/i.test(msg)) setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.');
+      else if (/database error/i.test(msg)) {
+        // 가입 트리거(닉네임 중복 등)가 막은 경우 원문이 가려져 옵니다.
+        signupOtpState.busy = true; sendBtn.disabled = true;
+        const nicknameTaken = await checkNicknameAvailable(step1.nickname) === false;
+        signupOtpState.busy = false; sendBtn.disabled = false;
+        if (nicknameTaken) {
+          setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE); $('#signupNickname')?.focus();
+        } else toast('인증번호 발송에 실패했습니다. 닉네임과 이메일을 확인하고 잠시 후 다시 시도해주세요.');
+      }
       else if (/rate|too many|seconds/i.test(msg)) toast('잠시 후 다시 시도해주세요. 인증번호는 짧은 시간에 여러 번 보낼 수 없어요.');
+      else if (/invalid.*email|email.*invalid/i.test(msg)) setFieldError('signupEmail', '이메일 형식을 확인해주세요. 예: you@example.com');
       else toast('인증번호 발송에 실패했습니다. 잠시 후 다시 시도해주세요.');
       return;
     }
+    signupOtpState.busy = false;
+    sendBtn.disabled = false; sendBtn.textContent = '인증번호 보내기';
     if (result.user && Array.isArray(result.user.identities) && result.user.identities.length === 0) {
-      // 이미 인증까지 마친 이메일: 열거 방지용 빈 identities, 메일은 발송되지 않습니다.
-      setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.');
+      // 열거 방지용 빈 identities: 인증까지 마친 이메일이거나, 인증이 끝나지 않은
+      // 기존 계정일 수 있습니다. 재발송을 시도해 미인증 계정은 이어서 인증하게 합니다.
+      signupOtpState.busy = true;
+      sendBtn.disabled = true; sendBtn.textContent = '보내는 중…';
+      const resent = await resendVerificationEmail(step1.email);
+      signupOtpState.busy = false;
+      sendBtn.disabled = false; sendBtn.textContent = '인증번호 보내기';
+      if (resent.ok) {
+        signupOtpState.email = step1.email;
+        signupOtpState.attempts = 0;
+        signupOtpState.sent = true;
+        signupOtpState.verified = false;
+        signupOtpState.user = null;
+        resendCooldownUntil = Math.max(resendCooldownUntil, Date.now() + 60 * 1000);
+        syncSignupOtpBox();
+        $('#signupOtpStatus').textContent = '인증이 끝나지 않은 계정이면 새 인증번호를 보냈어요. 가장 최근 메일의 번호를 입력해주세요. 이미 가입을 마친 이메일이면 로그인해주세요.';
+        tickSignupOtpResend();
+        setTimeout(() => $('#signupOtpCode')?.focus(), 50);
+      } else {
+        setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.');
+      }
       return;
     }
     signupOtpState.email = step1.email;
@@ -5614,7 +5667,7 @@
     signupOtpState.user = null;
     resendCooldownUntil = Math.max(resendCooldownUntil, Date.now() + 60 * 1000);
     syncSignupOtpBox();
-    $('#signupOtpStatus').textContent = '인증번호를 보냈어요. 메일함을 확인해주세요. 메일이 안 보이면 스팸 메일함도 확인해주세요.';
+    $('#signupOtpStatus').textContent = '인증번호를 보냈어요. 가장 최근 메일의 6자리 번호를 10분 안에 입력해주세요. 메일이 안 보이면 스팸 메일함도 확인해주세요.';
     tickSignupOtpResend();
     setTimeout(() => $('#signupOtpCode')?.focus(), 50);
   }
@@ -5633,7 +5686,7 @@
       const code = $('#signupOtpCode');
       code.value = ''; code.focus();
       setFieldError('signupOtpCode', '');
-      $('#signupOtpStatus').textContent = '새 인증번호를 보냈습니다. 메일함을 확인해주세요.';
+      $('#signupOtpStatus').textContent = '새 인증번호를 보냈습니다. 이전 번호는 쓸 수 없으니 가장 최근 메일의 번호를 입력해주세요.';
       resendCooldownUntil = Date.now() + 60 * 1000;
       toast('새 인증번호를 보냈습니다. 메일함을 확인해주세요.');
     } else {
@@ -5669,9 +5722,10 @@
       setTimeout(() => $('#signupPassword')?.focus(), 50);
       return;
     }
-    signupOtpState.attempts += 1;
     verifyBtn.textContent = '인증 확인';
     const msg = String(result.error?.message || '');
+    try { console.warn('[scene up] signup otp verify failed:', result.error?.code || '', msg); } catch {}
+    if (!result.offline && !/rate|too many/i.test(msg)) signupOtpState.attempts += 1;
     if (result.offline) {
       $('#signupOtpStatus').textContent = '서버 연결이 불안정해 인증번호를 확인하지 못했습니다. 잠시 후 다시 시도해주세요.';
       verifyBtn.disabled = false;
@@ -5684,7 +5738,7 @@
       verifyBtn.disabled = true;
     } else {
       setFieldError('signupOtpCode',
-        `인증번호가 맞지 않거나 만료됐어요. 메일의 숫자를 다시 확인해주세요. (${signupOtpState.attempts}/5회)`);
+        `인증번호가 맞지 않거나 만료됐어요. 가장 최근 메일의 번호인지 확인해주세요. (${signupOtpState.attempts}/5회)`);
       verifyBtn.disabled = false;
       codeInput.select();
     }
@@ -6031,9 +6085,9 @@
         }
         return;
       }
-      attempts += 1;
       submitBtn.textContent = '인증하고 다음으로';
       const msg = String(result.error?.message || '');
+      if (!result.offline && !/rate|too many/i.test(msg)) attempts += 1;
       if (result.offline) {
         errBox.textContent = '서버 연결이 불안정해 인증번호를 확인하지 못했습니다. 잠시 후 다시 시도해주세요.';
         submitBtn.disabled = false;

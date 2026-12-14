@@ -119,16 +119,32 @@
     // 성공하면 이메일이 확인되고 세션이 생깁니다.
     verifySignupOtp: function (email, token) {
       if (!client) return Promise.resolve({ user: null, session: null, error: new Error('offline'), offline: true });
-      return client.auth.verifyOtp({ email: email, token: token, type: 'signup' })
-        .then(function (res) {
-          if (res.error) return { user: null, session: null, error: res.error, offline: isOfflineError(res.error) };
-          var user = res.data && res.data.user;
-          var session = res.data && res.data.session;
-          if (session && user) SceneUpDB.currentUserId = user.id;
-          return { user: user || null, session: session || null, error: null, offline: false };
-        }).catch(function (e) {
-          return { user: null, session: null, error: e, offline: true };
+      var cleanEmail = String(email || '').trim().toLowerCase();
+      var cleanToken = String(token || '').replace(/\D/g, '');
+      var attempt = function (type) {
+        return client.auth.verifyOtp({ email: cleanEmail, token: cleanToken, type: type })
+          .then(function (res) {
+            if (res.error) return { user: null, session: null, error: res.error, offline: isOfflineError(res.error) };
+            var user = res.data && res.data.user;
+            var session = res.data && res.data.session;
+            if (session && user) SceneUpDB.currentUserId = user.id;
+            return { user: user || null, session: session || null, error: null, offline: false };
+          }).catch(function (e) {
+            return { user: null, session: null, error: e, offline: true };
+          });
+      };
+      return attempt('signup').then(function (result) {
+        if (!result.error || result.offline) return result;
+        var msg = String(result.error.message || '');
+        // 서버 버전에 따라 가입 확인 토큰을 type 'email'로만 받는 경우가 있어,
+        // 번호 불일치·만료로 실패하면 같은 번호로 한 번만 다시 확인합니다.
+        // (연결 오류·시도 제한은 재시도하지 않습니다)
+        if (/rate|too many/i.test(msg)) return result;
+        if (!/invalid|expired|token|otp/i.test(msg)) return result;
+        return attempt('email').then(function (retry) {
+          return retry.error ? result : retry;
         });
+      });
     },
     signIn: function (email, password) {
       if (!client) return Promise.resolve({ user: null, session: null, error: new Error('offline'), offline: true });
