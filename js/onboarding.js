@@ -185,24 +185,19 @@
       var imgWrap = document.createElement('div');
       imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);background:#1c1630;flex:none');
       if (slideIndex === 0) {
-        // 첫 장은 OG 이미지를 자르지 않고, 가운데 정렬된 워드마크 카드로 보여준다.
-        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:28px 24px;box-sizing:border-box;background:radial-gradient(120% 120% at 50% 0%, #4c1d95 0%, #241547 52%, #120d24 100%)');
-        var badge = document.createElement('div');
-        badge.textContent = 'UP';
-        badge.setAttribute('style', 'width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#a855f7,#6d28d9);font-size:26px;font-weight:900;letter-spacing:-.02em;color:#fff;box-shadow:0 14px 34px rgba(109,40,217,.55)');
-        var mark = document.createElement('div');
-        mark.innerHTML = 'scene <span style="color:#c4b5fd">up</span>';
-        mark.setAttribute('style', 'font-size:clamp(34px,9vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1;color:#fff');
-        var tagline = document.createElement('div');
-        tagline.textContent = '공연과 배우, 그리고 당신의 취향을 연결해요';
-        tagline.setAttribute('style', 'font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.82);word-break:keep-all');
-        var domain = document.createElement('div');
-        domain.textContent = 'sceneup.kro.kr';
-        domain.setAttribute('style', 'font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#c4b5fd');
-        imgWrap.appendChild(badge);
-        imgWrap.appendChild(mark);
-        imgWrap.appendChild(tagline);
-        imgWrap.appendChild(domain);
+        // 첫 장: 세로 여권 표지가 가운데에 떠 있는 모습.
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;flex:none;display:flex;align-items:center;justify-content:center');
+        var passport = document.createElement('div');
+        passport.className = 'ob-passport';
+        passport.setAttribute('style', 'width:min(232px,62vw);aspect-ratio:88/125;border-radius:14px 20px 20px 14px;position:relative;overflow:hidden;text-align:center;color:#e8cf8a;background:linear-gradient(155deg,#3b1d6e 0%,#241547 55%,#170f30 100%);border:1px solid rgba(232,207,138,.55);box-shadow:0 34px 70px rgba(0,0,0,.6),inset 6px 0 14px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px 20px;box-sizing:border-box;will-change:transform');
+        passport.innerHTML = ''
+          + '<div style="font-size:11px;font-weight:900;letter-spacing:.34em">SCENE UP</div>'
+          + '<div style="width:74px;height:74px;border-radius:50%;border:2px solid rgba(232,207,138,.8);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900">UP</div>'
+          + '<div style="font-size:21px;font-weight:900;letter-spacing:.22em">PASSPORT</div>'
+          + '<div style="font-size:13px;font-weight:800;letter-spacing:.18em">씬업 여권</div>'
+          + '<div style="width:44px;height:2px;background:rgba(232,207,138,.7);border-radius:2px"></div>'
+          + '<div style="font-size:11px;font-weight:700;color:rgba(232,207,138,.85)">공연으로 떠나는 여행</div>';
+        imgWrap.appendChild(passport);
       } else if (slideIndex === 1) {
         // 배우 슬라이드: 실제 배우 리스트가 흐릿하게 있다가 차례로 샤악 나타난다.
         imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
@@ -276,25 +271,19 @@
         mascot.className = 'ob-mascot';
         mascot.setAttribute('style', 'width:min(250px,68%);will-change:transform');
         mascot.innerHTML = ''
-          + '<svg viewBox="0 0 260 250" width="100%" role="img" aria-label="씬업 AI 크루 캐릭터">'
-          + '<ellipse cx="130" cy="232" rx="62" ry="10" fill="rgba(0,0,0,.35)"/>'
-          + '<g class="ob-mascot-arm-l"><path d="M62 150 Q34 138 30 112" stroke="#8b5cf6" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="30" cy="108" r="12" fill="#c4b5fd"/></g>'
-          + '<g class="ob-mascot-arm-r"><path d="M198 148 Q228 132 232 104" stroke="#8b5cf6" stroke-width="17" stroke-linecap="round" fill="none"/><circle cx="233" cy="100" r="12" fill="#c4b5fd"/></g>'
-          + '<rect x="58" y="58" width="144" height="158" rx="62" fill="url(#obBody)"/>'
-          + '<defs><linearGradient id="obBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs>'
-          + '<path d="M58 92 Q130 40 202 92 L202 76 Q130 26 58 76 Z" fill="#2b1b4d"/>'
-          + '<rect x="104" y="34" width="52" height="30" rx="10" fill="#2b1b4d"/>'
-          + '<text x="130" y="55" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="inherit">UP</text>'
-          + '<circle cx="52" cy="118" r="15" fill="#2b1b4d"/><circle cx="208" cy="118" r="15" fill="#2b1b4d"/>'
-          + '<path d="M208 128 Q206 152 184 156" stroke="#2b1b4d" stroke-width="7" stroke-linecap="round" fill="none"/>'
-          + '<circle cx="180" cy="157" r="7" fill="#e8cf8a"/>'
-          + '<g class="ob-mascot-eyes"><circle cx="102" cy="122" r="10" fill="#1c1233"/><circle cx="158" cy="122" r="10" fill="#1c1233"/>'
-          + '<circle cx="105" cy="118" r="3.4" fill="#fff"/><circle cx="161" cy="118" r="3.4" fill="#fff"/></g>'
-          + '<ellipse cx="84" cy="146" rx="11" ry="7" fill="#f9a8d4" opacity=".85"/>'
-          + '<ellipse cx="176" cy="146" rx="11" ry="7" fill="#f9a8d4" opacity=".85"/>'
-          + '<path d="M114 148 Q130 162 146 148" stroke="#1c1233" stroke-width="6" stroke-linecap="round" fill="none"/>'
-          + '<path d="M104 186 L130 204 L156 186 L146 178 L130 190 L114 178 Z" fill="#e8cf8a"/>'
-          + '<g class="ob-mascot-dots"><circle cx="196" cy="52" r="5" fill="#c4b5fd"/><circle cx="214" cy="42" r="6.5" fill="#c4b5fd"/><circle cx="235" cy="30" r="8" fill="#c4b5fd"/></g>'
+          + '<svg viewBox="0 0 260 250" width="100%" role="img" aria-label="씬업 AI 캐릭터">'
+          + '<ellipse cx="130" cy="228" rx="58" ry="10" fill="rgba(0,0,0,.35)"/>'
+          + '<circle cx="66" cy="62" r="30" fill="#7c3aed"/><circle cx="194" cy="62" r="30" fill="#7c3aed"/>'
+          + '<circle cx="66" cy="62" r="15" fill="#f9a8d4"/><circle cx="194" cy="62" r="15" fill="#f9a8d4"/>'
+          + '<defs><radialGradient id="obBody" cx="38%" cy="30%" r="85%"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></radialGradient></defs>'
+          + '<circle cx="130" cy="138" r="86" fill="url(#obBody)"/>'
+          + '<ellipse cx="98" cy="96" rx="30" ry="18" fill="rgba(255,255,255,.35)" transform="rotate(-24 98 96)"/>'
+          + '<g class="ob-mascot-eyes"><circle cx="100" cy="136" r="10" fill="#241547"/><circle cx="160" cy="136" r="10" fill="#241547"/>'
+          + '<circle cx="103" cy="132" r="3.4" fill="#fff"/><circle cx="163" cy="132" r="3.4" fill="#fff"/></g>'
+          + '<ellipse cx="82" cy="160" rx="12" ry="7.5" fill="#f9a8d4" opacity=".9"/>'
+          + '<ellipse cx="178" cy="160" rx="12" ry="7.5" fill="#f9a8d4" opacity=".9"/>'
+          + '<path d="M116 158 Q130 172 144 158" stroke="#241547" stroke-width="6" stroke-linecap="round" fill="none"/>'
+          + '<g class="ob-mascot-dots"><circle cx="202" cy="44" r="5" fill="#c4b5fd"/><circle cx="220" cy="34" r="6.5" fill="#c4b5fd"/><circle cx="241" cy="22" r="8" fill="#c4b5fd"/></g>'
           + '</svg>';
         imgWrap.appendChild(mascot);
       } else if (slideIndex === 4) {
@@ -325,7 +314,7 @@
         imgWrap.appendChild(ticket);
       } else if (slideIndex === 5) {
         // 목적지 슬라이드: 좌석 도식표에서 취향 좌석을 고르는 모습.
-        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:36px 18px 24px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
         var stage = document.createElement('div');
         stage.textContent = 'STAGE · 무대';
         stage.setAttribute('style', 'width:min(300px,86%);text-align:center;font-size:10px;font-weight:900;letter-spacing:.3em;color:#c4b5fd;border:1px solid rgba(196,181,253,.5);border-radius:999px;padding:7px 0;background:rgba(139,92,246,.16)');
@@ -449,6 +438,17 @@
       index = Math.max(0, Math.min(SLIDES.length - 1, i));
       track.style.transition = reduced ? 'none' : 'transform .45s cubic-bezier(.22,.9,.28,1)';
       paint();
+      if (index === 0 && !reduced) {
+        var passportEl = overlay.querySelector('.ob-passport');
+        if (passportEl && !passportEl.dataset.animated) {
+          passportEl.dataset.animated = '1';
+          passportEl.animate([
+            { transform: 'translateY(0) rotate(-1deg)' },
+            { transform: 'translateY(-14px) rotate(1deg)' },
+            { transform: 'translateY(0) rotate(-1deg)' }
+          ], { duration: 3000, iterations: Infinity, easing: 'ease-in-out' });
+        }
+      }
       if (index === 5) {
         setTimeout(function () {
           overlay.querySelectorAll('.ob-seat').forEach(function (seat) {
@@ -483,7 +483,7 @@
           }
           var eyes = mascotEl.querySelector('.ob-mascot-eyes');
           if (eyes) {
-            eyes.style.transformOrigin = '130px 122px';
+            eyes.style.transformOrigin = '130px 136px';
             eyes.animate([
               { transform: 'scaleY(1)', offset: 0 }, { transform: 'scaleY(1)', offset: .92 },
               { transform: 'scaleY(.12)', offset: .96 }, { transform: 'scaleY(1)', offset: 1 }
