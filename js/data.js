@@ -18989,6 +18989,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "20th Century Girl",
       "title": "20세기 소녀"
+    },
+    {
+      "cast": [
+        "현빈",
+        "유해진",
+        "임윤아",
+        "다니엘 헤니"
+      ],
+      "desc": "남북 형사에 FBI 요원까지 합류한 국제 공조 수사.",
+      "director": "이석훈",
+      "genre": "thriller",
+      "genreLabel": "액션 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "confidential-assignment-2-2022",
+      "linkUrl": "",
+      "long": "뉴욕에서 범죄 조직을 쫓던 북한 형사 림철령이 서울로 돌아오고, 남한 형사 강진태와 FBI 요원 잭까지 얽히며 세 사람의 공조 수사가 시작됩니다. 이석훈 감독이 연출하고 현빈·유해진·임윤아·다니엘 헤니가 주연을 맡았습니다.",
+      "poster": "assets/movie-confidential-assignment-2-2022.jpg",
+      "releaseDate": "2022.09.07",
+      "runtime": "129분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "Confidential Assignment 2: International",
+      "title": "공조2: 인터내셔날"
+    },
+    {
+      "cast": [
+        "라미란",
+        "김무열",
+        "윤경호",
+        "서현우"
+      ],
+      "desc": "거짓말을 못 하게 된 전 국회의원이 다시 선거에 뛰어든다.",
+      "director": "장유정",
+      "genre": "comedy",
+      "genreLabel": "코미디",
+      "grade": "12세이상관람가",
+      "id": "honest-candidate-2-2022",
+      "linkUrl": "",
+      "long": "선거에서 떨어진 뒤 거짓말을 못 하는 체질이 된 주상숙이 도지사 선거에 다시 도전하며 벌어지는 소동을 그립니다. 장유정 감독이 연출하고 라미란과 김무열이 호흡을 맞춘 코미디입니다.",
+      "poster": "assets/movie-honest-candidate-2-2022.jpg",
+      "releaseDate": "2022.09.28",
+      "runtime": "107분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "blackcomedy"
+      ],
+      "subtitle": "Honest Candidate 2",
+      "title": "정직한 후보 2"
+    },
+    {
+      "cast": [
+        "마동석",
+        "정경호",
+        "오나라",
+        "최병모"
+      ],
+      "desc": "압구정 성형외과 거리를 배경으로 한 두 남자의 사업 도전기.",
+      "director": "임진순",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "men-of-plastic-2022",
+      "linkUrl": "",
+      "long": "압구정 토박이 대국과 실력 있는 성형외과 의사 지우가 만나 성형 사업을 키우려다 예상 못 한 난관에 부딪힙니다. 임진순 감독이 연출하고 마동석과 정경호가 주연을 맡았습니다.",
+      "poster": "assets/movie-men-of-plastic-2022.jpg",
+      "releaseDate": "2022.11.30",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "blackcomedy"
+      ],
+      "subtitle": "Men of Plastic",
+      "title": "압꾸정"
+    },
+    {
+      "cast": [
+        "윤시윤",
+        "안성기",
+        "윤경호",
+        "이문식"
+      ],
+      "desc": "조선 최초의 천주교 사제 김대건의 삶을 그린 대서사.",
+      "director": "박흥식",
+      "genre": "history",
+      "genreLabel": "드라마 · 역사",
+      "grade": "12세이상관람가",
+      "id": "a-birth-2022",
+      "linkUrl": "",
+      "long": "조선 최초의 천주교 사제 성 김대건 신부가 마카오 유학부터 사제 서품, 순교에 이르기까지의 여정을 그립니다. 박흥식 감독이 연출하고 윤시윤과 안성기가 주연을 맡았습니다.",
+      "poster": "assets/movie-a-birth-2022.jpg",
+      "releaseDate": "2022.11.30",
+      "runtime": "151분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "epic"
+      ],
+      "subtitle": "A Birth",
+      "title": "탄생"
+    },
+    {
+      "cast": [
+        "황정민",
+        "현빈",
+        "강기영",
+        "전성우"
+      ],
+      "desc": "아프가니스탄 인질 사태를 해결하려는 외교관과 국정원 요원.",
+      "director": "임순례",
+      "genre": "drama",
+      "genreLabel": "드라마 · 스릴러",
+      "grade": "12세이상관람가",
+      "id": "the-point-men-2023",
+      "linkUrl": "",
+      "long": "아프가니스탄에서 한국인 인질이 탈레반에 납치되자 외교관 정재호와 국정원 요원 박대식이 협상에 나섭니다. 임순례 감독이 2007년 샘물교회 선교단 피랍 사건을 바탕으로 연출하고 황정민과 현빈이 주연을 맡았습니다.",
+      "poster": "assets/movie-the-point-men-2023.jpg",
+      "releaseDate": "2023.01.18",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "The Point Men",
+      "title": "교섭"
+    },
+    {
+      "cast": [
+        "설경구",
+        "이하늬",
+        "박소담",
+        "박해수"
+      ],
+      "desc": "1933년 경성, 항일 조직 스파이 유령을 색출하려는 밀실 스릴러.",
+      "director": "이해영",
+      "genre": "thriller",
+      "genreLabel": "액션 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "phantom-2023",
+      "linkUrl": "",
+      "long": "1933년 일제강점기 경성, 조선총독부 내 항일 조직 스파이 유령을 찾기 위해 다섯 명의 용의자가 외딴 호텔에 갇힙니다. 이해영 감독이 연출하고 설경구·이하늬·박소담·박해수가 주연을 맡았습니다.",
+      "poster": "assets/movie-phantom-2023.jpg",
+      "releaseDate": "2023.01.18",
+      "runtime": "133분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "history"
+      ],
+      "subtitle": "Phantom",
+      "title": "유령"
+    },
+    {
+      "cast": [
+        "김시은",
+        "배두나",
+        "심희섭",
+        "허정도"
+      ],
+      "desc": "콜센터 현장실습생의 죽음과 그 진실을 쫓는 형사의 이야기.",
+      "director": "정주리",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "15세이상관람가",
+      "id": "next-sohee-2023",
+      "linkUrl": "",
+      "long": "특성화고 현장실습으로 콜센터에 들어간 소희가 과중한 업무에 시달리다 세상을 떠나고, 형사 유진이 사건의 이면을 파헤칩니다. 정주리 감독이 실화를 바탕으로 연출하고 김시은과 배두나가 주연을 맡았습니다.",
+      "poster": "assets/movie-next-sohee-2023.jpg",
+      "releaseDate": "2023.02.08",
+      "runtime": "138분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "youth"
+      ],
+      "subtitle": "Next Sohee",
+      "title": "다음 소희"
+    },
+    {
+      "cast": [
+        "조진웅",
+        "이성민",
+        "김무열",
+        "원현준"
+      ],
+      "desc": "1992년 부산, 국회의원 후보와 조폭이 얽힌 대외비 문서 쟁탈전.",
+      "director": "이원태",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "the-devils-deal-2023",
+      "linkUrl": "",
+      "long": "1992년 부산, 국회의원 선거에 출마한 해웅이 지역 조폭 두목 순태와 손잡았다가 대외비 문서를 둘러싸고 파국으로 치닫습니다. 이원태 감독이 연출하고 조진웅·이성민·김무열이 주연을 맡았습니다.",
+      "poster": "assets/movie-the-devils-deal-2023.jpg",
+      "releaseDate": "2023.03.01",
+      "runtime": "116분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "history"
+      ],
+      "subtitle": "The Devil's Deal",
+      "title": "대외비"
     }
   ],
   "actors": [
