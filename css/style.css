@@ -3645,7 +3645,7 @@ img,video{max-width:100%}
 /* ---------- 작품 상세 공연·영화 사진 갤러리 ---------- */
 .work-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px;margin-top:18px}
 .work-gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#14111d}
-.work-gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.work-gallery img{width:100%;aspect-ratio:16/10;object-fit:contain;object-position:center top;background:#0b0912;display:block}
 .work-gallery figcaption{padding:10px 12px;font-size:12px;color:var(--muted)}
 
 /* ---------- 여권 표지 심플화 + 열면 가로 버전 (2026-12-14) ---------- */
