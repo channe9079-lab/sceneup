@@ -3023,5 +3023,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "suspicious-agency-2010": {
   "gallery": [{"src": "assets/gallery-suspicious-agency-2010-1.jpg", "caption": "분홍 재킷의 여성이 빨간 체크 셔츠 남성의 멱살을 잡고 대치하는 장면 (2013년 공연 사진)"}, {"src": "assets/gallery-suspicious-agency-2010-2.jpg", "caption": "객석에서 바라본 흥신소 사무실 세트와 무대 전경 (공연 사진)"}, {"src": "assets/gallery-suspicious-agency-2010-3.jpg", "caption": "흥신소 사무실 소파에 나란히 앉은 세 인물의 장면 (2013년 공연 사진)"}]
+ },
+ "murder-for-two-2017": {
+  "gallery": [{"src": "assets/gallery-murder-for-two-2017-1.jpg", "caption": "보라색 모자를 쓴 인물이 휘파람 부는 법을 시연하고 트렌치코트 차림의 마커스가 지켜보는 장면 (공연 사진)"}, {"src": "assets/gallery-murder-for-two-2017-2.jpg", "caption": "피아노 앞에서 마커스가 서류를 내밀며 용의자를 추궁하는 장면 (공연 사진)"}, {"src": "assets/gallery-murder-for-two-2017-3.jpg", "caption": "트렌치코트 차림의 마커스가 작은 구두 한 켤레를 들고 단서를 살피는 장면 (공연 사진)"}]
+ },
+ "agnes-of-god-2020": {
+  "gallery": [{"src": "assets/gallery-agnes-of-god-2020-1.jpg", "caption": "스테인드글라스 창을 배경으로 원장 수녀와 무릎 꿇은 아그네스, 닥터 리빙스턴이 대치하는 무대 전경 (공연 사진)"}, {"src": "assets/gallery-agnes-of-god-2020-2.jpg", "caption": "원장 수녀 옆에서 아그네스가 손을 들고 노래하듯 말하는 장면 (공연 사진)"}, {"src": "assets/gallery-agnes-of-god-2020-3.jpg", "caption": "원장 수녀가 아그네스의 손을 붙잡고 닥터 리빙스턴이 지켜보는 장면 (공연 사진)"}]
  }
 };

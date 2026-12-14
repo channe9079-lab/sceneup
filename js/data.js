@@ -13048,7 +13048,7 @@ window.SCENEUP_DATA = {
       ],
       "desc": "닥터 둠에 맞서 서로 다른 세계의 히어로들이 다시 뭉치는 마블 사상 최대의 결전.",
       "long": "모든 세계를 파멸로 몰아넣을 닥터 둠의 등장에 맞서 새로운 어벤져스가 집결합니다. '엔드게임' 이후 7년 만의 정식 후속작으로, 한국에서 전 세계 최초로 개봉합니다.",
-      "rating": 74.6,
+      "rating": 74.8,
       "linkUrl": "https://cgv.co.kr/cnm/cgvChart/movieChart/30001943",
       "poster": "assets/movie-avengers-doomsday.jpg",
       "subGenre": [
@@ -13075,7 +13075,7 @@ window.SCENEUP_DATA = {
       ],
       "desc": "황제가 된 폴과 그에 맞서는 챠니, 3부작의 장대한 결말.",
       "long": "절대 권력을 쥔 폴의 이름으로 시작된 전쟁이 온 우주를 위험에 빠뜨립니다. 폭군이 된 폴을 끌어내리려는 세력과 챠니의 대립 속에 두 사람은 피할 수 없는 운명을 마주합니다.",
-      "rating": 21.2,
+      "rating": 20.9,
       "linkUrl": "https://cgv.co.kr/cnm/cgvChart/movieChart/30001790",
       "poster": "assets/movie-dune-part-3.jpg",
       "subGenre": [
@@ -23065,6 +23065,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Mickey 17",
       "title": "미키 17"
+    },
+    {
+      "cast": [
+        "이제훈",
+        "최희서",
+        "김인우",
+        "민진웅"
+      ],
+      "desc": "일제강점기 도쿄, 아나키스트 박열과 가네코 후미코의 뜨거운 투쟁.",
+      "director": "이준익",
+      "genre": "history",
+      "genreLabel": "시대극 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "anarchist-from-colony-2017",
+      "linkUrl": "",
+      "long": "이준익 감독이 독립운동가 박열의 삶을 그린 전기 시대극입니다. 1923년 관동대지진 이후 조선인 학살의 책임을 덮으려던 일본 정부에 맞서, 박열과 연인 가네코 후미코가 법정을 투쟁의 무대로 바꾸는 과정을 그립니다.",
+      "poster": "assets/movie-anarchist-from-colony-2017.jpg",
+      "releaseDate": "2017.06.28",
+      "runtime": "129분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "epic"
+      ],
+      "subtitle": "Anarchist from Colony",
+      "title": "박열"
+    },
+    {
+      "cast": [
+        "최민식",
+        "정만식",
+        "김상호",
+        "성유빈"
+      ],
+      "desc": "조선의 마지막 호랑이와, 총을 내려놓은 명포수의 마지막 대결.",
+      "director": "박훈정",
+      "genre": "history",
+      "genreLabel": "시대극 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "the-tiger-2015",
+      "linkUrl": "",
+      "long": "박훈정 감독의 시대극으로, 1925년 지리산을 배경으로 조선의 마지막 호랑이 대호를 쫓는 포수들과 일본군의 이야기를 그립니다. 총을 내려놓고 살던 명포수 천만덕이 아들의 죽음을 계기로 다시 산에 오르며 호랑이와 마주합니다.",
+      "poster": "assets/movie-the-tiger-2015.jpg",
+      "releaseDate": "2015.12.16",
+      "runtime": "139분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "action"
+      ],
+      "subtitle": "The Tiger: An Old Hunter's Tale",
+      "title": "대호"
+    },
+    {
+      "cast": [
+        "정우성",
+        "이범수",
+        "안성기",
+        "김인권"
+      ],
+      "desc": "바둑판 위에서 벌어지는 목숨 건 복수, 내기바둑의 세계.",
+      "director": "조범구",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "청소년관람불가",
+      "id": "the-divine-move-2014",
+      "linkUrl": "",
+      "long": "조범구 감독의 범죄 액션 영화로, 내기바둑 세계를 배경으로 합니다. 형을 잃고 감옥에 갇혔던 전직 바둑기사 태석이 출소 후 동료들을 모아 살수 일당에게 복수에 나서는 과정을 그립니다.",
+      "poster": "assets/movie-the-divine-move-2014.jpg",
+      "releaseDate": "2014.07.03",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "The Divine Move",
+      "title": "신의 한 수"
+    },
+    {
+      "cast": [
+        "손현주",
+        "문정희",
+        "전미선",
+        "김지영"
+      ],
+      "desc": "우리 집에 낯선 사람이 숨어 살고 있다, 아파트에서 벌어지는 공포.",
+      "director": "허정",
+      "genre": "thriller",
+      "genreLabel": "스릴러",
+      "grade": "15세이상관람가",
+      "id": "hide-and-seek-2013",
+      "linkUrl": "",
+      "long": "허정 감독의 장편 데뷔작인 스릴러로, 실종된 형의 아파트를 찾은 성수가 낯선 흔적과 이웃 주희를 마주하며 벌어지는 일을 그립니다. 저예산으로 제작됐으나 개봉 후 500만 관객을 넘기며 흥행에 성공했습니다.",
+      "poster": "assets/movie-hide-and-seek-2013.jpg",
+      "releaseDate": "2013.08.14",
+      "runtime": "107분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "Hide and Seek",
+      "title": "숨바꼭질"
+    },
+    {
+      "cast": [
+        "이제훈",
+        "서준영",
+        "박정민",
+        "조성하"
+      ],
+      "desc": "아들의 죽음 뒤에야 아버지가 찾아 나선, 세 친구의 어긋난 우정.",
+      "director": "윤성현",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "15세이상관람가",
+      "id": "bleak-night-2011",
+      "linkUrl": "",
+      "long": "윤성현 감독의 장편 데뷔작으로, 갑작스럽게 세상을 떠난 아들 기태의 아버지가 아들의 친구들을 만나며 죽음에 얽힌 사연을 알아가는 과정을 그립니다. 이제훈과 박정민이 이 작품으로 주목받기 시작했습니다.",
+      "poster": "assets/movie-bleak-night-2011.jpg",
+      "releaseDate": "2011.03.03",
+      "runtime": "117분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "modern"
+      ],
+      "subtitle": "Bleak Night",
+      "title": "파수꾼"
+    },
+    {
+      "cast": [
+        "배두나",
+        "김새론",
+        "송새벽",
+        "김진구"
+      ],
+      "desc": "바닷가 마을 파출소장과 학대받는 소녀, 서로를 지키려는 두 사람.",
+      "director": "정주리",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "청소년관람불가",
+      "id": "a-girl-at-my-door-2014",
+      "linkUrl": "",
+      "long": "정주리 감독의 장편 데뷔작으로, 2014년 칸영화제 주목할 만한 시선 부문에 초청됐습니다. 작은 바닷가 마을로 좌천된 파출소장 영남이 의붓아버지에게 학대받는 소녀 도희를 보호하려 하면서 두 사람의 삶이 얽혀 갑니다.",
+      "poster": "assets/movie-a-girl-at-my-door-2014.jpg",
+      "releaseDate": "2014.05.22",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "family"
+      ],
+      "subtitle": "A Girl at My Door",
+      "title": "도희야"
+    },
+    {
+      "cast": [
+        "염정아",
+        "문정희",
+        "김영애",
+        "김강우"
+      ],
+      "desc": "하루아침에 해고된 마트 비정규직 여성들의 파업 투쟁.",
+      "director": "부지영",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "12세이상관람가",
+      "id": "cart-2014",
+      "linkUrl": "",
+      "long": "부지영 감독의 드라마로, 대형마트 비정규직 노동자들이 부당해고에 맞서 노동조합을 만들고 파업에 나서는 과정을 그립니다. 2007년 실제로 있었던 마트 비정규직 노동자들의 투쟁을 바탕으로 했습니다.",
+      "poster": "assets/movie-cart-2014.jpg",
+      "releaseDate": "2014.11.13",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "modern"
+      ],
+      "subtitle": "Cart",
+      "title": "카트"
+    },
+    {
+      "cast": [
+        "박해일",
+        "유연석",
+        "이경영",
+        "박원상"
+      ],
+      "desc": "줄기세포 논문 조작 사건, 진실을 쫓는 PD와 내부 제보자의 용기.",
+      "director": "임순례",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "12세이상관람가",
+      "id": "whistle-blower-2014",
+      "linkUrl": "",
+      "long": "임순례 감독의 드라마로, 황우석 줄기세포 논문 조작 사건을 모티브로 했습니다. 난자 매매 제보를 받은 시사 프로그램 PD 윤민철이 국민적 영웅으로 추앙받는 과학자의 비밀을 파헤치며 진실과 국익 사이에서 갈등합니다.",
+      "poster": "assets/movie-whistle-blower-2014.jpg",
+      "releaseDate": "2014.10.02",
+      "runtime": "114분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "modern"
+      ],
+      "subtitle": "The Whistleblower",
+      "title": "제보자"
     }
   ],
   "actors": [
