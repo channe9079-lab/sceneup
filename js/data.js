@@ -18573,6 +18573,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Voice of Silence",
       "title": "소리도 없이"
+    },
+    {
+      "cast": [
+        "박신혜",
+        "전종서",
+        "김성령",
+        "이엘"
+      ],
+      "desc": "20년의 시간을 사이에 두고 전화로 연결된 두 여자, 한 통의 전화가 과거를 바꾼다.",
+      "director": "이충현",
+      "genre": "thriller",
+      "genreLabel": "스릴러 · 미스터리",
+      "grade": "15세이상관람가",
+      "id": "the-call-2020",
+      "linkUrl": "",
+      "long": "같은 집에 살지만 20년의 시간 차를 둔 서연과 영숙이 낡은 전화기로 연결됩니다. 서로의 운명을 바꾸려던 두 사람의 관계는 돌이킬 수 없는 방향으로 흘러갑니다. 이충현 감독이 연출하고 박신혜와 전종서가 맞붙은 넷플릭스 스릴러입니다.",
+      "poster": "assets/movie-the-call-2020.jpg",
+      "releaseDate": "2020.11.27",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "The Call",
+      "title": "콜"
+    },
+    {
+      "cast": [
+        "송중기",
+        "김태리",
+        "진선규",
+        "유해진"
+      ],
+      "desc": "2092년, 우주 쓰레기를 줍는 청소선 승리호가 대량살상무기로 지목된 아이를 발견한다.",
+      "director": "조성희",
+      "genre": "fantasy",
+      "genreLabel": "SF · 액션",
+      "grade": "12세이상관람가",
+      "id": "space-sweepers-2021",
+      "linkUrl": "",
+      "long": "지구가 황폐해진 2092년, 우주 쓰레기를 수거하며 빚에 쫓기는 승리호 선원들이 거액의 현상금이 걸린 아이 도로시를 발견합니다. 조성희 감독이 연출한 한국 최초의 본격 우주 SF 블록버스터입니다.",
+      "poster": "assets/movie-space-sweepers-2021.jpg",
+      "releaseDate": "2021.02.05",
+      "runtime": "136분",
+      "status": "상영 종료",
+      "subGenre": [
+        "sf",
+        "action"
+      ],
+      "subtitle": "Space Sweepers",
+      "title": "승리호"
+    },
+    {
+      "cast": [
+        "설경구",
+        "변요한",
+        "이정은",
+        "민도희"
+      ],
+      "desc": "유배지 흑산도에서 정약전과 청년 어부 창대가 함께 쓴 바다 생물 백과.",
+      "director": "이준익",
+      "genre": "history",
+      "genreLabel": "사극 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "book-of-fish-2021",
+      "linkUrl": "",
+      "long": "신유박해로 흑산도에 유배된 정약전이 바다 생물을 기록한 자산어보를 쓰며, 글을 아는 청년 어부 창대와 서로의 세계를 배워 갑니다. 이준익 감독이 흑백 화면으로 그린 사극으로 백상예술대상 작품상을 받았습니다.",
+      "poster": "assets/movie-book-of-fish-2021.jpg",
+      "releaseDate": "2021.03.31",
+      "runtime": "126분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "biography"
+      ],
+      "subtitle": "The Book of Fish",
+      "title": "자산어보"
+    },
+    {
+      "cast": [
+        "차승원",
+        "김성균",
+        "이광수",
+        "김혜준"
+      ],
+      "desc": "집들이 날, 빌라 전체가 거대한 싱크홀로 꺼진다.",
+      "director": "김지훈",
+      "genre": "comedy",
+      "genreLabel": "재난 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "sinkhole-2021",
+      "linkUrl": "",
+      "long": "11년 만에 마련한 빌라에서 집들이를 열던 날, 건물 전체가 지름 수십 미터의 싱크홀 속으로 가라앉습니다. 김지훈 감독이 재난 상황 속 이웃들의 생존기를 코미디로 풀어낸 작품입니다.",
+      "poster": "assets/movie-sinkhole-2021.jpg",
+      "releaseDate": "2021.08.11",
+      "runtime": "113분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "family"
+      ],
+      "subtitle": "Sinkhole",
+      "title": "싱크홀"
+    },
+    {
+      "cast": [
+        "황정민",
+        "김재범",
+        "이유미",
+        "류경수"
+      ],
+      "desc": "배우 황정민이 서울 한복판에서 납치됐다. 실제 이름으로 연기한 리얼 스릴러.",
+      "director": "필감성",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "hostage-2021",
+      "linkUrl": "",
+      "long": "퇴근길에 정체불명의 일당에게 납치된 배우 황정민이 목숨을 걸고 탈출을 시도합니다. 황정민이 본인 이름 그대로 출연한 필감성 감독의 범죄 스릴러입니다.",
+      "poster": "assets/movie-hostage-2021.jpg",
+      "releaseDate": "2021.08.18",
+      "runtime": "94분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Hostage: Missing Celebrity",
+      "title": "인질"
+    },
+    {
+      "cast": [
+        "전종서",
+        "손석구",
+        "공민정",
+        "김슬기"
+      ],
+      "desc": "연애는 싫지만 외로운 두 남녀의 솔직한 만남.",
+      "director": "정가영",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 코미디",
+      "grade": "15세이상관람가",
+      "id": "nothing-serious-2021",
+      "linkUrl": "",
+      "long": "연애에 지친 자영과 일도 연애도 뜻대로 안 되는 우리, 두 사람이 데이팅 앱으로 만나 연애 빠진 관계를 이어 갑니다. 정가영 감독이 연출하고 전종서와 손석구가 호흡을 맞춘 로맨틱 코미디입니다.",
+      "poster": "assets/movie-nothing-serious-2021.jpg",
+      "releaseDate": "2021.11.24",
+      "runtime": "95분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "youth"
+      ],
+      "subtitle": "Nothing Serious",
+      "title": "연애 빠진 로맨스"
+    },
+    {
+      "cast": [
+        "박소담",
+        "송새벽",
+        "김의성",
+        "정현준"
+      ],
+      "desc": "무엇이든 배송하는 특송 드라이버가 위험한 화물을 맡는다.",
+      "director": "박대민",
+      "genre": "thriller",
+      "genreLabel": "액션 · 범죄",
+      "grade": "15세이상관람가",
+      "id": "special-delivery-2022",
+      "linkUrl": "",
+      "long": "돈만 주면 무엇이든 배송하는 특송 전문 드라이버 은하가 정체불명의 아이를 화물로 맡으며 경찰과 범죄 조직에 쫓깁니다. 박대민 감독이 연출하고 박소담이 카체이싱 액션을 소화한 작품입니다.",
+      "poster": "assets/movie-special-delivery-2022.jpg",
+      "releaseDate": "2022.01.12",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "Special Delivery",
+      "title": "특송"
+    },
+    {
+      "cast": [
+        "강하늘",
+        "한효주",
+        "이광수",
+        "권상우"
+      ],
+      "desc": "고려 왕실 보물을 찾아 해적과 의적이 바다에서 맞붙는다.",
+      "director": "김정훈",
+      "genre": "comedy",
+      "genreLabel": "액션 · 어드벤처",
+      "grade": "12세이상관람가",
+      "id": "pirates-last-royal-treasure-2022",
+      "linkUrl": "",
+      "long": "사라진 고려 왕실의 보물을 찾기 위해 해적단과 의적 무리가 바다 위에서 경쟁합니다. 김정훈 감독이 연출한 해적 시리즈 후속작으로 강하늘과 한효주가 주연을 맡았습니다.",
+      "poster": "assets/movie-pirates-last-royal-treasure-2022.jpg",
+      "releaseDate": "2022.01.26",
+      "runtime": "125분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "classic"
+      ],
+      "subtitle": "The Pirates: The Last Royal Treasure",
+      "title": "해적: 도깨비 깃발"
     }
   ],
   "actors": [
