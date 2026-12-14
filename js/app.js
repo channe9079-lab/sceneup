@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612149200';
+  const SCENEUP_BUILD = '202612149300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -12429,13 +12429,14 @@ ${parts}
         if (Array.isArray(value)) return value.map(redactSecrets);
         if (!value || typeof value !== 'object') return value;
         return Object.fromEntries(Object.entries(value)
-          .filter(([key]) => !['password','passwordHash','accountNumber','account_number'].includes(key))
+          .filter(([key]) => !/^(password|passwordhash|accountnumber|account_number|token|accesstoken|access_token|refreshtoken|refresh_token|apikey|api_key|secret|session|auth)$/i.test(key))
           .map(([key, item]) => [key, redactSecrets(item)]));
       };
       const entries = {};
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (!key || !key.startsWith('sceneup:')) continue;
+        if (!key || !key.startsWith('sceneup:')
+            || ['sceneup:user','sceneup:autoLogin'].includes(key)) continue;
         const raw = localStorage.getItem(key);
         try { entries[key] = JSON.stringify(redactSecrets(JSON.parse(raw))); }
         catch { entries[key] = raw; }
@@ -12447,7 +12448,7 @@ ${parts}
       a.href = url; a.download = `sceneup-data-${new Date().toISOString().slice(0,10)}.json`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast('비밀번호와 계좌번호를 제외하고 씬업 데이터를 내보냈습니다.');
+      toast('로그인 상태·비밀번호·계좌번호를 제외하고 씬업 데이터를 내보냈습니다.');
     });
     $('#adminImportFile')?.addEventListener('change', e => {
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
@@ -12471,7 +12472,7 @@ ${parts}
             if (Array.isArray(value)) return value.map(stripSecrets);
             if (!value || typeof value !== 'object') return value;
             return Object.fromEntries(Object.entries(value)
-              .filter(([key]) => !['password','passwordHash','accountNumber','account_number'].includes(key))
+              .filter(([key]) => !/^(password|passwordhash|accountnumber|account_number|token|accesstoken|access_token|refreshtoken|refresh_token|apikey|api_key|secret|session|auth)$/i.test(key))
               .map(([key, item]) => [key, stripSecrets(item)]));
           };
           if (!confirm(`씬업 데이터 ${keys.length}개 항목을 가져와 현재 데이터를 덮어쓸까요?\n로그인 상태와 비밀번호·계좌번호는 가져오지 않습니다.`)) return;
@@ -26117,6 +26118,57 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+
+  // 티켓 양도·공연 연기·캐스팅 변경·자리 변경·팔로우·검색 기록 등 실용 질문
+  // (2026-12-15 강화): "예매한 티켓 친구한테 줄 수 있어?"를 작품 '친구'로,
+  // "자리 바꿀 수 있어?"를 '리바운드'로, "배우 팔로우"를 팔로알토 배우로
+  // 오인하거나 공연 연기·예매 내역 삭제·검색 기록 삭제를 인기작으로
+  // 흘리던 것을 실제 씬업 기능·약관 기준으로 답합니다. 배우 팔로우는
+  // 최애 배우 등록이 그 역할이고, 최근 검색어는 ×로 하나씩 지웁니다.
+  function aiTicketChangeHelpAnswer(raw, q) {
+    // 티켓을 친구·다른 사람에게 주기/양도 (작품 '친구' 오인 방지)
+    if (/(티켓|예매|예약)/.test(q)
+        && /(친구|다른\s*사람|남|지인).{0,12}(줄|줘|양도|넘겨|보내)/.test(q)
+        || /티켓\s*양도/.test(q) && /(할\s*수|가능|돼|되나|어떻게)/.test(q)) {
+      return {text: '예매한 티켓을 다른 사람에게 넘길 수 있는지는 예매처와 작품 규정마다 달라요. 영리 목적의 재판매·양도는 씬업 약관에서도 금지돼 있고, 본인 확인이 있는 공연은 양도받아도 입장이 거절될 수 있어요. 씬업에서 신청한 예매는 이름만 바꿔 넘기는 기능이 없어서, 못 가게 되면 마이페이지 씬업 예매 내역에서 "예약 취소"하고 친구가 새로 신청하는 쪽이 안전해요. 외부 예매처 티켓은 그 예매처의 양도 규정을 먼저 확인해줘요.',
+        cards: [], chips: ['예매 취소 어떻게 해', '예매자 본인 확인해?']};
+    }
+    // 공연 취소·연기 (인기작 폴백 방지)
+    if (/공연/.test(q) && /(연기|취소됐|취소되면|취소된|미뤄졌|미뤄지면)/.test(q)
+        && !/추천|줄거리|예매자|어떻게\s*알려/.test(q)) {
+      return {text: '공연이 취소되거나 연기되면 씬업에서도 확인되는 대로 안내해요. 환불·일정 변경 절차는 예매한 곳의 정책을 따라요. 씬업에서 신청한 예매는 마이페이지 씬업 예매 내역에서 예약 상태를 확인하고, 이미 입금했다면 환불은 제작사가 따로 안내해요. 외부 예매처에서 산 티켓은 그 예매처 공지와 환불 안내를 먼저 확인해줘요.',
+        cards: [], chips: ['예매 내역 어디서 봐?', '예매 취소하면 돈은 언제 돌려받아?']};
+    }
+    // 캐스팅 변경 소식 (캐스팅 조건 검색으로 오인 방지)
+    if (/캐스팅/.test(q) && /(변경|바뀌|바뀐|교체|대타)/.test(q)
+        && !/(추천|찾아|조건|배우\s*뽑|모집|환불)/.test(q)) {
+      return {text: '캐스팅이 바뀌었다는 소식은 작품 상세와 예매처 공지를 먼저 확인해줘요. 씬업의 캐스팅 정보는 제작사·예매처 사정으로 바뀔 수 있어서, 최종 정보는 예매처 안내가 기준이에요. 바뀐 캐스팅 때문에 취소·환불이 되는지는 작품과 예매처 규정마다 달라서, 예매한 곳의 취소 수수료 안내를 확인해줘요.',
+        cards: [], chips: ['배우 바뀌면 환불 돼?', '오늘 캐스팅 누구야?']};
+    }
+    // 자리·좌석 변경 (작품 오인 방지)
+    if (/(자리|좌석)/.test(q) && /(바꾸|바꿀|변경|교환|옮기)/.test(q)) {
+      return {text: '예매한 자리·좌석 변경은 예매처 규정을 따라요. 씬업에서 신청한 예매는 좌석을 골라 바꾸는 기능이 없어서, 바꾸고 싶으면 마이페이지 씬업 예매 내역에서 "예약 취소" 후 다시 신청해야 해요. 이미 입금했다면 환불은 제작사가 따로 안내하니 취소 전에 문의하기 페이지로 먼저 알려주세요. 외부 예매처 티켓은 보통 취소 후 재예매 방식이 많고 수수료가 붙을 수 있어요.',
+        cards: [], chips: ['예매 날짜 변경하고 싶어', '좌석 등급 차이 뭐야?']};
+    }
+    // 예매 내역 삭제 (인기작 폴백 방지; 취소와 구분)
+    if (/(예매|예약)\s*내역/.test(q) && /(삭제|지우|지울|없애)/.test(q)) {
+      return {text: '씬업 예매 내역은 회원이 직접 삭제하는 버튼이 없어요. 예약을 없애고 싶으면 마이페이지 씬업 예매 내역의 "예약 취소"로 취소할 수 있고, 취소한 내역도 기록으로 남아요. 외부 예매처에서 산 티켓 내역은 그 예매처에서 확인해줘요.',
+        cards: [], chips: ['예매 내역 어디서 봐?', '예매 취소 어떻게 해']};
+    }
+    // 배우 팔로우·좋아요 누른 배우 = 최애 배우 (팔로알토 오인 방지)
+    if (/(팔로우|팔로잉)/.test(q) && /(배우|어떻게|알림|어디)/.test(q)
+        || /(좋아요|하트)\s*(누른|한)?\s*배우/.test(q)) {
+      return {text: '씬업에서는 배우 팔로우 대신 "최애 배우" 등록이 그 역할이에요. 배우 상세에서 "♡ 최애로 등록"을 누르면 마이페이지 "최애 배우"에 모이고, 배우 알림을 켜두면 최애 배우 소식을 종 알림으로 받을 수 있어요. 로그인해야 저장돼요.',
+        cards: [], chips: ['찜한 공연 어디서 봐?', '알림 설정 어떻게 해?']};
+    }
+    // 검색 기록·최근 검색어 삭제 (인기작 폴백 방지)
+    if (/(검색\s*기록|최근\s*검색어|검색어)/.test(q)
+        && /(지우|지울|삭제|없애|초기화)/.test(q)) {
+      return {text: '검색창을 열면 "최근 검색어"가 보여요. 지우고 싶은 검색어 옆의 × 버튼을 누르면 그 검색어만 삭제돼요. 최근 검색어는 이 기기에만 저장되고 계정마다 따로 관리돼요. 한 번에 전부 지우는 버튼은 아직 없어요.',
+        cards: [], chips: ['검색이 안 돼요', '인기 검색어 보여줘']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -26145,6 +26197,8 @@ function aiCurrentAnswer(raw, q) {
 
     const passportHelp = aiPassportHelpAnswer(raw, q);
     if (passportHelp) return aiRecordContext(passportHelp, raw);
+    const ticketChangeHelp = aiTicketChangeHelpAnswer(raw, q);
+    if (ticketChangeHelp) return aiRecordContext(ticketChangeHelp, raw);
     const communitySocial = aiCommunitySocialAnswer(raw, q);
     if (communitySocial) return aiRecordContext(communitySocial, raw);
     const producerUsage = aiProducerUsageAnswer(raw, q);

@@ -3747,5 +3747,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "hard-day-2014": {
   "gallery": [{"src": "assets/gallery-hard-day-2014-1.jpg", "caption": "고건수가 도로 한가운데서 머리를 감싸 쥐고 당황하고 있어요."}, {"src": "assets/gallery-hard-day-2014-2.jpg", "caption": "고건수와 박창민이 트렁크를 연 승합차 옆에 서 있어요."}, {"src": "assets/gallery-hard-day-2014-3.jpg", "caption": "고건수가 경찰서 안에서 실종 전단을 유심히 들여다보고 있어요."}]
+ },
+ "spy-gone-north-2018": {
+  "gallery": [{"src": "assets/gallery-spy-gone-north-2018-1.jpg", "caption": "가방을 든 박석영이 중국 거리에서 뒤를 돌아보며 서 있는 장면."}, {"src": "assets/gallery-spy-gone-north-2018-2.jpg", "caption": "한반도 지도와 첩보 자료가 걸린 사무실에서 책상에 앉은 남자와 마주 서 있는 박석영."}, {"src": "assets/gallery-spy-gone-north-2018-3.jpg", "caption": "박석영과 리명운이 시장 통로를 나란히 걸어오는 장면."}]
+ },
+ "tunnel-2016": {
+  "gallery": [{"src": "assets/gallery-tunnel-2016-1.jpg", "caption": "붕괴된 터널 안 자동차 좌석 사이에서 휴대폰 불빛을 켜고 주변을 살피는 정수."}, {"src": "assets/gallery-tunnel-2016-2.jpg", "caption": "터널 밖 구조 현장에서 구조대원들이 통신 장비를 앞에 두고 취재진 앞에서 상황을 지켜보는 장면."}, {"src": "assets/gallery-tunnel-2016-3.jpg", "caption": "눈 덮인 터널 입구 앞에 소방차와 구조 인파, 취재진이 몰려 있는 구조 현장 전경."}]
+ },
+ "concrete-utopia-2023": {
+  "gallery": [{"src": "assets/gallery-concrete-utopia-2023-1.jpg", "caption": "털 칼라 코트를 입은 영탁이 굳은 표정으로 정면을 응시하는 장면."}, {"src": "assets/gallery-concrete-utopia-2023-2.jpg", "caption": "배낭과 비닐 판초를 걸친 민성이 폐허 속에서 긴장한 얼굴로 주변을 살피는 장면."}, {"src": "assets/gallery-concrete-utopia-2023-3.jpg", "caption": "연보라색 패딩을 입은 명화가 불안한 눈빛으로 앞을 바라보는 장면."}]
+ },
+ "intimate-strangers-2018": {
+  "gallery": [{"src": "assets/gallery-intimate-strangers-2018-1.jpg", "caption": "책장이 늘어선 거실의 긴 식탁에 일곱 친구가 둘러앉아 저녁 식사를 나누는 장면."}, {"src": "assets/gallery-intimate-strangers-2018-2.jpg", "caption": "식탁에서 휴대폰을 입가에 대고 웃으며 통화하는 여자와 옆에서 바라보는 남자."}, {"src": "assets/gallery-intimate-strangers-2018-3.jpg", "caption": "테라스 난간 곁에서 망원경을 두고 두 남자가 밤하늘을 올려다보는 장면."}]
+ },
+ "burning-2018": {
+  "gallery": [{"src": "assets/gallery-burning-2018-1.jpg", "caption": "해 질 무렵 유리창 앞 테라스에 종수·해미·벤이 와인병을 사이에 두고 나란히 앉아 있는 장면."}, {"src": "assets/gallery-burning-2018-2.jpg", "caption": "운전석의 종수가 열린 차창 너머 미소 짓는 벤을 긴장한 얼굴로 바라보는 장면."}, {"src": "assets/gallery-burning-2018-3.jpg", "caption": "후드 차림의 종수가 석양빛 갈대밭 옆에서 뒤를 돌아보는 장면."}]
+ },
+ "secret-sunshine-2007": {
+  "gallery": [{"src": "assets/gallery-secret-sunshine-2007-1.jpg", "caption": "차 안에서 신애와 운전하는 종찬이 앞을 바라보고, 아이 얼굴이 일부 보이는 장면."}, {"src": "assets/gallery-secret-sunshine-2007-2.jpg", "caption": "길가에서 가슴을 움켜쥐고 울음을 터뜨리는 신애 뒤로 종찬이 걱정스럽게 서 있는 장면."}, {"src": "assets/gallery-secret-sunshine-2007-3.jpg", "caption": "무늬 소파에 옆으로 누운 신애가 지친 얼굴로 카메라 쪽을 바라보는 장면."}]
  }
 };
