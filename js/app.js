@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612145200';
+  const SCENEUP_BUILD = '202612145300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -150,6 +150,7 @@
     '원문에서 확인하기':['View original posting','元の投稿を見る'],
     '내용 정리 보기':['View summary','内容のまとめを見る'], '외부 공고 내용 정리':['External posting summary','外部募集のまとめ'],
     '← 외부 공고 목록으로':['← Back to external postings','← 外部募集一覧へ'], '원문으로 가기 ↗':['Go to original ↗','元の投稿へ ↗'],
+    '원문 보기 ↗':['View original ↗','元の投稿を見る ↗'], '지원 마감일':['Application deadline','応募締切日'],
     '확인된 정보':['Confirmed information','確認済みの情報'], '원문에서 확인할 것':['Check in the original posting','元の投稿で確認すること'],
     '다른 외부 공고':['Other external postings','他の外部募集'], '분야':['Category','分野'], '게시자':['Posted by','投稿者'],
     '게시일':['Posted on','投稿日'], '출처':['Source','出典'], '씬업 확인일':['Checked by Scene Up','scene up確認日'],
@@ -1285,6 +1286,9 @@
       if (verified) sessionStorage.setItem('sceneup:superAdminFor', verified);
       else sessionStorage.removeItem('sceneup:superAdminFor');
     } catch {}
+    // 최종 관리자 본인 방문은 통계에서 제외합니다. 로그인 전에 이 탭 세션으로
+    // 이미 기록된 행이 있으면 서버가 지우도록 정리 호출을 한 번 보냅니다.
+    if (verified) { try { trackVisit(false); } catch {} }
     return !!verified;
   }
   const isAdminUser = (user = getUser()) => !!user && user.role === 'admin';
@@ -1293,6 +1297,8 @@
   // IP·기기 지문 없이 무작위 방문자/세션 ID와 첫 페이지 경로만 서버에 남깁니다.
   // 조회는 RLS로 최종 관리자만 가능하고, 기록은 track_visit/track_heartbeat
   // 함수로만 들어갑니다. (supabase/schema-analytics.sql 실행 후 활성화)
+  // 최종 관리자 본인 방문은 집계하지 않습니다: 클라이언트에서 보내지 않고,
+  // 판정 전에 나간 호출도 서버 함수가 is_super_admin()으로 막아 지웁니다.
   const analyticsRandomId = () => {
     try { if (crypto.randomUUID) return crypto.randomUUID(); } catch {}
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
@@ -1318,6 +1324,9 @@
     try { Promise.resolve(DB.client.rpc(name, args)).catch(() => {}); } catch {}
   }
   function trackVisit(countPageView = true) {
+    // 최종 관리자 본인의 페이지뷰는 기록하지 않습니다. 로그인 연결용
+    // trackVisit(false)는 서버가 기존 행을 지울 수 있게 그대로 보냅니다.
+    if (countPageView && isSuperAdminUser()) return;
     analyticsRpc('track_visit', {
       p_session_id: analyticsSessionId,
       p_visitor_id: analyticsVisitorId,
@@ -1326,6 +1335,7 @@
     });
   }
   function trackHeartbeat() {
+    if (isSuperAdminUser()) return; // 최종 관리자 본인 체류 시간 제외
     const now = Date.now();
     const seconds = Math.round((now - analyticsLastBeat) / 1000);
     analyticsLastBeat = now;
@@ -11740,8 +11750,11 @@
         return `<section class="panel admin-panel"><div class="panel-head"><h2>방문 통계</h2></div>
           <div class="empty-state"><p>통계를 불러오는 중입니다…</p></div></section>`;
       }
-      const sessions = analyticsCache.sessions || [];
-      const profiles = analyticsCache.profiles || [];
+      // 최종 관리자 본인 기록은 과거 행까지 포함해 모든 집계에서 제외합니다.
+      const sessions = (analyticsCache.sessions || [])
+        .filter(r => !superAdminVerifiedFor || r.user_id !== superAdminVerifiedFor);
+      const profiles = (analyticsCache.profiles || [])
+        .filter(pr => !superAdminVerifiedFor || pr.id !== superAdminVerifiedFor);
       const nowMs = Date.now();
       const dayMs = 86400000;
       const periodStart = days => {
@@ -11814,7 +11827,7 @@
       return `<section class="panel admin-panel"><div class="panel-head"><h2>방문 통계</h2>
         <span class="count">최종 관리자 전용</span></div>
         <p class="panel-note">방문 기록이 쌓이기 시작한 뒤부터 집계됩니다. 순 방문자는 브라우저 기준이며,
-          회원가입 전환율은 기간 내 신규 가입자 ÷ 순 방문자입니다.</p>
+          회원가입 전환율은 기간 내 신규 가입자 ÷ 순 방문자입니다. 최종 관리자 본인 방문은 집계에서 제외됩니다.</p>
         <div class="analytics-periods" role="group" aria-label="통계 기간">
           ${[1, 7, 30].map(d => `<button type="button" class="btn btn-small ${analyticsPeriod === d ? 'btn-purple' : 'btn-ghost'}"
             data-analytics-period="${d}">${d === 1 ? '오늘' : `최근 ${d}일`}</button>`).join('')}
@@ -13143,21 +13156,27 @@ ${parts}
 
   // ----- Audition 페이지 (audition.html) -----
   // 배우 회원 전용. 씬업 공고(casting_posts)와 외부 공고를 탭으로 분류합니다.
-  // 외부 공고는 출처에서 실제 확인한 제목·게시일만 적고, 마감일 등 확인 안 된
-  // 정보는 지어내지 않습니다. 원문 링크가 확인되지 않은 항목은 출처 홈으로 연결합니다.
-  // 수집·갱신: OTR 오디션(배우) 게시판 https://otr.co.kr/ 에서 제목·게시일을
-  // 확인해 아래 배열을 교체하세요(확인일 함께 갱신). 자동 수집은 하지 않습니다.
+  // 외부 공고는 출처에서 실제 확인한 제목·게시일·마감일만 적고, 확인 안 된
+  // 정보는 지어내지 않습니다. 모든 항목은 공고 원문 URL로 바로 연결됩니다.
+  // 수집·갱신: OTR 오디션(배우), 필름메이커스, 링커리어, 제작사 공식
+  // 인스타그램 등에서 제목·게시일·마감일·원문 주소를 확인해 아래 배열을
+  // 교체하세요(확인일 함께 갱신). 자동 수집은 하지 않습니다.
   const EXTERNAL_AUDITIONS_CHECKED_AT = '2026-12-14';
   const EXTERNAL_AUDITIONS = [
-    {id:'otr-1', category:'뮤지컬', title:'(주)스파클링플래닛·드림어스에듀테인먼트 창작 교육뮤지컬 <YOUTH_FE...>', author:'김태준', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {id:'otr-2', category:'연극', title:'안양괴담 <수박등>에서 배우를 모집합니다!', author:'이보미', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {id:'otr-3', category:'뮤지컬', title:'뮤지컬 [고양이 해결사 깜냥] 배우 모집', author:'이석호', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {id:'otr-4', category:'연극', title:'<아이가온다>초연/전배역모집', author:'홍그라운드', postedAt:'2026-12-14', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {id:'otr-5', category:'연극', title:'2027 극단 이리떼고찰소 신입단원 모집 예고', author:'이리떼고찰소', postedAt:'2026-12-13', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {id:'otr-6', category:'연극', title:'셰익스피어 로망스 비희극 <두 귀족 친척> 남.여 주/조연 포함 모든 배...', author:'estc', postedAt:'2026-12-13', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {id:'otr-7', category:'뮤지컬', title:'뮤직드라마 <삐삐> 시즌3 배우 모집합니다.', author:'이몽춘', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {id:'otr-8', category:'연극', title:'2027 연극 <맨 끝줄 소년> 오디션 공고', author:'아리', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'},
-    {id:'otr-9', category:'단원', title:'2027 극단 야간비행 신입단원을 모집합니다.', author:'야간비행', postedAt:'2026-12-12', source:'OTR 오디션(배우)', url:'https://otr.co.kr/'}
+    {id:'otr-22864', category:'연극', title:'셰익스피어 로망스 비희극 <두 귀족 친척> 남·여 주/조연 포함 모든 배우 오디션', author:'estc', postedAt:'2026-12-13', deadline:'2026-12-27', source:'OTR 오디션(배우)', url:'https://otr.co.kr/audition/?vid=22864'},
+    {id:'insta-yaganbihaeng', category:'단원', title:'2027 극단 야간비행 신입단원 모집 (배우·연출·스탭)', author:'극단 야간비행', postedAt:'2026-12-11', deadline:'2027-01-31', source:'극단 야간비행 인스타그램', url:'https://www.instagram.com/p/DgzhbC9lMAH/'},
+    {id:'otr-22859', category:'뮤지컬', title:'[AM컬처] 뮤지컬 <푸른 사자 와니니> 2027 오디션 공고 (아역 배우 포함)', author:'엔씨컴퍼니', postedAt:'2026-12-11', deadline:'2027-01-04', source:'OTR 오디션(배우)', url:'https://otr.co.kr/audition/?vid=22859'},
+    {id:'otr-22841', category:'연극', title:'연극 《이상한 공무원》 배우 모집 및 오디션 공고 (남자배우 3명·여자배우 3명)', author:'ego_theatre', postedAt:'2026-12-07', deadline:'2027-01-04', source:'OTR 오디션(배우)', url:'https://otr.co.kr/audition/?vid=22841'},
+    {id:'insta-iltenore', category:'뮤지컬', title:'2027 뮤지컬 <일 테노레> 전 배역 공개 오디션', author:'오디컴퍼니', postedAt:'2026-12-07', deadline:'2026-12-17', source:'오디컴퍼니 인스타그램', url:'https://www.instagram.com/p/DgoMu_jkndj/'},
+    {id:'insta-werther', category:'뮤지컬', title:'2027 뮤지컬 <베르테르> 배우 오디션 (카인즈·앙상블·스윙, 만 19세 이상)', author:'CJ ENM MUSICAL', postedAt:'2026-12-07', deadline:'2026-12-18', source:'CJ ENM MUSICAL 인스타그램', url:'https://www.instagram.com/p/DgooMarEtp6/'},
+    {id:'insta-leapoffaith', category:'뮤지컬', title:'뮤지컬 <기적 만들기> 추가 오디션 (제이크 역, 12~16세)', author:'쇼노트', postedAt:'2026-12-07', deadline:'2026-12-27', source:'쇼노트 인스타그램', url:'https://www.instagram.com/p/DgoF3Fxhfzr/'},
+    {id:'otr-22834', category:'연극', title:'2027 극단 조이키즈 여배우 모집', author:'김기태', postedAt:'2026-12-06', deadline:'2027-01-05', source:'OTR 오디션(배우)', url:'https://otr.co.kr/audition/?vid=22834'},
+    {id:'film-bluedragon', category:'신인 배우', title:'[오디션] 블루드래곤엔터테인먼트 X 코리아엔터아카데미 〈신인배우 발굴 프로젝트〉 공개 오디션 (연령·성별·경력 제한 없음)', author:'블루드래곤엔터테인먼트', postedAt:'2026-12-02', deadline:'2026-12-23', source:'필름메이커스', url:'https://www.filmmakers.co.kr/pr/38360253'},
+    {id:'film-alphamale', category:'뮤지컬', title:'바디 퍼포먼스 공연 남성 배우 모집 (신장 180cm 이상, 서울)', author:'주식회사 알파메일', postedAt:'2026-12-02', deadline:'2026-12-31', source:'필름메이커스', url:'https://www.filmmakers.co.kr/performerCasting/38363381'},
+    {id:'film-tamjeong', category:'드라마', title:'채널A [탐정들의 영업비밀] 재연드라마 주조연 남녀 배우 모집', author:'채널A', postedAt:'2026-12-01', deadline:'2026-12-31', source:'필름메이커스', url:'https://www.filmmakers.co.kr/castingPro/38255034'},
+    {id:'link-geumgwan', category:'연극', title:'2027 대한민국연극제 개막작 〈금관의 예수〉 배우 및 조연출 공개 오디션 (앙상블 4명)', author:'극단 로얄씨어터', postedAt:'2026-12-02', deadline:'2026-12-19', source:'링커리어', url:'https://linkareer.com/activity/368667'},
+    {id:'otr-22743', category:'연극', title:'연극 <진짜나쁜소녀> 전 배역 오디션 (20~40대 남녀 배우, 신인 및 기성 배우)', author:'나인진엔터테인먼트', postedAt:'2026-11-19', deadline:'2026-12-20', source:'OTR 오디션(배우)', url:'https://otr.co.kr/audition/?vid=22743'},
+    {id:'otr-22717', category:'단원', title:'2027 극단민예 신입단원 모집 (배우·연출, 19~33세)', author:'극단민예', postedAt:'2026-11-14', deadline:'2027-01-09', source:'OTR 오디션(배우)', url:'https://otr.co.kr/audition/?vid=22717'}
   ];
   let auditionTab = 'sceneup';
 
@@ -13437,18 +13456,19 @@ ${parts}
     const items = auditionFilteredExternal();
     if (filtered && !items.length)
       return '<div class="empty-state"><p>입력한 정보에 맞는 외부 공고가 없어요. 조건을 조금 줄이거나, 조건이 적히지 않은 공고도 포함해보세요.</p></div>';
-    return `<p class="panel-note">외부 사이트에서 ${esc(EXTERNAL_AUDITIONS_CHECKED_AT)}에 확인한 공고예요. 공고를 누르면 확인된 내용을 먼저 정리해서 보여드리고, 원문으로 가는 버튼도 함께 있어요.</p>
+    return `<p class="panel-note">외부 사이트에서 ${esc(EXTERNAL_AUDITIONS_CHECKED_AT)}에 확인한 공고예요. 원문 보기를 누르면 공고 원문으로 바로 이동해요.</p>
       <div class="casting-list">${items.map(({post, reasons}) => `
         <article class="casting-card audition-external-card">
           <div class="casting-card-head">
             <span class="badge">${esc(post.category || '외부 공고')}</span>
-            <span class="casting-deadline">${esc(post.postedAt || '')} 게시</span>
+            <span class="casting-deadline">${post.deadline ? `${esc(post.deadline)} 마감` : `${esc(post.postedAt || '')} 게시`}</span>
           </div>
           <h3><a class="audition-external-title" href="#external-${esc(post.id)}">${esc(post.title)}</a></h3>
           ${reasons.length ? `<p class="casting-match">나에게 맞아요 · ${esc(reasons.join(' · '))}</p>` : ''}
-          <p class="casting-meta">${esc([post.author, post.source].filter(Boolean).join(' · '))}</p>
+          <p class="casting-meta">${esc([post.author, post.source, post.postedAt ? `${post.postedAt} 게시` : ''].filter(Boolean).join(' · '))}</p>
           <div class="casting-actions">
-            <a class="btn btn-small btn-purple" href="#external-${esc(post.id)}">내용 정리 보기</a>
+            <a class="btn btn-small btn-purple" href="${esc(safeExternalUrl(post.url) || '#')}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+            <a class="btn btn-small btn-ghost" href="#external-${esc(post.id)}">내용 정리 보기</a>
           </div>
         </article>`).join('')}</div>`;
   }
@@ -13456,12 +13476,11 @@ ${parts}
   // 지어내지 않고 "원문에서 확인할 것"으로 안내만 합니다.
   function externalAuditionDetailHTML(post) {
     const titleTruncated = /\.\.\.$|…$/.test(post.title || '');
-    let sourceHomeOnly = false;
-    try { sourceHomeOnly = new URL(post.url).pathname === '/'; } catch (e) { sourceHomeOnly = false; }
     const rows = [
       ['분야', post.category],
       ['게시자', post.author],
       ['게시일', post.postedAt],
+      ['지원 마감일', post.deadline],
       ['출처', post.source],
       ['씬업 확인일', EXTERNAL_AUDITIONS_CHECKED_AT]
     ].filter(([, value]) => value);
@@ -13471,7 +13490,7 @@ ${parts}
       <article class="audition-detail">
         <div class="casting-card-head">
           <span class="badge">${esc(post.category || '외부 공고')}</span>
-          <span class="casting-deadline">${esc(post.postedAt || '')} 게시</span>
+          <span class="casting-deadline">${post.deadline ? `${esc(post.deadline)} 마감` : `${esc(post.postedAt || '')} 게시`}</span>
         </div>
         <h3 class="audition-detail-title">${esc(post.title)}</h3>
         ${titleTruncated ? '<p class="panel-note">제목이 출처 목록에서 잘려 표시됐어요. 전체 제목은 원문에서 확인하세요.</p>' : ''}
@@ -13486,9 +13505,9 @@ ${parts}
           <li>지원 방법과 제출 자료</li>
           <li>연습·공연 일정과 장소</li>
         </ul>
-        <p class="panel-note">위 내용은 아직 씬업에서 확인하지 못했어요. 지원 전에 원문에서 꼭 확인하세요.${sourceHomeOnly ? ' 원문 개별 주소가 확인되지 않아 출처 사이트로 이동해요.' : ''}</p>
+        <p class="panel-note">위 내용은 아직 씬업에서 확인하지 못했어요. 지원 전에 원문에서 꼭 확인하세요.</p>
         <div class="casting-actions">
-          <a class="btn btn-purple" href="${esc(safeExternalUrl(post.url) || '#')}" target="_blank" rel="noopener noreferrer">원문으로 가기 ↗</a>
+          <a class="btn btn-purple" href="${esc(safeExternalUrl(post.url) || '#')}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
         </div>
       </article>
       ${others.length ? `<h4 class="audition-others-title">다른 외부 공고</h4>
@@ -13535,7 +13554,7 @@ ${parts}
         <h2>${externalDetail ? '외부 공고 내용 정리' : auditionTab === 'sceneup' ? '씬업 공고' : '외부 공고'}</h2></div></div>
         ${externalDetail ? '' : `<p class="panel-note">${auditionTab === 'sceneup'
           ? '씬업 제작사가 올린 배우 모집 공고예요. 내 프로필과 맞는 공고가 위에 먼저 나와요.'
-          : '씬업 밖 외부 사이트의 오디션 공고예요. 공고를 누르면 내용을 먼저 정리해서 보여드려요.'}</p>`}
+          : '씬업 밖 외부 사이트의 오디션 공고예요. 원문 보기를 누르면 공고 원문으로 바로 이동해요.'}</p>`}
         ${externalDetail ? '' : auditionMatchFilterHTML()}
         <div id="auditionListArea">${externalDetail ? externalAuditionDetailHTML(externalDetail) : auditionListHTML()}</div>
       </section>
