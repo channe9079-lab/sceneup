@@ -3390,5 +3390,14 @@ window.SCENEUP_SHOW_INFO = {
  },
  "boys-over-flowers-2017": {
   "gallery": [{"src": "assets/gallery-boys-over-flowers-2017-1.jpg", "caption": "에이토쿠 학원 학생들과 F4가 무대에 함께 선 장면"}, {"src": "assets/gallery-boys-over-flowers-2017-2.jpg", "caption": "앙상블이 역동적인 군무를 펼치는 장면"}, {"src": "assets/gallery-boys-over-flowers-2017-3.jpg", "caption": "츠카사와 츠쿠시가 마주 서서 대화하는 장면"}]
+ },
+ "miss-julie-2016": {
+  "gallery": [{"src": "assets/gallery-miss-julie-2016-1.jpg", "caption": "크리스틴이 지켜보는 가운데 줄리와 장이 서로를 마주 보는 국립극단 공식 공연 사진이다."}, {"src": "assets/gallery-miss-julie-2016-2.jpg", "caption": "장과 줄리가 얼굴을 바짝 맞대고 팽팽하게 대치하는 장면이다."}, {"src": "assets/gallery-miss-julie-2016-3.jpg", "caption": "와인병이 놓인 식탁을 사이에 두고 크리스틴이 장에게 말을 건네는 장면이다."}]
+ },
+ "42nd-street-2025": {
+  "gallery": [{"src": "assets/gallery-42nd-street-2025-1.jpg", "caption": "시계가 걸린 역 대합실 세트에서 앙상블이 페기를 중심으로 군무를 펼치는 장면이에요."}, {"src": "assets/gallery-42nd-street-2025-2.jpg", "caption": "황금빛 의상의 댄서들이 동전 무대 위에서 탭댄스로 뛰어오르는 장면이에요."}, {"src": "assets/gallery-42nd-street-2025-3.jpg", "caption": "붉은 스팽글 드레스의 페기가 검은 정장 앙상블 사이에서 춤추는 장면이에요."}]
+ },
+ "hedda-gabler-2025": {
+  "gallery": [{"src": "assets/gallery-hedda-gabler-2025-1.jpg", "caption": "검은 드레스의 헤다가 판사와 대치하며 가슴에 손을 얹는 장면이에요."}, {"src": "assets/gallery-hedda-gabler-2025-2.jpg", "caption": "물방울무늬 원피스를 입은 인물이 손수건을 쥐고 감정을 토로하는 장면이에요."}, {"src": "assets/gallery-hedda-gabler-2025-3.jpg", "caption": "보라색 의상의 헤다가 피아노 곁에 서 있고, 권총을 겨눈 클로즈업이 무대 뒤에 크게 투사되는 장면이에요."}]
  }
 };
