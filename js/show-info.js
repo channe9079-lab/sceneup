@@ -3841,5 +3841,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "saw-the-devil-2010": {
   "gallery": [{"src": "assets/gallery-saw-the-devil-2010-1.jpg", "caption": "피가 튄 얼굴의 장경철(최민식)이 어둠 속에서 고개를 숙인 채 날카롭게 노려보고 있다."}, {"src": "assets/gallery-saw-the-devil-2010-2.jpg", "caption": "팔에 깁스를 한 장경철(최민식)이 녹색 타일 벽의 병원에서 휠체어에 앉아 앞사람을 올려다보고 있다."}, {"src": "assets/gallery-saw-the-devil-2010-3.jpg", "caption": "김수현(이병헌)이 밤의 어둠 속에서 피투성이가 된 장경철(최민식)과 얼굴을 마주하고 있다."}]
+ },
+ "jeon-woochi-2009": {
+  "gallery": [{"src": "assets/gallery-jeon-woochi-2009-1.jpg", "caption": "붓을 얼굴 곁에 들고 다른 손으로 청자 병을 감싸 쥔 전우치(강동원)가 카메라를 향해 미소 짓고 있다."}, {"src": "assets/gallery-jeon-woochi-2009-2.jpg", "caption": "화담(김윤석)이 밤의 서울 야경이 펼쳐진 옥상에서 긴 코트를 입고 서서 앞을 응시하고 있다."}, {"src": "assets/gallery-jeon-woochi-2009-3.jpg", "caption": "서인경(임수정)이 밤거리 자동차 불빛 앞에서 검은 가죽 재킷을 입고 카메라를 바라보고 있다."}]
+ },
+ "thirst-2009": {
+  "gallery": [{"src": "assets/gallery-thirst-2009-1.jpg", "caption": "태주(김옥빈)가 놀란 표정으로 상현의 품에 안겨 어깨 너머를 바라보고 있다."}, {"src": "assets/gallery-thirst-2009-2.jpg", "caption": "하얀 복도에서 태주(김옥빈)는 벽에 손을 짚고, 상현(송강호)은 고개를 숙인 채 문손잡이를 잡고 있다."}, {"src": "assets/gallery-thirst-2009-3.jpg", "caption": "검은 사제복의 상현(송강호)이 병원 진료실 의자에 앉아 있고, 뒤에서는 흰 가운의 의사가 서 있다."}]
+ },
+ "operation-chromite-2016": {
+  "gallery": [{"src": "assets/gallery-operation-chromite-2016-1.jpg", "caption": "북한군 장교로 위장한 장학수(이정재)가 기관단총을 든 채 병사들 앞에 서 있는 장면."}, {"src": "assets/gallery-operation-chromite-2016-2.jpg", "caption": "파이프를 문 맥아더 장군(리암 니슨)이 부관들 사이에서 발코니에 서 있는 장면."}, {"src": "assets/gallery-operation-chromite-2016-3.jpg", "caption": "림계진(이범수)과 장학수(이정재)가 실내에서 서로에게 총을 겨누며 대치하는 장면."}]
+ },
+ "take-off-2009": {
+  "gallery": [{"src": "assets/gallery-take-off-2009-1.jpg", "caption": "차헌태(하정우)가 나무에 매달린 스키 위에서 점프 자세를 연습하는 훈련 장면."}, {"src": "assets/gallery-take-off-2009-2.jpg", "caption": "헬멧을 쓰고 스키를 든 선수들이 빗속에서 훈련 차례를 기다리는 장면."}, {"src": "assets/gallery-take-off-2009-3.jpg", "caption": "스키점프 대표팀 선수들이 실내에서 팔을 들고 환호하며 기뻐하는 장면."}]
  }
 };
