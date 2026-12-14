@@ -194,7 +194,7 @@ window.SCENEUP_SHOW_INFO = {
   "rating": 4.7,
   "schedule": "화·수·목 오후 7시 30분 / 금 오후 2시 30분, 7시 30분 / 토 오후 2시, 7시 / 일 오후 3시 (월 공연 없음)",
   "synopsis": "아렌델 왕국의 두 자매 엘사와 안나의 이야기다. 눈과 얼음을 다루는 마법의 힘을 숨기고 살아온 엘사는 대관식 날 비밀이 드러나자 두려움에 빠져 왕국을 떠나고, 아렌델은 영원한 겨울에 갇힌다. 안나는 언니를 되찾고 왕국을 구하기 위해 크리스토프, 순록 스벤, 말하는 눈사람 올라프와 함께 위험한 여정에 나선다.",
-  "ticketOpen": "2027년 2월 공연분 오픈 일정 미발표 (2026년 12월 3일 기준)",
+  "ticketOpen": "마지막 티켓 오픈: 선예매 2026년 12월 22일(샤롯데씨어터 회원·뉴스레터 구독자), 일반 예매 2026년 12월 23일 오후 2시(샤롯데씨어터·NOL 티켓·예스24·메타클럽·클립서비스), 대상 2027년 2월 2일~3월 1일 공연",
   "venueAddress": "서울특별시 송파구 올림픽로 240 (잠실동)"
  },
  "hamilton-busan": {
@@ -2953,5 +2953,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "william-williams-2026": {
   "gallery": [{"src": "assets/gallery-william-williams-2026-1.jpg", "caption": "지팡이를 짚고 의자에 앉은 윌리엄 사무엘 아일랜드(원종환) 캐릭터 사진"}, {"src": "assets/gallery-william-williams-2026-2.jpg", "caption": "검은 모자를 들고 의자에 앉은 미지의 신사 H(박민성) 캐릭터 사진"}, {"src": "assets/gallery-william-williams-2026-3.jpg", "caption": "투구와 원고를 앞에 두고 턱을 괸 윌리엄 헨리 아일랜드(이진우) 캐릭터 사진"}]
+ },
+ "liar-2025": {
+  "gallery": [{"src": "assets/gallery-liar-2025-1.jpg", "caption": "소파에 쓰러진 인물을 둘러싸고 다급하게 수습하는 소동 장면"}, {"src": "assets/gallery-liar-2025-2.jpg", "caption": "거실에서 형사와 아내를 마주하고 거짓말이 꼬여가는 장면"}, {"src": "assets/gallery-liar-2025-3.jpg", "caption": "형사 앞에서 손가락으로 가리키며 변명하는 존 스미스의 장면"}]
+ },
+ "old-thief-story": {
+  "gallery": [{"src": "assets/gallery-old-thief-story-1.jpg", "caption": "지팡이를 든 두 도둑이 익살스러운 표정으로 포즈를 취하는 장면"}, {"src": "assets/gallery-old-thief-story-2.jpg", "caption": "술잔을 들고 마주 보며 크게 웃는 두 도둑의 장면"}, {"src": "assets/gallery-old-thief-story-3.jpg", "caption": "공연을 마치고 관객에게 인사하는 배우들의 커튼콜"}]
  }
 };

@@ -13048,7 +13048,7 @@ window.SCENEUP_DATA = {
       ],
       "desc": "닥터 둠에 맞서 서로 다른 세계의 히어로들이 다시 뭉치는 마블 사상 최대의 결전.",
       "long": "모든 세계를 파멸로 몰아넣을 닥터 둠의 등장에 맞서 새로운 어벤져스가 집결합니다. '엔드게임' 이후 7년 만의 정식 후속작으로, 한국에서 전 세계 최초로 개봉합니다.",
-      "rating": 74.2,
+      "rating": 74.6,
       "linkUrl": "https://cgv.co.kr/cnm/cgvChart/movieChart/30001943",
       "poster": "assets/movie-avengers-doomsday.jpg",
       "subGenre": [
@@ -13075,7 +13075,7 @@ window.SCENEUP_DATA = {
       ],
       "desc": "황제가 된 폴과 그에 맞서는 챠니, 3부작의 장대한 결말.",
       "long": "절대 권력을 쥔 폴의 이름으로 시작된 전쟁이 온 우주를 위험에 빠뜨립니다. 폭군이 된 폴을 끌어내리려는 세력과 챠니의 대립 속에 두 사람은 피할 수 없는 운명을 마주합니다.",
-      "rating": 21.7,
+      "rating": 21.2,
       "linkUrl": "https://cgv.co.kr/cnm/cgvChart/movieChart/30001790",
       "poster": "assets/movie-dune-part-3.jpg",
       "subGenre": [
@@ -21195,6 +21195,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Once We Were Us",
       "title": "만약에 우리"
+    },
+    {
+      "cast": [
+        "유아인",
+        "박신혜",
+        "이현욱",
+        "전배수"
+      ],
+      "desc": "감염병으로 고립된 아파트, 살아남기 위한 사투.",
+      "director": "조일형",
+      "genre": "thriller",
+      "genreLabel": "스릴러 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "alive-2020",
+      "linkUrl": "",
+      "long": "원인 모를 감염병이 퍼진 도시에서 아파트에 홀로 고립된 청년의 생존을 그린 스릴러입니다. 조일형 감독이 연출하고 유아인·박신혜가 출연했습니다.",
+      "poster": "assets/movie-alive-2020.jpg",
+      "releaseDate": "2020.06.24",
+      "runtime": "98분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "mystery"
+      ],
+      "subtitle": "#Alive",
+      "title": "#살아있다"
+    },
+    {
+      "cast": [
+        "이제훈",
+        "조우진",
+        "신혜선",
+        "임원희"
+      ],
+      "desc": "땅 파서 장사하는 도굴꾼들의 유쾌한 한탕.",
+      "director": "박정배",
+      "genre": "comedy",
+      "genreLabel": "범죄 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "collectors-2020",
+      "linkUrl": "",
+      "long": "왕릉을 파헤치는 도굴꾼들이 거대한 판을 벌이는 과정을 그린 범죄 코미디입니다. 박정배 감독이 연출하고 이제훈·조우진·신혜선·임원희가 출연했습니다.",
+      "poster": "assets/movie-collectors-2020.jpg",
+      "releaseDate": "2020.11.04",
+      "runtime": "114분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Collectors",
+      "title": "도굴"
+    },
+    {
+      "cast": [
+        "성동일",
+        "하지원",
+        "김희원",
+        "박소이"
+      ],
+      "desc": "담보로 맡겨진 아이와 두 남자의 특별한 동행.",
+      "director": "강대규",
+      "genre": "drama",
+      "genreLabel": "드라마 · 가족",
+      "grade": "12세이상관람가",
+      "id": "pawn-2020",
+      "linkUrl": "",
+      "long": "사채업자 두 남자가 담보로 맡게 된 아이를 키우며 가족이 되어가는 이야기를 그린 드라마입니다. 강대규 감독이 연출하고 성동일·하지원·김희원이 출연했습니다.",
+      "poster": "assets/movie-pawn-2020.jpg",
+      "releaseDate": "2020.09.29",
+      "runtime": "113분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Pawn",
+      "title": "담보"
+    },
+    {
+      "cast": [
+        "전도연",
+        "정우성",
+        "배성우",
+        "윤여정"
+      ],
+      "desc": "돈 가방을 둘러싸고 얽히는 여덟 인물의 욕망.",
+      "director": "김용훈",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "beasts-clawing-at-straws-2020",
+      "linkUrl": "",
+      "long": "거액이 든 돈 가방을 둘러싸고 서로 다른 사연의 인물들이 얽히는 범죄 스릴러입니다. 김용훈 감독이 연출하고 전도연·정우성·배성우·윤여정이 출연했습니다.",
+      "poster": "assets/movie-beasts-clawing-at-straws-2020.jpg",
+      "releaseDate": "2020.02.19",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Beasts Clawing at Straws",
+      "title": "지푸라기라도 잡고 싶은 짐승들"
+    },
+    {
+      "cast": [
+        "조우진",
+        "이재인",
+        "지창욱",
+        "진경"
+      ],
+      "desc": "폭탄이 설치된 차 안에서 벌어지는 숨 막히는 질주.",
+      "director": "김창주",
+      "genre": "thriller",
+      "genreLabel": "스릴러 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "hard-hit-2021",
+      "linkUrl": "",
+      "long": "출근길 차에 폭탄이 설치됐다는 협박 전화를 받은 가장의 사투를 그린 스릴러입니다. 김창주 감독이 연출하고 조우진·이재인·지창욱이 출연했습니다.",
+      "poster": "assets/movie-hard-hit-2021.jpg",
+      "releaseDate": "2021.06.23",
+      "runtime": "94분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "modern"
+      ],
+      "subtitle": "Hard Hit",
+      "title": "발신제한"
+    },
+    {
+      "cast": [
+        "박정민",
+        "이성민",
+        "임윤아",
+        "이수경"
+      ],
+      "desc": "간이역 하나를 만들기 위한 소년의 기적 같은 편지.",
+      "director": "이장훈",
+      "genre": "drama",
+      "genreLabel": "드라마 · 가족",
+      "grade": "12세이상관람가",
+      "id": "miracle-letters-to-the-president-2021",
+      "linkUrl": "",
+      "long": "기차역이 없는 마을에 간이역을 세우려는 소년과 가족의 이야기를 그린 드라마입니다. 이장훈 감독이 연출하고 박정민·이성민·임윤아가 출연했습니다.",
+      "poster": "assets/movie-miracle-letters-to-the-president-2021.jpg",
+      "releaseDate": "2021.09.15",
+      "runtime": "117분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Miracle: Letters to the President",
+      "title": "기적"
+    },
+    {
+      "cast": [
+        "류승룡",
+        "오나라",
+        "김희원",
+        "이유영"
+      ],
+      "desc": "베스트셀러 작가와 출판사 편집자의 좌충우돌 로맨스.",
+      "director": "조은지",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 로맨스",
+      "grade": "15세이상관람가",
+      "id": "perhaps-love-2021",
+      "linkUrl": "",
+      "long": "이혼 후 슬럼프에 빠진 베스트셀러 작가와 그를 맡은 편집자, 주변 인물들의 사랑을 그린 코미디입니다. 조은지 감독이 연출하고 류승룡·오나라·김희원·이유영이 출연했습니다.",
+      "poster": "assets/movie-perhaps-love-2021.jpg",
+      "releaseDate": "2021.11.17",
+      "runtime": "113분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "healing"
+      ],
+      "subtitle": "Perhaps Love",
+      "title": "장르만 로맨스"
+    },
+    {
+      "cast": [
+        "조진웅",
+        "최우식",
+        "박희순",
+        "권율"
+      ],
+      "desc": "원칙주의 신입과 수사 베테랑의 위태로운 공조.",
+      "director": "이규만",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "the-policemans-lineage-2022",
+      "linkUrl": "",
+      "long": "경찰 조직의 비리를 파헤치는 감찰 수사 과정에서 원칙주의 신입 형사와 베테랑 광역수사대 팀장이 얽히는 범죄 드라마입니다. 이규만 감독이 연출하고 조진웅·최우식·박희순이 출연했습니다.",
+      "poster": "assets/movie-the-policemans-lineage-2022.jpg",
+      "releaseDate": "2022.01.05",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "The Policeman's Lineage",
+      "title": "경관의 피"
     }
   ],
   "actors": [
