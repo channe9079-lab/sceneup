@@ -2435,6 +2435,10 @@ body.splash-active{overflow:hidden}
 .lang-switch select option{background:#17171f;color:#f5f5f7}
 .birthdate-selects{display:grid;grid-template-columns:1.25fr .85fr .85fr;gap:8px}
 .birthdate-selects select.field{min-height:48px;width:100%;font-size:16px}
+.date-selects{min-width:0;gap:6px}
+.date-selects select.field{min-width:0;padding-left:10px;padding-right:6px;font-size:15px}
+.watched-form-grid{grid-template-columns:1.3fr 1fr .9fr}
+.reserve-row .date-selects{align-self:stretch}
 .show-foot{gap:10px;line-height:1.45}
 .show-foot .rating{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .show-foot .price{flex:none;white-space:nowrap}
