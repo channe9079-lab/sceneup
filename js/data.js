@@ -23691,6 +23691,215 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "On the Line",
       "title": "보이스"
+    },
+    {
+      "cast": [
+        "김윤석",
+        "강동원",
+        "박소담",
+        "김의성"
+      ],
+      "desc": "악령에 사로잡힌 소녀를 구하려는 두 사제의 구마 의식.",
+      "director": "장재현",
+      "genre": "horror",
+      "genreLabel": "미스터리 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "the-priests-2015",
+      "linkUrl": "",
+      "long": "장재현 감독의 오컬트 스릴러로, 뺑소니 사고 뒤 의문의 증상을 보이는 소녀 영신을 둘러싸고 김 신부와 부제 최준호가 구마 의식을 준비하는 이야기입니다. 교단의 승인 없이 시작된 의식이 밤새 이어지며 두 사제가 악령과 정면으로 맞섭니다.",
+      "poster": "assets/movie-the-priests-2015.jpg",
+      "releaseDate": "2015.11.05",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "gothic"
+      ],
+      "subtitle": "The Priests",
+      "title": "검은 사제들"
+    },
+    {
+      "cast": [
+        "김윤석",
+        "박유천",
+        "한예리",
+        "이희준"
+      ],
+      "desc": "밀항자를 실은 어선, 안개 속 파국으로 치닫는 선원들.",
+      "director": "심성보",
+      "genre": "thriller",
+      "genreLabel": "드라마 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "sea-fog-2014",
+      "linkUrl": "",
+      "long": "심성보 감독의 해양 스릴러로, 연극 해무를 원작으로 합니다. 만선의 꿈이 멀어진 전진호 선장 철주가 밀항자들을 태우는 위험한 거래를 받아들이고, 짙은 해무 속에서 선원들의 욕망과 공포가 폭발하며 파국으로 치닫습니다.",
+      "poster": "assets/movie-sea-fog-2014.jpg",
+      "releaseDate": "2014.08.13",
+      "runtime": "111분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "epic"
+      ],
+      "subtitle": "Sea Fog",
+      "title": "해무"
+    },
+    {
+      "cast": [
+        "류승룡",
+        "이진욱",
+        "유준상",
+        "김성령"
+      ],
+      "desc": "살인 누명을 쓴 전직 용병과 그를 쫓는 형사의 36시간.",
+      "director": "창감독",
+      "genre": "thriller",
+      "genreLabel": "액션 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "the-target-2014",
+      "linkUrl": "",
+      "long": "창감독의 액션 스릴러로, 프랑스 영화 포인트 블랭크를 리메이크했습니다. 살인 사건의 표적이 된 전직 용병 여훈이 병원에서 깨어나 도망치고, 아내가 납치된 의사 태준이 그와 얽히며 거대한 음모가 드러납니다.",
+      "poster": "assets/movie-the-target-2014.jpg",
+      "releaseDate": "2014.04.30",
+      "runtime": "98분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "The Target",
+      "title": "표적"
+    },
+    {
+      "cast": [
+        "안성기",
+        "박원상",
+        "나영희",
+        "김지호"
+      ],
+      "desc": "석궁 사건, 한 교수의 외로운 법정 투쟁 실화.",
+      "director": "정지영",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "15세이상관람가",
+      "id": "unbowed-2012",
+      "linkUrl": "",
+      "long": "정지영 감독의 법정 드라마로, 2007년 석궁 사건을 소재로 했습니다. 부당 해고에 맞서던 김경호 교수가 재판장을 석궁으로 위협한 혐의로 기소되고, 사법부의 권위와 진실을 둘러싼 재판이 치열하게 전개됩니다.",
+      "poster": "assets/movie-unbowed-2012.jpg",
+      "releaseDate": "2012.01.18",
+      "runtime": "100분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "modern"
+      ],
+      "subtitle": "Unbowed",
+      "title": "부러진 화살"
+    },
+    {
+      "cast": [
+        "이민기",
+        "김민희",
+        "최무성",
+        "라미란"
+      ],
+      "desc": "헤어진 지 3개월, 같은 은행에서 마주치는 전 연인.",
+      "director": "노덕",
+      "genre": "romance",
+      "genreLabel": "멜로 · 코미디",
+      "grade": "청소년관람불가",
+      "id": "very-ordinary-couple-2013",
+      "linkUrl": "",
+      "long": "노덕 감독의 로맨틱 코미디로, 3년 연애 끝에 헤어진 동희와 영이가 같은 은행 지점에서 계속 마주치며 벌어지는 이야기입니다. 이별 뒤에도 식지 않는 감정의 온도를 현실적인 대사와 상황으로 그려냈습니다.",
+      "poster": "assets/movie-very-ordinary-couple-2013.jpg",
+      "releaseDate": "2013.03.21",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "blackcomedy"
+      ],
+      "subtitle": "Very Ordinary Couple",
+      "title": "연애의 온도"
+    },
+    {
+      "cast": [
+        "소지섭",
+        "한효주",
+        "강신일",
+        "박철민"
+      ],
+      "desc": "전직 복서와 시력을 잃어가는 여자의 운명 같은 사랑.",
+      "director": "송일곤",
+      "genre": "romance",
+      "genreLabel": "멜로 · 로맨스",
+      "grade": "15세이상관람가",
+      "id": "always-2011",
+      "linkUrl": "",
+      "long": "송일곤 감독의 멜로 영화로, 어두운 과거를 지닌 전직 복서 철민과 시력을 잃어가는 텔레마케터 정화가 주차장 초소에서 만나 사랑에 빠지는 이야기입니다. 부산국제영화제 개막작으로 선정됐습니다.",
+      "poster": "assets/movie-always-2011.jpg",
+      "releaseDate": "2011.10.20",
+      "runtime": "105분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "modern"
+      ],
+      "subtitle": "Always",
+      "title": "오직 그대만"
+    },
+    {
+      "cast": [
+        "김주혁",
+        "류승범",
+        "조여정",
+        "류현경"
+      ],
+      "desc": "춘향전을 방자의 시선으로 뒤집은 사극 멜로.",
+      "director": "김대우",
+      "genre": "history",
+      "genreLabel": "사극 · 멜로",
+      "grade": "청소년관람불가",
+      "id": "the-servant-2010",
+      "linkUrl": "",
+      "long": "김대우 감독의 사극 멜로로, 고전 춘향전을 하인 방자의 시선에서 새롭게 해석했습니다. 남원의 기생 춘향과 몽룡, 그리고 방자 사이에 얽힌 욕망과 사랑이 파격적인 이야기로 펼쳐집니다.",
+      "poster": "assets/movie-the-servant-2010.jpg",
+      "releaseDate": "2010.06.02",
+      "runtime": "124분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "blackcomedy"
+      ],
+      "subtitle": "The Servant",
+      "title": "방자전"
+    },
+    {
+      "cast": [
+        "차승원",
+        "권상우",
+        "최승현",
+        "김승우"
+      ],
+      "desc": "평균 나이 17세 학도병 71명의 포항여중 전투.",
+      "director": "이재한",
+      "genre": "history",
+      "genreLabel": "전쟁 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "into-the-fire-2010",
+      "linkUrl": "",
+      "long": "이재한 감독의 전쟁 영화로, 한국전쟁 당시 포항여중에서 북한군 정예부대에 맞서 싸운 학도병 71명의 실화를 그립니다. 훈련도 제대로 받지 못한 소년들이 낙동강 방어선을 지키기 위해 최후까지 버팁니다.",
+      "poster": "assets/movie-into-the-fire-2010.jpg",
+      "releaseDate": "2010.06.16",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "youth",
+        "epic"
+      ],
+      "subtitle": "71: Into the Fire",
+      "title": "포화 속으로"
     }
   ],
   "actors": [

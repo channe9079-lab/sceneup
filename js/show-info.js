@@ -3041,5 +3041,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "dalgona-2004": {
   "gallery": [{"src": "assets/gallery-dalgona-2004-1.jpg", "caption": "옛 골목 세트에서 청바지 차림의 일곱 배우가 팔을 벌리고 춤추는 장면 (공연 사진)"}, {"src": "assets/gallery-dalgona-2004-2.jpg", "caption": "무릎을 꿇은 남녀 배우가 안테나와 옛 마이크를 들고 노래하는 장면 (공연 사진)"}, {"src": "assets/gallery-dalgona-2004-3.jpg", "caption": "교복과 표범무늬 옷을 입은 배우들이 돌계단에 앉아 놀란 표정을 짓는 장면 (공연 사진)"}]
+ },
+ "narcissus-goldmund-2026": {
+  "gallery": [{"src": "assets/gallery-narcissus-goldmund-2026-1.jpg", "caption": "마리아브론 수도원의 석조 아치 아래 마주 선 나르치스와 골드문트 (2025-2026 시즌 한국 공연)"}, {"src": "assets/gallery-narcissus-goldmund-2026-2.jpg", "caption": "묵주를 쥐고 노래하는 나르치스(임별), 넘버 '작별' 스페셜 커튼콜 (2025-2026 시즌, 2026.02.04)"}, {"src": "assets/gallery-narcissus-goldmund-2026-3.jpg", "caption": "손을 내밀며 노래하는 골드문트(강찬), 넘버 '깊은 바다에 잠긴 그대' 스페셜 커튼콜 (2025-2026 시즌, 2026.03.08)"}]
+ },
+ "m-butterfly-2026": {
+  "gallery": [{"src": "assets/gallery-m-butterfly-2026-1.jpg", "caption": "2024 시즌 공연 사진 — 르네 역 배수빈, 송 릴링 역 김바다 (제공 연극열전)"}, {"src": "assets/gallery-m-butterfly-2026-2.jpg", "caption": "2024 시즌 공연 사진 — 르네 역 이동하, 송 릴링 역 최정우 (제공 연극열전)"}, {"src": "assets/gallery-m-butterfly-2026-3.jpg", "caption": "2024 시즌 공연 사진 — 르네 역 이재균, 송 릴링 역 정재환 (제공 연극열전)"}]
  }
 };
