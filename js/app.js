@@ -258,6 +258,18 @@
     '댓글을 남겨보세요 (최대 500자)':['Leave a comment (up to 500 characters)','コメントをどうぞ（最大500字）'],
     '배우 페이지 보기':['View actor page','俳優ページを見る'],
     '커뮤니티 신고':['Community reports','コミュニティ通報'],
+    '이야기':['Stories','お話'], '그룹 · 동아리':['Groups · Clubs','グループ・サークル'],
+    '전체 그룹':['All groups','すべてのグループ'], '내 그룹':['My groups','マイグループ'],
+    '＋ 그룹 만들기':['＋ Create a group','＋ グループを作る'], '그룹 만들기':['Create a group','グループを作る'],
+    '그룹 수정하기':['Edit group','グループを編集'], '공개 그룹':['Public group','公開グループ'],
+    '비공개 그룹':['Private group','非公開グループ'], '그룹장':['Group leader','グループ長'],
+    '가입 중':['Joined','参加中'], '내가 만든 그룹':['My group','私が作ったグループ'],
+    '그룹 가입하기':['Join group','グループに参加'], '그룹 탈퇴':['Leave group','グループを退会'],
+    '그룹 수정':['Edit group','グループを編集'], '그룹 삭제':['Delete group','グループを削除'],
+    '내보내기':['Remove','退出させる'], '멤버':['Members','メンバー'],
+    '그룹 이야기':['Group stories','グループのお話'], '그룹에 글쓰기':['Write in group','グループに投稿'],
+    '그룹을 준비 중이에요. 잠시 후 다시 찾아주세요.':['Groups are being prepared. Please come back shortly.','グループを準備中です。少し後でまたお越しください。'],
+    '그룹 목록으로':['Back to groups','グループ一覧へ'], '← 그룹 목록으로':['← Back to groups','← グループ一覧へ'],
     '내 배우 프로필':['My actor profile','私の俳優プロフィール'], '내 취향':['My taste','私の好み'],
     '찜한 작품':['Saved shows','保存した作品'], '최애 배우':['Favorite actors','お気に入り俳優'],
     '예매 내역':['Bookings','予約履歴'], '관람 기록':['Viewing history','観覧記録'],
@@ -3747,7 +3759,7 @@
     if (page === 'home') renderHome();
     if (page === 'genres') renderGenreShows(currentGenre);
     if (page === 'mypage') renderMypage();
-    if (page === 'community' && communityState.view !== 'form') renderCommunity();
+    if (page === 'community' && !['form','groupForm','groupPostForm'].includes(communityState.view)) renderCommunity();
     if (page === 'producer') renderProducerPage();
     if (page === 'register') syncRegisterMemberGate();
     updateHeaderUser();
@@ -7840,7 +7852,7 @@
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '');
   const communityCleanRow = row => {
     if (!row || typeof row !== 'object') return row;
-    ['title', 'body', 'author_name', 'work_title', 'actor_name', 'detail'].forEach(key => {
+    ['title', 'body', 'author_name', 'work_title', 'actor_name', 'detail', 'name', 'description', 'owner_name', 'nickname'].forEach(key => {
       if (typeof row[key] === 'string') row[key] = communityCleanText(row[key]);
     });
     return row;
@@ -7921,7 +7933,9 @@
   function communityParseHash() {
     const params = new URLSearchParams(location.hash.replace(/^#/, ''));
     return {post: (params.get('post') || '').slice(0, 64), cat: params.get('cat') || 'all',
-      sort: params.get('sort') || 'latest', q: (params.get('q') || '').slice(0, 60)};
+      sort: params.get('sort') || 'latest', q: (params.get('q') || '').slice(0, 60),
+      tab: params.get('tab') || '', group: (params.get('group') || '').slice(0, 64),
+      gpost: (params.get('gpost') || '').slice(0, 64)};
   }
   function communitySetHash(params) {
     const qs = new URLSearchParams();
@@ -7999,7 +8013,7 @@
     else if (!s.posts.length) body = '<div class="empty-state"><p>아직 이야기가 없어요. 첫 이야기를 들려주세요.</p></div>';
     else body = `<div class="community-list">${s.posts.map(communityPostCardHTML).join('')}</div>
       ${s.posts.length >= s.limit ? '<button type="button" class="btn btn-ghost community-more" data-community-more>더보기</button>' : ''}`;
-    return `<div class="community-toolbar">
+    return `${communityTabsHTML('stories')}<div class="community-toolbar">
         <div class="community-chips" role="tablist" aria-label="카테고리">${chips}</div>
         <div class="community-toolbar-row">
           <form class="community-search" data-community-search>
@@ -8167,6 +8181,51 @@
     const hash = communityParseHash();
     if (communityState.view === 'form') {
       root.innerHTML = communityFormHTML();
+      bindCommunity(root);
+      applyLanguage(root);
+      return;
+    }
+    if (communityState.view === 'groupForm') {
+      root.innerHTML = groupFormHTML();
+      bindCommunity(root);
+      applyLanguage(root);
+      return;
+    }
+    if (communityState.view === 'groupPostForm') {
+      root.innerHTML = groupPostFormHTML();
+      bindCommunity(root);
+      applyLanguage(root);
+      return;
+    }
+    if (hash.group && hash.gpost) {
+      communityState.view = 'groupPost';
+      root.innerHTML = '<div class="empty-state"><p>글을 불러오는 중이에요…</p></div>';
+      await loadGroupPost(hash.group, hash.gpost);
+      if (token !== communityRenderToken) return;
+      root.innerHTML = groupPostDetailHTML();
+      bindCommunity(root);
+      applyLanguage(root);
+      return;
+    }
+    if (hash.group) {
+      communityState.view = 'group';
+      root.innerHTML = '<div class="empty-state"><p>그룹을 불러오는 중이에요…</p></div>';
+      await loadGroupDetail(hash.group);
+      if (token !== communityRenderToken) return;
+      root.innerHTML = groupDetailHTML();
+      bindCommunity(root);
+      applyLanguage(root);
+      return;
+    }
+    if (hash.tab === 'groups') {
+      communityState.view = 'groups';
+      groupState.loading = true;
+      root.innerHTML = groupsListHTML();
+      bindCommunity(root);
+      await loadGroups();
+      if (token !== communityRenderToken) return;
+      groupState.loading = false;
+      root.innerHTML = groupsListHTML();
       bindCommunity(root);
       applyLanguage(root);
       return;
@@ -8352,6 +8411,638 @@
       });
   }
 
+
+  // ---------- 커뮤니티 그룹 (동아리) ----------
+  // Supabase groups/group_members/group_posts/group_comments/group_likes
+  // (schema-groups.sql)가 원본입니다. 테이블이 아직 없으면 "준비 중"으로
+  // 폴백하고 기존 커뮤니티는 그대로 동작합니다.
+  // 공개 그룹은 누구나 읽고, 비공개 그룹은 멤버만 읽습니다. 글쓰기는 멤버만.
+  let groupState = {groups:[], memberships:{}, filter:'all', loading:false,
+    unavailable:false, notFound:false, group:null, members:[], posts:[],
+    post:null, comments:[], liked:new Set(), form:null, postForm:null};
+
+  const groupRoleOf = groupId => groupState.memberships[groupId] || null;
+  const groupCols = 'id,owner_name,name,description,is_public,member_count,created_at,updated_at';
+  const groupPostCols = 'id,group_id,author_name,title,body,like_count,comment_count,created_at,updated_at';
+  const groupCommentCols = 'id,post_id,group_id,author_name,body,created_at';
+  function groupErrorText(error) {
+    const msg = String(error?.message || '');
+    if (msg.includes('group_create_rate_limited')) return '그룹은 하루에 5개까지 만들 수 있어요.';
+    if (msg.includes('group_join_rate_limited')) return '오늘은 그룹 가입을 많이 했어요. 내일 다시 시도해주세요.';
+    if (msg.includes('group_member_only')) return '그룹 멤버만 글을 남길 수 있어요. 먼저 가입해주세요.';
+    if (msg.includes('group_post_rate_limited')) return '글은 60초 간격으로 남길 수 있어요. 잠시 후 다시 시도해주세요.';
+    if (msg.includes('group_post_duplicate')) return '같은 글을 연달아 남길 수 없어요.';
+    if (msg.includes('group_comment_rate_limited')) return '댓글은 10초 간격으로 남길 수 있어요.';
+    if (msg.includes('group_comment_duplicate')) return '같은 댓글을 연달아 남길 수 없어요.';
+    if (msg.includes('group_link_limit')) return '링크는 최대 2개까지 넣을 수 있어요.';
+    if (msg.includes('group_new_account_link')) return '가입 후 24시간이 지나면 링크를 넣을 수 있어요.';
+    if (msg.includes('duplicate key') || msg.includes('unique')) return '이미 처리된 요청이에요.';
+    return communityErrorText(error);
+  }
+  async function groupMarkMine(kind, rows) {
+    if (!dbLoggedIn() || !DB.client || !rows?.length) return;
+    const ids = rows.map(r => r.id).filter(Boolean);
+    if (!ids.length) return;
+    try {
+      const {data, error} = await DB.client.rpc('group_my_ids',
+        {p_kind: kind, p_ids: ids});
+      if (!error) {
+        const mine = new Set((data || []).map(r => r?.group_my_ids || r?.id || r));
+        rows.forEach(r => { r._mine = mine.has(r.id); });
+      }
+    } catch { /* 내 글 표시만 생략합니다. */ }
+  }
+  async function loadGroupMemberships() {
+    groupState.memberships = {};
+    if (!dbLoggedIn() || !DB.client) return true;
+    const {data, error} = await DB.client.rpc('group_my_memberships');
+    if (error) return false;
+    (data || []).forEach(r => { groupState.memberships[r.group_id] = r.role; });
+    return true;
+  }
+  async function loadGroups() {
+    if (!dbAvailable() || !DB.client) { groupState.unavailable = true; return false; }
+    try {
+      const [groupsRes, membershipsOk] = await Promise.all([
+        DB.client.from('groups').select(groupCols)
+          .order('member_count', {ascending:false})
+          .order('created_at', {ascending:false}).limit(100),
+        loadGroupMemberships()]);
+      if (groupsRes.error || !membershipsOk) { groupState.unavailable = true; return false; }
+      groupState.unavailable = false;
+      groupState.groups = (groupsRes.data || []).map(communityCleanRow);
+      return true;
+    } catch { groupState.unavailable = true; return false; }
+  }
+  async function loadGroupDetail(groupId) {
+    groupState.group = null; groupState.members = []; groupState.posts = [];
+    groupState.notFound = false;
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(groupId || ''))) {
+      groupState.unavailable = false; groupState.notFound = true; return false;
+    }
+    if (!dbAvailable() || !DB.client) { groupState.unavailable = true; return false; }
+    try {
+      const groupRes = await DB.client.from('groups').select(groupCols)
+        .eq('id', groupId).maybeSingle();
+      if (groupRes.error) { groupState.unavailable = true; return false; }
+      groupState.unavailable = false;
+      if (!groupRes.data) { groupState.notFound = true; return true; }
+      groupState.group = communityCleanRow(groupRes.data);
+      const [membersRes, postsRes] = await Promise.all([
+        DB.client.rpc('group_members_list', {p_group_id: groupId}),
+        DB.client.from('group_posts').select(groupPostCols)
+          .eq('group_id', groupId).order('created_at', {ascending:false}).limit(50),
+        loadGroupMemberships()]);
+      groupState.members = (membersRes.data || []).map(communityCleanRow);
+      groupState.posts = (postsRes.data || []).map(communityCleanRow);
+      await groupMarkMine('post', groupState.posts);
+      return true;
+    } catch { groupState.unavailable = true; return false; }
+  }
+  async function loadGroupPost(groupId, postId) {
+    groupState.post = null; groupState.comments = []; groupState.liked = new Set();
+    groupState.notFound = false;
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!uuid.test(String(groupId || '')) || !uuid.test(String(postId || ''))) {
+      groupState.unavailable = false; groupState.notFound = true; return false;
+    }
+    if (!dbAvailable() || !DB.client) { groupState.unavailable = true; return false; }
+    try {
+      const [groupRes, postRes] = await Promise.all([
+        DB.client.from('groups').select(groupCols).eq('id', groupId).maybeSingle(),
+        DB.client.from('group_posts').select(groupPostCols)
+          .eq('id', postId).eq('group_id', groupId).maybeSingle(),
+        loadGroupMemberships()]);
+      if (groupRes.error || postRes.error) { groupState.unavailable = true; return false; }
+      groupState.unavailable = false;
+      groupState.group = groupRes.data ? communityCleanRow(groupRes.data) : null;
+      groupState.post = postRes.data ? communityCleanRow(postRes.data) : null;
+      if (!groupState.group || !groupState.post) { groupState.notFound = true; return true; }
+      await groupMarkMine('post', [groupState.post]);
+      const [commentsRes, likeRes] = await Promise.all([
+        DB.client.from('group_comments').select(groupCommentCols)
+          .eq('post_id', postId).order('created_at', {ascending:true}).limit(200),
+        dbLoggedIn()
+          ? DB.client.from('group_likes').select('post_id')
+              .eq('post_id', postId).eq('user_id', dbUserId())
+          : Promise.resolve({data: [], error: null})]);
+      groupState.comments = (commentsRes.data || []).map(communityCleanRow);
+      await groupMarkMine('comment', groupState.comments);
+      if (!likeRes.error && (likeRes.data || []).length) groupState.liked.add(postId);
+      return true;
+    } catch { groupState.unavailable = true; return false; }
+  }
+
+  function communityTabsHTML(active) {
+    return `<div class="community-tabs" role="tablist" aria-label="커뮤니티 구분">
+      <button type="button" role="tab" aria-selected="${active === 'stories'}"
+        class="${active === 'stories' ? 'active' : ''}" data-community-tab="stories">이야기</button>
+      <button type="button" role="tab" aria-selected="${active === 'groups'}"
+        class="${active === 'groups' ? 'active' : ''}" data-community-tab="groups">그룹 · 동아리</button>
+    </div>`;
+  }
+  const groupUnavailableHTML = () => `<div class="empty-state">
+    <p>그룹을 준비 중이에요. 잠시 후 다시 찾아주세요.</p>
+    <button type="button" class="btn btn-ghost" data-group-retry>다시 불러오기</button></div>`;
+  function groupCardHTML(group) {
+    const role = groupRoleOf(group.id);
+    return `<article class="community-card group-card" data-group-card="${esc(group.id)}"
+      tabindex="0" role="link" aria-label="${esc(group.name)}">
+      <div class="community-card-head">
+        <span class="community-cat">${group.is_public ? '공개 그룹' : '비공개 그룹'}</span>
+        ${role === 'owner' ? '<span class="group-badge">내가 만든 그룹</span>'
+          : role ? '<span class="group-badge">가입 중</span>' : ''}
+        <span class="community-time">멤버 ${Number(group.member_count) || 0}명</span>
+      </div>
+      <h3>${esc(group.name)}</h3>
+      <p class="community-excerpt">${esc(group.description || '아직 소개가 없어요.')}</p>
+      <div class="community-card-foot">
+        <span class="community-author">그룹장 ${esc(group.owner_name || '씬업 멤버')}</span>
+      </div>
+    </article>`;
+  }
+  function groupsListHTML() {
+    const s = groupState;
+    const visible = s.filter === 'mine'
+      ? s.groups.filter(g => groupRoleOf(g.id)) : s.groups;
+    let body = '';
+    if (s.loading) body = '<div class="empty-state"><p>그룹을 불러오는 중이에요…</p></div>';
+    else if (s.unavailable) body = groupUnavailableHTML();
+    else if (!visible.length) body = `<div class="empty-state"><p>${s.filter === 'mine'
+      ? '아직 가입한 그룹이 없어요. 마음에 드는 그룹에 가입해보세요.'
+      : '아직 그룹이 없어요. 첫 동아리를 만들어보세요.'}</p></div>`;
+    else body = `<div class="community-list">${visible.map(groupCardHTML).join('')}</div>`;
+    return `${communityTabsHTML('groups')}
+      <div class="community-toolbar">
+        <div class="community-toolbar-row">
+          <div class="community-chips" role="tablist" aria-label="그룹 구분">
+            <button type="button" class="community-chip ${s.filter === 'all' ? 'active' : ''}" data-group-filter="all">전체 그룹</button>
+            <button type="button" class="community-chip ${s.filter === 'mine' ? 'active' : ''}" data-group-filter="mine">내 그룹</button>
+          </div>
+          <button type="button" class="btn btn-purple group-create-btn" data-group-create>＋ 그룹 만들기</button>
+        </div>
+        <p class="community-form-note">같은 작품을 좋아하는 사람들끼리 동아리처럼 모여 이야기 나눠보세요. 공개 그룹은 누구나 읽을 수 있고, 글은 멤버만 남길 수 있어요.</p>
+      </div>
+      ${body}`;
+  }
+  function groupFormHTML() {
+    const f = groupState.form || {};
+    const editing = !!f.id;
+    const isPublic = f.is_public !== false;
+    return `<form class="community-form" data-group-form novalidate>
+      <div class="community-form-head"><h2>${editing ? '그룹 수정하기' : '그룹 만들기'}</h2>
+        <button type="button" class="btn btn-ghost btn-small" data-group-form-cancel>목록으로</button></div>
+      <label class="form-field"><span>그룹 이름</span>
+        <input class="field" id="groupName" type="text" maxlength="40" required
+          placeholder="그룹 이름을 입력하세요 (2~40자)" value="${esc(f.name || '')}"></label>
+      <label class="form-field"><span>소개</span>
+        <textarea class="field" id="groupDescription" rows="4" maxlength="500"
+          placeholder="어떤 사람들이 모이는 그룹인지 소개해주세요 (최대 500자)">${esc(f.description || '')}</textarea></label>
+      <fieldset class="community-cat-field"><legend>공개 여부</legend>
+        <label class="community-cat-option"><input type="radio" name="groupVisibility" value="public" ${isPublic ? 'checked' : ''}> 공개 그룹</label>
+        <label class="community-cat-option"><input type="radio" name="groupVisibility" value="private" ${isPublic ? '' : 'checked'}> 비공개 그룹</label>
+      </fieldset>
+      <p class="community-form-note">공개 그룹은 누구나 목록과 글을 읽고 가입할 수 있어요. 비공개 그룹은 멤버만 볼 수 있는데, 초대 기능은 아직 준비 중이라 지금은 그룹장만 멤버가 돼요. 연락처 같은 개인정보는 적지 마세요.</p>
+      <div class="community-form-actions">
+        <button type="button" class="btn btn-ghost" data-group-form-cancel>취소</button>
+        <button type="submit" class="btn btn-purple" data-group-submit>${editing ? '수정 완료' : '그룹 만들기'}</button>
+      </div>
+    </form>`;
+  }
+  function groupPostCardHTML(post) {
+    const excerpt = String(post.body || '').replace(/\s+/g, ' ').slice(0, 110);
+    return `<article class="community-card" data-group-post-card="${esc(post.id)}"
+      tabindex="0" role="link" aria-label="${esc(post.title)}">
+      <div class="community-card-head">
+        <span class="community-time">${esc(communityRelativeTime(post.created_at))}</span>
+      </div>
+      <h3>${esc(post.title)}</h3>
+      <p class="community-excerpt">${esc(excerpt)}${String(post.body || '').length > 110 ? '…' : ''}</p>
+      <div class="community-card-foot">
+        <span class="community-author">${esc(post.author_name || '씬업 멤버')}</span>
+        <span class="community-counts"><span aria-label="좋아요">♥ ${Number(post.like_count) || 0}</span>
+        <span aria-label="댓글">💬 ${Number(post.comment_count) || 0}</span></span>
+      </div>
+    </article>`;
+  }
+  function groupDetailHTML() {
+    const s = groupState;
+    if (s.unavailable) return groupUnavailableHTML();
+    if (s.notFound || !s.group) return `<div class="empty-state">
+      <p>그룹을 찾을 수 없어요. 삭제됐거나 비공개 그룹일 수 있어요.</p>
+      <button type="button" class="btn btn-ghost" data-group-back>그룹 목록으로</button></div>`;
+    const group = s.group;
+    const role = groupRoleOf(group.id);
+    const isOwner = role === 'owner';
+    const isMember = !!role;
+    const memberRows = s.members.map(m => `<li class="group-member">
+        <span class="comment-avatar" aria-hidden="true">${esc((m.nickname || '씬').slice(0, 1))}</span>
+        <span class="group-member-name">${esc(m.nickname || '씬업 멤버')}${m.is_me ? ' (나)' : ''}</span>
+        ${m.role === 'owner' ? '<span class="group-badge">그룹장</span>' : ''}
+        ${isOwner && m.role !== 'owner' && m.user_id
+          ? `<button type="button" class="btn btn-small btn-ghost group-kick"
+              data-group-kick="${esc(m.user_id)}" data-group-kick-name="${esc(m.nickname || '')}">내보내기</button>` : ''}
+      </li>`).join('');
+    return `<div class="community-detail">
+      <button type="button" class="btn btn-ghost btn-small" data-group-back>← 그룹 목록으로</button>
+      <article class="community-post group-head-card">
+        <div class="community-card-head">
+          <span class="community-cat">${group.is_public ? '공개 그룹' : '비공개 그룹'}</span>
+          ${isOwner ? '<span class="group-badge">내가 만든 그룹</span>'
+            : isMember ? '<span class="group-badge">가입 중</span>' : ''}
+          <span class="community-time">멤버 ${Number(group.member_count) || 0}명</span>
+        </div>
+        <h2>${esc(group.name)}</h2>
+        <p class="community-post-meta">그룹장 <strong>${esc(group.owner_name || '씬업 멤버')}</strong></p>
+        <div class="community-post-body">${group.description
+          ? communityBodyHTML(group.description) : '아직 소개가 없어요.'}</div>
+        <div class="community-post-actions">
+          ${isOwner ? `<button type="button" class="btn btn-ghost" data-group-edit>그룹 수정</button>
+            <button type="button" class="btn btn-ghost" data-group-delete>그룹 삭제</button>`
+            : isMember ? '<button type="button" class="btn btn-ghost" data-group-leave>그룹 탈퇴</button>'
+            : group.is_public ? '<button type="button" class="btn btn-purple" data-group-join>그룹 가입하기</button>'
+            : ''}
+        </div>
+      </article>
+      <section class="group-members">
+        <h3>멤버 <span class="count">${s.members.length}명</span></h3>
+        ${s.members.length ? `<ul class="group-member-list">${memberRows}</ul>`
+          : '<div class="empty-state"><p>멤버 목록을 불러오지 못했어요.</p></div>'}
+      </section>
+      <section class="group-posts">
+        <div class="group-posts-head">
+          <h3>그룹 이야기</h3>
+          ${isMember ? '<button type="button" class="btn btn-purple btn-small" data-group-write>글쓰기</button>' : ''}
+        </div>
+        ${isMember ? '' : `<p class="community-safety" role="note">${group.is_public
+          ? '글은 그룹 멤버만 남길 수 있어요. 가입하면 바로 이야기를 나눌 수 있어요.'
+          : '비공개 그룹이라 멤버만 글을 볼 수 있어요.'}</p>`}
+        ${s.posts.length ? `<div class="community-list">${s.posts.map(groupPostCardHTML).join('')}</div>`
+          : '<div class="empty-state"><p>아직 그룹 이야기가 없어요. 첫 이야기를 들려주세요.</p></div>'}
+      </section>
+    </div>`;
+  }
+  function groupPostFormHTML() {
+    const f = groupState.postForm || {};
+    const editing = !!f.id;
+    return `<form class="community-form" data-group-post-form novalidate>
+      <div class="community-form-head"><h2>${editing ? '글 수정하기' : '그룹에 글쓰기'}</h2>
+        <button type="button" class="btn btn-ghost btn-small" data-group-post-cancel>그룹으로</button></div>
+      <label class="form-field"><span>제목</span>
+        <input class="field" id="groupPostTitle" type="text" maxlength="80" required
+          placeholder="제목을 입력하세요 (2~80자)" value="${esc(f.title || '')}"></label>
+      <label class="form-field"><span>내용</span>
+        <textarea class="field" id="groupPostBody" rows="9" maxlength="3000" required
+          placeholder="그룹 멤버들과 나눌 이야기를 적어주세요. 링크는 최대 2개까지 넣을 수 있어요.">${esc(f.body || '')}</textarea></label>
+      <div class="community-form-count"><span data-group-post-count>${String(f.body || '').length} / 3000</span></div>
+      <p class="community-form-note">작성자는 닉네임으로만 표시돼요. 연락처 같은 개인정보는 적지 마세요.</p>
+      <div class="community-form-actions">
+        <button type="button" class="btn btn-ghost" data-group-post-cancel>취소</button>
+        <button type="submit" class="btn btn-purple" data-group-post-submit>${editing ? '수정 완료' : '글 올리기'}</button>
+      </div>
+    </form>`;
+  }
+  function groupCommentHTML(comment) {
+    const canDelete = comment._mine || groupRoleOf(groupState.group?.id) === 'owner'
+      || isAdminUser();
+    return `<article class="comment-item community-comment">
+      <div class="comment-head"><span class="comment-avatar" aria-hidden="true">${esc((comment.author_name || '씬').slice(0, 1))}</span>
+        <strong class="comment-author">${esc(comment.author_name || '씬업 멤버')}</strong>
+        <span class="comment-date">${esc(communityRelativeTime(comment.created_at))} · ${esc(fmtDateTime(comment.created_at))}</span>
+        <span class="community-comment-actions">
+          ${canDelete ? `<button class="btn btn-small btn-ghost" type="button" data-group-comment-delete="${esc(comment.id)}">댓글 삭제</button>` : ''}
+        </span>
+      </div>
+      <p class="comment-body">${communityBodyHTML(comment.body)}</p>
+    </article>`;
+  }
+  function groupPostDetailHTML() {
+    const s = groupState;
+    if (s.unavailable) return groupUnavailableHTML();
+    if (s.notFound || !s.post || !s.group) return `<div class="empty-state">
+      <p>글을 찾을 수 없어요. 삭제됐거나 비공개 그룹의 글일 수 있어요.</p>
+      <button type="button" class="btn btn-ghost" data-group-back>그룹 목록으로</button></div>`;
+    const post = s.post;
+    const liked = s.liked.has(post.id);
+    const isMember = !!groupRoleOf(s.group.id);
+    const canDelete = post._mine || groupRoleOf(s.group.id) === 'owner' || isAdminUser();
+    const edited = post.updated_at && post.created_at
+      && new Date(post.updated_at) - new Date(post.created_at) > 60000;
+    return `<div class="community-detail">
+      <button type="button" class="btn btn-ghost btn-small" data-group-post-back>← ${esc(s.group.name)} 그룹으로</button>
+      <article class="community-post">
+        <div class="community-card-head">
+          <span class="community-cat">${esc(s.group.name)}</span>
+        </div>
+        <h2>${esc(post.title)}</h2>
+        <p class="community-post-meta"><strong>${esc(post.author_name || '씬업 멤버')}</strong>
+          · ${esc(communityRelativeTime(post.created_at))} · ${esc(fmtDateTime(post.created_at))}${edited ? ' · 수정됨' : ''}</p>
+        <div class="community-post-body">${communityBodyHTML(post.body)}</div>
+        <div class="community-post-actions">
+          <button type="button" class="btn ${liked ? 'btn-purple' : 'btn-ghost'}" data-group-like aria-pressed="${liked}">♥ 좋아요 ${Number(post.like_count) || 0}</button>
+          ${post._mine ? '<button type="button" class="btn btn-ghost" data-group-post-edit>수정</button>' : ''}
+          ${canDelete ? '<button type="button" class="btn btn-ghost" data-group-post-delete>삭제</button>' : ''}
+        </div>
+      </article>
+      <section class="community-comments">
+        <h3>댓글 <span class="count">${s.comments.length}개</span></h3>
+        ${isMember ? `<form class="comment-form" data-group-comment-form>
+          <label class="sr-only" for="groupCommentInput">댓글 내용</label>
+          <textarea class="field comment-input" id="groupCommentInput" rows="3" maxlength="500"
+            placeholder="댓글을 남겨보세요 (최대 500자)"></textarea>
+          <div class="comment-form-row"><span class="comment-count" data-group-comment-count>0 / 500</span>
+            <button class="btn btn-purple" type="submit" data-group-comment-submit>댓글 남기기</button></div>
+        </form>` : `<div class="comment-login-box"><p>${getUser()
+            ? '댓글은 그룹 멤버만 남길 수 있어요. 그룹에 가입해보세요.'
+            : '댓글을 남기려면 로그인하고 그룹에 가입해주세요.'}</p>
+          <button class="btn btn-purple" type="button" data-group-post-back>그룹으로 가기</button></div>`}
+        <div class="comment-list">${s.comments.length
+          ? s.comments.map(groupCommentHTML).join('')
+          : '<div class="empty-state"><p>아직 댓글이 없어요. 첫 댓글을 남겨보세요.</p></div>'}</div>
+      </section>
+    </div>`;
+  }
+
+  function groupOpenForm(group) {
+    if (!getUser()) {
+      requireAuth('그룹을 만들려면 회원가입이 필요해요.', () => groupOpenForm(group));
+      return;
+    }
+    groupState.form = group ? {...group} : {name:'', description:'', is_public:true};
+    communityState.view = 'groupForm';
+    renderCommunity();
+    setTimeout(() => $('#groupName')?.focus(), 50);
+  }
+  function groupOpenPostForm(post) {
+    if (!getUser()) {
+      requireAuth('그룹에 글을 남기려면 회원가입이 필요해요.', () => groupOpenPostForm(post));
+      return;
+    }
+    groupState.postForm = post ? {...post} : {title:'', body:''};
+    communityState.view = 'groupPostForm';
+    renderCommunity();
+    setTimeout(() => $('#groupPostTitle')?.focus(), 50);
+  }
+  async function groupSubmitForm(form) {
+    const user = getUser();
+    if (!user) { requireAuth('그룹을 만들려면 회원가입이 필요해요.'); return; }
+    const f = groupState.form || {};
+    const name = $('#groupName', form).value.trim();
+    const description = $('#groupDescription', form).value.trim();
+    const isPublic = form.querySelector('input[name="groupVisibility"]:checked')?.value !== 'private';
+    if (name.length < 2 || name.length > 40) { toast('그룹 이름은 2~40자로 입력해주세요.'); return; }
+    if (description.length > 500) { toast('소개는 500자까지 입력할 수 있어요.'); return; }
+    if (communityLinkCount(`${name} ${description}`) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
+    if (communityHasPersonalPattern(`${name} ${description}`)
+        && !confirm('전화번호·이메일·계좌로 보이는 내용이 있어요. 자동으로 가려져서 올라갑니다. 그래도 만들까요?')) return;
+    if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 그룹을 만들 수 있어요.'); return; }
+    const btn = form.querySelector('[data-group-submit]');
+    btn.disabled = true; btn.textContent = '저장 중…';
+    try {
+      const row = {name, description, is_public: isPublic};
+      const result = f.id
+        ? await DB.client.from('groups').update(row).eq('id', f.id).select(groupCols).single()
+        : await DB.client.from('groups')
+            .insert({...row, owner_id: dbUserId(), owner_name: displayNameOf(user)})
+            .select(groupCols).single();
+      if (result.error) { toast(groupErrorText(result.error)); return; }
+      groupState.form = null;
+      communityState.view = 'group';
+      toast(f.id ? '그룹을 수정했어요.' : '그룹을 만들었어요. 첫 이야기를 남겨보세요.');
+      communitySetHash({group: result.data.id});
+    } catch (error) {
+      toast(groupErrorText(error));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = f.id ? '수정 완료' : '그룹 만들기';
+    }
+  }
+  async function groupSubmitPostForm(form) {
+    const user = getUser();
+    if (!user) { requireAuth('그룹에 글을 남기려면 회원가입이 필요해요.'); return; }
+    const group = groupState.group;
+    if (!group) { toast('그룹을 찾을 수 없어요.'); return; }
+    const f = groupState.postForm || {};
+    const title = $('#groupPostTitle', form).value.trim();
+    const body = $('#groupPostBody', form).value.trim();
+    if (title.length < 2 || title.length > 80) { toast('제목은 2~80자로 입력해주세요.'); return; }
+    if (!body || body.length > 3000) { toast('내용은 1~3000자로 입력해주세요.'); return; }
+    if (communityLinkCount(`${title} ${body}`) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
+    if (communityHasPersonalPattern(`${title} ${body}`)
+        && !confirm('전화번호·이메일·계좌로 보이는 내용이 있어요. 자동으로 가려져서 올라갑니다. 그래도 올릴까요?')) return;
+    if (!f.id) {
+      const blocked = submitGuardBlock('groupPost', 60000, 600000, `${title}\n${body}`, '글');
+      if (blocked) { toast(blocked); return; }
+    }
+    if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 글을 올릴 수 있어요.'); return; }
+    const btn = form.querySelector('[data-group-post-submit]');
+    btn.disabled = true; btn.textContent = '올리는 중…';
+    try {
+      const result = f.id
+        ? await DB.client.from('group_posts').update({title, body})
+            .eq('id', f.id).select(groupPostCols).single()
+        : await DB.client.from('group_posts')
+            .insert({group_id: group.id, user_id: dbUserId(),
+              author_name: displayNameOf(user), title, body})
+            .select(groupPostCols).single();
+      if (result.error) { toast(groupErrorText(result.error)); return; }
+      if (!f.id) submitGuardRecord('groupPost', `${title}\n${body}`);
+      groupState.postForm = null;
+      communityState.view = 'groupPost';
+      toast(f.id ? '글을 수정했어요.' : '글을 올렸어요.');
+      communitySetHash({group: group.id, gpost: result.data.id});
+    } catch (error) {
+      toast(groupErrorText(error));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = f.id ? '수정 완료' : '글 올리기';
+    }
+  }
+
+  function bindGroups(root) {
+    $$('[data-community-tab]', root).forEach(btn => btn.addEventListener('click', () => {
+      communityState.view = 'list';
+      if (btn.dataset.communityTab === 'groups') communitySetHash({tab: 'groups'});
+      else communitySetHash({cat: communityState.cat, sort: communityState.sort, q: communityState.q});
+    }));
+    $('[data-group-retry]', root)?.addEventListener('click', () => renderCommunity());
+    $('[data-group-create]', root)?.addEventListener('click', () => groupOpenForm());
+    $$('[data-group-filter]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (btn.dataset.groupFilter === 'mine' && !getUser()) {
+        requireAuth('내 그룹을 보려면 회원가입이 필요해요.', () => renderCommunity());
+        return;
+      }
+      groupState.filter = btn.dataset.groupFilter;
+      renderCommunity();
+    }));
+    $$('[data-group-card]', root).forEach(card => {
+      const open = () => communitySetHash({group: card.dataset.groupCard});
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+    });
+    $('[data-group-back]', root)?.addEventListener('click', () => {
+      communityState.view = 'list';
+      communitySetHash({tab: 'groups'});
+    });
+    $$('[data-group-form-cancel]', root).forEach(btn => btn.addEventListener('click', () => {
+      const editingId = groupState.form?.id;
+      groupState.form = null;
+      communityState.view = 'list';
+      if (editingId) communitySetHash({group: editingId});
+      else communitySetHash({tab: 'groups'});
+    }));
+    const groupForm = $('[data-group-form]', root);
+    groupForm?.addEventListener('submit', e => { e.preventDefault(); groupSubmitForm(groupForm); });
+    $('[data-group-join]', root)?.addEventListener('click', async e => {
+      if (!getUser()) {
+        requireAuth('그룹에 가입하려면 회원가입이 필요해요.', () => renderCommunity());
+        return;
+      }
+      if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 가입할 수 있어요.'); return; }
+      e.currentTarget.disabled = true;
+      const {error} = await DB.client.from('group_members').insert({
+        group_id: groupState.group.id, user_id: dbUserId(),
+        nickname: displayNameOf(getUser()), role: 'member'});
+      if (error) { toast(groupErrorText(error)); e.currentTarget.disabled = false; return; }
+      toast('그룹에 가입했어요. 반가워요!');
+      renderCommunity();
+    });
+    $('[data-group-leave]', root)?.addEventListener('click', async e => {
+      if (!confirm('이 그룹에서 탈퇴할까요? 남긴 글과 댓글은 그대로 남아요.')) return;
+      e.currentTarget.disabled = true;
+      const {error} = await DB.client.from('group_members').delete()
+        .eq('group_id', groupState.group.id).eq('user_id', dbUserId());
+      if (error) { toast(groupErrorText(error)); e.currentTarget.disabled = false; return; }
+      toast('그룹에서 탈퇴했어요.');
+      renderCommunity();
+    });
+    $('[data-group-edit]', root)?.addEventListener('click', () => groupOpenForm(groupState.group));
+    $('[data-group-delete]', root)?.addEventListener('click', async e => {
+      if (!confirm('그룹을 삭제할까요? 그룹 안의 글과 댓글이 모두 사라져요.')) return;
+      e.currentTarget.disabled = true;
+      const {error} = await DB.client.from('groups').delete().eq('id', groupState.group.id);
+      if (error) { toast(groupErrorText(error)); e.currentTarget.disabled = false; return; }
+      toast('그룹을 삭제했어요.');
+      communityState.view = 'list';
+      communitySetHash({tab: 'groups'});
+    });
+    $$('[data-group-kick]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!confirm(`${btn.dataset.groupKickName || '이 멤버'}님을 그룹에서 내보낼까요?`)) return;
+      btn.disabled = true;
+      const {error} = await DB.client.from('group_members').delete()
+        .eq('group_id', groupState.group.id).eq('user_id', btn.dataset.groupKick);
+      if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
+      toast('멤버를 내보냈어요.');
+      renderCommunity();
+    }));
+    $('[data-group-write]', root)?.addEventListener('click', () => groupOpenPostForm());
+    $$('[data-group-post-card]', root).forEach(card => {
+      const open = () => communitySetHash({group: groupState.group.id,
+        gpost: card.dataset.groupPostCard});
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+    });
+    $$('[data-group-post-back]', root).forEach(btn => btn.addEventListener('click', () => {
+      communityState.view = 'group';
+      communitySetHash({group: groupState.group.id});
+    }));
+    $$('[data-group-post-cancel]', root).forEach(btn => btn.addEventListener('click', () => {
+      const editingId = groupState.postForm?.id;
+      groupState.postForm = null;
+      if (editingId) {
+        communityState.view = 'groupPost';
+        communitySetHash({group: groupState.group.id, gpost: editingId});
+      } else {
+        communityState.view = 'group';
+        communitySetHash({group: groupState.group.id});
+      }
+    }));
+    const postForm = $('[data-group-post-form]', root);
+    if (postForm) {
+      postForm.addEventListener('submit', e => { e.preventDefault(); groupSubmitPostForm(postForm); });
+      const bodyInput = $('#groupPostBody', postForm);
+      bodyInput?.addEventListener('input', () => {
+        const count = postForm.querySelector('[data-group-post-count]');
+        if (count) count.textContent = `${bodyInput.value.length} / 3000`;
+      });
+    }
+    $('[data-group-post-edit]', root)?.addEventListener('click', () =>
+      groupOpenPostForm(groupState.post));
+    $('[data-group-post-delete]', root)?.addEventListener('click', async e => {
+      if (!confirm('이 글을 삭제할까요? 댓글과 좋아요도 함께 사라져요.')) return;
+      e.currentTarget.disabled = true;
+      const {error} = await DB.client.from('group_posts').delete().eq('id', groupState.post.id);
+      if (error) { toast(groupErrorText(error)); e.currentTarget.disabled = false; return; }
+      toast('글을 삭제했어요.');
+      communityState.view = 'group';
+      communitySetHash({group: groupState.group.id});
+    });
+    $('[data-group-like]', root)?.addEventListener('click', async e => {
+      const post = groupState.post;
+      if (!getUser()) {
+        requireAuth('좋아요를 누르려면 회원가입이 필요해요.', () => renderCommunity());
+        return;
+      }
+      if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 좋아요를 누를 수 있어요.'); return; }
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      const liked = groupState.liked.has(post.id);
+      try {
+        const {error} = liked
+          ? await DB.client.from('group_likes').delete()
+              .eq('post_id', post.id).eq('user_id', dbUserId())
+          : await DB.client.from('group_likes')
+              .insert({post_id: post.id, user_id: dbUserId()});
+        if (error) { toast(groupErrorText(error)); return; }
+        if (liked) { groupState.liked.delete(post.id); post.like_count = Math.max(0, (post.like_count || 0) - 1); }
+        else { groupState.liked.add(post.id); post.like_count = (post.like_count || 0) + 1; }
+        root.innerHTML = groupPostDetailHTML();
+        bindCommunity(root);
+        applyLanguage(root);
+      } finally { btn.disabled = false; }
+    });
+    const commentForm = $('[data-group-comment-form]', root);
+    if (commentForm) {
+      const input = $('#groupCommentInput', root);
+      input?.addEventListener('input', () => {
+        const count = root.querySelector('[data-group-comment-count]');
+        if (count) count.textContent = `${input.value.length} / 500`;
+      });
+      commentForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const body = input.value.trim();
+        if (!body) { toast('댓글 내용을 입력해주세요.'); return; }
+        if (communityLinkCount(body) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
+        if (communityHasPersonalPattern(body)
+            && !confirm('전화번호·이메일·계좌로 보이는 내용이 있어요. 자동으로 가려져서 올라갑니다. 그래도 남길까요?')) return;
+        const blocked = submitGuardBlock('groupComment', 10000, 60000, body, '댓글');
+        if (blocked) { toast(blocked); return; }
+        if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 댓글을 남길 수 있어요.'); return; }
+        const btn = root.querySelector('[data-group-comment-submit]');
+        btn.disabled = true; btn.textContent = '등록 중…';
+        try {
+          const {error} = await DB.client.from('group_comments').insert({
+            post_id: groupState.post.id, group_id: groupState.group.id,
+            user_id: dbUserId(), author_name: displayNameOf(getUser()), body});
+          if (error) { toast(groupErrorText(error)); return; }
+          submitGuardRecord('groupComment', body);
+          toast('댓글을 남겼어요.');
+          renderCommunity();
+        } finally { btn.disabled = false; btn.textContent = '댓글 남기기'; }
+      });
+    }
+    $$('[data-group-comment-delete]', root).forEach(btn =>
+      btn.addEventListener('click', async () => {
+        if (!confirm('이 댓글을 삭제할까요?')) return;
+        btn.disabled = true;
+        const {error} = await DB.client.from('group_comments')
+          .delete().eq('id', btn.dataset.groupCommentDelete);
+        if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
+        toast('댓글을 삭제했어요.');
+        renderCommunity();
+      }));
+  }
+
   function bindCommunity(root) {
     $$('[data-community-cat]', root).forEach(btn => btn.addEventListener('click', () => {
       communityState.limit = 20;
@@ -8511,6 +9202,7 @@
         toast('댓글을 삭제했어요.');
         renderCommunity();
       }));
+    bindGroups(root);
   }
 
   // ---------- 관리자: 커뮤니티 신고 ----------
@@ -20947,7 +21639,7 @@ ${parts}
       const id=location.hash.replace('#','');
       if(page==='genres' && DATA.genres.find(g=>g.id===id)) selectGenre(id,false);
       if(page==='actors' && actorById(id)) selectActor(id,false);
-      if(page==='community' && communityState.view !== 'form') renderCommunity();
+      if(page==='community' && !['form','groupForm','groupPostForm'].includes(communityState.view)) renderCommunity();
     });
     applyLanguage(document.body);
     initAnalytics();
