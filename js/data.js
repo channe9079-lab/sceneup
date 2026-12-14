@@ -22853,6 +22853,218 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Innocent Witness",
       "title": "증인"
+    },
+    {
+      "cast": [
+        "정재영",
+        "박해일",
+        "유준상",
+        "유선"
+      ],
+      "desc": "아버지의 장례로 찾은 마을, 숨기는 게 많은 마을 사람들과의 대결.",
+      "director": "강우석",
+      "genre": "thriller",
+      "genreLabel": "스릴러",
+      "grade": "청소년관람불가",
+      "id": "moss-2010",
+      "linkUrl": "",
+      "long": "윤태호의 동명 웹툰을 원작으로 한 강우석 감독의 범죄 스릴러입니다. 아버지의 죽음을 계기로 외딴 마을을 찾은 유해국이 마을을 장악한 이장 천용덕과 마을 사람들의 비밀에 맞서며 긴장감이 이어집니다.",
+      "poster": "assets/movie-moss-2010.jpg",
+      "releaseDate": "2010.07.14",
+      "runtime": "163분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "Moss",
+      "title": "이끼"
+    },
+    {
+      "cast": [
+        "엄태구",
+        "전여빈",
+        "차승원",
+        "이기영"
+      ],
+      "desc": "조직을 등지고 제주로 도피한 남자와 시한부 여자의 마지막 밤.",
+      "director": "박훈정",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 누아르",
+      "grade": "청소년관람불가",
+      "id": "night-in-paradise-2021",
+      "linkUrl": "",
+      "long": "박훈정 감독의 네오누아르 범죄 영화로, 2020년 베네치아영화제에서 처음 공개된 뒤 2021년 4월 9일 넷플릭스로 공개됐습니다. 복수에 나선 조직원 태구가 제주도에서 시한부 환자 재연을 만나고, 그를 쫓는 북성파의 추격이 좁혀 옵니다.",
+      "poster": "assets/movie-night-in-paradise-2021.jpg",
+      "releaseDate": "2021.04.09",
+      "runtime": "131분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Night in Paradise",
+      "title": "낙원의 밤"
+    },
+    {
+      "cast": [
+        "공효진",
+        "김예원",
+        "김성오",
+        "조복래"
+      ],
+      "desc": "혼자 사는 원룸, 열린 도어락과 낯선 침입의 흔적.",
+      "director": "이권",
+      "genre": "thriller",
+      "genreLabel": "스릴러",
+      "grade": "15세이상관람가",
+      "id": "door-lock-2018",
+      "linkUrl": "",
+      "long": "스페인 영화 〈슬립 타이트〉를 피해자의 시점으로 재해석한 이권 감독의 심리 스릴러입니다. 오피스텔에 혼자 사는 경민이 도어락이 열려 있는 것을 발견한 뒤, 낯선 자의 침입 흔적과 살인사건이 겹치며 현실 공포가 커집니다.",
+      "poster": "assets/movie-door-lock-2018.jpg",
+      "releaseDate": "2018.12.05",
+      "runtime": "102분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Door Lock",
+      "title": "도어락"
+    },
+    {
+      "cast": [
+        "한지민",
+        "김시아",
+        "이희준",
+        "권소현"
+      ],
+      "desc": "세상을 등진 여자와 학대받는 아이, 서로를 구하는 연대.",
+      "director": "이지원",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "15세이상관람가",
+      "id": "miss-baek-2018",
+      "linkUrl": "",
+      "long": "이지원 감독의 장편 데뷔작으로, 아동학대 문제를 정면으로 다룬 드라마입니다. 과거의 상처로 세상과 거리를 두고 살던 백상아 앞에 학대받는 아이 지은이 나타나고, 두 사람이 서로를 지키기 위해 맞서는 과정을 그립니다.",
+      "poster": "assets/movie-miss-baek-2018.jpg",
+      "releaseDate": "2018.10.11",
+      "runtime": "98분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Miss Baek",
+      "title": "미쓰백"
+    },
+    {
+      "cast": [
+        "이솜",
+        "안재홍",
+        "강진아",
+        "김국희"
+      ],
+      "desc": "집은 없어도 취향은 있는 미소의 도시 하루살이.",
+      "director": "전고운",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "15세이상관람가",
+      "id": "microhabitat-2018",
+      "linkUrl": "",
+      "long": "전고운 감독의 장편 데뷔작으로, 부산국제영화제 등에서 주목받은 독립영화입니다. 위스키와 담배, 남자친구를 지키기 위해 집을 포기한 가사도우미 미소가 옛 밴드 동료들의 집을 전전하며 자신만의 삶의 방식을 지켜 나갑니다.",
+      "poster": "assets/movie-microhabitat-2018.jpg",
+      "releaseDate": "2018.03.22",
+      "runtime": "106분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "healing",
+        "modern",
+        "small"
+      ],
+      "subtitle": "Microhabitat",
+      "title": "소공녀"
+    },
+    {
+      "cast": [
+        "김희애",
+        "김소혜",
+        "성유빈",
+        "나카무라 유코"
+      ],
+      "desc": "딸이 몰래 읽은 편지 한 통에서 시작된 겨울 여행.",
+      "director": "임대형",
+      "genre": "romance",
+      "genreLabel": "멜로 · 로맨스",
+      "grade": "12세이상관람가",
+      "id": "moonlit-winter-2019",
+      "linkUrl": "",
+      "long": "임대형 감독의 두 번째 장편으로, 제24회 부산국제영화제 폐막작으로 상영됐습니다. 이혼 후 딸과 살던 윤희가 딸 새봄과 함께 일본 오타루로 떠나, 오래전 첫사랑 준과의 기억과 마주하는 과정을 잔잔하게 그립니다.",
+      "poster": "assets/movie-moonlit-winter-2019.jpg",
+      "releaseDate": "2019.11.14",
+      "runtime": "105분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "family",
+        "modern"
+      ],
+      "subtitle": "Moonlit Winter",
+      "title": "윤희에게"
+    },
+    {
+      "cast": [
+        "조진웅",
+        "이하늬",
+        "이경영",
+        "강신일"
+      ],
+      "desc": "누명을 쓴 검사와 엘리트 변호사가 파헤치는 금융 비리.",
+      "director": "정지영",
+      "genre": "drama",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "black-money-2019",
+      "linkUrl": "",
+      "long": "외환은행의 론스타 매각 사건을 모티프로 한 정지영 감독의 범죄 드라마입니다. 성추행 누명을 쓴 검사 양민혁이 은행 측 변호사 김나리와 얽히며 거대한 금융 비리의 실체에 다가갑니다.",
+      "poster": "assets/movie-black-money-2019.jpg",
+      "releaseDate": "2019.11.13",
+      "runtime": "113분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Black Money",
+      "title": "블랙머니"
+    },
+    {
+      "cast": [
+        "로버트 패틴슨",
+        "나오미 애키",
+        "스티븐 연",
+        "토니 콜렛"
+      ],
+      "desc": "죽을 때마다 다시 프린트되는 일회용 노동자 미키의 이야기.",
+      "director": "봉준호",
+      "genre": "fantasy",
+      "genreLabel": "SF",
+      "grade": "15세이상관람가",
+      "id": "mickey-17-2025",
+      "linkUrl": "",
+      "long": "에드워드 애슈턴의 소설 『미키7』을 원작으로 한 봉준호 감독의 SF 블랙코미디로, 한국에서 2025년 2월 28일 먼저 개봉했습니다. 얼음 행성 개척에 투입돼 죽을 때마다 복제되는 '익스펜더블' 미키가 살아 있는 채로 다음 복제본과 마주하면서 벌어지는 일을 그립니다.",
+      "poster": "assets/movie-mickey-17-2025.jpg",
+      "releaseDate": "2025.02.28",
+      "runtime": "137분",
+      "status": "상영 종료",
+      "subGenre": [
+        "sf",
+        "action"
+      ],
+      "subtitle": "Mickey 17",
+      "title": "미키 17"
     }
   ],
   "actors": [

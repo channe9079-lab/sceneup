@@ -2911,7 +2911,7 @@ window.SCENEUP_SHOW_INFO = {
  },
  "cats-2026": {
   "gallery": [{"src": "assets/gallery-cats-2026-1.jpg", "caption": "보름달 아래 젤리클 고양이들이 한데 모여 춤추는 장면이에요."}, {"src": "assets/gallery-cats-2026-2.jpg", "caption": "젤리클 고양이들이 무대에 모여 노래하는 장면이에요."}, {"src": "assets/gallery-cats-2026-3.jpg", "caption": "고양이들이 무대 앞으로 달려 나오는 장면이에요."}],
-  "ticketOpen": "경주 공연 12월 15일 티켓 오픈(1~3회차 오전 10시, 4~5회차 오후 2시, 티켓링크 단독), 성남 공연 12월 3일 오픈 완료(NOL 티켓 단독), 세종 공연 12월 16일 오후 2시 오픈(세종예술의전당·NOL 티켓), 서울 공연 티켓 일정 미발표",
+  "ticketOpen": "경주 공연 12월 15일 티켓 오픈(1~3회차 오전 10시, 4~5회차 오후 2시, 티켓링크 단독), 성남 공연 12월 3일 오픈 완료(NOL 티켓 단독), 세종 공연 12월 16일 오후 2시 오픈(세종예술의전당·NOL 티켓), 평택 공연 평택시민 선예매 12월 15일 오후 4시(재단 홈페이지)·일반 예매 12월 18일 오후 4시(재단·예스24), 서울 공연 티켓 일정 미발표",
   "notices": [
    "2026~2027 인터내셔널 투어: 대구(2026.12.18~2027.01.03 계명아트센터)를 시작으로 광주·경주·평택·성남·부산·세종을 거쳐 서울 세종문화회관 대극장(2027.03.26~04.11)에서 마무리",
    "평택 공연: 평택시민 선예매 12월 15일 오후 4시, 일반 예매 12월 18일 오후 4시(평택문화재단·예스24)"
@@ -3017,5 +3017,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "tempest-2025": {
   "gallery": [{"src": "assets/gallery-tempest-2025-1.jpg", "caption": "푸른 이끼 언덕에 앉은 프로스페라(예수정)와 정령 에어리얼(이경민)"}, {"src": "assets/gallery-tempest-2025-2.jpg", "caption": "축제처럼 빛나는 조명 아래 정령들의 축복을 받는 미란다와 페르디낭 장면"}, {"src": "assets/gallery-tempest-2025-3.jpg", "caption": "칼리반이 스테파노·트린큘로와 음모를 꾸미는 장면"}]
+ },
+ "hangover-2014": {
+  "gallery": [{"src": "assets/gallery-hangover-2014-1.jpg", "caption": "보랏빛 호텔방 세트에서 네 인물이 의자에 나란히 앉아 정면을 바라보는 장면 (공연 사진)"}, {"src": "assets/gallery-hangover-2014-2.jpg", "caption": "복면을 쓴 두 남자가 의자에 앉은 빨간 드레스의 여성을 위협하는 장면 (공연 사진)"}, {"src": "assets/gallery-hangover-2014-3.jpg", "caption": "호텔방 세트에서 다섯 배우가 나란히 서서 포즈를 취한 장면 (공연 사진)"}]
+ },
+ "suspicious-agency-2010": {
+  "gallery": [{"src": "assets/gallery-suspicious-agency-2010-1.jpg", "caption": "분홍 재킷의 여성이 빨간 체크 셔츠 남성의 멱살을 잡고 대치하는 장면 (2013년 공연 사진)"}, {"src": "assets/gallery-suspicious-agency-2010-2.jpg", "caption": "객석에서 바라본 흥신소 사무실 세트와 무대 전경 (공연 사진)"}, {"src": "assets/gallery-suspicious-agency-2010-3.jpg", "caption": "흥신소 사무실 소파에 나란히 앉은 세 인물의 장면 (2013년 공연 사진)"}]
  }
 };
