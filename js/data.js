@@ -17140,6 +17140,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Kundo: Age of the Rampant",
       "title": "군도: 민란의 시대"
+    },
+    {
+      "cast": [
+        "김하늘",
+        "유지태",
+        "박용우",
+        "하지원"
+      ],
+      "desc": "1979년과 2000년, 무전기로 이어진 두 대학생의 시간 너머 사랑.",
+      "director": "김정권",
+      "genre": "romance",
+      "genreLabel": "멜로 · 판타지",
+      "grade": "12세이상관람가",
+      "id": "ditto-2000",
+      "linkUrl": "",
+      "long": "1979년을 사는 소은과 2000년을 사는 지인이 낡은 무전기를 통해 서로의 목소리를 듣게 되면서 시작되는 시간 너머의 사랑 이야기입니다. 김정권 감독의 데뷔작으로 김하늘·유지태·하지원의 풋풋한 시절을 볼 수 있고, 춘사영화상 신인감독상을 받았습니다.",
+      "poster": "assets/movie-ditto-2000.jpg",
+      "releaseDate": "2000.05.27",
+      "runtime": "111분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "healing"
+      ],
+      "subtitle": "Ditto",
+      "title": "동감"
+    },
+    {
+      "cast": [
+        "전지현",
+        "이정재",
+        "김무생",
+        "조승연"
+      ],
+      "desc": "바닷가 집 '일 마레'의 우편함이 2년의 시간을 건너 편지를 전한다.",
+      "director": "이현승",
+      "genre": "romance",
+      "genreLabel": "멜로 · 판타지",
+      "grade": "12세이상관람가",
+      "id": "il-mare-2000",
+      "linkUrl": "",
+      "long": "바닷가에 지어진 집 일 마레를 떠나며 다음 주인에게 편지를 남긴 은주의 편지가 2년 전 같은 집에 사는 성현에게 닿으면서, 두 사람이 시간을 건너 편지를 주고받는 이야기입니다. 이현승 감독의 작품으로 할리우드 영화 '레이크 하우스'의 원작이기도 합니다.",
+      "poster": "assets/movie-il-mare-2000.jpg",
+      "releaseDate": "2000.09.09",
+      "runtime": "96분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "healing"
+      ],
+      "subtitle": "Il Mare",
+      "title": "시월애"
+    },
+    {
+      "cast": [
+        "최민식",
+        "장백지",
+        "손병호",
+        "공형진"
+      ],
+      "desc": "얼굴 한 번 본 적 없는 위장 부부, 뒤늦게 도착한 편지 한 통.",
+      "director": "송해성",
+      "genre": "drama",
+      "genreLabel": "멜로 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "failan-2001",
+      "linkUrl": "",
+      "long": "중국에서 온 파이란이 강제 추방을 피하려 얼굴도 모르는 삼류 건달 강재와 위장 결혼을 하고, 강재는 파이란이 남긴 편지를 읽고서야 그녀의 진심을 알게 되는 이야기입니다. 송해성 감독의 작품으로 청룡영화상 감독상과 남우주연상(최민식)을 받았습니다.",
+      "poster": "assets/movie-failan-2001.jpg",
+      "releaseDate": "2001.04.28",
+      "runtime": "116분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "healing"
+      ],
+      "subtitle": "Failan",
+      "title": "파이란"
+    },
+    {
+      "cast": [
+        "설경구",
+        "이성재",
+        "강신일",
+        "김정학"
+      ],
+      "desc": "꼴통 형사 강철중과 부모를 살해한 펀드매니저의 질긴 대결.",
+      "director": "강우석",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "청소년관람불가",
+      "id": "public-enemy-2002",
+      "linkUrl": "",
+      "long": "막무가내 강력반 형사 강철중이 번듯한 겉모습 뒤에 살인마의 본성을 숨긴 펀드매니저 조규환을 집요하게 쫓는 범죄 액션입니다. 강우석 감독의 작품으로 청소년관람불가 등급에도 약 300만 관객을 모았고, 설경구는 백상예술대상 영화 부문 대상을 받았습니다.",
+      "poster": "assets/movie-public-enemy-2002.jpg",
+      "releaseDate": "2002.01.25",
+      "runtime": "138분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Public Enemy",
+      "title": "공공의 적"
+    },
+    {
+      "cast": [
+        "최민식",
+        "안성기",
+        "유호정",
+        "김여진"
+      ],
+      "desc": "술과 그림에 취해 살다 간 조선의 천재 화가 장승업의 일생.",
+      "director": "임권택",
+      "genre": "history",
+      "genreLabel": "사극 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "chihwaseon-2002",
+      "linkUrl": "",
+      "long": "조선 말기, 거지 출신으로 천재적인 재능을 지닌 화가 오원 장승업이 술과 여인과 그림에 취해 방랑하다 시대의 격랑 속에 스러져 가는 삶을 그린 작품입니다. 임권택 감독이 칸영화제 감독상을 받은 한국 영화사의 대표작입니다.",
+      "poster": "assets/movie-chihwaseon-2002.jpg",
+      "releaseDate": "2002.05.10",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "epic"
+      ],
+      "subtitle": "Strokes of Fire",
+      "title": "취화선"
+    },
+    {
+      "cast": [
+        "배용준",
+        "이미숙",
+        "전도연",
+        "조현재"
+      ],
+      "desc": "조선 후기, 정절녀를 무너뜨리기 위한 위험한 사랑의 내기.",
+      "director": "이재용",
+      "genre": "history",
+      "genreLabel": "사극 · 멜로",
+      "grade": "청소년관람불가",
+      "id": "untold-scandal-2003",
+      "linkUrl": "",
+      "long": "프랑스 소설 '위험한 관계'를 조선 후기로 옮긴 작품으로, 조씨 부인과 바람둥이 선비 조원이 수절해 온 숙부인 정씨를 함락시키기 위해 은밀한 내기를 벌이다 파국으로 치닫는 이야기입니다. 이재용 감독의 작품으로 청룡영화상 최우수 작품상과 감독상을 받았고 약 352만 관객을 기록했습니다.",
+      "poster": "assets/movie-untold-scandal-2003.jpg",
+      "releaseDate": "2003.10.02",
+      "runtime": "123분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "epic"
+      ],
+      "subtitle": "Untold Scandal",
+      "title": "스캔들: 조선남녀상열지사"
+    },
+    {
+      "cast": [
+        "박신양",
+        "백윤식",
+        "염정아",
+        "이문식"
+      ],
+      "desc": "한국은행 50억 사기극, 사기꾼들의 판을 뒤집는 반전의 연속.",
+      "director": "최동훈",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "big-swindle-2004",
+      "linkUrl": "",
+      "long": "출소한 사기꾼 최창혁이 사기계의 대부 김선생 등과 팀을 이뤄 한국은행에서 50억 원을 인출하는 대담한 사기극을 벌이는 하이스트 영화입니다. 최동훈 감독의 데뷔작으로 약 212만 관객을 모았고 한국 하이스트 영화의 원형으로 꼽힙니다.",
+      "poster": "assets/movie-big-swindle-2004.jpg",
+      "releaseDate": "2004.04.15",
+      "runtime": "116분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "The Big Swindle",
+      "title": "범죄의 재구성"
+    },
+    {
+      "cast": [
+        "최민식",
+        "류승범",
+        "임원희",
+        "변희봉"
+      ],
+      "desc": "인생의 밑바닥에서 만난 두 남자의 마지막 복싱 대결.",
+      "director": "류승완",
+      "genre": "drama",
+      "genreLabel": "드라마 · 스포츠",
+      "grade": "15세이상관람가",
+      "id": "crying-fist-2005",
+      "linkUrl": "",
+      "long": "한때 아시안게임 은메달리스트였지만 빚과 가정 파탄으로 거리로 내몰린 전직 복서 강태식과, 교도소에서 복싱을 시작한 청년 유상환이 신인왕전 결승에서 맞붙는 이야기입니다. 류승완 감독의 작품으로 칸영화제 국제비평가협회상을 받았습니다.",
+      "poster": "assets/movie-crying-fist-2005.jpg",
+      "releaseDate": "2005.04.01",
+      "runtime": "134분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "classic"
+      ],
+      "subtitle": "Crying Fist",
+      "title": "주먹이 운다"
     }
   ],
   "actors": [
