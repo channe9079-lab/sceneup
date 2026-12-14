@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612143400';
+  const SCENEUP_BUILD = '202612143500';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -15515,7 +15515,14 @@ ${parts}
     const answer = (text, chips = [], cards = []) => ({text, cards, chips});
     const wantsMyPageGuide = /마이페이지/.test(q) && /어디|어떻게\s*가|가는\s*법|들어가/.test(q);
     const wantsEditGuide = /내\s*정보/.test(q) && /수정|바꾸|변경/.test(q);
-    const wantsTaste = /내\s*취향|취향.*(알려|뭐|분석|어때)|취향이\s*뭐/.test(q);
+    const wantsTaste = /내\s*취향|취향.*(알려|뭐|분석|어때|추천|맞는|비슷|저격)|취향이\s*뭐/.test(q)
+      || (/내가\s*좋아할|나한테\s*맞는|나랑\s*맞는|내\s*스타일/.test(q)
+        && !/공고|배우|캐스팅/.test(q));
+    // "내 취향 추천해줘"·"내 취향 작품 분석해줘"처럼 작품까지 원하는 질문은
+    // 요약만 하지 않고 취향 근거와 함께 작품 카드까지 보여줍니다.
+    const wantsTasteWorks = wantsTaste
+      && /추천|작품|공연|맞는|비슷|저격|좋아할|스타일|골라|찾아/.test(q)
+      && !/공고|캐스팅/.test(q);
     const wantsWallet = /내\s*(포인트|쿠폰)|포인트\s*(몇|얼마|알려)|쿠폰\s*(몇|얼마|알려|보유)|보유\s*쿠폰/.test(q);
     const wantsNotifications = /내\s*알림|안\s*읽은\s*알림|알림\s*(몇|알려|있어)/.test(q);
     const wantsApplications = /내\s*(배우\s*등록|공연\s*신청|신청\s*상태|업로드한\s*공연)|배우\s*등록\s*상태|공연\s*신청\s*상태/.test(q);
@@ -15537,6 +15544,12 @@ ${parts}
     }
     const user = getUser();
     if (!user) {
+      if (wantsTaste) {
+        return answer('개인 취향 분석은 로그인한 뒤에 할 수 있어요. 가입할 때 좋아하는 작품을 고르거나, 찜·최애·관람 기록이 쌓이면 그 기록으로 장르와 배우 취향을 분석해 맞춤 작품을 골라드려요. '
+          + '지금은 취향 기록이 없어서 요즘 많이 보는 작품부터 보여드릴게요. 좋아하는 장르나 기분을 말해주면 그쪽으로 바로 골라볼게요.',
+          ['로맨스 뮤지컬 추천해줘', '코미디 추천해줘', '회원가입 어떻게 해?'],
+          aiPopularCards([], 3));
+      }
       return answer('그건 로그인해야 볼 수 있어요. 로그인하시면 마이페이지 기록이랑 취향, 포인트와 쿠폰을 제가 바로 알려드릴게요. 새 회원은 기록이 없는 상태로 시작해요.',
         ['회원가입 어떻게 해?', '씬업이 뭐야?']);
     }
@@ -15550,21 +15563,35 @@ ${parts}
     if (wantsTaste) {
       const profile = tasteProfile();
       if (!hasTasteSignal(profile)) {
-        return answer(`${displayName}님은 아직 취향 데이터가 없어요. 가입 취향을 건너뛰었거나 찜·최애·관람 기록이 아직 없는 상태예요. 좋아하는 작품을 고르거나 하트를 눌러두면, 그때부터 취향을 분석해드릴게요.`,
-          ['이번 주말 공연', '인기 배우 보여줘']);
+        return answer(`${displayName}님은 아직 취향 데이터가 없어요. 가입 취향을 건너뛰었거나 찜·최애·관람 기록이 아직 없는 상태예요. 좋아하는 작품을 고르거나 하트를 눌러두면, 그때부터 취향을 분석해드릴게요. `
+          + '지금은 요즘 많이 보는 작품부터 보여드릴게요.',
+          ['이번 주말 공연', '인기 배우 보여줘'],
+          wantsTasteWorks ? aiPopularCards([], 3) : []);
       }
-      const total = profile.genreWeightTotal || 0;
-      const genres = total >= 2 ? profile.topGenres.slice(0, 3)
-        .map(([id, w]) => `${genreById(id).name} ${Math.round((w / total) * 100)}%`) : [];
+      // 취향 비율(%)은 확정된 것처럼 보여서 쓰지 않고, 순서와 근거만 말합니다.
+      const genres = profile.topGenres.slice(0, 3).map(([id]) => genreById(id).name);
       const types = profile.topTypes.slice(0, 2).map(([type]) => type);
       const actors = profile.topActors.filter(([, w]) => w >= 2).slice(0, 4).map(([name]) => name);
       const pickedWorks = (profile.taste.works || []).map(id => workById(id)?.title).filter(Boolean).slice(0, 4);
+      const basis = [
+        pickedWorks.length ? `고른 작품 ${profile.taste.works.length}개` : '',
+        favorites().length ? `찜 ${favorites().length}개` : '',
+        favoriteActors().length ? `최애 배우 ${favoriteActors().length}명` : '',
+        watchedRecords().length ? `관람 기록 ${watchedRecords().length}건` : ''
+      ].filter(Boolean).join(' · ');
       const parts = [];
-      if (genres.length) parts.push(`장르는 ${genres.join(', ')} 쪽이에요`);
+      if (genres.length) parts.push(`장르는 ${genres[0]} 쪽이 가장 많이 보이고${genres.length > 1 ? `, 그다음은 ${genres.slice(1).join(', ')}예요` : ''}`);
       if (types.length) parts.push(`주로 ${types.join('·')}을 보시는 편이고요`);
       if (actors.length) parts.push(`좋아하는 배우로는 ${actors.join(', ')}가 보여요`);
       if (pickedWorks.length) parts.push(`고른 작품은 ${pickedWorks.join(', ')}예요`);
-      return answer(`${displayName}님 취향은 ${parts.join('. ')}. 이 기록으로 홈 추천 순서도 맞춰드리고 있어요.`,
+      const summary = `${displayName}님 취향을 분석해봤어요${basis ? ` (${basis} 기준)` : ''}. ${parts.join('. ')}.`;
+      if (wantsTasteWorks) {
+        const recs = recommendWorks(6);
+        return answer(`${summary} 이 취향으로 아직 안 본 작품 중에서 골라봤어요.`,
+          ['더 보여줘', '내 기록 알려줘'],
+          recs.map(r => aiWorkCard(r.work, r.reason)));
+      }
+      return answer(`${summary} 이 기록으로 홈 추천 순서도 맞춰드리고 있어요.`,
         ['내 취향 추천해줘', '내 기록 알려줘']);
     }
     if (wantsWallet) {
