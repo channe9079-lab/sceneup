@@ -3580,7 +3580,7 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
 }
 
 /* ---------- 창 너비 자동 맞춤 (좁은 크롬창 대응, 2026-12-14) ---------- */
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 img,video{max-width:100%}
 .show-grid,.genre-grid,.recommend-grid{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
 .genre-year{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
