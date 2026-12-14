@@ -4036,17 +4036,15 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
 /* 그룹 목록 카드의 탈퇴·삭제 버튼은 오른쪽 끝에 */
 .group-card-action{margin-left:auto}
 
-/* ---------- 마이페이지 기록 묶음 (2026-12-14) ----------
-   외부 예매 기록·관람 기록·내가 남긴 후기는 .mypage-shell 아래 별도
-   섹션이되, 너비·정렬은 본문 열(.mypage-content)과 똑같이 맞춥니다.
-   셸 그리드가 190px 메뉴 열 + 22px 간격 + 본문 열이므로, 기록 묶음을
-   212px 들여쓰면 왼쪽 sticky 메뉴와 가로로 전혀 겹치지 않고 패널
-   왼쪽·오른쪽 끝이 위 본문 패널들과 한 줄로 맞습니다. 전체 너비로
-   깔면 메뉴 아래까지 패널이 넓어져 사이즈가 틀려 보이고, 반투명
-   sticky 메뉴가 스크롤 중 패널 제목 위로 겹쳐 보입니다. */
+/* ---------- 나의 관람 화면 (2026-12-14) ----------
+   관람 기록·외부 예매 기록·내가 남긴 후기는 마이페이지 기본 화면에
+   보이지 않고, 왼쪽 메뉴 '나의 관람'을 눌렀을 때만 별도 화면으로
+   보입니다. 그 화면에는 이 3개 패널만 있고 마이페이지 본문은 숨깁니다.
+   기록 묶음은 셸 그리드의 본문 열 자리에 들어가 너비·정렬이 본문과
+   똑같고, 왼쪽 sticky 메뉴와 겹치지 않습니다. */
 .mypage-records{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;
-  width:calc(100% - 212px);max-width:calc(100% - 212px);min-width:0;
-  margin:22px 0 0 212px;clear:both}
+  width:100%;max-width:100%;min-width:0;margin:0}
+.mypage-content[hidden],.mypage-records[hidden]{display:none!important}
 /* 왼쪽 메뉴는 화면보다 길어지지 않게 제한하고, 배경을 불투명하게 해
    스크롤 중 아래 내용이 비쳐 겹쳐 보이지 않게 합니다. */
 .mypage-side-menu{max-height:calc(100dvh - 112px);overflow-y:auto;
@@ -4059,15 +4057,13 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
 .mypage-records .empty-state{min-height:168px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;min-width:0;text-align:center}
 .mypage-records .empty-state p{margin-bottom:16px;overflow-wrap:break-word;word-break:keep-all}
-.mypage-record-menu-item{margin-left:10px;min-height:44px;font-size:14px}
 /* 찜 등 비로그인 안내 모달: 그냥 보기·로그인·회원가입 3버튼 */
 .auth-prompt-actions{grid-template-columns:1fr 1fr 1fr}
 @media(max-width:880px){
-  /* 모바일: 셸이 1열이라 메뉴는 가로 스크롤, 기록 묶음은 들여쓰기 없이
+  /* 모바일: 셸이 1열이라 메뉴는 가로 스크롤, 기록 화면은 그 아래
      본문과 같은 전체 너비로 쌓임 */
-  .mypage-records{gap:18px;width:100%;max-width:100%;margin:18px 0 0}
+  .mypage-records{gap:18px}
   .mypage-records>.panel{scroll-margin-top:calc(122px + env(safe-area-inset-top))}
-  .mypage-record-menu-item{margin-left:0}
   .mypage-side-menu{max-height:none;overflow-y:hidden}
 }
 @media(max-width:520px){
