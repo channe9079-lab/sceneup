@@ -2929,5 +2929,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "maybe-happy-ending-2025": {
   "gallery": [{"src": "assets/gallery-maybe-happy-ending-2025-1.jpg", "caption": "반딧불이 빛나는 숲속에서 올리버와 클레어가 마주 서 있는 장면이에요."}, {"src": "assets/gallery-maybe-happy-ending-2025-2.jpg", "caption": "노을 진 서울 풍경을 배경으로 올리버와 클레어가 캐리어 앞에 나란히 앉아 있는 장면이에요."}, {"src": "assets/gallery-maybe-happy-ending-2025-3.jpg", "caption": "무지갯빛 조명 아래 올리버와 클레어가 우산을 함께 쓰고 서 있는 장면이에요."}]
+ },
+ "great-gatsby-2025": {
+  "gallery": [{"src": "assets/gallery-great-gatsby-2025-1.jpg", "caption": "노란 자동차를 중심으로 개츠비 저택의 화려한 파티가 펼쳐져요."}, {"src": "assets/gallery-great-gatsby-2025-2.jpg", "caption": "개츠비와 데이지가 발코니에 나란히 서서 애틋한 마음을 전해요."}, {"src": "assets/gallery-great-gatsby-2025-3.jpg", "caption": "개츠비가 물 건너 반짝이는 초록 불빛을 바라보며 데이지를 그리워해요."}]
+ },
+ "aladdin-2025": {
+  "gallery": [{"src": "assets/gallery-aladdin-2025-1.jpg", "caption": "지니와 알라딘이 황금빛 동굴 무대에서 앙상블과 함께 화려한 쇼 넘버를 펼쳐요."}, {"src": "assets/gallery-aladdin-2025-2.jpg", "caption": "알라딘과 자스민이 별이 빛나는 밤하늘에서 마법 양탄자를 타고 날아가요."}, {"src": "assets/gallery-aladdin-2025-3.jpg", "caption": "알라딘과 자스민이 아그라바의 지붕 위에서 함께 노래해요."}]
  }
 };

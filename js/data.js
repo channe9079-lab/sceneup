@@ -20444,6 +20444,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "It's Okay!",
       "title": "괜찮아 괜찮아 괜찮아!"
+    },
+    {
+      "cast": [
+        "최한",
+        "남도형",
+        "정유정",
+        "김연우"
+      ],
+      "desc": "악귀를 쫓는 퇴마사들의 여정을 그린 애니메이션.",
+      "director": "김동철",
+      "genre": "fantasy",
+      "genreLabel": "오컬트 · 애니메이션",
+      "grade": "12세이상관람가",
+      "id": "exorcism-chronicles-2025",
+      "linkUrl": "",
+      "long": "이우혁의 소설을 원작으로, 신부 박윤규와 밀교 승려 현암, 무당 장호법이 악귀와 맞서는 이야기를 그린 오컬트 애니메이션입니다. 김동철 감독이 연출하고 최한·남도형·정유정·김연우가 목소리를 맡았습니다.",
+      "poster": "assets/movie-exorcism-chronicles-2025.jpg",
+      "releaseDate": "2025.02.21",
+      "runtime": "85분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "gothic"
+      ],
+      "subtitle": "Exorcism Chronicles: The Beginning",
+      "title": "퇴마록"
+    },
+    {
+      "cast": [
+        "곽선영",
+        "권유리",
+        "이설",
+        "기소유"
+      ],
+      "desc": "낯선 이의 침범으로 흔들리는 두 여자의 이야기.",
+      "director": "김여정, 이정찬",
+      "genre": "thriller",
+      "genreLabel": "스릴러 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "somebody-2025",
+      "linkUrl": "",
+      "long": "수영 강사 영은과 딸 소현의 일상에 낯선 여자 해영이 스며들면서 불안이 번져 가는 심리 스릴러입니다. 김여정·이정찬 감독이 연출하고 곽선영·권유리·이설·기소유가 출연했습니다.",
+      "poster": "assets/movie-somebody-2025.jpg",
+      "releaseDate": "2025.03.12",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "Somebody",
+      "title": "침범"
+    },
+    {
+      "cast": [
+        "강하늘",
+        "하서윤",
+        "강하경",
+        "하현수"
+      ],
+      "desc": "실시간 방송으로 연쇄살인범을 쫓는 범죄 채널 스트리머.",
+      "director": "조장호",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "streaming-2025",
+      "linkUrl": "",
+      "long": "범죄 채널 스트리머 우상이 실종 사건의 단서를 실시간 방송으로 추적하다 범인과 마주치는 스릴러입니다. 조장호 감독이 연출하고 강하늘이 주연을 맡았습니다.",
+      "poster": "assets/movie-streaming-2025.jpg",
+      "releaseDate": "2025.03.21",
+      "runtime": "91분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "Streaming",
+      "title": "스트리밍"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "유아인",
+        "고창석",
+        "문정희"
+      ],
+      "desc": "스승과 제자, 바둑으로 맞붙은 조훈현과 이창호의 승부.",
+      "director": "김형주",
+      "genre": "drama",
+      "genreLabel": "드라마 · 실화",
+      "grade": "12세이상관람가",
+      "id": "the-match-2025",
+      "linkUrl": "",
+      "long": "한국 바둑의 전설 조훈현과 제자 이창호가 스승과 제자에서 라이벌로 마주 서는 과정을 그린 실화 드라마입니다. 김형주 감독이 연출하고 이병헌과 유아인이 주연을 맡았습니다.",
+      "poster": "assets/movie-the-match-2025.jpg",
+      "releaseDate": "2025.03.26",
+      "runtime": "115분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "healing"
+      ],
+      "subtitle": "The Match",
+      "title": "승부"
+    },
+    {
+      "cast": [
+        "하정우",
+        "김의성",
+        "강해림",
+        "이동휘"
+      ],
+      "desc": "골프 로비에 휘말린 스타트업 대표의 소동.",
+      "director": "하정우",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "lobby-2025",
+      "linkUrl": "",
+      "long": "국책 사업을 따내기 위해 생애 첫 골프 로비에 나선 스타트업 대표 창욱의 소동을 그린 코미디입니다. 하정우가 연출과 주연을 맡고 김의성·강해림·이동휘가 출연했습니다.",
+      "poster": "assets/movie-lobby-2025.jpg",
+      "releaseDate": "2025.04.02",
+      "runtime": "106분",
+      "status": "상영 종료",
+      "subGenre": [
+        "comedy",
+        "modern"
+      ],
+      "subtitle": "Lobby",
+      "title": "로비"
+    },
+    {
+      "cast": [
+        "강하늘",
+        "유해진",
+        "박해준",
+        "류경수"
+      ],
+      "desc": "마약 브로커와 검사, 형사가 얽힌 범죄 액션.",
+      "director": "황병국",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "청소년관람불가",
+      "id": "yadang-2025",
+      "linkUrl": "",
+      "long": "마약 범죄 정보를 거래하는 브로커 이강수와 검사, 형사가 서로를 이용하며 벌이는 범죄 액션입니다. 황병국 감독이 연출하고 강하늘·유해진·박해준·류경수가 출연했습니다.",
+      "poster": "assets/movie-yadang-2025.jpg",
+      "releaseDate": "2025.04.16",
+      "runtime": "123분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Yadang: The Snitch",
+      "title": "야당"
+    },
+    {
+      "cast": [
+        "마동석",
+        "서현",
+        "이다윗",
+        "경수진"
+      ],
+      "desc": "악마를 사냥하는 팀의 오컬트 액션.",
+      "director": "임대희",
+      "genre": "fantasy",
+      "genreLabel": "오컬트 · 액션",
+      "grade": "15세이상관람가",
+      "id": "holy-night-2025",
+      "linkUrl": "",
+      "long": "악마 숭배 집단과 맞서는 바우와 샤론, 김군으로 이뤄진 팀의 활약을 그린 오컬트 액션입니다. 임대희 감독이 연출하고 마동석·서현·이다윗·경수진이 출연했습니다.",
+      "poster": "assets/movie-holy-night-2025.jpg",
+      "releaseDate": "2025.04.30",
+      "runtime": "92분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "gothic"
+      ],
+      "subtitle": "Holy Night: Demon Hunters",
+      "title": "거룩한 밤: 데몬 헌터스"
+    },
+    {
+      "cast": [
+        "이혜영",
+        "김성철",
+        "연우진",
+        "김무열"
+      ],
+      "desc": "은퇴를 앞둔 킬러와 그를 쫓는 젊은 킬러의 대결.",
+      "director": "민규동",
+      "genre": "thriller",
+      "genreLabel": "액션 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "the-old-woman-with-the-knife-2025",
+      "linkUrl": "",
+      "long": "60대 킬러 조각이 은퇴를 앞두고 젊은 킬러 투우와 마주하며 벌어지는 이야기를 그린 액션 드라마입니다. 민규동 감독이 연출하고 이혜영과 김성철이 주연을 맡았습니다.",
+      "poster": "assets/movie-the-old-woman-with-the-knife-2025.jpg",
+      "releaseDate": "2025.04.30",
+      "runtime": "122분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "The Old Woman with the Knife",
+      "title": "파과"
     }
   ],
   "actors": [
