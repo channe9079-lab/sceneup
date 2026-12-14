@@ -2211,8 +2211,7 @@
             min="${esc(minDate)}" ${show.endDate ? `max="${esc(show.endDate)}"` : ''}
             value="${esc(minDate)}"></label>
         <label class="form-field"><span>회차 시간</span>
-          <input class="field" id="bookingTime" type="text" maxlength="40"
-            placeholder="예: 19:30"></label>
+          <input class="field" id="bookingTime" type="time" step="60"></label>
         <label class="form-field"><span>인원 <em class="req">*</em></span>
           <select class="field" id="bookingQty">${[1,2,3,4,5,6,7,8,9,10]
             .map(n => `<option value="${n}">${n}명</option>`).join('')}</select></label>
@@ -2251,7 +2250,16 @@
       if (form.dataset.submitting) return;
       const err = $('#bookingError', overlay); err.textContent = '';
       const date = $('#bookingDate', overlay).value;
-      const depositor = $('#bookingDepositor', overlay)?.value.trim() || '';
+      const depositor = ($('#bookingDepositor', overlay)?.value || '')
+        .replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 30);
+      const bookingTimeRaw = ($('#bookingTime', overlay).value || '').trim();
+      const bookingTimeMatch = bookingTimeRaw.match(/^(\d{1,2}):(\d{2})$/);
+      if (bookingTimeRaw && (!bookingTimeMatch
+          || Number(bookingTimeMatch[1]) > 23 || Number(bookingTimeMatch[2]) > 59)) {
+        err.textContent = '회차 시간을 19:30처럼 입력해주세요.'; return;
+      }
+      const bookingTime = bookingTimeMatch
+        ? `${bookingTimeMatch[1].padStart(2, '0')}:${bookingTimeMatch[2]}` : '';
       if (!date) { err.textContent = '관람 날짜를 선택해주세요.'; return; }
       if (bank && unitPrice && !depositor) {
         err.textContent = '입금자명을 입력해주세요. 제작사가 입금을 확인하는 데 써요.';
@@ -2264,7 +2272,7 @@
         const {data, error} = await DB.client.rpc('create_show_booking', {
           p_show_application_id: show.id,
           p_performance_date: date,
-          p_performance_time: $('#bookingTime', overlay).value.trim(),
+          p_performance_time: bookingTime,
           p_quantity: Number($('#bookingQty', overlay).value) || 1,
           p_depositor_name: depositor
         });
@@ -13013,7 +13021,7 @@ ${parts}
         <div id="upBookingFields" ${app.bookingEnabled ? '' : 'hidden'}>
           <div class="upload-grid">
             <label class="form-field"><span>예매 가격 (1매, 원) <em class="req">*</em></span>
-              <input class="field" id="upBookingPrice" type="number" min="0" step="1000" inputmode="numeric"
+              <input class="field" id="upBookingPrice" type="number" min="0" max="10000000" step="1000" inputmode="numeric"
                 value="${app.bookingPrice || app.price || ''}" placeholder="예: 30000 (무료면 0)"></label>
             <label class="form-field"><span>결제 방식 <em class="req">*</em></span>
               <select class="field" id="upBookingMethod">
@@ -13032,8 +13040,8 @@ ${parts}
             <label class="form-field"><span>입금 은행 <em class="req">*</em></span>
               <input class="field" id="upBookingBank" type="text" maxlength="30" placeholder="예: 국민은행"></label>
             <label class="form-field"><span>입금 계좌번호 <em class="req">*</em></span>
-              <input class="field" id="upBookingAccount" type="text" maxlength="40" inputmode="numeric"
-                placeholder="예: 123456-01-123456" autocomplete="off"></label>
+              <input class="field" id="upBookingAccount" type="password" maxlength="30" inputmode="numeric" autocomplete="off"
+                placeholder="예: 123456-01-123456"></label>
             <label class="form-field"><span>예금주 <em class="req">*</em></span>
               <input class="field" id="upBookingHolder" type="text" maxlength="30" placeholder="예: 씬업극단"></label>
           </div>
@@ -13196,10 +13204,17 @@ ${parts}
       const bookingPriceRaw = val('#upBookingPrice');
       if (bookingEnabled && bookingPriceRaw === ''
           && fail('씬업 예매 가격을 입력해주세요. 무료 공연이면 0을 입력해주세요.', '#upBookingPrice')) return;
+      if (bookingEnabled && (!Number.isFinite(Number(bookingPriceRaw))
+          || Number(bookingPriceRaw) < 0 || Number(bookingPriceRaw) > 10000000)
+          && fail('씬업 예매 가격은 0원부터 1,000만원까지 입력할 수 있어요.', '#upBookingPrice')) return;
       if (bookingEnabled && bookingMethod === 'bank_transfer'
           && Number(bookingPriceRaw) > 0) {
         if (!val('#upBookingBank') && fail('입금 은행을 입력해주세요.', '#upBookingBank')) return;
-        if (!val('#upBookingAccount') && fail('입금 계좌번호를 입력해주세요.', '#upBookingAccount')) return;
+        const bookingAccountNumber = val('#upBookingAccount');
+        if (!bookingAccountNumber && fail('입금 계좌번호를 입력해주세요.', '#upBookingAccount')) return;
+        if ((!/^[0-9-]{8,30}$/.test(bookingAccountNumber)
+            || bookingAccountNumber.replace(/\D/g, '').length < 8)
+            && fail('계좌번호는 숫자와 - 만으로 입력해주세요.', '#upBookingAccount')) return;
         if (!val('#upBookingHolder') && fail('예금주를 입력해주세요.', '#upBookingHolder')) return;
       }
       const dailyCasting = [];
