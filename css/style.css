@@ -4028,3 +4028,6 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
   .work-item-thumb{flex-basis:38px;width:38px;height:54px;max-width:38px}
   .work-item-thumb img{max-width:38px;max-height:54px}
 }
+
+/* 그룹 목록 카드의 탈퇴·삭제 버튼은 오른쪽 끝에 */
+.group-card-action{margin-left:auto}
