@@ -6486,6 +6486,20 @@
   // 계정이 바뀌면 이전 사용자의 친구·채팅·예매 캐시가 화면에 남지 않게 비웁니다.
   function clearAccountCaches() {
     try { resetUnreadChatState(); } catch {}
+    // 같은 탭에서 로그아웃하거나 계정이 바뀌면 이전 사용자의 세션 흔적을 지웁니다.
+    // 특히 openChat(채팅 상대 id·이름)이 남으면 다음 계정의 마이페이지에서
+    // 이전 사용자의 채팅 상대가 자동으로 열려 신원이 새어 나갑니다.
+    try {
+      const personalSessionKeys = [];
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const key = sessionStorage.key(i);
+        if (key && /^sceneup:(openChat|notifBannerShown|superAdminFor|commentGuard|[a-zA-Z]+Guard)$/.test(key))
+          personalSessionKeys.push(key);
+      }
+      personalSessionKeys.forEach(key => sessionStorage.removeItem(key));
+    } catch {}
+    // 화면에 떠 있는 이전 사용자의 알림 배너(메시지 제목·본문)도 즉시 내립니다.
+    try { document.querySelector('.notif-banner')?.remove(); } catch {}
     try {
       myBookingsCache = []; myBookingsLoadedFor = ''; myBookingsUnavailable = false;
       producerBookingsCache = []; producerBookingsLoadedFor = '';
