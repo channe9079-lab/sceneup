@@ -3429,5 +3429,35 @@ window.SCENEUP_SHOW_INFO = {
  },
  "twelfth-night-2025": {
   "gallery": [{"src": "assets/gallery-twelfth-night-2025-1.jpg", "caption": "같은 청록 도포를 입은 쌍둥이가 무대 양쪽에서 서로를 가리키고, 마을 사람들이 가운데서 지켜보는 장면이에요."}, {"src": "assets/gallery-twelfth-night-2025-2.jpg", "caption": "책을 든 신부가 손을 들어 올리고, 양옆의 두 인물이 무릎 꿇어 기도하는 장면이에요."}, {"src": "assets/gallery-twelfth-night-2025-3.jpg", "caption": "탁자 위에 올라선 인물을 향해 네 인물이 놀란 표정으로 손을 들어 올리는 소동 장면이에요."}]
+ },
+ "big-fish-2019": {
+  "gallery": [{"src": "assets/gallery-big-fish-2019-1.jpg", "caption": "회색 니트를 입은 젊은 에드워드가 어두운 무대에서 두 팔을 활짝 펼치고 노래하는 장면이에요."}, {"src": "assets/gallery-big-fish-2019-2.jpg", "caption": "푸른 조명 아래 서커스 단원들 사이에서 에드워드가 놀란 표정으로 팔을 벌리는 장면이에요."}, {"src": "assets/gallery-big-fish-2019-3.jpg", "caption": "파란 드레스와 보닛을 입은 산드라가 화려한 서커스 무대에서 춤추는 장면이에요."}]
+ },
+ "fiddler-on-the-roof-2022": {
+  "gallery": [{"src": "assets/gallery-fiddler-on-the-roof-2022-1.jpg", "caption": "나무통 앞에 앉은 호들과 책을 든 하바가 나무 벽 무대 앞에서 이야기를 나누는 장면이에요."}, {"src": "assets/gallery-fiddler-on-the-roof-2022-2.jpg", "caption": "자이틀과 모틀이 손을 맞잡고 환하게 웃으며 마주 보는 장면이에요."}, {"src": "assets/gallery-fiddler-on-the-roof-2022-3.jpg", "caption": "해바라기밭과 분홍빛 달, 지붕 위 바이올린 연주자 실루엣 앞에서 자이틀과 모틀이 손을 잡는 장면이에요."}]
+ },
+ "1984-2017": {
+  "gallery": [{"src": "assets/gallery-1984-2017-1.jpg", "caption": "윈스턴 스미스가 어두운 방에서 일기장에 기록을 시작하는 장면이에요."}, {"src": "assets/gallery-1984-2017-2.jpg", "caption": "사람들이 '자유는 굴종' 문구 앞에서 손을 들고 체조하는 '증오' 시간 장면이에요."}, {"src": "assets/gallery-1984-2017-3.jpg", "caption": "'전쟁은 평화' '이중사고' 글자가 떠오른 무대에서 윈스턴이 책을 읽는 장면이에요."}]
+ },
+ "fairy-in-wall-2024": {
+  "gallery": [{"src": "assets/gallery-fairy-in-wall-2024-1.jpg", "caption": "김성녀가 하늘을 향해 손을 뻗으며 '살아 있다는 건 아름다운 것'을 노래하는 장면이에요."}, {"src": "assets/gallery-fairy-in-wall-2024-2.jpg", "caption": "보리밭 그림자가 비치는 무대 평상에 앉아 노래하는 마지막 장면이에요."}, {"src": "assets/gallery-fairy-in-wall-2024-3.jpg", "caption": "분홍 땡땡이 옷을 입은 처녀 순덕이 양팔을 벌리고 환하게 웃는 장면이에요."}]
+ },
+ "ben-hur-2023": {
+  "gallery": [{"src": "assets/gallery-ben-hur-2023-1.jpg", "caption": "유다 벤허가 푸른 조명 아래 앙상블 앞에 서서 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-ben-hur-2023-2.jpg", "caption": "메셀라가 붉은 조명 아래 검을 든 로마 병사들 가운데서 양팔을 벌리는 장면이에요."}, {"src": "assets/gallery-ben-hur-2023-3.jpg", "caption": "전차 경주 장면에서 여덟 마리의 말이 연기와 함께 달려 나오는 장면이에요."}]
+ },
+ "memphis-2023": {
+  "gallery": [{"src": "assets/gallery-memphis-2023-1.jpg", "caption": "화려한 조명 아래 배우들이 두 팔을 들고 춤추는 단체 장면이에요."}, {"src": "assets/gallery-memphis-2023-2.jpg", "caption": "스포트라이트 아래 배우들이 몸을 기울이며 춤추는 장면이에요."}, {"src": "assets/gallery-memphis-2023-3.jpg", "caption": "거리 세트 앞에서 배우들이 각자 포즈를 잡고 춤추는 장면이에요."}]
+ },
+ "il-tenore-2024": {
+  "gallery": [{"src": "assets/gallery-il-tenore-2024-1.jpg", "caption": "오페라 의상을 입은 윤이선과 배우들이 손을 잡고 무대에 나란히 서서 노래하는 장면이에요."}, {"src": "assets/gallery-il-tenore-2024-2.jpg", "caption": "베커 여사가 피아노 곁에서 노래하는 윤이선을 향해 손을 내미는 오페라 레슨 장면이에요."}, {"src": "assets/gallery-il-tenore-2024-3.jpg", "caption": "흰 가운을 입은 윤이선이 스포트라이트 아래에서 손가락을 치켜들고 동료들이 둘러싸는 장면이에요."}]
+ },
+ "marie-antoinette-2024": {
+  "gallery": [{"src": "assets/gallery-marie-antoinette-2024-1.jpg", "caption": "화려한 궁정 드레스를 입은 마리 앙투아네트가 무대 앞쪽에 앉고 귀족들이 원형 무대 위에 서 있는 장면이에요."}, {"src": "assets/gallery-marie-antoinette-2024-2.jpg", "caption": "푸른 조명 아래 발코니에 기댄 마리 앙투아네트 곁에 군복을 입은 남자가 서 있는 장면이에요."}, {"src": "assets/gallery-marie-antoinette-2024-3.jpg", "caption": "파란 커튼 앞 무도회에서 화려한 드레스를 입은 배우들이 팔을 들어 춤추는 장면이에요."}]
+ },
+ "pihwadang-2024": {
+  "gallery": [{"src": "assets/gallery-pihwadang-2024-1.jpg", "caption": "동굴 같은 무대 위 배우들이 각자 자리에서 노래하고 뒤편에 붓글씨가 빛나는 장면이에요."}, {"src": "assets/gallery-pihwadang-2024-2.jpg", "caption": "어두운 동굴 무대에서 배우들이 종이를 펼쳐 읽고 한 명이 가운데 앉아 있는 장면이에요."}, {"src": "assets/gallery-pihwadang-2024-3.jpg", "caption": "푸른 조명 아래 부채를 든 인물이 높은 곳에 서고 양옆 배우들이 바라보는 장면이에요."}]
+ },
+ "four-minutes-2021": {
+  "gallery": [{"src": "assets/gallery-four-minutes-2021-1.jpg", "caption": "어두운 무대 스포트라이트 아래 제니가 그랜드피아노에 기대어 연주하는 장면이에요."}, {"src": "assets/gallery-four-minutes-2021-2.jpg", "caption": "그랜드피아노 앞에서 쓰러진 제니 곁에 크뤼거가 앉아 있는 장면이에요."}, {"src": "assets/gallery-four-minutes-2021-3.jpg", "caption": "창살 모양 빛을 배경으로 제니가 힘차게 노래하는 장면이에요."}]
  }
 };
