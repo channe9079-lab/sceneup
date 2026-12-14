@@ -745,23 +745,41 @@
         + '<span style="width:7px;height:7px;border-radius:50%;background:#e8cf8a;box-shadow:0 0 12px #e8cf8a"></span>'.repeat(9)
         + '</div>'
         + '<div class="ob-plane" style="position:absolute;left:50%;bottom:calc(16% + 34px);width:min(340px,72vw);will-change:transform,opacity">'
-        + '<svg viewBox="0 0 340 150" width="100%" role="img" aria-label="씬업 비행기">'
-        + '<defs><linearGradient id="obPlaneBody" x1="0" y1="0" x2="0" y2="1">'
-        + '<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d2f2"/></linearGradient></defs>'
-        + '<path d="M292 34 L322 12 Q330 6 328 20 L322 62 L296 66 Z" fill="#7c3aed"/>'
-        + '<path d="M18 92 Q16 72 52 66 L238 52 Q300 48 322 62 Q330 68 320 76 Q296 92 226 96 L64 102 Q26 104 18 92 Z" fill="url(#obPlaneBody)"/>'
-        + '<path d="M52 66 L238 52 Q292 49 316 60 L318 66 Q240 62 66 74 Q40 76 34 84 Q36 70 52 66 Z" fill="#8b5cf6" opacity=".9"/>'
-        + '<path d="M150 94 L196 138 Q204 146 190 146 L150 146 Q142 146 140 136 L132 98 Z" fill="#6d28d9"/>'
-        + '<path d="M288 88 L318 112 Q324 118 314 118 L286 116 Q280 116 278 108 L276 92 Z" fill="#7c3aed"/>'
-        + '<ellipse cx="176" cy="112" rx="17" ry="10" fill="#3b2a63"/>'
-        + '<circle cx="52" cy="80" r="4" fill="#241547"/>'
-        + '<g fill="#6d28d9">'
-        + [86,108,130,152,174,196,218,240,262].map(function (x) {
-            return '<circle cx="' + x + '" cy="' + (76 - (x - 86) * 0.045) + '" r="4.2"/>';
-          }).join('')
+        + '<svg viewBox="0 0 360 142" width="100%">'
+        + '<defs>'
+        + '<linearGradient id="obPlaneBody" x1="0" y1="0" x2="0" y2="1">'
+        + '<stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1edfd"/><stop offset="1" stop-color="#cfc4f2"/>'
+        + '</linearGradient>'
+        + '<linearGradient id="obPlaneTail" x1="0" y1="1" x2="1" y2="0">'
+        + '<stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#a78bfa"/>'
+        + '</linearGradient>'
+        + '<linearGradient id="obPlaneWing" x1="0" y1="0" x2="0" y2="1">'
+        + '<stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/>'
+        + '</linearGradient>'
+        + '</defs>'
+        + '<path d="M286 50 L324 10 Q332 2 334 14 L330 54 Q306 50 286 50 Z" fill="url(#obPlaneTail)"/>'
+        + '<path d="M300 44 L326 14 Q330 10 331 18 L329 46 Q314 43 300 44 Z" fill="#ffffff" opacity=".28"/>'
+        + '<path d="M292 82 L330 104 Q338 109 328 110 L296 108 Q288 108 286 100 L284 86 Z" fill="url(#obPlaneWing)"/>'
+        + '<path d="M12 80 C12 67 30 59 60 56 L246 45 C288 43 320 48 337 58 C346 63 344 71 333 75 C298 87 238 91 168 93 L72 95 C38 95 12 91 12 80 Z" fill="url(#obPlaneBody)"/>'
+        + '<path d="M20 88 C70 94 210 92 300 78 C268 90 200 95 140 95 L72 95 C44 95 26 93 20 88 Z" fill="#7c3aed" opacity=".85"/>'
+        + '<path d="M34 62 C90 54 210 46 292 46 C220 52 110 60 48 66 C38 67 30 65 34 62 Z" fill="#ffffff" opacity=".65"/>'
+        + '<path d="M146 90 L204 130 Q212 136 200 136 L166 134 Q158 134 154 125 L136 93 Z" fill="url(#obPlaneWing)"/>'
+        + '<path d="M196 124 L204 130 Q212 136 200 136 L188 135 Z" fill="#c4b5fd"/>'
+        + '<g>'
+        + '<path d="M158 98 Q156 88 170 87 L196 87 Q208 88 207 97 Q206 107 192 108 L172 108 Q160 107 158 98 Z" fill="#4c1d95"/>'
+        + '<ellipse cx="163" cy="97.5" rx="5" ry="8" fill="#1e1038"/>'
+        + '<ellipse cx="163" cy="97.5" rx="2.4" ry="4.6" fill="#3b2a63"/>'
         + '</g>'
-        + '<text x="96" y="96" font-size="13" font-weight="900" letter-spacing="3" fill="#6d28d9">SCENE UP</text>'
-        + '</svg></div>'
+        + '<path d="M30 68 Q38 61 54 59 L62 59 Q58 66 46 68 Q34 70 30 68 Z" fill="#241547"/>'
+        + '<g fill="#5b21b6" opacity=".8"><rect x="96" y="58.5" width="7" height="5" rx="2.5"/><rect x="113" y="58.0" width="7" height="5" rx="2.5"/><rect x="130" y="57.5" width="7" height="5" rx="2.5"/><rect x="147" y="57.1" width="7" height="5" rx="2.5"/><rect x="164" y="56.6" width="7" height="5" rx="2.5"/><rect x="181" y="56.1" width="7" height="5" rx="2.5"/><rect x="198" y="55.6" width="7" height="5" rx="2.5"/><rect x="215" y="55.2" width="7" height="5" rx="2.5"/><rect x="232" y="54.7" width="7" height="5" rx="2.5"/><rect x="249" y="54.2" width="7" height="5" rx="2.5"/><rect x="266" y="53.7" width="7" height="5" rx="2.5"/></g>'
+        + '<text x="104" y="84" font-size="12.5" font-weight="800" letter-spacing="3.5" fill="#6d28d9">SCENE UP</text>'
+        + '<g class="ob-gear" stroke="#3b2a63" stroke-width="3" stroke-linecap="round">'
+        + '<path d="M74 94 L72 108" fill="none"/><path d="M214 92 L216 108" fill="none"/>'
+        + '<circle cx="71" cy="112" r="5" fill="#241547" stroke="none"/>'
+        + '<circle cx="217" cy="112" r="5" fill="#241547" stroke="none"/>'
+        + '</g>'
+        + '</svg>'
+        + '</div>'
         + '<div style="position:absolute;left:0;right:0;bottom:7%;text-align:center;font-size:13px;font-weight:700;letter-spacing:.28em;color:rgba(221,214,254,.85)">씬업에 착륙 중</div>';
       overlay.appendChild(intro);
 
@@ -769,19 +787,20 @@
       var runwayLine = intro.querySelector('.ob-runway-line');
       if (plane && plane.animate) {
         plane.animate([
-          { transform: 'translate(58vw,-46vh) rotate(-14deg) scale(.72)', opacity: 0, offset: 0 },
-          { transform: 'translate(34vw,-30vh) rotate(-11deg) scale(.86)', opacity: 1, offset: .22 },
-          { transform: 'translate(8vw,-13vh) rotate(-6deg) scale(1)', opacity: 1, offset: .52 },
-          { transform: 'translate(-42%,-2.2vh) rotate(-1deg) scale(1.04)', opacity: 1, offset: .72 },
-          { transform: 'translate(-50%,0) rotate(0deg) scale(1.04)', opacity: 1, offset: .8 },
-          { transform: 'translate(-54%,-6px) rotate(.6deg) scale(1.04)', opacity: 1, offset: .86 },
-          { transform: 'translate(-62%,0) rotate(0deg) scale(1.04)', opacity: 1, offset: 1 }
-        ], { duration: 2000, easing: 'cubic-bezier(.25,.7,.3,1)', fill: 'forwards' });
+          { transform: 'translate(64vw,-50vh) rotate(-9deg) scale(.7)', opacity: 0, offset: 0 },
+          { transform: 'translate(44vw,-37vh) rotate(-8deg) scale(.83)', opacity: 1, offset: .2 },
+          { transform: 'translate(24vw,-24vh) rotate(-6.5deg) scale(.94)', opacity: 1, offset: .42 },
+          { transform: 'translate(8vw,-13vh) rotate(-5deg) scale(1.01)', opacity: 1, offset: .6 },
+          { transform: 'translate(calc(-50% + 15vw),-4.5vh) rotate(-3deg) scale(1.05)', opacity: 1, offset: .74 },
+          { transform: 'translate(calc(-50% + 7vw),-.6vh) rotate(-1deg) scale(1.05)', opacity: 1, offset: .84 },
+          { transform: 'translate(calc(-50% + 2.5vw),0) rotate(0deg) scale(1.05)', opacity: 1, offset: .93 },
+          { transform: 'translate(-50%,0) rotate(0deg) scale(1.05)', opacity: 1, offset: 1 }
+        ], { duration: 2000, easing: 'cubic-bezier(.3,.55,.25,1)', fill: 'forwards' });
       }
       if (runwayLine && runwayLine.animate) {
         runwayLine.animate([
-          { backgroundPosition: '0 0' }, { backgroundPosition: '-688px 0' }
-        ], { duration: 2000, easing: 'cubic-bezier(.2,.8,.35,1)', fill: 'forwards' });
+          { backgroundPosition: '0 0' }, { backgroundPosition: '688px 0' }
+        ], { duration: 2000, easing: 'cubic-bezier(.3,.55,.25,1)', fill: 'forwards' });
       }
 
       var introDone = false;
