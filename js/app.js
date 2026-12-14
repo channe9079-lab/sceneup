@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612144300';
+  const SCENEUP_BUILD = '202612144500';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -290,7 +290,7 @@
     '공연 예정':['Upcoming','公演予定'], '공연 종료':['Ended','公演終了'], '종영':['Ended','上映終了'],
     '대학생':['Student','大学生'], '신인':['Rookie','新人'],
     '아직 등록된 신인 배우가 없습니다. 배우 등록하기로 첫 신인 배우를 등록해보세요.':['No rookie actors registered yet. Be the first to register one.','まだ新人俳優の登録がありません。最初の新人俳優を登録してみてください。'],
-    '아직 등록된 대학생 배우가 없습니다. 배우 등록하기로 첫 대학생 배우를 등록해보세요.':['No student actors registered yet. Be the first to register one.','まだ大学生俳優の登録がありません。最初の大学生俳優を登録してみてください。'], '새 알림':['New','新着'], '검토 중':['Under review','審査中'],
+    '아직 등록된 대학생 배우가 없습니다. 배우 등록하기로 첫 대학생 배우를 등록해보세요.':['No student actors registered yet. Be the first to register one.','まだ大学生俳優の登録がありません。最初の大学生俳優を登録してみてください。'], '새 알림':['New','新着'], '새 메시지':['New message','新着メッセージ'], '검토 중':['Under review','審査中'],
     '승인됨':['Approved','承認済み'], '반려됨':['Rejected','却下'], '등록됨':['Registered','登録済み'], '미등록':['Not registered','未登録'],
     '♡ 찜하기':['♡ Save','♡ 保存'], '♥ 찜 취소':['♥ Saved','♥ 保存済み'],
     '♡ 최애로 등록':['♡ Add favorite','♡ お気に入りに追加'], '♥ 최애 배우':['♥ Favorite actor','♥ お気に入り俳優'],
@@ -373,6 +373,15 @@
     '그룹 삭제하기':['Delete group','グループを削除'],
     '내보내기':['Remove','退出させる'], '멤버':['Members','メンバー'],
     '그룹 이야기':['Group stories','グループのお話'], '그룹에 글쓰기':['Write in group','グループに投稿'],
+    '채팅방':['Chat room','チャットルーム'], '그룹 채팅방':['Group chat room','グループチャット'],
+    '채팅방은 그룹 멤버만 볼 수 있어요. 가입하면 멤버들과 바로 대화할 수 있어요.':['The chat room is for group members only. Join to chat with members right away.','チャットルームはグループメンバー専用です。参加するとすぐにメンバーと会話できます。'],
+    '아직 대화가 없어요. 먼저 인사해보세요.':['No messages yet. Say hello first.','まだ会話がありません。まず挨拶してみましょう。'],
+    '메시지를 입력하세요':['Type a message','メッセージを入力してください'],
+    '이전 메시지 더 보기':['Load earlier messages','以前のメッセージをもっと見る'],
+    '채팅방을 준비 중이에요. 잠시 후 다시 찾아주세요.':['The chat room is being prepared. Please come back shortly.','チャットルームを準備中です。少し後でまたお越しください。'],
+    '메시지를 삭제할까요?':['Delete this message?','このメッセージを削除しますか？'],
+    '메시지 삭제':['Delete message','メッセージを削除'],
+    '멤버끼리만 보이는 대화예요. 연락처 같은 개인정보는 적지 마세요.':['Only members can see this chat. Please do not share personal information such as contact details.','メンバーだけが見られる会話です。連絡先などの個人情報は書かないでください。'],
     '그룹을 준비 중이에요. 잠시 후 다시 찾아주세요.':['Groups are being prepared. Please come back shortly.','グループを準備中です。少し後でまたお越しください。'],
     '그룹 목록으로':['Back to groups','グループ一覧へ'], '← 그룹 목록으로':['← Back to groups','← グループ一覧へ'],
     '내 배우 프로필':['My actor profile','私の俳優プロフィール'], '내 취향':['My taste','私の好み'],
@@ -390,6 +399,9 @@
     '인스타 스토리용 이미지':['Instagram Story image','Instagramストーリー用画像'],
     '선택한 티켓 이미지 저장':['Save selected ticket image','選択したチケット画像を保存'], '공유하기':['Share','共有'],
     '관람 기록 등록':['Add viewing record','観覧記録を追加'], '기록 삭제':['Delete record','記録を削除'],
+    '이미 등록되었어요':['Already saved','登録済みです'], '마이페이지에서 수정하기':['Edit in My Page','マイページで編集'],
+    '기록 수정':['Edit record','記録を編集'], '관람 기록 수정':['Save changes','観覧記録を保存'],
+    '수정 취소':['Cancel editing','編集をキャンセル'],
     '그날의 장면을 기록했습니다.':['A scene from that day, saved.','あの日のシーンを記録しました。'],
     '알림 보내기':['Send notification','通知を送信'], '받는 사람':['Recipients','受信者'], '제목':['Title','タイトル'], '내용':['Message','内容'],
     '모두 읽음':['Mark all read','すべて既読'], '전체 지우기':['Delete all','すべて削除'],
@@ -3626,11 +3638,135 @@
   }
   const isNotificationRead = n => (n.readBy || []).includes(getUser()?.email);
   const unreadNotificationCount = () => myNotifications().filter(n => !isNotificationRead(n)).length;
+  // ---------- 안 읽은 1대1 메시지 알림 ----------
+  // messages 테이블의 read_at이 원본입니다. 어느 페이지에 있든 주기적으로
+  // 확인해 헤더 종 배지에 합산하고, 새로 온 메시지는 배너로 알려줍니다.
+  // 지금 열어 보고 있는 대화 상대의 메시지는 제외합니다(채팅 화면이 읽음 처리).
+  let unreadChatState = {for:null, count:0, items:[], knownIds:new Set(),
+    initialized:false, timer:null, inFlight:false, names:new Map(), nameTriedAt:new Map()};
+  const unreadChatCount = () =>
+    (getUser() && unreadChatState.for === dbUserId()) ? unreadChatState.count : 0;
+  const chatCleanText = value => String(value ?? '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
+    .replace(/\s+/g, ' ').trim();
+  const chatSenderName = senderId =>
+    unreadChatState.names.get(senderId) || '씬업 멤버';
+  function resetUnreadChatState() {
+    const timer = unreadChatState.timer;
+    unreadChatState = {for:null, count:0, items:[], knownIds:new Set(),
+      initialized:false, timer, inFlight:false, names:new Map(), nameTriedAt:new Map()};
+    updateNotificationBadge();
+  }
+  function unreadChatGroups() {
+    if (!getUser() || unreadChatState.for !== dbUserId()) return [];
+    const groups = new Map();
+    unreadChatState.items.forEach(m => {
+      const group = groups.get(m.sender_id) || {senderId:m.sender_id,
+        name:chatSenderName(m.sender_id), count:0, latest:m};
+      group.count += 1;
+      groups.set(m.sender_id, group);
+    });
+    return [...groups.values()];
+  }
+  function goToChat(senderId, name) {
+    closeNotificationPanel();
+    if (page === 'mypage' && $('#friendsPanel')) {
+      $('#friendsPanel').scrollIntoView({behavior:'smooth', block:'start'});
+      openChat(senderId, name || chatSenderName(senderId));
+      return;
+    }
+    try {
+      sessionStorage.setItem('sceneup:openChat',
+        JSON.stringify({id:senderId, name:name || chatSenderName(senderId)}));
+    } catch {}
+    location.href = 'mypage.html#friendsPanel';
+  }
+  async function resolveChatSenderNames(items, uid) {
+    const now = Date.now();
+    const unknown = [...new Set(items.map(m => m.sender_id))]
+      .filter(id => id && !unreadChatState.names.has(id)
+        && now - (unreadChatState.nameTriedAt.get(id) || 0) > 60000);
+    if (!unknown.length || !DB.client) return;
+    unknown.forEach(id => unreadChatState.nameTriedAt.set(id, now));
+    try {
+      const {data, error} = await DB.client.rpc('my_friends');
+      if (error || !data || unreadChatState.for !== uid) return;
+      data.forEach(f => {
+        if (f.friend_id) unreadChatState.names.set(f.friend_id,
+          chatCleanText(f.nickname) || '씬업 멤버');
+      });
+    } catch {}
+  }
+  async function refreshUnreadChatMessages({announce = true} = {}) {
+    const uid = dbUserId();
+    if (!getUser() || !dbLoggedIn() || !DB.client || !uid) {
+      if (unreadChatState.for) resetUnreadChatState();
+      return false;
+    }
+    if (unreadChatState.for !== uid) {
+      const timer = unreadChatState.timer;
+      unreadChatState = {for:uid, count:0, items:[], knownIds:new Set(),
+        initialized:false, timer, inFlight:false, names:new Map(), nameTriedAt:new Map()};
+    }
+    if (unreadChatState.inFlight) return false;
+    unreadChatState.inFlight = true;
+    try {
+      let openSender = null;
+      try {
+        if (typeof socialState !== 'undefined' && socialState.chatWith
+            && socialState.chatFor === uid && document.querySelector('#socialChat'))
+          openSender = socialState.chatWith;
+      } catch {}
+      let query = DB.client.from('messages')
+        .select('id,sender_id,body,created_at', {count:'exact'})
+        .eq('recipient_id', uid).is('read_at', null);
+      if (openSender) query = query.neq('sender_id', openSender);
+      const {data, error, count} = await query
+        .order('created_at', {ascending:false}).limit(50);
+      if (error || unreadChatState.for !== uid || dbUserId() !== uid) return false;
+      const items = data || [];
+      const wasInitialized = unreadChatState.initialized;
+      const fresh = wasInitialized
+        ? items.filter(m => !unreadChatState.knownIds.has(m.id)) : [];
+      unreadChatState.items = items;
+      unreadChatState.count = typeof count === 'number' ? count : items.length;
+      unreadChatState.knownIds = new Set(items.map(m => m.id));
+      unreadChatState.initialized = true;
+      await resolveChatSenderNames(items, uid);
+      updateNotificationBadge();
+      const panel = $('#notifPanel');
+      if (panel && !panel.hidden) renderNotificationPanel();
+      if (announce && fresh.length && !document.hidden) {
+        const latest = fresh[0];
+        const name = chatSenderName(latest.sender_id);
+        showNotificationBanner({
+          id:`chat-${latest.id}`, chatWith:latest.sender_id, chatName:name,
+          title:`${name}님의 새 메시지`,
+          body:chatCleanText(latest.body).slice(0, 120),
+          createdAt:latest.created_at, link:'mypage.html#friendsPanel'
+        });
+      }
+      return true;
+    } catch { return false; }
+    finally { unreadChatState.inFlight = false; }
+  }
+  function startUnreadChatWatch() {
+    if (unreadChatState.timer) return;
+    refreshUnreadChatMessages({announce:false});
+    unreadChatState.timer = setInterval(() => {
+      if (!document.hidden) refreshUnreadChatMessages();
+    }, 8000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshUnreadChatMessages();
+    });
+  }
   function updateNotificationBadge() {
     const badge = $('#noticeBadge'); if (!badge) return;
-    const count = unreadNotificationCount();
+    const count = unreadNotificationCount() + unreadChatCount();
     badge.textContent = count > 9 ? '9+' : String(count);
     badge.hidden = count === 0;
+    $('#noticeBtn')?.setAttribute('aria-label',
+      count ? `알림, 안 읽은 알림 ${count}개` : '알림');
   }
   function markNotificationRead(id) {
     const user = getUser(); if (!user) return;
@@ -3663,6 +3799,8 @@
     let timer = setTimeout(dismiss, 5000);
     const openBtn = el.querySelector('.notif-banner-open');
     openBtn.addEventListener('click', () => {
+      // 새 메시지 배너를 누르면 해당 1대1 채팅으로 바로 이동합니다.
+      if (n.chatWith) { clearTimeout(timer); dismiss(); goToChat(n.chatWith, n.chatName); return; }
       // 눌러도 다른 페이지로 가지 않고, 이 자리에서 내용을 펼쳐 보여줍니다.
       clearTimeout(timer);
       markNotificationRead(n.id);
@@ -3673,7 +3811,8 @@
     });
     el.querySelector('.notif-banner-close').addEventListener('click', () => {
       clearTimeout(timer);
-      markNotificationRead(n.id);
+      // 메시지 배너를 닫아도 읽음 처리하지 않습니다. 종 배지에 그대로 남습니다.
+      if (!n.chatWith) markNotificationRead(n.id);
       dismiss();
     });
   }
@@ -3709,6 +3848,8 @@
   }
   function checkUnreadNotificationBanner() {
     updateNotificationBadge();
+    startUnreadChatWatch();
+    refreshUnreadChatMessages({announce:false});
     const unread = myNotifications().filter(n => !isNotificationRead(n));
     if (!unread.length) return;
     let shown = [];
@@ -3756,12 +3897,27 @@
     const user = getUser();
     const list = user ? [...myNotifications()]
       .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))) : [];
-    const unread = list.filter(n => !isNotificationRead(n)).length;
+    const chatGroups = user ? unreadChatGroups() : [];
+    const chatUnread = user ? unreadChatCount() : 0;
+    const unread = list.filter(n => !isNotificationRead(n)).length + chatUnread;
+    const chatHTML = chatGroups.map(g => `
+          <div class="notif-panel-item unread">
+            <button type="button" class="notif-panel-open" data-chat-notif="${esc(g.senderId)}"
+              data-chat-notif-name="${esc(g.name)}">
+              <span class="notice-dot" aria-hidden="true"></span>
+              <span class="notif-panel-main">
+                <strong>${esc(g.name)}님의 새 메시지</strong>
+                <span class="notif-panel-body">${esc(chatCleanText(g.latest.body).slice(0, 120))}</span>
+                <small>${esc(fmtDateTime(g.latest.created_at))}</small>
+              </span>
+              <span class="badge">새 메시지 ${g.count}</span>
+            </button>
+          </div>`).join('');
     panel.innerHTML = `
       <div class="notif-panel-head">
         <strong>알림${unread ? ` <span class="notif-panel-count">${unread}</span>` : ''}</strong>
         ${user && list.length ? `<span class="notif-panel-tools">
-          ${unread ? '<button type="button" class="notif-read-all" id="notifReadAll">모두 읽음</button>' : ''}
+          ${list.some(n => !isNotificationRead(n)) ? '<button type="button" class="notif-read-all" id="notifReadAll">모두 읽음</button>' : ''}
           <button type="button" class="notif-read-all notif-delete-all" id="notifDeleteAll">전체 지우기</button>
         </span>` : ''}
       </div>
@@ -3769,7 +3925,7 @@
           <p>로그인하면 받은 알림을 여기서 볼 수 있어요.</p>
           <button type="button" class="btn btn-purple btn-small" id="notifLoginBtn">로그인하기</button>
         </div>`
-        : list.length ? `<div class="notif-panel-list">${list.map(n => `
+        : (list.length || chatGroups.length) ? `<div class="notif-panel-list">${chatHTML}${list.map(n => `
           <div class="notif-panel-item ${isNotificationRead(n) ? 'read' : 'unread'} ${expandedNotificationId === n.id ? 'expanded' : ''}">
             <button type="button" class="notif-panel-open" data-notif-panel-item="${esc(n.id)}"
               aria-expanded="${expandedNotificationId === n.id}">
@@ -3813,6 +3969,9 @@
       if (page === 'mypage') renderMypage();
       renderNotificationPanel();
     }));
+    $$('[data-chat-notif]', panel).forEach(btn => btn.addEventListener('click', () => {
+      goToChat(btn.dataset.chatNotif, btn.dataset.chatNotifName);
+    }));
   }
   function closeNotificationPanel() {
     const panel = $('#notifPanel');
@@ -3832,6 +3991,7 @@
     }
     if (!panel.hidden) { closeNotificationPanel(); return; }
     renderNotificationPanel();
+    refreshUnreadChatMessages({announce:false});
     panel.hidden = false;
     requestAnimationFrame(() => panel.classList.add('open'));
     $('#noticeBtn')?.setAttribute('aria-expanded', 'true');
@@ -4449,7 +4609,10 @@
     if (page === 'home') renderHome();
     if (page === 'genres') renderGenreShows(currentGenre);
     if (page === 'mypage') renderMypage();
-    if (page === 'community' && !['form','groupForm','groupPostForm'].includes(communityState.view)) renderCommunity();
+    // 그룹 채팅방은 폴링이 갱신하므로, 입력 중인 글이 날아가지 않게
+    // 동기화 재렌더에서 제외합니다.
+    if (page === 'community' && !['form','groupForm','groupPostForm'].includes(communityState.view)
+        && !(communityState.view === 'group' && groupState.tab === 'chat')) renderCommunity();
     if (page === 'producer') renderProducerPage();
     if (page === 'audition') renderAuditionPage();
     if (page === 'register') syncRegisterMemberGate();
@@ -5599,6 +5762,7 @@
   }
   // 계정이 바뀌면 이전 사용자의 친구·채팅·예매 캐시가 화면에 남지 않게 비웁니다.
   function clearAccountCaches() {
+    try { resetUnreadChatState(); } catch {}
     try {
       myBookingsCache = []; myBookingsLoadedFor = ''; myBookingsUnavailable = false;
       producerBookingsCache = []; producerBookingsLoadedFor = '';
@@ -7523,7 +7687,22 @@
     const sceneupBooking = !!show.bookingEnabled && !isEnded;
     const bookingBtn = sceneupBooking
       ? '<button class="btn btn-purple" type="button" data-sceneup-booking>씬업에서 예매하기</button>' : '';
-    const reserveSection = isEnded ? `<section class="detail-section" id="detailReserve"><h3>${show.isMovie?'종영된 작품이에요':'공연이 종료된 작품이에요'}</h3>
+    // 이미 관람 기록에 등록한 작품이면 등록 폼 대신 등록 상태와 수정 경로를 보여줍니다.
+    const myWatchedRecords = getUser() ? watchedRecords().filter(r => r.workId === id) : [];
+    const watchedRegisteredHTML = records => {
+      const r = records[0] || {};
+      const meta = [r.date, r.venue, Number(r.rating) ? `★ ${Number(r.rating)}` : '']
+        .filter(Boolean).join(' · ');
+      return `<h3>이미 등록되었어요</h3>
+      <p class="detail-body">이 작품은 관람 기록에 등록되어 있어요.${records.length > 1 ? ` (${records.length}건)` : ''}${meta ? `<br>${esc(meta)}` : ''}<br>날짜·공연장·좌석·별점·한줄평은 마이페이지 나의 관람에서 수정할 수 있어요.</p>
+      <div class="detail-actions">
+        <a class="btn btn-purple" href="mypage.html#myRecords">마이페이지에서 수정하기</a>
+        <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
+      </div>`;
+    };
+    const reserveSection = isEnded ? (myWatchedRecords.length
+      ? `<section class="detail-section" id="detailReserve">${watchedRegisteredHTML(myWatchedRecords)}</section>`
+      : `<section class="detail-section" id="detailReserve"><h3>${show.isMovie?'종영된 작품이에요':'공연이 종료된 작품이에요'}</h3>
       <p class="detail-body">${esc(t3(
         `${show.year ? show.year + '년 ' : ''}${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + '에서 ' : ''}${show.isMovie?'상영이 끝난 작품입니다.':'공연이 끝난 작품입니다.'} 관람하셨다면 기록으로 남겨보세요.`,
         `This ${show.isMovie ? 'movie has finished its run' : 'show has ended'}${show.date ? ` (${show.date})` : ''}${show.venue ? ` at ${show.venue}` : ''}. If you saw it, save it as a viewing record.`,
@@ -7533,7 +7712,8 @@
         <button class="btn btn-purple" id="watchedDetailBtn">관람 기록 등록</button>
         <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
       </div>
-    </section>` : `<section class="detail-section" id="detailReserve"><h3>예매 안내</h3>
+    </section>`) : `<section class="detail-section" id="detailReserve"><h3>예매 안내</h3>
+      ${myWatchedRecords.length ? `<p class="detail-body">✓ 이미 등록되었어요. 이 작품은 관람 기록에 등록되어 있어요. <a href="mypage.html#myRecords">마이페이지에서 수정하기</a></p>` : ''}
       ${sceneupBooking ? `<p class="detail-body">이 공연은 씬업 페이지에서 바로 예매할 수 있어요.
         1매 ${show.bookingPrice ? money(show.bookingPrice) : '무료'} · ${show.bookingPaymentMethod === 'onsite'
           ? '공연 당일 현장에서 결제해주세요.'
@@ -7574,7 +7754,9 @@
             ${show.desc?`<p class="detail-lead">${esc(show.desc)}</p>`:''}
             ${infoGrid(heroMeta)}
             <div class="detail-actions">
-              ${isEnded ? '<button class="btn btn-purple" data-scroll-reserve>관람 기록 등록</button>' : bookingBtn + realtimeBtn}
+              ${isEnded ? `<button class="btn btn-purple" data-scroll-reserve data-watched-hero>${myWatchedRecords.length ? '이미 등록되었어요' : '관람 기록 등록'}</button>`
+                : bookingBtn + realtimeBtn + (myWatchedRecords.length
+                  ? '<a class="btn btn-ghost" href="mypage.html#myRecords">✓ 이미 등록되었어요</a>' : '')}
               <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
             </div>
           </div>
@@ -7641,7 +7823,26 @@
         dateParts.find(sel => !sel?.value)?.focus();
         return;
       }
+      const showRegisteredState = records => {
+        const section = $('#detailReserve', $('#showOverlay'));
+        if (section) {
+          section.innerHTML = watchedRegisteredHTML(records);
+          section.querySelector('[data-detail-fav]')?.addEventListener('click', () => {
+            if (!toggleFavorite(id)) return;
+            const nowFav = favorites().includes(id);
+            $$('[data-detail-fav]', $('#showOverlay')).forEach(b=>b.textContent = nowFav?'♥ 찜 취소':'♡ 찜하기');
+          });
+        }
+        const heroBtn = $('[data-watched-hero]', $('#showOverlay'));
+        if (heroBtn) heroBtn.textContent = '이미 등록되었어요';
+      };
       const saveWatched = () => {
+        const existing = watchedRecords().filter(r => r.workId === id);
+        if (existing.length) {
+          showRegisteredState(existing);
+          toast('이미 등록되었어요. 마이페이지에서 수정할 수 있어요.');
+          return;
+        }
         const list = watchedRecords();
         list.unshift({
           id:`watched-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
@@ -7656,6 +7857,7 @@
         if (dbLoggedIn()) dbPush(DB.insertWatched(watchedToDb(list[0])).then(row => {
           if (row?.id) { list[0].dbId = row.id; personalSet('watchedRecords', list); }
         }));
+        showRegisteredState([list[0]]);
         toast('관람 기록이 등록되었습니다. 마이페이지에서 확인할 수 있어요.');
       };
       if (!getUser()) { requireAuth('관람 기록을 남기려면 회원가입이 필요해요.', saveWatched); return; }
@@ -9218,7 +9420,8 @@
     return {post: (params.get('post') || '').slice(0, 64), cat: params.get('cat') || 'all',
       sort: params.get('sort') || 'latest', q: (params.get('q') || '').slice(0, 60),
       tab: params.get('tab') || '', group: (params.get('group') || '').slice(0, 64),
-      gpost: (params.get('gpost') || '').slice(0, 64)};
+      gpost: (params.get('gpost') || '').slice(0, 64),
+      gtab: params.get('gtab') === 'chat' ? 'chat' : 'posts'};
   }
   function communitySetHash(params) {
     const qs = new URLSearchParams();
@@ -9492,9 +9695,15 @@
     }
     if (hash.group) {
       communityState.view = 'group';
+      groupState.tab = hash.gtab;
       root.innerHTML = '<div class="empty-state"><p>그룹을 불러오는 중이에요…</p></div>';
       await loadGroupDetail(hash.group);
       if (token !== communityRenderToken) return;
+      if (groupState.tab === 'chat' && groupState.group
+          && groupRoleOf(groupState.group.id)) {
+        await loadGroupChat(groupState.group.id);
+        if (token !== communityRenderToken) return;
+      }
       root.innerHTML = groupDetailHTML();
       bindCommunity(root);
       applyLanguage(root);
@@ -9702,17 +9911,22 @@
   // 공개 그룹은 누구나 읽고, 비공개 그룹은 멤버만 읽습니다. 글쓰기는 멤버만.
   let groupState = {groups:[], memberships:{}, filter:'all', loading:false,
     unavailable:false, notFound:false, group:null, members:[], posts:[],
-    post:null, comments:[], liked:new Set(), form:null, postForm:null};
+    post:null, comments:[], liked:new Set(), form:null, postForm:null,
+    tab:'posts',
+    chat:{groupId:null, messages:[], loading:false, unavailable:false,
+      hasMore:false, timer:null, seq:0}};
 
   const groupRoleOf = groupId => groupState.memberships[groupId] || null;
   const groupCols = 'id,owner_name,name,description,is_public,member_count,created_at,updated_at';
   const groupPostCols = 'id,group_id,author_name,title,body,like_count,comment_count,created_at,updated_at';
   const groupCommentCols = 'id,post_id,group_id,author_name,body,created_at';
+  const groupChatCols = 'id,group_id,author_name,body,created_at';
   function groupErrorText(error) {
     const msg = String(error?.message || '');
     if (msg.includes('group_create_rate_limited')) return '그룹은 하루에 5개까지 만들 수 있어요.';
     if (msg.includes('group_join_rate_limited')) return '오늘은 그룹 가입을 많이 했어요. 내일 다시 시도해주세요.';
-    if (msg.includes('group_member_only')) return '그룹 멤버만 글을 남길 수 있어요. 먼저 가입해주세요.';
+    if (msg.includes('group_member_only')) return '그룹 멤버만 참여할 수 있어요. 먼저 가입해주세요.';
+    if (msg.includes('group_chat_rate_limited')) return '메시지를 너무 빠르게 보내고 있어요. 잠시 후 다시 시도해주세요.';
     if (msg.includes('group_post_rate_limited')) return '글은 60초 간격으로 남길 수 있어요. 잠시 후 다시 시도해주세요.';
     if (msg.includes('group_post_duplicate')) return '같은 글을 연달아 남길 수 없어요.';
     if (msg.includes('group_comment_rate_limited')) return '댓글은 10초 간격으로 남길 수 있어요.';
@@ -9818,6 +10032,227 @@
     } catch { groupState.unavailable = true; return false; }
   }
 
+  // ----- 그룹 채팅방 (멤버 전용, schema-group-chat.sql) -----
+  // 공개 그룹이어도 대화는 멤버만 읽고 쓸 수 있습니다. 테이블이 아직
+  // 없으면 채팅 탭만 "준비 중"으로 폴백하고 그룹 글은 그대로 동작합니다.
+  // 갱신은 1대1 채팅과 같은 폴링 방식(3초)이며, 입력 중인 글과 스크롤
+  // 위치는 새 메시지가 와도 유지됩니다.
+  async function loadGroupChat(groupId, options = {}) {
+    const chat = groupState.chat;
+    if (chat.groupId !== groupId || chat.for !== dbUserId()) {
+      chat.groupId = groupId; chat.for = dbUserId(); chat.messages = [];
+      chat.unavailable = false; chat.hasMore = false;
+    }
+    if (!dbLoggedIn() || !DB.client) { chat.unavailable = true; return false; }
+    const seq = ++chat.seq;
+    if (!options.poll) chat.loading = true;
+    try {
+      const {data, error} = await DB.client.from('group_messages')
+        .select(groupChatCols).eq('group_id', groupId)
+        .order('created_at', {ascending:false}).limit(100);
+      if (seq !== chat.seq || chat.groupId !== groupId) return false;
+      if (error) { if (!options.poll) chat.unavailable = true; return false; }
+      chat.unavailable = false;
+      const fetched = (data || []).slice().reverse().map(communityCleanRow);
+      await groupMarkMine('chat', fetched);
+      if (seq !== chat.seq || chat.groupId !== groupId) return false;
+      // 더보기로 불러온 옛 메시지는 최신 100개 창 밖에 있어도 유지합니다.
+      const fetchedIds = new Set(fetched.map(m => m.id));
+      // fetched가 비어 있으면 그룹에 메시지가 하나도 없는 것이므로 비웁니다.
+      const older = fetched.length
+        ? chat.messages.filter(m => !fetchedIds.has(m.id)
+            && m.created_at < fetched[0].created_at)
+        : [];
+      const next = [...older, ...fetched];
+      const changed = next.length !== chat.messages.length
+        || next.some((m, i) => m.id !== chat.messages[i]?.id);
+      chat.messages = next;
+      if (!older.length) chat.hasMore = fetched.length >= 100;
+      return changed;
+    } catch {
+      if (!options.poll) chat.unavailable = true;
+      return false;
+    } finally { chat.loading = false; }
+  }
+  async function loadGroupChatOlder() {
+    const chat = groupState.chat;
+    const groupId = chat.groupId;
+    const oldest = chat.messages[0];
+    if (!groupId || !oldest || !dbLoggedIn() || !DB.client) return;
+    const {data, error} = await DB.client.from('group_messages')
+      .select(groupChatCols).eq('group_id', groupId)
+      .lt('created_at', oldest.created_at)
+      .order('created_at', {ascending:false}).limit(100);
+    if (error || chat.groupId !== groupId) {
+      if (error) toast(groupErrorText(error));
+      return;
+    }
+    const rows = (data || []).slice().reverse().map(communityCleanRow);
+    await groupMarkMine('chat', rows);
+    if (chat.groupId !== groupId) return;
+    const known = new Set(chat.messages.map(m => m.id));
+    chat.messages = [...rows.filter(m => !known.has(m.id)), ...chat.messages];
+    chat.hasMore = rows.length >= 100;
+    paintGroupChat('keep');
+  }
+  function groupChatMessageHTML(message) {
+    const mine = !!message._mine;
+    const canDelete = mine || groupRoleOf(groupState.group?.id) === 'owner'
+      || isAdminUser();
+    const time = new Date(message.created_at)
+      .toLocaleTimeString('ko-KR', {hour:'numeric', minute:'2-digit'});
+    return `<div class="group-chat-row ${mine ? 'mine' : 'theirs'}">
+      ${mine ? '' : `<span class="comment-avatar" aria-hidden="true">${esc((message.author_name || '씬').slice(0, 1))}</span>`}
+      <div class="group-chat-bubble-wrap">
+        ${mine ? '' : `<strong class="group-chat-author">${esc(message.author_name || '씬업 멤버')}</strong>`}
+        <div class="social-msg ${mine ? 'mine' : 'theirs'}">
+          <p>${communityBodyHTML(message.body)}</p>
+          <small>${esc(communityRelativeTime(message.created_at))} · ${esc(time)}</small>
+        </div>
+      </div>
+      ${canDelete ? `<button type="button" class="group-chat-delete"
+        data-group-chat-delete="${esc(message.id)}" aria-label="메시지 삭제" title="메시지 삭제">×</button>` : ''}
+    </div>`;
+  }
+  function groupChatMessagesHTML() {
+    const chat = groupState.chat;
+    if (chat.loading && !chat.messages.length) {
+      return '<p class="social-chat-empty">대화를 불러오는 중이에요…</p>';
+    }
+    if (!chat.messages.length) {
+      return '<p class="social-chat-empty">아직 대화가 없어요. 먼저 인사해보세요.</p>';
+    }
+    return chat.messages.map(groupChatMessageHTML).join('');
+  }
+  function groupChatHTML(group, isMember) {
+    if (!isMember) {
+      return `<section class="group-chat">
+        <div class="empty-state">
+          <p>채팅방은 그룹 멤버만 볼 수 있어요. 가입하면 멤버들과 바로 대화할 수 있어요.</p>
+          ${group.is_public ? '<button type="button" class="btn btn-purple" data-group-join>그룹 가입하기</button>' : ''}
+        </div>
+      </section>`;
+    }
+    const chat = groupState.chat;
+    if (chat.unavailable) {
+      return `<section class="group-chat"><div class="empty-state">
+        <p>채팅방을 준비 중이에요. 잠시 후 다시 찾아주세요.</p>
+        <button type="button" class="btn btn-ghost" data-group-chat-retry>다시 불러오기</button>
+      </div></section>`;
+    }
+    return `<section class="group-chat">
+      <div class="social-chat group-chat-box">
+        <div class="social-chat-head">
+          <strong>그룹 채팅방</strong>
+          <span class="community-time">멤버 ${Number(group.member_count) || 0}명</span>
+        </div>
+        <button type="button" class="btn btn-small btn-ghost group-chat-more"
+          data-group-chat-more ${chat.hasMore ? '' : 'hidden'}>이전 메시지 더 보기</button>
+        <div class="social-chat-messages group-chat-messages" id="groupChatMessages" aria-live="polite">
+          ${groupChatMessagesHTML()}
+        </div>
+        <form class="social-chat-form" data-group-chat-form>
+          <label class="sr-only" for="groupChatInput">메시지 내용</label>
+          <input class="field" id="groupChatInput" type="text" maxlength="1000"
+            placeholder="메시지를 입력하세요" autocomplete="off" required>
+          <button class="btn btn-purple" type="submit" data-group-chat-send>보내기</button>
+        </form>
+      </div>
+      <p class="community-form-note">멤버끼리만 보이는 대화예요. 연락처 같은 개인정보는 적지 마세요.</p>
+    </section>`;
+  }
+  function paintGroupChat(scrollMode = 'auto') {
+    const box = $('#groupChatMessages');
+    if (!box) return;
+    const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+    const prevHeight = box.scrollHeight;
+    const prevTop = box.scrollTop;
+    box.innerHTML = groupChatMessagesHTML();
+    applyLanguage(box);
+    const moreBtn = $('[data-group-chat-more]');
+    if (moreBtn) moreBtn.hidden = !groupState.chat.hasMore;
+    $$('[data-group-chat-delete]', box).forEach(btn =>
+      btn.addEventListener('click', async () => {
+        if (!confirm(i18nTranslateText('메시지를 삭제할까요?'))) return;
+        btn.disabled = true;
+        const {error} = await DB.client.from('group_messages')
+          .delete().eq('id', btn.dataset.groupChatDelete);
+        if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
+        groupState.chat.messages = groupState.chat.messages
+          .filter(m => m.id !== btn.dataset.groupChatDelete);
+        paintGroupChat('keep');
+      }));
+    if (scrollMode === 'bottom' || (scrollMode === 'auto' && nearBottom)) {
+      box.scrollTop = box.scrollHeight;
+    } else if (scrollMode === 'keep') {
+      box.scrollTop = prevTop + (box.scrollHeight - prevHeight);
+    }
+  }
+  function stopGroupChatPolling() {
+    const chat = groupState.chat;
+    if (chat.timer) { clearInterval(chat.timer); chat.timer = null; }
+  }
+  function startGroupChatPolling(groupId) {
+    stopGroupChatPolling();
+    groupState.chat.timer = setInterval(async () => {
+      const hash = communityParseHash();
+      if (!$('#groupChatMessages') || hash.group !== groupId
+          || hash.gtab !== 'chat' || communityState.view !== 'group') {
+        stopGroupChatPolling();
+        return;
+      }
+      if (!dbLoggedIn()) { stopGroupChatPolling(); renderCommunity(); return; }
+      if (document.hidden) return;
+      if (await loadGroupChat(groupId, {poll:true})) paintGroupChat('auto');
+    }, 3000);
+  }
+  function bindGroupChat(root) {
+    const group = groupState.group;
+    if (!group || groupState.tab !== 'chat') { stopGroupChatPolling(); return; }
+    $('[data-group-chat-retry]', root)?.addEventListener('click', () => renderCommunity());
+    if (!groupRoleOf(group.id) || groupState.chat.unavailable) {
+      stopGroupChatPolling();
+      return;
+    }
+    paintGroupChat('bottom');
+    startGroupChatPolling(group.id);
+    $('[data-group-chat-more]', root)?.addEventListener('click', async e => {
+      e.currentTarget.disabled = true;
+      await loadGroupChatOlder();
+      e.currentTarget.disabled = false;
+    });
+    const form = $('[data-group-chat-form]', root);
+    form?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const input = $('#groupChatInput', form);
+      const body = input.value.trim().slice(0, 1000);
+      if (!body) return;
+      if (communityLinkCount(body) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
+      if (communityHasPersonalPattern(body)
+          && !confirm('전화번호·이메일·계좌로 보이는 내용이 있어요. 자동으로 가려져서 올라갑니다. 그래도 보낼까요?')) return;
+      if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 메시지를 보낼 수 있어요.'); return; }
+      const sendBtn = form.querySelector('[data-group-chat-send]');
+      input.disabled = true; sendBtn.disabled = true;
+      try {
+        const {data, error} = await DB.client.from('group_messages')
+          .insert({group_id: group.id, user_id: dbUserId(),
+            author_name: displayNameOf(getUser()), body})
+          .select(groupChatCols).single();
+        if (error) { toast(groupErrorText(error)); return; }
+        input.value = '';
+        if (data && !groupState.chat.messages.some(m => m.id === data.id)) {
+          groupState.chat.messages.push({...communityCleanRow(data), _mine:true});
+        }
+        paintGroupChat('bottom');
+      } catch (error) {
+        toast(groupErrorText(error));
+      } finally {
+        input.disabled = false; sendBtn.disabled = false;
+        input.focus();
+      }
+    });
+  }
+
   function communityTabsHTML(active) {
     return `<div class="community-tabs" role="tablist" aria-label="커뮤니티 구분">
       <button type="button" role="tab" aria-selected="${active === 'stories'}"
@@ -9843,7 +10278,7 @@
       <p class="community-excerpt">${esc(group.description || '아직 소개가 없어요.')}</p>
       <div class="community-card-foot">
         <span class="community-author">그룹장 ${esc(group.owner_name || '씬업 멤버')}</span>
-        ${role === 'owner' || isAdminUser()
+        ${role === 'owner'
           ? `<button type="button" class="btn btn-small btn-danger group-card-action"
               data-group-delete="${esc(group.id)}" data-group-name="${esc(group.name)}">그룹 삭제하기</button>`
           : role ? `<button type="button" class="btn btn-small btn-danger group-card-action"
@@ -9947,18 +10382,22 @@
         <div class="community-post-body">${group.description
           ? communityBodyHTML(group.description) : '아직 소개가 없어요.'}</div>
         <div class="community-post-actions">
-          ${isOwner || isAdminUser() ? `<button type="button" class="btn btn-ghost" data-group-edit>그룹 수정</button>
+          ${isOwner ? `<button type="button" class="btn btn-ghost" data-group-edit>그룹 수정</button>
             <button type="button" class="btn btn-danger" data-group-delete="${esc(group.id)}" data-group-name="${esc(group.name)}">그룹 삭제하기</button>`
+            : isAdminUser() ? `<button type="button" class="btn btn-ghost" data-group-edit>그룹 수정</button>${isMember
+              ? `<button type="button" class="btn btn-danger" data-group-leave="${esc(group.id)}" data-group-name="${esc(group.name)}">그룹 탈퇴하기</button>` : ''}`
             : isMember ? `<button type="button" class="btn btn-danger" data-group-leave="${esc(group.id)}" data-group-name="${esc(group.name)}">그룹 탈퇴하기</button>`
             : group.is_public ? '<button type="button" class="btn btn-purple" data-group-join>그룹 가입하기</button>'
             : ''}
         </div>
       </article>
-      <section class="group-members">
-        <h3>멤버 <span class="count">${s.members.length}명</span></h3>
-        ${s.members.length ? `<ul class="group-member-list">${memberRows}</ul>`
-          : '<div class="empty-state"><p>멤버 목록을 불러오지 못했어요.</p></div>'}
-      </section>
+      <div class="community-tabs group-detail-tabs" role="tablist" aria-label="그룹 구분">
+        <button type="button" role="tab" aria-selected="${s.tab !== 'chat'}"
+          class="${s.tab !== 'chat' ? 'active' : ''}" data-group-tab="posts">그룹 이야기</button>
+        <button type="button" role="tab" aria-selected="${s.tab === 'chat'}"
+          class="${s.tab === 'chat' ? 'active' : ''}" data-group-tab="chat">채팅방</button>
+      </div>
+      ${s.tab === 'chat' ? groupChatHTML(group, isMember) : `
       <section class="group-posts">
         <div class="group-posts-head">
           <h3>그룹 이야기</h3>
@@ -9970,6 +10409,11 @@
         ${s.posts.length ? `<div class="community-list">${s.posts.map(groupPostCardHTML).join('')}</div>`
           : '<div class="empty-state"><p>아직 그룹 이야기가 없어요. 첫 이야기를 들려주세요.</p></div>'}
       </section>
+      <section class="group-members">
+        <h3>멤버 <span class="count">${s.members.length}명</span></h3>
+        ${s.members.length ? `<ul class="group-member-list">${memberRows}</ul>`
+          : '<div class="empty-state"><p>멤버 목록을 불러오지 못했어요.</p></div>'}
+      </section>`}
     </div>`;
   }
   function groupPostFormHTML() {
@@ -10150,6 +10594,12 @@
   }
 
   function bindGroups(root) {
+    $$('[data-group-tab]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!groupState.group) return;
+      communitySetHash({group: groupState.group.id,
+        gtab: btn.dataset.groupTab === 'chat' ? 'chat' : ''});
+    }));
+    bindGroupChat(root);
     $$('[data-community-tab]', root).forEach(btn => btn.addEventListener('click', () => {
       communityState.view = 'list';
       if (btn.dataset.communityTab === 'groups') communitySetHash({tab: 'groups'});
@@ -10185,7 +10635,7 @@
     }));
     const groupForm = $('[data-group-form]', root);
     groupForm?.addEventListener('submit', e => { e.preventDefault(); groupSubmitForm(groupForm); });
-    $('[data-group-join]', root)?.addEventListener('click', async e => {
+    $$('[data-group-join]', root).forEach(joinBtn => joinBtn.addEventListener('click', async e => {
       if (!getUser()) {
         requireAuth('그룹에 가입하려면 회원가입이 필요해요.', () => renderCommunity());
         return;
@@ -10198,7 +10648,7 @@
       if (error) { toast(groupErrorText(error)); e.currentTarget.disabled = false; return; }
       toast('그룹에 가입했어요. 반가워요!');
       renderCommunity();
-    });
+    }));
     $$('[data-group-leave]', root).forEach(btn => btn.addEventListener('click', async e => {
       e.stopPropagation();
       const groupId = btn.dataset.groupLeave || groupState.group?.id;
@@ -10220,6 +10670,10 @@
       const groupId = btn.dataset.groupDelete || groupState.group?.id;
       const groupName = btn.dataset.groupName || groupState.group?.name || '이 그룹';
       if (!groupId || !dbLoggedIn() || !DB.client) { toast('서버 연결 후 삭제할 수 있어요.'); return; }
+      // 그룹 삭제는 만든 사람(그룹장)만 — 관리자도 삭제할 수 없어요.
+      if (groupRoleOf(groupId) !== 'owner') {
+        toast('그룹을 삭제할 권한이 없어요. 그룹장만 삭제할 수 있어요.'); return;
+      }
       if (!confirm(i18nTranslateText(`'${groupName}' 그룹을 삭제할까요? 그룹 안의 글과 댓글이 모두 사라지고 되돌릴 수 없어요.`))) return;
       btn.disabled = true;
       const {data, error} = await DB.client.from('groups').delete()
@@ -11782,7 +12236,8 @@ ${parts}
       const unread = socialState.messages.filter(m => m.recipient_id === me && !m.read_at);
       if (unread.length) {
         DB.client.from('messages').update({read_at:new Date().toISOString()})
-          .in('id', unread.map(m => m.id)).then(() => {}, () => {});
+          .in('id', unread.map(m => m.id))
+          .then(() => refreshUnreadChatMessages({announce:false}), () => {});
       }
       return true;
     } catch { return false; }
@@ -11818,6 +12273,7 @@ ${parts}
     $('[data-chat-close]', root)?.addEventListener('click', () => {
       socialState.chatWith = null; socialState.messages = [];
       stopChatPolling(); paintChat();
+      refreshUnreadChatMessages({announce:false});
     });
     $('#chatForm', root)?.addEventListener('submit', async e => {
       e.preventDefault();
@@ -11837,6 +12293,17 @@ ${parts}
   }
   function bindFriendsPanel(root) {
     if (!$('#friendsPanel', root)) return;
+    // 알림 종·배너에서 넘어온 경우 해당 상대와의 채팅을 바로 엽니다.
+    try {
+      const pending = JSON.parse(sessionStorage.getItem('sceneup:openChat') || 'null');
+      if (pending?.id && pending.id !== socialState.chatWith) {
+        sessionStorage.removeItem('sceneup:openChat');
+        setTimeout(() => {
+          $('#friendsPanel')?.scrollIntoView({behavior:'smooth', block:'start'});
+          openChat(pending.id, pending.name);
+        }, 60);
+      }
+    } catch {}
     // 계정이 바뀌었거나 아직 못 불러왔으면 다시 불러옵니다. 받은 요청이
     // 새로 와도 보이도록 마이페이지에 있는 동안 주기적으로 갱신합니다.
     // 서버 오류 때 렌더링→불러오기→렌더링이 무한 반복되지 않게 계정당 한 번만
@@ -13326,6 +13793,7 @@ ${parts}
   }
 
   let selectedStoryRecordId = '';
+  let editingWatchedId = '';
   function storyRecordById(id) {
     return watchedRecords().find(r => r.id === id)
       || reservations().filter(r => r.status === '관람 완료')
@@ -13510,7 +13978,7 @@ ${parts}
           <div class="ticket-code">${esc(code.split('').join(' '))}</div>
         </aside>
       </div>
-      ${deletable ? `<button class="btn btn-small ticket-delete" data-delete-watched="${esc(record.id)}">기록 삭제</button>` : ''}
+      ${deletable ? `<span class="ticket-actions"><button class="btn btn-small ticket-edit" data-edit-watched="${esc(record.id)}">기록 수정</button><button class="btn btn-small ticket-delete" data-delete-watched="${esc(record.id)}">기록 삭제</button></span>` : ''}
     </article>`;
   }
 
@@ -13724,14 +14192,18 @@ ${parts}
       }
     });
   }
-  function workPickerHTML(prefix, label) {
+  function workPickerHTML(prefix, label, selectedWork) {
     return `<div class="work-picker" data-work-picker="${prefix}">
       <input class="field work-picker-input" id="${prefix}WorkSearch" type="search" maxlength="60"
         placeholder="작품명을 검색하세요 (예: 오페라의 유령)" autocomplete="off"
+        value="${selectedWork ? esc(selectedWork.title) : ''}"
         role="combobox" aria-expanded="false" aria-label="${esc(label)} 작품 검색">
-      <input type="hidden" id="${prefix}Work" value="">
+      <input type="hidden" id="${prefix}Work" value="${selectedWork ? esc(selectedWork.id) : ''}">
       <div class="work-picker-list" role="listbox" hidden></div>
-      <div class="work-picker-selected" hidden></div>
+      <div class="work-picker-selected"${selectedWork ? '' : ' hidden'}>${selectedWork
+        ? `${selectedWork.poster ? `<img src="${esc(selectedWork.poster)}" alt="">` : ''}
+        <span>${esc(selectedWork.title)}${workYearOf(selectedWork) ? ` (${esc(workYearOf(selectedWork))})` : ''} · ${esc(selectedWork.type)}</span>
+        <button type="button" data-work-clear>다시 선택</button>` : ''}</div>
     </div>`;
   }
   function bindWorkPicker(root, prefix, onSelect) {
@@ -13740,6 +14212,10 @@ ${parts}
     const hidden = box.querySelector('input[type="hidden"]');
     const list = box.querySelector('.work-picker-list');
     const selected = box.querySelector('.work-picker-selected');
+    selected.querySelector('[data-work-clear]')?.addEventListener('click', () => {
+      hidden.value = ''; input.value = ''; selected.hidden = true; selected.innerHTML = '';
+      input.focus();
+    });
     let activeIndex = -1;
     const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); activeIndex = -1; };
     const choose = work => {
@@ -14513,6 +14989,9 @@ ${parts}
           <p class="panel-note">NOL 등 외부 예매처에서 예매한 기록입니다. 씬업에서 신청한 예약은 마이페이지의 씬업 예매 내역에서 확인하세요.</p>
           ${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<div><span class="badge">${esc(r.status)}</span><h3 style="margin-top:8px">${esc(s?.title||'공연')}</h3><p>${esc(r.date)} ${esc(r.time||'')} · ${esc(r.qty)}매 · ${esc(r.seat)}</p></div></div>${r.status!=='취소'?`<button class="btn btn-small btn-danger" data-cancel-res="${esc(r.id)}">예매 취소</button>`:''}</div>`}).join(''):empty('🎟','외부 예매 기록이 없습니다.','index.html','공연 둘러보기')}
         </section>`;
+    const editingWatchedRecord = watchedRecords().find(r => r.id === editingWatchedId) || null;
+    if (editingWatchedId && !editingWatchedRecord) editingWatchedId = '';
+    const editingWatchedWork = editingWatchedRecord ? workById(editingWatchedRecord.workId) : null;
     const watchedRecordsHTML = `
         <section class="panel mypage-record-panel" id="watchedRecordsPanel"><div class="panel-head"><h2>관람 기록</h2><span class="count">${watchedRecords().length + res.filter(r=>r.status==='관람 완료').length}건</span></div>
           <p class="panel-note">봤던 공연과 영화를 등록하면 씬업 탑승권 카드로 남습니다.</p>
@@ -14526,19 +15005,19 @@ ${parts}
             <img id="ticketPhotoPreview" class="ticket-photo-preview" alt="올린 티켓 사진 미리보기" hidden>
             <p id="ticketOcrStatus" class="ticket-ocr-status" role="status" aria-live="polite" hidden></p>
           </div>
+          ${editingWatchedRecord ? `<p class="panel-note watched-edit-note">‘${esc(editingWatchedWork?.title || '작품')}’ 관람 기록을 수정 중이에요. 내용을 바꾸고 관람 기록 수정을 눌러주세요.</p>` : ''}
           <form class="watched-form" id="watchedForm">
             <div class="watched-form-grid">
-              <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록')}</div>
-              <div class="form-field"><span>관람 날짜</span>${birthdateSelectsHTML('watchedDate', 'watched')}<input id="watchedDate" type="hidden" value="${new Date().toISOString().slice(0,10)}"></div>
-              <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" placeholder="예: 블루스퀘어 우리은행홀"></label>
+              <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록', editingWatchedWork)}</div>
+              <div class="form-field"><span>관람 날짜</span>${birthdateSelectsHTML('watchedDate', 'watched')}<input id="watchedDate" type="hidden" value="${editingWatchedRecord ? esc(editingWatchedRecord.date || '') : new Date().toISOString().slice(0,10)}"></div>
+              <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" placeholder="예: 블루스퀘어 우리은행홀" value="${editingWatchedRecord ? esc(editingWatchedRecord.venue || '') : ''}"></label>
             </div>
             <div class="watched-form-grid second">
-              <label class="form-field"><span>좌석 (선택)</span><input class="field" id="watchedSeat" type="text" maxlength="40" placeholder="예: 1층 8열 12번"></label>
+              <label class="form-field"><span>좌석 (선택)</span><input class="field" id="watchedSeat" type="text" maxlength="40" placeholder="예: 1층 8열 12번" value="${editingWatchedRecord ? esc(editingWatchedRecord.seat || '') : ''}"></label>
               <label class="form-field"><span>별점 (선택)</span><select class="field" id="watchedRating">
-                <option value="0">선택 안 함</option><option value="5">★★★★★</option><option value="4">★★★★☆</option>
-                <option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label>
-              <label class="form-field"><span>한줄평 (선택)</span><input class="field" id="watchedComment" type="text" maxlength="100" placeholder="그날의 장면을 한 줄로 남겨보세요"></label>
-              <button class="btn btn-purple" type="submit">관람 기록 등록</button>
+                ${[0,5,4,3,2,1].map(v => `<option value="${v}"${Number(editingWatchedRecord?.rating || 0) === v ? ' selected' : ''}>${v ? '★'.repeat(v) + '☆'.repeat(5 - v) : '선택 안 함'}</option>`).join('')}</select></label>
+              <label class="form-field"><span>한줄평 (선택)</span><input class="field" id="watchedComment" type="text" maxlength="100" placeholder="그날의 장면을 한 줄로 남겨보세요" value="${editingWatchedRecord ? esc(editingWatchedRecord.comment || '') : ''}"></label>
+              <span class="watched-form-actions"><button class="btn btn-purple" type="submit">${editingWatchedRecord ? '관람 기록 수정' : '관람 기록 등록'}</button>${editingWatchedRecord ? '<button class="btn btn-ghost" type="button" id="watchedEditCancelBtn">수정 취소</button>' : ''}</span>
             </div>
           </form>
           ${(() => {
@@ -14740,14 +15219,50 @@ ${parts}
       if (e.target.dataset.submitting) return;
       const work = workById($('#watchedWork').value);
       if (!work) { toast('작품을 검색해서 목록에서 선택해주세요.'); $('#watchedWorkSearch')?.focus(); return; }
-      if (!$('#watchedDate').value) {
+      const watchedDateParts = ['watchedDateYear','watchedDateMonth','watchedDateDay']
+        .map(partId => document.getElementById(partId));
+      // 날짜 없이 등록한 기록은 수정할 때도 날짜를 비워둘 수 있습니다.
+      if ((!$('#watchedDate').value && !editingWatchedId)
+        || (watchedDateParts.some(sel => sel?.value) && watchedDateParts.some(sel => !sel?.value))) {
         toast('관람 날짜를 연도·월·일까지 모두 선택해주세요.');
-        ['watchedDateYear','watchedDateMonth','watchedDateDay']
-          .map(partId => document.getElementById(partId)).find(sel => !sel?.value)?.focus();
+        watchedDateParts.find(sel => !sel?.value)?.focus();
         return;
       }
       e.target.dataset.submitting = '1';
       const list = watchedRecords();
+      if (editingWatchedId) {
+        const index = list.findIndex(r => r.id === editingWatchedId);
+        if (index < 0) {
+          editingWatchedId = '';
+          toast('수정할 관람 기록을 찾지 못했어요.');
+          renderMypage();
+          return;
+        }
+        const prev = list[index];
+        list[index] = {
+          ...prev,
+          workId:work.id,
+          date:$('#watchedDate').value,
+          venue:$('#watchedVenue').value.trim() || (work.isMovie ? '극장' : work.venue || ''),
+          seat:$('#watchedSeat').value.trim(),
+          rating:Number($('#watchedRating').value) || 0,
+          comment:$('#watchedComment').value.trim()
+        };
+        personalSet('watchedRecords', list);
+        const dbId = prev.dbId || (isDbId(prev.id) ? prev.id : '');
+        if (dbLoggedIn() && dbId && DB.updateWatched) {
+          const {user_id, ...patch} = watchedToDb(list[index]);
+          dbPush(DB.updateWatched(dbId, patch));
+        } else if (dbLoggedIn() && !dbId) {
+          dbPush(DB.insertWatched(watchedToDb(list[index])).then(row => {
+            if (row?.id) { list[index].dbId = row.id; personalSet('watchedRecords', list); }
+          }));
+        }
+        editingWatchedId = '';
+        toast('관람 기록을 수정했습니다.');
+        renderMypage();
+        return;
+      }
       list.unshift({
         id:`watched-${Date.now().toString(36)}${Math.floor(Math.random()*1e4).toString(36)}`,
         workId:work.id,
@@ -14765,9 +15280,21 @@ ${parts}
       toast('관람 기록이 탑승권으로 등록되었습니다.');
       renderMypage();
     });
+    $$('[data-edit-watched]',root).forEach(btn=>btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      editingWatchedId = btn.dataset.editWatched;
+      renderMypage();
+      $('#watchedForm')?.scrollIntoView({behavior:'smooth', block:'center'});
+      $('#watchedWorkSearch')?.focus({preventScroll:true});
+    }));
+    $('#watchedEditCancelBtn')?.addEventListener('click', () => {
+      editingWatchedId = '';
+      renderMypage();
+    });
     $$('[data-delete-watched]',root).forEach(btn=>btn.addEventListener('click',e=>{
       e.stopPropagation();
       if (!confirm('이 관람 기록을 삭제할까요?')) return;
+      if (editingWatchedId === btn.dataset.deleteWatched) editingWatchedId = '';
       const target = watchedRecords().find(r=>r.id===btn.dataset.deleteWatched);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
       if (dbLoggedIn() && dbId) dbPush(DB.deleteWatched(dbId));
@@ -24188,9 +24715,10 @@ function aiCurrentAnswer(raw, q) {
     const row = {
       user_id: dbUserId(), work_id: r.workId, work_title: work?.title || '',
       watched_date: r.date || null, venue: r.venue || '', seat: r.seat || '',
-      comment: r.comment || ''
+      comment: r.comment || '',
+      // 수정 시 별점을 비우면 서버에서도 지워지도록 null을 명시합니다.
+      rating: Number(r.rating) || null
     };
-    if (Number(r.rating)) row.rating = Number(r.rating);
     return row;
   }
   function actorToDb(actor, options = {}) {
@@ -24743,6 +25271,7 @@ function aiCurrentAnswer(raw, q) {
     $('#searchOpenBtn').addEventListener('click',()=>{renderSearchKeywords();openOverlay('#searchOverlay');setTimeout(()=>$('#searchInput').focus(),50);});
     $('#noticeBtn').addEventListener('click', toggleNotificationPanel);
     safeRender('notification-banner', checkUnreadNotificationBanner);
+    safeRender('chat-notification-watch', startUnreadChatWatch);
     $('#profileBtn').addEventListener('click',()=>{ if(getUser()) location.href='mypage.html'; else openAuth('login'); });
     $('#headerLogoutBtn')?.addEventListener('click',confirmLogout);
     $$('[data-close-overlay]').forEach(btn=>btn.addEventListener('click',()=>closeOneOverlay(btn.closest('.overlay'))));

@@ -319,6 +319,7 @@
       }, 'listWatched');
     },
     insertWatched: function (row) { return insertRow('watched', row, 'insertWatched'); },
+    updateWatched: function (id, patch) { return updateRows('watched', patch, 'id', id, 'updateWatched'); },
     deleteWatched: function (id) { return deleteRows('watched', 'id', id, 'deleteWatched'); },
 
     /* ---------- 취향 ---------- */
