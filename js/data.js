@@ -17559,6 +17559,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Let's Play Dharma",
       "title": "달마야 놀자"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "김윤석",
+        "박해일",
+        "고수"
+      ],
+      "desc": "병자호란, 남한산성에 갇힌 조정과 47일간의 고립과 논쟁.",
+      "director": "황동혁",
+      "genre": "history",
+      "genreLabel": "사극 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "fortress-2017",
+      "linkUrl": "",
+      "long": "1636년 병자호란 당시 청나라의 침공을 피해 남한산성으로 몸을 숨긴 인조와 조정이 혹독한 고립 속에서 화친과 항전을 두고 치열하게 맞서는 이야기입니다. 김훈의 동명 소설을 황동혁 감독이 영화화했고, 백상예술대상 영화 부문 작품상을 받았습니다.",
+      "poster": "assets/movie-fortress-2017.jpg",
+      "releaseDate": "2017.10.03",
+      "runtime": "139분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "classic"
+      ],
+      "subtitle": "The Fortress",
+      "title": "남한산성"
+    },
+    {
+      "cast": [
+        "김혜수",
+        "유아인",
+        "허준호",
+        "조우진"
+      ],
+      "desc": "1997년 IMF 위기 직전, 서로 다른 선택을 한 사람들의 일주일.",
+      "director": "최국희",
+      "genre": "drama",
+      "genreLabel": "드라마 · 경제",
+      "grade": "12세이상관람가",
+      "id": "default-2018",
+      "linkUrl": "",
+      "long": "1997년 IMF 외환위기 직전 일주일, 위기를 예감하고 막으려는 한국은행 팀장과 위기에 베팅하는 금융맨, 아무것도 모른 채 공장을 지키려는 사장의 이야기가 교차합니다. 최국희 감독의 작품으로 청룡영화상 남우조연상(조우진)을 받았습니다.",
+      "poster": "assets/movie-default-2018.jpg",
+      "releaseDate": "2018.11.28",
+      "runtime": "114분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "biography"
+      ],
+      "subtitle": "Default",
+      "title": "국가부도의 날"
+    },
+    {
+      "cast": [
+        "황정민",
+        "이정재",
+        "박정민",
+        "최희서"
+      ],
+      "desc": "마지막 청부살인 뒤, 방콕에서 벌어지는 두 남자의 추격전.",
+      "director": "홍원찬",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "deliver-evil-2020",
+      "linkUrl": "",
+      "long": "은퇴를 앞둔 청부살인업자 인남이 태국에서 납치된 아이를 구하러 떠나고, 형을 죽인 인남을 쫓는 레이의 집요한 추격이 방콕 전역에서 벌어지는 하드보일드 추격 액션입니다. 홍원찬 감독의 작품으로 백상예술대상 영화 부문 남우조연상(박정민)을 받았습니다.",
+      "poster": "assets/movie-deliver-evil-2020.jpg",
+      "releaseDate": "2020.08.05",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Deliver Us from Evil",
+      "title": "다만 악에서 구하소서"
+    },
+    {
+      "cast": [
+        "고아성",
+        "이솜",
+        "박혜수",
+        "조현철"
+      ],
+      "desc": "1995년, 회사와 맞짱 뜨는 말단 여직원 세 친구의 용감한 반격.",
+      "director": "이종필",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "samjin-2020",
+      "linkUrl": "",
+      "long": "1995년 대기업 삼진그룹의 말단 여직원 이자영·정유나·심보람이 대리 승진을 위해 영어토익반에 모였다가 회사의 폐수 무단 방류를 목격하고 진실을 파헤치는 이야기입니다. 이종필 감독의 작품으로 청룡영화상 여우조연상(이솜)을 받았습니다.",
+      "poster": "assets/movie-samjin-2020.jpg",
+      "releaseDate": "2020.10.21",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "healing"
+      ],
+      "subtitle": "Samjin Company English Class",
+      "title": "삼진그룹 영어토익반"
+    },
+    {
+      "cast": [
+        "설경구",
+        "이선균",
+        "유재명",
+        "조우진"
+      ],
+      "desc": "세상을 바꾸려는 정치인과 그를 돕는 천재 선거 전략가의 이야기.",
+      "director": "변성현",
+      "genre": "drama",
+      "genreLabel": "정치 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "kingmaker-2022",
+      "linkUrl": "",
+      "long": "독재 정권에 맞서 대통령을 꿈꾸는 정치인 김운범 앞에 선거 전략가 서창대가 나타나고, 깨끗한 선거와 승리를 위한 전략이 충돌하며 두 사람의 관계가 흔들리는 이야기입니다. 변성현 감독의 작품으로 백상예술대상 영화 부문 감독상을 받았습니다.",
+      "poster": "assets/movie-kingmaker-2022.jpg",
+      "releaseDate": "2022.01.26",
+      "runtime": "123분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "modern"
+      ],
+      "subtitle": "Kingmaker",
+      "title": "킹메이커"
+    },
+    {
+      "cast": [
+        "김윤석",
+        "여진구",
+        "조진웅",
+        "장현성"
+      ],
+      "desc": "범죄자 다섯 아버지에게 길러진 소년, 자신의 비밀과 마주하다.",
+      "director": "장준환",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "hwayi-2013",
+      "linkUrl": "",
+      "long": "납치된 뒤 다섯 명의 범죄자에게 길러져 살인 기술까지 배운 소년 화이가 자신의 출생 비밀을 알게 되면서 아버지들과 맞서는 이야기입니다. 장준환 감독의 작품으로 여진구가 청룡영화상 신인남우상을 받았습니다.",
+      "poster": "assets/movie-hwayi-2013.jpg",
+      "releaseDate": "2013.10.09",
+      "runtime": "126분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Hwayi: A Monster Boy",
+      "title": "화이: 괴물을 삼킨 아이"
+    },
+    {
+      "cast": [
+        "조민수",
+        "이정진",
+        "우기홍",
+        "강은진"
+      ],
+      "desc": "잔혹한 사채업자 앞에 나타난, 엄마라 자처하는 여인.",
+      "director": "김기덕",
+      "genre": "drama",
+      "genreLabel": "드라마 · 범죄",
+      "grade": "청소년관람불가",
+      "id": "pieta-2012",
+      "linkUrl": "",
+      "long": "채무자들을 잔혹하게 압박하며 살아가는 사채업자 강도 앞에 자신을 엄마라고 말하는 여인이 나타나면서 그의 삶이 흔들리는 이야기입니다. 김기덕 감독의 작품으로 베네치아영화제 황금사자상을 받은 한국 영화사의 대표작입니다.",
+      "poster": "assets/movie-pieta-2012.jpg",
+      "releaseDate": "2012.09.06",
+      "runtime": "104분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "crime"
+      ],
+      "subtitle": "Pieta",
+      "title": "피에타"
+    },
+    {
+      "cast": [
+        "정재영",
+        "정려원",
+        "박영서",
+        "양미경"
+      ],
+      "desc": "한강 무인도에 표류한 남자와, 그를 지켜보는 은둔형 외톨이 여자.",
+      "director": "이해준",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "castaway-2009",
+      "linkUrl": "",
+      "long": "빚에 쫓겨 한강에 뛰어들었다가 무인도 밤섬에 표류한 남자 김씨가 섬에서 살아남으려 애쓰고, 방 안에서 세상과 단절된 채 살던 여자 김씨가 망원경으로 그를 발견하며 벌어지는 이야기입니다. 이해준 감독의 작품으로 정재영이 황금촬영상 남우주연상을 받았습니다.",
+      "poster": "assets/movie-castaway-2009.jpg",
+      "releaseDate": "2009.05.14",
+      "runtime": "116분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "modern"
+      ],
+      "subtitle": "Castaway on the Moon",
+      "title": "김씨 표류기"
     }
   ],
   "actors": [
