@@ -21609,6 +21609,213 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Anchor",
       "title": "앵커"
+    },
+    {
+      "cast": [
+        "유오성",
+        "장혁",
+        "박성근",
+        "오대환"
+      ],
+      "desc": "강릉을 둘러싼 조직들의 이권 다툼.",
+      "director": "윤영빈",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 누아르",
+      "grade": "청소년관람불가",
+      "id": "gangneung-2021",
+      "linkUrl": "",
+      "long": "강릉 최대 조직의 이인자와 서울에서 내려온 사업가 조직이 리조트 사업을 두고 충돌하는 범죄 누아르입니다. 윤영빈 감독이 연출하고 유오성·장혁·박성근·오대환이 출연했습니다.",
+      "poster": "assets/movie-gangneung-2021.jpg",
+      "releaseDate": "2021.11.10",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Tomb of the River",
+      "title": "강릉"
+    },
+    {
+      "cast": [
+        "한지민",
+        "이동욱",
+        "강하늘",
+        "임윤아"
+      ],
+      "desc": "연말 호텔에서 엇갈리는 인연들의 이야기.",
+      "director": "곽재용",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "happy-new-year-2021",
+      "linkUrl": "",
+      "long": "연말의 호텔을 배경으로 각기 다른 사연을 가진 사람들이 만나고 헤어지는 옴니버스 로맨스입니다. 곽재용 감독이 연출하고 한지민·이동욱·강하늘·임윤아 등이 출연했습니다.",
+      "poster": "assets/movie-happy-new-year-2021.jpg",
+      "releaseDate": "2021.12.29",
+      "runtime": "138분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "modern"
+      ],
+      "subtitle": "A Year-End Medley",
+      "title": "해피 뉴 이어"
+    },
+    {
+      "cast": [
+        "김도윤",
+        "이열음",
+        "이영진",
+        "이수민"
+      ],
+      "desc": "서울 곳곳에서 벌어지는 열 가지 괴담.",
+      "director": "홍원기",
+      "genre": "horror",
+      "genreLabel": "공포 · 미스터리",
+      "grade": "15세이상관람가",
+      "id": "seoul-ghost-story-2022",
+      "linkUrl": "",
+      "long": "서울의 일상 공간에서 벌어지는 열 가지 에피소드를 묶은 옴니버스 공포 영화입니다. 홍원기 감독이 연출하고 김도윤·이열음·이영진·이수민 등이 출연했습니다.",
+      "poster": "assets/movie-seoul-ghost-story-2022.jpg",
+      "releaseDate": "2022.04.27",
+      "runtime": "123분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "Urban Myths",
+      "title": "서울괴담"
+    },
+    {
+      "cast": [
+        "송새벽",
+        "라미란",
+        "이범수",
+        "이경영"
+      ],
+      "desc": "집 떠난 웃음이 돌아온다, 조직과 가족의 코미디.",
+      "director": "이연우",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "comeback-home-2022",
+      "linkUrl": "",
+      "long": "조직 보스의 죽음 이후 고향으로 돌아온 남자가 가족과 얽히며 벌어지는 코미디 드라마입니다. 이연우 감독이 연출하고 송새벽·라미란·이범수·이경영이 출연했습니다.",
+      "poster": "assets/movie-comeback-home-2022.jpg",
+      "releaseDate": "2022.10.05",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "modern"
+      ],
+      "subtitle": "Come Back Home",
+      "title": "컴백홈"
+    },
+    {
+      "cast": [
+        "오동민",
+        "최희진",
+        "이정현"
+      ],
+      "desc": "옆집 소리에 귀 기울이다 사건에 휘말리는 남자.",
+      "director": "염지호",
+      "genre": "thriller",
+      "genreLabel": "스릴러 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "next-door-2022",
+      "linkUrl": "",
+      "long": "경찰 시험을 준비하는 청년이 옆집에서 들려오는 소리를 계기로 사건에 휘말리는 스릴러입니다. 염지호 감독이 연출하고 오동민·최희진·이정현이 출연했습니다.",
+      "poster": "assets/movie-next-door-2022.jpg",
+      "releaseDate": "2022.11.03",
+      "runtime": "93분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "Next Door",
+      "title": "옆집사람"
+    },
+    {
+      "cast": [
+        "최민식",
+        "김동휘",
+        "박병은",
+        "박해준"
+      ],
+      "desc": "탈북 수학자와 고등학생의 특별한 수업.",
+      "director": "박동훈",
+      "genre": "drama",
+      "genreLabel": "드라마 · 성장",
+      "grade": "12세이상관람가",
+      "id": "in-our-prime-2022",
+      "linkUrl": "",
+      "long": "신분을 숨긴 탈북 수학자가 명문고 학생을 가르치며 서로의 삶이 바뀌어 가는 드라마입니다. 박동훈 감독이 연출하고 최민식·김동휘·박병은·박해준이 출연했습니다.",
+      "poster": "assets/movie-in-our-prime-2022.jpg",
+      "releaseDate": "2022.03.09",
+      "runtime": "117분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "healing"
+      ],
+      "subtitle": "In Our Prime",
+      "title": "이상한 나라의 수학자"
+    },
+    {
+      "cast": [
+        "정우",
+        "김갑수",
+        "최무성",
+        "지승현"
+      ],
+      "desc": "부산 구암에서 살아남으려는 건달의 선택.",
+      "director": "천명관",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 누아르",
+      "grade": "15세이상관람가",
+      "id": "hot-blooded-2022",
+      "linkUrl": "",
+      "long": "부산의 항구 마을에서 조직 생활을 청산하려는 남자가 사건에 휘말리는 범죄 누아르입니다. 천명관 감독이 연출하고 정우·김갑수·최무성·지승현이 출연했습니다.",
+      "poster": "assets/movie-hot-blooded-2022.jpg",
+      "releaseDate": "2022.03.23",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "Hot Blooded",
+      "title": "뜨거운 피"
+    },
+    {
+      "cast": [
+        "김상경",
+        "이선빈",
+        "윤경호",
+        "서영희"
+      ],
+      "desc": "가습기 살균제 사건의 진실을 파헤치는 형제.",
+      "director": "조용선",
+      "genre": "thriller",
+      "genreLabel": "스릴러 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "air-murder-2022",
+      "linkUrl": "",
+      "long": "가습기 살균제 참사를 소재로, 가족을 잃은 의사와 변호사가 진실을 파헤치는 스릴러 드라마입니다. 조용선 감독이 연출하고 김상경·이선빈·윤경호·서영희가 출연했습니다.",
+      "poster": "assets/movie-air-murder-2022.jpg",
+      "releaseDate": "2022.04.22",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "modern"
+      ],
+      "subtitle": "TOXIC",
+      "title": "공기살인"
     }
   ],
   "actors": [

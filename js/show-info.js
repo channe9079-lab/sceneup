@@ -2906,7 +2906,7 @@ window.SCENEUP_SHOW_INFO = {
  },
  "cats-2026": {
   "gallery": [{"src": "assets/gallery-cats-2026-1.jpg", "caption": "보름달 아래 젤리클 고양이들이 한데 모여 춤추는 장면이에요."}, {"src": "assets/gallery-cats-2026-2.jpg", "caption": "젤리클 고양이들이 무대에 모여 노래하는 장면이에요."}, {"src": "assets/gallery-cats-2026-3.jpg", "caption": "고양이들이 무대 앞으로 달려 나오는 장면이에요."}],
-  "ticketOpen": "경주·성남 공연 12월 15일 티켓 오픈(티켓링크), 세종 공연 12월 16일 오후 2시 오픈(세종예술의전당·NOL 티켓), 서울 공연 티켓 일정 미발표",
+  "ticketOpen": "경주 공연 12월 15일 티켓 오픈(1~3회차 오전 10시, 4~5회차 오후 2시, 티켓링크 단독), 성남 공연 12월 3일 오픈 완료(NOL 티켓 단독), 세종 공연 12월 16일 오후 2시 오픈(세종예술의전당·NOL 티켓), 서울 공연 티켓 일정 미발표",
   "notices": [
    "2026~2027 인터내셔널 투어: 대구(2026.12.18~2027.01.03 계명아트센터)를 시작으로 광주·경주·평택·성남·부산·세종을 거쳐 서울 세종문화회관 대극장(2027.03.26~04.11)에서 마무리",
    "평택 공연: 평택시민 선예매 12월 15일 오후 4시, 일반 예매 12월 18일 오후 4시(평택문화재단·예스24)"
@@ -2964,5 +2964,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "mamma-mia-2023": {
   "gallery": [{"src": "assets/gallery-mamma-mia-2023-1.jpg", "caption": "화려한 70년대 의상을 입은 도나와 친구들이 앙상블과 함께 노래하는 장면"}, {"src": "assets/gallery-mamma-mia-2023-2.jpg", "caption": "도나가 섬 주민들과 함께 신나게 노래하는 앙상블 장면"}, {"src": "assets/gallery-mamma-mia-2023-3.jpg", "caption": "도나와 친구들이 춤추며 노래하는 피날레 분위기의 장면"}]
+ },
+ "antigone-epilogue-2026": {
+  "gallery": [{"src": "assets/gallery-antigone-epilogue-2026-1.jpg", "caption": "무대 위에서 마주 선 안티고네와 크레온"}, {"src": "assets/gallery-antigone-epilogue-2026-2.jpg", "caption": "예언자 테이레시아스를 연기하는 이호재 배우"}, {"src": "assets/gallery-antigone-epilogue-2026-3.jpg", "caption": "코러스 앞에 무릎 꿇은 안티고네"}]
+ },
+ "mahagonny-2026": {
+  "gallery": [{"src": "assets/gallery-mahagonny-2026-1.jpg", "caption": "피처링 데이 포토타임의 호스트 이종석과 게스트 이진혁"}, {"src": "assets/gallery-mahagonny-2026-2.jpg", "caption": "커튼콜 무대의 게스트 김찬종"}, {"src": "assets/gallery-mahagonny-2026-3.jpg", "caption": "커튼콜에서 인사하는 게스트 선한국"}]
  }
 };
