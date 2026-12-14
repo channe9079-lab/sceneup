@@ -2797,6 +2797,7 @@ window.SCENEUP_SHOW_INFO = {
   "synopsis": "테라노스 창립자 엘리자베스 홈즈는 투자자 사기 혐의로 수감을 34일 앞두고 다큐멘터리 제작진을 집으로 초대한다. 파트너 빌리 에번스와 어린 자녀들과 보내는 일상이 카메라에 담기지만, 홈즈가 보여주려 한 모습과 실제 상황 사이에는 균열이 생긴다. 수감 이후에는 홈즈를 연기했던 어맨다 사이프리드가 촬영되지 못한 장면을 재연하며 진실과 연기의 경계를 흔든다."
  },
  "hells-kitchen-2026": {
+  "gallery": [{"src": "assets/gallery-hells-kitchen-2026-1.jpg", "caption": "댄스 앙상블의 역동적인 스트리트 군무 장면 (한국 초연 공연 사진)"}, {"src": "assets/gallery-hells-kitchen-2026-2.jpg", "caption": "맨해튼 플라자의 공용 공간 앨링턴 룸에서 주민들이 음악을 즐기는 장면 (한국 초연 공연 사진)"}, {"src": "assets/gallery-hells-kitchen-2026-3.jpg", "caption": "페인트 통을 엎어놓고 버킷드럼 비트를 선보이는 장면 (한국 초연 공연 사진)"}],
   "bookingDeadline": "관람 2시간 전까지",
   "cancelPolicy": "관람일 10일전까지 장당 4,000원(티켓 금액의 10% 이내), 9~7일전 티켓금액의 10%, 6~3일전 20%, 2일전~취소기한까지 30%. 예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내)",
   "casting": [
@@ -2898,6 +2899,7 @@ window.SCENEUP_SHOW_INFO = {
   "synopsis": "신라시대 남자 기생들이 모인 운루를 배경으로 열과 사담, 진성여왕의 이야기를 그린 창작 뮤지컬. 2026년 12월 9일 플러스씨어터에서 일곱 번째 시즌이 개막했다."
  },
  "brothers-karamazov-2027": {
+  "gallery": [{"src": "assets/gallery-brothers-karamazov-2027-1.jpg", "caption": "피 묻은 얼굴로 가슴을 움켜쥐는 표도르의 장면 (2018년 시즌 공연 사진)"}, {"src": "assets/gallery-brothers-karamazov-2027-2.jpg", "caption": "흰 천에 덮인 아버지 곁에 선 아들의 장면 (2018년 시즌 공연 사진)"}, {"src": "assets/gallery-brothers-karamazov-2027-3.jpg", "caption": "서로를 마주 보고 대치하는 두 형제의 장면 (2018년 시즌 공연 사진)"}],
   "notices": [
    "프리뷰 예매: 2027년 1월 6일 오후 3시 NOL티켓·예스24티켓 오픈"
   ],
