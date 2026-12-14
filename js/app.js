@@ -10525,6 +10525,8 @@ ${parts}
     if (!dbLoggedIn() || !DB.client || !socialState.chatWith) return false;
     try {
       const me = dbUserId(), other = socialState.chatWith;
+      const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      if (!uuidRe.test(me || '') || !uuidRe.test(other || '')) return false;
       const {data, error} = await DB.client.from('messages')
         .select('id,sender_id,recipient_id,body,read_at,created_at')
         .or(`and(sender_id.eq.${me},recipient_id.eq.${other}),and(sender_id.eq.${other},recipient_id.eq.${me})`)
@@ -10621,6 +10623,8 @@ ${parts}
         else if (code === 'already_friends') toast('이미 친구예요.');
         else if (code === 'already_sent') toast('이미 친구 요청을 보냈어요. 수락을 기다려주세요.');
         else if (code === 'received_pending') toast('상대가 먼저 친구 요청을 보냈어요. 받은 요청에서 수락해주세요.');
+        else if (code === 'rate_limited') toast('친구 찾기를 너무 많이 시도했어요. 내일 다시 시도해주세요.');
+        else if (code === 'declined_recently') toast('최근에 거절된 요청이에요. 하루 뒤에 다시 보낼 수 있어요.');
         else toast('친구 요청을 처리했어요.');
         await loadFriends();
         if (page === 'mypage') renderMypage();
@@ -20789,18 +20793,21 @@ ${parts}
         && (aiContext.lastCasting || (aiContext.actorIds || []).length)) {
       const shownIds = new Set(aiContext.actorIds || []);
       const shownActors = (aiContext.actorIds || []).map(actorById).filter(Boolean);
+      // 방금 보여준 배우가 이전 캐스팅 조건과 다른 나이대면(새 검색이 다른 경로로 답한 경우)
+      // 낡은 조건 대신 방금 목록 기준으로 조건을 다시 잡습니다.
+      const shownAges = shownActors.map(aiActorAge).filter(a => a != null);
+      const shownDecade = shownAges.length
+        && Math.max(...shownAges) < Math.floor(Math.min(...shownAges) / 10) * 10 + 10
+        ? Math.floor(Math.min(...shownAges) / 10) * 10 : null;
       let cond = aiContext.lastCasting;
-      if (!cond) {
+      const condStale = cond && shownDecade != null
+        && (cond.ageMin == null || shownDecade < cond.ageMin || shownDecade > (cond.ageMax ?? 999));
+      if (!cond || condStale) {
         const genders = [...new Set(shownActors.map(a => a.gender).filter(Boolean))];
         cond = {gender: genders.length === 1 ? genders[0] : '',
-          ageMin: null, ageMax: null, ageLabel: '', heightTall: false, heightShort: false, hair: ''};
-        const shownAges = shownActors.map(aiActorAge).filter(a => a != null);
-        if (shownAges.length) {
-          const decade = Math.floor(Math.min(...shownAges) / 10) * 10;
-          if (Math.max(...shownAges) < decade + 10) {
-            cond.ageMin = decade; cond.ageMax = decade + 9; cond.ageLabel = `${decade}대`;
-          }
-        }
+          ageMin: shownDecade, ageMax: shownDecade != null ? shownDecade + 9 : null,
+          ageLabel: shownDecade != null ? `${shownDecade}대` : '',
+          heightTall: false, heightShort: false, hair: ''};
       }
       const {pool} = castingPool(cond);
       let fresh = pool.filter(a => !shownIds.has(a.id));
