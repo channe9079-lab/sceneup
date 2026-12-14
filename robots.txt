@@ -5,6 +5,9 @@ Disallow: /admin.html
 Disallow: /mypage.html
 Disallow: /edit-profile.html
 Disallow: /edit-account.html
+Disallow: /producer.html
+Disallow: /audition.html
+Disallow: /upload.html
 
 # 네이버 서치어드바이저 수집 봇
 User-agent: Yeti
@@ -13,5 +16,8 @@ Disallow: /admin.html
 Disallow: /mypage.html
 Disallow: /edit-profile.html
 Disallow: /edit-account.html
+Disallow: /producer.html
+Disallow: /audition.html
+Disallow: /upload.html
 
 Sitemap: https://sceneup.kro.kr/sitemap.xml
