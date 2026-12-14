@@ -19197,6 +19197,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "The Devil's Deal",
       "title": "대외비"
+    },
+    {
+      "cast": [
+        "김다미",
+        "전소니",
+        "변우석",
+        "장혜진"
+      ],
+      "desc": "열세 살에 만나 서로의 세상이 된 두 친구의 우정과 성장.",
+      "director": "민용근",
+      "genre": "drama",
+      "genreLabel": "드라마 · 청춘",
+      "grade": "12세이상관람가",
+      "id": "soulmate-2023",
+      "linkUrl": "",
+      "long": "열세 살에 처음 만나 서로의 세상이 된 미소와 하은이 성인이 되며 사랑과 꿈 앞에서 흔들리는 우정을 그립니다. 민용근 감독이 중국 영화 안녕, 나의 소울메이트를 리메이크해 연출하고 김다미와 전소니가 주연을 맡았습니다.",
+      "poster": "assets/movie-soulmate-2023.jpg",
+      "releaseDate": "2023.03.15",
+      "runtime": "124분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "modern"
+      ],
+      "subtitle": "Soulmate",
+      "title": "소울메이트"
+    },
+    {
+      "cast": [
+        "박성웅",
+        "이이경",
+        "염혜란",
+        "최민수"
+      ],
+      "desc": "마늘과 쑥을 먹고 사람이 된 곰 웅남이의 코믹한 인간 적응기.",
+      "director": "박성광",
+      "genre": "comedy",
+      "genreLabel": "코미디",
+      "grade": "15세이상관람가",
+      "id": "woongnami-2023",
+      "linkUrl": "",
+      "long": "단군 신화처럼 마늘과 쑥을 먹고 사람이 된 곰 웅남이가 인간 세상에 적응하며 국제 범죄 조직과 얽히는 소동을 그립니다. 개그맨 박성광이 연출하고 박성웅과 이이경이 주연을 맡았습니다.",
+      "poster": "assets/movie-woongnami-2023.jpg",
+      "releaseDate": "2023.03.22",
+      "runtime": "97분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "blackcomedy"
+      ],
+      "subtitle": "Woongnami",
+      "title": "웅남이"
+    },
+    {
+      "cast": [
+        "안재홍",
+        "이신영",
+        "정진운",
+        "김택"
+      ],
+      "desc": "폐부 위기 농구부가 전국대회 결승까지 오른 실화.",
+      "director": "장항준",
+      "genre": "drama",
+      "genreLabel": "드라마 · 스포츠",
+      "grade": "12세이상관람가",
+      "id": "rebound-2023",
+      "linkUrl": "",
+      "long": "2012년 부산중앙고 농구부가 선수 6명만으로 전국대회 결승까지 오른 실화를 바탕으로, 코치와 선수들이 다시 일어서는 과정을 그립니다. 장항준 감독이 연출하고 안재홍과 이신영이 주연을 맡았습니다.",
+      "poster": "assets/movie-rebound-2023.jpg",
+      "releaseDate": "2023.04.05",
+      "runtime": "122분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "modern"
+      ],
+      "subtitle": "Rebound",
+      "title": "리바운드"
+    },
+    {
+      "cast": [
+        "이하늬",
+        "이선균",
+        "공명",
+        "배유람"
+      ],
+      "desc": "섬에 갇힌 톱스타가 옆집 청년과 남편 암살을 모의하는 코미디.",
+      "director": "이원석",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 로맨스",
+      "grade": "15세이상관람가",
+      "id": "killing-romance-2023",
+      "linkUrl": "",
+      "long": "은퇴 후 재벌과 결혼해 외딴섬에 갇힌 톱스타 여래가 옆집 청년 범우와 함께 남편 조나단에게서 벗어나려는 계획을 세웁니다. 이원석 감독이 연출하고 이하늬·이선균·공명이 주연을 맡은 코미디입니다.",
+      "poster": "assets/movie-killing-romance-2023.jpg",
+      "releaseDate": "2023.04.14",
+      "runtime": "107분",
+      "status": "상영 종료",
+      "subGenre": [
+        "blackcomedy",
+        "modern"
+      ],
+      "subtitle": "Killing Romance",
+      "title": "킬링 로맨스"
+    },
+    {
+      "cast": [
+        "박서준",
+        "아이유",
+        "김종수",
+        "고창석"
+      ],
+      "desc": "노숙인 축구 국가대표팀과 감독이 월드컵에 도전한다.",
+      "director": "이병헌",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마 · 스포츠",
+      "grade": "12세이상관람가",
+      "id": "dream-2023",
+      "linkUrl": "",
+      "long": "징계 위기의 축구선수 홍대가 노숙인 축구 국가대표팀 감독을 맡아 홈리스 월드컵에 도전하는 과정을 그립니다. 이병헌 감독이 연출하고 박서준과 아이유가 주연을 맡았습니다.",
+      "poster": "assets/movie-dream-2023.jpg",
+      "releaseDate": "2023.04.26",
+      "runtime": "125분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "modern"
+      ],
+      "subtitle": "Dream",
+      "title": "드림"
+    },
+    {
+      "cast": [
+        "김선호",
+        "강태주",
+        "김강우",
+        "고아라"
+      ],
+      "desc": "정체불명의 귀공자에게 쫓기는 복싱 선수의 하룻밤 추격전.",
+      "director": "박훈정",
+      "genre": "thriller",
+      "genreLabel": "액션 · 스릴러",
+      "grade": "청소년관람불가",
+      "id": "the-childe-2023",
+      "linkUrl": "",
+      "long": "필리핀에서 복싱으로 생계를 잇던 마르코가 한국행 비행기에서 만난 정체불명의 남자 귀공자에게 쫓기며 거대한 음모에 휘말립니다. 박훈정 감독이 연출하고 김선호와 강태주가 주연을 맡았습니다.",
+      "poster": "assets/movie-the-childe-2023.jpg",
+      "releaseDate": "2023.06.21",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "The Childe",
+      "title": "귀공자"
+    },
+    {
+      "cast": [
+        "하정우",
+        "주지훈",
+        "임형국",
+        "김응수"
+      ],
+      "desc": "레바논에서 납치된 외교관을 구하려는 외교관과 택시 기사의 작전.",
+      "director": "김성훈",
+      "genre": "thriller",
+      "genreLabel": "액션 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "ransomed-2023",
+      "linkUrl": "",
+      "long": "1987년 레바논 베이루트에서 한국 외교관이 납치되자 외교관 민준이 현지 택시 기사 판수와 함께 구출 작전에 나섭니다. 김성훈 감독이 실화를 바탕으로 연출하고 하정우와 주지훈이 주연을 맡았습니다.",
+      "poster": "assets/movie-ransomed-2023.jpg",
+      "releaseDate": "2023.08.02",
+      "runtime": "132분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "history"
+      ],
+      "subtitle": "Ransomed",
+      "title": "비공식작전"
+    },
+    {
+      "cast": [
+        "유해진",
+        "김희선",
+        "차인표",
+        "진선규"
+      ],
+      "desc": "과자밖에 모르던 남자가 늦깎이 사랑에 빠지는 로맨스.",
+      "director": "이한",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "honeysweet-2023",
+      "linkUrl": "",
+      "long": "과자 회사 연구원 치호가 콜센터 상담원 일영을 만나며 난생처음 사랑에 빠지는 과정을 그립니다. 이한 감독이 연출하고 유해진과 김희선이 주연을 맡은 로맨틱 코미디입니다.",
+      "poster": "assets/movie-honeysweet-2023.jpg",
+      "releaseDate": "2023.08.15",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "youth"
+      ],
+      "subtitle": "Honey Sweet",
+      "title": "달짝지근해: 7510"
     }
   ],
   "actors": [

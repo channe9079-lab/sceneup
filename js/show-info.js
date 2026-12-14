@@ -1555,6 +1555,7 @@ window.SCENEUP_SHOW_INFO = {
   "cancelPolicy": "예매 당일 자정 이전 취소 시 취소수수료 없음(취소기한 내). 관람일 10일 전까지 장당 2,000원(티켓금액 10% 이내), 9~7일 전 10%, 6~3일 전 20%, 2일 전~취소기한까지 30%. 예매 후 7일 이내 취소 시 티켓금액 전액 환불(예매수수료 제외)이나 취소수수료 규정이 우선 적용됨."
  },
  "sorry-dad": {
+  "gallery": [{"src": "assets/gallery-sorry-dad-1.jpg", "caption": "아빠 태식 역 서경석과 태식의 어머니 역 조혜련의 캐릭터 사진"}, {"src": "assets/gallery-sorry-dad-2.jpg", "caption": "딸 미영 역 김미려와 김경아의 교복 차림 캐릭터 사진"}, {"src": "assets/gallery-sorry-dad-3.jpg", "caption": "아빠 태식 역 김학도가 노을빛 배경 앞에서 미소 짓는 캐릭터 사진"}],
   "synopsis": "아내를 잃고 홀어머니와 두 남매를 지키며 살아온 아버지 태식의 삶을 그린 코믹 휴먼드라마다. 가수의 꿈을 접고 생계를 짊어진 딸 미영과 방황하며 빚을 진 아들 동수는 오랜 오해 속에 아버지의 희생을 뒤늦게 깨닫는다. 가족이 서로에게 전하지 못했던 진심과 화해의 과정이 웃음과 감동으로 펼쳐진다.",
   "casting": [
    {
@@ -2871,6 +2872,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 강남구 논현로 508(역삼동)"
  },
  "pungwolju-2026": {
+  "gallery": [{"src": "assets/gallery-pungwolju-2026-1.jpg", "caption": "진성 전성민, 열 이석준, 사담 백동현의 캐릭터 프로필 사진"}, {"src": "assets/gallery-pungwolju-2026-2.jpg", "caption": "보름달이 뜬 운루 무대 위에서 마주 선 열과 사담의 공연 장면"}, {"src": "assets/gallery-pungwolju-2026-3.jpg", "caption": "커다란 달 아래 바위에 앉아 있는 사담 최하람의 캐릭터 사진"}],
   "prices": [
    {
     "grade": "R석",
