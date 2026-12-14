@@ -24,6 +24,14 @@
           "value": "same-origin"
         },
         {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        },
+        {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-OXoI3pZ6Dqh6lecBOXWqlulImtzWVBJN8LjeZFTGHx4=' 'unsafe-hashes' 'sha256-9f8ZK5epjuMsYtXFjPqrgJI0L4QOAUYmJdHtT+RSH/c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://xtnrcqnwgnboobfvvghw.supabase.co wss://xtnrcqnwgnboobfvvghw.supabase.co; frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
         }
@@ -41,7 +49,7 @@
           "value": "noindex, nofollow"
         }
       ],
-      "source": "/(admin|mypage|edit-account|edit-profile|producer|audition).html"
+      "source": "/(admin|mypage|edit-account|edit-profile|producer|audition|register|upload).html"
     }
   ]
 }
