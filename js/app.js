@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612145400';
+  const SCENEUP_BUILD = '202612145500';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -23977,6 +23977,19 @@ ${parts}
         cards: [], chips: ['좌석 어디가 좋아?', '이번 주말 공연']};
     }
 
+    // 일상 공감: 출근·퇴근·야근 ("내일 출근하기 싫어"를 내일 공연으로, "야근 중이야"를
+    // 작품 제목으로 오인하거나 못 찾던 것 수정. 퇴근 후 공연 추천 질문은 아래 핸들러가 맡습니다)
+    if (!work && !actors.length
+        && /(출근|회사\s*가기|학교\s*가기)(하기)?\s*(가\s*)?싫|퇴근(하고\s*싶|마렵|하고파)|야근\s*(중|이야|이네|해요|하고\s*있)/.test(q)) {
+      const lead = /야근/.test(q)
+        ? '야근 중이면 오늘 하루가 길게 느껴지겠어요. 무리하지 말고 중간중간 쉬어가요.'
+        : /퇴근/.test(q)
+          ? '퇴근 마려운 마음, 너무 이해해요. 조금만 더 버티면 오늘도 끝나가요.'
+          : '출근하기 싫은 마음, 저도 알아요. 오늘은 무리하지 말고 천천히 시작해요.';
+      return {text: `${lead} 끝나고 가볍게 웃으면서 볼 수 있는 작품으로 골라봤어요.`,
+        cards: aiPopularCards([], 3), chips: ['코미디 추천해줘', '이번 주말 공연']};
+    }
+
     // 특기 배우: "노래 잘하는 여자 배우", "춤 잘 추는 배우", "연기 잘하는 남자 배우"
     // (기존엔 성별 조건을 무시하고 남자 카드를 보여주거나, 춤은 못 찾던 것 수정.
     //  장르 연기("코미디 연기 잘하는 배우")는 아래 장르 핸들러가 맡습니다)
@@ -24039,6 +24052,91 @@ ${parts}
         cards: pool.slice(0, 3).map(a => aiActorCard(a,
           [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
             aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · '))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+    }
+
+    // 특기·외모 캐스팅 조건: "악기 연주하는 배우", "외국어 되는 배우", "사투리 가능한 배우",
+    // "목소리 낮은 남자 배우", "쌍꺼풀 있는 배우", "운전 가능한 배우", "수영 잘하는 배우",
+    // "랩 잘하는 배우", "요리·승마·검술·요가·발레·무술 가능한 배우"
+    // (기존엔 여주하·문소리·수영 같은 배우 이름으로 오인하거나 못 찾고 인기작으로 흘리던 것 수정.
+    //  따로 분류된 정보가 아니라 소개 문구 언급을 근거로만 제시하고, 쌍꺼풀은 사진 확인을 안내합니다.
+    //  특정 배우를 지목한 질문("조승우 운전 가능해?")은 여기서 가로채지 않습니다)
+    const talentRaw = /배우|남자|여자|사람/.test(q) && (
+      /(악기|피아노|바이올린|첼로|플루트|기타)\s*(연주|치는|켜는|다루는|할\s*수|가능)/.test(q) ? '악기'
+      : /(외국어|영어|일본어|중국어|프랑스어|독일어|스페인어).{0,6}(되는|가능|잘하는|할\s*수|구사)/.test(q) ? '외국어'
+      : /(사투리|방언).{0,6}(가능|되는|잘하는|할\s*수|쓰는)/.test(q) ? '사투리'
+      : /목소리\s*(낮은|높은|굵은|허스키|중저음|저음|고음)|저음의|중저음의|허스키한/.test(q) ? '목소리'
+      : /(운전|면허).{0,6}(가능|되는|잘하는|할\s*수|하는)/.test(q) ? '운전'
+      : /수영.{0,6}(가능|되는|잘하는|할\s*수|하는)/.test(q) ? '수영'
+      : /(랩|힙합).{0,6}(잘하는|가능|되는|하는|할\s*수)/.test(q) ? '랩'
+      : /요리.{0,6}(잘하는|가능|되는|하는|할\s*수)/.test(q) ? '요리'
+      : /승마.{0,6}(가능|되는|잘하는|하는|할\s*수)/.test(q) ? '승마'
+      : /(검술|펜싱|검도).{0,6}(가능|되는|잘하는|하는|할\s*수)/.test(q) ? '검술'
+      : /(요가|필라테스).{0,6}(가능|되는|잘하는|하는|할\s*수)/.test(q) ? '요가'
+      : /발레.{0,6}(하는|가능|잘하는|전공)/.test(q) ? '발레'
+      : /(무술|태권도|합기도|복싱|격투).{0,6}(잘하는|가능|되는|하는|할\s*수)/.test(q) ? '무술'
+      : /쌍꺼풀/.test(q) ? '쌍꺼풀' : '');
+    const talentMatch = talentRaw
+      && (!actors.length || actors.every(a => a.name === talentRaw)) ? talentRaw : '';
+    if (talentMatch) {
+      const g = genderOf();
+      const decade = q.match(/(\d)0대/);
+      const ageMin = decade ? Number(decade[1]) * 10 : null;
+      const ageMax = decade ? Number(decade[1]) * 10 + 9 : null;
+      const ageLabel = decade ? `${decade[1]}0대` : '';
+      const mentionRe = {
+        '악기': /악기|피아노|바이올린|첼로|플루트|드럼|기타\s*연주|기타를/,
+        '외국어': /외국어|영어|일본어|중국어|프랑스어|독일어|스페인어/,
+        '사투리': /사투리|방언/,
+        '목소리': /목소리|저음|중저음|허스키/,
+        '운전': /운전|면허/,
+        '수영': /수영\s*(선수|강사|가능|특기)|특기[^.]*수영/,
+        '랩': /래퍼|힙합|랩\s*(실력|특기)|특기[^.]*랩/,
+        '요리': /요리\s*(실력|특기|가능)|특기[^.]*요리|셰프/,
+        '승마': /승마/,
+        '검술': /검술|펜싱|검도/,
+        '요가': /요가|필라테스/,
+        '발레': /발레/,
+        '무술': /무술|태권도|합기도|복싱|격투/,
+        '쌍꺼풀': null
+      }[talentMatch];
+      const inCond = a => (!g || a.gender === g)
+        && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin && aiActorAge(a) <= ageMax));
+      const condLabel = `${ageLabel ? ageLabel + ' ' : ''}${genderLabel(g)}`.trim();
+      aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, hair: ''};
+      const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+        aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
+      if (!mentionRe) {
+        const pool = allActors().filter(inCond)
+          .sort((a, b) => (b.works || []).length - (a.works || []).length);
+        return {text: `쌍꺼풀 여부는 씬업 프로필에 등록돼 있지 않아서 제가 단정해서 골라드리긴 어려워요. `
+            + (condLabel
+              ? `대신 ${condLabel} 배우 ${pool.length}명 중에서 보여드릴게요. 쌍꺼풀 여부는 프로필 사진으로 확인해줘요.`
+              : '성별이나 나이대를 말해주면 그 조건으로 좁혀서 보여드릴게요. 우선 많이 찾는 배우부터 보여드릴게요. 쌍꺼풀 여부는 프로필 사진으로 확인해줘요.'),
+          cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a))),
+          chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      }
+      const pool = allActors()
+        .filter(a => inCond(a) && mentionRe.test(`${a.desc || ''} ${a.education || ''}`))
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      const basisLabel = {'악기': '악기·피아노 등', '외국어': '외국어', '사투리': '사투리',
+        '목소리': '목소리·저음', '운전': '운전·면허', '수영': '수영', '랩': '랩·힙합',
+        '요리': '요리', '승마': '승마', '검술': '검술·펜싱', '요가': '요가·필라테스',
+        '발레': '발레', '무술': '무술·태권도'}[talentMatch] || talentMatch;
+      if (pool.length) return {text: talentMatch === '목소리'
+          ? `목소리 높낮이는 씬업 프로필에 등록돼 있지 않아요. 대신 소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 목소리와 다를 수 있어요.`
+          : `${talentMatch} 가능 여부가 따로 분류돼 있지는 않지만, 소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 가능 여부와 다를 수 있어요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우')),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      const fallback = allActors().filter(inCond)
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      return {text: `소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. `
+          + `${talentMatch} 가능 여부는 따로 분류돼 있지 않아서 단정해서 골라드리긴 어려워요. `
+          + (condLabel
+            ? `대신 ${condLabel} 배우 ${fallback.length}명 중에서 보여드릴게요. ${talentMatch} 가능 여부는 프로필이나 지원서로 확인해줘요.`
+            : `성별이나 나이대를 말해주면 그 조건으로 좁혀서 보여드릴게요. 우선 많이 찾는 배우부터 보여드릴게요. ${talentMatch} 가능 여부는 프로필이나 지원서로 확인해줘요.`),
+        cards: fallback.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우')),
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
     }
 

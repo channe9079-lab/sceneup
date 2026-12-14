@@ -13027,6 +13027,341 @@ window.SCENEUP_DATA = {
       "type": "뮤지컬",
       "venue": "샤롯데씨어터",
       "year": 2017
+    },
+    {
+      "cast": [
+        "이중현",
+        "성원",
+        "박경주",
+        "이호철"
+      ],
+      "date": "2024.04.12 ~ 2024.05.06",
+      "desc": "몰리에르의 고전 희극, 꾀돌이 하인 스카팽의 소동극.",
+      "genre": "comedy",
+      "grade": "7세이상관람가",
+      "id": "scapin-2024",
+      "long": "몰리에르의 대표 희극으로, 주인 아들들의 사랑을 돕기 위해 꾀를 내는 하인 스카팽의 소동을 그립니다. 국립극단이 2024년 4월 12일부터 5월 6일까지 명동예술극장에서 공연했습니다.",
+      "poster": "assets/poster-scapin-2024.jpg",
+      "price": 30000,
+      "producer": "국립극단",
+      "runtime": "약 130분",
+      "subGenre": [
+        "classic",
+        "small"
+      ],
+      "subtitle": "Les Fourberies de Scapin",
+      "title": "스카팽",
+      "type": "연극",
+      "venue": "명동예술극장",
+      "year": 2024
+    },
+    {
+      "cast": [
+        "신윤지",
+        "황두현",
+        "임찬민",
+        "이강욱"
+      ],
+      "date": "2025.07.05 ~ 2025.08.17",
+      "desc": "1980년대 보도지침 폭로를 둘러싼 청년들의 연극.",
+      "genre": "drama",
+      "grade": "",
+      "id": "bodo-jichim-2025",
+      "long": "1986년 민주언론운동협의회가 폭로한 보도지침 사건을 바탕으로, 진실을 알리려던 청년들의 이야기를 그린 창작 연극입니다. 2025년 7월 5일부터 8월 17일까지 서울숲 씨어터 1관에서 공연됐습니다.",
+      "poster": "assets/poster-bodo-jichim-2025.jpg",
+      "price": 55000,
+      "producer": "할리퀸크리에이션즈, 네버엔딩플레이",
+      "runtime": "약 120분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "",
+      "title": "보도지침",
+      "type": "연극",
+      "venue": "서울숲 씨어터 1관",
+      "year": 2025
+    },
+    {
+      "cast": [
+        "동현",
+        "윤은오",
+        "홍성원",
+        "니엘"
+      ],
+      "date": "2025.05.21 ~ 2025.08.10",
+      "desc": "개와 고양이, 두 반려동물이 전하는 따뜻한 이야기.",
+      "genre": "drama",
+      "grade": "",
+      "id": "it-rains-cats-and-dogs-2025",
+      "long": "개 랩터와 고양이 플루토의 시선으로 인간과의 만남과 이별을 그리는 창작 뮤지컬입니다. 2025년 5월 21일부터 8월 10일까지 대학로 굿씨어터에서 공연됐습니다.",
+      "poster": "assets/poster-it-rains-cats-and-dogs-2025.jpg",
+      "price": 20000,
+      "producer": "아떼오드",
+      "runtime": "약 110분",
+      "subGenre": [
+        "original",
+        "small",
+        "healing"
+      ],
+      "subtitle": "It Rains Cats and Dogs",
+      "title": "개와 고양이의 시간",
+      "type": "뮤지컬",
+      "venue": "굿씨어터",
+      "year": 2025
+    },
+    {
+      "cast": [
+        "주민진",
+        "최연우",
+        "정민",
+        "김려원"
+      ],
+      "date": "2024.07.02 ~ 2024.10.27",
+      "desc": "1926년, 윤심덕과 김우진의 마지막 항해를 그린 뮤지컬.",
+      "genre": "romance",
+      "grade": "13세이상관람가",
+      "id": "gloomy-day-2024",
+      "long": "1926년 관부연락선에서 투신한 소프라노 윤심덕과 극작가 김우진의 실화를 바탕으로 한 창작 뮤지컬입니다. 2024년 7월 2일부터 10월 27일까지 링크아트센터 페이코홀에서 공연됐습니다.",
+      "poster": "assets/poster-gloomy-day-2024.jpg",
+      "price": 55000,
+      "producer": "네오프로덕션",
+      "runtime": "약 110분",
+      "subGenre": [
+        "original",
+        "small",
+        "classic"
+      ],
+      "subtitle": "Gloomy Day 19260804",
+      "title": "사의 찬미",
+      "type": "뮤지컬",
+      "venue": "링크아트센터 페이코홀",
+      "year": 2024
+    },
+    {
+      "cast": [
+        "현석준",
+        "김지훈",
+        "김아영",
+        "박세미"
+      ],
+      "date": "2025.12.23 ~ 2026.03.08",
+      "desc": "조선 후기 이야기꾼들의 판을 그린 창작 뮤지컬.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "pan-2025",
+      "long": "조선 후기, 이야기꾼들이 모인 판에서 펼쳐지는 소동과 사랑을 그린 창작 뮤지컬입니다. 2025년 12월 23일부터 2026년 3월 8일까지 동덕여대공연예술센터 코튼홀에서 공연됐습니다.",
+      "poster": "assets/poster-pan-2025.jpg",
+      "price": 40000,
+      "producer": "아이엠컬처",
+      "runtime": "약 110분",
+      "subGenre": [
+        "original",
+        "small",
+        "classic"
+      ],
+      "subtitle": "",
+      "title": "판",
+      "type": "뮤지컬",
+      "venue": "동덕여대공연예술센터 코튼홀",
+      "year": 2025
+    },
+    {
+      "cast": [
+        "정민",
+        "박민성",
+        "조성윤",
+        "손유동"
+      ],
+      "date": "2023.12.05 ~ 2024.02.25",
+      "desc": "홍대 카페에 홀연히 나타난 사나이와 청년들의 이야기.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "unexpected-man-2023",
+      "long": "홍대 앞 카페에 홀연히 나타난 중년 사나이를 중심으로, 꿈을 좇는 청년들의 이야기를 그린 창작 뮤지컬입니다. 2023년 12월 5일부터 2024년 2월 25일까지 대학로 TOM 1관에서 공연됐습니다.",
+      "poster": "assets/poster-unexpected-man-2023.jpg",
+      "price": 0,
+      "producer": "인사이트엔터테인먼트",
+      "runtime": "약 110분",
+      "subGenre": [
+        "original",
+        "small",
+        "healing"
+      ],
+      "subtitle": "The Unexpected Man",
+      "title": "홀연했던 사나이",
+      "type": "뮤지컬",
+      "venue": "대학로 TOM 1관",
+      "year": 2023
+    },
+    {
+      "cast": [
+        "윤다훈",
+        "문희경",
+        "신정윤",
+        "마수연"
+      ],
+      "date": "2016.10.02 ~ 오픈런",
+      "desc": "평생을 함께한 부부 춘식과 순옥의 2인극.",
+      "genre": "drama",
+      "grade": "8세이상관람가",
+      "id": "beautiful-life-2016",
+      "long": "2016년 대학로에서 시작된 오픈런 연극으로, 평생을 함께 살아온 부부 춘식과 순옥의 사랑과 이별을 두 배우의 연기로 그립니다. 대학로 JTN아트홀 4관에서 공연 중입니다.",
+      "poster": "assets/poster-beautiful-life-2016.jpg",
+      "price": 16000,
+      "producer": "지안컴퍼니",
+      "runtime": "약 90분",
+      "subGenre": [
+        "original",
+        "small",
+        "healing"
+      ],
+      "subtitle": "다시 오지 않을 이 순간",
+      "title": "뷰티풀라이프",
+      "type": "연극",
+      "venue": "대학로 JTN아트홀 4관",
+      "year": 2016
+    },
+    {
+      "cast": [
+        "김동빈",
+        "홍리나",
+        "설종환",
+        "안지은"
+      ],
+      "date": "2019.03 초연 / 2022.01.14 ~ 오픈런",
+      "desc": "지하철 2호선에 사는 세입자들의 코미디.",
+      "genre": "comedy",
+      "grade": "13세이상관람가",
+      "id": "line2-tenant-2019",
+      "long": "동명 웹툰을 원작으로, 지하철 2호선 열차에 몰래 사는 세입자들과 역무원의 소동을 그린 코미디 연극입니다. 2019년 초연 후 대학로에서 오픈런 공연 중입니다.",
+      "poster": "assets/poster-line2-tenant-2019.jpg",
+      "price": 14000,
+      "producer": "레드앤블루",
+      "runtime": "약 90분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "2호선에 사람이 산다!?",
+      "title": "2호선 세입자",
+      "type": "연극",
+      "venue": "대학로 JS아트홀",
+      "year": 2019
+    },
+    {
+      "cast": [
+        "박상훈",
+        "장건",
+        "최승주",
+        "박소예"
+      ],
+      "date": "2024.02.24 ~ 2026.12.31 (오픈런)",
+      "desc": "보증금 500에 월세 30, 돼지빌라 세입자들의 생계형 코미디.",
+      "genre": "comedy",
+      "grade": "만13세이상관람가",
+      "id": "obaek-samsip-2015",
+      "long": "보증금 500만 원에 월세 30만 원짜리 돼지빌라를 배경으로, 세입자들의 일상과 사건을 그린 코믹 서스펜스 연극입니다. 대학로 JTN아트홀 3관에서 오픈런 공연 중입니다.",
+      "poster": "assets/poster-obaek-samsip-2015.jpg",
+      "price": 21000,
+      "producer": "아트플러스씨어터",
+      "runtime": "약 100분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "생계형 코미디 · 코믹 서스펜스",
+      "title": "오백에 삼십",
+      "type": "연극",
+      "venue": "대학로 JTN아트홀 3관",
+      "year": 2015
+    },
+    {
+      "cast": [
+        "김준영",
+        "나르샤",
+        "이건희",
+        "배혜수"
+      ],
+      "date": "2021.05.01 ~ 오픈런",
+      "desc": "운명을 믿는 점보늬와 제택후의 로맨틱 코미디.",
+      "genre": "romance",
+      "grade": "만13세이상관람가",
+      "id": "unppal-romance-2021",
+      "long": "동명 웹툰 원작의 로맨틱 코미디 연극으로, 운명을 믿는 점보늬와 게임회사 대표 제택후의 만남을 그립니다. 2021년부터 대학로 컬쳐씨어터에서 오픈런 공연 중입니다.",
+      "poster": "assets/poster-unppal-romance-2021.jpg",
+      "price": 50000,
+      "producer": "디피에스컴퍼니",
+      "runtime": "약 90분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "사랑에도 운빨이 필요한가요?",
+      "title": "운빨로맨스",
+      "type": "연극",
+      "venue": "대학로 컬쳐씨어터",
+      "year": 2021
+    },
+    {
+      "cast": [
+        "박성현",
+        "정영성",
+        "유건우",
+        "박예린"
+      ],
+      "date": "2018.05.04 ~ 오픈런",
+      "desc": "폐업 위기의 헬스클럽에서 벌어지는 다이어트 코미디.",
+      "genre": "comedy",
+      "grade": "만11세이상관람가",
+      "id": "jamaica-health-club-2018",
+      "long": "폐업 위기에 놓인 헬스클럽과 전직 스타 지성미의 다이어트 도전기를 그린 힐링 코미디 연극입니다. 2018년부터 대학로 해피씨어터에서 오픈런 공연 중입니다.",
+      "poster": "assets/poster-jamaica-health-club-2018.jpg",
+      "price": 10000,
+      "producer": "대학로발전소",
+      "runtime": "약 100분",
+      "subGenre": [
+        "original",
+        "small",
+        "healing"
+      ],
+      "subtitle": "헬스 힐링 다이어트 코미디",
+      "title": "자메이카 헬스클럽",
+      "type": "연극",
+      "venue": "대학로 해피씨어터",
+      "year": 2018
+    },
+    {
+      "cast": [
+        "진경",
+        "윤유선",
+        "조한철",
+        "성기윤"
+      ],
+      "date": "2017.06.27 ~ 2017.08.20",
+      "desc": "매주 목요일 만나는 두 사람의 이야기.",
+      "genre": "drama",
+      "grade": "",
+      "id": "his-her-thursday-2017",
+      "long": "마리 카르디날 원작으로, 역사학자 정민과 종군기자 연옥이 매주 목요일 만나며 쌓아가는 관계를 그린 연극입니다. 2017년 6월 27일부터 8월 20일까지 대학로 드림아트센터 2관 더블케이씨어터에서 공연됐습니다.",
+      "poster": "assets/poster-his-her-thursday-2017.jpg",
+      "price": 0,
+      "producer": "스타더스터",
+      "runtime": "약 150분",
+      "subGenre": [
+        "licensed",
+        "small",
+        "modern"
+      ],
+      "subtitle": "Les jeudis de Charles et Lucie",
+      "title": "그와 그녀의 목요일",
+      "type": "연극",
+      "venue": "대학로 드림아트센터 2관 더블케이씨어터",
+      "year": 2017
     }
   ],
   "movies": [

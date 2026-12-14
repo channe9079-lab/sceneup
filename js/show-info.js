@@ -3059,5 +3059,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "moss-forest-2026": {
   "gallery": [{"src": "assets/gallery-moss-forest-2026-1.jpg", "caption": "2026년 백암아트홀 공연, 사망·부상자 전광판이 걸린 지하도시 구조물 무대의 공연 장면이다."}, {"src": "assets/gallery-moss-forest-2026-2.jpg", "caption": "2026년 백암아트홀 공연, 스포트라이트 아래 다섯 배우가 나란히 선 공연 장면이다."}, {"src": "assets/gallery-moss-forest-2026-3.jpg", "caption": "2026년 백암아트홀 공연, 상단 디스플레이 아래 네 배우가 지하도시 무대에 선 공연 장면이다."}]
+ },
+ "deathtrap-2020": {
+  "gallery": [{"src": "assets/gallery-deathtrap-2020-1.jpg", "caption": "2020년 대학로 TOM 공연, 무기 장식이 걸린 서재 무대에서 클리포드가 헬가와 악수하는 장면이다."}, {"src": "assets/gallery-deathtrap-2020-2.jpg", "caption": "2020년 대학로 TOM 공연, 상자를 든 클리포드가 서재 무대에서 긴장한 표정으로 서 있는 장면이다."}, {"src": "assets/gallery-deathtrap-2020-3.jpg", "caption": "2020년 대학로 TOM 공연, 책장 앞 무대에서 시드니와 마이라가 불안한 표정으로 함께 서 있는 장면이다."}]
+ },
+ "last-five-years-2024": {
+  "gallery": [{"src": "assets/gallery-last-five-years-2024-1.jpg", "caption": "2024년 세종문화회관 S씨어터 공연, 긴 테이블을 사이에 두고 캐시와 제이미가 서로 다른 방향을 보는 장면이다."}, {"src": "assets/gallery-last-five-years-2024-2.jpg", "caption": "2024년 세종문화회관 S씨어터 공연, 보랏빛 조명 아래 제이미가 머플러를 양팔로 펼치며 노래하는 장면이다."}, {"src": "assets/gallery-last-five-years-2024-3.jpg", "caption": "2024년 세종문화회관 S씨어터 공연, 캐시가 노트북이 놓인 테이블 위에 엎드려 턱을 괴고 있는 장면이다."}]
+ },
+ "swing-days-2024": {
+  "gallery": [{"src": "assets/gallery-swing-days-2024-1.jpg", "caption": "2026년 재연 충무아트센터 대극장 공연, 붉은 조명과 연기 속 무대 중앙에 선 유일형(유준상)과 앙상블 전경"}, {"src": "assets/gallery-swing-days-2024-2.jpg", "caption": "2026년 재연 충무아트센터 대극장 공연, 푸른 조명 아래 손을 뻗으며 노래하는 유일형(유준상)"}, {"src": "assets/gallery-swing-days-2024-3.jpg", "caption": "2026년 재연 충무아트센터 대극장 공연, 보랏빛 스윙 댄스 클럽 무대에서 앙상블 위로 솟아 선 유일형(신성록)"}]
+ },
+ "tick-tick-boom-2024": {
+  "gallery": [{"src": "assets/gallery-tick-tick-boom-2024-1.jpg", "caption": "2024년 코엑스 신한카드 아티움 프레스콜, 소파에 앉아 전화기를 들고 노래하는 존과 곁의 수잔"}, {"src": "assets/gallery-tick-tick-boom-2024-2.jpg", "caption": "2024년 코엑스 신한카드 아티움 프레스콜, 가슴에 손을 얹고 노래하는 존과 마이클·수잔"}, {"src": "assets/gallery-tick-tick-boom-2024-3.jpg", "caption": "2024-2025 시즌 코엑스 신한카드 아티움 공연, 푸른 조명 아래 정글짐 구조물에 앉은 존"}]
  }
 };
