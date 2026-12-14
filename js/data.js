@@ -17767,6 +17767,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Castaway on the Moon",
       "title": "김씨 표류기"
+    },
+    {
+      "cast": [
+        "강하늘",
+        "박정민",
+        "김인우",
+        "최희서"
+      ],
+      "desc": "일제강점기, 시인을 꿈꾼 윤동주와 송몽규의 짧고 뜨거운 청춘.",
+      "director": "이준익",
+      "genre": "history",
+      "genreLabel": "시대극 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "dongju-2016",
+      "linkUrl": "",
+      "long": "일제강점기 말, 시인을 꿈꾸던 윤동주와 신념을 위해 거침없이 행동하는 사촌 송몽규가 함께 유학길에 올랐다가 사상범으로 체포되기까지의 시간을 흑백 화면으로 그린 작품입니다. 이준익 감독의 영화로 백상예술대상 영화 부문 대상을 받았습니다.",
+      "poster": "assets/movie-dongju-2016.jpg",
+      "releaseDate": "2016.02.17",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "classic"
+      ],
+      "subtitle": "Dongju: The Portrait of a Poet",
+      "title": "동주"
+    },
+    {
+      "cast": [
+        "도경수",
+        "박혜수",
+        "오정세",
+        "자레드 그라임스"
+      ],
+      "desc": "거제 포로수용소, 탭댄스로 하나가 된 오합지졸 댄스단.",
+      "director": "강형철",
+      "genre": "drama",
+      "genreLabel": "드라마 · 음악",
+      "grade": "12세이상관람가",
+      "id": "swing-kids-2018",
+      "linkUrl": "",
+      "long": "1951년 거제 포로수용소에서 미군 하사 잭슨이 국적도 사연도 다른 이들을 모아 탭댄스 팀 스윙키즈를 꾸리고, 춤을 통해 잠시나마 전쟁을 잊는 이야기입니다. 뮤지컬 로기수를 원작으로 강형철 감독이 만들었고 백상예술대상 영화 부문 감독상을 받았습니다.",
+      "poster": "assets/movie-swing-kids-2018.jpg",
+      "releaseDate": "2018.12.19",
+      "runtime": "133분",
+      "status": "상영 종료",
+      "subGenre": [
+        "music",
+        "youth"
+      ],
+      "subtitle": "Swing Kids",
+      "title": "스윙키즈"
+    },
+    {
+      "cast": [
+        "정유미",
+        "공유",
+        "김미경",
+        "공민정"
+      ],
+      "desc": "모두가 알지만 아무도 몰랐던, 평범한 김지영의 이야기.",
+      "director": "김도영",
+      "genre": "drama",
+      "genreLabel": "드라마",
+      "grade": "12세이상관람가",
+      "id": "kimjiyoung-2019",
+      "linkUrl": "",
+      "long": "광고기획사에서 일하다 결혼과 출산 후 전업주부가 된 김지영이 어느 날부터 다른 사람의 말투로 말하기 시작하면서, 그녀가 지나온 삶의 장면들이 펼쳐지는 이야기입니다. 조남주 작가의 베스트셀러를 김도영 감독이 영화화했고 약 367만 관객을 모았습니다.",
+      "poster": "assets/movie-kimjiyoung-2019.jpg",
+      "releaseDate": "2019.10.23",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "healing"
+      ],
+      "subtitle": "Kim Ji-young, Born 1982",
+      "title": "82년생 김지영"
+    },
+    {
+      "cast": [
+        "유해진",
+        "류준열",
+        "조우진",
+        "최유화"
+      ],
+      "desc": "1920년 봉오동, 독립군이 거둔 첫 승리의 기록.",
+      "director": "원신연",
+      "genre": "history",
+      "genreLabel": "시대극 · 전쟁",
+      "grade": "15세이상관람가",
+      "id": "battle-bongodong-2019",
+      "linkUrl": "",
+      "long": "1920년 만주 봉오동 계곡에서 독립군이 일본군 정규 부대를 유인해 크게 무찌른 실제 전투를 그린 작품입니다. 황해철·이장하·마병구를 중심으로 죽음의 골짜기로 적을 끌어들이는 작전이 펼쳐지며, 약 478만 관객을 모았습니다.",
+      "poster": "assets/movie-battle-bongodong-2019.jpg",
+      "releaseDate": "2019.08.07",
+      "runtime": "134분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "action"
+      ],
+      "subtitle": "The Battle: Roar to Victory",
+      "title": "봉오동 전투"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "윤여정",
+        "박정민",
+        "최리"
+      ],
+      "desc": "한물간 복서 형과 피아노 천재 동생의 불편하고 따뜻한 동거.",
+      "director": "최성현",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "keys-heart-2018",
+      "linkUrl": "",
+      "long": "17년 만에 헤어진 엄마와 재회한 전직 복서 조하가 서번트증후군이 있지만 피아노에 천재적 재능을 지닌 동생 진태와 함께 살게 되면서 벌어지는 이야기입니다. 최성현 감독의 작품으로 약 342만 관객을 모았습니다.",
+      "poster": "assets/movie-keys-heart-2018.jpg",
+      "releaseDate": "2018.01.17",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Keys to the Heart",
+      "title": "그것만이 내 세상"
+    },
+    {
+      "cast": [
+        "이민호",
+        "김래원",
+        "정진영",
+        "김설현"
+      ],
+      "desc": "1970년 강남 개발, 땅과 권력을 둘러싼 두 형제의 배신극.",
+      "director": "유하",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "gangnam-1970",
+      "linkUrl": "",
+      "long": "넝마주이로 살며 친형제처럼 지내던 종대와 용기가 강남 개발의 이권을 둘러싼 조직과 정치권의 전쟁터에서 서로 다른 편에 서게 되는 이야기입니다. 말죽거리 잔혹사·비열한 거리와 함께 유하 감독의 거리 3부작 마지막 작품입니다.",
+      "poster": "assets/movie-gangnam-1970.jpg",
+      "releaseDate": "2015.01.21",
+      "runtime": "135분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "Gangnam 1970",
+      "title": "강남 1970"
+    },
+    {
+      "cast": [
+        "현빈",
+        "정재영",
+        "조정석",
+        "한지민"
+      ],
+      "desc": "정조 즉위 1년, 왕을 노리는 암살 위협 속 숨 막히는 24시간.",
+      "director": "이재규",
+      "genre": "history",
+      "genreLabel": "사극 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "fatal-encounter-2014",
+      "linkUrl": "",
+      "long": "즉위 1년, 끊임없는 암살 위협에 시달리는 조선의 왕 정조와 그를 지키는 상책, 왕의 목을 노리는 살수 을수를 둘러싼 하루 동안의 이야기입니다. 정유역변을 소재로 이재규 감독이 만들었고 현빈의 제대 후 복귀작입니다.",
+      "poster": "assets/movie-fatal-encounter-2014.jpg",
+      "releaseDate": "2014.04.30",
+      "runtime": "135분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "classic"
+      ],
+      "subtitle": "The Fatal Encounter",
+      "title": "역린"
+    },
+    {
+      "cast": [
+        "조인성",
+        "주진모",
+        "송지효",
+        "심지호"
+      ],
+      "desc": "고려의 왕과 호위무사, 왕후를 둘러싼 사랑과 배신의 시대극.",
+      "director": "유하",
+      "genre": "history",
+      "genreLabel": "사극 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "frozen-flower-2008",
+      "linkUrl": "",
+      "long": "고려 공민왕 시대를 모티브로, 왕권을 강화하려는 왕과 왕이 총애하는 호위무사 홍림, 원나라 출신 왕후 사이에 벌어지는 사랑과 배신을 그린 시대극입니다. 유하 감독의 작품으로 조인성·주진모·송지효가 주연을 맡았습니다.",
+      "poster": "assets/movie-frozen-flower-2008.jpg",
+      "releaseDate": "2008.12.30",
+      "runtime": "133분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "epic"
+      ],
+      "subtitle": "A Frozen Flower",
+      "title": "쌍화점"
     }
   ],
   "actors": [
