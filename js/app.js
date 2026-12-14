@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612144600';
+  const SCENEUP_BUILD = '202612144700';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -457,6 +457,15 @@
     '인증번호 다시 받기':['Resend code','認証番号を再送'],
     '로그인하러 가기':['Go to login','ログインへ'],
     '인증번호 받고 가입하기':['Get a code and sign up','認証番号を受け取って登録'],
+    '인증번호 보내기':['Send verification code','認証番号を送信'],
+    '인증 확인':['Verify','認証する'],
+    '이메일 다시 입력하기':['Re-enter email','メールを入力し直す'],
+    '입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 다음 단계로 넘어갈 수 있어요.':['We will email you a verification code. Enter it correctly to continue.','入力したメールに認証番号を送ります。正しく入力すると次へ進めます。'],
+    '인증번호를 보냈어요. 메일함을 확인해주세요. 메일이 안 보이면 스팸 메일함도 확인해주세요.':['Code sent. Check your inbox — and your spam folder if you do not see it.','認証番号を送信しました。受信箱を確認してください。見当たらない場合は迷惑メールも確認してください。'],
+    '✓ 이메일 인증이 완료됐어요. 다음 단계로 넘어가세요.':['✓ Email verified. Continue to the next step.','✓ メール認証が完了しました。次へ進んでください。'],
+    '이메일 인증을 먼저 완료해주세요.':['Please verify your email first.','先にメール認証を完了してください。'],
+    '가입 완료하기':['Finish signing up','登録を完了する'],
+    '계정 정보를 입력하고 이메일 인증번호까지 확인해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.':['Enter your account details and verify your email. Next, you can set up your profile and pick shows you like.','アカウント情報を入力し、メール認証番号まで確認してください。次にプロフィールと好きな公演を選べます。'],
     '프로필 정보를 입력해주세요. 입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 다음 단계로 넘어가요.':['Enter your profile. We will email you a verification code; enter it correctly to continue.','プロフィールを入力してください。入力したメールに認証番号を送ります。正しく入力すると次へ進みます。'],
     '메일로 받은 6자리 인증번호를 입력해주세요.':['Enter the 6-digit code from your email.','メールで受け取った6桁の認証番号を入力してください。'],
     '인증번호가 맞지 않거나 만료됐어요.':['That code is incorrect or has expired.','認証番号が違うか、有効期限が切れています。'],
@@ -4690,6 +4699,28 @@
             <label class="form-field"><span>이메일 <em class="req">*</em></span>
               <input class="field" id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email">
               <small class="field-error" id="err-signupEmail"></small></label>
+            <div class="signup-email-verify" id="signupEmailVerify" hidden>
+              <div class="signup-email-verify-row">
+                <button class="btn btn-ghost btn-small" type="button" id="signupOtpSendBtn">인증번호 보내기</button>
+                <p class="field-hint" id="signupOtpHint">입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 다음 단계로 넘어갈 수 있어요.</p>
+              </div>
+              <div class="signup-otp-entry" id="signupOtpEntry" hidden>
+                <label class="form-field"><span>인증번호 <em class="req">*</em></span>
+                  <span class="signup-otp-row">
+                    <input class="field signup-otp-input" id="signupOtpCode" type="text" inputmode="numeric"
+                      autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000"
+                      aria-label="이메일 인증번호 6자리">
+                    <button class="btn btn-purple btn-small" type="button" id="signupOtpVerifyBtn">인증 확인</button>
+                  </span>
+                  <small class="field-error" id="err-signupOtpCode"></small></label>
+                <div class="signup-otp-sub">
+                  <button class="consent-view" type="button" id="signupOtpResendBtn">인증번호 다시 받기</button>
+                  <button class="consent-view" type="button" id="signupOtpEditBtn">이메일 다시 입력하기</button>
+                </div>
+                <p class="field-hint" id="signupOtpStatus"></p>
+              </div>
+              <p class="signup-otp-done" id="signupOtpDone" hidden>✓ 이메일 인증이 완료됐어요. 다음 단계로 넘어가세요.</p>
+            </div>
             <div class="auth-grid">
               <label class="form-field"><span>비밀번호 <em class="req">*</em></span>
                 <input class="field" id="signupPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password">
@@ -4834,6 +4865,9 @@
   }
   let authMode = 'login';
   let signupStep = 1;
+  // 계정 정보 단계 이메일 인증 상태. 인증번호를 보낸 이메일과 확인된 사용자만 보관합니다.
+  // (비밀번호는 보관하지 않습니다)
+  let signupOtpState = {email:'', sent:false, verified:false, user:null, attempts:0, busy:false};
   const TERMS_DOCS = {
     terms: {
       title:'씬업 이용약관', checkbox:'consentTerms',
@@ -4955,6 +4989,7 @@
       else el.value = '';
     });
     clearAuthErrors();
+    resetSignupOtp();
     syncConsentAll();
     syncGuardianBox();
     syncSignupMemberType();
@@ -5003,6 +5038,7 @@
     $$('input[name="signupMemberType"]').forEach(radio =>
       radio.addEventListener('change', syncSignupMemberType));
     syncSignupMemberType();
+    bindSignupOtp();
     $('#authBackBtn')?.addEventListener('click', () => { if (authMode === 'signup' && signupStep === 2) setSignupStep(1); });
     $$('#authForm input, #authForm select').forEach(el => el.addEventListener('input', () => {
       if (el.id) setFieldError(el.id, '');
@@ -5014,13 +5050,14 @@
     $('#authSignupStep2').hidden = step !== 2;
     $('#authBackBtn').hidden = step !== 2;
     $('#authSubmit').textContent = step === 1 ? '다음'
-      : dbAvailable() ? '인증번호 받고 가입하기' : '가입하고 취향 고르기';
+      : dbAvailable() ? '가입 완료하기' : '가입하고 취향 고르기';
     $('#authStepIndicator').innerHTML = stepIndicatorHTML(step);
     $('#authDesc').textContent = step === 1
-      ? '계정 정보를 입력해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.'
-      : dbAvailable()
-        ? '프로필 정보를 입력해주세요. 입력한 이메일로 인증번호를 보내드려요. 번호가 맞으면 다음 단계로 넘어가요.'
-        : '프로필 정보를 입력해주세요. 가입 후 좋아하는 공연·장르·배우를 고르면 맞춤 추천을 보여드려요.';
+      ? dbAvailable()
+        ? '계정 정보를 입력하고 이메일 인증번호까지 확인해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.'
+        : '계정 정보를 입력해주세요. 다음 단계에서 프로필과 좋아하는 공연을 고를 수 있어요.'
+      : '프로필 정보를 입력해주세요. 가입 후 좋아하는 공연·장르·배우를 고르면 맞춤 추천을 보여드려요.';
+    syncSignupOtpBox();
     syncGuardianBox();
     syncSignupMemberType();
     const first = step === 1 ? $('#signupName')
@@ -5369,6 +5406,190 @@
       return {ok:true};
     } catch (e) { return {ok:false, message: e?.message || '재발송에 실패했습니다.'}; }
   }
+  // 계정 정보 단계(1단계) 이메일 아래 인증번호 발송/입력/확인.
+  // 인증번호를 보내면 입력칸이 이메일 바로 아래에 뜨고, 번호가 맞아야
+  // 다음 단계(프로필)로 넘어갑니다. 발송은 signUp으로 이뤄지므로 이름·닉네임·
+  // 비밀번호까지 입력돼 있어야 하고, 보낸 뒤에는 이메일·비밀번호를 잠급니다
+  // (계정에 실제로 설정된 값과 폼 값이 어긋나지 않게).
+  function syncSignupOtpBox() {
+    const box = $('#signupEmailVerify');
+    if (!box) return;
+    box.hidden = !dbAvailable();
+    const {sent, verified} = signupOtpState;
+    $('#signupOtpSendBtn').hidden = sent || verified;
+    $('#signupOtpHint').hidden = sent || verified;
+    $('#signupOtpEntry').hidden = !(sent && !verified);
+    $('#signupOtpDone').hidden = !verified;
+    ['signupEmail','signupPassword','signupPasswordConfirm'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = sent || verified;
+    });
+  }
+  function resetSignupOtp() {
+    signupOtpState = {email:'', sent:false, verified:false, user:null, attempts:0, busy:false};
+    const code = $('#signupOtpCode');
+    if (code) code.value = '';
+    const status = $('#signupOtpStatus');
+    if (status) status.textContent = '';
+    setFieldError('signupOtpCode', '');
+    const verifyBtn = $('#signupOtpVerifyBtn');
+    if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.textContent = '인증 확인'; }
+    const sendBtn = $('#signupOtpSendBtn');
+    if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = '인증번호 보내기'; }
+    syncSignupOtpBox();
+  }
+  function tickSignupOtpResend() {
+    const btn = $('#signupOtpResendBtn');
+    if (!btn || !signupOtpState.sent || signupOtpState.verified) return;
+    const left = Math.ceil((resendCooldownUntil - Date.now()) / 1000);
+    if (left > 0) {
+      btn.disabled = true;
+      btn.textContent = `인증번호 다시 받기 (${left}초 후)`;
+      setTimeout(tickSignupOtpResend, 1000);
+    } else {
+      btn.disabled = false;
+      btn.textContent = '인증번호 다시 받기';
+    }
+  }
+  async function sendSignupOtp() {
+    if (signupOtpState.busy || signupOtpState.verified) return;
+    const step1 = validateSignupStep1();
+    if (!step1) return;
+    const sendBtn = $('#signupOtpSendBtn');
+    signupOtpState.busy = true;
+    sendBtn.disabled = true; sendBtn.textContent = '보내는 중…';
+    applyAutoLoginChoice(false);
+    const result = await DB.signUp(step1.email, step1.password, {
+      name: step1.name, nickname: step1.nickname, member_type: step1.memberType
+    }, {emailRedirectTo: emailRedirectUrl()});
+    signupOtpState.busy = false;
+    sendBtn.disabled = false; sendBtn.textContent = '인증번호 보내기';
+    if (result.error) {
+      const msg = String(result.error?.message || '');
+      if (result.offline) toast('서버 연결이 불안정해 인증번호를 보내지 못했습니다. 잠시 후 다시 시도해주세요.');
+      else if (/already|registered|exists/i.test(msg)) setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.');
+      else if (/password/i.test(msg)) setFieldError('signupPassword', '비밀번호 조건을 확인해주세요. (8자 이상, 영문+숫자)');
+      else if (/rate|too many|seconds/i.test(msg)) toast('잠시 후 다시 시도해주세요. 인증번호는 짧은 시간에 여러 번 보낼 수 없어요.');
+      else toast('인증번호 발송에 실패했습니다. 잠시 후 다시 시도해주세요.');
+      return;
+    }
+    if (result.user && Array.isArray(result.user.identities) && result.user.identities.length === 0) {
+      // 이미 인증까지 마친 이메일: 열거 방지용 빈 identities, 메일은 발송되지 않습니다.
+      setFieldError('signupEmail', '이미 가입된 이메일입니다. 로그인해주세요.');
+      return;
+    }
+    signupOtpState.email = step1.email;
+    signupOtpState.attempts = 0;
+    if (result.session && result.user) {
+      // Confirm email이 꺼진 설정에서는 세션이 바로 생기므로 인증 완료로 봅니다.
+      signupOtpState.sent = true;
+      signupOtpState.verified = true;
+      signupOtpState.user = result.user;
+      syncSignupOtpBox();
+      toast('이메일 인증이 완료됐어요.');
+      $('#authSubmit')?.focus();
+      return;
+    }
+    signupOtpState.sent = true;
+    signupOtpState.verified = false;
+    signupOtpState.user = null;
+    resendCooldownUntil = Math.max(resendCooldownUntil, Date.now() + 60 * 1000);
+    syncSignupOtpBox();
+    $('#signupOtpStatus').textContent = '인증번호를 보냈어요. 메일함을 확인해주세요. 메일이 안 보이면 스팸 메일함도 확인해주세요.';
+    tickSignupOtpResend();
+    setTimeout(() => $('#signupOtpCode')?.focus(), 50);
+  }
+  async function resendSignupOtp() {
+    if (signupOtpState.busy || !signupOtpState.sent || signupOtpState.verified) return;
+    if (Date.now() < resendCooldownUntil) return;
+    const btn = $('#signupOtpResendBtn');
+    signupOtpState.busy = true;
+    btn.disabled = true; btn.textContent = '보내는 중…';
+    const result = await resendVerificationEmail(signupOtpState.email);
+    signupOtpState.busy = false;
+    if (result.ok) {
+      signupOtpState.attempts = 0;
+      const verifyBtn = $('#signupOtpVerifyBtn');
+      verifyBtn.disabled = false; verifyBtn.textContent = '인증 확인';
+      const code = $('#signupOtpCode');
+      code.value = ''; code.focus();
+      setFieldError('signupOtpCode', '');
+      $('#signupOtpStatus').textContent = '새 인증번호를 보냈습니다. 메일함을 확인해주세요.';
+      resendCooldownUntil = Date.now() + 60 * 1000;
+      toast('새 인증번호를 보냈습니다. 메일함을 확인해주세요.');
+    } else {
+      $('#signupOtpStatus').textContent = /rate|too many|seconds/i.test(result.message || '')
+        ? '잠시 후 다시 시도해주세요. 인증번호는 짧은 시간에 여러 번 보낼 수 없어요.'
+        : '인증번호 재발송에 실패했습니다. 이메일 주소를 확인하고 다시 시도해주세요.';
+      resendCooldownUntil = Date.now() + 10 * 1000;
+    }
+    tickSignupOtpResend();
+  }
+  async function verifySignupOtpInline() {
+    if (signupOtpState.busy || !signupOtpState.sent || signupOtpState.verified) return;
+    const codeInput = $('#signupOtpCode');
+    const code = codeInput.value.replace(/\D/g, '');
+    if (code.length !== 6) {
+      setFieldError('signupOtpCode', '메일로 받은 6자리 인증번호를 입력해주세요.');
+      codeInput.focus();
+      return;
+    }
+    const verifyBtn = $('#signupOtpVerifyBtn');
+    signupOtpState.busy = true;
+    verifyBtn.disabled = true; verifyBtn.textContent = '확인 중…';
+    const result = DB.verifySignupOtp
+      ? await DB.verifySignupOtp(signupOtpState.email, code)
+      : {user: null, session: null, error: new Error('verify unavailable'), offline: false};
+    signupOtpState.busy = false;
+    if (!result.error && result.user && result.session) {
+      signupOtpState.verified = true;
+      signupOtpState.user = result.user;
+      setFieldError('signupOtpCode', '');
+      syncSignupOtpBox();
+      toast('이메일 인증이 완료됐어요.');
+      $('#authSubmit')?.focus();
+      return;
+    }
+    signupOtpState.attempts += 1;
+    verifyBtn.textContent = '인증 확인';
+    const msg = String(result.error?.message || '');
+    if (result.offline) {
+      $('#signupOtpStatus').textContent = '서버 연결이 불안정해 인증번호를 확인하지 못했습니다. 잠시 후 다시 시도해주세요.';
+      verifyBtn.disabled = false;
+    } else if (/rate|too many/i.test(msg)) {
+      $('#signupOtpStatus').textContent = '인증 시도가 많아 잠시 막혔어요. 조금 기다렸다가 다시 시도해주세요.';
+      verifyBtn.disabled = false;
+    } else if (signupOtpState.attempts >= 5) {
+      setFieldError('signupOtpCode', '인증번호가 맞지 않거나 만료됐어요.');
+      $('#signupOtpStatus').textContent = '시도가 많아 이 번호로는 더 확인할 수 없어요. 인증번호를 다시 받아주세요.';
+      verifyBtn.disabled = true;
+    } else {
+      setFieldError('signupOtpCode',
+        `인증번호가 맞지 않거나 만료됐어요. 메일의 숫자를 다시 확인해주세요. (${signupOtpState.attempts}/5회)`);
+      verifyBtn.disabled = false;
+      codeInput.select();
+    }
+  }
+  function bindSignupOtp() {
+    $('#signupOtpSendBtn')?.addEventListener('click', sendSignupOtp);
+    $('#signupOtpResendBtn')?.addEventListener('click', resendSignupOtp);
+    $('#signupOtpVerifyBtn')?.addEventListener('click', verifySignupOtpInline);
+    $('#signupOtpEditBtn')?.addEventListener('click', () => {
+      // 이메일·비밀번호를 고쳐 다시 보낼 수 있게 잠금을 풀고 인증 상태를 비웁니다.
+      resetSignupOtp();
+      $('#signupEmail')?.focus();
+    });
+    const codeInput = $('#signupOtpCode');
+    codeInput?.addEventListener('input', () => {
+      codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
+      setFieldError('signupOtpCode', '');
+      if (codeInput.value.length === 6 && !$('#signupOtpVerifyBtn').disabled) verifySignupOtpInline();
+    });
+    codeInput?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); verifySignupOtpInline(); }
+    });
+    syncSignupOtpBox();
+  }
   // 가입 인증번호 입력 화면. signUp/resend로 발송된 6자리 코드를
   // verifyOtp(type:'signup')로 확인해야 다음 단계(온보딩·취향)로 넘어갑니다.
   // options.onVerified(user): 인증 성공 후 실행할 다음 단계.
@@ -5516,12 +5737,36 @@
     setTimeout(() => codeInput.focus(), 50);
   }
 
+  // 1단계에서 이메일 인증을 마친 경우, 2단계 프로필 정보를 DB 프로필 행에 채웁니다.
+  // (인증 시점에 이미 세션이 생겨 프로필 행이 이름·닉네임만으로 만들어져 있을 수 있습니다)
+  async function saveSignupProfileStep2(userId, step1, step2) {
+    if (!userId || !dbAvailable()) return;
+    const patch = {
+      name: step1.name, nickname: step1.nickname,
+      birthdate: step2.birthdate || null, gender: step2.gender, phone: step2.phone,
+      region: step2.region, interests: step2.interestTypes,
+      marketing_agree: step2.marketingConsent,
+      member_type: step2.memberType,
+      company_name: step2.companyName, company_contact_name: step2.companyContactName,
+      company_phone: step2.companyPhone, company_email: step2.companyEmail,
+      company_website: step2.companyWebsite, company_intro: step2.companyIntro,
+      producer_status: step2.producerStatus || null
+    };
+    if (await DB.updateProfile(userId, patch)) return;
+    // 제작사 컬럼(schema-producer.sql) 실행 전이면 기본 컬럼만으로 다시 시도합니다.
+    const basic = {...patch};
+    ['member_type','company_name','company_contact_name','company_phone',
+      'company_email','company_website','company_intro','producer_status'].forEach(k => delete basic[k]);
+    await DB.updateProfile(userId, basic);
+  }
+
   // DB 가입 완료 후 다음 단계: 프로필 미러링 → 환영 → 온보딩·취향 선택.
   // 인증번호 확인 성공 시와, Confirm email이 꺼져 세션이 바로 생긴 경우 모두 씁니다.
-  async function completeDbSignup(step1, step2, authUser) {
+  async function completeDbSignup(step1, step2, authUser, options = {}) {
     initializeNewMemberRecords(step1.email);
     const account = await afterDbLogin(authUser, {
       remember: false,
+      force: !!options.forceSync,
       fallback: {name: step1.name, nickname: step1.nickname, email: step1.email,
         birthdate: step2.birthdate, gender: step2.gender, phone: step2.phone,
         region: step2.region, interestTypes: step2.interestTypes,
@@ -5556,7 +5801,20 @@
     const setBusy = busy => { if (submitBtn) submitBtn.disabled = busy; };
     if (authMode === 'signup') {
       if (signupStep === 1) {
-        if (validateSignupStep1()) setSignupStep(2);
+        const step1 = validateSignupStep1();
+        if (!step1) return;
+        // 이메일 인증번호가 맞아야 다음 단계(프로필)로 넘어갑니다.
+        if (dbAvailable() && !(signupOtpState.verified && signupOtpState.email === step1.email)) {
+          if (signupOtpState.sent && signupOtpState.email === step1.email) {
+            setFieldError('signupOtpCode', '메일로 받은 6자리 인증번호를 입력해주세요.');
+            $('#signupOtpCode')?.focus();
+          } else {
+            toast('이메일 인증을 먼저 완료해주세요.');
+            $('#signupOtpSendBtn')?.focus();
+          }
+          return;
+        }
+        setSignupStep(2);
         return;
       }
       const step1 = validateSignupStep1();
@@ -5577,6 +5835,16 @@
         if (asked) return;
       }
       if (dbAvailable()) {
+        // 1단계에서 이메일 인증까지 마친 경우: 다시 가입하지 않고
+        // 프로필 정보만 저장한 뒤 온보딩·취향 단계로 넘어갑니다.
+        if (signupOtpState.verified && signupOtpState.user
+            && signupOtpState.email === step1.email) {
+          setBusy(true);
+          await saveSignupProfileStep2(signupOtpState.user.id, step1, step2);
+          setBusy(false);
+          await completeDbSignup(step1, step2, signupOtpState.user, {forceSync: true});
+          return;
+        }
         const prevAutoLogin = storage.get('autoLogin', null);
         applyAutoLoginChoice(false);
         setBusy(true);
