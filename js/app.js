@@ -3646,6 +3646,29 @@
     splash.setAttribute('role', 'presentation');
     splash.setAttribute('aria-hidden', 'true');
     splash.innerHTML = `<div class="splash-glow" aria-hidden="true"></div>
+      <div class="splash-runway" aria-hidden="true"><div class="splash-runway-line"></div></div>
+      <div class="splash-plane" aria-hidden="true">
+        <svg viewBox="0 0 340 150" width="100%">
+          <defs><linearGradient id="splashPlaneBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d2f2"/>
+          </linearGradient></defs>
+          <path d="M292 34 L322 12 Q330 6 328 20 L322 62 L296 66 Z" fill="#7c3aed"/>
+          <path d="M18 92 Q16 72 52 66 L238 52 Q300 48 322 62 Q330 68 320 76 Q296 92 226 96 L64 102 Q26 104 18 92 Z" fill="url(#splashPlaneBody)"/>
+          <path d="M52 66 L238 52 Q292 49 316 60 L318 66 Q240 62 66 74 Q40 76 34 84 Q36 70 52 66 Z" fill="#8b5cf6" opacity=".9"/>
+          <path d="M150 94 L196 138 Q204 146 190 146 L150 146 Q142 146 140 136 L132 98 Z" fill="#6d28d9"/>
+          <path d="M288 88 L318 112 Q324 118 314 118 L286 116 Q280 116 278 108 L276 92 Z" fill="#7c3aed"/>
+          <ellipse cx="176" cy="112" rx="17" ry="10" fill="#3b2a63"/>
+          <circle cx="52" cy="80" r="4" fill="#241547"/>
+          <g fill="#6d28d9">
+            <circle cx="86" cy="76" r="4.2"/><circle cx="108" cy="75" r="4.2"/>
+            <circle cx="130" cy="74" r="4.2"/><circle cx="152" cy="73" r="4.2"/>
+            <circle cx="174" cy="72" r="4.2"/><circle cx="196" cy="71" r="4.2"/>
+            <circle cx="218" cy="70" r="4.2"/><circle cx="240" cy="69.1" r="4.2"/>
+            <circle cx="262" cy="68.1" r="4.2"/>
+          </g>
+          <text x="96" y="96" font-size="13" font-weight="900" letter-spacing="3" fill="#6d28d9">SCENE UP</text>
+        </svg>
+      </div>
       <div class="splash-logo">scene <span>up</span></div>
       <p class="splash-tagline">공연과 배우, 그리고 당신의 취향을 연결합니다</p>`;
     document.body.appendChild(splash);
