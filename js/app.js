@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612143700';
+  const SCENEUP_BUILD = '202612143800';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -362,6 +362,12 @@
     '찜한 작품':['Saved shows','保存した作品'], '최애 배우':['Favorite actors','お気に入り俳優'],
     '예매 내역':['Bookings','予約履歴'], '관람 기록':['Viewing history','観覧記録'],
     '외부 예매 기록':['External bookings','外部予約記録'], '내가 남긴 후기':['My reviews','私のレビュー'], '알림함':['Notifications','通知ボックス'],
+    '씬업 예매 내역':['Scene up bookings','scene up予約履歴'], '예약 취소':['Cancel booking','予約をキャンセル'],
+    '입금 대기':['Awaiting payment','入金待ち'], '예약 완료':['Booking confirmed','予約完了'], '취소됨':['Cancelled','キャンセル済み'],
+    '미지정':['Not assigned','未指定'], '미입력':['Not entered','未入力'],
+    '취소된 예매예요.':['This booking was cancelled.','キャンセルされた予約です。'],
+    '제작사가 입금을 확인하면 예약이 확정돼요.':['Your booking is confirmed once the producer verifies your payment.','制作会社が入金を確認すると予約が確定します。'],
+    '예약이 확정됐어요.':['Your booking is confirmed.','予約が確定しました。'],
     '포인트 · 쿠폰':['Points · Coupons','ポイント・クーポン'], '보유 포인트':['Points','保有ポイント'], '보유 쿠폰':['Coupons','保有クーポン'],
     '후원 내역':['Donations','応援履歴'], '내가 보낸 후원':['Donations sent','送った応援'], '내가 받은 후원':['Donations received','受け取った応援'],
     '인스타 스토리용 이미지':['Instagram Story image','Instagramストーリー用画像'],
@@ -1353,6 +1359,37 @@
     storage.set('personalByOwner', byOwner);
     return true;
   }
+  // 배우 본인 확인 신청(생년월일·이메일 포함)·문의·로컬 댓글·후원 계좌처럼
+  // 민감한 로컬 기록은 탈퇴·관리자 삭제·같은 이메일 재가입 때 남기지 않습니다.
+  function dropLocalMemberPrivateRows(normalizedEmail, id = '') {
+    const mineEmail = v => String(v || '').trim().toLowerCase() === normalizedEmail;
+    const mineId = r => !!id && (r?.userId === id || r?.user_id === id);
+    const dropRows = (key, match) => {
+      const rows = storage.get(key, []);
+      if (Array.isArray(rows)) storage.set(key, rows.filter(row => !match(row)));
+    };
+    dropRows('actorClaims', r => mineEmail(r?.ownerEmail || r?.owner_email) || mineId(r));
+    dropRows('inquiries', r => mineEmail(r?.email) || mineId(r));
+    dropRows('workComments', r => mineEmail(r?.email) || mineId(r));
+    const dismissed = storage.get('actorClaimDismissed', {});
+    if (dismissed && typeof dismissed === 'object' && !Array.isArray(dismissed)) {
+      delete dismissed[normalizedEmail];
+      storage.set('actorClaimDismissed', dismissed);
+    }
+    const pending = storage.get('pendingActorClaim', null);
+    if (pending && mineEmail(pending.email)) storage.remove('pendingActorClaim');
+    const donationAccounts = storage.get('donationAccounts', {});
+    if (donationAccounts && typeof donationAccounts === 'object' && !Array.isArray(donationAccounts)) {
+      Object.keys(donationAccounts).forEach(key => {
+        const a = donationAccounts[key];
+        if (mineEmail(a?.ownerEmail || a?.owner_email)
+            || (!!id && (a?.ownerUserId === id || a?.owner_user_id === id))) {
+          delete donationAccounts[key];
+        }
+      });
+      storage.set('donationAccounts', donationAccounts);
+    }
+  }
   // 새 회원은 같은 브라우저·같은 이메일로 남아 있던 로컬 기록을 물려받지 않습니다.
   // 가입 성공 직후(DB 동기화 전)에 호출해 마이페이지를 빈 상태로 시작하게 합니다.
   function initializeNewMemberRecords(email) {
@@ -1403,6 +1440,7 @@
       storage.set('donations', localDonationRows.filter(d =>
         String(d?.donorEmail || d?.donor_email || '').trim().toLowerCase() !== normalizedEmail));
     }
+    dropLocalMemberPrivateRows(normalizedEmail);
   }
   // 관리자 회원 삭제 기록: 서버 프로필만 지우면 로그인 계정(auth)이 남아 있어
   // 그 회원이 다시 로그인할 때 프로필이 자동으로 되살아났습니다.
@@ -1472,6 +1510,7 @@
     dropRows('notifications', row =>
       String(row?.targetId || '').trim().toLowerCase() === normalized
       || (!!id && row?.targetId === id));
+    dropLocalMemberPrivateRows(normalized, id);
     try {
       if (Array.isArray(dbActorsCache)) {
         dbActorsCache = dbActorsCache.filter(a =>
@@ -2124,6 +2163,74 @@
   const bookingPaymentLabel = m => m === 'onsite' ? '현장 결제' : '계좌이체';
   const bookingWhenText = b => [String(b.performance_date || '').replaceAll('-', '.'),
     b.performance_time].filter(Boolean).join(' ');
+  // 예매 탑승권: 관람 기록 탑승권(boardingTicketHTML)과 같은 디자인에
+  // 실제 예매 정보(공연·날짜·회차·인원·예매자·금액·상태)를 채워 보여줍니다.
+  // 좌석은 씬업 예매에서 지정하지 않으므로 지어내지 않고 "미지정"으로 적습니다.
+  function bookingTicketHTML(b, showHint) {
+    const work = showHint || workById(b.show_application_id) || null;
+    const title = b.show_title || work?.title || '공연';
+    const pseudo = {id: b.show_application_id || b.id, title,
+      genre: work?.genre || 'drama', type: work?.type || '공연',
+      genreLabel: work?.genreLabel || '', poster: work?.poster || '',
+      venue: work?.venue || ''};
+    const theme = ticketTheme(pseudo);
+    const code = ticketCodeOf({id: b.id}, pseudo);
+    const bars = Array.from({length:40}, (_,i) => {
+      const seed = code.charCodeAt(i % code.length) + i * 7;
+      return `<i style="width:${1 + (seed % 4)}px;opacity:${.6 + (seed % 5) / 12}"></i>`;
+    }).join('');
+    const dateText = String(b.performance_date || '').replaceAll('-', '.');
+    const dm = String(b.performance_date || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const weekday = dm ? ` (${'일월화수목금토'[new Date(+dm[1], +dm[2] - 1, +dm[3]).getDay()]})` : '';
+    const timeText = b.performance_time || '미입력';
+    const passenger = b.member_name || getUser()?.nickname || getUser()?.name || 'SCENE UP MEMBER';
+    const amountText = money(b.total_amount) || '무료';
+    const statusText = bookingStatusLabel(b.status);
+    const note = b.status === 'cancelled' ? '취소된 예매예요.'
+      : b.status === 'pending_payment' ? '제작사가 입금을 확인하면 예약이 확정돼요.'
+      : b.payment_method === 'onsite' ? `예약이 확정됐어요. 공연 당일 현장에서 ${amountText}을 결제해주세요.`
+      : '예약이 확정됐어요.';
+    const field = (label, value) =>
+      `<div class="ticket-field"><span>${label}</span><strong>${esc(value)}</strong></div>`;
+    return `<article class="boarding-ticket booking-ticket${b.status === 'cancelled' ? ' booking-ticket-cancelled' : ''} ticket-genre-${esc(pseudo.genre)} ticket-motif-${esc(theme.motif)}" aria-label="${esc(title)} 예매 탑승권, ${esc(statusText)}" style="--ticket-theme:${esc(theme.theme)};--ticket-accent:${esc(theme.accent)}">
+      <div class="ticket-topbar">
+        <span class="ticket-airline"><strong>SCENE UP</strong><small>BOARDING PASS · 예매 탑승권</small></span>
+        <span class="ticket-flight">${esc(ticketFlightNo({id: b.id}, pseudo))}</span>
+        <span class="ticket-motif-mark" aria-hidden="true">${ticketMotifHTML(theme)}</span>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-main">
+          ${pseudo.poster ? `<img class="ticket-poster" loading="lazy" decoding="async" src="${esc(pseudo.poster)}" alt="">` : `<span class="ticket-poster ticket-poster-empty">${ticketMotifHTML(theme)}</span>`}
+          <div class="ticket-info">
+            <span class="ticket-dest-label">DESTINATION · 공연</span>
+            <h3>${esc(title)}</h3>
+            <p class="ticket-route">일상 <span aria-hidden="true">✈</span> ${esc(theme.label)}
+              ${work ? `<span class="ticket-genre-chip">${esc(pseudo.type)} · ${esc(pseudo.genreLabel || theme.genre.name)}</span>` : ''}
+              <span class="badge booking-status-${esc(b.status)}">${esc(statusText)}</span></p>
+            <p class="ticket-comment">${esc(note)}</p>
+            <div class="ticket-fields">
+              ${field('Passenger · 예매자', passenger)}
+              ${field('Date · 관람일', dateText ? dateText + weekday : '-')}
+              ${field('Time · 회차 시간', timeText)}
+              ${field('Gate · 공연장', pseudo.venue || '-')}
+              ${field('Passengers · 인원', `${b.quantity}매`)}
+              ${field('Seat · 좌석', '미지정')}
+            </div>
+          </div>
+        </div>
+        <aside class="ticket-stub">
+          <span class="ticket-scissors" aria-hidden="true">✂</span>
+          <span class="ticket-stub-label">STUB · 예매 보관용</span>
+          <strong class="ticket-stub-title">${esc(title)}</strong>
+          <div class="ticket-stub-field"><span>Date · Time</span><strong>${esc(dateText || '-')} · ${esc(timeText)}</strong></div>
+          <div class="ticket-stub-field"><span>Passengers · Fare</span><strong>${esc(b.quantity)}매 · ${esc(amountText)}</strong></div>
+          <div class="ticket-stub-field"><span>Payment · 결제</span><strong>${esc(bookingPaymentLabel(b.payment_method))} · ${esc(statusText)}</strong></div>
+          <div class="ticket-barcode" aria-hidden="true">${bars}</div>
+          <div class="ticket-code">${esc(code.split('').join(' '))}</div>
+        </aside>
+      </div>
+    </article>`;
+  }
   async function loadMyBookings() {
     const user = getUser();
     if (!user || !dbLoggedIn() || !DB.client) {
@@ -2159,23 +2266,15 @@
       <p class="panel-note">씬업 페이지에서 신청한 공연 예약입니다. 계좌이체는 제작사 계좌로 직접 입금하고, 제작사가 입금을 확인하면 예약이 확정돼요. 아래 외부 예매 기록과는 별개예요.</p>
       ${myBookingsUnavailable && !list.length
         ? '<div class="empty-state"><p>씬업 예매 내역을 불러오지 못했어요. 잠시 후 새로고침해주세요.</p></div>'
-        : list.length ? list.map(b => {
-          const work = workById(b.show_application_id);
-          return `<div class="list-item booking-item"><div class="list-main">
-            ${work?.poster ? `<img class="thumb" loading="lazy" decoding="async" src="${esc(work.poster)}" alt="">` : ''}
-            <div><span class="badge booking-status-${esc(b.status)}">${esc(bookingStatusLabel(b.status))}</span>
-            <h3 style="margin-top:8px">${esc(b.show_title || work?.title || '공연')}</h3>
-            <p>${esc(bookingWhenText(b))} · ${esc(b.quantity)}매 · ${esc(money(b.total_amount) || '무료')} · ${esc(bookingPaymentLabel(b.payment_method))}</p>
+        : list.length ? `<div class="ticket-list booking-ticket-list">${list.map(b => `
+          <div class="booking-ticket-wrap">
+            ${bookingTicketHTML(b)}
             ${b.status === 'pending_payment' && b.payment_method === 'bank_transfer'
               ? `<p class="booking-account">입금 계좌: ${esc(b.bank_name)} ${esc(b.account_number)} (예금주 ${esc(b.account_holder)})<br>
                  입금자명 ${esc(b.depositor_name || b.member_name)} · 제작사가 입금을 확인하면 예약이 확정돼요.</p>` : ''}
-            ${b.status === 'confirmed' && b.payment_method === 'onsite'
-              ? `<p>공연 당일 현장에서 ${esc(money(b.total_amount) || '무료')}을 결제해주세요.</p>` : ''}
-            </div></div>
             ${b.status !== 'cancelled'
-              ? `<button class="btn btn-small btn-danger" type="button" data-booking-cancel="${esc(b.id)}">예약 취소</button>` : ''}
-          </div>`;
-        }).join('')
+              ? `<div class="booking-ticket-actions"><button class="btn btn-small btn-danger" type="button" data-booking-cancel="${esc(b.id)}">예약 취소</button></div>` : ''}
+          </div>`).join('')}</div>`
         : '<div class="empty-state"><p>아직 씬업에서 예매한 공연이 없어요.<br>예매 가능한 공연 상세에서 "예매하기"를 눌러보세요.</p></div>'}
     </section>`;
   }
@@ -2361,7 +2460,7 @@
           <span class="complete-icon" aria-hidden="true">🎟</span>
           <p class="eyebrow">Scene Up Booking</p>
           <h2>${confirmed ? '예매가 성공적으로 완료되었어요' : '예매 신청이 완료됐어요'}</h2>
-          <p class="muted">${esc(b.show_title || show.title)} · ${esc(bookingWhenText(b))} · ${esc(b.quantity)}매 · ${esc(money(b.total_amount) || '무료')}</p>
+          ${bookingTicketHTML(b, show)}
           ${!confirmed && b.payment_method === 'bank_transfer' ? `<div class="donation-summary">
             <div><span>입금 계좌</span><strong>${esc(b.bank_name)} ${esc(b.account_number)}</strong></div>
             <div><span>예금주</span><strong>${esc(b.account_holder)}</strong></div>
@@ -5853,6 +5952,20 @@
   // 후기·문의 도배 방지(댓글 가드와 같은 방식): 연속 등록 쿨다운 + 같은 내용 중복 차단.
   // 새로고침으로 우회되지 않게 sessionStorage에 마지막 등록을 남깁니다.
   // 반환값이 있으면 그 문구를 보여주고 등록을 막습니다.
+  // 도배 방지 지문은 원문(후기·문의·글 본문)을 sessionStorage에 남기지 않게
+  // 해시(cyrb53)만 저장합니다. 같은 내용인지는 해시로만 비교합니다.
+  function guardFingerprintHash(text) {
+    const str = String(text || '');
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return `${(h2 >>> 0).toString(16)}-${(h1 >>> 0).toString(16)}-${str.length}`;
+  }
   function submitGuardBlock(key, cooldownMs, duplicateMs, fingerprint, label) {
     let guard = null;
     try { guard = JSON.parse(sessionStorage.getItem(`sceneup:${key}Guard`) || 'null'); } catch {}
@@ -5861,14 +5974,16 @@
     if (elapsed < cooldownMs) {
       return `${label}은(는) ${Math.ceil((cooldownMs - elapsed) / 1000)}초 뒤에 다시 남길 수 있어요.`;
     }
-    if (guard.fingerprint === fingerprint && elapsed < duplicateMs) {
+    // 옛 버전이 남긴 원문 지문도 한 번은 비교해 중복 차단을 유지합니다.
+    if ((guard.fingerprintHash === guardFingerprintHash(fingerprint)
+        || guard.fingerprint === fingerprint) && elapsed < duplicateMs) {
       return `같은 ${label}을(를) 연달아 남길 수 없어요.`;
     }
     return '';
   }
   function submitGuardRecord(key, fingerprint) {
     try { sessionStorage.setItem(`sceneup:${key}Guard`,
-      JSON.stringify({at: Date.now(), fingerprint})); } catch {}
+      JSON.stringify({at: Date.now(), fingerprintHash: guardFingerprintHash(fingerprint)})); } catch {}
   }
   const dbCommentsCache = {};   // workId -> 서버 댓글 배열
   const commentsDbState = {};   // workId -> 'ok' | 'unavailable'
@@ -6037,7 +6152,8 @@
         toast(`댓글은 ${Math.ceil((COMMENT_COOLDOWN_MS - (nowMs - guard.at)) / 1000)}초 뒤에 다시 남길 수 있어요.`);
         return;
       }
-      if (guard && guard.body === body && nowMs - guard.at < COMMENT_DUPLICATE_MS) {
+      if (guard && (guard.bodyHash === guardFingerprintHash(body) || guard.body === body)
+          && nowMs - guard.at < COMMENT_DUPLICATE_MS) {
         toast('같은 댓글을 연달아 남길 수 없어요.');
         return;
       }
@@ -6047,7 +6163,7 @@
       try {
         const {dbOk} = await submitComment(workId, body);
         try { sessionStorage.setItem('sceneup:commentGuard',
-          JSON.stringify({at: Date.now(), body})); } catch {}
+          JSON.stringify({at: Date.now(), bodyHash: guardFingerprintHash(body)})); } catch {}
         if (input) input.value = '';
         if (count) count.textContent = `0 / ${COMMENT_MAX}`;
         renderCommentList(section, workId);
@@ -12334,6 +12450,7 @@ ${parts}
       const verified = await verifyCurrentPassword(user.email, latestAccount, $('#deleteAccountPassword').value);
       if (!verified.ok) { $('#deleteAccountError').textContent = verified.message; return; }
       if (!confirm('정말 회원 탈퇴할까요? 회원 데이터가 삭제됩니다.')) return;
+      const myDbId = dbUserId() || user.id || '';
       if (dbLoggedIn()) {
         // 프로필 행만 지우면 로그인 계정이 남아 재로그인 시 되살아나므로,
         // 서버 계정까지 지우는 delete_my_account RPC를 먼저 씁니다.
@@ -12343,15 +12460,9 @@ ${parts}
         await DB.signOut();
         dbSyncedFor = '';
       }
-      delete latestAccounts[user.email]; storage.set('accounts', latestAccounts);
-      const allWallets = wallets(); delete allWallets[user.email]; storage.set('wallets', allWallets);
-      const personalAll = personalByOwner();
-      delete personalAll[`member:${String(user.email).trim().toLowerCase()}`];
-      storage.set('personalByOwner', personalAll);
-      const tastes = tastesAll(); delete tastes[user.email]; storage.set('tastes', tastes);
-      const searches = recentSearchesByOwner();
-      delete searches[`member:${String(user.email).trim().toLowerCase()}`];
-      storage.set('recentSearchesByOwner', searches);
+      // 계정·지갑·개인 기록·취향·검색뿐 아니라 배우 확인 신청(생년월일)·문의·
+      // 로컬 댓글·후원 계좌까지 이 브라우저에서 함께 지웁니다.
+      purgeLocalMemberRecords(user.email, myDbId);
       ['user','favorites','favoriteActors','reservations','reviews','watchedRecords','workViews','customActors','recentSearches']
         .forEach(key => storage.remove(key));
       try {
@@ -12364,7 +12475,12 @@ ${parts}
         staleKeys.forEach(key => localStorage.removeItem(key));
       } catch {}
       storage.set('autoLogin', false);
-      try { sessionStorage.removeItem('sceneup:user'); sessionStorage.removeItem('sceneup:sessionAlive'); } catch {}
+      try {
+        ['user', 'sessionAlive', 'commentGuard', 'reviewGuard', 'inquiryGuard',
+         'communityPostGuard', 'communityCommentGuard', 'communityReportGuard',
+         'groupPostGuard', 'groupCommentGuard']
+          .forEach(key => sessionStorage.removeItem(`sceneup:${key}`));
+      } catch {}
       toast('회원 탈퇴가 완료되었습니다.');
       location.href = 'index.html';
     });
@@ -15936,7 +16052,9 @@ ${parts}
       [/사진\s*(찍|촬영)|촬영\s*(돼|가능|금지)|녹음/, '대부분의 공연은 공연 중 사진·영상 촬영과 녹음이 금지돼 있어요. 커튼콜 때만 허용되는 경우도 있는데, 그건 작품마다 달라서 시작 전 안내 방송과 예매처 공지를 확인해줘요.'],
       [/음식|음료\s*반입|먹을\s*거\s*가져/, '객석 안 음식 반입은 대부분 제한되고, 뚜껑 있는 생수만 허용되는 경우가 많아요. 공연장마다 다르니 예매처나 공연장 안내를 확인해줘요.'],
       [/뮤지컬.*연극.*차이|연극.*뮤지컬.*차이/, '뮤지컬은 노래와 춤으로 이야기를 끌고 가는 공연이고, 연극은 대사와 연기 중심으로 이야기를 풀어요. 둘 다 무대 공연이라 배우의 호흡을 가까이서 느낄 수 있다는 건 같아요. 어느 쪽이 더 끌려요?'],
-      [/인터미션.*(뜻|뭐)|쉬는\s*시간.*뭐/, '인터미션은 공연 중간에 쉬는 시간이에요. 긴 공연은 보통 1부와 2부 사이에 15~20분 정도 쉬어요. 작품마다 있는지 없는지는 제가 찾아드릴 수 있어요.'],
+      [/인터미션.*(뜻|뭐|있어|있나요|있나|있음)|쉬는\s*시간.*(뭐|있어|있나요|있나)/, '인터미션은 공연 중간에 쉬는 시간이에요. 긴 공연은 보통 1부와 2부 사이에 15~20분 정도 쉬고, 짧은 공연은 없이 한 번에 가는 경우도 많아요. 작품 이름을 말해주면 그 작품에 인터미션이 있는지 바로 찾아드릴게요.'],
+      [/\d\s*층.*\d\s*층.*(나아|좋아|어디|비교)|\d\s*층이랑|\d\s*층이\s*나아|층.*어디가\s*나아/, '보통 1층은 배우 표정과 무대 가까움이 좋고, 2층은 무대 전체 그림과 안무 동선이 한눈에 들어와요. 표정 위주면 1층 중앙, 전체 연출 위주면 2층 앞쪽 중앙이 무난해요. 공연장마다 단차와 난간 시야가 달라서 예매처 좌석 배치도를 함께 확인해줘요.'],
+      [/통로\s*(자리|석|쪽)|복도\s*(자리|석)/, '통로 자리는 화장실이나 중간에 나가기 편하고 다리 공간이 조금 여유로운 대신, 옆으로 사람들이 지나다녀서 시야가 잠깐 가릴 수 있어요. 지연 입장이 걱정되거나 중간에 나갈 일이 있을 것 같으면 통로 쪽, 몰입이 중요하면 중앙 쪽이 무난해요.'],
       [/커튼콜.*(뜻|뭐)/, '커튼콜은 공연이 끝난 뒤 배우들이 무대에 나와 인사하는 시간이에요. 관객이 박수로 화답하는 순간이죠.'],
       [/프리뷰.*(뜻|뭐|기간)|프리뷰가\s*뭐/, '프리뷰는 정식 개막 전에 먼저 올리는 공연 기간이에요. 작품을 다듬는 단계라 보통 조금 저렴하고, 장면이나 연출이 바뀔 수도 있어요.'],
       [/막공.*(뜻|뭐)|마지막\s*공연.*(뜻|뭐)/, '막공은 그 시즌의 마지막 공연이에요. 배우들 인사가 길어지거나 특별한 이벤트가 있는 경우가 많아서 표가 빨리 나가는 편이에요. 작품 이름을 말해주면 막공 날짜도 찾아드릴게요.'],
@@ -16202,6 +16320,10 @@ ${parts}
     if (/^(몰라|글쎄|상관없어|상관\s*없어|아무렇게나|아무거나\s*좋아)/.test(q.replace(/\s/g, ''))) {
       return {text: '그럼 제가 골라볼게요. 요즘 많이 보는 작품부터 보여드릴게요. 끌리는 게 없으면 다른 장르로 바꿔줄게요.',
         cards: lightPicks(''), chips: ['더 보여줘', '다른 장르도 보여줘']};
+    }
+    if (/늦잠|늦게\s*일어났|알람.*못\s*들/.test(q)) {
+      return {text: '늦잠 자면 하루 시작부터 정신없죠. 일단 물 한 잔 마시고 천천히 챙겨요. 오늘 일정이 공연이면 시작 시간부터 같이 확인해볼까요?',
+        cards: [], chips: ['오늘 볼 수 있는 공연', '심심해']};
     }
     if (/배고파|배고프|허기/.test(q)) {
       return {text: '배고플 땐 밥부터 챙겨요. 다 먹고 나면 가볍게 볼 공연도 골라드릴게요.',
