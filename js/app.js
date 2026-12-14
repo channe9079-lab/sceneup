@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612142700';
+  const SCENEUP_BUILD = '202612142800';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -6275,9 +6275,11 @@
           // 포스터가 있는 작품은 연도 자리에 포스터 썸네일을 넣고 연도는 제목 옆으로 옮깁니다.
           // 포스터가 없거나 파일이 깨지면 기존 연도 표시가 그대로 보입니다.
           const poster = safeImageSrc(registeredWork?.poster);
-          const inner = `<span class="work-item-thumb"><span class="year">${esc(year || '')}</span>${poster
-              ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
-            <span class="work-item-main"><span class="title">${esc(title)}${poster && year
+          // 썸네일 크기를 인라인으로도 고정해 CSS가 늦게/옛 버전으로 와도
+          // 포스터 원본 크기가 옆 텍스트를 찌그러뜨리지 않게 합니다.
+          const inner = `<span class="work-item-thumb" style="position:relative;flex:none;width:42px;height:60px;max-width:42px;overflow:hidden;border-radius:9px"><span class="year">${esc(year || '')}</span>${poster
+              ? `<img src="${esc(poster)}" alt="" width="42" height="60" loading="lazy" decoding="async" style="width:42px;height:60px;max-width:42px;object-fit:cover;display:block" onerror="this.remove()">` : ''}</span>
+            <span class="work-item-main" style="flex:1 1 auto;min-width:0"><span class="title">${esc(title)}${poster && year
               ? ` <small class="work-item-year">${esc(year)}</small>` : ''}</span>
             ${part ? `<span class="part">${esc(part)}</span>` : ''}
             <span class="work-item-status">${registeredWork ? '작품 상세 보기' : '작품 정보 준비 중'}</span></span>
