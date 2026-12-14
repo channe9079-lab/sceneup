@@ -3765,5 +3765,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "secret-sunshine-2007": {
   "gallery": [{"src": "assets/gallery-secret-sunshine-2007-1.jpg", "caption": "차 안에서 신애와 운전하는 종찬이 앞을 바라보고, 아이 얼굴이 일부 보이는 장면."}, {"src": "assets/gallery-secret-sunshine-2007-2.jpg", "caption": "길가에서 가슴을 움켜쥐고 울음을 터뜨리는 신애 뒤로 종찬이 걱정스럽게 서 있는 장면."}, {"src": "assets/gallery-secret-sunshine-2007-3.jpg", "caption": "무늬 소파에 옆으로 누운 신애가 지친 얼굴로 카메라 쪽을 바라보는 장면."}]
+ },
+ "harbin-2024": {
+  "gallery": [{"src": "assets/gallery-harbin-2024-1.jpg", "caption": "안중근이 동지들과 함께 말을 타고 이동하는 장면."}, {"src": "assets/gallery-harbin-2024-2.jpg", "caption": "눈 내리는 골목에서 마차 곁을 지나는 독립군 일행의 장면."}, {"src": "assets/gallery-harbin-2024-3.jpg", "caption": "벽돌 벽 앞에 나란히 선 안중근과 동지들의 장면."}]
+ },
+ "shiri-1999": {
+  "gallery": [{"src": "assets/gallery-shiri-1999-1.jpg", "caption": "차량 곁에서 권총을 든 채 긴장한 표정으로 주변을 살피는 박무영의 장면."}, {"src": "assets/gallery-shiri-1999-2.jpg", "caption": "어둠 속에서 정면을 응시하는 이장길 요원의 클로즈업 장면."}, {"src": "assets/gallery-shiri-1999-3.jpg", "caption": "유중원과 박무영이 피투성이가 된 채 격렬하게 맞붙는 격투 장면."}]
+ },
+ "christmas-in-august-1998": {
+  "gallery": [{"src": "assets/gallery-christmas-in-august-1998-1.jpg", "caption": "다림과 정원이 가까이 앉아 서로를 바라보는 장면."}, {"src": "assets/gallery-christmas-in-august-1998-2.jpg", "caption": "벤치에 나란히 앉아 아이스크림을 먹는 정원과 다림의 장면."}, {"src": "assets/gallery-christmas-in-august-1998-3.jpg", "caption": "빨간 스쿠터를 함께 타고 거리를 달리는 정원과 다림의 장면."}]
+ },
+ "seopyeonje-1993": {
+  "gallery": [{"src": "assets/gallery-seopyeonje-1993-1.jpg", "caption": "시골길에서 소리를 하며 춤추는 송화와 북을 든 동호, 유봉이 함께 어우러지는 장면."}, {"src": "assets/gallery-seopyeonje-1993-2.jpg", "caption": "북을 곁에 두고 마루에 앉은 유봉과 송화가 나란히 있는 장면."}, {"src": "assets/gallery-seopyeonje-1993-3.jpg", "caption": "붉게 물든 가을 나무 아래에서 북장단에 맞춰 소리를 하는 장면."}]
  }
 };
