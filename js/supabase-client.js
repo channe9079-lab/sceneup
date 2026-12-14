@@ -208,20 +208,44 @@
           .order('created_at', { ascending: false });
       }, 'listApprovedActors');
     },
+// 본인·관리자 전체 조회(소유자 이메일·반려 사유 포함)는 RPC로만 합니다.
+    // 로그인 회원에게도 테이블 직접 조회로는 공개 컬럼만 열려 있어
+    // (schema-security-20261214-columns.sql), 남의 연락처를 API로
+    // 긁어갈 수 없습니다. RPC가 아직 없으면 기존 조회로 폴백합니다.
     listMyApplications: function (userId) {
-      return selectRows(function (c) {
-        return c.from('actor_applications').select('*').eq('user_id', userId)
-          .order('created_at', { ascending: false });
-      }, 'listMyApplications');
+      if (!client) return Promise.resolve(null);
+      return Promise.resolve(client.rpc('my_actor_applications')).then(function (res) {
+        if (!res.error) return res.data || [];
+        return selectRows(function (c) {
+          return c.from('actor_applications').select('*').eq('user_id', userId)
+            .order('created_at', { ascending: false });
+        }, 'listMyApplications');
+      }).catch(function () { return null; });
     },
     listAllApplications: function () {
-      return selectRows(function (c) {
-        return c.from('actor_applications').select('*')
-          .order('created_at', { ascending: false });
-      }, 'listAllApplications');
+      if (!client) return Promise.resolve(null);
+      return Promise.resolve(client.rpc('admin_actor_applications')).then(function (res) {
+        if (!res.error) return res.data || [];
+        return selectRows(function (c) {
+          return c.from('actor_applications').select('*')
+            .order('created_at', { ascending: false });
+        }, 'listAllApplications');
+      }).catch(function () { return null; });
     },
     insertApplication: function (row) {
-      return insertRow('actor_applications', row, 'insertApplication');
+      if (!client) return Promise.resolve(null);
+      // returning은 공개 컬럼만 받습니다(전체 컬럼 returning은 권한에서 막힘).
+      return Promise.resolve(client.from('actor_applications').insert(row)
+        .select('id,name,actor_type,school,department,grade,gender,birthdate,agency,fields,education,debut,body,intro,works,photo,status,created_at')
+        .single()).then(function (res) {
+        if (!res.error) return res.data;
+        if (res.error.code === '42501' || res.error.status === 401 || res.error.status === 403) {
+          return insertRow('actor_applications', row, 'insertApplication', false)
+            .then(function (saved) { return saved ? row : null; });
+        }
+        warn('insertApplication', res.error);
+        return null;
+      }).catch(function (e) { warn('insertApplication', e); return null; });
     },
     updateApplication: function (id, patch) {
       return updateRows('actor_applications', patch, 'id', id, 'updateApplication');
