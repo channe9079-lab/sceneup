@@ -19941,6 +19941,424 @@ window.SCENEUP_DATA = {
       "type": "연극",
       "venue": "소극장 혜화당",
       "year": 2026
+    },
+    {
+      "cast": [],
+      "date": "2026.11.06 ~ 2026.11.08",
+      "desc": "서울어텀페스타에서 소극장 플랫폼74 공연 예정인 연극이다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "bulgeun-jangmi-geomeun-sup-2026",
+      "long": "포스터에 서울어텀페스타 연극으로 표기된 작품이다. 2026년 11월 6일부터 11월 8일까지 소극장 플랫폼74에서 공연 예정이며 전석 20,000원이다.",
+      "poster": "assets/poster-bulgeun-jangmi-geomeun-sup-2026.jpg",
+      "price": 20000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "붉은 장미, 검은 숲",
+      "type": "연극",
+      "venue": "소극장 플랫폼74",
+      "year": 2026
+    },
+    {
+      "cast": [
+        "김민성",
+        "김한율",
+        "이정민",
+        "인수빈",
+        "이지윤",
+        "임연우",
+        "정영서",
+        "구슬기",
+        "문준혁",
+        "남창우"
+      ],
+      "date": "2026.08.20 ~ 2026.08.23",
+      "desc": "재개발로 사라져가는 포항 송도의 해송 숲과 옛 고택 해송재를 배경으로 한 연극이다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "haesong-ui-sigan-2026",
+      "long": "2002년 여름 포항 송도, 재개발로 사라져가는 해송 숲과 철거를 앞둔 옛 고택 해송재를 배경으로 한다. 떠나지 못한 사람들이 사라지는 것들의 마지막 여름을 함께 통과하는 이야기로 소개됐다. 2026년 8월 20일부터 8월 23일까지 소극장 플랫폼74에서 공연 예정이며 자유석 36,000원, 시야제한석 25,000원이다.",
+      "poster": "assets/poster-haesong-ui-sigan-2026.jpg",
+      "price": 36000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "해송의 시간",
+      "type": "연극",
+      "venue": "소극장 플랫폼74",
+      "year": 2026
+    },
+    {
+      "cast": [
+        "정성호",
+        "이유빈",
+        "윤지우",
+        "최은지"
+      ],
+      "date": "2025.08.01 ~ 2025.08.03",
+      "desc": "극단고개 제8회 정기공연으로 창조소극장에서 공연된 연극이다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "maeum-ui-miteogi-2025",
+      "long": "포스터에 제8회 극단고개 정기공연으로 표기된 연극이다. 2025년 8월 1일부터 8월 3일까지 창조소극장에서 공연됐으며 전석 15,000원이었다.",
+      "poster": "assets/poster-maeum-ui-miteogi-2025.jpg",
+      "price": 15000,
+      "producer": "극단고개",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "마음의 미터기",
+      "type": "연극",
+      "venue": "창조소극장",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.07.26 ~ 2025.07.27",
+      "desc": "창조소극장에서 공연된 연극으로, 포스터 문구는 '넌 무엇을 믿을 것이냐'이다.",
+      "genre": "horror",
+      "grade": "",
+      "id": "occult-dongari-2025",
+      "long": "CAREER HIGH ACTOR CREW 표기와 함께 소개된 연극이다. 2025년 7월 26일부터 7월 27일까지 창조소극장에서 공연됐으며 전석 33,000원이었다.",
+      "poster": "assets/poster-occult-dongari-2025.jpg",
+      "price": 33000,
+      "producer": "CAREER HIGH ACTOR CREW",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "오컬트 동아리",
+      "type": "연극",
+      "venue": "창조소극장",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.12.06 ~ 2025.12.07",
+      "desc": "동숭무대소극장에서 공연된 연극이다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "je18-gonghwaguk-2025",
+      "long": "2025년 12월 6일부터 12월 7일까지 동숭무대소극장에서 공연됐으며 전석 30,000원이었다. 포스터에 2025 인연 CHOICE로 표기됐다.",
+      "poster": "assets/poster-je18-gonghwaguk-2025.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "제18공화국",
+      "type": "연극",
+      "venue": "동숭무대소극장",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.10.08 ~ 2025.10.12",
+      "desc": "제8회 1번출구 연극제 공식 참가작으로 공간아울에서 공연된 연극이다.",
+      "genre": "fantasy",
+      "grade": "",
+      "id": "griefbot-2025",
+      "long": "제8회 1번출구 연극제 공식 참가작으로 소개된 연극이다. 2025년 10월 8일부터 10월 12일까지 공간아울에서 공연됐으며 전석 30,000원이었다.",
+      "poster": "assets/poster-griefbot-2025.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "그리프봇",
+      "type": "연극",
+      "venue": "공간아울",
+      "year": 2025
+    },
+    {
+      "cast": [
+        "황영선",
+        "허가연",
+        "최예나",
+        "문정현",
+        "김동원"
+      ],
+      "date": "2025.04.09 ~ 2025.04.13",
+      "desc": "제10회 단단페스티벌 참가작으로, 자살 유가족을 통해 남겨진 자들의 현실을 보여주는 연극이다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "jib-ui-saengjonjadeul-2025",
+      "long": "제10회 단단페스티벌 참가작 연극으로 소개됐다. 자살 유가족을 통해 남겨진 자들의 현실을 보여주는 작품이다. 2025년 4월 9일부터 4월 13일까지 소극장 혜화당에서 공연됐으며 전석 20,000원, 예술인 및 청년 15,000원이었다.",
+      "poster": "assets/poster-jib-ui-saengjonjadeul-2025.jpg",
+      "price": 20000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "집의 생존자들",
+      "type": "연극",
+      "venue": "소극장 혜화당",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.07.16 ~ 2025.07.27",
+      "desc": "공간아울에서 공연된 연극으로, 포스터에는 'SPOTLIGHT'와 'TRUTH' 문구가 함께 표기됐다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "the-tonight-show-2025",
+      "long": "포스터에 영문 제목 'THE TONIGHT SHOW'와 'ON AIR', 'SPOTLIGHT', 'TRUTH' 문구가 표기된 연극이다. 2025년 7월 16일부터 7월 27일까지 공간아울에서 공연됐으며 전석 50,000원이었다.",
+      "poster": "assets/poster-the-tonight-show-2025.jpg",
+      "price": 50000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "THE TONIGHT SHOW",
+      "title": "더 투나잇 쇼",
+      "type": "연극",
+      "venue": "공간아울",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.05.15 ~ 2025.05.25",
+      "desc": "제46회 서울연극제 작품으로 예술공간 혜화에서 공연된 연극이다.",
+      "genre": "romance",
+      "grade": "",
+      "id": "jangnansama-yeonae-maso-2025",
+      "long": "제46회 서울연극제 작품으로 소개된 연극이다. 2025년 5월 15일부터 5월 25일까지 예술공간 혜화에서 공연됐으며 전석 30,000원이었다.",
+      "poster": "assets/poster-jangnansama-yeonae-maso-2025.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "",
+      "title": "장난삼아 연애 마소",
+      "type": "연극",
+      "venue": "예술공간 혜화",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.03.26 ~ 2025.03.30",
+      "desc": "인지능력을 저하시켜 두려움을 없애는 신약을 군인들에게 보급하자는 제안을 둘러싼 연극이다.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "bulsin-ui-jabaljeok-yuye-2025",
+      "long": "무소불위의 권력을 맛보았으나 이제는 뒷방 늙은이 신세가 된 장관에게 신약이 소개된다. 애초에 발모제로 개발됐으나 복용자들의 인지능력을 저하시켜 두려움을 없애는 이 약을, 개발자는 전쟁에 나가 있는 군인들에게 보급해 세계 최강의 군대를 만들 수 있다고 유혹한다. 2025년 3월 26일부터 3월 30일까지 예술공간 혜화에서 공연됐으며 전석 40,000원이었다.",
+      "poster": "assets/poster-bulsin-ui-jabaljeok-yuye-2025.jpg",
+      "price": 40000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "blackcomedy"
+      ],
+      "subtitle": "",
+      "title": "불신의 자발적 유예",
+      "type": "연극",
+      "venue": "예술공간 혜화",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.05.27 ~ 2025.06.01",
+      "desc": "대학로 공간아울에서 공연된 연극이다.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "kkondae-rhapsody-2025",
+      "long": "포스터에 작 염다현, 연출 김학개로 표기된 연극이다. 2025년 5월 27일부터 6월 1일까지 대학로 공간아울에서 공연됐으며 전석 30,000원이었다.",
+      "poster": "assets/poster-kkondae-rhapsody-2025.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "꼰대 랩소디",
+      "type": "연극",
+      "venue": "공간아울",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.09.19 ~ 2025.09.28",
+      "desc": "예술공간 혜화에서 공연된 연극으로, 일부 장면에 약간의 욕설이 포함될 수 있다고 안내됐다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "dalbit-yeohaeng-2025",
+      "long": "공연 안내에 극의 흐름상 일부 장면에 약간의 욕설이 포함될 수 있으며 개인에 따라 트라우마를 불러일으킬 수 있는 장면이 포함될 수 있다고 적혔다. 2025년 9월 19일부터 9월 28일까지 예술공간 혜화에서 공연됐으며 전석 40,000원이었다.",
+      "poster": "assets/poster-dalbit-yeohaeng-2025.jpg",
+      "price": 40000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "",
+      "title": "달빛 여행",
+      "type": "연극",
+      "venue": "예술공간 혜화",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.04.09 ~ 2025.04.20",
+      "desc": "공간아울에서 공연된 연극으로, 포스터에 '밥줄의 역사'라는 문구가 함께 표기됐다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "jul-2025",
+      "long": "포스터에 큰 제목 '줄'과 '밥줄의 역사' 문구, 작 최혜주·연출 김도형 표기가 있는 연극이다. 2025년 4월 9일부터 4월 20일까지 대학로 공간아울에서 공연됐으며 전석 30,000원이었다.",
+      "poster": "assets/poster-jul-2025.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "밥줄의 역사",
+      "title": "줄",
+      "type": "연극",
+      "venue": "공간아울",
+      "year": 2025
+    },
+    {
+      "cast": [
+        "황순미",
+        "권정훈"
+      ],
+      "date": "2025.07.25 ~ 2025.07.29",
+      "desc": "극장의 시간성과 전시의 공간성을 교차시키는 형식의 연극으로, 두 명의 배포머와 9가지 전시가 등장한다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "samae-2025",
+      "long": "극장이라는 '시간성 강한 공간'에 전시라는 '공간성 강한 형식'이 만나는 작품이다. 두 명의 배포머(배우+퍼포머)와 총 9가지의 전시, 조명과 영상이 등장하며, 관람객은 약 10분간 전시를 관람한 뒤 공연에 참여하게 된다. 2025년 7월 25일부터 7월 29일까지 예술공간 혜화에서 공연됐으며 전석 40,000원이었다.",
+      "poster": "assets/poster-samae-2025.jpg",
+      "price": 40000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "the author's body",
+      "title": "삼애",
+      "type": "연극",
+      "venue": "예술공간 혜화",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.06.12 ~ 2025.06.22",
+      "desc": "제46회 서울연극제 작품으로 예술공간 혜화에서 공연된 연극이다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "era-moreugetda-2025",
+      "long": "제46회 서울연극제 작품으로 소개된 연극으로, 포스터에는 안전모와 작업복을 입은 건설 노동자들의 그림이 그려져 있다. 2025년 6월 12일부터 6월 22일까지 예술공간 혜화에서 공연됐으며 전석 30,000원이었다.",
+      "poster": "assets/poster-era-moreugetda-2025.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "",
+      "title": "에라, 모르겠다",
+      "type": "연극",
+      "venue": "예술공간 혜화",
+      "year": 2025
+    },
+    {
+      "cast": [
+        "한상철",
+        "김대홍"
+      ],
+      "date": "2025.11.08 ~ 2025.11.09",
+      "desc": "제25회 월드 2인극페스티벌 공식참가작으로 예술공간 혜화에서 공연된 연극이다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "gyeongbi-kimwonsa-2025",
+      "long": "제25회 월드 2인극페스티벌 공식참가작 연극이다. 포스터에 작 김기태, 연출 배일환·김대홍, 출연 한상철·김대홍으로 표기됐다. 2025년 11월 8일부터 11월 9일까지 예술공간 혜화에서 공연됐으며 전석 30,000원이었다.",
+      "poster": "assets/poster-gyeongbi-kimwonsa-2025.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "",
+      "title": "경비 김원사",
+      "type": "연극",
+      "venue": "예술공간 혜화",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.07.23 ~ 2025.07.27",
+      "desc": "제9회 미스터리 스릴러전 참가작으로 소극장 혜화당에서 공연된 연극이다.",
+      "genre": "thriller",
+      "grade": "",
+      "id": "ink-of-time-2025",
+      "long": "제9회 미스터리 스릴러전 두 번째 작품으로 소개된 연극이다. 통합 포스터에 창작 집단 예열, 작 김라온·연출 김형은으로 표기됐다. 2025년 7월 23일부터 7월 27일까지 소극장 혜화당에서 공연됐으며 전석 30,000원이었다.",
+      "poster": "assets/poster-ink-of-time-2025.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "mystery"
+      ],
+      "subtitle": "",
+      "title": "Ink Of Time",
+      "type": "연극",
+      "venue": "소극장 혜화당",
+      "year": 2025
+    },
+    {
+      "cast": [],
+      "date": "2025.10.29 ~ 2025.11.02",
+      "desc": "제10회 SF연극제 참가작으로 소극장 혜화당에서 공연된 연극이다.",
+      "genre": "sf",
+      "grade": "",
+      "id": "how-to-link-2025",
+      "long": "제10회 SF연극제 세 번째 작품으로 소개된 연극이다. 통합 포스터에 프로젝트 망령, 작 임혜린·공동개발 프로젝트 망령, 연출 황지연으로 표기됐다. 2025년 10월 29일부터 11월 2일까지 소극장 혜화당에서 공연됐으며 전석 30,000원이었다.",
+      "poster": "assets/poster-how-to-link-2025.jpg",
+      "price": 30000,
+      "producer": "",
+      "runtime": "약 90분",
+      "subGenre": [
+        "small",
+        "sf"
+      ],
+      "subtitle": "",
+      "title": "하우 투 링크",
+      "type": "연극",
+      "venue": "소극장 혜화당",
+      "year": 2025
     }
   ],
   "movies": [

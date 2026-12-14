@@ -3299,5 +3299,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "les-miserables-2023": {
   "gallery": [{"src": "assets/gallery-les-miserables-2023-1.jpg", "caption": "카페 뮈쟁 간판 앞 무대에서 혁명을 꿈꾸는 청년들이 모여 두 사람이 악수하는 장면"}, {"src": "assets/gallery-les-miserables-2023-2.jpg", "caption": "연기와 푸른 조명 속 바리케이드 위에서 붉은 깃발을 높이 흔들며 싸우는 혁명군의 장면"}, {"src": "assets/gallery-les-miserables-2023-3.jpg", "caption": "붉은 깃발 아래 앙상블 전원이 무대에 모여 함께 노래하는 웅장한 군중 장면"}]
+ },
+ "death-note-2022": {
+  "gallery": [{"src": "assets/gallery-death-note-2022-1.jpg", "caption": "흰 옷을 입은 엘이 어두운 무대 바닥에 맨발로 웅크려 앉아 생각에 잠긴 장면"}, {"src": "assets/gallery-death-note-2022-2.jpg", "caption": "칠판 가득한 수식과 도표를 배경으로 교복 차림의 라이토가 학생들 사이에서 노래하는 장면"}, {"src": "assets/gallery-death-note-2022-3.jpg", "caption": "긴 은빛 머리의 사신 렘이 붉은 구름이 펼쳐진 무대에 무릎 꿇고 앉은 장면"}]
+ },
+ "matilda-2022": {
+  "gallery": [{"src": "assets/gallery-matilda-2022-1.jpg", "caption": "알파벳 블록 벽을 배경으로 마틸다와 친구들이 그네를 타며 환하게 웃는 장면"}, {"src": "assets/gallery-matilda-2022-2.jpg", "caption": "초록빛 블록 무대에서 세 아이가 그네에 올라 신나게 노래하는 장면"}, {"src": "assets/gallery-matilda-2022-3.jpg", "caption": "블록 위에 선 마틸다가 인형을 높이 들고 노래하고 뒤에서 곡예사가 붉은 조명을 받는 장면"}]
+ },
+ "gyeoltu-2023": {
+  "gallery": [{"src": "assets/gallery-gyeoltu-2023-1.jpg", "caption": "붉은 등불이 걸린 무대에서 노란 무협 의상을 입은 인물이 눈을 감고 서 있는 장면"}, {"src": "assets/gallery-gyeoltu-2023-2.jpg", "caption": "푸른 조명 아래 술병을 손에 쥔 취선이 옆모습으로 서서 바라보는 장면"}, {"src": "assets/gallery-gyeoltu-2023-3.jpg", "caption": "무술 동작 중 몸을 낮추고 앞을 응시하는 인물의 옆모습 장면"}]
+ },
+ "old-wicked-songs-2015": {
+  "gallery": [{"src": "assets/gallery-old-wicked-songs-2015-1.jpg", "caption": "그랜드피아노를 사이에 두고 스티븐이 마슈칸 쪽으로 팔을 뻗으며 갈등하는 장면"}, {"src": "assets/gallery-old-wicked-songs-2015-2.jpg", "caption": "붉은 무늬 스카프를 두른 스티븐이 의자 옆에 서서 스승 쪽을 바라보는 장면"}, {"src": "assets/gallery-old-wicked-songs-2015-3.jpg", "caption": "모자를 쓴 스티븐이 과자 상자를 열어보며 마슈칸의 장난을 알아차리는 장면"}]
+ },
+ "dracula-2021": {
+  "gallery": [{"src": "assets/gallery-dracula-2021-1.jpg", "caption": "붉은 조명 아래 조나단 하커를 세 명의 뱀파이어 슬레이브가 둘러싸고 유혹하는 장면"}, {"src": "assets/gallery-dracula-2021-2.jpg", "caption": "덩굴로 뒤덮인 성의 발코니에 선 미나와 아래에서 올려다보는 드라큘라 백작의 장면"}, {"src": "assets/gallery-dracula-2021-3.jpg", "caption": "푸른 돌벽 앞에서 붉은 머리의 드라큘라 백작이 한 손을 뻗으며 서 있는 장면"}]
+ },
+ "rent-2020": {
+  "gallery": [{"src": "assets/gallery-rent-2020-1.jpg", "caption": "20주년 홈커밍 데이에 역대 배우들과 현 시즌 배우들이 무대에 함께 서서 노래하는 장면"}, {"src": "assets/gallery-rent-2020-2.jpg", "caption": "배우들이 한 줄로 서서 스포트라이트 아래 'Seasons of Love'를 부르는 장면"}, {"src": "assets/gallery-rent-2020-3.jpg", "caption": "달과 전구가 걸린 무대에서 친구들이 긴 테이블에 둘러앉아 'La Vie Bohème'을 부르는 장면"}]
  }
 };
