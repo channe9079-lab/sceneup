@@ -3883,5 +3883,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "pawn-2020": {
   "gallery": [{"src": "assets/gallery-pawn-2020-1.jpg", "caption": "두석과 종배 사이에 서서 앞을 바라보는 어린 승이."}, {"src": "assets/gallery-pawn-2020-2.jpg", "caption": "초코파이로 만든 생일 케이크의 촛불을 바라보는 어린 승이."}, {"src": "assets/gallery-pawn-2020-3.jpg", "caption": "실내에서 마주 서서 서로를 바라보는 두석과 어른이 된 승이."}]
+ },
+ "wife-is-gangster-2001": {
+  "gallery": [{"src": "assets/gallery-wife-is-gangster-2001-1.jpg", "caption": "조직을 이끄는 차은진이 부하들을 뒤에 두고 정면을 응시하는 장면."}, {"src": "assets/gallery-wife-is-gangster-2001-2.jpg", "caption": "흰 재킷을 입은 차은진이 심각한 표정으로 상대와 마주한 장면."}, {"src": "assets/gallery-wife-is-gangster-2001-3.jpg", "caption": "차은진과 남편 강수일이 집 안에서 함께 있는 장면."}]
+ },
+ "good-bad-weird-2008": {
+  "gallery": [{"src": "assets/gallery-good-bad-weird-2008-1.jpg", "caption": "박창이가 말을 달리며 권총을 들고 추격에 나서는 장면."}, {"src": "assets/gallery-good-bad-weird-2008-2.jpg", "caption": "윤태구가 만주 벌판에서 웃으며 서 있는 장면."}, {"src": "assets/gallery-good-bad-weird-2008-3.jpg", "caption": "윤태구가 오토바이를 몰며 벌판을 달리는 장면."}]
+ },
+ "my-boss-my-hero-2001": {
+  "gallery": [{"src": "assets/gallery-my-boss-my-hero-2001-1.jpg", "caption": "교복을 입은 주인공과 여학생이 교실 책상에 나란히 앉아 노트를 보고 있다."}, {"src": "assets/gallery-my-boss-my-hero-2001-2.jpg", "caption": "교복을 입은 주인공이 머리를 긁적이며 마주 선 학생과 이야기하고 있다."}, {"src": "assets/gallery-my-boss-my-hero-2001-3.jpg", "caption": "교복을 입은 주인공과 여학생이 가방을 든 채 벤치에 떨어져 앉아 서로를 바라보고 있다."}]
+ },
+ "my-tutor-friend-2003": {
+  "gallery": [{"src": "assets/gallery-my-tutor-friend-2003-1.jpg", "caption": "두 주인공이 낙엽 위에 나란히 누워 서로를 힐끗 바라보고 있다."}, {"src": "assets/gallery-my-tutor-friend-2003-2.jpg", "caption": "두 주인공이 소파에 나란히 앉아 팔짱을 낀 채 앞을 바라보고 있다."}, {"src": "assets/gallery-my-tutor-friend-2003-3.jpg", "caption": "책과 노트가 놓인 책상 앞에서 남학생이 웃으며 몸을 기울이고 여주인공이 그를 바라보고 있다."}]
  }
 };

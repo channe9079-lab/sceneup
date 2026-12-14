@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612150200';
+  const SCENEUP_BUILD = '202612150300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -15973,8 +15973,10 @@ ${parts}
       return reply(`${debutYear[1]}년 데뷔로 등록된 배우가 없어요.`, []);
     }
 
-    // 배우 이름 직접 언급
-    const namedActor = allActors().find(a => a.name.length >= 2 && compact.includes(a.name.replace(/\s/g,'')));
+    // 배우 이름 직접 언급 (조사 속에 숨은 두 글자 이름은 제외, 긴 이름 우선)
+    const namedActor = allActors()
+      .filter(a => a.name.length >= 2 && aiActorNameIndex(compact, a.name.replace(/\s/g,'')) >= 0)
+      .sort((a, b) => b.name.length - a.name.length)[0];
     if (namedActor && !/추천/.test(q)) {
       const castWorks = works.filter(w => castingNames(w).includes(namedActor.name));
       const cards = [aiActorCard(namedActor, namedActor.education || namedActor.agency || ''),
@@ -16081,7 +16083,7 @@ ${parts}
     let best = null;
     for (const c of candidates) {
       if (c.name.length < 2) continue;
-      if (compact.includes(c.name)) return c;
+      if (c.kind === 'actor' ? aiActorNameIndex(compact, c.name) >= 0 : compact.includes(c.name)) return c;
       // 부분 일치: 이름의 앞 2글자 이상이 질문에 들어 있으면 후보
       for (let len = Math.min(c.name.length, 4); len >= 2; len--) {
         if (compact.includes(c.name.slice(0, len))) {
@@ -16179,14 +16181,33 @@ ${parts}
     const m = grade.match(/(\d+)\s*세/);
     return m ? Number(m[1]) : 99;
   }
+  // 두 글자 배우 이름이 조사·다른 단어 속에 숨어 있으면 이름으로 보지 않습니다.
+  // 예: "옥주현이랑 신영숙"의 이랑(조사), "가족이랑 같이"의 이랑, "차이 얼마야"의 이얼,
+  // "왼손잡이 배우"의 이배는 배우 이름이 아니에요. 이름이 문장 맨 앞이거나
+  // 뒤에 배우·보여줘·필모 같은 말이 붙을 때만 이름으로 인정합니다.
+  function aiActorNameIndex(compact, name) {
+    let from = 0;
+    while (true) {
+      const i = compact.indexOf(name, from);
+      if (i < 0) return -1;
+      if (name.length >= 3 || i === 0) return i;
+      const prev = compact[i - 1];
+      const rest = compact.slice(i + name.length);
+      if (!/[가-힣]/.test(prev)) return i;
+      // "옥주현이랑 이랑 같이"처럼 조사 뒤에 이름이 다시 오는 경우
+      if (prev === '랑') return i;
+      if (/^(배우|보여|알려|찾아|검색|필모|작품|공연|출연|나이|몇살|키몇|소속|학교|학력|데뷔|생일|고향|혈액형|몸무게|프로필|정보|추천|의작품|의필모|이출연|이나오|가출연|가나오|이랑|랑|와|과)/.test(rest)) return i;
+      from = i + 1;
+    }
+  }
   function aiFindActorInQuery(compact) {
     const actors = allActors().filter(a => a.name && a.name.length >= 2
-      && compact.includes(a.name.replace(/\s/g, '')));
+      && aiActorNameIndex(compact, a.name.replace(/\s/g, '')) >= 0);
     actors.sort((a, b) => b.name.length - a.name.length);
     if (actors.length) return actors[0];
     // 배우 DB에 없어도 캐스팅에 있는 이름은 찾습니다.
     const castNames = [...new Set(aiAllWorks().flatMap(w => castingNames(w)))]
-      .filter(name => name.length >= 2 && compact.includes(name.replace(/\s/g, '')))
+      .filter(name => name.length >= 2 && aiActorNameIndex(compact, name.replace(/\s/g, '')) >= 0)
       .sort((a, b) => b.length - a.length);
     return castNames.length ? {name: castNames[0], castOnly: true} : null;
   }
@@ -18010,10 +18031,11 @@ ${parts}
   // ---------- AI 강화: 배우 비교·최상급 / 맥락 참조 / 영어 / 무료 공연 ----------
   function aiFindActorsInQuery(compact) {
     const hits = allActors()
-      .filter(a => a.name && a.name.length >= 2 && compact.includes(a.name.replace(/\s/g, '')))
+      .filter(a => a.name && a.name.length >= 2 && aiActorNameIndex(compact, a.name.replace(/\s/g, '')) >= 0)
       .map(a => {
         const name = a.name.replace(/\s/g, '');
-        return {a, name, start: compact.indexOf(name), end: compact.indexOf(name) + name.length};
+        const start = aiActorNameIndex(compact, name);
+        return {a, name, start, end: start + name.length};
       })
       .sort((a, b) => b.name.length - a.name.length || a.start - b.start);
     const picked = [];
@@ -19551,7 +19573,7 @@ ${parts}
       let foundLabel = aliasHit ? aliasHit[0] : '';
       if (!foundWork) {
         const stripped = compact.replace(/보여줘|알려줘|찾아줘|검색|작품|공연|뮤지컬|연극|영화|얼마야|가격|어디서해|어디야|줄거리|내용|캐스팅|누가나와/g, '');
-        if (stripped.length >= 2 && stripped.length <= 8 && !/^(미안해|고마워|안녕|사랑해|행복해|슬퍼|외로워|심심해|피곤해)$/.test(stripped)) {
+        if (stripped.length >= 2 && stripped.length <= 8 && !/^(미안해|고마워|안녕|사랑해|행복해|슬퍼|외로워|심심해|피곤해|굿모닝|좋은아침|굿나잇|잘자|하이|헬로|굿애프터눈|굿이브닝)$/.test(stripped)) {
           const partial = aiAllWorks().filter(w => {
             const title = w.title.replace(/\s/g, '');
             return title.startsWith(stripped) && title !== stripped;
