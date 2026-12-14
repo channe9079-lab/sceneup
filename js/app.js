@@ -6484,6 +6484,17 @@
       <div class="detail-wrap">
         ${notices?detailSection('오픈예정 · 공지사항', `<ul class="detail-list notice-list">${notices}</ul>`):''}
         ${detailSection(show.isMovie?'줄거리':'공연 소개', synopsis?`<p class="detail-body">${esc(synopsis)}</p>`:'')}
+        ${(() => {
+          const gallery = (extra.gallery || show.gallery || []).filter(g => g && (g.src || g));
+          if (!gallery.length) return '';
+          const figures = gallery.map(g => {
+            const src = safeImageSrc(typeof g === 'string' ? g : g.src);
+            if (!src) return '';
+            const caption = typeof g === 'string' ? '' : (g.caption || '');
+            return `<figure><img src="${esc(src)}" alt="${esc(show.title)} ${show.isMovie ? '영화' : '공연'} 사진" loading="lazy">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
+          }).join('');
+          return figures ? detailSection(show.isMovie ? '영화 사진' : '공연 사진', `<div class="work-gallery">${figures}</div>`) : '';
+        })()}
         ${aiWorkSectionHTML(show)}
         ${detailSection(show.isMovie?'출연 · 제작진':'캐스팅', castingHTML(casting, show))}
         ${!show.isMovie && priceTable?detailSection('가격', priceTable):''}
