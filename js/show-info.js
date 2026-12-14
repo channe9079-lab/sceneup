@@ -3597,5 +3597,35 @@ window.SCENEUP_SHOW_INFO = {
  },
  "the-handmaiden-2016": {
   "gallery": [{"src": "assets/gallery-the-handmaiden-2016-1.jpg", "caption": "비 내리는 정원에서 숙희가 히데코에게 양산을 받쳐 들고 나란히 서 있는 장면이에요."}, {"src": "assets/gallery-the-handmaiden-2016-2.jpg", "caption": "붓과 팔레트를 든 히데코 뒤로 백작이 바짝 몸을 기울여 그녀를 바라보는 장면이에요."}, {"src": "assets/gallery-the-handmaiden-2016-3.jpg", "caption": "어두운 침실에서 히데코가 긴 의자에 누워 있고, 숙희가 그 발을 두 손으로 감싸는 장면이에요."}]
+ },
+ "assassination-2015": {
+  "gallery": [{"src": "assets/gallery-assassination-2015-1.jpg", "caption": "안옥윤이 창가에서 안경을 쓴 채 저격총 조준경에 눈을 대고 목표를 겨누는 장면이에요."}, {"src": "assets/gallery-assassination-2015-2.jpg", "caption": "금빛 자수가 놓인 검은 망토를 걸친 미츠코가 검은 자동차 옆에서 놀란 얼굴로 돌아보는 장면이에요."}, {"src": "assets/gallery-assassination-2015-3.jpg", "caption": "안옥윤이 태극기 앞에서 선서문을 들고, 양옆의 속사포와 황덕삼이 무기를 든 채 나란히 서 있는 장면이에요."}]
+ },
+ "new-world-2013": {
+  "gallery": [{"src": "assets/gallery-new-world-2013-1.jpg", "caption": "선글라스를 쓴 정청과 검은 정장의 자성이 조직원들과 함께 공항 로비를 나란히 걸어 들어오는 장면이에요."}, {"src": "assets/gallery-new-world-2013-2.jpg", "caption": "자성이 담배를 문 강 과장의 옷깃을 움켜쥐고 어두운 골목에서 얼굴을 맞댄 채 대치하는 장면이에요."}, {"src": "assets/gallery-new-world-2013-3.jpg", "caption": "장례식장 대기실 의자를 사이에 두고 이중구와 정청이 떨어져 앉아 있고 조직원들이 뒤에 서 있는 장면이에요."}]
+ },
+ "the-attorney-2013": {
+  "gallery": [{"src": "assets/gallery-the-attorney-2013-1.jpg", "caption": "흰 셔츠에 넥타이를 맨 우석이 책상 너머 상대에게 환하게 웃으며 이야기를 나누는 장면이에요."}, {"src": "assets/gallery-the-attorney-2013-2.jpg", "caption": "줄무늬 정장을 입은 우석이 방청객이 가득한 법정에서 굳은 얼굴로 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-the-attorney-2013-3.jpg", "caption": "가죽 재킷을 입은 청년과 마주 선 우석이 국밥집 주인 순애와 함께 웃으며 인사하는 장면이에요."}]
+ },
+ "ode-to-my-father-2014": {
+  "gallery": [{"src": "assets/gallery-ode-to-my-father-2014-1.jpg", "caption": "웨딩드레스를 입은 영자와 정장 차림의 덕수가 혼례상 뒤에서 가족들과 나란히 서 있는 장면이에요."}, {"src": "assets/gallery-ode-to-my-father-2014-2.jpg", "caption": "빨간 물방울무늬 드레스를 입은 영자가 사람들 앞에서 신나게 춤을 추는 장면이에요."}, {"src": "assets/gallery-ode-to-my-father-2014-3.jpg", "caption": "눈 내리는 바닷가에서 짐을 멘 피란민들이 배를 향해 몰려드는 장면이에요."}]
+ },
+ "haeundae-2009": {
+  "gallery": [{"src": "assets/gallery-haeundae-2009-1.jpg", "caption": "차 옆에 선 만식과 연희가 놀란 얼굴로 먼바다 쪽을 바라보는 장면이에요."}, {"src": "assets/gallery-haeundae-2009-2.jpg", "caption": "쓰나미 물이 차오른 거리에서 만식과 연희를 비롯한 사람들이 손을 잡고 달아나는 장면이에요."}, {"src": "assets/gallery-haeundae-2009-3.jpg", "caption": "모래사장에서 어린 딸을 끌어안은 아버지 앞으로 거대한 쓰나미 파도가 덮쳐 오는 장면이에요."}]
+ },
+ "masquerade-2012": {
+  "gallery": [{"src": "assets/gallery-masquerade-2012-1.jpg", "caption": "붉은 곤룡포를 입은 왕이 고개를 숙인 신하들 앞에서 굳은 얼굴로 서 있는 장면이에요."}, {"src": "assets/gallery-masquerade-2012-2.jpg", "caption": "어두운 방에서 창살 사이로 들어오는 빛 아래 하선이 걸어둔 곤룡포 곁에 서 있는 장면이에요."}, {"src": "assets/gallery-masquerade-2012-3.jpg", "caption": "어두운 대전 바닥에 등불 하나를 사이에 두고 붉은 곤룡포 차림의 두 사람이 마주 앉은 장면이에요."}]
+ },
+ "miss-granny-2014": {
+  "gallery": [{"src": "assets/gallery-miss-granny-2014-1.jpg", "caption": "레이스 양산을 쓴 오두리가 분홍 물방울무늬 옷차림으로 길가에 서 있는 장면이에요."}, {"src": "assets/gallery-miss-granny-2014-2.jpg", "caption": "밤거리에서 오두리가 생선으로 남자의 목덜미를 건드리는 장면이에요."}, {"src": "assets/gallery-miss-granny-2014-3.jpg", "caption": "버스 노약자석 앞에서 오두리가 모자를 쓴 청년과 마주 보며 놀란 표정을 짓는 장면이에요."}]
+ },
+ "secretly-greatly-2013": {
+  "gallery": [{"src": "assets/gallery-secretly-greatly-2013-1.jpg", "caption": "어두운 골목 입구에서 초록 후드를 입은 동구가 교복 차림 해진과 나란히 서서 앞을 응시하는 장면이에요."}, {"src": "assets/gallery-secretly-greatly-2013-2.jpg", "caption": "화분과 생활용품이 놓인 선반 옆 창가에서 동구가 밖을 내다보는 장면이에요."}, {"src": "assets/gallery-secretly-greatly-2013-3.jpg", "caption": "가파른 골목 계단에서 동구가 쌀포대 두 개를 안고 힘겹게 오르는 장면이에요."}]
+ },
+ "200-pounds-beauty-2008": {
+  "gallery": [{"src": "assets/gallery-200-pounds-beauty-2008-1.jpg", "caption": "무대 조명 아래에서 제니가 마이크를 두 손으로 잡고 노래를 부르는 장면이에요."}, {"src": "assets/gallery-200-pounds-beauty-2008-2.jpg", "caption": "마이크를 든 제니의 어깨를 상준이 뒤에서 잡고 두 사람이 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-200-pounds-beauty-2008-3.jpg", "caption": "분홍 옷을 입은 한나가 레이스 베개에 누워 천장을 바라보는 장면이에요."}]
+ },
+ "hwangjini-2006": {
+  "gallery": [{"src": "assets/gallery-hwangjini-2006-1.jpg", "caption": "푸른 저고리를 입은 진이가 꽃병이 놓인 창가에서 밖을 내다보는 장면이에요."}, {"src": "assets/gallery-hwangjini-2006-2.jpg", "caption": "소나무가 보이는 바위 위에서 진이가 울며 나이 든 여인을 끌어안는 장면이에요."}, {"src": "assets/gallery-hwangjini-2006-3.jpg", "caption": "어두운 밤에 머리를 풀어헤친 노미가 사람들과 맞서며 소리치는 장면이에요."}]
  }
 };
