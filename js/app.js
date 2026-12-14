@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612143200';
+  const SCENEUP_BUILD = '202612143300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -219,7 +219,7 @@
     '배우 검색':['Search actors','俳優検索'], '초성 필터':['Initial filter','頭文字フィルター'],
     '한국 배우 502명을 한곳에 모았습니다.':['502 Korean actors, all in one place.','韓国俳優502名を一か所に集めました。'],
     '검색·초성·성별 필터로 찾고, 배우를 선택하면 프로필과 대표작을 확인할 수 있어요.':['Search by name, initial, or gender, then open a profile to see key works.','検索・頭文字・性別で探し、俳優を選ぶとプロフィールと代表作を確認できます。'],
-    '마이페이지':['My page','マイページ'], '마이페이지로':['Go to my page','マイページへ'],
+    '마이페이지':['My page','マイページ'], '나의 관람':['My viewing','私の観覧'], '마이페이지로':['Go to my page','マイページへ'],
     '찜한 공연과 최애 배우, 예매 내역, 쿠폰과 후기를 한곳에서 관리하세요.':['Manage saved shows, favorite actors, bookings, coupons, and reviews in one place.','保存した公演、お気に入り俳優、予約、クーポン、レビューをまとめて管理できます。'],
     '씬업에 아직 없는 배우를 신청해보세요.':['Apply to add an actor not yet on scene up.','scene upにまだいない俳優を申請してみましょう。'],
     '신청한 배우는 관리자 검토 후 배우 목록·검색에 공개됩니다.':['After admin review, the actor appears in the actor list and search.','管理者の審査後、俳優リストと検索に公開されます。'],
@@ -3475,6 +3475,8 @@
   // 알림 클릭은 페이지 이동이 아니라 현재 화면에서 내용을 펼치는 동작입니다.
   // 이동 링크가 있으면 펼친 내용 안 작은 '바로가기' 버튼으로만 제공합니다.
   let expandedNotificationId = '';
+  // 마이페이지 화면 전환: 기본은 마이페이지, 왼쪽 메뉴 '나의 관람'을 눌러야 기록 3개만 보입니다.
+  let mypageView = 'main';
   const NOTIF_LINK_LABELS = {'index.html':'홈', 'genres.html':'장르·공연', 'actors.html':'배우',
     'mypage.html':'마이페이지', 'register.html':'배우 등록', 'admin.html':'관리자',
     'edit-profile.html':'프로필 수정', 'edit-account.html':'계정 설정',
@@ -13869,6 +13871,7 @@ ${parts}
 
   function renderMypage() {
     const root = $('#mypageRoot'); if (!root) return;
+    if (['#myRecords','#watchedRecordsPanel','#externalBookingsPanel','#myReviewsPanel'].includes(location.hash)) mypageView = 'records';
     const user = getUser();
     if (!user) {
       root.innerHTML = `<div class="panel login-gate"><span class="gate-icon">🎭</span><p class="eyebrow">Mypage</p><h2>로그인 후 마이페이지를 확인하세요</h2><p>찜한 공연, 최애 배우, 예매 내역, 쿠폰과 후기를 한곳에서 관리할 수 있습니다.</p><div class="gate-perks"><span>♥ 찜한 공연</span><span>★ 최애 배우</span><span>🎟 예매 내역</span><span>활동 포인트</span></div><button class="btn btn-purple" id="mypageLoginBtn">로그인하기</button></div>`;
@@ -13888,7 +13891,7 @@ ${parts}
     // 외부 예매 기록·관람 기록·내가 남긴 후기는 왼쪽 메뉴 아래 별도 묶음으로 뺍니다.
     const externalBookingsHTML = `
         <section class="panel mypage-record-panel" id="externalBookingsPanel"><div class="panel-head"><h2>외부 예매 기록</h2><span class="count">${res.length}건</span></div>
-          <p class="panel-note">NOL 등 외부 예매처에서 예매한 기록입니다. 씬업에서 신청한 예약은 위 씬업 예매 내역에서 확인하세요.</p>
+          <p class="panel-note">NOL 등 외부 예매처에서 예매한 기록입니다. 씬업에서 신청한 예약은 마이페이지의 씬업 예매 내역에서 확인하세요.</p>
           ${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<div><span class="badge">${esc(r.status)}</span><h3 style="margin-top:8px">${esc(s?.title||'공연')}</h3><p>${esc(r.date)} ${esc(r.time||'')} · ${esc(r.qty)}매 · ${esc(r.seat)}</p></div></div>${r.status!=='취소'?`<button class="btn btn-small btn-danger" data-cancel-res="${esc(r.id)}">예매 취소</button>`:''}</div>`}).join(''):empty('🎟','외부 예매 기록이 없습니다.','index.html','공연 둘러보기')}
         </section>`;
     const watchedRecordsHTML = `
@@ -13955,13 +13958,9 @@ ${parts}
     root.innerHTML = `
     <div class="mypage-shell">
       <aside class="mypage-side-menu" aria-label="마이페이지 메뉴">
-        <a class="mypage-menu-item active" href="mypage.html">마이페이지</a>
-        <a class="mypage-menu-item mypage-record-menu-item" href="#externalBookingsPanel">
-          <span>외부 예매 기록</span><small>${res.length}건</small></a>
-        <a class="mypage-menu-item mypage-record-menu-item" href="#watchedRecordsPanel">
-          <span>관람 기록</span><small>${watchedRecords().length + res.filter(r=>r.status==='관람 완료').length}건</small></a>
-        <a class="mypage-menu-item mypage-record-menu-item" href="#myReviewsPanel">
-          <span>내가 남긴 후기</span><small>${revs.length}개</small></a>
+        <a class="mypage-menu-item ${mypageView === 'main' ? 'active' : ''}" href="mypage.html" data-mypage-view="main">마이페이지</a>
+        <a class="mypage-menu-item ${mypageView === 'records' ? 'active' : ''}" href="#myRecords" data-mypage-view="records">
+          <span>나의 관람</span><small>관람 기록 ${watchedRecords().length + res.filter(r=>r.status==='관람 완료').length}건 · 외부 예매 기록 ${res.length}건 · 내가 남긴 후기 ${revs.length}개</small></a>
         ${canUploadShow(user) ? `<a class="mypage-menu-item upload-menu-item" href="upload.html">
           <span>Upload</span><small>${memberTypeOf(user) === 'producer'
             ? esc(producerStatusLabel(user)) : '공연 업로드'}</small></a>
@@ -13974,7 +13973,7 @@ ${parts}
         <a class="mypage-menu-item" href="edit-account.html">내 정보 수정</a>
         ${isAdminUser(user) ? '<a class="mypage-menu-item" href="admin.html">관리자 페이지</a>' : ''}
       </aside>
-      <div class="mypage-content">
+      <div class="mypage-content" ${mypageView === 'records' ? 'hidden' : ''}>
       <section class="profile-card">
         <div class="profile-main">${avatarHTML(user)}
           <div><h2>${esc(withHonorific(displayNameOf(myAccount)))} 안녕하세요</h2><p>${esc(user.email)}${profileMeta ? ` · ${esc(profileMeta)}` : ''}</p><span class="grade">${isAdminUser(user) ? '씬업 관리자' : esc(memberTypeLabel(user))}</span>
@@ -14049,12 +14048,33 @@ ${parts}
         </aside>
       </div>
       </div>
-    </div>
-    <div class="mypage-records" aria-label="외부 예매 기록, 관람 기록, 내가 남긴 후기">
-      ${externalBookingsHTML}
+      <div class="mypage-records" id="myRecords" aria-label="나의 관람" ${mypageView === 'records' ? '' : 'hidden'}>
       ${watchedRecordsHTML}
+      ${externalBookingsHTML}
       ${myReviewsHTML}
+      </div>
     </div>`;
+    $$('[data-mypage-view]', root).forEach(item => item.addEventListener('click', e => {
+      e.preventDefault();
+      const next = item.dataset.mypageView;
+      if (next === mypageView) { window.scrollTo({top:0, behavior:'smooth'}); return; }
+      mypageView = next;
+      history.replaceState(null, '', next === 'records' ? '#myRecords' : location.pathname + location.search);
+      renderMypage();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }));
+    // 기록 화면에서 마이페이지 안 앵커(친구·내 배우 프로필)를 누르면 마이페이지로 돌아가 그 위치로 이동
+    $$('.mypage-side-menu a[href^="#"]', root).forEach(item => {
+      if (item.dataset.mypageView) return;
+      item.addEventListener('click', e => {
+        if (mypageView !== 'records') return;
+        e.preventDefault();
+        mypageView = 'main';
+        history.replaceState(null, '', item.getAttribute('href'));
+        renderMypage();
+        document.querySelector(item.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+      });
+    });
     bindShowCards(root);
     bindProducerPanel(root);
     bindBookingActions(root, () => renderMypage());
