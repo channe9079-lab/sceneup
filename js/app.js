@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612142800';
+  const SCENEUP_BUILD = '202612142900';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -330,7 +330,9 @@
     '비공개 그룹':['Private group','非公開グループ'], '그룹장':['Group leader','グループ長'],
     '가입 중':['Joined','参加中'], '내가 만든 그룹':['My group','私が作ったグループ'],
     '그룹 가입하기':['Join group','グループに参加'], '그룹 탈퇴':['Leave group','グループを退会'],
+    '그룹 탈퇴하기':['Leave group','グループを退会'],
     '그룹 수정':['Edit group','グループを編集'], '그룹 삭제':['Delete group','グループを削除'],
+    '그룹 삭제하기':['Delete group','グループを削除'],
     '내보내기':['Remove','退出させる'], '멤버':['Members','メンバー'],
     '그룹 이야기':['Group stories','グループのお話'], '그룹에 글쓰기':['Write in group','グループに投稿'],
     '그룹을 준비 중이에요. 잠시 후 다시 찾아주세요.':['Groups are being prepared. Please come back shortly.','グループを準備中です。少し後でまたお越しください。'],
@@ -9492,6 +9494,11 @@
       <p class="community-excerpt">${esc(group.description || '아직 소개가 없어요.')}</p>
       <div class="community-card-foot">
         <span class="community-author">그룹장 ${esc(group.owner_name || '씬업 멤버')}</span>
+        ${role === 'owner' || isAdminUser()
+          ? `<button type="button" class="btn btn-small btn-danger group-card-action"
+              data-group-delete="${esc(group.id)}" data-group-name="${esc(group.name)}">그룹 삭제하기</button>`
+          : role ? `<button type="button" class="btn btn-small btn-danger group-card-action"
+              data-group-leave="${esc(group.id)}" data-group-name="${esc(group.name)}">그룹 탈퇴하기</button>` : ''}
       </div>
     </article>`;
   }
@@ -9592,8 +9599,8 @@
           ? communityBodyHTML(group.description) : '아직 소개가 없어요.'}</div>
         <div class="community-post-actions">
           ${isOwner || isAdminUser() ? `<button type="button" class="btn btn-ghost" data-group-edit>그룹 수정</button>
-            <button type="button" class="btn btn-ghost" data-group-delete>그룹 삭제</button>`
-            : isMember ? '<button type="button" class="btn btn-ghost" data-group-leave>그룹 탈퇴</button>'
+            <button type="button" class="btn btn-danger" data-group-delete="${esc(group.id)}" data-group-name="${esc(group.name)}">그룹 삭제하기</button>`
+            : isMember ? `<button type="button" class="btn btn-danger" data-group-leave="${esc(group.id)}" data-group-name="${esc(group.name)}">그룹 탈퇴하기</button>`
             : group.is_public ? '<button type="button" class="btn btn-purple" data-group-join>그룹 가입하기</button>'
             : ''}
         </div>
@@ -9811,8 +9818,10 @@
     }));
     $$('[data-group-card]', root).forEach(card => {
       const open = () => communitySetHash({group: card.dataset.groupCard});
-      card.addEventListener('click', open);
-      card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+      card.addEventListener('click', e => { if (!e.target.closest('button')) open(); });
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.target.closest('button')) open();
+      });
     });
     $('[data-group-back]', root)?.addEventListener('click', () => {
       communityState.view = 'list';
@@ -9841,25 +9850,41 @@
       toast('그룹에 가입했어요. 반가워요!');
       renderCommunity();
     });
-    $('[data-group-leave]', root)?.addEventListener('click', async e => {
-      if (!confirm('이 그룹에서 탈퇴할까요? 남긴 글과 댓글은 그대로 남아요.')) return;
-      e.currentTarget.disabled = true;
+    $$('[data-group-leave]', root).forEach(btn => btn.addEventListener('click', async e => {
+      e.stopPropagation();
+      const groupId = btn.dataset.groupLeave || groupState.group?.id;
+      const groupName = btn.dataset.groupName || groupState.group?.name || '이 그룹';
+      if (!groupId || !dbLoggedIn() || !DB.client) { toast('서버 연결 후 탈퇴할 수 있어요.'); return; }
+      if (!confirm(`'${groupName}' 그룹에서 탈퇴할까요? 남긴 글과 댓글은 그대로 남아요.`)) return;
+      btn.disabled = true;
       const {error} = await DB.client.from('group_members').delete()
-        .eq('group_id', groupState.group.id).eq('user_id', dbUserId());
-      if (error) { toast(groupErrorText(error)); e.currentTarget.disabled = false; return; }
+        .eq('group_id', groupId).eq('user_id', dbUserId());
+      if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
       toast('그룹에서 탈퇴했어요.');
+      communityState.view = 'list';
+      communitySetHash({tab: 'groups'});
       renderCommunity();
-    });
+    }));
     $('[data-group-edit]', root)?.addEventListener('click', () => groupOpenForm(groupState.group));
-    $('[data-group-delete]', root)?.addEventListener('click', async e => {
-      if (!confirm('그룹을 삭제할까요? 그룹 안의 글과 댓글이 모두 사라져요.')) return;
-      e.currentTarget.disabled = true;
-      const {error} = await DB.client.from('groups').delete().eq('id', groupState.group.id);
-      if (error) { toast(groupErrorText(error)); e.currentTarget.disabled = false; return; }
+    $$('[data-group-delete]', root).forEach(btn => btn.addEventListener('click', async e => {
+      e.stopPropagation();
+      const groupId = btn.dataset.groupDelete || groupState.group?.id;
+      const groupName = btn.dataset.groupName || groupState.group?.name || '이 그룹';
+      if (!groupId || !dbLoggedIn() || !DB.client) { toast('서버 연결 후 삭제할 수 있어요.'); return; }
+      if (!confirm(`'${groupName}' 그룹을 삭제할까요? 그룹 안의 글과 댓글이 모두 사라지고 되돌릴 수 없어요.`)) return;
+      btn.disabled = true;
+      const {data, error} = await DB.client.from('groups').delete()
+        .eq('id', groupId).select('id');
+      if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
+      if (!data?.length) {
+        toast('그룹을 삭제할 권한이 없어요. 그룹장만 삭제할 수 있어요.');
+        btn.disabled = false; return;
+      }
       toast('그룹을 삭제했어요.');
       communityState.view = 'list';
       communitySetHash({tab: 'groups'});
-    });
+      renderCommunity();
+    }));
     $$('[data-group-kick]', root).forEach(btn => btn.addEventListener('click', async () => {
       if (!confirm(`${btn.dataset.groupKickName || '이 멤버'}님을 그룹에서 내보낼까요?`)) return;
       btn.disabled = true;
