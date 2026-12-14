@@ -3699,5 +3699,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "the-roundup-2022": {
   "gallery": [{"src": "assets/gallery-the-roundup-2022-1.jpg", "caption": "편의점 안에서 정장 차림의 남자가 달려드는 상대의 팔을 붙잡고 버티는 장면이에요."}, {"src": "assets/gallery-the-roundup-2022-2.jpg", "caption": "서류가 쌓인 사무실에서 팔짱을 낀 남자가 수갑을 찬 남자를 내려다보며 이야기하는 장면이에요."}, {"src": "assets/gallery-the-roundup-2022-3.jpg", "caption": "밤거리에서 붉은 재킷을 입은 남자가 주황빛 조명을 받으며 위를 올려다보고 웃는 장면이에요."}]
+ },
+ "last-princess-2016": {
+  "gallery": [{"src": "assets/gallery-last-princess-2016-1.jpg", "caption": "회색 코트 차림의 장한이 덕혜를 붙잡고 간절하게 마주 보는 장면이에요."}, {"src": "assets/gallery-last-princess-2016-2.jpg", "caption": "베이지 코트를 입은 덕혜가 아이들 곁에서 부드럽게 미소 짓는 장면이에요."}, {"src": "assets/gallery-last-princess-2016-3.jpg", "caption": "군복 차림의 남자에게 붙잡힌 채 눈물짓는 덕혜의 장면이에요."}]
+ },
+ "himalayas-2015": {
+  "gallery": [{"src": "assets/gallery-himalayas-2015-1.jpg", "caption": "베이스캠프 텐트 앞에서 어깨를 감싸고 엄지를 들어 보이는 원정대원들의 장면이에요."}, {"src": "assets/gallery-himalayas-2015-2.jpg", "caption": "비행기 좌석에서 지친 얼굴로 나란히 잠든 원정대원들의 장면이에요."}, {"src": "assets/gallery-himalayas-2015-3.jpg", "caption": "형형색색의 깃발이 걸린 베이스캠프에서 원정대 전원이 함께 모인 장면이에요."}]
+ },
+ "battleship-island-2017": {
+  "gallery": [{"src": "assets/gallery-battleship-island-2017-1.jpg", "caption": "온몸이 먼지투성이가 된 무영이 일본인 경비들에게 끌려가는 장면이에요."}, {"src": "assets/gallery-battleship-island-2017-2.jpg", "caption": "좁은 숙소 건물 계단을 따라 조선인들이 줄지어 내려오는 장면이에요."}, {"src": "assets/gallery-battleship-island-2017-3.jpg", "caption": "어두운 지하 탄광에서 조선인들이 사다리와 바구니를 오가며 석탄을 캐는 장면이에요."}]
+ },
+ "the-throne-2015": {
+  "gallery": [{"src": "assets/gallery-the-throne-2015-1.jpg", "caption": "곤룡포를 입은 영조와 사도세자가 마주 서서 팽팽하게 대면하는 장면이에요."}, {"src": "assets/gallery-the-throne-2015-2.jpg", "caption": "뒤주 뚜껑을 든 신하들 너머로 영조가 굳은 얼굴로 서 있는 장면이에요."}, {"src": "assets/gallery-the-throne-2015-3.jpg", "caption": "눈 내리는 궁궐 마당에 사도세자가 엎드리고 영조가 등을 돌려 떠나는 장면이에요."}]
+ },
+ "escape-from-mogadishu-2021": {
+  "gallery": [{"src": "assets/gallery-escape-from-mogadishu-2021-1.jpg", "caption": "선글라스를 쓴 남자가 군인에게 대한민국 외교관 여권을 내보이는 장면이에요."}, {"src": "assets/gallery-escape-from-mogadishu-2021-2.jpg", "caption": "정원에서 네 남자가 두 편으로 마주 서서 대치하듯 이야기하는 장면이에요."}, {"src": "assets/gallery-escape-from-mogadishu-2021-3.jpg", "caption": "밤거리에서 가족들과 함께 모인 사람들이 불안한 표정으로 한곳을 바라보는 장면이에요."}]
+ },
+ "man-standing-next-2020": {
+  "gallery": [{"src": "assets/gallery-man-standing-next-2020-1.jpg", "caption": "대통령 초상화가 걸린 집무실에서 두 남자가 마주 서서 대치하는 장면이에요."}, {"src": "assets/gallery-man-standing-next-2020-2.jpg", "caption": "정장을 입은 남자가 실내에서 긴장한 표정으로 앞을 바라보는 장면이에요."}, {"src": "assets/gallery-man-standing-next-2020-3.jpg", "caption": "중앙정보부장 명패가 놓인 책상에 앉은 남자가 전화기 옆에서 생각에 잠긴 장면이에요."}]
  }
 };
