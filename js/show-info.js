@@ -538,6 +538,7 @@ window.SCENEUP_SHOW_INFO = {
    }
   ],
   "discounts": [
+   "서울 1000회 기념 할인: 12월 14일~16일 예매 시 VIP·R석 10%, S·A석 20% (2027년 1월 26일~2월 19일 4차 오픈 회차 대상, 기념 할인 권종 선택)",
    "그랜드오프닝 기념 할인: VIP·R석 10%, S·A석 20%",
    "EMK와 함께하는 문화가 있는 날: VIP·R석 10%, S·A석 20%",
    "초중고생 할인 20% (S·A석만)",
@@ -3359,5 +3360,29 @@ window.SCENEUP_SHOW_INFO = {
  },
  "moulin-rouge-2022": {
   "gallery": [{"src": "assets/gallery-moulin-rouge-2022-1.jpg", "caption": "붉고 푸른 천막과 'L'amour' 네온 아래 사틴과 크리스티안(이충주)이 마주 선 장면"}, {"src": "assets/gallery-moulin-rouge-2022-2.jpg", "caption": "붉은 조명의 물랑루즈 무대에서 긴 코트를 입은 크리스티안(이충주)이 홀로 서 있는 장면"}, {"src": "assets/gallery-moulin-rouge-2022-3.jpg", "caption": "보랏빛 조명과 달빛 아래 사틴과 크리스티안이 춤추며 입맞춤하는 장면"}]
+ },
+ "lost-face-1895-2020": {
+  "gallery": [{"src": "assets/gallery-lost-face-1895-2020-1.jpg", "caption": "흰 상복 차림의 궁인들이 계단식 무대에 도열하고 명성황후가 중앙에 선 장면"}, {"src": "assets/gallery-lost-face-1895-2020-2.jpg", "caption": "흰 옷의 명성황후와 수염을 기른 노신하가 계단 무대 앞을 걸어 내려오고 궁인들이 앉아 있는 장면"}, {"src": "assets/gallery-lost-face-1895-2020-3.jpg", "caption": "붉은 액자형 배경 앞에서 양복 차림의 남자와 노신하, 부채를 든 여인이 마주 선 장면"}]
+ },
+ "sylvia-live-2022": {
+  "gallery": [{"src": "assets/gallery-sylvia-live-2022-1.jpg", "caption": "푸른 조명 아래 머리에 붉은 천을 두른 인물이 실비아의 팔을 붙잡고 마주 보는 장면"}, {"src": "assets/gallery-sylvia-live-2022-2.jpg", "caption": "식탁에 둘러앉은 인물들 옆에서 의자 위에 선 여인과 앉은 여인이 서로를 가리키는 장면"}, {"src": "assets/gallery-sylvia-live-2022-3.jpg", "caption": "보랏빛 조명 아래 땋은 머리의 어린 실비아가 식탁 위에 서고 두 여인이 양옆에서 바라보는 장면"}]
+ },
+ "if-then-2024": {
+  "gallery": [{"src": "assets/gallery-if-then-2024-1.jpg", "caption": "뉴욕 풍경이 비치는 액자형 무대 중앙에 엘리자베스가 스포트라이트를 받으며 서고 주변 인물들이 양쪽에 도열한 장면"}, {"src": "assets/gallery-if-then-2024-2.jpg", "caption": "정장 차림과 캐주얼 차림 등 서로 다른 모습의 엘리자베스 세 명이 나란히 등장하는 장면"}, {"src": "assets/gallery-if-then-2024-3.jpg", "caption": "주거 피켓을 든 루카스와 군복 차림의 조쉬 등 남자 인물들이 각 장면에서 등장하는 모습"}]
+ },
+ "obaek-samsip-2015": {
+  "gallery": [{"src": "assets/gallery-obaek-samsip-2015-1.jpg", "caption": "어두운 무대 왼쪽에 한 인물이 쓰러져 있고 오른쪽 벽돌 벽 앞에 세입자들이 모여 놀란 표정으로 바라보는 장면"}, {"src": "assets/gallery-obaek-samsip-2015-2.jpg", "caption": "돼지빌라 벽돌 벽과 파란 포장마차 앞에서 여섯 명의 세입자들이 팔을 뻗어 단체 포즈를 취한 장면"}, {"src": "assets/gallery-obaek-samsip-2015-3.jpg", "caption": "돼지빌라 골목 무대에서 세입자들이 식탁과 포장마차 주변에 모여 이야기를 나누는 장면"}]
+ },
+ "i-loved-you-2019": {
+  "gallery": [{"src": "assets/gallery-i-loved-you-2019-1.jpg", "caption": "계단형 무대 앞에서 기타를 든 두 준혁을 중심으로 앙상블이 신나게 춤추며 노래하는 장면"}, {"src": "assets/gallery-i-loved-you-2019-2.jpg", "caption": "비 내리는 풍경이 비치는 무대에서 우산을 든 인물들이 스포트라이트 아래 일렬로 선 장면"}, {"src": "assets/gallery-i-loved-you-2019-3.jpg", "caption": "창문과 덩굴이 있는 무대에서 악보를 든 학생들이 지휘하는 인물을 향해 합창하는 장면"}]
+ },
+ "rogisu-2015": {
+  "gallery": [{"src": "assets/gallery-rogisu-2015-1.jpg", "caption": "분홍·하늘빛 스팽글 슈트와 중절모를 쓴 로기수와 댄스단 동료들이 나란히 서서 '땅의 노래'를 부르는 장면"}, {"src": "assets/gallery-rogisu-2015-2.jpg", "caption": "보랏빛 조명과 흩날리는 꽃잎 속에서 두 팔을 펼친 로기수가 와이어에 매달려 하늘로 날아오르는 '세상 끝까지' 장면"}, {"src": "assets/gallery-rogisu-2015-3.jpg", "caption": "철골 구조의 포로수용소 무대에서 가면을 쓴 댄스단이 붉고 노란 조명 아래 팔을 뻗어 춤추는 마지막 적십자 공연 장면"}]
+ },
+ "kingdom-of-winds-2006": {
+  "gallery": [{"src": "assets/gallery-kingdom-of-winds-2006-1.jpg", "caption": "어두운 무대에서 흰 의상의 해명·무휼·호동이 계단처럼 일렬로 서서 노래하는 장면"}, {"src": "assets/gallery-kingdom-of-winds-2006-2.jpg", "caption": "무대 바닥에 누운 무휼의 가슴에 손을 얹고 곁에 엎드린 여인이 미소 짓는 장면"}, {"src": "assets/gallery-kingdom-of-winds-2006-3.jpg", "caption": "흰 의상의 호동이 검을 든 채 정면을 응시하고 금발의 인물이 그 뒤에 기대선 장면"}]
+ },
+ "urinetown-2002": {
+  "gallery": [{"src": "assets/gallery-urinetown-2002-1.jpg", "caption": "체크 셔츠의 바비와 노란 옷의 호프가 손을 맞잡고 돌아보며 뒤편 인물들이 지켜보는 장면"}, {"src": "assets/gallery-urinetown-2002-2.jpg", "caption": "낡은 계단형 무대에서 바비가 노란 드레스의 호프 허리를 감싸 안고 함께 노래하는 장면"}, {"src": "assets/gallery-urinetown-2002-3.jpg", "caption": "줄무늬 슈트의 클로드웰이 두 팔을 벌려 노래하고 곁의 호프가 웃으며 바라보는 장면"}]
  }
 };
