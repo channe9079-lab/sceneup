@@ -2051,6 +2051,7 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 동숭길 148"
  },
  "alan-turing": {
+  "gallery": [{"src": "assets/gallery-alan-turing-1.jpg", "caption": "체스판 앞에서 마주한 주민진 배우의 앨런 튜링과 조성윤 배우의 존 그레이 장면이에요."}, {"src": "assets/gallery-alan-turing-2.jpg", "caption": "체스 말을 옮기는 박규원 배우의 앨런 튜링과 곁에서 지켜보는 박두호 배우의 존 그레이 장면이에요."}, {"src": "assets/gallery-alan-turing-3.jpg", "caption": "체스판을 사이에 두고 마주 본 유승현 배우의 앨런 튜링과 조훈 배우의 존 그레이 장면이에요."}],
   "bookingDeadline": "월~토요일 공연은 전날 17:00까지, 일요일 공연은 전날 11:00까지",
   "cancelPolicy": "예매 당일 자정 이전 취소 시 취소수수료 없음. 관람일 10일 전까지 장당 4,000원, 9~7일 전 티켓금액의 10%, 6~3일 전 20%, 2일 전부터 30%.",
   "casting": [
@@ -2902,6 +2903,7 @@ window.SCENEUP_SHOW_INFO = {
   "synopsis": "도스토옙스키의 '카라마조프가의 형제들'을 원작으로 한 창작 뮤지컬. 2027년 여섯 번째 시즌은 전 배역을 여성 배우로 캐스팅해 대학로 자유극장에서 공연된다."
  },
  "cats-2026": {
+  "gallery": [{"src": "assets/gallery-cats-2026-1.jpg", "caption": "보름달 아래 젤리클 고양이들이 한데 모여 춤추는 장면이에요."}, {"src": "assets/gallery-cats-2026-2.jpg", "caption": "젤리클 고양이들이 무대에 모여 노래하는 장면이에요."}, {"src": "assets/gallery-cats-2026-3.jpg", "caption": "고양이들이 무대 앞으로 달려 나오는 장면이에요."}],
   "ticketOpen": "경주·성남 공연 12월 15일 티켓 오픈(티켓링크), 세종 공연 12월 16일 오후 2시 오픈(세종예술의전당·NOL 티켓), 서울 공연 티켓 일정 미발표",
   "notices": [
    "2026~2027 인터내셔널 투어: 대구(2026.12.18~2027.01.03 계명아트센터)를 시작으로 광주·경주·평택·성남·부산·세종을 거쳐 서울 세종문화회관 대극장(2027.03.26~04.11)에서 마무리",
