@@ -19487,6 +19487,153 @@ ${parts}
     }
     return null;
   }
+  function aiHurricaneAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const work = works.length === 1 ? works[0] : null;
+    const actors = aiFindActorsInQuery(compact);
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const lightCards = () => byRank(live().filter(w =>
+      w.genre === 'comedy' || (w.subGenre || []).includes('healing')))
+      .slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w)));
+
+    // 특정 날짜 생일 배우: "12월 25일 생일인 배우" (기존엔 월 전체로 답하던 것 수정)
+    const birthDate = q.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    if (birthDate && /생일/.test(q) && !actors.length) {
+      const month = Number(birthDate[1]), day = Number(birthDate[2]);
+      if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+        const pool = allActors().filter(a => {
+          const m = String(a.birthdate || a.birth || '').match(/(\d{4})(?:년|-)\s*(\d{1,2})(?:월|-)\s*(\d{1,2})/);
+          return m && Number(m[2]) === month && Number(m[3]) === day;
+        });
+        if (pool.length) return {text: `${month}월 ${day}일 생일인 배우가 ${pool.length}명 있어요. ${pool.slice(0, 4).map(a => a.name).join(', ')}${pool.length > 4 ? ' 같은 분들이에요.' : ' 배우예요.'}`,
+          cards: pool.slice(0, 3).map(a => aiActorCard(a, `${month}월 ${day}일 생일`)),
+          chips: ['오늘 생일인 배우', '이번 주 생일인 배우']};
+        return {text: `${month}월 ${day}일 생일인 배우로 등록된 분은 찾지 못했어요. 생일 정보가 등록된 배우 기준이에요.`,
+          cards: [], chips: ['오늘 생일인 배우', '이번 주 생일인 배우']};
+      }
+    }
+
+    // 공연 용어 설명: "오픈런이 뭐야", "초연이랑 재연 차이" (기존엔 작품으로 오인하던 것 수정)
+    if (/(뭐야|뭔가요|뜻|의미|차이|설명해)/.test(q) && !work) {
+      const terms = [
+        [/오픈런/, '오픈런은 끝나는 날짜를 정하지 않고 계속 공연하는 방식이에요. 반대로 기간을 정해 짧게 공연하면 리미티드런이라고 해요.'],
+        [/리미티드런|리미티드\s*런/, '리미티드런은 공연 기간을 정해 두고 그 기간만 공연하는 방식이에요. 끝나는 날짜 없이 계속하면 오픈런이라고 해요.'],
+        [/초연/, '초연은 그 작품을 처음 무대에 올리는 공연이에요. 이후 시즌에 다시 올리면 재연, 또 올리면 삼연처럼 불러요.'],
+        [/재연/, '재연은 초연 이후에 다시 무대에 올리는 공연이에요. 캐스팅이나 연출이 초연과 달라질 수 있어요.'],
+        [/커튼콜/, '커튼콜은 공연이 끝난 뒤 배우들이 다시 나와 인사하는 시간이에요. 촬영 가능 여부는 작품마다 달라서 시작 전 안내를 확인해줘요.'],
+        [/넘버/, '뮤지컬에서 넘버는 작품 속 노래 한 곡 한 곡을 말해요. 대표 넘버는 그 작품을 대표하는 노래예요.'],
+        [/퇴근길/, '퇴근길은 공연 후 배우가 퇴근하는 길에서 팬들이 인사하는 문화를 말해요. 가능한지는 작품·배우마다 달라서 공식 공지를 확인해줘요.'],
+        [/스테이지\s*도어/, '스테이지 도어는 배우와 스태프가 드나드는 무대 뒤 출입구예요. 공연 후 그 앞에서 배우를 기다리는 문화도 그렇게 불러요.']
+      ];
+      const hits = terms.filter(([re]) => re.test(q));
+      if (hits.length) return {text: hits.slice(0, 2).map(([, def]) => def).join(' '),
+        cards: [], chips: ['이번 주말 공연', '인기 공연 보여줘']};
+    }
+    if (/오픈런/.test(q) && /(추천|보여|공연)/.test(q) && !work) {
+      return {text: '오픈런 여부까지는 씬업에 따로 분류돼 있지 않아서, 오픈런이라고 단정해서 골라드리긴 어려워요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.',
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연', '대학로 공연']};
+    }
+
+    // 문화누리카드·청년문화패스: 등록된 할인 문구에서 직접 찾기 (기존엔 못 찾던 것 수정)
+    const passKind = /문화누리/.test(q) ? {label: '문화누리카드', re: /문화누리/}
+      : /청년문화(예술)?패스/.test(q) ? {label: '청년문화예술패스', re: /청년문화(예술)?패스/} : null;
+    if (passKind) {
+      const pool = work ? [work] : live();
+      const hits = [];
+      pool.forEach(w => {
+        const extra = SHOW_INFO[w.id] || {};
+        [...(extra.discounts || []), ...(extra.notices || [])].forEach(line => {
+          if (passKind.re.test(String(line))) hits.push({w, line: String(line)});
+        });
+      });
+      if (hits.length) return {text: `씬업에 ${passKind.label} 사용이 등록된 작품은 ${hits.slice(0, 3).map(h => `'${h.w.title}' (${h.line})`).join(' · ')}예요. 사용 가능 회차와 잔액은 예매처에서 확인해줘요.`,
+        cards: [...new Set(hits.map(h => h.w))].slice(0, 3).map(w => aiWorkCard(w, passKind.label)),
+        chips: ['이번 주말 공연', '더 싼 거 보여줘']};
+      return {text: work
+          ? `'${work.title}'에는 ${passKind.label} 사용 정보가 씬업에 등록돼 있지 않아요. 사용 가능 여부는 예매처 공지에서 확인해줘요.`
+          : `지금 볼 수 있는 작품 중 ${passKind.label} 사용이 등록된 작품은 찾지 못했어요. 등록 정보가 없는 작품도 예매처에서는 쓸 수 있는 경우가 있어요.`,
+        cards: work ? [aiWorkCard(work, work.date || '')] : aiPopularCards([], 3),
+        chips: ['더 싼 거 보여줘', '이번 주말 공연']};
+    }
+
+    // 내한 공연: 분류가 없어 단정하지 않고 정직 안내 (기존엔 되묻기로 흘리던 것 수정)
+    if (/내한/.test(q)) {
+      if (work) return {text: `'${work.title}'이 내한 공연인지는 씬업에 따로 등록돼 있지 않아요. 공연 기간은 ${work.date || '등록 정보 없음'}이고, 제작·출연진 정보는 작품 상세와 예매처 공지에서 확인해줘요.`,
+        cards: [aiWorkCard(work, work.date || '')], chips: ['이번 주말 공연', '인기 공연 보여줘']};
+      return {text: '내한 공연 여부는 씬업에 따로 분류돼 있지 않아서 내한작만 골라드리긴 어려워요. 대신 지금 볼 수 있는 인기 뮤지컬부터 보여드릴게요.',
+        cards: byRank(live().filter(w => w.type === '뮤지컬')).slice(0, 3)
+          .map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['이번 주말 공연', '인기 공연 보여줘']};
+    }
+
+    // 인터미션 있는 작품만: "인터미션 있는 뮤지컬만 보여줘" (기존엔 조건을 무시하던 것 수정)
+    if (!work && /인터미션/.test(q) && !/없는|없이|몇\s*개|얼마나/.test(q)
+        && /(있는|있고|포함)/.test(q) && /(보여|추천|공연|뮤지컬|연극|작품|만)/.test(q)) {
+      const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+      const pool = byRank(live().filter(w => (!type || w.type === type)
+        && (SHOW_INFO[w.id] || {}).intermission
+        && (SHOW_INFO[w.id] || {}).intermission !== '없음'));
+      if (pool.length) return {text: `인터미션이 있다고 등록된 ${type || '작품'}이 ${pool.length}개 있어요. 인터미션 정보가 등록된 작품 기준이에요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `인터미션 ${(SHOW_INFO[w.id] || {}).intermission}`)),
+        chips: ['인터미션 없는 공연', '이번 주말 공연']};
+      return {text: `인터미션이 있다고 등록된 ${type || '작품'}은 찾지 못했어요. 인터미션 정보가 등록된 작품 기준이에요.`,
+        cards: aiPopularCards([], 3), chips: ['인터미션 없는 공연', '이번 주말 공연']};
+    }
+
+    // 배우 콘서트·팬미팅 일정: 배우를 특정해 정직 안내 + 출연작
+    if (actors.length === 1 && /(콘서트|팬미팅|사인회|쇼케이스)/.test(q)) {
+      const actor = actors[0];
+      const castWorks = byRank(live().filter(w => castingNames(w).includes(actor.name))).slice(0, 2);
+      return {text: `${actor.name} 배우 팬미팅·사인회·퇴근길 일정은 씬업에 등록돼 있지 않아요. 콘서트·쇼케이스 일정도 마찬가지예요. 소속사 공식 공지에서 확인해줘요. 대신 지금 볼 수 있는 출연작을 보여드릴게요.`,
+        cards: [aiActorCard(actor, actor.role || '씬업 등록 배우'),
+          ...castWorks.map(w => aiWorkCard(w, `${actor.name} 출연`))],
+        chips: [`${actor.name} 출연작`, '인기 공연 보여줘']};
+    }
+
+    // 축하할 일: "이직했어", "합격했어" (기존엔 고민으로 오인하던 것 수정)
+    if (!actors.length && !work && /(이직했|승진했|합격했|취업했|취뽀|당첨됐|졸업했)/.test(q)
+        && !/(걱정|힘들|불안|못|떨어)/.test(q)) {
+      return {text: '와, 축하해요! 고생한 만큼 오늘은 가볍게 웃거나 마음이 풀리는 작품으로 골라봤어요. 기분 좋게 볼 수 있는 쪽이에요.',
+        cards: lightCards(), chips: ['코미디 추천해줘', '이번 주말 공연']};
+    }
+
+    // 입대 전 공연: "군대 가기 전에 볼 공연" (기존엔 못 찾던 것 수정)
+    if (!actors.length && /(군대|입대)/.test(q) && /(전|가기|앞두고|곧|예정)/.test(q)) {
+      return {text: '가기 전에 좋은 공연 하나 보고 가는 거 좋죠. 오래 기억에 남을 만한 인기 작품부터 골라봤어요. 몸 건강히 다녀와요.',
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연', '코미디 추천해줘']};
+    }
+
+    // 영어 FAQ: 촬영·단체 할인·환불·예매 방법
+    if (/(take\s*photos?|photography|pictures?\s*allowed|record\s*(the|during))/.test(q)) {
+      return {text: 'Photos and recording are not allowed during most shows. Some productions allow photos only during the curtain call, so please check the announcement before the show and the booking page notice.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['shows this weekend', 'recommend a musical']};
+    }
+    if (/group\s*discount|discounts?\s*for\s*groups?/.test(q)) {
+      const hits = live().filter(w => ((SHOW_INFO[w.id] || {}).discounts || [])
+        .some(d => /단체/.test(String(d))));
+      if (hits.length) return {text: `Group discounts are registered for ${hits.slice(0, 3).map(w => `'${w.title}'`).join(', ')}. Conditions vary by show, so please check the booking page.`,
+        cards: hits.slice(0, 3).map(w => aiWorkCard(w, 'group discount')),
+        chips: ['shows this weekend', 'cheapest musical']};
+      return {text: 'No group discounts are registered on scene up yet. Conditions vary by show, so please check the booking page notice for the show you want.',
+        cards: [], chips: ['cheapest musical', 'shows this weekend']};
+    }
+    if (/refund\s*policy|can\s*i\s*(get\s*a\s*)?refund|cancellation\s*policy/.test(q)) {
+      return {text: work
+          ? `Refund and cancellation rules for '${work.title}' depend on the ticket seller and how many days are left before the show. Please check the cancellation notice on your booking page first.`
+          : 'Refund and cancellation rules vary by show and ticket seller, and usually depend on how many days are left before the show. Please check the cancellation notice on your booking page first.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['shows this weekend', 'recommend a musical']};
+    }
+    if (/how\s*(can\s*i|to)\s*(book|buy)\s*(tickets?|a\s*ticket)|where\s*(can\s*i|to)\s*buy\s*tickets?/.test(q)) {
+      return {text: 'scene up does not sell tickets directly. Open the show you want and use the booking link on its detail page to buy from the ticket seller.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : aiPopularCards([], 3),
+        chips: ['shows this weekend', 'recommend a musical']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -19503,6 +19650,8 @@ ${parts}
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const hurricaneAnswer = aiHurricaneAnswer(raw, q);
+    if (hurricaneAnswer) return aiRecordContext(hurricaneAnswer, raw);
     const cycloneAnswer = aiCycloneAnswer(raw, q);
     if (cycloneAnswer) return aiRecordContext(cycloneAnswer, raw);
     const typhoonAnswer = aiTyphoonAnswer(raw, q);
