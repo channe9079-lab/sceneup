@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612142300';
+  const SCENEUP_BUILD = '202612142400';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -22882,6 +22882,134 @@ ${parts}
       }
     }
   }
+  // ---------- 모바일 스와이프 페이지 이동 ----------
+  // 모바일 터치로 옆으로 넘기면 네비 순서대로 페이지를 이동합니다.
+  // 가로 스크롤 영역·입력칸·모달/상세 오버레이에서는 동작하지 않고,
+  // 세로 스크롤과 충돌하지 않게 가로 우세 제스처만 감지합니다.
+  const SWIPE_NAV_PAGES = [
+    ['home', 'index.html', '홈'], ['genres', 'genres.html', '장르'],
+    ['actors', 'actors.html', '배우'], ['community', 'community.html', '커뮤니티'],
+    ['mypage', 'mypage.html', '마이페이지'], ['about', 'about.html', '어바웃']
+  ];
+  function initMobileSwipeNav() {
+    const index = SWIPE_NAV_PAGES.findIndex(([p]) => p === page);
+    const main = document.querySelector('main');
+    if (index < 0 || !main) return;
+    const mobileTouch = window.matchMedia('(pointer: coarse) and (max-width: 1024px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // 스와이프로 넘어온 페이지: 온 방향에서 부드럽게 들어옵니다.
+    try {
+      const dir = sessionStorage.getItem('sceneup:swipeNavDir');
+      if (dir) {
+        sessionStorage.removeItem('sceneup:swipeNavDir');
+        if (mobileTouch.matches && !reducedMotion.matches) {
+          main.classList.add(dir === 'next' ? 'swipe-enter-next' : 'swipe-enter-prev');
+          setTimeout(() => main.classList.remove('swipe-enter-next', 'swipe-enter-prev'), 450);
+        }
+      }
+    } catch {}
+    const hint = document.createElement('div');
+    hint.className = 'swipe-nav-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(hint);
+    const overlayOpen = () => {
+      if (document.querySelector('.overlay.open, .modal.open, .auth-modal.open,'
+        + ' .taste-overlay.open, #sceneupOnboarding, #sceneupSplash, #aiPanel.open,'
+        + ' .lightbox:not([hidden])')) return true;
+      const notif = $('#notifPanel');
+      return !!(notif && !notif.hidden);
+    };
+    const blockedTarget = target => {
+      if (!(target instanceof Element)) return true;
+      if (target.closest('input, textarea, select, [contenteditable="true"],'
+        + ' .hero-slider, .popular-slider, .actor-gallery-strip, canvas, video, iframe,'
+        + ' [data-no-page-swipe]')) return true;
+      // 배우 스트립·갤러리·칩 줄 등 가로로 스크롤되는 영역 안에서는 넘기지 않습니다.
+      for (let el = target; el && el !== document.body; el = el.parentElement) {
+        if (el.scrollWidth > el.clientWidth + 4) {
+          const overflowX = getComputedStyle(el).overflowX;
+          if (overflowX === 'auto' || overflowX === 'scroll') return true;
+        }
+      }
+      return false;
+    };
+    let startX = 0, startY = 0, startTime = 0, dx = 0, dy = 0;
+    let tracking = false, horizontal = false, navigating = false, suppressClick = false;
+    const resetMain = animate => {
+      main.style.transition = animate && !reducedMotion.matches
+        ? 'transform .28s cubic-bezier(.22,1,.36,1), opacity .28s ease' : '';
+      main.style.transform = '';
+      main.style.opacity = '';
+      hint.classList.remove('show');
+      if (animate) setTimeout(() => { if (!navigating) main.style.transition = ''; }, 300);
+    };
+    document.addEventListener('touchstart', e => {
+      tracking = false; horizontal = false; dx = 0; dy = 0;
+      if (navigating || !mobileTouch.matches || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      // 화면 가장자리 스와이프는 브라우저 뒤로/앞으로 제스처에 양보합니다.
+      if (touch.clientX < 24 || touch.clientX > window.innerWidth - 24) return;
+      if (overlayOpen() || blockedTarget(e.target)) return;
+      if (window.getSelection && String(window.getSelection())) return;
+      startX = touch.clientX; startY = touch.clientY; startTime = Date.now();
+      tracking = true;
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (!tracking || e.touches.length !== 1) return;
+      dx = e.touches[0].clientX - startX;
+      dy = e.touches[0].clientY - startY;
+      if (!horizontal) {
+        if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { tracking = false; return; }
+        if (Math.abs(dx) <= 12 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        horizontal = true;
+        main.style.transition = 'none';
+      }
+      // 가로 제스처로 확정된 뒤에만 세로 스크롤을 막고 손가락을 따라갑니다.
+      if (e.cancelable) e.preventDefault();
+      const target = SWIPE_NAV_PAGES[index + (dx < 0 ? 1 : -1)];
+      const shift = target
+        ? Math.max(-120, Math.min(120, dx * 0.45))
+        : Math.max(-44, Math.min(44, dx * 0.22)); // 끝 페이지에서는 저항감만
+      main.style.transform = `translate3d(${shift}px,0,0)`;
+      main.style.opacity = String(1 - Math.min(Math.abs(shift) / 120, 1) * 0.25);
+      if (target && Math.abs(dx) > 28) {
+        hint.textContent = dx < 0 ? `${target[2]} →` : `← ${target[2]}`;
+        hint.classList.add('show');
+      } else hint.classList.remove('show');
+    }, { passive: false });
+    const finish = cancelled => {
+      if (!tracking) return;
+      tracking = false;
+      if (!horizontal) return;
+      horizontal = false;
+      suppressClick = Math.abs(dx) > 10;
+      const elapsed = Math.max(Date.now() - startTime, 1);
+      const flick = Math.abs(dx) > 36 && Math.abs(dx) / elapsed > 0.45;
+      const target = SWIPE_NAV_PAGES[index + (dx < 0 ? 1 : -1)];
+      if (cancelled || !target || overlayOpen()
+          || Math.abs(dx) < Math.abs(dy) * 1.6 || (Math.abs(dx) < 64 && !flick)) {
+        resetMain(true);
+        return;
+      }
+      navigating = true;
+      hint.classList.remove('show');
+      try { sessionStorage.setItem('sceneup:swipeNavDir', dx < 0 ? 'next' : 'prev'); } catch {}
+      if (reducedMotion.matches) { location.href = target[1]; return; }
+      main.style.transition = 'transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease';
+      main.style.transform = `translate3d(${dx < 0 ? -72 : 72}px,0,0)`;
+      main.style.opacity = '0.25';
+      setTimeout(() => { location.href = target[1]; }, 190);
+    };
+    document.addEventListener('touchend', () => finish(false), { passive: true });
+    document.addEventListener('touchcancel', () => finish(true), { passive: true });
+    // 스와이프 끝에 카드·버튼 클릭이 같이 눌리지 않게 한 번만 막습니다.
+    document.addEventListener('click', e => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+  }
   function init() {
     if (initialized) return; initialized = true;
     if (checkBuildMismatch()) return;
@@ -22892,6 +23020,7 @@ ${parts}
     safeRender('ai-panel', initAiPanel);
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
     document.body.insertAdjacentHTML('beforeend', footerHTML());
+    try { initMobileSwipeNav(); } catch {}
     bindBirthdateSelects(document);
     $('#langSelect')?.addEventListener('change', e => setLanguage(e.target.value));
     safeRender('language-init', initLanguage);
