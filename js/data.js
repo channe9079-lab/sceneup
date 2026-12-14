@@ -23273,6 +23273,424 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "The Whistleblower",
       "title": "제보자"
+    },
+    {
+      "cast": [
+        "김남길",
+        "김영애",
+        "문정희",
+        "정진영"
+      ],
+      "desc": "지진으로 폭발한 원전, 마을을 지키려는 한 남자의 사투.",
+      "director": "박정우",
+      "genre": "thriller",
+      "genreLabel": "재난 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "pandora-2016",
+      "linkUrl": "",
+      "long": "박정우 감독의 재난 영화로, 지진으로 원자력발전소가 폭발한 가상의 마을 한별을 배경으로 합니다. 원전에서 일하는 재혁이 가족과 마을 사람들을 지키기 위해 폭발한 원전으로 들어가며 벌어지는 일을 그립니다.",
+      "poster": "assets/movie-pandora-2016.jpg",
+      "releaseDate": "2016.12.07",
+      "runtime": "136분",
+      "status": "상영 종료",
+      "subGenre": [
+        "large",
+        "family"
+      ],
+      "subtitle": "Pandora",
+      "title": "판도라"
+    },
+    {
+      "cast": [
+        "최민식",
+        "곽도원",
+        "심은경",
+        "문소리"
+      ],
+      "desc": "서울시장 3선에 도전하는 현직 시장, 선거판의 민낯.",
+      "director": "박인제",
+      "genre": "drama",
+      "genreLabel": "정치 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "the-mayor-2017",
+      "linkUrl": "",
+      "long": "박인제 감독의 정치 드라마로, 3선에 도전하는 서울시장 변종구의 선거 캠페인을 그립니다. 선거 전략가 심혁수와 홍보 담당 박경이 합류하면서, 권력을 지키려는 이들의 치열한 싸움이 벌어집니다.",
+      "poster": "assets/movie-the-mayor-2017.jpg",
+      "releaseDate": "2017.04.26",
+      "runtime": "130분",
+      "status": "상영 종료",
+      "subGenre": [
+        "modern",
+        "crime"
+      ],
+      "subtitle": "The Mayor",
+      "title": "특별시민"
+    },
+    {
+      "cast": [
+        "강하늘",
+        "김무열",
+        "문성근",
+        "나영희"
+      ],
+      "desc": "납치됐다 돌아온 형이 낯설다, 엇갈린 기억의 미스터리.",
+      "director": "장항준",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "forgotten-2017",
+      "linkUrl": "",
+      "long": "장항준 감독의 미스터리 스릴러로, 납치됐다가 19일 만에 기억을 잃은 채 돌아온 형 유석을 동생 진석이 의심하면서 벌어지는 일을 그립니다. 엇갈린 기억 뒤에 숨은 진실이 서서히 드러납니다.",
+      "poster": "assets/movie-forgotten-2017.jpg",
+      "releaseDate": "2017.11.29",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "family"
+      ],
+      "subtitle": "Forgotten",
+      "title": "기억의 밤"
+    },
+    {
+      "cast": [
+        "류승룡",
+        "심은경",
+        "박정민",
+        "정유미"
+      ],
+      "desc": "평범한 아저씨에게 생긴 초능력, 딸과 동네를 지켜라.",
+      "director": "연상호",
+      "genre": "fantasy",
+      "genreLabel": "SF · 코미디",
+      "grade": "15세이상관람가",
+      "id": "psychokinesis-2018",
+      "linkUrl": "",
+      "long": "연상호 감독의 슈퍼히어로 코미디로, 어느 날 갑자기 염력을 갖게 된 석헌이 철거 위기에 몰린 딸 루미의 가게와 동네를 지키려 나서는 이야기를 그립니다. 부산행 이후 연상호 감독이 선보인 작품입니다.",
+      "poster": "assets/movie-psychokinesis-2018.jpg",
+      "releaseDate": "2018.01.31",
+      "runtime": "101분",
+      "status": "상영 종료",
+      "subGenre": [
+        "sf",
+        "family"
+      ],
+      "subtitle": "Psychokinesis",
+      "title": "염력"
+    },
+    {
+      "cast": [
+        "강동원",
+        "김의성",
+        "김성균",
+        "김대명"
+      ],
+      "desc": "대통령 후보 암살범으로 몰린 택배기사, 살아남기 위한 도주.",
+      "director": "노동석",
+      "genre": "thriller",
+      "genreLabel": "액션 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "golden-slumber-2018",
+      "linkUrl": "",
+      "long": "노동석 감독의 액션 스릴러로, 이사카 코타로의 동명 소설을 원작으로 합니다. 모범 시민으로 유명해진 택배기사 건우가 대통령 후보 암살범으로 지목돼 쫓기면서, 옛 친구들의 도움을 받아 진실을 파헤칩니다.",
+      "poster": "assets/movie-golden-slumber-2018.jpg",
+      "releaseDate": "2018.02.14",
+      "runtime": "108분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "licensed"
+      ],
+      "subtitle": "Golden Slumber",
+      "title": "골든슬럼버"
+    },
+    {
+      "cast": [
+        "소지섭",
+        "손예진",
+        "김지환",
+        "고창석"
+      ],
+      "desc": "비 오는 날 돌아온 아내, 다시 시작된 사랑의 기적.",
+      "director": "이장훈",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 판타지",
+      "grade": "12세이상관람가",
+      "id": "be-with-you-2018",
+      "linkUrl": "",
+      "long": "이장훈 감독의 로맨스 판타지로, 이치카와 다쿠지의 동명 소설을 원작으로 합니다. 세상을 떠난 아내 수아가 비 오는 날 기억을 잃은 채 돌아오면서, 남편 우진과 아들 지호에게 다시 찾아온 행복한 시간을 그립니다.",
+      "poster": "assets/movie-be-with-you-2018.jpg",
+      "releaseDate": "2018.03.14",
+      "runtime": "131분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Be With You",
+      "title": "지금 만나러 갑니다"
+    },
+    {
+      "cast": [
+        "조승우",
+        "지성",
+        "김성균",
+        "문채원"
+      ],
+      "desc": "왕이 될 땅을 차지하라, 풍수지리를 둘러싼 권력 다툼.",
+      "director": "박희곤",
+      "genre": "history",
+      "genreLabel": "시대극 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "fengshui-2018",
+      "linkUrl": "",
+      "long": "박희곤 감독의 시대극으로, 관상·궁합에 이은 역학 3부작의 마지막 작품입니다. 천재 풍수지리학자 박재상이 왕이 될 명당을 둘러싸고 흥선대원군, 김좌근 일파와 얽히며 벌어지는 권력 다툼을 그립니다.",
+      "poster": "assets/movie-fengshui-2018.jpg",
+      "releaseDate": "2018.09.19",
+      "runtime": "126분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "large"
+      ],
+      "subtitle": "Fengshui",
+      "title": "명당"
+    },
+    {
+      "cast": [
+        "손예진",
+        "현빈",
+        "김상호",
+        "장영남"
+      ],
+      "desc": "인질범과 협상가의 12시간, 전화선 너머의 심리전.",
+      "director": "이종석",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "the-negotiation-2018",
+      "linkUrl": "",
+      "long": "이종석 감독의 범죄 스릴러로, 태국에서 벌어진 인질 사건을 배경으로 합니다. 위기협상 전문가 하채윤이 인질범 민태구와 12시간 동안 협상하며 숨은 진실에 다가가는 과정을 그립니다.",
+      "poster": "assets/movie-the-negotiation-2018.jpg",
+      "releaseDate": "2018.09.19",
+      "runtime": "114분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "The Negotiation",
+      "title": "협상"
+    },
+    {
+      "cast": [
+        "현빈",
+        "장동건",
+        "조우진",
+        "정만식"
+      ],
+      "desc": "야귀 떼가 창궐한 조선, 돌아온 왕자 이청의 혈투.",
+      "director": "김성훈",
+      "genre": "horror",
+      "genreLabel": "액션 · 사극",
+      "grade": "15세이상관람가",
+      "id": "rampant-2018",
+      "linkUrl": "",
+      "long": "김성훈 감독의 사극 액션 영화로, 밤에만 활동하는 괴물 야귀가 창궐한 조선을 배경으로 합니다. 청나라에 볼모로 잡혀 있던 왕자 이청이 고국으로 돌아와 야귀 떼와 맞서고, 병권을 쥔 병조판서 김자준의 음모와도 부딪힙니다.",
+      "poster": "assets/movie-rampant-2018.jpg",
+      "releaseDate": "2018.10.25",
+      "runtime": "121분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "epic"
+      ],
+      "subtitle": "Rampant",
+      "title": "창궐"
+    },
+    {
+      "cast": [
+        "송강호",
+        "박해일",
+        "전미선",
+        "김준한"
+      ],
+      "desc": "세종과 신미대사, 한글 창제를 둘러싼 이야기.",
+      "director": "조철현",
+      "genre": "history",
+      "genreLabel": "사극 · 드라마",
+      "grade": "전체관람가",
+      "id": "the-kings-letters-2019",
+      "linkUrl": "",
+      "long": "조철현 감독의 사극 영화로, 백성을 위해 누구나 읽고 쓸 수 있는 문자를 만들고자 한 세종의 훈민정음 창제 과정을 그립니다. 소리에 밝은 스님 신미를 궁으로 불러들인 세종이 신하들의 반대 속에서 새 문자를 완성해 가는 과정을 담았습니다.",
+      "poster": "assets/movie-the-kings-letters-2019.jpg",
+      "releaseDate": "2019.07.24",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "epic"
+      ],
+      "subtitle": "The King's Letters",
+      "title": "나랏말싸미"
+    },
+    {
+      "cast": [
+        "김명민",
+        "최민호",
+        "김성철",
+        "김인권"
+      ],
+      "desc": "평균 나이 17세, 772명 학도병의 장사상륙작전.",
+      "director": "곽경택, 김태훈",
+      "genre": "history",
+      "genreLabel": "전쟁 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "battle-of-jangsari-2019",
+      "linkUrl": "",
+      "long": "곽경택·김태훈 감독의 전쟁 영화로, 인천상륙작전의 양동작전으로 진행된 장사상륙작전을 그립니다. 평균 나이 17세에 훈련 기간 단 2주였던 772명의 학도병이 이명준 대위의 지휘 아래 장사리 해변에 상륙해 벌이는 전투를 담았습니다.",
+      "poster": "assets/movie-battle-of-jangsari-2019.jpg",
+      "releaseDate": "2019.09.25",
+      "runtime": "104분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "epic",
+        "youth"
+      ],
+      "subtitle": "Battle of Jangsari",
+      "title": "장사리: 잊혀진 영웅들"
+    },
+    {
+      "cast": [
+        "송지효",
+        "김무열",
+        "예수정",
+        "최상훈"
+      ],
+      "desc": "25년 만에 돌아온 동생, 시작된 의심.",
+      "director": "손원평",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "intruder-2020",
+      "linkUrl": "",
+      "long": "소설가 손원평 감독의 장편 데뷔작인 미스터리 스릴러입니다. 아내를 잃은 건축가 서진 앞에 25년 전 실종됐던 동생 유진이 돌아오고, 가족들이 유진에게 빠져드는 사이 서진은 그녀의 정체를 의심하기 시작합니다.",
+      "poster": "assets/movie-intruder-2020.jpg",
+      "releaseDate": "2020.06.04",
+      "runtime": "102분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "family"
+      ],
+      "subtitle": "Intruder",
+      "title": "침입자"
+    },
+    {
+      "cast": [
+        "정우",
+        "오달수",
+        "김희원",
+        "김병철"
+      ],
+      "desc": "낮에는 이웃, 밤에는 도청팀. 담벼락 너머의 소통 작전.",
+      "director": "이환경",
+      "genre": "comedy",
+      "genreLabel": "드라마 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "the-neighbors-2020",
+      "linkUrl": "",
+      "long": "이환경 감독의 코미디 드라마로, 1985년을 배경으로 합니다. 좌천 위기의 도청팀장 대권이 해외에서 입국하자마자 자택 격리된 야당 총재 이의식의 가족을 24시간 감시하라는 임무를 맡고, 담벼락 너머로 이웃처럼 지내며 벌어지는 일을 그립니다.",
+      "poster": "assets/movie-the-neighbors-2020.jpg",
+      "releaseDate": "2020.11.25",
+      "runtime": "130분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Best Friend",
+      "title": "이웃사촌"
+    },
+    {
+      "cast": [
+        "서예지",
+        "김강우",
+        "염혜란",
+        "배유람"
+      ],
+      "desc": "기억을 잃은 아내, 미래가 보이기 시작했다.",
+      "director": "서유민",
+      "genre": "thriller",
+      "genreLabel": "미스터리 · 스릴러",
+      "grade": "15세이상관람가",
+      "id": "recalled-2021",
+      "linkUrl": "",
+      "long": "서유민 감독의 미스터리 스릴러로, 사고로 기억을 잃은 수진이 주인공입니다. 남편 지훈의 보살핌 속에 퇴원한 수진은 다른 사람들의 미래가 환영처럼 보이기 시작하고, 그 환영이 현실이 되면서 남편을 의심하게 됩니다.",
+      "poster": "assets/movie-recalled-2021.jpg",
+      "releaseDate": "2021.04.21",
+      "runtime": "99분",
+      "status": "상영 종료",
+      "subGenre": [
+        "mystery",
+        "modern"
+      ],
+      "subtitle": "Recalled",
+      "title": "내일의 기억"
+    },
+    {
+      "cast": [
+        "강하늘",
+        "천우희",
+        "강소라",
+        "이설"
+      ],
+      "desc": "우연히 시작된 편지, 비 오는 날의 약속.",
+      "director": "조진모",
+      "genre": "romance",
+      "genreLabel": "멜로 · 드라마",
+      "grade": "전체관람가",
+      "id": "waiting-for-rain-2021",
+      "linkUrl": "",
+      "long": "조진모 감독의 감성 멜로 영화로, 2003년을 배경으로 합니다. 재수생 영호가 첫사랑 소연에게 보낸 편지를 동생 소희가 대신 받아 답장을 주고받으며, 두 사람이 비 오는 12월 31일에 만나기로 약속하는 이야기를 그립니다.",
+      "poster": "assets/movie-waiting-for-rain-2021.jpg",
+      "releaseDate": "2021.04.28",
+      "runtime": "117분",
+      "status": "상영 종료",
+      "subGenre": [
+        "youth",
+        "healing",
+        "seasonal"
+      ],
+      "subtitle": "Waiting for Rain",
+      "title": "비와 당신의 이야기"
+    },
+    {
+      "cast": [
+        "변요한",
+        "김무열",
+        "김희원",
+        "박명훈"
+      ],
+      "desc": "보이스피싱 조직에 침투한 전직 형사의 추적.",
+      "director": "김선, 김곡",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "on-the-line-2021",
+      "linkUrl": "",
+      "long": "김선·김곡 감독의 범죄 액션 영화로, 보이스피싱 조직을 소재로 합니다. 전직 형사 서준이 가족과 동료들의 돈 30억 원을 되찾기 위해 조직의 본거지에 침투하고, 기획실 총책 곽프로와 맞서는 과정을 그립니다.",
+      "poster": "assets/movie-on-the-line-2021.jpg",
+      "releaseDate": "2021.09.15",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "action"
+      ],
+      "subtitle": "On the Line",
+      "title": "보이스"
     }
   ],
   "actors": [

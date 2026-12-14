@@ -3035,5 +3035,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "story-of-aesop-2024": {
   "gallery": [{"src": "assets/gallery-story-of-aesop-2024-1.jpg", "caption": "푸른 상자 위에 올라선 티모스가 주먹을 쥐고 뛰며 동료들과 다나에가 응원하는 장면 (공연 사진)"}, {"src": "assets/gallery-story-of-aesop-2024-2.jpg", "caption": "원형 무대 한가운데 앉은 페테고레의 이야기를 티모스와 동료들이 둘러앉아 듣는 장면 (공연 사진)"}, {"src": "assets/gallery-story-of-aesop-2024-3.jpg", "caption": "보랏빛 조명 아래 원형 무대에서 여섯 배우가 손을 뻗으며 함께 노래하는 장면 (공연 사진)"}]
+ },
+ "jump": {
+  "gallery": [{"src": "assets/gallery-jump-1.jpg", "caption": "한옥 무대 앞에서 흰 도복의 배우가 공중으로 뛰어올라 발차기를 하고 두 배우가 자세를 잡는 장면 (공연 사진)"}, {"src": "assets/gallery-jump-2.jpg", "caption": "파란 체육복의 배우가 입에서 물을 뿜고 큰 몽둥이를 든 배우와 가족들이 놀라는 코믹 장면 (공연 사진)"}, {"src": "assets/gallery-jump-3.jpg", "caption": "검은 옷의 다섯 배우가 붉은 봉을 들고 일제히 무술 자세를 취하는 무대 전경 (공연 사진)"}]
+ },
+ "dalgona-2004": {
+  "gallery": [{"src": "assets/gallery-dalgona-2004-1.jpg", "caption": "옛 골목 세트에서 청바지 차림의 일곱 배우가 팔을 벌리고 춤추는 장면 (공연 사진)"}, {"src": "assets/gallery-dalgona-2004-2.jpg", "caption": "무릎을 꿇은 남녀 배우가 안테나와 옛 마이크를 들고 노래하는 장면 (공연 사진)"}, {"src": "assets/gallery-dalgona-2004-3.jpg", "caption": "교복과 표범무늬 옷을 입은 배우들이 돌계단에 앉아 놀란 표정을 짓는 장면 (공연 사진)"}]
  }
 };
