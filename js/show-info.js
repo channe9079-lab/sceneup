@@ -3053,5 +3053,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "sugar-2025": {
   "gallery": [{"src": "assets/gallery-sugar-2025-1.jpg", "caption": "2025 한국 초연 무대 — 풀먼 열차 앞에서 콘트라베이스와 색소폰을 든 여장한 조·제리와 여성 밴드 앙상블이 함께 춤추는 장면"}, {"src": "assets/gallery-sugar-2025-2.jpg", "caption": "2025 한국 초연 무대 — 'DIXIE FLYER' 열차 창문마다 얼굴을 내민 여성 밴드 단원들이 노래하는 장면"}, {"src": "assets/gallery-sugar-2025-3.jpg", "caption": "2025 한국 초연 무대 — 붉은 소파에 앉은 오스굿과 여장한 제리, 뒤에 선 슈가와 조가 샴페인 잔을 든 요트 장면"}]
+ },
+ "mia-famiglia-2027": {
+  "gallery": [{"src": "assets/gallery-mia-famiglia-2027-1.jpg", "caption": "2019년 재연 시즌, 아폴로니아 바에서 총을 겨눈 스티비와 놀란 리차드·오스카의 공연 장면이다."}, {"src": "assets/gallery-mia-famiglia-2027-2.jpg", "caption": "2019년 재연 시즌, 보랏빛 조명 아래 세 배우가 춤추듯 포즈를 취하는 공연 장면이다."}, {"src": "assets/gallery-mia-famiglia-2027-3.jpg", "caption": "2019년 재연 시즌, 보랏빛 조명 속에서 두 배우가 등을 맞대고 선 공연 장면이다."}]
+ },
+ "moss-forest-2026": {
+  "gallery": [{"src": "assets/gallery-moss-forest-2026-1.jpg", "caption": "2026년 백암아트홀 공연, 사망·부상자 전광판이 걸린 지하도시 구조물 무대의 공연 장면이다."}, {"src": "assets/gallery-moss-forest-2026-2.jpg", "caption": "2026년 백암아트홀 공연, 스포트라이트 아래 다섯 배우가 나란히 선 공연 장면이다."}, {"src": "assets/gallery-moss-forest-2026-3.jpg", "caption": "2026년 백암아트홀 공연, 상단 디스플레이 아래 네 배우가 지하도시 무대에 선 공연 장면이다."}]
  }
 };
