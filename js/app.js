@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612143600';
+  const SCENEUP_BUILD = '202612143700';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -4340,7 +4340,7 @@
         <a class="btn btn-purple btn-small header-register" href="register.html"><span class="hr-full">＋ 배우 등록하기</span><span class="hr-short">＋ 배우 등록</span></a>
         <button class="icon-btn" id="searchOpenBtn" aria-label="검색 열기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="15.9" y1="15.9" x2="21" y2="21"/></svg></button>
         <button class="icon-btn notice-btn" id="noticeBtn" aria-label="알림"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="notice-badge" id="noticeBadge" hidden>0</span></button>
-        <button class="icon-btn profile-btn" id="profileBtn" aria-label="프로필">${user?`${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>`:'<span class="avatar-dot avatar-up">UP</span><span class="p-name">로그인</span>'}</button>
+        <button class="icon-btn profile-btn ${user?'is-logged-in':'is-logged-out'}" id="profileBtn" aria-label="${user?'프로필':'로그인'}">${user?`${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>`:'<span class="avatar-dot avatar-up">UP</span><span class="p-name">로그인</span>'}</button>
         <button class="btn btn-purple btn-small header-logout" id="headerLogoutBtn" type="button" ${user?'':'hidden'}>로그아웃</button>
         <label class="lang-switch"><span class="sr-only">언어</span><select id="langSelect" aria-label="언어">
           <option value="ko" data-no-i18n ${currentLang==='ko'?'selected':''}>한국어</option>
@@ -4494,6 +4494,9 @@
     const btn = $('#profileBtn'); if (!btn) return;
     const user = getUser();
     btn.innerHTML = user ? `${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>` : '<span class="avatar-dot avatar-up">UP</span><span class="p-name">로그인</span>';
+    btn.classList.toggle('is-logged-in', !!user);
+    btn.classList.toggle('is-logged-out', !user);
+    btn.setAttribute('aria-label', user ? '프로필' : '로그인');
     const logoutBtn = $('#headerLogoutBtn');
     if (logoutBtn) logoutBtn.hidden = !user;
   }
@@ -13974,8 +13977,6 @@ ${parts}
         ${isAdminUser(user) ? '<a class="mypage-menu-item" href="admin.html">관리자 페이지</a>' : ''}
       </aside>
       <div class="mypage-content" ${mypageView === 'records' ? 'hidden' : ''}>
-      ${passportHTML(user)}
-
       <section class="profile-card">
         <div class="profile-main">${avatarHTML(user)}
           <div><h2>${esc(withHonorific(displayNameOf(myAccount)))} 안녕하세요</h2><p>${esc(user.email)}${profileMeta ? ` · ${esc(profileMeta)}` : ''}</p><span class="grade">${isAdminUser(user) ? '씬업 관리자' : esc(memberTypeLabel(user))}</span>
@@ -13990,6 +13991,8 @@ ${parts}
           <div class="profile-stat"><strong>${favShows.length}개</strong><span>찜한 작품</span></div>
         </div>
       </section>
+
+      ${passportHTML(user)}
 
       ${producerPanelHTML()}
 
