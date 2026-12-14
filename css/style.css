@@ -3380,6 +3380,31 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
 .passport-cover-meta{display:grid;grid-template-columns:auto auto;gap:3px 14px;font-size:13px;text-align:left}
 .passport-cover-meta span{color:rgba(245,238,218,.65);letter-spacing:.06em}
 .passport-cover-meta strong{color:#fff}
+.passport-id{margin:0 0 16px;border-radius:16px;overflow:hidden;color:#221a3d;
+  background:linear-gradient(160deg,#f6f0ff 0%,#e9e2fb 45%,#dcd2f7 100%);
+  border:1px solid rgba(167,139,250,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.passport-id-head{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;
+  font-size:11px;font-weight:800;letter-spacing:.24em;color:#4c1d95;
+  border-bottom:1px solid rgba(76,29,149,.25)}
+.passport-id-main{display:grid;grid-template-columns:132px 1fr;gap:18px;padding:18px}
+.passport-id-photo{display:flex;flex-direction:column;align-items:center;gap:8px}
+.passport-id-photo img,.passport-id-photo span{width:132px;height:165px;border-radius:10px;object-fit:cover;
+  display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#8b5cf6,#4c1d95);
+  color:#fff;font-size:52px;font-weight:900;border:1px solid rgba(76,29,149,.35)}
+.passport-id-photo small{font-size:9px;font-weight:800;letter-spacing:.3em;color:#6d5aa8}
+.passport-id-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;align-content:start}
+.passport-id-field span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#6d5aa8;text-transform:uppercase}
+.passport-id-field strong{display:block;margin-top:2px;font-size:14.5px;font-weight:800;letter-spacing:.02em;word-break:break-all}
+.passport-id-mrz{padding:12px 18px 14px;border-top:1px dashed rgba(76,29,149,.35);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.18em;
+  color:#3b2a63;white-space:nowrap;overflow:hidden}
+@media (max-width:640px){
+  .passport-id-main{grid-template-columns:96px 1fr;gap:14px;padding:14px}
+  .passport-id-photo img,.passport-id-photo span{width:96px;height:120px;font-size:38px}
+  .passport-id-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  .passport-id-field strong{font-size:13px}
+  .passport-id-mrz{font-size:10.5px;padding:10px 14px 12px}
+}
 .passport-type-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .passport-type-chip{font-size:13px;padding:6px 12px;border-radius:999px;
   border:1px solid rgba(167,139,250,.45);background:rgba(139,92,246,.14);color:inherit}
