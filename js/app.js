@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612145300';
+  const SCENEUP_BUILD = '202612145400';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -12805,7 +12805,8 @@ ${parts}
     return `${post.deadline}까지 · D-${days}`;
   };
   const castingIsClosed = post => post.status !== 'open'
-    || (post.deadline && post.deadline < new Date().toISOString().slice(0,10));
+    || (post.deadline && post.deadline
+      < new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0,10));
   // 배우 프로필(성별·나이대·분야·지역)과 공고 조건이 맞는 정도와 이유를 계산합니다.
   function castingMatchFor(post) {
     const user = getUser();
@@ -13249,7 +13250,7 @@ ${parts}
     if (f.gender) {
       const wantsFemale = /여주인공|여배우|여성|여자|여역/.test(body);
       const wantsMale = /남주인공|남배우|남성|남자|남역/.test(body);
-      const wantsAll = /전배역|남녀|남\.여|남\/여|모든 배역|성별 ?무관/.test(body);
+      const wantsAll = /전\s*배역|남녀|남\s*[·\/,.]\s*여|여\s*[·\/,.]\s*남|모든\s*(배역|배우)|성별\s*무관|성별[^.]{0,8}제한\s*없음/.test(body);
       const wanted = f.gender === 'female' ? wantsFemale : wantsMale;
       const opposite = f.gender === 'female' ? wantsMale : wantsFemale;
       if (wantsAll || (wanted && opposite)) reasons.push('남녀 모두 모집');
@@ -13260,18 +13261,27 @@ ${parts}
     if (f.age) {
       const selected = Number(f.age);
       const decades = new Set();
-      for (const m of body.matchAll(/(\d)0대\s*[~\-–]\s*(\d)0대/g))
+      for (const m of body.matchAll(/(\d)0(?:대)?\s*[~\-–]\s*(\d)0대/g))
         for (let d = Number(m[1]) * 10; d <= Number(m[2]) * 10; d += 10) decades.add(d);
       for (const m of body.matchAll(/(\d)0대/g)) decades.add(Number(m[1]) * 10);
       let rangeMatch = false, rangeSeen = false;
+      const selHi = selected >= 60 ? 99 : selected + 9;
       for (const m of body.matchAll(/(\d{1,2})\s*[~\-–]\s*(\d{1,2})\s*세/g)) {
         rangeSeen = true;
         const lo = Number(m[1]), hi = Number(m[2]);
-        const selHi = selected >= 60 ? 99 : selected + 9;
         if (hi >= selected && lo <= selHi) rangeMatch = true;
       }
+      for (const m of body.matchAll(/만?\s*(\d{1,2})\s*세\s*이상/g)) {
+        rangeSeen = true;
+        if (selHi >= Number(m[1])) rangeMatch = true;
+      }
+      for (const m of body.matchAll(/만?\s*(\d{1,2})\s*세\s*이하/g)) {
+        rangeSeen = true;
+        if (selected <= Number(m[1])) rangeMatch = true;
+      }
+      if (/연령[^.]{0,12}제한\s*없음|나이\s*(무관|제한\s*없음)/.test(body)) rangeMatch = true, rangeSeen = true;
       if (/청소년/.test(body)) decades.add(10);
-      if (/어린이|아동/.test(body)) decades.add(0);
+      if (/어린이|아동|아역/.test(body)) { decades.add(0); decades.add(10); }
       if (/성인/.test(body)) [20,30,40,50,60].forEach(d => decades.add(d));
       if (/중년/.test(body)) [40,50].forEach(d => decades.add(d));
       if (/노년|어르신|시니어/.test(body)) decades.add(60);
@@ -13298,15 +13308,18 @@ ${parts}
       else unspecified.push('지역');
     }
     if (f.type) {
-      const pattern = f.type === 'student' ? /대학생|학생/ : /신인/;
-      const opposite = f.type === 'student' ? /신인/ : /대학생/;
+      const pattern = f.type === 'student' ? /대학생|재학생|학생\s*배우/ : /신인|신입/;
+      // 신인 모집 공고에 대학생도, 대학생 모집 공고에 신인도 지원할 수 있어
+      // 반대 구분이 적혀 있다는 이유만으로 제외하지 않습니다.
+      const excluded = f.type === 'rookie' && /기성\s*(배우)?\s*만|경력자\s*만/.test(body);
       if (pattern.test(body)) reasons.push(f.type === 'student' ? '대학생 모집' : '신인 모집');
-      else if (opposite.test(body)) mismatch = true;
+      else if (excluded) mismatch = true;
       else unspecified.push('배우 구분');
     }
     const keyword = String(f.keyword || '').trim();
     if (keyword) {
-      if (body.toLowerCase().includes(keyword.toLowerCase())) reasons.push(`‘${keyword}’ 포함`);
+      const tokens = keyword.toLowerCase().split(/\s+/).filter(Boolean);
+      if (tokens.every(tok => body.toLowerCase().includes(tok))) reasons.push(`‘${keyword}’ 포함`);
       else mismatch = true;
     }
     const matched = !mismatch && (f.includeUnspecified || !unspecified.length);
@@ -13318,8 +13331,9 @@ ${parts}
       return {posts:socialState.casting, reasons:new Map(), filtered:false};
     const posts = [], reasons = new Map();
     socialState.casting.forEach(post => {
+      if (castingIsClosed(post)) return;
       const result = auditionFilterEvaluate(
-        `${post.title || ''} ${post.role_wanted || ''} ${post.body || ''} ${post.company_name || ''}`,
+        `${post.title || ''} ${post.role_wanted || ''} ${post.body || ''} ${post.company_name || ''} ${post.region || ''}`,
         {region:post.region || ''});
       if (result.matched) { posts.push(post); reasons.set(post.id, result.reasons); }
     });
@@ -13328,9 +13342,11 @@ ${parts}
   function auditionFilteredExternal() {
     if (!auditionMatchFilter.active || !auditionFilterHasCondition(auditionMatchFilter))
       return EXTERNAL_AUDITIONS.map(post => ({post, reasons:[]}));
+    const todayKst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
     return EXTERNAL_AUDITIONS.map(post => {
+      if (post.deadline && post.deadline < todayKst) return null;
       const result = auditionFilterEvaluate(
-        `${post.title || ''} ${post.author || ''} ${post.category || ''}`,
+        `${post.title || ''} ${post.author || ''} ${post.category || ''} ${post.source || ''}`,
         {category:post.category || ''});
       return result.matched ? {post, reasons:result.reasons} : null;
     }).filter(Boolean);
