@@ -3853,3 +3853,56 @@ main.swipe-enter-prev{animation:swipeEnterPrev .34s cubic-bezier(.22,1,.36,1) bo
   html{scroll-padding-top:calc(122px + env(safe-area-inset-top))}
   #genreResults{scroll-margin-top:calc(122px + env(safe-area-inset-top))}
 }
+
+/* ---------- 장르 넷플릭스식 행 (2026-12-14) ----------
+   분류별 가로 행을 마우스로 끌거나(관성 포함) 터치로 밀어 넘깁니다.
+   스크롤바는 숨기고, 행 끝 카드가 잘리지 않게 안쪽 여백을 둡니다. */
+.genre-rows{display:grid;gap:46px;min-width:0}
+.genre-row{min-width:0}
+.genre-row-head{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:0 2px 2px}
+.genre-row-head h3{margin:0;font-size:clamp(21px,2.4vw,27px);font-weight:750;letter-spacing:-.03em}
+.genre-row-copy{color:var(--muted);font-size:13.5px}
+.genre-row-count{color:var(--muted);font-size:13px;white-space:nowrap}
+.genre-row-more{margin-left:auto;min-height:40px;padding:8px 6px;color:#d8ccff;
+  font-weight:700;font-size:14px;white-space:nowrap;transition:color .2s}
+.genre-row-more:hover{color:#fff}
+.genre-row-viewport{position:relative;min-width:0}
+.genre-row-track{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;
+  padding:12px 4px 24px;scrollbar-width:none;-ms-overflow-style:none;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  cursor:grab;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+.genre-row-track::-webkit-scrollbar{display:none}
+/* flex 스크롤 끝 여백이 잘리는 브라우저 대비 */
+.genre-row-track::after{content:"";flex:0 0 4px}
+.genre-row-track.dragging{cursor:grabbing}
+.genre-row-track.dragging .show-card{pointer-events:none}
+.genre-row-track .show-card{flex:0 0 clamp(176px,19vw,222px);min-width:0}
+.genre-row-track:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:16px}
+.genre-row-arrow{position:absolute;top:50%;transform:translateY(-58%);z-index:4;
+  width:44px;height:76px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(10,10,16,.72);border:1px solid rgba(255,255,255,.16);color:#fff;
+  opacity:0;pointer-events:none;transition:opacity .2s,background .2s;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.genre-row-arrow svg{width:22px;height:22px}
+.genre-row-prev{left:2px}
+.genre-row-next{right:2px}
+.genre-row-arrow:hover{background:rgba(30,24,52,.9)}
+@media (hover:hover){
+  .genre-row-viewport.can-prev .genre-row-prev,
+  .genre-row-viewport.can-next .genre-row-next{opacity:.55;pointer-events:auto}
+  .genre-row:hover .genre-row-viewport.can-prev .genre-row-prev,
+  .genre-row:hover .genre-row-viewport.can-next .genre-row-next,
+  .genre-row:focus-within .genre-row-viewport.can-prev .genre-row-prev,
+  .genre-row:focus-within .genre-row-viewport.can-next .genre-row-next{opacity:1}
+}
+@media (hover:none){
+  .genre-row-arrow{display:none}
+}
+@media (max-width:760px){
+  .genre-rows{gap:34px}
+  .genre-row-head h3{font-size:20px}
+  .genre-row-copy{display:none}
+  .genre-row-more{min-height:44px}
+  .genre-row-track{gap:12px;padding:10px 2px 20px}
+  .genre-row-track .show-card{flex-basis:clamp(146px,42vw,176px)}
+}
