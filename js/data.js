@@ -22021,6 +22021,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Hijack 1971",
       "title": "하이재킹"
+    },
+    {
+      "cast": [
+        "이제훈",
+        "안재홍",
+        "최우식",
+        "박정민"
+      ],
+      "desc": "지옥 같은 도시를 떠나려는 네 친구, 사냥이 시작된다.",
+      "director": "윤성현",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 액션",
+      "grade": "15세이상관람가",
+      "id": "time-to-hunt-2020",
+      "linkUrl": "",
+      "long": "희망 없는 도시에서 새 삶을 꿈꾸는 네 친구가 위험한 범죄에 손을 대고, 정체불명의 추격자에게 쫓기며 벌어지는 범죄 액션입니다. 윤성현 감독이 연출하고 이제훈·안재홍·최우식·박정민이 출연했습니다.",
+      "poster": "assets/movie-time-to-hunt-2020.jpg",
+      "releaseDate": "2020.04.23",
+      "runtime": "134분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "Time to Hunt",
+      "title": "사냥의 시간"
+    },
+    {
+      "cast": [
+        "라미란",
+        "김무열",
+        "나문희",
+        "윤경호"
+      ],
+      "desc": "거짓말을 못 하게 된 국회의원의 진실 폭로 소동.",
+      "director": "장유정",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 정치",
+      "grade": "12세이상관람가",
+      "id": "honest-candidate-2020",
+      "linkUrl": "",
+      "long": "3선 국회의원이 하루아침에 거짓말을 할 수 없게 되면서 벌어지는 정치 코미디입니다. 장유정 감독이 연출하고 라미란·김무열·나문희·윤경호가 출연했습니다.",
+      "poster": "assets/movie-honest-candidate-2020.jpg",
+      "releaseDate": "2020.02.12",
+      "runtime": "104분",
+      "status": "상영 종료",
+      "subGenre": [
+        "blackcomedy",
+        "modern"
+      ],
+      "subtitle": "Honest Candidate",
+      "title": "정직한 후보"
+    },
+    {
+      "cast": [
+        "이성민",
+        "김서형",
+        "배정남",
+        "신하균"
+      ],
+      "desc": "동물의 말이 들리기 시작한 국정원 요원의 수습 작전.",
+      "director": "김태윤",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 가족",
+      "grade": "12세이상관람가",
+      "id": "mr-zoo-2020",
+      "linkUrl": "",
+      "long": "동물 공포증이 있는 국정원 요원이 사고 이후 동물의 말을 알아듣게 되고, 사라진 VIP 판다를 찾기 위해 군견 알리와 공조하는 코미디입니다. 김태윤 감독이 연출하고 이성민·김서형·배정남이 출연했습니다.",
+      "poster": "assets/movie-mr-zoo-2020.jpg",
+      "releaseDate": "2020.01.22",
+      "runtime": "113분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "modern"
+      ],
+      "subtitle": "Mr. Zoo: The Missing VIP",
+      "title": "미스터 주: 사라진 VIP"
+    },
+    {
+      "cast": [
+        "엄정화",
+        "박성웅",
+        "이상윤",
+        "배정남"
+      ],
+      "desc": "하와이행 비행기에서 벌어진 부부의 코믹 액션.",
+      "director": "이철하",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 액션",
+      "grade": "15세이상관람가",
+      "id": "okay-madam-2020",
+      "linkUrl": "",
+      "long": "난생처음 하와이 여행에 나선 부부가 탄 비행기가 테러범들에게 점령당하며 벌어지는 코믹 액션입니다. 이철하 감독이 연출하고 엄정화·박성웅·이상윤·배정남이 출연했습니다.",
+      "poster": "assets/movie-okay-madam-2020.jpg",
+      "releaseDate": "2020.08.12",
+      "runtime": "100분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "family"
+      ],
+      "subtitle": "Okay! Madam",
+      "title": "오케이 마담"
+    },
+    {
+      "cast": [
+        "권상우",
+        "정준호",
+        "황우슬혜",
+        "이이경"
+      ],
+      "desc": "전설의 암살 요원에서 웹툰 작가로, 그러나 과거가 찾아온다.",
+      "director": "최원섭",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 액션",
+      "grade": "15세이상관람가",
+      "id": "hitman-agent-jun-2020",
+      "linkUrl": "",
+      "long": "국가정보원 전설의 암살 요원이 신분을 감추고 웹툰 작가로 살아가다, 자신의 과거를 그린 웹툰이 히트하며 벌어지는 코미디 액션입니다. 최원섭 감독이 연출하고 권상우·정준호·황우슬혜·이이경이 출연했습니다.",
+      "poster": "assets/movie-hitman-agent-jun-2020.jpg",
+      "releaseDate": "2020.01.22",
+      "runtime": "110분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "blackcomedy"
+      ],
+      "subtitle": "Hitman: Agent Jun",
+      "title": "히트맨"
+    },
+    {
+      "cast": [
+        "유해진",
+        "윤계상",
+        "김홍파",
+        "우현"
+      ],
+      "desc": "일제강점기, 우리말 사전을 만들기 위한 비밀 작전.",
+      "director": "엄유나",
+      "genre": "history",
+      "genreLabel": "드라마 · 시대극",
+      "grade": "12세이상관람가",
+      "id": "malmoe-2019",
+      "linkUrl": "",
+      "long": "일제강점기 조선어학회가 우리말 사전을 편찬하기 위해 전국의 말을 모으는 과정을 그린 작품입니다. 엄유나 감독이 연출하고 유해진·윤계상·김홍파·우현이 출연했습니다.",
+      "poster": "assets/movie-malmoe-2019.jpg",
+      "releaseDate": "2019.01.09",
+      "runtime": "135분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "biography"
+      ],
+      "subtitle": "Mal-Mo-E: The Secret Mission",
+      "title": "말모이"
+    },
+    {
+      "cast": [
+        "김무열",
+        "진구",
+        "이현우",
+        "이완"
+      ],
+      "desc": "2002년 6월 29일, 서해 바다에서 벌어진 실화.",
+      "director": "김학순",
+      "genre": "history",
+      "genreLabel": "전쟁 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "northern-limit-line-2015",
+      "linkUrl": "",
+      "long": "2002년 월드컵 열기 속에서 북한 경비정의 기습으로 벌어진 제2연평해전과 참수리 357호 장병들의 이야기를 그린 작품입니다. 김학순 감독이 연출하고 김무열·진구·이현우·이완이 출연했습니다.",
+      "poster": "assets/movie-northern-limit-line-2015.jpg",
+      "releaseDate": "2015.06.24",
+      "runtime": "130분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "biography"
+      ],
+      "subtitle": "Northern Limit Line",
+      "title": "연평해전"
+    },
+    {
+      "cast": [
+        "김옥빈",
+        "신하균",
+        "성준",
+        "김서형"
+      ],
+      "desc": "킬러로 길러진 여자의 복수와 선택.",
+      "director": "정병길",
+      "genre": "thriller",
+      "genreLabel": "액션 · 복수",
+      "grade": "청소년관람불가",
+      "id": "the-villainess-2017",
+      "linkUrl": "",
+      "long": "어린 시절부터 킬러로 길러진 숙희가 국가 기관의 요원이 되어 새로운 삶을 꿈꾸지만, 과거의 인연과 마주하며 복수에 나서는 액션 영화입니다. 정병길 감독이 연출하고 김옥빈·신하균·성준·김서형이 출연했습니다.",
+      "poster": "assets/movie-the-villainess-2017.jpg",
+      "releaseDate": "2017.06.08",
+      "runtime": "123분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "The Villainess",
+      "title": "악녀"
     }
   ],
   "actors": [
