@@ -220,6 +220,44 @@
     '아직 댓글이 없어요. 첫 댓글을 남겨보세요.':['No comments yet. Be the first to comment.','まだコメントがありません。最初のコメントをどうぞ。'],
     '댓글을 남기려면 로그인해주세요.':['Please log in to leave a comment.','コメントするにはログインしてください。'],
     '로그인하고 댓글 남기기':['Log in to comment','ログインしてコメント'], '댓글 삭제':['Delete comment','コメントを削除'],
+    '커뮤니티':['Community','コミュニティ'],
+    '공연 여행자들끼리 이야기 나누는 기내 라운지예요. 후기와 추천, 같이 볼 사람, 배우 응원, 궁금한 점까지 편하게 나눠보세요.':['A cabin lounge where performance travelers share stories — reviews, recommendations, companions, actor support, and questions.','公演旅行者同士が語り合う機内ラウンジです。感想やおすすめ、一緒に観る人、俳優応援、質問まで気軽にどうぞ。'],
+    '공연 이야기':['Show stories','公演の話'], '같이 볼 사람':['Find a companion','一緒に観る人'],
+    '배우 응원':['Actor support','俳優応援'], '질문':['Questions','質問'], '전체':['All','すべて'],
+    '글쓰기':['Write a post','投稿する'], '글 수정하기':['Edit post','投稿を編集'],
+    '최신순':['Latest','新着順'], '인기순':['Most liked','人気順'], '더보기':['Load more','もっと見る'],
+    '제목·내용 검색':['Search title and content','タイトル・内容を検索'],
+    '아직 이야기가 없어요. 첫 이야기를 들려주세요.':['No stories yet. Share the first one.','まだ話がありません。最初の話を聞かせてください。'],
+    '이야기를 불러오는 중이에요…':['Loading stories…','話を読み込んでいます…'],
+    '커뮤니티를 준비 중이에요. 잠시 후 다시 찾아주세요.':['The community is being prepared. Please come back shortly.','コミュニティを準備中です。少し後でまたお越しください。'],
+    '다시 불러오기':['Reload','再読み込み'],
+    '연락처·카카오톡 아이디는 공개 글에 적지 마세요. 댓글로 먼저 인사하고, 약속은 사람이 많은 곳에서 잡으세요.':['Do not post contact details or KakaoTalk IDs publicly. Say hello in the comments first, and meet in a busy public place.','連絡先やカカオトークIDを公開投稿に書かないでください。まずコメントで挨拶し、約束は人が多い場所で決めましょう。'],
+    '운영 정책에 따라 숨겨졌어요':['Hidden under our community policy','運営ポリシーにより非表示です'],
+    '카테고리':['Category','カテゴリ'],
+    '제목을 입력하세요 (2~80자)':['Enter a title (2–80 characters)','タイトルを入力してください（2〜80字）'],
+    '공연 이야기, 같이 볼 사람, 배우 응원, 궁금한 점을 편하게 적어주세요. 링크는 최대 2개까지 넣을 수 있어요.':['Share show stories, find a companion, support an actor, or ask a question. Up to 2 links allowed.','公演の話、一緒に観る人、俳優応援、質問を気軽に書いてください。リンクは最大2つまでです。'],
+    '작품 태그 (선택)':['Show tag (optional)','作品タグ（任意）'],
+    '배우 태그 (선택)':['Actor tag (optional)','俳優タグ（任意）'],
+    '작품 이름 검색':['Search show title','作品名を検索'], '배우 이름 검색':['Search actor name','俳優名を検索'],
+    '검색 결과가 없어요.':['No results.','検索結果がありません。'],
+    '작성자는 닉네임으로만 표시돼요. 연락처 같은 개인정보는 적지 마세요.':['You appear by nickname only. Please do not post personal information such as contact details.','投稿者はニックネームのみ表示されます。連絡先などの個人情報は書かないでください。'],
+    '목록으로':['Back to list','一覧へ'], '← 목록으로':['← Back to list','← 一覧へ'],
+    '글 올리기':['Post','投稿する'], '수정 완료':['Save changes','編集を保存'],
+    '수정됨':['Edited','編集済み'], '좋아요':['Like','いいね'], '신고':['Report','通報'],
+    '신고하기':['Report','通報する'], '신고 사유':['Reason for report','通報理由'],
+    '스팸·광고':['Spam or ads','スパム・広告'], '욕설·혐오':['Abuse or hate','暴言・ヘイト'],
+    '개인정보 노출':['Personal information exposed','個人情報の露出'],
+    '성적 콘텐츠':['Sexual content','性的コンテンツ'], '사기·거래 유도':['Fraud or sales solicitation','詐欺・取引勧誘'],
+    '상세 내용 (선택)':['Details (optional)','詳細（任意）'],
+    '운영자가 참고할 내용을 적어주세요':['Anything the moderators should know','運営者が参考にする内容を書いてください'],
+    '신고 접수':['Submit report','通報を送信'],
+    '운영자가 확인하고 필요하면 숨김 처리해요. 신고한 사실은 작성자에게 알려지지 않아요.':['Moderators will review and hide the content if needed. The author will not be told who reported it.','運営者が確認し、必要に応じて非表示にします。通報したことは投稿者に知らされません。'],
+    '숨겨진 댓글':['Hidden comment','非表示のコメント'],
+    '글을 찾을 수 없어요. 삭제됐거나 숨겨진 글일 수 있어요.':['Post not found. It may have been deleted or hidden.','投稿が見つかりません。削除または非表示の可能性があります。'],
+    '글을 불러오는 중이에요…':['Loading post…','投稿を読み込んでいます…'],
+    '댓글을 남겨보세요 (최대 500자)':['Leave a comment (up to 500 characters)','コメントをどうぞ（最大500字）'],
+    '배우 페이지 보기':['View actor page','俳優ページを見る'],
+    '커뮤니티 신고':['Community reports','コミュニティ通報'],
     '내 배우 프로필':['My actor profile','私の俳優プロフィール'], '내 취향':['My taste','私の好み'],
     '찜한 작품':['Saved shows','保存した作品'], '최애 배우':['Favorite actors','お気に入り俳優'],
     '예매 내역':['Bookings','予約履歴'], '관람 기록':['Viewing history','観覧記録'],
@@ -3686,6 +3724,7 @@
     if (page === 'home') renderHome();
     if (page === 'genres') renderGenreShows(currentGenre);
     if (page === 'mypage') renderMypage();
+    if (page === 'community' && communityState.view !== 'form') renderCommunity();
     if (page === 'register') syncRegisterMemberGate();
     updateHeaderUser();
   }
@@ -3696,7 +3735,7 @@
   }
   function headerHTML() {
     const user = getUser();
-    const nav = [['home','Home','index.html'],['genres','Genres','genres.html'],['actors','Actors','actors.html'],['mypage','Mypage','mypage.html'],['about','About','about.html']];
+    const nav = [['home','Home','index.html'],['genres','Genres','genres.html'],['actors','Actors','actors.html'],['community','Community','community.html'],['mypage','Mypage','mypage.html'],['about','About','about.html']];
     return `<header class="site-header">
       <a class="logo" href="index.html">scene <span>up</span></a>
       <nav class="main-nav" id="mainNav">${nav.map(([id,label,href])=>`<a class="${page===id?'active':''}" href="${href}">${label}</a>`).join('')}<a class="nav-register ${page==='register'?'active':''}" href="register.html">＋ 배우 등록하기</a></nav>
@@ -7698,6 +7737,782 @@
         `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}`;
   }
 
+  // ---------- 커뮤니티 (Scene Up Lounge) ----------
+  // 글·댓글은 Supabase community_* 테이블(schema-community.sql)이 원본입니다.
+  // 테이블이 아직 없거나 연결이 끊기면 안내 문구로 우아하게 폴백합니다.
+  // 작성자는 닉네임만 표시하고 이메일·회원 id는 화면에 노출하지 않습니다.
+  const COMMUNITY_CATEGORIES = [['talk','공연 이야기'],['together','같이 볼 사람'],
+    ['cheer','배우 응원'],['question','질문']];
+  const COMMUNITY_REPORT_REASONS = [['spam','스팸·광고'],['abuse','욕설·혐오'],
+    ['privacy','개인정보 노출'],['sexual','성적 콘텐츠'],['fraud','사기·거래 유도'],['other','기타']];
+  const COMMUNITY_SAFETY_NOTICE = '연락처·카카오톡 아이디는 공개 글에 적지 마세요. 댓글로 먼저 인사하고, 약속은 사람이 많은 곳에서 잡으세요.';
+  const communityCatLabel = id => (COMMUNITY_CATEGORIES.find(([c]) => c === id) || [])[1] || '공연 이야기';
+  let communityState = {cat:'all', sort:'latest', q:'', limit:20, posts:[], liked:new Set(),
+    loading:false, unavailable:false, view:'list', post:null, comments:[], form:null};
+  let communityRenderToken = 0;
+  let communityReportsCache = null;
+  let communityReportsLoadTried = false;
+
+  function communityRelativeTime(value) {
+    const t = new Date(value).getTime();
+    if (!t) return '';
+    const diff = Date.now() - t;
+    if (diff < 60000) return '방금 전';
+    if (diff < 3600000) return `${Math.floor(diff / 60000)}분 전`;
+    if (diff < 86400000) return `${Math.floor(diff / 3600000)}시간 전`;
+    if (diff < 7 * 86400000) return `${Math.floor(diff / 86400000)}일 전`;
+    return new Date(value).toLocaleDateString('ko-KR', {dateStyle:'medium'});
+  }
+  function communityBodyHTML(text) {
+    // 일반 텍스트만: 이스케이프 후 https 링크만 연결하고 줄바꿈을 유지합니다.
+    const escaped = esc(text);
+    const linked = escaped.replace(/https:\/\/[^\s<]+/g, url => {
+      const clean = url.replace(/[.,!?)\]]+$/, '');
+      const tail = url.slice(clean.length);
+      return `<a href="${clean}" target="_blank" rel="noreferrer">${clean}</a>${tail}`;
+    });
+    return linked.replace(/\n/g, '<br>');
+  }
+  const communityLinkCount = text => (String(text || '').match(/https?:\/\//gi) || []).length;
+  const communityHasPersonalPattern = text =>
+    /01[016789][-\s]?\d{3,4}[-\s]?\d{4}/.test(String(text || ''))
+    || /\b\d{2,6}-\d{2,6}-\d{4,}\b/.test(String(text || ''))
+    || /(카카오톡|카톡)\s*(아이디|id)/i.test(String(text || ''));
+  function communityErrorText(error) {
+    const msg = String(error?.message || '');
+    if (msg.includes('community_post_rate_limited')) return '글은 60초 간격으로 남길 수 있어요. 잠시 후 다시 시도해주세요.';
+    if (msg.includes('community_post_duplicate')) return '같은 글을 연달아 남길 수 없어요.';
+    if (msg.includes('community_comment_rate_limited')) return '댓글은 10초 간격으로 남길 수 있어요.';
+    if (msg.includes('community_comment_duplicate')) return '같은 댓글을 연달아 남길 수 없어요.';
+    if (msg.includes('community_report_rate_limited')) return '신고는 30초 간격으로 할 수 있어요.';
+    if (msg.includes('community_link_limit')) return '링크는 최대 2개까지 넣을 수 있어요.';
+    if (msg.includes('community_new_account_link')) return '가입 후 24시간이 지나면 링크를 넣을 수 있어요.';
+    if (msg.includes('duplicate key') || msg.includes('unique')) return '이미 처리된 요청이에요.';
+    return '요청을 처리하지 못했어요. 잠시 후 다시 시도해주세요.';
+  }
+  const communityPostCols = () => dbLoggedIn()
+    ? 'id,user_id,author_name,category,title,body,work_id,work_title,actor_id,actor_name,status,hidden_reason,like_count,comment_count,created_at,updated_at'
+    : 'id,author_name,category,title,body,work_id,work_title,actor_id,actor_name,status,like_count,comment_count,created_at,updated_at';
+  const communityCommentCols = () => dbLoggedIn()
+    ? 'id,post_id,user_id,author_name,body,status,hidden_reason,created_at'
+    : 'id,post_id,author_name,body,status,created_at';
+  const communityIsMine = row => !!(row && row.user_id && dbUserId() && row.user_id === dbUserId());
+  const communityCanManage = row => communityIsMine(row) || isAdminUser();
+
+  function communityParseHash() {
+    const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+    return {post: params.get('post') || '', cat: params.get('cat') || 'all',
+      sort: params.get('sort') || 'latest', q: params.get('q') || ''};
+  }
+  function communitySetHash(params) {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => { if (v && v !== 'all' && v !== 'latest') qs.set(k, v); });
+    const next = qs.toString() ? `#${qs}` : '';
+    if (location.hash !== next) location.hash = next;
+    else renderCommunity();
+  }
+
+  async function loadCommunityPosts() {
+    if (!dbAvailable() || !DB.client) { communityState.unavailable = true; return false; }
+    try {
+      let query = DB.client.from('community_posts').select(communityPostCols());
+      if (communityState.cat !== 'all') query = query.eq('category', communityState.cat);
+      if (communityState.q) {
+        const safe = communityState.q.replace(/[%_,()]/g, ' ').trim();
+        if (safe) query = query.or(`title.ilike.%${safe}%,body.ilike.%${safe}%`);
+      }
+      query = communityState.sort === 'popular'
+        ? query.order('like_count', {ascending:false}).order('created_at', {ascending:false})
+        : query.order('created_at', {ascending:false});
+      const {data, error} = await query.limit(communityState.limit);
+      if (error) { communityState.unavailable = true; return false; }
+      communityState.unavailable = false;
+      communityState.posts = data || [];
+      communityState.liked = new Set();
+      if (dbLoggedIn() && communityState.posts.length) {
+        const likes = await DB.client.from('community_likes').select('post_id')
+          .eq('user_id', dbUserId())
+          .in('post_id', communityState.posts.map(p => p.id));
+        if (!likes.error) (likes.data || []).forEach(r => communityState.liked.add(r.post_id));
+      }
+      return true;
+    } catch { communityState.unavailable = true; return false; }
+  }
+
+  function communityTagHTML(post) {
+    const tags = [];
+    if (post.work_id) tags.push(`<button type="button" class="community-tag" data-community-work="${esc(post.work_id)}">🎭 ${esc(post.work_title || '작품')}</button>`);
+    if (post.actor_id) tags.push(`<button type="button" class="community-tag" data-community-actor="${esc(post.actor_id)}">✦ ${esc(post.actor_name || '배우')}</button>`);
+    return tags.length ? `<span class="community-tags">${tags.join('')}</span>` : '';
+  }
+  function communityPostCardHTML(post) {
+    const excerpt = String(post.body || '').replace(/\s+/g, ' ').slice(0, 110);
+    return `<article class="community-card" data-community-post="${esc(post.id)}" tabindex="0" role="link" aria-label="${esc(post.title)}">
+      <div class="community-card-head">
+        <span class="community-cat">${esc(communityCatLabel(post.category))}</span>
+        ${post.status === 'hidden' ? '<span class="community-hidden-badge">운영 정책에 따라 숨겨졌어요</span>' : ''}
+        <span class="community-time">${esc(communityRelativeTime(post.created_at))}</span>
+      </div>
+      <h3>${esc(post.title)}</h3>
+      <p class="community-excerpt">${esc(excerpt)}${String(post.body || '').length > 110 ? '…' : ''}</p>
+      <div class="community-card-foot">
+        <span class="community-author">${esc(post.author_name || '씬업 멤버')}</span>
+        ${communityTagHTML(post)}
+        <span class="community-counts"><span aria-label="좋아요">♥ ${Number(post.like_count) || 0}</span>
+        <span aria-label="댓글">💬 ${Number(post.comment_count) || 0}</span></span>
+      </div>
+    </article>`;
+  }
+
+  function communityListHTML() {
+    const s = communityState;
+    const chips = [['all','전체'], ...COMMUNITY_CATEGORIES].map(([id, label]) =>
+      `<button type="button" class="community-chip ${s.cat === id ? 'active' : ''}" data-community-cat="${id}">${label}</button>`).join('');
+    let body = '';
+    if (s.loading) body = '<div class="empty-state"><p>이야기를 불러오는 중이에요…</p></div>';
+    else if (s.unavailable) body = `<div class="empty-state"><p>커뮤니티를 준비 중이에요. 잠시 후 다시 찾아주세요.</p>
+      <button type="button" class="btn btn-ghost" data-community-retry>다시 불러오기</button></div>`;
+    else if (!s.posts.length) body = '<div class="empty-state"><p>아직 이야기가 없어요. 첫 이야기를 들려주세요.</p></div>';
+    else body = `<div class="community-list">${s.posts.map(communityPostCardHTML).join('')}</div>
+      ${s.posts.length >= s.limit ? '<button type="button" class="btn btn-ghost community-more" data-community-more>더보기</button>' : ''}`;
+    return `<div class="community-toolbar">
+        <div class="community-chips" role="tablist" aria-label="카테고리">${chips}</div>
+        <div class="community-toolbar-row">
+          <form class="community-search" data-community-search>
+            <label class="sr-only" for="communitySearchInput">커뮤니티 검색</label>
+            <input class="field" id="communitySearchInput" type="search" maxlength="60"
+              placeholder="제목·내용 검색" value="${esc(s.q)}">
+            <button class="btn btn-ghost" type="submit">검색</button>
+          </form>
+          <div class="community-sort" role="group" aria-label="정렬">
+            <button type="button" class="${s.sort === 'latest' ? 'active' : ''}" data-community-sort="latest">최신순</button>
+            <button type="button" class="${s.sort === 'popular' ? 'active' : ''}" data-community-sort="popular">인기순</button>
+          </div>
+          <button type="button" class="btn btn-purple" data-community-write>글쓰기</button>
+        </div>
+      </div>
+      ${s.cat === 'together' ? `<p class="community-safety" role="note">⚠ ${COMMUNITY_SAFETY_NOTICE}</p>` : ''}
+      ${body}`;
+  }
+
+  function communityFormHTML() {
+    const f = communityState.form || {};
+    const editing = !!f.id;
+    const catOptions = COMMUNITY_CATEGORIES.map(([id, label]) =>
+      `<label class="community-cat-option"><input type="radio" name="communityCategory" value="${id}" ${f.category === id || (!f.category && id === 'talk') ? 'checked' : ''}> ${label}</label>`).join('');
+    const workChip = f.work_id ? `<span class="community-selected-tag">🎭 ${esc(f.work_title || '')}
+      <button type="button" data-community-clear-work aria-label="작품 태그 지우기">×</button></span>` : '';
+    const actorChip = f.actor_id ? `<span class="community-selected-tag">✦ ${esc(f.actor_name || '')}
+      <button type="button" data-community-clear-actor aria-label="배우 태그 지우기">×</button></span>` : '';
+    return `<form class="community-form" data-community-form novalidate>
+      <div class="community-form-head"><h2>${editing ? '글 수정하기' : '글쓰기'}</h2>
+        <button type="button" class="btn btn-ghost btn-small" data-community-cancel>목록으로</button></div>
+      <fieldset class="community-cat-field"><legend>카테고리</legend>${catOptions}</fieldset>
+      <p class="community-safety" data-community-safety role="note" ${f.category === 'together' ? '' : 'hidden'}>⚠ ${COMMUNITY_SAFETY_NOTICE}</p>
+      <label class="form-field"><span>제목</span>
+        <input class="field" id="communityTitle" type="text" maxlength="80" required
+          placeholder="제목을 입력하세요 (2~80자)" value="${esc(f.title || '')}"></label>
+      <label class="form-field"><span>내용</span>
+        <textarea class="field" id="communityBody" rows="9" maxlength="3000" required
+          placeholder="공연 이야기, 같이 볼 사람, 배우 응원, 궁금한 점을 편하게 적어주세요. 링크는 최대 2개까지 넣을 수 있어요.">${esc(f.body || '')}</textarea></label>
+      <div class="community-form-count"><span data-community-body-count>${String(f.body || '').length} / 3000</span></div>
+      <div class="community-tag-picker">
+        <label class="form-field"><span>작품 태그 (선택)</span>
+          <input class="field" id="communityWorkSearch" type="search" autocomplete="off" placeholder="작품 이름 검색"></label>
+        <div class="community-tag-results" data-community-work-results></div>
+        ${workChip}
+      </div>
+      <div class="community-tag-picker">
+        <label class="form-field"><span>배우 태그 (선택)</span>
+          <input class="field" id="communityActorSearch" type="search" autocomplete="off" placeholder="배우 이름 검색"></label>
+        <div class="community-tag-results" data-community-actor-results></div>
+        ${actorChip}
+      </div>
+      <p class="community-form-note">작성자는 닉네임으로만 표시돼요. 연락처 같은 개인정보는 적지 마세요.</p>
+      <div class="community-form-actions">
+        <button type="button" class="btn btn-ghost" data-community-cancel>취소</button>
+        <button type="submit" class="btn btn-purple" data-community-submit>${editing ? '수정 완료' : '글 올리기'}</button>
+      </div>
+    </form>`;
+  }
+
+  function communityCommentHTML(comment) {
+    return `<article class="comment-item community-comment">
+      <div class="comment-head"><span class="comment-avatar" aria-hidden="true">${esc((comment.author_name || '씬').slice(0, 1))}</span>
+        <strong class="comment-author">${esc(comment.author_name || '씬업 멤버')}</strong>
+        <span class="comment-date">${esc(communityRelativeTime(comment.created_at))} · ${esc(fmtDateTime(comment.created_at))}</span>
+        ${comment.status === 'hidden' ? '<span class="community-hidden-badge">숨겨진 댓글</span>' : ''}
+        <span class="community-comment-actions">
+          ${communityCanManage(comment) ? `<button class="btn btn-small btn-ghost" type="button" data-community-comment-delete="${esc(comment.id)}">댓글 삭제</button>` : ''}
+          ${!communityIsMine(comment) ? `<button class="btn btn-small btn-ghost" type="button" data-community-report="comment:${esc(comment.id)}">신고</button>` : ''}
+        </span>
+      </div>
+      <p class="comment-body">${communityBodyHTML(comment.body)}</p>
+    </article>`;
+  }
+
+  function communityDetailHTML() {
+    const post = communityState.post;
+    if (!post) return '<div class="empty-state"><p>글을 찾을 수 없어요. 삭제됐거나 숨겨진 글일 수 있어요.</p></div>';
+    const liked = communityState.liked.has(post.id);
+    const edited = post.updated_at && post.created_at
+      && new Date(post.updated_at) - new Date(post.created_at) > 60000;
+    const work = post.work_id ? workById(post.work_id) : null;
+    const actor = post.actor_id ? actorById(post.actor_id) : null;
+    return `<div class="community-detail">
+      <button type="button" class="btn btn-ghost btn-small" data-community-back>← 목록으로</button>
+      <article class="community-post">
+        <div class="community-card-head">
+          <span class="community-cat">${esc(communityCatLabel(post.category))}</span>
+          ${post.status === 'hidden' ? '<span class="community-hidden-badge">운영 정책에 따라 숨겨졌어요</span>' : ''}
+        </div>
+        <h2>${esc(post.title)}</h2>
+        <p class="community-post-meta"><strong>${esc(post.author_name || '씬업 멤버')}</strong>
+          · ${esc(communityRelativeTime(post.created_at))} · ${esc(fmtDateTime(post.created_at))}${edited ? ' · 수정됨' : ''}</p>
+        ${post.category === 'together' ? `<p class="community-safety" role="note">⚠ ${COMMUNITY_SAFETY_NOTICE}</p>` : ''}
+        <div class="community-post-body">${communityBodyHTML(post.body)}</div>
+        ${work ? `<button type="button" class="community-linked-card" data-community-work="${esc(work.id)}">
+          ${work.poster ? `<img src="${esc(safeImageSrc(work.poster))}" alt="">` : ''}
+          <span><strong>${esc(work.title)}</strong><small>${esc(work.venue || '')} ${esc(work.date || '')}</small></span></button>` : communityTagHTML(post)}
+        ${actor ? `<button type="button" class="community-linked-card" data-community-actor="${esc(actor.id)}">
+          ${actor.image ? `<img src="${esc(safeImageSrc(actor.image))}" alt="">` : ''}
+          <span><strong>${esc(actor.name)} 배우</strong><small>배우 페이지 보기</small></span></button>` : ''}
+        <div class="community-post-actions">
+          <button type="button" class="btn ${liked ? 'btn-purple' : 'btn-ghost'}" data-community-like aria-pressed="${liked}">♥ 좋아요 ${Number(post.like_count) || 0}</button>
+          ${communityIsMine(post) ? '<button type="button" class="btn btn-ghost" data-community-edit>수정</button>' : ''}
+          ${communityCanManage(post) ? '<button type="button" class="btn btn-ghost" data-community-delete>삭제</button>' : ''}
+          ${!communityIsMine(post) ? `<button type="button" class="btn btn-ghost" data-community-report="post:${esc(post.id)}">신고</button>` : ''}
+        </div>
+      </article>
+      <section class="community-comments">
+        <h3>댓글 <span class="count">${communityState.comments.length}개</span></h3>
+        ${getUser() ? `<form class="comment-form" data-community-comment-form>
+          <label class="sr-only" for="communityCommentInput">댓글 내용</label>
+          <textarea class="field comment-input" id="communityCommentInput" rows="3" maxlength="500"
+            placeholder="댓글을 남겨보세요 (최대 500자)"></textarea>
+          <div class="comment-form-row"><span class="comment-count" data-community-comment-count>0 / 500</span>
+            <button class="btn btn-purple" type="submit" data-community-comment-submit>댓글 남기기</button></div>
+        </form>` : `<div class="comment-login-box"><p>댓글을 남기려면 로그인해주세요.</p>
+          <button class="btn btn-purple" type="button" data-community-login>로그인하고 댓글 남기기</button></div>`}
+        <div class="comment-list">${communityState.comments.length
+          ? communityState.comments.map(communityCommentHTML).join('')
+          : '<div class="empty-state"><p>아직 댓글이 없어요. 첫 댓글을 남겨보세요.</p></div>'}</div>
+      </section>
+    </div>`;
+  }
+
+  async function loadCommunityDetail(postId) {
+    if (!dbAvailable() || !DB.client) { communityState.unavailable = true; return false; }
+    try {
+      const postRes = await DB.client.from('community_posts')
+        .select(communityPostCols()).eq('id', postId).maybeSingle();
+      if (postRes.error) { communityState.unavailable = true; return false; }
+      communityState.unavailable = false;
+      communityState.post = postRes.data || null;
+      communityState.comments = [];
+      communityState.liked = new Set();
+      if (!communityState.post) return true;
+      const [commentsRes, likeRes] = await Promise.all([
+        DB.client.from('community_comments').select(communityCommentCols())
+          .eq('post_id', postId).order('created_at', {ascending:true}).limit(300),
+        dbLoggedIn()
+          ? DB.client.from('community_likes').select('post_id')
+              .eq('user_id', dbUserId()).eq('post_id', postId)
+          : Promise.resolve({data: []})
+      ]);
+      if (!commentsRes.error) communityState.comments = commentsRes.data || [];
+      if (!likeRes.error && (likeRes.data || []).length) communityState.liked.add(postId);
+      return true;
+    } catch { communityState.unavailable = true; return false; }
+  }
+
+  async function renderCommunity() {
+    const root = $('#communityRoot');
+    if (!root) return;
+    const token = ++communityRenderToken;
+    const hash = communityParseHash();
+    if (communityState.view === 'form') {
+      root.innerHTML = communityFormHTML();
+      bindCommunity(root);
+      applyLanguage(root);
+      return;
+    }
+    if (hash.post) {
+      communityState.view = 'detail';
+      root.innerHTML = '<div class="empty-state"><p>글을 불러오는 중이에요…</p></div>';
+      await loadCommunityDetail(hash.post);
+      if (token !== communityRenderToken) return;
+      root.innerHTML = communityState.unavailable
+        ? `<div class="empty-state"><p>커뮤니티를 준비 중이에요. 잠시 후 다시 찾아주세요.</p>
+           <button type="button" class="btn btn-ghost" data-community-retry>다시 불러오기</button></div>`
+        : communityDetailHTML();
+      bindCommunity(root);
+      applyLanguage(root);
+      return;
+    }
+    communityState.view = 'list';
+    communityState.cat = COMMUNITY_CATEGORIES.some(([c]) => c === hash.cat) ? hash.cat : 'all';
+    communityState.sort = hash.sort === 'popular' ? 'popular' : 'latest';
+    communityState.q = hash.q || '';
+    communityState.loading = true;
+    root.innerHTML = communityListHTML();
+    bindCommunity(root);
+    await loadCommunityPosts();
+    if (token !== communityRenderToken) return;
+    communityState.loading = false;
+    root.innerHTML = communityListHTML();
+    bindCommunity(root);
+    applyLanguage(root);
+  }
+
+  function communityOpenForm(post) {
+    if (!getUser()) {
+      requireAuth('커뮤니티에 글을 남기려면 회원가입이 필요해요.', () => communityOpenForm(post));
+      return;
+    }
+    communityState.form = post ? {...post} : {category:'talk', title:'', body:''};
+    communityState.view = 'form';
+    renderCommunity();
+    setTimeout(() => $('#communityTitle')?.focus(), 50);
+  }
+
+  function communityTagSearch(input, resultsEl, kind) {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { resultsEl.innerHTML = ''; return; }
+    const items = kind === 'work'
+      ? [...DATA.shows, ...MOVIES].filter(w => w.title.toLowerCase().includes(q)).slice(0, 6)
+          .map(w => ({id:w.id, label:w.title, sub:`${w.type} · ${w.venue || w.date || ''}`}))
+      : allActors().filter(a => a.name.toLowerCase().includes(q)).slice(0, 6)
+          .map(a => ({id:a.id, label:a.name, sub:'배우'}));
+    resultsEl.innerHTML = items.length
+      ? items.map(item => `<button type="button" class="community-tag-result"
+          data-community-tag-${kind}="${esc(item.id)}" data-label="${esc(item.label)}">
+          <strong>${esc(item.label)}</strong><small>${esc(item.sub)}</small></button>`).join('')
+      : '<p class="community-tag-empty">검색 결과가 없어요.</p>';
+    $$('[data-community-tag-' + kind + ']', resultsEl).forEach(btn =>
+      btn.addEventListener('click', () => {
+        if (kind === 'work') {
+          communityState.form.work_id = btn.dataset.communityTagWork;
+          communityState.form.work_title = btn.dataset.label;
+        } else {
+          communityState.form.actor_id = btn.dataset.communityTagActor;
+          communityState.form.actor_name = btn.dataset.label;
+        }
+        renderCommunity();
+      }));
+  }
+
+  async function communitySubmitPost(form) {
+    const user = getUser();
+    if (!user) { requireAuth('커뮤니티에 글을 남기려면 회원가입이 필요해요.'); return; }
+    const f = communityState.form || {};
+    const category = form.querySelector('input[name="communityCategory"]:checked')?.value || 'talk';
+    const title = $('#communityTitle', form).value.trim();
+    const body = $('#communityBody', form).value.trim();
+    if (title.length < 2 || title.length > 80) { toast('제목은 2~80자로 입력해주세요.'); return; }
+    if (!body || body.length > 3000) { toast('내용은 1~3000자로 입력해주세요.'); return; }
+    if (communityLinkCount(`${title} ${body}`) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
+    if (communityHasPersonalPattern(`${title} ${body}`)
+        && !confirm('전화번호·계좌·카카오톡 아이디로 보이는 내용이 있어요. 공개 글에 개인정보를 적으면 누구나 볼 수 있습니다. 그래도 올릴까요?')) return;
+    if (!f.id) {
+      const blocked = submitGuardBlock('communityPost', 60000, 600000, `${title}\n${body}`, '글');
+      if (blocked) { toast(blocked); return; }
+    }
+    if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 글을 올릴 수 있어요.'); return; }
+    const btn = form.querySelector('[data-community-submit]');
+    btn.disabled = true; btn.textContent = '올리는 중…';
+    const row = {category, title, body,
+      work_id: f.work_id || null, work_title: f.work_id ? (f.work_title || null) : null,
+      actor_id: f.actor_id || null, actor_name: f.actor_id ? (f.actor_name || null) : null};
+    try {
+      let result;
+      if (f.id) {
+        result = await DB.client.from('community_posts').update(row)
+          .eq('id', f.id).select(communityPostCols()).single();
+      } else {
+        result = await DB.client.from('community_posts')
+          .insert({...row, user_id: dbUserId(), author_name: displayNameOf(user)})
+          .select(communityPostCols()).single();
+      }
+      if (result.error) { toast(communityErrorText(result.error)); return; }
+      if (!f.id) submitGuardRecord('communityPost', `${title}\n${body}`);
+      communityState.form = null;
+      communityState.view = 'detail';
+      toast(f.id ? '글을 수정했어요.' : '글을 올렸어요.');
+      communitySetHash({post: result.data.id});
+    } catch (error) {
+      toast(communityErrorText(error));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = f.id ? '수정 완료' : '글 올리기';
+    }
+  }
+
+  function communityOpenReport(target) {
+    if (!getUser()) {
+      requireAuth('신고하려면 회원가입이 필요해요.', () => communityOpenReport(target));
+      return;
+    }
+    const [targetType, targetId] = String(target || '').split(':');
+    let overlay = $('#communityReportOverlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'communityReportOverlay';
+      overlay.className = 'overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', '신고하기');
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeOneOverlay(overlay); });
+    }
+    overlay.innerHTML = `<form class="modal-card community-report-card" data-community-report-form>
+      <h2>신고하기</h2>
+      <p>운영자가 확인하고 필요하면 숨김 처리해요. 신고한 사실은 작성자에게 알려지지 않아요.</p>
+      <fieldset class="community-report-reasons"><legend>신고 사유</legend>
+        ${COMMUNITY_REPORT_REASONS.map(([id, label], i) =>
+          `<label><input type="radio" name="communityReportReason" value="${id}" ${i === 0 ? 'checked' : ''}> ${label}</label>`).join('')}
+      </fieldset>
+      <label class="form-field"><span>상세 내용 (선택)</span>
+        <textarea class="field" id="communityReportDetail" rows="3" maxlength="300"
+          placeholder="운영자가 참고할 내용을 적어주세요"></textarea></label>
+      <div class="community-form-actions">
+        <button type="button" class="btn btn-ghost" data-community-report-cancel>취소</button>
+        <button type="submit" class="btn btn-purple">신고 접수</button>
+      </div>
+    </form>`;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    applyLanguage(overlay);
+    overlay.querySelector('[data-community-report-cancel]')
+      .addEventListener('click', () => closeOneOverlay(overlay));
+    overlay.querySelector('[data-community-report-form]')
+      .addEventListener('submit', async e => {
+        e.preventDefault();
+        const reason = overlay.querySelector('input[name="communityReportReason"]:checked')?.value || 'other';
+        const detail = $('#communityReportDetail', overlay).value.trim();
+        const blocked = submitGuardBlock('communityReport', 30000, 30000, target, '신고');
+        if (blocked) { toast(blocked); return; }
+        if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 신고할 수 있어요.'); return; }
+        const submitBtn = overlay.querySelector('[type="submit"]');
+        submitBtn.disabled = true;
+        try {
+          const {error} = await DB.client.from('community_reports').insert({
+            reporter_id: dbUserId(), target_type: targetType, target_id: targetId,
+            reason, detail: detail || null});
+          if (error) {
+            toast(String(error.message || '').includes('duplicate')
+              ? '이미 신고한 글이에요. 운영자가 확인할게요.' : communityErrorText(error));
+            return;
+          }
+          submitGuardRecord('communityReport', target);
+          closeOneOverlay(overlay);
+          toast('신고를 접수했어요. 운영자가 확인할게요.');
+        } finally { submitBtn.disabled = false; }
+      });
+  }
+
+  function bindCommunity(root) {
+    $$('[data-community-cat]', root).forEach(btn => btn.addEventListener('click', () => {
+      communityState.limit = 20;
+      communitySetHash({cat: btn.dataset.communityCat, sort: communityState.sort, q: communityState.q});
+    }));
+    $$('[data-community-sort]', root).forEach(btn => btn.addEventListener('click', () => {
+      communityState.limit = 20;
+      communitySetHash({cat: communityState.cat, sort: btn.dataset.communitySort, q: communityState.q});
+    }));
+    $('[data-community-search]', root)?.addEventListener('submit', e => {
+      e.preventDefault();
+      communityState.limit = 20;
+      communitySetHash({cat: communityState.cat, sort: communityState.sort,
+        q: $('#communitySearchInput', root).value.trim()});
+    });
+    $('[data-community-write]', root)?.addEventListener('click', () => communityOpenForm());
+    $('[data-community-more]', root)?.addEventListener('click', () => {
+      communityState.limit += 20;
+      renderCommunity();
+    });
+    $('[data-community-retry]', root)?.addEventListener('click', () => renderCommunity());
+    $$('[data-community-post]', root).forEach(card => {
+      const open = () => communitySetHash({post: card.dataset.communityPost});
+      card.addEventListener('click', e => {
+        if (e.target.closest('[data-community-work],[data-community-actor]')) return;
+        open();
+      });
+      card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+    });
+    $$('[data-community-work]', root).forEach(btn => btn.addEventListener('click', e => {
+      e.stopPropagation(); openShow(btn.dataset.communityWork);
+    }));
+    $$('[data-community-actor]', root).forEach(btn => btn.addEventListener('click', e => {
+      e.stopPropagation(); location.href = `actors.html#${btn.dataset.communityActor}`;
+    }));
+    $('[data-community-back]', root)?.addEventListener('click', () => {
+      communityState.view = 'list';
+      communitySetHash({cat: communityState.cat, sort: communityState.sort, q: communityState.q});
+    });
+    $$('[data-community-cancel]', root).forEach(btn => btn.addEventListener('click', () => {
+      const editingId = communityState.form?.id;
+      communityState.form = null;
+      communityState.view = editingId ? 'detail' : 'list';
+      if (editingId) communitySetHash({post: editingId});
+      else renderCommunity();
+    }));
+    const form = $('[data-community-form]', root);
+    if (form) {
+      form.addEventListener('submit', e => { e.preventDefault(); communitySubmitPost(form); });
+      $$('input[name="communityCategory"]', form).forEach(radio =>
+        radio.addEventListener('change', () => {
+          communityState.form.category = radio.value;
+          const safety = form.querySelector('[data-community-safety]');
+          if (safety) safety.hidden = radio.value !== 'together';
+        }));
+      const bodyInput = $('#communityBody', form);
+      bodyInput?.addEventListener('input', () => {
+        const count = form.querySelector('[data-community-body-count]');
+        if (count) count.textContent = `${bodyInput.value.length} / 3000`;
+      });
+      const workSearch = $('#communityWorkSearch', form);
+      workSearch?.addEventListener('input', () =>
+        communityTagSearch(workSearch, form.querySelector('[data-community-work-results]'), 'work'));
+      const actorSearch = $('#communityActorSearch', form);
+      actorSearch?.addEventListener('input', () =>
+        communityTagSearch(actorSearch, form.querySelector('[data-community-actor-results]'), 'actor'));
+      $('[data-community-clear-work]', form)?.addEventListener('click', () => {
+        communityState.form.work_id = null; communityState.form.work_title = null;
+        communityState.form.title = $('#communityTitle', form).value;
+        communityState.form.body = $('#communityBody', form).value;
+        renderCommunity();
+      });
+      $('[data-community-clear-actor]', form)?.addEventListener('click', () => {
+        communityState.form.actor_id = null; communityState.form.actor_name = null;
+        communityState.form.title = $('#communityTitle', form).value;
+        communityState.form.body = $('#communityBody', form).value;
+        renderCommunity();
+      });
+    }
+    $('[data-community-edit]', root)?.addEventListener('click', () =>
+      communityOpenForm(communityState.post));
+    $('[data-community-delete]', root)?.addEventListener('click', async e => {
+      if (!confirm('이 글을 삭제할까요? 댓글과 좋아요도 함께 사라져요.')) return;
+      e.currentTarget.disabled = true;
+      const {error} = await DB.client.from('community_posts')
+        .delete().eq('id', communityState.post.id);
+      if (error) { toast(communityErrorText(error)); e.currentTarget.disabled = false; return; }
+      toast('글을 삭제했어요.');
+      communityState.view = 'list';
+      communitySetHash({cat: communityState.cat, sort: communityState.sort, q: communityState.q});
+    });
+    $('[data-community-like]', root)?.addEventListener('click', async e => {
+      const post = communityState.post;
+      if (!getUser()) {
+        requireAuth('좋아요를 누르려면 회원가입이 필요해요.', () => renderCommunity());
+        return;
+      }
+      if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 좋아요를 누를 수 있어요.'); return; }
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      const liked = communityState.liked.has(post.id);
+      try {
+        const {error} = liked
+          ? await DB.client.from('community_likes').delete()
+              .eq('post_id', post.id).eq('user_id', dbUserId())
+          : await DB.client.from('community_likes')
+              .insert({post_id: post.id, user_id: dbUserId()});
+        if (error) { toast(communityErrorText(error)); return; }
+        if (liked) { communityState.liked.delete(post.id); post.like_count = Math.max(0, (post.like_count || 0) - 1); }
+        else { communityState.liked.add(post.id); post.like_count = (post.like_count || 0) + 1; }
+        root.innerHTML = communityDetailHTML();
+        bindCommunity(root);
+        applyLanguage(root);
+      } finally { btn.disabled = false; }
+    });
+    $$('[data-community-report]', root).forEach(btn => btn.addEventListener('click', () =>
+      communityOpenReport(btn.dataset.communityReport)));
+    $('[data-community-login]', root)?.addEventListener('click', () =>
+      requireAuth('댓글을 남기려면 회원가입이 필요해요.', () => renderCommunity()));
+    const commentForm = $('[data-community-comment-form]', root);
+    if (commentForm) {
+      const input = $('#communityCommentInput', root);
+      input?.addEventListener('input', () => {
+        const count = root.querySelector('[data-community-comment-count]');
+        if (count) count.textContent = `${input.value.length} / 500`;
+      });
+      commentForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const body = input.value.trim();
+        if (!body) { toast('댓글 내용을 입력해주세요.'); return; }
+        if (communityLinkCount(body) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
+        if (communityHasPersonalPattern(body)
+            && !confirm('전화번호·계좌·카카오톡 아이디로 보이는 내용이 있어요. 공개 댓글에 개인정보를 적으면 누구나 볼 수 있습니다. 그래도 남길까요?')) return;
+        const blocked = submitGuardBlock('communityComment', 10000, 60000, body, '댓글');
+        if (blocked) { toast(blocked); return; }
+        if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 댓글을 남길 수 있어요.'); return; }
+        const btn = root.querySelector('[data-community-comment-submit]');
+        btn.disabled = true; btn.textContent = '등록 중…';
+        try {
+          const {error} = await DB.client.from('community_comments').insert({
+            post_id: communityState.post.id, user_id: dbUserId(),
+            author_name: displayNameOf(getUser()), body});
+          if (error) { toast(communityErrorText(error)); return; }
+          submitGuardRecord('communityComment', body);
+          toast('댓글을 남겼어요.');
+          renderCommunity();
+        } finally { btn.disabled = false; btn.textContent = '댓글 남기기'; }
+      });
+    }
+    $$('[data-community-comment-delete]', root).forEach(btn =>
+      btn.addEventListener('click', async () => {
+        if (!confirm('이 댓글을 삭제할까요?')) return;
+        btn.disabled = true;
+        const {error} = await DB.client.from('community_comments')
+          .delete().eq('id', btn.dataset.communityCommentDelete);
+        if (error) { toast(communityErrorText(error)); btn.disabled = false; return; }
+        toast('댓글을 삭제했어요.');
+        renderCommunity();
+      }));
+  }
+
+  // ---------- 관리자: 커뮤니티 신고 ----------
+  async function loadCommunityReports() {
+    if (!dbAvailable() || !DB.client || !isAdminUser()) {
+      communityReportsCache = 'unavailable';
+      return false;
+    }
+    try {
+      const {data, error} = await DB.client.from('community_reports')
+        .select('id,reporter_id,target_type,target_id,reason,detail,status,created_at,resolved_at')
+        .order('created_at', {ascending:false}).limit(100);
+      if (error) { communityReportsCache = 'unavailable'; return false; }
+      const reports = data || [];
+      const postIds = [...new Set(reports.filter(r => r.target_type === 'post').map(r => r.target_id))];
+      const commentIds = [...new Set(reports.filter(r => r.target_type === 'comment').map(r => r.target_id))];
+      const targets = {};
+      if (postIds.length) {
+        const res = await DB.client.from('community_posts')
+          .select('id,author_name,category,title,body,status,hidden_reason,created_at')
+          .in('id', postIds);
+        (res.data || []).forEach(p => { targets[`post:${p.id}`] = p; });
+      }
+      if (commentIds.length) {
+        const res = await DB.client.from('community_comments')
+          .select('id,post_id,author_name,body,status,hidden_reason,created_at')
+          .in('id', commentIds);
+        (res.data || []).forEach(c => { targets[`comment:${c.id}`] = c; });
+      }
+      communityReportsCache = {reports, targets};
+      return true;
+    } catch { communityReportsCache = 'unavailable'; return false; }
+  }
+  const communityPendingReports = () =>
+    (communityReportsCache && communityReportsCache !== 'unavailable')
+      ? communityReportsCache.reports.filter(r => r.status === 'pending').length : 0;
+
+  function communityAdminHTML() {
+    if (communityReportsCache === 'unavailable') {
+      return `<section class="panel admin-panel"><div class="panel-head"><h2>커뮤니티 신고</h2></div>
+        <div class="empty-state"><p>커뮤니티 테이블이 아직 준비되지 않았습니다. Supabase SQL Editor에서 supabase/schema-community.sql을 실행하면 신고가 이곳에 모입니다.</p></div></section>`;
+    }
+    if (!communityReportsCache) {
+      return `<section class="panel admin-panel"><div class="panel-head"><h2>커뮤니티 신고</h2></div>
+        <div class="empty-state"><p>신고를 불러오는 중입니다…</p></div></section>`;
+    }
+    const {reports, targets} = communityReportsCache;
+    const reasonLabel = id => (COMMUNITY_REPORT_REASONS.find(([r]) => r === id) || [])[1] || id;
+    const sorted = [...reports].sort((a, b) => {
+      const rank = r => {
+        const target = targets[`${r.target_type}:${r.target_id}`];
+        if (r.status === 'pending' && target?.hidden_reason === 'auto_report') return 0;
+        if (r.status === 'pending') return 1;
+        return 2;
+      };
+      return rank(a) - rank(b) || String(b.created_at).localeCompare(String(a.created_at));
+    });
+    const item = report => {
+      const target = targets[`${report.target_type}:${report.target_id}`];
+      const statusLabel = {pending:'처리 대기', resolved:'처리 완료', dismissed:'기각'}[report.status] || report.status;
+      return `<article class="admin-review-card community-report-item">
+        <div class="community-card-head">
+          <span class="community-cat">${report.target_type === 'post' ? '글' : '댓글'} 신고 · ${esc(reasonLabel(report.reason))}</span>
+          ${target?.hidden_reason === 'auto_report' ? '<span class="community-hidden-badge">자동 숨김</span>' : ''}
+          ${target?.status === 'hidden' && target?.hidden_reason !== 'auto_report' ? '<span class="community-hidden-badge">숨김 중</span>' : ''}
+          <span class="community-time">${esc(statusLabel)} · ${esc(fmtDateTime(report.created_at))}</span>
+        </div>
+        ${target ? `<h3>${esc(target.title || '댓글')}</h3>
+          <p class="community-excerpt">${esc(String(target.body || '').slice(0, 200))}</p>
+          <p class="community-post-meta">작성자 ${esc(target.author_name || '씬업 멤버')}${target.category ? ` · ${esc(communityCatLabel(target.category))}` : ''}</p>`
+          : '<p class="community-excerpt">대상 글·댓글이 이미 삭제됐습니다.</p>'}
+        ${report.detail ? `<p class="community-report-detail">신고 상세: ${esc(report.detail)}</p>` : ''}
+        <div class="community-post-actions">
+          ${target && target.status === 'visible' ? `<button type="button" class="btn btn-small btn-ghost" data-community-admin-hide="${report.target_type}:${esc(report.target_id)}">숨기기</button>` : ''}
+          ${target && target.status === 'hidden' ? `<button type="button" class="btn btn-small btn-ghost" data-community-admin-restore="${report.target_type}:${esc(report.target_id)}">복원</button>` : ''}
+          ${target ? `<button type="button" class="btn btn-small btn-danger" data-community-admin-delete="${report.target_type}:${esc(report.target_id)}">삭제</button>` : ''}
+          ${report.status === 'pending' ? `<button type="button" class="btn btn-small btn-purple" data-community-admin-resolve="${esc(report.id)}">처리 완료</button>
+          <button type="button" class="btn btn-small btn-ghost" data-community-admin-dismiss="${esc(report.id)}">기각</button>` : ''}
+        </div>
+      </article>`;
+    };
+    return `<section class="panel admin-panel"><div class="panel-head"><h2>커뮤니티 신고</h2>
+      <span class="count">처리 대기 ${communityPendingReports()}건 · 전체 ${reports.length}건</span></div>
+      <p class="panel-note">서로 다른 회원 5명의 신고가 쌓인 글·댓글은 자동 숨김되고 이곳 맨 위에 표시됩니다. 숨김·복원·삭제 후 신고를 처리 완료로 닫아주세요.</p>
+      ${sorted.length ? sorted.map(item).join('')
+        : '<div class="empty-state"><p>아직 접수된 신고가 없습니다.</p></div>'}
+    </section>`;
+  }
+
+  async function communityAdminAction(action, target) {
+    const [targetType, targetId] = String(target || '').split(':');
+    const table = targetType === 'post' ? 'community_posts' : 'community_comments';
+    let result;
+    if (action === 'hide') {
+      result = await DB.client.from(table)
+        .update({status:'hidden', hidden_reason:'admin'}).eq('id', targetId);
+    } else if (action === 'restore') {
+      result = await DB.client.from(table)
+        .update({status:'visible', hidden_reason:null}).eq('id', targetId);
+    } else if (action === 'delete') {
+      result = await DB.client.from(table).delete().eq('id', targetId);
+    }
+    if (result?.error) { toast(communityErrorText(result.error)); return; }
+    toast({hide:'숨김 처리했어요.', restore:'복원했어요.', delete:'삭제했어요.'}[action]);
+    communityReportsCache = null;
+    communityReportsLoadTried = false;
+    renderAdmin();
+  }
+  async function communityAdminReportStatus(id, status) {
+    const {error} = await DB.client.from('community_reports')
+      .update({status, resolved_at: new Date().toISOString()}).eq('id', id);
+    if (error) { toast(communityErrorText(error)); return; }
+    toast(status === 'resolved' ? '신고를 처리 완료로 닫았어요.' : '신고를 기각했어요.');
+    communityReportsCache = null;
+    communityReportsLoadTried = false;
+    renderAdmin();
+  }
+  function bindCommunityAdmin(root) {
+    if (adminTab !== 'community') return;
+    if (!communityReportsCache && !communityReportsLoadTried) {
+      communityReportsLoadTried = true;
+      loadCommunityReports().then(() => {
+        if (page === 'admin' && adminTab === 'community') renderAdmin();
+      }).catch(() => {});
+    }
+    $$('[data-community-admin-hide]', root).forEach(btn => btn.addEventListener('click', () => {
+      btn.disabled = true; communityAdminAction('hide', btn.dataset.communityAdminHide);
+    }));
+    $$('[data-community-admin-restore]', root).forEach(btn => btn.addEventListener('click', () => {
+      btn.disabled = true; communityAdminAction('restore', btn.dataset.communityAdminRestore);
+    }));
+    $$('[data-community-admin-delete]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!confirm('대상 글·댓글을 삭제할까요?')) return;
+      btn.disabled = true; communityAdminAction('delete', btn.dataset.communityAdminDelete);
+    }));
+    $$('[data-community-admin-resolve]', root).forEach(btn => btn.addEventListener('click', () => {
+      btn.disabled = true; communityAdminReportStatus(btn.dataset.communityAdminResolve, 'resolved');
+    }));
+    $$('[data-community-admin-dismiss]', root).forEach(btn => btn.addEventListener('click', () => {
+      btn.disabled = true; communityAdminReportStatus(btn.dataset.communityAdminDismiss, 'dismissed');
+    }));
+  }
+
   function renderAdmin() {
     const root = $('#adminRoot'); if (!root) return;
     if (!isAdminUser()) {
@@ -7716,7 +8531,7 @@
       ['producers',`제작사 승인${stats.pendingProducers ? ` (${stats.pendingProducers})` : ''}`],
       ['actor-claims',`배우 본인 확인${stats.pendingClaims ? ` (${stats.pendingClaims})` : ''}`],
       ['show-reviews',`공연 검토${stats.pendingShows ? ` (${stats.pendingShows})` : ''}`],
-      ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['inquiries',`문의 관리${allInquiries().filter(x=>x.status==='pending').length ? ` (${allInquiries().filter(x=>x.status==='pending').length})` : ''}`],['activity','예매·후기'],['notifications','알림 보내기'],...(isSuperAdminUser() ? [['analytics','방문 통계'],['data','데이터·설정']] : [])];
+      ['actors','배우 관리'],['works','공연·영화'],['donations','후원 관리'],['community',`커뮤니티 신고${communityPendingReports() ? ` (${communityPendingReports()})` : ''}`],['inquiries',`문의 관리${allInquiries().filter(x=>x.status==='pending').length ? ` (${allInquiries().filter(x=>x.status==='pending').length})` : ''}`],['activity','예매·후기'],['notifications','알림 보내기'],...(isSuperAdminUser() ? [['analytics','방문 통계'],['data','데이터·설정']] : [])];
     root.innerHTML = `
       <div class="admin-toolbar">
         <nav class="admin-tabs" aria-label="관리자 메뉴">${tabs.map(([id,label]) =>
@@ -7905,6 +8720,7 @@
           : '<div class="empty-state"><p>아직 후원 내역이 없습니다.</p></div>'}
         </section>`;
     }
+    if (adminTab === 'community') return communityAdminHTML();
     if (adminTab === 'inquiries') {
       const list = allInquiries();
       const pendingCount = list.filter(x => x.status === 'pending').length;
@@ -8242,6 +9058,7 @@
   function bindAdminContent() {
     const root = $('#adminContent'); if (!root) return;
     bindDonationActions(root);
+    bindCommunityAdmin(root);
     if (adminTab === 'analytics' && isSuperAdminUser()) {
       $$('[data-analytics-period]', root).forEach(btn =>
         btn.addEventListener('click', () => {
@@ -18763,6 +19580,7 @@ ${parts}
       }
     }
     if (page === 'mypage') renderMypage();
+    if (page === 'community' && communityState.view !== 'form') renderCommunity();
     if (page === 'register') syncRegisterMemberGate();
     if (page === 'admin') renderAdmin();
     if (page === 'edit-account' && getUser()) renderEditAccount();
@@ -18911,6 +19729,7 @@ ${parts}
     if (page==='mypage') renderMypage();
     if (page==='upload') renderUploadPage();
     if (page==='contact') renderContact();
+    if (page==='community') renderCommunity();
     if (page==='about') renderAboutCounts();
     if (page==='admin') renderAdmin();
     if (page==='edit-account') renderEditAccount();
@@ -18920,6 +19739,7 @@ ${parts}
       const id=location.hash.replace('#','');
       if(page==='genres' && DATA.genres.find(g=>g.id===id)) selectGenre(id,false);
       if(page==='actors' && actorById(id)) selectActor(id,false);
+      if(page==='community' && communityState.view !== 'form') renderCommunity();
     });
     applyLanguage(document.body);
     initAnalytics();
