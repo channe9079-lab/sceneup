@@ -16932,6 +16932,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "Green Fish",
       "title": "초록물고기"
+    },
+    {
+      "cast": [
+        "이병헌",
+        "이은주",
+        "여현수",
+        "홍수현"
+      ],
+      "desc": "17년 만에 다시 만난 첫사랑은, 전혀 다른 모습이었다.",
+      "director": "김대승",
+      "genre": "romance",
+      "genreLabel": "멜로 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "bungee-2001",
+      "linkUrl": "",
+      "long": "1983년 대학생 인우와 태희의 첫사랑이 갑작스러운 이별로 끝나고, 17년 뒤 교사가 된 인우 앞에 태희를 닮은 남학생 현빈이 나타나는 이야기입니다. 김대승 감독의 데뷔작으로 청룡영화상 신인감독상과 각본상을 받으며 한국 멜로의 명작으로 꼽힙니다.",
+      "poster": "assets/movie-bungee-2001.jpg",
+      "releaseDate": "2001.02.03",
+      "runtime": "99분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "healing"
+      ],
+      "subtitle": "Bungee Jumping of Their Own",
+      "title": "번지점프를 하다"
+    },
+    {
+      "cast": [
+        "이얼",
+        "박원상",
+        "황정민",
+        "오지혜"
+      ],
+      "desc": "꿈을 접지 못한 밤무대 밴드의 쓸쓸하고 따뜻한 순회공연.",
+      "director": "임순례",
+      "genre": "drama",
+      "genreLabel": "드라마 · 음악",
+      "grade": "청소년관람불가",
+      "id": "waikiki-2001",
+      "linkUrl": "",
+      "long": "지방 밤무대를 전전하는 밴드 와이키키 브라더스가 리더 성우의 고향 수안보로 돌아와 옛 친구들과 첫사랑을 다시 만나는 이야기입니다. 임순례 감독의 작품으로 백상예술대상 작품상을 받았고, 황정민·류승범·박해일의 초기 모습을 볼 수 있습니다.",
+      "poster": "assets/movie-waikiki-2001.jpg",
+      "releaseDate": "2001.10.27",
+      "runtime": "109분",
+      "status": "상영 종료",
+      "subGenre": [
+        "music",
+        "classic"
+      ],
+      "subtitle": "Waikiki Brothers",
+      "title": "와이키키 브라더스"
+    },
+    {
+      "cast": [
+        "강동원",
+        "이나영",
+        "윤여정",
+        "강신일"
+      ],
+      "desc": "사형수와 자원봉사자, 매주 목요일 세 시간의 만남이 서로를 살린다.",
+      "director": "송해성",
+      "genre": "drama",
+      "genreLabel": "드라마 · 멜로",
+      "grade": "15세이상관람가",
+      "id": "happy-time-2006",
+      "linkUrl": "",
+      "long": "공지영 작가의 동명 소설을 원작으로, 세 번의 자살 시도 끝에 교도소 봉사에 나선 유정과 사형수 윤수가 매주 목요일 만남을 이어가며 서로의 상처를 보듬는 이야기입니다. 송해성 감독의 작품으로 약 313만 관객을 기록했습니다.",
+      "poster": "assets/movie-happy-time-2006.jpg",
+      "releaseDate": "2006.09.14",
+      "runtime": "120분",
+      "status": "상영 종료",
+      "subGenre": [
+        "healing",
+        "classic"
+      ],
+      "subtitle": "Maundy Thursday",
+      "title": "우리들의 행복한 시간"
+    },
+    {
+      "cast": [
+        "송강호",
+        "오달수",
+        "윤제문",
+        "박지영"
+      ],
+      "desc": "조직의 중간 보스이자 평범한 가장, 두 세계 사이에서 흔들리다.",
+      "director": "한재림",
+      "genre": "drama",
+      "genreLabel": "범죄 · 드라마 · 느와르",
+      "grade": "15세이상관람가",
+      "id": "show-must-go-on-2007",
+      "linkUrl": "",
+      "long": "20년째 조직 생활을 해 온 강인구가 가족에게는 평범한 가장으로, 조직에서는 중간 보스로 살아가며 양쪽 모두에서 밀려나는 과정을 그린 생활 느와르입니다. 한재림 감독의 작품으로 청룡영화상 최우수 작품상과 남우주연상(송강호)을 받았습니다.",
+      "poster": "assets/movie-show-must-go-on-2007.jpg",
+      "releaseDate": "2007.04.05",
+      "runtime": "112분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "blackcomedy"
+      ],
+      "subtitle": "The Show Must Go On",
+      "title": "우아한 세계"
+    },
+    {
+      "cast": [
+        "송강호",
+        "강동원",
+        "전국환",
+        "박혁권"
+      ],
+      "desc": "파면된 국정원 요원과 버림받은 남파 공작원, 정체를 숨긴 동업.",
+      "director": "장훈",
+      "genre": "thriller",
+      "genreLabel": "액션 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "secret-reunion-2010",
+      "linkUrl": "",
+      "long": "서울 한복판 총격전으로 파면된 국정원 요원 한규와 배신자로 낙인찍혀 북에서 버림받은 공작원 지원이 6년 뒤 다시 만나 서로의 정체를 숨긴 채 동업을 시작하는 이야기입니다. 장훈 감독의 작품으로 약 546만 관객을 모았고 청룡영화상 최우수 작품상을 받았습니다.",
+      "poster": "assets/movie-secret-reunion-2010.jpg",
+      "releaseDate": "2010.02.04",
+      "runtime": "116분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "crime"
+      ],
+      "subtitle": "The Secret Reunion",
+      "title": "의형제"
+    },
+    {
+      "cast": [
+        "황정민",
+        "류승범",
+        "유해진",
+        "천호진"
+      ],
+      "desc": "범인을 만들어야 하는 형사와 스폰서 검사의 위험한 거래.",
+      "director": "류승완",
+      "genre": "thriller",
+      "genreLabel": "범죄 · 스릴러 · 드라마",
+      "grade": "청소년관람불가",
+      "id": "unjust-2010",
+      "linkUrl": "",
+      "long": "연쇄살인 사건의 진범을 잡지 못해 가짜 범인을 만들어야 하는 광역수사대 형사 최철기와 스폰서 검사 주양, 건설업자 장석구가 각자의 이익을 위해 거래를 벌이는 이야기입니다. 류승완 감독의 작품으로 청룡영화상 작품상·감독상·각본상을 받았습니다.",
+      "poster": "assets/movie-unjust-2010.jpg",
+      "releaseDate": "2010.10.28",
+      "runtime": "119분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "mystery"
+      ],
+      "subtitle": "The Unjust",
+      "title": "부당거래"
+    },
+    {
+      "cast": [
+        "신하균",
+        "고수",
+        "이제훈",
+        "김옥빈"
+      ],
+      "desc": "정전 협정을 앞두고도 끝나지 않은 고지 쟁탈전.",
+      "director": "장훈",
+      "genre": "history",
+      "genreLabel": "전쟁 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "front-line-2011",
+      "linkUrl": "",
+      "long": "1953년 정전 협정이 임박한 한국전쟁 막바지, 애록고지를 두고 남북이 벌이는 소모전과 그 속에서 무너져 가는 병사들의 이야기를 그린 전쟁 영화입니다. 장훈 감독의 작품으로 대종상 최우수 작품상을 받았고 한국 대표로 아카데미 외국어영화상에 출품됐습니다.",
+      "poster": "assets/movie-front-line-2011.jpg",
+      "releaseDate": "2011.07.20",
+      "runtime": "133분",
+      "status": "상영 종료",
+      "subGenre": [
+        "epic",
+        "classic"
+      ],
+      "subtitle": "The Front Line",
+      "title": "고지전"
+    },
+    {
+      "cast": [
+        "하정우",
+        "강동원",
+        "이성민",
+        "조진웅"
+      ],
+      "desc": "탐관오리에 맞선 도적떼와 그들을 쫓는 서자 출신 무관의 대결.",
+      "director": "윤종빈",
+      "genre": "history",
+      "genreLabel": "사극 · 액션",
+      "grade": "15세이상관람가",
+      "id": "kundo-2014",
+      "linkUrl": "",
+      "long": "조선 철종 13년, 탐관오리의 횡포에 맞서 백성을 돕는 도적떼 군도와 그들을 쫓는 대부호의 서자 조윤의 대결을 그린 사극 액션입니다. 윤종빈 감독의 작품으로 약 478만 관객을 기록했습니다.",
+      "poster": "assets/movie-kundo-2014.jpg",
+      "releaseDate": "2014.07.23",
+      "runtime": "137분",
+      "status": "상영 종료",
+      "subGenre": [
+        "action",
+        "epic"
+      ],
+      "subtitle": "Kundo: Age of the Rampant",
+      "title": "군도: 민란의 시대"
     }
   ],
   "actors": [
