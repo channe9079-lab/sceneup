@@ -3757,3 +3757,37 @@ img,video{max-width:100%}
   .group-member{padding:10px 12px}
   .group-kick{margin-left:0}
 }
+
+/* ---------- 씬업 페이지 내 예매 (2026-12-14) ---------- */
+.booking-toggle-chip{display:inline-flex;margin:4px 0 10px;cursor:pointer}
+#upBookingFields{margin-top:6px}
+#upBookingFields[hidden],#upBookingAccountFields[hidden]{display:none}
+.booking-card{text-align:left}
+.booking-card h2{overflow-wrap:anywhere}
+.booking-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 4px}
+.booking-form-grid .form-field{display:block;min-width:0}
+.booking-item{align-items:flex-start}
+.booking-item .list-main{min-width:0}
+.booking-account{margin-top:8px;line-height:1.6;color:#e9d5ff;overflow-wrap:anywhere}
+.badge.booking-status-pending_payment{color:#fde68a;border-color:rgba(245,158,11,.5)}
+.badge.booking-status-confirmed{color:#86efac;border-color:rgba(34,197,94,.5)}
+.badge.booking-status-cancelled{color:var(--muted)}
+.booking-show-group{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.booking-show-group:first-of-type{border-top:0;padding-top:0}
+.booking-show-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.booking-show-head h3{margin:0;overflow-wrap:anywhere}
+@media (max-width:560px){
+  .booking-form-grid{grid-template-columns:1fr}
+  .booking-item{flex-wrap:wrap}
+}
+
+/* 날짜별 캐스팅 */
+.daily-cast-picker{max-width:320px;margin:16px 0}
+.daily-cast-panel{margin-top:8px}
+.daily-casting-row{display:grid;grid-template-columns:170px 130px 1fr auto;gap:12px;
+  align-items:end;margin-bottom:12px}
+.daily-casting-row .btn{margin-bottom:2px}
+@media (max-width:700px){
+  .daily-casting-row{grid-template-columns:1fr 1fr}
+  .daily-casting-cast{grid-column:1/-1}
+}
