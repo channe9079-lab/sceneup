@@ -3725,6 +3725,7 @@
     if (page === 'genres') renderGenreShows(currentGenre);
     if (page === 'mypage') renderMypage();
     if (page === 'community' && communityState.view !== 'form') renderCommunity();
+    if (page === 'producer') renderProducerPage();
     if (page === 'register') syncRegisterMemberGate();
     updateHeaderUser();
   }
@@ -3811,7 +3812,7 @@
           <div class="auth-step" id="authSignupStep2" hidden>
             <section class="producer-signup-fields" id="producerSignupFields" hidden aria-label="제작사 정보">
               <div class="producer-signup-head"><strong>제작사 정보</strong>
-                <span>소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 대학생은 소속을 대학교로 해서 가입해주세요. 공연 업로드는 제작사 회원만 신청할 수 있고, 관리자 승인 후 공개됩니다.</span></div>
+                <span>제작사 회원이면 직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택할 수 있어요. 배우 모집 공고도 올릴 수 있고, 제작사 전용 페이지에서 배우들과 소통할 수 있어요. 소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 대학생은 소속을 대학교로 해서 가입해주세요.</span></div>
               <div class="auth-grid">
                 <label class="form-field"><span>제작사명 <em class="req">*</em></span>
                   <input class="field" id="signupCompanyName" type="text" placeholder="예: 씬업컴퍼니" maxlength="60" autocomplete="organization">
@@ -4056,7 +4057,7 @@
     if (box) box.hidden = type !== 'producer';
     const hint = $('#signupMemberTypeHint');
     if (hint) hint.textContent = type === 'producer'
-      ? '공연을 만드는 제작사 회원입니다. 대학생도 가능해요. 소속을 대학교로 해서 가입하면 관리자 승인 후 제작사로 표시됩니다.'
+      ? '제작사 회원이면 직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택할 수 있어요. 배우 모집 공고도 올릴 수 있고, 제작사 전용 페이지에서 배우들과 소통할 수 있어요. 대학생도 가능해요. 소속을 대학교로 해서 가입하면 관리자 승인 후 제작사로 표시됩니다.'
       : type === 'actor'
         ? '배우 회원입니다. 가입 후 배우 등록 신청으로 프로필을 공개할 수 있어요.'
         : '공연을 보고 찜·후기·관람 기록을 남기는 회원입니다.';
@@ -4581,7 +4582,7 @@
             () => {
               const openTaste = () => openTastePicker({ signupStep:true,
                 onDone: () => { if (signupAction) signupAction(); } });
-              if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname);
+              if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname, step2.memberType);
               else openTaste();
             });
           if (page === 'edit-account') renderEditAccount();
@@ -4633,7 +4634,7 @@
         () => {
           const openTaste = () => openTastePicker({ signupStep:true,
             onDone: () => { if (signupAction) signupAction(); } });
-          if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname);
+          if (window.SceneUpOnboarding) window.SceneUpOnboarding.open(openTaste, step1.email, step1.nickname, step2.memberType);
           else openTaste();
         });
       if (page === 'edit-account') renderEditAccount();
@@ -9641,6 +9642,502 @@ ${parts}
     });
   }
 
+  // ---------- 친구 · 1대1 채팅 · 배우 모집 공고 · 제작사 전용 페이지 ----------
+  // Supabase friends/messages/casting_posts/casting_applications 테이블
+  // (schema-social.sql)이 원본입니다. 테이블이 아직 없거나 연결이 끊기면
+  // "준비 중" 안내로 우아하게 폴백하고 페이지는 깨지지 않습니다.
+  // 친구 추가는 이메일로만 하며, 상대 이메일은 화면에 노출하지 않습니다.
+  let socialState = {friends:[], friendsLoaded:false, friendsUnavailable:false,
+    chatWith:null, chatName:'', messages:[], chatTimer:null,
+    casting:[], castingLoaded:false, castingUnavailable:false,
+    myApplications:new Set(), applicants:{}, showCastingForm:false};
+  let socialRenderToken = 0;
+
+  const socialClean = value => String(value ?? '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '');
+  const socialMemberLabel = type => MEMBER_TYPES[type] || '일반 회원';
+  function socialErrorText(error) {
+    const msg = String(error?.message || '');
+    if (msg.includes('social_friend_rate_limited')) return '친구 요청은 하루 20건까지 보낼 수 있어요.';
+    if (msg.includes('social_message_rate_limited')) return '메시지를 너무 빠르게 보내고 있어요. 잠시 후 다시 시도해주세요.';
+    if (msg.includes('social_casting_rate_limited')) return '공고는 하루 5건까지 올릴 수 있어요.';
+    if (msg.includes('social_apply_rate_limited')) return '지원은 하루 20건까지 할 수 있어요.';
+    if (msg.includes('social_casting_closed')) return '마감된 공고예요.';
+    if (msg.includes('social_casting_self_apply')) return '내 공고에는 지원할 수 없어요.';
+    if (msg.includes('social_casting_not_found')) return '공고를 찾을 수 없어요.';
+    if (msg.includes('duplicate key') || msg.includes('unique')) return '이미 처리된 요청이에요.';
+    if (msg.includes('row-level security')) return '권한이 없어요. 제작사 승인 상태를 확인해주세요.';
+    return '요청을 처리하지 못했어요. 잠시 후 다시 시도해주세요.';
+  }
+  const socialUnavailableHTML = label => `<div class="empty-state"><p>${esc(label)} 기능을 준비 중이에요. 잠시 후 다시 찾아주세요.</p></div>`;
+
+  // ----- 친구 -----
+  async function loadFriends() {
+    if (!dbLoggedIn() || !DB.client) { socialState.friendsUnavailable = true; return false; }
+    try {
+      const {data, error} = await DB.client.rpc('my_friends');
+      if (error) { socialState.friendsUnavailable = true; return false; }
+      socialState.friendsUnavailable = false;
+      socialState.friendsLoaded = true;
+      socialState.friends = (data || []).map(r => ({...r, nickname:socialClean(r.nickname)}));
+      return true;
+    } catch { socialState.friendsUnavailable = true; return false; }
+  }
+  function friendsPanelHTML() {
+    const accepted = socialState.friends.filter(f => f.status === 'accepted');
+    const received = socialState.friends.filter(f => f.status === 'pending' && f.direction === 'received');
+    const sent = socialState.friends.filter(f => f.status === 'pending' && f.direction === 'sent');
+    const row = (f, actions) => `<div class="list-item social-friend-item">
+      <div class="list-main"><span class="avatar-dot">${esc((f.nickname || '?').slice(0,1))}</span>
+      <div><h3>${esc(f.nickname)}</h3><p>${esc(socialMemberLabel(f.member_type))}</p></div></div>
+      <span class="list-actions">${actions}</span></div>`;
+    return `<section class="panel social-panel" id="friendsPanel">
+      <div class="panel-head"><div><p class="eyebrow">Friends · Chat</p><h2>친구 · 1대1 채팅</h2></div>
+      <span class="count">친구 ${accepted.length}명</span></div>
+      <p class="panel-note">친구 추가는 이메일로 해요. 상대의 가입 이메일을 입력하면 친구 요청을 보내고, 상대가 수락하면 1대1 채팅을 할 수 있어요. 이메일 주소는 상대에게 공개되지 않아요.</p>
+      <form class="social-friend-form" id="friendAddForm">
+        <label class="form-field"><span>친구 이메일</span>
+          <input class="field" id="friendEmailInput" type="email" placeholder="friend@example.com" autocomplete="off" maxlength="120" required></label>
+        <button class="btn btn-purple" type="submit">친구 요청 보내기</button>
+      </form>
+      <div id="friendsListArea">
+      ${socialState.friendsUnavailable ? socialUnavailableHTML('친구 · 채팅')
+        : !socialState.friendsLoaded ? '<div class="empty-state"><p>친구 목록을 불러오는 중이에요…</p></div>'
+        : `
+        ${received.length ? `<h3 class="social-subhead">받은 친구 요청 ${received.length}건</h3>
+          ${received.map(f => row(f, `<button type="button" class="btn btn-small btn-purple" data-friend-accept="${esc(f.request_id)}">수락</button>
+            <button type="button" class="btn btn-small btn-ghost" data-friend-decline="${esc(f.request_id)}">거절</button>`)).join('')}` : ''}
+        ${sent.length ? `<h3 class="social-subhead">보낸 친구 요청 ${sent.length}건</h3>
+          ${sent.map(f => row(f, `<span class="badge">수락 대기 중</span>
+            <button type="button" class="btn btn-small btn-ghost" data-friend-cancel="${esc(f.request_id)}">취소</button>`)).join('')}` : ''}
+        <h3 class="social-subhead">내 친구</h3>
+        ${accepted.length ? accepted.map(f => row(f,
+          `<button type="button" class="btn btn-small btn-purple" data-chat-open="${esc(f.friend_id)}" data-chat-name="${esc(f.nickname)}">채팅하기</button>
+           <button type="button" class="btn btn-small btn-ghost" data-friend-remove="${esc(f.request_id)}">친구 끊기</button>`)).join('')
+          : '<div class="empty-state"><p>아직 친구가 없어요. 이메일로 친구를 추가해보세요.</p></div>'}
+        `}
+      </div>
+      <div id="chatArea">${socialState.chatWith ? chatBoxHTML() : ''}</div>
+    </section>`;
+  }
+  function chatBoxHTML() {
+    return `<div class="social-chat" id="socialChat">
+      <div class="social-chat-head"><strong>${esc(socialState.chatName)}님과의 채팅</strong>
+        <button type="button" class="btn btn-small btn-ghost" data-chat-close>닫기</button></div>
+      <div class="social-chat-messages" id="chatMessages" aria-live="polite">
+        ${socialState.messages.length ? socialState.messages.map(m => {
+          const mine = m.sender_id === dbUserId();
+          return `<div class="social-msg ${mine ? 'mine' : 'theirs'}">
+            <p>${esc(socialClean(m.body)).replace(/\n/g, '<br>')}</p>
+            <small>${esc(communityRelativeTime(m.created_at))}${mine && m.read_at ? ' · 읽음' : ''}</small></div>`;
+        }).join('') : '<p class="social-chat-empty">아직 메시지가 없어요. 먼저 인사해보세요.</p>'}
+      </div>
+      <form class="social-chat-form" id="chatForm">
+        <input class="field" id="chatInput" type="text" placeholder="메시지를 입력하세요" maxlength="1000" autocomplete="off" required>
+        <button class="btn btn-purple" type="submit">보내기</button>
+      </form>
+    </div>`;
+  }
+  async function loadMessages() {
+    if (!dbLoggedIn() || !DB.client || !socialState.chatWith) return false;
+    try {
+      const me = dbUserId(), other = socialState.chatWith;
+      const {data, error} = await DB.client.from('messages')
+        .select('id,sender_id,recipient_id,body,read_at,created_at')
+        .or(`and(sender_id.eq.${me},recipient_id.eq.${other}),and(sender_id.eq.${other},recipient_id.eq.${me})`)
+        .order('created_at', {ascending:true}).limit(200);
+      if (error) return false;
+      socialState.messages = data || [];
+      const unread = socialState.messages.filter(m => m.recipient_id === me && !m.read_at);
+      if (unread.length) {
+        DB.client.from('messages').update({read_at:new Date().toISOString()})
+          .in('id', unread.map(m => m.id)).then(() => {}, () => {});
+      }
+      return true;
+    } catch { return false; }
+  }
+  function paintChat() {
+    const area = $('#chatArea') || $('#producerChatArea');
+    if (!area) return;
+    area.innerHTML = socialState.chatWith ? chatBoxHTML() : '';
+    bindChatBox(area);
+    const box = $('#chatMessages', area);
+    if (box) box.scrollTop = box.scrollHeight;
+  }
+  function stopChatPolling() {
+    if (socialState.chatTimer) { clearInterval(socialState.chatTimer); socialState.chatTimer = null; }
+  }
+  async function openChat(friendId, name) {
+    socialState.chatWith = friendId;
+    socialState.chatName = name || '씬업 멤버';
+    socialState.messages = [];
+    paintChat();
+    await loadMessages();
+    paintChat();
+    stopChatPolling();
+    socialState.chatTimer = setInterval(async () => {
+      if (!socialState.chatWith || document.hidden) return;
+      const before = socialState.messages.length;
+      if (await loadMessages() && socialState.messages.length !== before) paintChat();
+    }, 5000);
+    $('#chatInput')?.focus();
+  }
+  function bindChatBox(root) {
+    $('[data-chat-close]', root)?.addEventListener('click', () => {
+      socialState.chatWith = null; socialState.messages = [];
+      stopChatPolling(); paintChat();
+    });
+    $('#chatForm', root)?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const input = $('#chatInput', root);
+      const body = input.value.trim().slice(0, 1000);
+      if (!body || !socialState.chatWith) return;
+      input.disabled = true;
+      try {
+        const {error} = await DB.client.from('messages')
+          .insert({sender_id:dbUserId(), recipient_id:socialState.chatWith, body});
+        if (error) { toast(socialErrorText(error)); input.disabled = false; return; }
+        input.value = '';
+        await loadMessages();
+        paintChat();
+      } catch { toast('메시지를 보내지 못했어요.'); input.disabled = false; }
+    });
+  }
+  function bindFriendsPanel(root) {
+    if (!$('#friendsPanel', root)) return;
+    if (!socialState.friendsLoaded && !socialState.friendsUnavailable) {
+      loadFriends().then(() => { if (page === 'mypage') renderMypage(); });
+    }
+    $('#friendAddForm', root)?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const input = $('#friendEmailInput', root);
+      const email = input.value.trim().toLowerCase();
+      if (!email) return;
+      const btn = e.target.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      try {
+        const {data, error} = await DB.client.rpc('send_friend_request', {p_email:email});
+        if (error) { toast(socialErrorText(error)); return; }
+        const code = typeof data === 'string' ? data : '';
+        if (code === 'sent') { toast('친구 요청을 보냈어요. 상대가 수락하면 채팅할 수 있어요.'); input.value = ''; }
+        else if (code === 'not_found') toast('그 이메일로 가입한 회원을 찾지 못했어요.');
+        else if (code === 'self') toast('내 이메일로는 친구 요청을 보낼 수 없어요.');
+        else if (code === 'already_friends') toast('이미 친구예요.');
+        else if (code === 'already_sent') toast('이미 친구 요청을 보냈어요. 수락을 기다려주세요.');
+        else if (code === 'received_pending') toast('상대가 먼저 친구 요청을 보냈어요. 받은 요청에서 수락해주세요.');
+        else toast('친구 요청을 처리했어요.');
+        await loadFriends();
+        if (page === 'mypage') renderMypage();
+      } catch { toast('친구 요청을 보내지 못했어요.'); }
+      finally { if (btn) btn.disabled = false; }
+    });
+    const respond = async (id, status) => {
+      try {
+        const {error} = await DB.client.from('friends').update({status}).eq('id', id);
+        if (error) { toast(socialErrorText(error)); return; }
+        toast(status === 'accepted' ? '친구가 됐어요. 채팅을 시작해보세요.' : '친구 요청을 거절했어요.');
+        await loadFriends();
+        if (page === 'mypage') renderMypage();
+      } catch { toast('요청을 처리하지 못했어요.'); }
+    };
+    $$('[data-friend-accept]', root).forEach(btn =>
+      btn.addEventListener('click', () => respond(btn.dataset.friendAccept, 'accepted')));
+    $$('[data-friend-decline]', root).forEach(btn =>
+      btn.addEventListener('click', () => respond(btn.dataset.friendDecline, 'declined')));
+    const removeRow = async (id, message) => {
+      if (!confirm(message)) return;
+      try {
+        const {error} = await DB.client.from('friends').delete().eq('id', id);
+        if (error) { toast(socialErrorText(error)); return; }
+        await loadFriends();
+        if (page === 'mypage') renderMypage();
+      } catch { toast('요청을 처리하지 못했어요.'); }
+    };
+    $$('[data-friend-cancel]', root).forEach(btn =>
+      btn.addEventListener('click', () => removeRow(btn.dataset.friendCancel, '보낸 친구 요청을 취소할까요?')));
+    $$('[data-friend-remove]', root).forEach(btn =>
+      btn.addEventListener('click', () => removeRow(btn.dataset.friendRemove, '친구를 끊을까요? 채팅 기록은 남아요.')));
+    $$('[data-chat-open]', root).forEach(btn =>
+      btn.addEventListener('click', () => openChat(btn.dataset.chatOpen, btn.dataset.chatName)));
+    if (socialState.chatWith) bindChatBox(root);
+  }
+
+  // ----- 배우 모집 공고 -----
+  const castingCols = () => dbLoggedIn()
+    ? 'id,producer_id,company_name,title,body,role_wanted,headcount,region,deadline,status,created_at,updated_at'
+    : 'id,company_name,title,body,role_wanted,headcount,region,deadline,status,created_at,updated_at';
+  async function loadCastingPosts() {
+    if (!dbAvailable() || !DB.client) { socialState.castingUnavailable = true; return false; }
+    try {
+      const {data, error} = await DB.client.from('casting_posts').select(castingCols())
+        .order('created_at', {ascending:false}).limit(100);
+      if (error) { socialState.castingUnavailable = true; return false; }
+      socialState.castingUnavailable = false;
+      socialState.castingLoaded = true;
+      socialState.casting = (data || []).map(r => ({...r,
+        title:socialClean(r.title), body:socialClean(r.body),
+        company_name:socialClean(r.company_name), role_wanted:socialClean(r.role_wanted)}));
+      socialState.myApplications = new Set();
+      if (dbLoggedIn()) {
+        const mine = await DB.client.from('casting_applications')
+          .select('post_id').eq('applicant_id', dbUserId());
+        if (!mine.error) (mine.data || []).forEach(r => socialState.myApplications.add(r.post_id));
+      }
+      return true;
+    } catch { socialState.castingUnavailable = true; return false; }
+  }
+  const castingIsMine = post => !!post && (post.producer_id === dbUserId() || isAdminUser());
+  const castingDeadlineLabel = post => {
+    if (!post.deadline) return '상시 모집';
+    const today = new Date(); today.setHours(0,0,0,0);
+    const due = new Date(`${post.deadline}T00:00:00`);
+    const days = Math.round((due - today) / 86400000);
+    if (days < 0) return `마감 ${post.deadline}`;
+    if (days === 0) return `오늘 마감 (${post.deadline})`;
+    return `${post.deadline}까지 · D-${days}`;
+  };
+  const castingIsClosed = post => post.status !== 'open'
+    || (post.deadline && post.deadline < new Date().toISOString().slice(0,10));
+  function castingPostHTML(post) {
+    const mine = castingIsMine(post);
+    const applied = socialState.myApplications.has(post.id);
+    const closed = castingIsClosed(post);
+    const meta = [post.role_wanted ? `모집 배역 ${post.role_wanted}` : '',
+      post.headcount ? `${post.headcount}명` : '', post.region || '',
+      castingDeadlineLabel(post)].filter(Boolean).join(' · ');
+    return `<article class="casting-card" data-casting-post="${esc(post.id)}">
+      <div class="casting-card-head">
+        <span class="badge">${esc(post.company_name || '씬업 제작사')}</span>
+        <span class="casting-deadline">${esc(closed ? '모집 마감' : castingDeadlineLabel(post))}</span>
+      </div>
+      <h3>${esc(post.title)}</h3>
+      ${meta ? `<p class="casting-meta">${esc(meta)}</p>` : ''}
+      <p class="casting-body">${esc(post.body).replace(/\n/g, '<br>')}</p>
+      <div class="casting-actions">
+        ${mine ? `<button type="button" class="btn btn-small btn-purple" data-casting-applicants="${esc(post.id)}">지원자 보기</button>
+          ${post.status === 'open' ? `<button type="button" class="btn btn-small btn-ghost" data-casting-close="${esc(post.id)}">모집 마감하기</button>` : ''}
+          <button type="button" class="btn btn-small btn-danger" data-casting-delete="${esc(post.id)}">공고 삭제</button>`
+        : applied ? `<span class="badge">지원 완료</span>
+          ${post.producer_id ? `<button type="button" class="btn btn-small btn-ghost" data-chat-open="${esc(post.producer_id)}" data-chat-name="${esc(post.company_name || '제작사')}">제작사에게 메시지</button>` : ''}`
+        : closed ? '<span class="badge">모집 마감</span>'
+        : `<button type="button" class="btn btn-small btn-purple" data-casting-apply="${esc(post.id)}">지원하기</button>`}
+      </div>
+      <div class="casting-applicants" id="applicants-${esc(post.id)}"></div>
+    </article>`;
+  }
+  function castingListHTML() {
+    if (socialState.castingUnavailable) return socialUnavailableHTML('배우 모집 공고');
+    if (!socialState.castingLoaded) return '<div class="empty-state"><p>공고를 불러오는 중이에요…</p></div>';
+    if (!socialState.casting.length)
+      return '<div class="empty-state"><p>아직 올라온 배우 모집 공고가 없어요.</p></div>';
+    return `<div class="casting-list">${socialState.casting.map(castingPostHTML).join('')}</div>`;
+  }
+  async function loadApplicants(postId, area) {
+    area.innerHTML = '<p class="panel-note">지원자를 불러오는 중이에요…</p>';
+    try {
+      const {data, error} = await DB.client.from('casting_applications')
+        .select('id,post_id,applicant_id,applicant_name,message,created_at')
+        .eq('post_id', postId).order('created_at', {ascending:true});
+      if (error) { area.innerHTML = socialUnavailableHTML('지원자'); return; }
+      const rows = data || [];
+      area.innerHTML = rows.length ? `<h4 class="social-subhead">지원자 ${rows.length}명</h4>`
+        + rows.map(a => `<div class="list-item social-applicant-item">
+            <div class="list-main"><span class="avatar-dot">${esc((a.applicant_name || '?').slice(0,1))}</span>
+            <div><h3>${esc(socialClean(a.applicant_name))}</h3>
+            <p>${esc(communityRelativeTime(a.created_at))} 지원</p>
+            ${a.message ? `<p class="casting-apply-message">${esc(socialClean(a.message)).replace(/\n/g, '<br>')}</p>` : ''}</div></div>
+            <span class="list-actions"><button type="button" class="btn btn-small btn-purple"
+              data-chat-open="${esc(a.applicant_id)}" data-chat-name="${esc(socialClean(a.applicant_name))}">메시지 보내기</button></span>
+          </div>`).join('')
+        : '<p class="panel-note">아직 지원자가 없어요.</p>';
+      $$('[data-chat-open]', area).forEach(btn =>
+        btn.addEventListener('click', () => openChat(btn.dataset.chatOpen, btn.dataset.chatName)));
+    } catch { area.innerHTML = socialUnavailableHTML('지원자'); }
+  }
+  function bindCasting(root, rerender) {
+    $$('[data-casting-apply]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!getUser()) {
+        requireAuth('공고에 지원하려면 회원가입이 필요해요.', () => rerender());
+        return;
+      }
+      const message = prompt('제작사에게 전할 한마디를 적어주세요. (선택, 1000자 이내)', '');
+      if (message === null) return;
+      btn.disabled = true;
+      try {
+        const {error} = await DB.client.from('casting_applications').insert({
+          post_id:btn.dataset.castingApply, applicant_id:dbUserId(),
+          message:message.trim().slice(0, 1000) || null});
+        if (error) { toast(socialErrorText(error)); btn.disabled = false; return; }
+        toast('지원이 완료됐어요. 제작사가 지원자 목록에서 확인할 수 있어요.');
+        await loadCastingPosts();
+        rerender();
+      } catch { toast('지원하지 못했어요.'); btn.disabled = false; }
+    }));
+    $$('[data-casting-applicants]', root).forEach(btn => btn.addEventListener('click', () => {
+      const area = document.getElementById(`applicants-${btn.dataset.castingApplicants}`);
+      if (area) loadApplicants(btn.dataset.castingApplicants, area);
+    }));
+    $$('[data-casting-close]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!confirm('이 공고의 모집을 마감할까요?')) return;
+      try {
+        const {error} = await DB.client.from('casting_posts')
+          .update({status:'closed'}).eq('id', btn.dataset.castingClose);
+        if (error) { toast(socialErrorText(error)); return; }
+        toast('모집을 마감했어요.');
+        await loadCastingPosts();
+        rerender();
+      } catch { toast('마감하지 못했어요.'); }
+    }));
+    $$('[data-casting-delete]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!confirm('이 공고를 삭제할까요? 지원 내역도 함께 사라져요.')) return;
+      try {
+        const {error} = await DB.client.from('casting_posts')
+          .delete().eq('id', btn.dataset.castingDelete);
+        if (error) { toast(socialErrorText(error)); return; }
+        toast('공고를 삭제했어요.');
+        await loadCastingPosts();
+        rerender();
+      } catch { toast('삭제하지 못했어요.'); }
+    }));
+    $$('[data-chat-open]', root).forEach(btn =>
+      btn.addEventListener('click', () => openChat(btn.dataset.chatOpen, btn.dataset.chatName)));
+  }
+
+  // ----- 제작사 전용 페이지 (producer.html) -----
+  function producerCastingFormHTML(user) {
+    const approved = isAdminUser(user) || producerStatusOf(user) === 'approved';
+    if (!approved) return `<section class="panel producer-gate">
+      <p class="eyebrow">Casting</p><h2>제작사 승인 후 공고를 올릴 수 있어요</h2>
+      <p>지금은 ${esc(producerStatusLabel(user) || '승인 검토 중')} 상태예요. 관리자 승인이 끝나면 배우 모집 공고를 올리고 지원한 배우들과 소통할 수 있어요.</p></section>`;
+    if (!socialState.showCastingForm) return `<div class="complete-actions producer-panel-actions">
+      <button type="button" class="btn btn-purple" id="castingFormOpenBtn">＋ 배우 모집 공고 올리기</button></div>`;
+    return `<section class="panel casting-form-panel">
+      <div class="panel-head"><div><p class="eyebrow">Casting</p><h2>배우 모집 공고 올리기</h2></div></div>
+      <p class="panel-note">공고는 모든 회원과 방문자에게 공개돼요. 연락처·이메일은 공개 본문에 적지 마세요. 지원한 배우와는 지원자 목록에서 메시지로 소통할 수 있어요.</p>
+      <form id="castingForm">
+        <label class="form-field"><span>공고 제목 <em class="req">*</em></span>
+          <input class="field" id="castingTitle" type="text" maxlength="80" required
+            placeholder="예: 뮤지컬 〈씬업〉 앙상블 배우 모집"></label>
+        <div class="auth-grid">
+          <label class="form-field"><span>모집 배역</span>
+            <input class="field" id="castingRole" type="text" maxlength="80" placeholder="예: 여주인공 · 앙상블"></label>
+          <label class="form-field"><span>모집 인원</span>
+            <input class="field" id="castingHeadcount" type="number" min="1" max="100" placeholder="예: 3"></label>
+        </div>
+        <div class="auth-grid">
+          <label class="form-field"><span>활동 지역</span>
+            <input class="field" id="castingRegion" type="text" maxlength="40" placeholder="예: 서울 대학로"></label>
+          <label class="form-field"><span>마감일</span>
+            <input class="field" id="castingDeadline" type="date"></label>
+        </div>
+        <label class="form-field"><span>공고 내용 <em class="req">*</em></span>
+          <textarea class="field" id="castingBody" rows="6" maxlength="3000" required
+            placeholder="공연 소개, 연습·공연 일정, 원하는 배우상, 지원 방법 등을 적어주세요."></textarea></label>
+        <div class="complete-actions">
+          <button class="btn btn-purple" type="submit">공고 올리기</button>
+          <button class="btn btn-ghost" type="button" id="castingFormCancelBtn">취소</button>
+        </div>
+      </form>
+    </section>`;
+  }
+  async function renderProducerPage() {
+    const root = $('#producerRoot'); if (!root) return;
+    const token = ++socialRenderToken;
+    const user = getUser();
+    if (!user) {
+      root.innerHTML = `<section class="panel producer-gate">
+        <p class="eyebrow">Producer</p><h2>로그인해주세요</h2>
+        <p>제작사 전용 페이지에서는 직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택하고, 배우 모집 공고를 올릴 수 있어요.</p>
+        <div class="complete-actions"><button class="btn btn-purple" type="button" id="producerLoginBtn">로그인</button>
+        <button class="btn btn-ghost" type="button" id="producerSignupBtn">회원가입</button></div></section>
+        <section class="panel"><div class="panel-head"><div><p class="eyebrow">Casting</p><h2>배우 모집 공고</h2></div></div>
+        <div id="castingListArea">${castingListHTML()}</div></section>`;
+      $('#producerLoginBtn')?.addEventListener('click', () => openAuth('login'));
+      $('#producerSignupBtn')?.addEventListener('click', () => openAuth('signup'));
+      await loadCastingPosts();
+      if (token !== socialRenderToken) return;
+      const area = $('#castingListArea');
+      if (area) { area.innerHTML = castingListHTML(); bindCasting(area, renderProducerPage); }
+      applyLanguage(root);
+      return;
+    }
+    const producer = canUploadShow(user);
+    const mine = myShowApplications();
+    root.innerHTML = `
+      ${producer ? `<section class="panel producer-panel">
+        <div class="panel-head"><div><p class="eyebrow">Producer</p><h2>${esc(user.companyName || displayNameOf(user))}</h2></div>
+        ${producerStatusOf(user) ? `<span class="status-badge status-${producerStatusOf(user)}">${esc(producerStatusLabel(user))}</span>` : ''}</div>
+        <p class="panel-note">직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택할 수 있어요. 배우 모집 공고를 올리면 지원한 배우들과 이곳에서 소통할 수 있어요.</p>
+        <div class="complete-actions producer-panel-actions">
+          <a class="btn btn-purple" href="upload.html">Upload · 공연 업로드</a>
+          <a class="btn btn-ghost" href="actors.html">배우 찾아보기</a>
+          <span class="count">등록 신청 ${mine.length}건</span>
+        </div>
+        ${mine.length ? `<div class="producer-show-list">${mine.map(app => showApplicationItemHTML(app)).join('')}</div>`
+          : '<div class="empty-state"><p>아직 업로드한 공연이 없습니다.</p></div>'}
+      </section>
+      ${producerCastingFormHTML(user)}`
+      : `<section class="panel producer-gate">
+        <p class="eyebrow">Producer</p><h2>제작사 회원 전용 페이지예요</h2>
+        <p>제작사로 회원가입하면 직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택하고, 배우 모집 공고도 올릴 수 있어요. 아래 공고는 누구나 볼 수 있고, 로그인하면 지원할 수 있어요.</p>
+        <div class="complete-actions"><a class="btn btn-purple" href="mypage.html">마이페이지로</a></div></section>`}
+      <section class="panel"><div class="panel-head"><div><p class="eyebrow">Casting</p>
+        <h2>${producer ? '배우 모집 공고 · 내 공고와 전체 공고' : '배우 모집 공고'}</h2></div></div>
+        <p class="panel-note">마음에 드는 공고에 지원해보세요. 지원하면 제작사가 지원자 목록에서 확인하고 메시지를 보낼 수 있어요.</p>
+        <div id="castingListArea">${castingListHTML()}</div>
+      </section>
+      <div id="producerChatArea">${socialState.chatWith ? chatBoxHTML() : ''}</div>`;
+    bindProducerPanel(root);
+    $('#castingFormOpenBtn', root)?.addEventListener('click', () => {
+      socialState.showCastingForm = true; renderProducerPage();
+      setTimeout(() => $('#castingTitle')?.focus(), 50);
+    });
+    $('#castingFormCancelBtn', root)?.addEventListener('click', () => {
+      socialState.showCastingForm = false; renderProducerPage();
+    });
+    $('#castingForm', root)?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const title = $('#castingTitle').value.trim();
+      const body = $('#castingBody').value.trim();
+      if (title.length < 2 || !body) { toast('제목과 공고 내용을 입력해주세요.'); return; }
+      if (communityHasPersonalPattern(`${title} ${body}`)) {
+        toast('공개 공고에는 연락처·이메일을 적을 수 없어요. 지원자와는 메시지로 소통해주세요.');
+        return;
+      }
+      const headcount = Number($('#castingHeadcount').value) || null;
+      const btn = e.target.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      try {
+        const {error} = await DB.client.from('casting_posts').insert({
+          producer_id:dbUserId(), title, body,
+          role_wanted:$('#castingRole').value.trim() || null,
+          headcount: headcount && headcount >= 1 && headcount <= 100 ? headcount : null,
+          region:$('#castingRegion').value.trim() || null,
+          deadline:$('#castingDeadline').value || null});
+        if (error) { toast(socialErrorText(error)); if (btn) btn.disabled = false; return; }
+        toast('배우 모집 공고가 올라갔어요.');
+        socialState.showCastingForm = false;
+        await loadCastingPosts();
+        renderProducerPage();
+      } catch { toast('공고를 올리지 못했어요.'); if (btn) btn.disabled = false; }
+    });
+    const area = $('#castingListArea', root);
+    if (area) bindCasting(area, renderProducerPage);
+    if (socialState.chatWith) bindChatBox(root);
+    applyLanguage(root);
+    await loadCastingPosts();
+    if (token !== socialRenderToken) return;
+    const freshArea = $('#castingListArea');
+    if (freshArea) { freshArea.innerHTML = castingListHTML(); bindCasting(freshArea, renderProducerPage); }
+    const showLoadKey = `${user.email}:${isAdminUser(user) ? 'admin' : 'mine'}`;
+    if (producer && showApplicationsLoadTriedFor !== showLoadKey) {
+      showApplicationsLoadTriedFor = showLoadKey;
+      loadShowApplicationsFromDb({admin:isAdminUser(user)}).then(changed => {
+        if (changed && page === 'producer') renderProducerPage();
+      }).catch(() => {});
+    }
+  }
+
   // ---------- 내 정보 수정 ----------
   function renderEditAccount() {
     const root = $('#accountRoot'); if (!root) return;
@@ -10760,6 +11257,7 @@ ${parts}
       <p class="panel-note">${user.companyName ? `${esc(user.companyName)}${user.companyContactName ? ` · 담당 ${esc(user.companyContactName)}` : ''} · ` : ''}제작사 회원만 Upload에서 공연을 올릴 수 있고, 관리자 승인 후 공개됩니다.</p>
       <div class="complete-actions producer-panel-actions">
         <a class="btn btn-purple" href="upload.html">Upload · 공연 업로드</a>
+        <a class="btn btn-ghost" href="producer.html">제작사 전용 페이지 · 배우 모집 공고</a>
         <span class="count">등록 신청 ${mine.length}건</span>
       </div>
       ${mine.length ? `<div class="producer-show-list">${mine.map(app => showApplicationItemHTML(app)).join('')}</div>`
@@ -11233,7 +11731,10 @@ ${parts}
         <a class="mypage-menu-item active" href="mypage.html">마이페이지</a>
         ${canUploadShow(user) ? `<a class="mypage-menu-item upload-menu-item" href="upload.html">
           <span>Upload</span><small>${memberTypeOf(user) === 'producer'
-            ? esc(producerStatusLabel(user)) : '공연 업로드'}</small></a>` : ''}
+            ? esc(producerStatusLabel(user)) : '공연 업로드'}</small></a>
+        <a class="mypage-menu-item producer-menu-item" href="producer.html">
+          <span>제작사 전용 페이지</span><small>배우 모집 공고 · 배우와 소통</small></a>` : ''}
+        <a class="mypage-menu-item" href="#friendsPanel">친구 · 1대1 채팅</a>
         ${myActors.length ? '<a class="mypage-menu-item" href="#myArtistPanel">내 배우 프로필</a>' : ''}
         <a class="mypage-menu-item" href="edit-account.html">내 정보 수정</a>
         ${isAdminUser(user) ? '<a class="mypage-menu-item" href="admin.html">관리자 페이지</a>' : ''}
@@ -11255,6 +11756,8 @@ ${parts}
       </section>
 
       ${producerPanelHTML()}
+
+      ${friendsPanelHTML()}
 
       ${actorClaimPanelHTML()}
 
@@ -11373,6 +11876,7 @@ ${parts}
     </div>`;
     bindShowCards(root);
     bindProducerPanel(root);
+    bindFriendsPanel(root);
     bindActorClaimPanel(root);
     const showLoadKey = `${user.email}:${isAdminUser(user) ? 'admin' : 'mine'}`;
     if (showApplicationsLoadTriedFor !== showLoadKey) {
@@ -20246,6 +20750,7 @@ ${parts}
     }
     if (page === 'mypage') renderMypage();
     if (page === 'community' && communityState.view !== 'form') renderCommunity();
+    if (page === 'producer') renderProducerPage();
     if (page === 'register') syncRegisterMemberGate();
     if (page === 'admin') renderAdmin();
     if (page === 'edit-account' && getUser()) renderEditAccount();
@@ -20395,6 +20900,7 @@ ${parts}
     if (page==='upload') renderUploadPage();
     if (page==='contact') renderContact();
     if (page==='community') renderCommunity();
+    if (page==='producer') renderProducerPage();
     if (page==='about') renderAboutCounts();
     if (page==='admin') renderAdmin();
     if (page==='edit-account') renderEditAccount();

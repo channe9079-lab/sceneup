@@ -54,6 +54,59 @@
     }
   ];
 
+
+  // 제작사 회원 전용 슬라이드: 가입 구분이 제작사일 때만 보여줍니다.
+  var PRODUCER_SLIDES = [
+    {
+      visual: 'passport',
+      image: 'assets/og-sceneup.jpg',
+      eyebrow: 'scene up · 제작사 탑승 안내',
+      label: 'GATE · 제작사',
+      title: '환영해요!',
+      body: '씬업에 탑승하신 것을 환영합니다. 제작사 회원은 공연을 올리고 배우와 만나는 여정을 직접 만들 수 있어요.'
+    },
+    {
+      visual: 'image',
+      image: 'assets/hero-chicago.jpg',
+      eyebrow: 'Upload · 공연 올리기',
+      label: 'UPLOAD · 직접 공연 등록',
+      title: '직접 공연을 올릴 수 있어요',
+      body: '제작사 전용 페이지와 Upload에서 공연 일시·장소·출연 배우까지 입력하면, 관리자 승인 후 홈과 검색에 공개돼요.'
+    },
+    {
+      visual: 'actors',
+      image: 'assets/hero-phantom-of-the-opera.jpg',
+      eyebrow: 'Actors · 배우 찾기',
+      label: 'CREW · 함께할 배우들',
+      title: '함께 여정을 만들 배우를 찾아 컨택하세요',
+      body: '신인·대학생 배우까지 각자 자기 페이지를 가지고 있어요. 프로필과 출연작을 보고 마음에 드는 배우에게 먼저 다가가 보세요.'
+    },
+    {
+      visual: 'mascot',
+      image: 'assets/genre-romance.jpg',
+      eyebrow: 'AI Crew · 캐스팅 추천',
+      label: 'CREW · AI에게 물어보세요',
+      title: '원하는 배우의 상을 AI에게 말해보세요',
+      body: '성별·나이대·키·분위기 같은 조건을 씬업 AI에게 말하면, 씬업 데이터에서 맞는 배우를 골라 추천해드려요. 캐스팅 후보를 빠르게 좁힐 수 있어요.'
+    },
+    {
+      visual: 'image',
+      image: 'assets/hero-rebecca.jpg',
+      eyebrow: 'Casting · 배우 모집 공고',
+      label: 'CASTING · 모집 공고',
+      title: '배우 모집 공고를 올릴 수 있어요',
+      body: '모집 배역·인원·마감일을 적어 공고를 올리면 배우들이 바로 지원해요. 지원자 목록은 제작사 전용 페이지에서 확인할 수 있어요.'
+    },
+    {
+      visual: 'ticket',
+      image: 'assets/hero-frozen.jpg',
+      eyebrow: 'Producer Page · 제작사 전용 페이지',
+      label: 'LOUNGE · 배우와 소통',
+      title: '전용 페이지에서 배우들과 소통하세요',
+      body: '마이페이지에서 제작사 전용 페이지로 이동하면 내 공연과 공고, 지원한 배우를 한곳에서 보고 메시지로 소통할 수 있어요.'
+    }
+  ];
+
   // 이메일 원문을 localStorage 키에 남기지 않도록 해시(FNV-1a 2중)로만 저장합니다.
   function seenKey(email) {
     var value = String(email || '').trim().toLowerCase();
@@ -100,7 +153,7 @@
 
   var openState = null;
 
-  function open(onDone, email, nickname) {
+  function open(onDone, email, nickname, memberType) {
     var done = typeof onDone === 'function' ? onDone : function () {};
     var accountEmail = String(email || currentEmail() || '').trim().toLowerCase();
     // 이미 본 계정이거나, 누구인지 알 수 없으면(게스트 등) 표시하지 않습니다.
@@ -109,7 +162,7 @@
       return;
     }
     markSeen(accountEmail);
-    render(done, String(nickname || '').trim());
+    render(done, String(nickname || '').trim(), memberType === 'producer');
   }
 
   function playChime() {
@@ -137,7 +190,8 @@
     } catch (e) { /* 소리가 막혀도 온보딩은 그대로 진행합니다. */ }
   }
 
-  function render(done, nickname) {
+  function render(done, nickname, isProducer) {
+    var slides = isProducer ? PRODUCER_SLIDES : SLIDES;
     var reduced = false;
     try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
@@ -179,12 +233,13 @@
     track.setAttribute('style', 'display:flex;height:100%;will-change:transform;transition:' + (reduced ? 'none' : 'transform .45s cubic-bezier(.22,.9,.28,1)'));
     viewport.appendChild(track);
 
-    SLIDES.forEach(function (slide, slideIndex) {
+    slides.forEach(function (slide, slideIndex) {
+      var visual = slide.visual || ['passport','actors','transfer','mascot','ticket','seats'][slideIndex];
       var page = document.createElement('section');
       page.setAttribute('style', 'flex:0 0 100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 24px;box-sizing:border-box');
       var imgWrap = document.createElement('div');
       imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);background:#1c1630;flex:none');
-      if (slideIndex === 0) {
+      if (visual === 'passport') {
         // 첫 장: 세로 여권 표지가 가운데에 떠 있는 모습.
         imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;flex:none;display:flex;align-items:center;justify-content:center');
         var passport = document.createElement('div');
@@ -195,7 +250,7 @@
           + '<div style="width:84px;height:84px;border-radius:50%;border:1.5px solid rgba(232,207,138,.8);display:flex;align-items:center;justify-content:center;font-size:40px">✦</div>'
           + '<div style="font-size:15px;font-weight:800;letter-spacing:.5em;text-indent:.5em">PASSPORT</div>';
         imgWrap.appendChild(passport);
-      } else if (slideIndex === 1) {
+      } else if (visual === 'actors') {
         // 배우 슬라이드: 실제 배우 리스트가 흐릿하게 있다가 차례로 샤악 나타난다.
         imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
         var actors = (window.SCENEUP_DATA && window.SCENEUP_DATA.actors || []).slice(0, 5);
@@ -223,7 +278,7 @@
           row.appendChild(text);
           imgWrap.appendChild(row);
         });
-      } else if (slideIndex === 2) {
+      } else if (visual === 'transfer') {
         // 환승 슬라이드: 작품 카드와 배우 카드가 슉슉 오가는 모션.
         imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;position:relative;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
         var data = window.SCENEUP_DATA || {};
@@ -261,7 +316,7 @@
         imgWrap.appendChild(workCard);
         imgWrap.appendChild(actorCard);
         imgWrap.appendChild(arrow);
-      } else if (slideIndex === 3) {
+      } else if (visual === 'mascot') {
         // AI 크루 슬라이드: 사진 대신 귀여운 씬업 AI 캐릭터만 모션으로.
         imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 90% at 50% 30%,#33205e 0%,#1a1332 60%,#120d24 100%)');
         var mascot = document.createElement('div');
@@ -283,7 +338,7 @@
           + '<g class="ob-mascot-dots"><circle cx="202" cy="44" r="5" fill="#c4b5fd"/><circle cx="220" cy="34" r="6.5" fill="#c4b5fd"/><circle cx="241" cy="22" r="8" fill="#c4b5fd"/></g>'
           + '</svg>';
         imgWrap.appendChild(mascot);
-      } else if (slideIndex === 4) {
+      } else if (visual === 'ticket') {
         // 여정 기록 슬라이드: 우리가 만든 탑승권 디자인이 흐릿하게 있다가 올라온다.
         imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:radial-gradient(90% 90% at 50% 20%,#33205e 0%,#1a1332 60%,#120d24 100%)');
         var ticket = document.createElement('div');
@@ -309,7 +364,7 @@
           + '<span aria-hidden="true" style="display:inline-block;height:26px;width:96px;background:repeating-linear-gradient(90deg,#221a3d 0 2px,transparent 2px 5px,#221a3d 5px 6px,transparent 6px 10px)"></span>'
           + '</div>';
         imgWrap.appendChild(ticket);
-      } else if (slideIndex === 5) {
+      } else if (visual === 'seats') {
         // 목적지 슬라이드: 좌석 도식표에서 취향 좌석을 고르는 모습.
         imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:36px 18px 24px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
         var stage = document.createElement('div');
@@ -346,7 +401,7 @@
         img.setAttribute('style', 'width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;user-select:none;-webkit-user-select:none');
         imgWrap.appendChild(img);
       }
-      if (slideIndex > 0 && slide.label) {
+      if (visual !== 'passport' && slide.label) {
         var gateLabel = document.createElement('div');
         gateLabel.textContent = slide.label;
         gateLabel.setAttribute('style', 'margin-top:20px;font-size:11px;font-weight:800;letter-spacing:.22em;color:#ddd6fe;background:rgba(139,92,246,.2);border:1px dashed rgba(167,139,250,.5);border-radius:999px;padding:6px 14px');
@@ -362,7 +417,7 @@
       body.textContent = slide.body;
       body.setAttribute('style', 'margin:14px 0 0;max-width:480px;font-size:15.5px;line-height:1.65;color:rgba(255,255,255,.82);word-break:keep-all');
       page.appendChild(imgWrap);
-      if (slideIndex === 0) {
+      if (visual === 'passport') {
         var ding = document.createElement('div');
         ding.textContent = '♪ 띵동';
         ding.setAttribute('style', 'margin-top:20px;font-size:13px;font-weight:700;letter-spacing:.14em;color:#ddd6fe;background:rgba(139,92,246,.22);border:1px solid rgba(167,139,250,.45);border-radius:999px;padding:6px 14px');
@@ -390,7 +445,7 @@
     bottom.setAttribute('style', 'padding:10px 20px 0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:16px');
     var dots = document.createElement('div');
     dots.setAttribute('style', 'display:flex;gap:7px;align-items:center');
-    var dotEls = SLIDES.map(function (_, i) {
+    var dotEls = slides.map(function (_, i) {
       var dot = document.createElement('button');
       dot.type = 'button';
       dot.setAttribute('aria-label', (i + 1) + '번째 소개로 이동');
@@ -428,14 +483,15 @@
         dot.style.background = i === index ? '#a78bfa' : 'rgba(255,255,255,.32)';
       });
       prevBtn.style.visibility = index === 0 ? 'hidden' : 'visible';
-      nextBtn.textContent = index === SLIDES.length - 1 ? '취향 고르고 출발하기' : '다음';
+      nextBtn.textContent = index === slides.length - 1 ? (isProducer ? '씬업 시작하기' : '취향 고르고 출발하기') : '다음';
     }
 
     function goTo(i) {
-      index = Math.max(0, Math.min(SLIDES.length - 1, i));
+      index = Math.max(0, Math.min(slides.length - 1, i));
       track.style.transition = reduced ? 'none' : 'transform .45s cubic-bezier(.22,.9,.28,1)';
       paint();
-      if (index === 0 && !reduced) {
+      var curVisual = slides[index] && (slides[index].visual || ['passport','actors','transfer','mascot','ticket','seats'][index]);
+      if (curVisual === 'passport' && !reduced) {
         var passportEl = overlay.querySelector('.ob-passport');
         if (passportEl && !passportEl.dataset.animated) {
           passportEl.dataset.animated = '1';
@@ -446,7 +502,7 @@
           ], { duration: 3000, iterations: Infinity, easing: 'ease-in-out' });
         }
       }
-      if (index === 5) {
+      if (curVisual === 'seats') {
         setTimeout(function () {
           overlay.querySelectorAll('.ob-seat').forEach(function (seat) {
             seat.style.opacity = '1';
@@ -454,14 +510,14 @@
           });
         }, reduced ? 0 : 140);
       }
-      if (index === 4) {
+      if (curVisual === 'ticket') {
         var ticketEl = overlay.querySelector('.ob-ticket');
         if (ticketEl) setTimeout(function () {
           ticketEl.style.opacity = '1';
           ticketEl.style.transform = 'translateY(0) rotate(0deg)';
         }, reduced ? 0 : 160);
       }
-      if (index === 3 && !reduced) {
+      if (curVisual === 'mascot' && !reduced) {
         var mascotEl = overlay.querySelector('.ob-mascot');
         if (mascotEl && !mascotEl.dataset.animated) {
           mascotEl.dataset.animated = '1';
@@ -494,7 +550,7 @@
           ], { duration: 1800, iterations: Infinity, easing: 'ease-in-out' });
         }
       }
-      if (index === 2 && !reduced) {
+      if (curVisual === 'transfer' && !reduced) {
         // 작품 ↔ 배우 카드가 좌우로 슉슉 오간다.
         var workCard = overlay.querySelector('.ob-transfer-work');
         var actorCard = overlay.querySelector('.ob-transfer-actor');
@@ -526,7 +582,7 @@
           ], { duration: 3200, iterations: Infinity, easing: 'ease-in-out' });
         }
       }
-      if (index === 1) {
+      if (curVisual === 'actors') {
         // 배우 리스트가 흐릿한 상태에서 차례로 또렷하게 나타난다.
         setTimeout(function () {
           overlay.querySelectorAll('.ob-actor-row').forEach(function (row) {
@@ -560,7 +616,7 @@
     }
 
     function advance() {
-      if (index >= SLIDES.length - 1) finish();
+      if (index >= slides.length - 1) finish();
       else goTo(index + 1);
     }
 
@@ -579,7 +635,7 @@
     function dragMove(x) {
       if (!drag) return;
       drag.dx = x - drag.startX;
-      var atEdge = (index === 0 && drag.dx > 0) || (index === SLIDES.length - 1 && drag.dx < 0);
+      var atEdge = (index === 0 && drag.dx > 0) || (index === slides.length - 1 && drag.dx < 0);
       var dx = atEdge ? drag.dx * 0.35 : drag.dx;
       track.style.transform = 'translateX(calc(' + (-index * 100) + '% + ' + dx + 'px))';
     }
