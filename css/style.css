@@ -4120,3 +4120,7 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
 .booking-ticket-cancelled:hover{transform:none}
 .booking-card:has(.booking-ticket){width:min(680px,100%)}
 .booking-card .booking-ticket{margin:16px 0 4px;text-align:left}
+
+/* ---------- Audition 페이지 ---------- */
+.audition-tabs{max-width:520px}
+.audition-external-card .casting-actions{margin-top:12px}
