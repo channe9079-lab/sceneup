@@ -189,14 +189,11 @@
         imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;flex:none;display:flex;align-items:center;justify-content:center');
         var passport = document.createElement('div');
         passport.className = 'ob-passport';
-        passport.setAttribute('style', 'width:min(232px,62vw);aspect-ratio:88/125;border-radius:14px 20px 20px 14px;position:relative;overflow:hidden;text-align:center;color:#e8cf8a;background:linear-gradient(155deg,#3b1d6e 0%,#241547 55%,#170f30 100%);border:1px solid rgba(232,207,138,.55);box-shadow:0 34px 70px rgba(0,0,0,.6),inset 6px 0 14px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px 20px;box-sizing:border-box;will-change:transform');
+        passport.setAttribute('style', 'width:min(232px,62vw);aspect-ratio:88/125;border-radius:14px 20px 20px 14px;position:relative;overflow:hidden;text-align:center;color:#e8cf8a;background:linear-gradient(155deg,#3b1d6e 0%,#241547 55%,#170f30 100%);border:1px solid rgba(232,207,138,.55);box-shadow:0 34px 70px rgba(0,0,0,.6),inset 6px 0 14px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:30px 20px 26px;box-sizing:border-box;will-change:transform');
         passport.innerHTML = ''
           + '<div style="font-size:11px;font-weight:900;letter-spacing:.34em">SCENE UP</div>'
-          + '<div style="width:74px;height:74px;border-radius:50%;border:2px solid rgba(232,207,138,.8);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900">UP</div>'
-          + '<div style="font-size:21px;font-weight:900;letter-spacing:.22em">PASSPORT</div>'
-          + '<div style="font-size:13px;font-weight:800;letter-spacing:.18em">씬업 여권</div>'
-          + '<div style="width:44px;height:2px;background:rgba(232,207,138,.7);border-radius:2px"></div>'
-          + '<div style="font-size:11px;font-weight:700;color:rgba(232,207,138,.85)">공연으로 떠나는 여행</div>';
+          + '<div style="width:84px;height:84px;border-radius:50%;border:1.5px solid rgba(232,207,138,.8);display:flex;align-items:center;justify-content:center;font-size:40px">✦</div>'
+          + '<div style="font-size:15px;font-weight:800;letter-spacing:.5em;text-indent:.5em">PASSPORT</div>';
         imgWrap.appendChild(passport);
       } else if (slideIndex === 1) {
         // 배우 슬라이드: 실제 배우 리스트가 흐릿하게 있다가 차례로 샤악 나타난다.

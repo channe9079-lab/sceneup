@@ -10273,11 +10273,8 @@ ${parts}
           <span class="passport-book-inner">
             <span class="passport-face passport-face-front">
               <span class="passport-front-top">SCENE UP</span>
-              <span class="passport-front-mark" aria-hidden="true">UP</span>
+              <span class="passport-front-emblem" aria-hidden="true">✦</span>
               <span class="passport-front-title">PASSPORT</span>
-              <span class="passport-front-sub">씬업 여권</span>
-              <span class="passport-front-owner">${esc(nickname)}님 · 스탬프 ${records.length}개</span>
-              <span class="passport-front-hint">눌러서 열기</span>
             </span>
             <span class="passport-face passport-face-back">
       <span class="passport-id" aria-label="씬업 여권 신원 정보">
@@ -19164,6 +19161,145 @@ ${parts}
     const lightCards = () => byRank(live().filter(w =>
       w.genre === 'comedy' || (w.subGenre || []).includes('healing')))
       .slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w)));
+
+    // 실제 질문 학습 큐(2026-12-14): 커뮤니티 설명을 못 찾고 인기작으로 흘리던 것 수정
+    if (/커뮤니티/.test(q) && /(설명|뭐|어떻게|사용|글|카테고리|소개|어디|들어가|가입|쓰는|쓸)/.test(q) && !actors.length) {
+      return {text: '씬업 커뮤니티는 공연 좋아하는 사람들이 이야기 나누는 공간이에요. '
+        + '카테고리는 공연 이야기, 같이 볼 사람, 배우 응원, 질문 네 가지예요. '
+        + '글을 읽는 건 누구나 할 수 있고, 글·댓글을 쓰거나 좋아요를 누르려면 로그인이 필요해요. '
+        + '상단 메뉴에서 Community를 누르면 들어가요. 부적절한 글은 신고할 수 있어요.',
+        cards: [], chips: ['커뮤니티에 글 쓰려면 로그인 해야 해?', '인기 공연 보여줘']};
+    }
+
+    // 외모·조건 구어체 배우 찾기: "머리 짧고 여자인데, 50세 이상", "좀 키그고 머리 긴 남자"
+    // (기존엔 '여자 배우' 형태만 인식해 이상엽 배우로 오인하거나 못 찾던 것 수정.
+    //  머리 길이는 프로필에 등록돼 있지 않으므로 단정하지 않고 사진 확인을 안내합니다)
+    const noPartner = q.replace(/여자\s*친구|남자\s*친구|여친|남친/g, '');
+    const castCond = {gender: '', ageMin: null, ageMax: null, ageLabel: '', ageExplicit: false,
+      heightTall: false, heightShort: false, hair: ''};
+    if (/여배우|여자|여성/.test(noPartner)) castCond.gender = 'female';
+    else if (/남배우|남자|남성/.test(noPartner)) castCond.gender = 'male';
+    const ageMinMatch = q.match(/(\d{1,3})\s*(?:세|살)\s*이상/);
+    const ageMaxMatch = q.match(/(\d{1,3})\s*(?:세|살)\s*(이하|미만)/);
+    const decadeMatch = q.match(/(\d)0대/);
+    if (ageMinMatch) { castCond.ageMin = Number(ageMinMatch[1]); castCond.ageExplicit = true; }
+    if (ageMaxMatch) {
+      castCond.ageMax = Number(ageMaxMatch[1]) - (ageMaxMatch[2] === '미만' ? 1 : 0);
+      castCond.ageExplicit = true;
+    }
+    if (castCond.ageExplicit) {
+      castCond.ageLabel = [ageMinMatch ? `${ageMinMatch[1]}세 이상` : '',
+        ageMaxMatch ? `${ageMaxMatch[1]}세 ${ageMaxMatch[2]}` : ''].filter(Boolean).join(' ');
+    } else if (decadeMatch) {
+      const base = Number(decadeMatch[1]) * 10;
+      castCond.ageMin = base; castCond.ageMax = base + 9; castCond.ageLabel = `${base}대`;
+    }
+    castCond.heightTall = /키\s*(?:가\s*)?(?:큰|크고|그고|커요|큼)|장신/.test(q);
+    castCond.heightShort = /키\s*(?:가\s*)?(?:작은|작고|작아요)|단신/.test(q);
+    if (/머리\s*(?:가\s*)?(?:긴|길고|길어요)|긴\s*머리|장발/.test(q)) castCond.hair = '긴 머리';
+    else if (/머리\s*(?:가\s*)?(?:짧은|짧고|짧아요)|짧은\s*머리|단발/.test(q)) castCond.hair = '짧은 머리';
+    const castingPool = cond => {
+      const pool = allActors().filter(a =>
+        (!cond.gender || a.gender === cond.gender)
+        && (cond.ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= cond.ageMin))
+        && (cond.ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= cond.ageMax)));
+      let result = pool;
+      if (cond.heightTall) {
+        const min = cond.gender === 'female' ? 168 : cond.gender === 'male' ? 180 : 175;
+        const tall = pool.filter(a => aiActorHeight(a) != null && aiActorHeight(a) >= min);
+        if (tall.length >= 3) result = tall;
+        result.sort((x, y) => (aiActorHeight(y) || 0) - (aiActorHeight(x) || 0));
+      } else if (cond.heightShort) {
+        const max = cond.gender === 'female' ? 160 : cond.gender === 'male' ? 168 : 165;
+        const short = pool.filter(a => aiActorHeight(a) != null && aiActorHeight(a) <= max);
+        if (short.length >= 3) result = short;
+        result.sort((x, y) =>
+          (aiActorHeight(x) == null ? 999 : aiActorHeight(x)) - (aiActorHeight(y) == null ? 999 : aiActorHeight(y)));
+      } else result.sort((x, y) => (y.works || []).length - (x.works || []).length);
+      return {pool: result, total: result.length};
+    };
+    const castingLabels = cond => [cond.ageLabel || '',
+      cond.gender === 'female' ? '여자' : cond.gender === 'male' ? '남자' : '',
+      cond.heightTall ? '키 큰 편' : cond.heightShort ? '키 작은 편' : '',
+      cond.hair || ''].filter(Boolean).join(' ');
+    const castingNote = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+      aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
+    const castingReply = (cond, intro) => {
+      const {pool, total} = castingPool(cond);
+      aiContext.lastCasting = cond;
+      if (!pool.length) return {text: `${castingLabels(cond)} 조건에 맞는 배우는 씬업에서 찾지 못했어요. 나이 범위를 넓혀서 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘', '20대 여자 뮤지컬 배우 찾아줘']};
+      const hairNote = cond.hair
+        ? ` 다만 머리 길이는 프로필에 등록돼 있지 않아서, ${cond.hair}인지는 프로필 사진으로 확인해줘요.`
+        : '';
+      return {text: `${intro}${castingLabels(cond)} 배우가 ${total}명 있어요.${hairNote}`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, castingNote(a))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+    };
+
+    // 성별 정정 후속 질문: "그건 여자가 아니잖아" (기존엔 못 찾고 인기작으로 흘리던 것 수정)
+    const correctionMatch = !actors.length
+      && q.match(/(여자|여성|남자|남성)(?:가|이)?\s*(?:아니잖아|아니라고|라고\s*(?:했잖아|말했잖아|했어요))/);
+    if (correctionMatch) {
+      const wanted = /여자|여성/.test(correctionMatch[1]) ? 'female' : 'male';
+      const cond = {...(aiContext.lastCasting || {}), gender: wanted,
+        heightTall: false, heightShort: false};
+      if (cond.ageMin == null && cond.ageMax == null) {
+        const focus = actorById(aiContext.focusActorId)
+          || actorById((aiContext.actorIds || [])[0]);
+        const focusAge = focus ? aiActorAge(focus) : null;
+        if (focusAge != null) {
+          cond.ageMin = Math.max(0, focusAge - 10);
+          cond.ageMax = focusAge + 10;
+          cond.ageLabel = `${focusAge}세쯤 나이대`;
+        }
+      }
+      const shownIds = new Set(aiContext.actorIds || []);
+      const {pool} = castingPool(cond);
+      const fresh = pool.filter(a => !shownIds.has(a.id));
+      aiContext.lastCasting = cond;
+      if (fresh.length) return {text: `아, 미안해요. 제가 잘못 골랐네요. ${castingLabels(cond)} 배우로 다시 골라봤어요.`
+          + (cond.hair ? ` 머리 길이는 프로필에 없어서 사진으로 확인해줘요.` : ''),
+        cards: fresh.slice(0, 3).map(a => aiActorCard(a, castingNote(a))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+    }
+
+    // 조건 다듬기 후속 질문: "더 어린 사람 보여줘"
+    if (aiContext.lastCasting && /(더\s*어린|더\s*젊은|어린\s*사람|나이\s*더\s*많은|더\s*나이\s*많은)/.test(q)
+        && !actors.length) {
+      const younger = /어린|젊은/.test(q);
+      const shownIds = new Set(aiContext.actorIds || []);
+      const {pool} = castingPool(aiContext.lastCasting);
+      const fresh = pool.filter(a => !shownIds.has(a.id) && aiActorAge(a) != null)
+        .sort((x, y) => younger ? aiActorAge(x) - aiActorAge(y) : aiActorAge(y) - aiActorAge(x));
+      if (fresh.length) return {text: `${castingLabels(aiContext.lastCasting)} 배우 중에서 ${younger ? '더 어린' : '나이 많은'} 쪽으로 골라봤어요.`,
+        cards: fresh.slice(0, 3).map(a => aiActorCard(a, castingNote(a))),
+        chips: ['인기 배우 보여줘', '이번 주말 공연']};
+    }
+
+    const appearanceTrigger = !actors.length && !work
+      && !/몇\s*명|평균|비율|통계|주인공/.test(q)
+      && (castCond.hair || /키\s*그고/.test(q)
+        || (castCond.gender && castCond.ageExplicit)
+        || (castCond.gender && (castCond.heightTall || castCond.heightShort) && !/배우/.test(q))
+        || (aiContext.castingMode && castCond.gender && castCond.ageMin != null));
+    if (appearanceTrigger) {
+      aiContext.castingMode = true;
+      return castingReply(castCond, '말씀하신 조건으로 보니 ');
+    }
+
+    // 제작사 캐스팅 접수: "나는 제작사인데, 이런 배우를 찾고 싶어"
+    // (조건이 없는데 임의의 인기 배우를 보여주던 것 수정 — 조건부터 되묻습니다)
+    if (!work && !actors.length && /(제작사|캐스팅\s*담당|감독인데|연출인데)/.test(q)
+        && /배우/.test(q) && /(찾|추천|골라|캐스팅)/.test(q)
+        && !castCond.gender && castCond.ageMin == null && !castCond.hair
+        && !castCond.heightTall && !castCond.heightShort) {
+      aiContext.castingMode = true;
+      return {text: '좋아요, 제작사 캐스팅으로 도와드릴게요. 어떤 배우를 찾고 계세요? '
+        + '성별, 나이대, 키, 분야(뮤지컬·연극·영화), 분위기 중 아는 만큼만 말해줘요. '
+        + '예를 들어 "머리 짧고 50세 이상 여자"처럼 말해도 돼요.',
+        cards: [], chips: ['20대 여자 뮤지컬 배우 찾아줘', '키 큰 30대 남자 배우', '신인 배우 추천해줘']};
+    }
 
     // 두 배우 나이차·데뷔 연차: "조승우랑 김준수 나이차 몇 살이야" (기존엔 한 명 나이만 답하던 것 수정)
     if (actors.length >= 2 && /(나이차|나이\s*차이|몇\s*살\s*차이|연령\s*차이)/.test(q)) {
