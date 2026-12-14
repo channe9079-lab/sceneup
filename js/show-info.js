@@ -3735,5 +3735,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "snowpiercer-2013": {
   "gallery": [{"src": "assets/gallery-snowpiercer-2013-1.jpg", "caption": "커티스와 길리엄을 비롯한 꼬리칸 사람들이 좁은 객차 안에 모여 있어요이에요."}, {"src": "assets/gallery-snowpiercer-2013-2.jpg", "caption": "메이슨이 검은 단백질 블록을 베어 물며 앞을 노려보고 있어요이에요."}, {"src": "assets/gallery-snowpiercer-2013-3.jpg", "caption": "설국열차가 눈 덮인 협곡 옆을 빠르게 달리고 있어요이에요."}]
+ },
+ "face-reader-2013": {
+  "gallery": [{"src": "assets/gallery-face-reader-2013-1.jpg", "caption": "팽헌과 내경이 갈대밭에 서서 손을 들어 인사하고 있어요."}, {"src": "assets/gallery-face-reader-2013-2.jpg", "caption": "연홍이 기생방 마당에서 내경 일행과 마주 서서 미소 짓고 있어요."}, {"src": "assets/gallery-face-reader-2013-3.jpg", "caption": "수양대군이 용이 새겨진 의자에 앉아 옆을 날카롭게 바라보고 있어요."}]
+ },
+ "the-king-2017": {
+  "gallery": [{"src": "assets/gallery-the-king-2017-1.jpg", "caption": "태수와 한강식, 양동철이 전략수사1부 현판 옆에서 활짝 웃고 있어요."}, {"src": "assets/gallery-the-king-2017-2.jpg", "caption": "검사들이 굿판에서 두 손을 번쩍 들고 함께 몸을 흔들고 있어요."}, {"src": "assets/gallery-the-king-2017-3.jpg", "caption": "한강식이 앞을 가리키는 동안 태수가 뒤에서 그를 바라보고 있어요."}]
+ },
+ "friend-2001": {
+  "gallery": [{"src": "assets/gallery-friend-2001-1.jpg", "caption": "교복을 입은 네 친구가 돌담 옆을 함께 달리고 있어요."}, {"src": "assets/gallery-friend-2001-2.jpg", "caption": "밤하늘 아래 준석이 동수를 마주 보며 크게 웃고 있어요."}, {"src": "assets/gallery-friend-2001-3.jpg", "caption": "빗속에서 동수가 우산을 쓰고 고개를 숙인 채 서 있어요."}]
+ },
+ "hard-day-2014": {
+  "gallery": [{"src": "assets/gallery-hard-day-2014-1.jpg", "caption": "고건수가 도로 한가운데서 머리를 감싸 쥐고 당황하고 있어요."}, {"src": "assets/gallery-hard-day-2014-2.jpg", "caption": "고건수와 박창민이 트렁크를 연 승합차 옆에 서 있어요."}, {"src": "assets/gallery-hard-day-2014-3.jpg", "caption": "고건수가 경찰서 안에서 실종 전단을 유심히 들여다보고 있어요."}]
  }
 };
