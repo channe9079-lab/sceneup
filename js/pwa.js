@@ -32,9 +32,24 @@
   });
 })();
 
-/* 앱 설치 버튼: 설치 가능한 브라우저에서만 조용히 나타납니다. */
+/* 앱 설치 버튼: 모바일·태블릿에서만 조용히 나타납니다. 데스크톱에는 표시하지 않습니다. */
 (function () {
   'use strict';
+  var coarsePointer = window.matchMedia('(pointer: coarse)');
+  function isMobileOrTablet() {
+    var ua = navigator.userAgent || '';
+    if (/android|iphone|ipad|ipod|mobile|tablet|silk|kindle|playbook/i.test(ua)) return true;
+    // iPadOS Safari는 데스크톱(Macintosh) UA를 보내므로 터치 포인트로 구분합니다.
+    if (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return true;
+    // 터치가 주 입력인 기기만 모바일·태블릿으로 봅니다.
+    // 터치스크린 노트북처럼 주 입력이 마우스인 데스크톱은 제외됩니다.
+    return coarsePointer.matches && navigator.maxTouchPoints > 0;
+  }
+  if (!isMobileOrTablet()) {
+    // 데스크톱에서는 브라우저 기본 설치 안내도 띄우지 않고 버튼을 만들지 않습니다.
+    window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); });
+    return;
+  }
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
   if (standalone) return;
   var dismissedAt = 0;
@@ -46,6 +61,7 @@
   var isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
 
   function showButton(onClick) {
+    if (!isMobileOrTablet()) return;
     if (document.getElementById('sceneupInstallBtn')) return;
     var wrap = document.createElement('div');
     wrap.id = 'sceneupInstallBtn';
@@ -97,6 +113,15 @@
     var el = document.getElementById('sceneupInstallBtn');
     if (el) el.remove();
   });
+
+  // 입력 방식이 데스크톱으로 바뀌면(기기 전환 등) 이미 뜬 버튼도 치웁니다.
+  if (coarsePointer.addEventListener) {
+    coarsePointer.addEventListener('change', function () {
+      if (isMobileOrTablet()) return;
+      var el = document.getElementById('sceneupInstallBtn');
+      if (el) el.remove();
+    });
+  }
 })();
 
 /* 신규 회원 온보딩 로더: 가입 직후 app.js가 SceneUpOnboarding.open()을 호출합니다.
@@ -106,8 +131,8 @@
   if (window.SceneUpOnboarding) return;
   var script = document.currentScript;
   var src = script && script.src
-    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612142400')
-    : 'js/onboarding.js?v=202612142400';
+    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612142500')
+    : 'js/onboarding.js?v=202612142500';
   var el = document.createElement('script');
   el.src = src;
   el.defer = true;
