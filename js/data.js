@@ -14001,6 +14001,179 @@ window.SCENEUP_DATA = {
           "type": "연극",
           "venue": "서경대학교 공연예술센터 스콘1관",
           "year": 2023
+    },
+    {
+      "cast": [],
+      "date": "2013.06.14 ~ 오픈런",
+      "desc": "호러의 감각을 바꾼 대학로 공포 연극.",
+      "genre": "horror",
+      "grade": "14세이상관람가",
+      "id": "du-yeoja-2013",
+      "long": "공연예술집단 노는이 제작의 공포 연극으로, 2013년 6월 14일부터 대학로 라이프씨어터에서 오픈런으로 공연됐습니다. 이후 대구·부산·대전 등 지방 공연으로도 이어졌습니다.",
+      "poster": "assets/poster-du-yeoja-2013.jpg",
+      "price": 25000,
+      "producer": "공연예술집단 노는이",
+      "runtime": "약 110분",
+      "subGenre": [
+        "original",
+        "small",
+        "mystery"
+      ],
+      "subtitle": "호러의 감각을 바꾸다",
+      "title": "두여자",
+      "type": "연극",
+      "venue": "대학로 라이프씨어터",
+      "year": 2013
+    },
+    {
+      "cast": [
+        "호천",
+        "오지훈",
+        "지원근",
+        "정주원",
+        "최민규"
+      ],
+      "date": "2015.06.29 ~ 오픈런",
+      "desc": "사라진 기억을 둘러싼 공포 스릴러 연극.",
+      "genre": "horror",
+      "grade": "16세이상관람가",
+      "id": "jogak-2015",
+      "long": "위로컴퍼니 제작의 공포 스릴러 연극으로, 2015년 6월 29일 대학로 위로홀에서 개막해 현재 대학로 댕로홀에서 오픈런으로 공연 중입니다.",
+      "poster": "assets/poster-jogak-2015.jpg",
+      "price": 60000,
+      "producer": "위로컴퍼니",
+      "runtime": "약 70분",
+      "subGenre": [
+        "original",
+        "small",
+        "mystery"
+      ],
+      "subtitle": "사라진 기억",
+      "title": "조각",
+      "type": "연극",
+      "venue": "대학로 댕로홀",
+      "year": 2015
+    },
+    {
+      "cast": [
+        "박부건",
+        "이관영",
+        "조주경",
+        "윤미하"
+      ],
+      "date": "2013.07.26 ~ 오픈런",
+      "desc": "유쾌하고 가슴 따뜻한 만화방 삼남매의 사랑 이야기.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "manhwabang-misuk-2013",
+      "long": "극단 해오름의 연극으로, 만화방 삼남매의 사랑 이야기를 유쾌하고 따뜻하게 그립니다. 2013년 7월 26일부터 대학로 해오름 예술극장에서 오픈런으로 공연됐고, 2014년 한문연 우수작품으로 선정됐습니다.",
+      "poster": "assets/poster-manhwabang-misuk-2013.jpg",
+      "price": 25000,
+      "producer": "극단 해오름",
+      "runtime": "약 90분",
+      "subGenre": [
+        "original",
+        "small",
+        "family",
+        "healing"
+      ],
+      "subtitle": "유쾌하고 가슴 따뜻한 만화방 삼남매의 사랑이야기",
+      "title": "만화방 미숙이",
+      "type": "연극",
+      "venue": "대학로 해오름 예술극장",
+      "year": 2013
+    },
+    {
+      "cast": [
+        "이궁아라",
+        "차수영",
+        "김단우",
+        "나대현",
+        "온정",
+        "김서연"
+      ],
+      "date": "2024.03 ~ 오픈런",
+      "desc": "사내에서 시작된 아슬아슬한 로맨스 연극.",
+      "genre": "romance",
+      "grade": "만12세이상관람가",
+      "id": "office-romance-report-2024",
+      "long": "주식회사 파릇 제작의 로맨틱 코미디 연극으로, 같은 회사 동료 사이에서 시작된 아슬아슬한 로맨스를 그립니다. 2024년 3월 대학로 제나아트홀에서 개막해 오픈런으로 공연 중입니다.",
+      "poster": "assets/poster-office-romance-report-2024.jpg",
+      "price": 60000,
+      "producer": "주식회사 파릇",
+      "runtime": "약 100분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern"
+      ],
+      "subtitle": "사내에서 시작된 아슬아슬한 로맨스",
+      "title": "사내연애 보고서",
+      "type": "연극",
+      "venue": "대학로 제나아트홀",
+      "year": 2024
+    },
+    {
+      "cast": [
+        "이승빈",
+        "유인",
+        "이성은",
+        "정민제",
+        "김윤후"
+      ],
+      "date": "2016.02.26 ~ 오픈런",
+      "desc": "리얼공감 로맨틱 코미디 연극.",
+      "genre": "romance",
+      "grade": "",
+      "id": "yeonaehagi-joeun-nal-2016",
+      "long": "미루프로덕션·마스터프로덕션 제작의 리얼공감 로맨틱 코미디로, 2016년 대학로 아티스탄홀에서 시작해 우리소극장 등 대학로 소극장에서 장기 오픈런으로 공연돼 왔습니다.",
+      "poster": "assets/poster-yeonaehagi-joeun-nal-2016.jpg",
+      "price": 0,
+      "producer": "미루프로덕션·마스터프로덕션",
+      "runtime": "약 80분",
+      "subGenre": [
+        "original",
+        "small",
+        "modern",
+        "healing"
+      ],
+      "subtitle": "리얼공감 로맨틱 코미디",
+      "title": "연애하기 좋은 날",
+      "type": "연극",
+      "venue": "대학로 아티스탄홀",
+      "year": 2016
+    },
+    {
+      "cast": [
+        "최진욱",
+        "주재후",
+        "전세기",
+        "김태현",
+        "권신혜",
+        "윤지영",
+        "김달님"
+      ],
+      "date": "2019.07.05 ~ 2020.02.29 (오픈런)",
+      "desc": "카톡으로 소통하는 카톡 소통 연극.",
+      "genre": "comedy",
+      "grade": "만8세이상관람가",
+      "id": "naman-ppaego-2019",
+      "long": "극단 화담의 카톡 소통 연극으로, 관객이 카카오톡으로 참여하며 이야기가 전개되는 형식입니다. 2019년 7월 5일부터 2020년 2월 29일까지 대학로 익스트림씨어터 2관에서 오픈런으로 공연됐고 이후 마로니에소극장 등에서 재공연됐습니다.",
+      "poster": "assets/poster-naman-ppaego-2019.jpg",
+      "price": 30000,
+      "producer": "극단 화담",
+      "runtime": "약 100분",
+      "subGenre": [
+        "original",
+        "small",
+        "youth",
+        "modern"
+      ],
+      "subtitle": "카톡 소통 연극",
+      "title": "#나만빼고",
+      "type": "연극",
+      "venue": "대학로 익스트림씨어터 2관",
+      "year": 2019
     }
   ],
   "movies": [
