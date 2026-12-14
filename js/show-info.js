@@ -3489,5 +3489,41 @@ window.SCENEUP_SHOW_INFO = {
  },
  "kinky-boots-2022": {
   "gallery": [{"src": "assets/gallery-kinky-boots-2022-1.jpg", "caption": "파란 드레스의 롤라(최재림)와 엔젤들이 각양각색 부츠 디자인 그림을 머리 위로 들어 올리며 노래하는 장면이에요."}, {"src": "assets/gallery-kinky-boots-2022-2.jpg", "caption": "붉은 커튼과 반짝이는 조명 앞에서 전 출연진이 두 팔을 벌리고 '레이즈 유 업'을 부르는 피날레 장면이에요."}, {"src": "assets/gallery-kinky-boots-2022-3.jpg", "caption": "찰리(이석훈)가 완성된 빨간 롱부츠 한 켤레를 양어깨에 걸치고 활짝 웃는 장면이에요."}]
+ },
+ "fun-home-2020": {
+  "gallery": [{"src": "assets/gallery-fun-home-2020-1.jpg", "caption": "아빠 브루스(최재웅)가 스케치북을 든 채 앉아 있고, 43세 앨리슨(방진의)과 무지개 스웨터의 9세 앨리슨(유시현)이 나란히 있는 장면이에요."}, {"src": "assets/gallery-fun-home-2020-2.jpg", "caption": "앤티크한 거실에서 19세 앨리슨(이지수)이 소파에 앉은 엄마 헨젤(이아름솔)과 마주 서 있는 장면이에요."}, {"src": "assets/gallery-fun-home-2020-3.jpg", "caption": "19세 앨리슨과 첫사랑 조앤이 작은 인형을 사이에 두고 마주 보며 환하게 웃는 장면이에요."}]
+ },
+ "murder-ballad-2020": {
+  "gallery": [{"src": "assets/gallery-murder-ballad-2020-1.jpg", "caption": "바 테이블에 앉은 세라가 뒤에서 탐의 어깨를 감싸 안고, 멀리 내레이터가 두 사람을 지켜보는 장면이에요."}, {"src": "assets/gallery-murder-ballad-2020-2.jpg", "caption": "푸른 조명 아래 탐이 세라를 뒤에서 끌어안고, 두 사람이 고통스러운 표정으로 함께 노래하는 장면이에요."}, {"src": "assets/gallery-murder-ballad-2020-3.jpg", "caption": "가죽 재킷을 입은 탐이 푸른 조명 속에서 가슴에 손을 얹고 고개를 들어 노래하는 장면이에요."}]
+ },
+ "hadestown-2021": {
+  "gallery": [{"src": "assets/gallery-hadestown-2021-1.jpg", "caption": "줄무늬 조끼를 입은 하데스(지현준)가 두 주먹을 쥔 채 어둠 속에서 노래하는 장면이에요."}, {"src": "assets/gallery-hadestown-2021-2.jpg", "caption": "2층 발코니의 하데스와 페르세포네, 아래층의 헤르메스와 오르페우스, 운명의 여신들과 밴드가 함께 있는 무대 전경 장면이에요."}, {"src": "assets/gallery-hadestown-2021-3.jpg", "caption": "푸른 조명 아래 헤르메스가 두 팔을 벌려 서고, 오르페우스와 에우리디케, 앙상블이 그 주위를 둘러싼 장면이에요."}]
+ },
+ "jekyll-and-hyde-2021": {
+  "gallery": [{"src": "assets/gallery-jekyll-and-hyde-2021-1.jpg", "caption": "푸른 조명 속에서 긴 머리의 하이드(카이)가 손을 뻗으며 몸을 비틀어 서 있는 장면이에요."}, {"src": "assets/gallery-jekyll-and-hyde-2021-2.jpg", "caption": "약병으로 가득한 실험실 세트 중앙에서 지킬이 두 팔을 들고 서 있는 장면이에요."}, {"src": "assets/gallery-jekyll-and-hyde-2021-3.jpg", "caption": "흰 조끼를 입은 지킬(카이)이 실험대 앞에서 붉은 약물이 든 주사기를 높이 들고 있는 장면이에요."}]
+ },
+ "story-of-my-life-2019": {
+  "gallery": [{"src": "assets/gallery-story-of-my-life-2019-1.jpg", "caption": "책으로 가득한 서재 무대 위로 원고 종이들이 눈처럼 흩날리고, 앨빈과 토마스가 양쪽에서 두 팔을 벌린 장면이에요."}, {"src": "assets/gallery-story-of-my-life-2019-2.jpg", "caption": "눈 내리는 서재 무대에서 흰 정장의 앨빈과 짙은 정장의 토마스가 두 팔을 벌리고 노래하는 장면이에요."}, {"src": "assets/gallery-story-of-my-life-2019-3.jpg", "caption": "흰 정장에 나비넥타이를 한 앨빈이 우스꽝스러운 표정을 짓고, 토마스가 귀를 막으며 웃는 장면이에요."}]
+ },
+ "wild-gray-2023": {
+  "gallery": [{"src": "assets/gallery-wild-gray-2023-1.jpg", "caption": "조각 장식이 있는 나무 책상 위에 나란히 앉아, 한 사람은 책을 읽고 다른 한 사람은 잔을 들어 마시는 장면이에요."}, {"src": "assets/gallery-wild-gray-2023-2.jpg", "caption": "푸른 조명 아래 두 사람이 마주 서서, 한 사람이 상대의 어깨에 손을 얹고 바라보는 장면이에요."}, {"src": "assets/gallery-wild-gray-2023-3.jpg", "caption": "화려한 무늬 재킷을 입은 인물이 잔을 들어 상대와 건배하듯 마주 보는 장면이에요."}]
+ },
+ "dream-high-2025": {
+  "gallery": [{"src": "assets/gallery-dream-high-2025-1.jpg", "caption": "네온사인이 빛나는 무대에서 배우들이 힙한 의상을 입고 군무를 추는 장면이에요."}, {"src": "assets/gallery-dream-high-2025-2.jpg", "caption": "붉은 FEVER 네온 아래 한 배우가 높이 뛰어오르고 앙상블이 손을 뻗는 장면이에요."}, {"src": "assets/gallery-dream-high-2025-3.jpg", "caption": "푸른 조명 아래 교복 차림의 배우들이 의자를 들고 춤추는 장면이에요."}]
+ },
+ "laika-2025": {
+  "gallery": [{"src": "assets/gallery-laika-2025-1.jpg", "caption": "우주 같은 무대에서 네 명의 배우가 의자에 앉은 인물을 중심으로 마주 서 있는 장면이에요."}, {"src": "assets/gallery-laika-2025-2.jpg", "caption": "푸른 빛의 틈을 사이에 두고 분홍 코트의 배우와 라이카가 서로를 바라보는 장면이에요."}, {"src": "assets/gallery-laika-2025-3.jpg", "caption": "보랏빛 스포트라이트 아래 화려한 의상의 배우를 중심으로 앙상블이 박수치는 장면이에요."}]
+ },
+ "legendary-basketball-2026": {
+  "gallery": [{"src": "assets/gallery-legendary-basketball-2026-1.jpg", "caption": "파란 유니폼을 입은 다섯 선수가 코트 위에서 주먹을 치켜들고 환호하는 장면이에요."}, {"src": "assets/gallery-legendary-basketball-2026-2.jpg", "caption": "어두운 경기장 조명 아래 슛을 던지는 선수와 이를 지켜보는 팀원들의 경기 장면이에요."}, {"src": "assets/gallery-legendary-basketball-2026-3.jpg", "caption": "붉은 조명의 야외 코트에서 두 학생이 골대를 가리키고 한 학생이 벤치에 앉아 바라보는 장면이에요."}]
+ },
+ "secret-passage-interval-2026": {
+  "gallery": [{"src": "assets/gallery-secret-passage-interval-2026-1.jpg", "caption": "책장 무대 앞에서 기억의 책을 들고 서 있는 동재의 장면이에요."}, {"src": "assets/gallery-secret-passage-interval-2026-2.jpg", "caption": "낯선 공간에서 마주 선 두 남자가 긴장감 있게 대치하는 장면이에요."}, {"src": "assets/gallery-secret-passage-interval-2026-3.jpg", "caption": "푸른 조명의 신비로운 공간에서 배낭을 멘 두 남자가 마주 보는 장면이에요."}]
+ },
+ "along-with-gods-2015": {
+  "gallery": [{"src": "assets/gallery-along-with-gods-2015-1.jpg", "caption": "초군문 게이트 앞에서 팻말을 든 망자들 사이로 김자홍이 저승에 도착해 노래하는 장면이에요."}, {"src": "assets/gallery-along-with-gods-2015-2.jpg", "caption": "검은 정장 차림의 저승삼차사 강림·해원맥·덕춘이 무대 위에 나란히 서 있는 장면이에요."}, {"src": "assets/gallery-along-with-gods-2015-3.jpg", "caption": "엑스레이 영상이 비치는 푸른 한빙지옥 무대에서 김자홍과 변호사 진기한이 심판을 받는 장면이에요."}]
+ },
+ "catch-me-if-you-can-2012": {
+  "gallery": [{"src": "assets/gallery-catch-me-if-you-can-2012-1.jpg", "caption": "정장 차림의 프랭크가 팬암 항공사 승무원 복장의 앙상블 배우들과 마주 선 장면이에요."}, {"src": "assets/gallery-catch-me-if-you-can-2012-2.jpg", "caption": "기장 복장의 프랭크들과 승무원 앙상블이 다리를 차올리며 화려한 군무를 추는 장면이에요."}, {"src": "assets/gallery-catch-me-if-you-can-2012-3.jpg", "caption": "기장 복장의 프랭크가 분홍 원피스를 입은 브렌다와 마주 보며 웃는 장면이에요."}]
  }
 };
