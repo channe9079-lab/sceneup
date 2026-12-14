@@ -3643,3 +3643,19 @@ img,video{max-width:100%}
   .passport-face-back .passport-id-photo img,.passport-face-back .passport-id-photo span{width:86px;height:108px}
   .passport-face-back .passport-id-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* 주요 장면 마우스 드래그 */
+.actor-gallery-strip{cursor:grab}
+.actor-gallery-strip.dragging{cursor:grabbing;scroll-snap-type:none}
+.actor-gallery-strip.dragging .actor-gallery-item{pointer-events:none}
+.actor-gallery-item img{-webkit-user-drag:none;user-select:none}
+
+/* 여권 신원면 높이 압축 */
+.passport-book.open{width:min(560px,94vw)}
+.passport-face-back .passport-id-head{padding:9px 16px}
+.passport-face-back .passport-id-main{grid-template-columns:96px 1fr;gap:14px;padding:12px 16px}
+.passport-face-back .passport-id-photo img,.passport-face-back .passport-id-photo span{width:96px;height:120px;font-size:36px}
+.passport-face-back .passport-id-fields{gap:8px 14px}
+.passport-face-back .passport-id-field span{font-size:8.5px;white-space:nowrap}
+.passport-face-back .passport-id-field strong{font-size:12.5px;margin-top:1px}
+.passport-face-back .passport-id-mrz{padding:8px 16px 10px;font-size:9px;line-height:1.5}
