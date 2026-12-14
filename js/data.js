@@ -17975,6 +17975,214 @@ window.SCENEUP_DATA = {
       ],
       "subtitle": "A Frozen Flower",
       "title": "쌍화점"
+    },
+    {
+      "cast": [
+        "이성재",
+        "차승원",
+        "김혜수",
+        "이종수"
+      ],
+      "desc": "전설의 싸움꾼은 선생님이, 모범생은 조폭이 되어 경주에서 다시 만난다.",
+      "director": "김상진",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 액션",
+      "grade": "15세이상관람가",
+      "id": "kick-moon-2001",
+      "linkUrl": "",
+      "long": "고등학교 시절 싸움짱이었던 기동은 체육 선생님이 되고, 소심한 모범생 영준은 조직의 브레인이 되어 경주에서 재회합니다. 주란을 사이에 둔 두 사람의 우정과 자존심 대결을 그린 김상진 감독의 조폭 코미디로, 서울에서만 약 160만 관객을 모았습니다.",
+      "poster": "assets/movie-kick-moon-2001.jpg",
+      "releaseDate": "2001.06.23",
+      "runtime": "118분",
+      "status": "상영 종료",
+      "subGenre": [
+        "classic",
+        "youth"
+      ],
+      "subtitle": "Kick the Moon",
+      "title": "신라의 달밤"
+    },
+    {
+      "cast": [
+        "김래원",
+        "김해숙",
+        "허이재",
+        "김병옥"
+      ],
+      "desc": "10년을 복역하고 나온 남자, 평범한 삶을 지키기 위해 다시 주먹을 쥔다.",
+      "director": "강석범",
+      "genre": "drama",
+      "genreLabel": "드라마 · 액션",
+      "grade": "15세이상관람가",
+      "id": "sunflower-2006",
+      "linkUrl": "",
+      "long": "조직폭력배였던 오태식은 10년의 수감 생활을 마치고 출소해, 자신이 해친 피해자의 어머니와 가족이 되어 조용한 삶을 꿈꿉니다. 그러나 과거의 세력이 그 삶을 위협하자 지키고 싶었던 사람들을 위해 마지막 선택을 합니다. 김래원의 대표작으로 꼽히는 강석범 감독의 작품입니다.",
+      "poster": "assets/movie-sunflower-2006.jpg",
+      "releaseDate": "2006.11.23",
+      "runtime": "116분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "family"
+      ],
+      "subtitle": "Sunflower",
+      "title": "해바라기"
+    },
+    {
+      "cast": [
+        "김강우",
+        "임원희",
+        "이하나",
+        "김상호"
+      ],
+      "desc": "최고의 맛을 향한 두 요리사의 대결, 허영만 원작의 음식 영화.",
+      "director": "전윤수",
+      "genre": "drama",
+      "genreLabel": "드라마 · 코미디",
+      "grade": "12세이상관람가",
+      "id": "le-grand-chef-2007",
+      "linkUrl": "",
+      "long": "음식에 마음을 담는 요리사 성찬과 승리를 위해 물불을 가리지 않는 봉주가 대령숙수의 후계자 자리를 놓고 맞붙습니다. 허영만 작가의 동명 만화를 전윤수 감독이 영화화했고, 이후 드라마로도 제작됐습니다.",
+      "poster": "assets/movie-le-grand-chef-2007.jpg",
+      "releaseDate": "2007.11.01",
+      "runtime": "113분",
+      "status": "상영 종료",
+      "subGenre": [
+        "family",
+        "healing"
+      ],
+      "subtitle": "Le Grand Chef",
+      "title": "식객"
+    },
+    {
+      "cast": [
+        "문소리",
+        "김정은",
+        "엄태웅",
+        "김지영"
+      ],
+      "desc": "아테네 올림픽 여자 핸드볼, 금메달보다 찬란했던 은메달의 기록.",
+      "director": "임순례",
+      "genre": "drama",
+      "genreLabel": "드라마 · 스포츠",
+      "grade": "전체관람가",
+      "id": "forever-moment-2008",
+      "linkUrl": "",
+      "long": "2004년 아테네 올림픽에서 세계 최강 덴마크와 연장전까지 가는 명승부를 펼친 여자 핸드볼 대표팀의 실화를 그린 작품입니다. 임순례 감독이 연출했고 백상예술대상과 청룡영화상에서 작품상을 받았습니다.",
+      "poster": "assets/movie-forever-moment-2008.jpg",
+      "releaseDate": "2008.01.10",
+      "runtime": "124분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "healing"
+      ],
+      "subtitle": "Forever the Moment",
+      "title": "우리 생애 최고의 순간"
+    },
+    {
+      "cast": [
+        "조승우",
+        "양동근",
+        "최정원",
+        "마동석"
+      ],
+      "desc": "최동원과 선동열, 한국 프로야구 최고의 라이벌이 맞붙은 전설의 경기.",
+      "director": "박희곤",
+      "genre": "drama",
+      "genreLabel": "드라마 · 스포츠",
+      "grade": "12세이상관람가",
+      "id": "perfect-game-2011",
+      "linkUrl": "",
+      "long": "1980년대 KBO 리그를 양분했던 롯데 최동원과 해태 선동열의 세 번째 맞대결, 1987년 5월 16일 사직야구장 경기를 중심으로 두 투수의 자존심과 우정을 그린 작품입니다. 박희곤 감독이 연출했습니다.",
+      "poster": "assets/movie-perfect-game-2011.jpg",
+      "releaseDate": "2011.12.21",
+      "runtime": "127분",
+      "status": "상영 종료",
+      "subGenre": [
+        "biography",
+        "classic"
+      ],
+      "subtitle": "Perfect Game",
+      "title": "퍼펙트 게임"
+    },
+    {
+      "cast": [
+        "황정민",
+        "엄정화",
+        "정성화",
+        "라미란"
+      ],
+      "desc": "서울시장 후보의 아내가 가수 데뷔를 꿈꾼다, 아슬아슬한 이중생활.",
+      "director": "이석훈",
+      "genre": "comedy",
+      "genreLabel": "코미디 · 드라마",
+      "grade": "12세이상관람가",
+      "id": "dancing-queen-2012",
+      "linkUrl": "",
+      "long": "인권 변호사 정민이 서울시장 후보로 나서고, 아내 정화는 오래 접어둔 가수의 꿈을 다시 펼치면서 벌어지는 이야기입니다. 황정민과 엄정화가 본명으로 출연했고, 엄정화는 백상예술대상 영화 부문 여자 최우수 연기상을 받았습니다.",
+      "poster": "assets/movie-dancing-queen-2012.jpg",
+      "releaseDate": "2012.01.18",
+      "runtime": "124분",
+      "status": "상영 종료",
+      "subGenre": [
+        "music",
+        "family"
+      ],
+      "subtitle": "Dancing Queen",
+      "title": "댄싱퀸"
+    },
+    {
+      "cast": [
+        "하정우",
+        "이경영",
+        "전혜진",
+        "김소진"
+      ],
+      "desc": "라디오 부스 안에서 벌어지는 실시간 테러 생중계, 하정우의 1인극.",
+      "director": "김병우",
+      "genre": "thriller",
+      "genreLabel": "스릴러 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "terror-live-2013",
+      "linkUrl": "",
+      "long": "뉴스 앵커에서 라디오 진행자로 밀려난 윤영화가 마포대교 폭파범의 전화를 독점 생중계하면서, 자신의 귀에 폭탄이 설치됐다는 사실을 알게 됩니다. 제한된 공간에서 실시간으로 전개되는 김병우 감독의 스릴러입니다.",
+      "poster": "assets/movie-terror-live-2013.jpg",
+      "releaseDate": "2013.07.31",
+      "runtime": "98분",
+      "status": "상영 종료",
+      "subGenre": [
+        "crime",
+        "modern"
+      ],
+      "subtitle": "The Terror Live",
+      "title": "더 테러 라이브"
+    },
+    {
+      "cast": [
+        "정우",
+        "한효주",
+        "김윤석",
+        "김희애"
+      ],
+      "desc": "1970년대 음악감상실 쎄시봉, 포크 음악과 첫사랑의 추억.",
+      "director": "김현석",
+      "genre": "romance",
+      "genreLabel": "로맨스 · 드라마",
+      "grade": "15세이상관람가",
+      "id": "cest-si-bon-2015",
+      "linkUrl": "",
+      "long": "1970년대 무교동 음악감상실 쎄시봉을 배경으로, 통기타 포크 음악에 빠져든 젊은이들과 그들의 뮤즈를 둘러싼 사랑과 우정을 그린 작품입니다. 김현석 감독이 연출하고 정우·한효주·김윤석·김희애가 출연했습니다.",
+      "poster": "assets/movie-cest-si-bon-2015.jpg",
+      "releaseDate": "2015.02.05",
+      "runtime": "122분",
+      "status": "상영 종료",
+      "subGenre": [
+        "music",
+        "youth"
+      ],
+      "subtitle": "C'est Si Bon",
+      "title": "쎄시봉"
     }
   ],
   "actors": [
