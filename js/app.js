@@ -1606,6 +1606,32 @@
     catch { toast('저장 공간이 부족해 공연 신청을 저장하지 못했습니다. 포스터를 더 작은 파일로 바꿔주세요.'); return false; }
   }
   const showApplicationStatus = app => ['pending','approved','rejected'].includes(app?.status) ? app.status : 'pending';
+  // 날짜별 캐스팅: [{date:'2026-12-20', time:'14:00', cast:[{name, role}]}]
+  // show-info.js의 dailyCasting도 같은 형식을 씁니다. 없는 날짜는 지어내지 않습니다.
+  function normalizeDailyCasting(raw) {
+    const entries = Array.isArray(raw) ? raw
+      : (raw && typeof raw === 'object'
+        ? Object.entries(raw).map(([date, cast]) => ({date, cast})) : []);
+    return entries.map(entry => {
+      if (!entry || typeof entry !== 'object') return null;
+      const date = String(entry.date || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+      const rawCast = entry.cast || entry.actors || entry.names || [];
+      const cast = (Array.isArray(rawCast) ? rawCast : []).map(c => {
+        if (typeof c === 'string') {
+          const [name, ...rest] = c.split(':');
+          return {name: name.trim().slice(0, 30), role: rest.join(':').trim().slice(0, 40)};
+        }
+        return c && c.name
+          ? {name: String(c.name).trim().slice(0, 30), role: String(c.role || '').trim().slice(0, 40)}
+          : null;
+      }).filter(c => c && c.name).slice(0, 50);
+      if (!cast.length) return null;
+      return {date, time: String(entry.time || '').trim().slice(0, 20), cast};
+    }).filter(Boolean)
+      .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
+      .slice(0, 200);
+  }
   function normalizeShowApplication(app = {}) {
     return {
       id: app.id || '', dbId: app.dbId || (isDbId(app.id) ? app.id : ''),
@@ -1627,6 +1653,12 @@
       schedule: app.schedule || '', notices: app.notices || '',
       performanceTime: app.performanceTime || '',
       credits: (app.credits && typeof app.credits === 'object' && !Array.isArray(app.credits)) ? app.credits : {},
+      bookingEnabled: !!app.bookingEnabled,
+      bookingPrice: Number(app.bookingPrice) || 0,
+      bookingPaymentMethod: app.bookingPaymentMethod === 'onsite' ? 'onsite' : 'bank_transfer',
+      bookingCapacity: Number(app.bookingCapacity) > 0 ? Number(app.bookingCapacity) : null,
+      bookingNote: app.bookingNote || '',
+      dailyCasting: normalizeDailyCasting(app.dailyCasting),
       status: showApplicationStatus(app), rejectionReason: app.rejectionReason || '',
       submittedAt: app.submittedAt || app.createdAt || '', reviewedAt: app.reviewedAt || '',
       source: app.source || 'local', dbSubmitted: !!app.dbSubmitted
@@ -1676,6 +1708,11 @@
       releaseDate: formatShowDate(a.startDate),
       status: a.startDate && a.startDate > new Date().toISOString().slice(0,10)
         ? '개봉 예정' : '상영 중',
+      startDate: a.startDate, endDate: a.endDate, performanceTime: a.performanceTime,
+      bookingEnabled: a.bookingEnabled, bookingPrice: a.bookingPrice,
+      bookingPaymentMethod: a.bookingPaymentMethod,
+      bookingCapacity: a.bookingCapacity, bookingNote: a.bookingNote,
+      dailyCasting: a.dailyCasting,
       customShow: true, producerShow: true, ownerEmail: a.ownerEmail
     };
   }
@@ -1713,6 +1750,7 @@
           host: app.companyName, schedule: app.schedule,
           performanceTime: app.performanceTime, credits: app.credits,
           notices: app.notices ? app.notices.split('\n').map(x => x.trim()).filter(Boolean) : [],
+          dailyCasting: app.dailyCasting,
           ticketUrl: app.ticketUrl
         };
       }
@@ -1732,6 +1770,10 @@
       runtime: row.runtime || '', grade: row.age_grade || '', ticketUrl: row.ticket_url || '',
       schedule: row.schedule || '', notices: row.notices || '',
       performanceTime: row.performance_time || '', credits: row.credits || {},
+      bookingEnabled: !!row.booking_enabled, bookingPrice: row.booking_price || 0,
+      bookingPaymentMethod: row.booking_payment_method || 'bank_transfer',
+      bookingCapacity: row.booking_capacity || null, bookingNote: row.booking_note || '',
+      dailyCasting: row.daily_casting || [],
       status: row.status || 'pending', rejectionReason: row.reject_reason || '',
       submittedAt: row.created_at || '', reviewedAt: row.reviewed_at || '', source: 'db'
     });
@@ -1750,6 +1792,12 @@
       price: a.price || null, prices: a.prices, runtime: a.runtime,
       age_grade: a.grade, ticket_url: a.ticketUrl, schedule: a.schedule,
       notices: a.notices, performance_time: a.performanceTime, credits: a.credits,
+      booking_enabled: a.bookingEnabled,
+      booking_price: a.bookingEnabled ? a.bookingPrice : null,
+      booking_payment_method: a.bookingPaymentMethod,
+      booking_capacity: a.bookingEnabled ? a.bookingCapacity : null,
+      booking_note: a.bookingEnabled ? a.bookingNote : '',
+      daily_casting: a.dailyCasting,
       status: showApplicationStatus(a),
       reject_reason: a.rejectionReason || '',
       reviewed_at: a.reviewedAt || null
@@ -1763,7 +1811,7 @@
       const queries = [
         // 공개 공연은 담당자 연락처·소유자 이메일을 받지 않습니다(본인·관리자 조회는 아래 전체 조회).
         DB.client.from('show_applications')
-          .select('id,company_name,title,subtitle,show_type,genre,sub_genres,start_date,end_date,venue,venue_address,poster,description,synopsis,casting,price,prices,runtime,age_grade,ticket_url,schedule,notices,performance_time,credits,status,created_at')
+          .select('id,company_name,title,subtitle,show_type,genre,sub_genres,start_date,end_date,venue,venue_address,poster,description,synopsis,casting,price,prices,runtime,age_grade,ticket_url,schedule,notices,performance_time,credits,status,created_at,booking_enabled,booking_price,booking_payment_method,booking_capacity,booking_note,daily_casting')
           .eq('status', 'approved').order('created_at', {ascending:false}).limit(500)
       ];
       if (options.admin) {
@@ -1773,7 +1821,21 @@
         queries.push(DB.client.from('show_applications').select('*')
           .eq('user_id', dbUserId()).order('created_at', {ascending:false}).limit(500));
       }
-      const results = await Promise.all(queries);
+      let results = await Promise.all(queries);
+      if (results[0]?.error) {
+        // 날짜별 캐스팅 컬럼(schema-daily-casting.sql)이 아직 없으면
+        // 예매 컬럼까지만으로, 예매 컬럼도 없으면 기존 컬럼만으로 다시 조회합니다.
+        const noDaily = await DB.client.from('show_applications')
+          .select('id,company_name,title,subtitle,show_type,genre,sub_genres,start_date,end_date,venue,venue_address,poster,description,synopsis,casting,price,prices,runtime,age_grade,ticket_url,schedule,notices,performance_time,credits,status,created_at,booking_enabled,booking_price,booking_payment_method,booking_capacity,booking_note')
+          .eq('status', 'approved').order('created_at', {ascending:false}).limit(500);
+        if (!noDaily.error) results = [noDaily, ...results.slice(1)];
+      }
+      if (results[0]?.error) {
+        const legacy = await DB.client.from('show_applications')
+          .select('id,company_name,title,subtitle,show_type,genre,sub_genres,start_date,end_date,venue,venue_address,poster,description,synopsis,casting,price,prices,runtime,age_grade,ticket_url,schedule,notices,performance_time,credits,status,created_at')
+          .eq('status', 'approved').order('created_at', {ascending:false}).limit(500);
+        if (!legacy.error) results = [legacy, ...results.slice(1)];
+      }
       if (results.some(r => r.error)) { showApplicationsDbState = 'unavailable'; return false; }
       const byId = new Map();
       results.forEach(r => (r.data || []).forEach(row => byId.set(row.id, showApplicationFromDb(row))));
@@ -1814,17 +1876,31 @@
     let dbOk = false;
     if (dbLoggedIn() && DB.client) {
       try {
+        const stripBooking = row => {
+          const copy = {...row};
+          ['booking_enabled','booking_price','booking_payment_method',
+           'booking_capacity','booking_note','daily_casting'].forEach(k => delete copy[k]);
+          return copy;
+        };
         if (existing && isDbId(existing.id)) {
-          const res = await DB.client.from('show_applications')
-            .update(showApplicationToDb(app, {forUpdate:true})).eq('id', existing.id)
-            .select().single();
+          const row = showApplicationToDb(app, {forUpdate:true});
+          let res = await DB.client.from('show_applications')
+            .update(row).eq('id', existing.id).select().single();
+          if (res.error) {
+            res = await DB.client.from('show_applications')
+              .update(stripBooking(row)).eq('id', existing.id).select().single();
+          }
           if (!res.error && res.data) { app = showApplicationFromDb(res.data); dbOk = true; }
         } else {
           const row = showApplicationToDb(app);
-          const res = await DB.client.from('show_applications').insert(row).select().single();
+          let res = await DB.client.from('show_applications').insert(row).select().single();
+          if (res.error) {
+            res = await DB.client.from('show_applications')
+              .insert(stripBooking(row)).select().single();
+          }
           if (!res.error && res.data) { app = showApplicationFromDb(res.data); dbOk = true; }
           else {
-            const retry = await DB.client.from('show_applications').insert(row);
+            const retry = await DB.client.from('show_applications').insert(stripBooking(row));
             if (!retry.error) { app.dbSubmitted = true; dbOk = true; }
           }
         }
@@ -1841,8 +1917,16 @@
     let dbOk = !isDbId(id);
     if (isDbId(id) && dbLoggedIn() && DB.client) {
       try {
-        const res = await DB.client.from('show_applications')
-          .update(showApplicationToDb(next, {forUpdate:true})).eq('id', id);
+        const row = showApplicationToDb(next, {forUpdate:true});
+        let res = await DB.client.from('show_applications')
+          .update(row).eq('id', id);
+        if (res.error) {
+          // 예매·날짜별 캐스팅 컬럼이 아직 없으면 빼고 다시 시도합니다.
+          const legacy = {...row};
+          ['booking_enabled','booking_price','booking_payment_method',
+           'booking_capacity','booking_note','daily_casting'].forEach(k => delete legacy[k]);
+          res = await DB.client.from('show_applications').update(legacy).eq('id', id);
+        }
         dbOk = !res.error;
       } catch { dbOk = false; }
       showApplicationsDbState = dbOk ? 'ok' : 'unavailable';
@@ -1866,6 +1950,271 @@
     return dbOk;
   }
   syncApprovedShowsToData();
+
+  // ---------- 씬업 페이지 내 예매 ----------
+  // 제작사가 공연 업로드 시 켠 경우에만 공연 상세에 "예매하기"가 나옵니다.
+  // 결제는 제작사 계좌로 직접 입금(계좌이체)하거나 현장 결제이며, 씬업은
+  // 신청·확인만 중개합니다. 기존 reservations(외부 예매 기록)와 별개입니다.
+  // 서버 원본은 show_bookings 테이블(schema-booking.sql)이고, 생성/확정/취소는
+  // RPC로만 합니다. 계좌는 신청한 회원에게만 신청 시점 스냅샷으로 보입니다.
+  let myBookingsCache = [], myBookingsLoadedFor = '', myBookingsUnavailable = false;
+  let producerBookingsCache = [], producerBookingsLoadedFor = '';
+  const bookingStatusLabel = st => ({pending_payment:'입금 대기', confirmed:'예약 완료',
+    cancelled:'취소됨'}[st] || st || '');
+  const bookingPaymentLabel = m => m === 'onsite' ? '현장 결제' : '계좌이체';
+  const bookingWhenText = b => [String(b.performance_date || '').replaceAll('-', '.'),
+    b.performance_time].filter(Boolean).join(' ');
+  async function loadMyBookings() {
+    const user = getUser();
+    if (!user || !dbLoggedIn() || !DB.client) {
+      myBookingsCache = []; myBookingsUnavailable = true; return false;
+    }
+    myBookingsLoadedFor = dbUserId();
+    try {
+      const {data, error} = await DB.client.from('show_bookings').select('*')
+        .eq('member_id', dbUserId())
+        .order('created_at', {ascending:false}).limit(200);
+      if (error) { myBookingsUnavailable = true; return false; }
+      myBookingsCache = data || []; myBookingsUnavailable = false;
+      return true;
+    } catch { myBookingsUnavailable = true; return false; }
+  }
+  async function loadProducerBookings() {
+    if (!dbLoggedIn() || !DB.client) { producerBookingsCache = []; return false; }
+    producerBookingsLoadedFor = dbUserId();
+    try {
+      const {data, error} = await DB.client.from('show_bookings').select('*')
+        .eq('producer_id', dbUserId())
+        .order('created_at', {ascending:false}).limit(500);
+      if (error) return false;
+      producerBookingsCache = data || [];
+      return true;
+    } catch { return false; }
+  }
+  function myBookingsPanelHTML() {
+    const list = myBookingsCache;
+    return `<section class="panel" id="myBookingsPanel">
+      <div class="panel-head"><h2>씬업 예매 내역</h2><span class="count">${list.length}건</span></div>
+      <p class="panel-note">씬업 페이지에서 신청한 공연 예약입니다. 계좌이체는 제작사 계좌로 직접 입금하고, 제작사가 입금을 확인하면 예약이 확정돼요. 아래 외부 예매 기록과는 별개예요.</p>
+      ${myBookingsUnavailable && !list.length
+        ? '<div class="empty-state"><p>씬업 예매 내역을 불러오지 못했어요. 잠시 후 새로고침해주세요.</p></div>'
+        : list.length ? list.map(b => {
+          const work = workById(b.show_application_id);
+          return `<div class="list-item booking-item"><div class="list-main">
+            ${work?.poster ? `<img class="thumb" src="${esc(work.poster)}" alt="">` : ''}
+            <div><span class="badge booking-status-${esc(b.status)}">${esc(bookingStatusLabel(b.status))}</span>
+            <h3 style="margin-top:8px">${esc(b.show_title || work?.title || '공연')}</h3>
+            <p>${esc(bookingWhenText(b))} · ${esc(b.quantity)}매 · ${esc(money(b.total_amount) || '무료')} · ${esc(bookingPaymentLabel(b.payment_method))}</p>
+            ${b.status === 'pending_payment' && b.payment_method === 'bank_transfer'
+              ? `<p class="booking-account">입금 계좌: ${esc(b.bank_name)} ${esc(b.account_number)} (예금주 ${esc(b.account_holder)})<br>
+                 입금자명 ${esc(b.depositor_name || b.member_name)} · 제작사가 입금을 확인하면 예약이 확정돼요.</p>` : ''}
+            ${b.status === 'confirmed' && b.payment_method === 'onsite'
+              ? `<p>공연 당일 현장에서 ${esc(money(b.total_amount) || '무료')}을 결제해주세요.</p>` : ''}
+            </div></div>
+            ${b.status !== 'cancelled'
+              ? `<button class="btn btn-small btn-danger" type="button" data-booking-cancel="${esc(b.id)}">예약 취소</button>` : ''}
+          </div>`;
+        }).join('')
+        : '<div class="empty-state"><p>아직 씬업에서 예매한 공연이 없어요.<br>예매 가능한 공연 상세에서 "예매하기"를 눌러보세요.</p></div>'}
+    </section>`;
+  }
+  function producerBookingsPanelHTML(mine) {
+    const shows = (mine || []).filter(a => a.bookingEnabled
+      || producerBookingsCache.some(b => b.show_application_id === a.id));
+    if (!shows.length) return '';
+    return `<section class="panel" id="producerBookingsPanel">
+      <div class="panel-head"><div><p class="eyebrow">Booking</p><h2>공연별 예매 관리</h2></div>
+      <span class="count">예매 ${producerBookingsCache.filter(b => b.status !== 'cancelled').length}건</span></div>
+      <p class="panel-note">씬업 페이지에서 들어온 예매 신청입니다. 계좌이체는 입금이 확인되면 "예약 완료 확인"을 눌러 예약을 확정해주세요. 확정·취소 시 회원에게 알림이 가요.</p>
+      ${shows.map(app => {
+        const list = producerBookingsCache.filter(b => b.show_application_id === app.id);
+        const active = list.filter(b => b.status !== 'cancelled');
+        const pending = list.filter(b => b.status === 'pending_payment');
+        const confirmed = list.filter(b => b.status === 'confirmed');
+        return `<div class="booking-show-group">
+          <div class="booking-show-head"><h3>${esc(app.title)}</h3>
+          <span class="count">신청 ${active.length}건 · 입금 대기 ${pending.length}건 · 예약 완료 ${confirmed.length}건 · 총 ${active.reduce((n, b) => n + (Number(b.quantity) || 0), 0)}매</span></div>
+          ${list.length ? list.map(b => `<div class="list-item booking-item"><div class="list-main"><div>
+            <span class="badge booking-status-${esc(b.status)}">${esc(bookingStatusLabel(b.status))}</span>
+            <h3 style="margin-top:8px">${esc(b.member_name || '회원')}${b.depositor_name && b.depositor_name !== b.member_name ? ` · 입금자명 ${esc(b.depositor_name)}` : ''}</h3>
+            <p>${esc(bookingWhenText(b))} · ${esc(b.quantity)}매 · ${esc(money(b.total_amount) || '무료')} · ${esc(bookingPaymentLabel(b.payment_method))}</p>
+            </div></div>
+            <span class="list-actions">
+            ${b.status === 'pending_payment'
+              ? `<button class="btn btn-small btn-purple" type="button" data-booking-confirm="${esc(b.id)}">입금 확인 · 예약 완료</button>` : ''}
+            ${b.status !== 'cancelled'
+              ? `<button class="btn btn-small btn-danger" type="button" data-booking-cancel="${esc(b.id)}">예약 취소</button>` : ''}
+            </span></div>`).join('')
+            : '<div class="empty-state"><p>아직 예매 신청이 없어요.</p></div>'}
+        </div>`;
+      }).join('')}
+    </section>`;
+  }
+  function bindBookingActions(root, rerender) {
+    $$('[data-booking-confirm]', root).forEach(btn =>
+      btn.addEventListener('click', async () => {
+        if (!confirm('입금이 확인됐나요? 예약을 확정하면 회원에게 "예매가 성공적으로 완료되었어요" 알림이 가요.')) return;
+        btn.disabled = true;
+        try {
+          const {error} = await DB.client.rpc('confirm_show_booking',
+            {p_booking_id: btn.dataset.bookingConfirm});
+          if (error) { toast(error.message || '예약을 확정하지 못했어요.'); btn.disabled = false; return; }
+          toast('예약이 확정됐어요. 회원에게 알림을 보냈어요.');
+          producerBookingsLoadedFor = ''; myBookingsLoadedFor = '';
+          await loadProducerBookings();
+          rerender();
+        } catch { toast('예약을 확정하지 못했어요.'); btn.disabled = false; }
+      }));
+    $$('[data-booking-cancel]', root).forEach(btn =>
+      btn.addEventListener('click', async () => {
+        if (!confirm('이 예약을 취소할까요? 상대방에게 취소 알림이 가요. 이미 입금된 건은 환불을 따로 안내해주세요.')) return;
+        btn.disabled = true;
+        try {
+          const {error} = await DB.client.rpc('cancel_show_booking',
+            {p_booking_id: btn.dataset.bookingCancel});
+          if (error) { toast(error.message || '예약을 취소하지 못했어요.'); btn.disabled = false; return; }
+          toast('예약이 취소됐어요.');
+          producerBookingsLoadedFor = ''; myBookingsLoadedFor = '';
+          await Promise.all([loadProducerBookings(), loadMyBookings()]);
+          rerender();
+        } catch { toast('예약을 취소하지 못했어요.'); btn.disabled = false; }
+      }));
+  }
+  function closeBookingModal() {
+    const overlay = $('#bookingOverlay');
+    if (overlay) closeOneOverlay(overlay);
+  }
+  function openBookingModal(show) {
+    if (!show?.bookingEnabled) return;
+    if (!getUser()) {
+      requireAuth('씬업에서 예매하려면 회원가입이 필요해요.', () => openBookingModal(show));
+      return;
+    }
+    if (!dbLoggedIn() || !DB.client || !isDbId(show.id)) {
+      toast('씬업 예매를 준비 중이에요. 잠시 후 다시 시도해주세요.');
+      return;
+    }
+    let overlay = $('#bookingOverlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'bookingOverlay';
+      overlay.className = 'overlay booking-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', '씬업 예매하기');
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeBookingModal(); });
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    const minDate = show.startDate && show.startDate > today ? show.startDate : today;
+    const unitPrice = Number(show.bookingPrice) || 0;
+    const bank = show.bookingPaymentMethod !== 'onsite';
+    overlay.innerHTML = `<form class="modal-card booking-card" id="bookingForm">
+      <button class="modal-close" type="button" data-booking-close aria-label="닫기">×</button>
+      <p class="eyebrow">Scene Up Booking</p>
+      <h2>${esc(show.title)} 예매하기</h2>
+      <p class="muted">${esc(show.venue || '')}${show.date ? ` · ${esc(show.date)}` : ''}${show.performanceTime ? `<br>공연 일시: ${esc(show.performanceTime)}` : ''}</p>
+      <div class="booking-form-grid">
+        <label class="form-field"><span>관람 날짜 <em class="req">*</em></span>
+          <input class="field" id="bookingDate" type="date" required
+            min="${esc(minDate)}" ${show.endDate ? `max="${esc(show.endDate)}"` : ''}
+            value="${esc(minDate)}"></label>
+        <label class="form-field"><span>회차 시간</span>
+          <input class="field" id="bookingTime" type="text" maxlength="40"
+            placeholder="예: 19:30"></label>
+        <label class="form-field"><span>인원 <em class="req">*</em></span>
+          <select class="field" id="bookingQty">${[1,2,3,4,5,6,7,8,9,10]
+            .map(n => `<option value="${n}">${n}명</option>`).join('')}</select></label>
+        ${bank && unitPrice ? `<label class="form-field"><span>입금자명 <em class="req">*</em></span>
+          <input class="field" id="bookingDepositor" type="text" maxlength="30"
+            placeholder="입금할 때 쓸 이름"></label>` : ''}
+      </div>
+      <div class="donation-summary" aria-label="예매 금액">
+        <div><span>1매 가격</span><strong>${unitPrice ? money(unitPrice) : '무료'}</strong></div>
+        <div><span>결제 방식</span><strong>${bank ? '계좌이체' : '현장 결제'}</strong></div>
+        <div class="donation-summary-total"><span>총 금액</span>
+          <strong id="bookingTotal">${unitPrice ? money(unitPrice) : '무료'}</strong></div>
+      </div>
+      ${show.bookingNote ? `<p class="donation-note">${esc(show.bookingNote)}</p>` : ''}
+      <p class="donation-note">${bank
+        ? '씬업은 예매 신청만 중개해요. 신청 후 안내되는 제작사 계좌로 직접 입금해주세요. 제작사가 입금을 확인하면 예약이 확정되고 알림이 가요.'
+        : '씬업은 예매 신청만 중개해요. 신청하면 예약이 확정되고, 공연 당일 현장에서 결제해주세요.'}</p>
+      <p class="form-error" id="bookingError" role="alert"></p>
+      <div class="complete-actions">
+        <button class="btn btn-ghost" type="button" data-booking-close>닫기</button>
+        <button class="btn btn-purple" type="submit" id="bookingSubmitBtn">예매 신청하기</button>
+      </div>
+    </form>`;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $$('[data-booking-close]', overlay).forEach(btn =>
+      btn.addEventListener('click', closeBookingModal));
+    $('#bookingQty', overlay)?.addEventListener('change', e => {
+      const total = unitPrice * (Number(e.target.value) || 1);
+      $('#bookingTotal', overlay).textContent = total ? money(total) : '무료';
+    });
+    $('#bookingForm', overlay)?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const form = e.target;
+      if (form.dataset.submitting) return;
+      const err = $('#bookingError', overlay); err.textContent = '';
+      const date = $('#bookingDate', overlay).value;
+      const depositor = $('#bookingDepositor', overlay)?.value.trim() || '';
+      if (!date) { err.textContent = '관람 날짜를 선택해주세요.'; return; }
+      if (bank && unitPrice && !depositor) {
+        err.textContent = '입금자명을 입력해주세요. 제작사가 입금을 확인하는 데 써요.';
+        $('#bookingDepositor', overlay)?.focus(); return;
+      }
+      form.dataset.submitting = '1';
+      const btn = $('#bookingSubmitBtn', overlay);
+      btn.disabled = true; btn.textContent = '신청 중…';
+      try {
+        const {data, error} = await DB.client.rpc('create_show_booking', {
+          p_show_application_id: show.id,
+          p_performance_date: date,
+          p_performance_time: $('#bookingTime', overlay).value.trim(),
+          p_quantity: Number($('#bookingQty', overlay).value) || 1,
+          p_depositor_name: depositor
+        });
+        if (error || !data) {
+          err.textContent = error?.message || '예매 신청에 실패했어요. 다시 시도해주세요.';
+          btn.disabled = false; btn.textContent = '예매 신청하기';
+          delete form.dataset.submitting;
+          return;
+        }
+        myBookingsLoadedFor = '';
+        const b = Array.isArray(data) ? data[0] : data;
+        const confirmed = b.status === 'confirmed';
+        overlay.innerHTML = `<div class="modal-card booking-card">
+          <button class="modal-close" type="button" data-booking-close aria-label="닫기">×</button>
+          <span class="complete-icon" aria-hidden="true">🎟</span>
+          <p class="eyebrow">Scene Up Booking</p>
+          <h2>${confirmed ? '예매가 성공적으로 완료되었어요' : '예매 신청이 완료됐어요'}</h2>
+          <p class="muted">${esc(b.show_title || show.title)} · ${esc(bookingWhenText(b))} · ${esc(b.quantity)}매 · ${esc(money(b.total_amount) || '무료')}</p>
+          ${!confirmed && b.payment_method === 'bank_transfer' ? `<div class="donation-summary">
+            <div><span>입금 계좌</span><strong>${esc(b.bank_name)} ${esc(b.account_number)}</strong></div>
+            <div><span>예금주</span><strong>${esc(b.account_holder)}</strong></div>
+            <div class="donation-summary-total"><span>입금액</span><strong>${esc(money(b.total_amount))}</strong></div>
+          </div>
+          <p class="donation-note">위 제작사 계좌로 입금해주세요. 입금자명은 "${esc(b.depositor_name || b.member_name)}"으로 해주세요. 제작사가 입금을 확인하면 예약이 확정되고 알림이 가요.</p>` : ''}
+          ${confirmed && b.payment_method === 'onsite'
+            ? `<p class="donation-note">공연 당일 현장에서 ${esc(money(b.total_amount) || '무료')}을 결제해주세요.</p>` : ''}
+          <div class="complete-actions">
+            <a class="btn btn-purple" href="mypage.html#myBookingsPanel">마이페이지 예약 내역 보기</a>
+            <button class="btn btn-ghost" type="button" data-booking-close>확인</button>
+          </div>
+        </div>`;
+        $$('[data-booking-close]', overlay).forEach(x =>
+          x.addEventListener('click', closeBookingModal));
+        toast(confirmed ? '예매가 성공적으로 완료되었어요.'
+          : '예매 신청이 완료됐어요. 제작사 계좌로 입금해주세요.');
+      } catch {
+        err.textContent = '예매 신청에 실패했어요. 다시 시도해주세요.';
+        btn.disabled = false; btn.textContent = '예매 신청하기';
+        delete form.dataset.submitting;
+      }
+    });
+  }
 
   // ---------- 회원 프로필 공통 ----------
   const REGIONS = ['서울특별시','부산광역시','대구광역시','인천광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도','제주특별자치도','해외'];
@@ -5030,6 +5379,47 @@
         : `<button class="cast-card" type="button" data-open-cast="${esc(c.name)}" data-cast-role="${esc(c.role || '')}" data-cast-work="${esc(work?.id || '')}" aria-label="${esc(c.name)} 배우 상세 보기">${inner}</button>`;
     }).join('')}</div>`;
   }
+  const dailyCastingDateLabel = date => {
+    const d = new Date(`${date}T00:00:00`);
+    if (Number.isNaN(d.getTime())) return date;
+    const week = ['일','월','화','수','목','금','토'][d.getDay()];
+    return `${d.getMonth() + 1}월 ${d.getDate()}일 (${week})`;
+  };
+  // 날짜별 캐스팅 섹션. 등록된 날짜별 표가 있으면 날짜를 골라 그날 배우를
+  // 보여주고, 없으면 전체 캐스팅 기준으로 번갈아 맡는 배역을 안내합니다.
+  // 없는 날짜별 캐스팅은 지어내지 않습니다.
+  function dailyCastingHTML(show, extra, casting) {
+    if (show.isMovie) return '';
+    const daily = normalizeDailyCasting(extra.dailyCasting || show.dailyCasting);
+    if (daily.length) {
+      const today = new Date().toISOString().slice(0, 10);
+      const firstIdx = Math.max(0, daily.findIndex(x => x.date >= today));
+      const options = daily.map((x, i) =>
+        `<option value="${i}" ${i === firstIdx ? 'selected' : ''}>${esc(dailyCastingDateLabel(x.date))}${x.time ? ` ${esc(x.time)}` : ''}</option>`).join('');
+      const panels = daily.map((x, i) => `<div class="daily-cast-panel" data-daily-cast-panel="${i}" ${i === firstIdx ? '' : 'hidden'}>
+        <h4 class="detail-subhead">${esc(dailyCastingDateLabel(x.date))}${x.time ? ` · ${esc(x.time)} 회차` : ''} 캐스팅</h4>
+        ${castingHTML(x.cast, show)}
+      </div>`).join('');
+      return `<p class="detail-body">이 공연은 날짜·회차마다 출연 배우가 달라요. 보고 싶은 날짜를 고르면 그날 무대에 오르는 배우를 확인할 수 있어요. 캐스팅은 제작사 사정에 따라 바뀔 수 있습니다.</p>
+        <label class="form-field daily-cast-picker"><span>날짜 선택</span>
+          <select class="field" id="dailyCastSelect" aria-label="캐스팅 날짜 선택">${options}</select></label>
+        ${panels}`;
+    }
+    if (!casting.length) return '';
+    const byRole = new Map();
+    casting.forEach(c => {
+      if (!c.role) return;
+      if (!byRole.has(c.role)) byRole.set(c.role, []);
+      if (!byRole.get(c.role).includes(c.name)) byRole.get(c.role).push(c.name);
+    });
+    const rotating = [...byRole.entries()].filter(([, names]) => names.length > 1);
+    const rotatingText = rotating.length
+      ? ` ${rotating.slice(0, 4).map(([role, names]) =>
+          `${role} 역은 ${names.join('·')} 배우가 번갈아 맡아요`).join('. ')}.`
+      : '';
+    return `<p class="detail-body">캐스팅은 날짜·회차마다 달라질 수 있어요.${esc(rotatingText)}
+      날짜별 캐스팅표는 아직 씬업에 등록되지 않았으니, 보고 싶은 배우가 있으면 예매 전에 예매처에서 회차별 캐스팅을 확인해주세요.</p>`;
+  }
   // 배우 DB에 아직 없는 캐스팅 배우의 기본 프로필 화면
   function openCastProfile(name, role, workId) {
     const actor = allActors().find(a => a.name === name);
@@ -6533,6 +6923,9 @@
       ? `<ul class="detail-list">${extra.discounts.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>` : '';
     const realtimeBtn = ticketUrl
       ? `<a class="btn btn-primary" href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer">${show.isMovie?'극장에서 상영시간·좌석 확인':'NOL 티켓에서 실시간 잔여석 확인'} ↗</a>` : '';
+    const sceneupBooking = !!show.bookingEnabled && !isEnded;
+    const bookingBtn = sceneupBooking
+      ? '<button class="btn btn-purple" type="button" data-sceneup-booking>씬업에서 예매하기</button>' : '';
     const reserveSection = isEnded ? `<section class="detail-section" id="detailReserve"><h3>${show.isMovie?'종영된 작품이에요':'공연이 종료된 작품이에요'}</h3>
       <p class="detail-body">${esc(t3(
         `${show.year ? show.year + '년 ' : ''}${show.date ? show.date + ' ' : ''}${show.venue ? show.venue + '에서 ' : ''}${show.isMovie?'상영이 끝난 작품입니다.':'공연이 끝난 작품입니다.'} 관람하셨다면 기록으로 남겨보세요.`,
@@ -6544,11 +6937,18 @@
         <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
       </div>
     </section>` : `<section class="detail-section" id="detailReserve"><h3>예매 안내</h3>
+      ${sceneupBooking ? `<p class="detail-body">이 공연은 씬업 페이지에서 바로 예매할 수 있어요.
+        1매 ${show.bookingPrice ? money(show.bookingPrice) : '무료'} · ${show.bookingPaymentMethod === 'onsite'
+          ? '공연 당일 현장에서 결제해주세요.'
+          : '신청 후 안내되는 제작사 계좌로 직접 입금하면, 제작사가 입금을 확인해 예약을 확정해요.'}
+        ${show.bookingNote ? `<br>${esc(show.bookingNote)}` : ''}</p>` : ''}
       <p class="detail-body">${ticketUrl
         ? (show.isMovie ? '상영시간과 좌석은 극장 예매 페이지에서 확인해주세요.'
           : '실시간 잔여석과 좌석 선택은 NOL 티켓 회차 선택 화면에서 확인할 수 있습니다.')
+        : sceneupBooking ? '외부 예매처 링크는 따로 없어요. 위 예매하기로 신청해주세요.'
         : '예매처 링크를 준비 중입니다. 공연장·예매처 공지를 확인해주세요.'}</p>
       <div class="detail-actions">
+        ${bookingBtn}
         ${realtimeBtn}
         <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
       </div>
@@ -6560,6 +6960,7 @@
         <span class="detail-topbar-actions">
           <button class="btn btn-small btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
           ${isEnded ? '<span class="btn btn-small btn-ghost" aria-disabled="true">공연 종료</span>'
+            : sceneupBooking ? '<button class="btn btn-small btn-purple" type="button" data-sceneup-booking>예매하기</button>'
             : ticketUrl ? `<a class="btn btn-small btn-purple" href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer">NOL에서 예매 ↗</a>`
             : '<button class="btn btn-small btn-purple" data-scroll-reserve>예매 안내</button>'}
         </span>
@@ -6576,7 +6977,7 @@
             ${show.desc?`<p class="detail-lead">${esc(show.desc)}</p>`:''}
             ${infoGrid(heroMeta)}
             <div class="detail-actions">
-              ${isEnded ? '<button class="btn btn-purple" data-scroll-reserve>관람 기록 등록</button>' : realtimeBtn}
+              ${isEnded ? '<button class="btn btn-purple" data-scroll-reserve>관람 기록 등록</button>' : bookingBtn + realtimeBtn}
               <button class="btn btn-ghost" data-detail-fav>${fav?'♥ 찜 취소':'♡ 찜하기'}</button>
             </div>
           </div>
@@ -6598,6 +6999,7 @@
         })()}
         ${aiWorkSectionHTML(show)}
         ${detailSection(show.isMovie?'출연 · 제작진':'캐스팅', castingHTML(casting, show))}
+        ${detailSection('날짜별 캐스팅', dailyCastingHTML(show, extra, casting))}
         ${!show.isMovie && priceTable?detailSection('가격', priceTable):''}
         ${!show.isMovie && !isEnded?detailSection('좌석 안내', `${seatDiagram(prices)}<div class="detail-actions" style="margin-top:18px">${realtimeBtn}</div>`):''}
         ${detailSection(show.isMovie?'상영 정보':'이용 안내', infoGrid(guideRows) + (discountList?`<h4 class="detail-subhead">할인 정보</h4>${discountList}`:''))}
@@ -6611,6 +7013,11 @@
     openOverlay('#showOverlay');
     $('#showOverlay').scrollTop = 0;
     bindDetailLinks($('#showOverlay'));
+    $('#dailyCastSelect', $('#showOverlay'))?.addEventListener('change', e => {
+      $$('[data-daily-cast-panel]', $('#showOverlay')).forEach(panel => {
+        panel.hidden = panel.dataset.dailyCastPanel !== e.target.value;
+      });
+    });
     bindComments(id);
     $$('[data-close-overlay]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click', () => {
       closeOneOverlay($('#showOverlay'));
@@ -6619,6 +7026,8 @@
     $$('[data-scroll-reserve]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click',()=>{
       $('#detailReserve')?.scrollIntoView({behavior:'smooth', block:'start'});
     }));
+    $$('[data-sceneup-booking]', $('#showOverlay')).forEach(btn=>
+      btn.addEventListener('click', () => openBookingModal(show)));
     $$('[data-detail-fav]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click',()=>{
       if (!toggleFavorite(id)) return;
       const nowFav = favorites().includes(id);
@@ -10962,6 +11371,7 @@ ${parts}
         ${mine.length ? `<div class="producer-show-list">${mine.map(app => showApplicationItemHTML(app)).join('')}</div>`
           : '<div class="empty-state"><p>아직 업로드한 공연이 없습니다.</p></div>'}
       </section>
+      ${producerBookingsPanelHTML(mine)}
       ${producerCastingFormHTML(user)}`
       : `<section class="panel producer-gate">
         <p class="eyebrow">For Actors</p><h2>나에게 맞는 공연을 찾아보세요</h2>
@@ -10980,6 +11390,7 @@ ${parts}
       </section>
       <div id="producerChatArea">${socialState.chatWith ? chatBoxHTML() : ''}</div>`;
     bindProducerPanel(root);
+    bindBookingActions(root, () => renderProducerPage());
     $('#castingFormOpenBtn', root)?.addEventListener('click', () => {
       socialState.showCastingForm = true; renderProducerPage();
       setTimeout(() => $('#castingTitle')?.focus(), 50);
@@ -11021,6 +11432,11 @@ ${parts}
     if (token !== socialRenderToken) return;
     const freshArea = $('#castingListArea');
     if (freshArea) { freshArea.innerHTML = castingListHTML(); bindCasting(freshArea, renderProducerPage); }
+    if (producer && dbLoggedIn() && producerBookingsLoadedFor !== dbUserId()) {
+      loadProducerBookings().then(changed => {
+        if (changed && page === 'producer') renderProducerPage();
+      }).catch(() => {});
+    }
     const showLoadKey = `${user.email}:${isAdminUser(user) ? 'admin' : 'mine'}`;
     if (producer && showApplicationsLoadTriedFor !== showLoadKey) {
       showApplicationsLoadTriedFor = showLoadKey;
@@ -12235,6 +12651,21 @@ ${parts}
       </button>`;
     }).join('');
   }
+  function dailyCastingRowHTML(entry = {}) {
+    const castText = (entry.cast || [])
+      .map(c => c.role ? `${c.name}:${c.role}` : c.name).join(', ');
+    return `<div class="daily-casting-row">
+      <label class="form-field"><span>날짜</span>
+        <input class="field" type="date" data-daily-date value="${esc(entry.date || '')}"></label>
+      <label class="form-field"><span>회차 시간 (선택)</span>
+        <input class="field" type="text" maxlength="20" data-daily-time
+          value="${esc(entry.time || '')}" placeholder="예: 14:00"></label>
+      <label class="form-field daily-casting-cast"><span>그날 출연 배우</span>
+        <input class="field" type="text" maxlength="500" data-daily-cast
+          value="${esc(castText)}" placeholder="예: 김배우:주인공, 이배우:친구"></label>
+      <button class="btn btn-small btn-danger" type="button" data-daily-remove>삭제</button>
+    </div>`;
+  }
   function renderUploadPage() {
     const root = $('#uploadRoot'); if (!root) return;
     const user = getUser();
@@ -12363,6 +12794,13 @@ ${parts}
           <button class="btn btn-ghost" type="button" id="castManualAddBtn">배우 추가</button>
         </div>
 
+        <h3 class="upload-section-title">날짜별 캐스팅 <small class="optional">선택</small></h3>
+        <p class="panel-note">날짜·회차마다 출연 배우가 다르면 날짜별로 입력하세요.
+          공연 상세의 "날짜별 캐스팅"에서 관객이 날짜를 골라 그날 배우를 확인할 수 있어요.
+          배우는 쉼표로 나누고, 역할은 "이름:역할"처럼 적어주세요.</p>
+        <div id="dailyCastingRows">${(app.dailyCasting || []).map(dailyCastingRowHTML).join('')}</div>
+        <button class="btn btn-ghost" type="button" id="dailyCastingAddBtn">＋ 날짜 추가</button>
+
         <h3 class="upload-section-title">제작사·제작진</h3>
         <div class="upload-grid">
           <label class="form-field"><span>제작사 이름 <em class="req">*</em></span>
@@ -12390,6 +12828,43 @@ ${parts}
             <textarea class="field" id="upPrices" rows="4" maxlength="1000"
               placeholder="한 줄에 하나씩&#10;VIP | 170000&#10;R석 | 150000">${esc((app.prices || []).map(x => `${x.grade} | ${x.price}`).join('\n'))}</textarea></label>
         </div>
+        <h3 class="upload-section-title">씬업 예매</h3>
+        <label class="choice-chip booking-toggle-chip">
+          <input type="checkbox" id="upBookingEnabled" ${app.bookingEnabled ? 'checked' : ''}>
+          <span>씬업 페이지에서 예매 가능하게 하기</span></label>
+        <p class="panel-note">켜면 회원이 공연 상세에서 회차·인원을 골라 예매를 신청할 수 있어요.
+          결제는 제작사 계좌로 직접 입금(계좌이체)하거나 현장 결제이며, 씬업은 신청·확인만 중개해요.
+          계좌이체 건은 제작사 전용 페이지에서 입금을 확인하고 예약을 확정해주세요.
+          입금 계좌는 예매를 신청한 회원에게만 보여요.</p>
+        <div id="upBookingFields" ${app.bookingEnabled ? '' : 'hidden'}>
+          <div class="upload-grid">
+            <label class="form-field"><span>예매 가격 (1매, 원) <em class="req">*</em></span>
+              <input class="field" id="upBookingPrice" type="number" min="0" step="1000" inputmode="numeric"
+                value="${app.bookingPrice || app.price || ''}" placeholder="예: 30000 (무료면 0)"></label>
+            <label class="form-field"><span>결제 방식 <em class="req">*</em></span>
+              <select class="field" id="upBookingMethod">
+                <option value="bank_transfer" ${app.bookingPaymentMethod !== 'onsite' ? 'selected' : ''}>계좌이체 (제작사 계좌로 입금)</option>
+                <option value="onsite" ${app.bookingPaymentMethod === 'onsite' ? 'selected' : ''}>현장 결제 (공연 당일 결제)</option>
+              </select></label>
+            <label class="form-field"><span>회차 정원 (선택)</span>
+              <input class="field" id="upBookingCapacity" type="number" min="1" inputmode="numeric"
+                value="${app.bookingCapacity || ''}" placeholder="예: 100 (비우면 제한 없음)"></label>
+            <label class="form-field"><span>예매 안내 (선택)</span>
+              <input class="field" id="upBookingNote" type="text" maxlength="500"
+                value="${esc(app.bookingNote)}" placeholder="예: 입금 후 24시간 안에 확정해드려요"></label>
+          </div>
+          <div class="upload-grid" id="upBookingAccountFields"
+            ${app.bookingPaymentMethod === 'onsite' ? 'hidden' : ''}>
+            <label class="form-field"><span>입금 은행 <em class="req">*</em></span>
+              <input class="field" id="upBookingBank" type="text" maxlength="30" placeholder="예: 국민은행"></label>
+            <label class="form-field"><span>입금 계좌번호 <em class="req">*</em></span>
+              <input class="field" id="upBookingAccount" type="text" maxlength="40" inputmode="numeric"
+                placeholder="예: 123456-01-123456" autocomplete="off"></label>
+            <label class="form-field"><span>예금주 <em class="req">*</em></span>
+              <input class="field" id="upBookingHolder" type="text" maxlength="30" placeholder="예: 씬업극단"></label>
+          </div>
+          <p class="field-hint">입금 계좌는 공개되지 않고, 예매를 신청한 회원에게만 안내돼요.</p>
+        </div>
         <p class="form-error" id="upError" role="alert"></p>
         <div class="register-actions">
           <a class="btn btn-ghost" href="mypage.html">마이페이지로</a>
@@ -12410,6 +12885,34 @@ ${parts}
   }
   function bindUploadForm(existing) {
     const form = $('#showUploadForm'); if (!form) return;
+    const syncBookingFields = () => {
+      const on = $('#upBookingEnabled')?.checked;
+      const fields = $('#upBookingFields'); if (fields) fields.hidden = !on;
+      const account = $('#upBookingAccountFields');
+      if (account) account.hidden = $('#upBookingMethod')?.value === 'onsite';
+    };
+    $('#upBookingEnabled')?.addEventListener('change', syncBookingFields);
+    $('#upBookingMethod')?.addEventListener('change', syncBookingFields);
+    syncBookingFields();
+    $('#dailyCastingAddBtn')?.addEventListener('click', () => {
+      $('#dailyCastingRows')?.insertAdjacentHTML('beforeend', dailyCastingRowHTML());
+      $('#dailyCastingRows .daily-casting-row:last-child [data-daily-date]')?.focus();
+    });
+    $('#dailyCastingRows')?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-daily-remove]');
+      if (btn) btn.closest('.daily-casting-row')?.remove();
+    });
+    if (existing && isDbId(existing.id) && dbLoggedIn() && DB.client) {
+      DB.client.from('show_booking_accounts')
+        .select('bank_name,account_number,account_holder')
+        .eq('show_application_id', existing.id).maybeSingle()
+        .then(({data}) => {
+          if (!data) return;
+          if ($('#upBookingBank') && !$('#upBookingBank').value) $('#upBookingBank').value = data.bank_name || '';
+          if ($('#upBookingAccount') && !$('#upBookingAccount').value) $('#upBookingAccount').value = data.account_number || '';
+          if ($('#upBookingHolder') && !$('#upBookingHolder').value) $('#upBookingHolder').value = data.account_holder || '';
+        }).catch(() => {});
+    }
     const refreshCast = () => {
       $('#castSelectedList').innerHTML = castPickerSelectedHTML();
       $('#castPickerList').innerHTML = castPickerResultsHTML($('#castSearchInput')?.value || '');
@@ -12514,6 +13017,34 @@ ${parts}
       const contactEmail = val('#upContactEmail').toLowerCase();
       if (contactEmail && !validEmail(contactEmail)
           && fail('담당자 이메일 형식을 확인해주세요.', '#upContactEmail')) return;
+      const bookingEnabled = !!$('#upBookingEnabled')?.checked;
+      const bookingMethod = val('#upBookingMethod') || 'bank_transfer';
+      const bookingPriceRaw = val('#upBookingPrice');
+      if (bookingEnabled && bookingPriceRaw === ''
+          && fail('씬업 예매 가격을 입력해주세요. 무료 공연이면 0을 입력해주세요.', '#upBookingPrice')) return;
+      if (bookingEnabled && bookingMethod === 'bank_transfer'
+          && Number(bookingPriceRaw) > 0) {
+        if (!val('#upBookingBank') && fail('입금 은행을 입력해주세요.', '#upBookingBank')) return;
+        if (!val('#upBookingAccount') && fail('입금 계좌번호를 입력해주세요.', '#upBookingAccount')) return;
+        if (!val('#upBookingHolder') && fail('예금주를 입력해주세요.', '#upBookingHolder')) return;
+      }
+      const dailyCasting = [];
+      for (const row of $$('.daily-casting-row', form)) {
+        const date = row.querySelector('[data-daily-date]')?.value || '';
+        const time = (row.querySelector('[data-daily-time]')?.value || '').trim();
+        const castText = (row.querySelector('[data-daily-cast]')?.value || '').trim();
+        if (!date && !castText) continue;
+        if (!date) { err.textContent = '날짜별 캐스팅의 날짜를 선택해주세요.'; row.querySelector('[data-daily-date]')?.focus(); return; }
+        if (!castText) { err.textContent = '날짜별 캐스팅에 그날 출연 배우를 입력해주세요.'; row.querySelector('[data-daily-cast]')?.focus(); return; }
+        if (startDate && endDate && (date < startDate || date > endDate)) {
+          err.textContent = '날짜별 캐스팅 날짜는 공연 기간 안에 있어야 해요.';
+          row.querySelector('[data-daily-date]')?.focus(); return;
+        }
+        dailyCasting.push({date, time, cast: castText.split(/[,\n]/).map(part => {
+          const [name, ...rest] = part.split(':');
+          return {name: name.trim(), role: rest.join(':').trim()};
+        }).filter(c => c.name)});
+      }
       const prices = val('#upPrices').split('\n').map(line => {
         const [grade, price] = line.split('|').map(x => (x || '').trim());
         return grade ? {grade, price:Number(String(price || '').replace(/[^\d]/g, '')) || 0} : null;
@@ -12543,10 +13074,34 @@ ${parts}
           prices, runtime: val('#upRuntime'), grade: val('#upGrade'),
           ticketUrl: safeExternalUrl(ticketUrl), schedule: val('#upSchedule'), notices: val('#upNotices'),
           companyName, contactName: val('#upContactName'),
-          contactPhone: formatPhone(val('#upContactPhone')), contactEmail, credits
+          contactPhone: formatPhone(val('#upContactPhone')), contactEmail, credits,
+          bookingEnabled,
+          bookingPrice: bookingEnabled ? (Number(bookingPriceRaw) || 0) : 0,
+          bookingPaymentMethod: bookingMethod,
+          bookingCapacity: bookingEnabled && Number(val('#upBookingCapacity')) > 0
+            ? Number(val('#upBookingCapacity')) : null,
+          bookingNote: bookingEnabled ? val('#upBookingNote') : '',
+          dailyCasting
         }, existing);
+        let bookingAccountOk = true;
+        if (bookingEnabled && bookingMethod === 'bank_transfer'
+            && Number(bookingPriceRaw) > 0) {
+          if (application && isDbId(application.id) && dbLoggedIn() && DB.client) {
+            try {
+              const {error} = await DB.client.rpc('set_show_booking_account', {
+                p_show_application_id: application.id,
+                p_bank_name: val('#upBookingBank'),
+                p_account_number: val('#upBookingAccount'),
+                p_account_holder: val('#upBookingHolder')
+              });
+              bookingAccountOk = !error;
+            } catch { bookingAccountOk = false; }
+          } else bookingAccountOk = false;
+        }
         if (!saved) { err.textContent = '저장 공간이 부족합니다. 포스터를 더 작은 파일로 바꿔주세요.'; return; }
-        toast(!(dbOk || !dbLoggedIn())
+        toast(!bookingAccountOk
+          ? '공연은 등록됐지만 입금 계좌를 저장하지 못했어요. 공연 수정에서 계좌를 다시 등록해주세요.'
+          : !(dbOk || !dbLoggedIn())
           ? '공연이 이 브라우저에 저장됐습니다. 서버 연결 후 표시됩니다.'
           : application?.status === 'approved'
             ? '공연이 바로 등록됐습니다. 홈·장르·검색에서 확인할 수 있어요.'
@@ -12713,8 +13268,11 @@ ${parts}
             ${favShows.length?favShows.map(s=>`<div class="list-item"><div class="list-main">${s.poster?`<img class="thumb" src="${esc(s.poster)}" alt="">`:''}<div><h3>${esc(s.title)}</h3><p>${esc(s.venue||'')} · ${esc(s.date||'')}</p></div></div><button class="btn btn-small btn-ghost" data-open-show="${esc(s.id)}">보기</button></div>`).join(''):empty('♥','아직 찜한 작품이 없습니다.<br>마음에 드는 공연과 영화에 하트를 눌러보세요.','genres.html','작품 둘러보기')}
           </section>
 
-          <section class="panel"><div class="panel-head"><h2>예매 내역</h2><span class="count">${res.length}건</span></div>
-            ${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" src="${esc(s.poster)}" alt="">`:''}<div><span class="badge">${esc(r.status)}</span><h3 style="margin-top:8px">${esc(s?.title||'공연')}</h3><p>${esc(r.date)} ${esc(r.time||'')} · ${esc(r.qty)}매 · ${esc(r.seat)}</p></div></div>${r.status!=='취소'?`<button class="btn btn-small btn-danger" data-cancel-res="${esc(r.id)}">예매 취소</button>`:''}</div>`}).join(''):empty('🎟','예매 내역이 없습니다.<br>예매를 완료하면 포인트가 적립됩니다.','index.html','공연 예매하기')}
+          ${myBookingsPanelHTML()}
+
+          <section class="panel"><div class="panel-head"><h2>외부 예매 기록</h2><span class="count">${res.length}건</span></div>
+            <p class="panel-note">NOL 등 외부 예매처에서 예매한 기록입니다. 씬업에서 신청한 예약은 위 씬업 예매 내역에서 확인하세요.</p>
+            ${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" src="${esc(s.poster)}" alt="">`:''}<div><span class="badge">${esc(r.status)}</span><h3 style="margin-top:8px">${esc(s?.title||'공연')}</h3><p>${esc(r.date)} ${esc(r.time||'')} · ${esc(r.qty)}매 · ${esc(r.seat)}</p></div></div>${r.status!=='취소'?`<button class="btn btn-small btn-danger" data-cancel-res="${esc(r.id)}">예매 취소</button>`:''}</div>`}).join(''):empty('🎟','외부 예매 기록이 없습니다.','index.html','공연 둘러보기')}
           </section>
 
           ${passportHTML(user)}
@@ -12805,6 +13363,10 @@ ${parts}
     </div>`;
     bindShowCards(root);
     bindProducerPanel(root);
+    bindBookingActions(root, () => renderMypage());
+    if (dbLoggedIn() && myBookingsLoadedFor !== dbUserId()) {
+      loadMyBookings().then(() => { if (page === 'mypage') renderMypage(); }).catch(() => {});
+    }
     bindFriendsPanel(root);
     bindActorClaimPanel(root);
     const showLoadKey = `${user.email}:${isAdminUser(user) ? 'admin' : 'mine'}`;
@@ -20643,7 +21205,7 @@ ${parts}
 
     // 실제 질문 학습 큐(2026-12-14): "반가워" 인사를 못 알아듣고 인기작으로 흘리던 것 수정
     // ("하이"도 작품명 '하이 스쿨 뮤지컬'로 오인하던 것 함께 수정)
-    if (/^(반가워요?|반갑습니다|하이요?|헬로우?|안녕하십니까|좋은\s*(아침|저녁|밤)(이에요|입니다)?|굿모닝|굿이브닝)$/.test(compact)) {
+    if (/^(반가워요?|반갑습니다|하이요?|헬로우?|안녕하십니까)$/.test(compact)) {
       return {text: '반가워요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.',
         cards: [], chips: ['이번 주말 공연', '로맨스 뮤지컬 추천해줘']};
     }
