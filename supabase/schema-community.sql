@@ -419,3 +419,249 @@ create trigger community_report_auto_hide
   for each row execute function public.community_report_auto_hide();
 
 notify pgrst, 'reload schema';
+
+-- ------------------------------------------------------------
+-- 6) 보안 강화 (2026-12-14 09:40 배치, 재실행 안전)
+--    - 로그인 회원에게도 다른 작성자의 user_id를 주지 않습니다.
+--      내 글 여부는 community_my_ids RPC(본인 것만 반환)로 확인합니다.
+--    - 전화번호·주민등록번호·이메일·계좌·카카오 오픈채팅 링크는
+--      저장 직전 서버가 가립니다(공개 글·댓글 공통). 기존 글도 한 번 가립니다.
+--    - 숨겨진 글에는 댓글·좋아요를 남길 수 없고, 작성자도 수정할 수 없습니다
+--      (신고 후 내용 바꿔치기 방지). 삭제는 가능합니다.
+--    - 신고는 존재하는 남의 글·댓글만 가능합니다.
+--    - 작품·배우 태그 id 길이를 제한합니다.
+-- ------------------------------------------------------------
+create or replace function public.community_mask_personal(p_text text)
+returns text
+language sql
+immutable
+as $$
+  -- 계좌로 보이는 하이픈 숫자 묶음도 가립니다(공연 날짜 2026-12-20은
+  -- 마지막 묶음이 2자리라 걸리지 않습니다).
+  select regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(coalesce(p_text, ''),
+      '[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]', '', 'g'),
+      '[\u202A-\u202E\u2066-\u2069\uFEFF]', '', 'g'),
+      'https?://open\.kakao\.com[^\s]*', '[가림]', 'gi'),
+      '\d{6}\s*-\s*[1-4]\d{6}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[가림]', 'g'),
+      '01[016789][-. ]?\d{3,4}[-. ]?\d{4}', '[가림]', 'g'),
+      '\d{2,6}-\d{2,6}-\d{4,}(-\d{2,6})*', '[가림]', 'g')
+$$;
+
+-- 내 글·댓글 id만 돌려주는 RPC (다른 회원의 user_id 노출 없이 본인 확인)
+create or replace function public.community_my_ids(p_kind text, p_ids uuid[])
+returns setof uuid
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null or p_ids is null or cardinality(p_ids) > 500 then
+    return;
+  end if;
+  if p_kind = 'post' then
+    return query select id from public.community_posts
+      where user_id = auth.uid() and id = any(p_ids);
+  elsif p_kind = 'comment' then
+    return query select id from public.community_comments
+      where user_id = auth.uid() and id = any(p_ids);
+  end if;
+  return;
+end;
+$$;
+revoke all on function public.community_my_ids(text, uuid[]) from public, anon;
+grant execute on function public.community_my_ids(text, uuid[]) to authenticated;
+
+-- 컬럼 최소화: 로그인 회원에게도 user_id는 주지 않습니다.
+revoke select on public.community_posts from authenticated;
+grant select (id, author_name, category, title, body, work_id, work_title,
+              actor_id, actor_name, status, hidden_reason, like_count,
+              comment_count, created_at, updated_at)
+  on public.community_posts to authenticated;
+revoke select on public.community_comments from authenticated;
+grant select (id, post_id, author_name, body, status, hidden_reason, created_at)
+  on public.community_comments to authenticated;
+
+-- 태그 id 길이 제한 (기존 행은 검사하지 않는 NOT VALID로 안전하게 추가)
+do $$
+begin
+  if not exists (select 1 from pg_constraint
+                 where conname = 'community_posts_tag_id_len') then
+    alter table public.community_posts
+      add constraint community_posts_tag_id_len
+      check ((work_id is null or char_length(work_id) <= 120)
+         and (actor_id is null or char_length(actor_id) <= 120)) not valid;
+  end if;
+end $$;
+
+-- 글 보호 재정의: 개인정보 마스킹 + 숨겨진 글 수정 차단 추가
+create or replace function public.community_posts_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.title := public.community_mask_personal(new.title);
+  new.body := public.community_mask_personal(new.body);
+  if tg_op = 'INSERT' then
+    new.author_name := coalesce(public.community_author_nickname(new.user_id), '씬업 멤버');
+    new.status := 'visible';
+    new.hidden_reason := null;
+    new.like_count := 0;
+    new.comment_count := 0;
+    perform public.community_check_links(new.user_id, new.title || ' ' || new.body);
+    if exists (select 1 from public.community_posts p
+               where p.user_id = new.user_id
+                 and p.created_at > now() - interval '60 seconds') then
+      raise exception 'community_post_rate_limited' using errcode = 'P0001';
+    end if;
+    if exists (select 1 from public.community_posts p
+               where p.user_id = new.user_id
+                 and p.title = new.title and p.body = new.body
+                 and p.created_at > now() - interval '10 minutes') then
+      raise exception 'community_post_duplicate' using errcode = 'P0001';
+    end if;
+  elsif tg_op = 'UPDATE' then
+    if coalesce(current_setting('sceneup.community_internal', true), '') <> '1'
+       and not public.is_admin() then
+      if old.status = 'hidden' then
+        raise exception 'community_hidden_edit' using errcode = 'P0001';
+      end if;
+      new.user_id := old.user_id;
+      new.author_name := old.author_name;
+      new.status := old.status;
+      new.hidden_reason := old.hidden_reason;
+      new.like_count := old.like_count;
+      new.comment_count := old.comment_count;
+      new.created_at := old.created_at;
+    end if;
+    if coalesce(current_setting('sceneup.community_internal', true), '') <> '1'
+       and not public.is_admin() then
+      perform public.community_check_links(new.user_id, new.title || ' ' || new.body);
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+-- 댓글 보호 재정의: 개인정보 마스킹 + 숨겨진 글 댓글 차단 추가
+create or replace function public.community_comments_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.body := public.community_mask_personal(new.body);
+  if tg_op = 'INSERT' then
+    if not exists (select 1 from public.community_posts p
+                   where p.id = new.post_id
+                     and (p.status = 'visible' or p.user_id = new.user_id
+                          or public.is_admin())) then
+      raise exception 'community_post_hidden' using errcode = 'P0001';
+    end if;
+    new.author_name := coalesce(public.community_author_nickname(new.user_id), '씬업 멤버');
+    new.status := 'visible';
+    new.hidden_reason := null;
+    perform public.community_check_links(new.user_id, new.body);
+    if exists (select 1 from public.community_comments c
+               where c.user_id = new.user_id
+                 and c.created_at > now() - interval '10 seconds') then
+      raise exception 'community_comment_rate_limited' using errcode = 'P0001';
+    end if;
+    if exists (select 1 from public.community_comments c
+               where c.user_id = new.user_id
+                 and c.body = new.body
+                 and c.created_at > now() - interval '60 seconds') then
+      raise exception 'community_comment_duplicate' using errcode = 'P0001';
+    end if;
+  elsif tg_op = 'UPDATE' and not public.is_admin()
+        and coalesce(current_setting('sceneup.community_internal', true), '') <> '1' then
+    new.post_id := old.post_id;
+    new.user_id := old.user_id;
+    new.author_name := old.author_name;
+    new.body := old.body;
+    new.status := old.status;
+    new.hidden_reason := old.hidden_reason;
+    new.created_at := old.created_at;
+  end if;
+  return new;
+end;
+$$;
+
+-- 숨겨진 글 좋아요 차단
+create or replace function public.community_likes_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not exists (select 1 from public.community_posts p
+                 where p.id = new.post_id
+                   and (p.status = 'visible' or p.user_id = new.user_id
+                        or public.is_admin())) then
+    raise exception 'community_post_hidden' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists community_likes_guard on public.community_likes;
+create trigger community_likes_guard
+  before insert on public.community_likes
+  for each row execute function public.community_likes_guard();
+
+-- 신고 보호 재정의: 존재하는 남의 글·댓글만 신고 가능
+create or replace function public.community_reports_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_author uuid;
+begin
+  new.status := 'pending';
+  new.resolved_at := null;
+  new.detail := public.community_mask_personal(new.detail);
+  if new.target_type = 'post' then
+    select user_id into v_author from public.community_posts where id = new.target_id;
+  else
+    select user_id into v_author from public.community_comments where id = new.target_id;
+  end if;
+  if v_author is null then
+    raise exception 'community_report_target' using errcode = 'P0001';
+  end if;
+  if v_author = new.reporter_id then
+    raise exception 'community_report_self' using errcode = 'P0001';
+  end if;
+  if exists (select 1 from public.community_reports r
+             where r.reporter_id = new.reporter_id
+               and r.created_at > now() - interval '30 seconds') then
+    raise exception 'community_report_rate_limited' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+
+-- 기존 글·댓글에 이미 적힌 개인정보도 한 번 가립니다.
+select set_config('sceneup.community_internal', '1', false);
+update public.community_posts
+   set title = public.community_mask_personal(title),
+       body = public.community_mask_personal(body)
+ where title <> public.community_mask_personal(title)
+    or body <> public.community_mask_personal(body);
+update public.community_comments
+   set body = public.community_mask_personal(body)
+ where body <> public.community_mask_personal(body);
+select set_config('sceneup.community_internal', '', false);
+
+notify pgrst, 'reload schema';
