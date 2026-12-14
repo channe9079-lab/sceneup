@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612143500';
+  const SCENEUP_BUILD = '202612143600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -12831,7 +12831,7 @@ ${parts}
         <p class="passport-book-hint">여권을 누르면 가로로 돌아가며 개인정보 페이지가 열려요. 다시 누르면 표지로 돌아갑니다.</p>
       </div>
       ${typeSummary ? `<div class="passport-type-summary">${typeSummary}</div>` : ''}
-      <p class="panel-note">스탬프 찍는 법: 아래 관람 기록에 본 작품을 남기거나, 예매 내역이 관람 완료되면 여권에 도장처럼 하나씩 찍혀요. 같은 작품을 또 보면 스탬프도 또 찍힙니다. 스탬프를 누르면 작품 상세로 이동합니다.</p>
+      <p class="panel-note">스탬프 찍는 법: 왼쪽 메뉴 나의 관람에서 관람 기록에 본 작품을 남기거나, 예매 내역이 관람 완료되면 여권에 도장처럼 하나씩 찍혀요. 같은 작품을 또 보면 스탬프도 또 찍힙니다. 스탬프를 누르면 작품 상세로 이동합니다.</p>
       ${records.length
         ? `<div class="passport-stamp-grid">${records.map(stampHTML).join('')}</div>`
         : `<div class="passport-empty">
@@ -13974,6 +13974,8 @@ ${parts}
         ${isAdminUser(user) ? '<a class="mypage-menu-item" href="admin.html">관리자 페이지</a>' : ''}
       </aside>
       <div class="mypage-content" ${mypageView === 'records' ? 'hidden' : ''}>
+      ${passportHTML(user)}
+
       <section class="profile-card">
         <div class="profile-main">${avatarHTML(user)}
           <div><h2>${esc(withHonorific(displayNameOf(myAccount)))} 안녕하세요</h2><p>${esc(user.email)}${profileMeta ? ` · ${esc(profileMeta)}` : ''}</p><span class="grade">${isAdminUser(user) ? '씬업 관리자' : esc(memberTypeLabel(user))}</span>
@@ -14019,12 +14021,6 @@ ${parts}
           </section>
 
           ${myBookingsPanelHTML()}
-
-
-          ${passportHTML(user)}
-
-
-
         </div>
 
         <aside class="my-side-column">
