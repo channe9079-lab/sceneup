@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612150700';
+  const SCENEUP_BUILD = '202612150800';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -26788,6 +26788,165 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+  // ---------- AI 강화 (2026-12-15 09:28 실행): 연도+유형 가격 최상급·지역+가격상한 평점 최상급·
+  // 조건 안 배우 키/나이 최상급·두 작품 학생할인·맥락 배우보다 어린/많은 배우 ----------
+  // (기존엔 "올해 연극 중 제일 싼 거"에 연도 목록을, "대학로 3만원 이하 연극 평점 제일 높은 거"에
+  //  저렴한 순을, "20대 남자 배우 중 키 제일 큰 사람"에 정렬 안 된 목록을,
+  //  "가장 어린 뮤지컬 배우"에 분야를 무시한 전체 최연소를,
+  //  "레베카랑 시카고 둘 다 학생 할인"에 첫 작품만, "그 배우보다 어린 배우"에 같은 프로필을 답하던 것 수정)
+  function aiEmberAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const won = n => `${Number(n).toLocaleString('ko-KR')}원`;
+    const typeInQ = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+
+    // 두 작품 학생 할인: "레베카랑 시카고 둘 다 학생 할인 받으면 얼마야"
+    if (works.length >= 2 && /(학생|초중고|청소년)/.test(q) && /할인/.test(q) && /얼마|계산|합치|둘\s*다/.test(q)) {
+      const picked = works.slice(0, 2);
+      const infos = picked.map(work => {
+        const extra = SHOW_INFO[work.id] || {};
+        const discount = (extra.discounts || []).map(d => String(d.name || d))
+          .find(d => /(학생|초중고|청소년)/.test(d) && /(\d{1,2})\s*%/.test(d));
+        if (!discount || !(extra.prices || []).length) return {work, discount: '', lowest: 0};
+        const pct = Number(discount.match(/(\d{1,2})\s*%/)[1]);
+        const gradePart = (discount.match(/\(([^)]*)\)/) || [])[1] || '';
+        const gradeLetters = gradePart.match(/[A-Z]+/g) || [];
+        const grades = extra.prices.filter(p =>
+          !gradeLetters.length || gradeLetters.some(g => p.grade.startsWith(g)));
+        const pool = grades.length ? grades : extra.prices;
+        const lowest = Math.min(...pool.map(p => Math.round(p.price * (100 - pct) / 100)));
+        return {work, discount, lowest};
+      });
+      const lines = infos.map(info => info.lowest
+        ? `'${info.work.title}'은 "${info.discount}" 기준 가장 낮은 적용가가 장당 ${won(info.lowest)}예요`
+        : `'${info.work.title}'은 학생 할인 정보가 씬업에 등록돼 있지 않아서 계산할 수 없어요`);
+      const total = infos.every(info => info.lowest)
+        ? ` 두 작품 모두 가장 낮은 적용가로 보면 합쳐서 ${won(infos.reduce((sum, info) => sum + info.lowest, 0))}부터예요.` : '';
+      return {text: `${lines.join('. ')}.${total} 적용 조건과 잔여 좌석은 예매처에서 확인해줘요.`,
+        cards: picked.map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['학생 할인 있는 공연', '이번 주말 공연']};
+    }
+
+    // 맥락 배우보다 어린/나이 많은 배우: "그 배우보다 어린 배우 추천해줘"
+    const relativeAge = q.match(/그\s*배우보다\s*(어린|젊은|나이\s*적은|나이\s*많은|연상|연하)/);
+    if (relativeAge) {
+      const focus = actorById(aiContext.focusActorId)
+        || actorById((aiContext.actorIds || [])[0]);
+      if (!focus) return {text: '어느 배우보다 어린 쪽을 찾을까요? 배우 이름을 먼저 말해주면 그 배우 기준으로 골라드릴게요.',
+        cards: [], chips: ['인기 배우 보여줘']};
+      const focusAge = aiActorAge(focus);
+      if (focusAge == null) return {text: `${focus.name} 배우는 나이 정보가 등록돼 있지 않아서 나이 기준으로 비교하기 어려워요. 다른 배우로 물어봐줘요.`,
+        cards: [aiActorCard(focus, focus.role || '')], chips: ['인기 배우 보여줘']};
+      const younger = /어린|젊은|적은|연하/.test(relativeAge[1]);
+      const pool = allActors()
+        .filter(a => a.id !== focus.id && aiActorAge(a) != null
+          && (younger ? aiActorAge(a) < focusAge : aiActorAge(a) > focusAge))
+        .sort((a, b) => {
+          const genderGap = (b.gender === focus.gender) - (a.gender === focus.gender);
+          if (genderGap) return genderGap;
+          return younger ? aiActorAge(b) - aiActorAge(a) : aiActorAge(a) - aiActorAge(b);
+        });
+      return {text: `${focus.name} 배우(${focusAge}세)보다 ${younger ? '어린' : '나이 많은'} 배우로, 나이 차이가 크지 않은 쪽부터 골라봤어요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, `${aiActorAge(a)}세${a.role ? ' · ' + a.role : ''}`)),
+        chips: [`그 배우보다 ${younger ? '나이 많은' : '어린'} 배우`, '인기 배우 보여줘']};
+    }
+
+    // 연도+유형 가격 최상급: "올해 연극 중 제일 싼 거", "2025년 뮤지컬 중 가장 비싼 작품"
+    const yearMatch = q.match(/(올해|작년|지난해|(\d{4})\s*년)/);
+    if (!works.length && yearMatch && typeInQ && /(제일|가장)\s*(싼|저렴|비싼|비싸)/.test(q)) {
+      const nowYear = new Date().getFullYear();
+      const year = yearMatch[2] ? Number(yearMatch[2])
+        : /올해/.test(yearMatch[1]) ? nowYear : nowYear - 1;
+      const cheapest = /(싼|저렴)/.test(q.replace(/비싼/g, ''));
+      const pool = aiAllWorks().filter(w => w.type === typeInQ && workYear(w) === year
+        && aiMinPrice(w) > 0)
+        .sort((a, b) => (cheapest ? aiMinPrice(a) - aiMinPrice(b) : aiMinPrice(b) - aiMinPrice(a))
+          || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) return {text: `${year}년 ${typeInQ} 중 가격 정보가 등록된 ${pool.length}개 기준으로 가장 ${cheapest ? '저렴한' : '비싼'} 건 '${pool[0].title}'이에요. 최저가 ${won(aiMinPrice(pool[0]))}부터예요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `최저가 ${won(aiMinPrice(w))}부터`)),
+        chips: [`${year}년 ${typeInQ} 중 평점 제일 높은 거`, '이번 주말 공연']};
+      return {text: `${year}년 ${typeInQ} 중 가격 정보가 등록된 작품을 찾지 못했어요. 대신 지금 볼 수 있는 작품부터 보여드릴게요.`,
+        cards: aiPopularCards([], 3), chips: ['가장 싼 공연', '이번 주말 공연']};
+    }
+
+    // 지역+가격 상한 안에서 평점 최상급: "대학로에서 3만원 이하 연극 중 평점 제일 높은 거"
+    const areaKeys = {'대학로': ['대학로', '혜화', '동숭'], '혜화': ['대학로', '혜화', '동숭'],
+      '홍대': ['홍대', '마포', '상수', '합정'], '강남': ['강남']};
+    const areaMatch = q.match(/(대학로|혜화|홍대|강남|서울|부산|대구|인천|광주|대전|울산|세종|제주|성남|수원|고양|경기)/);
+    const capMatch = q.match(/(\d+(?:\.\d+)?)\s*만\s*원\s*(이하|미만|안)/)
+      || q.match(/(\d{1,3}(?:,\d{3})+|\d{5,})\s*원\s*(이하|미만|안)/);
+    if (!works.length && areaMatch && capMatch && /평점/.test(q) && /(제일|가장)\s*(높|좋)/.test(q)) {
+      const area = areaMatch[1];
+      const cap = /만\s*원/.test(capMatch[0])
+        ? Math.round(Number(capMatch[1]) * 10000) : Number(String(capMatch[1]).replace(/,/g, ''));
+      const inArea = w => areaKeys[area]
+        ? areaKeys[area].some(k => String(w.venue || '').includes(k)
+          || String((SHOW_INFO[w.id] || {}).venueAddress || '').includes(k))
+        : aiWorkRegion(w) === area;
+      const pool = live().filter(w => inArea(w) && (!typeInQ || w.type === typeInQ)
+        && aiMinPrice(w) > 0 && aiMinPrice(w) <= cap && aiWorkRating(w) > 0)
+        .sort((a, b) => aiWorkRating(b) - aiWorkRating(a) || aiMinPrice(a) - aiMinPrice(b));
+      if (pool.length) return {text: `${area} 쪽${typeInQ ? ' ' + typeInQ : ' 공연'} 중 최저가 ${won(cap)} 이하이고 평점이 등록된 ${pool.length}개 기준으로 가장 높은 건 '${pool[0].title}'이에요. 평점 ${aiWorkRating(pool[0]).toFixed(1)}점, 최저가 ${won(aiMinPrice(pool[0]))}부터예요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w,
+          `평점 ${aiWorkRating(w).toFixed(1)}점 · 최저가 ${won(aiMinPrice(w))}부터`)),
+        chips: [`${area}에서 제일 싼 공연`, '이번 주말 공연']};
+      const cheapPool = byRank(live().filter(w => inArea(w)
+        && (!typeInQ || w.type === typeInQ) && aiMinPrice(w) > 0 && aiMinPrice(w) <= cap));
+      return {text: `${area} 쪽${typeInQ ? ' ' + typeInQ : ' 공연'} 중 최저가 ${won(cap)} 이하이면서 평점이 등록된 작품을 찾지 못했어요. 평점 정보가 있는 작품만 비교할 수 있어서, 대신 조건에 맞는 작품부터 보여드릴게요.`,
+        cards: (cheapPool.length ? cheapPool : byRank(live())).slice(0, 3)
+          .map(w => aiWorkCard(w, aiReasonNote(w))), chips: ['평점 제일 높은 작품']};
+    }
+
+    // 조건 안 배우 키 최상급: "20대 남자 배우 중 키 제일 큰 사람", "30대 여자 배우 중 키 가장 작은 사람"
+    const heightSuper = q.match(/키\s*(?:가\s*)?(제일|가장)\s*(큰|작은)/)
+      || q.match(/(제일|가장)\s*키\s*(?:가\s*)?(큰|작은)/);
+    const decadeMatch = q.match(/(\d)0대/);
+    const gender = /여배우|여자\s*배우|여성\s*배우|여자\s*(?:뮤지컬|연극|영화)\s*배우/.test(q) ? 'female'
+      : /남배우|남자\s*배우|남성\s*배우|남자\s*(?:뮤지컬|연극|영화)\s*배우/.test(q) ? 'male' : '';
+    const fieldMatch = q.match(/(뮤지컬|연극|영화)\s*배우/);
+    if (heightSuper && (decadeMatch || gender || fieldMatch)) {
+      const tallest = heightSuper[2] === '큰';
+      const base = decadeMatch ? Number(decadeMatch[1]) * 10 : null;
+      const pool = allActors().filter(a =>
+        (!gender || a.gender === gender)
+        && (!fieldMatch || String(a.role || '').includes(fieldMatch[1]))
+        && (base == null || (aiActorAge(a) != null && aiActorAge(a) >= base && aiActorAge(a) <= base + 9))
+        && aiActorHeight(a) != null)
+        .sort((a, b) => tallest
+          ? aiActorHeight(b) - aiActorHeight(a) : aiActorHeight(a) - aiActorHeight(b));
+      const label = [base != null ? `${base}대` : '',
+        gender === 'female' ? '여자' : gender === 'male' ? '남자' : '',
+        fieldMatch ? fieldMatch[1] : '', '배우'].filter(Boolean).join(' ');
+      if (pool.length) return {text: `${label} 중 키 정보가 등록된 ${pool.length}명 기준으로 키가 가장 ${tallest ? '큰' : '작은'} 배우는 ${pool[0].name} 배우예요. 키 ${aiActorHeight(pool[0])}cm예요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a,
+          `키 ${aiActorHeight(a)}cm${aiActorAge(a) != null ? ' · ' + aiActorAge(a) + '세' : ''}`)),
+        chips: ['키 가장 큰 배우', '인기 배우 보여줘']};
+      return {text: `${label} 중 키 정보가 등록된 배우를 찾지 못했어요. 조건을 넓혀서 다시 물어봐줘요.`,
+        cards: [], chips: ['키 가장 큰 배우']};
+    }
+
+    // 분야 배우 나이 최상급: "가장 어린 뮤지컬 배우 누구야", "연극 배우 중 가장 나이 많은 사람"
+    const fieldAgeSuper = q.match(/(제일|가장)\s*(어린|젊은|나이\s*많은|연장자)\s*(뮤지컬|연극|영화)\s*배우/)
+      || q.match(/(뮤지컬|연극|영화)\s*배우\s*(?:중|중에|가운데)\s*(?:서\s*)?(제일|가장)\s*(어린|젊은|나이\s*많은|연장자)/);
+    if (fieldAgeSuper) {
+      const field = fieldAgeSuper[3] && /뮤지컬|연극|영화/.test(fieldAgeSuper[3])
+        ? fieldAgeSuper[3] : fieldAgeSuper[1];
+      const word = fieldAgeSuper[2] && /어린|젊은|나이|연장자/.test(fieldAgeSuper[2])
+        ? fieldAgeSuper[2] : fieldAgeSuper[3];
+      const youngest = /어린|젊은/.test(word);
+      const pool = allActors().filter(a => String(a.role || '').includes(field)
+        && aiActorAge(a) != null)
+        .sort((a, b) => youngest ? aiActorAge(a) - aiActorAge(b) : aiActorAge(b) - aiActorAge(a));
+      if (pool.length) return {text: `${field} 분야로 등록된 배우 중 나이 정보가 있는 ${pool.length}명 기준으로 가장 ${youngest ? '어린' : '나이 많은'} 배우는 ${pool[0].name} 배우예요. ${aiActorAge(pool[0])}세예요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, `${aiActorAge(a)}세 · ${a.role || field}`)),
+        chips: ['가장 젊은 배우', '인기 배우 보여줘']};
+      return {text: `${field} 분야로 등록된 배우 중 나이 정보가 있는 배우를 찾지 못했어요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -26814,6 +26973,8 @@ function aiCurrentAnswer(raw, q) {
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const emberAnswer = aiEmberAnswer(raw, q);
+    if (emberAnswer) return aiRecordContext(emberAnswer, raw);
     const driftAnswer = aiDriftAnswer(raw, q);
     if (driftAnswer) return aiRecordContext(driftAnswer, raw);
     const venueFacility = aiVenueFacilityAnswer(raw, q);

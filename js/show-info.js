@@ -3919,5 +3919,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "punch-2011": {
   "gallery": [{"src": "assets/gallery-punch-2011-1.jpg", "caption": "완득과 가족이 좁은 방 바닥에 둘러앉아 바구니와 잡동사니를 펼쳐 놓고 이야기를 나누고 있다."}, {"src": "assets/gallery-punch-2011-2.jpg", "caption": "교복 차림의 완득과 빨간 트레이닝 상의를 입은 동주 선생이 학교 건물 앞 돌계단에 나란히 앉아 있다."}, {"src": "assets/gallery-punch-2011-3.jpg", "caption": "완득이 체육관에서 검은 글러브를 끼고 얼굴을 찡그린 채 붉은 샌드백을 치며 훈련하고 있다."}]
+ },
+ "dirty-carnival-2006": {
+  "gallery": [{"src": "assets/gallery-dirty-carnival-2006-1.jpg", "caption": "어깨동무한 병두와 민호가 나란히 앉아 웃으며 서로를 바라보는 장면."}, {"src": "assets/gallery-dirty-carnival-2006-2.jpg", "caption": "붉은 장미 꽃다발을 든 현주와 병두가 불빛 번지는 밤거리에서 마주 서 있는 장면."}, {"src": "assets/gallery-dirty-carnival-2006-3.jpg", "caption": "짙은 보라색 커튼이 드리운 룸에서 황 회장과 병두가 술상이 놓인 테이블을 사이에 두고 마주 앉은 장면."}]
+ },
+ "emergency-declaration-2022": {
+  "gallery": [{"src": "assets/gallery-emergency-declaration-2022-1.jpg", "caption": "비상 상황이 벌어진 기내에서 승객들이 좌석 사이로 몰려들어 공포에 질린 얼굴로 앞을 바라보는 장면."}, {"src": "assets/gallery-emergency-declaration-2022-2.jpg", "caption": "재혁이 어린 딸을 품에 안은 채 어두운 기내 좌석에서 불안한 눈으로 앞을 응시하는 장면."}, {"src": "assets/gallery-emergency-declaration-2022-3.jpg", "caption": "지상 대책본부에서 정장 차림의 남자가 관제 요원의 자리로 몸을 기울이며 모니터를 주시하는 장면."}]
+ },
+ "little-forest-2018": {
+  "gallery": [{"src": "assets/gallery-little-forest-2018-1.jpg", "caption": "돌담 앞 텃밭에 쪼그려 앉은 혜원과 은숙, 재하가 모종을 심으며 이야기를 나누는 장면."}, {"src": "assets/gallery-little-forest-2018-2.jpg", "caption": "어린 혜원이 부엌에서 엄마가 음식을 준비하는 모습을 올려다보는 장면."}, {"src": "assets/gallery-little-forest-2018-3.jpg", "caption": "혜원이 나무 창틀에 앉아 곶감을 깎으며 조용히 시간을 보내는 장면."}]
+ },
+ "i-can-speak-2017": {
+  "gallery": [{"src": "assets/gallery-i-can-speak-2017-1.jpg", "caption": "구청 민원 창구에서 민재가 서류를 들고 옥분을 마주 보는 장면."}, {"src": "assets/gallery-i-can-speak-2017-2.jpg", "caption": "옥분과 민재가 나무 그늘 아래 벤치에 나란히 앉아 있는 장면."}, {"src": "assets/gallery-i-can-speak-2017-3.jpg", "caption": "동네 가게 안에서 옥분이 종이컵을 들고 이웃, 민재와 함께 앉아 있는 장면."}]
+ },
+ "minari-2021": {
+  "gallery": [{"src": "assets/gallery-minari-2021-1.jpg", "caption": "제이콥이 아들 데이빗의 어깨에 손을 얹고 푸른 들판을 함께 바라본다."}, {"src": "assets/gallery-minari-2021-2.jpg", "caption": "차 뒷좌석에서 데이빗이 외할머니 순자를 올려다본다."}, {"src": "assets/gallery-minari-2021-3.jpg", "caption": "숲속에서 순자가 환하게 웃으며 앞을 바라본다."}]
+ },
+ "no-other-choice-2025": {
+  "gallery": [{"src": "assets/gallery-no-other-choice-2025-1.jpg", "caption": "만수가 건물 앞에서 커다란 화분을 머리 위로 들어 올린다."}, {"src": "assets/gallery-no-other-choice-2025-2.jpg", "caption": "만수가 나무 뒤 풀숲에 숨어 손을 입가에 댄 채 지켜본다."}, {"src": "assets/gallery-no-other-choice-2025-3.jpg", "caption": "앞치마를 두른 만수가 문틈으로 긴장한 얼굴을 내민다."}]
  }
 };
