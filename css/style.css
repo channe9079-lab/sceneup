@@ -4557,3 +4557,28 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
 /* 종류 타일: 이름-설명-개수 간격 정리 */
 .home-type-tile{gap:4px}
 .home-type-count{margin-top:6px}
+
+/* ============================================================
+   부드러움·최적화 레이어 (2026-12-15)
+   스크롤·터치 반응을 가볍게, 모바일에서는 비싼 블러를 줄입니다.
+   ============================================================ */
+body{text-rendering:optimizeLegibility}
+img{-webkit-user-drag:none;user-select:none}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.show-grid,.genre-grid,.actor-grid{transform:translateZ(0)}
+@media(max-width:880px){
+  .site-header{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .overlay{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .show-card:hover,.genre-tile:hover,.home-type-tile:hover{transform:none}
+}
+@media(hover:none){
+  .show-card:hover .poster img{transform:none}
+}
+
+/* Mypage: 왼쪽 메뉴가 아니라 알림과 로그인 사이 (2026-12-15) */
+.header-mypage{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;
+  border-radius:999px;font-size:14px;font-weight:650;color:rgba(245,245,247,.88);
+  white-space:nowrap;transition:background .3s var(--ease-soft),color .3s var(--ease-soft)}
+.header-mypage:hover{background:rgba(255,255,255,.09);color:#fff}
+.header-mypage.active{color:#fff;background:rgba(191,90,242,.22)}
+@media(max-width:640px){.header-mypage{padding:0 10px;font-size:13px}}
