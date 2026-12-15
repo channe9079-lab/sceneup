@@ -3943,5 +3943,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "peppermint-candy-2000": {
   "gallery": [{"src": "assets/gallery-peppermint-candy-2000-1.jpg", "caption": "젊은 영호가 강가에서 손으로 사진 구도를 잡으며 순임을 바라본다."}, {"src": "assets/gallery-peppermint-candy-2000-2.jpg", "caption": "군 복무 시절 영호가 초소 창밖으로 찾아온 순임을 맞는다."}, {"src": "assets/gallery-peppermint-candy-2000-3.jpg", "caption": "해 질 무렵 강변 탁자에 앉은 영호가 긴 띠를 양손으로 펼쳐 든다."}]
+ },
+ "one-fine-spring-day-2001": {
+  "gallery": [{"src": "assets/gallery-one-fine-spring-day-2001-1.jpg", "caption": "은수가 유리창 앞에서 상우의 코를 살짝 건드리며 웃는 장면이다."}, {"src": "assets/gallery-one-fine-spring-day-2001-2.jpg", "caption": "대나무 숲에서 헤드폰을 쓴 상우와 붉은 목도리를 두른 은수가 함께 소리에 귀 기울이는 장면이다."}, {"src": "assets/gallery-one-fine-spring-day-2001-3.jpg", "caption": "기차역 벤치에 떨어져 앉은 상우와 은수가 서로 다른 곳을 바라보는 장면이다."}]
+ },
+ "contact-1997": {
+  "gallery": [{"src": "assets/gallery-contact-1997-1.jpg", "caption": "밤거리에서 동현이 수현에게 작은 쪽지를 건네며 마주 서 있는 장면이다."}, {"src": "assets/gallery-contact-1997-2.jpg", "caption": "수현이 밤의 극장 앞에서 음반을 품에 안고 서 있는 장면이다."}, {"src": "assets/gallery-contact-1997-3.jpg", "caption": "실내에서 동현이 수현의 이마에 입을 맞추는 장면이다."}]
+ },
+ "art-museum-zoo-1998": {
+  "gallery": [{"src": "assets/gallery-art-museum-zoo-1998-1.jpg", "caption": "춘희가 어두운 배경에 비친 철수의 얼굴 곁에서 옆을 바라보는 장면이다."}, {"src": "assets/gallery-art-museum-zoo-1998-2.jpg", "caption": "식탁에 마주 앉은 철수와 춘희가 물병을 사이에 두고 서로를 바라보는 장면이다."}, {"src": "assets/gallery-art-museum-zoo-1998-3.jpg", "caption": "춘희가 실내에서 캠코더를 두 손으로 들고 화면을 들여다보는 장면이다."}]
+ },
+ "take-care-cat-2001": {
+  "gallery": [{"src": "assets/gallery-take-care-cat-2001-1.jpg", "caption": "버킷햇을 쓴 태희를 가운데 두고 다섯 친구가 바닷가 산책로를 함께 걷는 장면이다."}, {"src": "assets/gallery-take-care-cat-2001-2.jpg", "caption": "교복을 입은 다섯 친구가 항구를 배경으로 웃으며 브이 포즈를 취하는 장면이다."}, {"src": "assets/gallery-take-care-cat-2001-3.jpg", "caption": "밤 계단 앞에서 태희가 붉은 담요에 감싼 아기 고양이를 품에 안고 있는 장면이다."}]
  }
 };
