@@ -11182,5 +11182,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "mangwon-brothers-2026": {
   "gallery": [{"caption":"2026년 대구 공연에서 옥탑방 앞에 모인 사람들이 웃으며 이야기를 나누는 장면이에요.","src":"assets/gallery-mangwon-brothers-2026-1.jpg"},{"caption":"2026년 대구 공연에서 보랏빛 망원동 골목을 배경으로 앞치마를 두른 두 사람이 신나게 몸을 흔드는 장면이에요.","src":"assets/gallery-mangwon-brothers-2026-2.jpg"},{"caption":"2026년 대구 공연에서 벤치에 누운 사람을 두 사람이 걱정스럽게 살피는 장면이에요.","src":"assets/gallery-mangwon-brothers-2026-3.jpg"}]
+ },
+ "touche-2026": {
+  "gallery": [{"src": "assets/gallery-touche-2026-1.jpg", "caption": "흰 후드를 입은 배우가 옆 배우의 어깨에 기대어 눈을 감은 장면이에요."}, {"src": "assets/gallery-touche-2026-2.jpg", "caption": "두 배우가 나란히 앉아 한 배우가 다른 배우의 어깨에 기댄 장면이에요."}, {"src": "assets/gallery-touche-2026-3.jpg", "caption": "펜싱복을 입은 배우가 무대에서 환하게 웃는 커튼콜 장면이에요."}]
+ },
+ "snowdrop-2026": {
+  "gallery": [{"src": "assets/gallery-snowdrop-2026-1.jpg", "caption": "두 배우가 커튼 옆에서 마주 보며 가까이 붙어 선 장면이에요."}, {"src": "assets/gallery-snowdrop-2026-2.jpg", "caption": "나무 난간 뒤에 앉은 배우와 그 옆에 선 배우가 함께 있는 장면이에요."}, {"src": "assets/gallery-snowdrop-2026-3.jpg", "caption": "흰 셔츠에 넥타이를 맨 배우가 두 손을 들고 인사하는 커튼콜 장면이에요."}]
+ },
+ "broken-landscape-2026": {
+  "gallery": [{"caption": "초연 무대에서 벚꽃과 축음기 곁에 부부가 서 있는 장면이에요.", "src": "assets/gallery-broken-landscape-2026-1.jpg"}, {"caption": "초연 무대에서 벚꽃나무 아래 인물들이 종이를 주고받는 장면이에요.", "src": "assets/gallery-broken-landscape-2026-2.jpg"}, {"caption": "초연 무대에서 주인 없는 소풍 자리에 모여 앉은 장면이에요.", "src": "assets/gallery-broken-landscape-2026-3.jpg"}]
+ },
+ "surebawi-araeseo-2026": {
+  "gallery": [{"caption": "2023년 초연에서 스테인드글라스 창 아래 학생들이 노래하는 장면이에요.", "src": "assets/gallery-surebawi-araeseo-2026-1.jpg"}, {"caption": "2023년 초연에서 두 학생이 무대 위에서 마주 보는 장면이에요.", "src": "assets/gallery-surebawi-araeseo-2026-2.jpg"}, {"caption": "2023년 초연에서 의자 위에 올라 팔을 펼치는 장면이에요.", "src": "assets/gallery-surebawi-araeseo-2026-3.jpg"}]
  }
 };

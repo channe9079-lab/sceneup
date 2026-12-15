@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612155100';
+  const SCENEUP_BUILD = '202612155200';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -17389,6 +17389,22 @@ ${parts}
     return first.includes(medium)
       || new RegExp(`${medium}(?:배우)?\\s*(?:로|으로)?\\s*데뷔`).test(d);
   }
+  // 데뷔 연차·경력 연수 판정(2026-12-16): 등록된 데뷔 문구의 첫 연도 기준입니다.
+  // 연차는 데뷔한 해를 1년차로 세고(2000년 데뷔 = 2026년 기준 27년차),
+  // 경력 연수는 올해에서 데뷔 연도를 뺀 값이라 데뷔 월까지는 따지지 않습니다.
+  // 데뷔 연도가 비어 있는 배우는 조건을 만족한다고 보지 않습니다.
+  function aiDebutYear(actor) {
+    const m = String(actor.debut || '').match(/(19|20)\d{2}/);
+    return m ? Number(m[0]) : null;
+  }
+  function aiCareerOk(career, actor) {
+    if (!career || (career.min == null && career.max == null)) return true;
+    const year = aiDebutYear(actor);
+    if (year == null) return false;
+    const years = new Date().getFullYear() - year;
+    return (career.min == null || years >= career.min)
+      && (career.max == null || years <= career.max);
+  }
   function aiActorBirthplace(actor) {
     const birth = String(actor.birth || '');
     const parts = birth.split(/[·,()]/).map(s => s.trim()).filter(Boolean);
@@ -24666,6 +24682,7 @@ ${parts}
         && (!cond.field || String(a.role || '').includes(cond.field))
         && aiEduOk(cond.edu, a)
         && aiDebutOk(cond.debut, a)
+        && aiCareerOk(cond.career, a)
         && (cond.birthMin == null || (() => {
           const m = String(a.birthdate || a.birth || '').match(/(\d{4})/);
           return m && Number(m[1]) >= cond.birthMin && Number(m[1]) <= cond.birthMax;
@@ -24697,6 +24714,7 @@ ${parts}
         '외국어': '외국어 관련 언급 있는'}[cond.skill] || `${cond.skill} 관련 언급 있는`) : '',
       cond.edu ? (AI_EDU_LABELS[cond.edu] || '') : '',
       cond.debut ? (AI_DEBUT_LABELS[cond.debut] || '') : '',
+      cond.career ? (cond.career.label || '') : '',
       cond.birthLabel || '',
       cond.country ? `출생지가 ${cond.country}${((cond.country.charCodeAt(cond.country.length - 1) - 0xac00) % 28) === 0 || ((cond.country.charCodeAt(cond.country.length - 1) - 0xac00) % 28) === 8 ? '로' : '으로'} 등록된` : '',
       cond.award ? '수상 언급 있는' : '',
@@ -24726,7 +24744,7 @@ ${parts}
         cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
     }
     const removeCond = !actors.length && !work
-      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
+      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기|경력|연차)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
     if (removeCond) {
       if (!aiContext.lastCasting) {
         aiContext.lastTopic = 'casting-conditions';
@@ -24740,6 +24758,7 @@ ${parts}
         : target.startsWith('나이') ? (cond.ageMin != null || cond.ageMax != null)
         : target === '성별' ? !!cond.gender
         : target === '머리' ? !!cond.hair
+        : target === '경력' || target === '연차' ? !!cond.career
         : ['노래', '춤', '연기', '특기'].includes(target)
           ? (target === '특기' ? !!cond.skill : (cond.skill || '').split('+').includes(target))
         : isFieldTarget ? (target === '분야' ? !!cond.field : cond.field === target)
@@ -24751,6 +24770,7 @@ ${parts}
         cond.ageMin = null; cond.ageMax = null; cond.ageLabel = '';
       } else if (target === '성별') cond.gender = '';
       else if (target === '머리') cond.hair = '';
+      else if (target === '경력' || target === '연차') cond.career = null;
       else if (['노래', '춤', '연기', '특기'].includes(target)) {
         // 복합 특기("노래+춤")에서는 말한 조건만 빼고 나머지는 유지합니다.
         cond.skill = target === '특기' ? ''
@@ -26826,6 +26846,67 @@ function aiCurrentAnswer(raw, q) {
         cards: pool.slice(0, 3).map(a => aiActorCard(a, a.debut || noteOf(a) || '씬업 등록 배우')),
         chips: ['그 중에서 여자만 보여줘', '인기 배우 보여줘']};
       return {text: `${AI_DEBUT_LABELS[medium]} ${debutLabel ? debutLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. ${basis} 조건을 넓혀서 말해줘도 돼요.`,
+        cards: fallbackCards(), chips: ['인기 배우 보여줘']};
+    }
+
+    // 데뷔 연차·경력 연수 조건: "데뷔 10년차 배우", "10년차 배우",
+    // "데뷔 5년차 여자 배우", "경력 20년 이상 배우", "경력 5년에서 10년 사이 배우"
+    // (기존엔 "10년차"를 10CM 배우로, "경력 20년 이상"을 이상엽 배우로,
+    //  "데뷔 30년차"를 작품으로 오인하던 것 수정. 등록된 데뷔 연도 기준이며
+    //  연차는 데뷔한 해를 1년차로 셉니다. 특정 배우의 연차 질문은 위에서
+    //  이미 걸러져 기존 답변이 맡고, 후속 좁히기에서도 조건을 유지합니다)
+    const careerRange = !/(역할|소재|줄거리|주인공)/.test(q)
+      && q.match(/(?:데뷔|경력)(?:한\s*지)?\s*(\d{1,2})\s*년\s*(?:에서|부터|~|-)\s*(\d{1,2})\s*년\s*(?:사이|까지)?/);
+    const careerYear = !careerRange && !/(역할|소재|줄거리|주인공)/.test(q)
+      && q.match(/(?:데뷔\s*)?(\d{1,2})\s*년차\s*(이상|이하|넘는|넘은)?/);
+    const careerYears = !careerRange && !careerYear
+      && !/(역할|소재|줄거리|주인공)/.test(q)
+      && q.match(/(데뷔|경력)(?:한\s*지)?\s*(\d{1,2})\s*년\s*(이상|이하|미만|초과|넘는|넘은|안\s*된|된)/);
+    if (careerRange || careerYear || careerYears) {
+      const nowYear = new Date().getFullYear();
+      let career;
+      if (careerRange) {
+        const lo = Math.min(Number(careerRange[1]), Number(careerRange[2]));
+        const hi = Math.max(Number(careerRange[1]), Number(careerRange[2]));
+        career = {min: lo, max: hi, label: `경력 ${lo}~${hi}년인`};
+      } else if (careerYear) {
+        const n = Number(careerYear[1]);
+        const mode = careerYear[2] || '';
+        career = mode === '이상' || mode === '넘는' || mode === '넘은'
+          ? {min: n - 1, max: null, label: `데뷔 ${n}년차 이상인`}
+          : mode === '이하'
+            ? {min: null, max: n - 1, label: `데뷔 ${n}년차 이하인`}
+            : {min: n - 1, max: n - 1, label: `데뷔 ${n}년차인`};
+      } else {
+        const n = Number(careerYears[2]);
+        const mode = careerYears[3].replace(/\s/g, '');
+        const head = careerYears[1] === '데뷔' ? '데뷔' : '경력';
+        career = mode === '이하'
+          ? {min: null, max: n, label: `${head} ${n}년 이하인`}
+          : mode === '미만' || mode === '안된'
+            ? {min: null, max: n - 1, label: `${head} ${n}년 미만인`}
+            : {min: n, max: null, label: `${head} ${n}년 이상인`};
+      }
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const careerLabel = [condLabel, field].filter(Boolean).join(' ');
+      aiContext.lastCasting = {gender, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, field, career, hair: ''};
+      aiContext.castingMode = true;
+      const pool = allActors()
+        .filter(a => inCond(a) && aiCareerOk(career, a)
+          && (!field || String(a.role || '').includes(field)))
+        .sort(career.max != null && career.min == null
+          ? (x, y) => aiDebutYear(y) - aiDebutYear(x) || byWorks(x, y)
+          : byWorks);
+      const basis = careerYear && !careerYear[2]
+        ? `올해(${nowYear}년) 기준으로 ${nowYear - career.min}년에 데뷔한 배우예요. 데뷔 연도가 등록된 배우만 셌어요.`
+        : '등록된 데뷔 연도 기준이라, 데뷔 정보가 비어 있는 배우는 제외하고 셌어요.';
+      if (pool.length) return {text: `${career.label} ${careerLabel ? careerLabel + ' ' : ''}배우가 ${pool.length}명 있어요. ${basis}`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a,
+          `${aiDebutYear(a)}년 데뷔 · ${nowYear - aiDebutYear(a) + 1}년차`)),
+        chips: ['그 중에서 여자만 보여줘', '인기 배우 보여줘']};
+      return {text: `${career.label} ${careerLabel ? careerLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. ${basis} 연차 범위를 넓혀서 말해줘도 돼요.`,
         cards: fallbackCards(), chips: ['인기 배우 보여줘']};
     }
 
