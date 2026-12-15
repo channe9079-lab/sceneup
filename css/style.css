@@ -5071,3 +5071,45 @@ img{color:transparent}
   font-variant-numeric:tabular-nums}
 .search-more-note{margin:2px 0 0;padding:0 4px;text-align:left;
   color:var(--muted);font-size:13px;line-height:1.55}
+
+/* ============================================================
+   장르 유형별 행 이어 붙이기 마감 (2026-12-15)
+   특정 장르의 유형별 행은 작품이 수백 개라 처음부터 전부
+   그리면 카드가 천 장 넘게 생겼습니다. 이제 48개씩만 그리고
+   행 끝에 카드와 같은 폭의 '더 보기' 타일을 두어, 누를
+   때마다 새 카드만 뒤에 이어 붙입니다. 타일은 카드와 같은
+   떠오름·눌림 감각으로 맞추고, 개수는 고정폭 숫자로 둬
+   값이 바뀌어도 자리가 흔들리지 않게 합니다.
+   ============================================================ */
+.genre-row-load-more{flex:0 0 clamp(176px,19vw,222px);min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:24px 16px;border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(160deg,rgba(139,92,246,.16),rgba(255,255,255,.03) 60%);
+  color:#f5f5f7;text-align:center;
+  transition:transform .6s var(--ease-out),border-color .4s var(--ease-soft),
+    background .4s var(--ease-soft)}
+.genre-row-load-more:hover{transform:translateY(-5px);
+  border-color:rgba(191,90,242,.55);
+  background:linear-gradient(160deg,rgba(139,92,246,.24),rgba(255,255,255,.05) 60%)}
+.genre-row-load-more:active{transform:scale(.982);transition-duration:.14s}
+.genre-row-load-more-title{font-size:17px;font-weight:750;letter-spacing:-.02em}
+.genre-row-load-more small{color:var(--muted);font-size:13px;font-weight:650;
+  font-variant-numeric:tabular-nums}
+/* 드래그 중에는 카드와 마찬가지로 타일도 눌리지 않게 */
+.genre-row-track.dragging .genre-row-load-more{pointer-events:none}
+@media(max-width:760px){
+  .genre-row-load-more{flex-basis:clamp(146px,42vw,176px)}
+}
+@media(hover:none){
+  .genre-row-load-more:hover{transform:none}
+}
+/* 새로 이어 붙은 카드만 살짝 떠오르며 나타나게 (배우 더 보기와 같은 리듬) */
+@keyframes showCardIn{from{opacity:0;transform:translate3d(0,14px,0)}
+  to{opacity:1;transform:none}}
+.show-card-new{animation:showCardIn .5s var(--ease-out,ease) both}
+@media (prefers-reduced-motion:reduce){
+  .genre-row-load-more{transition:none}
+  .genre-row-load-more:hover,.genre-row-load-more:active{transform:none}
+  .show-card-new{animation:none}
+}
