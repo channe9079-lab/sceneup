@@ -4188,5 +4188,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "west-side-story-2022": {
   "gallery": [{"src": "assets/gallery-west-side-story-2022-1.jpg", "caption": "토니와 마리아가 벽돌 건물 발코니에서 서로를 끌어안고 밤하늘을 바라보는 장면이에요."}, {"src": "assets/gallery-west-side-story-2022-2.jpg", "caption": "붉고 푸른 조명 아래 앙상블이 뉴욕 거리 세트 앞에서 군무를 펼치는 장면이에요."}, {"src": "assets/gallery-west-side-story-2022-3.jpg", "caption": "여러 층으로 나뉜 거리 세트 곳곳에 인물들이 흩어져 대치하는 전경 장면이에요."}]
+ },
+ "grease-2019": {
+  "gallery": [{"src": "assets/gallery-grease-2019-1.jpg", "caption": "파란 계단에 가죽 재킷 차림의 청년들이 모여 앉고 한 명이 파란 기타를 든 장면이에요."}, {"src": "assets/gallery-grease-2019-2.jpg", "caption": "네온사인이 빛나는 버거 가게 세트 앞에 학생들이 카운터와 테이블을 사이에 두고 모인 장면이에요."}, {"src": "assets/gallery-grease-2019-3.jpg", "caption": "반짝이는 파란 드레스에 흰 깃털 숄을 두른 인물이 선원복 차림의 앙상블 앞에서 춤추는 장면이에요."}]
+ },
+ "three-musketeers-2023": {
+  "gallery": [{"src": "assets/gallery-three-musketeers-2023-1.jpg", "caption": "노란 조명 아래 네 인물이 검을 하늘로 들어 올려 맞대는 실루엣 장면이에요."}, {"src": "assets/gallery-three-musketeers-2023-2.jpg", "caption": "검을 든 달타냥이 앞에 서고 푸른 망토를 두른 삼총사가 뒤에서 지켜보는 장면이에요."}, {"src": "assets/gallery-three-musketeers-2023-3.jpg", "caption": "파리 풍경 배경 앞에서 달타냥이 한 팔을 들고 보라빛 드레스의 앙상블이 부채를 펼치는 장면이에요."}]
+ },
+ "model-students-2017": {
+  "gallery": [{"src": "assets/gallery-model-students-2017-1.jpg", "caption": "교복 차림의 세 학생이 책상에 나란히 앉아 가운데 학생이 책을 품에 안고 양옆 친구를 보며 웃는 교실 장면이에요."}, {"src": "assets/gallery-model-students-2017-2.jpg", "caption": "검은 민소매 차림의 학생과 교복 차림의 학생이 푸른 조명 아래 얼굴을 마주하고 팽팽하게 대치하며 뒤에서 또 한 명이 지켜보는 장면이에요."}, {"src": "assets/gallery-model-students-2017-3.jpg", "caption": "안경을 쓴 교복 차림의 학생이 상대의 옷깃을 움켜잡고 얼굴을 가까이 들이밀며 다투는 장면이에요."}]
+ },
+ "natasha-white-donkey-2016": {
+  "gallery": [{"src": "assets/gallery-natasha-white-donkey-2016-1.jpg", "caption": "푸른 조명 아래 분홍 한복 치마의 자야 무릎에 백석이 길게 누워 머리를 기대고, 뒤로 피아노 실루엣이 보이는 장면이에요."}, {"src": "assets/gallery-natasha-white-donkey-2016-2.jpg", "caption": "눈발이 흩날리는 한옥 마루에 흰 양복의 백석과 붉은 치마의 자야가 나란히 앉아 손을 잡고 자야가 어깨에 머리를 기댄 장면이에요."}, {"src": "assets/gallery-natasha-white-donkey-2016-3.jpg", "caption": "한옥 마루에 백석이 길게 누워 자야의 무릎을 베고, 자야가 내려다보며 손을 잡아 주는 장면이에요."}]
  }
 };
