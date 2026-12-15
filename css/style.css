@@ -4914,3 +4914,27 @@ input:autofill,textarea:autofill,select:autofill{
 /* 안내 글자: 파이어폭스 기본 투명도 때문에 칸마다 진하기가
    달랐던 것을 같은 회색으로 통일합니다 */
 input::placeholder,textarea::placeholder{color:#86868b;opacity:1}
+
+/* ============================================================
+   이미지 로딩·깨짐 마감 (2026-12-15)
+   포스터·배우 사진은 lazy 로딩이라 스크롤해 닿는 순간까지
+   비어 있고, 배포 반영이 늦을 때는 새 이미지가 잠깐 404로
+   깨져 보입니다. 그때 카드가 새까만 구멍으로 남거나
+   "○○ 포스터" 같은 alt 글자가 사진 자리에 그대로 떠서
+   화면이 고장 난 것처럼 보였습니다. 사진이 앉는 자리마다
+   은은한 그라데이션 바탕을 깔아 로딩 중에도 의도된 빈
+   자리처럼 보이게 하고, alt 글자는 화면에서만 숨깁니다
+   (스크린리더는 그대로 읽습니다). 애니메이션은 쓰지 않아
+   카드 수십 장이 있어도 스크롤 비용이 늘지 않습니다.
+   ============================================================ */
+.poster,.actor-cell .ring,.actor-photo,.today-main,
+.actor-gallery-item,.detail-poster-frame,.hero-slide{
+  background:linear-gradient(160deg,#1c1a26 0%,#121118 55%,#0b0b10 100%)}
+/* 동그란 배우 사진·작은 썸네일은 이미지 자체에 바탕을 깝니다 */
+.strip-actor img,.cast-card img,.community-linked-card img,
+.ai-similar-card img,.taste-work img{
+  background:linear-gradient(160deg,#232030,#14121c)}
+.work-gallery figure{
+  background:linear-gradient(160deg,#1a1824,#100f16)}
+/* 깨진 이미지의 alt 글자가 사진 자리에 뜨지 않게 합니다 */
+img{color:transparent}
