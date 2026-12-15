@@ -12804,5 +12804,53 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-park-yeol-2026-dream4-3.jpg"
    }
   ]
+ },
+ "goddess-is-watching-2024-uniplex1": {
+  "gallery": [
+   {
+    "caption": "2026년 아홉 번째 시즌 공연에서 여신님과 여섯 군인이 함께 춤추는 장면이에요.",
+    "src": "assets/gallery-goddess-is-watching-2024-uniplex1-1.jpg"
+   },
+   {
+    "caption": "2026년 아홉 번째 시즌 공연에서 무인도에 표류한 군인들이 숲속 무대에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-goddess-is-watching-2024-uniplex1-2.jpg"
+   },
+   {
+    "caption": "2026년 아홉 번째 시즌 공연에서 커다란 보름달 아래 여신님이 군인들을 바라보는 장면이에요.",
+    "src": "assets/gallery-goddess-is-watching-2024-uniplex1-3.jpg"
+   }
+  ]
+ },
+ "broker-2022": {
+  "gallery": [
+   {
+    "caption": "바다를 배경으로 상현이 아기를 안고 동수, 소영과 함께 서 있는 장면이에요.",
+    "src": "assets/gallery-broker-2022-1.jpg"
+   },
+   {
+    "caption": "소영이 파란 승합차 창가에 기대어 밖을 바라보는 장면이에요.",
+    "src": "assets/gallery-broker-2022-2.jpg"
+   },
+   {
+    "caption": "형사 수진과 이 형사가 카메라 옆에서 브로커 일행을 지켜보는 장면이에요.",
+    "src": "assets/gallery-broker-2022-3.jpg"
+   }
+  ]
+ },
+ "sleep-2023": {
+  "gallery": [
+   {
+    "caption": "현수가 침대에서 잠든 사이 수진이 뒤쪽에 앉아 그를 바라보는 장면이에요.",
+    "src": "assets/gallery-sleep-2023-1.jpg"
+   },
+   {
+    "caption": "수진과 현수가 어두운 침실 침대에 나란히 앉아 있는 장면이에요.",
+    "src": "assets/gallery-sleep-2023-2.jpg"
+   },
+   {
+    "caption": "수진과 현수가 반려견과 함께 거실 소파에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-sleep-2023-3.jpg"
+   }
+  ]
  }
 };

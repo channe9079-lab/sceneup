@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612157600';
+  const SCENEUP_BUILD = '202612157700';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -63,8 +63,12 @@
   };
   const safeImageSrc = value => {
     const v = String(value || '').trim();
+    // 정상 data URL은 업로드 재인코딩 결과(최대 약 90만 자)뿐입니다.
+    // DB·데이터 가져오기에 섞인 초대형 data URL이 화면 렌더링과
+    // 로컬 저장을 부풀리지 않게 상한을 넘으면 버립니다.
+    if (v.length > 1200000) return '';
     if (/^data:image\/(jpeg|png|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(v)) return v;
-    if (/^(?:\.\/|\.\.\/)?[a-z0-9._~!$&'()*+,;=:@%/-]+$/i.test(v)
+    if (v.length <= 2048 && /^(?:\.\/|\.\.\/)?[a-z0-9._~!$&'()*+,;=:@%/-]+$/i.test(v)
         && !v.startsWith('//') && !v.includes('\\') && !/^[a-z][a-z0-9+.-]*:/i.test(v)) return v;
     return safeExternalUrl(v);
   };
@@ -4886,7 +4890,7 @@
         <form method="post" class="auth-form" id="authForm" novalidate>
           <div class="auth-step" id="authLoginFields">
             <label class="form-field"><span>이메일</span>
-              <input class="field" id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
+              <input class="field" id="authEmail" type="email" placeholder="you@example.com" maxlength="254" autocomplete="email">
               <small class="field-error" id="err-authEmail"></small></label>
             <label class="form-field"><span>비밀번호</span>
               <input class="field" id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password">
@@ -4949,7 +4953,7 @@
                 <small class="field-error" id="err-signupNickname"></small></label>
             </div>
             <label class="form-field"><span>이메일 <em class="req">*</em></span>
-              <input class="field" id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email">
+              <input class="field" id="signupEmail" type="email" placeholder="you@example.com" maxlength="254" autocomplete="email">
               <small class="field-error" id="err-signupEmail"></small></label>
             <div class="auth-grid" id="signupPasswordFields">
               <label class="form-field"><span>비밀번호 <em class="req">*</em></span>
@@ -12529,7 +12533,7 @@
       const list = [...custom, ...base].filter(a => !q || [a.name, a.role, a.agency, actorTypeLabel(a), a.school, a.department, ...(a.works || []).map(w => w[1])].join(' ').toLowerCase().includes(q));
       const editing = customActors().find(a => a.id === adminEditingActorId);
       return `<section class="panel admin-panel"><div class="panel-head"><h2>배우 관리</h2><span class="count">검색 결과 ${list.length}명</span></div>
-        <form method="post" class="admin-search" id="adminActorSearchForm"><input class="field" id="adminActorQuery" type="search" value="${esc(adminActorQuery)}" placeholder="배우 이름, 소속사, 대표작 검색"><button class="btn btn-purple" type="submit">검색</button></form>
+        <form method="post" class="admin-search" id="adminActorSearchForm"><input class="field" id="adminActorQuery" type="search" maxlength="100" value="${esc(adminActorQuery)}" placeholder="배우 이름, 소속사, 대표작 검색"><button class="btn btn-purple" type="submit">검색</button></form>
         <p class="panel-note">사용자가 신청한 배우는 수정·삭제할 수 있습니다. 기본 배우 데이터는 조회만 가능하며, 데이터 파일 갱신으로 관리됩니다.</p>
         ${editing ? adminActorEditHTML(editing) : ''}
         <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>배우</th><th>구분</th><th>상태</th><th>소속사</th><th>관리</th></tr></thead>
@@ -12546,7 +12550,7 @@
         (adminWorkType === 'all' || (adminWorkType === 'movie' ? w.isMovie : !w.isMovie)) &&
         (!q || [w.title, w.venue, w.type, genreById(w.genre).name].join(' ').toLowerCase().includes(q)));
       return `<section class="panel admin-panel"><div class="panel-head"><h2>공연·영화 관리</h2><span class="count">${works.length}개 작품</span></div>
-        <form method="post" class="admin-search" id="adminWorkSearchForm"><input class="field" id="adminWorkQuery" type="search" value="${esc(adminWorkQuery)}" placeholder="작품명, 공연장, 장르 검색">
+        <form method="post" class="admin-search" id="adminWorkSearchForm"><input class="field" id="adminWorkQuery" type="search" maxlength="100" value="${esc(adminWorkQuery)}" placeholder="작품명, 공연장, 장르 검색">
         <select class="field admin-type-select" id="adminWorkType"><option value="all" ${adminWorkType==='all'?'selected':''}>전체</option><option value="show" ${adminWorkType==='show'?'selected':''}>공연</option><option value="movie" ${adminWorkType==='movie'?'selected':''}>영화</option></select>
         <button class="btn btn-purple" type="submit">검색</button></form>
         <p class="panel-note">찜·예매 수는 내 계정 데이터 기준입니다. 작품 기본 정보는 데이터 파일로 관리됩니다.</p>
@@ -12763,7 +12767,7 @@
     return `<section class="panel admin-panel"><div class="panel-head"><h2>관리자 권한 관리</h2><span class="count">관리자 ${adminAccounts.length}명</span></div>
       <p class="panel-note">최종 관리자만 관리자 권한을 부여·회수할 수 있습니다. 부여받은 관리자는 검토·문의 답변 등 일반 관리 기능을 사용할 수 있지만, 데이터·설정은 최종 관리자만 사용할 수 있습니다.</p>
       <form method="post" class="admin-search" id="adminGrantForm">
-        <input class="field" id="adminGrantEmail" type="email" placeholder="회원 이메일" autocomplete="off" required>
+        <input class="field" id="adminGrantEmail" type="email" placeholder="회원 이메일" maxlength="254" autocomplete="off" required>
         <button class="btn btn-purple" type="submit">관리자 권한 부여</button>
       </form>
       <div class="admin-role-list">${adminAccounts.length ? adminAccounts.map(a => {
@@ -12800,23 +12804,23 @@
     return `<form method="post" class="admin-edit-form" id="adminActorEditForm" data-id="${esc(a.id)}">
       <div class="panel-head"><h3>${esc(a.name)} 배우 수정</h3><button class="btn btn-small btn-ghost" type="button" id="adminEditCancel">닫기</button></div>
       <div class="admin-edit-grid">
-        <label class="form-field"><span>이름</span><input class="field" id="admName" value="${esc(a.name)}" required></label>
+        <label class="form-field"><span>이름</span><input class="field" id="admName" value="${esc(a.name)}" maxlength="100" required></label>
         <label class="form-field"><span>성별</span><select class="field" id="admGender"><option value="" ${!a.gender?'selected':''}>선택 안 함</option><option value="male" ${a.gender==='male'?'selected':''}>남자 배우</option><option value="female" ${a.gender==='female'?'selected':''}>여자 배우</option></select></label>
         <label class="form-field"><span>배우 구분</span><select class="field" id="admActorType">${Object.entries(ACTOR_TYPES).map(([v,l]) => `<option value="${v}" ${actorTypeOf(a)===v?'selected':''}>${l}</option>`).join('')}</select></label>
-        <label class="form-field"><span>활동 분야</span><input class="field" id="admRole" value="${esc(a.role || '')}"></label>
-        <label class="form-field adm-student-field" ${isStudentActor(a)?'':'hidden'}><span>학교명</span><input class="field" id="admSchool" value="${esc(a.school || '')}"></label>
-        <label class="form-field adm-student-field" ${isStudentActor(a)?'':'hidden'}><span>학과</span><input class="field" id="admDepartment" value="${esc(a.department || '')}"></label>
+        <label class="form-field"><span>활동 분야</span><input class="field" id="admRole" value="${esc(a.role || '')}" maxlength="100"></label>
+        <label class="form-field adm-student-field" ${isStudentActor(a)?'':'hidden'}><span>학교명</span><input class="field" id="admSchool" value="${esc(a.school || '')}" maxlength="100"></label>
+        <label class="form-field adm-student-field" ${isStudentActor(a)?'':'hidden'}><span>학과</span><input class="field" id="admDepartment" value="${esc(a.department || '')}" maxlength="100"></label>
         <label class="form-field adm-student-field" ${isStudentActor(a)?'':'hidden'}><span>학년</span><select class="field" id="admGrade">${['','1학년','2학년','3학년','4학년','5학년 이상','휴학 중','졸업 예정'].map(g => `<option value="${g}" ${(a.grade||'')===g?'selected':''}>${g || '선택 안 함'}</option>`).join('')}</select></label>
-        <label class="form-field"><span>소속사</span><input class="field" id="admAgency" value="${esc(a.agency || '')}"></label>
-        <label class="form-field"><span>출생</span><input class="field" id="admBirth" value="${esc(a.birth || '')}"></label>
-        <label class="form-field"><span>데뷔</span><input class="field" id="admDebut" value="${esc(a.debut || '')}"></label>
-        <label class="form-field"><span>학력</span><input class="field" id="admEducation" value="${esc(a.education || '')}"></label>
-        <label class="form-field"><span>신체</span><input class="field" id="admBody" value="${esc(a.body || '')}"></label>
+        <label class="form-field"><span>소속사</span><input class="field" id="admAgency" value="${esc(a.agency || '')}" maxlength="100"></label>
+        <label class="form-field"><span>출생</span><input class="field" id="admBirth" value="${esc(a.birth || '')}" maxlength="50"></label>
+        <label class="form-field"><span>데뷔</span><input class="field" id="admDebut" value="${esc(a.debut || '')}" maxlength="200"></label>
+        <label class="form-field"><span>학력</span><input class="field" id="admEducation" value="${esc(a.education || '')}" maxlength="200"></label>
+        <label class="form-field"><span>신체</span><input class="field" id="admBody" value="${esc(a.body || '')}" maxlength="100"></label>
         <label class="form-field"><span>공개 상태</span><select class="field" id="admStatus">${[['pending','검토 중'],['approved','승인됨'],['rejected','반려됨']].map(([v,l]) => `<option value="${v}" ${actorStatus(a)===v?'selected':''}>${l}</option>`).join('')}</select></label>
-        <label class="form-field"><span>반려 사유</span><input class="field" id="admRejectionReason" value="${esc(a.rejectionReason || '')}"></label>
+        <label class="form-field"><span>반려 사유</span><input class="field" id="admRejectionReason" value="${esc(a.rejectionReason || '')}" maxlength="500"></label>
       </div>
-      <label class="form-field"><span>소개글</span><textarea class="field" id="admDesc">${esc(a.desc || '')}</textarea></label>
-      <label class="form-field"><span>대표작 (한 줄에 연도 | 작품명 | 배역)</span><textarea class="field" id="admWorks">${esc(worksText)}</textarea></label>
+      <label class="form-field"><span>소개글</span><textarea class="field" id="admDesc" maxlength="2000">${esc(a.desc || '')}</textarea></label>
+      <label class="form-field"><span>대표작 (한 줄에 연도 | 작품명 | 배역)</span><textarea class="field" id="admWorks" maxlength="10000">${esc(worksText)}</textarea></label>
       <label class="form-field"><span>사진 경로 또는 데이터 URL</span><input class="field" id="admImage" value="${esc(a.image || '')}"></label>
       <div class="complete-actions"><button class="btn btn-purple" type="submit">수정 저장</button></div>
     </form>`;
