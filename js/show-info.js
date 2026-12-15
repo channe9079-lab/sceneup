@@ -4556,6 +4556,7 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "jangsutang-fairy-2027": {
+  "gallery": [{"src": "assets/gallery-jangsutang-fairy-2027-1.jpg", "caption": "2023년 서울숲 시즌 공연 시작 전, 하늘 배경과 덕지의 방이 보이는 무대 전경이에요."}, {"src": "assets/gallery-jangsutang-fairy-2027-2.jpg", "caption": "2023년 서울숲 시즌 커튼콜에서 냉탕 세트 앞에 선녀님과 배우들이 인사하고 있어요."}, {"src": "assets/gallery-jangsutang-fairy-2027-3.jpg", "caption": "2023년 서울숲 시즌 무대 한편, 목욕탕 매점 세트와 선녀님 인형이 놓여 있어요."}],
   "ticketOpen": "티켓 오픈 2026년 12월 15일(화) 오후 2시 (NOL 티켓)"
  },
  "jekyll-and-hyde-2021": {
@@ -11160,5 +11161,8 @@ window.SCENEUP_SHOW_INFO = {
  },
  "closer-2026-yes24stage": {
   "gallery": [{"src": "assets/gallery-closer-2026-yes24stage-1.jpg", "caption": "2024년 시즌 공연에서 앨리스가 무릎의 상처를 드러낸 채 미소 짓는 장면이다."}, {"src": "assets/gallery-closer-2026-yes24stage-2.jpg", "caption": "2024년 시즌 공연에서 베레모를 쓴 앨리스가 허리에 손을 얹고 놀란 표정을 짓는 장면이다."}, {"src": "assets/gallery-closer-2026-yes24stage-3.jpg", "caption": "2024년 시즌 공연에서 앨리스가 자신의 대형 사진 액자 옆에 서서 올려다보는 장면이다."}]
+ },
+ "shadow-2027": {
+  "gallery": [{"src": "assets/gallery-shadow-2027-1.jpg", "caption": "2027년 재연 페어 프로필에서 한 배우가 쓰러진 상대에게 몸을 기울인 채 마주 보고 있어요."}, {"src": "assets/gallery-shadow-2027-2.jpg", "caption": "2027년 재연 페어 프로필에서 김찬호와 진호가 강한 명암 조명 아래 나란히 담겼어요."}, {"src": "assets/gallery-shadow-2027-3.jpg", "caption": "2027년 재연 페어 프로필에서 백형훈과 조용휘가 긴 코트 차림으로 서 있어요."}]
  }
 };

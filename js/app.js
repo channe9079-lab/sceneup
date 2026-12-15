@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612154900';
+  const SCENEUP_BUILD = '202612155000';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -3547,35 +3547,81 @@
       <h3 class="taste-step">좋아하는 장르</h3>
       <div class="chips taste-genre-chips">${DATA.genres.map(g => `<button type="button" class="chip ${picked.genres.has(g.id) ? 'active' : ''}" data-taste-genre="${esc(g.id)}" aria-pressed="${picked.genres.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>
       <h3 class="taste-step">좋아하는 작품 <span id="tasteWorkCount"></span></h3>
-      <div class="taste-work-grid">${works.map(w => `
-        <button type="button" class="taste-work ${picked.works.has(w.id) ? 'picked' : ''}" data-taste-work="${esc(w.id)}" aria-pressed="${picked.works.has(w.id)}">
-          ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : `<span class="taste-work-fallback" style="${posterStyle(w)}">${esc(w.title)}</span>`}
-          <span class="taste-work-title">${esc(w.title)}</span>
-          <span class="taste-work-sub">${esc(w.type)} · ${esc(genreById(w.genre).name)}</span>
-          <i class="taste-check">✓</i>
-        </button>`).join('')}</div>
+      <input class="field taste-actor-search" id="tasteWorkSearch" type="search" placeholder="작품 이름 검색" autocomplete="off">
+      <div class="taste-work-grid" id="tasteWorkGrid"></div>
+      <button class="btn btn-ghost taste-work-more" type="button" id="tasteWorkMore" hidden></button>
       <h3 class="taste-step">좋아하는 배우</h3>
       <input class="field taste-actor-search" id="tasteActorSearch" type="search" placeholder="배우 이름 검색" autocomplete="off">
       <div class="taste-actor-grid" id="tasteActorGrid">${actorPickHTML(popularActors)}</div>
     </div>
     <div class="taste-actions">
-      <button class="btn btn-ghost" type="button" id="tasteSkipBtn">'건너뛰기'</button>
+      <button class="btn btn-ghost" type="button" id="tasteSkipBtn">건너뛰기</button>
       <button class="btn btn-purple" type="button" id="tasteDoneBtn">${options.signupStep ? '취향 저장하고 계속하기' : '취향 저장하고 추천 보기'}</button>
     </div>`;
     const syncCount = () => {
       const el = $('#tasteWorkCount', overlay);
       if (el) el.textContent = `· ${picked.works.size}개 선택${picked.works.size < 3 ? ' (3개 이상 권장)' : ''}`;
     };
-    const bindPick = (selector, set, key) => $$(selector, overlay).forEach(btn => btn.addEventListener('click', () => {
-      const id = btn.dataset[key];
-      if (set.has(id)) set.delete(id); else set.add(id);
-      btn.classList.toggle('picked', set.has(id));
-      btn.classList.toggle('active', set.has(id));
-      btn.setAttribute('aria-pressed', String(set.has(id)));
-      syncCount();
-    }));
+    const bindPick = (selector, set, key) => $$(selector, overlay).forEach(btn => {
+      // 이어 붙인 작품 카드만 새로 묶습니다. 이미 묶인 카드에 리스너가
+      // 겹치면 한 번 눌러도 두 번 토글돼 선택이 안 바뀐 것처럼 보입니다.
+      if (btn.dataset.pickBound) return;
+      btn.dataset.pickBound = '1';
+      btn.addEventListener('click', () => {
+        const id = btn.dataset[key];
+        if (set.has(id)) set.delete(id); else set.add(id);
+        btn.classList.toggle('picked', set.has(id));
+        btn.classList.toggle('active', set.has(id));
+        btn.setAttribute('aria-pressed', String(set.has(id)));
+        syncCount();
+      });
+    });
     bindPick('[data-taste-genre]', picked.genres, 'tasteGenre');
-    bindPick('[data-taste-work]', picked.works, 'tasteWork');
+    // 작품이 2천 편이 넘어 전부 그리면 취향 화면을 열 때 카드·이미지가
+    // 한꺼번에 생겨 스크롤이 끊겼습니다. 이미 고른 작품을 앞에 두고
+    // 60개씩만 그리며, 나머지는 검색하거나 '더 보기'로 이어 붙입니다.
+    const TASTE_WORK_PAGE = 60;
+    const orderedWorks = [
+      ...works.filter(w => picked.works.has(w.id)),
+      ...works.filter(w => !picked.works.has(w.id))
+    ];
+    let tasteWorkPool = orderedWorks;
+    let tasteWorkShown = 0;
+    const workPickHTML = (w, isNew) => `
+        <button type="button" class="taste-work ${isNew ? 'taste-work-new ' : ''}${picked.works.has(w.id) ? 'picked' : ''}" data-taste-work="${esc(w.id)}" aria-pressed="${picked.works.has(w.id)}">
+          ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : `<span class="taste-work-fallback" style="${posterStyle(w)}">${esc(w.title)}</span>`}
+          <span class="taste-work-title">${esc(w.title)}</span>
+          <span class="taste-work-sub">${esc(w.type)} · ${esc(genreById(w.genre).name)}</span>
+          <i class="taste-check">✓</i>
+        </button>`;
+    const renderTasteWorks = (append = false) => {
+      const grid = $('#tasteWorkGrid', overlay);
+      const moreBtn = $('#tasteWorkMore', overlay);
+      if (!grid) return;
+      if (!append) { tasteWorkShown = 0; grid.innerHTML = ''; }
+      const next = tasteWorkPool.slice(tasteWorkShown, tasteWorkShown + TASTE_WORK_PAGE);
+      if (next.length) {
+        grid.insertAdjacentHTML('beforeend', next.map(w => workPickHTML(w, append)).join(''));
+        tasteWorkShown += next.length;
+        bindPick('[data-taste-work]', picked.works, 'tasteWork');
+      } else if (!append) {
+        grid.innerHTML = '<p class="muted taste-work-empty">검색 결과가 없습니다.</p>';
+      }
+      if (moreBtn) {
+        moreBtn.hidden = tasteWorkShown >= tasteWorkPool.length;
+        moreBtn.textContent = `작품 더 보기 · ${tasteWorkShown} / ${tasteWorkPool.length}개`;
+      }
+    };
+    renderTasteWorks();
+    $('#tasteWorkMore', overlay)?.addEventListener('click', () => renderTasteWorks(true));
+    $('#tasteWorkSearch', overlay)?.addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      tasteWorkPool = q
+        ? orderedWorks.filter(w => [w.title, w.subtitle || '', w.type, genreById(w.genre).name]
+            .join(' ').toLowerCase().includes(q))
+        : orderedWorks;
+      renderTasteWorks();
+    });
     const bindActors = () => bindPick('[data-taste-actor]', picked.actors, 'tasteActor');
     bindActors();
     $('#tasteActorSearch', overlay)?.addEventListener('input', e => {
