@@ -4628,3 +4628,72 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s}
 /* 입력 칸 포커스 링도 그림자 전환 없이 바로 보이게 (반응이 더 빠릿해집니다) */
 .field{transition:border-color .25s,background .25s}
+
+/* ============================================================
+   스크롤 점프·체이닝 마감 (2026-12-15)
+   오버레이·스플래시·라이트박스가 열리면 html 스크롤이 잠기며
+   스크롤바가 사라져, 본문과 고정 헤더가 스크롤바 폭만큼
+   옆으로 밀렸다가 닫을 때 되돌아오는 점프가 있었습니다.
+   스크롤바 자리를 항상 예약해 두면 잠겨도 폭이 그대로입니다.
+   (스크롤바가 겹쳐 뜨는 모바일·맥에서는 아무 변화 없음)
+   ============================================================ */
+html{scrollbar-gutter:stable;background:var(--theme)}
+/* 내부 스크롤 영역 끝에서 뒤 페이지가 끌려가지 않게 (채팅·약관·상세) */
+.social-chat-messages,.auth-card,.terms-body,.detail-copy{
+  overscroll-behavior:contain}
+/* 종류 타일도 지난 호버 그림자 마감에서 빠져 있어 함께 정리:
+   그림자는 즉시, 움직임·테두리·배경만 부드럽게 */
+.home-type-tile{
+  transition:transform .55s var(--ease-out),border-color .4s var(--ease-soft),
+    background .4s var(--ease-soft)}
+
+/* ============================================================
+   한국어 타이포 줄바꿈 마감 (2026-12-15)
+   기본값에서는 한글이 음절 단위로 아무 데서나 끊겨, 제목과
+   본문이 단어 중간에서 줄바꿈됐습니다. 단어 단위로 끊되,
+   긴 영문 제목·주소처럼 어쩔 수 없을 때만 넘침을 막습니다.
+   기존에 overflow-wrap:anywhere로 따로 보호한 좁은 카드·
+   이메일 등은 그 규칙이 그대로 우선합니다.
+   ============================================================ */
+body{word-break:keep-all;overflow-wrap:break-word}
+/* 큰 제목은 두 줄 길이를 고르게 맞춰 마지막 줄에 한 단어만
+   남는 어색함을 줄입니다 (지원 안 하는 브라우저는 무시) */
+h1,h2,.section-head h2,.recommend-banner h2{text-wrap:balance}
+/* 설명 문단은 마지막 줄 고아 단어를 피하게 다듬습니다 */
+.lead,.section-sub,.recommend-banner p,.about-cta p,
+.genre-intro .lead,.actor-stage .lead{text-wrap:pretty}
+
+/* ============================================================
+   눌림 피드백 마감 (2026-12-15)
+   터치 기기에서는 호버 떠오름을 꺼 두어서, 카드를 눌러도
+   화면이 열릴 때까지 아무 반응이 없어 먹통처럼 느껴졌습니다.
+   누르는 순간만 빠르게 살짝 들어가고(전환 시간 단축),
+   손을 떼면 원래의 긴 전환으로 부드럽게 돌아옵니다.
+   가로 드래그 중에는 카드 pointer-events가 꺼져 있어
+   끌기 동작과 겹치지 않습니다.
+   ============================================================ */
+/* 큰 카드: 살짝 눌리는 정도만, 넓은 카드는 더 얕게 */
+.show-card:active,.genre-tile:active,.today-item:active{
+  transform:scale(.982);transition-duration:.14s}
+.community-card:active{transform:scale(.992);transition-duration:.14s}
+/* 배우 카드·스트립: 사진 테두리만 눌려 이름 글자는 흔들리지 않게 */
+.actor-cell:active .ring{transform:scale(.968);transition-duration:.14s}
+.strip-actor:active img{transform:scale(.95);transition-duration:.14s}
+/* 줄 형태 버튼은 크기 대신 배경이 눌린 느낌을 줍니다 */
+.work-item-link:active{
+  background:rgba(255,255,255,.09);transition-duration:.1s}
+/* 작은 선택 버튼들: 칩과 같은 눌림 감각으로 통일 */
+.genre-side button:active,.segmented button:active,
+.admin-tabs button:active,.community-chip:active,
+.community-tag:active,.keyword-list button:active{
+  transform:scale(.96);transition-duration:.12s}
+.main-nav a:active{color:#fff}
+.genre-row-more:active{color:#fff}
+@media (prefers-reduced-motion:reduce){
+  .show-card:active,.genre-tile:active,.today-item:active,
+  .community-card:active,.actor-cell:active .ring,
+  .strip-actor:active img,.genre-side button:active,
+  .segmented button:active,.admin-tabs button:active,
+  .community-chip:active,.community-tag:active,
+  .keyword-list button:active{transform:none}
+}
