@@ -12022,5 +12022,101 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-jamaica-health-club-2018-3.jpg"
    }
   ]
+ },
+ "night-on-galactic-railroad-2022": {
+  "gallery": [
+   {
+    "caption": "별빛이 쏟아지는 무대에서 무릎을 꿇고 마주 앉은 조반니와 캄파넬라가 손을 맞잡는 장면이에요.",
+    "src": "assets/gallery-night-on-galactic-railroad-2022-1.jpg"
+   },
+   {
+    "caption": "앉은 배우 앞에서 긴 코트 차림의 배우가 몸을 크게 기울이며 연기하는 장면이에요.",
+    "src": "assets/gallery-night-on-galactic-railroad-2022-2.jpg"
+   },
+   {
+    "caption": "푸른 은하 영상 앞에서 두 배우가 상자 위에 올라 팔을 활짝 펼치는 장면이에요.",
+    "src": "assets/gallery-night-on-galactic-railroad-2022-3.jpg"
+   }
+  ]
+ },
+ "park-yeol-2021": {
+  "gallery": [
+   {
+    "caption": "2025년 국립아시아문화전당 공연 시즌, 후미코가 목조 가옥 세트 앞에서 팔을 뻗으며 연기하는 장면이에요.",
+    "src": "assets/gallery-park-yeol-2021-1.jpg"
+   },
+   {
+    "caption": "2025년 국립아시아문화전당 공연 시즌, 박열이 앉아 편지를 펼쳐 읽는 장면이에요.",
+    "src": "assets/gallery-park-yeol-2021-2.jpg"
+   },
+   {
+    "caption": "2025년 국립아시아문화전당 공연 시즌, 책을 든 박열이 푸른 창살 세트 앞에서 정면을 바라보는 장면이에요.",
+    "src": "assets/gallery-park-yeol-2021-3.jpg"
+   }
+  ]
+ },
+ "robin-2020": {
+  "gallery": [
+   {
+    "caption": "생일 케이크를 든 로빈을 향해 루나와 레온이 팔을 뻗는 장면이에요.",
+    "src": "assets/gallery-robin-2020-1.jpg"
+   },
+   {
+    "caption": "루나와 레온이 벙커 계단 앞에서 손을 잡고 마주 웃는 장면이에요.",
+    "src": "assets/gallery-robin-2020-2.jpg"
+   },
+   {
+    "caption": "2025~2026 삼연 시즌, 로빈이 레온의 어깨에 손을 얹고 마주 보는 장면이에요.",
+    "src": "assets/gallery-robin-2020-3.jpg"
+   }
+  ]
+ },
+ "hwajeonga-2020-myeongdong": {
+  "gallery": [
+   {
+    "caption": "대청마루에 둘러앉은 여인들 앞에서 한 여인이 책을 높이 들고 읽어 주는 장면이에요.",
+    "src": "assets/gallery-hwajeonga-2020-myeongdong-1.jpg"
+   },
+   {
+    "caption": "한복 차림의 여인들이 마루에 앉아 찻상 곁에서 웃으며 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-hwajeonga-2020-myeongdong-2.jpg"
+   },
+   {
+    "caption": "아홉 여인이 버드나무 가지 아래 나란히 서서 손을 흔들며 인사하는 장면이에요.",
+    "src": "assets/gallery-hwajeonga-2020-myeongdong-3.jpg"
+   }
+  ]
+ },
+ "oslo-2018-myeongdong": {
+  "gallery": [
+   {
+    "caption": "티에유가 이스라엘과 팔레스타인 대표들 사이에서 손을 내밀며 비밀회담을 중재하는 장면이에요.",
+    "src": "assets/gallery-oslo-2018-myeongdong-1.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 소파에 둘러앉은 협상 대표들이 술잔을 들고 농담을 주고받는 장면이에요.",
+    "src": "assets/gallery-oslo-2018-myeongdong-2.jpg"
+   },
+   {
+    "caption": "티에유와 모나가 각자 전화 수화기를 들고 긴장한 표정으로 통화를 듣는 장면이에요.",
+    "src": "assets/gallery-oslo-2018-myeongdong-3.jpg"
+   }
+  ]
+ },
+ "sweat-2021-myeongdong": {
+  "gallery": [
+   {
+    "caption": "바에 모인 노동자들이 작업복 차림으로 서로를 마주 보며 갈등이 터지는 장면이에요.",
+    "src": "assets/gallery-sweat-2021-myeongdong-1.jpg"
+   },
+   {
+    "caption": "바텐더 스탠이 술병이 늘어선 바 앞에서 손짓하며 이야기하는 장면이에요.",
+    "src": "assets/gallery-sweat-2021-myeongdong-2.jpg"
+   },
+   {
+    "caption": "한 남자가 탁자 아래 바닥에 주저앉아 천을 움켜쥐고 다른 남자를 올려다보는 장면이에요.",
+    "src": "assets/gallery-sweat-2021-myeongdong-3.jpg"
+   }
+  ]
  }
 };
