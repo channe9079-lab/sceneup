@@ -5113,3 +5113,15 @@ img{color:transparent}
   .genre-row-load-more:hover,.genre-row-load-more:active{transform:none}
   .show-card-new{animation:none}
 }
+
+/* ============================================================
+   홈 히어로 화면 밖 정지 마감 (2026-12-15)
+   히어로를 지나 아래 목록을 보는 동안에도 배경 드리프트와
+   자동 전환이 계속 돌면 스크롤이 미세하게 끊길 수 있어,
+   화면 밖에서는 움직임을 멈추고 다시 보일 때 이어 갑니다.
+   자동 전환 자체도 화면 밖·모션 줄이기 설정에서는 멈춥니다
+   (js/app.js renderHeroSlider).
+   ============================================================ */
+.hero-slider.hero-offscreen .hero-slide.active .hero-bg,
+.hero-slider.hero-offscreen .hero-slide.active .hero-content>*{
+  animation-play-state:paused}
