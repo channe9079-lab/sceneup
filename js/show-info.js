@@ -12708,5 +12708,101 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-sunny-ten-2025-3.jpg"
    }
   ]
+ },
+ "burn-the-witch-2025": {
+  "gallery": [
+   {
+    "caption": "검은 레이스 의상의 마녀 마마가 무대 조명 아래 엄지를 치켜든 장면이에요.",
+    "src": "assets/gallery-burn-the-witch-2025-1.jpg"
+   },
+   {
+    "caption": "‘하수인 근로 계약서’ 배너 아래 한 배우가 서서 종이를 들고 다른 배우가 무대 가장자리에 앉은 장면이에요.",
+    "src": "assets/gallery-burn-the-witch-2025-2.jpg"
+   },
+   {
+    "caption": "분홍 리본을 단 밝은 의상의 러브가 보라색 조명 아래 옆모습으로 서 있는 장면이에요.",
+    "src": "assets/gallery-burn-the-witch-2025-3.jpg"
+   }
+  ]
+ },
+ "true-story-2025": {
+  "gallery": [
+   {
+    "caption": "아가일 조끼를 입은 마일로 주니어가 마이크를 높이 들고 환하게 웃는 장면이에요.",
+    "src": "assets/gallery-true-story-2025-1.jpg"
+   },
+   {
+    "caption": "선글라스와 반짝이는 재킷을 입은 체이스가 보라색 조명 아래 마이크 앞에서 노래하는 장면이에요.",
+    "src": "assets/gallery-true-story-2025-2.jpg"
+   },
+   {
+    "caption": "검은 옷을 입은 체이스가 무대 위에서 선글라스를 벗어 손에 든 장면이에요.",
+    "src": "assets/gallery-true-story-2025-3.jpg"
+   }
+  ]
+ },
+ "mafia-game-2025": {
+  "gallery": [
+   {
+    "caption": "캠핑장 무대 앞쪽 두 배우가 놀란 표정으로 입을 가리고 뒤쪽 배우가 기타를 치는 장면이에요.",
+    "src": "assets/gallery-mafia-game-2025-1.jpg"
+   },
+   {
+    "caption": "네 배우가 캠핑 테이블 주변에 앉아 기타 연주에 맞춰 웃으며 박자를 타는 장면이에요.",
+    "src": "assets/gallery-mafia-game-2025-2.jpg"
+   },
+   {
+    "caption": "선글라스를 쓴 배우가 하모니카를 불고 뒤쪽 배우가 기타를 치는 장면이에요.",
+    "src": "assets/gallery-mafia-game-2025-3.jpg"
+   }
+  ]
+ },
+ "mad-hatter-2025": {
+  "gallery": [
+   {
+    "caption": "노아와 조슬린이 마주 보며 웃는 장면이에요.",
+    "src": "assets/gallery-mad-hatter-2025-1.jpg"
+   },
+   {
+    "caption": "찻잔이 놓인 공장 무대에서 두 소년이 몸을 낮춰 긴장하는 장면이에요.",
+    "src": "assets/gallery-mad-hatter-2025-2.jpg"
+   },
+   {
+    "caption": "노란 모자를 쓴 노아가 조슬린의 손을 잡고 마주 보는 장면이에요.",
+    "src": "assets/gallery-mad-hatter-2025-3.jpg"
+   }
+  ]
+ },
+ "midnight-choice-2026": {
+  "gallery": [
+   {
+    "caption": "2026년 초 시즌 공연에서 비지터가 종이를 들고 부부를 압박하는 장면이에요.",
+    "src": "assets/gallery-midnight-choice-2026-1.jpg"
+   },
+   {
+    "caption": "2026년 초 시즌 공연에서 액터뮤지션들이 악기를 들고 함께 노래하는 장면이에요.",
+    "src": "assets/gallery-midnight-choice-2026-2.jpg"
+   },
+   {
+    "caption": "2026년 초 시즌 공연에서 가죽 소파를 사이에 두고 두 인물이 대치하는 장면이에요.",
+    "src": "assets/gallery-midnight-choice-2026-3.jpg"
+   }
+  ]
+ },
+ "park-yeol-2026-dream4": {
+  "gallery": [
+   {
+    "caption": "2025년 공연에서 박열이 무대 위에 앉아 편지를 읽는 장면이에요.",
+    "src": "assets/gallery-park-yeol-2026-dream4-1.jpg"
+   },
+   {
+    "caption": "2025년 공연에서 푸른 창호를 배경으로 책을 든 인물이 서 있는 장면이에요.",
+    "src": "assets/gallery-park-yeol-2026-dream4-2.jpg"
+   },
+   {
+    "caption": "2025년 공연의 목조 가옥 무대를 객석에서 바라본 장면이에요.",
+    "src": "assets/gallery-park-yeol-2026-dream4-3.jpg"
+   }
+  ]
  }
 };
