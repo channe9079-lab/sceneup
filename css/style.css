@@ -5208,3 +5208,18 @@ html{scrollbar-gutter:stable}
 @media (prefers-reduced-motion:reduce){
   .social-msg.chat-msg-new{animation:none}
 }
+
+/* ============================================================
+   그룹 채팅 새 메시지 이어 붙이기 마감 (2026-12-16)
+   3초 폴링으로 새 메시지가 올 때마다 대화 전체를 다시 그리던
+   것을, 읽던 자리와 선택한 글자는 그대로 두고 새 줄만 뒤에
+   붙이는 방식으로 바꿨습니다 (js/app.js paintGroupChat).
+   이전 메시지 더 보기는 옛 줄만 앞에 붙입니다. 새로 붙은
+   줄만 살짝 떠오르며 나타나 어디부터가 새 메시지인지 눈이
+   따라갈 수 있게 하고, 움직임은 transform·opacity만 씁니다.
+   모션 줄이기 설정에서는 애니메이션 없이 바로 보입니다.
+   ============================================================ */
+.group-chat-row.chat-msg-new{animation:chatMsgIn .38s var(--ease-out,ease) both}
+@media (prefers-reduced-motion:reduce){
+  .group-chat-row.chat-msg-new{animation:none}
+}
