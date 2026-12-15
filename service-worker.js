@@ -14,7 +14,9 @@
 // v6: 이미지 캐시 키에 쿼리가 붙어 남아 있을 수 있어 전부 비운다.
 // v7: 페이지 이동이 아닌 요청(JS/CSS 등)도 쿼리 붙은 주소가 캐시 키로
 //     남아 있을 수 있어 전부 비운다.
-var CACHE = 'sceneup-v7';
+// v8: 커뮤니티(1:1 채팅·그룹 포함) 껍데기가 옛 캐시에 남아 있을 수 있어
+//     전부 비우고, 이후로는 개인 페이지와 같이 캐시에 남기지 않는다.
+var CACHE = 'sceneup-v8';
 var OFFLINE_URL = '/offline.html';
 var PRECACHE = [OFFLINE_URL, '/index.html', '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png'];
 
@@ -130,7 +132,7 @@ self.addEventListener('fetch', function (event) {
   var bypassCacheStore = url.searchParams.has('cb') || url.searchParams.has('refresh');
   // 개인·계정 페이지 껍데기는 캐시에 남기지 않는다(같은 기기 다음 사용자에게
   // 오프라인 폴백으로라도 이전 화면이 열리지 않게).
-  var isPrivatePage = /^\/(?:admin|mypage|edit-account|edit-profile|producer|audition|register|upload)\.html$/.test(url.pathname);
+  var isPrivatePage = /^\/(?:admin|mypage|edit-account|edit-profile|producer|audition|register|upload|community)\.html$/.test(url.pathname);
   // 모든 요청은 쿼리(검색어 등 개인 입력이 섞일 수 있음)를 떼고 경로만
   // 캐시 키로 쓴다. 주소 원문이 Cache Storage에 남지 않게 하기 위함이다.
   // 온라인에서는 항상 네트워크 최신 응답이 먼저이므로, 쿼리 변형이

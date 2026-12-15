@@ -61,7 +61,7 @@
           "value": "noindex, nofollow"
         }
       ],
-      "source": "/(admin|mypage|edit-account|edit-profile|producer|audition|register|upload).html"
+      "source": "/(admin|mypage|edit-account|edit-profile|producer|audition|register|upload|community).html"
     }
   ]
 }
