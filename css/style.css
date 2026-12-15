@@ -4814,3 +4814,21 @@ input,select,textarea{
    딱 붙어 잘려 보이지 않게 안쪽 여백을 둡니다 */
 .community-chips,.segmented{
   overscroll-behavior-x:contain;scroll-padding-inline:8px}
+
+/* ============================================================
+   숫자 정렬 마감 (2026-12-15)
+   기본 숫자 폭이 제각각이라, 개수가 바뀌는 카운트·통계·가격·
+   날짜가 갱신될 때마다 글자 폭이 흔들리고 표의 숫자 열이
+   어긋나 보였습니다. 숫자가 주인공인 자리만 고정폭 숫자로
+   바꿔, 값이 바뀌어도 자리가 흔들리지 않고 열이 한 축으로
+   정렬되게 합니다. 본문 문장 속 숫자는 그대로 둡니다.
+   ============================================================ */
+.about-stat,.actor-count,.genre-row-count,.home-type-count,
+.admin-stat-card,.analytics-stat-grid,.ai-stat-grid,
+.donation-stat-grid,.donation-summary-total,.community-counts,
+.comment-count,.actor-gallery-count,.count,
+.price,.price-table,.rank-badge,.popular-rank,
+.ticket-field strong,.passport-stamp-meta,.passport-cover-meta,
+.show-meta,.casting-meta,.comment-date,.community-time,
+.inquiry-date,.donation-date,time{
+  font-variant-numeric:tabular-nums}
