@@ -5456,3 +5456,18 @@ select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
   .ai-actor-card img,.community-linked-card img,
   .result-item .r-thumb,.result-item .r-poster{opacity:1}
 }
+
+/* ============================================================
+   댓글 입력 칸 자동 높이 마감 (2026-12-16)
+   작품·커뮤니티·그룹 댓글 칸은 세 줄 높이로 고정돼 있어,
+   길게 쓰면 작은 칸 안에서만 스크롤돼 앞부분이 보이지
+   않았습니다. 지원하는 브라우저에서는 쓴 만큼 칸이 자라
+   전체가 보이고, 화면의 40%를 넘으면 그때부터 칸 안에서
+   스크롤됩니다. 지원하지 않는 브라우저는 지금 모습 그대로
+   입니다. 자동 높이가 켜진 곳에서는 수동 크기 조절 손잡이를
+   숨겨, 늘어난 높이와 손잡이가 서로 싸우지 않게 합니다.
+   ============================================================ */
+@supports (field-sizing:content){
+  .comment-input{field-sizing:content;resize:none;
+    max-height:min(320px,40dvh);overflow-y:auto}
+}
