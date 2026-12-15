@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="씬업 scene up | 뮤지컬·연극·영화와 배우를 연결하는 공연 플랫폼">
   <meta name="twitter:description" content="씬업(scene up)은 뮤지컬, 연극, 영화 공연 정보와 한국 배우 프로필, 취향 맞춤 추천, 관람 기록과 후기를 한곳에서 만나는 공연 플랫폼입니다.">
   <meta name="twitter:image" content="https://sceneup.kro.kr/assets/og-sceneup.jpg">
-  <meta name="sceneup-build" content="202612151100">
+  <meta name="sceneup-build" content="202612151200">
   <meta name="theme-color" content="#0b0b12">
   <!-- /SEO -->
   <script type="application/ld+json">
@@ -51,7 +51,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=202612151100">
+  <link rel="stylesheet" href="css/style.css?v=202612151200">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -78,9 +78,37 @@
     <div class="wrap" id="recommendRoot"></div>
   </section>
 
+  <section class="section home-type-section home-reveal-section" style="padding-top:6px;padding-bottom:26px" aria-label="작품 종류별 둘러보기">
+    <div class="wrap">
+      <div class="home-type-tiles">
+        <a class="home-type-tile type-musical" href="#homeMusicals">
+          <span class="home-type-dot" aria-hidden="true"></span>
+          <span class="home-type-name">뮤지컬</span>
+          <span class="home-type-copy">노래와 춤으로 만나는 무대</span>
+          <span class="home-type-count" data-type-count="musical"></span>
+          <span class="home-type-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="home-type-tile type-play" href="#homePlays">
+          <span class="home-type-dot" aria-hidden="true"></span>
+          <span class="home-type-name">연극</span>
+          <span class="home-type-copy">대학로 소극장부터 대극장까지</span>
+          <span class="home-type-count" data-type-count="play"></span>
+          <span class="home-type-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="home-type-tile type-movie" href="#homeMovies">
+          <span class="home-type-dot" aria-hidden="true"></span>
+          <span class="home-type-name">영화</span>
+          <span class="home-type-copy">상영 중·개봉 예정 작품</span>
+          <span class="home-type-count" data-type-count="movie"></span>
+          <span class="home-type-arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section home-reveal-section" style="padding-top:10px">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Today</p><h2>오늘의 공연</h2><p class="section-sub" id="todaySub">지금 예매 중인 공연을 순위별로 만나보세요. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">전체 공연 보기</a></div>
+      <div class="section-head"><div><p class="eyebrow">Today</p><h2>오늘의 공연</h2><p class="section-sub" id="todaySub">지금 예매 중인 뮤지컬과 연극을 순위별로 만나보세요. 카드의 색 배지로 종류를 구분할 수 있어요. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">전체 공연 보기</a></div>
       <div class="today-strip">
         <article class="today-main"><img src="assets/poster-phantom-of-the-opera.jpg" alt="뮤지컬 오페라의 유령"><div class="today-copy"><p class="eyebrow">블루스퀘어 우리은행홀 · 2026.12.18 ~ 2027.02.28</p><h3>오페라의 유령</h3><p>40주년 스페셜 시즌으로 돌아온 앤드루 로이드 웨버의 대표작</p><button class="btn btn-primary btn-small" id="todayMainBtn">상세 보기</button></div></article>
         <div class="today-list" id="todayList"></div>
@@ -96,16 +124,23 @@
     </div>
   </section>
 
-  <section class="section home-reveal-section" style="padding-top:10px">
+  <section class="section home-reveal-section section-type section-type-musical" id="homeMusicals" style="padding-top:10px">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">New Musicals</p><h2>최근 뮤지컬</h2><p class="section-sub" id="recentSub">막 개막했거나 곧 개막하는 뮤지컬을 모았습니다. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">장르별 보기</a></div>
+      <div class="section-head"><div><p class="eyebrow"><span class="type-dot" aria-hidden="true"></span>Musicals</p><h2>최근 뮤지컬</h2><p class="section-sub" id="recentSub">막 개막했거나 곧 개막하는 뮤지컬을 모았습니다. (NOL 티켓 2026.12.13 수집 기준)</p></div><a class="btn btn-ghost btn-small" href="genres.html">장르별 보기</a></div>
       <div class="show-grid" id="recentMusicalGrid"></div>
     </div>
   </section>
 
-  <section class="section home-reveal-section" style="padding-top:10px">
+  <section class="section home-reveal-section section-type section-type-play" id="homePlays" style="padding-top:10px">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">Movies</p><h2>영화</h2><p class="section-sub" id="movieSub">지금 상영 중이거나 12월 개봉 예정인 영화를 모았습니다. (2026.12.13 수집 기준)</p></div></div>
+      <div class="section-head"><div><p class="eyebrow"><span class="type-dot" aria-hidden="true"></span>Plays</p><h2>지금 만나는 연극</h2><p class="section-sub" id="playSub">지금 공연 중인 연극을 모았습니다. 대학로 소극장 작품도 함께 만나보세요.</p></div><a class="btn btn-ghost btn-small" href="genres.html">장르별 보기</a></div>
+      <div class="show-grid" id="playGrid"></div>
+    </div>
+  </section>
+
+  <section class="section home-reveal-section section-type section-type-movie" id="homeMovies" style="padding-top:10px">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow"><span class="type-dot" aria-hidden="true"></span>Movies</p><h2>영화</h2><p class="section-sub" id="movieSub">지금 상영 중이거나 12월 개봉 예정인 영화를 모았습니다. (2026.12.13 수집 기준)</p></div></div>
       <div class="chips" id="movieChips" style="margin-bottom:24px"></div>
       <div class="show-grid" id="movieGrid"></div>
     </div>
@@ -118,8 +153,8 @@
     </div>
   </section>
 </main>
-<script src="js/data.js?v=202612151100" defer></script>
-<script src="js/show-info.js?v=202612151100" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" defer integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script><script src="js/supabase-client.js?v=202612151100" defer></script><script src="js/app.js?v=202612151100" defer></script>
-<script src="js/pwa.js?v=202612151100" defer></script>
+<script src="js/data.js?v=202612151200" defer></script>
+<script src="js/show-info.js?v=202612151200" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" defer integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script><script src="js/supabase-client.js?v=202612151200" defer></script><script src="js/app.js?v=202612151200" defer></script>
+<script src="js/pwa.js?v=202612151200" defer></script>
 </body>
 </html>
