@@ -5125,3 +5125,26 @@ img{color:transparent}
 .hero-slider.hero-offscreen .hero-slide.active .hero-bg,
 .hero-slider.hero-offscreen .hero-slide.active .hero-content>*{
   animation-play-state:paused}
+
+/* ============================================================
+   취향 고르기 작품 목록 마감 (2026-12-15)
+   작품 2천여 편을 한 번에 그리던 것을 60개씩 이어 붙이는
+   방식으로 바꿨습니다 (js/app.js openTastePicker). 더 보기
+   버튼은 카드 그리드와 같은 폭으로 왼쪽 축에 맞추고, 새로
+   붙은 카드만 살짝 떠오르며 나타나 어디부터가 새 작품인지
+   눈이 따라갈 수 있게 합니다. 움직임은 transform·opacity만
+   쓰고, 검색 결과가 없을 때는 안내가 그리드 한 줄을 차지해
+   아래 배우 단계가 갑자기 붙지 않게 합니다.
+   ============================================================ */
+.taste-work-more{width:100%;margin-top:16px;
+  font-variant-numeric:tabular-nums}
+/* .btn의 display가 hidden 속성을 덮으므로 따로 숨깁니다 */
+.taste-work-more[hidden]{display:none}
+.taste-work-empty{grid-column:1/-1;margin:0;padding:8px 0 4px;
+  text-align:left}
+@keyframes tasteWorkIn{from{opacity:0;transform:translate3d(0,14px,0)}
+  to{opacity:1;transform:none}}
+.taste-work-new{animation:tasteWorkIn .5s var(--ease-out,ease) both}
+@media (prefers-reduced-motion:reduce){
+  .taste-work-new{animation:none}
+}
