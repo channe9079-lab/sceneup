@@ -43347,6 +43347,543 @@ window.SCENEUP_DATA = {
       "type": "뮤지컬",
       "venue": "대학로 컬처스페이스 엔유",
       "year": 2012
+    },
+    {
+      "cast": [
+            "강연정",
+            "홍지희",
+            "홍광호",
+            "이준혁",
+            "노희찬",
+            "배두훈"
+      ],
+      "date": "2016.03.10 ~ 2017.02.26",
+      "desc": "서울 달동네에서 살아가는 나영과 몽골 청년 솔롱고의 빨래 이야기.",
+      "genre": "drama",
+      "grade": "",
+      "id": "ppallae-2016-dongyang1",
+      "long": "기존 등록작인 2017년 동양예술극장 시즌, 2025년 유니플렉스 시즌과 별개의 2016년 18차 프로덕션이다. 추민주 작·연출, 민찬홍 작곡으로 2016년 3월 10일부터 2017년 2월 26일까지 대학로 동양예술극장 1관에서 공연됐고, 홍광호가 7년 만에 솔롱고 역으로 복귀한 시즌이다. 포스터는 2016년 3월 기사에 실린 당시 '힐링뮤지컬 빨래' 아트워크로 기간 표기는 없다. 가격·러닝타임·관람등급은 확인되지 않아 비워 두었다.",
+      "poster": "assets/poster-ppallae-2016-dongyang1.jpg",
+      "price": null,
+      "producer": "씨에이치수박",
+      "runtime": "",
+      "subGenre": [
+            "small",
+            "original",
+            "healing",
+            "family"
+      ],
+      "subtitle": "Laundry",
+      "title": "빨래",
+      "type": "뮤지컬",
+      "venue": "대학로 동양예술극장 1관",
+      "year": 2016
+},
+    {
+      "cast": [
+            "진세연",
+            "이윤지",
+            "한초아",
+            "신성록",
+            "최수형",
+            "이동하",
+            "서범석",
+            "배성우",
+            "김영필",
+            "김혜나",
+            "차수연"
+      ],
+      "date": "2013.08.31 ~ 2013.12.01",
+      "desc": "엇갈리는 네 남녀의 사랑과 집착, 소통과 진실을 그린 연극.",
+      "genre": "romance",
+      "grade": "",
+      "id": "closer-2013-artone1",
+      "long": "기존 등록작인 2016년, 2026년 시즌과 별개의 2013년 국내 8연 시즌이다. 영국 극작가 패트릭 마버 원작으로 2013년 8월 31일부터 12월 1일까지 대학로 아트원씨어터 1관에서 공연됐고, 진세연의 연극 데뷔작이다. 포스터에서 '2013.8.31~12.1 대학로 아트원씨어터 1관, 제작 악어컴퍼니' 표기를 확인했다. 가격·러닝타임·관람등급은 확인되지 않아 비워 두었다.",
+      "poster": "assets/poster-closer-2013-artone1.jpg",
+      "price": null,
+      "producer": "악어컴퍼니",
+      "runtime": "",
+      "subGenre": [
+            "small",
+            "licensed",
+            "modern"
+      ],
+      "subtitle": "Closer",
+      "title": "클로저",
+      "type": "연극",
+      "venue": "대학로 아트원씨어터 1관",
+      "year": 2013
+},
+    {
+      "cast": [
+            "강하늘",
+            "송광일",
+            "기세중",
+            "장지후",
+            "원종환",
+            "육현욱",
+            "박규원",
+            "백동현",
+            "최정헌",
+            "윤문선",
+            "한소빈"
+      ],
+      "date": "2019.12.21 ~ 2020.03.01",
+      "desc": "전쟁·사랑·예술 세 광대가 들려주는 한스와 마리의 동화 같은 사랑 이야기.",
+      "genre": "fantasy",
+      "grade": "",
+      "id": "fantasy-fairytale-2019-cottonhall",
+      "long": "기존 등록작인 2013년 시즌과 별개의 2019년 시즌이다. 김동연 작·연출로 2013년 공연 이후 6년 만인 2019년 12월 21일부터 2020년 3월 1일까지 동덕여대 공연예술센터 코튼홀에서 공연됐고, 강하늘의 연극 복귀작이다. 포스터는 2019년 10월 공개된 이 시즌 캐릭터 포스터 모음이다. 제작사·가격·러닝타임·관람등급은 확인되지 않아 비워 두었다.",
+      "poster": "assets/poster-fantasy-fairytale-2019-cottonhall.jpg",
+      "price": null,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+            "small",
+            "original",
+            "healing"
+      ],
+      "subtitle": "Fantasy Fairy Tale",
+      "title": "환상동화",
+      "type": "연극",
+      "venue": "동덕여대 공연예술센터 코튼홀",
+      "year": 2019
+},
+    {
+      "cast": [
+            "이국호",
+            "강성진",
+            "김동현",
+            "문진아",
+            "박은미",
+            "길하라",
+            "김수로",
+            "류경환",
+            "최영도",
+            "이원",
+            "장혜리",
+            "이채원",
+            "윤희정",
+            "정상훈",
+            "박준후"
+      ],
+      "date": "2014.08.01 ~ 2014.09.14",
+      "desc": "복싱 체육관에 모인 평범한 사람들이 링 위에서 자기 인생과 맞서는 이야기.",
+      "genre": "drama",
+      "grade": "",
+      "id": "lee-kidong-gym-2014-yesulmadang2",
+      "long": "기존 등록작인 2024년 시즌과 별개의 2014년 사연 시즌이다. 김수로프로젝트 작품으로 2014년 8월 1일부터 9월 14일까지 대학로 예술마당 2관에서 공연됐고, 포스터에서 '2014.8.1~9.14 대학로 예술마당 2관, 김수로 프로젝트' 표기를 확인했다. 가격·러닝타임·관람등급은 확인되지 않아 비워 두었다.",
+      "poster": "assets/poster-lee-kidong-gym-2014-yesulmadang2.jpg",
+      "price": null,
+      "producer": "김수로프로젝트",
+      "runtime": "",
+      "subGenre": [
+            "small",
+            "original",
+            "healing",
+            "youth"
+      ],
+      "subtitle": "Lee Ki-dong Gym",
+      "title": "이기동 체육관",
+      "type": "연극",
+      "venue": "대학로 예술마당 2관",
+      "year": 2014
+},
+    {
+      "cast": [
+            "오상은",
+            "이하나",
+            "한수연",
+            "강성",
+            "장우수",
+            "주진하",
+            "김성현",
+            "육현욱",
+            "김지훈"
+      ],
+      "date": "2013.04.11 ~ 2014.01.05",
+      "desc": "첫사랑 김종욱을 찾아 나선 여자와 첫사랑 찾아주는 남자의 로맨틱 코미디.",
+      "genre": "romance",
+      "grade": "",
+      "id": "finding-kim-jongwook-2013-plus",
+      "long": "기존 등록작인 2026년 시즌과 별개의 2013년 오픈런 시즌이다. 장유정 극작·작사·연출, 김혜성 작곡으로 제작사 네오가 2013년 4월 11일부터 2014년 1월 5일까지 대학로 컬처스페이스 엔유(현 플러스씨어터)에서 공연했고, 포스터에서 '2013.4.11~2014.1.5 컬처스페이스 엔유, 제작 네오' 표기를 확인했다. 가격·러닝타임·관람등급은 확인되지 않아 비워 두었다.",
+      "poster": "assets/poster-finding-kim-jongwook-2013-plus.jpg",
+      "price": null,
+      "producer": "네오프로덕션",
+      "runtime": "",
+      "subGenre": [
+            "small",
+            "original",
+            "healing"
+      ],
+      "subtitle": "Finding Mr. Destiny",
+      "title": "김종욱 찾기",
+      "type": "뮤지컬",
+      "venue": "대학로 플러스씨어터(구 컬처스페이스 엔유)",
+      "year": 2013
+},
+    {
+      "cast": [
+            "스테파니",
+            "임종완",
+            "박세웅",
+            "이현",
+            "이주우"
+      ],
+      "date": "2013.09.06 ~ 2014.03.16",
+      "desc": "사라진 환자 최병호를 둘러싸고 병원 사람들이 펼치는 따뜻한 소동.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "oh-while-you-were-sleeping-2013-yesulmadang1",
+      "long": "기존 등록작인 2018년 시즌과 별개의 2013년 시즌이다. 장유정 작, 김혜성 작곡의 창작 뮤지컬로 2013년 9월 6일부터 2014년 3월 16일까지 대학로 예술마당 1관에서 공연됐고, 가수 스테파니의 뮤지컬 데뷔 시즌이다. 포스터에서 '2013년 9월 6일~2014년 3월 16일 대학로 예술마당 1관' 표기를 확인했다. 가격·러닝타임·관람등급은 확인되지 않아 비워 두었다.",
+      "poster": "assets/poster-oh-while-you-were-sleeping-2013-yesulmadang1.jpg",
+      "price": null,
+      "producer": "연우무대, CJ E&M",
+      "runtime": "",
+      "subGenre": [
+            "small",
+            "original",
+            "healing",
+            "family"
+      ],
+      "subtitle": "Oh! While You Were Sleeping",
+      "title": "오! 당신이 잠든 사이",
+      "type": "뮤지컬",
+      "venue": "대학로 예술마당 1관",
+      "year": 2013
+},
+    {
+      "cast": [],
+      "date": "2012.07.01",
+      "desc": "자살한 아이돌의 1주기 추모회에 모인 삼촌 팬들이 그녀의 죽음을 둘러싼 의혹을 추리하는 코믹 추리극이다.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "kisaragi-mikichan-2012-yesulmadang2",
+      "long": "2012년 여름 시즌(SUMMER SEASON) 포스터로 확인한 별도 시즌으로, 포스터에 대학로 예술마당 2관·7월 1일 오픈이 표기돼 있다. 종료일과 이 시즌 출연진·러닝타임·가격은 확인하지 못해 비워 두었다.",
+      "poster": "assets/poster-kisaragi-mikichan-2012-yesulmadang2.jpg",
+      "price": null,
+      "producer": "CJ E&M",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "licensed",
+        "mystery"
+      ],
+      "subtitle": "BY RYOTA KOSAWA",
+      "title": "키사라기 미키짱",
+      "type": "연극",
+      "venue": "대학로 예술마당 2관",
+      "year": 2012
+    },
+    {
+      "cast": [
+        "김지완",
+        "성현아",
+        "오동욱",
+        "양권석",
+        "최영신",
+        "허병필",
+        "김세진",
+        "이정민"
+      ],
+      "date": "2016.12.15 ~ 2017.02.05",
+      "desc": "사랑으로 상처 입은 세 인물이 서로를 만나 치유해 가는 감성 멜로 연극이다.",
+      "genre": "romance",
+      "grade": "",
+      "id": "sarange-seuchida-2016-dreamtheater",
+      "long": "2013년 초연 이후 이어진 시즌 중 2016년 대학로 드림시어터 시즌으로, 포스터에 기간과 장소, 출연진이 모두 표기돼 있다. 작·연출은 정형석으로 확인했으나 제작사·러닝타임·가격은 확인하지 못해 비워 두었다.",
+      "poster": "assets/poster-sarange-seuchida-2016-dreamtheater.jpg",
+      "price": null,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original",
+        "healing"
+      ],
+      "subtitle": "",
+      "title": "사랑에 스치다",
+      "type": "연극",
+      "venue": "대학로 드림시어터",
+      "year": 2016
+    },
+    {
+      "cast": [
+        "양은진",
+        "이정환"
+      ],
+      "date": "2012.06.29 ~ 오픈런",
+      "desc": "연애 고수인 두 남녀가 서로의 밀당 기술을 겨루는 로맨틱 코미디 연극이다.",
+      "genre": "romance",
+      "grade": "",
+      "id": "dating-manual-2012-ollaehal",
+      "long": "기존 등록작(대학로 순위아트홀 1관)과 다른 대학로 올래홀 오픈런 시즌으로, 포스터에 2012년 6월 29일 오픈과 장소가 표기돼 있다. 출연진은 2014년 올래홀 공연 기사에서 확인한 양은진·이정환이며, 러닝타임·등급·가격은 확인하지 못해 비워 두었다.",
+      "poster": "assets/poster-dating-manual-2012-ollaehal.jpg",
+      "price": null,
+      "producer": "네오프러덕션",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "작업의 정석",
+      "type": "연극",
+      "venue": "대학로 올래홀",
+      "year": 2012
+    },
+    {
+      "cast": [
+        "김다흰",
+        "김주일",
+        "신재열",
+        "조혜선",
+        "정서희",
+        "권진란"
+      ],
+      "date": "2019 ~ 오픈런",
+      "desc": "전 연인의 결혼식장에서 만난 정훈과 시후의 하룻밤에서 시작되는 로맨틱 코미디 연극이다.",
+      "genre": "romance",
+      "grade": "18세이상",
+      "id": "dramatic-night-2019-dreamart4",
+      "long": "기존 등록작(2010년 연우소극장)과 다른 2019년 10주년 대학로 드림아트센터 4관 오픈런 시즌이다. 포스터는 기간·장소 표기가 없는 공용 아트워크(KOPIS 등록 포스터)라 시즌 정보는 기사로 확인했고, 러닝타임·가격은 확인하지 못해 비워 두었다.",
+      "poster": "assets/poster-dramatic-night-2019-dreamart4.jpg",
+      "price": null,
+      "producer": "극단 연우무대",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "A Dramatic Night",
+      "title": "극적인 하룻밤",
+      "type": "연극",
+      "venue": "대학로 드림아트센터 4관",
+      "year": 2019
+    },
+    {
+      "cast": [],
+      "date": "2022.07.09 ~ 2022.09.04",
+      "desc": "헤어진 연인의 재회를 그린 리얼공감 로맨틱 코미디 연극이다.",
+      "genre": "romance",
+      "grade": "",
+      "id": "yeonaehagi-joeun-nal-2022-urisogeukjang",
+      "long": "기존 등록작(2016년 대학로 아티스탄홀)과 다른 2022년 우리소극장 시즌으로, KOPIS 포스터에 기간·장소·제작사가 표기돼 있다. 이 시즌 출연진·러닝타임·등급·가격은 확인하지 못해 비워 두었다.",
+      "poster": "assets/poster-yeonaehagi-joeun-nal-2022-urisogeukjang.jpg",
+      "price": null,
+      "producer": "마스터프로덕션·팀플레이예술기획(주)",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "연애하기 좋은날",
+      "type": "연극",
+      "venue": "대학로 우리소극장",
+      "year": 2022
+    },
+    {
+      "cast": [
+        "정진각"
+      ],
+      "date": "2016.07.07 ~ 2016.07.24",
+      "desc": "기생에 홀려 집을 떠난 남편 춘풍을 찾아 나선 아내의 이야기를 그린 극단 목화의 대표 연극이다.",
+      "genre": "comedy",
+      "grade": "",
+      "id": "chunpung-ui-cheo-2016-namsangukakdang",
+      "long": "후보로 제시된 작품의 2016년 남산골한옥마을 서울남산국악당 시즌(초연 40주년)으로, 대학로가 아닌 남산 공연임을 명시한다. 포스터에 기간·장소·티켓 30,000원이 표기돼 있고, 전체 출연진·러닝타임·등급은 확인하지 못해 비워 두었다.",
+      "poster": "assets/poster-chunpung-ui-cheo-2016-namsangukakdang.jpg",
+      "price": 30000,
+      "producer": "극단 목화",
+      "runtime": "",
+      "subGenre": [
+        "classic",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "춘풍의 처",
+      "type": "연극",
+      "venue": "남산골한옥마을 서울남산국악당",
+      "year": 2016
+    },
+    {
+      "cast": [
+        "최재웅",
+        "이창용",
+        "김대현",
+        "이율",
+        "손승원",
+        "윤소호"
+      ],
+      "date": "2013.02.05 ~ 2013.04.28",
+      "desc": "홍대 록클럽 '드바이'의 보컬 구본하와 운영자 이우빈 앞에 정체불명의 여자가 나타나며 벌어지는 심리 록 뮤지컬이다.",
+      "genre": "mystery",
+      "grade": "",
+      "id": "trace-u-2013-artone1",
+      "long": "기존 등록작 trace-u-2025(2025.12.04~2026.03.01, 링크아트센터 벅스홀)와 다른 2013년 초연 시즌(대학로 아트원씨어터 1관)이다. 이우빈 역 최재웅·이창용·김대현, 구본하 역 이율·손승원·윤소호. 당시 보도 기준 티켓가는 35,000~55,000원 범위라 단일 가격으로 확정하지 않아 price는 null로 두었다. 관람등급은 미확인이라 비웠다.",
+      "poster": "assets/poster-trace-u-2013-artone1.jpg",
+      "price": null,
+      "producer": "장인엔터테인먼트",
+      "runtime": "100분",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "2013 초연",
+      "title": "트레이스 유",
+      "type": "뮤지컬",
+      "venue": "대학로 아트원씨어터 1관",
+      "year": 2013
+    },
+    {
+      "cast": [
+        "윤희석",
+        "김경수",
+        "안유진",
+        "곽선영",
+        "정민",
+        "이규형"
+      ],
+      "date": "2013.06.05 ~ 2013.06.23",
+      "desc": "1926년 현해탄에서 사라진 김우진과 윤심덕, 그리고 그들을 지켜보는 의문의 남자 한명운의 이야기를 그린 뮤지컬이다.",
+      "genre": "mystery",
+      "grade": "",
+      "id": "gloomy-day-2013-feeling1",
+      "long": "기존 등록작 사의 찬미 2024·2026 시즌과 다른, 원제 '글루미데이'로 공연된 2013년 초연 시즌이다. 세 번째 시즌부터 '사의 찬미'로 제목이 바뀌었다. 김우진 역 윤희석·김경수, 윤심덕 역 안유진·곽선영, 한명운(사내) 역 정민·이규형. 러닝타임 110분은 작품 정보 기준이며 초연 시즌 전용 표기는 미확인. 관람등급·가격은 미확인이라 비웠다.",
+      "poster": "assets/poster-gloomy-day-2013-feeling1.jpg",
+      "price": null,
+      "producer": "네오프로덕션",
+      "runtime": "110분",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "사의 찬미 초연",
+      "title": "글루미데이",
+      "type": "뮤지컬",
+      "venue": "대학로 문화공간 필링 1관 (현 TOM 1관)",
+      "year": 2013
+    },
+    {
+      "cast": [
+        "김종구",
+        "김지휘",
+        "고은성"
+      ],
+      "date": "2014.07.11 ~ 2014.09.14",
+      "desc": "청담동 호스트클럽 '개츠비'의 마담과 선수들이 돈과 사랑 사이에서 흔들리는 모습을 그린 창작 뮤지컬이다.",
+      "genre": "drama",
+      "grade": "",
+      "id": "beastie-boys-2014-dcf1",
+      "long": "기존 등록작 beastie-2026(비스티, 링크아트센터 벅스홀)과 다른, 원제 '비스티 보이즈'로 공연된 2014년 초연 시즌이다. 2016년 트라이아웃부터 '비스티'로 제목이 바뀌었다. 확인된 캐스트는 김종구(이재현/마담)·김지휘(이승우)·고은성(강민혁)이며 전체 캐스트는 포스터 하단 명단과 대조가 끝나지 않아 확인된 3명만 적었다. 러닝타임 130분은 작품 정보 기준. 관람등급·가격은 미확인이라 비웠다.",
+      "poster": "assets/poster-beastie-boys-2014-dcf1.jpg",
+      "price": null,
+      "producer": "네오프로덕션",
+      "runtime": "130분",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "2014 초연",
+      "title": "비스티 보이즈",
+      "type": "뮤지컬",
+      "venue": "DCF대명문화공장 1관 비발디파크홀",
+      "year": 2014
+    },
+    {
+      "cast": [
+        "강필석",
+        "성두섭",
+        "전미도",
+        "김지현",
+        "이재균",
+        "윤소호",
+        "박란주",
+        "임기홍",
+        "진상현"
+      ],
+      "date": "2013.09.27 ~ 2013.11.17",
+      "desc": "1983년 첫사랑 인태희를 잃은 서인우가 2000년 그녀를 닮은 학생 임현빈을 만나며 벌어지는 운명적 사랑 이야기다.",
+      "genre": "romance",
+      "grade": "",
+      "id": "bungee-jumping-2013-doosan",
+      "long": "기존 등록작 bungee-jumping-2018(세종문화회관 M씨어터)과 다른 2013년 재연 시즌(두산아트센터 연강홀)이다. 연강홀은 대학로 인접 중극장 규모라 subGenre에 small은 넣지 않았다. 서인우 역 강필석·성두섭, 인태희 역 전미도·김지현, 임현빈 역 이재균·윤소호. 2001년 동명 영화 원작. 관람등급·가격은 미확인이라 비웠다.",
+      "poster": "assets/poster-bungee-jumping-2013-doosan.jpg",
+      "price": null,
+      "producer": "뮤지컬해븐, CJ E&M",
+      "runtime": "160분 (인터미션 15분 포함)",
+      "subGenre": [
+        "original"
+      ],
+      "subtitle": "2013 재연",
+      "title": "번지점프를 하다",
+      "type": "뮤지컬",
+      "venue": "두산아트센터 연강홀",
+      "year": 2013
+    },
+    {
+      "cast": [
+        "마이클 리",
+        "박영수",
+        "한지상",
+        "이충주",
+        "김재범",
+        "송용진",
+        "윤형렬",
+        "차지연",
+        "장은아"
+      ],
+      "date": "2014.08.22 ~ 2014.11.02",
+      "desc": "괴테의 '파우스트'를 뉴욕 증권가로 옮겨, 모든 것을 잃은 존 파우스트를 유혹하는 X와 그를 지키려는 그레첸의 대립을 록 음악으로 그린 창작 뮤지컬이다.",
+      "genre": "drama",
+      "grade": "만 17세 이상",
+      "id": "the-devil-2014-doosan",
+      "long": "기존 등록 목록에 더 데빌이 없어 새로 발굴한 2014년 초연 시즌이다. 초연에서는 신과 메피스토를 한 배우(X: 마이클 리·박영수·한지상·이충주)가 연기했고, 존 파우스트 김재범·송용진·윤형렬, 그레첸 차지연·장은아. 연강홀은 중극장 규모라 subGenre에 small은 넣지 않았다. 가격은 R석 80,000원(S석 50,000원) 기준. 제작사는 초연 시즌 표기를 확정하지 못해 비웠다.",
+      "poster": "assets/poster-the-devil-2014-doosan.jpg",
+      "price": 80000,
+      "producer": "",
+      "runtime": "145분",
+      "subGenre": [
+        "original"
+      ],
+      "subtitle": "2014 초연",
+      "title": "더 데빌",
+      "type": "뮤지컬",
+      "venue": "두산아트센터 연강홀",
+      "year": 2014
+    },
+    {
+      "cast": [
+        "정동화",
+        "조형균",
+        "진선규",
+        "최호중",
+        "백은혜",
+        "최유하",
+        "우찬",
+        "전역산",
+        "송광일"
+      ],
+      "date": "2015.02.27 ~ 2015.04.26",
+      "desc": "동화 속 조연이던 난쟁이 빅과 찰리를 주인공으로 내세워 백설공주·신데렐라·인어공주의 이야기를 어른의 시선으로 비튼 창작 뮤지컬이다.",
+      "genre": "comedy",
+      "grade": "만 15세 이상",
+      "id": "dwarfs-2015-chungmu-black",
+      "long": "기존 등록작 dwarfs-2025(플러스씨어터)와 다른 2015년 초연 시즌이다. 공연장은 대학로가 아닌 충무아트홀 중극장 블랙이며, 소극장 창작 뮤지컬이라 포함했다. 찰리 역 정동화·조형균, 빅 역 진선규·최호중, 백설공주 최유하, 인어공주 백은혜. 러닝타임은 미확인이라 비웠다.",
+      "poster": "assets/poster-dwarfs-2015-chungmu-black.jpg",
+      "price": 55000,
+      "producer": "PMC프러덕션, 충무아트홀",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "2015 초연",
+      "title": "난쟁이들",
+      "type": "뮤지컬",
+      "venue": "충무아트홀 중극장 블랙",
+      "year": 2015
     }
   ],
   "movies": [

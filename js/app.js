@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612152800';
+  const SCENEUP_BUILD = '202612152900';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -7882,7 +7882,7 @@
           <button type="button" class="lightbox-close" aria-label="닫기">×</button>
           <button type="button" class="lightbox-nav lightbox-prev" aria-label="이전 사진">‹</button>
           <figure class="lightbox-figure">
-            <img class="lightbox-img" alt="">
+            <img class="lightbox-img" alt="" decoding="async">
             <figcaption class="lightbox-caption"></figcaption>
           </figure>
           <button type="button" class="lightbox-nav lightbox-next" aria-label="다음 사진">›</button>
@@ -8136,7 +8136,7 @@
     const galleryBox = panel.querySelector('[data-customize-gallery]');
     const renderGallery = () => {
       galleryBox.innerHTML = gallery.length ? gallery.map((src, i) =>
-        `<span class="actor-customize-thumb"><img src="${esc(src)}" alt="갤러리 사진 ${i + 1}"><button type="button" data-customize-remove="${i}" aria-label="사진 ${i + 1} 삭제">×</button></span>`).join('')
+        `<span class="actor-customize-thumb"><img src="${esc(src)}" alt="갤러리 사진 ${i + 1}" loading="lazy" decoding="async"><button type="button" data-customize-remove="${i}" aria-label="사진 ${i + 1} 삭제">×</button></span>`).join('')
         : '<p class="panel-note">아직 추가한 사진이 없어요.</p>';
       $$('[data-customize-remove]', galleryBox).forEach(btn => btn.addEventListener('click', () => {
         gallery.splice(Number(btn.dataset.customizeRemove), 1); renderGallery();
@@ -10333,10 +10333,10 @@
         ${post.category === 'together' ? `<p class="community-safety" role="note">⚠ ${COMMUNITY_SAFETY_NOTICE}</p>` : ''}
         <div class="community-post-body">${communityBodyHTML(post.body)}</div>
         ${work ? `<button type="button" class="community-linked-card" data-community-work="${esc(work.id)}">
-          ${work.poster ? `<img src="${esc(safeImageSrc(work.poster))}" alt="">` : ''}
+          ${work.poster ? `<img src="${esc(safeImageSrc(work.poster))}" alt="" loading="lazy" decoding="async">` : ''}
           <span><strong>${esc(work.title)}</strong><small>${esc(work.venue || '')} ${esc(work.date || '')}</small></span></button>` : communityTagHTML(post)}
         ${actor ? `<button type="button" class="community-linked-card" data-community-actor="${esc(actor.id)}">
-          ${actor.image ? `<img src="${esc(safeImageSrc(actor.image))}" alt="">` : ''}
+          ${actor.image ? `<img src="${esc(safeImageSrc(actor.image))}" alt="" loading="lazy" decoding="async">` : ''}
           <span><strong>${esc(actor.name)} 배우</strong><small>배우 페이지 보기</small></span></button>` : ''}
         <div class="community-post-actions">
           <button type="button" class="btn ${liked ? 'btn-purple' : 'btn-ghost'}" data-community-like aria-pressed="${liked}">♥ 좋아요 ${Number(post.like_count) || 0}</button>
@@ -11901,7 +11901,7 @@
       const decided = customActors().filter(a => actorStatus(a) !== 'pending');
       return `<section class="panel admin-panel"><div class="panel-head"><h2>배우 등록 검토</h2><span class="count">대기 ${pending.length}건</span></div>
         ${pending.length ? pending.map(a => `<article class="admin-review-card">
-          <div class="admin-review-main"><img src="${esc(a.image)}" alt="${esc(a.name)} 프로필 사진">
+          <div class="admin-review-main"><img src="${esc(a.image)}" alt="${esc(a.name)} 프로필 사진" loading="lazy" decoding="async">
             <div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-pending">검토 중</span></h3>${actorDetailHTML(a)}</div></div>
           <div class="admin-review-actions">
             <input class="field" data-reject-reason="${esc(a.id)}" type="text" maxlength="200" placeholder="반려할 경우 사유를 입력하세요">
@@ -11924,7 +11924,7 @@
         const st = actorClaimStatusOf(c);
         return `<article class="admin-review-card actor-claim-admin-card">
           <div class="admin-review-main">
-            <img src="${esc(actor?.image || placeholderImage(c.actorName))}" alt="${esc(c.actorName)} 프로필 사진">
+            <img src="${esc(actor?.image || placeholderImage(c.actorName))}" alt="${esc(c.actorName)} 프로필 사진" loading="lazy" decoding="async">
             <div><h3>${esc(c.actorName)} 배우 페이지 연결
               <span class="status-badge status-${st}">${statusLabel(st)}</span></h3>
               <dl class="admin-detail-grid">
@@ -11983,7 +11983,7 @@
         <p class="panel-note">승인된 제작사가 올린 공연은 검토 없이 바로 공개됩니다. 아래 대기 건은 제작사 승인 전이거나 이전에 접수된 공연이에요.${showApplicationsDbState === 'unavailable'
           ? ' 서버 공연 테이블이 아직 준비되지 않아 이 브라우저의 신청만 표시됩니다.' : ''}</p>
         ${pending.length ? pending.map(app => `<article class="admin-review-card">
-          <div class="admin-review-main"><img src="${esc(app.poster || placeholderImage(app.title))}" alt="${esc(app.title)} 포스터">
+          <div class="admin-review-main"><img src="${esc(app.poster || placeholderImage(app.title))}" alt="${esc(app.title)} 포스터" loading="lazy" decoding="async">
             <div><h3>${esc(app.title)} <span class="status-badge status-pending">검토 중</span></h3>
             ${showApplicationDetailHTML(app)}</div></div>
           <div class="admin-review-actions">
@@ -12010,7 +12010,7 @@
         ${editing ? adminActorEditHTML(editing) : ''}
         <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>배우</th><th>구분</th><th>상태</th><th>소속사</th><th>관리</th></tr></thead>
         <tbody>${list.slice(0, 100).map(a => { const st = actorStatus(a); const isCustom = a.source === '등록 신청'; return `<tr>
-          <td><span class="admin-person"><img src="${esc(a.image)}" alt=""><span><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong><small>${esc(actorTypeLabel(a))}${studentInfoText(a) ? ` · ${esc(studentInfoText(a))}` : ''} · ${esc(a.role || '')}</small></span></span></td>
+          <td><span class="admin-person"><img src="${esc(a.image)}" alt="" loading="lazy" decoding="async"><span><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong><small>${esc(actorTypeLabel(a))}${studentInfoText(a) ? ` · ${esc(studentInfoText(a))}` : ''} · ${esc(a.role || '')}</small></span></span></td>
           <td>${a.source}</td><td><span class="status-badge status-${st}">${statusLabel(st)}</span></td><td>${esc(a.agency || '-')}</td>
           <td><span class="list-actions">${st === 'approved' ? `<a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">보기</a>` : ''}${isCustom ? `<button class="btn btn-small btn-purple" data-admin-edit-actor="${esc(a.id)}">수정</button><button class="btn btn-small btn-danger" data-admin-delete-actor="${esc(a.id)}">삭제</button>` : ''}</span></td></tr>`; }).join('')}</tbody></table></div>
         ${list.length > 100 ? `<p class="panel-note">처음 100명만 표시했습니다. 검색어를 입력해 범위를 좁혀주세요.</p>` : ''}
@@ -12030,7 +12030,7 @@
           const favCount = favorites().includes(w.id) ? 1 : 0;
           const resCount = reservations().filter(r => r.showId === w.id).length;
           const reviewCount = reviews().filter(r => r.showId === w.id).length;
-          return `<article class="admin-work-card">${w.poster ? `<img src="${esc(w.poster)}" alt="">` : '<span class="admin-work-empty">포스터 없음</span>'}
+          return `<article class="admin-work-card">${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : '<span class="admin-work-empty">포스터 없음</span>'}
             <div><span class="badge">${esc(w.type)}</span><h3>${esc(w.title)}</h3><p>${esc(w.venue || '')}<br>${esc(w.date || '')}</p>
             <p class="admin-work-stats">찜 ${favCount} · 예매 ${resCount}건 · 후기 ${reviewCount}개</p>
             <button class="btn btn-small btn-ghost" data-admin-open-work="${esc(w.id)}">상세 보기</button></div></article>`;
@@ -13985,7 +13985,7 @@ ${parts}
     let avatarDataUrl = account.avatar || user.avatar || '';
     root.innerHTML = `<div class="account-layout">
       <aside class="panel account-summary">
-        <div class="account-avatar-preview" id="accountAvatarPreview">${avatarDataUrl ? `<img src="${esc(avatarDataUrl)}" alt="프로필 이미지">` : esc(user.name.slice(0,1))}</div>
+        <div class="account-avatar-preview" id="accountAvatarPreview">${avatarDataUrl ? `<img src="${esc(avatarDataUrl)}" alt="프로필 이미지" decoding="async">` : esc(user.name.slice(0,1))}</div>
         <h2 id="accountSummaryName">${esc(displayNameOf(account))}</h2><p>${esc(user.email)}</p>
         ${account.region || account.interestTypes.length ? `<p class="account-summary-meta">${esc([account.region, account.interestTypes.join(' · ')].filter(Boolean).join(' · '))}</p>` : ''}
         <label class="btn btn-ghost btn-small" for="accountAvatarInput">프로필 이미지 변경</label>
@@ -14093,7 +14093,7 @@ ${parts}
           canvas.width = 400; canvas.height = 400;
           canvas.getContext('2d').drawImage(img, sx, sy, size, size, 0, 0, 400, 400);
           avatarDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          $('#accountAvatarPreview').innerHTML = `<img src="${esc(avatarDataUrl)}" alt="프로필 이미지">`;
+          $('#accountAvatarPreview').innerHTML = `<img src="${esc(avatarDataUrl)}" alt="프로필 이미지" decoding="async">`;
         };
         img.onerror = () => { err.textContent = '사진을 불러오지 못했습니다.'; };
         img.src = reader.result;
@@ -14702,7 +14702,7 @@ ${parts}
         <div class="passport-id-main">
           <div class="passport-id-photo">
             ${account.avatar
-              ? `<img src="${esc(account.avatar)}" alt="">`
+              ? `<img src="${esc(account.avatar)}" alt="" decoding="async">`
               : `<span aria-hidden="true">${esc((nickname || 'S').slice(0, 1).toUpperCase())}</span>`}
             <small>PHOTO</small>
           </div>
@@ -14929,7 +14929,7 @@ ${parts}
         box.querySelector('.work-picker-input').value = parsed.work.title;
         const selected = box.querySelector('.work-picker-selected');
         selected.hidden = false;
-        selected.innerHTML = `${parsed.work.poster ? `<img src="${esc(parsed.work.poster)}" alt="">` : ''}
+        selected.innerHTML = `${parsed.work.poster ? `<img src="${esc(parsed.work.poster)}" alt="" loading="lazy" decoding="async">` : ''}
           <span>${esc(parsed.work.title)}${workYearOf(parsed.work) ? ` (${esc(workYearOf(parsed.work))})` : ''} · ${esc(parsed.work.type)}</span>
           <button type="button" data-work-clear>다시 선택</button>`;
         selected.querySelector('[data-work-clear]').addEventListener('click', () => {
@@ -15016,7 +15016,7 @@ ${parts}
       <input type="hidden" id="${prefix}Work" value="${selectedWork ? esc(selectedWork.id) : ''}">
       <div class="work-picker-list" role="listbox" hidden></div>
       <div class="work-picker-selected"${selectedWork ? '' : ' hidden'}>${selectedWork
-        ? `${selectedWork.poster ? `<img src="${esc(selectedWork.poster)}" alt="">` : ''}
+        ? `${selectedWork.poster ? `<img src="${esc(selectedWork.poster)}" alt="" loading="lazy" decoding="async">` : ''}
         <span>${esc(selectedWork.title)}${workYearOf(selectedWork) ? ` (${esc(workYearOf(selectedWork))})` : ''} · ${esc(selectedWork.type)}</span>
         <button type="button" data-work-clear>다시 선택</button>` : ''}</div>
     </div>`;
@@ -15037,7 +15037,7 @@ ${parts}
       hidden.value = work.id;
       input.value = work.title;
       selected.hidden = false;
-      selected.innerHTML = `${work.poster ? `<img src="${esc(work.poster)}" alt="">` : ''}
+      selected.innerHTML = `${work.poster ? `<img src="${esc(work.poster)}" alt="" loading="lazy" decoding="async">` : ''}
         <span>${esc(work.title)}${workYearOf(work) ? ` (${esc(workYearOf(work))})` : ''} · ${esc(work.type)}</span>
         <button type="button" data-work-clear>다시 선택</button>`;
       selected.querySelector('[data-work-clear]').addEventListener('click', () => {
@@ -15120,7 +15120,7 @@ ${parts}
     const st = showApplicationStatus(app);
     const poster = app.poster || placeholderImage(app.title || '?');
     return `<article class="producer-show-item">
-      <img src="${esc(poster)}" alt="${esc(app.title)} 포스터">
+      <img src="${esc(poster)}" alt="${esc(app.title)} 포스터" loading="lazy" decoding="async">
       <div class="producer-show-main">
         <div class="producer-show-head"><h3>${esc(app.title)}</h3>
           <span class="status-badge status-${st}">${statusLabel(st)}</span></div>
@@ -15202,7 +15202,7 @@ ${parts}
   function castPickerSelectedHTML() {
     if (!uploadSelectedCast.length) return '<p class="field-hint">아직 선택한 배우가 없습니다. 아래에서 검색해 프로필을 눌러 선택하세요.</p>';
     return uploadSelectedCast.map((c, i) => `<div class="cast-selected-item">
-      ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)} 프로필 사진">`
+      ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)} 프로필 사진" loading="lazy" decoding="async">`
         : `<span class="cast-selected-initial">${esc((c.name || '?').slice(0,1))}</span>`}
       <span class="cast-selected-main"><strong>${esc(c.name)}</strong>
       <small>${esc(c.actorInfo || '직접 입력한 배우')}</small></span>
@@ -15335,7 +15335,7 @@ ${parts}
 
         <h3 class="upload-section-title">포스터</h3>
         <div class="upload-poster-row">
-          <img id="upPosterPreview" class="upload-poster-preview" alt="공연 포스터 미리보기"
+          <img id="upPosterPreview" class="upload-poster-preview" alt="공연 포스터 미리보기" decoding="async"
             src="${esc(app.poster || placeholderImage(app.title || '공연'))}">
           <div class="upload-poster-fields">
             <label class="btn btn-purple photo-upload-btn" for="upPosterFile">＋ 포스터 사진 업로드</label>
@@ -15817,7 +15817,7 @@ ${parts}
             </div>
             <label class="btn btn-purple ticket-ocr-btn" for="ticketPhotoInput">🎟 티켓 사진 올리기</label>
             <input id="ticketPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif" hidden>
-            <img id="ticketPhotoPreview" class="ticket-photo-preview" alt="올린 티켓 사진 미리보기" hidden>
+            <img id="ticketPhotoPreview" class="ticket-photo-preview" alt="올린 티켓 사진 미리보기" decoding="async" hidden>
             <p id="ticketOcrStatus" class="ticket-ocr-status" role="status" aria-live="polite" hidden></p>
           </div>
           ${editingWatchedRecord ? `<p class="panel-note watched-edit-note">‘${esc(editingWatchedWork?.title || '작품')}’ 관람 기록을 수정 중이에요. 내용을 바꾸고 관람 기록 수정을 눌러주세요.</p>` : ''}
@@ -18195,7 +18195,7 @@ ${parts}
         return {text: `그쵸, ${actor.name} 배우 매력 있죠. ${actor.desc || ''} 출연작도 같이 볼까요?`,
           cards: card, chips: [`${actor.name} 필모그래피`, '같이 출연한 배우 보여줘']};
       }
-      if (/학교|학력|졸업|대학/.test(q)) return {text: (actor.education || actor.school)
+      if (/학교|학력|졸업|대학|전공|학과|(?:연극영화|방송연예|실용음악|연기|뮤지컬|무용|성악|영화|연극)(?:학)?과/.test(q)) return {text: (actor.education || actor.school)
         ? `${actor.name} 배우는 ${actor.education || studentInfoText(actor)}예요.`
         : `${actor.name} 배우 학력 정보는 아직 없어요.`, cards: card, chips: ['같은 학교 출신 배우']};
       if (/데뷔/.test(q)) return {text: actor.debut ? `${actor.name} 배우 데뷔는 ${actor.debut}예요.`
@@ -24280,6 +24280,8 @@ ${parts}
     // 실력 순위가 아니라 프로필·소개 문구 언급 기준입니다.
     const aiSkillOk = (skill, a) => {
       if (!skill) return true;
+      // 복합 특기("노래+춤")는 두 조건을 모두 만족해야 합니다.
+      if (skill.includes('+')) return skill.split('+').every(s => aiSkillOk(s, a));
       const desc = `${a.desc || ''} ${a.education || ''}`;
       if (skill === '노래') return /가수/.test(a.role || '') || /가창력|보컬|성량/.test(a.desc || '');
       if (skill === '춤') return /무용|댄서/.test(a.role || '') || /춤|무용|안무|댄스/.test(desc);
@@ -24325,7 +24327,8 @@ ${parts}
       cond.gender === 'female' ? '여자' : cond.gender === 'male' ? '남자' : '',
       cond.field || '',
       cond.heightLabel || (cond.heightTall ? '키 큰 편' : cond.heightShort ? '키 작은 편' : ''),
-      cond.skill ? ({'노래': '노래 잘하는', '춤': '춤 잘 추는', '연기': '연기 잘하는',
+      cond.skill ? (cond.skill.includes('+') ? `${cond.skill.split('+').join('·')} 잘하는`
+        : {'노래': '노래 잘하는', '춤': '춤 잘 추는', '연기': '연기 잘하는',
         '외국어': '외국어 관련 언급 있는'}[cond.skill] || `${cond.skill} 관련 언급 있는`) : '',
       cond.hair || ''].filter(Boolean).join(' ');
     const castingNote = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
@@ -24367,7 +24370,8 @@ ${parts}
         : target.startsWith('나이') ? (cond.ageMin != null || cond.ageMax != null)
         : target === '성별' ? !!cond.gender
         : target === '머리' ? !!cond.hair
-        : ['노래', '춤', '연기', '특기'].includes(target) ? !!cond.skill
+        : ['노래', '춤', '연기', '특기'].includes(target)
+          ? (target === '특기' ? !!cond.skill : (cond.skill || '').split('+').includes(target))
         : isFieldTarget ? (target === '분야' ? !!cond.field : cond.field === target)
         : false;
       if (target === '키') {
@@ -24377,7 +24381,11 @@ ${parts}
         cond.ageMin = null; cond.ageMax = null; cond.ageLabel = '';
       } else if (target === '성별') cond.gender = '';
       else if (target === '머리') cond.hair = '';
-      else if (['노래', '춤', '연기', '특기'].includes(target)) cond.skill = '';
+      else if (['노래', '춤', '연기', '특기'].includes(target)) {
+        // 복합 특기("노래+춤")에서는 말한 조건만 빼고 나머지는 유지합니다.
+        cond.skill = target === '특기' ? ''
+          : (cond.skill || '').split('+').filter(s => s && s !== target).join('+');
+      }
       else if (target === '분야' || cond.field === target) cond.field = '';
       const removedLabel = isFieldTarget ? '분야' : target.startsWith('나이') ? '나이' : target;
       if (!castingLabels(cond)) {
@@ -24533,8 +24541,8 @@ ${parts}
     // 성별·분야만으로 좁히는 후속 질문: "여자만 보여줘", "뮤지컬만으로 좁혀줘"
     // (기존엔 "여자만"을 여자경 배우로, "뮤지컬만"을 작품 목록으로 오인해
     //  앞선 캐스팅 조건이 끊기던 것 수정. 짧은 후속 표현일 때만 가로챕니다)
-    const narrowGender = q.match(/^(?:그럼|그러면|그건)?\s*(여자|남자|여성|남성)(?:\s*배우)?\s*만(?:으로)?\s*(?:보여줘|골라줘|좁혀줘|바꿔줘|해줘)?\s*$/);
-    const narrowField = q.match(/^(?:그럼|그러면|그건)?\s*(뮤지컬|연극|영화|드라마)(?:\s*배우)?\s*만(?:으로)?\s*(?:보여줘|골라줘|좁혀줘|바꿔줘|해줘)?\s*$/);
+    const narrowGender = q.match(/^(?:그럼|그러면|그건|그\s*중에서|그중에서|그중에|여기서|이\s*중에서)?\s*(여자|남자|여성|남성)(?:\s*배우)?\s*만(?:으로)?\s*(?:보여줘|골라줘|좁혀줘|바꿔줘|해줘)?\s*$/);
+    const narrowField = q.match(/^(?:그럼|그러면|그건|그\s*중에서|그중에서|그중에|여기서|이\s*중에서)?\s*(뮤지컬|연극|영화|드라마)(?:\s*배우)?\s*만(?:으로)?\s*(?:보여줘|골라줘|좁혀줘|바꿔줘|해줘)?\s*$/);
     if ((narrowGender || (narrowField && (aiContext.lastCasting || aiContext.castingMode
         || (aiContext.actorIds || []).length))) && !work) {
       const shownActors = (aiContext.actorIds || []).map(actorById).filter(Boolean);
@@ -24926,6 +24934,106 @@ ${parts}
     // 특기 배우: "노래 잘하는 여자 배우", "춤 잘 추는 배우", "연기 잘하는 남자 배우"
     // (기존엔 성별 조건을 무시하고 남자 카드를 보여주거나, 춤은 못 찾던 것 수정.
     //  장르 연기("코미디 연기 잘하는 배우")는 아래 장르 핸들러가 맡습니다)
+    // 복합 특기·전공·출연작 최다 캐스팅 (2026-12-15 강화):
+    // "춤이랑 노래 둘 다 잘하는 배우"를 정이랑으로, "연극영화과 나온 배우"를 연극 작품으로,
+    // "가장 많은 작품에 출연한 배우"를 캐스팅 많은 작품으로 오인하던 것 수정.
+    // 질문에 배우 이름이 그대로 들어간 경우("조승우 연극영화과 나왔어?")는 가로채지 않습니다.
+    const namedActorInQ = actors.some(a => compact.includes(String(a.name || '').replace(/\s/g, '')));
+    const dualSkills = [];
+    if (/노래|가창|보컬|성량/.test(q)) dualSkills.push('노래');
+    if (/춤|댄스|안무/.test(q)) dualSkills.push('춤');
+    if (/연기력|연기\s*(?:잘|뛰어나|최고)/.test(q)) dualSkills.push('연기');
+    if (dualSkills.length >= 2 && /배우|사람/.test(q) && !namedActorInQ && !work
+        && /(둘\s*다|모두|다\s*잘|잘하|잘\s*추|가능|되는|할\s*수)/.test(q)) {
+      const g = genderOf();
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const decade = q.match(/(\d)0대\s*(초반|중반|후반)?/);
+      const ageMin = decade ? Number(decade[1]) * 10 + (decade[2] === '중반' ? 4 : decade[2] === '후반' ? 7 : 0) : null;
+      const ageMax = decade ? Number(decade[1]) * 10 + (decade[2] === '초반' ? 3 : decade[2] === '중반' ? 6 : 9) : null;
+      const ageLabel = decade ? `${decade[1]}0대${decade[2] ? ' ' + decade[2] : ''}` : '';
+      const heightM = q.match(/키\s*(\d{3})\s*(?:cm)?\s*(이상|넘는|초과|이하|미만|정도|쯤|인|에)?/);
+      let heightMin = null, heightMax = null, heightLabel = '';
+      if (heightM) {
+        const h = Number(heightM[1]);
+        if (/이상|넘는|초과/.test(heightM[2] || '')) { heightMin = h; heightLabel = `키 ${h}cm 이상`; }
+        else if (/이하|미만/.test(heightM[2] || '')) { heightMax = h; heightLabel = `키 ${h}cm 이하`; }
+        else { heightMin = h - 3; heightMax = h + 3; heightLabel = `키 ${h}cm쯤`; }
+      }
+      const skillHit = (skill, a) => skill === '노래'
+        ? /가수/.test(a.role || '') || /가창력|보컬|성량/.test(a.desc || '')
+        : skill === '춤'
+          ? /무용|댄서/.test(a.role || '') || /춤|무용|안무|댄스/.test(`${a.desc || ''} ${a.education || ''}`)
+          : /연기력|연기파/.test(a.desc || '');
+      const pool = allActors()
+        .filter(a => (!g || a.gender === g) && (!field || String(a.role || '').includes(field))
+          && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin))
+          && (ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= ageMax))
+          && (heightMin == null || (aiActorHeight(a) != null && aiActorHeight(a) >= heightMin))
+          && (heightMax == null || (aiActorHeight(a) != null && aiActorHeight(a) <= heightMax))
+          && dualSkills.every(s => skillHit(s, a)))
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      const condLabel = [ageLabel, genderLabel(g).trim(), field, heightLabel].filter(Boolean).join(' ');
+      aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, heightMin, heightMax, heightLabel,
+        field, skill: dualSkills.join('+'), hair: ''};
+      aiContext.castingMode = true;
+      const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+        aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : '',
+        a.role || ''].filter(Boolean).join(' · ');
+      if (pool.length) return {text: `${dualSkills.join('·')} 실력을 순위로 매긴 정보는 없어요. 대신 프로필에 ${dualSkills.join('·')} 관련 내용이 함께 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 등록된 정보 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || '씬업 등록 배우')),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `프로필에 ${dualSkills.join('·')} 관련 내용이 함께 언급된 ${condLabel ? condLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. 조건을 하나 넓혀서 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+    // 전공 캐스팅: "연극영화과 나온 배우", "연기 전공한 여자 배우", "뮤지컬과 졸업한 배우"
+    const majorMatch = !namedActorInQ && !work && /배우|사람/.test(q)
+      && q.match(/(연극영화|방송연예|실용음악|연기|뮤지컬|무용|성악|영화|연극)\s*(?:학)?과|(?:연극영화|방송연예|실용음악|연기|뮤지컬|무용|성악|영화|연극)\s*전공/);
+    if (majorMatch) {
+      const major = (majorMatch[0].match(/연극영화|방송연예|실용음악|연기|뮤지컬|무용|성악|영화|연극/) || [])[0];
+      const majorLabel = /전공/.test(majorMatch[0]) ? `${major} 전공` : `${major}과`;
+      const eduRe = major === '영화' ? /(?<!연극)영화(?:학)?과|영화\s*전공/
+        : major === '연극' ? /연극(?!영화)(?:학)?과|연극\s*전공/
+        : new RegExp(`${major}(?:학)?과|${major}\\s*전공`);
+      const g = genderOf();
+      const decade = q.match(/(\d)0대/);
+      const ageMin = decade ? Number(decade[1]) * 10 : null;
+      const ageMax = decade ? Number(decade[1]) * 10 + 9 : null;
+      const pool = allActors()
+        .filter(a => eduRe.test(a.education || '')
+          && (!g || a.gender === g)
+          && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin))
+          && (ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= ageMax)))
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      const condLabel = [decade ? `${decade[1]}0대` : '', genderLabel(g).trim()].filter(Boolean).join(' ');
+      if (pool.length) return {text: `학력에 ${majorLabel}${/전공$/.test(majorLabel) ? '이' : '가'} 등록된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 학력이 등록된 배우 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, a.education || '씬업 등록 배우')),
+        chips: ['인기 배우 보여줘', '이번 주말 공연']};
+      return {text: `학력에 ${majorLabel}${/전공$/.test(majorLabel) ? '이' : '가'} 등록된 ${condLabel ? condLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. 학력이 등록된 배우 기준이라, 전공 정보가 비어 있는 배우는 제외하고 셌어요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+    // 출연작 최다 배우: "가장 많은 작품에 출연한 배우", "출연작 제일 많은 여자 배우"
+    if (!namedActorInQ && !work && /배우/.test(q)
+        && /(가장|제일|최다)/.test(q)
+        && (/(?:출연작|작품).{0,10}(?:많|최다)/.test(q)
+          || /(?:가장|제일)\s*많은\s*(?:작품|출연작)/.test(q)
+          || /많이\s*(?:출연|한)\s*(?:여자\s*|남자\s*)?배우/.test(q)
+          || /출연.{0,6}많/.test(q))) {
+      const g = genderOf();
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const pool = allActors()
+        .filter(a => (a.works || []).length > 0
+          && (!g || a.gender === g)
+          && (!field || String(a.role || '').includes(field)))
+        .sort((a, b) => (b.works || []).length - (a.works || []).length
+          || a.name.localeCompare(b.name, 'ko'));
+      const condLabel = [genderLabel(g).trim(), field].filter(Boolean).join(' ');
+      if (pool.length) return {text: `씬업에 등록된 출연작 수가 가장 많은 ${condLabel ? condLabel + ' ' : ''}배우는 ${pool[0].name} 배우예요. ${(pool[0].works || []).length}개 작품이 등록돼 있어요. 실제 전체 출연작이 아니라 씬업에 등록된 출연작 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, `등록 출연작 ${(a.works || []).length}개`)),
+        chips: ['경력 많은 배우', '인기 배우 보여줘']};
+    }
     const skillMatch = !actors.length && /배우|사람/.test(q)
       && !DATA.genres.some(g => q.includes(g.name))
       && q.match(/(노래|춤|연기|가창력|성량|보컬)(?:를|을)?\s*(?:잘|뛰어나|최고)/);

@@ -4200,5 +4200,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "natasha-white-donkey-2016": {
   "gallery": [{"src": "assets/gallery-natasha-white-donkey-2016-1.jpg", "caption": "푸른 조명 아래 분홍 한복 치마의 자야 무릎에 백석이 길게 누워 머리를 기대고, 뒤로 피아노 실루엣이 보이는 장면이에요."}, {"src": "assets/gallery-natasha-white-donkey-2016-2.jpg", "caption": "눈발이 흩날리는 한옥 마루에 흰 양복의 백석과 붉은 치마의 자야가 나란히 앉아 손을 잡고 자야가 어깨에 머리를 기댄 장면이에요."}, {"src": "assets/gallery-natasha-white-donkey-2016-3.jpg", "caption": "한옥 마루에 백석이 길게 누워 자야의 무릎을 베고, 자야가 내려다보며 손을 잡아 주는 장면이에요."}]
+ },
+ "pirate-2023": {
+  "gallery": [{"src": "assets/gallery-pirate-2023-1.jpg", "caption": "해적 복장의 두 배우가 검을 겨누며 무대에서 마주 선 장면이에요."}, {"src": "assets/gallery-pirate-2023-2.jpg", "caption": "어두운 무대에서 새를 손에 들고 웃는 해적의 장면이에요."}, {"src": "assets/gallery-pirate-2023-3.jpg", "caption": "안개 낀 무대에서 가까이 마주한 두 해적의 극적인 장면이에요."}]
+ },
+ "carmilla-2024": {
+  "gallery": [{"src": "assets/gallery-carmilla-2024-1.jpg", "caption": "푸른 조명 아래 금발에 군복 차림의 인물이 옆모습으로 선 장면이에요."}, {"src": "assets/gallery-carmilla-2024-2.jpg", "caption": "고풍스러운 소파에 등 맞대고 앉은 두 여인의 스틸이에요."}, {"src": "assets/gallery-carmilla-2024-3.jpg", "caption": "밝은 창가 침대에 등 맞대고 앉은 두 여인의 스틸이에요."}]
+ },
+ "on-the-beat-2025": {
+  "gallery": [{"src": "assets/gallery-on-the-beat-2025-1.jpg", "caption": "푸른 조명 아래 아드리앙이 드럼을 연주하는 장면이에요."}, {"src": "assets/gallery-on-the-beat-2025-2.jpg", "caption": "붉은 벽 앞에서 아드리앙이 의자에 기대어 손을 뻗는 장면이에요."}, {"src": "assets/gallery-on-the-beat-2025-3.jpg", "caption": "벽에 크게 드리운 그림자 아래 아드리앙이 앉아 몸으로 비트를 치는 장면이에요."}]
+ },
+ "red-garden-2025": {
+  "gallery": [{"src": "assets/gallery-red-garden-2025-1.jpg", "caption": "붉은 장미가 비치는 창 너머로 빅토르가 정원을 바라보는 장면이에요."}, {"src": "assets/gallery-red-garden-2025-2.jpg", "caption": "케이프 코트 차림의 빅토르가 소총을 들고 무대에 선 장면이에요."}, {"src": "assets/gallery-red-garden-2025-3.jpg", "caption": "이반과 빅토르, 지나 세 사람이 정원 집 앞에서 함께 선 장면이에요."}]
+ },
+ "beastie-2026": {
+  "gallery": [{"src": "assets/gallery-beastie-2026-1.jpg", "caption": "2017년 재연 시즌, 클럽 개츠비를 배경으로 한 무대 전경이에요."}, {"src": "assets/gallery-beastie-2026-2.jpg", "caption": "2017년 재연 시즌, 마담 이재현 역 정동화와 알렉스 역 고훈정의 공연 장면이에요."}, {"src": "assets/gallery-beastie-2026-3.jpg", "caption": "2017년 재연 시즌, 클럽 개츠비의 다섯 남자가 함께한 공연 장면이에요."}]
+ },
+ "thrill-me-2024": {
+  "gallery": [{"src": "assets/gallery-thrill-me-2024-1.jpg", "caption": "2024년 시즌, 두 청년이 무대 위에서 마주 선 공연 장면이에요."}, {"src": "assets/gallery-thrill-me-2024-2.jpg", "caption": "2024년 시즌 뮤지컬 쓰릴 미의 공연 장면이에요."}, {"src": "assets/gallery-thrill-me-2024-3.jpg", "caption": "2024년 시즌, 전화 통화를 하는 인물의 공연 장면이에요."}]
  }
 };
