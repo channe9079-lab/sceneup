@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612154600';
+  const SCENEUP_BUILD = '202612154700';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -6671,6 +6671,25 @@
       if (!paused && $('#searchOverlay')?.classList.contains('open')) step(1);
     }, 2200);
   }
+  // 검색용 합본 문자열은 작품·배우마다 한 번만 만들어 둡니다.
+  // 타이핑할 때마다 9천여 건의 문자열을 다시 이어 붙이면 입력이 끊깁니다.
+  const searchHaystacks = new WeakMap();
+  const showHaystack = s => {
+    let text = searchHaystacks.get(s);
+    if (text === undefined) {
+      text = [s.title,s.subtitle||'',s.venue||'',s.type,genreById(s.genre).name,...workSubGenres(s).map(g=>g.name),s.genreLabel||'',s.director||'',...(s.cast||[])].join(' ').toLowerCase();
+      searchHaystacks.set(s, text);
+    }
+    return text;
+  };
+  const actorHaystack = a => {
+    let text = searchHaystacks.get(a);
+    if (text === undefined) {
+      text = [a.name,a.role,actorTypeLabel(a),a.school,a.department,...(a.works||[]).map(w=>w[1])].join(' ').toLowerCase();
+      searchHaystacks.set(a, text);
+    }
+    return text;
+  };
   function runSearch(query, save=false) {
     const q = query.trim().toLowerCase(); const box = $('#searchResults');
     if (!q) { box.innerHTML=''; return; }
@@ -6678,12 +6697,28 @@
       saveRecentSearch(query);
       renderSearchKeywords();
     }
-    const shows = [...DATA.shows, ...MOVIES].filter(s=>[s.title,s.subtitle||'',s.venue||'',s.type,genreById(s.genre).name,...workSubGenres(s).map(g=>g.name),s.genreLabel||'',s.director||'',...(s.cast||[])].join(' ').toLowerCase().includes(q));
-    const actors = allActors().filter(a=>[a.name,a.role,actorTypeLabel(a),a.school,a.department,...(a.works||[]).map(w=>w[1])].join(' ').toLowerCase().includes(q));
-    box.innerHTML = [
-      ...shows.map(s=>`<button class="result-item" data-result-show="${esc(s.id)}"><span class="result-left">${s.poster?`<img class="r-poster" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<span><strong>${esc(s.title)}</strong><span class="r-sub">${esc(s.type)} · ${esc(s.genreLabel || genreById(s.genre).name)} · ${esc(s.venue||'')}</span></span></span><span class="r-sub">${esc(s.date||'')}</span></button>`),
-      ...actors.map(a=>`<button class="result-item" data-result-actor="${esc(a.id)}"><span class="result-left"><img class="r-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><span><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong><span class="r-sub">${studentInfoText(a) ? esc(studentInfoText(a)) + ' · ' : ''}${esc(a.role)}</span></span></span><span class="r-sub">Actors →</span></button>`)
-    ].join('') || '<div class="empty">검색 결과가 없습니다. 다른 키워드로 검색해보세요.</div>';
+    // 제목·이름이 정확히 맞거나 그 말로 시작하는 결과를 앞으로 보냅니다.
+    // 그래야 결과를 앞쪽만 그려도 찾던 작품·배우가 잘려 나가지 않습니다.
+    const rankOf = label => {
+      const text = String(label || '').toLowerCase();
+      return text === q ? 0 : text.startsWith(q) ? 1 : text.includes(q) ? 2 : 3;
+    };
+    const byRank = labelOf => (x, y) => rankOf(labelOf(x)) - rankOf(labelOf(y));
+    const shows = [...DATA.shows, ...MOVIES].filter(s=>showHaystack(s).includes(q)).sort(byRank(s=>s.title));
+    const actors = allActors().filter(a=>actorHaystack(a).includes(q)).sort(byRank(a=>a.name));
+    // '김'·'연극'처럼 넓은 검색어는 수천 건이 걸립니다. 전부 그리면
+    // 이미지와 클릭 리스너가 그만큼 늘어나 스크롤이 무거워지므로
+    // 작품·배우 각각 앞쪽만 그리고, 전체 개수는 위에 알려 줍니다.
+    const LIMIT = 24;
+    const shownShows = shows.slice(0, LIMIT);
+    const shownActors = actors.slice(0, LIMIT);
+    const truncated = shows.length > LIMIT || actors.length > LIMIT;
+    box.innerHTML = (shows.length || actors.length) ? [
+      `<p class="search-summary">작품 ${shows.length}개 · 배우 ${actors.length}개</p>`,
+      ...shownShows.map(s=>`<button class="result-item" data-result-show="${esc(s.id)}"><span class="result-left">${s.poster?`<img class="r-poster" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<span><strong>${esc(s.title)}</strong><span class="r-sub">${esc(s.type)} · ${esc(s.genreLabel || genreById(s.genre).name)} · ${esc(s.venue||'')}</span></span></span><span class="r-sub">${esc(s.date||'')}</span></button>`),
+      ...shownActors.map(a=>`<button class="result-item" data-result-actor="${esc(a.id)}"><span class="result-left"><img class="r-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><span><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong><span class="r-sub">${studentInfoText(a) ? esc(studentInfoText(a)) + ' · ' : ''}${esc(a.role)}</span></span></span><span class="r-sub">Actors →</span></button>`),
+      ...(truncated ? ['<p class="search-more-note">결과가 많아 앞쪽만 보여드려요. 검색어를 조금 더 구체적으로 입력해보세요.</p>'] : [])
+    ].join('') : '<div class="empty">검색 결과가 없습니다. 다른 키워드로 검색해보세요.</div>';
     $$('[data-result-show]',box).forEach(btn=>btn.addEventListener('click',()=>{closeOverlays();openShow(btn.dataset.resultShow);}));
     $$('[data-result-actor]',box).forEach(btn=>btn.addEventListener('click',()=>{closeOverlays();if(page==='actors')openActorDetail(btn.dataset.resultActor);else location.href=`actors.html#${btn.dataset.resultActor}`;}));
   }
@@ -17183,6 +17218,30 @@ ${parts}
     if (edu === '검정고시') return /검정고시/.test(e);
     return true;
   }
+  // 데뷔 분야 판정(2026-12-15): 등록된 데뷔 문구의 첫 기록 기준입니다.
+  // 가수로 데뷔한 뒤 뮤지컬에 선 경우처럼 뒤쪽 기록만 있는 분야는 세지 않고,
+  // "뮤지컬 데뷔"처럼 분야 데뷔가 따로 적힌 경우만 함께 셉니다.
+  // 영화감독 데뷔처럼 배우 데뷔가 아닌 기록은 제외합니다.
+  const AI_DEBUT_LABELS = {
+    '영화': '영화로 데뷔한', '뮤지컬': '뮤지컬로 데뷔한', '연극': '연극으로 데뷔한',
+    '드라마': '드라마로 데뷔한', 'CF': 'CF·광고로 데뷔한', '가수': '가수로 데뷔한',
+    '모델': '모델로 데뷔한', '성우': '성우로 데뷔한', '개그맨': '개그맨으로 데뷔한'
+  };
+  function aiDebutOk(medium, actor) {
+    if (!medium) return true;
+    const d = String(actor.debut || '');
+    if (!d) return false;
+    const first = d.split(/[·,]/)[0];
+    if (medium === 'CF') return /CF|광고/.test(first)
+      || /(CF|광고)(?:\s*모델)?\s*(?:로\s*)?데뷔/.test(d);
+    if (medium === '가수') return /가수|앨범|싱글|\d\s*집/.test(first)
+      || /가수(?:로|으로)?\s*데뷔/.test(d);
+    if (medium === '개그맨') return /개그맨|개그우먼|코미디언/.test(first)
+      || /(개그맨|개그우먼|코미디언)(?:으로|로)?\s*데뷔/.test(d);
+    if (medium === '영화' && /감독/.test(first) && !/배우/.test(first)) return false;
+    return first.includes(medium)
+      || new RegExp(`${medium}(?:배우)?\\s*(?:로|으로)?\\s*데뷔`).test(d);
+  }
   function aiActorBirthplace(actor) {
     const birth = String(actor.birth || '');
     const parts = birth.split(/[·,()]/).map(s => s.trim()).filter(Boolean);
@@ -24437,6 +24496,13 @@ ${parts}
         && (cond.heightMax == null || (aiActorHeight(a) != null && aiActorHeight(a) <= cond.heightMax))
         && (!cond.field || String(a.role || '').includes(cond.field))
         && aiEduOk(cond.edu, a)
+        && aiDebutOk(cond.debut, a)
+        && (cond.birthMin == null || (() => {
+          const m = String(a.birthdate || a.birth || '').match(/(\d{4})/);
+          return m && Number(m[1]) >= cond.birthMin && Number(m[1]) <= cond.birthMax;
+        })())
+        && (!cond.country || String(a.birth || '').includes(cond.country))
+        && (!cond.award || /(수상작|수상했|수상을|수상한\s*바|대상\s*수상|작품상|연기상|남우주연상|여우주연상|토니상|백상예술대상|한국뮤지컬어워즈)/.test(String(a.desc || '')))
         && aiSkillOk(cond.skill, a));
       let result = pool;
       if (cond.heightTall) {
@@ -24461,6 +24527,10 @@ ${parts}
         : {'노래': '노래 잘하는', '춤': '춤 잘 추는', '연기': '연기 잘하는',
         '외국어': '외국어 관련 언급 있는'}[cond.skill] || `${cond.skill} 관련 언급 있는`) : '',
       cond.edu ? (AI_EDU_LABELS[cond.edu] || '') : '',
+      cond.debut ? (AI_DEBUT_LABELS[cond.debut] || '') : '',
+      cond.birthLabel || '',
+      cond.country ? `출생지가 ${cond.country}${((cond.country.charCodeAt(cond.country.length - 1) - 0xac00) % 28) === 0 || ((cond.country.charCodeAt(cond.country.length - 1) - 0xac00) % 28) === 8 ? '로' : '으로'} 등록된` : '',
+      cond.award ? '수상 언급 있는' : '',
       cond.hair || ''].filter(Boolean).join(' ');
     const castingNote = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
       aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
@@ -26522,6 +26592,128 @@ function aiCurrentAnswer(raw, q) {
         chips: ['그 중에서 여자만 보여줘', '인기 배우 보여줘']};
       return {text: `${AI_EDU_LABELS[eduAsk]} ${eduLabel ? eduLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. ${basis} 조건을 넓혀서 말해줘도 돼요.`,
         cards: fallbackCards(), chips: ['인기 배우 보여줘']};
+    }
+
+    // 데뷔 분야 조건: "영화로 데뷔한 배우", "뮤지컬 데뷔 여자 배우",
+    // "CF로 데뷔한 배우", "가수로 데뷔한 배우", "데뷔작이 연극인 배우"
+    // (기존엔 영화·뮤지컬 작품 추천으로 흘리거나 이름 비슷한 배우로 오인하던
+    //  것 수정. 등록된 데뷔 문구의 첫 기록 기준이며, 가수로 데뷔한 뒤
+    //  뮤지컬에 선 경우처럼 뒤쪽 기록만 있는 분야는 세지 않습니다.
+    //  특정 배우의 데뷔 질문은 위에서 이미 걸러져 기존 답변이 맡습니다)
+    const debutMatch = !/(역할|소재|줄거리|주인공)/.test(q) && (
+      q.match(/(영화|뮤지컬|연극|드라마|cf|씨에프|광고|가수|모델|성우|개그맨|개그우먼)\s*(?:로|으로)?\s*데뷔/)
+      || q.match(/데뷔작(?:이|은|는)?\s*(영화|뮤지컬|연극|드라마|cf|씨에프|광고)/));
+    if (debutMatch) {
+      const medium = ['광고', 'cf', '씨에프'].includes(debutMatch[1]) ? 'CF'
+        : debutMatch[1] === '개그우먼' ? '개그맨' : debutMatch[1];
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const debutLabel = [condLabel, field].filter(Boolean).join(' ');
+      aiContext.lastCasting = {gender, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, field, debut: medium, hair: ''};
+      aiContext.castingMode = true;
+      const pool = allActors()
+        .filter(a => inCond(a) && aiDebutOk(medium, a)
+          && (!field || String(a.role || '').includes(field)))
+        .sort(byWorks);
+      const basis = '등록된 데뷔 정보의 첫 기록 기준이라, 데뷔 정보가 비어 있거나 다른 분야에서 먼저 활동한 배우는 제외하고 셌어요.';
+      if (pool.length) return {text: `${AI_DEBUT_LABELS[medium]} ${debutLabel ? debutLabel + ' ' : ''}배우가 ${pool.length}명 있어요. ${basis}`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, a.debut || noteOf(a) || '씬업 등록 배우')),
+        chips: ['그 중에서 여자만 보여줘', '인기 배우 보여줘']};
+      return {text: `${AI_DEBUT_LABELS[medium]} ${debutLabel ? debutLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. ${basis} 조건을 넓혀서 말해줘도 돼요.`,
+        cards: fallbackCards(), chips: ['인기 배우 보여줘']};
+    }
+
+    // 출생 세대·연도 조건: "90년대생 배우", "95년생 여자 배우", "2000년대생 배우"
+    // (기존엔 두 자리 연도를 못 읽어 "90년대생"을 '903호' 작품으로 오인하던 것 수정.
+    //  생년월일이 등록된 배우 기준이며 후속 좁히기에서도 조건을 유지합니다)
+    const cohortMatch = !/(역할|소재|줄거리)/.test(q) && (
+      q.match(/(\d{4})\s*년대생/) || q.match(/(?<!\d)(\d{2})\s*년대생/)
+      || q.match(/(\d{4})\s*년생/) || q.match(/(?<!\d)(\d{2})\s*년생/));
+    if (cohortMatch) {
+      const isDecade = /년대생/.test(cohortMatch[0]);
+      const num = Number(cohortMatch[1]);
+      const year = cohortMatch[1].length === 4 ? num
+        : num >= 30 ? 1900 + num : 2000 + num;
+      const birthMin = isDecade ? Math.floor(year / 10) * 10 : year;
+      const birthMax = isDecade ? birthMin + 9 : year;
+      const birthLabel = `${cohortMatch[1]}년${isDecade ? '대생' : '생'}`;
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const birthYearOf = a => {
+        const m = String(a.birthdate || a.birth || '').match(/(\d{4})/);
+        return m ? Number(m[1]) : null;
+      };
+      aiContext.lastCasting = {gender, ageMin: null, ageMax: null, ageLabel: '',
+        heightTall: false, heightShort: false, field,
+        birthMin, birthMax, birthLabel, hair: ''};
+      aiContext.castingMode = true;
+      const pool = allActors()
+        .filter(a => (!gender || a.gender === gender)
+          && birthYearOf(a) != null && birthYearOf(a) >= birthMin && birthYearOf(a) <= birthMax
+          && (!field || String(a.role || '').includes(field)))
+        .sort(byWorks);
+      const cohortLabel = [genderLabel, field].filter(Boolean).join(' ');
+      if (pool.length) return {text: `${birthLabel} ${cohortLabel ? cohortLabel + ' ' : ''}배우 ${pool.length}명을 찾았어요. 생년월일이 등록된 배우 기준이라, 생일이 비어 있는 배우는 제외하고 셌어요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a,
+          `${birthYearOf(a)}년생${aiActorAge(a) != null ? ` · ${aiActorAge(a)}세` : ''}`)),
+        chips: ['그 중에서 여자만 보여줘', '인기 배우 보여줘']};
+      return {text: `${birthLabel} ${cohortLabel ? cohortLabel + ' ' : ''}배우는 생년월일이 등록된 배우 중에서 찾지 못했어요. 조건을 넓혀서 말해줘도 돼요.`,
+        cards: fallbackCards(), chips: ['인기 배우 보여줘']};
+    }
+
+    // 국가별 출생 조건: "일본인 배우", "미국 출신 여자 배우", "일본에서 태어난 배우"
+    // (기존엔 못 찾고 인기작으로 흘리던 것 수정. 국적은 프로필에 등록돼 있지
+    //  않아서 출생지가 그 나라로 등록된 배우만 근거로 제시합니다.
+    //  그 나라 사람 역할·소재 작품 질문은 여기서 가로채지 않습니다)
+    const countryMatch = !/(역할|소재|줄거리)/.test(q) && q.match(
+      /(일본|미국|중국|캐나다|호주|영국|프랑스|독일|러시아|베트남|태국|필리핀|몽골|스페인|이탈리아|대만|인도|브라질|우크라이나|우즈베키스탄|카자흐스탄|뉴질랜드)(?:인| 출신|에서 태어난| 태생|에서 온)/);
+    if (countryMatch) {
+      const country = countryMatch[1];
+      const countryJosa = (() => {
+        const jong = (country.charCodeAt(country.length - 1) - 0xac00) % 28;
+        return jong === 0 || jong === 8 ? '로' : '으로';
+      })();
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      aiContext.lastCasting = {gender, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, field, country, hair: ''};
+      aiContext.castingMode = true;
+      const pool = allActors()
+        .filter(a => inCond(a) && String(a.birth || '').includes(country)
+          && (!field || String(a.role || '').includes(field)))
+        .sort(byWorks);
+      const countryLabel = [condLabel, field].filter(Boolean).join(' ');
+      if (pool.length) return {text: `배우 국적은 씬업 프로필에 따로 등록돼 있지 않아서 단정할 수는 없지만, 출생지가 ${country}${countryJosa} 등록된 ${countryLabel ? countryLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 출생지 등록 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, a.birth || noteOf(a))),
+        chips: ['그 중에서 여자만 보여줘', '외국인 배우']};
+      return {text: `배우 국적은 씬업 프로필에 따로 등록돼 있지 않고, 출생지가 ${country}${countryJosa} 등록된 ${countryLabel ? countryLabel + ' ' : ''}배우도 찾지 못했어요. 출생지가 비어 있는 배우는 제외하고 셌어요.`,
+        cards: fallbackCards(), chips: ['외국인 배우', '인기 배우 보여줘']};
+    }
+
+    // 수상 경력 조건: "수상 경력 많은 배우", "상 많이 받은 배우", "수상 이력 있는 배우"
+    // (기존엔 "경력 많은"으로 읽어 데뷔가 이른 순으로 답하던 것 수정.
+    //  수상 이력이 따로 분류돼 있지 않아 소개 문구 언급만 근거로 제시하고,
+    //  수상 횟수 순이라고 단정하지 않습니다)
+    if (!/(역할|소재|줄거리|작품상)/.test(q)
+        && /(수상\s*(경력|이력)|상\s*(많이\s*)?받은|수상한\s*배우|트로피\s*(많은|있는))/.test(q)) {
+      const awardRe = /(수상작|수상했|수상을|수상한\s*바|대상\s*수상|작품상|연기상|남우주연상|여우주연상|토니상|백상예술대상|한국뮤지컬어워즈)/g;
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      aiContext.lastCasting = {gender, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, field, award: true, hair: ''};
+      aiContext.castingMode = true;
+      const mentionCount = a => (String(a.desc || '').match(awardRe) || []).length;
+      const pool = allActors()
+        .filter(a => inCond(a) && mentionCount(a) > 0
+          && (!field || String(a.role || '').includes(field)))
+        .sort((x, y) => mentionCount(y) - mentionCount(x) || byWorks(x, y));
+      const awardLabel = [condLabel, field].filter(Boolean).join(' ');
+      if (pool.length) return {text: `수상 이력이 따로 분류돼 있지는 않지만, 씬업 소개 문구에 수상 언급이 있는 ${awardLabel ? awardLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 전체 수상 이력이나 수상 횟수 순과는 다를 수 있어요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우')),
+        chips: ['그 중에서 여자만 보여줘', '경력 많은 배우']};
+      return {text: '배우 수상 이력은 씬업에 따로 분류돼 있지 않아서 상 받은 배우만 골라드리긴 어려워요. 배우 이름을 말해주면 프로필과 출연작은 바로 보여드릴게요.',
+        cards: fallbackCards(), chips: ['경력 많은 배우', '인기 배우 보여줘']};
     }
     return null;
   }
@@ -29355,8 +29547,13 @@ function aiCurrentAnswer(raw, q) {
     });
     $('#authForm').addEventListener('submit',handleAuth);
     const searchInput = $('#searchInput');
-    searchInput.addEventListener('input',()=>runSearch(searchInput.value,false));
-    searchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch(searchInput.value,true);}});
+    let searchTimer = null;
+    searchInput.addEventListener('input',()=>{
+      // 타이핑마다 전체를 다시 거르지 않도록 짧게 모아 한 번만 그립니다.
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(()=>runSearch(searchInput.value,false), 110);
+    });
+    searchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchTimer);runSearch(searchInput.value,true);}});
     if (page==='home') {
       safeRender('home', renderHome);
       $('#todayMainBtn')?.addEventListener('click',()=>openShow('phantom-of-the-opera'));

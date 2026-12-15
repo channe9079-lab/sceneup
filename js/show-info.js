@@ -11108,5 +11108,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "man-of-la-mancha-2015": {
   "gallery": [{"src": "assets/gallery-man-of-la-mancha-2015-1.jpg", "caption": "칼을 겨눈 인물과 맞선 세르반테스가 여관 사람들 사이에서 긴장감을 만드는 장면이에요."}, {"src": "assets/gallery-man-of-la-mancha-2015-2.jpg", "caption": "돈키호테로 분한 조승우가 눈을 감고 간절한 표정을 짓는 장면이에요."}, {"src": "assets/gallery-man-of-la-mancha-2015-3.jpg", "caption": "2021년 시즌에서 창을 든 돈키호테가 손을 들어 외치는 장면이에요."}]
+ },
+ "almond-2022": {
+  "gallery": [{"src": "assets/gallery-almond-2022-1.jpg", "caption": "윤재가 책을 펼쳐 들고 앉아 있고, 위층 창 너머로 인물들이 지켜보는 장면이에요."}, {"src": "assets/gallery-almond-2022-2.jpg", "caption": "패스트푸드점 테이블을 사이에 두고 세 인물이 마주한 장면이에요."}, {"src": "assets/gallery-almond-2022-3.jpg", "caption": "헤드폰을 쓴 소녀를 사이에 두고 두 소년이 마주 선 장면이에요."}]
+ },
+ "blue-rain-2021": {
+  "gallery": [{"src": "assets/gallery-blue-rain-2021-1.jpg", "caption": "가방을 든 루크가 스포트라이트 아래 서 있고, 나머지 인물들이 의자에 앉아 지켜보는 장면이에요."}, {"src": "assets/gallery-blue-rain-2021-2.jpg", "caption": "인물들이 의자 위에 올라서서 두 팔을 하늘로 뻗는 장면이에요."}, {"src": "assets/gallery-blue-rain-2021-3.jpg", "caption": "푸른 조명 아래 두 인물이 마주 서고, 나머지 인물들이 의자에 앉아 있는 장면이에요."}]
+ },
+ "sejong-1446-2019": {
+  "gallery": [{"src": "assets/gallery-sejong-1446-2019-1.jpg", "caption": "붉은 천을 길게 늘어뜨린 인물이 노래하고, 뒤편 어좌에 임금이 앉아 있는 장면이에요."}, {"src": "assets/gallery-sejong-1446-2019-2.jpg", "caption": "용 문양 천장 아래 관복 차림의 인물들이 줄지어 서고, 어좌 앞 인물이 두 팔을 펼친 장면이에요."}, {"src": "assets/gallery-sejong-1446-2019-3.jpg", "caption": "흰 옷의 세종을 중심으로 전 출연진이 두 팔을 들어 올리며 인사하는 커튼콜 장면이에요."}]
+ },
+ "man-through-wall-2015": {
+  "gallery": [{"src": "assets/gallery-man-through-wall-2015-1.jpg", "caption": "체크무늬 정장의 두 주인공을 중심으로 여섯 배우가 무대에 나란히 선 장면이에요."}, {"src": "assets/gallery-man-through-wall-2015-2.jpg", "caption": "발코니 난간 뒤에서 남녀가 손을 맞잡고 서 있는 장면이에요. (2013 시즌)"}, {"src": "assets/gallery-man-through-wall-2015-3.jpg", "caption": "모자를 쓴 남자가 두 손을 들고 춤추듯 움직이고, 옆 인물이 병을 든 채 지켜보는 장면이에요. (2013 시즌)"}]
  }
 };
