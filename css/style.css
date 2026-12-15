@@ -5382,3 +5382,26 @@ select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
 @media(hover:none) and (max-width:640px){
   .lightbox-nav:hover:not(:active){transform:none}
 }
+
+/* ============================================================
+   패널 닫힘 마감 (2026-12-16)
+   알림 패널과 사진 라이트박스는 열릴 때만 부드럽게 나타나고
+   닫힐 때는 hidden이 곧바로 걸려 툭 사라졌습니다. 이제
+   js/app.js가 페이드가 끝난 뒤에 숨기므로 닫힘도 열림과
+   같은 리듬으로 이어집니다. 사라지는 동안에는 클릭이
+   패널에 걸리지 않고 아래 화면으로 넘어갑니다.
+   AI 패널은 닫혀도 화면 밖에 그려진 채 남아 있어, 키보드
+   탭이 보이지 않는 입력 칸·버튼으로 들어가고 유리 블러도
+   계속 계산됐습니다. 슬라이드가 끝난 뒤 visibility를 꺼
+   탭 순서와 그리기 비용에서 함께 빼고, 열 때는 바로
+   보이게 해 슬라이드는 그대로 이어집니다.
+   ============================================================ */
+.notif-panel:not(.open),.lightbox:not(.open){pointer-events:none}
+#aiPanel{visibility:hidden;
+  transition:transform .45s var(--ease,ease),visibility 0s linear .45s}
+#aiPanel.open{visibility:visible;
+  transition:transform .45s var(--ease,ease),visibility 0s}
+@media (prefers-reduced-motion:reduce){
+  #aiPanel{transition:visibility 0s linear .01ms}
+  #aiPanel.open{transition:visibility 0s}
+}
