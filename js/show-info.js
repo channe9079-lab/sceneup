@@ -4086,5 +4086,53 @@ window.SCENEUP_SHOW_INFO = {
  },
  "next-to-normal-2024": {
   "gallery": [{"src": "assets/gallery-next-to-normal-2024-1.jpg", "caption": "푸른빛과 보랏빛으로 물든 2층 구조의 집 무대 곳곳에 가족들이 흩어져 서 있는 장면."}, {"src": "assets/gallery-next-to-normal-2024-2.jpg", "caption": "위층에서 네 인물이 몸을 기울인 채 노래하고 아래층에서는 의사가 다이애나와 마주한 장면."}, {"src": "assets/gallery-next-to-normal-2024-3.jpg", "caption": "붉은 조명 아래 빨간 드레스의 다이애나가 게이브와 포옹하고 댄이 식탁 곁에 앉아 있는 장면."}]
+ },
+ "cyrano-2019": {
+  "gallery": [{"src": "assets/gallery-cyrano-2019-1.jpg", "caption": "붉은 하늘을 배경으로 시라노와 가스코뉴 대원들이 검을 치켜들고 돌진하는 장면."}, {"src": "assets/gallery-cyrano-2019-2.jpg", "caption": "레이스 드레스를 입은 록산이 가슴에 손을 얹고 노래하는 장면."}, {"src": "assets/gallery-cyrano-2019-3.jpg", "caption": "푸른 밤, 발코니 위 록산 아래에서 시라노가 그녀를 올려다보는 장면."}]
+ },
+ "xcalibur-2019": {
+  "gallery": [{"src": "assets/gallery-xcalibur-2019-1.jpg", "caption": "바위 위에 검을 든 아더와 아래 모인 백성들이 푸른 조명 속에 선 장면."}, {"src": "assets/gallery-xcalibur-2019-2.jpg", "caption": "거대한 바위 무대 앞에 아더와 마을 사람들이 나란히 서 있는 장면."}, {"src": "assets/gallery-xcalibur-2019-3.jpg", "caption": "숲으로 둘러싸인 무대 중앙에서 흰 옷의 인물들이 검을 맞대고 의식을 치르는 장면."}]
+ },
+ "death-of-a-salesman-2025": {
+  "gallery": [{"src": "assets/gallery-death-of-a-salesman-2025-1.jpg", "caption": "로먼 가족이 부엌 무대에서 마주 선 장면."}, {"src": "assets/gallery-death-of-a-salesman-2025-2.jpg", "caption": "윌리 로먼 역 박근형의 공연 장면."}, {"src": "assets/gallery-death-of-a-salesman-2025-3.jpg", "caption": "식탁에 둘러앉은 로먼 가족과 2층 무대의 린다."}]
+ },
+ "vanishing-2025": {
+  "gallery": [{"src": "assets/gallery-vanishing-2025-1.jpg", "caption": "폐가 실험실 무대에서 마주 선 케이와 의신 일행."}, {"src": "assets/gallery-vanishing-2025-2.jpg", "caption": "푸른 조명 아래 서로의 얼굴을 살피는 두 인물."}, {"src": "assets/gallery-vanishing-2025-3.jpg", "caption": "실험실 무대에 나란히 선 세 인물."}]
+ },
+ "frankenstein-2021": {
+  "gallery": [{"src": "assets/gallery-frankenstein-2021-1.jpg", "caption": "생명 창조 장치 위에서 양팔을 펼친 빅터 (2024 시즌 공연 사진)."}, {"src": "assets/gallery-frankenstein-2021-2.jpg", "caption": "푸른 조명 아래 우리 속 인물들과 무대 중앙의 빅터 (2024 시즌 공연 사진)."}, {"src": "assets/gallery-frankenstein-2021-3.jpg", "caption": "천에 덮인 몸과 생명 창조 장치 (2024 시즌 공연 사진)."}]
+ },
+ "kinky-boots-2020": {
+  "gallery": [{"src": "assets/gallery-kinky-boots-2020-1.jpg", "caption": "빨간 부츠를 신고 무대 중앙에 선 찰리."}, {"src": "assets/gallery-kinky-boots-2020-2.jpg", "caption": "긴 드레스를 입고 무대에 선 롤라 역 최재림."}, {"src": "assets/gallery-kinky-boots-2020-3.jpg", "caption": "빨간 부츠를 신고 피날레 포즈를 취한 전 출연진."}]
+ },
+ "pagwa-2024": {
+  "gallery": [{"src": "assets/gallery-pagwa-2024-1.jpg", "caption": "푸른 조명 아래 2층 철제 무대에 선 인물들을 올려다보는 조각."}, {"src": "assets/gallery-pagwa-2024-2.jpg", "caption": "보라 조명이 비치는 철제 계단 난간을 잡고 선 긴 코트와 흰 스카프 차림의 남자."}, {"src": "assets/gallery-pagwa-2024-3.jpg", "caption": "어두운 무대 위 보라 조명 아래 두 손을 모으고 선 조각 역 차지연."}]
+ },
+ "kuroi-mansion-2023": {
+  "gallery": [{"src": "assets/gallery-kuroi-mansion-2023-1.jpg", "caption": "저택 거실에서 귀신들과 함께 한쪽 팔을 치켜들고 춤추는 해웅."}, {"src": "assets/gallery-kuroi-mansion-2023-2.jpg", "caption": "푸른 조명의 저택 무대 위층 난간에 선 귀신들과 아래층에 쓰러진 해웅."}, {"src": "assets/gallery-kuroi-mansion-2023-3.jpg", "caption": "분홍 목도리를 두른 옥희와 마주 서서 손을 들어 보이는 해웅."}]
+ },
+ "art-2024": {
+  "gallery": [{"src": "assets/gallery-art-2024-1.jpg", "caption": "하얀 캔버스 그림을 사이에 두고 소파 양쪽에 선 두 친구가 각자 전화 통화를 하는 장면."}, {"src": "assets/gallery-art-2024-2.jpg", "caption": "갈색 가죽 소파에 나란히 앉은 세 친구가 서로 다른 표정으로 앞을 바라보는 장면."}, {"src": "assets/gallery-art-2024-3.jpg", "caption": "흰 장갑을 낀 세르주가 커다란 하얀 캔버스 뒤에서 양팔을 벌리고 얼굴만 내민 장면."}]
+ },
+ "shakespeare-in-love-2023": {
+  "gallery": [{"src": "assets/gallery-shakespeare-in-love-2023-1.jpg", "caption": "아코디언과 기타를 든 악사들까지 극단 사람들이 나무 탁자 주위에 모여 웃고 떠드는 술집 장면."}, {"src": "assets/gallery-shakespeare-in-love-2023-2.jpg", "caption": "화려한 분홍빛 드레스의 비올라와 윌이 촛불 켜진 무도회장에서 마주 보고 춤추는 장면."}, {"src": "assets/gallery-shakespeare-in-love-2023-3.jpg", "caption": "촛불이 줄지어 놓인 무대에서 붉은 천 위에 쓰러진 로미오 곁에 앉아 단검을 치켜든 줄리엣 장면."}]
+ },
+ "jesus-christ-superstar-2022": {
+  "gallery": [{"src": "assets/gallery-jesus-christ-superstar-2022-1.jpg", "caption": "푸른 빛줄기 아래 무릎 꿇은 예수를 향해 손을 뻗는 인물과 뒤에서 몸부림치는 군중이 어우러진 장면."}, {"src": "assets/gallery-jesus-christ-superstar-2022-2.jpg", "caption": "초록 조명 아래 무릎 꿇은 예수를 긴 로브 차림의 인물들과 군중이 둘러싼 재판 장면."}, {"src": "assets/gallery-jesus-christ-superstar-2022-3.jpg", "caption": "피 묻은 흰 옷으로 무릎 꿇은 예수 곁에서 검은 의상의 인물이 팔을 뻗어 외치는 장면."}]
+ },
+ "frida-2023": {
+  "gallery": [{"src": "assets/gallery-frida-2023-1.jpg", "caption": "불꽃이 솟는 무대에서 흰 의상의 네 배우가 보랏빛 조명 아래 노래하는 장면."}, {"src": "assets/gallery-frida-2023-2.jpg", "caption": "푸른 조명과 초록 벽을 배경으로 검은 의상과 흰 드레스의 네 배우가 마이크를 들고 노래하는 장면."}, {"src": "assets/gallery-frida-2023-3.jpg", "caption": "꽃잎 흩날리는 무대에서 흰 의상의 네 배우가 팔을 치켜들고 노래하는 장면."}]
+ },
+ "bodo-jichim-2025": {
+  "gallery": [{"src": "assets/gallery-bodo-jichim-2025-1.jpg", "caption": "어두운 무대에서 긴 책상을 사이에 두고 종이 한 장을 건네는 두 인물."}, {"src": "assets/gallery-bodo-jichim-2025-2.jpg", "caption": "법정 책상을 사이에 두고 마주 선 두 인물과 뒤에서 지켜보는 사람들."}, {"src": "assets/gallery-bodo-jichim-2025-3.jpg", "caption": "책상 앞에 나란히 서서 서로를 바라보는 두 인물."}]
+ },
+ "it-rains-cats-and-dogs-2025": {
+  "gallery": [{"src": "assets/gallery-it-rains-cats-and-dogs-2025-1.jpg", "caption": "무지갯빛 하늘 아래 골목 세트에서 무릎을 꿇고 마주 앉은 랩터와 플루토."}, {"src": "assets/gallery-it-rains-cats-and-dogs-2025-2.jpg", "caption": "푸른 조명 아래 노란 원반을 두 손으로 가슴 앞에 들고 선 랩터."}, {"src": "assets/gallery-it-rains-cats-and-dogs-2025-3.jpg", "caption": "골목 세트의 돌벽 위에 웅크려 앉아 앞을 바라보는 플루토 니엘."}]
+ },
+ "king-lear-2021": {
+  "gallery": [{"src": "assets/gallery-king-lear-2021-1.jpg", "caption": "2021년 예술의전당 CJ토월극장 공연에서 리어왕 역 이순재가 손가락으로 가리키며 분노하는 장면이에요."}, {"src": "assets/gallery-king-lear-2021-2.jpg", "caption": "코딜리아 역 이연희가 의자에 쓰러지듯 앉은 리어왕 이순재를 내려다보는 장면이에요."}, {"src": "assets/gallery-king-lear-2021-3.jpg", "caption": "왕관을 쓴 코딜리아 역 이연희의 공연 장면이에요(원본 합성 사진의 상단 컷을 잘라 사용)."}]
+ },
+ "medea-2017": {
+  "gallery": [{"src": "assets/gallery-medea-2017-1.jpg", "caption": "2017년 국립극단 명동예술극장 공연에서 흰 문 양옆 벤치에 앉은 여성 앙상블이 메디아의 등장을 기다리는 장면이에요."}, {"src": "assets/gallery-medea-2017-2.jpg", "caption": "메디아 역 이혜영이 스탠드 마이크 앞에서 남편 이아손에 대한 분노와 복수를 토로하는 장면이에요."}, {"src": "assets/gallery-medea-2017-3.jpg", "caption": "검은 드레스의 메디아가 여성 앙상블에 둘러싸인 채 무대 중앙에 선 장면이에요."}]
  }
 };
