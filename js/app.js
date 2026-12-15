@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612157100';
+  const SCENEUP_BUILD = '202612157200';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -19001,6 +19001,19 @@ ${parts}
           cards: [], chips: ['뮤지컬이 끌려요', '연극이 끌려요', '영화가 끌려요', '아무거나 골라줘']};
       }
     }
+    // 입학·휴가·월급날·이사 축하와 혼난 날 위로 (2026-12-16: 못 찾고 인기작으로,
+    // 월급날은 AI 월급 질문으로 오인하던 것 수정)
+    if (/입학\s*(했|합격)|새내기|휴가\s*(받았|나왔|생겼|받음)|월급날|이사\s*(했|감|가요)|합격했/.test(q)
+        && !/(추천|뮤지컬|연극|영화|공연|배우)/.test(q)) {
+      return {text: '와, 축하해요! 좋은 일이네요. 그 기분 이어서 가볍게 웃고 나올 수 있는 작품으로 골라봤어요.',
+        cards: lightPicks('comedy'), chips: ['더 보여줘', '데이트할 때 볼 거']};
+    }
+    if (/(회사|상사|선생님|엄마|아빠|부모님).*(혼났|꾸중)|혼났어|꾸중\s*들었|혼나서/.test(q)
+        && !/(추천|뮤지컬|연극|영화|공연|배우|주인공|줄거리)/.test(q)) {
+      return {text: '아이고, 혼나고 나면 마음이 축 처지죠. 오늘은 자책하지 말고 일단 쉬어요. '
+          + '생각 많이 안 해도 되는, 가볍게 웃을 수 있는 작품으로 골라봤어요.',
+        cards: lightPicks('comedy'), chips: ['더 보여줘', '울고 싶어']};
+    }
     if (/시험\s*(끝|끝났|끝남)|합격|월급|보너스|승진|취업\s*(했|성공)|졸업했/.test(q)) {
       return {text: '수고 많았어요. 그 기분으로 공연 한 편 보는 것도 좋겠네요. 가볍게 웃고 나올 수 있는 걸로 골라봤어요.',
         cards: lightPicks('comedy'), chips: ['더 보여줘', '데이트할 때 볼 거']};
@@ -19359,10 +19372,14 @@ ${parts}
         cards: [aiActorCard(actor, actor.agency || actor.education || '')], chips: [`${actor.name} 필모그래피`]};
     }
     // English work questions by slug: "how much is Rebecca", "where is Chicago"
+    // "cheap tickets please"의 please처럼 일반 단어가 작품 slug와 겹쳐
+    // 엉뚱한 작품 가격으로 답하지 않게 일반 단어는 제외합니다.
+    const enGeneric = new Set(['please', 'cheap', 'tickets', 'ticket', 'show', 'shows', 'musical', 'musicals', 'play', 'movie', 'movies', 'popular', 'best', 'weekend', 'recommend', 'looking', 'actors', 'actor']);
     const enWork = aiAllWorks().find(w => {
       const slug = String(w.id || '').replace(/-/g, ' ');
       const head = slug.split(' ')[0];
-      return (slug.length >= 4 && q.includes(slug)) || (head.length >= 4 && new RegExp(`\\b${head}\\b`).test(q));
+      return (slug.length >= 4 && !enGeneric.has(head) && q.includes(slug))
+        || (head.length >= 4 && !enGeneric.has(head) && new RegExp(`\\b${head}\\b`).test(q));
     });
     if (enWork && /how much|price|ticket|where|when|runtime|how long|who is in|who stars|stars in|cast/.test(q)) {
       const extra = SHOW_INFO[enWork.id] || {};
@@ -19388,7 +19405,13 @@ ${parts}
       }
       return {text, cards: [aiWorkCard(enWork, aiReasonNote(enWork))], chips: ['이번 주말 공연']};
     }
-    if (!/recommend|suggest|popular|best|cheap|what.*watch|show me|looking for|weekend|romantic|musical|play|movie|shows?/.test(q)) return null;
+    // "show me actors"는 작품이 아니라 배우 카드로 답합니다.
+    if (/\bactors?\b|\bactresses?\b/.test(q) && !enWork && !/male|female|musical|play|film|movie|\d|in his|in her|young|old|tall|short/.test(q)) {
+      const list = [...allActors()].sort((a, b) => (b.works || []).length - (a.works || []).length).slice(0, 3);
+      return {text: 'Here are some actors on scene up. Tell me a name, age range, or field (musical, play, film) and I can narrow it down.',
+        cards: list.map(a => aiActorCard(a, a.agency || a.education || '')), chips: ['인기 배우 보여줘', 'Recommend a musical']};
+    }
+    if (!/recommend|suggest|popular|best|cheap|what.*watch|show me|looking for|weekend|romantic|musical|play|movie|shows?|tickets?/.test(q)) return null;
     const cond = aiParseConditions(raw, q);
     if (!cond.status && !cond.date && !cond.month) cond.status = 'current';
     if (/popular|best|hot/.test(q)) cond.sort = 'rank';
@@ -19466,9 +19489,14 @@ ${parts}
       return {text: '랜덤으로 뽑아봤어요. 마음에 안 들면 다시 뽑아드릴게요.',
         cards: pick(shuffled), chips: ['랜덤으로 다시 뽑아줘', '내 취향 추천해줘']};
     }
-    if (/공연\s*(보러\s*)?가고\s*싶|공연\s*보고\s*싶|보러\s*가고\s*싶다/.test(q) && !work && !actor) {
-      return {text: '좋아요, 그럼 같이 골라볼까요? 요즘 많이 보는 작품부터 보여드릴게요. 기분이나 날짜를 말해주면 더 좁혀드릴 수 있어요.',
-        cards: pick(current()), chips: ['이번 주말 공연', '데이트할 때 볼 거', '혼자 보기 좋은 공연']};
+    if (/공연\s*(보러\s*)?가고\s*싶|공연\s*보고\s*싶|보러\s*가고\s*싶다|(뮤지컬|연극|영화)\s*(보러|보고)\s*(가고\s*)?싶/.test(q) && !work && !actor) {
+      // "연극보러가고싶다"처럼 유형을 붙여 말하면 그 유형만 골라줍니다.
+      const wantType = (q.match(/(뮤지컬|연극|영화)\s*(보러|보고)/) || [])[1] || '';
+      const pool = wantType ? current().filter(w => w.type === wantType) : current();
+      return {text: wantType
+          ? `좋아요, ${wantType} 보러 가고 싶은 날이네요. 요즘 많이 보는 ${wantType}부터 보여드릴게요. 기분이나 날짜를 말해주면 더 좁혀드릴 수 있어요.`
+          : '좋아요, 그럼 같이 골라볼까요? 요즘 많이 보는 작품부터 보여드릴게요. 기분이나 날짜를 말해주면 더 좁혀드릴 수 있어요.',
+        cards: pick(pool.length ? pool : current()), chips: ['이번 주말 공연', '데이트할 때 볼 거', '혼자 보기 좋은 공연']};
     }
     if (/새해|신년|1월\s*1일/.test(q) && /공연|작품|뮤지컬|연극|영화|볼/.test(q)) {
       const now = new Date();
@@ -25163,7 +25191,7 @@ ${parts}
       cond.country ? `출생지가 ${cond.country}${((cond.country.charCodeAt(cond.country.length - 1) - 0xac00) % 28) === 0 || ((cond.country.charCodeAt(cond.country.length - 1) - 0xac00) % 28) === 8 ? '로' : '으로'} 등록된` : '',
       cond.award ? '수상 언급 있는' : '',
       cond.stage ? (AI_STAGE_LABELS[cond.stage] || '') : '',
-      cond.hair || ''].filter(Boolean).join(' ');
+      cond.hair ? `${cond.hair} 여부는 미등록인` : ''].filter(Boolean).join(' ');
     const castingNote = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
       aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
     const castingReply = (cond, intro) => {
@@ -29872,7 +29900,7 @@ function aiCurrentAnswer(raw, q) {
           + '대신 오늘 기분을 말해주면 맞는 작품으로 골라드릴게요.',
         cards: [], chips: ['심심해', '내 취향 추천해줘']};
     }
-    if (self && /(밥\s*먹었|식사\s*했|배고프지|피곤하지|힘들지\s*않|졸리지\s*않|월급|돈\s*벌|쉬는\s*날)/.test(q)) {
+    if (self && /(밥\s*먹었|식사\s*했|배고프지|피곤하지|힘들지\s*않|졸리지\s*않|월급\s*(받|얼마|있어)|돈\s*벌|쉬는\s*날)/.test(q)) {
       return {text: '저는 밥은 안 먹어요. 잠도 안 자서 피곤할 일도 없어요. 걱정해줘서 고마워요. '
           + '대신 물어보는 분이 쉬면서 볼 공연은 골라드릴 수 있어요.',
         cards: [], chips: ['심심해', '이번 주말 공연']};

@@ -667,6 +667,20 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "country": "미국",
   "director": "존 라이스",
+  "gallery": [
+  {
+   "caption": "레드와 실버가 삼남매와 반려동물 퍼지를 꼭 끌어안고 있는 장면이에요.",
+   "src": "assets/gallery-angry-birds-3-1.jpg"
+  },
+  {
+   "caption": "밤이 두 날개를 활짝 펼치고 그 발치에서 척이 환하게 웃는 장면이에요.",
+   "src": "assets/gallery-angry-birds-3-2.jpg"
+  },
+  {
+   "caption": "레드가 아들 글라이더와 노란 안경을 쓴 막내 올리와 함께 서 있는 장면이에요.",
+   "src": "assets/gallery-angry-birds-3-3.jpg"
+  }
+ ],
   "producer": "제작 로비오·세가·프라임 포커스 스튜디오 등, 배급 파라마운트 픽처스 (국내 롯데엔터테인먼트)",
   "synopsis": "섬을 지켜낸 영웅 레드는 실버와 결혼해 삼남매의 아빠가 되어 육아에 쩔쩔맨다. 실버가 직장에 복귀하면서 레드는 막내를 돌보는 난도 높은 육아 미션에 뛰어들고, 척과 밤까지 도우미로 끼어들며 소동이 커진다. 정체불명의 지진이 버드 아일랜드를 뒤흔들자 레드는 실버와 아이들과 함께 다시 섬을 지키러 나선다."
  },
@@ -891,6 +905,20 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "country": "미국",
   "director": "앤서니 루소, 조 루소",
+  "gallery": [
+  {
+   "caption": "후드를 쓴 닥터 둠이 노을빛 하늘 아래에서 옆을 응시하는 장면이에요.",
+   "src": "assets/gallery-avengers-doomsday-1.jpg"
+  },
+  {
+   "caption": "토르가 폭풍우 치는 하늘을 향해 스톰브레이커를 들어 번개를 부르는 장면이에요.",
+   "src": "assets/gallery-avengers-doomsday-2.jpg"
+  },
+  {
+   "caption": "앤트맨과 레드 가디언, 휴먼 토치가 우주선 안에서 나란히 앞을 바라보는 장면이에요.",
+   "src": "assets/gallery-avengers-doomsday-3.jpg"
+  }
+ ],
   "producer": "제작 마블 스튜디오, 배급 월트디즈니 스튜디오 모션 픽처스",
   "synopsis": "멀티버스가 무너지는 위기 속에서 닥터 둠이 전 세계를 위협하는 존재로 등장한다. 서로 다른 우주에서 온 어벤져스와 와칸다, 뉴 어벤져스, 판타스틱 4, 엑스맨이 한 전선에 모인다. 각자의 세계를 지켜온 히어로들은 둠을 막기 위해 충돌과 협력을 오가며 결전에 나선다."
  },
@@ -955,6 +983,20 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "country": "한국",
   "director": "변희선",
+  "gallery": [
+  {
+   "caption": "아기상어와 검은 복면을 쓴 도둑아기상어가 서로를 노려보며 맞서는 장면이에요.",
+   "src": "assets/gallery-baby-shark-christmas-1.jpg"
+  },
+  {
+   "caption": "산타 모자를 쓴 도둑아기상어가 커다란 선물 상자 곁에서 선글라스를 고쳐 쓰는 장면이에요.",
+   "src": "assets/gallery-baby-shark-christmas-2.jpg"
+  },
+  {
+   "caption": "뾰족이빨마을 한가운데 크리스마스트리가 환하게 빛나는 바닷속 마을 전경이에요.",
+   "src": "assets/gallery-baby-shark-christmas-3.jpg"
+  }
+ ],
   "producer": "제작·배급 더핑크퐁컴퍼니",
   "synopsis": "크리스마스를 이틀 앞둔 바닷속 뾰족이빨마을에서 산타 할아버지가 다치는 일이 벌어진다. 새로운 산타를 뽑는 선발 대회가 열리고 아기상어와 단짝 윌리엄, 라이벌 도둑아기상어가 각기 다른 소원을 품고 도전한다. 굴뚝 통과와 선물 배달 같은 미션을 거치며 참가자들은 협력하고 기쁨을 나누는 크리스마스의 의미를 배워 간다."
  },
@@ -2095,6 +2137,20 @@ window.SCENEUP_SHOW_INFO = {
    }
   ],
   "director": "데이비드 핀처",
+  "gallery": [
+  {
+   "caption": "별무늬 헬멧과 고글을 쓴 클리프 부스가 데몰리션 더비 차 안에서 소리치며 운전하는 장면이에요.",
+   "src": "assets/gallery-cliff-booth-1.jpg"
+  },
+  {
+   "caption": "테니스 코트에서 클리프와 카런, 찰리, 토니가 흰 테니스복 차림으로 모인 장면이에요.",
+   "src": "assets/gallery-cliff-booth-2.jpg"
+  },
+  {
+   "caption": "거실에서 클리프가 소파에 기대어 서 있고 아버지 거스가 식탁에서 식사하는 장면이에요.",
+   "src": "assets/gallery-cliff-booth-3.jpg"
+  }
+ ],
   "producer": "넷플릭스 제작 (Plan B Entertainment, Columbia Pictures)",
   "synopsis": "1977년 로스앤젤레스, 스턴트 일이 끊긴 클리프 부스는 극장 영사기사와 바텐더로 일하며 할리우드 인사들의 곤란한 일을 몰래 정리하는 해결사로 살아간다. 에이전트 캐런 크로스비를 통해 스타 배우 찰리 피터스의 의뢰를 받은 그는 베르두스코 형제가 얽힌 위험한 사건에 휘말린다. 법의 경계를 넘나드는 뒷수습이 이어지며 클리프는 할리우드의 어두운 범죄 세계와 정면으로 마주한다."
  },
@@ -2762,6 +2818,20 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "country": "미국",
   "director": "드니 빌뇌브",
+  "gallery": [
+  {
+   "caption": "흰 베일을 쓴 알리아가 서 있고 황제가 된 폴이 옥좌 곁에 앉아 있는 장면이에요.",
+   "src": "assets/gallery-dune-part-3-1.jpg"
+  },
+  {
+   "caption": "챠니가 사막 한가운데 무릎을 꿇고 전투를 앞둔 듯 앞을 응시하는 장면이에요.",
+   "src": "assets/gallery-dune-part-3-2.jpg"
+  },
+  {
+   "caption": "어두운 망토를 두른 두 인물이 실내에서 나란히 서서 앞을 바라보는 장면이에요.",
+   "src": "assets/gallery-dune-part-3-3.jpg"
+  }
+ ],
   "producer": "제작 레전더리 픽처스, 배급 워너브러더스 픽처스",
   "synopsis": "폴 아트레이데스가 제국을 장악한 지 거의 20년이 지난 시점, 그는 무자비한 황제가 되어 있다. 그의 통치에 대한 반발과 제국 붕괴의 환영이 폴을 압박하고, 오래된 동료와 새로운 위협이 잇달아 나타난다. 챠니를 중심에 둔 음모가 드러나면서 폴은 권력의 대가와 소중한 사람들의 운명을 마주한다."
  },
@@ -11854,6 +11924,20 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "country": "미국",
   "director": "네이선 필더, 랜스 오펜하임",
+  "gallery": [
+  {
+   "caption": "네이선 필더와 엘리자베스 홈즈가 나란히 앉아 카메라 쪽을 바라보는 장면이에요.",
+   "src": "assets/gallery-you-can-see-everything-1.jpg"
+  },
+  {
+   "caption": "빌리 에번스와 홈즈, 필더가 침대에 앉아 노트북 화면을 함께 보는 장면이에요.",
+   "src": "assets/gallery-you-can-see-everything-2.jpg"
+  },
+  {
+   "caption": "어두운 푸른빛 속에서 어맨다 사이프리드의 옆모습이 클로즈업으로 잡힌 장면이에요.",
+   "src": "assets/gallery-you-can-see-everything-3.jpg"
+  }
+ ],
   "producer": "제작 A24, 투 비 폼드, 블로우 아웃 프로덕션스, 배급 A24",
   "synopsis": "테라노스 창립자 엘리자베스 홈즈는 투자자 사기 혐의로 수감을 34일 앞두고 다큐멘터리 제작진을 집으로 초대한다. 파트너 빌리 에번스와 어린 자녀들과 보내는 일상이 카메라에 담기지만, 홈즈가 보여주려 한 모습과 실제 상황 사이에는 균열이 생긴다. 수감 이후에는 홈즈를 연기했던 어맨다 사이프리드가 촬영되지 못한 장면을 재연하며 진실과 연기의 경계를 흔든다."
  },
