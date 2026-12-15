@@ -4260,5 +4260,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "hot-six-2017": {
   "gallery": [{"src": "assets/gallery-hot-six-2017-1.jpg", "caption": "핫식스 공연 사진 — 밤거리 세트 벤치에 앉아 한 팔을 든 준수와 지연"}, {"src": "assets/gallery-hot-six-2017-2.jpg", "caption": "핫식스 공연 사진 — 벽돌 세트 앞에서 춤추듯 포즈를 취한 멀티 배우"}, {"src": "assets/gallery-hot-six-2017-3.jpg", "caption": "핫식스 공연 사진 — 공연 시작 전 핫식스 로고가 켜진 벽돌 세트 무대와 객석"}]
+ },
+ "hedwig-2019": {
+  "gallery": [{"src": "assets/gallery-hedwig-2019-1.jpg", "caption": "푸른 조명 아래 오만석 헤드윅이 마이크를 높이 들어 올리며 쇼의 시작을 알려요."}, {"src": "assets/gallery-hedwig-2019-2.jpg", "caption": "보랏빛 드레스의 헤드윅이 물병을 든 채 관객에게 말을 걸듯 노래해요."}, {"src": "assets/gallery-hedwig-2019-3.jpg", "caption": "선글라스와 화려한 망토 차림의 이규형 헤드윅이 병을 들고 당당히 등장해요."}]
+ },
+ "ben-hur-2019": {
+  "gallery": [{"src": "assets/gallery-ben-hur-2019-1.jpg", "caption": "붉은 깃발을 휘두르는 로마 군단의 군무가 신전 앞 무대를 가득 채워요."}, {"src": "assets/gallery-ben-hur-2019-2.jpg", "caption": "여덟 마리 말이 끄는 전차들이 원형경기장을 배경으로 질주를 준비해요."}, {"src": "assets/gallery-ben-hur-2019-3.jpg", "caption": "검을 높이 치켜든 벤허와 유대인들이 로마에 맞서 결의를 다져요."}]
  }
 };
