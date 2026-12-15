@@ -4883,3 +4883,34 @@ input,textarea{caret-color:var(--purple2)}
   .genre-side{padding:6px 4px 8px;margin:-6px -4px -4px;
     scroll-padding-inline:4px}
 }
+
+/* ============================================================
+   자동완성 입력 마감 (2026-12-15)
+   로그인·회원가입 칸은 이메일·이름·전화번호 자동완성을
+   받는데, 브라우저가 채운 칸만 밝은 노란 배경에 검은
+   글자로 칠해져 다크 글래스 카드 위에서 혼자 튀었습니다.
+   채워진 칸도 평소 칸과 같은 어두운 배경·밝은 글자로
+   맞추고, 포커스 링은 그림자 안쪽 채움과 함께 보이게
+   합니다. 배경 전환을 아주 길게 늦춰 채워지는 순간
+   밝은 색이 번쩍이는 것도 막습니다.
+   ============================================================ */
+input:-webkit-autofill,input:-webkit-autofill:hover,
+textarea:-webkit-autofill,select:-webkit-autofill{
+  -webkit-text-fill-color:#f5f5f7;caret-color:var(--purple2);
+  -webkit-box-shadow:0 0 0 1000px #232329 inset;
+  box-shadow:0 0 0 1000px #232329 inset;
+  transition:background-color 600000s ease-in-out 0s}
+input:-webkit-autofill:focus,textarea:-webkit-autofill:focus,
+select:-webkit-autofill:focus{
+  -webkit-text-fill-color:#f5f5f7;caret-color:var(--purple2);
+  -webkit-box-shadow:0 0 0 1000px #26262e inset,
+    0 0 0 4px rgba(191,90,242,.16);
+  box-shadow:0 0 0 1000px #26262e inset,
+    0 0 0 4px rgba(191,90,242,.16);
+  transition:background-color 600000s ease-in-out 0s}
+/* 파이어폭스는 표준 :autofill로 같은 톤을 맞춥니다 */
+input:autofill,textarea:autofill,select:autofill{
+  background-color:#232329;color:#f5f5f7;filter:none}
+/* 안내 글자: 파이어폭스 기본 투명도 때문에 칸마다 진하기가
+   달랐던 것을 같은 회색으로 통일합니다 */
+input::placeholder,textarea::placeholder{color:#86868b;opacity:1}
