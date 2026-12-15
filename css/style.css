@@ -4760,3 +4760,35 @@ input,select,textarea{
 @media (prefers-reduced-motion:reduce){
   .poster::after{transition:none}
 }
+
+/* ============================================================
+   남은 전체 속성 전환 마감 (2026-12-15)
+   지난 마감에서 버튼·칩류의 transition:.2s(모든 속성)를
+   정리했는데, 토스트·스위치·검색 결과·캐스트 카드 등에는
+   아직 남아 있어 클래스 토글 때 그림자·크기 같은 비싼
+   속성까지 애니메이션될 수 있었습니다. 실제로 바뀌는
+   속성만 부드럽게 잇고, 그림자는 즉시 나타나게 둡니다.
+   토스트는 떠오르는 움직임만 살짝 길게 이어 더 부드럽게,
+   스위치 손잡이는 transform만 움직입니다.
+   ============================================================ */
+.toast{transition:opacity .35s var(--ease-soft),
+  transform .45s var(--ease-out)}
+.switch i{transition:background .3s var(--ease-soft)}
+.switch i:after{transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.cast-card,.result-item{
+  transition:background .3s var(--ease-soft),
+    border-color .3s var(--ease-soft),transform .35s var(--ease-out)}
+.keyword-list button,.genre-sub-filter button,.story-pick{
+  transition:background .25s var(--ease-soft),color .25s var(--ease-soft),
+    border-color .25s var(--ease-soft),transform .3s var(--ease-out)}
+.venue-map-btn{
+  transition:background .25s var(--ease-soft),
+    transform .3s var(--ease-out)}
+.fav-btn{
+  transition:background .25s var(--ease-soft),color .25s var(--ease-soft),
+    transform .3s var(--ease-out)}
+/* 터치에서 탭한 검색 결과·캐스트 카드가 떠오른 채 남지 않게 */
+@media(hover:none){
+  .result-item:hover,a.cast-card:hover,button.cast-card:hover,
+  .venue-map-btn:hover{transform:none}
+}
