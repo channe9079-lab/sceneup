@@ -1,0 +1,8 @@
+# 씬업(scene up) 보안 취약점 제보 안내
+# 사이트에서 보안 문제를 발견하셨다면 아래 주소로 알려주세요.
+# 제보해 주신 내용은 확인 후 조치하며, 악의적 이용이 아닌 선의의
+# 제보에 대해서는 법적 조치를 취하지 않습니다.
+Contact: mailto:hello@sceneup.kro.kr
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: ko, en
+Canonical: https://sceneup.kro.kr/.well-known/security.txt
