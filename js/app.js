@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612154200';
+  const SCENEUP_BUILD = '202612154300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -3511,6 +3511,7 @@
       <div class="show-grid recommend-grid">${recs.map(r => showCard(r.work, false, { reason: r.reason, match: hasTaste ? r.match : null })).join('')}</div>`;
     $('#tasteEditBtn')?.addEventListener('click', () => openTastePicker());
     bindShowCards(root);
+    $$('.recommend-strip', root).forEach(bindSlideDrag);
   }
   // 취향 선택 오버레이 (회원가입 직후 / 마이페이지·추천 섹션에서 수정)
   function openTastePicker(options = {}) {
@@ -7818,23 +7819,73 @@
     }));
   }
   // 마우스로 잡아서 끌기 (터치는 기본 가로 스크롤 그대로)
+  // 장르 행과 같은 손맛으로 통일합니다: 6px 넘게 끌어야 드래그로 보고
+  // (그 전에는 그냥 클릭), 포인터를 붙잡아 줄 밖으로 나가도 이어지고,
+  // 놓으면 속도를 이어받아 관성으로 미끄러진 뒤 스냅으로 자리 잡습니다.
+  // 드래그 직후 따라오는 클릭은 한 번 막아 사진·카드가 같이 열리지 않습니다.
   function bindSlideDrag(track) {
     if (!track || track.dataset.boundSlideDrag) return;
     track.dataset.boundSlideDrag = '1';
-    let down = false, startX = 0, startScroll = 0;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let down = false, moved = false, startX = 0, startScroll = 0;
+    let lastX = 0, lastTime = 0, velocity = 0, inertiaRaf = 0, suppressUntil = 0;
+    const stopInertia = () => {
+      if (inertiaRaf) cancelAnimationFrame(inertiaRaf);
+      inertiaRaf = 0;
+      track.classList.remove('gliding');
+    };
     track.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse') return;
-      down = true; startX = e.clientX; startScroll = track.scrollLeft;
-      track.classList.add('dragging');
+      if (e.pointerType === 'touch' || (e.button !== undefined && e.button !== 0)) return;
+      stopInertia();
+      down = true; moved = false; velocity = 0;
+      startX = lastX = e.clientX; startScroll = track.scrollLeft;
+      lastTime = performance.now();
     });
     track.addEventListener('pointermove', e => {
-      if (down) track.scrollLeft = startScroll - (e.clientX - startX);
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) <= 6) return;
+      if (!moved) {
+        moved = true;
+        track.classList.add('dragging');
+        try { track.setPointerCapture(e.pointerId); } catch {}
+      }
+      const now = performance.now();
+      velocity = -(e.clientX - lastX) / Math.max(now - lastTime, 1); // px/ms, 스크롤 방향
+      lastX = e.clientX; lastTime = now;
+      track.scrollLeft = startScroll - dx;
     });
-    const end = () => { down = false; track.classList.remove('dragging'); };
-    track.addEventListener('pointerup', end);
-    track.addEventListener('pointerleave', end);
-    track.addEventListener('pointercancel', end);
+    const endDrag = () => {
+      if (!down) return;
+      down = false;
+      track.classList.remove('dragging');
+      if (!moved) return;
+      moved = false;
+      suppressUntil = Date.now() + 400;
+      if (performance.now() - lastTime > 80) velocity = 0; // 멈췄다 놓으면 관성 없음
+      if (reduced.matches || Math.abs(velocity) < 0.08) return;
+      // 관성 중에는 smooth 스크롤·스냅이 매 프레임 되당기지 않게 잠시 끕니다.
+      track.classList.add('gliding');
+      let v = velocity, prev = performance.now();
+      const step = now => {
+        const dt = Math.min(now - prev, 32); prev = now;
+        track.scrollLeft += v * dt;
+        v *= Math.pow(0.94, dt / 16.7);
+        const max = track.scrollWidth - track.clientWidth;
+        if (Math.abs(v) > 0.02 && track.scrollLeft > 0 && track.scrollLeft < max) {
+          inertiaRaf = requestAnimationFrame(step);
+        } else stopInertia(); // gliding을 풀면 스냅이 가까운 자리로 앉힙니다
+      };
+      inertiaRaf = requestAnimationFrame(step);
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('pointerleave', () => { if (down && !moved) down = false; });
     track.addEventListener('dragstart', e => e.preventDefault());
+    track.addEventListener('click', e => {
+      if (Date.now() >= suppressUntil) return;
+      e.preventDefault(); e.stopPropagation();
+    }, true);
   }
 
   // ---------- 배우 주요 장면 갤러리 + 라이트박스 ----------
@@ -7961,32 +8012,10 @@
     const items = actorGalleryItems(actor);
     const strip = $('.actor-gallery-strip', root);
     bindSlideArrows($('.actor-gallery-viewport', root), strip);
-    let dragged = false;
-    if (strip) {
-      // 마우스로 잡아서 넘기기 (터치는 기본 스크롤 그대로)
-      let down = false, startX = 0, startScroll = 0;
-      strip.addEventListener('pointerdown', e => {
-        if (e.pointerType !== 'mouse') return;
-        down = true; dragged = false;
-        startX = e.clientX; startScroll = strip.scrollLeft;
-        strip.classList.add('dragging');
-      });
-      strip.addEventListener('pointermove', e => {
-        if (!down) return;
-        const dx = e.clientX - startX;
-        if (Math.abs(dx) > 6) dragged = true;
-        strip.scrollLeft = startScroll - dx;
-      });
-      const endDrag = () => { down = false; strip.classList.remove('dragging'); };
-      strip.addEventListener('pointerup', endDrag);
-      strip.addEventListener('pointerleave', endDrag);
-      strip.addEventListener('pointercancel', endDrag);
-    }
+    bindSlideDrag(strip); // 드래그 직후 클릭 차단은 bindSlideDrag가 맡습니다
     $$('[data-gallery-index]', root).forEach(btn =>
-      btn.addEventListener('click', () => {
-        if (dragged) { dragged = false; return; }
-        openLightbox(items, Number(btn.dataset.galleryIndex));
-      }));
+      btn.addEventListener('click', () =>
+        openLightbox(items, Number(btn.dataset.galleryIndex))));
   }
 
   // ---------- 배우 페이지 꾸미기 ----------

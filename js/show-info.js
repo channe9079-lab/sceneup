@@ -4358,5 +4358,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "kill-me-now-2019": {
   "gallery": [{"caption": "2019 시즌 공연 장면, 제이크(이석준)와 휠체어의 조이(윤나무)", "src": "assets/gallery-kill-me-now-2019-1.jpg"}, {"caption": "2019 시즌 공연 장면, 조이가 지켜보는 거실의 연인", "src": "assets/gallery-kill-me-now-2019-2.jpg"}, {"caption": "2019 시즌 공연 장면, 조이를 둘러싼 제이크와 로우디", "src": "assets/gallery-kill-me-now-2019-3.jpg"}]
+ },
+ "nijinsky-2019": {
+  "gallery": [{"src": "assets/gallery-nijinsky-2019-1.jpg", "caption": "2019 시즌 프레스콜, 공중으로 도약하는 니진스키의 춤 장면"}, {"src": "assets/gallery-nijinsky-2019-2.jpg", "caption": "2019 시즌 프레스콜, 자화상 스케치가 비치는 무대에서 빈 와인잔 곁에 앉은 장면"}, {"src": "assets/gallery-nijinsky-2019-3.jpg", "caption": "2019 시즌 프레스콜, 출연진이 무대 앞에 모여 포즈를 취한 장면"}]
+ },
+ "interview-2018": {
+  "gallery": [{"src": "assets/gallery-interview-2018-1.jpg", "caption": "2018 시즌 공연 장면, 숲이 비치는 창가에서 상념에 잠긴 싱클레어"}, {"src": "assets/gallery-interview-2018-2.jpg", "caption": "2018 시즌 공연 장면, 조안을 뒤에서 감싸 안은 유진 킴"}, {"src": "assets/gallery-interview-2018-3.jpg", "caption": "2017 시즌 공연 장면, 마주 앉아 손짓으로 대화하는 조안과 싱클레어"}]
+ },
+ "anna-karenina-2018": {
+  "gallery": [{"src": "assets/gallery-anna-karenina-2018-1.jpg", "caption": "앙상블이 함께 노래하는 장면 (2018 시즌 프레스콜)"}, {"src": "assets/gallery-anna-karenina-2018-2.jpg", "caption": "눈 내리는 역에서 안나와 브론스키가 포옹하는 장면 (2018 시즌 프레스콜)"}, {"src": "assets/gallery-anna-karenina-2018-3.jpg", "caption": "기차역에서 홀로 노래하는 안나 (2018 시즌 프레스콜)"}]
+ },
+ "those-days-2023": {
+  "gallery": [{"src": "assets/gallery-those-days-2023-1.jpg", "caption": "경호원 훈련 장면에서 총을 겨누는 모습 (2023 10주년 시즌)"}, {"src": "assets/gallery-those-days-2023-2.jpg", "caption": "벤치 위에서 우산을 들고 노래하는 상구 (2023 10주년 시즌)"}, {"src": "assets/gallery-those-days-2023-3.jpg", "caption": "벤치에 앉아 편지를 들고 노래하는 상구 (2023 10주년 시즌)"}]
+ },
+ "salieri-2024": {
+  "gallery": [{"src": "assets/gallery-salieri-2024-1.jpg", "caption": "2024 삼연 공연 장면, 궁정 무대에서 지휘하는 살리에르와 앙상블 (우측 상단 작품 타이틀 표기 포함)"}, {"src": "assets/gallery-salieri-2024-2.jpg", "caption": "2024 삼연 공연 장면, 푸른 조명 속 계단에 선 젤라스(유태양)"}, {"src": "assets/gallery-salieri-2024-3.jpg", "caption": "2018 낭독뮤지컬 시즌 공연 장면, 모차르트(황민수)와 살리에리(정상윤)"}]
+ },
+ "demian-2024": {
+  "gallery": [{"src": "assets/gallery-demian-2024-1.jpg", "caption": "2024 삼연 관객과의 대화 포토타임, 이한별"}, {"src": "assets/gallery-demian-2024-2.jpg", "caption": "2024 삼연 스페셜 커튼콜 장면, 쌓인 의자 무대 앞 배우"}, {"src": "assets/gallery-demian-2024-3.jpg", "caption": "2024 삼연 스페셜 커튼콜 장면, 보랏빛 조명 아래 노래하는 배우 (하단 작은 워터마크 크롭)"}]
  }
 };
