@@ -4731,3 +4731,32 @@ h1,h2,.section-head h2,.recommend-banner h2{text-wrap:balance}
    그림자 전환 없이 바로 보이게 해 반응을 빠릿하게 합니다 */
 input,select,textarea{
   transition:border-color .3s var(--ease-soft),background .3s var(--ease-soft)}
+
+/* ============================================================
+   포스터 블러 배경 페인트 절감 (2026-12-15)
+   작품 카드마다 포스터 뒤에 blur(26px) 배경이 깔려 있어,
+   홈·장르 화면에서는 카드 수십 장의 블러를 스크롤할 때마다
+   다시 그립니다. 배경은 포스터 본체에 가려 양옆·위아래
+   여백에만 보이므로, 블러 반경을 줄이고 확대를 조금 키워
+   같은 부드러움을 더 싸게 냅니다. 호버 때 블러 배경까지
+   확대하면 매 프레임 블러를 다시 계산하므로 배경은 고정하고,
+   대신 포스터 위 옅은 빛막의 투명도만 부드럽게 올려
+   기존 밝기 점프(전환 없이 즉시 바뀜)까지 함께 없앱니다.
+   ============================================================ */
+.poster img.poster-bg{
+  filter:blur(16px) saturate(1.25) brightness(.72);
+  transform:scale(1.26);transition:none}
+.show-card:hover .poster img.poster-bg{transform:scale(1.26)}
+.poster::after{content:"";position:absolute;inset:0;z-index:1;
+  background:#fff;opacity:0;pointer-events:none;
+  transition:opacity .45s var(--ease-soft)}
+@media(hover:hover){
+  .show-card:hover .poster::after{opacity:.07}
+  .show-card:hover .poster img.poster-main{filter:none}
+}
+/* 작품 상세 히어로 배경도 같은 이유로 반경만 줄입니다.
+   그라데이션과 투명도 아래라 보이는 차이는 없습니다. */
+.detail-hero-bg{filter:blur(32px) saturate(1.2)}
+@media (prefers-reduced-motion:reduce){
+  .poster::after{transition:none}
+}
