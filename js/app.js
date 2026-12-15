@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612152500';
+  const SCENEUP_BUILD = '202612152600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -27606,6 +27606,166 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+  // 2026-12-15 15:51 강화: 역할 캐스팅·등록 정보 유무·근사 나이/키 캐스팅
+  // ("엄마 역할 맡을 배우"를 부모님 동행 작품으로, "대표작/소속사 있는 배우만"을 인기작으로,
+  //  "키 170 정도인 배우"를 정해인으로, "25살 전후 여자 배우"를 여자경으로 오인하던 것 수정.
+  //  역할은 대표작에 등록된 맡은 역, 동안은 소개 문구 언급을 근거로만 제시합니다)
+  function aiRoleCastingAnswer(raw, q) {
+    if (!/배우|사람|캐스팅/.test(q)) return null;
+    if (/배우\s*등록|가입|신청|어떻게|방법|공고|지원/.test(q)) return null;
+    const gender = /여배우|여자|여성/.test(q) ? 'female'
+      : /남배우|남자|남성/.test(q) ? 'male' : '';
+    const decadeM = q.match(/(\d)0대/);
+    const ageMin = decadeM ? Number(decadeM[1]) * 10 : null;
+    const ageMax = decadeM ? Number(decadeM[1]) * 10 + 9 : null;
+    const field = /(뮤지컬|연극|영화|드라마)\s*배우/.test(q)
+      ? q.match(/(뮤지컬|연극|영화|드라마)\s*배우/)[1] : '';
+    const condLabel = [decadeM ? `${decadeM[1]}0대` : '',
+      gender === 'female' ? '여자' : gender === 'male' ? '남자' : '',
+      field].filter(Boolean).join(' ');
+    const inCond = a => (!gender || a.gender === gender)
+      && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin && aiActorAge(a) <= ageMax))
+      && (!field || String(a.role || '').includes(field));
+    const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+      aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : '',
+      a.agency || ''].filter(Boolean).join(' · ') || a.role || '씬업 등록 배우';
+    const saveCond = extra => {
+      aiContext.lastCasting = {gender, ageMin, ageMax,
+        ageLabel: decadeM ? `${decadeM[1]}0대` : '',
+        field, heightTall: false, heightShort: false, hair: '', ...(extra || {})};
+      aiContext.castingMode = true;
+    };
+    const byWorks = (x, y) => (y.works || []).length - (x.works || []).length;
+
+    // 역할 캐스팅: "엄마 역할 맡을 배우", "경찰 역에 어울리는 배우", "공주 역할 배우"
+    const ROLE_DEFS = [
+      ['엄마', ['엄마', '어머니']], ['아빠', ['아빠', '아버지']],
+      ['할머니', ['할머니']], ['할아버지', ['할아버지']],
+      ['선생님', ['선생', '교사']], ['의사', ['의사']], ['간호사', ['간호사']],
+      ['경찰', ['경찰']], ['군인', ['군인']], ['변호사', ['변호사']],
+      ['검사', ['검사']], ['판사', ['판사']], ['기자', ['기자']],
+      ['사장', ['사장']], ['회장', ['회장']], ['학생', ['학생']],
+      ['공주', ['공주']], ['왕자', ['왕자']], ['여왕', ['여왕']],
+      ['신부', ['신부']], ['수녀', ['수녀']], ['스님', ['스님']], ['무당', ['무당']]
+    ];
+    const roleDef = ROLE_DEFS.find(([label]) =>
+      new RegExp(`${label}\\s*(?:역할|역)(?:에|을|를)?\\s*(?:맡을|맡은|어울리는|할|해본|했던|가능한|소화할)?\\s*(?:배우|사람)`).test(q)
+      || new RegExp(`${label}\\s*(?:역할|역)?\\s*(?:맡을|어울리는)\\s*(?:배우|사람)`).test(q));
+    if (roleDef) {
+      const [label, terms] = roleDef;
+      const matched = allActors().filter(inCond).map(a => {
+        const hits = (a.works || []).filter(w => terms.some(t => String(w[2] || '').includes(t)));
+        const descHit = terms.some(t => String(a.desc || '').includes(`${t} 역`));
+        return {a, hits, descHit};
+      }).filter(x => x.hits.length || x.descHit)
+        .sort((x, y) => y.hits.length - x.hits.length || byWorks(x.a, y.a));
+      // 후속 질문("더 어린 사람으로")이 역할과 무관한 전체 배우로 새지 않게,
+      // 성별을 말하지 않았으면 맡아본 배우들의 다수 성별로 조건을 이어갑니다.
+      const femaleShare = matched.length
+        ? matched.filter(x => x.a.gender === 'female').length / matched.length : 0;
+      saveCond(!gender && (femaleShare > 0.8 || femaleShare < 0.2)
+        ? {gender: femaleShare > 0.8 ? 'female' : 'male'} : {});
+      if (matched.length) return {text: `${label} 역할을 맡아본 기록이 대표작에 등록된 ${condLabel ? condLabel + ' ' : ''}배우가 ${matched.length}명 있어요. `
+          + '맡았던 작품 기준으로 골랐어요. 새 작품에 어울릴지는 프로필 사진과 출연작으로 확인해줘요.',
+        cards: matched.slice(0, 3).map(({a, hits}) => aiActorCard(a,
+          hits.length ? `'${hits[0][1]}'에서 ${hits[0][2]} 역` : `${label} 역 언급 · ${noteOf(a)}`)),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `${label} 역할을 맡아본 기록이 등록된 ${condLabel ? condLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. `
+          + '성별이나 나이대를 말해주면 그 조건으로 좁혀서 보여드릴게요.',
+        cards: allActors().filter(inCond).sort(byWorks).slice(0, 3)
+          .map(a => aiActorCard(a, noteOf(a))),
+        chips: ['인기 배우 보여줘']};
+    }
+
+    // 근사 키·나이 캐스팅: "키 170 정도인 배우", "25살 전후 여자 배우"
+    const approxHeight = q.match(/키\s*(?:가\s*)?(\d{3})\s*(?:cm)?\s*(?:정도|쯤|전후|근처|내외)/);
+    if (approxHeight) {
+      const h = Number(approxHeight[1]);
+      const pool = allActors().filter(a => inCond(a) && aiActorHeight(a) != null
+          && Math.abs(aiActorHeight(a) - h) <= 3)
+        .sort((x, y) => Math.abs(aiActorHeight(x) - h) - Math.abs(aiActorHeight(y) - h)
+          || byWorks(x, y));
+      saveCond({heightMin: h - 3, heightMax: h + 3, heightLabel: `키 ${h}cm쯤`});
+      if (pool.length) return {text: `키 ${h}cm쯤(${h - 3}~${h + 3}cm)으로 등록된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 키 정보가 등록된 배우 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `키 ${h}cm쯤으로 등록된 배우는 씬업에서 찾지 못했어요. 키 정보가 없는 배우도 많아서, 범위를 넓혀 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+    const approxAge = q.match(/(\d{1,2})\s*(?:살|세)\s*(?:전후|정도|쯤|내외)/);
+    if (approxAge && Number(approxAge[1]) >= 5 && Number(approxAge[1]) <= 90) {
+      const age = Number(approxAge[1]);
+      const pool = allActors().filter(a => (!gender || a.gender === gender)
+          && (!field || String(a.role || '').includes(field))
+          && aiActorAge(a) != null && Math.abs(aiActorAge(a) - age) <= 2)
+        .sort((x, y) => Math.abs(aiActorAge(x) - age) - Math.abs(aiActorAge(y) - age)
+          || byWorks(x, y));
+      aiContext.lastCasting = {gender, ageMin: age - 2, ageMax: age + 2,
+        ageLabel: `${age}세쯤`, field, heightTall: false, heightShort: false, hair: ''};
+      aiContext.castingMode = true;
+      const label = [gender === 'female' ? '여자' : gender === 'male' ? '남자' : '', field]
+        .filter(Boolean).join(' ');
+      if (pool.length) return {text: `${age}살 전후(${age - 2}~${age + 2}세) ${label ? label + ' ' : ''}배우가 ${pool.length}명 있어요. 나이 정보가 등록된 배우 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `${age}살 전후로 등록된 배우는 씬업에서 찾지 못했어요. 나이 범위를 넓혀 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+
+    // 동안·노안: 분류 정보가 없어 소개 문구 언급만 근거로 제시합니다.
+    if (/동안|노안/.test(q) && /배우|사람/.test(q)) {
+      const word = /노안/.test(q) && !/동안/.test(q) ? '노안' : '동안';
+      const pool = allActors().filter(a => inCond(a) && String(a.desc || '').includes(word))
+        .sort(byWorks);
+      saveCond();
+      if (pool.length) return {text: `${word} 여부가 따로 분류돼 있지는 않지만, 소개 문구에 ${word} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 실제 인상은 프로필 사진으로 확인해줘요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `소개 문구에 ${word} 관련 내용이 언급된 배우는 씬업에서 찾지 못했어요. ${word} 여부는 따로 분류돼 있지 않아서, 나이대나 성별을 말해주면 그 조건으로 좁혀 보여드릴게요.`,
+        cards: allActors().filter(inCond).sort(byWorks).slice(0, 3)
+          .map(a => aiActorCard(a, noteOf(a))),
+        chips: ['인기 배우 보여줘']};
+    }
+
+    // 등록 정보 유무 필터: "대표작 있는 배우만", "소속사 있는/없는 배우", "프리랜서 배우",
+    // "사진 있는 배우만", "키 정보 있는 배우", "학력 등록된 배우"
+    const infoDefs = [
+      [/대표작\s*(?:이\s*)?(?:있는|등록된)/, '대표작이 등록된', a => (a.works || []).length > 0,
+        a => `대표작 ${(a.works || []).length}편 · ${noteOf(a)}`],
+      [/소속사\s*(?:가\s*)?(?:있는|등록된)/, '소속사가 등록된', a => !!a.agency,
+        a => `${a.agency} · ${noteOf(a)}`],
+      [/사진\s*(?:이\s*)?(?:있는|등록된)/, '프로필 사진이 등록된', a => !!a.image, noteOf],
+      [/키\s*(?:정보\s*)?(?:가\s*)?(?:있는|등록된)/, '키 정보가 등록된',
+        a => aiActorHeight(a) != null, noteOf],
+      [/(?:나이|생년월일|출생)\s*(?:정보\s*)?(?:가\s*)?(?:있는|등록된)/, '나이 정보가 등록된',
+        a => aiActorAge(a) != null, noteOf],
+      [/학력\s*(?:이\s*)?(?:있는|등록된)/, '학력이 등록된', a => !!a.education,
+        a => `${a.education} · ${noteOf(a)}`],
+      [/데뷔\s*(?:정보\s*)?(?:가\s*)?(?:있는|등록된)/, '데뷔 정보가 등록된', a => !!a.debut,
+        a => `${a.debut} · ${noteOf(a)}`]
+    ];
+    const infoDef = infoDefs.find(([re]) => re.test(q));
+    if (infoDef) {
+      const [, label, test, note] = infoDef;
+      const pool = allActors().filter(a => inCond(a) && test(a)).sort(byWorks);
+      saveCond();
+      if (pool.length) return {text: `${label} ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 등록된 정보 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, note(a))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `${label} 배우는 씬업에서 찾지 못했어요. 조건을 넓혀 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
+    if (/프리랜서|무소속|소속사\s*(?:가\s*)?(?:없는|미등록)/.test(q)) {
+      const pool = allActors().filter(a => inCond(a) && !a.agency).sort(byWorks);
+      saveCond();
+      return {text: `프리랜서·무소속 여부는 씬업에 따로 등록돼 있지 않아서 단정할 수는 없어요. `
+          + `대신 소속사가 비어 있는 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. `
+          + '정보가 아직 등록되지 않은 경우도 있으니, 실제로 무소속인지는 지원서나 공고로 확인해줘요.',
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -27632,6 +27792,8 @@ function aiCurrentAnswer(raw, q) {
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const roleCasting = aiRoleCastingAnswer(raw, q);
+    if (roleCasting) return aiRecordContext(roleCasting, raw);
     const emberAnswer = aiEmberAnswer(raw, q);
     if (emberAnswer) return aiRecordContext(emberAnswer, raw);
     const driftAnswer = aiDriftAnswer(raw, q);

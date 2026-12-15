@@ -4170,5 +4170,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "kinky-boots-2016": {
   "gallery": [{"src": "assets/gallery-kinky-boots-2016-1.jpg", "caption": "롤라와 엔젤들이 반짝이는 무대에서 화려한 군무를 펼치는 장면이에요."}, {"src": "assets/gallery-kinky-boots-2016-2.jpg", "caption": "빨간 부츠를 신은 배우들과 앙상블이 신나게 춤추는 피날레 장면이에요."}, {"src": "assets/gallery-kinky-boots-2016-3.jpg", "caption": "빨간 부츠를 나란히 신고 포즈를 취한 롤라와 찰리의 장면이에요."}]
+ },
+ "elisabeth-2015": {
+  "gallery": [{"src": "assets/gallery-elisabeth-2015-1.jpg", "caption": "2015년 시즌 공연에서 거대한 다리 위에 선 죽음이 엘리자벳에게 손을 내미는 장면이에요."}, {"src": "assets/gallery-elisabeth-2015-2.jpg", "caption": "2022년 10주년 시즌 공연에서 엘리자벳과 프란츠 요제프가 결혼식에서 손을 맞잡고 춤추는 장면이에요."}, {"src": "assets/gallery-elisabeth-2015-3.jpg", "caption": "2022년 10주년 시즌 공연에서 별 장식 드레스를 입은 엘리자벳이 부채를 들고 서 있는 장면이에요."}]
+ },
+ "les-miserables-2015": {
+  "gallery": [{"src": "assets/gallery-les-miserables-2015-1.jpg", "caption": "2023~24 시즌 공연에서 바리케이드 위 혁명 청년들이 붉은 깃발 아래 총을 치켜든 장면이에요."}, {"src": "assets/gallery-les-miserables-2015-2.jpg", "caption": "2023~24 시즌 공연에서 자베르와 장발장이 쇠사슬을 사이에 두고 팽팽하게 맞서는 장면이에요."}, {"src": "assets/gallery-les-miserables-2015-3.jpg", "caption": "2023~24 시즌 공연에서 카페 뮈쟁에 혁명을 꿈꾸는 청년들이 모여 노래하는 장면이에요."}]
  }
 };
