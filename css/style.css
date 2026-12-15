@@ -5058,3 +5058,16 @@ img{color:transparent}
 @media (prefers-reduced-motion:reduce){
   .actor-cell-new{animation:none}
 }
+
+/* ============================================================
+   전역 검색 결과 마감 (2026-12-15)
+   넓은 검색어는 수천 건이 걸려 전부 그리면 스크롤이 무거워
+   지므로, 작품·배우 각각 앞쪽만 그리고 전체 개수를 결과
+   위에 왼쪽 축으로 알려 줍니다. 잘렸을 때는 맨 아래에
+   더 구체적으로 입력하라는 안내를 같은 축에 둡니다.
+   ============================================================ */
+.search-summary{margin:0;padding:0 4px;text-align:left;
+  color:var(--muted);font-size:13px;font-weight:650;
+  font-variant-numeric:tabular-nums}
+.search-more-note{margin:2px 0 0;padding:0 4px;text-align:left;
+  color:var(--muted);font-size:13px;line-height:1.55}
