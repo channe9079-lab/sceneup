@@ -450,7 +450,8 @@ window.SCENEUP_SHOW_INFO = {
   "intermission": "20분",
   "notices": [
    "12월 18~20일 프리뷰 공연 후 12월 22일 정식 개막",
-   "12월 26일(토) 14시 공연 전석 사전 마감"
+   "12월 26일(토) 14시 공연 전석 사전 마감",
+   "마지막 티켓 오픈 12월 24일(목) 오후 2시 (2027년 2월 6일~28일 공연 대상, 설 연휴 등 마티네 신설, 뉴스레터 선예매 12월 23일 오후 3시~24일 오전 9시)"
   ],
   "prices": [
    {
@@ -4345,5 +4346,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "final-testimony-2022": {
   "gallery": [{"src": "assets/gallery-final-testimony-2022-1.jpg", "caption": "2019 시즌 공연 사진, 별빛 조명 아래 갈릴레오와 윌리엄이 책을 주고받는 장면 (작품 타이틀 표기 포함)"}, {"src": "assets/gallery-final-testimony-2022-2.jpg", "caption": "2019 시즌 공연 사진, 윌리엄이 갈릴레오를 안아주는 장면 (작품 타이틀 표기 포함)"}, {"src": "assets/gallery-final-testimony-2022-3.jpg", "caption": "2019 시즌 공연 사진, 장난감 말을 탄 갈릴레오와 윌리엄 (작품 타이틀 표기 포함)"}]
+ },
+ "hope-2019": {
+  "gallery": [{"src": "assets/gallery-hope-2019-1.jpg", "caption": "2019 시즌 공연 사진, 푸른 조명 아래 바닥에 주저앉아 절규하는 에바 호프와 곁에 선 K"}, {"src": "assets/gallery-hope-2019-2.jpg", "caption": "2019 시즌 공연 사진, 붉은 조명 속에서 에바 호프를 끌어안는 K (우측 하단 뉴스컬처 워터마크)"}, {"src": "assets/gallery-hope-2019-3.jpg", "caption": "2019 시즌 공연 사진, 법정에서 마주 선 에바 호프와 변호사, 이를 지켜보는 K"}]
+ },
+ "lizzie-2022": {
+  "gallery": [{"src": "assets/gallery-lizzie-2022-1.jpg", "caption": "2022 시즌 공연 사진, 푸른 조명과 LIZZIE 네온 앞에서 손을 들고 노래하는 네 배우"}, {"src": "assets/gallery-lizzie-2022-2.jpg", "caption": "2022 시즌 공연 사진, 피 묻은 드레스 차림으로 도끼를 든 리지 보든"}, {"src": "assets/gallery-lizzie-2022-3.jpg", "caption": "2020 초연 시즌 공연 사진, 보랏빛 조명 아래 각자의 자리에서 노래하는 네 여성"}]
+ },
+ "gloomy-day-2024": {
+  "gallery": [{"caption": "2024 시즌 사내 역 에녹의 첫 공연 비하인드 컷", "src": "assets/gallery-gloomy-day-2024-1.jpg"}, {"caption": "2015년 시즌 무렵 공연 장면, 윤심덕이 사내에게 총을 겨누는 순간", "src": "assets/gallery-gloomy-day-2024-2.jpg"}, {"caption": "이전 시즌 공연 장면(2022년 10주년 기사), 총을 든 윤심덕과 사내", "src": "assets/gallery-gloomy-day-2024-3.jpg"}]
+ },
+ "kill-me-now-2019": {
+  "gallery": [{"caption": "2019 시즌 공연 장면, 제이크(이석준)와 휠체어의 조이(윤나무)", "src": "assets/gallery-kill-me-now-2019-1.jpg"}, {"caption": "2019 시즌 공연 장면, 조이가 지켜보는 거실의 연인", "src": "assets/gallery-kill-me-now-2019-2.jpg"}, {"caption": "2019 시즌 공연 장면, 조이를 둘러싼 제이크와 로우디", "src": "assets/gallery-kill-me-now-2019-3.jpg"}]
  }
 };

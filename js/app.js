@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612154100';
+  const SCENEUP_BUILD = '202612154200';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -2337,7 +2337,11 @@
     }
     myBookingsLoadedFor = dbUserId();
     try {
-      const {data, error} = await DB.client.from('show_bookings').select('*')
+      // 화면에 쓰는 컬럼만 받습니다. 제작사·회원 UUID, 단가, 확정·취소
+      // 시각 같은 값은 브라우저 메모리로 내려받지 않습니다.
+      // 입금 계좌는 입금 대기 예매를 보여주는 데 필요해 회원 본인 조회에만 둡니다.
+      const {data, error} = await DB.client.from('show_bookings')
+        .select('id,show_application_id,show_title,member_name,performance_date,performance_time,quantity,total_amount,payment_method,depositor_name,bank_name,account_number,account_holder,status,created_at')
         .eq('member_id', dbUserId())
         .order('created_at', {ascending:false}).limit(200);
       if (error) { myBookingsUnavailable = true; return false; }
@@ -2349,7 +2353,10 @@
     if (!dbLoggedIn() || !DB.client) { producerBookingsCache = []; return false; }
     producerBookingsLoadedFor = dbUserId();
     try {
-      const {data, error} = await DB.client.from('show_bookings').select('*')
+      // 제작사 화면은 입금 계좌 스냅샷(은행·계좌번호·예금주)을 쓰지 않으므로
+      // 받지 않습니다. 계좌 전체 번호가 제작사 브라우저 메모리에 쌓이지 않게 합니다.
+      const {data, error} = await DB.client.from('show_bookings')
+        .select('id,show_application_id,show_title,member_name,performance_date,performance_time,quantity,total_amount,payment_method,depositor_name,status,created_at')
         .eq('producer_id', dbUserId())
         .order('created_at', {ascending:false}).limit(500);
       if (error) return false;
@@ -12333,11 +12340,15 @@
     let dbOk = false;
     if (dbLoggedIn() && DB.client) {
       try {
-        const found = await DB.client.from('profiles').select('*').eq('email', target).limit(1);
+        // 권한 변경에는 생년월일·전화번호·지역·제작사 연락처가 필요 없습니다.
+        // 전체 프로필을 받아 localStorage accounts에 복사하지 않게 최소 컬럼만 조회합니다.
+        const found = await DB.client.from('profiles')
+          .select('id,email,name,nickname,member_type,producer_status,claimed_actor_id,claimed_actor_name,actor_claim_status,role,created_at')
+          .eq('email', target).limit(1);
         const profile = found?.data?.[0];
         if (profile) {
           if (!account) account = accountFromProfile(profile, null, {});
-          const updated = await DB.client.from('profiles').update({role}).eq('id', profile.id).select();
+          const updated = await DB.client.from('profiles').update({role}).eq('id', profile.id).select('id');
           dbOk = !updated.error && (updated.data || []).length > 0;
         }
       } catch {}
@@ -24342,7 +24353,9 @@ ${parts}
         '랩': /래퍼|힙합|랩\s*(실력|특기)|특기[^.]*랩/,
         '요리': /요리\s*(실력|특기|가능)|특기[^.]*요리|셰프/,
         '승마': /승마/, '검술': /검술|펜싱|검도/, '요가': /요가|필라테스/,
-        '발레': /발레/, '무술': /무술|태권도|합기도|복싱|격투/
+        '발레': /발레/, '무술': /무술|태권도|합기도|복싱|격투/,
+        '기타': /기타\s*연주|기타를|기타\s*실력|특기[^.]*기타/,
+        '그림': /그림\s*(실력|특기|잘)|특기[^.]*그림|화가|미술\s*(전공|과)/
       }[skill] || new RegExp(skill);
       return mention.test(desc);
     };
@@ -25303,7 +25316,7 @@ ${parts}
     //  따로 분류된 정보가 아니라 소개 문구 언급을 근거로만 제시하고, 쌍꺼풀은 사진 확인을 안내합니다.
     //  특정 배우를 지목한 질문("조승우 운전 가능해?")은 여기서 가로채지 않습니다)
     const talentRaw = /배우|남자|여자|사람/.test(q) && (
-      /(악기|피아노|바이올린|첼로|플루트|기타|드럼)\s*(연주|치는|칠\s*수|칠|켜는|다루는|다룰\s*수|할\s*수|가능)/.test(q) ? '악기'
+      /(악기|피아노|바이올린|첼로|플루트|기타|드럼)\s*(잘\s*)?(연주|치는|칠\s*수|칠|켜는|다루는|다룰\s*수|할\s*수|가능|잘하는)/.test(q) ? '악기'
       : /(외국어|영어|일본어|중국어|프랑스어|독일어|스페인어).{0,6}(되는|가능|잘하는|할\s*수|구사)/.test(q) ? '외국어'
       : /(사투리|방언).{0,6}(가능|되는|잘하는|할\s*수|쓰는)/.test(q) ? '사투리'
       : /목소리\s*(낮은|높은|굵은|허스키|중저음|저음|고음)|저음의|중저음의|허스키한/.test(q) ? '목소리'
@@ -25316,6 +25329,7 @@ ${parts}
       : /(요가|필라테스).{0,6}(가능|되는|잘하는|하는|할\s*수)/.test(q) ? '요가'
       : /발레.{0,6}(하는|가능|잘하는|전공)/.test(q) ? '발레'
       : /(무술|태권도|합기도|복싱|격투).{0,6}(잘하는|가능|되는|하는|할\s*수)/.test(q) ? '무술'
+      : /(그림|미술).{0,6}(잘\s*그리는|그리는|잘하는|가능|특기|전공)/.test(q) ? '그림'
       : /쌍꺼풀/.test(q) ? '쌍꺼풀' : '');
     const talentMatch = talentRaw
       && (!actors.length || actors.every(a => a.name === talentRaw)) ? talentRaw : '';
@@ -25356,11 +25370,18 @@ ${parts}
         heightMax = prior.heightMax != null ? prior.heightMax : null;
         heightLabel = prior.heightLabel || '';
       }
-      // 특정 악기를 말하면("피아노 칠 수 있는 배우") 그 악기 언급만 근거로 좁힙니다.
+      // 특정 악기를 말하면("피아노 칠 수 있는 배우", "기타 잘 치는 배우") 그 악기
+      // 언급만 근거로 좁힙니다. '기타'는 '기타 등등'과 겹쳐 연주 맥락만 셉니다.
+      // 특정 외국어("일본어 가능한 배우")도 그 언어 언급만으로 좁힙니다.
       const instrument = talentMatch === '악기'
-        ? ['피아노', '바이올린', '첼로', '플루트', '드럼'].find(name => q.includes(name)) || ''
+        ? ['피아노', '바이올린', '첼로', '플루트', '드럼', '기타'].find(name => q.includes(name)) || ''
         : '';
-      const mentionRe = instrument ? new RegExp(instrument) : {
+      const language = talentMatch === '외국어'
+        ? ['영어', '일본어', '중국어', '프랑스어', '독일어', '스페인어'].find(name => q.includes(name)) || ''
+        : '';
+      const mentionRe = instrument === '기타' ? /기타\s*연주|기타를|기타\s*실력|특기[^.]*기타/
+        : instrument ? new RegExp(instrument)
+        : language ? new RegExp(language) : {
         '악기': /악기|피아노|바이올린|첼로|플루트|드럼|기타\s*연주|기타를/,
         '외국어': /외국어|영어|일본어|중국어|프랑스어|독일어|스페인어/,
         '사투리': /사투리|방언/,
@@ -25374,6 +25395,7 @@ ${parts}
         '요가': /요가|필라테스/,
         '발레': /발레/,
         '무술': /무술|태권도|합기도|복싱|격투/,
+        '그림': /그림\s*(실력|특기|잘)|특기[^.]*그림|화가|미술\s*(전공|과)/,
         '쌍꺼풀': null
       }[talentMatch];
       const inCond = a => (!g || a.gender === g)
@@ -25386,7 +25408,7 @@ ${parts}
         .filter(Boolean).join(' ');
       aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
         heightTall: false, heightShort: false, heightMin, heightMax, heightLabel,
-        field, skill: talentMatch === '쌍꺼풀' ? '' : (instrument || talentMatch),
+        field, skill: talentMatch === '쌍꺼풀' ? '' : (instrument || language || talentMatch),
         hair: followUp ? (prior.hair || '') : ''};
       aiContext.castingMode = true;
       const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
@@ -25404,22 +25426,24 @@ ${parts}
       const pool = allActors()
         .filter(a => inCond(a) && mentionRe.test(`${a.desc || ''} ${a.education || ''}`))
         .sort((a, b) => (b.works || []).length - (a.works || []).length);
-      const basisLabel = {'악기': instrument || '악기·피아노 등', '외국어': '외국어', '사투리': '사투리',
+      const basisLabel = {'악기': instrument || '악기·피아노 등', '외국어': language || '외국어', '사투리': '사투리',
         '목소리': '목소리·저음', '운전': '운전·면허', '수영': '수영', '랩': '랩·힙합',
         '요리': '요리', '승마': '승마', '검술': '검술·펜싱', '요가': '요가·필라테스',
-        '발레': '발레', '무술': '무술·태권도'}[talentMatch] || talentMatch;
+        '발레': '발레', '무술': '무술·태권도', '그림': '그림·미술'}[talentMatch] || talentMatch;
+      const talentLabel = talentMatch === '그림' ? '그림 그리기'
+        : instrument || language || talentMatch;
       if (pool.length) return {text: talentMatch === '목소리'
           ? `목소리 높낮이는 씬업 프로필에 등록돼 있지 않아요. 대신 소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 목소리와 다를 수 있어요.`
-          : `${talentMatch} 가능 여부가 따로 분류돼 있지는 않지만, 소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 가능 여부와 다를 수 있어요.`,
+          : `${talentLabel} 가능 여부가 따로 분류돼 있지는 않지만, 소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 가능 여부와 다를 수 있어요.`,
         cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우')),
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
       const fallback = allActors().filter(inCond)
         .sort((a, b) => (b.works || []).length - (a.works || []).length);
       return {text: `소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. `
-          + `${talentMatch} 가능 여부는 따로 분류돼 있지 않아서 단정해서 골라드리긴 어려워요. `
+          + `${talentLabel} 가능 여부는 따로 분류돼 있지 않아서 단정해서 골라드리긴 어려워요. `
           + (condLabel
-            ? `대신 ${condLabel} 배우 ${fallback.length}명 중에서 보여드릴게요. ${talentMatch} 가능 여부는 프로필이나 지원서로 확인해줘요.`
-            : `성별이나 나이대를 말해주면 그 조건으로 좁혀서 보여드릴게요. 우선 많이 찾는 배우부터 보여드릴게요. ${talentMatch} 가능 여부는 프로필이나 지원서로 확인해줘요.`),
+            ? `대신 ${condLabel} 배우 ${fallback.length}명 중에서 보여드릴게요. ${talentLabel} 가능 여부는 프로필이나 지원서로 확인해줘요.`
+            : `성별이나 나이대를 말해주면 그 조건으로 좁혀서 보여드릴게요. 우선 많이 찾는 배우부터 보여드릴게요. ${talentLabel} 가능 여부는 프로필이나 지원서로 확인해줘요.`),
         cards: fallback.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우')),
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
     }
