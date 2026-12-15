@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612151400';
+  const SCENEUP_BUILD = '202612151500';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -16285,6 +16285,8 @@ ${parts}
       if (c.kind === 'actor' ? aiActorNameIndex(compact, c.name) >= 0 : compact.includes(c.name)) return c;
       // 부분 일치: 이름의 앞 2글자 이상이 질문에 들어 있으면 후보
       for (let len = Math.min(c.name.length, 4); len >= 2; len--) {
+        // "배우를 찾고 있어"의 '배우'처럼 일반 단어로 시작하는 이름은 오인하지 않습니다.
+        if (/^(배우|작품|공연|뮤지컬|연극|영화|추천|인기)$/.test(c.name.slice(0, len))) continue;
         if (compact.includes(c.name.slice(0, len))) {
           if (!best || len > best.len) best = {...c, len};
           break;
@@ -16983,7 +16985,7 @@ ${parts}
     const compact = q.replace(/\s/g, '');
     const genderText = q.replace(/여자\s*친구|남자\s*친구|여친|남친/g, '');
     const castingIntent = /캐스팅|제작사|섭외|오디션|배역|역에\s*어울|역할에\s*어울|주인공\s*(?:역|맡을|배우)|후보|작품에\s*맞는\s*배우|배역에\s*맞는/.test(q);
-    const actorSearch = /배우/.test(q) && /추천|찾아|찾고|골라|어울|있어|있을까|보여줘|알려줘/.test(q);
+    const actorSearch = /배우/.test(q) && /추천|찾아|찾고|골라|어울|있어|있나|있니|있어요|있는지|있을까|보여줘|알려줘/.test(q);
     const similarMatch = q.match(/(.+?)(?:와|과|랑|이랑)?\s*(?:비슷한|같은(?:\s*느낌의?)?|닮은)\s*(?:느낌의\s*)?배우/);
     const similarActor = similarMatch ? aiFindActorInQuery(compact) : null;
 
@@ -17054,7 +17056,18 @@ ${parts}
     const castingFollowUp = (aiContext.lastTopic === 'casting-conditions'
       || (/키\s*\d{3}/.test(q) && (cond.gender || cond.ageLabel)))
       && attributeCount >= 1 && /여자|남자|여성|남성|\d+\s*대|키|뮤지컬|연극|영화/.test(q);
-    if (!castingIntent && !castingFollowUp && !(actorSearch && attributeCount >= 1)) return null;
+    if (!castingIntent && !castingFollowUp && !(actorSearch && attributeCount >= 1)) {
+      // 실제 질문 학습 큐(2026-12-15, 아쉬워요): 조건 없이 "배우를 찾고 있어"라고만 하면
+      // 이름이 비슷한 배우(배우희)로 오인하던 것 수정. 특정 배우 지목·공고·인기 배우는 제외하고 되묻습니다.
+      if (actorSearch && !attributeCount && !aiFindActorInQuery(compact)
+          && !/공고|모집|등록|지원|최애|인기|유명한|누구|선물|편지|조공|후원|사인|싸인|퇴근길/.test(q)) {
+        aiContext.lastTopic = 'casting-conditions';
+        return {text: '어떤 배우를 찾고 있어요? 성별, 나이대, 키, 분야(뮤지컬·연극·영화), 분위기 중 아는 것만 말해줘도 돼요. '
+            + '예를 들면 "20대 여자 배우 키 165 이상"이나 "90대 배우 있나"처럼요. 특정 배우를 찾는 거면 이름만 말해줘도 돼요.',
+          cards: [], chips: ['20대 여자 배우 찾아줘', '90대 배우 있나']};
+      }
+      return null;
+    }
     if (!attributeCount && castingIntent) {
       // 조건 없이 캐스팅만 말하면 인기 배우를 던지지 않고 조건을 되묻습니다.
       // 작품 캐스팅 조회·공고 사용법·일정 질문은 다른 안내가 답하게 넘깁니다.
@@ -17359,7 +17372,7 @@ ${parts}
       return answer('scene up은 “장면이 올라간다”는 뜻으로 지은 이름이에요. 무대 위 한 장면이 관객에게 닿는 순간을 생각한 이름이에요.',
         ['왜 만들었어?', '씬업이 뭐야?']);
     }
-    if (/씬업이\s*뭐|씬업.*뭐야|scene\s*up.*뭐|어떤\s*(사이트|서비스|플랫폼)|씬업\s*소개|사이트\s*소개/.test(q)) {
+    if (/씬업이\s*뭐|씬업.*뭐야|scene\s*up.*뭐|어떤\s*(사이트|서비스|플랫폼)|씬업\s*소개|사이트\s*소개|(씬업|scene\s*up|이\s*사이트|이\s*서비스).*(소개|설명|대해\s*(알려|말해))/.test(q)) {
       return answer(`씬업(scene up)은 뮤지컬·연극·영화와 한국 배우 프로필을 한곳에 모은 공연 플랫폼이에요. 지금 배우 ${allActors().length}명과 작품 ${aiAllWorks().length}개가 등록돼 있어요. 작품 찾기, 배우 알아보기, 찜·관람 기록 남기기, 취향 추천까지 할 수 있어요.`,
         ['어떻게 써?', '왜 만들었어?', '인기 배우 보여줘']);
     }
@@ -17655,6 +17668,42 @@ ${parts}
   }
   function aiQuestionAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
+    // 실제 질문 학습 큐(2026-12-15, 아쉬워요): "일본 영화"에 일반 영화 목록을 던지던 것 수정.
+    // 제작 국가가 등록된 영화만 국가로 단정하고, 등록 안 된 영화는 없다고 솔직히 말합니다.
+    const countryMatch = q.match(/(일본|미국|한국|대한민국|프랑스|영국|중국|독일|이탈리아|스페인|인도|태국|캐나다|호주)\s*(영화|작품)/);
+    if (countryMatch) {
+      const country = countryMatch[1];
+      const aliases = country === '한국' || country === '대한민국' ? ['한국', '대한민국'] : [country];
+      const known = MOVIES.filter(m => aliases.includes((SHOW_INFO[m.id] || {}).country || m.country || m.origin || ''));
+      const withCountry = MOVIES.filter(m => (SHOW_INFO[m.id] || {}).country || m.country || m.origin).length;
+      if (known.length) {
+        return {text: `제작 국가가 등록된 영화 ${withCountry}개 중에서는 ${country} 영화가 ${known.length}개예요. `
+            + '아직 국가 정보가 등록되지 않은 영화가 많아서, 씬업에 있는 모든 ' + country + ' 영화를 다 보여드리는 건 아니에요.',
+          cards: known.slice(0, 6).map(m => aiWorkCard(m, `${country} 영화로 등록됨`)),
+          chips: ['영화 추천해줘', '애니메이션 영화 보여줘']};
+      }
+      return {text: `${country} 영화로 제작 국가가 등록된 작품은 아직 없어요. 국가 정보가 등록되지 않은 영화가 많아서, `
+          + '소개 글만 보고 ' + country + ' 영화라고 단정하진 않을게요. 장르나 기분으로 말해주면 영화부터 골라드릴게요.',
+        cards: [], chips: ['영화 추천해줘', '이번 주말 공연']};
+    }
+    // 실제 질문 학습 큐(2026-12-15, 아쉬워요): "식스의 내용은 뭐야"처럼 제목을 줄여 말하면
+    // 전체 제목(식스 더 뮤지컬)을 못 찾던 것 수정. 제목 앞부분과 일치할 때만 확정합니다.
+    if (/내용|줄거리|어떤\s*작품|무슨\s*이야기/.test(q) && !aiFindWorksInQuery(compact).length) {
+      const token = compact.replace(/내용은|내용이|내용|줄거리|어떤작품|무슨이야기|알려줘|뭐야|뭐예요|이야|인가요|해줘|좀/g, '').replace(/(의|은|는|이|가)$/, '');
+      if (token.length >= 2) {
+        const starts = aiAllWorks()
+          .filter(w => w.title && w.title.replace(/\s/g, '').startsWith(token))
+          .sort((a, b) => (workStatus(a) === 'ended') - (workStatus(b) === 'ended')
+            || a.title.length - b.title.length || (a.rank || 99) - (b.rank || 99));
+        const work = starts[0];
+        if (work) {
+          const extra = SHOW_INFO[work.id] || {};
+          const synopsis = extra.synopsis || work.long || work.desc || '';
+          return {text: synopsis ? `'${work.title}'은 ${synopsis}` : `'${work.title}' 줄거리는 아직 등록돼 있지 않아요. ${genreById(work.genre).name} ${work.type} 작품이에요.`,
+            cards: [aiWorkCard(work, aiReasonNote(work))], chips: ['비슷한 작품 추천해줘', `${work.title} 캐스팅 알려줘`]};
+        }
+      }
+    }
     // 통계: 성별·유형별·평균 (일반 개수 질문보다 먼저)
     if (/(여자|여성|여배우|남자|남성|남배우).*몇\s*명|몇\s*명.*(여자|남자)\s*배우/.test(q)) {
       const female = allActors().filter(a => a.gender === 'female').length;
@@ -24205,6 +24254,38 @@ ${parts}
       }
     }
 
+    // 키 수치 조건 후속 질문: "키 170 넘는 사람만", "165 이하인 사람으로"
+    // (기존엔 숫자만 보고 작품 '701호'로 오인하던 것 수정. 앞선 캐스팅 조건이 있으면 이어갑니다)
+    const heightCondMatch = !actors.length && !work
+      && q.match(/키\s*(\d{3})\s*(?:cm)?\s*(이상|넘는|초과|이하|미만)/);
+    if (heightCondMatch && (/사람|배우/.test(q) || aiContext.lastCasting
+        || (aiContext.actorIds || []).length)) {
+      const h = Number(heightCondMatch[1]);
+      const over = /이상|넘는|초과/.test(heightCondMatch[2]);
+      const shownActors = (aiContext.actorIds || []).map(actorById).filter(Boolean);
+      const genders = [...new Set(shownActors.map(a => a.gender).filter(Boolean))];
+      const cond = aiContext.lastCasting
+        ? {...aiContext.lastCasting, heightTall: false, heightShort: false}
+        : {gender: genders.length === 1 ? genders[0] : '',
+            ageMin: null, ageMax: null, ageLabel: '',
+            heightTall: false, heightShort: false, hair: ''};
+      const {pool} = castingPool(cond);
+      const heightOk = a => aiActorHeight(a) != null
+        && (over ? aiActorHeight(a) >= h : aiActorHeight(a) <= h);
+      const matched = pool.filter(heightOk)
+        .sort((x, y) => (y.works || []).length - (x.works || []).length);
+      const shownIds = new Set(aiContext.actorIds || []);
+      const fresh = matched.filter(a => !shownIds.has(a.id));
+      const list = (fresh.length >= 3 ? fresh : matched).slice(0, 3);
+      aiContext.lastCasting = cond;
+      const base = castingLabels(cond);
+      if (list.length) return {text: `${base ? base + ' 배우 중에서 ' : ''}키 ${h}cm ${over ? '이상' : '이하'}인 배우가 ${matched.length}명 있어요.`,
+        cards: list.map(a => aiActorCard(a, castingNote(a))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `${base ? base + ' 배우 중에는 ' : ''}키 ${h}cm ${over ? '이상' : '이하'}로 등록된 배우를 찾지 못했어요. 키 정보가 없는 배우도 많아서, 조건을 조금 넓혀 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘', '20대 여자 뮤지컬 배우 찾아줘']};
+    }
+
     const appearanceTrigger = !actors.length && !work
       && !/몇\s*명|평균|비율|통계|주인공/.test(q)
       && !/키\s*\d{3}/.test(q)
@@ -27174,7 +27255,7 @@ function aiCurrentAnswer(raw, q) {
 
     // 위기 표현은 어떤 추천보다 먼저, 공연 카드 없이 안전하게 답합니다.
     // (작품 줄거리·주인공을 묻는 말은 제외)
-    if (/(죽고\s*싶|자살|목숨을\s*끊|스스로\s*목숨|살기\s*싫|사라지고\s*싶|kill\s*myself|want\s*to\s*die|suicid)/.test(q)
+    if (/(죽고\s*[싶깊]|죽을래|죽어\s*버리고\s*싶|자살|목숨을\s*끊|스스로\s*목숨|살기\s*싫|살고\s*싶지\s*않|사라지고\s*싶|kill\s*myself|want\s*to\s*die|suicid)/.test(q)
         && !/(주인공|등장인물|줄거리|작품|연극|뮤지컬|영화|공연).*(추천|보여|알려|뭐|어떤)/.test(q)) {
       return reply('그렇게 느낄 만큼 지금 많이 힘든가 봐요. 혼자 견디지 않아도 돼요. '
         + '지금 곁에 있는 사람이나 믿을 수 있는 사람에게 이 마음을 바로 말해줘요. '
