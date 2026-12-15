@@ -4,13 +4,18 @@
 const { loadActors, esc } = require('./_actors-data');
 
 module.exports = async (req, res) => {
+  if (req.method && req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader('allow', 'GET, HEAD');
+    res.setHeader('cache-control', 'no-store');
+    return res.status(405).send('method not allowed');
+  }
   try {
     const actors = await loadActors(req.headers.host);
     const today = new Date().toISOString().slice(0, 10);
     const urls = actors
       .filter(a => /^[a-z0-9-]+$/.test(a.id))
       .map(a => {
-        const img = a.image
+        const img = /^assets\/[A-Za-z0-9._/-]+$/.test(String(a.image || '')) && !String(a.image).includes('..')
           ? `\n    <image:image>\n      <image:loc>https://sceneup.kro.kr/${esc(String(a.image).replace(/^\//, ''))}</image:loc>\n      <image:title>${esc(a.name)} 배우 프로필 사진</image:title>\n    </image:image>`
           : '';
         return `  <url>\n    <loc>https://sceneup.kro.kr/actors/${esc(a.id)}.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>${img}\n  </url>`;

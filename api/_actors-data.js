@@ -46,13 +46,39 @@ async function loadActors(host) {
   if (cache.actors && now - cache.at < CACHE_MS) return cache.actors;
   if (cache.promise) return cache.promise;
   cache.promise = (async () => {
-    const res = await fetch(`${originFor(host)}/js/data.js`, {
-      headers: { 'user-agent': 'sceneup-seo/1.0' },
-      redirect: 'manual', // 다른 주소로 넘겨받지 않습니다.
-    });
-    if (!res.ok) throw new Error(`data.js fetch failed: ${res.status}`);
-    const code = await res.text();
-    if (code.length > MAX_BYTES) throw new Error('data.js too large');
+    // 응답이 늦거나 끝없이 이어지면 함수 실행이 매달리므로 시간 제한을 둡니다.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    let code;
+    try {
+      const res = await fetch(`${originFor(host)}/js/data.js`, {
+        headers: { 'user-agent': 'sceneup-seo/1.0' },
+        redirect: 'manual', // 다른 주소로 넘겨받지 않습니다.
+        signal: controller.signal,
+      });
+      if (!res.ok) throw new Error(`data.js fetch failed: ${res.status}`);
+      // 본문을 다 받기 전에 선언된 크기로 먼저 거르고, 받는 중에도 상한을 넘으면 끊습니다.
+      const declared = Number(res.headers.get('content-length') || 0);
+      if (declared > MAX_BYTES) throw new Error('data.js too large');
+      if (res.body && typeof res.body.getReader === 'function') {
+        const reader = res.body.getReader();
+        const chunks = [];
+        let total = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          total += value.byteLength;
+          if (total > MAX_BYTES) { await reader.cancel().catch(() => {}); throw new Error('data.js too large'); }
+          chunks.push(value);
+        }
+        code = Buffer.concat(chunks).toString('utf8');
+      } else {
+        code = await res.text();
+        if (code.length > MAX_BYTES) throw new Error('data.js too large');
+      }
+    } finally {
+      clearTimeout(timer);
+    }
     const actors = parseActors(code);
     if (!actors.length) throw new Error('no valid actors in data.js');
     cache = { at: Date.now(), actors, promise: null };

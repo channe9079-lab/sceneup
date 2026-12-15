@@ -107,9 +107,9 @@ function renderActor(actor, actors) {
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(image)}">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
-<script type="application/ld+json">${JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c')}</script>
-${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>` : ''}
+<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')}</script>
+<script type="application/ld+json">${JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')}</script>
+${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')}</script>` : ''}
 <style>
   *{box-sizing:border-box} body{margin:0;background:#0b0b12;color:#f5f5f7;
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -167,7 +167,7 @@ ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/<
   <h1>${esc(actor.name)}</h1>
   <p class="role">${esc(actor.role || '배우')}</p>
   <div class="card">
-    <img class="photo" src="${esc(image)}" alt="${esc(actor.name)} 배우 프로필 사진" width="600" height="800">
+    <img class="photo" referrerpolicy="no-referrer" src="${esc(image)}" alt="${esc(actor.name)} 배우 프로필 사진" width="600" height="800">
     <div>
       <p class="desc">${esc(descBase)}</p>
       ${rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
@@ -193,6 +193,11 @@ ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/<
 }
 
 module.exports = async (req, res) => {
+  if (req.method && req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader('allow', 'GET, HEAD');
+    res.setHeader('cache-control', 'no-store');
+    return res.status(405).send('method not allowed');
+  }
   const id = String(req.query?.id || '');
   if (!/^[a-z0-9-]+$/.test(id)) {
     res.status(404).setHeader('content-type', 'text/html; charset=utf-8');
