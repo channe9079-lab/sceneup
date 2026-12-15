@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612152600';
+  const SCENEUP_BUILD = '202612152700';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -24276,6 +24276,26 @@ ${parts}
     castCond.heightShort = /키\s*(?:가\s*)?(?:작은|작고|작아요)|단신/.test(q);
     if (/머리\s*(?:가\s*)?(?:긴|길고|길어요)|긴\s*머리|장발/.test(q)) castCond.hair = '긴 머리';
     else if (/머리\s*(?:가\s*)?(?:짧은|짧고|짧아요)|짧은\s*머리|단발/.test(q)) castCond.hair = '짧은 머리';
+    // 특기 조건(노래·춤·영어·피아노 등)도 캐스팅 조건에 저장해 후속 질문에서 지킵니다.
+    // 실력 순위가 아니라 프로필·소개 문구 언급 기준입니다.
+    const aiSkillOk = (skill, a) => {
+      if (!skill) return true;
+      const desc = `${a.desc || ''} ${a.education || ''}`;
+      if (skill === '노래') return /가수/.test(a.role || '') || /가창력|보컬|성량/.test(a.desc || '');
+      if (skill === '춤') return /무용|댄서/.test(a.role || '') || /춤|무용|안무|댄스/.test(desc);
+      if (skill === '연기') return /연기력|연기파/.test(a.desc || '');
+      const mention = {
+        '악기': /악기|피아노|바이올린|첼로|플루트|드럼|기타\s*연주|기타를/,
+        '외국어': /외국어|영어|일본어|중국어|프랑스어|독일어|스페인어/,
+        '사투리': /사투리|방언/, '목소리': /목소리|저음|중저음|허스키/,
+        '운전': /운전|면허/, '수영': /수영\s*(선수|강사|가능|특기)|특기[^.]*수영/,
+        '랩': /래퍼|힙합|랩\s*(실력|특기)|특기[^.]*랩/,
+        '요리': /요리\s*(실력|특기|가능)|특기[^.]*요리|셰프/,
+        '승마': /승마/, '검술': /검술|펜싱|검도/, '요가': /요가|필라테스/,
+        '발레': /발레/, '무술': /무술|태권도|합기도|복싱|격투/
+      }[skill] || new RegExp(skill);
+      return mention.test(desc);
+    };
     const castingPool = cond => {
       // 앞선 검색에서 저장한 분야·키 수치 조건도 후속 질문에서 그대로 지킵니다.
       const pool = allActors().filter(a =>
@@ -24284,7 +24304,8 @@ ${parts}
         && (cond.ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= cond.ageMax))
         && (cond.heightMin == null || (aiActorHeight(a) != null && aiActorHeight(a) >= cond.heightMin))
         && (cond.heightMax == null || (aiActorHeight(a) != null && aiActorHeight(a) <= cond.heightMax))
-        && (!cond.field || String(a.role || '').includes(cond.field)));
+        && (!cond.field || String(a.role || '').includes(cond.field))
+        && aiSkillOk(cond.skill, a));
       let result = pool;
       if (cond.heightTall) {
         const min = cond.gender === 'female' ? 168 : cond.gender === 'male' ? 180 : 175;
@@ -24304,6 +24325,8 @@ ${parts}
       cond.gender === 'female' ? '여자' : cond.gender === 'male' ? '남자' : '',
       cond.field || '',
       cond.heightLabel || (cond.heightTall ? '키 큰 편' : cond.heightShort ? '키 작은 편' : ''),
+      cond.skill ? ({'노래': '노래 잘하는', '춤': '춤 잘 추는', '연기': '연기 잘하는',
+        '외국어': '외국어 관련 언급 있는'}[cond.skill] || `${cond.skill} 관련 언급 있는`) : '',
       cond.hair || ''].filter(Boolean).join(' ');
     const castingNote = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
       aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
@@ -24330,7 +24353,7 @@ ${parts}
         cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
     }
     const removeCond = !actors.length && !work
-      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
+      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
     if (removeCond) {
       if (!aiContext.lastCasting) {
         aiContext.lastTopic = 'casting-conditions';
@@ -24344,6 +24367,7 @@ ${parts}
         : target.startsWith('나이') ? (cond.ageMin != null || cond.ageMax != null)
         : target === '성별' ? !!cond.gender
         : target === '머리' ? !!cond.hair
+        : ['노래', '춤', '연기', '특기'].includes(target) ? !!cond.skill
         : isFieldTarget ? (target === '분야' ? !!cond.field : cond.field === target)
         : false;
       if (target === '키') {
@@ -24353,6 +24377,7 @@ ${parts}
         cond.ageMin = null; cond.ageMax = null; cond.ageLabel = '';
       } else if (target === '성별') cond.gender = '';
       else if (target === '머리') cond.hair = '';
+      else if (['노래', '춤', '연기', '특기'].includes(target)) cond.skill = '';
       else if (target === '분야' || cond.field === target) cond.field = '';
       const removedLabel = isFieldTarget ? '분야' : target.startsWith('나이') ? '나이' : target;
       if (!castingLabels(cond)) {
@@ -24482,7 +24507,7 @@ ${parts}
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
       // 성별을 바꾸니 키·분야까지 맞는 배우가 없으면, 조건을 몰래 버리지 않고
       // 어떤 조건을 넓혔는지 말한 뒤 가까운 배우를 보여줍니다.
-      if (cond.heightMin != null || cond.heightMax != null || cond.field) {
+      if (cond.heightMin != null || cond.heightMax != null || cond.field || cond.skill) {
         const relaxed = {...cond, heightMin: null, heightMax: null, heightLabel: ''};
         let relaxedFresh = castingPool(relaxed).pool.filter(a => !shownIds.has(a.id));
         let dropped = cond.heightLabel ? `키 조건(${cond.heightLabel})까지 맞는 분은 없어서 키 조건만 넓혀서` : '';
@@ -24490,6 +24515,11 @@ ${parts}
           relaxed.field = '';
           relaxedFresh = castingPool(relaxed).pool.filter(a => !shownIds.has(a.id));
           dropped = '키·분야 조건까지 맞는 분은 없어서 그 조건만 넓혀서';
+        }
+        if (!relaxedFresh.length && cond.skill) {
+          relaxed.skill = '';
+          relaxedFresh = castingPool(relaxed).pool.filter(a => !shownIds.has(a.id));
+          dropped = '특기 조건까지 맞는 분은 없어서 그 조건만 넓혀서';
         }
         if (relaxedFresh.length) {
           aiContext.lastCasting = relaxed;
@@ -24529,6 +24559,31 @@ ${parts}
         cards: list.map(a => aiActorCard(a, castingNote(a))),
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
       return {text: `${castingLabels(base)} 배우는 씬업에서 찾지 못했어요. 나이대나 분야 조건을 조금 넓혀서 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘', '20대 여자 뮤지컬 배우 찾아줘']};
+    }
+
+    // 나이대만으로 좁히는 후속 질문: "그 중에서 20대만 보여줘"
+    // (기존엔 '20대'가 든 작품명으로 오인해 앞선 특기·성별 조건이 끊기던 것 수정)
+    const narrowAge = q.match(/^(?:그럼|그러면|그건|그\s*중에서|그중에서|그중에|여기서|이\s*중에서)?\s*(\d)0대\s*(초반|중반|후반)?\s*(?:배우)?\s*만(?:으로)?\s*(?:보여줘|골라줘|좁혀줘|바꿔줘|해줘)?\s*$/);
+    if (narrowAge && !work && (aiContext.lastCasting || (aiContext.actorIds || []).length)) {
+      const base = aiContext.lastCasting ? {...aiContext.lastCasting}
+        : {gender: '', heightTall: false, heightShort: false, hair: ''};
+      const decadeBase = Number(narrowAge[1]) * 10;
+      base.ageMin = narrowAge[2] === '중반' ? decadeBase + 4
+        : narrowAge[2] === '후반' ? decadeBase + 7 : decadeBase;
+      base.ageMax = narrowAge[2] === '초반' ? decadeBase + 3
+        : narrowAge[2] === '중반' ? decadeBase + 6 : decadeBase + 9;
+      base.ageLabel = `${decadeBase}대${narrowAge[2] ? ' ' + narrowAge[2] : ''}`;
+      const {pool, total} = castingPool(base);
+      const shownIds = new Set(aiContext.actorIds || []);
+      const fresh = pool.filter(a => !shownIds.has(a.id));
+      const list = (fresh.length >= 3 ? fresh : pool).slice(0, 3);
+      aiContext.lastCasting = base;
+      aiContext.castingMode = true;
+      if (list.length) return {text: `${castingLabels(base)} 배우로 좁혀봤어요. 조건에 맞는 배우가 ${total}명 있어요.`,
+        cards: list.map(a => aiActorCard(a, castingNote(a))),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: `${castingLabels(base)} 배우는 씬업에서 찾지 못했어요. 나이대나 특기 조건을 조금 넓혀서 말해줘도 돼요.`,
         cards: [], chips: ['인기 배우 보여줘', '20대 여자 뮤지컬 배우 찾아줘']};
     }
 
@@ -24876,26 +24931,92 @@ ${parts}
       && q.match(/(노래|춤|연기|가창력|성량|보컬)(?:를|을)?\s*(?:잘|뛰어나|최고)/);
     if (skillMatch) {
       const skill = /춤/.test(skillMatch[1]) ? '춤' : /연기/.test(skillMatch[1]) ? '연기' : '노래';
-      const g = genderOf();
-      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
-        : /영화\s*배우/.test(q) ? '영화' : '';
+      // 나이대·키·분야를 함께 말하면("20대 여자 노래 잘하는 배우", "키 165 이상 춤 잘 추는 여자")
+      // 그 조건까지 함께 지키고, "그 중에서 노래 잘하는 사람"이면 앞선 캐스팅 조건을 이어갑니다.
+      const followUp = /(그\s*중에서|그중에서|그중에|그\s*중에|여기서|이\s*중에서|사람만|배우만)/.test(q)
+        && aiContext.lastCasting;
+      const prior = followUp ? aiContext.lastCasting : {};
+      let g = /여배우|여자|여성/.test(q) ? 'female' : /남배우|남자|남성/.test(q) ? 'male' : '';
+      if (!g && followUp) g = prior.gender || '';
+      let field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      if (!field && followUp) field = prior.field || '';
+      const decade = q.match(/(\d)0대\s*(초반|중반|후반)?/);
+      const ageApprox = q.match(/(\d{1,3})\s*(?:세|살)\s*(?:전후|쯤|정도)/);
+      const ageMinM = q.match(/(\d{1,3})\s*(?:세|살)\s*이상/);
+      const ageMaxM = q.match(/(\d{1,3})\s*(?:세|살)\s*(이하|미만)/);
+      let ageMin = null, ageMax = null, ageLabel = '';
+      if (ageApprox) {
+        ageMin = Number(ageApprox[1]) - 2; ageMax = Number(ageApprox[1]) + 2;
+        ageLabel = `${ageApprox[1]}살 전후`;
+      } else if (ageMinM || ageMaxM) {
+        ageMin = ageMinM ? Number(ageMinM[1]) : null;
+        ageMax = ageMaxM ? Number(ageMaxM[1]) - (ageMaxM[2] === '미만' ? 1 : 0) : null;
+        ageLabel = [ageMinM ? `${ageMinM[1]}세 이상` : '',
+          ageMaxM ? `${ageMaxM[1]}세 ${ageMaxM[2]}` : ''].filter(Boolean).join(' ');
+      } else if (decade) {
+        const base = Number(decade[1]) * 10;
+        ageMin = decade[2] === '중반' ? base + 4 : decade[2] === '후반' ? base + 7 : base;
+        ageMax = decade[2] === '초반' ? base + 3 : decade[2] === '중반' ? base + 6 : base + 9;
+        ageLabel = `${base}대${decade[2] ? ' ' + decade[2] : ''}`;
+      } else if (followUp) {
+        ageMin = prior.ageMin != null ? prior.ageMin : null;
+        ageMax = prior.ageMax != null ? prior.ageMax : null;
+        ageLabel = prior.ageLabel || '';
+      }
+      const heightM = q.match(/키\s*(\d{3})\s*(?:cm)?\s*(이상|넘는|초과|이하|미만|정도|쯤|인|에)?/);
+      let heightMin = null, heightMax = null, heightLabel = '';
+      let heightTall = /키\s*(?:가\s*)?(?:큰|크고|그고)|장신/.test(q);
+      let heightShort = /키\s*(?:가\s*)?(?:작은|작고)|단신/.test(q);
+      if (heightM) {
+        const h = Number(heightM[1]);
+        if (/이상|넘는|초과/.test(heightM[2] || '')) {
+          heightMin = h; heightLabel = `키 ${h}cm 이상`;
+        } else if (/이하|미만/.test(heightM[2] || '')) {
+          heightMax = h; heightLabel = `키 ${h}cm 이하`;
+        } else {
+          heightMin = h - 3; heightMax = h + 3; heightLabel = `키 ${h}cm쯤`;
+        }
+        heightTall = false; heightShort = false;
+      } else if (followUp && !heightTall && !heightShort) {
+        heightMin = prior.heightMin != null ? prior.heightMin : null;
+        heightMax = prior.heightMax != null ? prior.heightMax : null;
+        heightLabel = prior.heightLabel || '';
+        heightTall = !!prior.heightTall; heightShort = !!prior.heightShort;
+      }
       const skillHit = a => skill === '노래'
         ? /가수/.test(a.role || '') || /가창력|보컬|성량/.test(a.desc || '')
         : skill === '춤'
           ? /무용|댄서/.test(a.role || '') || /춤|무용|안무|댄스/.test(`${a.desc || ''} ${a.education || ''}`)
           : /연기력|연기파/.test(a.desc || '');
+      const tallMin = g === 'female' ? 168 : g === 'male' ? 180 : 175;
+      const shortMax = g === 'female' ? 160 : g === 'male' ? 168 : 165;
       const pool = allActors()
-        .filter(a => (!g || a.gender === g) && (!field || String(a.role || '').includes(field)) && skillHit(a))
+        .filter(a => (!g || a.gender === g) && (!field || String(a.role || '').includes(field))
+          && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin))
+          && (ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= ageMax))
+          && (heightMin == null || (aiActorHeight(a) != null && aiActorHeight(a) >= heightMin))
+          && (heightMax == null || (aiActorHeight(a) != null && aiActorHeight(a) <= heightMax))
+          && (!heightTall || (aiActorHeight(a) != null && aiActorHeight(a) >= tallMin))
+          && (!heightShort || (aiActorHeight(a) != null && aiActorHeight(a) <= shortMax))
+          && skillHit(a))
         .sort((a, b) => (b.works || []).length - (a.works || []).length);
       const basis = skill === '노래' ? '가수·배우로 등록됐거나 프로필에 가창력이 언급된'
         : skill === '춤' ? '프로필·학력에 춤·무용·안무가 언급된'
         : '프로필에 연기력이 언급된';
-      aiContext.lastCasting = {gender: g, ageMin: null, ageMax: null, ageLabel: '',
-        heightTall: false, heightShort: false, hair: ''};
-      if (pool.length) return {text: `${skill} 실력을 순위로 매긴 정보는 없어요. 대신 ${basis} ${field ? field + ' ' : ''}${genderLabel(g)}배우가 ${pool.length}명 있어요. 등록된 정보 기준이에요.`,
-        cards: pool.slice(0, 3).map(a => aiActorCard(a, a.role || '씬업 등록 배우')),
+      const condLabel = [ageLabel, genderLabel(g).trim(), field, heightLabel,
+        heightTall ? '키 큰 편' : heightShort ? '키 작은 편' : ''].filter(Boolean).join(' ');
+      aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
+        heightTall, heightShort, heightMin, heightMax, heightLabel,
+        field, skill, hair: followUp ? (prior.hair || '') : ''};
+      aiContext.castingMode = true;
+      const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+        aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : '',
+        a.role || ''].filter(Boolean).join(' · ');
+      if (pool.length) return {text: `${skill} 실력을 순위로 매긴 정보는 없어요. 대신 ${basis} ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 등록된 정보 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || '씬업 등록 배우')),
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
-      return {text: `${basis} ${genderLabel(g)}배우는 씬업에서 찾지 못했어요. 조건을 넓혀서 말해줘도 돼요.`,
+      return {text: `${basis} ${condLabel ? condLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. 나이대나 키 조건을 넓혀서 말해줘도 돼요.`,
         cards: [], chips: ['인기 배우 보여줘']};
     }
 
@@ -24959,11 +25080,42 @@ ${parts}
     const talentMatch = talentRaw
       && (!actors.length || actors.every(a => a.name === talentRaw)) ? talentRaw : '';
     if (talentMatch) {
-      const g = genderOf();
-      const decade = q.match(/(\d)0대/);
-      const ageMin = decade ? Number(decade[1]) * 10 : null;
-      const ageMax = decade ? Number(decade[1]) * 10 + 9 : null;
-      const ageLabel = decade ? `${decade[1]}0대` : '';
+      const followUp = /(그\s*중에서|그중에서|그중에|그\s*중에|여기서|이\s*중에서|사람만|배우만)/.test(q)
+        && aiContext.lastCasting;
+      const prior = followUp ? aiContext.lastCasting : {};
+      let g = /여배우|여자|여성/.test(q) ? 'female' : /남배우|남자|남성/.test(q) ? 'male' : '';
+      if (!g && followUp) g = prior.gender || '';
+      const decade = q.match(/(\d)0대\s*(초반|중반|후반)?/);
+      let ageMin = null, ageMax = null, ageLabel = '';
+      if (decade) {
+        const base = Number(decade[1]) * 10;
+        ageMin = decade[2] === '중반' ? base + 4 : decade[2] === '후반' ? base + 7 : base;
+        ageMax = decade[2] === '초반' ? base + 3 : decade[2] === '중반' ? base + 6 : base + 9;
+        ageLabel = `${base}대${decade[2] ? ' ' + decade[2] : ''}`;
+      } else if (followUp) {
+        ageMin = prior.ageMin != null ? prior.ageMin : null;
+        ageMax = prior.ageMax != null ? prior.ageMax : null;
+        ageLabel = prior.ageLabel || '';
+      }
+      let field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      if (!field && followUp) field = prior.field || '';
+      const heightM = q.match(/키\s*(\d{3})\s*(?:cm)?\s*(이상|넘는|초과|이하|미만|정도|쯤|인|에)?/);
+      let heightMin = null, heightMax = null, heightLabel = '';
+      if (heightM) {
+        const h = Number(heightM[1]);
+        if (/이상|넘는|초과/.test(heightM[2] || '')) {
+          heightMin = h; heightLabel = `키 ${h}cm 이상`;
+        } else if (/이하|미만/.test(heightM[2] || '')) {
+          heightMax = h; heightLabel = `키 ${h}cm 이하`;
+        } else {
+          heightMin = h - 3; heightMax = h + 3; heightLabel = `키 ${h}cm쯤`;
+        }
+      } else if (followUp) {
+        heightMin = prior.heightMin != null ? prior.heightMin : null;
+        heightMax = prior.heightMax != null ? prior.heightMax : null;
+        heightLabel = prior.heightLabel || '';
+      }
       // 특정 악기를 말하면("피아노 칠 수 있는 배우") 그 악기 언급만 근거로 좁힙니다.
       const instrument = talentMatch === '악기'
         ? ['피아노', '바이올린', '첼로', '플루트', '드럼'].find(name => q.includes(name)) || ''
@@ -24985,10 +25137,18 @@ ${parts}
         '쌍꺼풀': null
       }[talentMatch];
       const inCond = a => (!g || a.gender === g)
-        && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin && aiActorAge(a) <= ageMax));
-      const condLabel = `${ageLabel ? ageLabel + ' ' : ''}${genderLabel(g)}`.trim();
+        && (!field || String(a.role || '').includes(field))
+        && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin))
+        && (ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= ageMax))
+        && (heightMin == null || (aiActorHeight(a) != null && aiActorHeight(a) >= heightMin))
+        && (heightMax == null || (aiActorHeight(a) != null && aiActorHeight(a) <= heightMax));
+      const condLabel = [ageLabel, genderLabel(g).trim(), field, heightLabel]
+        .filter(Boolean).join(' ');
       aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
-        heightTall: false, heightShort: false, hair: ''};
+        heightTall: false, heightShort: false, heightMin, heightMax, heightLabel,
+        field, skill: talentMatch === '쌍꺼풀' ? '' : (instrument || talentMatch),
+        hair: followUp ? (prior.hair || '') : ''};
+      aiContext.castingMode = true;
       const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
         aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
       if (!mentionRe) {

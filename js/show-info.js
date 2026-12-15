@@ -4176,5 +4176,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "les-miserables-2015": {
   "gallery": [{"src": "assets/gallery-les-miserables-2015-1.jpg", "caption": "2023~24 시즌 공연에서 바리케이드 위 혁명 청년들이 붉은 깃발 아래 총을 치켜든 장면이에요."}, {"src": "assets/gallery-les-miserables-2015-2.jpg", "caption": "2023~24 시즌 공연에서 자베르와 장발장이 쇠사슬을 사이에 두고 팽팽하게 맞서는 장면이에요."}, {"src": "assets/gallery-les-miserables-2015-3.jpg", "caption": "2023~24 시즌 공연에서 카페 뮈쟁에 혁명을 꿈꾸는 청년들이 모여 노래하는 장면이에요."}]
+ },
+ "chorus-line-2010": {
+  "gallery": [{"src": "assets/gallery-chorus-line-2010-1.jpg", "caption": "2010년 한국 초연 무대에서 오디션에 선 댄서들이 한 줄로 춤추는 장면이에요."}, {"src": "assets/gallery-chorus-line-2010-2.jpg", "caption": "검은 무대 위에 각자 다른 연습복을 입은 댄서들이 나란히 선 장면이에요."}, {"src": "assets/gallery-chorus-line-2010-3.jpg", "caption": "코러스라인에 선 17명의 댄서가 관객을 향해 서 있는 장면이에요."}]
+ },
+ "jossi-goa-2017-myeongdong": {
+  "gallery": [{"src": "assets/gallery-jossi-goa-2017-myeongdong-1.jpg", "caption": "2017년 시즌 무대에서 붉은 옷의 인물이 검을 휘두르고 푸른 옷의 인물이 책을 읽는 장면이에요."}, {"src": "assets/gallery-jossi-goa-2017-myeongdong-2.jpg", "caption": "2017년 시즌 무대에서 두 인물이 팽팽하게 마주 선 장면이에요."}, {"src": "assets/gallery-jossi-goa-2017-myeongdong-3.jpg", "caption": "2017년 시즌 무대에서 바구니를 든 두 인물이 어둠 속을 살피는 장면이에요."}]
+ },
+ "hamlet-2024": {
+  "gallery": [{"src": "assets/gallery-hamlet-2024-1.jpg", "caption": "무릎을 꿇은 햄릿이 두 인물 사이에서 격앙된 표정으로 손을 들어 올리는 장면이에요."}, {"src": "assets/gallery-hamlet-2024-2.jpg", "caption": "왕과 왕비가 선 궁정 한쪽에서 검은 코트를 입은 햄릿이 홀로 떨어져 서 있는 장면이에요."}, {"src": "assets/gallery-hamlet-2024-3.jpg", "caption": "칼을 든 햄릿과 경비병들이 어둠 속 무언가를 향해 놀란 표정으로 손을 뻗는 장면이에요."}]
+ },
+ "west-side-story-2022": {
+  "gallery": [{"src": "assets/gallery-west-side-story-2022-1.jpg", "caption": "토니와 마리아가 벽돌 건물 발코니에서 서로를 끌어안고 밤하늘을 바라보는 장면이에요."}, {"src": "assets/gallery-west-side-story-2022-2.jpg", "caption": "붉고 푸른 조명 아래 앙상블이 뉴욕 거리 세트 앞에서 군무를 펼치는 장면이에요."}, {"src": "assets/gallery-west-side-story-2022-3.jpg", "caption": "여러 층으로 나뉜 거리 세트 곳곳에 인물들이 흩어져 대치하는 전경 장면이에요."}]
  }
 };
