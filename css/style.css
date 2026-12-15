@@ -5223,3 +5223,15 @@ html{scrollbar-gutter:stable}
 @media (prefers-reduced-motion:reduce){
   .group-chat-row.chat-msg-new{animation:none}
 }
+
+/* ============================================================
+   알림 패널 다시 그리기 마감 (2026-12-16)
+   알림 창을 열어 두면 8초 폴링이 목록 전체를 다시 그려
+   읽던 자리가 맨 위로 튀던 것을, 내용이 그대로면 DOM을
+   건드리지 않고 내용이 바뀔 때도 스크롤 자리를 지키도록
+   바꿨습니다 (js/app.js renderNotificationPanel).
+   목록은 스크롤바 자리를 미리 비워 둬, 알림이 늘어
+   스크롤바가 생길 때 글 폭이 갑자기 좁아지지 않게 합니다
+   (겹쳐 뜨는 모바일에서는 변화 없음).
+   ============================================================ */
+.notif-panel-list{scrollbar-gutter:stable}
