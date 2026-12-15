@@ -5187,3 +5187,24 @@ html{scrollbar-gutter:stable}
   html,#showOverlay,#actorOverlay,.overlay.taste-overlay{
     scrollbar-gutter:auto}
 }
+
+/* ============================================================
+   1:1 채팅 새 메시지 이어 붙이기 마감 (2026-12-16)
+   상대 메시지가 폴링으로 도착하면 채팅 상자 전체를 다시
+   그리던 것을, 입력 칸·쓰던 글·스크롤 위치는 그대로 두고
+   새 말풍선만 뒤에 붙이는 방식으로 바꿨습니다
+   (js/app.js paintChat). 새로 붙은 말풍선만 살짝 떠오르며
+   나타나 어디부터가 새 메시지인지 눈이 따라갈 수 있게
+   합니다. 움직임은 transform·opacity만 쓰고, 모션 줄이기
+   설정에서는 애니메이션 없이 바로 보입니다.
+   메시지 목록은 스크롤바 자리를 미리 비워 둬, 대화가
+   길어져 스크롤바가 생길 때 말풍선 폭이 갑자기 좁아지지
+   않게 합니다(겹쳐 뜨는 모바일에서는 변화 없음).
+   ============================================================ */
+.social-chat-messages{scrollbar-gutter:stable}
+@keyframes chatMsgIn{from{opacity:0;transform:translate3d(0,8px,0)}
+  to{opacity:1;transform:none}}
+.social-msg.chat-msg-new{animation:chatMsgIn .38s var(--ease-out,ease) both}
+@media (prefers-reduced-motion:reduce){
+  .social-msg.chat-msg-new{animation:none}
+}
