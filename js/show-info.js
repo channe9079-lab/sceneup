@@ -3955,5 +3955,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "take-care-cat-2001": {
   "gallery": [{"src": "assets/gallery-take-care-cat-2001-1.jpg", "caption": "버킷햇을 쓴 태희를 가운데 두고 다섯 친구가 바닷가 산책로를 함께 걷는 장면이다."}, {"src": "assets/gallery-take-care-cat-2001-2.jpg", "caption": "교복을 입은 다섯 친구가 항구를 배경으로 웃으며 브이 포즈를 취하는 장면이다."}, {"src": "assets/gallery-take-care-cat-2001-3.jpg", "caption": "밤 계단 앞에서 태희가 붉은 담요에 감싼 아기 고양이를 품에 안고 있는 장면이다."}]
+ },
+ "classic-2003": {
+  "gallery": [{"src": "assets/gallery-classic-2003-1.jpg", "caption": "상민이 빗속에서 외투를 머리 위로 들어 지혜와 함께 비를 피하는 장면이다."}, {"src": "assets/gallery-classic-2003-2.jpg", "caption": "지혜가 붉은 의자가 있는 공연장에서 옆을 바라보고 친구가 말을 건네는 장면이다."}, {"src": "assets/gallery-classic-2003-3.jpg", "caption": "눈물을 흘리는 주희의 뺨을 준하가 손으로 감싸며 마주 보는 장면이다."}]
+ },
+ "moment-remember-2004": {
+  "gallery": [{"src": "assets/gallery-moment-remember-2004-1.jpg", "caption": "편의점 앞에서 철수가 콜라 캔을 마시고 수진이 그 곁에 서 있는 장면이다."}, {"src": "assets/gallery-moment-remember-2004-2.jpg", "caption": "철수가 집 안에서 수진을 등에 업고 서 있는 장면이다."}, {"src": "assets/gallery-moment-remember-2004-3.jpg", "caption": "수진이 술잔을 든 채 술집에서 철수와 마주 앉아 바라보는 장면이다."}]
+ },
+ "tale-two-sisters-2003": {
+  "gallery": [{"src": "assets/gallery-tale-two-sisters-2003-1.jpg", "caption": "수연과 수미가 집 앞 나무 난간에 기대어 나란히 밖을 바라보는 장면이다."}, {"src": "assets/gallery-tale-two-sisters-2003-2.jpg", "caption": "수미가 어두운 방 안에서 풀이 죽은 수연을 걱정스럽게 바라보는 장면이다."}, {"src": "assets/gallery-tale-two-sisters-2003-3.jpg", "caption": "수미와 수연이 집 앞에 서 있고 새엄마 은주가 뒤에서 두 사람을 지켜보는 장면이다."}]
+ },
+ "save-green-planet-2003": {
+  "gallery": [{"src": "assets/gallery-save-green-planet-2003-1.jpg", "caption": "순이와 병구가 전등이 달린 헬멧을 쓰고 어둠 속에서 긴장한 얼굴로 앞을 살피는 장면이다."}, {"src": "assets/gallery-save-green-planet-2003-2.jpg", "caption": "두 남자가 소주병이 놓인 둥근 술상을 사이에 두고 마주 앉아 이야기하는 장면이다."}, {"src": "assets/gallery-save-green-planet-2003-3.jpg", "caption": "세 사람이 고철 더미와 중장비가 있는 폐차장 흙바닥을 나란히 걸어오는 장면이다."}]
  }
 };
