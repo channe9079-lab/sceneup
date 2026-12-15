@@ -2921,7 +2921,7 @@ window.SCENEUP_SHOW_INFO = {
   "ticketOpen": "경주 공연 12월 15일 티켓 오픈(1~3회차 오전 10시, 4~5회차 오후 2시, 경주문화재단·티켓링크), 성남 공연 12월 3일 오픈 완료(NOL 티켓 단독), 세종 공연 12월 16일 오후 2시 오픈(세종예술의전당·NOL 티켓), 평택 공연 평택시민 선예매 12월 15일 오후 4시(재단 홈페이지)·일반 예매 12월 18일 오후 4시(재단·예스24), 서울 공연 티켓 일정 미발표",
   "notices": [
    "2026~2027 인터내셔널 투어: 대구(2026.12.18~2027.01.03 계명아트센터)를 시작으로 광주·경주·평택·성남·부산·세종을 거쳐 서울 세종문화회관 대극장(2027.03.26~04.11)에서 마무리",
-   "평택 공연: 평택시민 선예매 12월 15일 오후 4시(전 좌석 30% 할인), 일반 예매 12월 18일 오후 4시(평택문화재단·예스24), 초·중·고등학생 S석·A석 50% 할인", "경주 공연: 경주시민·다자녀 가정 50% 할인(회차별 1인 2매), 문화누리카드·어린이/청소년 30% 할인"
+   "평택 공연: 평택시민 선예매 12월 15일 오후 4시(전 좌석 30% 할인), 일반 예매 12월 18일 오후 4시(평택문화재단·예스24), 초·중·고등학생 S석·A석 50% 할인", "경주 공연: 경주시민·경주다자녀·경주지역 근로자·재학생 50% 할인(1인 2매), 문화누리카드·어린이/청소년 30% 할인"
   ],
   "producer": "에스앤코",
   "synopsis": "젤리클 고양이들이 일 년에 한 번 모여 새 삶을 얻을 한 마리를 뽑는 밤을 그린 앤드루 로이드 웨버의 뮤지컬. 2026~2027 인터내셔널 투어 내한공연이다."
@@ -4056,5 +4056,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "vincent-van-gogh-2024": {
   "gallery": [{"src": "assets/gallery-vincent-van-gogh-2024-1.jpg", "caption": "등불이 켜진 책상 앞에 앉은 빈센트가 눈을 감고 고개를 젖힌 장면."}, {"src": "assets/gallery-vincent-van-gogh-2024-2.jpg", "caption": "밀짚모자를 쓴 빈센트가 의자 위에 서서 이젤을 잡고, 곁의 인물이 이를 받쳐 주는 장면."}, {"src": "assets/gallery-vincent-van-gogh-2024-3.jpg", "caption": "붉은 조명이 드리운 방에서 의자에 앉은 빈센트가 두 손을 뻗으며 무언가를 그려 보이는 장면."}]
+ },
+ "excalibur-2021": {
+  "gallery": [{"src": "assets/gallery-excalibur-2021-1.jpg", "caption": "바위산 꼭대기에서 아더가 엑스칼리버를 들어 올리고, 빛줄기 아래 사람들이 이를 올려다보는 장면."}, {"src": "assets/gallery-excalibur-2021-2.jpg", "caption": "용 그림이 걸린 붉은 무대에서 색슨족 전사들이 망토를 펼치며 거친 군무를 추는 장면."}, {"src": "assets/gallery-excalibur-2021-3.jpg", "caption": "검은 털망토를 걸친 아더가 어둠 속 무대 앞에 홀로 서서 정면을 응시하는 장면."}]
+ },
+ "the-man-who-laughs-2018": {
+  "gallery": [{"src": "assets/gallery-the-man-who-laughs-2018-1.jpg", "caption": "알록달록한 우산을 든 약장수 일행이 무대에 모여, 가운데 데아와 우르수스가 손을 맞잡은 장면."}, {"src": "assets/gallery-the-man-who-laughs-2018-2.jpg", "caption": "달과 등불이 떠오른 밤하늘 아래, 붉은 천막 앞에서 일행이 일제히 팔을 뻗으며 노래하는 장면."}, {"src": "assets/gallery-the-man-who-laughs-2018-3.jpg", "caption": "별이 쏟아지는 푸른 하늘과 너울지는 보랏빛 천 위에서 그윈플렌이 데아를 안고 선 장면."}]
+ },
+ "sinheung-military-academy-2018": {
+  "gallery": [{"src": "assets/gallery-sinheung-military-academy-2018-1.jpg", "caption": "통나무로 지은 신흥강습소 앞에 학생들이 모여 두 팔을 번쩍 들고 환호하는 장면."}, {"src": "assets/gallery-sinheung-military-academy-2018-2.jpg", "caption": "회색 훈련복 차림의 동규·나팔·팔도가 어깨를 맞대고 활짝 웃으며 노래하는 장면."}, {"src": "assets/gallery-sinheung-military-academy-2018-3.jpg", "caption": "훈련복 차림의 학생들과 한복 차림의 선생들이 나란히 서서 입을 모아 노래하는 장면."}]
+ },
+ "young-werther-2012": {
+  "gallery": [{"src": "assets/gallery-young-werther-2012-1.jpg", "caption": "해바라기 덩굴 아래 발하임 마을 사람들이 모이고, 롯데가 인형극 소품을 든 채 노래하는 장면."}, {"src": "assets/gallery-young-werther-2012-2.jpg", "caption": "푸른 밤하늘 무대 위쪽에 베르테르가 서 있고, 아래 해바라기 사이에서 롯데가 올려다보는 장면."}, {"src": "assets/gallery-young-werther-2012-3.jpg", "caption": "크림빛 드레스를 입은 롯데가 꽃무늬 소파에 앉아 편지를 읽는 장면."}]
+ },
+ "carmen-2013": {
+  "gallery": [{"src": "assets/gallery-carmen-2013-1.jpg", "caption": "붉은 코르셋 드레스의 카르멘이 치맛자락을 펼치며 춤추고, 뒤에서는 서커스 단원이 공중제비를 도는 장면."}, {"src": "assets/gallery-carmen-2013-2.jpg", "caption": "검은 가죽 코트를 입은 남자가 카르멘을 뒤에서 붙잡고, 카르멘이 굳은 표정으로 앞을 바라보는 장면."}, {"src": "assets/gallery-carmen-2013-3.jpg", "caption": "카르멘이 붉은 천을 크게 휘날리며 춤추는 장면."}]
+ },
+ "ordinary-days-2018": {
+  "gallery": [{"src": "assets/gallery-ordinary-days-2018-1.jpg", "caption": "뉴욕 스카이라인을 배경으로 종이가 흩어진 무대 위에 네 주인공이 나란히 서 있는 장면."}, {"src": "assets/gallery-ordinary-days-2018-2.jpg", "caption": "보라색 코트를 입은 주인공이 색색의 종이를 머리 위로 던지며 다 함께 노래하는 장면."}, {"src": "assets/gallery-ordinary-days-2018-3.jpg", "caption": "체크 조끼 차림의 주인공이 가방을 들고 푸른 조명 아래에서 노래하는 장면."}]
  }
 };
