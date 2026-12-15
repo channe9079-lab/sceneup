@@ -4697,3 +4697,37 @@ h1,h2,.section-head h2,.recommend-banner h2{text-wrap:balance}
   .community-chip:active,.community-tag:active,
   .keyword-list button:active{transform:none}
 }
+
+/* ============================================================
+   스크롤 페인트 마감 2차 (2026-12-15)
+   지난 마감에서 터치·좁은 화면만 카드 위 유리 블러를 껐는데,
+   데스크톱 장르·홈 그리드에서도 카드마다 찜 버튼·순위 배지의
+   backdrop-filter가 스크롤할 때마다 다시 계산됐습니다.
+   배지 배경을 살짝 진하게 하면 블러 없이도 포스터 위에서
+   또렷하게 읽히므로, 모든 화면에서 블러를 빼고 배경으로
+   대신합니다. 매치 배지는 배경이 이미 불투명한 그라데이션이라
+   블러가 보이지도 않았습니다.
+   ============================================================ */
+.fav-btn,.rank-badge,.match-badge{
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.fav-btn{background:rgba(0,0,0,.52)}
+.rank-badge{background:rgba(0,0,0,.6)}
+.rank-badge.top{background:#a259e6}
+
+/* 버튼·칩류의 transition:.2s(모든 속성)는 클래스 토글 때
+   그림자·크기 같은 비싼 속성까지 애니메이션할 수 있어,
+   실제로 바뀌는 배경·글자·테두리·이동만 부드럽게 잇습니다.
+   그림자는 지난 마감과 같이 즉시 나타납니다. */
+.btn,.genre-side button,.admin-tabs button,.segmented button,
+.genre-check span,.choice-chip span,.ai-panel-chips button,
+.ai-result-card,.community-chip,.community-tabs button{
+  transition:background .25s var(--ease-soft),color .25s var(--ease-soft),
+    border-color .25s var(--ease-soft),transform .3s var(--ease-out),
+    opacity .25s var(--ease-soft)}
+.community-card,.community-linked-card{
+  transition:background .3s var(--ease-soft),
+    border-color .3s var(--ease-soft),transform .35s var(--ease-out)}
+/* 입력 칸 포커스 링: .field 밖 입력(검색·채팅·댓글 등)도
+   그림자 전환 없이 바로 보이게 해 반응을 빠릿하게 합니다 */
+input,select,textarea{
+  transition:border-color .3s var(--ease-soft),background .3s var(--ease-soft)}
