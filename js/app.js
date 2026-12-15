@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612155300';
+  const SCENEUP_BUILD = '202612155400';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -11078,13 +11078,13 @@
     chat.hasMore = rows.length >= 100;
     paintGroupChat('keep');
   }
-  function groupChatMessageHTML(message) {
+  function groupChatMessageHTML(message, isNew) {
     const mine = !!message._mine;
     const canDelete = mine || groupRoleOf(groupState.group?.id) === 'owner'
       || isAdminUser();
     const time = new Date(message.created_at)
       .toLocaleTimeString('ko-KR', {hour:'numeric', minute:'2-digit'});
-    return `<div class="group-chat-row ${mine ? 'mine' : 'theirs'}">
+    return `<div class="group-chat-row ${mine ? 'mine' : 'theirs'}${isNew ? ' chat-msg-new' : ''}" data-group-msg-id="${esc(message.id)}">
       ${mine ? '' : `<span class="comment-avatar" aria-hidden="true">${esc((message.author_name || '씬').slice(0, 1))}</span>`}
       <div class="group-chat-bubble-wrap">
         ${mine ? '' : `<strong class="group-chat-author">${esc(message.author_name || '씬업 멤버')}</strong>`}
@@ -11147,15 +11147,19 @@
   function paintGroupChat(scrollMode = 'auto') {
     const box = $('#groupChatMessages');
     if (!box) return;
+    const msgs = groupState.chat.messages;
     const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
     const prevHeight = box.scrollHeight;
     const prevTop = box.scrollTop;
-    box.innerHTML = groupChatMessagesHTML();
-    applyLanguage(box);
-    const moreBtn = $('[data-group-chat-more]');
-    if (moreBtn) moreBtn.hidden = !groupState.chat.hasMore;
-    $$('[data-group-chat-delete]', box).forEach(btn =>
-      btn.addEventListener('click', async () => {
+    // 삭제 버튼은 상자 하나에 위임해 한 번만 겁니다. 예전에는
+    // 폴링으로 새 메시지가 올 때마다 대화 전체를 다시 그리고
+    // 삭제 버튼 수만큼 리스너를 다시 달아, 읽던 자리·선택한
+    // 글자가 흔들리고 화면 낭독도 전체를 다시 읽을 수 있었습니다.
+    if (!box.dataset.deleteBound) {
+      box.dataset.deleteBound = '1';
+      box.addEventListener('click', async e => {
+        const btn = e.target.closest?.('[data-group-chat-delete]');
+        if (!btn || !box.contains(btn)) return;
         if (!confirm(i18nTranslateText('메시지를 삭제할까요?'))) return;
         btn.disabled = true;
         const {error} = await DB.client.from('group_messages')
@@ -11163,10 +11167,53 @@
         if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
         groupState.chat.messages = groupState.chat.messages
           .filter(m => m.id !== btn.dataset.groupChatDelete);
-        paintGroupChat('keep');
-      }));
-    if (scrollMode === 'bottom' || (scrollMode === 'auto' && nearBottom)) {
+        // 그 줄만 제자리에서 빼면 스크롤 위치가 그대로 유지됩니다.
+        btn.closest('.group-chat-row')?.remove();
+        if (!groupState.chat.messages.length) {
+          box.innerHTML = groupChatMessagesHTML();
+          applyLanguage(box);
+        }
+      });
+    }
+    const rows = [...box.children]
+      .filter(el => el.classList.contains('group-chat-row'));
+    const rendered = rows.length;
+    const firstId = rows[0]?.dataset.groupMsgId;
+    const lastId = rows[rendered - 1]?.dataset.groupMsgId;
+    let freshRows = [];
+    if (msgs.length && rendered && msgs.length >= rendered
+        && msgs[0].id === firstId && msgs[rendered - 1].id === lastId) {
+      // 이미 그린 대화가 앞부분 그대로면 새 메시지만 뒤에 붙입니다.
+      // 처음 열 때 서버 HTML과 같으면 다시 그리지 않고 그대로 씁니다.
+      if (msgs.length > rendered) {
+        box.insertAdjacentHTML('beforeend',
+          msgs.slice(rendered).map(m => groupChatMessageHTML(m, true)).join(''));
+        freshRows = [...box.children].slice(rendered);
+      }
+    } else if (msgs.length > rendered && rendered
+        && msgs[msgs.length - 1].id === lastId
+        && msgs[msgs.length - rendered].id === firstId) {
+      // 이전 메시지 더 보기: 옛 메시지만 앞에 붙이고 자리는 유지합니다.
+      const olderCount = msgs.length - rendered;
+      box.insertAdjacentHTML('afterbegin',
+        msgs.slice(0, olderCount).map(m => groupChatMessageHTML(m)).join(''));
+      freshRows = [...box.children].slice(0, olderCount);
+    } else {
+      // 삭제·창 밀림 등으로 이어 붙일 수 없을 때만 전체를 다시 그립니다.
+      box.innerHTML = msgs.length && !rendered && scrollMode !== 'jump'
+        ? msgs.map(m => groupChatMessageHTML(m, true)).join('')
+        : groupChatMessagesHTML();
+      applyLanguage(box);
+    }
+    freshRows.forEach(row => applyLanguage(row));
+    const moreBtn = $('[data-group-chat-more]');
+    if (moreBtn) moreBtn.hidden = !groupState.chat.hasMore;
+    if (scrollMode === 'jump') {
       box.scrollTop = box.scrollHeight;
+    } else if (scrollMode === 'bottom'
+        || (scrollMode === 'auto' && nearBottom)) {
+      // 맨 아래 근처에서 읽고 있을 때만 부드럽게 따라갑니다.
+      scrollChatToBottom(box);
     } else if (scrollMode === 'keep') {
       box.scrollTop = prevTop + (box.scrollHeight - prevHeight);
     }
@@ -11197,7 +11244,7 @@
       stopGroupChatPolling();
       return;
     }
-    paintGroupChat('bottom');
+    paintGroupChat('jump');
     startGroupChatPolling(group.id);
     $('[data-group-chat-more]', root)?.addEventListener('click', async e => {
       e.currentTarget.disabled = true;
