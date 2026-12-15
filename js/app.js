@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612154800';
+  const SCENEUP_BUILD = '202612154900';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -8694,10 +8694,27 @@
       dots.forEach((d, i) => { d.classList.toggle('active', i === heroIndex); d.setAttribute('aria-selected', i === heroIndex); });
       if (user) restart();
     };
+    // 히어로가 화면 밖에 있을 때는 자동 전환을 멈춰, 아래 목록을
+    // 스크롤하는 동안 보이지도 않는 큰 이미지 전환이 끼어들어
+    // 끊기지 않게 합니다. 모션 줄이기 설정에서는 자동 전환 자체를
+    // 하지 않고 화살표·점으로만 넘길 수 있게 합니다.
+    let heroInView = true;
+    if (root._heroObserver) root._heroObserver.disconnect();
+    if (window.IntersectionObserver) {
+      root._heroObserver = new IntersectionObserver(entries => {
+        heroInView = entries.some(entry => entry.isIntersecting);
+        root.classList.toggle('hero-offscreen', !heroInView);
+      }, {threshold: 0.12});
+      root._heroObserver.observe(root);
+    }
+    const heroReducedMotion = () => window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const restart = () => {
       clearInterval(heroTimer);
-      if (slides.length < 2) return;
-      heroTimer = setInterval(() => { if (!heroPaused && !document.hidden) go(heroIndex + 1); }, 5000);
+      if (slides.length < 2 || heroReducedMotion()) return;
+      heroTimer = setInterval(() => {
+        if (!heroPaused && heroInView && !document.hidden && !heroReducedMotion()) go(heroIndex + 1);
+      }, 5000);
     };
     root._heroGo = go;
     $$('[data-hero-open]', slidesEl).forEach(btn =>
@@ -24407,6 +24424,26 @@ ${parts}
     return null;
   }
   // ---------- AI 강화 (2026-12-14 10:09 실행): 나이차·내일 생일·유형별 러닝타임 최상급·무대인사·캐스팅 변경 환불·취업 공감·분야 한정 배우·영어 유사작/무료 ----------
+  // 지역별 사투리(2026-12-15 22:29 강화): 소개에 "부산 사투리"처럼 직접
+  // 적혔거나, 사투리 언급이 있으면서 출생지가 그 지역으로 등록된 배우만
+  // 근거로 셉니다. 출신 지역만으로 사투리 가능을 단정하지 않습니다.
+  const AI_DIALECT_PLACES = {
+    '경상도': ['경상남도', '경상북도', '부산', '대구', '울산'],
+    '전라도': ['전라남도', '전라북도', '전북', '광주'],
+    '충청도': ['충청남도', '충청북도', '대전', '세종'],
+    '강원도': ['강원'], '제주도': ['제주'],
+    '부산': ['부산'], '대구': ['대구'], '광주': ['광주'], '울산': ['울산'],
+    '평안도': ['평안'], '함경도': ['함경'],
+    '경기도': ['경기', '인천'], '서울': ['서울']
+  };
+  const aiDialectOk = (region, a) => {
+    const desc = String(a.desc || '');
+    if (!/(사투리|방언)/.test(desc)) return false;
+    const places = AI_DIALECT_PLACES[region] || [region];
+    const near = new RegExp(`(${[region, ...places].join('|')}).{0,12}(사투리|방언)`
+      + `|(사투리|방언).{0,12}(${[region, ...places].join('|')})`);
+    return near.test(desc) || places.some(place => String(a.birth || '').includes(place));
+  };
   function aiCycloneAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
     const works = aiFindWorksInQuery(compact);
@@ -24508,26 +24545,6 @@ ${parts}
     else if (/머리\s*(?:가\s*)?(?:짧은|짧고|짧아요)|짧은\s*머리|단발/.test(q)) castCond.hair = '짧은 머리';
     // 특기 조건(노래·춤·영어·피아노 등)도 캐스팅 조건에 저장해 후속 질문에서 지킵니다.
     // 실력 순위가 아니라 프로필·소개 문구 언급 기준입니다.
-    // 지역별 사투리(2026-12-15 22:29 강화): 소개에 "부산 사투리"처럼 직접
-    // 적혔거나, 사투리 언급이 있으면서 출생지가 그 지역으로 등록된 배우만
-    // 근거로 셉니다. 출신 지역만으로 사투리 가능을 단정하지 않습니다.
-    const AI_DIALECT_PLACES = {
-      '경상도': ['경상남도', '경상북도', '부산', '대구', '울산'],
-      '전라도': ['전라남도', '전라북도', '전북', '광주'],
-      '충청도': ['충청남도', '충청북도', '대전', '세종'],
-      '강원도': ['강원'], '제주도': ['제주'],
-      '부산': ['부산'], '대구': ['대구'], '광주': ['광주'], '울산': ['울산'],
-      '평안도': ['평안'], '함경도': ['함경'],
-      '경기도': ['경기', '인천'], '서울': ['서울']
-    };
-    const aiDialectOk = (region, a) => {
-      const desc = String(a.desc || '');
-      if (!/(사투리|방언)/.test(desc)) return false;
-      const places = AI_DIALECT_PLACES[region] || [region];
-      const near = new RegExp(`(${[region, ...places].join('|')}).{0,12}(사투리|방언)`
-        + `|(사투리|방언).{0,12}(${[region, ...places].join('|')})`);
-      return near.test(desc) || places.some(place => String(a.birth || '').includes(place));
-    };
     const aiSkillOk = (skill, a) => {
       if (!skill) return true;
       // 복합 특기("노래+춤")는 두 조건을 모두 만족해야 합니다.
@@ -24551,7 +24568,7 @@ ${parts}
         '승마': /승마/, '검술': /검술|펜싱|검도/, '요가': /요가|필라테스/,
         '발레': /발레/, '무술': /무술|태권도|합기도|복싱|격투/,
         '기타': /기타\s*연주|기타를|기타\s*실력|특기[^.]*기타/,
-        '스키': /(^|[^니모])스키/,
+        '스키': /스키\s*(선수|강사|특기|가능|잘)|특기[^.]*스키/,
         '그림': /그림\s*(실력|특기|잘)|특기[^.]*그림|화가|미술\s*(전공|과)/
       }[skill] || new RegExp(skill);
       return mention.test(desc);
@@ -25609,8 +25626,12 @@ ${parts}
       const traditional = talentMatch === '국악'
         ? ['판소리', '민요', '국악'].find(name => q.includes(name)) || ''
         : '';
+      const martial = talentMatch === '무술'
+        ? ['태권도', '합기도', '복싱', '격투', '유도', '씨름']
+            .find(name => q.includes(name)) || ''
+        : '';
       const specificTalent = dialectRegion ? `${dialectRegion} 사투리`
-        : sport || traditional;
+        : sport || traditional || martial;
       const mentionRe = instrument === '기타' ? /기타\s*연주|기타를|기타\s*실력|특기[^.]*기타/
         : instrument ? new RegExp(instrument)
         : language ? new RegExp(language) : {
@@ -25626,9 +25647,9 @@ ${parts}
         '검술': /검술|펜싱|검도/,
         '요가': /요가|필라테스/,
         '발레': /발레/,
-        '무술': /무술|태권도|합기도|복싱|격투/,
+        '무술': martial ? new RegExp(martial) : /무술|태권도|합기도|복싱|격투|유도|씨름/,
         '그림': /그림\s*(실력|특기|잘)|특기[^.]*그림|화가|미술\s*(전공|과)/,
-        '스포츠': sport === '스키' ? /(^|[^니모])스키/ : new RegExp(sport || '축구'),
+        '스포츠': sport === '스키' ? /스키\s*(선수|강사|특기|가능|잘)|특기[^.]*스키/ : new RegExp(sport || '축구'),
         '국악': new RegExp(traditional || '국악'),
         '성대모사': /성대모사/, '마술': /마술/, '수화': /수화/, '탭댄스': /탭댄스/,
         '쌍꺼풀': null
@@ -25667,7 +25688,7 @@ ${parts}
         '사투리': dialectRegion ? `${dialectRegion} 사투리` : '사투리',
         '목소리': '목소리·저음', '운전': '운전·면허', '수영': '수영', '랩': '랩·힙합',
         '요리': '요리', '승마': '승마', '검술': '검술·펜싱', '요가': '요가·필라테스',
-        '발레': '발레', '무술': '무술·태권도', '그림': '그림·미술',
+        '발레': '발레', '무술': martial || '무술·태권도', '그림': '그림·미술',
         '스포츠': sport, '국악': traditional}[talentMatch] || talentMatch;
       const talentLabel = talentMatch === '그림' ? '그림 그리기'
         : specificTalent || instrument || language || talentMatch;

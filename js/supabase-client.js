@@ -47,7 +47,7 @@
     });
   }
   // 삽입: returning 행을 돌려받되, RLS 때문에 returning만 막히면 returning 없이 재시도
-  function insertRow(table, row, scope, returning) {
+  function insertRow(table, row, scope, returning, returningColumns) {
     if (!client) return Promise.resolve(null);
     var q = client.from(table).insert(row);
     if (returning === false) {
@@ -56,7 +56,7 @@
         return row;
       }).catch(function (e) { warn(scope, e); return null; });
     }
-    return Promise.resolve(q.select().single()).then(function (res) {
+    return Promise.resolve(q.select(returningColumns || '*').single()).then(function (res) {
       if (!res.error) return res.data;
       if (res.error.code === '42501' || res.error.status === 401 || res.error.status === 403) {
         return insertRow(table, row, scope, false);
@@ -213,9 +213,19 @@
     },
 
     /* ---------- 프로필 ---------- */
+    // 본인 프로필도 화면·동기화에 쓰는 컬럼만 받습니다. 전체 컬럼 조회면
+    // 앞으로 profiles에 민감 컬럼이 추가될 때 그대로 브라우저로
+    // 내려오고, 아바타 data URL 같은 큰 값도 매 로그인마다 받습니다.
     fetchProfile: function (userId) {
       return selectOne(function (c) {
-        return c.from('profiles').select('*').eq('id', userId).limit(1);
+        return c.from('profiles').select(
+          'id,email,name,nickname,birthdate,gender,phone,region,interests,'
+          + 'marketing_agree,role,member_type,company_name,company_contact_name,'
+          + 'company_phone,company_email,company_website,company_intro,'
+          + 'producer_status,producer_reject_reason,producer_reviewed_at,'
+          + 'claimed_actor_id,claimed_actor_name,actor_claim_status,'
+          + 'points,coupons,created_at')
+          .eq('id', userId).limit(1);
       }, 'fetchProfile');
     },
     // 알림 수신자 지정 등 id만 필요한 조회입니다. 이름·연락처 등
@@ -227,7 +237,9 @@
     },
     upsertProfile: function (row) {
       if (!client) return Promise.resolve(null);
-      return Promise.resolve(client.from('profiles').upsert(row, { onConflict: 'id' }).select().single())
+      return Promise.resolve(client.from('profiles').upsert(row, { onConflict: 'id' })
+        .select('id,email,name,nickname,birthdate,gender,phone,region,interests,marketing_agree,role,member_type,company_name,company_contact_name,company_phone,company_email,company_website,company_intro,producer_status,producer_reject_reason,producer_reviewed_at,claimed_actor_id,claimed_actor_name,actor_claim_status,points,coupons,created_at')
+        .single())
         .then(function (res) {
           if (res.error) { warn('upsertProfile', res.error); return null; }
           return res.data;
@@ -352,7 +364,7 @@
     /* ---------- 찜 / 최애 ---------- */
     listFavorites: function (userId) {
       return selectRows(function (c) {
-        return c.from('favorites').select('*').eq('user_id', userId);
+        return c.from('favorites').select('kind,target_id').eq('user_id', userId);
       }, 'listFavorites');
     },
     addFavorite: function (userId, kind, targetId) {
@@ -378,34 +390,40 @@
     /* ---------- 예매 / 후기 / 관람 기록 ---------- */
     listReservations: function (userId) {
       return selectRows(function (c) {
-        return c.from('reservations').select('*').eq('user_id', userId);
+        return c.from('reservations')
+          .select('id,work_id,work_title,date,qty,seat_grade,amount,status')
+          .eq('user_id', userId);
       }, 'listReservations');
     },
-    insertReservation: function (row) { return insertRow('reservations', row, 'insertReservation'); },
+    insertReservation: function (row) { return insertRow('reservations', row, 'insertReservation', true, 'id'); },
     updateReservation: function (id, patch) { return updateRows('reservations', patch, 'id', id, 'updateReservation'); },
     deleteReservation: function (id) { return deleteRows('reservations', 'id', id, 'deleteReservation'); },
 
     listReviews: function (userId) {
       return selectRows(function (c) {
-        return c.from('reviews').select('*').eq('user_id', userId);
+        return c.from('reviews')
+          .select('id,work_id,work_title,content,rating,created_at')
+          .eq('user_id', userId);
       }, 'listReviews');
     },
-    insertReview: function (row) { return insertRow('reviews', row, 'insertReview'); },
+    insertReview: function (row) { return insertRow('reviews', row, 'insertReview', true, 'id'); },
     deleteReview: function (id) { return deleteRows('reviews', 'id', id, 'deleteReview'); },
 
     listWatched: function (userId) {
       return selectRows(function (c) {
-        return c.from('watched').select('*').eq('user_id', userId);
+        return c.from('watched')
+          .select('id,work_id,work_title,watched_date,venue,seat,rating,comment')
+          .eq('user_id', userId);
       }, 'listWatched');
     },
-    insertWatched: function (row) { return insertRow('watched', row, 'insertWatched'); },
+    insertWatched: function (row) { return insertRow('watched', row, 'insertWatched', true, 'id'); },
     updateWatched: function (id, patch) { return updateRows('watched', patch, 'id', id, 'updateWatched'); },
     deleteWatched: function (id) { return deleteRows('watched', 'id', id, 'deleteWatched'); },
 
     /* ---------- 취향 ---------- */
     getTaste: function (userId) {
       return selectOne(function (c) {
-        return c.from('tastes').select('*').eq('user_id', userId).limit(1);
+        return c.from('tastes').select('genres,works,actors').eq('user_id', userId).limit(1);
       }, 'getTaste');
     },
     saveTaste: function (userId, taste) {

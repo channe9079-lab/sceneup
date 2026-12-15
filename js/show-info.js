@@ -7212,6 +7212,7 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "othello-and-iago-2027": {
+  "gallery": [{"caption": "2026년 초연 시즌, 푸른 조명 아래 재판장처럼 꾸며진 무대 전경이에요.", "src": "assets/gallery-othello-and-iago-2027-1.jpg"}, {"caption": "2026년 초연 스페셜 커튼콜에서 보랏빛 조명 아래 두 배우가 마주 선 장면이에요.", "src": "assets/gallery-othello-and-iago-2027-2.jpg"}, {"caption": "2026년 초연 스페셜 커튼콜에서 잔을 든 이아고가 무대에 앉아 있는 장면이에요.", "src": "assets/gallery-othello-and-iago-2027-3.jpg"}],
   "ticketOpen": "1차 티켓 오픈 2026년 12월 18일(금) 오전 11시 (NOL 티켓·티켓링크), 오픈 기간 2027년 1월 14일~1월 31일"
  },
  "our-town-2024": {
@@ -10961,6 +10962,7 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "wuthering-heights-2027": {
+  "gallery": [{"caption": "월드 프리미어를 앞둔 캐스팅 프로필에서 검은 옷의 히스클리프와 흰 드레스의 캐시가 마주 보고 있어요.", "src": "assets/gallery-wuthering-heights-2027-1.jpg"}, {"caption": "월드 프리미어를 앞둔 캐스팅 프로필에서 조끼 차림의 히스클리프와 촛불 곁의 캐시가 나란히 담겼어요.", "src": "assets/gallery-wuthering-heights-2027-2.jpg"}, {"caption": "월드 프리미어를 앞둔 캐스팅 프로필에서 에드거·넬리·헤어튼 등 네 인물이 촛불 켜진 저택을 배경으로 서 있어요.", "src": "assets/gallery-wuthering-heights-2027-3.jpg"}],
   "ticketOpen": "1차 티켓 오픈 2026년 12월 11일(금) 오전 11시 완료 (NOL 티켓·티켓링크·예술의전당·예스24), 대상 공연 2027년 1월 26일~2월 9일, 월드 프리미어 특별 할인 20%는 12월 17일 예매분까지"
  },
  "xcalibur-2019": {
@@ -11152,5 +11154,11 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-evil-dead-2024-3.jpg"
    }
   ]
+ },
+ "dead-poets-society-2026": {
+  "gallery": [{"src": "assets/gallery-dead-poets-society-2026-1.jpg", "caption": "학생들이 책상 위에 올라서서 키팅 선생을 바라보는 마지막 장면이다."}, {"src": "assets/gallery-dead-poets-society-2026-2.jpg", "caption": "키팅 선생이 책상에 둘러앉은 학생들과 이야기를 나누는 교실 장면이다."}, {"src": "assets/gallery-dead-poets-society-2026-3.jpg", "caption": "키팅 선생이 학생들에게 손가락을 들어 열정적으로 설명하는 장면이다."}]
+ },
+ "closer-2026-yes24stage": {
+  "gallery": [{"src": "assets/gallery-closer-2026-yes24stage-1.jpg", "caption": "2024년 시즌 공연에서 앨리스가 무릎의 상처를 드러낸 채 미소 짓는 장면이다."}, {"src": "assets/gallery-closer-2026-yes24stage-2.jpg", "caption": "2024년 시즌 공연에서 베레모를 쓴 앨리스가 허리에 손을 얹고 놀란 표정을 짓는 장면이다."}, {"src": "assets/gallery-closer-2026-yes24stage-3.jpg", "caption": "2024년 시즌 공연에서 앨리스가 자신의 대형 사진 액자 옆에 서서 올려다보는 장면이다."}]
  }
 };
