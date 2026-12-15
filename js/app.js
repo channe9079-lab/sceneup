@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612157200';
+  const SCENEUP_BUILD = '202612157300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -23,6 +23,12 @@
   }
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  // 모션 줄이기 설정에서는 CSS만으로는 JS의 behavior:'smooth'가
+  // 꺼지지 않아 화면이 길게 미끄러졌습니다. 부드러운 스크롤은
+  // 전부 이 값을 거쳐, 설정이 켜져 있으면 바로 도착하게 합니다.
+  const reducedMotionQuery = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const smoothBehavior = () => reducedMotionQuery?.matches ? 'auto' : 'smooth';
   const money = n => n ? `${Number(n).toLocaleString('ko-KR')}원` : '';
   const genreIndex = new Map((DATA.genres || []).map(g => [g.id, g]));
   const genreById = id => genreIndex.get(id) || DATA.genres[0];
@@ -3603,11 +3609,11 @@
       <h3 class="taste-step">좋아하는 장르</h3>
       <div class="chips taste-genre-chips">${DATA.genres.map(g => `<button type="button" class="chip ${picked.genres.has(g.id) ? 'active' : ''}" data-taste-genre="${esc(g.id)}" aria-pressed="${picked.genres.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>
       <h3 class="taste-step">좋아하는 작품 <span id="tasteWorkCount"></span></h3>
-      <input class="field taste-actor-search" id="tasteWorkSearch" type="search" placeholder="작품 이름 검색" autocomplete="off">
+      <input class="field taste-actor-search" id="tasteWorkSearch" type="search" maxlength="100" placeholder="작품 이름 검색" autocomplete="off">
       <div class="taste-work-grid" id="tasteWorkGrid"></div>
       <button class="btn btn-ghost taste-work-more" type="button" id="tasteWorkMore" hidden></button>
       <h3 class="taste-step">좋아하는 배우</h3>
-      <input class="field taste-actor-search" id="tasteActorSearch" type="search" placeholder="배우 이름 검색" autocomplete="off">
+      <input class="field taste-actor-search" id="tasteActorSearch" type="search" maxlength="100" placeholder="배우 이름 검색" autocomplete="off">
       <div class="taste-actor-grid" id="tasteActorGrid">${actorPickHTML(popularActors)}</div>
     </div>
     <div class="taste-actions">
@@ -3840,7 +3846,7 @@
   function goToChat(senderId, name) {
     closeNotificationPanel();
     if (page === 'mypage' && $('#friendsPanel')) {
-      $('#friendsPanel').scrollIntoView({behavior:'smooth', block:'start'});
+      $('#friendsPanel').scrollIntoView({behavior:smoothBehavior(), block:'start'});
       openChat(senderId, name || chatSenderName(senderId));
       return;
     }
@@ -4859,7 +4865,7 @@
     </header>
     <div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="검색">
       <div class="search-box">
-        <div class="search-input-row"><span class="s-icon">⌕</span><input id="searchInput" type="search" placeholder="공연, 배우, 장르를 검색해보세요" autocomplete="off"><button class="close-btn" data-close-overlay aria-label="검색 닫기">×</button></div>
+        <div class="search-input-row"><span class="s-icon">⌕</span><input id="searchInput" type="search" maxlength="100" placeholder="공연, 배우, 장르를 검색해보세요" autocomplete="off"><button class="close-btn" data-close-overlay aria-label="검색 닫기">×</button></div>
         <div class="search-cols">
           <section><h3>최근 검색어</h3><div class="keyword-list" id="recentKeywords"></div></section>
           <section><h3>인기 검색어</h3><div class="keyword-list" id="popularKeywords"></div></section>
@@ -5190,10 +5196,15 @@
       wrap.classList.toggle('can-scroll-right', scrollable && nav.scrollLeft < max - 4);
     };
     $$('[data-nav-scroll]', wrap).forEach(btn => btn.addEventListener('click', () => {
-      nav.scrollBy({left:Number(btn.dataset.navScroll) * 220, behavior:'smooth'});
+      nav.scrollBy({left:Number(btn.dataset.navScroll) * 220, behavior:smoothBehavior()});
     }));
-    nav.addEventListener('scroll', update, {passive:true});
-    window.addEventListener('resize', update);
+    let navRaf = 0;
+    const queueUpdate = () => {
+      if (navRaf) return;
+      navRaf = requestAnimationFrame(() => { navRaf = 0; update(); });
+    };
+    nav.addEventListener('scroll', queueUpdate, {passive:true});
+    window.addEventListener('resize', queueUpdate, {passive:true});
     // 지금 보고 있는 메뉴가 잘려 있으면 가운데로 가져옵니다.
     const active = $('a.active', nav);
     if (active && nav.scrollWidth > nav.clientWidth + 4) {
@@ -8358,7 +8369,7 @@
         <label class="actor-customize-field">한줄 소개 강조
           <input class="field" name="headline" maxlength="80" value="${esc(style.headline)}" placeholder="예: 무대 위에서 가장 빛나는 순간을 만듭니다"></label>
         <label class="actor-customize-field">배경 이미지 주소 (비우면 테마 그라디언트)
-          <input class="field" name="backgroundImage" inputmode="url" value="${esc(/^https:/.test(style.backgroundImage) ? style.backgroundImage : '')}" placeholder="https://…"></label>
+          <input class="field" name="backgroundImage" inputmode="url" maxlength="2048" value="${esc(/^https:/.test(style.backgroundImage) ? style.backgroundImage : '')}" placeholder="https://…"></label>
         <div class="actor-customize-field"><span>사진 갤러리 (최대 8장)</span>
           <div class="actor-customize-gallery" data-customize-gallery></div>
           <label class="btn btn-ghost actor-customize-upload">＋ 사진 추가
@@ -8366,16 +8377,16 @@
         </div>
         <div class="actor-customize-grid">
           <label class="actor-customize-field">인스타그램
-            <input class="field" name="snsInstagram" value="${esc(style.sns.instagram || '')}" placeholder="@아이디 또는 주소"></label>
+            <input class="field" name="snsInstagram" maxlength="300" value="${esc(style.sns.instagram || '')}" placeholder="@아이디 또는 주소"></label>
           <label class="actor-customize-field">유튜브
-            <input class="field" name="snsYoutube" inputmode="url" value="${esc(style.sns.youtube || '')}" placeholder="https://youtube.com/@…"></label>
+            <input class="field" name="snsYoutube" inputmode="url" maxlength="2048" value="${esc(style.sns.youtube || '')}" placeholder="https://youtube.com/@…"></label>
           <label class="actor-customize-field">틱톡
-            <input class="field" name="snsTiktok" inputmode="url" value="${esc(style.sns.tiktok || '')}" placeholder="https://tiktok.com/@…"></label>
+            <input class="field" name="snsTiktok" inputmode="url" maxlength="2048" value="${esc(style.sns.tiktok || '')}" placeholder="https://tiktok.com/@…"></label>
           <label class="actor-customize-field">웹사이트
-            <input class="field" name="snsWebsite" inputmode="url" value="${esc(style.sns.website || '')}" placeholder="https://…"></label>
+            <input class="field" name="snsWebsite" inputmode="url" maxlength="2048" value="${esc(style.sns.website || '')}" placeholder="https://…"></label>
         </div>
         <label class="actor-customize-field">대표 영상 링크 (유튜브면 페이지에서 바로 재생)
-          <input class="field" name="videoUrl" inputmode="url" value="${esc(style.videoUrl)}" placeholder="https://youtube.com/watch?v=…"></label>
+          <input class="field" name="videoUrl" inputmode="url" maxlength="2048" value="${esc(style.videoUrl)}" placeholder="https://youtube.com/watch?v=…"></label>
         <div class="actor-customize-actions">
           <button type="submit" class="btn btn-purple" data-customize-save>꾸미기 저장</button>
           <button type="button" class="btn btn-ghost" data-customize-reset>기본으로 되돌리기</button>
@@ -8400,7 +8411,7 @@
     renderGallery();
     openBtns.forEach(btn => btn.addEventListener('click', () => {
       panel.hidden = !panel.hidden;
-      if (!panel.hidden) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+      if (!panel.hidden) panel.scrollIntoView({behavior:smoothBehavior(), block: 'start'});
     }));
     panel.querySelector('[data-customize-close]').addEventListener('click', () => { panel.hidden = true; });
     panel.querySelector('[data-customize-photos]').addEventListener('change', e => {
@@ -8746,7 +8757,7 @@
       closeOneOverlay($('#showOverlay'));
     }));
     $$('[data-scroll-reserve]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click',()=>{
-      $('#detailReserve')?.scrollIntoView({behavior:'smooth', block:'start'});
+      $('#detailReserve')?.scrollIntoView({behavior:smoothBehavior(), block:'start'});
     }));
     $$('[data-sceneup-booking]', $('#showOverlay')).forEach(btn=>
       btn.addEventListener('click', () => openBookingModal(show)));
@@ -9104,7 +9115,7 @@
       tile.addEventListener('click', e => {
         e.preventDefault();
         homeTopType = tile.dataset.homeType; renderHome();
-        $('#homePopular')?.scrollIntoView({behavior:'smooth', block:'start'});
+        $('#homePopular')?.scrollIntoView({behavior:smoothBehavior(), block:'start'});
       });
     });
     const topGrid = $('#topGrid');
@@ -9216,7 +9227,7 @@
     $('#genreTitle').textContent = sub ? `${genre.name} · ${sub.name}` : genre.name;
     $('#genreCopy').textContent = sub ? sub.copy : genre.copy;
     renderGenreShows(id);
-    if (scroll) $('#genreResults').scrollIntoView({behavior:'smooth',block:'start'});
+    if (scroll) $('#genreResults').scrollIntoView({behavior:smoothBehavior(),block:'start'});
   }
   function renderSubGenreChips(id) {
     const box = $('#genreSubFilter');
@@ -10629,13 +10640,13 @@
       <div class="community-form-count"><span data-community-body-count>${String(f.body || '').length} / 3000</span></div>
       <div class="community-tag-picker">
         <label class="form-field"><span>작품 태그 (선택)</span>
-          <input class="field" id="communityWorkSearch" type="search" autocomplete="off" placeholder="작품 이름 검색"></label>
+          <input class="field" id="communityWorkSearch" type="search" maxlength="100" autocomplete="off" placeholder="작품 이름 검색"></label>
         <div class="community-tag-results" data-community-work-results></div>
         ${workChip}
       </div>
       <div class="community-tag-picker">
         <label class="form-field"><span>배우 태그 (선택)</span>
-          <input class="field" id="communityActorSearch" type="search" autocomplete="off" placeholder="배우 이름 검색"></label>
+          <input class="field" id="communityActorSearch" type="search" maxlength="100" autocomplete="off" placeholder="배우 이름 검색"></label>
         <div class="community-tag-results" data-community-actor-results></div>
         ${actorChip}
       </div>
@@ -13174,7 +13185,7 @@ ${parts}
     }));
     $$('[data-admin-edit-actor]', root).forEach(btn => btn.addEventListener('click', () => {
       adminEditingActorId = btn.dataset.adminEditActor; adminTab = 'actors'; renderAdmin();
-      $('#adminActorEditForm')?.scrollIntoView({behavior:'smooth', block:'start'});
+      $('#adminActorEditForm')?.scrollIntoView({behavior:smoothBehavior(), block:'start'});
     }));
     $('#adminActorSearchForm')?.addEventListener('submit', e => { e.preventDefault(); adminActorQuery = $('#adminActorQuery').value; renderAdmin(); });
     $('#adminWorkSearchForm')?.addEventListener('submit', e => { e.preventDefault(); adminWorkQuery = $('#adminWorkQuery').value; adminWorkType = $('#adminWorkType').value; renderAdmin(); });
@@ -13533,7 +13544,7 @@ ${parts}
     // 새 말풍선이 붙은 뒤에는 갑자기 점프하지 않고 부드럽게 따라갑니다.
     const reduce = window.matchMedia
       && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce && box.scrollTo) box.scrollTo({top: box.scrollHeight, behavior: 'smooth'});
+    if (!reduce && box.scrollTo) box.scrollTo({top: box.scrollHeight, behavior:smoothBehavior()});
     else box.scrollTop = box.scrollHeight;
   }
   function paintChat(scrollMode = 'auto') {
@@ -13687,7 +13698,7 @@ ${parts}
       if (pending?.id && pending.id !== socialState.chatWith) {
         sessionStorage.removeItem('sceneup:openChat');
         setTimeout(() => {
-          $('#friendsPanel')?.scrollIntoView({behavior:'smooth', block:'start'});
+          $('#friendsPanel')?.scrollIntoView({behavior:smoothBehavior(), block:'start'});
           openChat(pending.id, pending.name);
         }, 60);
       }
@@ -15608,7 +15619,7 @@ ${parts}
         const filled = fillWatchedFormFromTicket(parsed);
         if (parsed.work && filled.length >= 2) {
           setStatus(`티켓을 읽었어요. ${filled.join('·')}을(를) 채웠으니 내용을 확인하고 관람 기록 등록 버튼을 눌러주세요.`, 'success');
-          $('#watchedForm')?.scrollIntoView({behavior: 'smooth', block: 'center'});
+          $('#watchedForm')?.scrollIntoView({behavior:smoothBehavior(), block: 'center'});
         } else if (filled.length) {
           setStatus(`일부만 읽었어요(${filled.join('·')}). 작품명은 인식이 어려워요. 직접 검색해서 선택해주세요.`, 'error');
           $('#watchedWorkSearch')?.focus();
@@ -15997,7 +16008,7 @@ ${parts}
         <p class="panel-note">동명이인이 있을 수 있어 프로필 사진과 소속·대표작을 보고 선택하세요. 선택한 배우마다 맡은 역을 입력할 수 있습니다.</p>
         <div class="cast-selected-list" id="castSelectedList">${castPickerSelectedHTML()}</div>
         <label class="form-field"><span>배우 검색</span>
-          <input class="field" id="castSearchInput" type="search" placeholder="배우 이름·소속사·학교·대표작 검색" autocomplete="off"></label>
+          <input class="field" id="castSearchInput" type="search" maxlength="100" placeholder="배우 이름·소속사·학교·대표작 검색" autocomplete="off"></label>
         <div class="cast-picker-list" id="castPickerList">${castPickerResultsHTML()}</div>
         <div class="cast-manual-row">
           <label class="form-field"><span>목록에 없는 배우 직접 입력</span>
@@ -16333,7 +16344,7 @@ ${parts}
             : '공연이 접수됐습니다. 제작사 승인이 끝나면 바로 등록할 수 있어요.');
         history.replaceState(null, '', 'upload.html');
         renderUploadPage();
-        window.scrollTo({top:0, behavior:'smooth'});
+        window.scrollTo({top:0, behavior:smoothBehavior()});
       } finally {
         delete form.dataset.submitting;
         const nextBtn = $('#upSubmitBtn');
@@ -16601,12 +16612,12 @@ ${parts}
     $$('[data-mypage-view]', root).forEach(item => item.addEventListener('click', e => {
       e.preventDefault();
       const next = item.dataset.mypageView;
-      if (next === mypageView) { window.scrollTo({top:0, behavior:'smooth'}); return; }
+      if (next === mypageView) { window.scrollTo({top:0, behavior:smoothBehavior()}); return; }
       mypageView = next;
       history.pushState({sceneupScreen:'mypage-' + next}, '',
         next === 'records' ? '#myRecords' : location.pathname + location.search);
       renderMypage();
-      window.scrollTo({top:0, behavior:'smooth'});
+      window.scrollTo({top:0, behavior:smoothBehavior()});
     }));
     // 기록 화면에서 마이페이지 안 앵커(친구·내 배우 프로필)를 누르면 마이페이지로 돌아가 그 위치로 이동
     $$('.mypage-side-menu a[href^="#"]', root).forEach(item => {
@@ -16617,7 +16628,7 @@ ${parts}
         mypageView = 'main';
         history.pushState({sceneupScreen:'mypage-main'}, '', item.getAttribute('href'));
         renderMypage();
-        document.querySelector(item.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+        document.querySelector(item.getAttribute('href'))?.scrollIntoView({behavior:smoothBehavior()});
       });
     });
     bindShowCards(root);
@@ -16735,7 +16746,7 @@ ${parts}
       e.stopPropagation();
       editingWatchedId = btn.dataset.editWatched;
       renderMypage();
-      $('#watchedForm')?.scrollIntoView({behavior:'smooth', block:'center'});
+      $('#watchedForm')?.scrollIntoView({behavior:smoothBehavior(), block:'center'});
       $('#watchedWorkSearch')?.focus({preventScroll:true});
     }));
     $('#watchedEditCancelBtn')?.addEventListener('click', () => {
@@ -25407,6 +25418,52 @@ ${parts}
       }
     }
 
+    // 조건 교체 후속 질문: "여자 말고 남자로", "20대 말고 30대로",
+    // "키 큰 사람 말고 작은 사람으로", "뮤지컬 말고 연극으로"
+    // (기존엔 "여자 말고"를 여자경 배우로, "20대 말고"를 '20대'가 든 작품으로,
+    //  "키 큰 사람 말고 작은"을 키 큰 배우 목록으로 오인해 앞 조건이 끊기던 것 수정.
+    //  짧은 교체 표현일 때만 가로채고, 나머지 캐스팅 조건은 그대로 이어갑니다)
+    const swapGender = q.match(/^(?:그럼|그러면)?\s*(여자|남자|여성|남성)(?:\s*배우)?\s*말고\s*(여자|남자|여성|남성)(?:\s*배우)?(?:로|으로)?\s*(?:바꿔줘|보여줘|골라줘|해줘)?\s*$/);
+    const swapAge = q.match(/^(?:그럼|그러면)?\s*(\d)0대\s*말고\s*(\d)0대(?:로|으로)?\s*(?:바꿔줘|보여줘|골라줘|해줘)?\s*$/);
+    const swapHeight = q.match(/^(?:그럼|그러면)?\s*(?:키\s*)?(큰|작은)(?:\s*사람)?\s*말고\s*(?:키\s*)?(큰|작은)(?:\s*사람)?(?:로|으로)?\s*(?:바꿔줘|보여줘|골라줘|해줘)?\s*$/);
+    const swapField = q.match(/^(?:그럼|그러면)?\s*(뮤지컬|연극|영화|드라마)(?:\s*배우)?\s*말고\s*(뮤지컬|연극|영화|드라마)(?:\s*배우)?(?:로|으로)?\s*(?:바꿔줘|보여줘|골라줘|해줘)?\s*$/);
+    if (swapGender || swapAge || swapHeight || swapField) {
+      const shownActors = (aiContext.actorIds || []).map(actorById).filter(Boolean);
+      const shownAges = shownActors.map(aiActorAge).filter(a => a != null);
+      const shownDecade = shownAges.length
+        && Math.max(...shownAges) < Math.floor(Math.min(...shownAges) / 10) * 10 + 10
+        ? Math.floor(Math.min(...shownAges) / 10) * 10 : null;
+      const genders = [...new Set(shownActors.map(a => a.gender).filter(Boolean))];
+      const cond = aiContext.lastCasting ? {...aiContext.lastCasting}
+        : {gender: genders.length === 1 ? genders[0] : '',
+            ageMin: shownDecade, ageMax: shownDecade != null ? shownDecade + 9 : null,
+            ageLabel: shownDecade != null ? `${shownDecade}대` : '',
+            heightTall: false, heightShort: false, hair: ''};
+      let fromLabel = '', toLabel = '';
+      if (swapGender) {
+        fromLabel = /여자|여성/.test(swapGender[1]) ? '여자' : '남자';
+        cond.gender = /여자|여성/.test(swapGender[2]) ? 'female' : 'male';
+        toLabel = cond.gender === 'female' ? '여자' : '남자';
+      } else if (swapAge) {
+        fromLabel = `${swapAge[1]}0대`;
+        const decadeBase = Number(swapAge[2]) * 10;
+        cond.ageMin = decadeBase; cond.ageMax = decadeBase + 9;
+        cond.ageLabel = `${decadeBase}대`; toLabel = cond.ageLabel;
+      } else if (swapHeight) {
+        fromLabel = `키 ${swapHeight[1]} 사람`;
+        cond.heightTall = swapHeight[2] === '큰';
+        cond.heightShort = swapHeight[2] === '작은';
+        cond.heightMin = null; cond.heightMax = null; cond.heightLabel = '';
+        toLabel = `키 ${swapHeight[2]} 사람`;
+      } else {
+        fromLabel = swapField[1]; cond.field = swapField[2]; toLabel = swapField[2];
+      }
+      aiContext.castingMode = true;
+      const lastCode = toLabel.charCodeAt(toLabel.length - 1) - 0xac00;
+      const roParticle = lastCode >= 0 && lastCode % 28 !== 0 && lastCode % 28 !== 8 ? '으로' : '로';
+      return castingReply(cond, `좋아요, ${fromLabel} 말고 ${toLabel}${roParticle} 바꿨어요. `);
+    }
+
     // 성별·분야만으로 좁히는 후속 질문: "여자만 보여줘", "뮤지컬만으로 좁혀줘"
     // (기존엔 "여자만"을 여자경 배우로, "뮤지컬만"을 작품 목록으로 오인해
     //  앞선 캐스팅 조건이 끊기던 것 수정. 짧은 후속 표현일 때만 가로챕니다)
@@ -27096,7 +27153,7 @@ function aiCurrentAnswer(raw, q) {
     const tallAsk = /(키\s*(가\s*)?(큰|크고)|장신)/.test(q) && /배우|사람/.test(q)
       && !/추천|찾아|골라|캐스팅/.test(q);
     if ((shortAsk || tallAsk || /\b(short|tall)\s+(actress|actor)\b/.test(q))
-        && !/몇\s*명|평균|비율|더\s*키|키\s*더/.test(q)) {
+        && !/몇\s*명|평균|비율|더\s*키|키\s*더|말고/.test(q)) {
       const isShort = shortAsk || /\bshort\s+(actress|actor)\b/.test(q);
       const limit = isShort
         ? (gender === 'female' ? 160 : gender === 'male' ? 168 : 165)
@@ -30291,7 +30348,7 @@ function aiCurrentAnswer(raw, q) {
           <div class="ai-msg ai-msg-bot ai-msg-initial">안녕하세요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.</div>
         </div>
         <form method="post" class="ai-panel-form" id="aiForm">
-          <input id="aiInput" type="text" placeholder="예: 오늘 좀 피곤한데 가볍게 볼 거 없을까?" autocomplete="off" aria-label="AI에게 질문하기">
+          <input id="aiInput" type="text" maxlength="500" placeholder="예: 오늘 좀 피곤한데 가볍게 볼 거 없을까?" autocomplete="off" aria-label="AI에게 질문하기">
           <button type="submit" aria-label="질문 보내기">↑</button>
         </form>
         <p class="ai-panel-note">씬업에 등록된 작품·배우 데이터를 바탕으로 찾아드려요.</p>
@@ -30311,7 +30368,7 @@ function aiCurrentAnswer(raw, q) {
       if (new URLSearchParams(location.search).get('ai') === '1') openPanel();
     } catch {}
     const ask = question => {
-      const q = String(question || '').trim(); if (!q) return;
+      const q = String(question || '').trim().slice(0, 500); if (!q) return;
       messages.insertAdjacentHTML('beforeend', `<div class="ai-msg ai-msg-user">${esc(q)}</div>`);
       const {text, cards, chips} = aiAnswer(q);
       messages.insertAdjacentHTML('beforeend',
@@ -30321,7 +30378,7 @@ function aiCurrentAnswer(raw, q) {
       // 긴 답변은 사용자가 직접 스크롤해서 내려가며 읽을 수 있습니다.
       requestAnimationFrame(() => {
         messages.scrollTo({top: Math.max(0, botMsg.offsetTop - messages.offsetTop - 12),
-          behavior: 'smooth'});
+          behavior:smoothBehavior()});
       });
       $$('[data-ai-work]', botMsg).forEach(btn => btn.addEventListener('click', () => {
         closePanel(); openShow(btn.dataset.aiWork);

@@ -12580,5 +12580,53 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-titanic-2017-3.jpg"
    }
   ]
+ },
+ "heartbeat-cpr-diary-2026": {
+  "gallery": [
+   {
+    "caption": "어두운 무대에서 세 배우가 노트북이 놓인 테이블을 사이에 두고 마주 선 장면이에요.",
+    "src": "assets/gallery-heartbeat-cpr-diary-2026-1.jpg"
+   },
+   {
+    "caption": "스페셜 커튼콜에서 푸른 조명 아래 검은 셔츠 차림의 배우가 손을 살짝 들어 올린 채 노래하는 장면이에요.",
+    "src": "assets/gallery-heartbeat-cpr-diary-2026-2.jpg"
+   },
+   {
+    "caption": "무대인사 포토타임에서 세 배우가 카드를 들고 관객을 향해 웃는 장면이에요.",
+    "src": "assets/gallery-heartbeat-cpr-diary-2026-3.jpg"
+   }
+  ]
+ },
+ "fated-2026": {
+  "gallery": [
+   {
+    "caption": "사인회 포토타임에서 갑옷 같은 의상의 세 배우가 어깨동무하고 포즈를 취한 장면이에요.",
+    "src": "assets/gallery-fated-2026-1.jpg"
+   },
+   {
+    "caption": "커튼콜에서 푸른 스포트라이트 아래 배우가 두 팔을 뻗어 올린 채 노래하는 장면이에요.",
+    "src": "assets/gallery-fated-2026-2.jpg"
+   },
+   {
+    "caption": "사인회 포토타임에서 세 배우가 두 팔을 높이 들고 환하게 웃는 장면이에요.",
+    "src": "assets/gallery-fated-2026-3.jpg"
+   }
+  ]
+ },
+ "time-2026": {
+  "gallery": [
+   {
+    "caption": "대구 공연에서 회색 머리의 노파 차림 배우가 노란 천을 두른 배우에게 손짓하는 장면이에요.",
+    "src": "assets/gallery-time-2026-1.jpg"
+   },
+   {
+    "caption": "대구 공연에서 군복 차림의 배우가 두 손을 펼치며 연기하고 다른 배우가 올려다보는 장면이에요.",
+    "src": "assets/gallery-time-2026-2.jpg"
+   },
+   {
+    "caption": "대구 공연에서 체크셔츠 차림의 두 배우가 종이로 뒤덮인 동굴 세트 양쪽에서 마주 선 장면이에요.",
+    "src": "assets/gallery-time-2026-3.jpg"
+   }
+  ]
  }
 };
