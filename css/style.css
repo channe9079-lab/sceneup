@@ -5148,3 +5148,21 @@ img{color:transparent}
 @media (prefers-reduced-motion:reduce){
   .taste-work-new{animation:none}
 }
+
+/* ============================================================
+   찜·최애 토글 제자리 갱신 마감 (2026-12-15)
+   하트를 누르면 화면 전체를 다시 그리는 대신 그 하트만
+   제자리에서 바뀌므로(js/app.js toggleFavorite·
+   toggleFavoriteActor), 켜지는 순간에만 살짝 튀는 팝을 줘
+   눌렸다는 느낌을 분명히 합니다. transform만 쓰고,
+   모션 줄이기 설정에서는 팝 없이 색만 바뀝니다.
+   ============================================================ */
+@keyframes favPop{
+  0%{transform:scale(.72)}
+  55%{transform:scale(1.22)}
+  100%{transform:scale(1)}}
+.fav-btn.fav-pop{animation:favPop .38s var(--ease-out,ease)}
+.actor-cell .fav-mark.fav-pop{animation:favPop .38s var(--ease-out,ease)}
+@media (prefers-reduced-motion:reduce){
+  .fav-btn.fav-pop,.actor-cell .fav-mark.fav-pop{animation:none}
+}
