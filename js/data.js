@@ -352280,6 +352280,2801 @@ window.SCENEUP_DATA = {
           "출연"
         ]
       ]
+    },
+    {
+      "id": "yeom-seung-yoon",
+      "name": "염승윤",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-yeom-seung-yoon.jpg",
+      "desc": "뮤지컬 '김종욱 찾기' 출연 배우로, 창작 뮤지컬 '그레이하우스' 낭독공연에도 핼 헤일 역으로 참여했습니다. 공개된 프로필 정보가 아직 많지 않아, 확인되는 출연 맥락 중심으로 소개합니다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "김종욱 찾기",
+          "그 남자"
+        ],
+        [
+          2026,
+          "그레이하우스",
+          "핼 헤일"
+        ],
+        [
+          2026,
+          "그레이하우스 낭독공연",
+          "뮤지컬 · 핼 헤일"
+        ]
+      ]
+    },
+    {
+      "id": "kwak-min-ju",
+      "name": "곽민주",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kwak-min-ju.jpg",
+      "desc": "2026년 대학로 큐씨어터 음악극 설강화에 출연한 공연 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "설강화",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jin-su-jeong",
+      "name": "진수정",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-jin-su-jeong.jpg",
+      "desc": "2026년 대학로 올래홀 연극 노맨틱 코미디 출연진에 이름을 올린 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "노맨틱 코미디",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "hong-joohwan",
+      "name": "홍주환",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-hong-joohwan.jpg",
+      "desc": "연극 무대에서 활동하는 배우로, 2026년 대학로 후암스테이지 연극 '번호표: 누구도 완전한 무죄가 아니다'에 출연한다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "번호표",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-insook-actor",
+      "name": "김인숙",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-insook-actor.jpg",
+      "desc": "연극 무대에서 활동하는 배우로, 2026년 대학로 후암스테이지 연극 '번호표: 누구도 완전한 무죄가 아니다' 출연진에 이름을 올렸다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "번호표",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kang-ryeol",
+      "name": "강렬",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kang-ryeol.jpg",
+      "desc": "대학로 소극장 무대를 중심으로 활동하는 연극 배우로, 연극 '이 아이'와 '갈매기', '올모스트 메인' 등에 출연했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "올모스트 메인",
+          ""
+        ],
+        [
+          2026,
+          "갈매기",
+          ""
+        ],
+        [
+          2025,
+          "이 아이",
+          ""
+        ],
+        [
+          2025,
+          "갈매기",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-han-yul-actor",
+      "name": "김한율",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-han-yul-actor.jpg",
+      "desc": "소극장 연극 무대에서 활동하는 배우다. 《필로우맨》과 《해송의 시간》에 출연했으며, 공개 자료만으로는 성별 정보가 명확히 확인되지 않았다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "해송의 시간",
+          ""
+        ],
+        [
+          2025,
+          "필로우맨",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jeong-yeong-seo-actor",
+      "name": "정영서",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-jeong-yeong-seo-actor.jpg",
+      "desc": "2026년 소극장 플랫폼74에서 공연된 연극 〈해송의 시간〉에 출연한 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "해송의 시간",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "seong-jun-hui-actor",
+      "name": "성준희",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-seong-jun-hui-actor.jpg",
+      "desc": "극단 애열가의 연극 〈조선아이돌〉과 극단 예일가의 연극 〈홍궁〉에 출연한 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "홍궁",
+          ""
+        ],
+        [
+          2025,
+          "조선아이돌",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "lee-gwang-hyeon-actor",
+      "name": "이광현",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-lee-gwang-hyeon-actor.jpg",
+      "desc": "2026년 극단 달팽이주파수 연극 《DMZ의 타잔》에 출연한 연극 배우다. 예술공간 혜화 무대에서 관객을 만났다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "DMZ의 타잔",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "son-ju-hui-actor",
+      "name": "손주희",
+      "gender": "female",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-son-ju-hui-actor.jpg",
+      "desc": "2026년 뮤지컬 《놐놐놐》에 출연한 뮤지컬 배우다. 후암스테이지에서 공연된 NALCOMPANY 제작 작품이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "놐놐놐",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-hyun-young-theater",
+      "name": "김현영",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-hyun-young-theater.jpg",
+      "desc": "극단 백수광부 작품 등에 출연해 온 연극 배우로, 주현영의 본명인 김현영과는 다른 인물이다. 2026년 연극 굿모닝? 체홉에 캐스팅됐다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2012,
+          "숲 속의 잠자는 옥희",
+          ""
+        ],
+        [
+          2014,
+          "과부들",
+          ""
+        ],
+        [
+          2016,
+          "떠도는 땅",
+          ""
+        ],
+        [
+          2026,
+          "굿모닝? 체홉: 그 많던 갈매기는 누가 다 죽였을까",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "lee-hyun-jik-actor",
+      "name": "이현직",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-lee-hyun-jik-actor.jpg",
+      "desc": "연극 분노하세요, 쉘터 등에 출연한 배우로, 드라마 연출가 이현직과는 다른 인물이다. 2026년 연극 구룡채성에 캐스팅됐다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2019,
+          "분노하세요",
+          "겸허스님"
+        ],
+        [
+          2024,
+          "쉘터",
+          "병철, 장첸"
+        ],
+        [
+          2026,
+          "구룡채성",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "in-yeol",
+      "name": "인열",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-in-yeol.jpg",
+      "desc": "2026년 연극 싸이코패스는 고양이를 죽인다에 캐스팅된 배우다. 상세 프로필은 확인되지 않았다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "싸이코패스는 고양이를 죽인다",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "hyeonho-psychopath-cat",
+      "name": "현호",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-hyeonho-psychopath-cat.jpg",
+      "desc": "2026년 연극 〈싸이코패스는 고양이를 죽인다〉에 출연한 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "싸이코패스는 고양이를 죽인다",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "hyeryeong-psychopath-cat",
+      "name": "혜령",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-hyeryeong-psychopath-cat.jpg",
+      "desc": "2026년 연극 〈싸이코패스는 고양이를 죽인다〉에 출연한 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "싸이코패스는 고양이를 죽인다",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jung-jei",
+      "name": "정제이",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-jung-jei.jpg",
+      "desc": "극단 기지 등과 작업하며 연극 무대에서 활동하는 배우이다. 2026년 1인극 〈살아 있는 방〉을 이끌었고, 같은 해 〈홍주〉에 출연했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "마른 여자들",
+          "세라"
+        ],
+        [
+          2026,
+          "파도가 밀려올 때",
+          ""
+        ],
+        [
+          2026,
+          "살아 있는 방",
+          "복순"
+        ],
+        [
+          2026,
+          "홍주",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-cheolwoo-theater",
+      "name": "김철우",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-cheolwoo-theater.jpg",
+      "desc": "2026년 연극 〈구독, 좋아요, 알림설정까지〉에 출연한 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "구독, 좋아요, 알림설정까지",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jo-jaeseong-theater",
+      "name": "조재성",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-jo-jaeseong-theater.jpg",
+      "desc": "2026년 연극 〈구독, 좋아요, 알림설정까지〉에 출연한 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "구독, 좋아요, 알림설정까지",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kwon-do-young-stage",
+      "name": "권도영",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kwon-do-young-stage.jpg",
+      "desc": "2026년 연극 〈더 라스트 카고〉에서 편린 역을 맡고 〈메멘토모리〉에도 출연한 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "더 라스트 카고",
+          "편린"
+        ],
+        [
+          2026,
+          "메멘토모리",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jang-moon-kyu",
+      "name": "장문규",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-jang-moon-kyu.jpg",
+      "desc": "동국대학교 연극학과 출신으로 연극·영화·드라마를 오가며 오랜 기간 활동해 온 배우이다. 2026년 연극 〈신부님. 신부님? 신부님!〉에 출연했다.",
+      "birth": "1974-04-13",
+      "agency": "",
+      "debut": "",
+      "education": "동국대학교 연극학과",
+      "body": "170cm, 64kg",
+      "works": [
+        [
+          2003,
+          "운수좋은날",
+          ""
+        ],
+        [
+          2003,
+          "우동한 그릇",
+          ""
+        ],
+        [
+          2004,
+          "명월이 만공산하니",
+          ""
+        ],
+        [
+          2004,
+          "아으 다롱디리",
+          ""
+        ],
+        [
+          2005,
+          "바보신동섭",
+          ""
+        ],
+        [
+          2005,
+          "사전에 타고난 운명이라도 어쩔 수 없는",
+          ""
+        ],
+        [
+          2006,
+          "뉴 보잉보잉",
+          ""
+        ],
+        [
+          2007,
+          "위험한 시선",
+          ""
+        ],
+        [
+          2007,
+          "용서를 넘어선 사랑",
+          ""
+        ],
+        [
+          2008,
+          "처인부곡신화",
+          ""
+        ],
+        [
+          2008,
+          "오셀로",
+          ""
+        ],
+        [
+          2009,
+          "유년의 고통",
+          ""
+        ],
+        [
+          2009,
+          "차력사와 아코디언",
+          ""
+        ],
+        [
+          2010,
+          "웰컴 투 오아시스",
+          ""
+        ],
+        [
+          2010,
+          "슈퍼맨이 날아간자리",
+          ""
+        ],
+        [
+          2010,
+          "아테네의 타이먼",
+          ""
+        ],
+        [
+          2012,
+          "밀월도 가는 길",
+          "양복사내"
+        ],
+        [
+          2012,
+          "스탠바이",
+          "사진사"
+        ],
+        [
+          2012,
+          "엄마가 뭐길래",
+          "택배기사"
+        ],
+        [
+          2012,
+          "무신",
+          "반란군"
+        ],
+        [
+          2012,
+          "아랑사또전",
+          "마을사람"
+        ],
+        [
+          2012,
+          "패밀리",
+          "미용실원장"
+        ],
+        [
+          2012,
+          "오자룡이 간다",
+          "손님"
+        ],
+        [
+          2012,
+          "마의",
+          "병자"
+        ],
+        [
+          2012,
+          "신한류스타방자전",
+          ""
+        ],
+        [
+          2013,
+          "7급 공무원",
+          "면접자"
+        ],
+        [
+          2013,
+          "가시꽃",
+          ""
+        ],
+        [
+          2013,
+          "백년의 유산",
+          "약사"
+        ],
+        [
+          2013,
+          "구암 허준",
+          "포졸"
+        ],
+        [
+          2013,
+          "스캔들: 매우 충격적이고 부도덕한 사건",
+          ""
+        ],
+        [
+          2013,
+          "별에서 온 그대",
+          "최경수 감독"
+        ],
+        [
+          2013,
+          "꽃신",
+          ""
+        ],
+        [
+          2013,
+          "작은할머니",
+          ""
+        ],
+        [
+          2014,
+          "청춘예찬",
+          "팀장"
+        ],
+        [
+          2014,
+          "제보자",
+          "대합실 남자 2"
+        ],
+        [
+          2014,
+          "12년만의 재회: 달래 된, 장국",
+          "의사"
+        ],
+        [
+          2014,
+          "왔다! 장보리",
+          "공항 보안직원"
+        ],
+        [
+          2014,
+          "트로트의 연인",
+          "CF감독"
+        ],
+        [
+          2014,
+          "운명처럼 널 사랑해",
+          "기자"
+        ],
+        [
+          2014,
+          "미생",
+          ""
+        ],
+        [
+          2014,
+          "가방속의 아버지",
+          ""
+        ],
+        [
+          2015,
+          "장수상회",
+          "택시기사"
+        ],
+        [
+          2015,
+          "그놈이다",
+          "신발주인남"
+        ],
+        [
+          2015,
+          "빛나거나 미치거나",
+          ""
+        ],
+        [
+          2015,
+          "최고의 연인",
+          ""
+        ],
+        [
+          2015,
+          "디데이",
+          ""
+        ],
+        [
+          2015,
+          "다 잘될 거야",
+          ""
+        ],
+        [
+          2015,
+          "오 마이 비너스",
+          ""
+        ],
+        [
+          2016,
+          "동네변호사 조들호",
+          ""
+        ],
+        [
+          2016,
+          "가화만사성",
+          ""
+        ],
+        [
+          2016,
+          "옥중화",
+          ""
+        ],
+        [
+          2016,
+          "그래, 그런거야",
+          ""
+        ],
+        [
+          2016,
+          "황금주머니",
+          ""
+        ],
+        [
+          2016,
+          "안투라지",
+          ""
+        ],
+        [
+          2016,
+          "역도요정 김복주",
+          ""
+        ],
+        [
+          2017,
+          "임금님의 사건수첩",
+          "어부 1"
+        ],
+        [
+          2017,
+          "채비",
+          "국립복지사"
+        ],
+        [
+          2017,
+          "사임당, 빛의 일기",
+          ""
+        ],
+        [
+          2017,
+          "부암동 복수자들",
+          ""
+        ],
+        [
+          2017,
+          "병원선",
+          ""
+        ],
+        [
+          2017,
+          "이름 없는 여자",
+          ""
+        ],
+        [
+          2017,
+          "20세기 소년소녀",
+          "진상 승객"
+        ],
+        [
+          2018,
+          "으라차차 와이키키",
+          "감독"
+        ],
+        [
+          2018,
+          "미워도 사랑해",
+          ""
+        ],
+        [
+          2018,
+          "이리와 안아줘",
+          ""
+        ],
+        [
+          2019,
+          "특별근로감독관 조장풍",
+          ""
+        ],
+        [
+          2019,
+          "보이스 3",
+          ""
+        ],
+        [
+          2020,
+          "공수도",
+          "프롤로그 선생님"
+        ],
+        [
+          2020,
+          "내가 죽던 날",
+          "철이네 아저씨 / 경찰과장 (목소리)"
+        ],
+        [
+          2020,
+          "단말마",
+          ""
+        ],
+        [
+          2020,
+          "괜찮아요",
+          ""
+        ],
+        [
+          2020,
+          "안개",
+          ""
+        ],
+        [
+          2021,
+          "지옥",
+          "김영석"
+        ],
+        [
+          2021,
+          "유리방",
+          ""
+        ],
+        [
+          2022,
+          "비보",
+          ""
+        ],
+        [
+          2023,
+          "디데이-프라이데이",
+          "아버지"
+        ],
+        [
+          2023,
+          "가족",
+          ""
+        ],
+        [
+          2023,
+          "가족사진",
+          ""
+        ],
+        [
+          2023,
+          "처인성",
+          ""
+        ],
+        [
+          2024,
+          "하이드",
+          "의뢰인"
+        ],
+        [
+          2024,
+          "페치카",
+          ""
+        ],
+        [
+          2024,
+          "부처핸섬",
+          ""
+        ],
+        [
+          2024,
+          "여름은 덥고 겨울은 길다",
+          ""
+        ],
+        [
+          2024,
+          "비밀의 문을 열다",
+          ""
+        ],
+        [
+          2024,
+          "소작지",
+          ""
+        ],
+        [
+          2024,
+          "안락한 유품 정리사",
+          ""
+        ],
+        [
+          2025,
+          "2035: 더 그린라이트",
+          "황장수"
+        ],
+        [
+          2025,
+          "바람불어 별이 흔들릴때",
+          ""
+        ],
+        [
+          2025,
+          "태풍이 온다",
+          ""
+        ],
+        [
+          2025,
+          "엄마를 찾습니다",
+          ""
+        ],
+        [
+          2025,
+          "오거리 사진관",
+          ""
+        ],
+        [
+          2026,
+          "개미잡이",
+          "편의점사장"
+        ],
+        [
+          2026,
+          "이반리 장만옥",
+          "이반리 주민"
+        ],
+        [
+          2026,
+          "화부화",
+          ""
+        ],
+        [
+          2026,
+          "군체",
+          ""
+        ],
+        [
+          2026,
+          "신부님. 신부님? 신부님!",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "cho-so-hee-stage",
+      "name": "조소희",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-cho-so-hee-stage.jpg",
+      "desc": "2026년 대학로 봄날아트홀 연극 스틸히어로에 출연한 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "스틸히어로",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "sim-hyein",
+      "name": "심혜인",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-sim-hyein.jpg",
+      "desc": "2026년 대학로 봄날아트홀 연극 스틸히어로에 출연한 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "스틸히어로",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "yu-jongbeom",
+      "name": "유종범",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-yu-jongbeom.jpg",
+      "desc": "대학로 소극장 무대에서 활동하는 배우로, 2026년 연극 〈러브맨〉에 출연했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "러브맨",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kang-woo-ram",
+      "name": "강우람",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kang-woo-ram.jpg",
+      "desc": "2026년 연극 〈가슴에 묻지 마오〉에 출연한 배우로, 앞서 〈외 갈매기〉 무대에 올랐다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "가슴에 묻지 마오",
+          ""
+        ],
+        [
+          2020,
+          "외 갈매기",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "na-yoon-ho",
+      "name": "나윤호",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-na-yoon-ho.jpg",
+      "desc": "2026년 연극 〈가슴에 묻지 마오〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "가슴에 묻지 마오",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kwak-ji-woo",
+      "name": "곽지우",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kwak-ji-woo.jpg",
+      "desc": "2026년 연극 '잊혀질 권리'에 출연한 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "잊혀질 권리",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "baek-chan-hyeok",
+      "name": "백찬혁",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-baek-chan-hyeok.jpg",
+      "desc": "2024년 뮤지컬 '베르사유의 장미'로 데뷔한 뮤지컬 배우로, '뱀프 X 헌터'에서 김준홍 역을 맡았다.",
+      "birth": "1997년 2월 3일",
+      "agency": "",
+      "debut": "2024년 뮤지컬 '베르사유의 장미'",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2024,
+          "베르사유의 장미",
+          "근위대/위병대"
+        ],
+        [
+          2025,
+          "뱀프 X 헌터",
+          "김준홍"
+        ],
+        [
+          2025,
+          "에어프라이어 제너레이션",
+          "아빠"
+        ],
+        [
+          2026,
+          "잔해",
+          ""
+        ],
+        [
+          2026,
+          "피장파장의 오류",
+          "정유리"
+        ]
+      ]
+    },
+    {
+      "id": "jang-hyun-woo-theater",
+      "name": "장현우",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-jang-hyun-woo-theater.jpg",
+      "desc": "2026년 뮤지컬 〈잔해〉에 출연한 뮤지컬 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "잔해",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "han-woo-rim",
+      "name": "한우림",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-han-woo-rim.jpg",
+      "desc": "연극 '더 서클'과 SF 연극 '여름의 미래'에 출연한 연극 배우.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "더 서클",
+          ""
+        ],
+        [
+          2026,
+          "여름의 미래",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "ha-gyeong-chan",
+      "name": "하경찬",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-ha-gyeong-chan.jpg",
+      "desc": "2026년 뮤지컬 〈솔로몬〉에 출연한 뮤지컬 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "솔로몬",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jo-hyeong-rae",
+      "name": "조형래",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-jo-hyeong-rae.jpg",
+      "desc": "극단 전화벨이 울린다의 연극 '이게 마지막이야'에서 명호 역을 맡았고, 2026년 연극 '몸 기울여'에 출연한 연극 배우.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2019,
+          "이게 마지막이야",
+          "명호"
+        ],
+        [
+          2020,
+          "이게 마지막이야",
+          "명호"
+        ],
+        [
+          2026,
+          "몸 기울여",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "park-sang-yun-actor",
+      "name": "박상윤",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-park-sang-yun-actor.jpg",
+      "desc": "2026년 극단 비밀기지의 연극 〈몸 기울여〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "몸 기울여",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "ju-ha-rin-theater",
+      "name": "주하린",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-ju-ha-rin-theater.jpg",
+      "desc": "청년예술단체 민영사단의 창작 연극 '사인용 식탁' 2026년 앙코르 공연에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "사인용 식탁",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kwak-jae-hun-theater",
+      "name": "곽재훈",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kwak-jae-hun-theater.jpg",
+      "desc": "극단 웃는고양이의 연극 《3학년 10반》에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "3학년 10반",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "choi-jeong-min-theater",
+      "name": "최정민",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-choi-jeong-min-theater.jpg",
+      "desc": "연극 배우.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "3학년 10반",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "ahn-yeonju",
+      "name": "안연주",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-ahn-yeonju.jpg",
+      "desc": "연극 《너 없이》와 《길 떠나는 가족》에 출연한 연극 배우다.",
+      "birth": "1992년",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "167cm, 61kg",
+      "works": [
+        [
+          2026,
+          "너 없이",
+          ""
+        ],
+        [
+          2014,
+          "길 떠나는 가족",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "ko-seongjae",
+      "name": "고성재",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-ko-seongjae.jpg",
+      "desc": "극단 연정의 창단 공연인 연극 '선지국'에 2026년 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "선지국",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kang-mingu",
+      "name": "강민구",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kang-mingu.jpg",
+      "desc": "연극 배우.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "선지국",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "lee-hyeonji",
+      "name": "이현지",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-lee-hyeonji.jpg",
+      "desc": "2026년 12월 대학로 더 씨어터 소극장에서 공연된 홍익연극연구소의 연극 '채권자들'에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "채권자들",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "song-bora",
+      "name": "송보라",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-song-bora.jpg",
+      "desc": "2026년 12월 대학로 달밤엔씨어터에서 공연된 극단 기일게의 연극 '기나긴 크리스마스 저녁'에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "기나긴 크리스마스 저녁",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "choi-seong-hyeon",
+      "name": "최성현",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-choi-seong-hyeon.jpg",
+      "desc": "2026년 12월 대학로 달밤엔씨어터에서 공연된 극단 기일게의 연극 '기나긴 크리스마스 저녁'에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "기나긴 크리스마스 저녁",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jang-su-jeong-actor",
+      "name": "장수정",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-jang-su-jeong-actor.jpg",
+      "desc": "2026년 12월 대학로 나인진홀 3관에서 공연된 프로젝트 한의 연극 '오늘도 빨간 불'에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "오늘도 빨간 불",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "han-su-yeong-actor",
+      "name": "한수영",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-han-su-yeong-actor.jpg",
+      "desc": "네 여자의 이야기를 그린 연극 '뱀파이어를 이해하는 특별한 방법'에 기린 페어로 출연한 연극 배우이다. 연극 '데스트랩'에도 출연했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "뱀파이어를 이해하는 특별한 방법",
+          ""
+        ],
+        [
+          2026,
+          "데스트랩",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-byeongyun-theater",
+      "name": "김병윤",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-byeongyun-theater.jpg",
+      "desc": "2026년 연극 〈T와 F의 로맨스〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "T와 F의 로맨스",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "choi-minseok-theater",
+      "name": "최민석",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-choi-minseok-theater.jpg",
+      "desc": "2026년 연극 〈사라세니아〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "사라세니아",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "lee-seungbok",
+      "name": "이승복",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-lee-seungbok.jpg",
+      "desc": "대학로 연극 〈쉬어매드니스〉에서 조호진 역을 맡았고, 2026년 연극 〈악의 탄생〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "쉬어매드니스",
+          "조호진"
+        ],
+        [
+          2026,
+          "악의 탄생",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-haejung-theater",
+      "name": "김해정",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-haejung-theater.jpg",
+      "desc": "음악극 〈밀당의 탄생〉에서 선화공주의 시종 순이 역을 맡았고, 2026년 연극 〈악의 탄생〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2015,
+          "밀당의 탄생",
+          "순이"
+        ],
+        [
+          2026,
+          "악의 탄생",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "seol-eunseok",
+      "name": "설은석",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-seol-eunseok.jpg",
+      "desc": "2026년 연극 〈방의 끝에서〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "방의 끝에서",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jeong-san",
+      "name": "정산",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-jeong-san.jpg",
+      "desc": "극단 좋은사람들의 창작극 〈방의 끝에서〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "방의 끝에서",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "ju-hong-min-seo",
+      "name": "주홍민서",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-ju-hong-min-seo.jpg",
+      "desc": "연극 〈럭키! 전당포〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "럭키! 전당포",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "im-jeong-mi",
+      "name": "임정미",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-im-jeong-mi.jpg",
+      "desc": "2026년 대학로 나인진홀에서 공연된 연극 《그곳》에 출연한 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "그곳",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-da-min",
+      "name": "김다민",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-da-min.jpg",
+      "desc": "2026년 연극 '올해의 작가상 수상자는 무명입니다'에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "올해의 작가상 수상자는 무명입니다",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "go-bo-eun",
+      "name": "고보은",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-go-bo-eun.jpg",
+      "desc": "2026년 대학로 더 씨어터에서 공연된 연극 《심판장: 괴물이 만들어지는 곳》에 출연한 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "심판장: 괴물이 만들어지는 곳",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "song-giho",
+      "name": "송기호",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-song-giho.jpg",
+      "desc": "연극 뉴보잉보잉 1탄에서 순성 역을 맡았던 연극 배우입니다. 국립극단 중국희곡 낭독공연과 라이어 1탄 무대에도 출연했습니다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2024,
+          "나는 반금련이 아니야",
+          ""
+        ],
+        [
+          2025,
+          "라이어",
+          ""
+        ],
+        [
+          2025,
+          "라이어 1탄",
+          "연극 · 출연"
+        ]
+      ]
+    },
+    {
+      "id": "kim-jookyung-taxi",
+      "name": "김주경",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-jookyung-taxi.jpg",
+      "desc": "극단바라 제작 코믹연극 <택시안에서>에 출연한 연극 배우다. 2017년 대학로 연진아트홀 공연 캐스팅으로 확인된다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2017,
+          "택시안에서",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "lee-jinyoung-musical",
+      "name": "이진영",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-lee-jinyoung-musical.jpg",
+      "desc": "2016년 대학로 엘림홀 뮤지컬 꽃순이를 아시나요 출연진으로 확인되는 배우다. 동명이인과 구분되는 공개 프로필은 확인되지 않았다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2016,
+          "꽃순이를 아시나요",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-bogeun",
+      "name": "김보근",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-bogeun.jpg",
+      "desc": "뮤지컬 '다이스'와 '마리 퀴리', 연극 '은밀한 연애' 등 무대에서 활동하는 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2024,
+          "은밀한 연애",
+          "남자"
+        ],
+        [
+          2023,
+          "다이스",
+          "뮤지컬 · 시논"
+        ],
+        [
+          2023,
+          "꿋빠이, 이상",
+          "뮤지컬 · 피터 주"
+        ],
+        [
+          2025,
+          "마리 퀴리",
+          "뮤지컬 · 레흐"
+        ],
+        [
+          2026,
+          "미안해 아빠",
+          "연극 · 출연"
+        ],
+        [
+          2026,
+          "수상한 룸메이트",
+          "연극 · 출연"
+        ]
+      ]
+    },
+    {
+      "id": "ma-hyeon-jin",
+      "name": "마현진",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-ma-hyeon-jin.jpg",
+      "desc": "2017년 뮤지컬 거울공주 평강이야기에서 야생소년 역을 맡은 공연 배우이다. 2023년 연극 네이처 오브 포겟팅에도 출연했다.",
+      "birth": "1985년 3월 1일",
+      "agency": "",
+      "debut": "",
+      "education": "서울예술대학교 영화과 전문학사",
+      "body": "",
+      "works": [
+        [
+          2017,
+          "거울공주 평강이야기",
+          "야생소년"
+        ],
+        [
+          2023,
+          "네이처 오브 포겟팅",
+          ""
+        ],
+        [
+          2025,
+          "모텔 캘리포니아",
+          "드라마 · 김용수"
+        ],
+        [
+          2024,
+          "눈물의 여왕",
+          "드라마 · 엄마 친구 아들"
+        ],
+        [
+          2023,
+          "셰익스피어 인 러브",
+          "연극 · 웨바시"
+        ],
+        [
+          2019,
+          "위대한 개츠비",
+          "뮤지컬 · 닉 캐러웨이"
+        ],
+        [
+          2018,
+          "신인류의 백분토론",
+          "연극 · 나대수"
+        ]
+      ]
+    },
+    {
+      "id": "ryu-ji-wan",
+      "name": "류지완",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-ryu-ji-wan.jpg",
+      "desc": "연극 《이기동 체육관》에서 청년 이기동 역을 맡은 배우로, 영화와 드라마에서도 조연으로 활동했다.",
+      "birth": "",
+      "agency": "리부트컴퍼니",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2024,
+          "이기동 체육관",
+          "청년 이기동"
+        ],
+        [
+          2018,
+          "너의 결혼식",
+          "하숙생 남"
+        ],
+        [
+          2021,
+          "이벤트를 확인하세요",
+          "강호영"
+        ]
+      ]
+    },
+    {
+      "id": "yun-seul-gi",
+      "name": "윤슬기",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-yun-seul-gi.jpg",
+      "desc": "연극 배우로, 극단 코너스톤의 연극 '요새는 아무도 하려 하지 않는 그, 윷놀이'에 출연했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "요새는 아무도 하려 하지 않는 그, 윷놀이",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-do-hu",
+      "name": "김도후",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-kim-do-hu.jpg",
+      "desc": "2025년 쥬크박스 뮤지컬 〈쇼 머스트 고 온 in 대학로〉에 출연한 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "쇼 머스트 고 온 in 대학로",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "lee-hyeon-cheol-actor",
+      "name": "이현철",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-lee-hyeon-cheol-actor.jpg",
+      "desc": "연극 무대에서 활동하는 배우로, 김동연 작·연출 연극 '환상동화'에서 사랑광대 역을 맡았다. '햄릿 - 더 플레이'에서는 요릭과 호레이쇼 역으로 출연했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2013,
+          "환상동화",
+          "사랑광대"
+        ],
+        [
+          2016,
+          "날보러와요",
+          "용의자"
+        ],
+        [
+          2018,
+          "네버 더 시너",
+          "크로우"
+        ],
+        [
+          2016,
+          "햄릿 - 더 플레이",
+          "연극 · 요릭/호레이쇼"
+        ]
+      ]
+    },
+    {
+      "id": "choi-yo-han",
+      "name": "최요한",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-choi-yo-han.jpg",
+      "desc": "대학로 연극 무대에서 활동하는 배우로, 연극 '환상동화' 10주년 공연에서 사랑광대 역을 맡았고 '7번국도' 등에 출연했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2013,
+          "환상동화",
+          "사랑광대"
+        ],
+        [
+          2016,
+          "필경사 바틀비",
+          ""
+        ],
+        [
+          2009,
+          "반호프",
+          "연극"
+        ],
+        [
+          2019,
+          "7번국도",
+          "연극"
+        ]
+      ]
+    },
+    {
+      "id": "jeong-do-a",
+      "name": "정도아",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-jeong-do-a.jpg",
+      "desc": "연극 배우로, 창작집단 결의 연극 '테이프'에 출연했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "테이프",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jo-a-reum",
+      "name": "조아름",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-jo-a-reum.jpg",
+      "desc": "극단 하다의 연극 〈인어의 손〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "인어의 손",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "bae-jeong-min",
+      "name": "배정민",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-bae-jeong-min.jpg",
+      "desc": "뮤지컬 《보니 앤 클라이드》에서 어린 보니 역을 맡았던 배우로, 연극 《떨지 마, 죽어. VOL.2》에도 출연했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "떨지 마, 죽어. VOL.2",
+          ""
+        ],
+        [
+          2014,
+          "보니 앤 클라이드",
+          "어린 보니"
+        ]
+      ]
+    },
+    {
+      "id": "jeong-ji-ho",
+      "name": "정지호",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-jeong-ji-ho.jpg",
+      "desc": "2024년 연극 델타 보이즈와 2025년 연극 미세스 마캠 캐스팅으로 확인되는 배우이다. 공개 자료에서 생년·소속 등 세부 프로필은 확인되지 않았다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2024,
+          "델타 보이즈",
+          ""
+        ],
+        [
+          2025,
+          "미세스 마캠",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kang-seon-mi-theater",
+      "name": "강선미",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kang-seon-mi-theater.jpg",
+      "desc": "2025년 연극 〈믿을지 모르겠지만〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "믿을지 모르겠지만",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-byeong-geon-theater",
+      "name": "김병건",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-byeong-geon-theater.jpg",
+      "desc": "극단 파수꾼 소속으로 도장 찍으세요와 택배왔어요, 괴벨스 극장 등 극단의 대표작에 꾸준히 출연해 온 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "괴벨스 극장",
+          ""
+        ],
+        [
+          2016,
+          "도장 찍으세요",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "han-sang-cheol-theater",
+      "name": "한상철",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-han-sang-cheol-theater.jpg",
+      "desc": "제25회 월드 2인극페스티벌 참가작 연극 《경비 김원사》에 출연한 배우이다. 동명이인과의 동일인 여부가 확인되지 않아 해당 공연 출연 사실만 기록했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "경비 김원사",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "yoon-kyung-hwa",
+      "name": "윤경화",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-yoon-kyung-hwa.jpg",
+      "desc": "연극 《고딩만담》에 출연한 배우이다. 《분홍나비 프로젝트》에서는 분홍나비결사단으로 참여했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2021,
+          "이단자들",
+          ""
+        ],
+        [
+          2025,
+          "고딩만담",
+          ""
+        ],
+        [
+          2019,
+          "분홍나비 프로젝트",
+          "분홍나비결사단"
+        ]
+      ]
+    },
+    {
+      "id": "kim-ga-in-theater",
+      "name": "김가인",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-ga-in-theater.jpg",
+      "desc": "2025년 연극 〈30일간의 야유회〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "30일간의 야유회",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "yoon-tae-jun-theater",
+      "name": "윤태준",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-yoon-tae-jun-theater.jpg",
+      "desc": "연극 《30일간의 야유회》에 출연한 배우다. 공개된 프로필로 본인 특정이 어려워 해당 공연 출연 사실만 기록한다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "30일간의 야유회",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "lee-rae-in-theater",
+      "name": "이래인",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-lee-rae-in-theater.jpg",
+      "desc": "2025년 연극 〈시련〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "시련",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "choi-soo-a-theater",
+      "name": "최수아",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-choi-soo-a-theater.jpg",
+      "desc": "2025년 대학로 공간아울에서 공연된 연극 〈치킨클로버〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "치킨클로버",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "moon-soon-joo",
+      "name": "문순주",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-moon-soon-joo.jpg",
+      "desc": "2025년 뜻밖의 극장에서 공연된 연극 《가장자리》에 출연한 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "가장자리",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-dong-yoon-theater",
+      "name": "김동윤",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-dong-yoon-theater.jpg",
+      "desc": "2025년 뜻밖의 극장에서 공연된 연극 《가장자리》에 출연한 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "가장자리",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "park-sang-hyup-theater",
+      "name": "박상협",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-park-sang-hyup-theater.jpg",
+      "desc": "창작집단 해적의 연극 〈경구〉와 〈난세에 저항하는 여인들〉 등에 출연했으며, 2025년 연극 〈스카프〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2016,
+          "난세에 저항하는 여인들",
+          ""
+        ],
+        [
+          2016,
+          "경구",
+          ""
+        ],
+        [
+          2025,
+          "스카프",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "byun-na-ra",
+      "name": "변나라",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-byun-na-ra.jpg",
+      "desc": "2025년 제8회 1번출구 연극제 연극 〈스카프〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "스카프",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kim-jun-hyuk-theater",
+      "name": "김준혁",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-kim-jun-hyuk-theater.jpg",
+      "desc": "2025년 연극 〈차원리〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "차원리",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "park-gwang-yeol",
+      "name": "박광열",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-park-gwang-yeol.jpg",
+      "desc": "2025년 연극 〈로스트 인 용커스〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "로스트 인 용커스",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "jo-eunseong-musical",
+      "name": "조은성",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-jo-eunseong-musical.jpg",
+      "desc": "뮤지컬 무대에서 활동하는 배우로, 〈타오르는 어둠 속에서〉 미겔린 역에 이어 2026년 〈FATED〉에서 파트로클로스 역을 맡았다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "타오르는 어둠 속에서",
+          "미겔린"
+        ],
+        [
+          2026,
+          "FATED",
+          "파트로클로스"
+        ],
+        [
+          2026,
+          "타오르는 어둠속에서",
+          "미겔린"
+        ]
+      ]
+    },
+    {
+      "id": "lee-seoljeong",
+      "name": "이설정",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-lee-seoljeong.jpg",
+      "desc": "2026년 연극 〈너 없이〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "너 없이",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "yu-ye-jin",
+      "name": "유예진",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-yu-ye-jin.jpg",
+      "desc": "2026년 12월 대학로 나인진홀 3관에서 공연된 프로젝트팀 얼레벌레의 연극 '0도'에 현세와 함께 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "0도",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "han-gyeo-ul",
+      "name": "한겨울",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-han-gyeo-ul.jpg",
+      "desc": "연극 〈그곳〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "그곳",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "yun-hye-mi",
+      "name": "윤혜미",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-yun-hye-mi.jpg",
+      "desc": "2026년 대학로 더 씨어터에서 공연된 연극 《살아있는 이중생 각하》에 출연한 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "살아있는 이중생 각하",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "yoon-hyobin",
+      "name": "윤효빈",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-yoon-hyobin.jpg",
+      "desc": "대학로 연극 <남사친 여사친>에서 미리 역을 맡은 연극 배우다. 세우아트센터 2관 공연 캐스팅으로 확인된다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2024,
+          "남사친 여사친",
+          "미리"
+        ],
+        [
+          2026,
+          "남사친 여사친",
+          "연극 · 미리"
+        ]
+      ]
+    },
+    {
+      "id": "yun-yeobaek",
+      "name": "윤여백",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-yun-yeobaek.jpg",
+      "desc": "뮤지컬 너를 위한 글자 투리 역 언더스터디로 이름을 올린 배우입니다. 연극 이올라오스 피론 역, 밑바닥에서 배우 역으로도 무대에 오릅니다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "너를 위한 글자",
+          "투리"
+        ],
+        [
+          2026,
+          "이올라오스",
+          "피론"
+        ],
+        [
+          2026,
+          "밑바닥에서",
+          "배우"
+        ]
+      ]
+    },
+    {
+      "id": "han-jae-hwan-theater",
+      "name": "한재환",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-han-jae-hwan-theater.jpg",
+      "desc": "2026년 연극 〈더 서클〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "더 서클",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kang-mi-rae",
+      "name": "강미래",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-kang-mi-rae.jpg",
+      "desc": "2026년 대학로 연극 버지니아 사건파일에 출연한 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "버지니아 사건파일",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "park-geoli",
+      "name": "박걸이",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-park-geoli.jpg",
+      "desc": "2026년 연극 〈사라세니아〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "사라세니아",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "seo-hyeongdeok",
+      "name": "서형덕",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-seo-hyeongdeok.jpg",
+      "desc": "2026년 연극 〈악의 탄생〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "악의 탄생",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "park-seol-a",
+      "name": "박설아",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-park-seol-a.jpg",
+      "desc": "2026년 대학로 나인진홀에서 공연된 연극 《그곳》에 출연한 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2026,
+          "그곳",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "oh-seungyeong",
+      "name": "오승영",
+      "gender": "male",
+      "role": "뮤지컬 배우",
+      "image": "assets/actor-oh-seungyeong.jpg",
+      "desc": "뮤지컬 〈프리즌〉에서 영화를 너무 많이 본 막내 브라이언 역을 맡았다. 대학로 연극 〈2호선 세입자〉에서는 가출 청소년 홍대 역으로 오픈런 무대에 섰다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2010,
+          "프리즌",
+          "브라이언"
+        ],
+        [
+          2018,
+          "프리즌",
+          "뮤지컬 · 브라이언"
+        ],
+        [
+          2019,
+          "2호선 세입자",
+          "연극 · 홍대"
+        ]
+      ]
+    },
+    {
+      "id": "lee-hyeon-bae",
+      "name": "이현배",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-lee-hyeon-bae.jpg",
+      "desc": "연극 〈환상동화〉 10주년 공연에서 주인공 한스 역으로 합류한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2013,
+          "환상동화",
+          "한스"
+        ]
+      ]
+    },
+    {
+      "id": "park-eun-ju",
+      "name": "박은주",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-park-eun-ju.jpg",
+      "desc": "2025년 대학로 소극장 플랫폼74에서 공연된 연극 《정의의 사람들》에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "정의의 사람들",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "ryu-jin-hyeon",
+      "name": "류진현",
+      "gender": "female",
+      "role": "연극 배우",
+      "image": "assets/actor-ryu-jin-hyeon.jpg",
+      "desc": "국립극장 연극 우정만리에서 우편집배원 김혜주 역을 맡아 극을 이끌었고, 연극 분홍 나비 프로젝트에도 출연했다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "분홍 나비 프로젝트",
+          ""
+        ],
+        [
+          2024,
+          "우정만리",
+          "김혜주"
+        ]
+      ]
+    },
+    {
+      "id": "park-seung-hwan-theater",
+      "name": "박승환",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-park-seung-hwan-theater.jpg",
+      "desc": "2025년 뜻밖의 극장에서 공연된 연극 《가장자리》에 출연한 배우다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "가장자리",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "song-hyun-bin",
+      "name": "송현빈",
+      "gender": "male",
+      "role": "연극 배우",
+      "image": "assets/actor-song-hyun-bin.jpg",
+      "desc": "2025년 연극 〈가장자리〉에 출연한 연극 배우이다.",
+      "birth": "",
+      "agency": "",
+      "debut": "",
+      "education": "",
+      "body": "",
+      "works": [
+        [
+          2025,
+          "가장자리",
+          ""
+        ]
+      ]
     }
   ],
   "genres": [
@@ -417012,6 +419807,250 @@ window.SCENEUP_DATA = {
       "type": "연극",
       "venue": "대학로 아름다운극장",
       "year": 2014
+    },
+    {
+      "cast": [
+        "김지원",
+        "김시영",
+        "조시현",
+        "최설화",
+        "유명상",
+        "김상보",
+        "나하연"
+      ],
+      "date": "2013.05.01 ~ 2013.06.23",
+      "desc": "평택 기지촌 여성들의 삶을 인터뷰하러 간 대학원생 하나가 그들의 이야기를 듣고 기록해 가는 연극.",
+      "genre": "drama",
+      "grade": "",
+      "id": "ilgopjipmae-2013-yeonwoo",
+      "long": "이양구 작, 문삼화 연출로 극단 연우무대가 올린 작품으로, 평택 안정리 기지촌 여성들의 구술 인터뷰를 바탕으로 재구성됐다. 오키나와 일본군 위안부 여성의 손녀인 대학원생 하나가 논문을 위해 기지촌 여성들을 인터뷰하는 과정을 따라간다. 2013 서울연극제 공식선택작으로 아르코예술극장 소극장 공연에 이어 연우소극장에서 재연됐고, 서울연극제에서 우수상과 연기상을 수상했다.",
+      "poster": "assets/poster-ilgopjipmae-2013-yeonwoo.jpg",
+      "price": 25000,
+      "producer": "극단 연우무대",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "2013 서울연극제 공식선택작",
+      "title": "일곱집매",
+      "type": "연극",
+      "venue": "대학로 연우소극장",
+      "year": 2013
+    },
+    {
+      "cast": [
+        "김경남"
+      ],
+      "date": "2013.11.27 ~ 2013.12.12",
+      "desc": "비행 청소년 재석이가 사회봉사를 하며 변화하고 성장하는 모습을 그린 청소년 가족음악극.",
+      "genre": "family",
+      "grade": "",
+      "id": "kkachilhan-jaeseok-2013-jeongmiso",
+      "long": "고정욱의 동명 청소년 소설을 원작으로 한 가족음악극이다. 비행 청소년인 주인공이 사회봉사를 하면서 변화하고 성장하는 모습을 담고 있으며, 정체성 혼란과 학교폭력, 이성교제 등 청소년들의 고민을 다룬다. 2013년 대학로 설치극장 정미소에서 공연됐고, 김경남이 병규 역으로 출연했다.",
+      "poster": "assets/poster-kkachilhan-jaeseok-2013-jeongmiso.jpg",
+      "price": 0,
+      "producer": "조은컴퍼니",
+      "runtime": "",
+      "subGenre": [
+        "small"
+      ],
+      "subtitle": "가족음악극",
+      "title": "까칠한 재석이가 사라졌다",
+      "type": "뮤지컬",
+      "venue": "대학로 설치극장 정미소",
+      "year": 2013
+    },
+    {
+      "cast": [
+        "이승훈",
+        "강지은",
+        "계미경",
+        "이원재",
+        "이호열",
+        "김은우",
+        "김동원",
+        "조지승"
+      ],
+      "date": "2015.11.27 ~ 2015.12.13",
+      "desc": "자신을 사람으로 환생시켜줄 왕자를 찾아 떠나는 여인과 그녀를 흠모하는 남자의 이야기가 교차하는 연극.",
+      "genre": "drama",
+      "grade": "",
+      "id": "baekjo-ui-hosu-2015-areumdaun",
+      "long": "박근형 작·연출, 극단 골목길의 신작으로 대학로 아름다운극장의 '연극 판(板) 벌리다' 프로젝트 중 하나로 무대에 올랐다. 어릴 적부터 발레 '백조의 호수'를 듣고 자란 여인과 이 여인을 흠모해 '백조'라 부르는 남자의 이야기가 교차되며 진행된다. 백조라 불리는 여인은 자신을 사람으로 환생시켜줄 왕자를 찾아 미지의 여행을 떠나지만, 두 사람은 왕자를 찾지 못하고 지쳐간다.",
+      "poster": "assets/poster-baekjo-ui-hosu-2015-areumdaun.jpg",
+      "price": 0,
+      "producer": "극단 골목길",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "",
+      "title": "백조의 호수",
+      "type": "연극",
+      "venue": "대학로 아름다운극장",
+      "year": 2015
+    },
+    {
+      "cast": [
+        "강애심",
+        "김현",
+        "이주영",
+        "임영준",
+        "이진경",
+        "권일",
+        "박상훈"
+      ],
+      "date": "2015.11.19 ~ 2015.12.06",
+      "desc": "인간의 탐욕을 불로 상징화해, 탐욕으로 비극에 내몰리는 인간과 세상을 드러내는 연극.",
+      "genre": "drama",
+      "grade": "",
+      "id": "yukssangdungi-2015-dongsung",
+      "long": "하수민 작·연출, 창작집단 즉각반응의 작품으로 2009년 서울의 한 빌딩 망루에서 타올랐던 불을 모티브로 만들어졌다. 인간의 탐욕을 불로 상징화하여 연극만이 보여줄 수 있는 상상으로 표현했으며, 탐욕으로 인해 비극으로 내몰리는 인간과 세상을 가감 없이 드러내 동시대적 질문을 던진다. 2014년 서강대 메리홀 소극장 초연에 이어 2015년 동숭아트센터 꼭두소극장에서 공연됐다.",
+      "poster": "assets/poster-yukssangdungi-2015-dongsung.jpg",
+      "price": 0,
+      "producer": "즉각반응",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original"
+      ],
+      "subtitle": "인간성 탐욕극",
+      "title": "육쌍둥이",
+      "type": "연극",
+      "venue": "동숭아트센터 꼭두소극장",
+      "year": 2015
+    },
+    {
+      "cast": [
+        "송용진",
+        "김도현",
+        "정문성",
+        "최유하",
+        "최주리",
+        "이남희",
+        "조남희",
+        "이우종",
+        "김기수",
+        "김두희",
+        "안은진"
+      ],
+      "date": "2016.09.06 ~ 2016.10.30",
+      "desc": "사진을 찍지 못하게 된 남편 태민과 아내 여름을 중심으로 다섯 사람이 엮어 가는 일상을 그린 감성 연극.",
+      "genre": "romance",
+      "grade": "",
+      "id": "hello-summer-2016-uniplex2",
+      "long": "나카타니 마유미의 작품을 원안으로 한 연극으로, 알앤디웍스의 첫 창작 연극이다. 유명 사진작가였지만 1년 전부터 사진을 찍을 수 없게 된 남편 태민과 그런 태민을 걱정하며 잔소리를 늘어놓는 아내 여름, 두 사람을 살뜰히 챙기는 조지, 태민의 조수 동욱, 배우 지망생 란까지 다섯 사람이 한 공간에서 소소한 일상을 이어 간다. 잔잔한 일상 속에 극적 반전이 숨어 있는 작품으로, 2016년 9월 6일부터 10월 30일까지 대학로 유니플렉스 2관에서 초연됐다.",
+      "poster": "assets/poster-hello-summer-2016-uniplex2.jpg",
+      "price": 0,
+      "producer": "알앤디웍스",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "healing",
+        "family"
+      ],
+      "subtitle": "THIS TIME IT'S REAL",
+      "title": "안녕, 여름",
+      "type": "연극",
+      "venue": "대학로 유니플렉스 2관",
+      "year": 2016
+    },
+    {
+      "cast": [
+        "최재웅",
+        "윤박",
+        "최유송",
+        "이윤지",
+        "이명행",
+        "서현우",
+        "유지안"
+      ],
+      "date": "2017.07.11 ~ 2017.09.10",
+      "desc": "아버지의 유산 상속을 둘러싼 갈등 속에서 부모 세대의 숨은 진실을 마주하는 1인 2역 연극.",
+      "genre": "drama",
+      "grade": "",
+      "id": "three-days-of-rain-2017-artone2",
+      "long": "미국 극작가 리차드 그린버그의 작품으로, 오만석이 각색·연출한 아시아 초연 공연이다. 유명 건축가였던 아버지가 가장 값비싼 건축물을 친구의 아들 핍에게 유산으로 남기자, 워커와 핍은 상속 문제로 갈등하다 우연히 발견한 일기장을 통해 부모 세대의 삶을 들여다보게 된다. 1995년과 1960년대 두 시대를 오가며 배우들이 1인 2역을 맡는 구성이 특징이다. 2017년 7월 11일부터 9월 10일까지 대학로 아트원씨어터 2관에서 공연됐다.",
+      "poster": "assets/poster-three-days-of-rain-2017-artone2.jpg",
+      "price": 0,
+      "producer": "",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "licensed",
+        "family",
+        "modern"
+      ],
+      "subtitle": "THREE DAYS OF RAIN",
+      "title": "3일간의 비",
+      "type": "연극",
+      "venue": "대학로 아트원씨어터 2관",
+      "year": 2017
+    },
+    {
+      "cast": [
+        "방진의",
+        "이경미",
+        "이도엽",
+        "지현준"
+      ],
+      "date": "2017.07.25 ~ 2017.08.27",
+      "desc": "오디션장에서 연출가와 여배우 사이에 벌어지는 미묘한 권력 게임을 코믹하고 에로틱하게 그린 2인극.",
+      "genre": "drama",
+      "grade": "",
+      "id": "venus-in-fur-2017-space111",
+      "long": "데이비드 아이브스가 자허마조흐의 1870년 소설 '모피를 입은 비너스'를 각색한 2인극으로, 김민정 연출의 한국 초연이다. 소설을 각색해 연극을 준비 중인 연출자 토마스 앞에 오디션을 보겠다며 여배우 벤다가 다짜고짜 찾아오고, 대본을 읽어 갈수록 두 사람의 권력 관계가 뒤집히기 시작한다. 2010년 오프브로드웨이를 거쳐 2011년 브로드웨이에 올랐던 작품이다. 2017년 7월 25일부터 8월 27일까지 두산아트센터 Space111에서 공연됐다.",
+      "poster": "assets/poster-venus-in-fur-2017-space111.jpg",
+      "price": 45000,
+      "producer": "달 컴퍼니",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "licensed",
+        "blackcomedy"
+      ],
+      "subtitle": "VENUS IN FUR",
+      "title": "비너스 인 퍼",
+      "type": "연극",
+      "venue": "두산아트센터 Space111",
+      "year": 2017
+    },
+    {
+      "cast": [
+        "주종혁",
+        "주민진",
+        "강승호",
+        "고영빈",
+        "오민석",
+        "양승리",
+        "김나미",
+        "진소연",
+        "윤광희",
+        "김주일"
+      ],
+      "date": "2018.04.20 ~ 2018.07.01",
+      "desc": "타인의 불행을 우연으로 가장해 죽음에 이르게 하는 시나리오를 쓰는 남자의 이야기를 그린 스릴러 연극.",
+      "genre": "thriller",
+      "grade": "",
+      "id": "consultant-2018-tom2",
+      "long": "임성순 작가의 세계문학상 대상 수상 소설을 문삼화가 연출한 연극이다. 작가를 꿈꿨지만 타인의 불행을 우연으로 계획하고 가장시켜 죽음에 이르게 하는 시나리오를 쓰는 J와, 이를 의뢰하는 회사의 미스터리한 인물 M, 그리고 J의 매니저의 이야기를 통해 자본주의 사회의 부조리와 익명성을 미스터리 형식으로 풀어낸다. 원작에는 없는 인물 M이 등장하고 결말도 원작과 다르게 맺는다. 2018년 4월 20일부터 7월 1일까지 대학로 TOM 2관에서 공연됐다.",
+      "poster": "assets/poster-consultant-2018-tom2.jpg",
+      "price": 0,
+      "producer": "아크컴퍼니",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original",
+        "mystery",
+        "crime"
+      ],
+      "subtitle": "완벽한 죽음을 설계하다",
+      "title": "컨설턴트",
+      "type": "연극",
+      "venue": "대학로 TOM 2관",
+      "year": 2018
     }
   ],
   "subGenres": [

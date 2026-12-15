@@ -12208,5 +12208,101 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-something-rotten-2020-3.jpg"
    }
   ]
+ },
+ "dambae-gage-agassi-2012": {
+  "gallery": [
+   {
+    "caption": "담배가게 세트 옆에서 기타를 치며 노래하는 송창식 역 배우",
+    "src": "assets/gallery-dambae-gage-agassi-2012-1.jpg"
+   },
+   {
+    "caption": "담배가게와 만화방 세트 사이에서 연기하는 예가람 역 배우",
+    "src": "assets/gallery-dambae-gage-agassi-2012-2.jpg"
+   },
+   {
+    "caption": "만화방 책장 앞 소파에 나란히 앉은 송창식과 예가람 역 배우",
+    "src": "assets/gallery-dambae-gage-agassi-2012-3.jpg"
+   }
+  ]
+ },
+ "man-typing-2026": {
+  "gallery": [
+   {
+    "caption": "책장과 칠판, 책상이 놓인 1983년 글짓기 학원 무대 세트",
+    "src": "assets/gallery-man-typing-2026-1.jpg"
+   },
+   {
+    "caption": "커튼콜에서 학원 세트 앞에 서서 인사하는 세 배우",
+    "src": "assets/gallery-man-typing-2026-2.jpg"
+   },
+   {
+    "caption": "군복 차림 인물들이 학원 무대 앞에 줄지어 선 장면",
+    "src": "assets/gallery-man-typing-2026-3.jpg"
+   }
+  ]
+ },
+ "tomorrow-morning-2025": {
+  "gallery": [
+   {
+    "caption": "푸른 조명 아래 두 커플이 나란히 서서 노래하는 무대 장면",
+    "src": "assets/gallery-tomorrow-morning-2025-1.jpg"
+   },
+   {
+    "caption": "침대 옆에서 여행 가방을 사이에 두고 마주 앉은 젊은 커플",
+    "src": "assets/gallery-tomorrow-morning-2025-2.jpg"
+   },
+   {
+    "caption": "커튼을 배경으로 마주 서서 대화하는 중년 부부",
+    "src": "assets/gallery-tomorrow-morning-2025-3.jpg"
+   }
+  ]
+ },
+ "hidden-puzzle-2026": {
+  "gallery": [
+   {
+    "caption": "어두운 저택 무대에서 다섯 인물이 서로를 경계하며 서 있는 장면이에요.",
+    "src": "assets/gallery-hidden-puzzle-2026-1.jpg"
+   },
+   {
+    "caption": "컬러 조명 아래 다섯 배우가 손으로 프레임을 만들며 관객을 향해 포즈를 취해요.",
+    "src": "assets/gallery-hidden-puzzle-2026-2.jpg"
+   },
+   {
+    "caption": "검은 셔츠의 남자와 가죽 재킷의 남자가 마주 서서 팽팽하게 대치하는 장면이에요.",
+    "src": "assets/gallery-hidden-puzzle-2026-3.jpg"
+   }
+  ]
+ },
+ "melo-setback-2026": {
+  "gallery": [
+   {
+    "caption": "노란 문이 있는 무대에서 네 배우가 손하트를 만들며 웃는 공연 모습이에요.",
+    "src": "assets/gallery-melo-setback-2026-1.jpg"
+   },
+   {
+    "caption": "공연을 마친 배우들이 노란 문 세트 앞에서 손하트를 만들며 인사해요.",
+    "src": "assets/gallery-melo-setback-2026-2.jpg"
+   },
+   {
+    "caption": "객석에서 바라본 무대 전경이에요. 한 배우가 앞에 서고 세 배우가 나란히 앉아 있어요.",
+    "src": "assets/gallery-melo-setback-2026-3.jpg"
+   }
+  ]
+ },
+ "oh-my-god-2026": {
+  "gallery": [
+   {
+    "caption": "2024년 공연 커튼콜에서 빨간 드레스의 배우와 방호복 차림 배우가 손하트를 만들어요.",
+    "src": "assets/gallery-oh-my-god-2026-1.jpg"
+   },
+   {
+    "caption": "2024년 공연 커튼콜에서 세 배우가 '오마이갓' 팻말을 들고 손하트를 이어요.",
+    "src": "assets/gallery-oh-my-god-2026-2.jpg"
+   },
+   {
+    "caption": "2024년 공연 커튼콜에서 방호복 차림 배우가 머리 위로 큰 하트를 만들어요.",
+    "src": "assets/gallery-oh-my-god-2026-3.jpg"
+   }
+  ]
  }
 };

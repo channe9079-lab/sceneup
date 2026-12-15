@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612156500';
+  const SCENEUP_BUILD = '202612156600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -1388,6 +1388,30 @@
     }
     return `member:${h1.toString(36)}-${h2.toString(36)}`;
   };
+  // 이메일 원문을 키로 쓰던 회원별 저장소(지갑·취향·숨긴 알림·로그인 실패·
+  // 오디션 맞춤 조건)도 같은 해시 키로 옮깁니다. 읽을 때 예전 원문 키를
+  // 전부 해시 키로 옮기고 지워, 로그아웃 뒤 localStorage와 관리자
+  // 내보내기 파일에 이메일이 남지 않게 합니다.
+  function emailKeyedStore(name) {
+    const all = storage.get(name, {});
+    if (!all || typeof all !== 'object' || Array.isArray(all)) return {};
+    let changed = false;
+    Object.keys(all).forEach(key => {
+      if (!key.includes('@')) return;
+      const hashed = memberOwnerKey(key);
+      const legacy = all[key];
+      delete all[key];
+      changed = true;
+      if (!(hashed in all)) { all[hashed] = legacy; return; }
+      if (Array.isArray(legacy) && Array.isArray(all[hashed])) {
+        all[hashed] = [...new Set([...legacy, ...all[hashed]])];
+      } else if (legacy && typeof legacy === 'object' && all[hashed] && typeof all[hashed] === 'object') {
+        all[hashed] = {...legacy, ...all[hashed]};
+      }
+    });
+    if (changed) storage.set(name, all);
+    return all;
+  }
   const personalOwnerKey = () => {
     const email = String(getUser()?.email || '').trim().toLowerCase();
     return email ? memberOwnerKey(email) : null;
@@ -1515,40 +1539,30 @@
     byOwner[owner] = emptyPersonalRecords();
     storage.set('personalByOwner', byOwner);
 
-    const tastes = storage.get('tastes', {});
-    if (tastes && typeof tastes === 'object') {
-      delete tastes[normalizedEmail];
-      storage.set('tastes', tastes);
-    }
-    const allWallets = storage.get('wallets', {});
-    if (allWallets && typeof allWallets === 'object') {
-      allWallets[normalizedEmail] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0, rewardedReviewShows:[], reviewRewardDay:'', reviewRewardCount:0};
-      storage.set('wallets', allWallets);
-    }
+    const tastes = emailKeyedStore('tastes');
+    delete tastes[owner];
+    storage.set('tastes', tastes);
+    const allWallets = emailKeyedStore('wallets');
+    allWallets[owner] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0, rewardedReviewShows:[], reviewRewardDay:'', reviewRewardCount:0};
+    storage.set('wallets', allWallets);
     const searches = storage.get('recentSearchesByOwner', {});
     if (searches && typeof searches === 'object') {
       delete searches[owner];
       delete searches[`member:${normalizedEmail}`]; // 예전 원문 키도 함께
       storage.set('recentSearchesByOwner', searches);
     }
-    const hiddenNotifications = storage.get('hiddenNotifications', {});
-    if (hiddenNotifications && typeof hiddenNotifications === 'object') {
-      delete hiddenNotifications[normalizedEmail];
-      storage.set('hiddenNotifications', hiddenNotifications);
-    }
+    const hiddenNotifications = emailKeyedStore('hiddenNotifications');
+    delete hiddenNotifications[owner];
+    storage.set('hiddenNotifications', hiddenNotifications);
     const localNotifications = storage.get('notifications', []);
     if (Array.isArray(localNotifications)) {
       storage.set('notifications', localNotifications.filter(n =>
         String(n?.targetId || '').trim().toLowerCase() !== normalizedEmail));
     }
     // 같은 이메일로 다시 가입해도 이전 오디션 맞춤 조건을 물려받지 않습니다.
-    const auditionFilters = storage.get('auditionMatchFilters', {});
-    if (auditionFilters && typeof auditionFilters === 'object' && !Array.isArray(auditionFilters)) {
-      Object.keys(auditionFilters).forEach(key => {
-        if (String(key).trim().toLowerCase() === normalizedEmail) delete auditionFilters[key];
-      });
-      storage.set('auditionMatchFilters', auditionFilters);
-    }
+    const auditionFilters = emailKeyedStore('auditionMatchFilters');
+    delete auditionFilters[owner];
+    storage.set('auditionMatchFilters', auditionFilters);
     const localCustomActors = storage.get('customActors', []);
     if (Array.isArray(localCustomActors)) {
       storage.set('customActors', localCustomActors.filter(a =>
@@ -1614,21 +1628,21 @@
         storage.set(storeKey, all);
       }
     };
-    dropKey('wallets', normalized);
+    dropKey('wallets', memberOwnerKey(normalized));
+    dropKey('wallets', normalized); // 예전 원문 키도 함께
+    dropKey('tastes', memberOwnerKey(normalized));
     dropKey('tastes', normalized);
     dropKey('recentSearchesByOwner', memberOwnerKey(normalized));
     dropKey('recentSearchesByOwner', `member:${normalized}`); // 예전 원문 키도 함께
+    dropKey('hiddenNotifications', memberOwnerKey(normalized));
     dropKey('hiddenNotifications', normalized);
+    dropKey('loginFails', memberOwnerKey(normalized));
     dropKey('loginFails', normalized);
     // 오디션 맞춤 조건(성별·나이대·지역·키워드)도 이메일별로 저장되므로
     // 탈퇴 시 함께 지웁니다. 저장 키의 대소문자가 다를 수 있어 모두 대조합니다.
-    const auditionFilters = storage.get('auditionMatchFilters', {});
-    if (auditionFilters && typeof auditionFilters === 'object' && !Array.isArray(auditionFilters)) {
-      Object.keys(auditionFilters).forEach(key => {
-        if (String(key).trim().toLowerCase() === normalized) delete auditionFilters[key];
-      });
-      storage.set('auditionMatchFilters', auditionFilters);
-    }
+    const auditionFilters = emailKeyedStore('auditionMatchFilters');
+    delete auditionFilters[memberOwnerKey(normalized)];
+    storage.set('auditionMatchFilters', auditionFilters);
     if (id) dropKey('dbMigrated', id);
     const dropRows = (storeKey, match) => {
       const rows = storage.get(storeKey, []);
@@ -1693,17 +1707,17 @@
   }
   const workStatusLabel = work => ({current:work.isMovie ? '상영 중' : '공연 중', upcoming:work.isMovie ? '개봉 예정' : '공연 예정', ended:work.isMovie ? '상영 종료' : '공연 종료'}[workStatus(work)]);
   // 포인트·쿠폰은 가입 시 지급하지 않고, 예매·후기 같은 활동으로만 쌓입니다.
-  const wallets = () => { const w = storage.get('wallets', {});
-    return (w && typeof w === 'object' && !Array.isArray(w)) ? w : {}; };
+  const wallets = () => emailKeyedStore('wallets');
   function getWallet(email = getUser()?.email) {
     storage.remove('points'); storage.remove('coupons'); // 과거 가입 지급분으로 보이는 전역 값 정리
     if (!email) return {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0, rewardedReviewShows:[], reviewRewardDay:'', reviewRewardCount:0};
     const all = wallets();
-    if (!all[email]) {
-      all[email] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0, rewardedReviewShows:[], reviewRewardDay:'', reviewRewardCount:0};
+    const owner = memberOwnerKey(email);
+    if (!all[owner]) {
+      all[owner] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0, rewardedReviewShows:[], reviewRewardDay:'', reviewRewardCount:0};
       storage.set('wallets', all);
     }
-    const wallet = all[email];
+    const wallet = all[owner];
     wallet.points = Number(wallet.points) || 0;
     wallet.coupons = Array.isArray(wallet.coupons) ? wallet.coupons : [];
     wallet.rewardedReservations = Array.isArray(wallet.rewardedReservations) ? wallet.rewardedReservations : [];
@@ -1715,7 +1729,7 @@
   }
   function saveWallet(wallet, email = getUser()?.email) {
     if (!email) return;
-    const all = wallets(); all[email] = wallet; storage.set('wallets', all);
+    const all = wallets(); all[memberOwnerKey(email)] = wallet; storage.set('wallets', all);
     if (dbLoggedIn() && email === getUser()?.email) {
       dbPush(DB.updateProfile(dbUserId(), {points: Number(wallet.points) || 0, coupons: wallet.coupons || []}));
     }
@@ -3317,15 +3331,15 @@
     </div>`;
 
   // ---------- 취향 선택 · 분석 · 추천 ----------
-  const tastesAll = () => { const t = storage.get('tastes', {});
-    return (t && typeof t === 'object' && !Array.isArray(t)) ? t : {}; };
-  const getTaste = (email = getUser()?.email) => (email && tastesAll()[email]) || null;
+  const tastesAll = () => emailKeyedStore('tastes');
+  const getTaste = (email = getUser()?.email) => (email && tastesAll()[memberOwnerKey(email)]) || null;
   function saveTaste(taste, email = getUser()?.email) {
     if (!email) return;
     const all = tastesAll();
-    all[email] = { works: [], genres: [], actors: [], ...taste, updatedAt: new Date().toISOString() };
+    const owner = memberOwnerKey(email);
+    all[owner] = { works: [], genres: [], actors: [], ...taste, updatedAt: new Date().toISOString() };
     storage.set('tastes', all);
-    if (dbLoggedIn() && email === getUser()?.email) dbPush(DB.saveTaste(dbUserId(), all[email]));
+    if (dbLoggedIn() && email === getUser()?.email) dbPush(DB.saveTaste(dbUserId(), all[owner]));
   }
   const castingNames = work => {
     const extra = (window.SCENEUP_SHOW_INFO || {})[work.id] || {};
@@ -3695,12 +3709,13 @@
   // 내가 지운 알림: 개인 알림은 DB 행을 지우고, 전체 발송분은 나에게만 숨깁니다.
   const hiddenNotificationIds = () => {
     const email = getUser()?.email; if (!email) return new Set();
-    return new Set(storage.get('hiddenNotifications', {})[email] || []);
+    return new Set(emailKeyedStore('hiddenNotifications')[memberOwnerKey(email)] || []);
   };
   function hideNotificationForMe(id) {
     const email = getUser()?.email; if (!email) return;
-    const all = storage.get('hiddenNotifications', {});
-    all[email] = [...new Set([...(all[email] || []), id])];
+    const all = emailKeyedStore('hiddenNotifications');
+    const owner = memberOwnerKey(email);
+    all[owner] = [...new Set([...(all[owner] || []), id])];
     storage.set('hiddenNotifications', all);
   }
   function deleteMyNotification(id) {
@@ -5674,21 +5689,23 @@
   // 로그인 실패 반복 제한: 같은 이메일로 5회 실패하면 이 브라우저에서 5분간 잠급니다.
   const LOGIN_FAIL_LIMIT = 5, LOGIN_LOCK_MS = 5 * 60 * 1000;
   function loginLockRemaining(email) {
-    const rec = storage.get('loginFails', {})[email];
+    const rec = emailKeyedStore('loginFails')[memberOwnerKey(email)];
     if (!rec || rec.count < LOGIN_FAIL_LIMIT) return 0;
     return Math.max(0, rec.lockedUntil - Date.now());
   }
   function recordLoginFail(email) {
-    const all = storage.get('loginFails', {});
-    const rec = all[email] || {count: 0, lockedUntil: 0};
+    const all = emailKeyedStore('loginFails');
+    const owner = memberOwnerKey(email);
+    const rec = all[owner] || {count: 0, lockedUntil: 0};
     rec.count += 1;
     if (rec.count >= LOGIN_FAIL_LIMIT) rec.lockedUntil = Date.now() + LOGIN_LOCK_MS;
-    all[email] = rec; storage.set('loginFails', all);
+    all[owner] = rec; storage.set('loginFails', all);
     return rec;
   }
   function clearLoginFails(email) {
-    const all = storage.get('loginFails', {});
-    if (all[email]) { delete all[email]; storage.set('loginFails', all); }
+    const all = emailKeyedStore('loginFails');
+    const owner = memberOwnerKey(email);
+    if (all[owner]) { delete all[owner]; storage.set('loginFails', all); }
   }
   // 비밀번호 변경·회원 탈퇴처럼 현재 비밀번호를 다시 확인하는 곳도 로그인 실패
   // 제한을 함께 씁니다. 로그인된 기기를 잠깐 잡은 사람이 현재 비밀번호를
@@ -14156,15 +14173,15 @@ ${parts}
     const email = user?.email || '';
     if (auditionFilterLoadedFor === email) return;
     auditionFilterLoadedFor = email;
-    const saved = storage.get('auditionMatchFilters', {})[email];
+    const saved = email ? emailKeyedStore('auditionMatchFilters')[memberOwnerKey(email)] : null;
     auditionMatchFilter = saved && typeof saved === 'object'
       ? {...auditionFilterBlank(), ...saved} : auditionFilterDefaults(user);
   }
   function saveAuditionMatchFilter() {
     const email = getUser()?.email;
     if (!email) return;
-    const all = storage.get('auditionMatchFilters', {});
-    all[email] = {...auditionMatchFilter};
+    const all = emailKeyedStore('auditionMatchFilters');
+    all[memberOwnerKey(email)] = {...auditionMatchFilter};
     storage.set('auditionMatchFilters', all);
   }
   const auditionFilterHasCondition = f => !!(f.gender || f.age || f.field
@@ -30302,7 +30319,7 @@ function aiCurrentAnswer(raw, q) {
     if (tasteRow) {
       anySuccess = true;
       const all = tastesAll();
-      all[email] = {
+      all[memberOwnerKey(email)] = {
         works: tasteRow.works || [], genres: tasteRow.genres || [],
         actors: tasteRow.actors || [], onboarded: true
       };
@@ -30405,7 +30422,7 @@ function aiCurrentAnswer(raw, q) {
       } else {
         wallet.points = dbPoints;
         wallet.coupons = dbCoupons;
-        const all = wallets(); all[email] = wallet; storage.set('wallets', all);
+        const all = wallets(); all[memberOwnerKey(email)] = wallet; storage.set('wallets', all);
       }
     }
 
