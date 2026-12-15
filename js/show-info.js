@@ -473,7 +473,7 @@ window.SCENEUP_SHOW_INFO = {
   "producer": "에스앤코(S&CO), LW Entertainment",
   "schedule": "평일 오후 7시 30분, 토요일 오후 2시/7시, 일요일 오후 3시 (월 공연 없음)",
   "synopsis": "파리 오페라하우스의 지하에 숨어 사는 천재 음악가 유령은 젊은 소프라노 크리스틴의 재능을 알아보고 몰래 그녀의 스승이 된다. 크리스틴이 프리마돈나로 떠오르고 어린 시절 친구 라울과 다시 만나 사랑에 빠지자, 유령의 집착은 점점 위험한 방향으로 치닫는다. 가면 뒤에 얼굴을 숨긴 유령과 크리스틴, 라울 세 사람의 엇갈린 마음이 오페라하우스를 뒤흔드는 비극으로 이어진다.",
-  "ticketOpen": "2027년 2월 6일 이후 공연분 오픈 일정 미발표 (2026년 12월 5일 기준)",
+  "ticketOpen": "마지막 티켓 오픈 12월 24일(목) 오후 2시 (NOL 티켓·예스24·메타클럽·클립서비스), 대상 공연 2027년 2월 6일~28일, 뉴스레터 구독자 선예매 12월 23일 오후 3시~24일 오전 9시",
   "ticketPickup": "현장 키오스크에서 수령 가능",
   "venueAddress": "서울특별시 용산구 이태원로 294 블루스퀘어(한남동)"
  },
@@ -3012,7 +3012,8 @@ window.SCENEUP_SHOW_INFO = {
   "gallery": [{"src": "assets/gallery-killing-story-1.jpg", "caption": "안락사의 방에서 세 인물이 대치하는 공연 장면"}, {"src": "assets/gallery-killing-story-2.jpg", "caption": "소파에 누운 마돈나와 그 곁에 선 안락사의 공연 장면"}, {"src": "assets/gallery-killing-story-3.jpg", "caption": "분홍 소파 앞 무대에서 관객과 마주한 세 배우의 공연 모습"}]
  },
  "seaside-diary-2026": {
-  "gallery": [{"src": "assets/gallery-seaside-diary-2026-1.jpg", "caption": "옛집 마루에 모인 네 자매의 스틸 (2025년 시즌)"}, {"src": "assets/gallery-seaside-diary-2026-2.jpg", "caption": "꽃잎이 흩날리는 무대에서 자전거를 타는 두 학생의 공연 장면 (2025년 시즌)"}, {"src": "assets/gallery-seaside-diary-2026-3.jpg", "caption": "창가에 앉아 옆을 바라보는 장녀 사치의 스틸 (2025년 시즌)"}]
+  "gallery": [{"src": "assets/gallery-seaside-diary-2026-1.jpg", "caption": "옛집 마루에 모인 네 자매의 스틸 (2025년 시즌)"}, {"src": "assets/gallery-seaside-diary-2026-2.jpg", "caption": "꽃잎이 흩날리는 무대에서 자전거를 타는 두 학생의 공연 장면 (2025년 시즌)"}, {"src": "assets/gallery-seaside-diary-2026-3.jpg", "caption": "창가에 앉아 옆을 바라보는 장녀 사치의 스틸 (2025년 시즌)"}],
+  "ticketOpen": "2차 티켓 오픈(일정 변경 재안내) 예술의전당 유료회원 선예매 12월 15일(화) 오후 1시(예술의전당 단독), 일반예매 12월 16일(수) 오후 1시(예술의전당·NOL 동시), 오픈 회차 2027년 1월 5일~24일"
  },
  "hanbbeom-sai": {
   "gallery": [{"src": "assets/gallery-hanbbeom-sai-1.jpg", "caption": "청록색 복도 세트에서 정장 차림 남녀와 분홍 모자를 쓴 여자가 마주 보는 장면"}, {"src": "assets/gallery-hanbbeom-sai-2.jpg", "caption": "남자 배우가 현관문을 열고 장바구니를 든 채 복도를 살피는 장면"}, {"src": "assets/gallery-hanbbeom-sai-3.jpg", "caption": "다섯 배우가 복도 세트 앞에 나란히 서서 관객에게 인사하는 커튼콜 장면"}]
@@ -3985,5 +3986,29 @@ window.SCENEUP_SHOW_INFO = {
  },
  "presidents-barber-2004": {
   "gallery": [{"src": "assets/gallery-presidents-barber-2004-1.jpg", "caption": "이발사가 이발소에 앉은 손님의 머리를 다듬는 장면."}, {"src": "assets/gallery-presidents-barber-2004-2.jpg", "caption": "이발사가 앉아 있는 남자의 어깨를 솔로 털어주는 장면."}, {"src": "assets/gallery-presidents-barber-2004-3.jpg", "caption": "정장을 입은 이발사가 큰 초상화 앞에 서 있는 장면."}]
+ },
+ "nowhere-hide-1999": {
+  "gallery": [{"src": "assets/gallery-nowhere-hide-1999-1.jpg", "caption": "빗속에서 얼굴에 상처를 입은 남자가 카메라 쪽을 바라보는 클로즈업 장면."}, {"src": "assets/gallery-nowhere-hide-1999-2.jpg", "caption": "실내 문 앞에서 여러 남자가 긴장한 표정으로 서 있는 장면."}, {"src": "assets/gallery-nowhere-hide-1999-3.jpg", "caption": "비 오는 건물 계단에서 여러 남자가 뒤엉켜 싸우고 한 명이 쓰러져 있는 장면."}]
+ },
+ "green-fish-1997": {
+  "gallery": [{"src": "assets/gallery-green-fish-1997-1.jpg", "caption": "남자가 벽에 붙은 작은 거울 속 자기 얼굴을 바라보는 장면."}, {"src": "assets/gallery-green-fish-1997-2.jpg", "caption": "라운지 소파에 앉은 남자의 턱을 정장 차림의 남자가 손으로 잡고 있는 장면."}, {"src": "assets/gallery-green-fish-1997-3.jpg", "caption": "기차 좌석에 나란히 앉은 남녀가 웃으며 종이를 보고 있는 장면."}]
+ },
+ "bungee-2001": {
+  "gallery": [{"src": "assets/gallery-bungee-2001-1.jpg", "caption": "책을 든 여자와 우산을 든 남자가 서로를 마주 보는 장면."}, {"src": "assets/gallery-bungee-2001-2.jpg", "caption": "노을 진 바닷가 나무 사이에서 남자와 여자가 마주 서서 춤추는 실루엣."}, {"src": "assets/gallery-bungee-2001-3.jpg", "caption": "교복을 입은 학생들이 앉아 있는 교실에서 남자가 뒤돌아 서 있는 장면."}]
+ },
+ "waikiki-2001": {
+  "gallery": [{"src": "assets/gallery-waikiki-2001-1.jpg", "caption": "네온사인이 켜진 무대에서 기타와 드럼, 키보드를 연주하는 남자들."}, {"src": "assets/gallery-waikiki-2001-2.jpg", "caption": "마이크 앞에 선 남자들의 옆모습을 가까이 담은 장면."}, {"src": "assets/gallery-waikiki-2001-3.jpg", "caption": "자갈밭에 앉아 서로를 마주 보는 남자와 여자."}]
+ },
+ "pink-truck-2026": {
+  "gallery": [{"src": "assets/gallery-pink-truck-2026-1.jpg", "caption": "핑크 트럭 앞에서 미지수의 팔을 붙잡는 방정식."}, {"src": "assets/gallery-pink-truck-2026-2.jpg", "caption": "보랏빛 조명 아래 춤추는 여자를 세 남자가 지켜보는 장면."}, {"src": "assets/gallery-pink-truck-2026-3.jpg", "caption": "보랏빛 조명 속에서 가슴에 손을 얹은 여자와 굳은 표정의 남자."}]
+ },
+ "the-return-2026": {
+  "gallery": [{"src": "assets/gallery-the-return-2026-1.jpg", "caption": "메뉴판이 붙은 식당 벽 앞에서 옆을 바라보는 식당 주인."}, {"src": "assets/gallery-the-return-2026-2.jpg", "caption": "막걸리잔을 든 할머니와 청년이 놀란 표정으로 마주한 장면."}, {"src": "assets/gallery-the-return-2026-3.jpg", "caption": "식당 세트 앞에 일곱 배우가 나란히 서서 인사하는 장면."}]
+ },
+ "happy-time-2006": {
+  "gallery": [{"src": "assets/gallery-happy-time-2006-1.jpg", "caption": "성당 의자에 앉은 수녀를 유정이 곁에서 위로하는 장면."}, {"src": "assets/gallery-happy-time-2006-2.jpg", "caption": "눈 내리는 교도소 마당에서 고개를 숙인 채 걷는 유정."}, {"src": "assets/gallery-happy-time-2006-3.jpg", "caption": "흰 옷에 장미 코르사주를 단 윤수와 굳은 표정의 유정이 나란히 선 장면."}]
+ },
+ "secret-reunion-2010": {
+  "gallery": [{"src": "assets/gallery-secret-reunion-2010-1.jpg", "caption": "소파에 마주 앉아 술상을 두고 이야기하는 한규와 지원."}, {"src": "assets/gallery-secret-reunion-2010-2.jpg", "caption": "정장 차림의 한규와 지원이 야외에서 긴장감 있게 마주 보는 장면."}, {"src": "assets/gallery-secret-reunion-2010-3.jpg", "caption": "푸른 논밭에 떨어져 앉아 각자 도시락을 먹는 지원과 한규."}]
  }
 };

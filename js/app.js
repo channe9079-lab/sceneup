@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612151300';
+  const SCENEUP_BUILD = '202612151400';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -4692,7 +4692,11 @@
     if (isActorUser(user) || isAdminUser(user)) nav.splice(4, 0, ['audition','Audition','audition.html']);
     return `<header class="site-header">
       <a class="logo" href="index.html">scene <span>up</span></a>
-      <nav class="main-nav" id="mainNav">${nav.map(([id,label,href])=>`<a class="${page===id?'active':''}" href="${href}">${label}</a>`).join('')}<a class="nav-register ${page==='register'?'active':''}" href="register.html">＋ 배우 등록하기</a></nav>
+      <div class="nav-scroll" id="navScroll">
+        <button type="button" class="nav-arrow nav-arrow-left" data-nav-scroll="-1" aria-label="메뉴 왼쪽으로 보기" hidden>‹</button>
+        <nav class="main-nav" id="mainNav">${nav.map(([id,label,href])=>`<a class="${page===id?'active':''}" href="${href}">${label}</a>`).join('')}<a class="nav-register ${page==='register'?'active':''}" href="register.html">＋ 배우 등록하기</a></nav>
+        <button type="button" class="nav-arrow nav-arrow-right" data-nav-scroll="1" aria-label="메뉴 오른쪽으로 보기" hidden>›</button>
+      </div>
       <div class="header-actions">
         <a class="btn btn-purple btn-small header-register" href="register.html"><span class="hr-full">＋ 배우 등록하기</span><span class="hr-short">＋ 배우 등록</span></a>
         <button class="icon-btn" id="searchOpenBtn" aria-label="검색 열기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="15.9" y1="15.9" x2="21" y2="21"/></svg></button>
@@ -4909,17 +4913,147 @@
   let detailReturnActor = null; // 작품 상세에서 뒤로 갈 배우
   let detailReturnShow = null;  // 배우 상세에서 뒤로 갈 작품
   let currentShowId = null;
-  function openOverlay(id) { $(id)?.classList.add('open'); document.body.style.overflow='hidden'; }
+
+  // ---------- 뒤로가기: 상세·검색·로그인 화면을 브라우저 히스토리에 쌓습니다 ----------
+  // 작품/배우 상세를 열 때마다 히스토리 항목을 하나 쌓아서, 브라우저·휴대폰
+  // 뒤로가기를 누르면 사이트를 나가지 않고 바로 전 화면으로 돌아갑니다.
+  let restoringDetail = false;   // 뒤로/앞으로 복원 중에는 새 항목을 쌓지 않음
+  let initialDetailOpen = false; // 공유 링크로 바로 연 상세는 첫 항목을 교체
+  let openDetailKey = null;
+  const detailOverlayFor = kind =>
+    (kind === 'show' || kind === 'work') ? $('#showOverlay') : $('#actorOverlay');
+  function pushDetailState(kind, id, extra = {}, hash = '') {
+    const key = kind + ':' + id;
+    openDetailKey = key;
+    if (restoringDetail) return;
+    if (initialDetailOpen) {
+      history.replaceState({sceneupDetail:{kind, id, key, ...extra, initial:true}}, '', hash || location.href);
+      return;
+    }
+    const cur = history.state?.sceneupDetail;
+    if (cur?.key === key) return;
+    if (cur) { // 전 화면으로 돌아올 때 보던 위치 그대로
+      const ov = detailOverlayFor(cur.kind);
+      if (ov) history.replaceState({sceneupDetail:{...cur, scroll:ov.scrollTop}}, '', location.href);
+    }
+    history.pushState({sceneupDetail:{kind, id, key, ...extra}}, '', hash || location.href);
+  }
+  function restoreDetail(st) {
+    restoringDetail = true;
+    detailReturnActor = null; detailReturnShow = null;
+    openDetailKey = st.key;
+    try {
+      if (st.kind === 'show') openShow(st.id);
+      else if (st.kind === 'actor') openActorDetail(st.id);
+      else if (st.kind === 'cast') openCastProfile(st.name, st.role, st.workId);
+      else if (st.kind === 'work') openUnregisteredWork(st.params || {title:st.id});
+    } finally { restoringDetail = false; }
+    const ov = detailOverlayFor(st.kind);
+    if (ov) ov.scrollTop = st.scroll || 0;
+  }
+  function openOverlay(id) {
+    const el = $(id); if (!el) return;
+    const wasOpen = el.classList.contains('open');
+    el.classList.add('open'); document.body.style.overflow = 'hidden';
+    // 검색·로그인 창도 뒤로가기로 닫히게 히스토리 항목을 쌓습니다.
+    if (!wasOpen && (id === '#authOverlay' || id === '#searchOverlay')
+        && history.state?.sceneupModal !== el.id) {
+      history.pushState({sceneupModal:el.id}, '', location.href);
+    }
+  }
   function closeOverlays() { $$('.overlay').forEach(o=>o.classList.remove('open')); document.body.style.overflow='';
+    openDetailKey = null;
     if (typeof resetAuthForm === 'function') resetAuthForm(); }
   // 맨 위 오버레이 하나만 닫습니다(약관→가입폼, 인증→상세처럼 아래 화면 유지).
-  function closeOneOverlay(el) {
+  function closeOneOverlayRaw(el) {
     if (!el) return;
     if (el.id === 'tasteOverlay' && typeof el._finish === 'function') { el._finish(false); return; }
     if (el.id === 'authOverlay' || el.id === 'authPromptOverlay') pendingAuthAction = null;
     if (el.id === 'authOverlay' && typeof resetAuthForm === 'function') resetAuthForm();
     el.classList.remove('open');
+    if (el.id === 'showOverlay' || el.id === 'actorOverlay') openDetailKey = null;
     if (!$$('.overlay.open').length) document.body.style.overflow = '';
+  }
+  function closeOneOverlay(el) {
+    if (!el) return;
+    const st = history.state;
+    // 히스토리에 쌓인 화면은 뒤로가기로 닫아 전 화면 복원과 맞춥니다.
+    if (!restoringDetail && st?.sceneupModal === el.id) { history.back(); return; }
+    if (!restoringDetail && st?.sceneupDetail && !st.sceneupDetail.initial &&
+        ((el.id === 'showOverlay' && ['show','work'].includes(st.sceneupDetail.kind)) ||
+         (el.id === 'actorOverlay' && ['actor','cast'].includes(st.sceneupDetail.kind)))) {
+      history.back(); return;
+    }
+    closeOneOverlayRaw(el);
+    // 공유 링크로 바로 연 상세를 닫으면 주소의 상세 해시도 지웁니다.
+    if ((el.id === 'showOverlay' || el.id === 'actorOverlay') && st?.sceneupDetail?.initial) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+  window.addEventListener('popstate', e => {
+    const st = e.state;
+    if (st?.sceneupModal) { // 앞으로가기로 검색 창에 다시 들어온 경우 등
+      if (st.sceneupModal === 'searchOverlay') {
+        renderSearchKeywords(); openOverlay('#searchOverlay');
+        setTimeout(() => $('#searchInput')?.focus(), 50);
+      } else if (st.sceneupModal === 'authOverlay' && !getUser()) {
+        openOverlay('#authOverlay');
+      }
+      return;
+    }
+    ['#authOverlay', '#searchOverlay'].forEach(sel => {
+      const o = $(sel);
+      if (o?.classList.contains('open')) closeOneOverlayRaw(o);
+    });
+    if (st?.sceneupDetail) {
+      const ov = detailOverlayFor(st.sceneupDetail.kind);
+      if (!(openDetailKey === st.sceneupDetail.key && ov?.classList.contains('open'))) {
+        restoreDetail(st.sceneupDetail);
+      }
+      return;
+    }
+    ['#showOverlay', '#actorOverlay'].forEach(sel => {
+      const o = $(sel);
+      if (o?.classList.contains('open')) closeOneOverlayRaw(o);
+    });
+    detailReturnActor = null; detailReturnShow = null;
+    if (page === 'mypage') {
+      const next = st?.sceneupScreen === 'mypage-records' ? 'records' : 'main';
+      if (next !== mypageView) { mypageView = next; renderMypage(); }
+    }
+    if (page === 'community'
+        && ['form','groupForm','groupPostForm'].includes(communityState.view)
+        && st?.sceneupScreen !== 'community-form') {
+      communityState.view = 'list'; renderCommunity();
+    }
+  });
+
+  // ---------- 상단 메뉴: 좁은 창에서 양옆 화살표로 넘겨보기 ----------
+  function initNavScroll() {
+    const wrap = $('#navScroll'); const nav = $('#mainNav');
+    if (!wrap || !nav) return;
+    const leftBtn = $('[data-nav-scroll="-1"]', wrap);
+    const rightBtn = $('[data-nav-scroll="1"]', wrap);
+    const update = () => {
+      const max = nav.scrollWidth - nav.clientWidth;
+      const scrollable = max > 4;
+      if (leftBtn) leftBtn.hidden = !scrollable || nav.scrollLeft <= 4;
+      if (rightBtn) rightBtn.hidden = !scrollable || nav.scrollLeft >= max - 4;
+      wrap.classList.toggle('can-scroll-left', scrollable && nav.scrollLeft > 4);
+      wrap.classList.toggle('can-scroll-right', scrollable && nav.scrollLeft < max - 4);
+    };
+    $$('[data-nav-scroll]', wrap).forEach(btn => btn.addEventListener('click', () => {
+      nav.scrollBy({left:Number(btn.dataset.navScroll) * 220, behavior:'smooth'});
+    }));
+    nav.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    // 지금 보고 있는 메뉴가 잘려 있으면 가운데로 가져옵니다.
+    const active = $('a.active', nav);
+    if (active && nav.scrollWidth > nav.clientWidth + 4) {
+      nav.scrollLeft = Math.max(0, active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2);
+    }
+    update();
+    setTimeout(update, 300); // Audition 메뉴가 뒤늦게 붙는 경우 대비
   }
   function closeTopOverlay() {
     const open = $$('.overlay.open');
@@ -6502,6 +6636,8 @@
   function openCastProfile(name, role, workId) {
     const actor = allActors().find(a => a.name === name);
     if (actor) { openActorDetail(actor.id); return; }
+    pushDetailState('cast', name + '|' + (workId || ''), {name, role, workId},
+      `#cast=${encodeURIComponent(name)}`);
     const works = [...DATA.shows, ...MOVIES].filter(w => castingNames(w).includes(name));
     const mainWork = workById(workId) || works[0];
     const roleOf = w => {
@@ -7240,6 +7376,9 @@
     if (!cleanTitle) return;
     const registeredWork = registeredWorkForActorWork({year, title:cleanTitle, category});
     if (registeredWork) { openShow(registeredWork.id); return; }
+    pushDetailState('work', cleanTitle,
+      {params:{title:cleanTitle, year, part, category, actorId, actorName}},
+      `#work=${encodeURIComponent(cleanTitle)}`);
     const cleanYear = String(year || '').trim();
     const cleanPart = String(part || '').trim();
     const cleanCategory = String(category || '기타').trim() || '기타';
@@ -7326,7 +7465,7 @@
     $$('[data-close-overlay]', $('#showOverlay')).forEach(btn =>
       btn.addEventListener('click', () => closeOneOverlay($('#showOverlay'))));
     $$('[data-back-actor]', $('#showOverlay')).forEach(btn =>
-      btn.addEventListener('click', () => openActorDetail(btn.dataset.backActor)));
+      btn.addEventListener('click', () => closeOneOverlay($('#showOverlay'))));
   }
 
   function actorAnalysis(actor) {
@@ -7953,8 +8092,8 @@
     if ($('#showOverlay')?.classList.contains('open')) detailReturnShow = detailReturnShow || currentShowId;
     currentActor = id;
     actorSeo(actor);
+    pushDetailState('actor', id, {}, `#actor=${encodeURIComponent(id)}`);
     if (page === 'actors') {
-      history.replaceState(null, '', `#${id}`);
       $$('[data-actor]').forEach(btn => btn.classList.toggle('active', btn.dataset.actor === id));
     }
     const fav = favoriteActors().includes(id);
@@ -7971,6 +8110,7 @@
         <strong class="detail-topbar-title">${esc(actor.name)}</strong>
         <span class="detail-topbar-actions">
           ${mine ? '<button class="btn btn-small btn-ghost" data-customize-actor>✎ 내 페이지 꾸미기</button>' : ''}
+          <a class="btn btn-small btn-ghost" href="actors/${esc(actor.id)}.html">프로필 페이지</a>
           <button class="btn btn-small btn-ghost" data-donate-actor="${esc(actor.id)}">♡ 후원하기</button>
           <button class="btn btn-small btn-purple" id="actorFavBtn">${fav ? '♥ 최애 배우' : '♡ 최애로 등록'}</button>
         </span>
@@ -8018,9 +8158,6 @@
       btn.addEventListener('click', () => { if (toggleFavoriteActor(id)) syncFavButtons(); }));
     bindDetailLinks($('#actorOverlay'));
     bindActorGallery(actor, $('#actorOverlay'));
-    $$('[data-close-overlay]', $('#actorOverlay')).forEach(btn => btn.addEventListener('click', () => {
-      if (detailReturnShow) { const back = detailReturnShow; detailReturnShow = null; openShow(back); }
-    }));
     $$('[data-donate-actor]', $('#actorOverlay')).forEach(btn =>
       btn.addEventListener('click', () => openDonationModal(btn.dataset.donateActor)));
     applyActorStyleToDetail(actor);
@@ -8034,6 +8171,7 @@
     const show = workById(id); if (!show) return;
     if ($('#actorOverlay')?.classList.contains('open')) detailReturnActor = currentActor;
     currentShowId = id;
+    pushDetailState('show', id, {}, `#show=${encodeURIComponent(id)}`);
     updateSeo({
       title: t3(`${show.title} ${show.type || ''} | 씬업 scene up`,
         `${show.title} | scene up`, `${show.title} | scene up`),
@@ -8234,7 +8372,6 @@
     bindComments(id);
     $$('[data-close-overlay]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click', () => {
       closeOneOverlay($('#showOverlay'));
-      if (detailReturnActor) { const back = detailReturnActor; detailReturnActor = null; openActorDetail(back); }
     }));
     $$('[data-scroll-reserve]', $('#showOverlay')).forEach(btn=>btn.addEventListener('click',()=>{
       $('#detailReserve')?.scrollIntoView({behavior:'smooth', block:'start'});
@@ -8297,6 +8434,7 @@
   }
 
   let movieFilter = '전체';
+  let homeTopType = '전체'; // 홈 인기작 종류 필터 (전체/뮤지컬/연극/영화)
   const HOME_SECTION_SUBS = {
     todaySub: '지금 예매 중인 공연을 순위별로 만나보세요. (NOL 티켓 2026.12.13 수집 기준)',
     topSub: '지금 가장 사랑받는 공연을 순위별로 모았습니다.',
@@ -8563,9 +8701,37 @@
         : ranked.slice(1,6).map(work=>({work, match:null}));
       todayList.innerHTML = todayItems.map(({work:s, match})=>`<button class="today-item" data-open-show="${esc(s.id)}"><span class="today-rank">${esc(s.rank||'')}</span><span><h3>${esc(s.title)}${s.type ? `<span class="type-chip ${s.type==='뮤지컬'?'type-musical':s.type==='연극'?'type-play':'type-other'}">${esc(s.type)}</span>` : ''}${match >= 60 ? `<span class="match-chip">취향 맞춤</span>` : ''}</h3><p>${esc(s.venue||'')} · ${esc(genreById(s.genre).name)} · ${esc(s.date||'')}</p></span></button>`).join('');
     }
+    // 인기작 Top 10: 종류 칩으로 뮤지컬/연극/영화만 골라 볼 수 있습니다.
+    const topChips = $('#topTypeChips');
+    if (topChips) {
+      topChips.innerHTML = ['전체','뮤지컬','연극','영화'].map(t =>
+        `<button type="button" class="chip chip-type ${homeTopType===t?'active':''} ${t==='뮤지컬'?'type-musical':t==='연극'?'type-play':t==='영화'?'type-movie':''}" data-home-top-type="${t}">${t}</button>`).join('');
+      $$('[data-home-top-type]', topChips).forEach(btn => btn.addEventListener('click', () => {
+        homeTopType = btn.dataset.homeTopType; renderHome();
+      }));
+    }
+    $$('[data-home-type]').forEach(tile => {
+      if (tile.dataset.boundHomeType) return; tile.dataset.boundHomeType = '1';
+      tile.addEventListener('click', e => {
+        e.preventDefault();
+        homeTopType = tile.dataset.homeType; renderHome();
+        $('#homePopular')?.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
     const topGrid = $('#topGrid');
-    if (topGrid) topGrid.innerHTML = personalizedWorks(ranked.slice(0,10), profile, personalized)
-      .map(({work, match})=>showCard(work,true,{match})).join('');
+    if (topGrid) {
+      const pool = homeTopType === '뮤지컬'
+        ? ranked.filter(s => s.type === '뮤지컬').slice(0,10)
+        : homeTopType === '연극'
+          ? DATA.shows.filter(s => s.type === '연극' && workStatus(s) === 'current')
+              .sort((a,b) => (Number(b.rating)||0) - (Number(a.rating)||0)).slice(0,10)
+          : homeTopType === '영화'
+            ? MOVIES.filter(m => workStatus(m) !== 'ended')
+                .sort((a,b) => (Number(b.rating)||0) - (Number(a.rating)||0)).slice(0,10)
+            : ranked.slice(0,10);
+      topGrid.innerHTML = personalizedWorks(pool, profile, personalized)
+        .map(({work, match}, i)=>showCard({...work, rank:i+1},true,{match})).join('');
+    }
     const chips = $('#genreChips');
     if (chips) {
       const allWorks = [...DATA.shows, ...MOVIES];
@@ -8624,7 +8790,7 @@
     }).join('');
     $('#genreSide').innerHTML = `<button class="${currentGenre==='all'?'active':''}" data-genre="all">전체 장르</button>`
       + DATA.genres.map(g=>`<button class="${g.id===currentGenre?'active':''}" data-genre="${g.id}">${g.name}</button>`).join('');
-    $$('[data-genre]').forEach(btn=>btn.addEventListener('click',()=>selectGenre(btn.dataset.genre,true)));
+    $$('[data-genre]').forEach(btn=>btn.addEventListener('click',()=>selectGenre(btn.dataset.genre,true,false,true)));
     $$('[data-work-status]').forEach(btn=>btn.addEventListener('click',()=>{
       genreStatusFilter = btn.dataset.workStatus; renderGenreShows(currentGenre);
     }));
@@ -8641,7 +8807,8 @@
     }
     selectGenre(currentGenre,false,true);
   }
-  function selectGenre(id, scroll, keepSub) {
+  function selectGenre(id, scroll, keepSub, pushHistory) {
+    const changed = id !== currentGenre;
     currentGenre = id;
     if (!keepSub) currentSubGenre = '';
     const genre = id === 'all'
@@ -8649,7 +8816,12 @@
       : genreById(id);
     document.documentElement.style.setProperty('--theme', genre.theme);
     document.documentElement.style.setProperty('--accent', genre.accent);
-    history.replaceState(null,'',`#${id}${currentSubGenre ? '/' + currentSubGenre : ''}`);
+    // 장르를 직접 골랐을 때는 히스토리에 쌓아 뒤로가기로 전 장르로 돌아갑니다.
+    if (pushHistory && changed) {
+      history.pushState({sceneupScreen:'genre'}, '', `#${id}${currentSubGenre ? '/' + currentSubGenre : ''}`);
+    } else if (!history.state?.sceneupDetail) {
+      history.replaceState(history.state,'',`#${id}${currentSubGenre ? '/' + currentSubGenre : ''}`);
+    }
     $$('[data-genre]').forEach(btn=>btn.classList.toggle('active',btn.dataset.genre===id));
     const sub = subGenreById(currentSubGenre);
     $('#genreTitle').textContent = sub ? `${genre.name} · ${sub.name}` : genre.name;
@@ -8772,7 +8944,7 @@
       }, true);
     });
     $$('[data-genre-more]', root).forEach(btn =>
-      btn.addEventListener('click', () => selectGenre(btn.dataset.genreMore, true)));
+      btn.addEventListener('click', () => selectGenre(btn.dataset.genreMore, true, false, true)));
   }
   function renderGenreShows(id) {
     renderSubGenreChips(id);
@@ -10205,6 +10377,7 @@
     }
     communityState.form = post ? {...post} : {category:'talk', title:'', body:''};
     communityState.view = 'form';
+    history.pushState({sceneupScreen:'community-form'}, '', location.href);
     renderCommunity();
     setTimeout(() => $('#communityTitle')?.focus(), 50);
   }
@@ -10952,6 +11125,7 @@
     }
     groupState.form = group ? {...group} : {name:'', description:'', is_public:true};
     communityState.view = 'groupForm';
+    history.pushState({sceneupScreen:'community-form'}, '', location.href);
     renderCommunity();
     setTimeout(() => $('#groupName')?.focus(), 50);
   }
@@ -10962,6 +11136,7 @@
     }
     groupState.postForm = post ? {...post} : {title:'', body:''};
     communityState.view = 'groupPostForm';
+    history.pushState({sceneupScreen:'community-form'}, '', location.href);
     renderCommunity();
     setTimeout(() => $('#groupPostTitle')?.focus(), 50);
   }
@@ -13657,9 +13832,8 @@ ${parts}
       renderAuditionPage();
     }));
     $('#auditionExternalBack', root)?.addEventListener('click', () => {
-      auditionTab = 'external';
-      history.pushState(null, '', '#external');
-      renderAuditionPage();
+      if (location.hash.startsWith('#external-')) history.back();
+      else { auditionTab = 'external'; history.pushState(null, '', '#external'); renderAuditionPage(); }
     });
     bindAuditionMatchFilter(root);
     const area = $('#auditionListArea', root);
@@ -15676,7 +15850,8 @@ ${parts}
       const next = item.dataset.mypageView;
       if (next === mypageView) { window.scrollTo({top:0, behavior:'smooth'}); return; }
       mypageView = next;
-      history.replaceState(null, '', next === 'records' ? '#myRecords' : location.pathname + location.search);
+      history.pushState({sceneupScreen:'mypage-' + next}, '',
+        next === 'records' ? '#myRecords' : location.pathname + location.search);
       renderMypage();
       window.scrollTo({top:0, behavior:'smooth'});
     }));
@@ -15687,7 +15862,7 @@ ${parts}
         if (mypageView !== 'records') return;
         e.preventDefault();
         mypageView = 'main';
-        history.replaceState(null, '', item.getAttribute('href'));
+        history.pushState({sceneupScreen:'mypage-main'}, '', item.getAttribute('href'));
         renderMypage();
         document.querySelector(item.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
       });
@@ -27922,6 +28097,7 @@ function aiCurrentAnswer(raw, q) {
     safeRender('ai-panel', initAiPanel);
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
     document.body.insertAdjacentHTML('beforeend', footerHTML());
+    safeRender('nav-scroll', initNavScroll);
     try { initMobileSwipeNav(); } catch {}
     bindBirthdateSelects(document);
     $('#langSelect')?.addEventListener('change', e => setLanguage(e.target.value));
@@ -27968,7 +28144,29 @@ function aiCurrentAnswer(raw, q) {
     if (page==='actors') {
       safeRender('actors', () => { renderActors(); bindActorControls(); });
       const hashActor = location.hash.replace('#','');
-      if (hashActor && actorById(hashActor)) openActorDetail(hashActor);
+      if (hashActor && actorById(hashActor)) {
+        initialDetailOpen = true;
+        try { openActorDetail(hashActor); } finally { initialDetailOpen = false; }
+      }
+    }
+    // 공유 링크(#show=작품id, #actor=배우id 등)로 바로 들어오면 상세를 엽니다.
+    const detailHash = location.hash.match(/^#(show|actor|cast|work)=(.+)$/);
+    if (detailHash) {
+      const [, kind, raw] = detailHash;
+      const value = decodeURIComponent(raw);
+      initialDetailOpen = true;
+      try {
+        if (kind === 'show') openShow(value);
+        else if (kind === 'actor') openActorDetail(value);
+        else if (kind === 'cast') openCastProfile(value, '', '');
+        else openUnregisteredWork({title:value});
+      } finally { initialDetailOpen = false; }
+    } else if (page === 'genres') {
+      const workId = location.hash.replace('#','');
+      if (workId && workById(workId)) {
+        initialDetailOpen = true;
+        try { openShow(workId); } finally { initialDetailOpen = false; }
+      }
     }
     if (page==='mypage') safeRender('mypage', renderMypage);
     if (page==='upload') safeRender('upload', renderUploadPage);
@@ -27982,10 +28180,13 @@ function aiCurrentAnswer(raw, q) {
     if (page==='edit-profile') safeRender('edit-profile', bindRegisterForm);
     window.addEventListener('hashchange',()=>{
       const id=location.hash.replace('#','');
-      if(page==='genres' && DATA.genres.find(g=>g.id===id)) selectGenre(id,false);
-      if(page==='actors' && actorById(id)) selectActor(id,false);
+      if(page==='genres' && DATA.genres.find(g=>g.id===id) && id!==currentGenre) selectGenre(id,false);
+      if(page==='actors' && actorById(id) && !$('#actorOverlay')?.classList.contains('open')) selectActor(id,false);
       if(page==='community' && !['form','groupForm','groupPostForm'].includes(communityState.view)) renderCommunity();
-      if(page==='audition' && (id==='external' || id.startsWith('external-'))) { renderAuditionPage(); window.scrollTo({top:0}); }
+      if(page==='audition') {
+        auditionTab = (id==='external' || id.startsWith('external-')) ? 'external' : 'sceneup';
+        renderAuditionPage();
+      }
     });
     safeRender('language', () => applyLanguage(document.body));
     safeRender('analytics', initAnalytics);
