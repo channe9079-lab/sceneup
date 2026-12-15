@@ -4266,5 +4266,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "ben-hur-2019": {
   "gallery": [{"src": "assets/gallery-ben-hur-2019-1.jpg", "caption": "붉은 깃발을 휘두르는 로마 군단의 군무가 신전 앞 무대를 가득 채워요."}, {"src": "assets/gallery-ben-hur-2019-2.jpg", "caption": "여덟 마리 말이 끄는 전차들이 원형경기장을 배경으로 질주를 준비해요."}, {"src": "assets/gallery-ben-hur-2019-3.jpg", "caption": "검을 높이 치켜든 벤허와 유대인들이 로마에 맞서 결의를 다져요."}]
+ },
+ "goddess-is-watching-2013-chungmu-blue": {
+  "gallery": [{"src": "assets/gallery-goddess-is-watching-2013-chungmu-blue-1.jpg", "caption": "붉은 숲 배경에서 분홍 드레스의 여신과 병사들이 손을 잡고 춤추는 장면"}, {"src": "assets/gallery-goddess-is-watching-2013-chungmu-blue-2.jpg", "caption": "푸른 별빛 숲 무대에 병사들이 흩어져 앉아 있는 장면"}, {"src": "assets/gallery-goddess-is-watching-2013-chungmu-blue-3.jpg", "caption": "커다란 보름달 아래 여신이 숲 언덕에 서 있는 장면"}]
+ },
+ "ppallae-2009-hakjeon-green": {
+  "gallery": [{"src": "assets/gallery-ppallae-2009-hakjeon-green-1.jpg", "caption": "동네 골목 무대에서 이웃들이 주먹을 치켜들고 함께 서 있는 장면"}, {"src": "assets/gallery-ppallae-2009-hakjeon-green-2.jpg", "caption": "나영과 이웃들이 커다란 빨래를 펼쳐 들고 웃는 장면"}, {"src": "assets/gallery-ppallae-2009-hakjeon-green-3.jpg", "caption": "비 내리는 동네 무대에서 배우들이 흰 우산을 들고 서 있는 전경"}]
+ },
+ "elephant-song-2025-yes24": {
+  "gallery": [{"src": "assets/gallery-elephant-song-2025-yes24-1.jpg", "caption": "눈 내리는 창가에서 코끼리 인형을 안은 환자와, 진료실에서 마주 선 의사·간호사 — 2025~2026 예스24 스테이지 공연 장면"}, {"src": "assets/gallery-elephant-song-2025-yes24-2.jpg", "caption": "문 앞에서 작은 쪽지를 건네며 간호사와 대면하는 의사 — 2025~2026 예스24 스테이지 공연 장면"}, {"src": "assets/gallery-elephant-song-2025-yes24-3.jpg", "caption": "코끼리 인형을 품에 안고 의사를 올려다보는 환자 — 2025~2026 예스24 스테이지 공연 장면"}]
+ },
+ "sisyphus-2025": {
+  "gallery": [{"src": "assets/gallery-sisyphus-2025-1.jpg", "caption": "어깨를 맞대고 함께 노래하는 네 배우의 클로즈업 — 2025~2026 예스24 스테이지 재연 공연 장면"}, {"src": "assets/gallery-sisyphus-2025-2.jpg", "caption": "기울어진 무대 위 상자에 앉은 인물과 그를 둘러앉은 세 배우 — 2025~2026 예스24 스테이지 재연 공연 장면"}, {"src": "assets/gallery-sisyphus-2025-3.jpg", "caption": "푸른 스포트라이트 아래 주먹을 치켜든 네 배우 — 뮤지컬 시지프스 공연 장면"}]
  }
 };
