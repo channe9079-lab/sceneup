@@ -4074,5 +4074,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "ordinary-days-2018": {
   "gallery": [{"src": "assets/gallery-ordinary-days-2018-1.jpg", "caption": "뉴욕 스카이라인을 배경으로 종이가 흩어진 무대 위에 네 주인공이 나란히 서 있는 장면."}, {"src": "assets/gallery-ordinary-days-2018-2.jpg", "caption": "보라색 코트를 입은 주인공이 색색의 종이를 머리 위로 던지며 다 함께 노래하는 장면."}, {"src": "assets/gallery-ordinary-days-2018-3.jpg", "caption": "체크 조끼 차림의 주인공이 가방을 들고 푸른 조명 아래에서 노래하는 장면."}]
+ },
+ "le-masque-2025": {
+  "gallery": [{"src": "assets/gallery-le-masque-2025-1.jpg", "caption": "긴 코트 차림의 두 남자가 모자를 든 채 마주 서서 대화하는 장면."}, {"src": "assets/gallery-le-masque-2025-2.jpg", "caption": "파리의 풍경이 보이는 큰 창을 배경으로 네 인물이 스튜디오에 모인 장면."}, {"src": "assets/gallery-le-masque-2025-3.jpg", "caption": "작업복 차림의 남녀가 팔짱을 낀 채 푸른 조명 아래 서 있는 장면."}]
+ },
+ "soranseureoun-seorim-2025": {
+  "gallery": [{"src": "assets/gallery-soranseureoun-seorim-2025-1.jpg", "caption": "책장으로 가득한 서림 양쪽 책상에 두 인물이 따로 앉아 있는 장면."}, {"src": "assets/gallery-soranseureoun-seorim-2025-2.jpg", "caption": "따뜻한 조명이 켜진 책장 앞에 남녀가 나란히 서 있는 장면."}, {"src": "assets/gallery-soranseureoun-seorim-2025-3.jpg", "caption": "책 한 권을 사이에 두고 두 인물이 책상 너머로 얼굴을 마주한 장면."}]
+ },
+ "aida-2022": {
+  "gallery": [{"src": "assets/gallery-aida-2022-1.jpg", "caption": "짙은 푸른 밤을 배경으로 라다메스와 아이다가 서로를 끌어안고 얼굴을 마주한 장면."}, {"src": "assets/gallery-aida-2022-2.jpg", "caption": "높은 관과 긴 주름 망토를 두른 암네리스가 어두운 무대에 홀로 서 있는 장면."}, {"src": "assets/gallery-aida-2022-3.jpg", "caption": "붉은 배경 앞에서 암네리스가 노래하고 뒤편 인물들이 그림자처럼 움직이는 장면."}]
+ },
+ "next-to-normal-2024": {
+  "gallery": [{"src": "assets/gallery-next-to-normal-2024-1.jpg", "caption": "푸른빛과 보랏빛으로 물든 2층 구조의 집 무대 곳곳에 가족들이 흩어져 서 있는 장면."}, {"src": "assets/gallery-next-to-normal-2024-2.jpg", "caption": "위층에서 네 인물이 몸을 기울인 채 노래하고 아래층에서는 의사가 다이애나와 마주한 장면."}, {"src": "assets/gallery-next-to-normal-2024-3.jpg", "caption": "붉은 조명 아래 빨간 드레스의 다이애나가 게이브와 포옹하고 댄이 식탁 곁에 앉아 있는 장면."}]
  }
 };
