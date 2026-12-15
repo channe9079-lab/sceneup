@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612155800';
+  const SCENEUP_BUILD = '202612155900';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -13246,7 +13246,16 @@ ${parts}
       return true;
     } catch { socialState.friendsUnavailable = true; return false; }
   }
-  function friendsPanelHTML() {
+  // 친구 목록의 현재 모습 서명. 8초 폴링이 마이페이지 전체를 다시
+  // 그리지 않고 목록만 제자리에서 바꾸는 데 씁니다(전체 다시 그리기는
+  // 입력 중이던 친구 이메일·채팅 글·후기·관람 기록 폼과 스크롤 자리를
+  // 날리고 등장 애니메이션을 처음부터 다시 재생했습니다).
+  const friendsSig = () => JSON.stringify([
+    socialState.friendsFor, socialState.friendsLoaded,
+    socialState.friendsUnavailable,
+    socialState.friends.map(f => [f.request_id, f.friend_id, f.status,
+      f.direction, f.nickname, f.member_type])]);
+  function friendsListHTML() {
     const mine = socialState.friendsFor === dbUserId();
     const friendRows = mine ? socialState.friends : [];
     const accepted = friendRows.filter(f => f.status === 'accepted');
@@ -13256,19 +13265,10 @@ ${parts}
       <div class="list-main"><span class="avatar-dot">${esc((f.nickname || '?').slice(0,1))}</span>
       <div><h3>${esc(f.nickname)}</h3><p>${esc(socialMemberLabel(f.member_type))}</p></div></div>
       <span class="list-actions">${actions}</span></div>`;
-    return `<section class="panel social-panel" id="friendsPanel">
-      <div class="panel-head"><div><p class="eyebrow">Friends · Chat</p><h2>친구 · 1대1 채팅</h2></div>
-      <span class="count">친구 ${accepted.length}명</span></div>
-      <p class="panel-note">친구 추가는 이메일로 해요. 상대의 가입 이메일을 입력하면 친구 요청을 보내고, 상대가 수락하면 1대1 채팅을 할 수 있어요. 이메일 주소는 상대에게 공개되지 않아요.</p>
-      <form method="post" class="social-friend-form" id="friendAddForm">
-        <label class="form-field"><span>친구 이메일</span>
-          <input class="field" id="friendEmailInput" type="email" placeholder="friend@example.com" autocomplete="off" maxlength="120" required></label>
-        <button class="btn btn-purple" type="submit">친구 요청 보내기</button>
-      </form>
-      <div id="friendsListArea">
-      ${socialState.friendsUnavailable ? socialUnavailableHTML('친구 · 채팅')
-        : !socialState.friendsLoaded ? '<div class="empty-state"><p>친구 목록을 불러오는 중이에요…</p></div>'
-        : `
+    if (socialState.friendsUnavailable) return socialUnavailableHTML('친구 · 채팅');
+    if (!socialState.friendsLoaded)
+      return '<div class="empty-state"><p>친구 목록을 불러오는 중이에요…</p></div>';
+    return `
         ${received.length ? `<h3 class="social-subhead">받은 친구 요청 ${received.length}건</h3>
           ${received.map(f => row(f, `<button type="button" class="btn btn-small btn-purple" data-friend-accept="${esc(f.request_id)}">수락</button>
             <button type="button" class="btn btn-small btn-ghost" data-friend-decline="${esc(f.request_id)}">거절</button>`)).join('')}` : ''}
@@ -13280,8 +13280,22 @@ ${parts}
           `<button type="button" class="btn btn-small btn-purple" data-chat-open="${esc(f.friend_id)}" data-chat-name="${esc(f.nickname)}">채팅하기</button>
            <button type="button" class="btn btn-small btn-ghost" data-friend-remove="${esc(f.request_id)}">친구 끊기</button>`)).join('')
           : '<div class="empty-state"><p>아직 친구가 없어요. 이메일로 친구를 추가해보세요.</p></div>'}
-        `}
-      </div>
+        `;
+  }
+  function friendsPanelHTML() {
+    socialState.friendsRenderedSig = friendsSig();
+    const accepted = (socialState.friendsFor === dbUserId()
+      ? socialState.friends : []).filter(f => f.status === 'accepted');
+    return `<section class="panel social-panel" id="friendsPanel">
+      <div class="panel-head"><div><p class="eyebrow">Friends · Chat</p><h2>친구 · 1대1 채팅</h2></div>
+      <span class="count" id="friendsCount">친구 ${accepted.length}명</span></div>
+      <p class="panel-note">친구 추가는 이메일로 해요. 상대의 가입 이메일을 입력하면 친구 요청을 보내고, 상대가 수락하면 1대1 채팅을 할 수 있어요. 이메일 주소는 상대에게 공개되지 않아요.</p>
+      <form method="post" class="social-friend-form" id="friendAddForm">
+        <label class="form-field"><span>친구 이메일</span>
+          <input class="field" id="friendEmailInput" type="email" placeholder="friend@example.com" autocomplete="off" maxlength="120" required></label>
+        <button class="btn btn-purple" type="submit">친구 요청 보내기</button>
+      </form>
+      <div id="friendsListArea">${friendsListHTML()}</div>
       <div id="chatArea">${socialState.chatWith && socialState.chatFor === dbUserId() ? chatBoxHTML() : ''}</div>
     </section>`;
   }
@@ -13435,6 +13449,54 @@ ${parts}
       } catch { toast('메시지를 보내지 못했어요.'); input.disabled = false; input.focus(); }
     });
   }
+  function bindFriendListButtons(root) {
+    const refresh = async () => {
+      await loadFriends();
+      if (page === 'mypage' && !refreshFriendsPanel(true)) renderMypage();
+    };
+    const respond = async (id, status) => {
+      try {
+        const {error} = await DB.client.from('friends').update({status}).eq('id', id);
+        if (error) { toast(socialErrorText(error)); return; }
+        toast(status === 'accepted' ? '친구가 됐어요. 채팅을 시작해보세요.' : '친구 요청을 거절했어요.');
+        await refresh();
+      } catch { toast('요청을 처리하지 못했어요.'); }
+    };
+    const removeRow = async (id, message) => {
+      if (!confirm(message)) return;
+      try {
+        const {error} = await DB.client.from('friends').delete().eq('id', id);
+        if (error) { toast(socialErrorText(error)); return; }
+        await refresh();
+      } catch { toast('요청을 처리하지 못했어요.'); }
+    };
+    $$('[data-friend-accept]', root).forEach(btn =>
+      btn.addEventListener('click', () => respond(btn.dataset.friendAccept, 'accepted')));
+    $$('[data-friend-decline]', root).forEach(btn =>
+      btn.addEventListener('click', () => respond(btn.dataset.friendDecline, 'declined')));
+    $$('[data-friend-cancel]', root).forEach(btn =>
+      btn.addEventListener('click', () => removeRow(btn.dataset.friendCancel, '보낸 친구 요청을 취소할까요?')));
+    $$('[data-friend-remove]', root).forEach(btn =>
+      btn.addEventListener('click', () => removeRow(btn.dataset.friendRemove, '친구를 끊을까요? 채팅 기록은 남아요.')));
+    $$('[data-chat-open]', root).forEach(btn =>
+      btn.addEventListener('click', () => openChat(btn.dataset.chatOpen, btn.dataset.chatName)));
+  }
+  // 친구 목록만 제자리에서 바꿉니다. 내용이 그대로면 DOM을 건드리지
+  // 않고, 목록 안 버튼에 포커스가 있으면(누르려는 참) 다음 폴링으로
+  // 미룹니다. 친구 이메일 입력·채팅·스크롤은 그대로 유지됩니다.
+  function refreshFriendsPanel(force = false) {
+    const area = $('#friendsListArea'); if (!area) return false;
+    const sig = friendsSig();
+    if (!force && sig === socialState.friendsRenderedSig) return true;
+    if (!force && area.contains(document.activeElement)) return true;
+    area.innerHTML = friendsListHTML();
+    socialState.friendsRenderedSig = sig;
+    const count = $('#friendsCount');
+    if (count) count.textContent = `친구 ${(socialState.friendsFor === dbUserId()
+      ? socialState.friends : []).filter(f => f.status === 'accepted').length}명`;
+    bindFriendListButtons(area);
+    return true;
+  }
   function bindFriendsPanel(root) {
     if (!$('#friendsPanel', root)) return;
     // 알림 종·배너에서 넘어온 경우 해당 상대와의 채팅을 바로 엽니다.
@@ -13455,16 +13517,15 @@ ${parts}
     if (socialState.friendsLoadTriedFor !== dbUserId()) {
       socialState.friendsLoadTriedFor = dbUserId();
       socialState.friendsLoaded = false;
-      loadFriends().then(() => { if (page === 'mypage') renderMypage(); });
+      loadFriends().then(() => {
+        if (page === 'mypage' && !refreshFriendsPanel()) renderMypage();
+      });
     }
     if (!socialState.friendsTimer) {
       socialState.friendsTimer = setInterval(async () => {
         if (page !== 'mypage' || document.hidden || !dbLoggedIn()) return;
-        const before = JSON.stringify(socialState.friends.map(f => [f.request_id, f.status, f.direction]));
-        if (await loadFriends()) {
-          const after = JSON.stringify(socialState.friends.map(f => [f.request_id, f.status, f.direction]));
-          if (before !== after) renderMypage();
-        }
+        // 일시적인 서버 오류 때는 보이던 목록을 '준비 중'으로 덮지 않습니다.
+        if (await loadFriends() || !socialState.friendsLoaded) refreshFriendsPanel();
       }, 8000);
     }
     $('#friendAddForm', root)?.addEventListener('submit', async e => {
@@ -13488,38 +13549,11 @@ ${parts}
         else if (code === 'declined_recently') toast('최근에 거절된 요청이에요. 하루 뒤에 다시 보낼 수 있어요.');
         else toast('친구 요청을 처리했어요.');
         await loadFriends();
-        if (page === 'mypage') renderMypage();
+        if (page === 'mypage' && !refreshFriendsPanel(true)) renderMypage();
       } catch { toast('친구 요청을 보내지 못했어요.'); }
       finally { if (btn) btn.disabled = false; }
     });
-    const respond = async (id, status) => {
-      try {
-        const {error} = await DB.client.from('friends').update({status}).eq('id', id);
-        if (error) { toast(socialErrorText(error)); return; }
-        toast(status === 'accepted' ? '친구가 됐어요. 채팅을 시작해보세요.' : '친구 요청을 거절했어요.');
-        await loadFriends();
-        if (page === 'mypage') renderMypage();
-      } catch { toast('요청을 처리하지 못했어요.'); }
-    };
-    $$('[data-friend-accept]', root).forEach(btn =>
-      btn.addEventListener('click', () => respond(btn.dataset.friendAccept, 'accepted')));
-    $$('[data-friend-decline]', root).forEach(btn =>
-      btn.addEventListener('click', () => respond(btn.dataset.friendDecline, 'declined')));
-    const removeRow = async (id, message) => {
-      if (!confirm(message)) return;
-      try {
-        const {error} = await DB.client.from('friends').delete().eq('id', id);
-        if (error) { toast(socialErrorText(error)); return; }
-        await loadFriends();
-        if (page === 'mypage') renderMypage();
-      } catch { toast('요청을 처리하지 못했어요.'); }
-    };
-    $$('[data-friend-cancel]', root).forEach(btn =>
-      btn.addEventListener('click', () => removeRow(btn.dataset.friendCancel, '보낸 친구 요청을 취소할까요?')));
-    $$('[data-friend-remove]', root).forEach(btn =>
-      btn.addEventListener('click', () => removeRow(btn.dataset.friendRemove, '친구를 끊을까요? 채팅 기록은 남아요.')));
-    $$('[data-chat-open]', root).forEach(btn =>
-      btn.addEventListener('click', () => openChat(btn.dataset.chatOpen, btn.dataset.chatName)));
+    bindFriendListButtons(root);
     if (socialState.chatWith && socialState.chatFor === dbUserId()) bindChatBox(root);
   }
 
@@ -17469,7 +17503,8 @@ ${parts}
     {label:'카리스마 있는 이미지', query:/카리스마|강렬한|압도적인|존재감/, desc:['카리스마','강렬','압도','존재감','폭발'], genres:['thriller','drama','history'], subs:['gothic','epic']},
     {label:'코믹한 이미지', query:/코믹|웃긴|유쾌한|개그/, desc:['코믹','유쾌','웃음','개그','능청'], genres:['comedy'], subs:['blackcomedy']},
     {label:'따뜻한 이미지', query:/따뜻한|포근한|힐링/, desc:['따뜻','포근','위로','다정'], genres:['drama','romance'], subs:['healing','family']},
-    {label:'도시적인 이미지', query:/도시적|세련된|시크한|냉철한/, desc:['도시','세련','시크','냉철','차가운'], genres:['thriller','drama'], subs:['modern','crime']},
+    {label:'도시적인 이미지', query:/도시적|세련된|시크한|냉철한|차가운|냉정한/, desc:['도시','세련','시크','냉철','차가운','냉정'], genres:['thriller','drama'], subs:['modern','crime']},
+    {label:'선한 인상', query:/선한\s*인상|선량한|온화한|인자한/, desc:['선한','선량','온화','인자','부드러운 인상'], genres:['drama','romance'], subs:['healing','family']},
     {label:'발랄한 이미지', query:/귀여운|발랄한|밝은|사랑스러운/, desc:['귀여','발랄','밝은','사랑스'], genres:['comedy','romance'], subs:['youth']},
     {label:'우아한 이미지', query:/우아한|고급스러운|품격/, desc:['우아','품격','고전적'], genres:['history','drama'], subs:['classic']},
     {label:'매혹적인 이미지', query:/섹시한|매혹적인|치명적인/, desc:['섹시','매혹','치명'], genres:['romance','thriller'], subs:['gothic']},
@@ -17573,6 +17608,49 @@ ${parts}
     const years = new Date().getFullYear() - year;
     return (career.min == null || years >= career.min)
       && (career.max == null || years <= career.max);
+  }
+  // 무대 경험 조건 판정(2026-12-16): 주연·조연·앙상블·스윙·커버는 소개 문구와
+  // 대표작 역할 기록, 대학로·대극장·소극장은 씬업 등록 공연의 공연장과
+  // 캐스팅 기록, 초연·해외 공연은 소개 문구 언급만 근거로 셉니다.
+  // "브로드웨이 42번가" 같은 작품 제목이나 "언더커버" 드라마 제목은
+  // 해외·커버 경험으로 세지 않습니다.
+  const AI_STAGE_LABELS = {
+    '주연': '주연 경험이 언급된', '조연': '조연 경험이 언급된',
+    '앙상블': '앙상블 경험이 언급된', '스윙': '스윙 경험이 언급된',
+    '커버': '커버·언더스터디 경험이 언급된', '초연': '초연 참여가 언급된',
+    '해외': '해외 공연 경험이 언급된', '대학로': '대학로·혜화 공연 캐스팅에 등록된',
+    '대극장': '대극장 공연 캐스팅에 등록된', '소극장': '소극장 공연 캐스팅에 등록된',
+    '중극장': '중극장 공연 캐스팅에 등록된'
+  };
+  let aiStageVenueCache = null;
+  function aiStageVenueNames() {
+    if (aiStageVenueCache) return aiStageVenueCache;
+    const sets = {'대학로': new Set(), '대극장': new Set(),
+      '소극장': new Set(), '중극장': new Set()};
+    for (const show of (DATA.shows || [])) {
+      const venue = String(show.venue || '');
+      for (const key of Object.keys(sets)) {
+        const hit = key === '대학로' ? /대학로|혜화/.test(venue) : venue.includes(key);
+        if (hit) (show.cast || []).forEach(name => sets[key].add(name));
+      }
+    }
+    aiStageVenueCache = sets;
+    return sets;
+  }
+  function aiStageOk(stage, actor) {
+    if (!stage) return true;
+    if (['대학로', '대극장', '소극장', '중극장'].includes(stage)) {
+      return aiStageVenueNames()[stage].has(actor.name);
+    }
+    const desc = String(actor.desc || '');
+    const roleText = (actor.works || []).map(w => String(w[2] || '')).join(' ');
+    if (stage === '스윙') return /스윙(?!스)/.test(desc) || /스윙/.test(roleText);
+    if (stage === '커버') return /언더스터디|커버\s*(배우|역|로|투입|경험|출신)/.test(desc)
+      || /(^|\s|·)커버(\s|$|·)|언더스터디/.test(roleText);
+    if (stage === '초연') return /초연/.test(desc) || /초연/.test(roleText);
+    if (stage === '해외') return /해외\s*(공연|무대|투어|진출)|(?:브로드웨이|웨스트엔드)(?:와|과)?\s*(?:무대|데뷔|진출|공연)/.test(desc)
+      || /브로드웨이에서\s*데뷔|웨스트엔드에서/.test(desc);
+    return desc.includes(stage) || roleText.includes(stage);
   }
   function aiActorBirthplace(actor) {
     const birth = String(actor.birth || '');
@@ -24865,6 +24943,7 @@ ${parts}
         })())
         && (!cond.country || String(a.birth || '').includes(cond.country))
         && (!cond.award || /(수상작|수상했|수상을|수상한\s*바|대상\s*수상|작품상|연기상|남우주연상|여우주연상|토니상|백상예술대상|한국뮤지컬어워즈)/.test(String(a.desc || '')))
+        && aiStageOk(cond.stage, a)
         && aiSkillOk(cond.skill, a));
       let result = pool;
       if (cond.heightTall) {
@@ -24896,6 +24975,7 @@ ${parts}
       cond.birthLabel || '',
       cond.country ? `출생지가 ${cond.country}${((cond.country.charCodeAt(cond.country.length - 1) - 0xac00) % 28) === 0 || ((cond.country.charCodeAt(cond.country.length - 1) - 0xac00) % 28) === 8 ? '로' : '으로'} 등록된` : '',
       cond.award ? '수상 언급 있는' : '',
+      cond.stage ? (AI_STAGE_LABELS[cond.stage] || '') : '',
       cond.hair || ''].filter(Boolean).join(' ');
     const castingNote = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
       aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
@@ -24924,7 +25004,7 @@ ${parts}
         cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
     }
     const removeCond = !actors.length && !work
-      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기|경력|연차|외모|머리색|체형|창작|작곡|작사|안무|연출|극작|대본)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
+      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기|경력|연차|외모|머리색|체형|창작|작곡|작사|안무|연출|극작|대본|무대|주연|조연|앙상블|스윙|커버|초연|해외|대학로|대극장|소극장)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
     if (removeCond) {
       if (!aiContext.lastCasting) {
         aiContext.lastTopic = 'casting-conditions';
@@ -24940,6 +25020,7 @@ ${parts}
         : target === '머리' ? !!cond.hair
         : ['외모', '머리색', '체형'].includes(target) ? !!cond.appearance
         : target === '경력' || target === '연차' ? !!cond.career
+        : ['무대', '주연', '조연', '앙상블', '스윙', '커버', '초연', '해외', '대학로', '대극장', '소극장'].includes(target) ? !!cond.stage
         : ['노래', '춤', '연기', '특기', '창작', '작곡', '작사', '안무', '연출', '극작', '대본'].includes(target)
           ? (target === '특기' || target === '창작' ? !!cond.skill : (cond.skill || '').split('+').includes(target))
         : isFieldTarget ? (target === '분야' ? !!cond.field : cond.field === target)
@@ -24953,6 +25034,7 @@ ${parts}
       else if (target === '머리') cond.hair = '';
       else if (['외모', '머리색', '체형'].includes(target)) cond.appearance = '';
       else if (target === '경력' || target === '연차') cond.career = null;
+      else if (['무대', '주연', '조연', '앙상블', '스윙', '커버', '초연', '해외', '대학로', '대극장', '소극장'].includes(target)) cond.stage = '';
       else if (['노래', '춤', '연기', '특기', '창작', '작곡', '작사', '안무', '연출', '극작', '대본'].includes(target)) {
         // 복합 특기("노래+춤")에서는 말한 조건만 빼고 나머지는 유지합니다.
         cond.skill = target === '특기' || target === '창작' ? ''
@@ -25869,7 +25951,7 @@ ${parts}
       : /(외국어|영어|일본어|중국어|프랑스어|독일어|스페인어).{0,6}(되는|가능|잘하는|할\s*수|구사)/.test(q) ? '외국어'
       : /(사투리|방언)/.test(q) ? '사투리'
       : /성량이?\s*(큰|좋은|뛰어난|풍부한)|성량\s*좋은/.test(q) ? '성량'
-      : /목소리\s*(낮은|높은|굵은|허스키|중저음|저음|고음|맑은|청아한)|저음의|중저음의|허스키한|맑은\s*목소리|청아한\s*목소리/.test(q) ? '목소리'
+      : /목소리\s*(낮은|높은|굵은|허스키|중저음|저음|고음|맑은|청아한)|저음의|중저음의|허스키한|맑은\s*목소리|청아한\s*목소리|고음\s*(잘|내는|올리는|뛰어난)|저음\s*(잘|내는|뛰어난)/.test(q) ? '목소리'
       : /(운전|면허).{0,6}(가능|되는|잘하는|할\s*수|하는|있는|소지|보유)/.test(q) ? '운전'
       : /수영.{0,6}(가능|되는|잘하는|할\s*수|하는)/.test(q) ? '수영'
       : /(랩|힙합).{0,6}(잘하는|가능|되는|하는|할\s*수)/.test(q) ? '랩'
@@ -26648,8 +26730,13 @@ ${parts}
 function aiCurrentAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
     const actors = aiFindActorsInQuery(compact);
-    // "작품 많이 한 배우"의 많이+한이 배우 이름 이한으로 잡히는 경우만 예외로 둡니다.
-    if (actors.length && !/작품\s*많이\s*한/.test(q)) return null;
+    // "작품 많이 한 배우"의 많이+한이 배우 이름 이한으로 잡히는 경우와,
+    // "선한 인상 배우"→선한국, "차가운 이미지 배우"→이미숙처럼 인상·이미지
+    // 조건의 앞글자만으로 배우가 잡히는 경우는 예외로 둡니다(전체 이름을
+    // 직접 말한 질문은 기존 배우 답변이 맡습니다).
+    const moodPhrase = /(인상|이미지|분위기)\s*(의\s*)?(여자\s*|남자\s*)?배우/.test(q)
+      && actors.every(a => !compact.includes(a.name.replace(/\s/g, '')));
+    if (actors.length && !/작품\s*많이\s*한/.test(q) && !moodPhrase) return null;
     const gender = /여배우|여자|여성|actress/.test(q) ? 'female'
       : /남배우|남자|남성|\bactor\b/.test(q) ? 'male' : '';
     const genderLabel = gender === 'female' ? '여자 ' : gender === 'male' ? '남자 ' : '';
@@ -26774,7 +26861,25 @@ function aiCurrentAnswer(raw, q) {
   // 특정 배우를 지목한 질문("조승우 혈액형 뭐야")은 기존 답변이 맡습니다.
   function aiProfileConditionAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
-    if (aiFindActorsInQuery(compact).length) return null;
+    // 무대 경험 캐스팅: "주연 경험 있는 배우"(주연 배우로 오인), "앙상블 출신
+    // 배우"(작품으로 오인), "스윙 경험 있는 배우"(스윙스로 오인),
+    // "대학로에서 공연한 배우"(대학로 공연 목록으로 오인) 등을 여기서 받습니다.
+    // 특정 배우를 지목한 질문("조승우 주연 경험 있어?")과 작품 주연을 묻는
+    // 질문("레베카 주연 배우 누구야")은 기존 답변이 맡습니다.
+    const stageAsk = /배우|사람/.test(q) && !/(역할|소재|줄거리|맡을|어울리)/.test(q) && (
+      /(대학로|혜화).{0,10}(공연|무대|출연|경험|출신|에서\s*선)/.test(q) ? '대학로'
+      : /(대극장|소극장|중극장)\s*(경험|출신|공연|무대|에서|배우)/.test(q)
+        ? q.match(/(대극장|소극장|중극장)/)[1]
+      : /(주연|조연|앙상블|스윙|커버|언더스터디)\s*(경험|출신|맡은|맡아본|해본|했던|한|있는|배우)/.test(q)
+        ? (q.match(/(주연|조연|앙상블|스윙|커버|언더스터디)/)[1] === '언더스터디'
+          ? '커버' : q.match(/(주연|조연|앙상블|스윙|커버|언더스터디)/)[1])
+      : /초연\s*(참여|출연|무대|경험|멤버|캐스트|배우)|초연에\s*(참여|출연)/.test(q) ? '초연'
+      : /(해외|브로드웨이|웨스트엔드).{0,10}(공연|무대|경험|출연|진출|투어|선|올라)/.test(q) ? '해외'
+      : '');
+    const foundActors = aiFindActorsInQuery(compact);
+    if (foundActors.length && !(stageAsk
+        && foundActors.every(a => !compact.includes(a.name.replace(/\s/g, ''))
+          || a.name.startsWith(stageAsk) || stageAsk.startsWith(a.name)))) return null;
     if (!/배우|사람/.test(q)) return null;
     const gender = /여배우|여자|여성|actress/.test(q) ? 'female'
       : /남배우|남자|남성/.test(q) ? 'male' : '';
@@ -27234,6 +27339,46 @@ function aiCurrentAnswer(raw, q) {
         chips: ['그 중에서 여자만 보여줘', '경력 많은 배우']};
       return {text: '배우 수상 이력은 씬업에 따로 분류돼 있지 않아서 상 받은 배우만 골라드리긴 어려워요. 배우 이름을 말해주면 프로필과 출연작은 바로 보여드릴게요.',
         cards: fallbackCards(), chips: ['경력 많은 배우', '인기 배우 보여줘']};
+    }
+
+    // 작품 주연·조연을 묻는 질문: "레베카 주연 배우 누구야"를 주연이라는
+    // 이름의 배우로 오인하던 것 수정. 역할 구분이 등록돼 있지 않으면
+    // 캐스팅 명단만 정직하게 보여줍니다.
+    if ((stageAsk === '주연' || stageAsk === '조연') && /누구/.test(q)) {
+      const work = aiFindWorksInQuery(compact)[0];
+      if (work) {
+        const names = castingNames(work);
+        const byName = new Map(allActors().map(a => [a.name, a]));
+        const castActors = names.map(n => byName.get(n)).filter(Boolean);
+        if (names.length) return {text: `'${work.title}' ${stageAsk} 배우가 역할까지 구분돼 등록돼 있지는 않아서, ${stageAsk}만 따로 골라 말씀드리긴 어려워요. `
+            + `씬업에 등록된 캐스팅은 ${names.slice(0, 8).join(', ')}${names.length > 8 ? ' 등' : ''} 배우예요. 역할별 캐스팅은 작품 페이지에서 확인해줘요.`,
+          cards: castActors.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우')),
+          chips: [`${work.title} 캐스팅 누구야?`, '인기 배우 보여줘']};
+        return {text: `'${work.title}' 캐스팅이 씬업에 아직 등록돼 있지 않아서 ${stageAsk} 배우를 말씀드리기 어려워요. 작품 페이지에서 공연 정보를 확인해줘요.`,
+          cards: [], chips: ['인기 배우 보여줘']};
+      }
+    }
+
+    // 무대 경험 조건 (위 stageAsk): 등록 기록·소개 언급 기준으로만 셉니다.
+    if (stageAsk && !(aiFindWorksInQuery(compact).length && /누구/.test(q))) {
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const stageLabel = [condLabel, field].filter(Boolean).join(' ');
+      aiContext.lastCasting = {gender, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, field, stage: stageAsk, hair: ''};
+      aiContext.castingMode = true;
+      const pool = allActors()
+        .filter(a => inCond(a) && aiStageOk(stageAsk, a)
+          && (!field || String(a.role || '').includes(field)))
+        .sort(byWorks);
+      const basis = ['대학로', '대극장', '소극장', '중극장'].includes(stageAsk)
+        ? '씬업에 등록된 공연의 공연장과 캐스팅 기록 기준이라, 등록되지 않은 공연에서 선 배우는 제외하고 셌어요.'
+        : '무대 경험이 따로 분류돼 있지는 않아서 소개 문구와 대표작 역할 기록에 언급된 배우만 셌어요. 언급이 없는 배우도 실제로는 경험이 있을 수 있어요.';
+      if (pool.length) return {text: `${AI_STAGE_LABELS[stageAsk]} ${stageLabel ? stageLabel + ' ' : ''}배우가 ${pool.length}명 있어요. ${basis}`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우')),
+        chips: ['그 중에서 여자만 보여줘', '인기 배우 보여줘']};
+      return {text: `${AI_STAGE_LABELS[stageAsk]} ${stageLabel ? stageLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. ${basis} 조건을 넓혀서 말해줘도 돼요.`,
+        cards: fallbackCards(), chips: ['인기 배우 보여줘']};
     }
     return null;
   }

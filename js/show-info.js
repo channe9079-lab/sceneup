@@ -1542,6 +1542,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "burning-in-darkness-2023": {
+  "gallery": [
+   {
+    "caption": "푸른 조명 아래 교복 차림의 학생들이 의자 뒤에 나란히 선 장면이에요.",
+    "src": "assets/gallery-burning-in-darkness-2023-1.jpg"
+   },
+   {
+    "caption": "별빛이 반짝이는 무대에서 학생들이 오가고 한 사람이 의자에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-burning-in-darkness-2023-2.jpg"
+   },
+   {
+    "caption": "스포트라이트 아래 교복 차림의 배우들이 팔을 뻗으며 함께 노래하는 장면이에요.",
+    "src": "assets/gallery-burning-in-darkness-2023-3.jpg"
+   }
+  ]
+ },
  "cabin-2025": {
   "gallery": [
    {
@@ -9440,6 +9456,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "sisters-2023-hongik": {
+  "gallery": [
+   {
+    "caption": "꽃무늬 배경 아래 한복 차림의 배우 다섯 명이 나란히 서서 노래하는 장면이에요.",
+    "src": "assets/gallery-sisters-2023-hongik-1.jpg"
+   },
+   {
+    "caption": "금빛 의상의 배우 세 명이 실로폰을 연주하는 장면이에요.",
+    "src": "assets/gallery-sisters-2023-hongik-2.jpg"
+   },
+   {
+    "caption": "보랏빛 조명 아래 흰 드레스 차림의 배우 세 명이 마이크 앞에 선 장면이에요.",
+    "src": "assets/gallery-sisters-2023-hongik-3.jpg"
+   }
+  ]
+ },
  "sisyphus-2025": {
   "gallery": [
    {
@@ -11426,6 +11458,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "자갈밭에 앉아 서로를 마주 보는 남자와 여자.",
     "src": "assets/gallery-waikiki-2001-3.jpg"
+   }
+  ]
+ },
+ "waiting-for-godot-2023": {
+  "gallery": [
+   {
+    "caption": "에스트라공(신구)과 블라디미르(박근형)가 나란히 서서 크게 웃는 장면이에요.",
+    "src": "assets/gallery-waiting-for-godot-2023-1.jpg"
+   },
+   {
+    "caption": "쓰러진 럭키(박정자)를 포조(김학철)와 고고·디디가 일으켜 세우는 장면이에요.",
+    "src": "assets/gallery-waiting-for-godot-2023-2.jpg"
+   },
+   {
+    "caption": "앙상한 나무 아래 포조가 목줄을 잡고 럭키를 이끌며 등장하는 무대 전경이에요.",
+    "src": "assets/gallery-waiting-for-godot-2023-3.jpg"
    }
   ]
  },
