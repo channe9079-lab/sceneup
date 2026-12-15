@@ -11212,5 +11212,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "widerstand-2026-dream": {
   "gallery": [{"caption": "붉고 푸른 조명이 교차하는 무대에서 여섯 인물이 서로 떨어져 서거나 무릎을 꿇고 있는 장면이에요.", "src": "assets/gallery-widerstand-2026-dream-1.jpg"}, {"caption": "2022년 초연 공연 사진이에요. 펜싱 검을 든 소년들이 단장을 중심으로 무대에 줄지어 서 있는 장면이에요.", "src": "assets/gallery-widerstand-2026-dream-2.jpg"}, {"caption": "2022년 초연 공연 사진이에요. 흰 펜싱복 차림의 네 소년이 편지가 든 상자를 함께 들여다보는 장면이에요.", "src": "assets/gallery-widerstand-2026-dream-3.jpg"}]
+ },
+ "jeollak-2026": {
+  "gallery": [{"caption": "클라망스가 귓가에 손을 대고 어딘가에서 들려오는 웃음소리에 귀 기울이는 장면이에요.", "src": "assets/gallery-jeollak-2026-1.jpg"}, {"caption": "노란 의자에 앉은 클라망스가 두 손을 모으고 관객에게 자신의 이야기를 털어놓는 장면이에요.", "src": "assets/gallery-jeollak-2026-2.jpg"}, {"caption": "클라망스가 무릎에 손을 얹고 깊이 허리를 숙인 채 서 있는 장면이에요.", "src": "assets/gallery-jeollak-2026-3.jpg"}]
+ },
+ "dongsangimong-2026": {
+  "gallery": [{"caption": "보라색 문을 사이에 두고 전화 통화를 하는 두 사람과, 무대 가운데 바닥에 주저앉아 웃는 인물이 함께 보이는 장면이에요.", "src": "assets/gallery-dongsangimong-2026-1.jpg"}, {"caption": "작은 상을 앞에 두고 앉은 청년에게 곱슬머리 인물이 손가락으로 가리키며 이야기하는 장면이에요.", "src": "assets/gallery-dongsangimong-2026-2.jpg"}, {"caption": "벤치와 가로등 옆에 선 여성이 휴대폰을 귀에 대고 환하게 웃으며 통화하는 장면이에요.", "src": "assets/gallery-dongsangimong-2026-3.jpg"}]
+ },
+ "carrying-you-2026": {
+  "gallery": [{"caption": "검은 옷차림의 세 남자가 식탁 위 나무 상자와 사진을 들여다보며 이야기를 나누는 장면이에요.", "src": "assets/gallery-carrying-you-2026-1.jpg"}, {"caption": "흰 식탁보가 덮인 테이블에 네 사람이 둘러앉아 잔을 기울이며 대화를 이어가는 장면이에요.", "src": "assets/gallery-carrying-you-2026-2.jpg"}, {"caption": "나무 상자가 놓인 식탁 옆에서 두 남자가 손을 맞잡고 서로를 바라보는 장면이에요.", "src": "assets/gallery-carrying-you-2026-3.jpg"}]
+ },
+ "flirting-2026": {
+  "gallery": [{"caption": "사무실 책상에서 키보드를 치는 남성을 맞은편 여성이 두 손을 모으고 미소 지으며 바라보는 장면이에요.", "src": "assets/gallery-flirting-2026-1.jpg"}, {"caption": "KMS 프로덕션 사무실에서 네 인물이 서로를 가리키고 책상에 기대며 소동을 벌이는 장면이에요.", "src": "assets/gallery-flirting-2026-2.jpg"}, {"caption": "붉은 포장마차 같은 공간의 테이블에 둘러앉은 네 사람이 웃으며 잔을 부딪치는 장면이에요.", "src": "assets/gallery-flirting-2026-3.jpg"}]
  }
 };
