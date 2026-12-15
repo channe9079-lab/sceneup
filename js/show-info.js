@@ -3913,5 +3913,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "money-2019": {
   "gallery": [{"src": "assets/gallery-money-2019-1.jpg", "caption": "조일현이 세계 각 도시의 시간이 걸린 증권사 트레이딩 플로어 한가운데서 긴장한 얼굴로 서 있다."}, {"src": "assets/gallery-money-2019-2.jpg", "caption": "조일현과 번호표가 공사 현장이 보이는 건물 옥상에서 마주 서서 대화를 나누고 있다."}, {"src": "assets/gallery-money-2019-3.jpg", "caption": "번호표가 유리벽 너머 사무실에서 담배 연기를 내뿜으며 손짓으로 말을 건네고 있다."}]
+ },
+ "dark-figure-crime-2018": {
+  "gallery": [{"src": "assets/gallery-dark-figure-crime-2018-1.jpg", "caption": "김형민이 접견실 탁자에서 종이 한 장을 두 손으로 들고, 하늘색 수형복 차림의 강태오와 마주 앉아 있다."}, {"src": "assets/gallery-dark-figure-crime-2018-2.jpg", "caption": "베이지색 수형복의 강태오가 펜을 쥔 채 게시판 앞 탁자에서 정장 차림의 김형민과 마주 보며 이야기하고 있다."}, {"src": "assets/gallery-dark-figure-crime-2018-3.jpg", "caption": "흰 셔츠 차림의 김형민이 사건 메모가 적힌 화이트보드를 마커로 짚으며 수사 내용을 정리하고 있다."}]
+ },
+ "punch-2011": {
+  "gallery": [{"src": "assets/gallery-punch-2011-1.jpg", "caption": "완득과 가족이 좁은 방 바닥에 둘러앉아 바구니와 잡동사니를 펼쳐 놓고 이야기를 나누고 있다."}, {"src": "assets/gallery-punch-2011-2.jpg", "caption": "교복 차림의 완득과 빨간 트레이닝 상의를 입은 동주 선생이 학교 건물 앞 돌계단에 나란히 앉아 있다."}, {"src": "assets/gallery-punch-2011-3.jpg", "caption": "완득이 체육관에서 검은 글러브를 끼고 얼굴을 찡그린 채 붉은 샌드백을 치며 훈련하고 있다."}]
  }
 };

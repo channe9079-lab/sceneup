@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612150600';
+  const SCENEUP_BUILD = '202612150700';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -26686,6 +26686,108 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+  // ---------- AI 강화 (2026-12-15 09:05 실행): 지역+최고가·지역 최장기 공연·연도+평점 최상급·러닝타임 최장/최단 차이·친구 선물 추천 ----------
+  // (기존엔 "부산에서 제일 비싼 공연"에 지역을 무시한 전체 최고가를, "대학로에서 제일 오래 하는 연극"에
+  //  기간과 무관한 목록을, "올해 개봉한 영화 중 평점 제일 높은 거"에 최근 개봉순을,
+  //  "친구한테 공연 선물"에 '친구' 작품을 답하던 것 수정)
+  function aiDriftAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact);
+    let work = works[0] || null;
+    // "러닝타임" 속 '타임', "친구한테/친구랑"의 '친구'는 작품명이 아니에요.
+    if (work && ((work.title === '타임' && /러닝타임/.test(q))
+      || (work.title === '친구' && /친구(한테|에게|랑|와|하고)/.test(compact)))) work = null;
+    const live = () => aiAllWorks().filter(w => workStatus(w) !== 'ended');
+    const byRank = list => [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const won = n => `${Number(n).toLocaleString('ko-KR')}원`;
+    const typeInQ = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+    const areaKeys = {'대학로': ['대학로', '혜화', '동숭'], '혜화': ['대학로', '혜화', '동숭'],
+      '홍대': ['홍대', '마포', '상수', '합정'], '강남': ['강남']};
+    const areaMatch = q.match(/(대학로|혜화|홍대|강남|서울|부산|대구|인천|광주|대전|울산|세종|제주|성남|수원|고양|경기)/);
+    const area = areaMatch ? areaMatch[1] : '';
+    const inArea = w => {
+      if (!area) return true;
+      if (areaKeys[area]) return areaKeys[area].some(k => String(w.venue || '').includes(k)
+        || String((SHOW_INFO[w.id] || {}).venueAddress || '').includes(k));
+      return aiWorkRegion(w) === area;
+    };
+
+    // 지역 안에서 제일 비싼 공연: "부산에서 제일 비싼 공연", "대학로 뮤지컬 중 가장 비싼 거"
+    if (!work && area && /(제일|가장)\s*(비싼|비싸)|최고가/.test(q)
+      && !/(싼|저렴)/.test(q.replace(/비싼/g, ''))) {
+      const pool = live().filter(w => inArea(w) && (!typeInQ || w.type === typeInQ) && aiMinPrice(w) > 0)
+        .sort((a, b) => aiMinPrice(b) - aiMinPrice(a) || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) return {text: `${area} 쪽${typeInQ ? ' ' + typeInQ : ' 공연'} 중 최저가가 가장 높은 건 '${pool[0].title}'이에요. 최저가 ${won(aiMinPrice(pool[0]))}부터예요. 좌석 등급마다 가격이 달라서 최저가 기준으로 골랐어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `최저가 ${won(aiMinPrice(w))}부터`)),
+        chips: [`${area}에서 제일 싼 공연`, '이번 주말 공연']};
+      return {text: `${area} 쪽${typeInQ ? ' ' + typeInQ : ' 공연'} 중 가격 정보가 등록된 작품을 찾지 못했어요. 대신 지금 볼 수 있는 작품부터 보여드릴게요.`,
+        cards: aiPopularCards([], 3), chips: ['가장 싼 공연', '이번 주말 공연']};
+    }
+    // 가장 오래 공연하는 작품: "대학로에서 제일 오래 하는 연극", "가장 오래 공연하는 뮤지컬"
+    if (!work && /(제일|가장)\s*오래/.test(q) && /(하는|공연|상영|올라|이어)/.test(q)
+      && !/오래된|오래전/.test(q)) {
+      const pool = live().filter(w => !w.isMovie && inArea(w)
+        && (!typeInQ || w.type === typeInQ) && aiDurationDays(w) > 0)
+        .sort((a, b) => aiDurationDays(b) - aiDurationDays(a) || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) return {text: `${area ? area + ' 쪽 ' : ''}지금 볼 수 있는 ${typeInQ || '공연'} 중 등록된 공연 기간이 가장 긴 건 '${pool[0].title}'이에요. ${pool[0].date || ''}로 ${aiDurationDays(pool[0])}일 기간이 등록돼 있어요. 오픈런처럼 끝 날짜가 바뀔 수 있는 작품도 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `등록 기간 ${aiDurationDays(w)}일`)),
+        chips: ['이번 주말 공연', '막공 임박한 공연']};
+      return {text: `${area ? area + ' 쪽 ' : ''}${typeInQ || '공연'} 중 공연 기간이 등록된 작품을 찾지 못했어요. 대신 인기 작품을 보여드릴게요.`,
+        cards: aiPopularCards([], 3), chips: ['이번 주말 공연']};
+    }
+    // 연도+유형 평점 최상급: "올해 개봉한 영화 중에 평점 제일 높은 거", "2025년 뮤지컬 중 평점 가장 높은 작품"
+    const yearMatch = q.match(/(올해|작년|지난해|(\d{4})\s*년)/);
+    if (!work && yearMatch && typeInQ && /평점/.test(q) && /(제일|가장)\s*(높|좋)/.test(q)) {
+      const nowYear = new Date().getFullYear();
+      const year = yearMatch[2] ? Number(yearMatch[2])
+        : /올해/.test(yearMatch[1]) ? nowYear : nowYear - 1;
+      const pool = aiAllWorks().filter(w => w.type === typeInQ && workYear(w) === year
+        && aiWorkRating(w) > 0)
+        .sort((a, b) => aiWorkRating(b) - aiWorkRating(a) || (a.rank || 99) - (b.rank || 99));
+      if (pool.length) return {text: `${year}년 ${typeInQ} 중 평점이 등록된 ${pool.length}개 기준으로 가장 높은 건 '${pool[0].title}'이에요. 평점 ${aiWorkRating(pool[0]).toFixed(1)}점이에요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, `평점 ${aiWorkRating(w).toFixed(1)}점`)),
+        chips: ['평점 제일 높은 작품', '이번 주말 공연']};
+      const sameYear = byRank(aiAllWorks().filter(w => w.type === typeInQ && workYear(w) === year));
+      return {text: `${year}년 ${typeInQ} 중 평점이 등록된 작품을 찾지 못했어요. 평점 정보가 있는 작품만 비교할 수 있어서, 대신 그해 ${typeInQ}부터 보여드릴게요.`,
+        cards: (sameYear.length ? sameYear : byRank(live())).slice(0, 3)
+          .map(w => aiWorkCard(w, aiReasonNote(w))), chips: ['평점 제일 높은 작품']};
+    }
+    // 러닝타임 최장·최단 차이: "러닝타임 제일 긴 뮤지컬이랑 제일 짧은 뮤지컬 차이"
+    if (!work && /러닝타임|상영\s*시간|공연\s*시간/.test(q)
+      && /(긴|길)/.test(q) && /짧/.test(q) && /차이|얼마나/.test(q)) {
+      const pool = live().filter(w => (!typeInQ || w.type === typeInQ) && aiRuntimeMinutes(w) > 0)
+        .sort((a, b) => aiRuntimeMinutes(b) - aiRuntimeMinutes(a));
+      if (pool.length >= 2) {
+        const longest = pool[0], shortest = pool[pool.length - 1];
+        return {text: `지금 볼 수 있는 ${typeInQ || '작품'} 중 러닝타임이 가장 긴 건 '${longest.title}' ${aiRuntimeMinutes(longest)}분, 가장 짧은 건 '${shortest.title}' ${aiRuntimeMinutes(shortest)}분이라 차이는 ${aiRuntimeMinutes(longest) - aiRuntimeMinutes(shortest)}분이에요. 러닝타임이 등록된 작품 기준이에요.`,
+          cards: [aiWorkCard(longest, `러닝타임 ${aiRuntimeMinutes(longest)}분`),
+            aiWorkCard(shortest, `러닝타임 ${aiRuntimeMinutes(shortest)}분`)],
+          chips: ['인터미션 없는 공연', '이번 주말 공연']};
+      }
+    }
+    // 친구랑 같이 볼 공연: "친구랑 같이 볼 공연 추천해줘" ('친구' 작품 오인 방지)
+    if (!work && /친구(랑|와|하고)/.test(compact) && /같이|함께/.test(q)
+      && /(공연|뮤지컬|연극|영화|작품|추천|볼)/.test(q) && !/선물/.test(q)) {
+      const pool = byRank(live().filter(w => (!typeInQ || w.type === typeInQ)
+        && !/공포|스릴러/.test(genreById(w.genre).name || '')));
+      return {text: `친구랑 같이 볼 거면 가볍게 웃거나 이야기 나눌 거리가 있는 작품이 좋죠. 지금 볼 수 있는 ${typeInQ || '공연'} 중 인기 있는 쪽부터 골라봤어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['코미디 공연 추천해줘', '이번 주말 공연', '가장 싼 공연']};
+    }
+    // 친구·가족에게 공연 선물: "친구한테 공연 선물하고 싶어" ('친구' 작품 오인 방지.
+    // 배우에게 주는 선물·티켓 양도·졸업 선물은 기존 안내 유지)
+    if (!work && /(친구|부모님|엄마|아빠|연인|여자친구|남자친구|동생|언니|오빠|누나|형)/.test(q)
+      && /선물/.test(q) && /(공연|뮤지컬|연극|영화|작품|보여|데려)/.test(q)
+      && !/(배우|티켓|예매|졸업|입학|꽃다발|편지)/.test(q)) {
+      const who = (q.match(/(친구|부모님|엄마|아빠|연인|여자친구|남자친구|동생|언니|오빠|누나|형)/) || [])[1] || '상대';
+      const pool = byRank(live().filter(w => (!typeInQ || w.type === typeInQ)
+        && !/공포|스릴러/.test(genreById(w.genre).name || '')));
+      return {text: `${who}한테 공연 선물이라니 좋은 생각이에요. 취향을 아직 몰라서, 부담 없이 보기 좋은 인기 작품부터 골라봤어요. ${who} 취향이나 같이 볼 날짜를 말해주면 더 좁혀드릴게요. 씬업 예매를 선물로 넘기는 기능은 없어서, 날짜를 정해서 함께 예매하는 쪽이 안전해요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['로맨스 뮤지컬 추천해줘', '코미디 공연 추천해줘', '이번 주말 공연']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -26712,6 +26814,8 @@ function aiCurrentAnswer(raw, q) {
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const driftAnswer = aiDriftAnswer(raw, q);
+    if (driftAnswer) return aiRecordContext(driftAnswer, raw);
     const venueFacility = aiVenueFacilityAnswer(raw, q);
     if (venueFacility) return aiRecordContext(venueFacility, raw);
     const venueAccess = aiVenueAccessAnswer(raw, q);
