@@ -5252,3 +5252,19 @@ html{scrollbar-gutter:stable}
 @media (prefers-reduced-motion:reduce){
   .btn.like-pop{animation:none}
 }
+
+/* ============================================================
+   커뮤니티 댓글 제자리 갱신 마감 (2026-12-16)
+   댓글 등록·삭제 때 글 전체를 다시 그려 스크롤이 맨 위로
+   튀던 것을, 댓글 목록에만 붙이고 지우도록 바꿨습니다
+   (js/app.js appendCommentInPlace·bindCommentDeleteButton).
+   새로 붙은 댓글만 transform·opacity로 살짝 떠오르고,
+   모션 줄이기 설정에서는 애니메이션 없이 나타납니다.
+   ============================================================ */
+@keyframes commentIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}}
+.comment-item.comment-new{animation:commentIn .38s var(--ease-out,ease)}
+@media (prefers-reduced-motion:reduce){
+  .comment-item.comment-new{animation:none}
+}
