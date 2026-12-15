@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612154300';
+  const SCENEUP_BUILD = '202612154400';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -9234,22 +9234,35 @@
       return true;
     });
   }
-  function renderActors() {
-    const list = visibleActors();
-    const favs = favoriteActors();
-    $('#actorCount').textContent = `전체 ${allActors().length}명 중 ${list.length}명`;
-    const pageList = list.slice(0, actorShown);
-    $('#actorGrid').innerHTML = pageList.length ? pageList.map(a=>`
-      <button class="actor-cell ${a.id===currentActor?'active':''}" data-actor="${esc(a.id)}" aria-label="${esc(a.name)} 선택">
+  const actorCellHTML = (a, favs, freshIndex) => `
+      <button class="actor-cell ${a.id===currentActor?'active':''}${freshIndex===undefined?'':' actor-cell-new'}"${freshIndex===undefined?'':` style="animation-delay:${Math.min(freshIndex,11)*24}ms"`} data-actor="${esc(a.id)}" aria-label="${esc(a.name)} 선택">
         <span class="ring"><img src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy" decoding="async">${studentBadgeHTML(a)}${favs.includes(a.id)?'<span class="fav-mark">♥</span>':''}</span>
         <span class="name">${esc(a.name)}</span>
         ${studentInfoText(a)?`<span class="student-school">${esc(studentInfoText(a))}</span>`:''}
         <span class="role">${esc((a.works&&a.works.length)?a.works[a.works.length-1][1]+' · '+a.works[a.works.length-1][2]:a.role)}</span>
-      </button>`).join('')
-      : `<div class="empty">${actorFilter==='rookie' ? '아직 등록된 신인 배우가 없습니다. 배우 등록하기로 첫 신인 배우를 등록해보세요.'
-        : actorFilter==='student' ? '아직 등록된 대학생 배우가 없습니다. 배우 등록하기로 첫 대학생 배우를 등록해보세요.'
-        : '조건에 맞는 배우가 없습니다. 검색어나 필터를 바꿔보세요.'}</div>`;
-    $$('[data-actor]').forEach(btn=>btn.addEventListener('click',()=>selectActor(btn.dataset.actor,true)));
+      </button>`;
+  function renderActors(appendFrom) {
+    const list = visibleActors();
+    const favs = favoriteActors();
+    $('#actorCount').textContent = `전체 ${allActors().length}명 중 ${list.length}명`;
+    const grid = $('#actorGrid');
+    // '더 보기'는 이미 그린 카드를 그대로 두고 새 카드만 뒤에 붙입니다.
+    // 전체를 innerHTML로 다시 그리면 볼수록(수백~수천 장) 이미지 재디코딩과
+    // 레이아웃·클릭 리스너 재등록 비용이 클릭마다 제곱으로 늘어 끊겼습니다.
+    // 목록이 바뀌어 붙일 자리가 맞지 않으면 평소대로 전체를 다시 그립니다.
+    if (appendFrom > 0 && grid.children.length === appendFrom && list.length > appendFrom) {
+      grid.insertAdjacentHTML('beforeend',
+        list.slice(appendFrom, actorShown).map((a,i)=>actorCellHTML(a,favs,i)).join(''));
+      $$('[data-actor]', grid).slice(appendFrom)
+        .forEach(btn=>btn.addEventListener('click',()=>selectActor(btn.dataset.actor,true)));
+    } else {
+      const pageList = list.slice(0, actorShown);
+      grid.innerHTML = pageList.length ? pageList.map(a=>actorCellHTML(a,favs)).join('')
+        : `<div class="empty">${actorFilter==='rookie' ? '아직 등록된 신인 배우가 없습니다. 배우 등록하기로 첫 신인 배우를 등록해보세요.'
+          : actorFilter==='student' ? '아직 등록된 대학생 배우가 없습니다. 배우 등록하기로 첫 대학생 배우를 등록해보세요.'
+          : '조건에 맞는 배우가 없습니다. 검색어나 필터를 바꿔보세요.'}</div>`;
+      $$('[data-actor]', grid).forEach(btn=>btn.addEventListener('click',()=>selectActor(btn.dataset.actor,true)));
+    }
     const more = $('#actorMoreBtn');
     if (more) { more.style.display = list.length > actorShown ? '' : 'none'; more.textContent = `배우 더 보기 (${Math.min(actorShown,list.length)} / ${list.length})`; }
   }
@@ -9305,7 +9318,7 @@
       }));
     }
     const more = $('#actorMoreBtn');
-    if (more) more.addEventListener('click',()=>{ actorShown += 48; renderActors(); });
+    if (more) more.addEventListener('click',()=>{ const from = actorShown; actorShown += 48; renderActors(from); });
   }
 
   // ---------- 배우 등록 ----------

@@ -4376,5 +4376,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "demian-2024": {
   "gallery": [{"src": "assets/gallery-demian-2024-1.jpg", "caption": "2024 삼연 관객과의 대화 포토타임, 이한별"}, {"src": "assets/gallery-demian-2024-2.jpg", "caption": "2024 삼연 스페셜 커튼콜 장면, 쌓인 의자 무대 앞 배우"}, {"src": "assets/gallery-demian-2024-3.jpg", "caption": "2024 삼연 스페셜 커튼콜 장면, 보랏빛 조명 아래 노래하는 배우 (하단 작은 워터마크 크롭)"}]
+ },
+ "company-2008": {
+  "gallery": [{"caption": "2008년 두산아트센터 연강홀 공연 장면, 블랙 앤 화이트 의상의 앙상블", "src": "assets/gallery-company-2008-1.jpg"}, {"caption": "2008년 공연 장면, 격자 블록 무대와 친구들 앞에 선 바비 (하단 뉴스 로고 크롭)", "src": "assets/gallery-company-2008-2.jpg"}, {"caption": "2008년 공연 장면, 폴(민영기)과 에이미(방진의) (하단 뉴스 로고 크롭)", "src": "assets/gallery-company-2008-3.jpg"}]
+ },
+ "ten-commandments-2006": {
+  "gallery": [{"caption": "프랑스 오리지널 프로덕션 공연 장면, 십계 석판을 든 모세(다니엘 레비)", "src": "assets/gallery-ten-commandments-2006-1.jpg"}, {"caption": "2025년 프랑스 리바이벌(라 센 뮤지칼) 공연 장면, 파라오 석상 앞 앙상블 군무", "src": "assets/gallery-ten-commandments-2006-2.jpg"}, {"caption": "2024년 프랑스 리바이벌(라 센 뮤지칼) 공연 장면, 거대한 십계 석판 앞 모세와 앙상블", "src": "assets/gallery-ten-commandments-2006-3.jpg"}]
+ },
+ "dae-jang-geum-2007": {
+  "gallery": [{"caption": "2007년 뮤지컬 대장금 공연 장면", "src": "assets/gallery-dae-jang-geum-2007-1.jpg"}, {"caption": "2007년 세종문화회관 2차 공연 장면 (하단 뉴스 로고 크롭)", "src": "assets/gallery-dae-jang-geum-2007-2.jpg"}, {"caption": "2007년 제작발표회에서 안유진·김우형의 시연 장면 (하단 워터마크 크롭)", "src": "assets/gallery-dae-jang-geum-2007-3.jpg"}]
+ },
+ "dancers-innocence-2007": {
+  "gallery": [{"caption": "2007년 제작발표회 댄스스포츠 장면", "src": "assets/gallery-dancers-innocence-2007-1.jpg"}, {"caption": "2007년 쇼케이스에서 채린 역 유진", "src": "assets/gallery-dancers-innocence-2007-2.jpg"}, {"caption": "2007년 백암아트홀 공연의 유진 (하단 사진 캡션 크롭)", "src": "assets/gallery-dancers-innocence-2007-3.jpg"}]
  }
 };
