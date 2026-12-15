@@ -3937,5 +3937,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "no-other-choice-2025": {
   "gallery": [{"src": "assets/gallery-no-other-choice-2025-1.jpg", "caption": "만수가 건물 앞에서 커다란 화분을 머리 위로 들어 올린다."}, {"src": "assets/gallery-no-other-choice-2025-2.jpg", "caption": "만수가 나무 뒤 풀숲에 숨어 손을 입가에 댄 채 지켜본다."}, {"src": "assets/gallery-no-other-choice-2025-3.jpg", "caption": "앞치마를 두른 만수가 문틈으로 긴장한 얼굴을 내민다."}]
+ },
+ "house-of-hummingbird-2019": {
+  "gallery": [{"src": "assets/gallery-house-of-hummingbird-2019-1.jpg", "caption": "노을빛을 받으며 먼 곳을 바라보는 은희의 옆얼굴이다."}, {"src": "assets/gallery-house-of-hummingbird-2019-2.jpg", "caption": "한문학원 교실에서 영지 선생님의 수업을 듣는 학생들의 모습이다."}, {"src": "assets/gallery-house-of-hummingbird-2019-3.jpg", "caption": "볼에 거즈를 붙인 은희가 버스 창가에 앉아 밖을 바라본다."}]
+ },
+ "peppermint-candy-2000": {
+  "gallery": [{"src": "assets/gallery-peppermint-candy-2000-1.jpg", "caption": "젊은 영호가 강가에서 손으로 사진 구도를 잡으며 순임을 바라본다."}, {"src": "assets/gallery-peppermint-candy-2000-2.jpg", "caption": "군 복무 시절 영호가 초소 창밖으로 찾아온 순임을 맞는다."}, {"src": "assets/gallery-peppermint-candy-2000-3.jpg", "caption": "해 질 무렵 강변 탁자에 앉은 영호가 긴 띠를 양손으로 펼쳐 든다."}]
  }
 };
