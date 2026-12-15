@@ -5289,3 +5289,26 @@ html{scrollbar-gutter:stable}
 .slide-arrow:hover:not(:disabled){background:rgba(120,60,200,.88)}
 .hero-arrow{background:rgba(10,10,16,.58)}
 .hero-arrow:hover{background:rgba(191,90,242,.68)}
+
+/* ============================================================
+   상세 창 스크롤 도착 지점·칩 줄 체이닝 마감 (2026-12-16)
+   페이지 본문은 html scroll-padding-top으로 고정 헤더 아래에
+   도착하게 해 뒀지만, 작품·배우 상세는 오버레이 자체가
+   스크롤 영역이라 그 여백이 닿지 않았습니다. 그래서 예매
+   안내(#detailReserve)나 배우 꾸미기 패널로 부드럽게 이동하면
+   도착 지점 윗부분이 sticky 상세 상단 바 뒤에 가려졌습니다.
+   오버레이에도 같은 스크롤 여백을 줘 상단 바 아래에
+   숨 쉴 틈을 두고 도착하게 합니다(모바일은 안전 영역만큼
+   상단 바가 높아져 그만큼 더 둡니다).
+   커뮤니티 카테고리 칩 줄과 관리자 탭 줄은 가로 스크롤
+   끝에서 더 밀면 움직임이 페이지 스와이프·뒤로가기
+   제스처로 번지던 마지막 줄이라, 다른 가로 줄과 같은
+   방식으로 체이닝을 끊습니다.
+   ============================================================ */
+#showOverlay,#actorOverlay{scroll-padding-top:76px}
+@media(max-width:880px){
+  #showOverlay,#actorOverlay{
+    scroll-padding-top:calc(76px + env(safe-area-inset-top))}
+}
+.community-chips,.admin-tabs{
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
