@@ -4524,3 +4524,36 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
 .chip-type.type-musical.active{background:rgba(150,64,224,.92);border-color:transparent;color:#fff}
 .chip-type.type-play.active{background:rgba(11,140,112,.92);border-color:transparent;color:#fff}
 .chip-type.type-movie.active{background:rgba(201,110,4,.94);border-color:transparent;color:#fff}
+
+/* ============================================================
+   깔끔한 정렬 레이어 (2026-12-15)
+   원칙: 본문 텍스트는 가운데 정렬하지 않고 왼쪽 한 축에 맞춥니다.
+   관련 요소는 가깝게 묶고(근접성), 그룹 사이는 넉넉히 띄웁니다.
+   ============================================================ */
+/* 페이지 머리말: 제목·설명 모두 왼쪽 축 */
+.genre-intro h1,.genre-intro .lead{text-align:left}
+.genre-intro .lead{max-width:640px;line-height:1.65}
+.actor-stage{text-align:left}
+.actor-stage .lead{margin-left:0;margin-right:0;max-width:640px}
+.about-cta{text-align:left}
+.about-cta p{max-width:640px;line-height:1.65}
+/* 섹션 머리말: 설명은 읽기 좋은 폭으로, 제목과 가깝게 */
+.section-sub{max-width:640px;line-height:1.65}
+.section-head .eyebrow{margin-bottom:6px}
+.section-head h2{margin:0 0 8px}
+/* 작품 카드: 제목-장소-날짜는 한 덩어리, 가격 줄은 살짝 띄워 구분 */
+.show-meta{text-align:left;padding:15px 16px 16px}
+.show-meta h3{margin:0 0 4px}
+.show-meta p{margin:1px 0;line-height:1.45}
+.show-foot{margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.07)}
+.recommend-reason{margin-top:8px}
+/* 카드형 목록은 전부 왼쪽 축 */
+.community-card,.casting-card,.audition-other-card,.ai-result-card,
+.group-card,.work-item,.today-item{text-align:left}
+.community-card-head,.community-card-foot{gap:8px}
+/* 추천 배너: 글 폭을 제한해 한눈에 읽히게 */
+.recommend-banner h2{margin:0 0 8px}
+.recommend-banner p{max-width:560px;line-height:1.65;margin:0}
+/* 종류 타일: 이름-설명-개수 간격 정리 */
+.home-type-tile{gap:4px}
+.home-type-count{margin-top:6px}
