@@ -5270,3 +5270,22 @@ html{scrollbar-gutter:stable}
 @media (prefers-reduced-motion:reduce){
   .comment-item.comment-new{animation:none}
 }
+
+/* ============================================================
+   가로 줄 화살표 블러 마감 (2026-12-16)
+   장르 행·갤러리·히어로의 좌우 화살표는 포스터 위에 떠 있어
+   backdrop-filter 블러가 걸려 있었습니다. 장르 화면에서는
+   행마다 화살표 두 개씩 수십 개가 스크롤·드래그할 때마다
+   뒤 카드 그림을 다시 블러 계산해 미세하게 끊겼습니다.
+   찜 버튼·순위 배지와 같은 방식으로 블러를 빼고 배경을
+   살짝 진하게 하면 밝은 포스터 위에서도 화살표가 또렷하게
+   읽히고, 호버 색 전환은 그대로 부드럽게 이어집니다.
+   ============================================================ */
+.genre-row-arrow,.slide-arrow,.hero-arrow{
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.genre-row-arrow{background:rgba(10,10,16,.82)}
+.genre-row-arrow:hover{background:rgba(30,24,52,.94)}
+.slide-arrow{background:rgba(12,10,20,.8)}
+.slide-arrow:hover:not(:disabled){background:rgba(120,60,200,.88)}
+.hero-arrow{background:rgba(10,10,16,.58)}
+.hero-arrow:hover{background:rgba(191,90,242,.68)}
