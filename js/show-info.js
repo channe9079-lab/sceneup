@@ -4278,5 +4278,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "sisyphus-2025": {
   "gallery": [{"src": "assets/gallery-sisyphus-2025-1.jpg", "caption": "어깨를 맞대고 함께 노래하는 네 배우의 클로즈업 — 2025~2026 예스24 스테이지 재연 공연 장면"}, {"src": "assets/gallery-sisyphus-2025-2.jpg", "caption": "기울어진 무대 위 상자에 앉은 인물과 그를 둘러앉은 세 배우 — 2025~2026 예스24 스테이지 재연 공연 장면"}, {"src": "assets/gallery-sisyphus-2025-3.jpg", "caption": "푸른 스포트라이트 아래 주먹을 치켜든 네 배우 — 뮤지컬 시지프스 공연 장면"}]
+ },
+ "sidereus-2024": {
+  "gallery": [{"src": "assets/gallery-sidereus-2024-1.jpg", "caption": "둥근 천문대 무대 위에서 갈릴레오와 케플러가 마주 서 있는 장면 — 2019년 초연 시즌 공연 사진"}, {"src": "assets/gallery-sidereus-2024-2.jpg", "caption": "책상 앞에서 편지를 쓰며 노래하는 갈릴레오 — 2019년 초연 시즌 공연 사진"}, {"src": "assets/gallery-sidereus-2024-3.jpg", "caption": "푸른 조명 아래 망토를 두르고 노래하는 갈릴레오 — 2019년 초연 시즌 공연 사진"}]
+ },
+ "r-and-j-2024": {
+  "gallery": [{"src": "assets/gallery-r-and-j-2024-1.jpg", "caption": "쓰러진 학생 곁에서 붉은 천을 높이 들고 몸을 젖힌 학생 — 2024 시즌 공연 장면"}, {"src": "assets/gallery-r-and-j-2024-2.jpg", "caption": "어두운 무대에서 붉은 천을 품에 안고 마주 선 두 학생 — 2018년 초연 시즌 공연 사진"}, {"src": "assets/gallery-r-and-j-2024-3.jpg", "caption": "손전등 불빛 아래 한 권의 책 주위에 모여든 네 학생 — 2018년 초연 시즌 공연 사진"}]
+ },
+ "nanseol-2020": {
+  "gallery": [{"src": "assets/gallery-nanseol-2020-1.jpg", "caption": "검은 한복을 입은 허초희(안유진)가 상대의 얼굴을 감싸며 마주 보는 장면이다 — 2020년 콘텐츠그라운드 공연 공연 사진"}, {"src": "assets/gallery-nanseol-2020-2.jpg", "caption": "허초희와 이달, 허균 세 사람이 긴 책상 앞에 앉아 함께 붓을 드는 장면이다 — 2019년 초연 공연 사진 공연 사진"}, {"src": "assets/gallery-nanseol-2020-3.jpg", "caption": "갓을 쓰고 흰 도포 차림으로 변복한 허초희가 마른 나무 사이 무대에 서 있는 장면이다 — 2019년 초연 공연 사진 공연 사진"}]
+ },
+ "therese-raquin-2019": {
+  "gallery": [{"src": "assets/gallery-therese-raquin-2019-1.jpg", "caption": "2층 구조의 라캥의 집 무대 전경으로, 인물들이 각 층에 흩어져 있는 장면이다 — 2019년 초연 공연 공연 사진"}, {"src": "assets/gallery-therese-raquin-2019-2.jpg", "caption": "어두운 무대 계단에 홀로 앉아 위를 올려다보는 테레즈의 장면이다 — 2019년 초연 공연 공연 사진"}, {"src": "assets/gallery-therese-raquin-2019-3.jpg", "caption": "액자 틀들이 걸린 무대에서 두 인물이 보랏빛 조명 아래 포옹하는 장면이다 — 2022년 재연 공연 사진 공연 사진"}]
  }
 };
