@@ -5405,3 +5405,54 @@ select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
   #aiPanel{transition:visibility 0s linear .01ms}
   #aiPanel.open{transition:visibility 0s}
 }
+
+/* ============================================================
+   사진 페이드인 마감 (2026-12-16)
+   포스터·배우 사진은 lazy 로딩이라 스크롤해 닿는 순간
+   그라데이션 바탕 위로 툭 나타났습니다. 로딩이 끝난
+   사진(js/app.js가 .img-loaded 표시)만 투명도만으로
+   부드럽게 떠오르게 합니다. 히어로·상세 대표 사진처럼
+   첫 화면에서 바로 보여야 하는 사진과 블러 배경은
+   제외하고, 깨진 사진은 표시가 붙지 않아 alt 글자 없이
+   그라데이션 자리만 남습니다. 호버 확대 전환은 기존
+   시간 그대로 두고 투명도만 얹습니다.
+   ============================================================ */
+.poster img.poster-main,.genre-tile-img,.actor-cell .ring img,
+.today-main img,.strip-actor img,.cast-card img,.taste-work img,
+.actor-gallery-item img,.work-gallery img,.ai-similar-card img,
+.ai-actor-card img,.community-linked-card img,
+.result-item .r-thumb,.result-item .r-poster{opacity:0}
+.poster img.poster-main.img-loaded,.genre-tile-img.img-loaded,
+.actor-cell .ring img.img-loaded,.today-main img.img-loaded,
+.strip-actor img.img-loaded,.cast-card img.img-loaded,
+.taste-work img.img-loaded,.actor-gallery-item img.img-loaded,
+.work-gallery img.img-loaded,.ai-similar-card img.img-loaded,
+.ai-actor-card img.img-loaded,.community-linked-card img.img-loaded,
+.result-item .r-thumb.img-loaded,
+.result-item .r-poster.img-loaded{opacity:1}
+.poster img.poster-main,.genre-tile-img,.actor-cell .ring img,
+.today-main img{
+  transition:transform 1.05s var(--ease-out),opacity .5s var(--ease-soft)}
+.strip-actor img{
+  transition:transform .6s var(--ease-out),
+    border-color .4s var(--ease-soft),opacity .5s var(--ease-soft)}
+.actor-gallery-item img{
+  transition:transform .8s var(--ease,ease),opacity .5s var(--ease-soft)}
+.cast-card img,.taste-work img,.work-gallery img,
+.ai-similar-card img,.ai-actor-card img,
+.community-linked-card img,.result-item .r-thumb,
+.result-item .r-poster{transition:opacity .5s var(--ease-soft)}
+@media (prefers-reduced-motion:reduce){
+  .poster img.poster-main,.genre-tile-img,.actor-cell .ring img,
+  .today-main img,.strip-actor img,.cast-card img,.taste-work img,
+  .actor-gallery-item img,.work-gallery img,.ai-similar-card img,
+  .ai-actor-card img,.community-linked-card img,
+  .result-item .r-thumb,.result-item .r-poster{transition:none}
+}
+@media print{
+  .poster img.poster-main,.genre-tile-img,.actor-cell .ring img,
+  .today-main img,.strip-actor img,.cast-card img,.taste-work img,
+  .actor-gallery-item img,.work-gallery img,.ai-similar-card img,
+  .ai-actor-card img,.community-linked-card img,
+  .result-item .r-thumb,.result-item .r-poster{opacity:1}
+}
