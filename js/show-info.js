@@ -12448,5 +12448,53 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-dark-nuns-2025-3.jpg"
    }
   ]
+ },
+ "gwanghwamun-yeonga-2017": {
+  "gallery": [
+   {
+    "caption": "2017년 공연에서 월하가 별빛 같은 조명 아래 서 있는 장면이에요.",
+    "src": "assets/gallery-gwanghwamun-yeonga-2017-1.jpg"
+   },
+   {
+    "caption": "2018년 시즌 공연에서 푸른 조명 아래 다리 세트와 앙상블이 펼쳐지는 장면이에요.",
+    "src": "assets/gallery-gwanghwamun-yeonga-2017-2.jpg"
+   },
+   {
+    "caption": "2018년 시즌 공연에서 월하가 흰 의상으로 노래하며 앙상블과 호흡을 맞추는 장면이에요.",
+    "src": "assets/gallery-gwanghwamun-yeonga-2017-3.jpg"
+   }
+  ]
+ },
+ "gwangju-2020": {
+  "gallery": [
+   {
+    "caption": "2021년 시즌 공연에서 시민들이 깃발을 들고 무대 가득 모여 외치는 장면이에요.",
+    "src": "assets/gallery-gwangju-2020-1.jpg"
+   },
+   {
+    "caption": "2021년 시즌 공연에서 푸른 조명 아래 인물들이 단상 위아래로 갈라져 대치하는 장면이에요.",
+    "src": "assets/gallery-gwangju-2020-2.jpg"
+   },
+   {
+    "caption": "2021년 시즌 공연에서 시민군이 깃발을 들고 격렬하게 움직이는 장면이에요.",
+    "src": "assets/gallery-gwangju-2020-3.jpg"
+   }
+  ]
+ },
+ "titanic-2017": {
+  "gallery": [
+   {
+    "caption": "복층 갑판 세트 위아래로 승객과 선원들이 모여 출항을 맞는 장면이에요.",
+    "src": "assets/gallery-titanic-2017-1.jpg"
+   },
+   {
+    "caption": "붉은 조명의 기관실에서 화부들이 삽을 들고 일하는 장면이에요.",
+    "src": "assets/gallery-titanic-2017-2.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 승객들이 밧줄을 붙잡고 혼란에 빠진 장면이에요.",
+    "src": "assets/gallery-titanic-2017-3.jpg"
+   }
+  ]
  }
 };

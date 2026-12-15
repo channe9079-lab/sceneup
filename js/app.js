@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612157000';
+  const SCENEUP_BUILD = '202612157100';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -64,6 +64,13 @@
   const imageDimensionsOk = img => img.naturalWidth > 0 && img.naturalHeight > 0
     && img.naturalWidth <= 12000 && img.naturalHeight <= 12000
     && img.naturalWidth * img.naturalHeight <= 50000000;
+  // 깨진 포스터 썸네일은 인라인 onerror 대신 캡처 단계 위임으로 지웁니다.
+  // 인라인 이벤트 핸들러가 하나도 없어야 CSP에서 'unsafe-hashes'를 뺄 수 있고,
+  // 그래야 혹시 새어 들어간 on* 속성이 스크립트로 실행되지 않습니다.
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (img && img.tagName === 'IMG' && img.dataset.removeOnError) img.remove();
+  }, true);
   // localStorage JSON 파싱 캐시: 카드 수백 개를 그릴 때 같은 값을 반복 파싱하지 않게 합니다.
   // 원본 문자열이 바뀌면(다른 탭 포함) 다시 파싱하고, 객체는 복제해 돌려줘
   // 호출한 쪽의 수정이 캐시에 새지 않게 합니다.
@@ -4146,10 +4153,19 @@
       goToChat(btn.dataset.chatNotif, btn.dataset.chatNotifName);
     }));
   }
+  let notifPanelCloseTimer = 0;
   function closeNotificationPanel() {
     const panel = $('#notifPanel');
-    if (panel) { panel.classList.remove('open'); panel.hidden = true; }
     $('#noticeBtn')?.setAttribute('aria-expanded', 'false');
+    if (!panel || panel.hidden || !panel.classList.contains('open')) return;
+    panel.classList.remove('open');
+    // 열릴 때와 같은 전환으로 사라진 뒤에야 숨깁니다. 곧바로 hidden을
+    // 걸면 전환이 끊겨 패널이 툭 사라졌습니다. 모션 줄이기에서는 바로 숨깁니다.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panel.hidden = true; return;
+    }
+    clearTimeout(notifPanelCloseTimer);
+    notifPanelCloseTimer = setTimeout(() => { panel.hidden = true; }, 300);
   }
   function toggleNotificationPanel() {
     let panel = $('#notifPanel');
@@ -4162,7 +4178,11 @@
           closeNotificationPanel();
       });
     }
-    if (!panel.hidden) { closeNotificationPanel(); return; }
+    if (!panel.hidden && panel.classList.contains('open')) {
+      closeNotificationPanel(); return;
+    }
+    // 닫히는 도중에 다시 누르면 예약된 숨김을 취소하고 그 자리에서 이어 엽니다.
+    clearTimeout(notifPanelCloseTimer);
     renderNotificationPanel();
     refreshUnreadChatMessages({announce:false});
     panel.hidden = false;
@@ -7667,7 +7687,7 @@
           // 썸네일 크기를 인라인으로도 고정해 CSS가 늦게/옛 버전으로 와도
           // 포스터 원본 크기가 옆 텍스트를 찌그러뜨리지 않게 합니다.
           const inner = `<span class="work-item-thumb" style="position:relative;flex:none;width:42px;height:60px;max-width:42px;overflow:hidden;border-radius:9px"><span class="year">${esc(year || '')}</span>${poster
-              ? `<img referrerpolicy="no-referrer" src="${esc(poster)}" alt="" width="42" height="60" loading="lazy" decoding="async" style="width:42px;height:60px;max-width:42px;object-fit:cover;display:block" onerror="this.remove()">` : ''}</span>
+              ? `<img referrerpolicy="no-referrer" src="${esc(poster)}" alt="" width="42" height="60" loading="lazy" decoding="async" style="width:42px;height:60px;max-width:42px;object-fit:cover;display:block" data-remove-on-error="1">` : ''}</span>
             <span class="work-item-main" style="flex:1 1 auto;min-width:0"><span class="title">${esc(title)}${poster && year
               ? ` <small class="work-item-year">${esc(year)}</small>` : ''}</span>
             ${part ? `<span class="part">${esc(part)}</span>` : ''}
@@ -8122,6 +8142,7 @@
     </section>`;
   }
   let lightboxState = null;
+  let lightboxCloseTimer = 0;
   function openLightbox(items, index) {
     if (!items.length) return;
     let box = $('#sceneupLightbox');
@@ -8152,6 +8173,7 @@
       });
     }
     lightboxState = {items, index};
+    clearTimeout(lightboxCloseTimer);
     box.hidden = false;
     requestAnimationFrame(() => box.classList.add('open'));
     document.body.style.overflow = 'hidden';
@@ -8179,11 +8201,17 @@
   }
   function closeLightbox() {
     const box = $('#sceneupLightbox');
-    if (!box || box.hidden) return;
+    if (!box || box.hidden || !box.classList.contains('open')) return;
     box.classList.remove('open');
-    box.hidden = true;
     lightboxState = null;
     if (!$$('.overlay.open').length) document.body.style.overflow = '';
+    // 알림 패널과 같은 방식: 페이드가 끝난 뒤 숨기고,
+    // 모션 줄이기에서는 바로 숨깁니다.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      box.hidden = true; return;
+    }
+    clearTimeout(lightboxCloseTimer);
+    lightboxCloseTimer = setTimeout(() => { box.hidden = true; }, 320);
   }
   function bindActorGallery(actor, root) {
     const items = actorGalleryItems(actor);
@@ -30246,6 +30274,7 @@ function aiCurrentAnswer(raw, q) {
       // 모바일에서는 자동 포커스 시 키보드가 바로 올라와 화면이 튀므로 데스크톱에서만 포커스
       if (window.innerWidth > 640) setTimeout(() => $('#aiInput')?.focus(), 60); };
     const closePanel = () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden','true');
+      if (panel.contains(document.activeElement)) document.activeElement.blur();
       if (!$$('.overlay.open').length) document.body.style.overflow = ''; };
     $('#aiFab').addEventListener('click', openPanel);
     $('#aiPanelClose').addEventListener('click', closePanel);
@@ -30901,7 +30930,7 @@ function aiCurrentAnswer(raw, q) {
     }));
     document.addEventListener('keydown',e=>{
       const lightbox = $('#sceneupLightbox');
-      if (lightbox && !lightbox.hidden) {
+      if (lightbox && lightbox.classList.contains('open')) {
         if (e.key === 'Escape') closeLightbox();
         else if (e.key === 'ArrowLeft') stepLightbox(-1);
         else if (e.key === 'ArrowRight') stepLightbox(1);
@@ -30909,9 +30938,10 @@ function aiCurrentAnswer(raw, q) {
       }
       if(e.key!=='Escape') return;
       const notifPanel = $('#notifPanel');
-      if (notifPanel && !notifPanel.hidden) { closeNotificationPanel(); return; }
+      if (notifPanel && notifPanel.classList.contains('open')) { closeNotificationPanel(); return; }
       const aiPanel = $('#aiPanel');
       if (aiPanel?.classList.contains('open')) { aiPanel.classList.remove('open'); aiPanel.setAttribute('aria-hidden','true');
+        if (aiPanel.contains(document.activeElement)) document.activeElement.blur();
         if (!$$('.overlay.open').length) document.body.style.overflow = ''; return; }
       closeTopOverlay();
     });
