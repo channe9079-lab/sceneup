@@ -4327,5 +4327,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "crash-landing-2022": {
   "gallery": [{"src": "assets/gallery-crash-landing-2022-1.jpg", "caption": "연보라 정장을 입고 의자에 앉아 팔짱 낀 세리의 어깨에 뒤에서 선 구승준이 손을 얹은 프레스콜 장면 (2022 시즌)"}, {"src": "assets/gallery-crash-landing-2022-2.jpg", "caption": "갈색 재킷 차림의 리정혁이 큰 여행 가방을 들고 방 세트 앞에 선 프레스콜 장면 (2022 시즌)"}, {"src": "assets/gallery-crash-landing-2022-3.jpg", "caption": "꽃무늬 코트를 입고 가방을 든 서단이 눈 내리는 듯한 푸른 무대에서 위를 올려다보며 미소 짓는 장면 (2022 시즌 프레스콜)"}]
+ },
+ "diaghilev-2026": {
+  "gallery": [{"src": "assets/gallery-diaghilev-2026-1.jpg", "caption": "2026년 시즌 캐릭터 사진 — 스트라빈스키 역 박선영이 의자에 앉아 옆을 바라보는 모습"}, {"src": "assets/gallery-diaghilev-2026-2.jpg", "caption": "2026년 시즌 캐릭터 사진 — 브누아 역 김재한이 의자에 앉아 정면을 바라보는 모습"}, {"src": "assets/gallery-diaghilev-2026-3.jpg", "caption": "2026년 시즌 캐릭터 사진 — 브누아 역 김수호가 의자에 앉아 손을 모은 모습"}]
+ },
+ "gyeongjong-2019": {
+  "gallery": [{"src": "assets/gallery-gyeongjong-2019-1.jpg", "caption": "2024년 시즌 캐릭터 사진 — 붉은 곤룡포를 입은 경종 역 주민진"}, {"src": "assets/gallery-gyeongjong-2019-2.jpg", "caption": "2024년 시즌 캐릭터 사진 — 푸른 용포를 입은 연잉군 역 김지온"}, {"src": "assets/gallery-gyeongjong-2019-3.jpg", "caption": "2024년 시즌 캐릭터 사진 — 사초를 앞에 두고 붓을 든 홍수찬 역 강찬"}]
  }
 };

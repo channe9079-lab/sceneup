@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612153900';
+  const SCENEUP_BUILD = '202612154000';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -26357,6 +26357,35 @@ function aiCurrentAnswer(raw, q) {
             ? `대신 ${famLabel} 배우 중에서 보여드릴게요.`
             : '대신 성별이나 나이대를 말해주면 그 조건으로 좁혀드릴게요. 우선 많이 찾는 배우부터 보여드릴게요.'),
         cards: famCards, chips: ['20대 여자 배우 찾아줘', '인기 배우 보여줘']};
+    }
+
+    // 병역 조건: "군필 배우", "병역 마친 남자 배우", "미필 배우", "군면제 배우"
+    // (기존엔 못 찾거나 '남자충동' 같은 작품으로 오인하던 것 수정.
+    //  병역 이행 여부는 프로필에 등록돼 있지 않고, 나이만으로 군필을 단정할 수도
+    //  없어서(미필·면제·복무 중이 섞임) 정직하게 말하고 나이·분야 조건으로만
+    //  좁혀 보여줍니다. 군인 역할·군대 소재 작품 질문은 여기서 가로채지 않습니다)
+    const militaryAsk = !/(역할|소재|줄거리)/.test(q) && (
+      /미필|군대\s*(안\s*(다녀온|갔다|간)|아직\s*안)|입대\s*(예정|앞둔|전인|안\s*한)/.test(q) ? '미필'
+      : /면제/.test(q) && /(군|병역)/.test(q) ? '군면제'
+      : /군필|병역\s*(마친|필|완료|끝낸)|군대\s*(다녀온|갔다\s*온|갔다온|마친|끝낸)|군복무\s*(마친|완료|끝낸)|전역한|제대한/.test(q) ? '군필'
+      : '');
+    if (militaryAsk) {
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const milLabel = [ageLabel, '남자', field].filter(Boolean).join(' ');
+      aiContext.lastCasting = {gender: 'male', ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, field, hair: ''};
+      aiContext.castingMode = true;
+      const milCards = allActors()
+        .filter(a => a.gender === 'male'
+          && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin && aiActorAge(a) <= ageMax))
+          && (!field || String(a.role || '').includes(field)))
+        .sort(byWorks).slice(0, 3)
+        .map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우'));
+      return {text: `병역 이행 여부는 씬업 배우 프로필에 등록돼 있지 않아서, ${militaryAsk} 배우만 골라드리긴 어려워요. `
+          + '나이만 보고 군필이라고 단정할 수도 없어요. 미필이거나 면제, 복무 중인 경우도 섞여 있거든요. '
+          + `대신 ${milLabel} 배우 중에서 보여드릴게요. 병역 여부는 지원서나 프로필로 직접 확인해줘요.`,
+        cards: milCards, chips: ['20대 남자 배우 찾아줘', '인기 배우 보여줘']};
     }
     return null;
   }
