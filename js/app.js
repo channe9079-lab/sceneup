@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612151500';
+  const SCENEUP_BUILD = '202612151600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -4687,7 +4687,8 @@
   }
   function headerHTML() {
     const user = getUser();
-    const nav = [['home','Home','index.html'],['genres','Genres','genres.html'],['actors','Actors','actors.html'],['community','Community','community.html'],['mypage','Mypage','mypage.html'],['about','About','about.html']];
+    // Mypage는 왼쪽 메뉴가 아니라 알림과 로그인 사이에 둡니다 (2026-12-15 사용자 지시).
+    const nav = [['home','Home','index.html'],['genres','Genres','genres.html'],['actors','Actors','actors.html'],['community','Community','community.html'],['about','About','about.html']];
     // Audition 메뉴는 배우 회원(관리자 포함)에게만 보입니다.
     if (isActorUser(user) || isAdminUser(user)) nav.splice(4, 0, ['audition','Audition','audition.html']);
     return `<header class="site-header">
@@ -4701,6 +4702,7 @@
         <a class="btn btn-purple btn-small header-register" href="register.html"><span class="hr-full">＋ 배우 등록하기</span><span class="hr-short">＋ 배우 등록</span></a>
         <button class="icon-btn" id="searchOpenBtn" aria-label="검색 열기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><line x1="15.9" y1="15.9" x2="21" y2="21"/></svg></button>
         <button class="icon-btn notice-btn" id="noticeBtn" aria-label="알림"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="notice-badge" id="noticeBadge" hidden>0</span></button>
+        <a class="header-mypage ${page==='mypage'?'active':''}" href="mypage.html">Mypage</a>
         <button class="icon-btn profile-btn ${user?'is-logged-in':'is-logged-out'}" id="profileBtn" aria-label="${user?'프로필':'로그인'}">${user?`${avatarHTML(user)}<span class="p-name">${esc(user.name)}</span>`:'<span class="avatar-dot avatar-up">UP</span><span class="p-name">로그인</span>'}</button>
         <button class="btn btn-purple btn-small header-logout" id="headerLogoutBtn" type="button" ${user?'':'hidden'}>로그아웃</button>
         <label class="lang-switch"><span class="sr-only">언어</span><select id="langSelect" aria-label="언어">
@@ -4905,8 +4907,8 @@
         const link = document.createElement('a');
         link.href = 'audition.html'; link.textContent = 'Audition';
         if (page === 'audition') link.className = 'active';
-        const mypageLink = nav.querySelector('a[href="mypage.html"]');
-        nav.insertBefore(link, mypageLink || nav.querySelector('.nav-register'));
+        const aboutLink = nav.querySelector('a[href="about.html"]');
+        nav.insertBefore(link, aboutLink || nav.querySelector('.nav-register'));
       } else if (!showAudition && existing) existing.remove();
     }
   }
@@ -6335,6 +6337,40 @@
     try {
       auditionMatchFilter = auditionFilterBlank();
       auditionFilterLoadedFor = '';
+    } catch {}
+    // 후원 캐시는 현재 계정을 확인하지 않고 그대로 반환되므로, 비우지 않으면
+    // 같은 탭에서 계정을 바꿨을 때 이전 사용자의 보낸·받은 후원 내역과
+    // 정산 계좌(계좌번호 포함)가 다음 계정 화면에 그대로 보일 수 있습니다.
+    try {
+      myDonationAccountsCache = null;
+      sentDonationsCache = null;
+      receivedDonationsCache = null;
+      adminDonationsCache = null;
+      donationAccountCache = {};
+      donationLoadAttempted = '';
+    } catch {}
+    // 관리자 전용 캐시(방문 통계의 회원 목록, 커뮤니티 신고)와 그룹
+    // 멤버십·그룹 채팅, 내 좋아요 표시도 계정이 바뀌면 함께 비웁니다.
+    // 그룹 멤버십이 남으면 다음 계정이 이전 사용자의 비공개 그룹
+    // 채팅 화면으로 들어갈 수 있습니다.
+    try {
+      analyticsCache = null;
+      communityReportsCache = null;
+      communityReportsLoadTried = false;
+      if (typeof communityState !== 'undefined') communityState.liked = new Set();
+    } catch {}
+    try {
+      if (typeof groupState !== 'undefined') {
+        groupState.memberships = {};
+        groupState.members = [];
+        groupState.liked = new Set();
+        if (groupState.chat) {
+          if (groupState.chat.timer) clearInterval(groupState.chat.timer);
+          groupState.chat = {groupId:null, messages:[], loading:false,
+            unavailable:false, hasMore:false, timer:null,
+            seq:(groupState.chat.seq || 0) + 1};
+        }
+      }
     } catch {}
   }
   function setUser(user, remember) {
@@ -24264,10 +24300,20 @@ ${parts}
       const over = /이상|넘는|초과/.test(heightCondMatch[2]);
       const shownActors = (aiContext.actorIds || []).map(actorById).filter(Boolean);
       const genders = [...new Set(shownActors.map(a => a.gender).filter(Boolean))];
-      const cond = aiContext.lastCasting
+      const shownAges = shownActors.map(aiActorAge).filter(a => a != null);
+      const shownDecade = shownAges.length
+        && Math.max(...shownAges) < Math.floor(Math.min(...shownAges) / 10) * 10 + 10
+        ? Math.floor(Math.min(...shownAges) / 10) * 10 : null;
+      // "키 180 넘는 배우 있어?"처럼 새 검색으로 말하면 앞 조건을 물려받지 않습니다.
+      const freshSearch = /배우/.test(q) && !/사람|으로|만\s*$/.test(q);
+      const cond = freshSearch
+        ? {gender: '', ageMin: null, ageMax: null, ageLabel: '',
+            heightTall: false, heightShort: false, hair: ''}
+        : aiContext.lastCasting
         ? {...aiContext.lastCasting, heightTall: false, heightShort: false}
         : {gender: genders.length === 1 ? genders[0] : '',
-            ageMin: null, ageMax: null, ageLabel: '',
+            ageMin: shownDecade, ageMax: shownDecade != null ? shownDecade + 9 : null,
+            ageLabel: shownDecade != null ? `${shownDecade}대` : '',
             heightTall: false, heightShort: false, hair: ''};
       const {pool} = castingPool(cond);
       const heightOk = a => aiActorHeight(a) != null

@@ -2921,7 +2921,7 @@ window.SCENEUP_SHOW_INFO = {
   "ticketOpen": "경주 공연 12월 15일 티켓 오픈(1~3회차 오전 10시, 4~5회차 오후 2시, 경주문화재단·티켓링크), 성남 공연 12월 3일 오픈 완료(NOL 티켓 단독), 세종 공연 12월 16일 오후 2시 오픈(세종예술의전당·NOL 티켓), 평택 공연 평택시민 선예매 12월 15일 오후 4시(재단 홈페이지)·일반 예매 12월 18일 오후 4시(재단·예스24), 서울 공연 티켓 일정 미발표",
   "notices": [
    "2026~2027 인터내셔널 투어: 대구(2026.12.18~2027.01.03 계명아트센터)를 시작으로 광주·경주·평택·성남·부산·세종을 거쳐 서울 세종문화회관 대극장(2027.03.26~04.11)에서 마무리",
-   "평택 공연: 평택시민 선예매 12월 15일 오후 4시(전 좌석 30% 할인), 일반 예매 12월 18일 오후 4시(평택문화재단·예스24)"
+   "평택 공연: 평택시민 선예매 12월 15일 오후 4시(전 좌석 30% 할인), 일반 예매 12월 18일 오후 4시(평택문화재단·예스24), 초·중·고등학생 S석·A석 50% 할인", "경주 공연: 경주시민·다자녀 가정 50% 할인(회차별 1인 2매), 문화누리카드·어린이/청소년 30% 할인"
   ],
   "producer": "에스앤코",
   "synopsis": "젤리클 고양이들이 일 년에 한 번 모여 새 삶을 얻을 한 마리를 뽑는 밤을 그린 앤드루 로이드 웨버의 뮤지컬. 2026~2027 인터내셔널 투어 내한공연이다."
@@ -4016,5 +4016,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "zootopia-2-2025": {
   "gallery": [{"src": "assets/gallery-zootopia-2-2025-1.jpg", "caption": "닉과 주디가 파란 뱀 게리와 함께 눈 덮인 산과 절벽 사이로 떨어지며 비명을 지르는 장면."}, {"src": "assets/gallery-zootopia-2-2025-2.jpg", "caption": "닉과 주디가 노를 저으며 수상 마을을 지나가는 작은 배 위에서 앞을 경계하며 바라보는 장면."}, {"src": "assets/gallery-zootopia-2-2025-3.jpg", "caption": "주디가 도심 빌딩을 배경으로 닉과 파란 뱀 게리와 함께 셀카를 찍듯 팔을 뻗는 장면."}]
+ },
+ "dating-manual-2012": {
+  "gallery": [{"src": "assets/gallery-dating-manual-2012-1.jpg", "caption": "멜빵 바지의 남자와 연분홍 원피스의 여자가 벤치에 나란히 앉아 서로 다른 곳을 바라보는 장면."}, {"src": "assets/gallery-dating-manual-2012-2.jpg", "caption": "흰 셔츠에 검은 멜빵을 맨 남자가 의자에 앉아 입을 삐죽이며 앞을 바라보는 장면."}, {"src": "assets/gallery-dating-manual-2012-3.jpg", "caption": "긴 갈색 머리의 여자가 연분홍 원피스를 입고 의자에 앉아 옆을 응시하는 장면."}]
+ },
+ "godspell-2005": {
+  "gallery": [{"src": "assets/gallery-godspell-2005-1.jpg", "caption": "배우들이 푸른 조명 아래 각기 다른 포즈로 몸을 기울이며 군무를 펼치는 장면."}, {"src": "assets/gallery-godspell-2005-2.jpg", "caption": "푸른 스포트라이트 아래 단상에 선 인물이 두 팔을 벌리고, 주변 배우들이 무릎을 꿇거나 손을 뻗는 장면."}, {"src": "assets/gallery-godspell-2005-3.jpg", "caption": "흰 상의의 중심 인물이 양팔을 벌려 둘러선 배우들에게 말을 건네는 장면."}]
+ },
+ "rimbaud-2024": {
+  "gallery": [{"src": "assets/gallery-rimbaud-2024-1.jpg", "caption": "붉은 배경 앞 책상에 앉아 연필을 쥐고 시선을 들어 올린 랭보의 모습."}, {"src": "assets/gallery-rimbaud-2024-2.jpg", "caption": "푸른 하늘 배경의 돌계단에서 무릎 꿇은 랭보가 서 있는 베를렌느에게 펜을 내미는 장면."}, {"src": "assets/gallery-rimbaud-2024-3.jpg", "caption": "봉인된 편지를 든 베를렌느와 책상에서 글을 쓰는 랭보가 마주한 실내 장면."}]
+ },
+ "showman-2025": {
+  "gallery": [{"src": "assets/gallery-showman-2025-1.jpg", "caption": "황금빛 조명 아래 보라색 제복 차림의 배우들이 경례하듯 팔을 든 앙상블 장면."}, {"src": "assets/gallery-showman-2025-2.jpg", "caption": "‘THE BIGGEST IDIOT SHOW’ 네온 아래 붉은 리본을 쥔 네불라가 단상 위에 선 장면."}, {"src": "assets/gallery-showman-2025-3.jpg", "caption": "동물 인형 옷을 입은 네불라가 두 손을 들고, 옆 벤치에 앉은 수아가 지켜보는 장면."}]
  }
 };
