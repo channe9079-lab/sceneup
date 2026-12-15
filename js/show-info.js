@@ -11102,5 +11102,11 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-zorro-2014-3.jpg"
    }
   ]
+ },
+ "ben-hur-2017": {
+  "gallery": [{"src": "assets/gallery-ben-hur-2017-1.jpg", "caption": "무릎 꿇은 유다 벤허가 에스더를 올려다보며 마음을 전하는 장면이에요."}, {"src": "assets/gallery-ben-hur-2017-2.jpg", "caption": "말들이 이끄는 전차가 원형 경기장을 달리는 전차 경주 장면이에요."}, {"src": "assets/gallery-ben-hur-2017-3.jpg", "caption": "붉은 깃발을 든 앙상블이 검을 든 인물과 맞서는 전투 장면이에요."}]
+ },
+ "man-of-la-mancha-2015": {
+  "gallery": [{"src": "assets/gallery-man-of-la-mancha-2015-1.jpg", "caption": "칼을 겨눈 인물과 맞선 세르반테스가 여관 사람들 사이에서 긴장감을 만드는 장면이에요."}, {"src": "assets/gallery-man-of-la-mancha-2015-2.jpg", "caption": "돈키호테로 분한 조승우가 눈을 감고 간절한 표정을 짓는 장면이에요."}, {"src": "assets/gallery-man-of-la-mancha-2015-3.jpg", "caption": "2021년 시즌에서 창을 든 돈키호테가 손을 들어 외치는 장면이에요."}]
  }
 };
