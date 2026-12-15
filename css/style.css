@@ -4484,3 +4484,43 @@ body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.
   .home-type-tile,.home-type-arrow{transition:none}
   .home-type-tile:hover{transform:none}
 }
+
+/* ============================================================
+   상단 메뉴 넘겨보기 + 홈 인기작 종류 칩 (2026-12-15)
+   창이 좁아 메뉴가 다 안 보이면 양옆 화살표로 넘겨볼 수 있습니다.
+   ============================================================ */
+.nav-scroll{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;margin-right:auto}
+.nav-scroll .main-nav{flex:1 1 auto;min-width:0;margin-right:0;overflow-x:auto;
+  scrollbar-width:none;scroll-behavior:smooth}
+.nav-scroll .main-nav::-webkit-scrollbar{display:none}
+.nav-scroll .main-nav a{white-space:nowrap;flex:none}
+.nav-arrow{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:19px;line-height:1;color:#fff;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.16);cursor:pointer;
+  transition:background .3s var(--ease-soft),transform .35s var(--ease-out)}
+.nav-arrow:hover{background:rgba(255,255,255,.2)}
+.nav-arrow:active{transform:scale(.92)}
+.nav-arrow[hidden]{display:none}
+/* 더 볼 메뉴가 있는 쪽은 살짝 흐려져서 넘길 수 있음을 알려줍니다 */
+.nav-scroll.can-scroll-right .main-nav{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.nav-scroll.can-scroll-left .main-nav{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 34px);
+  mask-image:linear-gradient(90deg,transparent,#000 34px)}
+.nav-scroll.can-scroll-left.can-scroll-right .main-nav{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+@media(max-width:1180px){
+  .site-header{gap:18px;padding:0 20px}
+  .nav-scroll .main-nav{gap:20px}
+  .header-actions{gap:4px}
+}
+@media(max-width:880px){
+  .site-header .nav-scroll{order:3;width:100%}
+  .site-header .nav-scroll .main-nav{width:auto}
+}
+#homePopular{scroll-margin-top:76px}
+.chip-type.type-musical.active{background:rgba(150,64,224,.92);border-color:transparent;color:#fff}
+.chip-type.type-play.active{background:rgba(11,140,112,.92);border-color:transparent;color:#fff}
+.chip-type.type-movie.active{background:rgba(201,110,4,.94);border-color:transparent;color:#fff}
