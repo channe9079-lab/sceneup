@@ -4050,5 +4050,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "attorney-woo-2027": {
   "gallery": [{"src": "assets/gallery-attorney-woo-2027-1.jpg", "caption": "체크 재킷을 입은 우영우가 고개를 살짝 기울인 채 환하게 미소 짓는 장면."}, {"src": "assets/gallery-attorney-woo-2027-2.jpg", "caption": "헤드폰을 쓴 우영우가 나무와 건물 사이 출근길에서 하늘을 올려다보며 웃는 장면."}, {"src": "assets/gallery-attorney-woo-2027-3.jpg", "caption": "사무실 의자에 앉아 두 팔을 벌린 우영우 주변으로 상상 속 고래들이 헤엄치는 장면."}]
+ },
+ "king-arthur-2022": {
+  "gallery": [{"src": "assets/gallery-king-arthur-2022-1.jpg", "caption": "붉은 레이저 선이 빽빽하게 교차하는 무대에서 두 기사가 검을 겨누며 마주 선 장면."}, {"src": "assets/gallery-king-arthur-2022-2.jpg", "caption": "푸른 조명이 쏟아지는 무대에서 두 기사가 검을 맞대고, 뒤편 단상 위 인물들이 지켜보는 장면."}, {"src": "assets/gallery-king-arthur-2022-3.jpg", "caption": "높은 단상 위 녹색 옷의 인물을 향해 무대 아래 인물들이 일제히 고개를 숙이는 장면."}]
+ },
+ "vincent-van-gogh-2024": {
+  "gallery": [{"src": "assets/gallery-vincent-van-gogh-2024-1.jpg", "caption": "등불이 켜진 책상 앞에 앉은 빈센트가 눈을 감고 고개를 젖힌 장면."}, {"src": "assets/gallery-vincent-van-gogh-2024-2.jpg", "caption": "밀짚모자를 쓴 빈센트가 의자 위에 서서 이젤을 잡고, 곁의 인물이 이를 받쳐 주는 장면."}, {"src": "assets/gallery-vincent-van-gogh-2024-3.jpg", "caption": "붉은 조명이 드리운 방에서 의자에 앉은 빈센트가 두 손을 뻗으며 무언가를 그려 보이는 장면."}]
  }
 };

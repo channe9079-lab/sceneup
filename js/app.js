@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612151800';
+  const SCENEUP_BUILD = '202612151900';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -16268,7 +16268,7 @@ ${parts}
     }
 
     // 일반 키워드 검색
-    const keyword = q.replace(/찾아줘|보여줘|알려줘|검색|배우|작품|공연/g, '').trim();
+    const keyword = q.replace(/찾아주세요|보여주세요|알려주세요|검색해주세요|검색해줘|찾아줘|보여줘|알려줘|해주세요|해줘|검색|배우|작품|공연/g, '').trim();
     if (keyword) {
       const actorHits = allActors().filter(a =>
         [a.name, a.agency, a.education, a.school, ...(a.works||[]).map(w=>w[1])].join(' ').includes(keyword));
@@ -17021,7 +17021,7 @@ ${parts}
     const compact = q.replace(/\s/g, '');
     const genderText = q.replace(/여자\s*친구|남자\s*친구|여친|남친/g, '');
     const castingIntent = /캐스팅|제작사|섭외|오디션|배역|역에\s*어울|역할에\s*어울|주인공\s*(?:역|맡을|배우)|후보|작품에\s*맞는\s*배우|배역에\s*맞는/.test(q);
-    const actorSearch = /배우/.test(q) && /추천|찾아|찾고|골라|어울|있어|있나|있니|있어요|있는지|있을까|보여줘|알려줘/.test(q);
+    const actorSearch = /배우/.test(q) && /추천|찾아|찾고|골라|어울|있어|있나|있니|있어요|있는지|있을까|보여줘|알려줘|검색/.test(q);
     const similarMatch = q.match(/(.+?)(?:와|과|랑|이랑)?\s*(?:비슷한|같은(?:\s*느낌의?)?|닮은)\s*(?:느낌의\s*)?배우/);
     const similarActor = similarMatch ? aiFindActorInQuery(compact) : null;
 
@@ -17096,7 +17096,7 @@ ${parts}
       // 실제 질문 학습 큐(2026-12-15, 아쉬워요): 조건 없이 "배우를 찾고 있어"라고만 하면
       // 이름이 비슷한 배우(배우희)로 오인하던 것 수정. 특정 배우 지목·공고·인기 배우는 제외하고 되묻습니다.
       if (actorSearch && !attributeCount && !aiFindActorInQuery(compact)
-          && !/공고|모집|등록|지원|최애|인기|유명한|누구|선물|편지|조공|후원|사인|싸인|퇴근길/.test(q)) {
+          && !/공고|모집|등록|지원|최애|인기|유명한|누구|선물|편지|조공|후원|사인|싸인|퇴근길|어떻게|방법/.test(q)) {
         aiContext.lastTopic = 'casting-conditions';
         return {text: '어떤 배우를 찾고 있어요? 성별, 나이대, 키, 분야(뮤지컬·연극·영화), 분위기 중 아는 것만 말해줘도 돼요. '
             + '예를 들면 "20대 여자 배우 키 165 이상"이나 "90대 배우 있나"처럼요. 특정 배우를 찾는 거면 이름만 말해줘도 돼요.',
@@ -18156,7 +18156,7 @@ ${parts}
         cards: lightPicks(''), chips: ['더 보여줘', '내 취향 추천해줘']};
     }
     // 막연한 추천 요청은 바로 목록을 던지지 않고 한 가지만 되묻습니다.
-    if (/뭐\s*볼까|뭐\s*보지|뭐\s*볼\s*거|추천해줘(\s*해줘)?$|추천해\s*줘$|추천좀|추천\s*좀|골라줘$/.test(q)
+    if (/뭐\s*볼까|뭐\s*보지|뭐\s*볼\s*거|추천해줘(\s*해줘)?$|추천해\s*줘$|추천좀|추천\s*좀|골라줘$|^(공연|작품)\s*(찾아|보여|검색|골라)/.test(q)
         && !/뮤지컬|연극|영화|로맨스|코미디|드라마|공포|스릴러|판타지|주말|오늘|내일|데이트|만원|비슷한|또\s*추천/.test(q)) {
       const profile = getUser() ? tasteProfile() : null;
       if (!(profile && hasTasteSignal(profile))) {
@@ -19877,8 +19877,8 @@ ${parts}
           || (workDateRange(b).start || 0) - (workDateRange(a).start || 0))[0] : null;
       let foundLabel = aliasHit ? aliasHit[0] : '';
       if (!foundWork) {
-        const stripped = compact.replace(/보여줘|알려줘|찾아줘|검색|작품|공연|뮤지컬|연극|영화|얼마야|가격|어디서해|어디야|줄거리|내용|캐스팅|누가나와/g, '');
-        if (stripped.length >= 2 && stripped.length <= 8 && !/^(미안해|고마워|안녕|사랑해|행복해|슬퍼|외로워|심심해|피곤해|굿모닝|좋은아침|굿나잇|잘자|하이|헬로|굿애프터눈|굿이브닝)$/.test(stripped)) {
+        const stripped = compact.replace(/보여주세요|알려주세요|찾아주세요|검색해주세요|검색해줘|보여줘|알려줘|찾아줘|해주세요|해줘|검색|작품|공연|뮤지컬|연극|영화|얼마야|가격|어디서해|어디야|줄거리|내용|캐스팅|누가나와/g, '');
+        if (stripped.length >= 2 && stripped.length <= 8 && !/^(미안해|고마워|안녕|사랑해|행복해|슬퍼|외로워|심심해|피곤해|굿모닝|좋은아침|굿나잇|잘자|하이|헬로|굿애프터눈|굿이브닝|배우|여배우|남배우|여자배우|남자배우|주인공|사람)$/.test(stripped)) {
           const partial = aiAllWorks().filter(w => {
             const title = w.title.replace(/\s/g, '');
             return title.startsWith(stripped) && title !== stripped;
@@ -24305,8 +24305,18 @@ ${parts}
         && Math.max(...shownAges) < Math.floor(Math.min(...shownAges) / 10) * 10 + 10
         ? Math.floor(Math.min(...shownAges) / 10) * 10 : null;
       // "키 180 넘는 배우 있어?"처럼 새 검색으로 말하면 앞 조건을 물려받지 않습니다.
+      // 되묻기 뒤 "20대 여자 키 165 이상"처럼 성별·나이대를 직접 말하면 그 조건이 우선입니다.
+      const explicitGender = /여배우|여자|여성/.test(q) ? 'female'
+        : /남배우|남자|남성/.test(q) ? 'male' : '';
+      const explicitDecade = q.match(/(\d)0대/);
+      const explicitCond = (explicitGender || explicitDecade) ? {
+        gender: explicitGender,
+        ageMin: explicitDecade ? Number(explicitDecade[1]) * 10 : null,
+        ageMax: explicitDecade ? Number(explicitDecade[1]) * 10 + 9 : null,
+        ageLabel: explicitDecade ? `${explicitDecade[1]}0대` : '',
+        heightTall: false, heightShort: false, hair: ''} : null;
       const freshSearch = /배우/.test(q) && !/사람|으로|만\s*$/.test(q);
-      const cond = freshSearch
+      const cond = explicitCond ? explicitCond : freshSearch
         ? {gender: '', ageMin: null, ageMax: null, ageLabel: '',
             heightTall: false, heightShort: false, hair: ''}
         : aiContext.lastCasting

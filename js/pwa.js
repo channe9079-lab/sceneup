@@ -168,8 +168,8 @@
   if (window.SceneUpOnboarding) return;
   var script = document.currentScript;
   var src = script && script.src
-    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612151800')
-    : 'js/onboarding.js?v=202612151800';
+    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612151900')
+    : 'js/onboarding.js?v=202612151900';
   var el = document.createElement('script');
   el.src = src;
   el.defer = true;
