@@ -4321,5 +4321,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "jack-the-ripper-2021": {
   "gallery": [{"src": "assets/gallery-jack-the-ripper-2021-1.jpg", "caption": "붉은 초승달 아래 보라색 벨벳 의상의 잭이 팔을 뻗고 선 화이트채플 장면 (2021 시즌)"}, {"src": "assets/gallery-jack-the-ripper-2021-2.jpg", "caption": "무릎 꿇은 다니엘 뒤로 어둠 속에서 잭이 서 있는 장면 (2021 시즌)"}, {"src": "assets/gallery-jack-the-ripper-2021-3.jpg", "caption": "푸른 조명의 런던 거리 세트에서 앤더슨과 시민들이 선 군중 장면 (2021 시즌)"}]
+ },
+ "bodyguard-2019": {
+  "gallery": [{"src": "assets/gallery-bodyguard-2019-1.jpg", "caption": "푸른 스포트라이트 아래 프랭크가 레이첼을 품에 안아 들어 올린 장면 (2019 시즌)"}, {"src": "assets/gallery-bodyguard-2019-2.jpg", "caption": "금빛 컨페티가 흩날리는 커튼콜에서 오렌지 스팽글 드레스의 레이첼과 턱시도 차림의 프랭크가 손을 흔드는 장면 (2019 시즌)"}, {"src": "assets/gallery-bodyguard-2019-3.jpg", "caption": "붉은 조명 아래 금빛 의상의 레이첼이 마이크를 들고 장대를 든 댄서들과 함께 열창하는 군무 장면 (2019 시즌)"}]
+ },
+ "crash-landing-2022": {
+  "gallery": [{"src": "assets/gallery-crash-landing-2022-1.jpg", "caption": "연보라 정장을 입고 의자에 앉아 팔짱 낀 세리의 어깨에 뒤에서 선 구승준이 손을 얹은 프레스콜 장면 (2022 시즌)"}, {"src": "assets/gallery-crash-landing-2022-2.jpg", "caption": "갈색 재킷 차림의 리정혁이 큰 여행 가방을 들고 방 세트 앞에 선 프레스콜 장면 (2022 시즌)"}, {"src": "assets/gallery-crash-landing-2022-3.jpg", "caption": "꽃무늬 코트를 입고 가방을 든 서단이 눈 내리는 듯한 푸른 무대에서 위를 올려다보며 미소 짓는 장면 (2022 시즌 프레스콜)"}]
  }
 };

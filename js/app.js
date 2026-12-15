@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612153800';
+  const SCENEUP_BUILD = '202612153900';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -6285,8 +6285,31 @@
     if (page === 'edit-account') renderEditAccount();
   }
   // 계정이 바뀌면 이전 사용자의 친구·채팅·예매 캐시가 화면에 남지 않게 비웁니다.
+  // 관리자 동기화는 전체 회원 프로필(생년월일·전화번호·담당자 연락처 포함)을
+  // localStorage accounts에 거울처럼 복사합니다. 관리자 세션이 끝나면 그 사본이
+  // 같은 브라우저의 다음 사용자에게 그대로 남으므로, DB에서 복사된 다른 회원
+  // 항목(id가 있고 로컬 비밀번호 해시가 없는 항목)은 지웁니다. 이 브라우저에서
+  // 직접 가입한 로컬 계정(passwordHash 있음)과 본인 항목은 유지합니다.
+  function purgeDbMirroredAccounts(keepEmail) {
+    try {
+      const keep = String(keepEmail || '').trim().toLowerCase();
+      const accounts = storage.get('accounts', {});
+      if (!accounts || typeof accounts !== 'object' || Array.isArray(accounts)) return;
+      let changed = false;
+      Object.keys(accounts).forEach(key => {
+        const a = accounts[key];
+        if (!a || typeof a !== 'object') return;
+        const email = String(a.email || key).trim().toLowerCase();
+        if (a.id && !a.passwordHash && email !== keep) {
+          delete accounts[key]; changed = true;
+        }
+      });
+      if (changed) storage.set('accounts', accounts);
+    } catch {}
+  }
   function clearAccountCaches() {
     try { resetUnreadChatState(); } catch {}
+    purgeDbMirroredAccounts(getUser()?.email);
     // 같은 탭에서 로그아웃하거나 계정이 바뀌면 이전 사용자의 세션 흔적을 지웁니다.
     // 특히 openChat(채팅 상대 id·이름)이 남으면 다음 계정의 마이페이지에서
     // 이전 사용자의 채팅 상대가 자동으로 열려 신원이 새어 나갑니다.
@@ -29123,6 +29146,9 @@ function aiCurrentAnswer(raw, q) {
     console.warn('[scene up] 개발자 도구에 코드를 붙여넣지 마세요. 계정과 개인정보가 탈취될 수 있습니다.');
     migrateLocalPasswords().catch(() => {});
     try { migrateLocalDonationAccounts(); } catch {}
+    // 관리자가 로그아웃 없이 브라우저를 닫았다가 비회원·일반 회원으로 다시
+    // 들어온 경우에도, 이전 관리자 동기화가 남긴 전체 회원 사본을 지웁니다.
+    if (!isAdminUser()) purgeDbMirroredAccounts(getUser()?.email);
     // AI 버튼은 모든 페이지에서 보여야 하므로 다른 렌더링보다 먼저 띄웁니다.
     safeRender('ai-panel', initAiPanel);
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
