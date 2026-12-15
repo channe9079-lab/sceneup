@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612154400';
+  const SCENEUP_BUILD = '202612154500';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -3015,10 +3015,10 @@
     try {
       const queries = [];
       if (options.admin) {
-        queries.push(DB.client.from('actor_claims').select('*')
+        queries.push(DB.client.from('actor_claims').select('id,actor_key,actor_name,user_id,owner_email,member_name,birthdate,gender,region,match_score,match_reasons,status,reject_reason,created_at,reviewed_at')
           .order('created_at', {ascending:false}).limit(500));
       } else if (dbLoggedIn()) {
-        queries.push(DB.client.from('actor_claims').select('*')
+        queries.push(DB.client.from('actor_claims').select('id,actor_key,actor_name,user_id,owner_email,member_name,birthdate,gender,region,match_score,match_reasons,status,reject_reason,created_at,reviewed_at')
           .eq('user_id', dbUserId()).order('created_at', {ascending:false}).limit(100));
         // 다른 회원의 생년월일·이메일·이름은 받지 않습니다. 중복 연결 확인에는
         // actor_key와 소유자 id만 있으면 됩니다. 보안 SQL 실행 후에는 최소 정보만
@@ -12481,7 +12481,8 @@
             try {
               const from = new Date(Date.now() - 30 * 86400000).toISOString();
               const [sess, profs] = await Promise.all([
-                DB.client.from('analytics_sessions').select('*')
+                DB.client.from('analytics_sessions')
+                  .select('visitor_id,user_id,page_views,duration_seconds,started_at,last_seen_at')
                   .gte('started_at', from)
                   .order('started_at', {ascending: false}).limit(10000),
                 DB.client.from('profiles')
@@ -17156,6 +17157,31 @@ ${parts}
   function aiActorWeight(actor) {
     const m = String(actor.body || '').match(/(\d{2,3}(?:\.\d+)?)\s*kg/i);
     return m ? Number(m[1]) : null;
+  }
+  // 학력 조건 판정(2026-12-15): 등록된 학력 문구 기준입니다. "고졸"은 최종
+  // 학력을 단정할 수 없어 고등학교까지만 등록되고 대학 기록이 없는 경우로만
+  // 셉니다. 유학은 학력·소개 문구에 적힌 경우만, "유학 없이"는 제외합니다.
+  const AI_EDU_LABELS = {
+    '석사': '석사 학력이 등록된', '박사': '박사 관련 학력이 등록된',
+    '대학원': '대학원 학력이 등록된', '중퇴': '중퇴 기록이 등록된',
+    '유학': '유학 경험이 언급된', '대졸': '학사·대학 졸업이 등록된',
+    '고졸': '고등학교까지만 학력이 등록된', '검정고시': '검정고시 기록이 등록된'
+  };
+  function aiEduOk(edu, actor) {
+    if (!edu) return true;
+    const e = String(actor.education || '');
+    if (edu === '석사') return /석사/.test(e);
+    if (edu === '박사') return /박사/.test(e);
+    if (edu === '대학원') return /대학원|석사|박사/.test(e);
+    if (edu === '중퇴') return /중퇴/.test(e);
+    if (edu === '유학') return /유학/.test(`${e} ${actor.desc || ''}`)
+      && !/유학\s*없이|유학을\s*안/.test(actor.desc || '');
+    if (edu === '대졸') return /학사/.test(e)
+      || /(대학교|전문대학|예술대학|대학)[^,·]{0,25}졸업/.test(e);
+    if (edu === '고졸') return /고등학교/.test(e)
+      && !/대학|학사|석사|박사|전문|종합학교|예술학교|사관학교/.test(e);
+    if (edu === '검정고시') return /검정고시/.test(e);
+    return true;
   }
   function aiActorBirthplace(actor) {
     const birth = String(actor.birth || '');
@@ -24410,6 +24436,7 @@ ${parts}
         && (cond.heightMin == null || (aiActorHeight(a) != null && aiActorHeight(a) >= cond.heightMin))
         && (cond.heightMax == null || (aiActorHeight(a) != null && aiActorHeight(a) <= cond.heightMax))
         && (!cond.field || String(a.role || '').includes(cond.field))
+        && aiEduOk(cond.edu, a)
         && aiSkillOk(cond.skill, a));
       let result = pool;
       if (cond.heightTall) {
@@ -24433,6 +24460,7 @@ ${parts}
       cond.skill ? (cond.skill.includes('+') ? `${cond.skill.split('+').join('·')} 잘하는`
         : {'노래': '노래 잘하는', '춤': '춤 잘 추는', '연기': '연기 잘하는',
         '외국어': '외국어 관련 언급 있는'}[cond.skill] || `${cond.skill} 관련 언급 있는`) : '',
+      cond.edu ? (AI_EDU_LABELS[cond.edu] || '') : '',
       cond.hair || ''].filter(Boolean).join(' ');
     const castingNote = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
       aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
@@ -26452,6 +26480,48 @@ function aiCurrentAnswer(raw, q) {
           + '나이만 보고 군필이라고 단정할 수도 없어요. 미필이거나 면제, 복무 중인 경우도 섞여 있거든요. '
           + `대신 ${milLabel} 배우 중에서 보여드릴게요. 병역 여부는 지원서나 프로필로 직접 확인해줘요.`,
         cards: milCards, chips: ['20대 남자 배우 찾아줘', '인기 배우 보여줘']};
+    }
+
+    // 학력 조건: "석사 배우", "박사 학위 배우", "대학 중퇴한 배우", "대졸 배우",
+    // "해외 유학 다녀온 배우", "고졸 배우", "대학원 나온 배우"
+    // (기존엔 '대학살의 신' 작품이나 박사랑 배우로 오인하거나 못 찾던 것 수정.
+    //  등록된 학력 문구 기준이며, 박사과정 수료·석박사 통합과정도 섞여 있어
+    //  "박사 관련 학력"이라고 말합니다. 고졸은 최종 학력을 단정할 수 없어
+    //  고등학교까지만 등록되고 대학 기록이 없는 배우로만 셉니다.
+    //  학위·학교 소재 작품이나 역할 질문은 여기서 가로채지 않습니다)
+    const eduAsk = !/(역할|소재|줄거리|주인공)/.test(q) && (
+      /박사/.test(q) ? '박사'
+      : /석사/.test(q) ? '석사'
+      : /대학원/.test(q) ? '대학원'
+      : /중퇴/.test(q) ? '중퇴'
+      : /유학/.test(q) ? '유학'
+      : /검정고시/.test(q) ? '검정고시'
+      : /고졸|고등학교\s*만\s*(나온|졸업)|고등학교\s*졸업이\s*전부/.test(q) ? '고졸'
+      : /대졸|대학교\s*(졸업한|졸업생)|대학\s*졸업한|학사\s*(학위|졸업)/.test(q) ? '대졸'
+      : '');
+    if (eduAsk) {
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const eduLabel = [condLabel, field].filter(Boolean).join(' ');
+      aiContext.lastCasting = {gender, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, field, edu: eduAsk, hair: ''};
+      aiContext.castingMode = true;
+      const pool = allActors()
+        .filter(a => inCond(a) && aiEduOk(eduAsk, a)
+          && (!field || String(a.role || '').includes(field)))
+        .sort(byWorks);
+      const basis = eduAsk === '유학'
+        ? '학력이나 소개 문구에 유학이 적힌 배우 기준이에요. 유학 기록이 비어 있는 배우는 제외하고 셌어요.'
+        : eduAsk === '고졸'
+          ? '학력 기록이 일부만 적힌 배우도 있어서, 최종 학력이 고졸이라고 단정할 수는 없어요.'
+          : eduAsk === '박사'
+            ? '박사과정 수료나 석박사 통합과정으로 적힌 배우도 함께 셌어요. 학력이 등록된 배우 기준이에요.'
+            : '학력이 등록된 배우 기준이라, 학력 정보가 비어 있는 배우는 제외하고 셌어요.';
+      if (pool.length) return {text: `${AI_EDU_LABELS[eduAsk]} ${eduLabel ? eduLabel + ' ' : ''}배우가 ${pool.length}명 있어요. ${basis}`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, a.education || noteOf(a) || '씬업 등록 배우')),
+        chips: ['그 중에서 여자만 보여줘', '인기 배우 보여줘']};
+      return {text: `${AI_EDU_LABELS[eduAsk]} ${eduLabel ? eduLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. ${basis} 조건을 넓혀서 말해줘도 돼요.`,
+        cards: fallbackCards(), chips: ['인기 배우 보여줘']};
     }
     return null;
   }
