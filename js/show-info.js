@@ -4290,5 +4290,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "therese-raquin-2019": {
   "gallery": [{"src": "assets/gallery-therese-raquin-2019-1.jpg", "caption": "2층 구조의 라캥의 집 무대 전경으로, 인물들이 각 층에 흩어져 있는 장면이다 — 2019년 초연 공연 공연 사진"}, {"src": "assets/gallery-therese-raquin-2019-2.jpg", "caption": "어두운 무대 계단에 홀로 앉아 위를 올려다보는 테레즈의 장면이다 — 2019년 초연 공연 공연 사진"}, {"src": "assets/gallery-therese-raquin-2019-3.jpg", "caption": "액자 틀들이 걸린 무대에서 두 인물이 보랏빛 조명 아래 포옹하는 장면이다 — 2022년 재연 공연 사진 공연 사진"}]
+ },
+ "phantom-2016": {
+  "gallery": [{"src": "assets/gallery-phantom-2016-1.jpg", "caption": "2025년 10주년 시즌 공연 장면 — 오페라극장 앙상블"}, {"src": "assets/gallery-phantom-2016-2.jpg", "caption": "2025년 10주년 시즌 공연 장면 — 무대 위 팬텀"}, {"src": "assets/gallery-phantom-2016-3.jpg", "caption": "2025년 10주년 시즌 공연 장면 — 지하 은신처의 팬텀"}]
+ },
+ "hero-2019": {
+  "gallery": [{"src": "assets/gallery-hero-2019-1.jpg", "caption": "2022~2023 시즌 공연 장면 — 재판정에 선 안중근"}, {"src": "assets/gallery-hero-2019-2.jpg", "caption": "2022~2023 시즌 공연 장면 — 하얼빈 동료들과 함께"}, {"src": "assets/gallery-hero-2019-3.jpg", "caption": "2022~2023 시즌 공연 장면 — 어머니 조마리아"}]
+ },
+ "little-jack-2016": {
+  "gallery": [{"src": "assets/gallery-little-jack-2016-1.jpg", "caption": "2016년 초연 공연 장면 — 라이브클럽에서 기타를 든 잭과 줄리"}, {"src": "assets/gallery-little-jack-2016-2.jpg", "caption": "2016년 초연 공연 장면 — 마틴 라이브클럽에서 노래하는 잭"}, {"src": "assets/gallery-little-jack-2016-3.jpg", "caption": "2021년 시즌 공연 장면 — 마틴 라이브클럽 무대"}]
+ },
+ "myeongdong-romance-2015": {
+  "gallery": [{"src": "assets/gallery-myeongdong-romance-2015-1.jpg", "caption": "2016년 시즌 공연 장면 — 로망스 다방 무대"}, {"src": "assets/gallery-myeongdong-romance-2015-2.jpg", "caption": "2016년 시즌 공연 장면 — 1956년 명동의 예술가들"}, {"src": "assets/gallery-myeongdong-romance-2015-3.jpg", "caption": "2021년 시즌 공연 장면 — 명동로망스 무대"}]
+ } ,
+ "sonata-of-flame-2017": {
+  "gallery": [{"src": "assets/gallery-sonata-of-flame-2017-1.jpg", "caption": "2020년 시즌 공연 장면 — 책을 든 인물과 의자에 앉은 인물"}, {"src": "assets/gallery-sonata-of-flame-2017-2.jpg", "caption": "2020년 시즌 공연 장면 — 아치형 창 앞 무대 전경"}, {"src": "assets/gallery-sonata-of-flame-2017-3.jpg", "caption": "2017년 트라이아웃 시즌 공연 장면 — 악보를 든 J"}]
+ },
+ "moon-story-2023": {
+  "gallery": [{"src": "assets/gallery-moon-story-2023-1.jpg", "caption": "2023년 시즌 공연 장면 — 침대 세트에서 마주 앉은 두 인물"}, {"src": "assets/gallery-moon-story-2023-2.jpg", "caption": "2023년 시즌 공연 장면 — 달빛 아래 세 인물"}, {"src": "assets/gallery-moon-story-2023-3.jpg", "caption": "2023년 시즌 공연 장면 — 푸른 조명의 무대 전경"}]
  }
 };

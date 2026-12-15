@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612153500';
+  const SCENEUP_BUILD = '202612153600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -18843,7 +18843,20 @@ ${parts}
       const gender = /여배우|여자|여성/.test(q) ? 'female' : /남배우|남자|남성/.test(q) ? 'male' : '';
       const heightM = q.match(/키\s*(\d{3})\s*(?:cm)?\s*(이상|넘는|초과|이하|미만)/);
       const regionM = q.match(/(서울|부산|대구|인천|광주|대전|울산|세종|제주|경기|강원|충북|충남|전북|전남|경북|경남)\s*출신/);
-      if ((decade && gender) || heightM || regionM || /가장\s*젊은|제일\s*젊은/.test(q)) {
+      // 광역 지역 출신: "경상도 출신 배우", "호남 여자 배우", "수도권 출신", "지방 출신 배우"
+      // (기존엔 경상도·전라도·지방을 못 찾고 인기작으로 흘렀던 것 수정.
+      //  출생지 등록 기준이며, 경상도=경북·경남·부산·대구·울산처럼 광역시 포함 범위를
+      //  답에 밝혀 단정 범위를 숨기지 않습니다. 사투리·공연 지역 질문은 가로채지 않습니다)
+      const broadRegion = /(사투리|공연|무대)/.test(q) ? null : [
+        ['경상도', /경상도|영남/, ['경상북도', '경상남도', '부산광역시', '대구광역시', '울산광역시']],
+        ['전라도', /전라도|호남/, ['전라북도', '전북특별자치도', '전라남도', '광주광역시']],
+        ['충청도', /충청도|호서/, ['충청북도', '충청남도', '대전광역시', '세종특별자치시']],
+        ['강원도', /강원도/, ['강원도', '강원특별자치도']],
+        ['제주도', /제주도/, ['제주도', '제주특별자치도']],
+        ['수도권', /수도권/, ['서울특별시', '경기도', '인천광역시']],
+        ['지방', /지방/, null],
+      ].find(([, re]) => re.test(q)) || null;
+      if ((decade && gender) || heightM || regionM || broadRegion || /가장\s*젊은|제일\s*젊은/.test(q)) {
         let list = allActors();
         const labels = [];
         if (/가장\s*젊은|제일\s*젊은/.test(q)) {
@@ -18871,9 +18884,26 @@ ${parts}
             || String(a.birth || '').includes(regionM[1]));
           labels.push(`${regionM[1]} 출신`);
         }
+        if (broadRegion && !regionM) {
+          const [broadLabel, , places] = broadRegion;
+          const capital = ['서울특별시', '경기도', '인천광역시'];
+          list = list.filter(a => {
+            const place = aiActorBirthplace(a) || String(a.birth || '');
+            return places
+              ? places.some(p => place.includes(p))
+              : /(특별시|광역시|특별자치시|특별자치도|경기도|강원도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주도)/.test(place)
+                && !capital.some(p => place.includes(p));
+          });
+          labels.push(`${broadLabel} 출신`);
+        }
         const note = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
           aiActorHeight(a) ? `${aiActorHeight(a)}cm` : '', aiActorBirthplace(a)].filter(Boolean).join(' · ');
-        return {text: list.length ? `${labels.join(' ')} 배우 ${list.length}명을 찾았어요.` : `${labels.join(' ')} 배우로 등록된 분이 아직 없어요. 조건을 바꿔서 물어보세요.`,
+        const broadNote = broadRegion && !regionM
+          ? (broadRegion[2]
+            ? ` 출생지가 ${broadRegion[2].join('·')}로 등록된 배우 기준이에요.`
+            : ' 출생지가 서울·경기·인천이 아닌 국내 지역으로 등록된 배우 기준이에요.')
+          : '';
+        return {text: list.length ? `${labels.join(' ')} 배우 ${list.length}명을 찾았어요.${broadNote}` : `${labels.join(' ')} 배우로 등록된 분이 아직 없어요. 조건을 바꿔서 물어보세요.`,
           cards: list.slice(0, 3).map(a => aiActorCard(a, note(a))), chips: ['인기 배우 보여줘', '대학생 배우 보여줘']};
       }
     }
@@ -24708,6 +24738,8 @@ ${parts}
 
     const appearanceTrigger = !actors.length && !work
       && !/몇\s*명|평균|비율|통계|주인공/.test(q)
+      // 광역 지역 출신 조건은 지역까지 반영하는 출신 검색이 답하게 넘깁니다.
+      && !/(경상도|전라도|충청도|강원도|제주도|수도권|지방|영남|호남|호서)/.test(q)
       && !/키\s*\d{3}/.test(q)
       && (castCond.hair || /키\s*그고/.test(q)
         || (castCond.gender && castCond.ageExplicit)
