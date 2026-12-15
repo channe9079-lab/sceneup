@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612155700';
+  const SCENEUP_BUILD = '202612155800';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -4004,6 +4004,7 @@
   }
 
   // ---------- 알림 종 패널 ----------
+  let lastNotificationPanelHTML = '';
   function renderNotificationPanel() {
     const panel = $('#notifPanel'); if (!panel) return;
     const user = getUser();
@@ -4025,7 +4026,7 @@
               <span class="badge">새 메시지 ${g.count}</span>
             </button>
           </div>`).join('');
-    panel.innerHTML = `
+    const nextHTML = `
       <div class="notif-panel-head">
         <strong>알림${unread ? ` <span class="notif-panel-count">${unread}</span>` : ''}</strong>
         ${user && list.length ? `<span class="notif-panel-tools">
@@ -4054,6 +4055,16 @@
               aria-label="${esc(n.title)} 알림 지우기" title="지우기">×</button>
           </div>`).join('')}</div>`
         : '<div class="notif-panel-empty"><p>아직 받은 알림이 없어요.</p></div>'}`;
+    // 8초 폴링이 패널을 열어 둔 채로 다시 그려도, 내용이 그대로면
+    // DOM을 건드리지 않아 읽던 스크롤 자리와 포커스가 튀지 않습니다.
+    // 새 알림이 와서 내용이 바뀔 때도 스크롤 자리는 그대로 둡니다.
+    if (nextHTML === lastNotificationPanelHTML && panel.firstElementChild) return;
+    const prevList = $('.notif-panel-list', panel);
+    const prevScroll = prevList ? prevList.scrollTop : 0;
+    panel.innerHTML = nextHTML;
+    lastNotificationPanelHTML = nextHTML;
+    const nextList = $('.notif-panel-list', panel);
+    if (nextList && prevScroll) nextList.scrollTop = prevScroll;
     $('#notifLoginBtn', panel)?.addEventListener('click', () => { closeNotificationPanel(); openAuth('login'); });
     $('#notifReadAll', panel)?.addEventListener('click', () => {
       myNotifications().forEach(n => markNotificationRead(n.id));

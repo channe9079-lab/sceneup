@@ -782,6 +782,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+  "art-2022": {
+  "gallery": [
+   {
+    "caption": "하얀 캔버스 그림 앞에 모인 세 친구의 장면이에요.",
+    "src": "assets/gallery-art-2022-1.jpg"
+   },
+   {
+    "caption": "거실 소파를 사이에 두고 세 친구가 마주 선 장면이에요.",
+    "src": "assets/gallery-art-2022-2.jpg"
+   },
+   {
+    "caption": "소파에 나란히 앉아 이야기를 나누는 세 친구의 장면이에요.",
+    "src": "assets/gallery-art-2022-3.jpg"
+   }
+  ]
+ },
  "art-2024": {
   "gallery": [
    {
@@ -2287,6 +2303,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "푸른 밤, 발코니 위 록산 아래에서 시라노가 그녀를 올려다보는 장면.",
     "src": "assets/gallery-cyrano-2019-3.jpg"
+   }
+  ]
+ },
+  "daddy-long-legs-2023": {
+  "gallery": [
+   {
+    "caption": "트렁크 위에 나란히 앉은 제루샤(유주혜)와 제르비스(김종구)의 장면이에요.",
+    "src": "assets/gallery-daddy-long-legs-2023-1.jpg"
+   },
+   {
+    "caption": "제루샤(장민제) 앞에 무릎 꿇은 제르비스(김경수)의 장면이에요.",
+    "src": "assets/gallery-daddy-long-legs-2023-2.jpg"
+   },
+   {
+    "caption": "책장 앞 서재에서 마주한 제루샤(김려원)와 제르비스(테이)의 장면이에요.",
+    "src": "assets/gallery-daddy-long-legs-2023-3.jpg"
    }
   ]
  },
@@ -4924,6 +4956,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "john-doe-2025": {
+  "gallery": [
+   {
+    "caption": "코트 차림의 여자와 조끼 차림의 남자가 무대 중앙에서 마주 선 장면이에요.",
+    "src": "assets/gallery-john-doe-2025-1.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 의자에 둘러앉은 출연진이 함께 노래하는 장면이에요.",
+    "src": "assets/gallery-john-doe-2025-2.jpg"
+   },
+   {
+    "caption": "스포트라이트 아래 정장 차림의 주인공이 두 팔을 벌려 노래하는 장면이에요.",
+    "src": "assets/gallery-john-doe-2025-3.jpg"
+   }
+  ]
+ },
  "joint-security-area-2000": {
   "gallery": [
    {
@@ -6064,6 +6112,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "maybe-happy-ending-2024-yes24stage1": {
+  "gallery": [
+   {
+    "caption": "반딧불이 빛나는 숲 배경에서 올리버(정욱진)와 클레어(홍지희)가 유리병을 함께 들여다보는 장면이에요.",
+    "src": "assets/gallery-maybe-happy-ending-2024-yes24stage1-1.jpg"
+   },
+   {
+    "caption": "양쪽 방에서 올리버와 클레어가 종이컵 전화로 이야기하는 무대 전경이에요.",
+    "src": "assets/gallery-maybe-happy-ending-2024-yes24stage1-2.jpg"
+   },
+   {
+    "caption": "올리버(윤은오)와 클레어(박진주)가 서로를 안으며 춤추는 장면이에요.",
+    "src": "assets/gallery-maybe-happy-ending-2024-yes24stage1-3.jpg"
+   }
+  ]
+ },
  "maybe-happy-ending-2025": {
   "gallery": [
    {
@@ -6905,6 +6969,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "책과 노트가 놓인 책상 앞에서 남학생이 웃으며 몸을 기울이고 여주인공이 그를 바라보고 있다.",
     "src": "assets/gallery-my-tutor-friend-2003-3.jpg"
+   }
+  ]
+ },
+ "myeolhwagun-2023-uniplex1": {
+  "gallery": [
+   {
+    "caption": "숲 영상이 비치는 무대에 홀로 선 멸화군의 장면이에요.",
+    "src": "assets/gallery-myeolhwagun-2023-uniplex1-1.jpg"
+   },
+   {
+    "caption": "붉은 불길 영상 앞에서 무릎 꿇고 고개를 숙인 장면이에요.",
+    "src": "assets/gallery-myeolhwagun-2023-uniplex1-2.jpg"
+   },
+   {
+    "caption": "연기와 붉은 조명 속에서 밧줄을 잡아당기는 장면이에요.",
+    "src": "assets/gallery-myeolhwagun-2023-uniplex1-3.jpg"
    }
   ]
  },
@@ -10436,6 +10516,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "무대 위 앙드레(전무송)와 안느(전현아) — 2023 세종문화회관 S씨어터 공연 장면",
     "src": "assets/gallery-the-father-2024-3.jpg"
+   }
+  ]
+ },
+  "the-fiction-2023": {
+  "gallery": [
+   {
+    "caption": "작가의 집필실을 배경으로 세 인물이 무대에 선 장면이에요.",
+    "src": "assets/gallery-the-fiction-2023-1.jpg"
+   },
+   {
+    "caption": "타자기 앞에 앉아 원고를 들여다보는 장면이에요.",
+    "src": "assets/gallery-the-fiction-2023-2.jpg"
+   },
+   {
+    "caption": "2019년 시즌 공연 사진으로, 붉게 물든 신문 벽 앞 장면이에요.",
+    "src": "assets/gallery-the-fiction-2023-3.jpg"
    }
   ]
  },
