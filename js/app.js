@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612156700';
+  const SCENEUP_BUILD = '202612156800';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -1510,11 +1510,10 @@
     dropRows('actorClaims', r => mineEmail(r?.ownerEmail || r?.owner_email) || mineId(r));
     dropRows('inquiries', r => mineEmail(r?.email) || mineId(r));
     dropRows('workComments', r => mineEmail(r?.email) || mineId(r));
-    const dismissed = storage.get('actorClaimDismissed', {});
-    if (dismissed && typeof dismissed === 'object' && !Array.isArray(dismissed)) {
-      delete dismissed[normalizedEmail];
-      storage.set('actorClaimDismissed', dismissed);
-    }
+    const dismissed = emailKeyedStore('actorClaimDismissed');
+    delete dismissed[memberOwnerKey(normalizedEmail)];
+    delete dismissed[normalizedEmail]; // 예전 원문 키도 함께
+    storage.set('actorClaimDismissed', dismissed);
     const pending = storage.get('pendingActorClaim', null);
     if (pending && mineEmail(pending.email)) storage.remove('pendingActorClaim');
     const donationAccounts = storage.get('donationAccounts', {});
@@ -1584,18 +1583,18 @@
   // 그 회원이 다시 로그인할 때 프로필이 자동으로 되살아났습니다.
   // 삭제한 이메일·계정 id를 이 브라우저에 남겨 목록 재등장과 자동 재생성을 막습니다.
   // 같은 이메일로 새로 가입해 계정 id가 바뀌면 새 회원으로 보고 기록을 지웁니다.
-  const deletedAccounts = () => {
-    const v = storage.get('deletedAccounts', {});
-    return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
-  };
+  // 삭제 기록 키에도 이메일 원문을 남기지 않습니다. 삭제된 회원의 이메일이
+  // 관리자 브라우저와 데이터 내보내기 파일에 무기한 남는 것을 막기 위해
+  // 다른 회원별 저장소와 같은 해시 키를 쓰고, 예전 원문 키는 읽을 때 옮깁니다.
+  const deletedAccounts = () => emailKeyedStore('deletedAccounts');
   const deletedAccountRecord = email =>
-    deletedAccounts()[String(email || '').trim().toLowerCase()] || null;
+    deletedAccounts()[memberOwnerKey(email)] || null;
   function isDeletedAccount(email, id = '') {
     const rec = deletedAccountRecord(email);
     if (!rec) return false;
     if (rec.id && id && rec.id !== id) {
       const all = deletedAccounts();
-      delete all[String(email || '').trim().toLowerCase()];
+      delete all[memberOwnerKey(email)];
       storage.set('deletedAccounts', all);
       return false;
     }
@@ -1605,7 +1604,8 @@
     const normalized = String(email || '').trim().toLowerCase();
     if (!normalized || isOwnSuperAdminEmail(normalized)) return;
     const all = deletedAccounts();
-    all[normalized] = {id: id || all[normalized]?.id || '', deletedAt: new Date().toISOString()};
+    const key = memberOwnerKey(normalized);
+    all[key] = {id: id || all[key]?.id || '', deletedAt: new Date().toISOString()};
     storage.set('deletedAccounts', all);
   }
   // 삭제한 회원의 이 브라우저 기록을 전부 지웁니다(계정·찜·최애·예매·후기·관람·취향 등).
@@ -3150,14 +3150,15 @@
     && (memberType === 'actor' || candidates.some(c => c.exactBirth)
       || isStrongActorMatch(candidates[0], candidates));
   const actorClaimDismissedFor = (email, info = {}) => {
-    const rec = storage.get('actorClaimDismissed', {})[String(email || '').toLowerCase()];
+    // 이름·생년월일이 담긴 기록이라 키에 이메일 원문을 남기지 않습니다.
+    const rec = emailKeyedStore('actorClaimDismissed')[memberOwnerKey(email)];
     return !!rec && normalizePersonName(rec.name) === normalizePersonName(info.name)
       && (!rec.birthdate || !info.birthdate || rec.birthdate === info.birthdate);
   };
   const saveActorClaimDismissed = (email, info = {}) => {
     if (!email) return;
-    const all = storage.get('actorClaimDismissed', {});
-    all[String(email).toLowerCase()] = {name: info.name || '', birthdate: info.birthdate || ''};
+    const all = emailKeyedStore('actorClaimDismissed');
+    all[memberOwnerKey(email)] = {name: info.name || '', birthdate: info.birthdate || ''};
     storage.set('actorClaimDismissed', all);
   };
   // 가입 직후/마이페이지에서 후보를 보여주고 선택받습니다. 후보가 없으면 바로 onDone.
