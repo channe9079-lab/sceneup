@@ -4134,5 +4134,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "medea-2017": {
   "gallery": [{"src": "assets/gallery-medea-2017-1.jpg", "caption": "2017년 국립극단 명동예술극장 공연에서 흰 문 양옆 벤치에 앉은 여성 앙상블이 메디아의 등장을 기다리는 장면이에요."}, {"src": "assets/gallery-medea-2017-2.jpg", "caption": "메디아 역 이혜영이 스탠드 마이크 앞에서 남편 이아손에 대한 분노와 복수를 토로하는 장면이에요."}, {"src": "assets/gallery-medea-2017-3.jpg", "caption": "검은 드레스의 메디아가 여성 앙상블에 둘러싸인 채 무대 중앙에 선 장면이에요."}]
+ },
+ "le-roi-soleil-2014": {
+  "gallery": [{"src": "assets/gallery-le-roi-soleil-2014-1.jpg", "caption": "2014년 한국 초연 공연에서 대관식 망토를 두른 루이 14세가 궁정 사람들 사이에 우뚝 선 장면이에요."}, {"src": "assets/gallery-le-roi-soleil-2014-2.jpg", "caption": "연녹색 드레스를 입은 여인이 황금빛 궁전 무대를 배경으로 노래하는 장면이에요."}, {"src": "assets/gallery-le-roi-soleil-2014-3.jpg", "caption": "붉은 옷의 추기경이 지켜보는 가운데 분홍 드레스의 여인이 무릎 꿇고 루이 14세가 손을 내미는 장면이에요."}]
+ },
+ "richard-iii-2018": {
+  "gallery": [{"src": "assets/gallery-richard-iii-2018-1.jpg", "caption": "2022년 재연 시즌 공연에서 왕관을 쓴 리처드 3세 역 황정민이 검을 들고 포효하는 장면이에요."}, {"src": "assets/gallery-richard-iii-2018-2.jpg", "caption": "2022년 재연 시즌 공연에서 흰 셔츠 차림의 리처드 역 황정민이 몸을 낮춘 채 관객을 향해 연기하는 장면이에요."}, {"src": "assets/gallery-richard-iii-2018-3.jpg", "caption": "2022년 재연 시즌 공연에서 왕관을 쓴 리처드 3세 역 황정민이 무릎을 꿇고 검을 겨누는 장면이에요."}]
+ },
+ "rhinoceros-2025": {
+  "gallery": [{"src": "assets/gallery-rhinoceros-2025-1.jpg", "caption": "2025년 북촌창우극장 커튼콜에서 초록 문과 시계가 있는 무대 앞에 선 출연진."}, {"src": "assets/gallery-rhinoceros-2025-2.jpg", "caption": "2025년 북촌창우극장 커튼콜에서 노란 재킷과 보라 모자 등 개성 있는 의상의 배우들이 선 장면."}, {"src": "assets/gallery-rhinoceros-2025-3.jpg", "caption": "2025년 북촌창우극장 커튼콜에서 초록 문 앞에 나란히 선 세 배우."}]
+ },
+ "the-maids-2025": {
+  "gallery": [{"src": "assets/gallery-the-maids-2025-1.jpg", "caption": "2025년 연우소극장 무대에서 쇠사슬을 두른 검은 옷과 금발 가발에 퍼 코트, 흰 드레스 차림의 세 배우가 선 장면."}, {"src": "assets/gallery-the-maids-2025-2.jpg", "caption": "2025년 연우소극장 무대에서 꽃과 쇠사슬 장식 아래 의자에 앉은 금발 가발의 배우."}, {"src": "assets/gallery-the-maids-2025-3.jpg", "caption": "2025년 연우소극장 무대에서 찻잔이 놓인 작은 탁자에 기대어 앉은 흰 드레스 차림의 배우."}]
+ },
+ "king-and-i-2007": {
+  "gallery": [{"src": "assets/gallery-king-and-i-2007-1.jpg", "caption": "안나와 국왕이 손을 맞잡고 춤추는 장면 (2015년 브로드웨이 리바이벌)."}, {"src": "assets/gallery-king-and-i-2007-2.jpg", "caption": "흰 예복을 입은 여인이 무대 앞에 서고 붉은 도포의 남자가 뒤에서 바라보는 장면 (2015년 브로드웨이 리바이벌)."}, {"src": "assets/gallery-king-and-i-2007-3.jpg", "caption": "안나가 세계지도 앞에서 왕실 아이들에게 둘러싸여 수업하는 장면 (2015년 브로드웨이 리바이벌)."}]
+ },
+ "ogu-1989": {
+  "gallery": [{"src": "assets/gallery-ogu-1989-1.jpg", "caption": "화려한 초록 의상을 입은 배우가 북과 장구 반주 속에 춤추는 굿판 장면 (2017년 시즌)."}, {"src": "assets/gallery-ogu-1989-2.jpg", "caption": "노모가 아들 곁에서 놀란 표정으로 소리치는 장면 (2017년 시즌)."}, {"src": "assets/gallery-ogu-1989-3.jpg", "caption": "야외무대에서 온 동네 사람들이 모여 굿판을 벌이는 앙상블 장면 (2017년 시즌)."}]
  }
 };

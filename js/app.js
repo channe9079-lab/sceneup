@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612152200';
+  const SCENEUP_BUILD = '202612152300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -6357,13 +6357,43 @@
       analyticsCache = null;
       communityReportsCache = null;
       communityReportsLoadTried = false;
-      if (typeof communityState !== 'undefined') communityState.liked = new Set();
+      // 커뮤니티 글·댓글에는 이전 계정 기준의 _mine(내 글) 표시와, 관리자
+      // 조회분에만 있는 hidden_reason(숨김 사유)이 섞여 있습니다. 남겨 두면
+      // 다음 계정이 이전 사용자의 글에 수정·삭제 버튼을 보고, 관리자였다면
+      // 숨김 사유까지 그대로 보게 됩니다. 작성 중이던 글(form)도 개인
+      // 기록이라 함께 비우고 목록부터 다시 불러오게 합니다.
+      if (typeof communityState !== 'undefined') {
+        communityState.liked = new Set();
+        communityState.posts = []; communityState.post = null;
+        communityState.comments = []; communityState.form = null;
+        communityState.q = ''; communityState.view = 'list';
+        communityState.loading = false;
+      }
+      // 관리자 알림 대상 선택·검색어도 이전 관리자 세션의 흔적이라 비웁니다.
+      if (typeof adminNotifState !== 'undefined') {
+        adminNotifState.memberSel.clear(); adminNotifState.actorSel.clear();
+        adminNotifState.memberQuery = ''; adminNotifState.actorQuery = '';
+      }
+      // 작품 댓글 캐시의 mine 표시도 이전 계정 기준이라, 남으면 다음 계정에
+      // 남의 댓글 삭제 버튼이 보입니다. 공개 댓글 본문은 두고 표시만 지웁니다.
+      if (typeof dbCommentsCache !== 'undefined')
+        Object.values(dbCommentsCache).forEach(rows => (rows || []).forEach(c => {
+          if (c) { c.mine = false; c.userId = null; delete c.email; }
+        }));
     } catch {}
     try {
       if (typeof groupState !== 'undefined') {
         groupState.memberships = {};
         groupState.members = [];
         groupState.liked = new Set();
+        // 비공개 그룹의 글·댓글과 작성 중이던 글도 메모리에 남기지 않습니다.
+        // 멤버십만 비우면 이미 불러온 비공개 내용이 다음 계정 화면에
+        // 다시 그려질 수 있습니다.
+        groupState.groups = []; groupState.group = null;
+        groupState.posts = []; groupState.post = null;
+        groupState.comments = []; groupState.form = null;
+        groupState.postForm = null; groupState.tab = 'posts';
+        groupState.loading = false; groupState.notFound = false;
         if (groupState.chat) {
           if (groupState.chat.timer) clearInterval(groupState.chat.timer);
           groupState.chat = {groupId:null, messages:[], loading:false,
@@ -6853,7 +6883,17 @@
   function commentsFor(workId) {
     const db = dbCommentsCache[workId] || [];
     const dbIds = new Set(db.map(x => x.id));
-    const local = localComments().filter(x => x.workId === workId && !dbIds.has(x.id) && !x.dbSubmitted);
+    // 서버에 올라가지 못한 로컬 댓글은 아직 공개되지 않은 개인 기록이라
+    // 작성자 본인에게만 보여줍니다. 같은 기기에서 계정을 바꿨을 때 이전
+    // 사용자의 미게시 댓글이 다음 계정에 그대로 보이지 않게 합니다.
+    // (작성자 정보가 없는 옛 로컬 댓글은 기존처럼 보여줍니다.)
+    const me = getUser();
+    const myEmail = String(me?.email || '').trim().toLowerCase();
+    const myId = dbUserId();
+    const local = localComments().filter(x => x.workId === workId && !dbIds.has(x.id) && !x.dbSubmitted
+      && (!(x.email || x.userId)
+        || (myEmail && String(x.email || '').trim().toLowerCase() === myEmail)
+        || (myId && x.userId === myId)));
     return [...db, ...local].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
   }
   async function loadCommentsFromDb(workId) {
@@ -24216,7 +24256,7 @@ ${parts}
     else if (/남배우|남자|남성/.test(noPartner)) castCond.gender = 'male';
     const ageMinMatch = q.match(/(\d{1,3})\s*(?:세|살)\s*이상/);
     const ageMaxMatch = q.match(/(\d{1,3})\s*(?:세|살)\s*(이하|미만)/);
-    const decadeMatch = q.match(/(\d)0대/);
+    const decadeMatch = q.match(/(\d)0대\s*(초반|중반|후반)?/);
     if (ageMinMatch) { castCond.ageMin = Number(ageMinMatch[1]); castCond.ageExplicit = true; }
     if (ageMaxMatch) {
       castCond.ageMax = Number(ageMaxMatch[1]) - (ageMaxMatch[2] === '미만' ? 1 : 0);
@@ -24227,7 +24267,9 @@ ${parts}
         ageMaxMatch ? `${ageMaxMatch[1]}세 ${ageMaxMatch[2]}` : ''].filter(Boolean).join(' ');
     } else if (decadeMatch) {
       const base = Number(decadeMatch[1]) * 10;
-      castCond.ageMin = base; castCond.ageMax = base + 9; castCond.ageLabel = `${base}대`;
+      castCond.ageMin = decadeMatch[2] === '중반' ? base + 4 : decadeMatch[2] === '후반' ? base + 7 : base;
+      castCond.ageMax = decadeMatch[2] === '초반' ? base + 3 : decadeMatch[2] === '중반' ? base + 6 : base + 9;
+      castCond.ageLabel = `${base}대${decadeMatch[2] ? ' ' + decadeMatch[2] : ''}`;
     }
     castCond.heightTall = /키\s*(?:가\s*)?(?:큰|크고|그고|커요|큼)|장신/.test(q);
     castCond.heightShort = /키\s*(?:가\s*)?(?:작은|작고|작아요)|단신/.test(q);
@@ -24276,6 +24318,141 @@ ${parts}
         cards: pool.slice(0, 3).map(a => aiActorCard(a, castingNote(a))),
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
     };
+
+    // 캐스팅 조건 빼기·초기화 후속 질문: "키 조건 빼줘", "나이 조건도 빼고 보여줘",
+    // "조건 초기화해줘" (기존엔 못 찾고 인기작으로 흘리거나 이름 비슷한 배우로 오인하던 것 수정)
+    if (!actors.length && !work
+        && /(조건.*(초기화|리셋|다\s*빼|전부\s*빼|없애)|처음부터\s*다시\s*(찾|검색|골라))/.test(q)) {
+      aiContext.lastCasting = null; aiContext.castingMode = false;
+      aiContext.lastTopic = 'casting-conditions';
+      return {text: '좋아요, 캐스팅 조건을 다 지웠어요. 어떤 배우를 찾고 있어요? 성별, 나이대, 키, 분야(뮤지컬·연극·영화) 중 아는 것만 말해줘도 돼요.',
+        cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
+    }
+    const removeCond = !actors.length && !work
+      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
+    if (removeCond) {
+      if (!aiContext.lastCasting) {
+        aiContext.lastTopic = 'casting-conditions';
+        return {text: '아직 저장된 캐스팅 조건이 없어요. 어떤 배우를 찾고 있어요? 성별, 나이대, 키, 분야 중 아는 것만 말해줘도 돼요.',
+          cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
+      }
+      const cond = {...aiContext.lastCasting};
+      const target = removeCond[1];
+      const isFieldTarget = ['분야', '뮤지컬', '연극', '영화'].includes(target);
+      const had = target === '키' ? (cond.heightMin != null || cond.heightMax != null || cond.heightTall || cond.heightShort)
+        : target.startsWith('나이') ? (cond.ageMin != null || cond.ageMax != null)
+        : target === '성별' ? !!cond.gender
+        : target === '머리' ? !!cond.hair
+        : isFieldTarget ? (target === '분야' ? !!cond.field : cond.field === target)
+        : false;
+      if (target === '키') {
+        cond.heightMin = null; cond.heightMax = null; cond.heightLabel = '';
+        cond.heightTall = false; cond.heightShort = false;
+      } else if (target.startsWith('나이')) {
+        cond.ageMin = null; cond.ageMax = null; cond.ageLabel = '';
+      } else if (target === '성별') cond.gender = '';
+      else if (target === '머리') cond.hair = '';
+      else if (target === '분야' || cond.field === target) cond.field = '';
+      const removedLabel = isFieldTarget ? '분야' : target.startsWith('나이') ? '나이' : target;
+      if (!castingLabels(cond)) {
+        aiContext.lastCasting = null; aiContext.castingMode = false;
+        aiContext.lastTopic = 'casting-conditions';
+        return {text: `${removedLabel} 조건을 빼니 남은 조건이 없어서 캐스팅 조건을 다 지웠어요. 어떤 배우를 찾고 있어요? 성별, 나이대, 키, 분야 중 아는 것만 말해줘도 돼요.`,
+          cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
+      }
+      return castingReply(cond, had ? `${removedLabel} 조건은 뺐어요. ` : `${removedLabel} 조건은 원래 걸려 있지 않았어요. `);
+    }
+
+    // 작품 출연 배우를 성별·나이대로 좁히기: "레베카에 출연한 여자 배우 중 20대만 보여줘"
+    // (기존엔 작품을 무시하고 전체 20대 여자 배우로 답하던 것 수정)
+    if (work && !actors.length && /(출연|캐스팅|나온|나오는)/.test(q)
+        && (castCond.gender || castCond.ageLabel)
+        && !/주인공|누구|몇\s*명/.test(q)) {
+      const byName = new Map(allActors().map(a => [a.name, a]));
+      const castActors = castingNames(work).map(n => byName.get(n)).filter(Boolean);
+      const pool = castActors.filter(a => (!castCond.gender || a.gender === castCond.gender)
+        && (castCond.ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= castCond.ageMin))
+        && (castCond.ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= castCond.ageMax)));
+      const label = [castCond.ageLabel,
+        castCond.gender === 'female' ? '여자' : castCond.gender === 'male' ? '남자' : '']
+        .filter(Boolean).join(' ');
+      aiContext.lastCasting = null;
+      if (pool.length) return {text: `'${work.title}' 출연 배우 중 ${label} 배우가 ${pool.length}명 있어요. 씬업 배우 DB에 등록된 캐스팅 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, castingNote(a))),
+        chips: [`${work.title} 캐스팅 누구야?`, '인기 배우 보여줘']};
+      return {text: `'${work.title}' 출연 배우 중 ${label} 배우는 씬업에 등록된 캐스팅에서 찾지 못했어요. 나이 정보가 없는 배우는 제외하고 셌어요.`,
+        cards: [], chips: [`${work.title} 캐스팅 누구야?`, '인기 배우 보여줘']};
+    }
+
+    // 배우 섭외 방법: "배우 섭외하려면 어떻게 해?" (기존엔 못 찾고 인기작으로 흘리던 것 수정.
+    // 조건을 함께 말한 섭외 검색은 아래 캐스팅 검색이 답하게 넘깁니다)
+    if (!actors.length && !work && /섭외/.test(q)
+        && /(어떻게|방법|하려면|하고\s*싶|문의|연락)/.test(q)
+        && !castCond.gender && castCond.ageMin == null && !castCond.hair) {
+      return {text: '배우 개인 연락처는 씬업에 공개돼 있지 않아요. 제작사라면 승인된 제작사 회원으로 '
+          + '제작사 전용 페이지(Producer)에서 배우 모집 공고를 올리면, 지원한 배우와 "지원자 보기"에서 메시지로 바로 이야기할 수 있어요. '
+          + '찾는 배우의 성별·나이대·분야 같은 조건을 말해주면 맞는 배우부터 골라드릴게요.',
+        cards: [], chips: ['제작사인데 공고 어떻게 올려?', '20대 여자 배우 찾아줘']};
+    }
+
+    // 나이 범위 표현: "40대 이상 여자 연극 배우", "미성년 배우 있어?", "성인 여자 배우"
+    // (기존엔 "이상"을 무시하고 40대만 세거나, 미성년을 되묻기로 흘리던 것 수정)
+    const decadeRange = q.match(/(\d)0대\s*(이상|이하|미만)/);
+    if (!actors.length && !work && /배우/.test(q)
+        && !/등록|가입|신청|어떻게|방법/.test(q)
+        && (decadeRange || /미성년/.test(q)
+          || /성인\s*(?:여자|남자|여성|남성)?\s*배우/.test(q))) {
+      const cond = {...castCond};
+      if (decadeRange) {
+        const base = Number(decadeRange[1]) * 10;
+        if (decadeRange[2] === '이상') { cond.ageMin = base; cond.ageMax = null; }
+        else if (decadeRange[2] === '이하') { cond.ageMin = null; cond.ageMax = base + 9; }
+        else { cond.ageMin = null; cond.ageMax = base - 1; }
+        cond.ageLabel = `${base}대 ${decadeRange[2]}`;
+      } else if (/미성년/.test(q)) {
+        cond.ageMin = null; cond.ageMax = 18; cond.ageLabel = '미성년';
+      } else {
+        cond.ageMin = 19; cond.ageMax = null; cond.ageLabel = '성인';
+      }
+      const fieldMatch = q.match(/(뮤지컬|연극|영화|드라마)\s*배우/);
+      if (fieldMatch) cond.field = fieldMatch[1];
+      const heightMatch = q.match(/키\s*(\d{3})\s*(?:cm)?\s*(이상|넘는|초과|이하|미만)/);
+      if (heightMatch) {
+        const h = Number(heightMatch[1]);
+        const over = /이상|넘는|초과/.test(heightMatch[2]);
+        cond.heightMin = over ? h : null; cond.heightMax = over ? null : h;
+        cond.heightLabel = `키 ${h}cm ${over ? '이상' : '이하'}`;
+        cond.heightTall = false; cond.heightShort = false;
+      }
+      aiContext.castingMode = true;
+      return castingReply(cond, '말씀하신 조건으로 보니 ');
+    }
+
+    // 영어 캐스팅 검색: "find a female actor in her 20s"
+    // (기존엔 "20대"가 든 작품명으로 오인하던 것 수정)
+    if (!actors.length && !work && /\b(actors?|actresses)\b/.test(q)
+        && /\b(female|male|woman|man|women|men|actress|actresses)\b/.test(q)
+        && /\b(find|show|recommend|looking|search)\b|in\s+(her|his)\s+\d0s/.test(q)) {
+      const decadeEn = q.match(/\b(\d)0s\b/);
+      const cond = {gender: /\b(female|woman|women|actress|actresses)\b/.test(q) ? 'female' : 'male',
+        ageMin: decadeEn ? Number(decadeEn[1]) * 10 : null,
+        ageMax: decadeEn ? Number(decadeEn[1]) * 10 + 9 : null,
+        ageLabel: decadeEn ? `${decadeEn[1]}0대` : '',
+        heightTall: false, heightShort: false, hair: ''};
+      const fieldEn = /\bmusical\b/.test(q) ? '뮤지컬'
+        : /\b(theater|theatre|play)\b/.test(q) ? '연극'
+        : /\b(film|movie)\b/.test(q) ? '영화' : '';
+      if (fieldEn) cond.field = fieldEn;
+      const {pool, total} = castingPool(cond);
+      aiContext.lastCasting = cond;
+      if (pool.length) return {text: `I found ${total} ${cond.gender} `
+          + `${fieldEn === '뮤지컬' ? 'musical ' : fieldEn === '연극' ? 'theater ' : fieldEn === '영화' ? 'film ' : ''}`
+          + `actors${decadeEn ? ` in their ${decadeEn[1]}0s` : ''} on scene up.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, castingNote(a))),
+        chips: ['인기 배우 보여줘']};
+      return {text: 'I could not find actors matching that on scene up yet. Try widening the age range.',
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
 
     // 성별 정정 후속 질문: "그건 여자가 아니잖아" (기존엔 못 찾고 인기작으로 흘리던 것 수정)
     const correctionMatch = !actors.length
