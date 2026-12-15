@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612156100';
+  const SCENEUP_BUILD = '202612156200';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -1375,14 +1375,46 @@
   const emptyPersonalRecords = () => ({
     favorites: [], favoriteActors: [], reservations: [], reviews: [], watchedRecords: [], workViews: {}
   });
+  // 회원별 저장 키에 이메일 원문을 남기지 않습니다. 로그아웃 뒤에도
+  // localStorage에 남는 키라, 공용 기기에서 누가 로그인했었는지와
+  // 관리자 데이터 내보내기 파일에 이메일이 그대로 드러났습니다.
+  // 온보딩 본 기록과 같은 방식(FNV-1a 2중 해시)으로만 구분합니다.
+  const memberOwnerKey = email => {
+    const value = String(email || '').trim().toLowerCase();
+    let h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (let i = 0; i < value.length; i++) {
+      h1 = Math.imul(h1 ^ value.charCodeAt(i), 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (value.charCodeAt(i) + i), 0x811c9dc5) >>> 0;
+    }
+    return `member:${h1.toString(36)}-${h2.toString(36)}`;
+  };
   const personalOwnerKey = () => {
     const email = String(getUser()?.email || '').trim().toLowerCase();
-    return email ? `member:${email}` : null;
+    return email ? memberOwnerKey(email) : null;
   };
   function personalByOwner() {
     let byOwner = storage.get('personalByOwner', null);
     if (byOwner && typeof byOwner === 'object' && !Array.isArray(byOwner)) {
       let changed = false;
+      // 예전 이메일 원문 키(member:이메일)는 해시 키로 옮기고 지웁니다.
+      Object.keys(byOwner).forEach(key => {
+        const m = key.match(/^member:(.+@.+)$/);
+        if (!m) return;
+        const hashed = memberOwnerKey(m[1]);
+        const legacy = byOwner[key];
+        delete byOwner[key];
+        changed = true;
+        if (!byOwner[hashed]) { byOwner[hashed] = legacy; return; }
+        // 양쪽에 기록이 있으면 항목별로 더 많이 남은 쪽을 유지합니다.
+        const merged = {...(legacy && typeof legacy === 'object' ? legacy : {})};
+        Object.entries(byOwner[hashed] || {}).forEach(([k, v]) => {
+          const old = merged[k];
+          const size = x => Array.isArray(x) ? x.length
+            : (x && typeof x === 'object' ? Object.keys(x).length : 0);
+          if (size(v) >= size(old)) merged[k] = v;
+        });
+        byOwner[hashed] = merged;
+      });
       // 개인 기록은 회원 전용이므로 예전 guest 버킷은 소유자를 알 수 없는 잔여 기록으로 보고 지웁니다.
       if (Object.prototype.hasOwnProperty.call(byOwner, 'guest')) {
         delete byOwner.guest;
@@ -1409,7 +1441,7 @@
     if (Object.keys(legacy).length) {
       const accountEmails = Object.keys(storage.get('accounts', {}));
       if (accountEmails.length === 1) {
-        byOwner[`member:${String(accountEmails[0]).trim().toLowerCase()}`] = legacy;
+        byOwner[memberOwnerKey(accountEmails[0])] = legacy;
       }
     }
     storage.set('personalByOwner', byOwner);
@@ -1478,7 +1510,7 @@
   function initializeNewMemberRecords(email) {
     const normalizedEmail = String(email || '').trim().toLowerCase();
     if (!normalizedEmail) return;
-    const owner = `member:${normalizedEmail}`;
+    const owner = memberOwnerKey(normalizedEmail);
     const byOwner = personalByOwner();
     byOwner[owner] = emptyPersonalRecords();
     storage.set('personalByOwner', byOwner);
@@ -1496,6 +1528,7 @@
     const searches = storage.get('recentSearchesByOwner', {});
     if (searches && typeof searches === 'object') {
       delete searches[owner];
+      delete searches[`member:${normalizedEmail}`]; // 예전 원문 키도 함께
       storage.set('recentSearchesByOwner', searches);
     }
     const hiddenNotifications = storage.get('hiddenNotifications', {});
@@ -1572,7 +1605,7 @@
     });
     storage.set('accounts', accounts);
     const byOwner = personalByOwner();
-    delete byOwner[`member:${normalized}`];
+    delete byOwner[memberOwnerKey(normalized)];
     storage.set('personalByOwner', byOwner);
     const dropKey = (storeKey, key) => {
       const all = storage.get(storeKey, {});
@@ -1583,7 +1616,8 @@
     };
     dropKey('wallets', normalized);
     dropKey('tastes', normalized);
-    dropKey('recentSearchesByOwner', `member:${normalized}`);
+    dropKey('recentSearchesByOwner', memberOwnerKey(normalized));
+    dropKey('recentSearchesByOwner', `member:${normalized}`); // 예전 원문 키도 함께
     dropKey('hiddenNotifications', normalized);
     dropKey('loginFails', normalized);
     // 오디션 맞춤 조건(성별·나이대·지역·키워드)도 이메일별로 저장되므로
@@ -6603,11 +6637,25 @@
   // 최근 검색어는 회원별로 나눠 저장합니다. 비로그인은 이 브라우저(guest) 기준입니다.
   function recentSearchOwnerKey() {
     const user = getUser();
-    return user?.email ? `member:${String(user.email).trim().toLowerCase()}` : 'guest';
+    return user?.email ? memberOwnerKey(user.email) : 'guest';
   }
   function recentSearchesByOwner() {
     const byOwner = storage.get('recentSearchesByOwner', null);
     if (byOwner && typeof byOwner === 'object' && !Array.isArray(byOwner)) {
+      // 예전 이메일 원문 키는 해시 키로 옮기고 지웁니다(검색어와 이메일이
+      // 함께 남지 않게). 양쪽에 있으면 합쳐 최근 8개만 유지합니다.
+      let migratedKeys = false;
+      Object.keys(byOwner).forEach(key => {
+        const m = key.match(/^member:(.+@.+)$/);
+        if (!m) return;
+        const hashed = memberOwnerKey(m[1]);
+        const legacy = Array.isArray(byOwner[key]) ? byOwner[key] : [];
+        delete byOwner[key];
+        migratedKeys = true;
+        const current = Array.isArray(byOwner[hashed]) ? byOwner[hashed] : [];
+        byOwner[hashed] = [...current, ...legacy.filter(x => !current.includes(x))].slice(0, 8);
+      });
+      if (migratedKeys) storage.set('recentSearchesByOwner', byOwner);
       // 회원별 저장으로 바뀐 뒤 남은 예전 공용 키는 소유자를 알 수 없는
       // 잔여 기록이므로, 비회원·다음 회원에게 되살아나지 않게 지웁니다.
       if (storage.get('recentSearches', null) !== null) storage.remove('recentSearches');
@@ -11665,6 +11713,71 @@
     }
   }
 
+  // 댓글 하나 등록·삭제했다고 글 전체를 다시 그리면, "불러오는
+  // 중" 화면을 거쳐 스크롤이 맨 위로 튀고 등장 애니메이션이
+  // 재생됐습니다. 댓글 목록 끝에만 붙이고/그 자리만 지우며,
+  // 개수만 제자리에서 바꿉니다. 목록을 못 찾으면 예전처럼
+  // 전체를 다시 그립니다.
+  function syncCommentCount(root, count) {
+    const el = $('.community-comments .count', root);
+    if (el) el.textContent = `${count}개`;
+  }
+  function appendCommentInPlace(root, html, count) {
+    const list = $('.community-comments .comment-list', root);
+    if (!list) return null;
+    list.querySelector('.empty-state')?.remove();
+    list.insertAdjacentHTML('beforeend', html);
+    const node = list.lastElementChild;
+    if (node) {
+      node.classList.add('comment-new');
+      applyLanguage(node);
+      const reduced = window.matchMedia
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      node.scrollIntoView({block: 'nearest',
+        behavior: reduced ? 'auto' : 'smooth'});
+    }
+    syncCommentCount(root, count);
+    return node;
+  }
+  function removeCommentInPlace(root, btn, count) {
+    const item = btn.closest('.comment-item');
+    const list = item?.closest('.comment-list');
+    if (!item || !list) return false;
+    item.remove();
+    if (!list.querySelector('.comment-item')) {
+      list.innerHTML = '<div class="empty-state"><p>아직 댓글이 없어요. 첫 댓글을 남겨보세요.</p></div>';
+      applyLanguage(list);
+    }
+    syncCommentCount(root, count);
+    return true;
+  }
+  function bindCommentDeleteButton(root, btn, kind) {
+    if (!btn || btn.dataset.boundCommentDelete) return;
+    btn.dataset.boundCommentDelete = '1';
+    btn.addEventListener('click', async () => {
+      if (!confirm('이 댓글을 삭제할까요?')) return;
+      const id = kind === 'group'
+        ? btn.dataset.groupCommentDelete : btn.dataset.communityCommentDelete;
+      btn.disabled = true;
+      const {error} = await DB.client
+        .from(kind === 'group' ? 'group_comments' : 'community_comments')
+        .delete().eq('id', id);
+      if (error) {
+        toast(kind === 'group' ? groupErrorText(error) : communityErrorText(error));
+        btn.disabled = false;
+        return;
+      }
+      const state = kind === 'group' ? groupState : communityState;
+      state.comments = state.comments.filter(c => c.id !== id);
+      if (kind === 'community' && communityState.post) {
+        communityState.post.comment_count = Math.max(0,
+          (Number(communityState.post.comment_count) || state.comments.length + 1) - 1);
+      }
+      toast('댓글을 삭제했어요.');
+      if (!removeCommentInPlace(root, btn, state.comments.length)) renderCommunity();
+    });
+  }
+
   function bindGroups(root) {
     $$('[data-group-tab]', root).forEach(btn => btn.addEventListener('click', () => {
       if (!groupState.group) return;
@@ -11853,26 +11966,30 @@
         const btn = root.querySelector('[data-group-comment-submit]');
         btn.disabled = true; btn.textContent = '등록 중…';
         try {
-          const {error} = await DB.client.from('group_comments').insert({
+          const {data, error} = await DB.client.from('group_comments').insert({
             post_id: groupState.post.id, group_id: groupState.group.id,
-            user_id: dbUserId(), author_name: displayNameOf(getUser()), body});
+            user_id: dbUserId(), author_name: displayNameOf(getUser()), body})
+            .select(groupCommentCols).single();
           if (error) { toast(groupErrorText(error)); return; }
           submitGuardRecord('groupComment', body);
           toast('댓글을 남겼어요.');
-          renderCommunity();
+          const row = communityCleanRow(data);
+          row._mine = true;
+          groupState.comments.push(row);
+          const node = appendCommentInPlace(root, groupCommentHTML(row),
+            groupState.comments.length);
+          if (node) {
+            bindCommentDeleteButton(root,
+              node.querySelector('[data-group-comment-delete]'), 'group');
+            input.value = '';
+            const count = root.querySelector('[data-group-comment-count]');
+            if (count) count.textContent = '0 / 500';
+          } else renderCommunity();
         } finally { btn.disabled = false; btn.textContent = '댓글 남기기'; }
       });
     }
     $$('[data-group-comment-delete]', root).forEach(btn =>
-      btn.addEventListener('click', async () => {
-        if (!confirm('이 댓글을 삭제할까요?')) return;
-        btn.disabled = true;
-        const {error} = await DB.client.from('group_comments')
-          .delete().eq('id', btn.dataset.groupCommentDelete);
-        if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
-        toast('댓글을 삭제했어요.');
-        renderCommunity();
-      }));
+      bindCommentDeleteButton(root, btn, 'group'));
   }
 
   function bindCommunity(root) {
@@ -12021,26 +12138,33 @@
         const btn = root.querySelector('[data-community-comment-submit]');
         btn.disabled = true; btn.textContent = '등록 중…';
         try {
-          const {error} = await DB.client.from('community_comments').insert({
+          const {data, error} = await DB.client.from('community_comments').insert({
             post_id: communityState.post.id, user_id: dbUserId(),
-            author_name: displayNameOf(getUser()), body});
+            author_name: displayNameOf(getUser()), body})
+            .select(communityCommentCols()).single();
           if (error) { toast(communityErrorText(error)); return; }
           submitGuardRecord('communityComment', body);
           toast('댓글을 남겼어요.');
-          renderCommunity();
+          const row = communityCleanRow(data);
+          row._mine = true;
+          communityState.comments.push(row);
+          communityState.post.comment_count =
+            (Number(communityState.post.comment_count)
+              || communityState.comments.length - 1) + 1;
+          const node = appendCommentInPlace(root, communityCommentHTML(row),
+            communityState.comments.length);
+          if (node) {
+            bindCommentDeleteButton(root,
+              node.querySelector('[data-community-comment-delete]'), 'community');
+            input.value = '';
+            const count = root.querySelector('[data-community-comment-count]');
+            if (count) count.textContent = '0 / 500';
+          } else renderCommunity();
         } finally { btn.disabled = false; btn.textContent = '댓글 남기기'; }
       });
     }
     $$('[data-community-comment-delete]', root).forEach(btn =>
-      btn.addEventListener('click', async () => {
-        if (!confirm('이 댓글을 삭제할까요?')) return;
-        btn.disabled = true;
-        const {error} = await DB.client.from('community_comments')
-          .delete().eq('id', btn.dataset.communityCommentDelete);
-        if (error) { toast(communityErrorText(error)); btn.disabled = false; return; }
-        toast('댓글을 삭제했어요.');
-        renderCommunity();
-      }));
+      bindCommentDeleteButton(root, btn, 'community'));
     bindGroups(root);
   }
 
@@ -26447,6 +26571,21 @@ ${parts}
       }
     }
 
+    // 객석 오픈 시각·관크 대처·어셔 문의 (용어 뜻이 아닌 실용 질문)
+    // ("객석 오픈 몇 분 전이야"는 '십이야', "하우스 오픈이 뭐야"는
+    //  '풀하우스'로 오인하던 것 수정)
+    if (/(하우스\s*오픈|객석\s*오픈|입장\s*시작)/.test(q) && /(몇\s*분|언제|시간|전이야|전인가)/.test(q)) {
+      return {text: '하우스 오픈(객석 오픈)은 객석 문을 열어 입장을 시작하는 시간이에요. 보통 공연 시작 20~30분 전쯤인데 작품과 공연장마다 달라서, 예매처 공지의 입장 안내를 확인해줘요. 티켓 수령까지 생각하면 시작 30분 전쯤 도착하는 게 여유로워요.',
+        cards: [], chips: ['늦으면 입장할 수 있어?', '티켓 현장 수령 돼?']};
+    }
+    if (/관크/.test(q) && /(당하|어떡|대처|신고|말해도|참아야)/.test(q)) {
+      return {text: '관크를 당하면 공연 중에 직접 부딪히기보다, 인터미션에 어셔(객석 안내 직원)에게 조용히 말하는 게 안전해요. 휴대폰 불빛이나 떠드는 소리처럼 계속 방해되는 경우엔 직원 안내로 자리 이동이 가능한 경우도 있어요. 급하면 공연 중에도 손을 들어 어셔를 부를 수 있어요.',
+        cards: [], chips: ['관크가 뭐야?', '공연장 예절 알려줘']};
+    }
+    if (/어셔/.test(q) && /(말해도|말하면|문의|물어봐도|불러도)/.test(q)) {
+      return {text: '네, 어셔는 객석 안내 직원이라 자리 찾기, 지연 입장, 옆 사람 소음 같은 건 어셔에게 말하면 돼요. 공연 중에는 작은 목소리도 크게 들리니, 급한 게 아니면 인터미션에 말하는 게 좋아요.',
+        cards: [], chips: ['어셔가 뭐야?', '늦으면 입장할 수 있어?']};
+    }
     // 공연·팬 용어 설명: "오픈런이 뭐야", "총막이 뭐야", "본진이 뭐야"
     // (기존엔 총막·세미막·싱어롱·캐보·페어·예대·취켓팅 등을 못 답하고,
     //  본진은 진이한, 덕질은 '덕질의 이해', 최애는 '최애가 사라졌다',
@@ -26486,7 +26625,21 @@ ${parts}
         ['커튼콜', '커튼콜은 공연이 끝난 뒤 배우들이 다시 나와 인사하는 시간이에요. 촬영 가능 여부는 작품마다 달라서 시작 전 안내를 확인해줘요.'],
         ['넘버', '뮤지컬에서 넘버는 작품 속 노래 한 곡 한 곡을 말해요. 대표 넘버는 그 작품을 대표하는 노래예요.'],
         ['퇴근길', '퇴근길은 공연 후 배우가 퇴근하는 길에서 팬들이 인사하는 문화를 말해요. 가능한지는 작품·배우마다 달라서 공식 공지를 확인해줘요.'],
-        ['스테이지도어', '스테이지 도어는 배우와 스태프가 드나드는 무대 뒤 출입구예요. 공연 후 그 앞에서 배우를 기다리는 문화도 그렇게 불러요.']
+        ['스테이지도어', '스테이지 도어는 배우와 스태프가 드나드는 무대 뒤 출입구예요. 공연 후 그 앞에서 배우를 기다리는 문화도 그렇게 불러요.'],
+        ['관크', '관크는 공연 관람을 방해하는 행동이나 그런 관객을 말해요. 공연 중 휴대폰 불빛, 떠드는 소리, 앞좌석 발로 차기 같은 게 대표적이에요. 당하면 인터미션에 어셔에게 조용히 말하는 게 안전해요.'],
+        ['어셔', '어셔는 객석 안내 직원이에요. 자리 안내, 지연 입장, 공연 중 소음 제지 같은 일을 맡아요. 불편한 게 있으면 인터미션에 어셔에게 말하면 돼요.'],
+        ['하우스오픈', '하우스 오픈은 객석 문을 열어 입장을 시작하는 시간이에요. 보통 공연 시작 20~30분 전쯤인데 작품과 공연장마다 달라서 예매처 공지를 확인해줘요.'],
+        ['객석오픈', '객석 오픈은 하우스 오픈과 같은 말로, 객석 입장을 시작하는 시간이에요. 보통 공연 시작 20~30분 전쯤인데 작품과 공연장마다 달라서 예매처 공지를 확인해줘요.'],
+        ['럭키드로우', '럭키드로우는 추첨으로 상품을 주는 이벤트예요. 공연에서는 포토카드나 굿즈를 추첨으로 나눠주는 경우가 많아요. 응모 방법과 날짜는 예매처 공지에서 확인해줘요.'],
+        ['언더스터디', '언더스터디는 주연 배우가 갑자기 무대에 못 설 때 대신 서도록 준비해둔 배우예요. 평소에는 앙상블로 서다가 필요할 때 그 배역을 맡는 경우가 많아요.'],
+        ['얼터', '얼터는 얼터네이트의 줄임말로, 같은 배역을 번갈아 맡는 배우를 말해요. 날짜마다 어느 배우가 서는지는 캐스팅 스케줄에서 확인해줘요.'],
+        ['원캐스트', '원캐스트는 한 배역을 배우 한 명이 전 회차 맡는 방식이에요. 어느 날 가도 같은 배우를 볼 수 있는 대신, 배우 사정이 생기면 캐스팅 변경 공지가 나올 수 있어요.'],
+        ['더블캐스팅', '더블캐스팅은 한 배역을 배우 두 명이 번갈아 맡는 방식이에요. 세 명이면 트리플캐스팅이라고 해요. 보고 싶은 배우가 있으면 캐스팅 스케줄에서 날짜를 골라줘요.'],
+        ['앙상블', '앙상블은 군무와 합창처럼 단체 장면을 채우는 배우들을 말해요. 작품 분위기를 만드는 중요한 역할이라, 앙상블이 탄탄하면 공연 전체가 살아나요.'],
+        ['스윙', '스윙은 앙상블의 여러 자리를 외워두었다가 빈자리가 생기면 그 자리를 메우는 배우예요. 여러 동선을 다 익혀야 해서 실력이 많이 필요한 역할이에요.'],
+        ['낭독극', '낭독극은 배우들이 대본을 읽으며 연기하는 공연이에요. 무대 장치와 의상이 간소한 대신 대사와 연기에 집중할 수 있어요.'],
+        ['트라이아웃', '트라이아웃은 정식 공연 전에 관객 반응을 보며 작품을 다듬는 시험 공연이에요. 이후 본공연에서 장면이나 넘버가 바뀌기도 해요.'],
+        ['자둘', '자둘은 자기가 그 작품을 두 번째로 보는 날을 말해요. 처음 보면 자첫, 마지막으로 보면 자막이라고 해요.']
       ];
       const hits = terms.filter(([term], i, all) => compact.includes(term)
         && !(workTitleCompact && workTitleCompact.length > term.length
