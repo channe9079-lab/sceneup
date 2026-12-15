@@ -63,5 +63,15 @@
       ],
       "source": "/(admin|mypage|edit-account|edit-profile|producer|audition|register|upload|community).html"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/actors/:id.html",
+      "destination": "/api/actor?id=:id"
+    },
+    {
+      "source": "/sitemap-actors.xml",
+      "destination": "/api/sitemap-actors"
+    }
   ]
 }

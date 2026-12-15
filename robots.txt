@@ -21,3 +21,4 @@ Disallow: /audition.html
 Disallow: /upload.html
 
 Sitemap: https://sceneup.kro.kr/sitemap.xml
+Sitemap: https://sceneup.kro.kr/sitemap-actors.xml
