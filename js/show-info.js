@@ -4152,5 +4152,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "ogu-1989": {
   "gallery": [{"src": "assets/gallery-ogu-1989-1.jpg", "caption": "화려한 초록 의상을 입은 배우가 북과 장구 반주 속에 춤추는 굿판 장면 (2017년 시즌)."}, {"src": "assets/gallery-ogu-1989-2.jpg", "caption": "노모가 아들 곁에서 놀란 표정으로 소리치는 장면 (2017년 시즌)."}, {"src": "assets/gallery-ogu-1989-3.jpg", "caption": "야외무대에서 온 동네 사람들이 모여 굿판을 벌이는 앙상블 장면 (2017년 시즌)."}]
+ },
+ "five-sketches-love-2012": {
+  "gallery": [{"src": "assets/gallery-five-sketches-love-2012-1.jpg", "caption": "여관방 무대 앞에서 다섯 커플의 배우들이 함께 춤추는 단체 장면 (2020년 대전 공연)."}, {"src": "assets/gallery-five-sketches-love-2012-2.jpg", "caption": "보랏빛 조명 아래 여관방 침대에 나란히 앉아 고개를 숙인 남녀 (서산 공연, 무대 부분 크롭)."}, {"src": "assets/gallery-five-sketches-love-2012-3.jpg", "caption": "2010년 대학로 오픈런 시즌 출연 배우들의 단체 사진."}]
+ },
+ "moby-dick-2012": {
+  "gallery": [{"src": "assets/gallery-moby-dick-2012-1.jpg", "caption": "퀴퀘그(지현준)와 이스마엘(신지호)이 함께 노래하는 장면 (2012년 두산아트센터 프레스콜)."}, {"src": "assets/gallery-moby-dick-2012-2.jpg", "caption": "배우들이 직접 악기를 연주하며 노래하는 액터뮤지션 앙상블 장면 (2011년 초연, 제작사 제공)."}, {"src": "assets/gallery-moby-dick-2012-3.jpg", "caption": "퀴퀘그가 몸짓으로 이야기를 풀고 이스마엘이 지켜보는 장면, 뒤로 콘트라베이스 연주자 (2012년 프레스콜)."}]
  }
 };
