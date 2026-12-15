@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612156300';
+  const SCENEUP_BUILD = '202612156400';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -3504,7 +3504,7 @@
     const bars = enoughGenreSignal ? profile.topGenres.slice(0, 4).map(([id, w]) => {
       const pct = Math.round((w / total) * 100);
       const g = genreById(id);
-      return `<div class="taste-bar-row"><span>${g.name}</span><span class="taste-bar"><i style="width:${pct}%;background:${g.accent}"></i></span></div>`;
+      return `<div class="taste-bar-row"><span>${g.name}</span><span class="taste-bar"><i style="transform:scaleX(${(pct/100).toFixed(3)});background:${g.accent}"></i></span></div>`;
     }).join('') : '';
     const actors = profile.topActors.filter(([, w]) => w >= 2).slice(0, 5)
       .map(([name]) => `<span class="taste-chip">${esc(name)}</span>`).join('');
@@ -7315,7 +7315,7 @@
   }
   const aiBarsHTML = rows => `<div class="ai-bars">${rows.map(row => `
     <div class="ai-bar-row"><span class="ai-bar-label">${esc(row.label)}</span>
-      <span class="ai-bar"><i style="width:${clampScore(row.value)}%${row.color ? `;background:${row.color}` : ''}"></i></span>
+      <span class="ai-bar"><i style="transform:scaleX(${(clampScore(row.value)/100).toFixed(3)})${row.color ? `;background:${row.color}` : ''}"></i></span>
       <strong>${esc(row.display ?? row.value)}</strong></div>`).join('')}</div>`;
   const aiInsightsHTML = insights => `<ul class="ai-insights">${insights.map(text =>
     `<li><span class="ai-insight-mark" aria-hidden="true">✦</span><span>${text}</span></li>`).join('')}</ul>`;

@@ -12118,5 +12118,53 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-sweat-2021-myeongdong-3.jpg"
    }
   ]
+ },
+ "amadeus-2018": {
+  "gallery": [
+   {
+    "caption": "피아노 위에 무릎 꿇은 모차르트가 살리에리를 향해 두 손을 내미는 장면이에요.",
+    "src": "assets/gallery-amadeus-2018-1.jpg"
+   },
+   {
+    "caption": "모차르트가 피아노 앞에서 눈을 감고 건반에 손을 얹는 장면이에요.",
+    "src": "assets/gallery-amadeus-2018-2.jpg"
+   },
+   {
+    "caption": "궁정 사람들이 피아노 곁에 모여 연주하는 이를 내려다보는 장면이에요.",
+    "src": "assets/gallery-amadeus-2018-3.jpg"
+   }
+  ]
+ },
+ "gentlemans-guide-2018": {
+  "gallery": [
+   {
+    "caption": "흰 정장과 보터 모자를 쓴 남자가 활짝 웃으며 서 있고, 편지를 든 남자가 그 아래에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-gentlemans-guide-2018-1.jpg"
+   },
+   {
+    "caption": "붉은 드레스를 입은 여인이 양팔을 벌리고 앙상블 사이에서 춤추는 장면이에요.",
+    "src": "assets/gallery-gentlemans-guide-2018-2.jpg"
+   },
+   {
+    "caption": "모자를 쓴 남자가 바 카운터에 걸터앉아 주먹을 쥐고 활짝 웃는 장면이에요.",
+    "src": "assets/gallery-gentlemans-guide-2018-3.jpg"
+   }
+  ]
+ },
+ "something-rotten-2020": {
+  "gallery": [
+   {
+    "caption": "르네상스 의상의 군중이 입을 벌리고 셰익스피어의 등장에 감탄하는 장면이에요.",
+    "src": "assets/gallery-something-rotten-2020-1.jpg"
+   },
+   {
+    "caption": "셰익스피어가 양팔을 활짝 벌리고 무대 중앙에서 노래하는 장면이에요.",
+    "src": "assets/gallery-something-rotten-2020-2.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 앙상블이 높은 곳에 선 셰익스피어를 향해 팔을 뻗는 장면이에요.",
+    "src": "assets/gallery-something-rotten-2020-3.jpg"
+   }
+  ]
  }
 };
