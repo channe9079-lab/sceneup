@@ -16,7 +16,11 @@
 //     남아 있을 수 있어 전부 비운다.
 // v8: 커뮤니티(1:1 채팅·그룹 포함) 껍데기가 옛 캐시에 남아 있을 수 있어
 //     전부 비우고, 이후로는 개인 페이지와 같이 캐시에 남기지 않는다.
-var CACHE = 'sceneup-v8';
+// v9: 같은 출처 응답을 전부 캐시하던 것을 정적 파일 허용 목록으로 좁힌다.
+//     /api/ 응답(쿼리를 떼면 다른 배우 페이지와 키가 겹침)이나 앞으로 생길
+//     개인 데이터 엔드포인트, no-store/private 응답이 Cache Storage에
+//     남지 않게 전부 비우고 다시 시작한다.
+var CACHE = 'sceneup-v9';
 var OFFLINE_URL = '/offline.html';
 var PRECACHE = [OFFLINE_URL, '/index.html', '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png'];
 
@@ -96,6 +100,11 @@ self.addEventListener('fetch', function (event) {
   // Supabase 등 외부 출처(회원 데이터 포함)는 브라우저 기본 동작 그대로
   if (url.origin !== self.location.origin) return;
 
+  // 서버 API(/api/) 응답은 캐시도, 오프라인 폴백도 하지 않는다.
+  // 배우 SEO API처럼 쿼리로 대상이 갈리는 응답을 경로만으로 캐시하면
+  // 다른 사람의 페이지가 오프라인에서 열릴 수 있다.
+  if (url.pathname.indexOf('/api/') === 0) return;
+
   // 오프라인 페이지의 연결 확인용 probe는 서비스워커를 거치지 않게 한다.
   // (캐시된 응답이 200으로 돌아와 온라인으로 오인하는 것을 방지)
   if (url.searchParams.has('sceneup-probe')) return;
@@ -133,6 +142,15 @@ self.addEventListener('fetch', function (event) {
   // 개인·계정 페이지 껍데기는 캐시에 남기지 않는다(같은 기기 다음 사용자에게
   // 오프라인 폴백으로라도 이전 화면이 열리지 않게).
   var isPrivatePage = /^\/(?:admin|mypage|edit-account|edit-profile|producer|audition|register|upload|community)\.html$/.test(url.pathname);
+  // 캐시에 남길 수 있는 것은 공개 정적 파일뿐이다. 그 밖의 같은 출처
+  // 응답(스키마·문서·향후 엔드포인트 등)은 네트워크 응답을 그대로 쓰고
+  // Cache Storage에는 남기지 않는다.
+  var isCacheableStatic = url.pathname === '/'
+    || /^\/[a-z0-9-]+\.html$/.test(url.pathname)
+    || /^\/actors\/[a-z0-9-]+\.html$/.test(url.pathname)
+    || /^\/(?:js|css)\/[a-z0-9._-]+$/i.test(url.pathname)
+    || url.pathname === '/manifest.webmanifest'
+    || url.pathname === '/offline.html';
   // 모든 요청은 쿼리(검색어 등 개인 입력이 섞일 수 있음)를 떼고 경로만
   // 캐시 키로 쓴다. 주소 원문이 Cache Storage에 남지 않게 하기 위함이다.
   // 온라인에서는 항상 네트워크 최신 응답이 먼저이므로, 쿼리 변형이
@@ -140,7 +158,7 @@ self.addEventListener('fetch', function (event) {
   var cacheKey = url.pathname;
 
   function cachedFallback() {
-    if (isPrivatePage) return Promise.resolve(null);
+    if (isPrivatePage || !isCacheableStatic) return Promise.resolve(null);
     // ?cb= 같은 파라미터 차이로 캐시를 놓치지 않게 한다.
     return caches.match(cacheKey, { ignoreSearch: true });
   }
@@ -149,7 +167,11 @@ self.addEventListener('fetch', function (event) {
   event.respondWith(
     fetchWithRetry(request, isNavigate ? 3 : 2).then(function (response) {
       if (response && response.ok) {
-        if (!bypassCacheStore && !isPrivatePage) {
+        // 서버가 no-store/private라고 한 응답은 서비스워커도 저장하지 않는다.
+        var cacheControl = '';
+        try { cacheControl = response.headers.get('cache-control') || ''; } catch (e) {}
+        var serverSaysNoStore = /no-store|private/i.test(cacheControl);
+        if (!bypassCacheStore && !isPrivatePage && isCacheableStatic && !serverSaysNoStore) {
           var copy = response.clone();
           caches.open(CACHE).then(function (cache) { cache.put(cacheKey, copy); });
         }
