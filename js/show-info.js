@@ -4218,5 +4218,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "thrill-me-2024": {
   "gallery": [{"src": "assets/gallery-thrill-me-2024-1.jpg", "caption": "2024년 시즌, 두 청년이 무대 위에서 마주 선 공연 장면이에요."}, {"src": "assets/gallery-thrill-me-2024-2.jpg", "caption": "2024년 시즌 뮤지컬 쓰릴 미의 공연 장면이에요."}, {"src": "assets/gallery-thrill-me-2024-3.jpg", "caption": "2024년 시즌, 전화 통화를 하는 인물의 공연 장면이에요."}]
+ },
+ "bronte-2024": {
+  "gallery": [{"src": "assets/gallery-bronte-2024-1.jpg", "caption": "브론테 재연 공연 사진 — 샬럿·에밀리·앤 세 자매가 서로를 안은 모습"}, {"src": "assets/gallery-bronte-2024-2.jpg", "caption": "브론테 재연 공연 사진 — 무대에 앉아 기대앉은 세 자매"}, {"src": "assets/gallery-bronte-2024-3.jpg", "caption": "브론테 재연 공연 사진 — 손하트를 만드는 세 자매"}]
+ },
+ "western-story-2022": {
+  "gallery": [{"src": "assets/gallery-western-story-2022-1.jpg", "caption": "웨스턴 스토리 공연 사진 — 다이아몬드 살롱 앞 출연진 단체 장면"}, {"src": "assets/gallery-western-story-2022-2.jpg", "caption": "웨스턴 스토리 공연 사진 — 살롱 무대에서 주먹을 치켜든 출연진"}, {"src": "assets/gallery-western-story-2022-3.jpg", "caption": "웨스턴 스토리 공연 사진 — 살롱 안에서 총을 겨누는 대치 장면"}]
  }
 };
