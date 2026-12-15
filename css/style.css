@@ -4610,3 +4610,21 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .actor-cell:hover img,.fav-btn:hover{transform:none}
   .actor-cell:hover .ring{transform:none}
 }
+
+/* ============================================================
+   호버 그림자 페인트 절감 (2026-12-15)
+   카드 호버 때 box-shadow까지 0.6초 동안 전환하면, 떠오르는
+   내내 큰 그림자를 매 프레임 다시 그립니다. 검은 배경 위
+   그림자는 원래도 거의 안 보이므로, 그림자는 호버 즉시
+   나타나게 두고 움직임(transform·테두리·배경)만 부드럽게
+   이어지게 합니다. 그림자 자체의 크기와 진하기는 그대로입니다.
+   ============================================================ */
+.show-card,.genre-tile,.actor-cell .ring,.today-main,.today-item,.work-item{
+  transition:transform .6s var(--ease-out),border-color .4s var(--ease-soft),
+    background .4s var(--ease-soft)}
+.actor-gallery-item{
+  transition:transform .4s var(--ease,ease),border-color .3s}
+.boarding-ticket{
+  transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s}
+/* 입력 칸 포커스 링도 그림자 전환 없이 바로 보이게 (반응이 더 빠릿해집니다) */
+.field{transition:border-color .25s,background .25s}
