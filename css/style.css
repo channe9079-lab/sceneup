@@ -5235,3 +5235,20 @@ html{scrollbar-gutter:stable}
    (겹쳐 뜨는 모바일에서는 변화 없음).
    ============================================================ */
 .notif-panel-list{scrollbar-gutter:stable}
+
+/* ============================================================
+   커뮤니티 좋아요 제자리 갱신 마감 (2026-12-16)
+   글·그룹 글 좋아요를 누를 때마다 상세 전체를 다시 그려
+   댓글 입력 중이던 글과 스크롤·포커스가 사라지던 것을,
+   버튼만 제자리에서 바꾸도록 했습니다 (js/app.js
+   syncLikeButton). 켜지는 순간에만 transform 팝을 주고,
+   모션 줄이기 설정에서는 팝 없이 색만 바뀝니다.
+   ============================================================ */
+@keyframes likePop{
+  0%{transform:scale(.94)}
+  55%{transform:scale(1.045)}
+  100%{transform:scale(1)}}
+.btn.like-pop{animation:likePop .34s var(--ease-out,ease)}
+@media (prefers-reduced-motion:reduce){
+  .btn.like-pop{animation:none}
+}
