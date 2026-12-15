@@ -4982,6 +4982,23 @@ img{color:transparent}
 }
 
 /* ============================================================
+   가로 슬라이드 드래그 관성 마감 (2026-12-15)
+   배우 주요 장면·작품 사진·홈 추천 줄의 마우스 드래그를 장르
+   행과 같은 손맛으로 통일했습니다. 놓은 뒤 관성으로 미끄러지는
+   동안(.gliding)에는 smooth 스크롤과 스냅이 매 프레임 되당겨
+   고무줄처럼 튀므로 잠시 끄고, 멈추면 스냅이 가까운 자리에
+   앉힙니다. 추천 줄은 그동안 마우스로 끌 수 없어 휠·스크롤바
+   없이 옆 카드를 볼 길이 없었습니다.
+   ============================================================ */
+.actor-gallery-strip.gliding,.work-gallery.gliding,
+.recommend-strip.gliding{scroll-behavior:auto;scroll-snap-type:none}
+.recommend-strip{cursor:grab}
+.recommend-strip.dragging{cursor:grabbing;scroll-snap-type:none;
+  scroll-behavior:auto}
+.recommend-strip.dragging .show-card{pointer-events:none}
+.work-gallery.dragging figure{pointer-events:none}
+
+/* ============================================================
    인쇄 마감 (2026-12-15)
    인쇄 규칙이 없어서 예매 티켓·여권·약관을 인쇄하면 고정
    헤더와 AI 버튼이 모든 페이지에 반복해서 찍히고, 고정
