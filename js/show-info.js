@@ -4028,5 +4028,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "showman-2025": {
   "gallery": [{"src": "assets/gallery-showman-2025-1.jpg", "caption": "황금빛 조명 아래 보라색 제복 차림의 배우들이 경례하듯 팔을 든 앙상블 장면."}, {"src": "assets/gallery-showman-2025-2.jpg", "caption": "‘THE BIGGEST IDIOT SHOW’ 네온 아래 붉은 리본을 쥔 네불라가 단상 위에 선 장면."}, {"src": "assets/gallery-showman-2025-3.jpg", "caption": "동물 인형 옷을 입은 네불라가 두 손을 들고, 옆 벤치에 앉은 수아가 지켜보는 장면."}]
+ },
+ "elisabeth-2022": {
+  "gallery": [{"src": "assets/gallery-elisabeth-2022-1.jpg", "caption": "흰 드레스의 엘리자벳이 푸른 조명 속 실 같은 구조물 위 죽음을 향해 손을 뻗는 장면."}, {"src": "assets/gallery-elisabeth-2022-2.jpg", "caption": "푸른 조명 아래 침대 위에 무릎 꿇고 두 팔을 벌린 죽음의 모습."}, {"src": "assets/gallery-elisabeth-2022-3.jpg", "caption": "촛대 조명 아래 흰 웨딩드레스의 엘리자벳과 흰 군복의 황제가 손을 맞잡고 춤추는 장면."}]
+ },
+ "il-tenore-2023": {
+  "gallery": [{"src": "assets/gallery-il-tenore-2023-1.jpg", "caption": "어두운 무대 위 스포트라이트 아래 악보를 든 청년들과 문학회 회원들이 늘어선 앙상블 장면."}, {"src": "assets/gallery-il-tenore-2023-2.jpg", "caption": "둥근 안경과 정장 차림의 윤이선이 가슴에 손을 얹고 홀로 빛 속에 선 장면."}, {"src": "assets/gallery-il-tenore-2023-3.jpg", "caption": "아치형 창문 세트 앞 드레스 차림의 여인들과 코트 차림의 남자가 마주 선 오페라 장면."}]
+ },
+ "chame-2025": {
+  "gallery": [{"src": "assets/gallery-chame-2025-1.jpg", "caption": "팝아트풍 SNS 화면을 배경으로 꽃무늬 원피스의 차미와 줄무늬 티셔츠의 차미호가 마주 서서 대화하는 장면."}, {"src": "assets/gallery-chame-2025-2.jpg", "caption": "하트 장식이 붙은 편의점 세트 앞에서 팔짱을 낀 차미호와 김고대가 나란히 선 장면."}, {"src": "assets/gallery-chame-2025-3.jpg", "caption": "픽셀 하트가 빛나는 무대에서 분홍 원피스의 차미와 흰 슈트의 오진혁이 손을 잡고 춤추는 장면."}]
+ },
+ "love-in-the-rain-2025": {
+  "gallery": [{"src": "assets/gallery-love-in-the-rain-2025-1.jpg", "caption": "어두운 거실 세트에서 세 인물이 서로 떨어져 선 채 긴장감 있게 마주한 장면."}, {"src": "assets/gallery-love-in-the-rain-2025-2.jpg", "caption": "보랏빛 조명 아래 꽃다발과 모자를 든 세 인물이 신나게 춤추는 장면."}, {"src": "assets/gallery-love-in-the-rain-2025-3.jpg", "caption": "거실 세트에서 두 형제가 팔을 벌린 채 마주 서서 노래하는 장면."}]
  }
 };
