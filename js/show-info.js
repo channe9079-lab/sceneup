@@ -4158,5 +4158,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "moby-dick-2012": {
   "gallery": [{"src": "assets/gallery-moby-dick-2012-1.jpg", "caption": "퀴퀘그(지현준)와 이스마엘(신지호)이 함께 노래하는 장면 (2012년 두산아트센터 프레스콜)."}, {"src": "assets/gallery-moby-dick-2012-2.jpg", "caption": "배우들이 직접 악기를 연주하며 노래하는 액터뮤지션 앙상블 장면 (2011년 초연, 제작사 제공)."}, {"src": "assets/gallery-moby-dick-2012-3.jpg", "caption": "퀴퀘그가 몸짓으로 이야기를 풀고 이스마엘이 지켜보는 장면, 뒤로 콘트라베이스 연주자 (2012년 프레스콜)."}]
+ },
+ "the-devil-2021": {
+  "gallery": [{"src": "assets/gallery-the-devil-2021-1.jpg", "caption": "X자 계단 무대 중앙에 선 존과 가디언들, 붉은 조명 아래 단체 장면 (2021-2022 시즌, 제작사 제공)."}, {"src": "assets/gallery-the-devil-2021-2.jpg", "caption": "황금빛 조명과 다이아몬드 프레임 아래 손을 든 가디언들과 중앙의 존 (2021-2022 시즌, 제작사 제공)."}, {"src": "assets/gallery-the-devil-2021-3.jpg", "caption": "백합을 든 인물들이 그레첸을 둘러싼 푸른 조명의 장면 (2021-2022 시즌, 제작사 제공)."}]
+ },
+ "smoke-2020": {
+  "gallery": [{"src": "assets/gallery-smoke-2020-1.jpg", "caption": "보랏빛 조명 아래 마주 앉아 대화를 나누는 해와 초 (2017년 초연 공연 사진)."}, {"src": "assets/gallery-smoke-2020-2.jpg", "caption": "피아노 앞에 앉아 노래하는 홍 (2018년 공연, 하단 로고 부분 크롭)."}, {"src": "assets/gallery-smoke-2020-3.jpg", "caption": "책상을 사이에 두고 마주 앉은 해와 홍 (2018년 공연, 하단 로고 부분 크롭)."}]
+ },
+ "hedwig-2021": {
+  "gallery": [{"src": "assets/gallery-hedwig-2021-1.jpg", "caption": "푸른 스포트라이트 아래 마이크 앞에 선 헤드윅이 노래를 시작하는 장면이에요."}, {"src": "assets/gallery-hedwig-2021-2.jpg", "caption": "금발 가발을 쓴 헤드윅이 무릎을 굽힌 채 마이크를 잡고 열창하는 장면이에요."}, {"src": "assets/gallery-hedwig-2021-3.jpg", "caption": "붉은 스팽글 재킷을 입은 헤드윅이 옆모습으로 감정을 실어 노래하는 장면이에요."}]
+ },
+ "kinky-boots-2016": {
+  "gallery": [{"src": "assets/gallery-kinky-boots-2016-1.jpg", "caption": "롤라와 엔젤들이 반짝이는 무대에서 화려한 군무를 펼치는 장면이에요."}, {"src": "assets/gallery-kinky-boots-2016-2.jpg", "caption": "빨간 부츠를 신은 배우들과 앙상블이 신나게 춤추는 피날레 장면이에요."}, {"src": "assets/gallery-kinky-boots-2016-3.jpg", "caption": "빨간 부츠를 나란히 신고 포즈를 취한 롤라와 찰리의 장면이에요."}]
  }
 };

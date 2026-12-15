@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612152400';
+  const SCENEUP_BUILD = '202612152500';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -12775,7 +12775,7 @@ ${parts}
         if (Array.isArray(value)) return value.map(redactSecrets);
         if (!value || typeof value !== 'object') return value;
         return Object.fromEntries(Object.entries(value)
-          .filter(([key]) => !/^(password|passwordhash|accountnumber|account_number|token|accesstoken|access_token|refreshtoken|refresh_token|apikey|api_key|secret|session|auth)$/i.test(key))
+          .filter(([key]) => !/^(password|passwordhash|passwd|pwd|accountnumber|account_number|accountno|bankaccount|token|accesstoken|access_token|refreshtoken|refresh_token|apikey|api_key|secret|privatekey|private_key|credential|credentials|otp|verificationcode|verification_code|session|auth)$/i.test(key))
           .map(([key, item]) => [key, redactSecrets(item)]));
       };
       const entries = {};
@@ -12784,8 +12784,10 @@ ${parts}
         if (!key || !key.startsWith('sceneup:')
             || ['sceneup:user','sceneup:autoLogin'].includes(key)) continue;
         const raw = localStorage.getItem(key);
+        // JSON으로 읽어 비밀 필드를 지울 수 있는 항목만 내보냅니다.
+        // 형식을 알 수 없는 원문은 토큰·계좌번호가 섞였는지 확인할 수 없어 제외합니다.
         try { entries[key] = JSON.stringify(redactSecrets(JSON.parse(raw))); }
-        catch { entries[key] = raw; }
+        catch { /* 원문 그대로 내보내지 않습니다 */ }
       }
       const blob = new Blob([JSON.stringify({exportedAt:new Date().toISOString(),
         secretsRedacted:true, entries}, null, 2)], {type:'application/json'});
@@ -12818,19 +12820,18 @@ ${parts}
             if (Array.isArray(value)) return value.map(stripSecrets);
             if (!value || typeof value !== 'object') return value;
             return Object.fromEntries(Object.entries(value)
-              .filter(([key]) => !/^(password|passwordhash|accountnumber|account_number|token|accesstoken|access_token|refreshtoken|refresh_token|apikey|api_key|secret|session|auth)$/i.test(key))
+              .filter(([key]) => !/^(password|passwordhash|passwd|pwd|accountnumber|account_number|accountno|bankaccount|token|accesstoken|access_token|refreshtoken|refresh_token|apikey|api_key|secret|privatekey|private_key|credential|credentials|otp|verificationcode|verification_code|session|auth)$/i.test(key))
               .map(([key, item]) => [key, stripSecrets(item)]));
           };
           if (!confirm(`씬업 데이터 ${keys.length}개 항목을 가져와 현재 데이터를 덮어쓸까요?\n로그인 상태와 비밀번호·계좌번호는 가져오지 않습니다.`)) return;
           keys.forEach(k => {
-            let value = entries[k];
+            // JSON으로 읽어 비밀 필드를 지울 수 있는 항목만 가져옵니다.
+            // 형식을 알 수 없는 원문은 검사 없이 저장하지 않습니다.
             try {
+              const value = entries[k];
               const parsedValue = typeof value === 'string' ? JSON.parse(value) : value;
-              value = JSON.stringify(stripSecrets(parsedValue));
-            } catch {
-              value = typeof value === 'string' ? value : JSON.stringify(value);
-            }
-            localStorage.setItem(k, value);
+              localStorage.setItem(k, JSON.stringify(stripSecrets(parsedValue)));
+            } catch { /* 검사할 수 없는 항목은 건너뜁니다 */ }
           });
           toast('데이터를 가져왔습니다.'); renderAdmin();
         } catch {
