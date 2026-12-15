@@ -293,7 +293,7 @@
     var viewport = document.createElement('div');
     viewport.setAttribute('style', 'flex:1;overflow:hidden;position:relative;touch-action:pan-y;cursor:grab');
     var track = document.createElement('div');
-    track.setAttribute('style', 'display:flex;height:100%;will-change:transform;transition:' + (reduced ? 'none' : 'transform .45s cubic-bezier(.22,.9,.28,1)'));
+    track.setAttribute('style', 'display:flex;height:100%;will-change:transform;transition:' + (reduced ? 'none' : 'transform .62s cubic-bezier(.22,1,.36,1)'));
     viewport.appendChild(track);
 
     slides.forEach(function (slide, slideIndex) {
@@ -552,7 +552,7 @@
 
     function goTo(i) {
       index = Math.max(0, Math.min(slides.length - 1, i));
-      track.style.transition = reduced ? 'none' : 'transform .45s cubic-bezier(.22,.9,.28,1)';
+      track.style.transition = reduced ? 'none' : 'transform .62s cubic-bezier(.22,1,.36,1)';
       paint();
       var curVisual = slides[index] && (slides[index].visual || ['passport','actors','transfer','mascot','ticket','seats'][index]);
       if (curVisual === 'passport' && !reduced) {
@@ -739,10 +739,10 @@
       intro.setAttribute('aria-hidden', 'true');
       intro.setAttribute('style', 'position:absolute;inset:0;z-index:5;overflow:hidden;cursor:pointer;'
         + 'background:radial-gradient(120% 90% at 50% 0%, #2b1b4d 0%, #14101f 55%, #0b0b12 100%);'
-        + 'transition:opacity .4s ease');
+        + 'transition:opacity .55s cubic-bezier(.22,1,.36,1)');
       var stars = '';
       for (var si = 0; si < 26; si++) {
-        stars += '<span style="position:absolute;left:' + ((si * 37) % 100) + '%;top:' + ((si * 23) % 52)
+        stars += '<span class="ob-star" style="position:absolute;left:' + ((si * 37) % 100) + '%;top:' + ((si * 23) % 52)
           + '%;width:' + (si % 3 + 2) + 'px;height:' + (si % 3 + 2)
           + 'px;border-radius:50%;background:rgba(255,255,255,' + (0.25 + (si % 4) * 0.14) + ')"></span>';
       }
@@ -753,7 +753,8 @@
         + '<div style="position:absolute;left:0;right:0;bottom:calc(16% - 14px);display:flex;justify-content:space-around">'
         + '<span style="width:7px;height:7px;border-radius:50%;background:#e8cf8a;box-shadow:0 0 12px #e8cf8a"></span>'.repeat(9)
         + '</div>'
-        + '<div class="ob-plane" style="position:absolute;left:50%;bottom:calc(16% + 34px);width:min(340px,72vw);will-change:transform,opacity">'
+        + '<div class="ob-plane-shadow" style="position:absolute;left:50%;bottom:calc(16% + 22px);width:min(300px,62vw);height:22px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 70%);opacity:0;will-change:transform,opacity"></div>'
+        + '<div class="ob-plane" style="position:absolute;left:50%;bottom:calc(16% + 34px);width:min(340px,72vw);will-change:transform,opacity;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))">'
         + '<svg viewBox="0 0 360 142" width="100%">'
         + '<defs>'
         + '<linearGradient id="obPlaneBody" x1="0" y1="0" x2="0" y2="1">'
@@ -793,23 +794,48 @@
       overlay.appendChild(intro);
 
       var plane = intro.querySelector('.ob-plane');
+      var planeShadow = intro.querySelector('.ob-plane-shadow');
       var runwayLine = intro.querySelector('.ob-runway-line');
+      // 별 반짝임: 각자 다른 박자로 은은하게
+      intro.querySelectorAll('.ob-star').forEach(function (star, si) {
+        if (!star.animate) return;
+        star.animate([
+          { opacity: .35 }, { opacity: 1 }, { opacity: .45 }, { opacity: .9 }, { opacity: .5 }
+        ], { duration: 1800 + (si % 5) * 320, delay: (si % 7) * 140,
+             easing: 'ease-in-out', fill: 'forwards' });
+      });
       if (plane && plane.animate) {
+        // 접근 → 플레어(기수 들기) → 터치다운 → 서스펜션 눌림 → 감속 활주 → 정지
         plane.animate([
-          { transform: 'translate(64vw,-50vh) rotate(-9deg) scale(.7)', opacity: 0, offset: 0 },
-          { transform: 'translate(44vw,-37vh) rotate(-8deg) scale(.83)', opacity: 1, offset: .2 },
-          { transform: 'translate(24vw,-24vh) rotate(-6.5deg) scale(.94)', opacity: 1, offset: .42 },
-          { transform: 'translate(8vw,-13vh) rotate(-5deg) scale(1.01)', opacity: 1, offset: .6 },
-          { transform: 'translate(calc(-50% + 15vw),-4.5vh) rotate(-3deg) scale(1.05)', opacity: 1, offset: .74 },
-          { transform: 'translate(calc(-50% + 7vw),-.6vh) rotate(-1deg) scale(1.05)', opacity: 1, offset: .84 },
-          { transform: 'translate(calc(-50% + 2.5vw),0) rotate(0deg) scale(1.05)', opacity: 1, offset: .93 },
+          { transform: 'translate(66vw,-52vh) rotate(-9deg) scale(.68)', opacity: 0, offset: 0 },
+          { transform: 'translate(50vw,-41vh) rotate(-8.5deg) scale(.79)', opacity: 1, offset: .16 },
+          { transform: 'translate(34vw,-30vh) rotate(-7.5deg) scale(.89)', opacity: 1, offset: .34 },
+          { transform: 'translate(20vw,-20vh) rotate(-6.5deg) scale(.97)', opacity: 1, offset: .5 },
+          { transform: 'translate(9vw,-11.5vh) rotate(-5.5deg) scale(1.02)', opacity: 1, offset: .63 },
+          { transform: 'translate(calc(-50% + 16vw),-4.5vh) rotate(-3.5deg) scale(1.05)', opacity: 1, offset: .74 },
+          { transform: 'translate(calc(-50% + 9vw),-.8vh) rotate(-1.5deg) scale(1.05)', opacity: 1, offset: .82 },
+          { transform: 'translate(calc(-50% + 5vw),0) rotate(-.3deg) scale(1.05)', opacity: 1, offset: .87 },
+          { transform: 'translate(calc(-50% + 3.4vw),.55vh) rotate(.6deg) scale(1.05)', opacity: 1, offset: .905 },
+          { transform: 'translate(calc(-50% + 1.8vw),.12vh) rotate(0deg) scale(1.05)', opacity: 1, offset: .94 },
+          { transform: 'translate(calc(-50% + .6vw),0) rotate(0deg) scale(1.05)', opacity: 1, offset: .975 },
           { transform: 'translate(-50%,0) rotate(0deg) scale(1.05)', opacity: 1, offset: 1 }
-        ], { duration: 2000, easing: 'cubic-bezier(.3,.55,.25,1)', fill: 'forwards' });
+        ], { duration: 2600, easing: 'cubic-bezier(.32,.6,.28,1)', fill: 'forwards' });
+      }
+      if (planeShadow && planeShadow.animate) {
+        // 그림자는 비행기가 낮아질수록 진해지고 또렷해집니다.
+        planeShadow.animate([
+          { transform: 'translate(calc(-50% + 52vw),0) scale(.45)', opacity: 0, offset: 0 },
+          { transform: 'translate(calc(-50% + 34vw),0) scale(.6)', opacity: .25, offset: .34 },
+          { transform: 'translate(calc(-50% + 18vw),0) scale(.78)', opacity: .45, offset: .63 },
+          { transform: 'translate(calc(-50% + 8vw),0) scale(.95)', opacity: .8, offset: .82 },
+          { transform: 'translate(calc(-50% + 4vw),0) scale(1.02)', opacity: 1, offset: .9 },
+          { transform: 'translate(-50%,0) scale(1)', opacity: .95, offset: 1 }
+        ], { duration: 2600, easing: 'cubic-bezier(.32,.6,.28,1)', fill: 'forwards' });
       }
       if (runwayLine && runwayLine.animate) {
         runwayLine.animate([
-          { backgroundPosition: '0 0' }, { backgroundPosition: '688px 0' }
-        ], { duration: 2000, easing: 'cubic-bezier(.3,.55,.25,1)', fill: 'forwards' });
+          { backgroundPosition: '0 0' }, { backgroundPosition: '1032px 0' }
+        ], { duration: 2600, easing: 'cubic-bezier(.32,.6,.28,1)', fill: 'forwards' });
       }
 
       var introDone = false;
@@ -821,12 +847,12 @@
         playChime();
         intro.style.opacity = '0';
         intro.style.pointerEvents = 'none';
-        setTimeout(function () { intro.remove(); }, 420);
+        setTimeout(function () { intro.remove(); }, 580);
         goTo(0);
         try { nextBtn.focus({ preventScroll: true }); } catch (e) {}
       };
       intro.addEventListener('click', endIntro);
-      introTimers.push(setTimeout(endIntro, 2050));
+      introTimers.push(setTimeout(endIntro, 2680));
     }
     // 화면 구성이 끝난 뒤에만 본 것으로 기록합니다.
     markSeen(accountEmail);

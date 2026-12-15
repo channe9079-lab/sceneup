@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612151100';
+  const SCENEUP_BUILD = '202612151200';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -4599,11 +4599,11 @@
       dismissed = true;
       splash.classList.add('splash-out');
       document.body.classList.remove('splash-active');
-      setTimeout(() => splash.remove(), reduced ? 60 : 520);
+      setTimeout(() => splash.remove(), reduced ? 60 : 680);
     };
     splash.addEventListener('click', dismiss);
     requestAnimationFrame(() => splash.classList.add('splash-in'));
-    setTimeout(dismiss, reduced ? 350 : 1850);
+    setTimeout(dismiss, reduced ? 350 : 2380);
   }
 
   function toast(message) {
@@ -4630,11 +4630,15 @@
     const foot = show.price
       ? `<span class="rating">${show.rating ? '★ ' + Number(show.rating).toFixed(1) : esc(show.type)}</span><span class="price">${money(show.price)}~</span>`
       : `<span class="rating">${esc(show.type)} · ${esc(show.genreLabel || genreById(show.genre).name)}</span><span class="price">${show.rating ? (show.isMovie ? '예매율 ' + esc(show.rating) + '%' : '★ ' + Number(show.rating).toFixed(1)) : ''}</span>`;
-    return `<article class="show-card" data-show-card="${esc(show.id)}">
+    const typeLabel = show.isMovie ? '영화' : (show.type || '');
+    const typeClass = typeLabel === '뮤지컬' ? 'type-musical'
+      : typeLabel === '연극' ? 'type-play'
+      : typeLabel === '영화' ? 'type-movie' : 'type-other';
+    return `<article class="show-card ${typeClass}" data-show-card="${esc(show.id)}">
       ${rank ? `<span class="rank-badge ${show.rank<=3?'top':''}">${esc(show.rank)}</span>` : ''}
       ${options.match >= 60 ? `<span class="match-badge">취향 맞춤</span>` : ''}
       <button class="fav-btn ${fav?'active':''}" data-fav="${esc(show.id)}" aria-label="${esc(show.title)} 찜하기">${fav?'♥':'♡'}</button>
-      <button class="poster" style="${posterStyle(show)}" data-open-show="${esc(show.id)}" aria-label="${esc(show.title)} 상세 보기">${posterInner(show)}${workStatus(show) !== 'current' ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.isMovie ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}</button>
+      <button class="poster" style="${posterStyle(show)}" data-open-show="${esc(show.id)}" aria-label="${esc(show.title)} 상세 보기">${posterInner(show)}${workStatus(show) !== 'current' ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.isMovie ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}${typeLabel ? `<span class="type-badge ${typeClass}">${esc(typeLabel)}</span>` : ''}</button>
       <div class="show-meta"><h3>${esc(show.title)}</h3><p>${esc(show.venue || '')}</p><p>${esc(show.date || '')}</p>
       <div class="show-foot">${foot}</div>${options.reason ? `<p class="recommend-reason">✦ ${esc(options.reason)}</p>` : ''}${options.showViews ? `<p class="work-views">${workStatusLabel(show)}</p>` : ''}</div>
     </article>`;
@@ -8430,7 +8434,7 @@
     let observer = null;
     let checkQueued = false;
     let splashRetryQueued = false;
-    const targetSelector = '.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor';
+    const targetSelector = '.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor,.home-type-tile';
     const revealTargets = section => $$(targetSelector, section);
 
     const reset = section => {
@@ -8557,7 +8561,7 @@
       const todayItems = personalized
         ? personalizedWorks(todayPool, profile, true).slice(0,5)
         : ranked.slice(1,6).map(work=>({work, match:null}));
-      todayList.innerHTML = todayItems.map(({work:s, match})=>`<button class="today-item" data-open-show="${esc(s.id)}"><span class="today-rank">${esc(s.rank||'')}</span><span><h3>${esc(s.title)}${match >= 60 ? `<span class="match-chip">취향 맞춤</span>` : ''}</h3><p>${esc(s.venue||'')} · ${esc(genreById(s.genre).name)} · ${esc(s.date||'')}</p></span></button>`).join('');
+      todayList.innerHTML = todayItems.map(({work:s, match})=>`<button class="today-item" data-open-show="${esc(s.id)}"><span class="today-rank">${esc(s.rank||'')}</span><span><h3>${esc(s.title)}${s.type ? `<span class="type-chip ${s.type==='뮤지컬'?'type-musical':s.type==='연극'?'type-play':'type-other'}">${esc(s.type)}</span>` : ''}${match >= 60 ? `<span class="match-chip">취향 맞춤</span>` : ''}</h3><p>${esc(s.venue||'')} · ${esc(genreById(s.genre).name)} · ${esc(s.date||'')}</p></span></button>`).join('');
     }
     const topGrid = $('#topGrid');
     if (topGrid) topGrid.innerHTML = personalizedWorks(ranked.slice(0,10), profile, personalized)
@@ -8575,6 +8579,22 @@
     const recentGrid = $('#recentMusicalGrid');
     if (recentGrid) recentGrid.innerHTML = personalizedWorks(DATA.shows.filter(s=>s.recent), profile, personalized)
       .map(({work, match})=>showCard(work,false,{match})).join('');
+    // 종류별 타일 개수: 뮤지컬·연극·영화가 몇 작품인지 한눈에
+    $$('[data-type-count]').forEach(el => {
+      const kind = el.dataset.typeCount;
+      const count = kind === 'movie' ? MOVIES.length
+        : DATA.shows.filter(s => s.type === (kind === 'musical' ? '뮤지컬' : '연극')).length;
+      el.textContent = count.toLocaleString() + '개의 작품';
+    });
+    // 지금 공연 중인 연극: 평점 높은 순으로 8편 (개인화 시 취향 순)
+    const playGrid = $('#playGrid');
+    if (playGrid) {
+      const currentPlays = DATA.shows
+        .filter(s => s.type === '연극' && workStatus(s) === 'current')
+        .sort((a,b) => (Number(b.rating)||0) - (Number(a.rating)||0));
+      playGrid.innerHTML = personalizedWorks(currentPlays, profile, personalized)
+        .slice(0,8).map(({work, match})=>showCard(work,false,{match})).join('');
+    }
     const movieChips = $('#movieChips');
     if (movieChips) {
       movieChips.innerHTML = ['전체','상영 중','개봉 예정'].map(f=>`<button type="button" class="chip ${movieFilter===f?'active':''}" data-movie-filter="${f}">${f}</button>`).join('');
@@ -16787,14 +16807,14 @@ ${parts}
     if (/캐스팅.*(뜻|뭐|의미)/.test(q)) return null;
     const compact = q.replace(/\s/g, '');
     const genderText = q.replace(/여자\s*친구|남자\s*친구|여친|남친/g, '');
-    const castingIntent = /캐스팅|제작사|섭외|오디션|배역|역에\s*어울|역할에\s*어울|주인공\s*역|후보/.test(q);
+    const castingIntent = /캐스팅|제작사|섭외|오디션|배역|역에\s*어울|역할에\s*어울|주인공\s*(?:역|맡을|배우)|후보|작품에\s*맞는\s*배우|배역에\s*맞는/.test(q);
     const actorSearch = /배우/.test(q) && /추천|찾아|찾고|골라|어울|있어|있을까|보여줘|알려줘/.test(q);
-    const similarMatch = q.match(/(.+?)(?:와|과|랑|이랑)?\s*비슷한\s*(?:느낌의\s*)?배우/);
+    const similarMatch = q.match(/(.+?)(?:와|과|랑|이랑)?\s*(?:비슷한|같은(?:\s*느낌의?)?|닮은)\s*(?:느낌의\s*)?배우/);
     const similarActor = similarMatch ? aiFindActorInQuery(compact) : null;
 
     const cond = {};
-    if (/여배우|여자\s*배우|여성\s*배우|여자\s*(?:뮤지컬|연극|영화|드라마)\s*배우|여주인공|여주/.test(genderText)) cond.gender = 'female';
-    else if (/남배우|남자\s*배우|남성\s*배우|남자\s*(?:뮤지컬|연극|영화|드라마)\s*배우|남주인공|남주/.test(genderText)) cond.gender = 'male';
+    if (/여배우|여자\s*배우|여성\s*배우|여자\s*(?:뮤지컬|연극|영화|드라마)\s*배우|여자\s*주인공|여성\s*주인공|여주인공|여주|여자(?=\s*(?:키|\d|$))/.test(genderText)) cond.gender = 'female';
+    else if (/남배우|남자\s*배우|남성\s*배우|남자\s*(?:뮤지컬|연극|영화|드라마)\s*배우|남자\s*주인공|남성\s*주인공|남주인공|남주|남자(?=\s*(?:키|\d|$))/.test(genderText)) cond.gender = 'male';
 
     const decade = q.match(/(\d)0대\s*(초반|중반|후반)?/);
     const exactAge = q.match(/(\d{1,2})\s*(?:세|살)(?:\s*(?:정도|쯤|배우|남자|여자))?/);
@@ -16855,8 +16875,21 @@ ${parts}
     const attributeCount = [cond.gender, cond.ageLabel, cond.heightLabel, cond.bodyType,
       cond.fields?.length, cond.actorType, cond.school, cond.region,
       cond.moods.length, cond.career, cond.similarActor].filter(Boolean).length;
-    if (!castingIntent && !(actorSearch && attributeCount >= 1)) return null;
-    if (!attributeCount && !castingIntent) return null;
+    // 되묻기 뒤 조건만 답한 경우("20대 여자 키 165 이상")도 캐스팅으로 이어갑니다.
+    const castingFollowUp = (aiContext.lastTopic === 'casting-conditions'
+      || (/키\s*\d{3}/.test(q) && (cond.gender || cond.ageLabel)))
+      && attributeCount >= 1 && /여자|남자|여성|남성|\d+\s*대|키|뮤지컬|연극|영화/.test(q);
+    if (!castingIntent && !castingFollowUp && !(actorSearch && attributeCount >= 1)) return null;
+    if (!attributeCount && castingIntent) {
+      // 조건 없이 캐스팅만 말하면 인기 배우를 던지지 않고 조건을 되묻습니다.
+      // 작품 캐스팅 조회·공고 사용법·일정 질문은 다른 안내가 답하게 넘깁니다.
+      if (/누구|몇\s*명|스케줄|일정|바뀌|변경|환불|공고|지원|올려|마감|볼\s*수|공개|날짜마다|오늘|내일|어떻게/.test(q)) return null;
+      aiContext.lastTopic = 'casting-conditions';
+      return {text: '캐스팅으로 도와드릴게요. 어떤 배우를 찾고 있어요? 성별, 나이대, 키, 분야(뮤지컬·연극·영화), 분위기 중 아는 것만 말해줘도 돼요. '
+          + '예를 들면 "20대 여자 배우 키 165 이상"처럼요. 프로필에 없는 정보는 없다고 솔직히 말하고 사진 확인을 안내할게요.',
+        cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 배우 찾아줘']};
+    }
+    if (attributeCount >= 1) aiContext.lastTopic = 'casting';
 
     const worksByTitle = new Map(aiAllWorks().map(w => [w.title, w]));
     const currentNames = new Set(aiAllWorks().filter(w => workStatus(w) !== 'ended')
@@ -19877,7 +19910,7 @@ ${parts}
     // 주인공 성별·줄거리 키워드 작품 찾기
     const leadGender = /여자\s*주인공|여주인공|여성\s*주인공|여자아이/.test(q) ? 'female'
       : /남자\s*주인공|남주인공|남성\s*주인공|남자아이/.test(q) ? 'male' : '';
-    if (leadGender) {
+    if (leadGender && !/캐스팅|섭외|배우\s*(?:찾|추천|구하)/.test(q)) {
       const keys = leadGender === 'female' ? ['소녀', '여자', '여성', '그녀'] : ['소년', '남자', '청년', '그의'];
       const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
       const list = byRank(aiAllWorks().filter(w => (!type || w.type === type)
@@ -23999,6 +24032,7 @@ ${parts}
 
     const appearanceTrigger = !actors.length && !work
       && !/몇\s*명|평균|비율|통계|주인공/.test(q)
+      && !/키\s*\d{3}/.test(q)
       && (castCond.hair || /키\s*그고/.test(q)
         || (castCond.gender && castCond.ageExplicit)
         || (castCond.gender && (castCond.heightTall || castCond.heightShort) && !/배우/.test(q))

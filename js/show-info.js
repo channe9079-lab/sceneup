@@ -3967,5 +3967,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "save-green-planet-2003": {
   "gallery": [{"src": "assets/gallery-save-green-planet-2003-1.jpg", "caption": "순이와 병구가 전등이 달린 헬멧을 쓰고 어둠 속에서 긴장한 얼굴로 앞을 살피는 장면이다."}, {"src": "assets/gallery-save-green-planet-2003-2.jpg", "caption": "두 남자가 소주병이 놓인 둥근 술상을 사이에 두고 마주 앉아 이야기하는 장면이다."}, {"src": "assets/gallery-save-green-planet-2003-3.jpg", "caption": "세 사람이 고철 더미와 중장비가 있는 폐차장 흙바닥을 나란히 걸어오는 장면이다."}]
+ },
+ "sympathy-vengeance-2002": {
+  "gallery": [{"src": "assets/gallery-sympathy-vengeance-2002-1.jpg", "caption": "초록 머리의 류가 폐건물 안에 홀로 서서 눈물 고인 얼굴로 정면을 바라보는 장면."}, {"src": "assets/gallery-sympathy-vengeance-2002-2.jpg", "caption": "물속에 잠긴 류가 피를 흘리며 동진과 마주한 채 두 손을 모으는 장면."}, {"src": "assets/gallery-sympathy-vengeance-2002-3.jpg", "caption": "동진이 어두운 방 한쪽 벽에 기대어 바닥에 앉아 고개를 숙인 장면."}]
+ },
+ "voice-murderer-2007": {
+  "gallery": [{"src": "assets/gallery-voice-murderer-2007-1.jpg", "caption": "한경배와 오지선이 집 전화 수화기에 바짝 다가가 유괴범의 목소리를 듣는 장면."}, {"src": "assets/gallery-voice-murderer-2007-2.jpg", "caption": "한경배가 차량 옆에서 전화 수화기를 들고 긴장한 표정으로 통화하는 장면."}, {"src": "assets/gallery-voice-murderer-2007-3.jpg", "caption": "한경배가 빗속에 홀로 서서 두 손으로 얼굴을 감싸며 절망하는 장면."}]
  }
 };
