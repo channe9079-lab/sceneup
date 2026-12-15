@@ -12400,5 +12400,53 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-oh-while-you-were-sleeping-2018-3.jpg"
    }
   ]
+ },
+ "avatar-fire-and-ash-2025": {
+  "gallery": [
+   {
+    "caption": "재의 부족을 이끄는 바랑이 이크란을 타고 하늘을 가르는 장면이에요.",
+    "src": "assets/gallery-avatar-fire-and-ash-2025-1.jpg"
+   },
+   {
+    "caption": "잿빛 진영에서 바랑과 제이크가 마주 선 장면이에요.",
+    "src": "assets/gallery-avatar-fire-and-ash-2025-2.jpg"
+   },
+   {
+    "caption": "불길 앞에서 붉은 깃 장식을 한 바랑의 얼굴을 비춘 장면이에요.",
+    "src": "assets/gallery-avatar-fire-and-ash-2025-3.jpg"
+   }
+  ]
+ },
+ "my-daughter-is-a-zombie-2025": {
+  "gallery": [
+   {
+    "caption": "아빠 정환이 딸 수아를 꼭 끌어안는 장면이에요.",
+    "src": "assets/gallery-my-daughter-is-a-zombie-2025-1.jpg"
+   },
+   {
+    "caption": "바닷가 바위 앞에서 수아와 정환이 긴장한 표정을 짓는 장면이에요.",
+    "src": "assets/gallery-my-daughter-is-a-zombie-2025-2.jpg"
+   },
+   {
+    "caption": "할머니와 정환이 집 안에서 놀란 듯 바라보는 장면이에요.",
+    "src": "assets/gallery-my-daughter-is-a-zombie-2025-3.jpg"
+   }
+  ]
+ },
+ "dark-nuns-2025": {
+  "gallery": [
+   {
+    "caption": "어둠 속에서 유니아 수녀가 정면을 응시하는 장면이에요.",
+    "src": "assets/gallery-dark-nuns-2025-1.jpg"
+   },
+   {
+    "caption": "유니아와 미카엘라 수녀가 어두운 실내에서 함께 있는 장면이에요.",
+    "src": "assets/gallery-dark-nuns-2025-2.jpg"
+   },
+   {
+    "caption": "두 수녀가 희미한 빛 속에서 나란히 서 있는 장면이에요.",
+    "src": "assets/gallery-dark-nuns-2025-3.jpg"
+   }
+  ]
  }
 };
