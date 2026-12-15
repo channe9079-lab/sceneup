@@ -56,7 +56,8 @@
         return row;
       }).catch(function (e) { warn(scope, e); return null; });
     }
-    return Promise.resolve(q.select(returningColumns || '*').single()).then(function (res) {
+    // returning 컬럼을 안 넘긴 호출도 전체 행을 받지 않게 id만 기본값으로 둡니다.
+    return Promise.resolve(q.select(returningColumns || 'id').single()).then(function (res) {
       if (!res.error) return res.data;
       if (res.error.code === '42501' || res.error.status === 401 || res.error.status === 403) {
         return insertRow(table, row, scope, false);

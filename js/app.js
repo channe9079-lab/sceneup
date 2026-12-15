@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612155000';
+  const SCENEUP_BUILD = '202612155100';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -2997,7 +2997,7 @@
           match_score: claim.matchScore, match_reasons: claim.matchReasons,
           status: claim.status,
           reviewed_at: claim.reviewedAt || null
-        }).select().single();
+        }).select('id,actor_key,actor_name,user_id,owner_email,member_name,birthdate,gender,region,match_score,match_reasons,status,reject_reason,created_at,reviewed_at').single();
         if (!res.error && res.data) {
           claim = normalizeActorClaim({...res.data, source: 'db'});
           actorClaimsDbState = 'ok';
@@ -4682,7 +4682,7 @@
     return `<article class="show-card ${typeClass}" data-show-card="${esc(show.id)}">
       ${rank ? `<span class="rank-badge ${show.rank<=3?'top':''}">${esc(show.rank)}</span>` : ''}
       ${options.match >= 60 ? `<span class="match-badge">취향 맞춤</span>` : ''}
-      <button class="fav-btn ${fav?'active':''}" data-fav="${esc(show.id)}" aria-label="${esc(show.title)} 찜하기">${fav?'♥':'♡'}</button>
+      <button class="fav-btn ${fav?'active':''}" data-fav="${esc(show.id)}" aria-pressed="${fav}" aria-label="${esc(show.title)} 찜하기">${fav?'♥':'♡'}</button>
       <button class="poster" style="${posterStyle(show)}" data-open-show="${esc(show.id)}" aria-label="${esc(show.title)} 상세 보기">${posterInner(show)}${workStatus(show) !== 'current' ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.isMovie ? `<span class="work-badge">${esc(workStatusLabel(show))}</span>` : (show.recent ? '<span class="work-badge">NEW</span>' : ''))}${typeLabel ? `<span class="type-badge ${typeClass}">${esc(typeLabel)}</span>` : ''}</button>
       <div class="show-meta"><h3>${esc(show.title)}</h3><p>${esc(show.venue || '')}</p><p>${esc(show.date || '')}</p>
       <div class="show-foot">${foot}</div>${options.reason ? `<p class="recommend-reason">✦ ${esc(options.reason)}</p>` : ''}${options.showViews ? `<p class="work-views">${workStatusLabel(show)}</p>` : ''}</div>
@@ -4706,7 +4706,26 @@
     const list = favorites(); const idx = list.indexOf(id);
     if (idx >= 0) { list.splice(idx,1); toast('찜 목록에서 제거했습니다.'); }
     else { list.push(id); toast('찜 목록에 추가했습니다.'); }
-    personalSet('favorites', list); refreshDynamic();
+    personalSet('favorites', list);
+    // 찜 하나 바꿨다고 화면 전체를 다시 그리면, 장르 페이지에서는
+    // 카드 수백 장이 재생성되고 인기순 정렬까지 바뀌어 보던 카드가
+    // 다른 자리로 튀었습니다. 같은 작품의 하트만 제자리에서 바꾸고,
+    // 목록 자체가 달라지는 화면(마이페이지 찜 목록, 홈 찜 스트립)만
+    // 다시 그립니다. 정렬·추천 순서는 다음 자연스러운 렌더에 반영됩니다.
+    const nowFav = idx < 0;
+    $$('[data-fav]').forEach(btn => {
+      if (btn.dataset.fav !== id) return;
+      btn.classList.toggle('active', nowFav);
+      btn.setAttribute('aria-pressed', String(nowFav));
+      btn.textContent = nowFav ? '♥' : '♡';
+      if (nowFav) {
+        btn.classList.remove('fav-pop');
+        void btn.offsetWidth;
+        btn.classList.add('fav-pop');
+      }
+    });
+    if (page === 'mypage') renderMypage();
+    else if (page === 'home') renderRecommend();
     if (dbLoggedIn()) dbPush(idx >= 0
       ? DB.removeFavorite(dbUserId(), 'work', id)
       : DB.addFavorite(dbUserId(), 'work', id));
@@ -9429,7 +9448,23 @@
     if (dbLoggedIn()) dbPush(idx >= 0
       ? DB.removeFavorite(dbUserId(), 'actor', id)
       : DB.addFavorite(dbUserId(), 'actor', id));
-    if (page === 'actors') renderActors();
+    // 상세 오버레이 뒤 배우 목록 전체를 다시 그리지 않고, 해당 셀의
+    // 하트 표시만 제자리에서 바꿉니다. '최애' 필터에서는 목록 자체가
+    // 달라지므로 그때만 다시 그리고, 마이페이지 최애 목록도 마찬가지입니다.
+    if (page === 'actors' && actorFilter === 'fav') renderActors();
+    else if (page === 'actors') {
+      const cell = $$('[data-actor]').find(btn => btn.dataset.actor === id);
+      const ring = cell && cell.querySelector('.ring');
+      if (ring) {
+        const mark = ring.querySelector('.fav-mark');
+        if (idx < 0 && !mark) {
+          const span = document.createElement('span');
+          span.className = 'fav-mark fav-pop';
+          span.textContent = '♥';
+          ring.appendChild(span);
+        } else if (idx >= 0 && mark) mark.remove();
+      }
+    }
     if (page === 'mypage') renderMypage();
     return true;
   }
@@ -10056,7 +10091,8 @@
       const row = {user_id: dbUserId(), email: local.email, name: input.name || '',
         category: input.category, title: input.title, body: input.body, contact: input.contact};
       try {
-        const res = await DB.client.from('inquiries').insert(row).select().single();
+        const res = await DB.client.from('inquiries').insert(row)
+          .select('id,user_id,email,name,category,title,body,contact,status,answer,answered_at,created_at').single();
         if (!res.error && res.data) { Object.assign(local, inquiryFromDb(res.data)); dbOk = true; }
         else {
           const retry = await DB.client.from('inquiries').insert(row);
@@ -28733,6 +28769,125 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+  // 작품·배우 관계 질문 (2026-12-15 23:29 강화): "레베카에 조승우 나와?",
+  // "조승우랑 같이 공연한 배우", "조승우 작품 몇 개야", "엘파바 역할 한 배우"처럼
+  // 작품과 배우의 관계를 묻는 질문을 배우 소개나 전체 작품 통계로 흘리던 것 수정.
+  // 출연 여부는 등록 캐스팅·대표작 기록으로만 확인하고, 기록에 없으면
+  // "출연한 적 없다"고 단정하지 않고 등록 정보에서 확인되지 않는다고 말합니다.
+  function aiWorkActorRelationAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const actors = aiFindActorsInQuery(compact);
+    const works = aiFindWorksInQuery(compact);
+    const actor = actors.length === 1 ? actors[0] : null;
+    const work = works.length === 1 ? works[0] : null;
+    const normTitle = t => String(t || '').replace(/\s/g, '');
+    const roleOf = (a, w) => {
+      const hit = (a.works || []).find(x => normTitle(x[1]) === normTitle(w.title));
+      if (hit && hit[2]) return hit[2];
+      const seasons = aiAllWorks().filter(x => normTitle(x.title) === normTitle(w.title));
+      for (const s of seasons) {
+        const c = (((window.SCENEUP_SHOW_INFO || {})[s.id] || {}).casting || [])
+          .find(x => x.name === a.name);
+        if (c && c.role) return c.role;
+      }
+      return '';
+    };
+    const appearsIn = (a, w) => (a.works || []).some(x => normTitle(x[1]) === normTitle(w.title))
+      || aiAllWorks().some(x => normTitle(x.title) === normTitle(w.title)
+        && castingNames(x).includes(a.name));
+
+    // 특정 배우가 특정 작품에 나오는지 / 무슨 역할인지
+    if (actor && work && actors.length === 1 && works.length === 1
+        && !/(얼마|가격|언제|어디|러닝타임|줄거리|평점|할인|좌석|예매|비슷|비교|더\s*(좋|나아|재밌))/.test(q)
+        && /(나와|나왔|출연|캐스팅|역할|역\s*(뭐|맡|했)|맡았|했어|하나요|인가요)/.test(q)) {
+      const role = roleOf(actor, work);
+      if (appearsIn(actor, work)) {
+        return {text: role
+            ? `${actor.name} 배우는 '${work.title}'에서 ${role} 역으로 씬업에 등록돼 있어요.`
+            : `네, ${actor.name} 배우는 '${work.title}'에 출연한 기록이 씬업에 등록돼 있어요.`,
+          cards: [aiActorCard(actor, role ? `'${work.title}' ${role} 역` : `'${work.title}' 출연`),
+            aiWorkCard(work, `${actor.name} 출연`)],
+          chips: [`${actor.name} 필모그래피`, `${work.title} 캐스팅 누구야`]};
+      }
+      const cast = castingNames(work).slice(0, 5);
+      return {text: `씬업 등록 정보에서는 ${actor.name} 배우가 '${work.title}'에 출연한 기록이 확인되지 않아요. `
+          + '등록되지 않은 시즌·회차가 있을 수 있어서, 출연한 적 없다고 단정할 수는 없어요.'
+          + (cast.length ? ` 지금 등록된 '${work.title}' 캐스팅은 ${cast.join(', ')} 등이에요.` : ''),
+        cards: [aiWorkCard(work), aiActorCard(actor)],
+        chips: [`${work.title} 캐스팅 누구야`, `${actor.name} 필모그래피`]};
+    }
+
+    // 같이 공연한 배우 ("같이 출연"만 읽던 것을 공연·무대 표현까지 넓힘.
+    // "같이 공연 볼 사람" 같은 동행 모집과 두 배우 공통 출연 질문은 제외)
+    if (actor && actors.length === 1
+        && !/(볼\s*사람|보러|볼래|같이\s*볼|동행|가장|제일)/.test(q)
+        && /(같이|함께|공동)\s*(공연|출연|무대|작품|나온|선|섰|한\s*배우)/.test(q)) {
+      const together = {};
+      aiAllWorks().filter(w => castingNames(w).includes(actor.name)).forEach(w => {
+        castingNames(w).filter(name => name !== actor.name).forEach(name => {
+          if (!together[name]) together[name] = [];
+          if (!together[name].includes(w.title)) together[name].push(w.title);
+        });
+      });
+      const ranked = Object.entries(together)
+        .sort((a, b) => b[1].length - a[1].length).slice(0, 3);
+      if (ranked.length) return {text: `${actor.name} 배우와 씬업 등록 작품에서 함께 출연한 배우들이에요. 같이 나온 작품이 많은 순서예요.`,
+        cards: ranked.map(([name, titles]) => {
+          const found = allActors().find(a => a.name === name);
+          const note = `${titles.slice(0, 2).join(' · ')} 함께 출연`;
+          return found ? aiActorCard(found, note)
+            : `<button type="button" class="ai-result-card" data-ai-cast="${esc(name)}"><span class="ai-result-poster-fallback">${esc(name.slice(0, 1))}</span><span class="ai-result-main"><strong>${esc(name)}</strong><small>${esc(note)}</small></span></button>`;
+        }),
+        chips: [`${actor.name} 필모그래피`, '인기 배우 보여줘']};
+      return {text: `${actor.name} 배우와 함께 출연한 배우 정보가 씬업에 아직 등록돼 있지 않아요.`,
+        cards: [aiActorCard(actor)], chips: [`${actor.name} 필모그래피`, '인기 배우 보여줘']};
+    }
+
+    // 배우 작품 수 ("조승우 작품 몇 개야"를 전체 작품 통계로 답하던 것 수정)
+    if (actor && actors.length === 1 && !work
+        && !/(출연작|필모)/.test(q)
+        && /작품.{0,6}(몇|개수|얼마나)/.test(q)) {
+      const list = actor.works || [];
+      const grouped = actorWorksByCategory(actor);
+      const summary = WORK_CATEGORIES.filter(c => grouped[c].length)
+        .map(c => `${c} ${grouped[c].length}편`).join(' · ');
+      return {text: list.length
+          ? `${actor.name} 배우는 씬업에 대표작이 ${list.length}편 등록돼 있어요${summary ? ` (${summary})` : ''}. 실제 전체 출연작이 아니라 씬업에 등록된 대표작 기준이에요.`
+          : `${actor.name} 배우는 씬업에 대표작이 아직 등록돼 있지 않아요.`,
+        cards: [aiActorCard(actor, list.length ? `대표작 ${list.length}편` : '')],
+        chips: [`${actor.name} 필모그래피`, '작품 많은 배우']};
+    }
+
+    // 역할명으로 맡은 배우 찾기 ("엘파바 역할 한 배우", "레베카에서 댄버스 역 맡은 배우".
+    // "어울리는 배우" 같은 캐스팅 추천과 주인공·악역 같은 일반 역할은 제외)
+    const roleM = !/(어울|맞는|후보|섭외|캐스팅해|주인공|악역|조연|주연|남주|여주|쌍둥이|임산부)/.test(q)
+      && q.match(/(.+?)\s*(?:역할|역)(?:을|를)?\s*(?:한|맡은|맡았던|했던|연기한|소화한|으로\s*나온)\s*(?:배우|사람)/);
+    if (roleM && !actor) {
+      let roleName = roleM[1].trim();
+      if (roleName.includes('에서')) roleName = roleName.split('에서').pop().trim();
+      roleName = roleName.replace(/^(뮤지컬|연극|영화)\s+/, '').trim();
+      const words = roleName.split(/\s+/).filter(Boolean);
+      if (words.length > 3) roleName = words.slice(-3).join(' ');
+      const roleKey = normTitle(roleName);
+      if (roleKey.length >= 2 && !/^(그|이|저|어떤|무슨)$/.test(roleName)) {
+        const matched = allActors().map(a => {
+          const hits = (a.works || []).filter(x => normTitle(x[2]).includes(roleKey)
+            && (!work || normTitle(x[1]) === normTitle(work.title)));
+          return {a, hits};
+        }).filter(x => x.hits.length)
+          .sort((x, y) => (Number(y.hits[0][0]) || 0) - (Number(x.hits[0][0]) || 0)
+            || (y.a.works || []).length - (x.a.works || []).length);
+        if (matched.length) return {text: `${roleName} 역할을 맡은 기록이 대표작에 등록된 배우가 ${matched.length}명 있어요. 최근 기록부터 보여드릴게요.`,
+          cards: matched.slice(0, 3).map(({a, hits}) => aiActorCard(a,
+            `'${hits[0][1]}' ${hits[0][2]} 역${hits[0][0] ? ` · ${hits[0][0]}년` : ''}`)),
+          chips: ['인기 배우 보여줘', '이번 주말 공연']};
+        return {text: `${roleName} 역할을 맡은 기록이 등록된 배우는 씬업에서 찾지 못했어요. 역할 이름이 프로필에 적히지 않은 배우도 많아서, 작품 이름으로 물어보면 캐스팅부터 찾아드릴게요.`,
+          cards: work ? [aiWorkCard(work)] : [],
+          chips: work ? [`${work.title} 캐스팅 누구야`, '인기 배우 보여줘'] : ['인기 배우 보여줘', '이번 주말 공연']};
+      }
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -28761,6 +28916,8 @@ function aiCurrentAnswer(raw, q) {
 
     const roleCasting = aiRoleCastingAnswer(raw, q);
     if (roleCasting) return aiRecordContext(roleCasting, raw);
+    const workActorRelation = aiWorkActorRelationAnswer(raw, q);
+    if (workActorRelation) return aiRecordContext(workActorRelation, raw);
     const emberAnswer = aiEmberAnswer(raw, q);
     if (emberAnswer) return aiRecordContext(emberAnswer, raw);
     const driftAnswer = aiDriftAnswer(raw, q);

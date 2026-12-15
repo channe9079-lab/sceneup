@@ -11164,5 +11164,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "shadow-2027": {
   "gallery": [{"src": "assets/gallery-shadow-2027-1.jpg", "caption": "2027년 재연 페어 프로필에서 한 배우가 쓰러진 상대에게 몸을 기울인 채 마주 보고 있어요."}, {"src": "assets/gallery-shadow-2027-2.jpg", "caption": "2027년 재연 페어 프로필에서 김찬호와 진호가 강한 명암 조명 아래 나란히 담겼어요."}, {"src": "assets/gallery-shadow-2027-3.jpg", "caption": "2027년 재연 페어 프로필에서 백형훈과 조용휘가 긴 코트 차림으로 서 있어요."}]
+ },
+ "cyrano-2017": {
+  "gallery": [{"caption": "시라노와 동료들이 어깨를 나란히 하고 노래하는 장면이에요.", "src": "assets/gallery-cyrano-2017-1.jpg"}, {"caption": "망토 차림의 시라노와 하얀 드레스의 록산이 무대에 서 있어요.", "src": "assets/gallery-cyrano-2017-2.jpg"}, {"caption": "2024~2025 시즌 공연에서 가스코뉴 대원들이 깃발을 들고 행진하는 장면이에요.", "src": "assets/gallery-cyrano-2017-3.jpg"}]
+ },
+ "doctor-zhivago-2018": {
+  "gallery": [{"caption": "어두운 무대 위에서 유리 지바고와 라라가 마주 서 있는 장면이에요.", "src": "assets/gallery-doctor-zhivago-2018-1.jpg"}, {"caption": "머릿수건을 쓴 라라와 지바고가 서로를 바라보는 장면이에요.", "src": "assets/gallery-doctor-zhivago-2018-2.jpg"}, {"caption": "털칼라 코트와 머릿수건 차림의 라라가 슬픈 표정을 짓고 있어요.", "src": "assets/gallery-doctor-zhivago-2018-3.jpg"}]
+ },
+ "mata-hari-2016": {
+  "gallery": [{"caption": "분홍 드레스의 마타하리가 남자 무용수들 사이에서 춤추는 장면이에요.", "src": "assets/gallery-mata-hari-2016-1.jpg"}, {"caption": "마타하리가 고풍스러운 의자에 앉아 있는 장면이에요.", "src": "assets/gallery-mata-hari-2016-2.jpg"}, {"caption": "황금빛 의상의 무희들이 붉은 조명 아래에서 춤추는 장면이에요.", "src": "assets/gallery-mata-hari-2016-3.jpg"}]
+ },
+ "streetcar-named-desire-2026": {
+  "gallery": [{"caption":"2021 시즌 공연에서 흰 레이스 드레스를 입은 블랑쉬가 남자와 마주 앉아 이야기를 나누는 장면이에요.","src":"assets/gallery-streetcar-named-desire-2026-1.jpg"},{"caption":"2021 시즌 공연에서 푸른 조명 아래 블랑쉬가 홀로 서서 생각에 잠긴 장면이에요.","src":"assets/gallery-streetcar-named-desire-2026-2.jpg"},{"caption":"2021 시즌 공연에서 노란 드레스의 블랑쉬와 흰 티셔츠의 스탠리가 좁은 방 안에 함께 있는 장면이에요.","src":"assets/gallery-streetcar-named-desire-2026-3.jpg"}]
+ },
+ "almost-maine-2026": {
+  "gallery": [{"caption":"2020–2021 시즌 공연에서 겨울옷을 입은 두 사람이 숲을 배경으로 조심스럽게 이야기를 나누는 장면이에요.","src":"assets/gallery-almost-maine-2026-1.jpg"},{"caption":"2020–2021 시즌 공연에서 밤하늘 아래 두 사람이 얼굴을 가까이 마주하고 있는 장면이에요.","src":"assets/gallery-almost-maine-2026-2.jpg"},{"caption":"2020–2021 시즌 공연에서 가로등 옆 주황색 벤치 양쪽 끝에 두 사람이 떨어져 앉아 있는 장면이에요.","src":"assets/gallery-almost-maine-2026-3.jpg"}]
+ },
+ "mangwon-brothers-2026": {
+  "gallery": [{"caption":"2026년 대구 공연에서 옥탑방 앞에 모인 사람들이 웃으며 이야기를 나누는 장면이에요.","src":"assets/gallery-mangwon-brothers-2026-1.jpg"},{"caption":"2026년 대구 공연에서 보랏빛 망원동 골목을 배경으로 앞치마를 두른 두 사람이 신나게 몸을 흔드는 장면이에요.","src":"assets/gallery-mangwon-brothers-2026-2.jpg"},{"caption":"2026년 대구 공연에서 벤치에 누운 사람을 두 사람이 걱정스럽게 살피는 장면이에요.","src":"assets/gallery-mangwon-brothers-2026-3.jpg"}]
  }
 };
