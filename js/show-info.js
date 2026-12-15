@@ -12304,5 +12304,101 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-oh-my-god-2026-3.jpg"
    }
   ]
+ },
+ "i-love-you-mom-2026": {
+  "gallery": [
+   {
+    "caption": "2025년 LA 공연, 평상에 둘러앉아 이야기 나누는 가족의 모습이에요.",
+    "src": "assets/gallery-i-love-you-mom-2026-1.jpg"
+   },
+   {
+    "caption": "2025년 LA 공연, 배우들이 손을 맞잡고 인사하는 커튼콜이에요.",
+    "src": "assets/gallery-i-love-you-mom-2026-2.jpg"
+   },
+   {
+    "caption": "2026년 대학로 시즌, 공연을 마치고 무대에서 함께 찍은 기념사진이에요.",
+    "src": "assets/gallery-i-love-you-mom-2026-3.jpg"
+   }
+  ]
+ },
+ "my-ps-partner-2024": {
+  "gallery": [
+   {
+    "caption": "2021년 시즌, 침대맡에서 조심스레 마음을 여는 두 사람이에요.",
+    "src": "assets/gallery-my-ps-partner-2024-1.jpg"
+   },
+   {
+    "caption": "2021년 시즌, 코끝이 닿을 듯 가까워진 설레는 순간이에요.",
+    "src": "assets/gallery-my-ps-partner-2024-2.jpg"
+   },
+   {
+    "caption": "2021년 시즌, 선글라스를 끼고 한껏 멋을 부리는 장면이에요.",
+    "src": "assets/gallery-my-ps-partner-2024-3.jpg"
+   }
+  ]
+ },
+ "oktapbang-cat-2010": {
+  "gallery": [
+   {
+    "caption": "2025년 '더 라스트 시즌', 달빛 아래 옥탑 평상에 나란히 앉은 정은과 경민이에요.",
+    "src": "assets/gallery-oktapbang-cat-2010-1.jpg"
+   },
+   {
+    "caption": "2025년 '더 라스트 시즌', 서로를 마주 보며 마음을 확인하는 두 사람이에요.",
+    "src": "assets/gallery-oktapbang-cat-2010-2.jpg"
+   },
+   {
+    "caption": "2025년 '더 라스트 시즌', 평상에 모여 도란도란 이야기 나누는 옥탑방 식구들이에요.",
+    "src": "assets/gallery-oktapbang-cat-2010-3.jpg"
+   }
+  ]
+ },
+ "ludwig-2022": {
+  "gallery": [
+   {
+    "caption": "2022년 시즌, 피아노를 사이에 두고 세 사람이 마주 선 장면이에요.",
+    "src": "assets/gallery-ludwig-2022-1.jpg"
+   },
+   {
+    "caption": "2022년 시즌, 악보를 들고 두 팔을 벌려 노래하는 루드윅이에요.",
+    "src": "assets/gallery-ludwig-2022-2.jpg"
+   },
+   {
+    "caption": "2018년 초연, 피아노 곁 바닥과 의자에 마주 앉은 두 사람이에요.",
+    "src": "assets/gallery-ludwig-2022-3.jpg"
+   }
+  ]
+ },
+ "mama-dont-cry-2021": {
+  "gallery": [
+   {
+    "caption": "2015년 시즌, 기울어진 책장 사다리에 올라 환하게 노래하는 장면이에요.",
+    "src": "assets/gallery-mama-dont-cry-2021-1.jpg"
+   },
+   {
+    "caption": "2016년 시즌, 기울어진 책장 아래와 무대 위에 마주한 두 사람이에요.",
+    "src": "assets/gallery-mama-dont-cry-2021-2.jpg"
+   },
+   {
+    "caption": "2021년 시즌, 보랏빛 조명 아래 두 팔을 벌린 드라큘라 백작이에요.",
+    "src": "assets/gallery-mama-dont-cry-2021-3.jpg"
+   }
+  ]
+ },
+ "oh-while-you-were-sleeping-2018": {
+  "gallery": [
+   {
+    "caption": "2018년 시즌, 창가에 둘러앉아 환하게 웃는 병원 식구들이에요.",
+    "src": "assets/gallery-oh-while-you-were-sleeping-2018-1.jpg"
+   },
+   {
+    "caption": "2018년 시즌, 창가에서 두 손을 맞잡고 마주 보는 두 사람이에요.",
+    "src": "assets/gallery-oh-while-you-were-sleeping-2018-2.jpg"
+   },
+   {
+    "caption": "2012년 시즌, 깜짝 놀란 표정으로 한곳을 바라보는 병원 식구들이에요.",
+    "src": "assets/gallery-oh-while-you-were-sleeping-2018-3.jpg"
+   }
+  ]
  }
 };
