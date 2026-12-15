@@ -4225,3 +4225,262 @@ body:has(.lightbox.open),body:has(#aiPanel.open),body:has(.notif-panel.open){ove
   .group-chat-bubble-wrap{max-width:84%}
   .group-chat-messages{max-height:52vh;padding:12px}
 }
+
+/* ============================================================
+   모션 폴리시 (2026-12-15)
+   전체 움직임을 더 부드럽게: 긴 감속 곡선, 페이지·히어로·카드·모달의
+   등장 리듬을 통일하고, 첫 화면 비행기는 착륙(터치다운) 후 다시
+   이륙하는 터치앤고로 강화합니다. transform/opacity만 움직입니다.
+   ============================================================ */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.33,.86,.32,1);
+  --ease-pop:cubic-bezier(.34,1.35,.64,1);
+}
+
+/* 페이지 등장: 살짝 떠오르며 페이드인 */
+@keyframes pageIn{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+main{animation:pageIn .75s var(--ease-out) both}
+.section,.genre-intro,.actor-stage,.mypage-head,.register-head{animation-duration:.95s}
+@keyframes riseIn{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+
+/* 헤더·내비: 밑줄이 부드럽게 자랍니다 */
+.site-header{transition:background .45s var(--ease-soft),border-color .45s var(--ease-soft)}
+.logo{transition:transform .35s var(--ease-out)}
+.logo:hover{transform:translateY(-1px)}
+.logo span{transition:text-shadow .35s var(--ease-soft)}
+.logo:hover span{text-shadow:0 0 18px rgba(191,90,242,.85)}
+.main-nav a{transition:color .3s var(--ease-soft)}
+.main-nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--purple2),#ec4899);
+  transform:scaleX(0);transform-origin:left;opacity:0;
+  transition:transform .45s var(--ease-out),opacity .3s var(--ease-soft)}
+.main-nav a:hover:after,.main-nav a.active:after{display:block;transform:scaleX(1);opacity:1}
+.icon-btn{transition:background .3s var(--ease-soft),transform .3s var(--ease-out)}
+.icon-btn:hover{transform:translateY(-1px)}
+.icon-btn:active{transform:scale(.94)}
+
+/* 버튼·칩: 눌리는 감각까지 부드럽게 */
+.btn{transition:transform .35s var(--ease-out),background .3s var(--ease-soft),
+  opacity .3s var(--ease-soft),box-shadow .35s var(--ease-soft)}
+.btn:hover{transform:translateY(-1px);opacity:1}
+.btn-primary:hover{box-shadow:0 10px 28px rgba(255,255,255,.18)}
+.btn-purple:hover{box-shadow:0 12px 30px rgba(162,89,230,.45)}
+.btn:active{transform:translateY(0) scale(.96)}
+.chip{transition:background .3s var(--ease-soft),color .3s var(--ease-soft),
+  border-color .3s var(--ease-soft),transform .35s var(--ease-out)}
+.chip:hover{transform:translateY(-1px)}
+.chip:active{transform:scale(.96)}
+
+/* 히어로: 슬라이드 전환 + 배경이 천천히 밀려나는 켄번즈 + 문구 계단 등장 */
+.hero-slide{transform:scale(1.05);
+  transition:opacity 1.15s var(--ease-soft),transform 1.6s var(--ease-out),visibility 1.15s}
+.hero-slide.active{transform:scale(1)}
+@keyframes heroDrift{from{transform:scale(1.09) translate3d(1.2%,0,0)}
+  to{transform:scale(1.01) translate3d(0,0,0)}}
+.hero-slide.active .hero-bg{animation:heroDrift 9s var(--ease-soft) both}
+.hero-slide.active .hero-content{animation:none}
+.hero-slide.active .hero-content>*{animation:riseIn .95s var(--ease-out) both}
+.hero-slide.active .hero-content>*:nth-child(1){animation-delay:.08s}
+.hero-slide.active .hero-content>*:nth-child(2){animation-delay:.18s}
+.hero-slide.active .hero-content>*:nth-child(3){animation-delay:.3s}
+.hero-slide.active .hero-content>*:nth-child(4){animation-delay:.4s}
+.hero-slide.active .hero-content>*:nth-child(5){animation-delay:.5s}
+.hero-arrow{transition:background .3s var(--ease-soft),transform .4s var(--ease-out)}
+.hero-arrow:active{transform:translateY(-50%) scale(.94)}
+.hero-dot{transition:background-color .45s var(--ease-soft),width .55s var(--ease-out),
+  transform .45s var(--ease-out),opacity .45s var(--ease-soft)}
+
+/* 카드류: 떠오름과 이미지 줌을 더 길고 부드럽게 */
+.show-card,.genre-tile,.actor-cell .ring,.today-main,.today-item,.work-item{
+  transition:transform .6s var(--ease-out),border-color .4s var(--ease-soft),
+    box-shadow .6s var(--ease-out),background .4s var(--ease-soft)}
+.show-card:hover{transform:translate3d(0,-7px,0) scale(1.012)}
+.genre-tile:hover{transform:translate3d(0,-9px,0)}
+.actor-cell:hover .ring{transform:translate3d(0,-6px,0)}
+.poster img,.genre-tile-img,.actor-cell img,.today-main img{
+  transition:transform 1.05s var(--ease-out)}
+.show-card:hover .poster img{transform:scale(1.065)}
+.genre-tile:hover .genre-tile-img{transform:scale(1.09)}
+.actor-cell:hover img{transform:scale(1.06)}
+.strip-actor img{transition:transform .6s var(--ease-out),border-color .4s var(--ease-soft)}
+.strip-actor:hover img{transform:scale(1.07)}
+.fav-btn{transition:transform .4s var(--ease-pop),color .25s var(--ease-soft)}
+.fav-btn:active{transform:scale(.9)}
+
+/* 오버레이·모달·토스트: 팝업이 살짝 튀며 자리 잡습니다 */
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+.overlay.open{animation:overlayIn .4s var(--ease-soft) both}
+@keyframes modalPop{from{opacity:0;transform:translate3d(0,26px,0) scale(.965)}
+  to{opacity:1;transform:none}}
+.overlay.open .search-box,.overlay.open .modal-card{animation:modalPop .55s var(--ease-out) both}
+.toast{transition:transform .55s var(--ease-pop),opacity .4s var(--ease-soft)}
+
+/* 입력 포커스: 링이 부드럽게 번집니다 */
+input,select,textarea{transition:border-color .3s var(--ease-soft),
+  box-shadow .35s var(--ease-soft),background .3s var(--ease-soft)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(191,90,242,.18)}
+
+/* 모바일 스와이프 페이지 전환을 조금 더 길게 */
+@keyframes swipeEnterNext{from{transform:translate3d(46px,0,0);opacity:.3}
+  to{transform:translate3d(0,0,0);opacity:1}}
+@keyframes swipeEnterPrev{from{transform:translate3d(-46px,0,0);opacity:.3}
+  to{transform:translate3d(0,0,0);opacity:1}}
+main.swipe-enter-next,main.swipe-enter-prev{animation-duration:.52s}
+
+/* 홈 섹션 등장(터치 기기) 리듬 완화 */
+body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.is-revealing{
+  animation-duration:1.3s;animation-timing-function:var(--ease-out)}
+body.home-reveal-ready.home-reveal-touch[data-page="home"] .home-reveal-section.is-revealing
+  :is(.section-head,.recommend-banner,.recommend-row-head,.chips,.today-main,.today-item,.show-card,.strip-actor){
+  animation-duration:1.15s;animation-timing-function:var(--ease-out)}
+
+/* ---------- 첫 화면 비행기: 착륙 → 활주 → 이륙 (터치앤고) ---------- */
+.sceneup-splash{transition:opacity .65s var(--ease-soft)}
+.sceneup-splash::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:
+    radial-gradient(2px 2px at 12% 18%,rgba(255,255,255,.9),transparent 60%),
+    radial-gradient(1.6px 1.6px at 28% 9%,rgba(255,255,255,.7),transparent 60%),
+    radial-gradient(2.2px 2.2px at 44% 22%,rgba(233,213,255,.85),transparent 60%),
+    radial-gradient(1.5px 1.5px at 61% 12%,rgba(255,255,255,.65),transparent 60%),
+    radial-gradient(2px 2px at 76% 20%,rgba(255,255,255,.85),transparent 60%),
+    radial-gradient(1.6px 1.6px at 88% 8%,rgba(233,213,255,.7),transparent 60%),
+    radial-gradient(1.4px 1.4px at 6% 38%,rgba(255,255,255,.55),transparent 60%),
+    radial-gradient(1.8px 1.8px at 93% 34%,rgba(255,255,255,.6),transparent 60%)}
+.sceneup-splash.splash-in::before{animation:splashStars 2.15s var(--ease-soft) both}
+@keyframes splashStars{0%{opacity:0}35%{opacity:.9}70%{opacity:.55}100%{opacity:.85}}
+.splash-glow{transition:opacity 1.3s var(--ease-soft),transform 1.9s var(--ease-out)}
+.splash-logo{transition:opacity 1s var(--ease-soft),transform 1.35s var(--ease-out),
+  filter 1s var(--ease-soft)}
+.sceneup-splash.splash-in .splash-logo{transition-delay:.95s}
+.splash-tagline{transition:opacity .9s var(--ease-soft) 1.35s,transform .9s var(--ease-out) 1.35s,
+  letter-spacing .9s var(--ease-out) 1.35s}
+.sceneup-splash.splash-in .splash-tagline{letter-spacing:.06em}
+.splash-runway{transition:opacity .7s var(--ease-soft)}
+.splash-runway::after{content:"";position:absolute;left:4%;right:4%;bottom:8px;height:7px;
+  background:radial-gradient(circle at 50% 50%,#e8cf8a 0 3px,rgba(232,207,138,.0) 4px);
+  background-size:11% 7px;background-repeat:repeat-x;
+  filter:drop-shadow(0 0 6px rgba(232,207,138,.9));opacity:.85}
+.sceneup-splash.splash-in .splash-runway-line{
+  animation:splashRunway 2.15s cubic-bezier(.45,.05,.35,1) both}
+@keyframes splashRunway{from{background-position:0 0}to{background-position:1240px 0}}
+.splash-plane{filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.splash-plane svg{display:block;position:relative;z-index:1}
+.splash-plane::before{content:"";position:absolute;right:-46%;top:40%;width:52%;height:12px;
+  border-radius:999px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(196,181,253,.4) 45%,transparent);
+  filter:blur(5px)}
+.sceneup-splash.splash-in .splash-plane::before{animation:splashTrail 2.15s var(--ease-soft) both}
+@keyframes splashTrail{0%,72%{opacity:0;transform:scaleX(.4)}
+  86%{opacity:.9;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.25)}}
+.sceneup-splash.splash-in .splash-plane{
+  animation:splashTouchAndGo 2.15s cubic-bezier(.4,.08,.3,1) both}
+@keyframes splashTouchAndGo{
+  0%{opacity:0;transform:translate(62vw,-36vh) rotate(-8deg) scale(.72)}
+  13%{opacity:1;transform:translate(47vw,-28vh) rotate(-7deg) scale(.82)}
+  28%{opacity:1;transform:translate(32vw,-19vh) rotate(-6deg) scale(.92)}
+  42%{opacity:1;transform:translate(18vw,-11vh) rotate(-4.5deg) scale(1)}
+  54%{opacity:1;transform:translate(7vw,-4vh) rotate(-2.5deg) scale(1.03)}
+  63%{opacity:1;transform:translate(-1vw,0) rotate(-.5deg) scale(1.04)}
+  67%{opacity:1;transform:translate(-4vw,.55vh) rotate(.5deg) scale(1.04)}
+  72%{opacity:1;transform:translate(-8vw,.1vh) rotate(-1deg) scale(1.035)}
+  80%{opacity:1;transform:translate(-15vw,-1.5vh) rotate(-4deg) scale(1.01)}
+  89%{opacity:1;transform:translate(-27vw,-9vh) rotate(-10deg) scale(.95)}
+  100%{opacity:0;transform:translate(-58vw,-34vh) rotate(-15deg) scale(.74)}
+}
+.sceneup-splash.splash-in .splash-gear{animation:splashGear 2.15s var(--ease-soft) both}
+@keyframes splashGear{0%,76%{opacity:1}88%,100%{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  main,.hero-slide.active .hero-bg,.hero-slide.active .hero-content>*,
+  .overlay.open,.overlay.open .search-box,.overlay.open .modal-card,
+  .sceneup-splash.splash-in::before,.sceneup-splash.splash-in .splash-plane,
+  .sceneup-splash.splash-in .splash-plane::before{animation:none!important}
+  .main-nav a:after{transition:none}
+}
+
+/* ============================================================
+   작품 종류 구분 (2026-12-15)
+   뮤지컬=보라, 연극=청록, 영화=호박색으로 홈 전체에서 같은 색을 씁니다.
+   카드 배지·상단 띠, 종류 타일, 섹션 제목 색이 한 세트입니다.
+   ============================================================ */
+:root{
+  --type-musical:#bf5af2; --type-play:#2dd4bf; --type-movie:#fbbf24;
+}
+/* 카드: 포스터 오른쪽 아래 종류 배지 + 카드 상단 색 띠 */
+.type-badge{position:absolute;z-index:3;right:10px;bottom:10px;padding:5px 11px;
+  border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#fff;
+  pointer-events:none;backdrop-filter:saturate(160%) blur(10px);
+  -webkit-backdrop-filter:saturate(160%) blur(10px);
+  box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.type-badge.type-musical{background:rgba(150,64,224,.92)}
+.type-badge.type-play{background:rgba(11,140,112,.92)}
+.type-badge.type-movie{background:rgba(201,110,4,.94)}
+.type-badge.type-other{background:rgba(90,90,112,.92)}
+.show-card.type-musical{border-top:3px solid rgba(191,90,242,.8)}
+.show-card.type-play{border-top:3px solid rgba(45,212,191,.8)}
+.show-card.type-movie{border-top:3px solid rgba(251,191,36,.85)}
+/* 오늘의 공연 목록 안 종류 칩 */
+.type-chip{display:inline-flex;align-items:center;margin-left:8px;padding:2px 9px;
+  border-radius:999px;font-size:11px;font-weight:800;vertical-align:2px;color:#fff}
+.type-chip.type-musical{background:rgba(150,64,224,.9)}
+.type-chip.type-play{background:rgba(11,140,112,.9)}
+.type-chip.type-other{background:rgba(90,90,112,.9)}
+/* 종류별 바로가기 타일 */
+.home-type-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-type-tile{position:relative;display:grid;gap:5px;padding:22px 22px 20px;
+  border-radius:22px;border:1px solid rgba(255,255,255,.1);overflow:hidden;
+  background:rgba(255,255,255,.045);
+  transition:transform .55s var(--ease-out),border-color .4s var(--ease-soft),
+    box-shadow .55s var(--ease-out),background .4s var(--ease-soft)}
+.home-type-tile::before{content:"";position:absolute;inset:0;opacity:.55;pointer-events:none;
+  transition:opacity .45s var(--ease-soft)}
+.home-type-tile.type-musical::before{background:radial-gradient(120% 140% at 0% 0%,rgba(191,90,242,.34),transparent 58%)}
+.home-type-tile.type-play::before{background:radial-gradient(120% 140% at 0% 0%,rgba(45,212,191,.28),transparent 58%)}
+.home-type-tile.type-movie::before{background:radial-gradient(120% 140% at 0% 0%,rgba(251,191,36,.26),transparent 58%)}
+.home-type-tile:hover{transform:translate3d(0,-5px,0);border-color:rgba(255,255,255,.26);
+  box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.home-type-tile:hover::before{opacity:.95}
+.home-type-tile:active{transform:translate3d(0,-2px,0) scale(.99)}
+.home-type-tile>*{position:relative}
+.home-type-dot{width:11px;height:11px;border-radius:50%}
+.home-type-tile.type-musical .home-type-dot{background:var(--type-musical);
+  box-shadow:0 0 14px rgba(191,90,242,.95)}
+.home-type-tile.type-play .home-type-dot{background:var(--type-play);
+  box-shadow:0 0 14px rgba(45,212,191,.9)}
+.home-type-tile.type-movie .home-type-dot{background:var(--type-movie);
+  box-shadow:0 0 14px rgba(251,191,36,.9)}
+.home-type-name{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.03em}
+.home-type-copy{color:var(--muted);font-size:13.5px;line-height:1.5}
+.home-type-count{margin-top:6px;font-size:13px;font-weight:750;color:rgba(245,245,247,.88)}
+.home-type-arrow{position:absolute;top:16px;right:18px;font-size:26px;line-height:1;
+  color:rgba(245,245,247,.55);transition:transform .45s var(--ease-out),color .35s var(--ease-soft)}
+.home-type-tile:hover .home-type-arrow{transform:translateX(4px);color:#fff}
+/* 섹션 제목: 종류 색 점 + 왼쪽 색 띠 */
+.section-type{scroll-margin-top:76px}
+.section-type .eyebrow{display:flex;align-items:center;gap:8px}
+.section-type .type-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.section-type-musical .eyebrow{color:#e9d5ff}
+.section-type-musical .type-dot{background:var(--type-musical);box-shadow:0 0 12px rgba(191,90,242,.95)}
+.section-type-play .eyebrow{color:#99f6e4}
+.section-type-play .type-dot{background:var(--type-play);box-shadow:0 0 12px rgba(45,212,191,.9)}
+.section-type-movie .eyebrow{color:#fde68a}
+.section-type-movie .type-dot{background:var(--type-movie);box-shadow:0 0 12px rgba(251,191,36,.9)}
+.section-type .section-head h2{position:relative;padding-left:18px}
+.section-type .section-head h2::before{content:"";position:absolute;left:0;top:8%;bottom:8%;
+  width:5px;border-radius:99px}
+.section-type-musical .section-head h2::before{background:linear-gradient(180deg,var(--type-musical),#7d3ff2)}
+.section-type-play .section-head h2::before{background:linear-gradient(180deg,var(--type-play),#0b8c70)}
+.section-type-movie .section-head h2::before{background:linear-gradient(180deg,var(--type-movie),#c96e04)}
+@media(max-width:760px){
+  .home-type-tiles{gap:10px}
+  .home-type-tile{padding:16px 14px 14px;border-radius:18px}
+  .home-type-copy{display:none}
+  .home-type-count{font-size:12px}
+  .home-type-arrow{top:12px;right:12px;font-size:20px}
+  .type-badge{right:8px;bottom:8px;padding:4px 9px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .home-type-tile,.home-type-arrow{transition:none}
+  .home-type-tile:hover{transform:none}
+}
