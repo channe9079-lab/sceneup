@@ -3004,7 +3004,8 @@ window.SCENEUP_SHOW_INFO = {
  },
  "along-with-gods-underworld-2027": {
   "gallery": [{"src": "assets/gallery-along-with-gods-underworld-2027-1.jpg", "caption": "붉은 초군문 게이트 아래에서 변호사들과 이름 팻말을 든 고인들이 저승 입구에 모인 장면."}, {"src": "assets/gallery-along-with-gods-underworld-2027-2.jpg", "caption": "붉게 빛나는 무대 바닥 위에 김자홍이 서고, 검을 든 해원맥과 서류를 든 덕춘이 양옆에 선 장면."}, {"src": "assets/gallery-along-with-gods-underworld-2027-3.jpg", "caption": "푸른 조명 아래 원형 무대 안에서 검은 옷의 원귀들이 한데 모여 춤추는 장면."}],
-  "ticketOpen": "일반 예매 2026년 12월 15일(화) 오후 2시 (NOL 티켓), 서울예술단 유료회원 선예매 12월 14일 오후 2시~15일 오전 11시"
+  "ticketOpen": "일반 예매 2026년 12월 15일(화) 오후 2시 (NOL 티켓), 서울예술단 유료회원 선예매 12월 14일 오후 2시~15일 오전 11시",
+  "discounts": ["조기예매 할인 30% (2026년 12월 31일 예매분까지)", "마티네·문화가 있는 날·재관람·가족·청소년·예술인패스 할인 30%", "toping 회원·문화릴레이티켓·외국인·다둥이카드·임산부 할인 20%", "SPACtrum 유료회원 할인 40% (전 기간 4매)", "문화누리카드·경로·국가유공자·장기복무 제대군인·장애인 할인 50%"]
  },
  "okay-andersen-2025": {
   "ticketOpen": "성남 공연 티켓 오픈 2026년 12월 16일(수) 오전 9시 (예스24)"
@@ -4308,5 +4309,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "moon-story-2023": {
   "gallery": [{"src": "assets/gallery-moon-story-2023-1.jpg", "caption": "2023년 시즌 공연 장면 — 침대 세트에서 마주 앉은 두 인물"}, {"src": "assets/gallery-moon-story-2023-2.jpg", "caption": "2023년 시즌 공연 장면 — 달빛 아래 세 인물"}, {"src": "assets/gallery-moon-story-2023-3.jpg", "caption": "2023년 시즌 공연 장면 — 푸른 조명의 무대 전경"}]
+ },
+ "altar-boyz-2007": {
+  "gallery": [{"src": "assets/gallery-altar-boyz-2007-1.jpg", "caption": "다섯 팝 전도사가 나란히 군무를 추는 콘서트 장면 (2007년 시즌 무렵)"}, {"src": "assets/gallery-altar-boyz-2007-2.jpg", "caption": "하얀 재킷의 멤버 뒤로 동료들의 팔이 펼쳐지는 안무 장면, 라이브 밴드와 함께 (2021 시즌)"}, {"src": "assets/gallery-altar-boyz-2007-3.jpg", "caption": "하얀 의상의 멤버들이 성당 세트에서 연기하는 장면 (2021 시즌)"}]
+ },
+ "annie-2019": {
+  "gallery": [{"src": "assets/gallery-annie-2019-1.jpg", "caption": "빨간 드레스의 애니와 강아지 샌디, 워벅스가 함께 선 피날레 장면"}, {"src": "assets/gallery-annie-2019-2.jpg", "caption": "고아원 소녀들이 신나게 군무를 추는 장면 (2018 시즌)"}, {"src": "assets/gallery-annie-2019-3.jpg", "caption": "크리스마스트리가 있는 워벅스 저택 세트에서 전 출연진이 합창하는 커튼콜 전경"}]
+ },
+ "ghost-2020": {
+  "gallery": [{"src": "assets/gallery-ghost-2020-1.jpg", "caption": "샘이 뒤에서 몰리를 감싸 안는 도자기 장면의 포옹 (2020 시즌 프레스콜)"}, {"src": "assets/gallery-ghost-2020-2.jpg", "caption": "무지개 망토를 펼친 영매 오다 메가 열창하는 장면 (2020 시즌 프레스콜)"}, {"src": "assets/gallery-ghost-2020-3.jpg", "caption": "경찰서 책상 위에 쪼그려 앉은 샘과 곁의 몰리가 긴장한 표정으로 바라보는 장면 (2020 시즌 프레스콜)"}]
+ },
+ "jack-the-ripper-2021": {
+  "gallery": [{"src": "assets/gallery-jack-the-ripper-2021-1.jpg", "caption": "붉은 초승달 아래 보라색 벨벳 의상의 잭이 팔을 뻗고 선 화이트채플 장면 (2021 시즌)"}, {"src": "assets/gallery-jack-the-ripper-2021-2.jpg", "caption": "무릎 꿇은 다니엘 뒤로 어둠 속에서 잭이 서 있는 장면 (2021 시즌)"}, {"src": "assets/gallery-jack-the-ripper-2021-3.jpg", "caption": "푸른 조명의 런던 거리 세트에서 앤더슨과 시민들이 선 군중 장면 (2021 시즌)"}]
  }
 };
