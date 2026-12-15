@@ -11194,5 +11194,23 @@ window.SCENEUP_SHOW_INFO = {
  },
  "surebawi-araeseo-2026": {
   "gallery": [{"caption": "2023년 초연에서 스테인드글라스 창 아래 학생들이 노래하는 장면이에요.", "src": "assets/gallery-surebawi-araeseo-2026-1.jpg"}, {"caption": "2023년 초연에서 두 학생이 무대 위에서 마주 보는 장면이에요.", "src": "assets/gallery-surebawi-araeseo-2026-2.jpg"}, {"caption": "2023년 초연에서 의자 위에 올라 팔을 펼치는 장면이에요.", "src": "assets/gallery-surebawi-araeseo-2026-3.jpg"}]
+ },
+ "help-2026-space111": {
+  "gallery": [{"caption": "어두운 무대 바닥에 둘러앉은 배우들이 엄마의 얼굴을 그린 큰 종이를 바라보는 장면이에요.", "src": "assets/gallery-help-2026-space111-1.jpg"}, {"caption": "빛이 새어 나오는 관 안에 두 사람이 나란히 앉아 있는 장면이에요.", "src": "assets/gallery-help-2026-space111-2.jpg"}, {"caption": "작은 상을 사이에 두고 마주 앉은 두 사람이 분장을 하며 이야기를 나누는 장면이에요.", "src": "assets/gallery-help-2026-space111-3.jpg"}]
+ },
+ "secret-of-flower-2026-bugs": {
+  "gallery": [{"caption": "겨울옷을 껴입은 네 아내가 앙상한 나무 곁에서 서로 기대어 서 있는 장면이에요.", "src": "assets/gallery-secret-of-flower-2026-bugs-1.jpg"}, {"caption": "남편으로 변장한 아내가 보험공단 의사의 청진기 검사를 받으며 웃는 장면이에요.", "src": "assets/gallery-secret-of-flower-2026-bugs-2.jpg"}, {"caption": "거실에서 두 인물이 손가락으로 서로를 가리키며 대치하는 장면이에요.", "src": "assets/gallery-secret-of-flower-2026-bugs-3.jpg"}]
+ },
+ "boys-in-the-band-2025": {
+  "gallery": [{"src": "assets/gallery-boys-in-the-band-2025-1.jpg", "caption": "2024년 초연 공연 사진이에요. 줄전구가 걸린 아파트 거실에 아홉 친구가 모여 술잔을 들고 이야기를 나누는 장면이에요."}, {"src": "assets/gallery-boys-in-the-band-2025-2.jpg", "caption": "민트색 셔츠에 멜빵 바지를 입은 인물이 술잔을 들고 환하게 웃는 장면이에요."}, {"src": "assets/gallery-boys-in-the-band-2025-3.jpg", "caption": "보라색 벨벳 슈트에 노란 선글라스를 쓴 인물이 무릎 위에 초록 선물 상자를 올려놓고 여는 장면이에요."}]
+ },
+ "uri-norebang-2025": {
+  "gallery": [{"src": "assets/gallery-uri-norebang-2025-1.jpg", "caption": "작업복 차림의 인물이 식판과 숟가락을 든 채 후드 재킷을 입은 인물과 마주 서서 이야기하는 장면이에요."}, {"src": "assets/gallery-uri-norebang-2025-2.jpg", "caption": "2020년 시즌 공연 사진이에요. 노래방 화면 앞에서 한 인물이 마이크를 들고 노래하고, 세 인물이 큐브 의자에 앉아 지켜보는 장면이에요."}, {"src": "assets/gallery-uri-norebang-2025-3.jpg", "caption": "2020년 시즌 공연 사진이에요. 마이크를 든 인물이 노래하는 동안 다른 인물들이 테이블 옆에 앉아 듣는 장면이에요."}]
+ },
+ "sonyeon-ui-chosang-2026": {
+  "gallery": [{"caption": "꽃바구니가 놓인 탁자를 사이에 두고 로지나와 마르타가 손바닥을 마주 대고 있는 장면이에요.", "src": "assets/gallery-sonyeon-ui-chosang-2026-1.jpg"}, {"caption": "두루마리를 든 마르첼로가 로지나와 마주 서서 이야기하는 장면이에요.", "src": "assets/gallery-sonyeon-ui-chosang-2026-2.jpg"}, {"caption": "가죽 조끼 차림의 야코포가 액자 옆에서 위를 올려다보며 노래하는 장면이에요.", "src": "assets/gallery-sonyeon-ui-chosang-2026-3.jpg"}]
+ },
+ "widerstand-2026-dream": {
+  "gallery": [{"caption": "붉고 푸른 조명이 교차하는 무대에서 여섯 인물이 서로 떨어져 서거나 무릎을 꿇고 있는 장면이에요.", "src": "assets/gallery-widerstand-2026-dream-1.jpg"}, {"caption": "2022년 초연 공연 사진이에요. 펜싱 검을 든 소년들이 단장을 중심으로 무대에 줄지어 서 있는 장면이에요.", "src": "assets/gallery-widerstand-2026-dream-2.jpg"}, {"caption": "2022년 초연 공연 사진이에요. 흰 펜싱복 차림의 네 소년이 편지가 든 상자를 함께 들여다보는 장면이에요.", "src": "assets/gallery-widerstand-2026-dream-3.jpg"}]
  }
 };

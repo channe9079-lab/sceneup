@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612155200';
+  const SCENEUP_BUILD = '202612155300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -2476,7 +2476,7 @@
     const minDate = show.startDate && show.startDate > today ? show.startDate : today;
     const unitPrice = Number(show.bookingPrice) || 0;
     const bank = show.bookingPaymentMethod !== 'onsite';
-    overlay.innerHTML = `<form class="modal-card booking-card" id="bookingForm">
+    overlay.innerHTML = `<form method="post" class="modal-card booking-card" id="bookingForm">
       <button class="modal-close" type="button" data-booking-close aria-label="닫기">×</button>
       <p class="eyebrow">Scene Up Booking</p>
       <h2>${esc(show.title)} 예매하기</h2>
@@ -4307,7 +4307,7 @@
   }
   function donationAccountFormHTML(actor) {
     const account = myDonationAccountFor(actor);
-    return `<form class="donation-account-form" data-donation-account-form="${esc(actor.id)}">
+    return `<form method="post" class="donation-account-form" data-donation-account-form="${esc(actor.id)}">
       <div class="donation-account-head">
         <div><strong>후원 정산 계좌</strong>
         <p>${account ? '후원금의 99%가 이 계좌로 정산됩니다. 계좌 정보는 후원자에게 공개되지 않아요.' : '후원금의 99%를 정산받을 계좌를 등록해주세요.'}</p></div>
@@ -4790,7 +4790,7 @@
       <div class="modal-card auth-card"><button class="modal-close" data-close-overlay aria-label="닫기">×</button>
         <p class="eyebrow">scene up</p><h2 id="authTitle">로그인</h2><p class="muted" id="authDesc">씬업 계정으로 찜한 공연과 예매 내역을 확인하세요.</p>
         <div id="authStepIndicator"></div>
-        <form class="auth-form" id="authForm" novalidate>
+        <form method="post" class="auth-form" id="authForm" novalidate>
           <div class="auth-step" id="authLoginFields">
             <label class="form-field"><span>이메일</span>
               <input class="field" id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
@@ -5922,7 +5922,7 @@
       <p class="complete-copy"><strong>${esc(email)}</strong> 로 인증번호를 보냈습니다.<br>
         메일에 적힌 6자리 숫자를 입력하면 인증이 완료돼요.<br>
         메일이 안 보이면 스팸 메일함도 확인해주세요. 시간이 지나면 번호가 만료되니, 만료됐으면 새 번호를 받아주세요.</p>
-      <form id="emailVerifyForm" novalidate>
+      <form method="post" id="emailVerifyForm" novalidate>
         <label class="form-field email-otp-field"><span>인증번호</span>
           <input class="field email-otp-input" id="emailVerifyCode" type="text" inputmode="numeric"
             autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000"
@@ -7117,7 +7117,7 @@
     return `<section class="detail-section comments-section" id="detailComments" data-comments-work="${esc(show.id)}">
       <h3>댓글 <span class="count" data-comments-count></span></h3>
       <p class="panel-note comments-note" data-comments-note hidden>서버 댓글을 불러오지 못해 이 브라우저에 저장된 댓글만 보여요. 댓글 테이블이 준비되면 모두에게 공개됩니다.</p>
-      ${user ? `<form class="comment-form" data-comment-form>
+      ${user ? `<form method="post" class="comment-form" data-comment-form>
         <label class="sr-only" for="commentInput">댓글 내용</label>
         <textarea class="field comment-input" id="commentInput" rows="3" maxlength="${COMMENT_MAX}"
           placeholder="이 작품에 대한 생각을 남겨보세요 (최대 ${COMMENT_MAX}자)"></textarea>
@@ -8244,7 +8244,7 @@
       <div class="panel-head"><div><p class="eyebrow">Customize</p><h3>내 배우 페이지 꾸미기</h3></div>
       <button type="button" class="btn btn-small btn-ghost" data-customize-close>닫기</button></div>
       <p class="panel-note" data-customize-note hidden>서버 저장이 아직 준비되지 않아 이 브라우저에 저장돼요. 꾸미기 테이블이 준비되면 모두에게 공개됩니다.</p>
-      <form data-customize-form>
+      <form method="post" data-customize-form>
         <fieldset class="actor-customize-field"><legend>대표 색상 · 테마</legend>
           <div class="actor-theme-row">${themeChips}</div>
           <label class="actor-customize-color">포인트 색상 직접 선택
@@ -10155,7 +10155,7 @@
     const user = getUser();
     const mine = myInquiries();
     root.innerHTML = `
-      <form id="inquiryForm" class="panel inquiry-form">
+      <form method="post" id="inquiryForm" class="panel inquiry-form">
         <div class="panel-head"><h2>문의 남기기</h2></div>
         <p class="panel-note">${user ? '로그인 상태로 문의하면 아래 내 문의 내역에서 답변을 확인할 수 있어요.' : '비로그인으로도 문의할 수 있어요. 답변 확인을 위해 연락처를 남겨주세요. 로그인하면 내 문의 내역을 볼 수 있습니다.'}</p>
         <div class="inquiry-grid">
@@ -10484,7 +10484,7 @@
     return `${communityTabsHTML('stories')}<div class="community-toolbar">
         <div class="community-chips" role="tablist" aria-label="카테고리">${chips}</div>
         <div class="community-toolbar-row">
-          <form class="community-search" data-community-search>
+          <form method="post" class="community-search" data-community-search>
             <label class="sr-only" for="communitySearchInput">커뮤니티 검색</label>
             <input class="field" id="communitySearchInput" type="search" maxlength="60"
               placeholder="제목·내용 검색" value="${esc(s.q)}">
@@ -10510,7 +10510,7 @@
       <button type="button" data-community-clear-work aria-label="작품 태그 지우기">×</button></span>` : '';
     const actorChip = f.actor_id ? `<span class="community-selected-tag">✦ ${esc(f.actor_name || '')}
       <button type="button" data-community-clear-actor aria-label="배우 태그 지우기">×</button></span>` : '';
-    return `<form class="community-form" data-community-form novalidate>
+    return `<form method="post" class="community-form" data-community-form novalidate>
       <div class="community-form-head"><h2>${editing ? '글 수정하기' : '글쓰기'}</h2>
         <button type="button" class="btn btn-ghost btn-small" data-community-cancel>목록으로</button></div>
       <fieldset class="community-cat-field"><legend>카테고리</legend>${catOptions}</fieldset>
@@ -10592,7 +10592,7 @@
       </article>
       <section class="community-comments">
         <h3>댓글 <span class="count">${communityState.comments.length}개</span></h3>
-        ${getUser() ? `<form class="comment-form" data-community-comment-form>
+        ${getUser() ? `<form method="post" class="comment-form" data-community-comment-form>
           <label class="sr-only" for="communityCommentInput">댓글 내용</label>
           <textarea class="field comment-input" id="communityCommentInput" rows="3" maxlength="500"
             placeholder="댓글을 남겨보세요 (최대 500자)"></textarea>
@@ -10840,7 +10840,7 @@
       document.body.appendChild(overlay);
       overlay.addEventListener('click', e => { if (e.target === overlay) closeOneOverlay(overlay); });
     }
-    overlay.innerHTML = `<form class="modal-card community-report-card" data-community-report-form>
+    overlay.innerHTML = `<form method="post" class="modal-card community-report-card" data-community-report-form>
       <h2>신고하기</h2>
       <p>운영자가 확인하고 필요하면 숨김 처리해요. 신고한 사실은 작성자에게 알려지지 않아요.</p>
       <fieldset class="community-report-reasons"><legend>신고 사유</legend>
@@ -11134,7 +11134,7 @@
         <div class="social-chat-messages group-chat-messages" id="groupChatMessages" aria-live="polite">
           ${groupChatMessagesHTML()}
         </div>
-        <form class="social-chat-form" data-group-chat-form>
+        <form method="post" class="social-chat-form" data-group-chat-form>
           <label class="sr-only" for="groupChatInput">메시지 내용</label>
           <input class="field" id="groupChatInput" type="text" maxlength="1000"
             placeholder="메시지를 입력하세요" autocomplete="off" required>
@@ -11297,7 +11297,7 @@
     const f = groupState.form || {};
     const editing = !!f.id;
     const isPublic = f.is_public !== false;
-    return `<form class="community-form" data-group-form novalidate>
+    return `<form method="post" class="community-form" data-group-form novalidate>
       <div class="community-form-head"><h2>${editing ? '그룹 수정하기' : '그룹 만들기'}</h2>
         <button type="button" class="btn btn-ghost btn-small" data-group-form-cancel>목록으로</button></div>
       <label class="form-field"><span>그룹 이름</span>
@@ -11402,7 +11402,7 @@
   function groupPostFormHTML() {
     const f = groupState.postForm || {};
     const editing = !!f.id;
-    return `<form class="community-form" data-group-post-form novalidate>
+    return `<form method="post" class="community-form" data-group-post-form novalidate>
       <div class="community-form-head"><h2>${editing ? '글 수정하기' : '그룹에 글쓰기'}</h2>
         <button type="button" class="btn btn-ghost btn-small" data-group-post-cancel>그룹으로</button></div>
       <label class="form-field"><span>제목</span>
@@ -11463,7 +11463,7 @@
       </article>
       <section class="community-comments">
         <h3>댓글 <span class="count">${s.comments.length}개</span></h3>
-        ${isMember ? `<form class="comment-form" data-group-comment-form>
+        ${isMember ? `<form method="post" class="comment-form" data-group-comment-form>
           <label class="sr-only" for="groupCommentInput">댓글 내용</label>
           <textarea class="field comment-input" id="groupCommentInput" rows="3" maxlength="500"
             placeholder="댓글을 남겨보세요 (최대 500자)"></textarea>
@@ -12250,7 +12250,7 @@
       const list = [...custom, ...base].filter(a => !q || [a.name, a.role, a.agency, actorTypeLabel(a), a.school, a.department, ...(a.works || []).map(w => w[1])].join(' ').toLowerCase().includes(q));
       const editing = customActors().find(a => a.id === adminEditingActorId);
       return `<section class="panel admin-panel"><div class="panel-head"><h2>배우 관리</h2><span class="count">검색 결과 ${list.length}명</span></div>
-        <form class="admin-search" id="adminActorSearchForm"><input class="field" id="adminActorQuery" type="search" value="${esc(adminActorQuery)}" placeholder="배우 이름, 소속사, 대표작 검색"><button class="btn btn-purple" type="submit">검색</button></form>
+        <form method="post" class="admin-search" id="adminActorSearchForm"><input class="field" id="adminActorQuery" type="search" value="${esc(adminActorQuery)}" placeholder="배우 이름, 소속사, 대표작 검색"><button class="btn btn-purple" type="submit">검색</button></form>
         <p class="panel-note">사용자가 신청한 배우는 수정·삭제할 수 있습니다. 기본 배우 데이터는 조회만 가능하며, 데이터 파일 갱신으로 관리됩니다.</p>
         ${editing ? adminActorEditHTML(editing) : ''}
         <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>배우</th><th>구분</th><th>상태</th><th>소속사</th><th>관리</th></tr></thead>
@@ -12267,7 +12267,7 @@
         (adminWorkType === 'all' || (adminWorkType === 'movie' ? w.isMovie : !w.isMovie)) &&
         (!q || [w.title, w.venue, w.type, genreById(w.genre).name].join(' ').toLowerCase().includes(q)));
       return `<section class="panel admin-panel"><div class="panel-head"><h2>공연·영화 관리</h2><span class="count">${works.length}개 작품</span></div>
-        <form class="admin-search" id="adminWorkSearchForm"><input class="field" id="adminWorkQuery" type="search" value="${esc(adminWorkQuery)}" placeholder="작품명, 공연장, 장르 검색">
+        <form method="post" class="admin-search" id="adminWorkSearchForm"><input class="field" id="adminWorkQuery" type="search" value="${esc(adminWorkQuery)}" placeholder="작품명, 공연장, 장르 검색">
         <select class="field admin-type-select" id="adminWorkType"><option value="all" ${adminWorkType==='all'?'selected':''}>전체</option><option value="show" ${adminWorkType==='show'?'selected':''}>공연</option><option value="movie" ${adminWorkType==='movie'?'selected':''}>영화</option></select>
         <button class="btn btn-purple" type="submit">검색</button></form>
         <p class="panel-note">찜·예매 수는 내 계정 데이터 기준입니다. 작품 기본 정보는 데이터 파일로 관리됩니다.</p>
@@ -12317,7 +12317,7 @@
         'actor':`특정 배우 · ${actorById(n.targetId)?.name || n.targetId}`}[n.targetType] || n.targetType);
       return `<section class="panel admin-panel"><div class="panel-head"><h2>알림 보내기</h2></div>
         <p class="panel-note">알림은 서버를 통해 발송됩니다. 회원과 배우 대상을 각각 나눠 고르면 해당 계정의 알림함과 배너로 표시됩니다.</p>
-        <form id="adminNotificationForm" class="admin-notif-form">
+        <form method="post" id="adminNotificationForm" class="admin-notif-form">
           ${notifTargetHTML()}
           <label class="form-field"><span>제목</span>
             <input class="field" id="notifTitle" type="text" maxlength="60" placeholder="알림 제목" required></label>
@@ -12483,7 +12483,7 @@
       .filter(a => a.role === 'admin');
     return `<section class="panel admin-panel"><div class="panel-head"><h2>관리자 권한 관리</h2><span class="count">관리자 ${adminAccounts.length}명</span></div>
       <p class="panel-note">최종 관리자만 관리자 권한을 부여·회수할 수 있습니다. 부여받은 관리자는 검토·문의 답변 등 일반 관리 기능을 사용할 수 있지만, 데이터·설정은 최종 관리자만 사용할 수 있습니다.</p>
-      <form class="admin-search" id="adminGrantForm">
+      <form method="post" class="admin-search" id="adminGrantForm">
         <input class="field" id="adminGrantEmail" type="email" placeholder="회원 이메일" autocomplete="off" required>
         <button class="btn btn-purple" type="submit">관리자 권한 부여</button>
       </form>
@@ -12518,7 +12518,7 @@
   }
   function adminActorEditHTML(a) {
     const worksText = (a.works || []).map(w => w.join(' | ')).join('\n');
-    return `<form class="admin-edit-form" id="adminActorEditForm" data-id="${esc(a.id)}">
+    return `<form method="post" class="admin-edit-form" id="adminActorEditForm" data-id="${esc(a.id)}">
       <div class="panel-head"><h3>${esc(a.name)} 배우 수정</h3><button class="btn btn-small btn-ghost" type="button" id="adminEditCancel">닫기</button></div>
       <div class="admin-edit-grid">
         <label class="form-field"><span>이름</span><input class="field" id="admName" value="${esc(a.name)}" required></label>
@@ -13180,7 +13180,7 @@ ${parts}
       <div class="panel-head"><div><p class="eyebrow">Friends · Chat</p><h2>친구 · 1대1 채팅</h2></div>
       <span class="count">친구 ${accepted.length}명</span></div>
       <p class="panel-note">친구 추가는 이메일로 해요. 상대의 가입 이메일을 입력하면 친구 요청을 보내고, 상대가 수락하면 1대1 채팅을 할 수 있어요. 이메일 주소는 상대에게 공개되지 않아요.</p>
-      <form class="social-friend-form" id="friendAddForm">
+      <form method="post" class="social-friend-form" id="friendAddForm">
         <label class="form-field"><span>친구 이메일</span>
           <input class="field" id="friendEmailInput" type="email" placeholder="friend@example.com" autocomplete="off" maxlength="120" required></label>
         <button class="btn btn-purple" type="submit">친구 요청 보내기</button>
@@ -13205,19 +13205,25 @@ ${parts}
       <div id="chatArea">${socialState.chatWith && socialState.chatFor === dbUserId() ? chatBoxHTML() : ''}</div>
     </section>`;
   }
+  function chatMessageHTML(m, isNew) {
+    const mine = m.sender_id === dbUserId();
+    return `<div class="social-msg ${mine ? 'mine' : 'theirs'}${isNew ? ' chat-msg-new' : ''}">
+            <p>${esc(socialClean(m.body)).replace(/\n/g, '<br>')}</p>
+            <small>${esc(communityRelativeTime(m.created_at))}${mine && m.read_at ? ' · 읽음' : ''}</small></div>`;
+  }
+  function chatMessagesHTML() {
+    return socialState.messages.length
+      ? socialState.messages.map(m => chatMessageHTML(m)).join('')
+      : '<p class="social-chat-empty">아직 메시지가 없어요. 먼저 인사해보세요.</p>';
+  }
   function chatBoxHTML() {
     return `<div class="social-chat" id="socialChat">
       <div class="social-chat-head"><strong>${esc(withHonorific(socialState.chatName))}과의 채팅</strong>
         <button type="button" class="btn btn-small btn-ghost" data-chat-close>닫기</button></div>
       <div class="social-chat-messages" id="chatMessages" aria-live="polite">
-        ${socialState.messages.length ? socialState.messages.map(m => {
-          const mine = m.sender_id === dbUserId();
-          return `<div class="social-msg ${mine ? 'mine' : 'theirs'}">
-            <p>${esc(socialClean(m.body)).replace(/\n/g, '<br>')}</p>
-            <small>${esc(communityRelativeTime(m.created_at))}${mine && m.read_at ? ' · 읽음' : ''}</small></div>`;
-        }).join('') : '<p class="social-chat-empty">아직 메시지가 없어요. 먼저 인사해보세요.</p>'}
+        ${chatMessagesHTML()}
       </div>
-      <form class="social-chat-form" id="chatForm">
+      <form method="post" class="social-chat-form" id="chatForm">
         <input class="field" id="chatInput" type="text" placeholder="메시지를 입력하세요" maxlength="1000" autocomplete="off" required>
         <button class="btn btn-purple" type="submit">보내기</button>
       </form>
@@ -13247,13 +13253,64 @@ ${parts}
       return true;
     } catch { return false; }
   }
-  function paintChat() {
+  function scrollChatToBottom(box) {
+    // 새 말풍선이 붙은 뒤에는 갑자기 점프하지 않고 부드럽게 따라갑니다.
+    const reduce = window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && box.scrollTo) box.scrollTo({top: box.scrollHeight, behavior: 'smooth'});
+    else box.scrollTop = box.scrollHeight;
+  }
+  function paintChat(scrollMode = 'auto') {
     const area = $('#chatArea') || $('#producerChatArea');
     if (!area) return;
+    const box = $('#chatMessages', area);
+    // 같은 상대와의 채팅이 이미 열려 있으면 입력 칸·포커스·쓰던 글을
+    // 그대로 두고 메시지 목록만 갱신합니다. 예전에는 폴링으로 상대
+    // 메시지가 도착할 때마다 채팅 상자 전체를 다시 그려, 타이핑
+    // 중이던 글이 사라지고 옛 대화를 올려 읽는 중이어도 맨 아래로
+    // 끌려갔습니다.
+    if (socialState.chatWith && box && box.dataset.chatWith === socialState.chatWith) {
+      const msgs = socialState.messages;
+      const rendered = Number(box.dataset.rendered || 0);
+      const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+      // 이미 그린 말풍선이 그대로 앞부분일 때만 새 메시지를 뒤에
+      // 붙입니다(200개 창이 밀렸으면 전체를 다시 그립니다).
+      if (rendered > 0 && msgs.length >= rendered
+          && box.children.length === rendered
+          && msgs[rendered - 1].id === box.dataset.lastId) {
+        if (msgs.length > rendered) {
+          box.insertAdjacentHTML('beforeend',
+            msgs.slice(rendered).map(m => chatMessageHTML(m, true)).join(''));
+        }
+        // 상대가 읽은 뒤 답장한 경우 내 마지막 말풍선의 '읽음'만 제자리 갱신
+        const lastMine = [...msgs].reverse()
+          .find(m => m.sender_id === dbUserId());
+        const mineSmalls = box.querySelectorAll('.social-msg.mine small');
+        if (lastMine && lastMine.read_at && mineSmalls.length) {
+          const small = mineSmalls[mineSmalls.length - 1];
+          if (!small.textContent.includes('읽음')) small.textContent += ' · 읽음';
+        }
+      } else {
+        box.innerHTML = msgs.length && !rendered
+          ? msgs.map(m => chatMessageHTML(m, true)).join('')
+          : chatMessagesHTML();
+      }
+      box.dataset.rendered = msgs.length;
+      box.dataset.lastId = msgs.length ? msgs[msgs.length - 1].id : '';
+      if (scrollMode === 'jump') box.scrollTop = box.scrollHeight;
+      else if (scrollMode === 'bottom' || nearBottom) scrollChatToBottom(box);
+      return;
+    }
     area.innerHTML = socialState.chatWith ? chatBoxHTML() : '';
     bindChatBox(area);
-    const box = $('#chatMessages', area);
-    if (box) box.scrollTop = box.scrollHeight;
+    const newBox = $('#chatMessages', area);
+    if (newBox) {
+      newBox.dataset.chatWith = socialState.chatWith || '';
+      newBox.dataset.rendered = socialState.messages.length;
+      newBox.dataset.lastId = socialState.messages.length
+        ? socialState.messages[socialState.messages.length - 1].id : '';
+      newBox.scrollTop = newBox.scrollHeight;
+    }
   }
   function stopChatPolling() {
     if (socialState.chatTimer) { clearInterval(socialState.chatTimer); socialState.chatTimer = null; }
@@ -13265,7 +13322,7 @@ ${parts}
     socialState.messages = [];
     paintChat();
     await loadMessages();
-    paintChat();
+    paintChat('jump');
     stopChatPolling();
     socialState.chatTimer = setInterval(async () => {
       if (!socialState.chatWith || document.hidden) return;
@@ -13289,11 +13346,13 @@ ${parts}
       try {
         const {error} = await DB.client.from('messages')
           .insert({sender_id:dbUserId(), recipient_id:socialState.chatWith, body});
-        if (error) { toast(socialErrorText(error)); input.disabled = false; return; }
+        if (error) { toast(socialErrorText(error)); input.disabled = false; input.focus(); return; }
         input.value = '';
         await loadMessages();
-        paintChat();
-      } catch { toast('메시지를 보내지 못했어요.'); input.disabled = false; }
+        paintChat('bottom');
+        input.disabled = false;
+        input.focus();
+      } catch { toast('메시지를 보내지 못했어요.'); input.disabled = false; input.focus(); }
     });
   }
   function bindFriendsPanel(root) {
@@ -13610,7 +13669,7 @@ ${parts}
     return `<section class="panel casting-form-panel">
       <div class="panel-head"><div><p class="eyebrow">Casting</p><h2>배우 모집 공고 올리기</h2></div></div>
       <p class="panel-note">공고는 배우·제작사 회원에게만 공개돼요. 연락처·이메일은 본문에 적지 마세요. 지원한 배우와는 지원자 목록에서 메시지로 소통할 수 있어요.</p>
-      <form id="castingForm">
+      <form method="post" id="castingForm">
         <label class="form-field"><span>공고 제목 <em class="req">*</em></span>
           <input class="field" id="castingTitle" type="text" maxlength="80" required
             placeholder="예: 뮤지컬 〈씬업〉 앙상블 배우 모집"></label>
@@ -13991,7 +14050,7 @@ ${parts}
     const f = auditionMatchFilter;
     const option = (value, label, current) =>
       `<option value="${esc(value)}" ${String(current) === String(value) ? 'selected' : ''}>${esc(label)}</option>`;
-    return `<form class="audition-filter" id="auditionMatchForm">
+    return `<form method="post" class="audition-filter" id="auditionMatchForm">
       <div class="audition-filter-head">
         <h3>나에게 맞는 공고 찾기</h3>
         <p class="panel-note" id="auditionFilterSummary">${esc(auditionFilterSummaryText())}</p>
@@ -14247,7 +14306,7 @@ ${parts}
           ${myCustomActors().length ? '<a class="btn btn-ghost btn-small" href="mypage.html#myArtistPanel">내 배우 프로필 수정</a>' : '<a class="btn btn-ghost btn-small" href="register.html">＋ 배우 등록 신청하기</a>'}
         </div>
       </aside>
-      <form class="panel account-form" id="accountForm" novalidate>
+      <form method="post" class="panel account-form" id="accountForm" novalidate>
         <section class="account-section"><h2>기본 정보</h2>
           <div class="account-grid">
             <label class="form-field"><span>이름 <em class="req">*</em></span>
@@ -15536,7 +15595,7 @@ ${parts}
     uploadPosterDataUrl = /^data:image\//.test(app.poster || '') ? app.poster : '';
     const creditValue = key => esc(app.credits?.[key] || (key === 'producer' ? app.companyName : '') || '');
     root.innerHTML = `
-      <form class="panel upload-form" id="showUploadForm" novalidate>
+      <form method="post" class="panel upload-form" id="showUploadForm" novalidate>
         <div class="panel-head"><div><p class="eyebrow">Upload</p>
           <h2>${existing ? '공연 신청 수정' : '공연 업로드'}</h2></div>
           <span class="status-badge status-approved">${esc(producerStatusLabel(user) || '관리자')}</span></div>
@@ -16071,7 +16130,7 @@ ${parts}
             <p id="ticketOcrStatus" class="ticket-ocr-status" role="status" aria-live="polite" hidden></p>
           </div>
           ${editingWatchedRecord ? `<p class="panel-note watched-edit-note">‘${esc(editingWatchedWork?.title || '작품')}’ 관람 기록을 수정 중이에요. 내용을 바꾸고 관람 기록 수정을 눌러주세요.</p>` : ''}
-          <form class="watched-form" id="watchedForm">
+          <form method="post" class="watched-form" id="watchedForm">
             <div class="watched-form-grid">
               <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록', editingWatchedWork)}</div>
               <div class="form-field"><span>관람 날짜</span>${birthdateSelectsHTML('watchedDate', 'watched')}<input id="watchedDate" type="hidden" value="${editingWatchedRecord ? esc(editingWatchedRecord.date || '') : new Date().toISOString().slice(0,10)}"></div>
@@ -16113,7 +16172,7 @@ ${parts}
     const myReviewsHTML = `
         <section class="panel mypage-record-panel" id="myReviewsPanel"><div class="panel-head"><h2>내가 남긴 후기</h2><span class="count">${revs.length}개</span></div>
           <p class="panel-note">후기를 작성하면 100P가 적립되고, 후기 3개마다 감사 쿠폰이 지급됩니다.</p>
-          <form class="review-form" id="reviewForm">${workPickerHTML('review', '후기')}
+          <form method="post" class="review-form" id="reviewForm">${workPickerHTML('review', '후기')}
           <textarea class="field" id="reviewText" placeholder="관람 후기를 남겨주세요" maxlength="1000" required></textarea>
           <div class="form-row"><select class="field" id="reviewSort"><option value="new">최신 순</option><option value="old">오래된 순</option><option value="name">가나다 순</option></select><button class="btn btn-purple" type="submit">후기 등록</button></div></form>
           <div id="reviewList"></div>
@@ -24660,6 +24719,9 @@ ${parts}
         '악기': /악기|피아노|바이올린|첼로|플루트|드럼|기타\s*연주|기타를/,
         '외국어': /외국어|영어|일본어|중국어|프랑스어|독일어|스페인어/,
         '사투리': /사투리|방언/, '목소리': /목소리|저음|중저음|허스키/,
+        '목소리-high': /고음|높은\s*목소리|맑은\s*목소리|청아한\s*목소리/,
+        '목소리-low': /저음|중저음|허스키|낮은\s*목소리|굵은\s*목소리/,
+        '성량': /성량/,
         '운전': /운전|면허/, '수영': /수영\s*(선수|강사|가능|특기)|특기[^.]*수영/,
         '랩': /래퍼|힙합|랩\s*(실력|특기)|특기[^.]*랩/,
         '요리': /요리\s*(실력|특기|가능)|특기[^.]*요리|셰프/,
@@ -24711,7 +24773,9 @@ ${parts}
       cond.heightLabel || (cond.heightTall ? '키 큰 편' : cond.heightShort ? '키 작은 편' : ''),
       cond.skill ? (cond.skill.includes('+') ? `${cond.skill.split('+').join('·')} 잘하는`
         : {'노래': '노래 잘하는', '춤': '춤 잘 추는', '연기': '연기 잘하는',
-        '외국어': '외국어 관련 언급 있는'}[cond.skill] || `${cond.skill} 관련 언급 있는`) : '',
+        '외국어': '외국어 관련 언급 있는', '성량': '성량 언급 있는',
+        '목소리-high': '높은 목소리 언급 있는', '목소리-low': '낮은 목소리 언급 있는'}[cond.skill] || `${cond.skill} 관련 언급 있는`) : '',
+      cond.appearance ? `${cond.appearance} 여부는 미등록인` : '',
       cond.edu ? (AI_EDU_LABELS[cond.edu] || '') : '',
       cond.debut ? (AI_DEBUT_LABELS[cond.debut] || '') : '',
       cond.career ? (cond.career.label || '') : '',
@@ -24726,9 +24790,11 @@ ${parts}
       aiContext.lastCasting = cond;
       if (!pool.length) return {text: `${castingLabels(cond)} 조건에 맞는 배우는 씬업에서 찾지 못했어요. 나이 범위를 넓혀서 말해줘도 돼요.`,
         cards: [], chips: ['인기 배우 보여줘', '20대 여자 뮤지컬 배우 찾아줘']};
-      const hairNote = cond.hair
+      const hairNote = (cond.hair
         ? ` 다만 머리 길이는 프로필에 등록돼 있지 않아서, ${cond.hair}인지는 프로필 사진으로 확인해줘요.`
-        : '';
+        : '') + (cond.appearance
+        ? ` ${cond.appearance} 여부는 프로필에 등록돼 있지 않아서 사진으로 확인해줘요.`
+        : '');
       return {text: `${intro}${castingLabels(cond)} 배우가 ${total}명 있어요.${hairNote}`,
         cards: pool.slice(0, 3).map(a => aiActorCard(a, castingNote(a))),
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
@@ -24744,7 +24810,7 @@ ${parts}
         cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
     }
     const removeCond = !actors.length && !work
-      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기|경력|연차)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
+      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기|경력|연차|외모|머리색|체형)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
     if (removeCond) {
       if (!aiContext.lastCasting) {
         aiContext.lastTopic = 'casting-conditions';
@@ -24758,6 +24824,7 @@ ${parts}
         : target.startsWith('나이') ? (cond.ageMin != null || cond.ageMax != null)
         : target === '성별' ? !!cond.gender
         : target === '머리' ? !!cond.hair
+        : ['외모', '머리색', '체형'].includes(target) ? !!cond.appearance
         : target === '경력' || target === '연차' ? !!cond.career
         : ['노래', '춤', '연기', '특기'].includes(target)
           ? (target === '특기' ? !!cond.skill : (cond.skill || '').split('+').includes(target))
@@ -24770,6 +24837,7 @@ ${parts}
         cond.ageMin = null; cond.ageMax = null; cond.ageLabel = '';
       } else if (target === '성별') cond.gender = '';
       else if (target === '머리') cond.hair = '';
+      else if (['외모', '머리색', '체형'].includes(target)) cond.appearance = '';
       else if (target === '경력' || target === '연차') cond.career = null;
       else if (['노래', '춤', '연기', '특기'].includes(target)) {
         // 복합 특기("노래+춤")에서는 말한 조건만 빼고 나머지는 유지합니다.
@@ -25603,13 +25671,25 @@ ${parts}
     }
 
     // 외모 특징 캐스팅: "안경 쓴 배우", "수염 있는 남자 배우", "문신 있는 배우",
-    // "대머리 배우", "곱슬머리 배우", "보조개 있는 배우"
-    // (프로필에 없는 정보라 단정하지 않고, 성별·나이대 조건으로 좁혀 사진 확인을 안내합니다)
+    // "대머리 배우", "곱슬머리 배우", "보조개 있는 배우", "금발 배우", "눈 큰 배우",
+    // "피부 하얀 배우", "마른 배우", "통통한 배우", "근육질 배우", "어깨 넓은 배우"
+    // (프로필에 없는 정보라 단정하지 않고, 성별·나이대·분야·키 조건으로 좁혀
+    //  사진 확인을 안내합니다. 기존엔 금발·흑발·눈 큰·마른 등을 못 찾고
+    //  인기작으로 흘리거나 단순 검색 결과로 답하던 것 수정)
     const traitMatch = !actors.length
-      && q.match(/(안경)\s*(?:쓴|낀|쓰는)|(수염|문신|보조개|주근깨)\s*(?:있는|기른|난|보이는)|(대머리|삭발|곱슬머리|곱슬\s*머리)/);
+      && q.match(/(안경)\s*(?:쓴|낀|쓰는)|(수염|문신|보조개|주근깨)\s*(?:있는|기른|난|보이는)|(대머리|삭발|곱슬머리|곱슬\s*머리|금발|흑발|갈색\s*머리|빨간\s*머리|파란\s*머리|염색한?\s*머리)|(눈이?\s*(?:큰|작은)|피부가?\s*(?:하얀|흰|까만|검은|어두운)|마른|통통한|근육질|어깨가?\s*넓은|얼굴이?\s*작은|코가?\s*높은|다리가?\s*긴|팔이?\s*긴)/);
     if (traitMatch && /배우|남자|여자|사람/.test(q)) {
-      const trait = traitMatch[1] ? '안경 착용'
-        : (traitMatch[2] || traitMatch[3].replace(/\s/g, ''));
+      const traitRaw = traitMatch[1] ? '안경 착용'
+        : (traitMatch[2] || traitMatch[3] || traitMatch[4]).replace(/\s/g, '');
+      const trait = {'마른': '마른 체형', '통통한': '통통한 체형', '근육질': '근육질 체형',
+        '눈큰': '큰 눈', '눈이큰': '큰 눈', '눈작은': '작은 눈', '눈이작은': '작은 눈',
+        '피부하얀': '하얀 피부', '피부가하얀': '하얀 피부', '피부흰': '하얀 피부',
+        '피부까만': '까만 피부', '피부가까만': '까만 피부',
+        '어깨넓은': '넓은 어깨', '어깨가넓은': '넓은 어깨',
+        '얼굴작은': '작은 얼굴', '얼굴이작은': '작은 얼굴',
+        '코높은': '높은 코', '코가높은': '높은 코',
+        '다리긴': '긴 다리', '다리가긴': '긴 다리',
+        '팔긴': '긴 팔', '팔이긴': '긴 팔'}[traitRaw] || traitRaw;
       const g = genderOf();
       const decade = q.match(/(\d)0대/);
       const ageMinM = q.match(/(\d{1,3})\s*(?:세|살)\s*이상/);
@@ -25620,14 +25700,26 @@ ${parts}
       const ageLabel = ageMinM || ageMaxM
         ? [ageMinM ? `${ageMinM[1]}세 이상` : '', ageMaxM ? `${ageMaxM[1]}세 ${ageMaxM[2]}` : ''].filter(Boolean).join(' ')
         : decade ? `${decade[1]}0대` : '';
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const heightTall = /키\s*(?:가\s*)?(?:큰|크고|커요|큼)|장신/.test(q);
+      const heightShort = /키\s*(?:가\s*)?(?:작은|작고|작아요)|단신/.test(q);
+      const tallMin = g === 'female' ? 168 : g === 'male' ? 180 : 175;
+      const shortMax = g === 'female' ? 160 : g === 'male' ? 168 : 165;
       const pool = allActors()
         .filter(a => (!g || a.gender === g)
+          && (!field || String(a.role || '').includes(field))
           && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin))
-          && (ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= ageMax)))
+          && (ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= ageMax))
+          && (!heightTall || (aiActorHeight(a) != null && aiActorHeight(a) >= tallMin))
+          && (!heightShort || (aiActorHeight(a) != null && aiActorHeight(a) <= shortMax)))
         .sort((a, b) => (b.works || []).length - (a.works || []).length);
       aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
-        heightTall: false, heightShort: false, hair: ''};
-      const condLabel = `${ageLabel ? ageLabel + ' ' : ''}${genderLabel(g)}`.trim();
+        heightTall, heightShort, hair: '', field, skill: '', appearance: trait};
+      aiContext.castingMode = true;
+      const condLabel = [ageLabel, genderLabel(g).trim(), field,
+        heightTall ? '키 큰 편' : heightShort ? '키 작은 편' : '']
+        .filter(Boolean).join(' ');
       return {text: `${trait} 여부는 씬업 프로필에 등록돼 있지 않아서 제가 단정해서 골라드리긴 어려워요. `
           + (condLabel
             ? `대신 ${condLabel} 배우 ${pool.length}명 중에서 보여드릴게요. ${trait} 여부는 프로필 사진으로 확인해줘요.`
@@ -25648,7 +25740,8 @@ ${parts}
       /(악기|피아노|바이올린|첼로|플루트|기타|드럼)\s*(잘\s*)?(연주|치는|칠\s*수|칠|켜는|다루는|다룰\s*수|할\s*수|가능|잘하는)/.test(q) ? '악기'
       : /(외국어|영어|일본어|중국어|프랑스어|독일어|스페인어).{0,6}(되는|가능|잘하는|할\s*수|구사)/.test(q) ? '외국어'
       : /(사투리|방언)/.test(q) ? '사투리'
-      : /목소리\s*(낮은|높은|굵은|허스키|중저음|저음|고음)|저음의|중저음의|허스키한/.test(q) ? '목소리'
+      : /성량이?\s*(큰|좋은|뛰어난|풍부한)|성량\s*좋은/.test(q) ? '성량'
+      : /목소리\s*(낮은|높은|굵은|허스키|중저음|저음|고음|맑은|청아한)|저음의|중저음의|허스키한|맑은\s*목소리|청아한\s*목소리/.test(q) ? '목소리'
       : /(운전|면허).{0,6}(가능|되는|잘하는|할\s*수|하는|있는|소지|보유)/.test(q) ? '운전'
       : /수영.{0,6}(가능|되는|잘하는|할\s*수|하는)/.test(q) ? '수영'
       : /(랩|힙합).{0,6}(잘하는|가능|되는|하는|할\s*수)/.test(q) ? '랩'
@@ -25734,13 +25827,21 @@ ${parts}
         : '';
       const specificTalent = dialectRegion ? `${dialectRegion} 사투리`
         : sport || traditional || martial;
+      // 목소리 높낮이는 방향을 나눕니다: "목소리 높은 배우"에 저음 언급 배우를
+      // 보여주던 것 수정. 성량도 소개 문구 언급 기준으로만 제시합니다.
+      const voiceKind = talentMatch === '목소리'
+        ? (/높은|고음|맑은|청아한/.test(q) ? 'high'
+          : /낮은|굵은|저음|허스키/.test(q) ? 'low' : '') : '';
       const mentionRe = instrument === '기타' ? /기타\s*연주|기타를|기타\s*실력|특기[^.]*기타/
         : instrument ? new RegExp(instrument)
         : language ? new RegExp(language) : {
         '악기': /악기|피아노|바이올린|첼로|플루트|드럼|기타\s*연주|기타를/,
         '외국어': /외국어|영어|일본어|중국어|프랑스어|독일어|스페인어/,
         '사투리': /사투리|방언/,
-        '목소리': /목소리|저음|중저음|허스키/,
+        '목소리': voiceKind === 'high' ? /고음|높은\s*목소리|맑은\s*목소리|청아한\s*목소리/
+          : voiceKind === 'low' ? /저음|중저음|허스키|낮은\s*목소리|굵은\s*목소리/
+          : /목소리|저음|중저음|허스키/,
+        '성량': /성량/,
         '운전': /운전|면허/,
         '수영': /수영\s*(선수|강사|가능|특기)|특기[^.]*수영/,
         '랩': /래퍼|힙합|랩\s*(실력|특기)|특기[^.]*랩/,
@@ -25767,6 +25868,7 @@ ${parts}
       aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
         heightTall: false, heightShort: false, heightMin, heightMax, heightLabel,
         field, skill: talentMatch === '쌍꺼풀' ? ''
+          : voiceKind ? `목소리-${voiceKind}`
           : (specificTalent || instrument || language || talentMatch),
         hair: followUp ? (prior.hair || '') : ''};
       aiContext.castingMode = true;
@@ -25788,7 +25890,9 @@ ${parts}
         .sort((a, b) => (b.works || []).length - (a.works || []).length);
       const basisLabel = {'악기': instrument || '악기·피아노 등', '외국어': language || '외국어',
         '사투리': dialectRegion ? `${dialectRegion} 사투리` : '사투리',
-        '목소리': '목소리·저음', '운전': '운전·면허', '수영': '수영', '랩': '랩·힙합',
+        '목소리': voiceKind === 'high' ? '높은 목소리·고음'
+          : voiceKind === 'low' ? '낮은 목소리·저음' : '목소리·저음',
+        '성량': '성량', '운전': '운전·면허', '수영': '수영', '랩': '랩·힙합',
         '요리': '요리', '승마': '승마', '검술': '검술·펜싱', '요가': '요가·필라테스',
         '발레': '발레', '무술': martial || '무술·태권도', '그림': '그림·미술',
         '스포츠': sport, '국악': traditional}[talentMatch] || talentMatch;
@@ -25798,6 +25902,8 @@ ${parts}
           ? `${dialectRegion} 사투리 가능 여부가 따로 분류돼 있지는 않지만, 소개에 ${dialectRegion} 사투리가 직접 적혔거나 사투리 언급이 있으면서 출생지가 그 지역으로 등록된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 출신만으로 사투리가 된다고 단정한 건 아니에요.`
           : talentMatch === '목소리'
           ? `목소리 높낮이는 씬업 프로필에 등록돼 있지 않아요. 대신 소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 목소리와 다를 수 있어요.`
+          : talentMatch === '성량'
+          ? `성량을 순위로 매긴 정보는 씬업에 없어요. 대신 소개 문구에 성량이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이에요.`
           : `${talentLabel} 가능 여부가 따로 분류돼 있지는 않지만, 소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 가능 여부와 다를 수 있어요.`,
         cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우')),
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
@@ -29271,7 +29377,7 @@ function aiCurrentAnswer(raw, q) {
         <div class="ai-panel-messages" id="aiMessages">
           <div class="ai-msg ai-msg-bot ai-msg-initial">안녕하세요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.</div>
         </div>
-        <form class="ai-panel-form" id="aiForm">
+        <form method="post" class="ai-panel-form" id="aiForm">
           <input id="aiInput" type="text" placeholder="예: 오늘 좀 피곤한데 가볍게 볼 거 없을까?" autocomplete="off" aria-label="AI에게 질문하기">
           <button type="submit" aria-label="질문 보내기">↑</button>
         </form>
