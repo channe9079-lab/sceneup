@@ -3907,5 +3907,11 @@ window.SCENEUP_SHOW_INFO = {
  },
  "witch-2018": {
   "gallery": [{"src": "assets/gallery-witch-2018-1.jpg", "caption": "자윤이 거울 속 자신의 모습과 마주하며 작은 파란 약병을 들어 올리고 있다."}, {"src": "assets/gallery-witch-2018-2.jpg", "caption": "어린 자윤이 먼지 낀 차창 너머로 운전대를 잡고 앞을 바라보고 있다."}, {"src": "assets/gallery-witch-2018-3.jpg", "caption": "자윤이 머리에 총구가 겨눠진 채 차분한 표정으로 정면을 바라보고 있다."}]
+ },
+ "helpless-2012": {
+  "gallery": [{"src": "assets/gallery-helpless-2012-1.jpg", "caption": "강선영이 붐비는 공항 터미널 한가운데서 뒤를 돌아보며 불안한 표정을 짓고 있다."}, {"src": "assets/gallery-helpless-2012-2.jpg", "caption": "장문호가 어두운 방에서 휴대전화를 두 손으로 쥔 채 화면을 응시하고 있다."}, {"src": "assets/gallery-helpless-2012-3.jpg", "caption": "강선영이 납골당 유리 칸들 앞에 서서 충격받은 얼굴로 정면을 바라보고 있다."}]
+ },
+ "money-2019": {
+  "gallery": [{"src": "assets/gallery-money-2019-1.jpg", "caption": "조일현이 세계 각 도시의 시간이 걸린 증권사 트레이딩 플로어 한가운데서 긴장한 얼굴로 서 있다."}, {"src": "assets/gallery-money-2019-2.jpg", "caption": "조일현과 번호표가 공사 현장이 보이는 건물 옥상에서 마주 서서 대화를 나누고 있다."}, {"src": "assets/gallery-money-2019-3.jpg", "caption": "번호표가 유리벽 너머 사무실에서 담배 연기를 내뿜으며 손짓으로 말을 건네고 있다."}]
  }
 };
