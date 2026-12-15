@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612153000';
+  const SCENEUP_BUILD = '202612153100';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -4086,7 +4086,9 @@
       ownerEmail: row.owner_email || row.ownerEmail || '',
       actorName: row.actor_name || row.actorName || '',
       bankName: row.bank_name || row.bankName || '',
-      accountNumber: row.account_number || row.accountNumber || '',
+      // 전체 계좌번호는 어떤 경로로 들어와도 메모리·캐시에 남기지 않고
+      // 끝자리만 보관합니다(서버 조회도 account_number를 받지 않음).
+      accountNumber: '',
       accountNumberLast4: String(row.account_number_last4 || row.accountNumberLast4 ||
         String(row.account_number || row.accountNumber || '').replace(/\D/g, '').slice(-4)),
       accountHolder: row.account_holder || row.accountHolder || '',
@@ -4138,7 +4140,7 @@
     const all = localDonationAccounts();
     if (account) all[account.actorKey] = maskDonationAccountForLocal(account);
     storage.set('donationAccounts', all);
-    if (account) donationAccountCache[account.actorKey] = account;
+    if (account) donationAccountCache[account.actorKey] = maskDonationAccountForLocal(account);
   }
   function removeLocalDonationAccount(actorKey) {
     const all = localDonationAccounts();
@@ -4168,7 +4170,14 @@
   }
   function myDonationAccountFor(actor) {
     const fromCache = (myDonationAccountsCache || []).find(a => a.actorKey === actor?.id);
-    if (fromCache) return fromCache;
+    if (fromCache) {
+      // 서버 조회는 끝자리를 주지 않으므로 로컬 마스킹 사본에서만 채웁니다.
+      if (!fromCache.accountNumberLast4) {
+        const local = normalizeDonationAccount(localDonationAccounts()[actor?.id]);
+        if (local?.accountNumberLast4) fromCache.accountNumberLast4 = local.accountNumberLast4;
+      }
+      return fromCache;
+    }
     const local = normalizeDonationAccount(localDonationAccounts()[actor?.id]);
     return local || donationAccountCache[actor?.id] || null;
   }
@@ -4328,7 +4337,7 @@
         }
         saveLocalDonationAccount(account);
         if (myDonationAccountsCache) {
-          myDonationAccountsCache = [account,
+          myDonationAccountsCache = [maskDonationAccountForLocal(account),
             ...myDonationAccountsCache.filter(a => a.actorKey !== account.actorKey)];
         }
         toast(dbLoggedIn() && isDbId(actor.id) && !serverSaved
@@ -4445,24 +4454,6 @@
   function closeDonationModal() {
     const overlay = $('#donationOverlay');
     if (overlay) closeOneOverlay(overlay);
-  }
-  async function copyDonationAccount(account) {
-    if (!account?.accountNumber) {
-      toast('전체 계좌번호는 이 기기에 보관하지 않아 복사할 수 없습니다.');
-      return;
-    }
-    const text = `${account.bankName} ${account.accountNumber} ${account.accountHolder}`;
-    try {
-      await navigator.clipboard.writeText(text);
-      toast('계좌 정보를 복사했습니다.');
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); toast('계좌 정보를 복사했습니다.'); }
-      catch { toast('복사에 실패했습니다. 계좌번호를 직접 입력해주세요.'); }
-      ta.remove();
-    }
   }
   async function openDonationModal(actorId) {
     const actor = actorById(actorId)
@@ -24286,7 +24277,11 @@ ${parts}
       if (skill === '노래') return /가수/.test(a.role || '') || /가창력|보컬|성량/.test(a.desc || '');
       if (skill === '춤') return /무용|댄서/.test(a.role || '') || /춤|무용|안무|댄스/.test(desc);
       if (skill === '연기') return /연기력|연기파/.test(a.desc || '');
+      if (skill === '가수') return /가수/.test(a.role || '') || /가수\s*(출신|겸)|싱어송라이터/.test(a.desc || '');
       const mention = {
+        '아역': /아역/, '아이돌': /아이돌/,
+        '개그맨': /개그맨|개그우먼|코미디언|개그\s*출신/, '성우': /성우/,
+        '모델': /(?<!롤)모델/, '운동선수': /운동선수|선수\s*출신|국가대표/,
         '악기': /악기|피아노|바이올린|첼로|플루트|드럼|기타\s*연주|기타를/,
         '외국어': /외국어|영어|일본어|중국어|프랑스어|독일어|스페인어/,
         '사투리': /사투리|방언/, '목소리': /목소리|저음|중저음|허스키/,
@@ -24939,6 +24934,88 @@ ${parts}
     // "가장 많은 작품에 출연한 배우"를 캐스팅 많은 작품으로 오인하던 것 수정.
     // 질문에 배우 이름이 그대로 들어간 경우("조승우 연극영화과 나왔어?")는 가로채지 않습니다.
     const namedActorInQ = actors.some(a => compact.includes(String(a.name || '').replace(/\s/g, '')));
+    // 출신·배경 캐스팅: "아역 출신 배우", "아이돌 출신 뮤지컬 배우", "성우 출신 여자 배우",
+    // "모델 출신 배우", "개그맨 출신 배우", "운동선수 출신 배우", "쌍둥이 배우 있어?",
+    // "형제 배우 알려줘", "부부 배우 누구 있어"
+    // (기존엔 아역·성우·모델 등을 배우 이름이나 작품으로 오인하거나, "아이돌 출신 뮤지컬 배우"처럼
+    //  분야가 끼면 가수 핸들러를 놓치고 인기작으로 흘리던 것 수정.
+    //  출신·가족 관계가 따로 분류된 정보가 아니라 소개 문구 언급을 근거로만 제시합니다.
+    //  특정 배우를 지목한 질문("조승우 아역 출신이야?")은 여기서 가로채지 않습니다)
+    const bgMatch = !namedActorInQ && !work && /배우|사람/.test(q) && (
+      q.match(/(아역|아이돌|가수|개그맨|개그우먼|코미디언|성우|모델|운동선수)\s*(?:출신|겸)/)
+      || q.match(/(쌍둥이|형제|자매|남매|부부|모녀|부녀)\s*(?:배우|있|누구|알려|보여)/));
+    if (bgMatch) {
+      const family = /쌍둥이|형제|자매|남매|부부|모녀|부녀/.test(bgMatch[1]);
+      const bg = /개그우먼|코미디언/.test(bgMatch[1]) ? '개그맨' : bgMatch[1];
+      const followUp = /(그\s*중에서|그중에서|그중에|그\s*중에|여기서|이\s*중에서|사람만|배우만)/.test(q)
+        && aiContext.lastCasting;
+      const prior = followUp ? aiContext.lastCasting : {};
+      let g = /여배우|여자|여성/.test(q) ? 'female' : /남배우|남자|남성/.test(q) ? 'male' : '';
+      if (!g && followUp) g = prior.gender || '';
+      let field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      if (!field && followUp) field = prior.field || '';
+      const decade = q.match(/(\d)0대\s*(초반|중반|후반)?/);
+      let ageMin = null, ageMax = null, ageLabel = '';
+      if (decade) {
+        const base = Number(decade[1]) * 10;
+        ageMin = decade[2] === '중반' ? base + 4 : decade[2] === '후반' ? base + 7 : base;
+        ageMax = decade[2] === '초반' ? base + 3 : decade[2] === '중반' ? base + 6 : base + 9;
+        ageLabel = `${base}대${decade[2] ? ' ' + decade[2] : ''}`;
+      } else if (followUp) {
+        ageMin = prior.ageMin != null ? prior.ageMin : null;
+        ageMax = prior.ageMax != null ? prior.ageMax : null;
+        ageLabel = prior.ageLabel || '';
+      }
+      const heightM = q.match(/키\s*(\d{3})\s*(?:cm)?\s*(이상|넘는|초과|이하|미만|정도|쯤|인|에)?/);
+      let heightMin = null, heightMax = null, heightLabel = '';
+      if (heightM) {
+        const h = Number(heightM[1]);
+        if (/이상|넘는|초과/.test(heightM[2] || '')) { heightMin = h; heightLabel = `키 ${h}cm 이상`; }
+        else if (/이하|미만/.test(heightM[2] || '')) { heightMax = h; heightLabel = `키 ${h}cm 이하`; }
+        else { heightMin = h - 3; heightMax = h + 3; heightLabel = `키 ${h}cm쯤`; }
+      } else if (followUp) {
+        heightMin = prior.heightMin != null ? prior.heightMin : null;
+        heightMax = prior.heightMax != null ? prior.heightMax : null;
+        heightLabel = prior.heightLabel || '';
+      }
+      const condLabel = [ageLabel, genderLabel(g).trim(), field, heightLabel]
+        .filter(Boolean).join(' ');
+      aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, heightMin, heightMax, heightLabel,
+        field, skill: bg, hair: followUp ? (prior.hair || '') : ''};
+      aiContext.castingMode = true;
+      const bgHit = a => bg === '가수'
+        ? /가수/.test(a.role || '') || /가수\s*(출신|겸)|싱어송라이터/.test(a.desc || '')
+        : ({
+          '아역': /아역/, '아이돌': /아이돌/,
+          '개그맨': /개그맨|개그우먼|코미디언|개그\s*출신/, '성우': /성우/,
+          '모델': /(?<!롤)모델/, '운동선수': /운동선수|선수\s*출신|국가대표/
+        }[bg] || new RegExp(bg)).test(`${a.desc || ''} ${a.education || ''}`);
+      const pool = allActors()
+        .filter(a => (!g || a.gender === g)
+          && (!field || String(a.role || '').includes(field))
+          && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin))
+          && (ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= ageMax))
+          && (heightMin == null || (aiActorHeight(a) != null && aiActorHeight(a) >= heightMin))
+          && (heightMax == null || (aiActorHeight(a) != null && aiActorHeight(a) <= heightMax))
+          && bgHit(a))
+        .sort((a, b) => (b.works || []).length - (a.works || []).length);
+      const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+        aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : '',
+        a.role || ''].filter(Boolean).join(' · ');
+      if (pool.length) return {text: family
+          ? `배우 가족 관계는 씬업에 따로 분류돼 있지 않아요. 대신 소개 문구에 ${bg} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 가족인지는 프로필로 확인해줘요.`
+          : bg === '가수'
+            ? `가수·배우로 등록됐거나 소개 문구에 가수 출신·겸업이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 등록된 정보 기준이에요.`
+            : `${bg} 출신만 따로 분류돼 있지는 않지만, 소개 문구에 ${bg} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이에요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || '씬업 등록 배우')),
+        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+      return {text: family
+          ? `배우 가족 관계는 씬업에 따로 분류돼 있지 않고, 소개 문구에 ${bg} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우도 찾지 못했어요. 조건을 넓혀서 말해줘도 돼요.`
+          : `소개 문구에 ${bg} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. ${bg} 출신 여부가 따로 분류돼 있지 않아서, 소개에 적힌 내용 기준이에요. 조건을 넓혀서 말해줘도 돼요.`,
+        cards: [], chips: ['인기 배우 보여줘']};
+    }
     const dualSkills = [];
     if (/노래|가창|보컬|성량/.test(q)) dualSkills.push('노래');
     if (/춤|댄스|안무/.test(q)) dualSkills.push('춤');
@@ -27401,8 +27478,9 @@ function aiCurrentAnswer(raw, q) {
       return {text: '공연장·객석 문 여는 시간은 공연장마다 달라서 씬업에 등록돼 있지 않아요. 보통 시작 20~30분 전부터 객석 입장이 열리는 경우가 많아요. 정확한 시간은 예매처 공지를 확인해줘요.',
         cards: [], chips: ['입장 몇 분 전부터 가능해?', '늦으면 입장할 수 있어?']};
     }
-    // 임산부·쌍둥이 역할 캐스팅 (임산부 관람 안내와 구분)
-    if (/(임산부|쌍둥이)/.test(q) && /(역할|역|캐스팅|배우|맞는|추천)/.test(q)) {
+    // 임산부·쌍둥이 역할 캐스팅 (임산부 관람 안내와 구분.
+    // "쌍둥이 배우 있어?"처럼 역할 말이 없으면 가족 관계 질문으로 보고 아래 출신·가족 핸들러가 맡습니다)
+    if (/(임산부|쌍둥이)/.test(q) && /(역할|캐스팅|맞는|추천)/.test(q)) {
       const role = /쌍둥이/.test(q) ? '쌍둥이' : '임산부';
       return {text: `${role} 역할만 따로 분류된 배우 정보는 씬업에 없어서, 그 역할에 맞는다고 단정해서 골라드리긴 어려워요. 성별·나이대·분야 같은 조건을 말해주면 그 조건으로 배우를 좁혀서 보여드릴게요. 예를 들어 "20대 여자 배우 캐스팅 추천해줘"처럼 말해줘요.`,
         cards: [], chips: ['30대 여자 배우 캐스팅 추천해줘', '신인 배우 추천해줘']};

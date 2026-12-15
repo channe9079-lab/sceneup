@@ -4224,5 +4224,30 @@ window.SCENEUP_SHOW_INFO = {
  },
  "western-story-2022": {
   "gallery": [{"src": "assets/gallery-western-story-2022-1.jpg", "caption": "웨스턴 스토리 공연 사진 — 다이아몬드 살롱 앞 출연진 단체 장면"}, {"src": "assets/gallery-western-story-2022-2.jpg", "caption": "웨스턴 스토리 공연 사진 — 살롱 무대에서 주먹을 치켜든 출연진"}, {"src": "assets/gallery-western-story-2022-3.jpg", "caption": "웨스턴 스토리 공연 사진 — 살롱 안에서 총을 겨누는 대치 장면"}]
+ },
+ "bacon-2025": {
+  "gallery": [{"src": "assets/gallery-bacon-2025-1.jpg", "caption": "베이컨 공연 사진 — 교복 차림의 마크와 대런이 어두운 무대에서 마주 선 장면"}, {"src": "assets/gallery-bacon-2025-2.jpg", "caption": "베이컨 공연 사진 — 거대한 시소 위에서 두 소년이 가까이 마주 보는 장면"}, {"src": "assets/gallery-bacon-2025-3.jpg", "caption": "베이컨 공연 사진 — 시소 양끝에 떨어져 앉은 두 소년의 거리감이 드러나는 장면"}]
+ },
+ "nameless-junhee-2025": {
+  "gallery": [{"src": "assets/gallery-nameless-junhee-2025-1.jpg", "caption": "무명, 준희 공연 사진 — 준희와 동생 연희가 무대에서 손을 잡고 마주 보는 장면"}, {"src": "assets/gallery-nameless-junhee-2025-2.jpg", "caption": "무명, 준희 공연 사진 — 연희가 의자에 앉은 준희를 다독이는 장면"}, {"src": "assets/gallery-nameless-junhee-2025-3.jpg", "caption": "무명, 준희 공연 사진 — 준희와 정우가 함께 문예지를 만들자고 이야기하는 장면"}]
+ },
+ "brokeback-mountain-2026": {
+  "gallery": [{"src": "assets/gallery-brokeback-mountain-2026-1.jpg", "caption": "브로크백 마운틴 공연 사진 — 푸른 밤 텐트 앞 모닥불 곁에 에니스와 잭이 앉은 장면"}, {"src": "assets/gallery-brokeback-mountain-2026-2.jpg", "caption": "브로크백 마운틴 공연 사진 — 붉은 배경 앞에서 에니스와 잭이 어깨를 감싸고 나란히 앉아 웃는 장면"}, {"src": "assets/gallery-brokeback-mountain-2026-3.jpg", "caption": "브로크백 마운틴 공연 사진 — 소파에 누운 알마와 그 곁에 앉은 에니스, 뒤에 선 중년 에니스가 보이는 장면"}]
+ },
+ "long-long-night-2026-dream1": {
+  "gallery": [{"src": "assets/gallery-long-long-night-2026-dream1-1.jpg", "caption": "긴긴밤 공연 사진 — 어린 펭귄이 가방 위에 한 발을 올리고 양팔을 펼쳐 균형을 잡는 장면"}, {"src": "assets/gallery-long-long-night-2026-dream1-2.jpg", "caption": "긴긴밤 공연 사진 — 붉은 조명 아래 치쿠와 윔보가 서 있고 노든과 어린 펭귄이 나란히 앉은 장면"}, {"src": "assets/gallery-long-long-night-2026-dream1-3.jpg", "caption": "긴긴밤 공연 사진 — 노든이 코뿔이 달린 가방 곁에서 푸른 알을 들고 펭귄과 마주 보는 장면"}]
+ },
+ "menopause-2024": {
+  "gallery": [{"src": "assets/gallery-menopause-2024-1.jpg", "caption": "메노포즈 공연 사진 — 푸른 아치형 무대 앞에서 네 여성이 몸을 앞으로 숙인 채 함께 노래하는 장면"}, {"src": "assets/gallery-menopause-2024-2.jpg", "caption": "메노포즈 공연 사진 — 작은 탁자를 사이에 두고 앉은 네 여성이 손거울과 간식을 들고 웃고 놀라는 장면"}, {"src": "assets/gallery-menopause-2024-3.jpg", "caption": "메노포즈 스틸 — 붉은 드레스를 입은 조혜련이 두 손을 모아 박수 치며 환하게 웃는 장면"}]
+ },
+ "the-seagull-2026": {
+  "gallery": [{"src": "assets/gallery-the-seagull-2026-1.jpg", "caption": "갈매기 공연 사진 — 푸른 조명 아래 흰 의자에 둘러앉은 인물들 앞에서 한 남성이 손을 들어 올리고, 2층 발코니에서는 기타 연주자가 보이는 장면"}, {"src": "assets/gallery-the-seagull-2026-2.jpg", "caption": "갈매기 공연 사진 — 흰 옷을 입은 여성을 뒤에서 감싸 안은 남성과 함께 두 사람이 같은 쪽을 바라보며 웃는 장면"}, {"src": "assets/gallery-the-seagull-2026-3.jpg", "caption": "갈매기 공연 사진 — 어두운 무대 한가운데 검은 옷을 입은 남성이 흰 의자와 탁자 곁에 서서 위를 올려다보는 장면"}]
+ } ,
+ "ppallae-2025-uniplex2": {
+  "gallery": [{"src": "assets/gallery-ppallae-2025-uniplex2-1.jpg", "caption": "빨래 공연 사진 — 옥상에서 커다란 이불을 활짝 펼쳐 드는 배우들"}, {"src": "assets/gallery-ppallae-2025-uniplex2-2.jpg", "caption": "빨래 공연 사진 — 우산을 든 인물들이 모인 밤의 골목 무대 전경"}, {"src": "assets/gallery-ppallae-2025-uniplex2-3.jpg", "caption": "빨래 공연 사진 — 빨래를 손에 쥐고 위를 올려다보는 할머니"}]
+ },
+ "sidereus-2026-plus": {
+  "gallery": [{"src": "assets/gallery-sidereus-2026-plus-1.jpg", "caption": "시데레우스 공연 사진 — 푸른 조명 아래 옆모습으로 서서 노래하는 배우"}, {"src": "assets/gallery-sidereus-2026-plus-2.jpg", "caption": "시데레우스 공연 사진 — 별빛 돔 무대 위 원형 무대에 선 배우들"}, {"src": "assets/gallery-sidereus-2026-plus-3.jpg", "caption": "시데레우스 공연 사진 — 별자리 영상이 가득한 무대 한가운데 선 배우"}]
  }
+
 };

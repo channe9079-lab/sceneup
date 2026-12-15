@@ -465,9 +465,15 @@
           return res.data === true;
         }).catch(function (e) { warn('checkDonationAccount', e); return null; });
     },
+    // 정산 계좌 전체 번호(account_number)는 브라우저로 내려보내지 않습니다.
+    // 화면에는 은행명·예금주·등록 여부만 필요하고, 끝자리는 로컬 마스킹
+    // 사본에서만 보여줍니다. 전체 번호는 서버(정산 처리)에만 둡니다.
     listMyDonationAccounts: function (userId) {
       return selectRows(function (c) {
-        return c.from('actor_donation_accounts').select('*')
+        return c.from('actor_donation_accounts').select(
+          'id,actor_application_id,actor_key,owner_user_id,owner_email,'
+          + 'actor_name,bank_name,account_holder,consent_public,is_active,'
+          + 'created_at,updated_at')
           .eq('owner_user_id', userId)
           .order('created_at', { ascending: false });
       }, 'listMyDonationAccounts');
@@ -475,7 +481,8 @@
     upsertDonationAccount: function (row) {
       if (!client) return Promise.resolve(null);
       return Promise.resolve(client.from('actor_donation_accounts')
-        .upsert(row, { onConflict: 'actor_key' }).select().single())
+        .upsert(row, { onConflict: 'actor_key' })
+        .select('id,actor_key,created_at,updated_at').single())
         .then(function (res) {
           if (res.error) { warn('upsertDonationAccount', res.error); return null; }
           return res.data;
@@ -485,25 +492,37 @@
       return deleteRows('actor_donation_accounts', 'id', id, 'deleteDonationAccount');
     },
     insertDonation: function (row) {
-      return insertRow('donations', row, 'insertDonation');
+      // returning 행 전체를 되받지 않습니다(후원자 이메일 등 재노출 방지).
+      return insertRow('donations', row, 'insertDonation', false);
     },
+    // 후원 내역도 화면에 쓰는 컬럼만 받습니다. 보낸/받은 내역에서는
+    // 후원자 이메일을 받지 않고(관리자 목록에서만), 받은 내역에서는
+    // 후원자 회원 id도 받지 않습니다.
     listSentDonations: function (userId) {
       return selectRows(function (c) {
-        return c.from('donations').select('*')
+        return c.from('donations').select(
+          'id,donor_user_id,donor_name,actor_application_id,actor_key,'
+          + 'actor_name,actor_owner_user_id,amount,fee_amount,actor_amount,'
+          + 'message,status,created_at,completed_at')
           .eq('donor_user_id', userId)
           .order('created_at', { ascending: false });
       }, 'listSentDonations');
     },
     listReceivedDonations: function (userId) {
       return selectRows(function (c) {
-        return c.from('donations').select('*')
+        return c.from('donations').select(
+          'id,donor_name,actor_application_id,actor_key,actor_name,'
+          + 'actor_owner_user_id,amount,fee_amount,actor_amount,message,'
+          + 'status,created_at,completed_at')
           .eq('actor_owner_user_id', userId)
           .order('created_at', { ascending: false });
       }, 'listReceivedDonations');
     },
     listAllDonations: function () {
       return selectRows(function (c) {
-        return c.from('donations').select('*')
+        return c.from('donations').select(
+          'id,donor_email,donor_name,actor_key,actor_name,amount,'
+          + 'fee_amount,actor_amount,message,status,created_at,completed_at')
           .order('created_at', { ascending: false });
       }, 'listAllDonations');
     },
