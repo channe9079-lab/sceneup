@@ -4980,3 +4980,48 @@ img{color:transparent}
   .ad-table td:first-child{background:#101014}
   .ad-table thead th:first-child{background:#241a33}
 }
+
+/* ============================================================
+   인쇄 마감 (2026-12-15)
+   인쇄 규칙이 없어서 예매 티켓·여권·약관을 인쇄하면 고정
+   헤더와 AI 버튼이 모든 페이지에 반복해서 찍히고, 고정
+   헤더를 피하려고 준 위쪽 여백(120~150px)이 첫 페이지에
+   큰 빈칸으로 남았습니다. 또 브라우저 기본값은 배경을
+   빼고 인쇄해 밝은 글자가 흰 종이 위에서 사라집니다.
+   화면용 고정 요소는 인쇄에서 숨기고, 티켓·여권·포스터처럼
+   색이 곧 내용인 것만 원래 색 그대로 찍히게 합니다.
+   본문 글자는 종이에서 읽히게 어둡게 바꿉니다.
+   ============================================================ */
+@media print{
+  @page{margin:14mm}
+  /* 고정 요소는 인쇄하면 페이지마다 반복됩니다 */
+  .site-header,#aiFab,#aiPanel,.toast,.notif-banner,
+  .swipe-nav-hint,.genre-row-arrow,.hero-arrow,.hero-dots,
+  .slide-arrow,.overlay{display:none!important}
+  html,body{background:#fff!important}
+  body{color:#1d1d1f;overflow:visible}
+  main{min-height:0}
+  /* 고정 헤더용 위쪽 여백은 종이에서 빈칸일 뿐입니다 */
+  .genre-intro,.actor-stage,.mypage,.register-page,
+  .admin-page,.account-page,.contact-page,.about-page,
+  .upload-page{padding-top:24px;padding-bottom:24px}
+  .wrap{width:100%}
+  /* 밝은 글자·반투명 카드가 흰 종이에서 사라지지 않게 */
+  h1,h2,h3,h4,strong,.lead,.section-sub{color:#1d1d1f}
+  .muted,.show-meta p,.actor-cell .role{color:#515154}
+  .show-card,.actor-cell .ring,.today-item,.genre-tile,
+  .community-card,.panel{border-color:#d2d2d7;background:#fff;
+    box-shadow:none}
+  /* 색이 곧 내용인 티켓·여권·배지·포스터는 원래 색으로 */
+  .boarding-ticket,.passport-book,.passport-page,
+  .rank-badge,.type-badge,.work-badge,.poster,
+  .actor-cell .ring img,.detail-poster-frame{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* 카드·티켓·표 행이 페이지 경계에서 반으로 잘리지 않게 */
+  .show-card,.actor-cell,.today-item,.genre-tile,
+  .boarding-ticket,.passport-book,figure,tr{
+    break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  img{max-width:100%}
+  a{text-decoration:none}
+}
