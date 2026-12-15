@@ -5332,3 +5332,53 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .btn-ghost:disabled:hover{background:rgba(255,255,255,.1)}
 input:not([type=checkbox]):not([type=radio]):not([type=file]):disabled,
 select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
+
+/* ============================================================
+   터치 기기 호버 잔상 마감 (2026-12-16)
+   작품·장르·배우 카드의 호버 떠오름은 터치에서 이미 꺼
+   뒀지만, 버튼·칩·로고·아이콘, 작품 목록 줄, 취향 작품,
+   AI 카드·AI 버튼, 배우 갤러리, 관람 티켓, 소개 가치 카드
+   등은 아직 남아 있었습니다. 터치에서는 탭한 뒤에도 호버
+   상태가 붙어 있어, 누른 버튼이 떠오른 채·그림자가 번진
+   채로 남고 다른 곳을 누르기 전까지 풀리지 않았습니다.
+   남은 호버 이동·그림자·밝기를 터치에서만 되돌립니다.
+   :not(:active)를 붙여 누르는 순간의 눌림 피드백은 그대로
+   살리고, 배경색 변화는 탭 피드백이라 건드리지 않습니다.
+   선택된 장르 타일·배우 카드(.active)의 그림자는 선택
+   표시이므로 제외하고, 히어로·라이트박스 화살표는 가운데
+   정렬용 translateY(-50%)를 유지한 채 확대만 뺍니다.
+   ============================================================ */
+@media(hover:none){
+  .btn:hover:not(:active),.chip:hover:not(:active),
+  .logo:hover,.icon-btn:hover:not(:active),
+  .work-item:hover,.work-item-link:hover,
+  .taste-work:hover,.about-value:hover,
+  .ai-similar-card:hover,.ai-actor-card:hover,
+  .ai-result-card:hover,.ai-follow-chips button:hover,
+  #aiFab:hover:not(:active),
+  .actor-gallery-item:hover,.actor-gallery-item:hover img,
+  .home-type-tile:hover .home-type-arrow{transform:none}
+  .btn-primary:hover:not(:active),
+  .btn-purple:hover:not(:active),
+  .show-card:hover:not(:active),
+  .genre-tile:hover:not(.active),
+  .actor-cell:not(.active):hover .ring,
+  .home-type-tile:hover,.actor-gallery-item:hover{
+    box-shadow:none}
+  .boarding-ticket:hover{transform:none;
+    box-shadow:0 24px 60px rgba(0,0,0,.5),
+      inset 0 1px 0 rgba(255,255,255,.09)}
+  .ticket-story-btn:hover{filter:none}
+  .logo:hover span{text-shadow:none}
+  .main-nav a:hover:not(.active):after{
+    transform:scaleX(0);opacity:0}
+  .home-type-tile:hover::before{opacity:.55}
+  .home-type-tile:hover .home-type-arrow{
+    color:rgba(245,245,247,.55)}
+  .hero-arrow:hover:not(:active),
+  .lightbox-nav:hover:not(:active){
+    transform:translateY(-50%)}
+}
+@media(hover:none) and (max-width:640px){
+  .lightbox-nav:hover:not(:active){transform:none}
+}
