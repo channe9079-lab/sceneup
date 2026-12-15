@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612153100';
+  const SCENEUP_BUILD = '202612153200';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -26262,6 +26262,46 @@ function aiCurrentAnswer(raw, q) {
             ? `대신 ${condLabel} 배우 중에서 보여드릴게요. ${hand}인지는 프로필 사진이나 지원서로 확인해줘요.`
             : `성별이나 나이대를 말해주면 그 조건으로 좁혀드릴게요. 우선 많이 찾는 배우부터 보여드릴게요. ${hand}인지는 프로필 사진이나 지원서로 확인해줘요.`),
         cards: fallbackCards(), chips: ['인기 배우 보여줘', '이번 주말 공연']};
+    }
+
+    // 결혼·미혼·자녀 조건: "결혼한 배우", "미혼 여자 배우", "자녀 있는 배우"
+    // (기존엔 '결혼정보공사' 같은 작품으로 오인하거나 못 찾던 것 수정.
+    //  결혼·자녀 유무는 프로필에 등록돼 있지 않고, 소개 문구의 '결혼'·'아들'·'딸'은
+    //  작품 제목이나 맡은 역할인 경우가 많아서 그걸 근거로 단정하지 않습니다.
+    //  결혼 소재 작품·역할 질문과 특정 배우 지목 질문은 여기서 가로채지 않습니다)
+    const familyAsk = !/(역할|소재|줄거리)/.test(q) && (
+      /미혼|결혼\s*안\s*한|싱글/.test(q) ? '미혼'
+      : /이혼한|이혼했|돌싱|재혼한/.test(q) ? '이혼·재혼'
+      : /자녀\s*(있는|있어|있나요|있나)|아이\s*(있는|있어|있나요)|아빠인|엄마인|부모인/.test(q) ? '자녀'
+      : /결혼한|결혼했|기혼|유부남|유부녀|배우자\s*있는|남편\s*있는|아내\s*있는/.test(q) ? '결혼'
+      : '');
+    if (familyAsk) {
+      const famGender = gender || (/유부녀/.test(q) ? 'female' : /유부남/.test(q) ? 'male' : '');
+      const field = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const famLabel = [ageLabel, famGender === 'female' ? '여자' : famGender === 'male' ? '남자' : '', field]
+        .filter(Boolean).join(' ');
+      aiContext.lastCasting = {gender: famGender, ageMin, ageMax, ageLabel,
+        heightTall: false, heightShort: false, field, hair: ''};
+      aiContext.castingMode = true;
+      const famCards = allActors()
+        .filter(a => (!famGender || a.gender === famGender)
+          && (ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= ageMin && aiActorAge(a) <= ageMax))
+          && (!field || String(a.role || '').includes(field)))
+        .sort(byWorks).slice(0, 3)
+        .map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우'));
+      const reason = familyAsk === '자녀'
+        ? '자녀 유무는 씬업 배우 프로필에 등록돼 있지 않아서, 자녀 있는 배우만 골라드리긴 어려워요. 소개 문구에 아들·딸이 적힌 경우도 작품 제목이나 맡은 역할인 경우가 많아서 그걸로 단정하면 안 돼요.'
+        : familyAsk === '미혼'
+          ? '미혼 여부는 씬업 배우 프로필에 등록돼 있지 않아서, 미혼인 배우만 골라드리긴 어려워요. 소개에 결혼 이야기가 없다고 미혼이라고 볼 수도 없어요.'
+          : familyAsk === '이혼·재혼'
+            ? '이혼·재혼 여부는 씬업 배우 프로필에 등록돼 있지 않아서 단정해서 골라드리긴 어려워요. 소개 문구에 이혼이 적힌 경우도 작품 제목인 경우가 많아요.'
+            : '결혼 여부는 씬업 배우 프로필에 등록돼 있지 않아서, 결혼한 배우만 골라드리긴 어려워요. 소개 문구에 결혼이 적힌 경우도 작품 제목인 경우가 많아서 그걸로 단정하면 안 돼요.';
+      return {text: `${reason} `
+          + (famLabel
+            ? `대신 ${famLabel} 배우 중에서 보여드릴게요.`
+            : '대신 성별이나 나이대를 말해주면 그 조건으로 좁혀드릴게요. 우선 많이 찾는 배우부터 보여드릴게요.'),
+        cards: famCards, chips: ['20대 여자 배우 찾아줘', '인기 배우 보여줘']};
     }
     return null;
   }

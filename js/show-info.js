@@ -4248,6 +4248,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "sidereus-2026-plus": {
   "gallery": [{"src": "assets/gallery-sidereus-2026-plus-1.jpg", "caption": "시데레우스 공연 사진 — 푸른 조명 아래 옆모습으로 서서 노래하는 배우"}, {"src": "assets/gallery-sidereus-2026-plus-2.jpg", "caption": "시데레우스 공연 사진 — 별빛 돔 무대 위 원형 무대에 선 배우들"}, {"src": "assets/gallery-sidereus-2026-plus-3.jpg", "caption": "시데레우스 공연 사진 — 별자리 영상이 가득한 무대 한가운데 선 배우"}]
+ },
+ "chunpungcheo-2026-haneul": {
+  "gallery": [{"src": "assets/gallery-chunpungcheo-2026-haneul-1.jpg", "caption": "춘풍처도 온다 공연 사진 — 부채를 높이 든 춘풍과 추월을 둘러싸고 기생들이 너울을 휘날리며 춤추는 군무 장면"}, {"src": "assets/gallery-chunpungcheo-2026-haneul-2.jpg", "caption": "춘풍처도 온다 공연 사진 — 흰 천이 둘러진 마당 한가운데서 춘풍처가 팔을 치켜들고 춘풍과 마주 서는 장면"}, {"src": "assets/gallery-chunpungcheo-2026-haneul-3.jpg", "caption": "춘풍처도 온다 공연 사진 — 꽃가루가 흩날리는 마당에서 출연진이 두 팔을 들고 관객에게 인사하는 뒤풀이 장면"}]
+ },
+ "broken-numbers-2026": {
+  "gallery": [{"src": "assets/gallery-broken-numbers-2026-1.jpg", "caption": "브로큰 넘버스 공연 사진 — 푸른 조명 아래 다섯 인물이 바닥에 앉거나 서서 같은 곳을 바라보는 장면"}, {"src": "assets/gallery-broken-numbers-2026-2.jpg", "caption": "브로큰 넘버스 공연 사진 — 어두운 무대에서 다섯 인물이 각자 의자 위에 올라 스포트라이트를 받는 장면"}, {"src": "assets/gallery-broken-numbers-2026-3.jpg", "caption": "브로큰 넘버스 공연 사진 — 다섯 인물이 손을 맞잡고 한 줄로 서서 빛을 향해 고개를 드는 장면"}]
+ },
+ "unppal-romance-2021": {
+  "gallery": [{"src": "assets/gallery-unppal-romance-2021-1.jpg", "caption": "운빨로맨스 공연 사진 — 분홍 세트 무대에서 네 배우가 관객에게 인사하는 커튼콜 장면"}, {"src": "assets/gallery-unppal-romance-2021-2.jpg", "caption": "운빨로맨스 공연 사진 — 정장 차림 남자와 노란 스커트 여자가 마주 보는 장면"}, {"src": "assets/gallery-unppal-romance-2021-3.jpg", "caption": "운빨로맨스 공연 사진 — 제목 팻말을 든 배우와 동료들이 커튼콜 포즈를 취하는 장면"}]
+ },
+ "hot-six-2017": {
+  "gallery": [{"src": "assets/gallery-hot-six-2017-1.jpg", "caption": "핫식스 공연 사진 — 밤거리 세트 벤치에 앉아 한 팔을 든 준수와 지연"}, {"src": "assets/gallery-hot-six-2017-2.jpg", "caption": "핫식스 공연 사진 — 벽돌 세트 앞에서 춤추듯 포즈를 취한 멀티 배우"}, {"src": "assets/gallery-hot-six-2017-3.jpg", "caption": "핫식스 공연 사진 — 공연 시작 전 핫식스 로고가 켜진 벽돌 세트 무대와 객석"}]
  }
-
 };
