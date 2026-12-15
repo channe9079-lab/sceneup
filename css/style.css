@@ -4938,3 +4938,45 @@ input::placeholder,textarea::placeholder{color:#86868b;opacity:1}
   background:linear-gradient(160deg,#1a1824,#100f16)}
 /* 깨진 이미지의 alt 글자가 사진 자리에 뜨지 않게 합니다 */
 img{color:transparent}
+
+/* ============================================================
+   가로 표 스크롤 마감 (2026-12-15)
+   관리자·약관·광고 표는 최소 폭이 560~760px이라 모바일·
+   좁은 창에서는 옆으로 밀어 봐야 하는데, 스크롤바를 숨겨
+   둔 탓에 오른쪽에 내용이 더 있는지 알기 어려웠고, 끝까지
+   밀면 뒤 페이지까지 끌려갔습니다. 얇은 스크롤바를 다시
+   보여 주고 넘침은 표 안에서만 멈추게 합니다. 또 옆으로
+   밀면 어느 행인지 알려 주는 첫 열(배우·회원·구분·상품)이
+   사라져, 좁은 화면에서는 첫 열을 왼쪽에 붙여 두고 나머지
+   열만 그 아래로 지나가게 합니다. 붙인 열은 뒤 내용이
+   비치지 않게 불투명하게 칠하고 오른쪽에 옅은 그림자를
+   둬, 밀리는 열과 구분됩니다.
+   ============================================================ */
+.admin-table-wrap,.terms-table-wrap,.about-ads .ad-table-wrap{
+  overscroll-behavior-x:contain;scroll-padding-inline:12px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+.admin-table-wrap::-webkit-scrollbar,
+.terms-table-wrap::-webkit-scrollbar,
+.about-ads .ad-table-wrap::-webkit-scrollbar{display:block;height:6px}
+.admin-table-wrap::-webkit-scrollbar-thumb,
+.terms-table-wrap::-webkit-scrollbar-thumb,
+.about-ads .ad-table-wrap::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.28);border-radius:99px}
+.admin-table-wrap::-webkit-scrollbar-track,
+.terms-table-wrap::-webkit-scrollbar-track,
+.about-ads .ad-table-wrap::-webkit-scrollbar-track{background:transparent}
+@media(max-width:880px){
+  .admin-table th:first-child,.admin-table td:first-child,
+  .terms-table th:first-child,.terms-table td:first-child,
+  .ad-table th:first-child,.ad-table td:first-child{
+    position:sticky;left:0;z-index:2;
+    box-shadow:14px 0 18px -14px rgba(0,0,0,.8),
+      inset -1px 0 rgba(255,255,255,.1)}
+  /* 패널(흰색 5%) 위에 얹힌 표라 그 톤에 맞춘 불투명 배경 */
+  .admin-table th:first-child,.admin-table td:first-child{
+    background:#16161c}
+  .terms-table td:first-child{background:#1d1d21}
+  .terms-table th:first-child{background:#2a2a2f}
+  .ad-table td:first-child{background:#101014}
+  .ad-table thead th:first-child{background:#241a33}
+}
