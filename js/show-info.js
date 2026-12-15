@@ -3003,6 +3003,7 @@ window.SCENEUP_SHOW_INFO = {
   "ticketOpen": "1차 티켓 오픈 2026년 12월 15일(화) 오후 2시 (NOL 티켓·티켓링크)"
  },
  "along-with-gods-underworld-2027": {
+  "gallery": [{"src": "assets/gallery-along-with-gods-underworld-2027-1.jpg", "caption": "붉은 초군문 게이트 아래에서 변호사들과 이름 팻말을 든 고인들이 저승 입구에 모인 장면."}, {"src": "assets/gallery-along-with-gods-underworld-2027-2.jpg", "caption": "붉게 빛나는 무대 바닥 위에 김자홍이 서고, 검을 든 해원맥과 서류를 든 덕춘이 양옆에 선 장면."}, {"src": "assets/gallery-along-with-gods-underworld-2027-3.jpg", "caption": "푸른 조명 아래 원형 무대 안에서 검은 옷의 원귀들이 한데 모여 춤추는 장면."}],
   "ticketOpen": "일반 예매 2026년 12월 15일(화) 오후 2시 (NOL 티켓), 서울예술단 유료회원 선예매 12월 14일 오후 2시~15일 오전 11시"
  },
  "okay-andersen-2025": {
@@ -4040,5 +4041,14 @@ window.SCENEUP_SHOW_INFO = {
  },
  "love-in-the-rain-2025": {
   "gallery": [{"src": "assets/gallery-love-in-the-rain-2025-1.jpg", "caption": "어두운 거실 세트에서 세 인물이 서로 떨어져 선 채 긴장감 있게 마주한 장면."}, {"src": "assets/gallery-love-in-the-rain-2025-2.jpg", "caption": "보랏빛 조명 아래 꽃다발과 모자를 든 세 인물이 신나게 춤추는 장면."}, {"src": "assets/gallery-love-in-the-rain-2025-3.jpg", "caption": "거실 세트에서 두 형제가 팔을 벌린 채 마주 서서 노래하는 장면."}]
+ },
+ "beetlejuice-2021": {
+  "gallery": [{"src": "assets/gallery-beetlejuice-2021-1.jpg", "caption": "보름달과 앙상한 나무를 배경으로 비틀쥬스가 단상 위에 서서 두 팔을 벌리고 장례식 행렬이 둘러선 장면."}, {"src": "assets/gallery-beetlejuice-2021-2.jpg", "caption": "보랏빛 조명의 기울어진 집 세트 앞에서 줄무늬 슈트의 비틀쥬스가 두 팔을 활짝 벌린 장면."}, {"src": "assets/gallery-beetlejuice-2021-3.jpg", "caption": "줄무늬 슈트를 입은 비틀쥬스 앙상블이 보랏빛 무대에서 한데 모여 익살스러운 포즈를 취한 장면."}]
+ },
+ "cabin-2025": {
+  "gallery": [{"src": "assets/gallery-cabin-2025-1.jpg", "caption": "붉은 조명이 번진 오두막 세트 한가운데서 두 남자가 마주 서서 손을 맞잡은 장면."}, {"src": "assets/gallery-cabin-2025-2.jpg", "caption": "흰 셔츠의 남자가 손을 들어 말하고 검은 티셔츠의 남자가 허리에 손을 얹은 채 지켜보는 장면."}, {"src": "assets/gallery-cabin-2025-3.jpg", "caption": "푸른 네온 테두리의 천장 아래 두 남자가 오두막 양쪽에 떨어져 서서 서로를 바라보는 장면."}]
+ },
+ "attorney-woo-2027": {
+  "gallery": [{"src": "assets/gallery-attorney-woo-2027-1.jpg", "caption": "체크 재킷을 입은 우영우가 고개를 살짝 기울인 채 환하게 미소 짓는 장면."}, {"src": "assets/gallery-attorney-woo-2027-2.jpg", "caption": "헤드폰을 쓴 우영우가 나무와 건물 사이 출근길에서 하늘을 올려다보며 웃는 장면."}, {"src": "assets/gallery-attorney-woo-2027-3.jpg", "caption": "사무실 의자에 앉아 두 팔을 벌린 우영우 주변으로 상상 속 고래들이 헤엄치는 장면."}]
  }
 };
