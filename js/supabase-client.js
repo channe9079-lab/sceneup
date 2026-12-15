@@ -425,16 +425,23 @@
 
     /* ---------- 알림 ---------- */
     listMyNotifications: function (userId) {
+      // userId를 PostgREST or 필터 문자열에 넣기 전에 UUID 형태만 허용합니다.
+      // 쉼표·괄호 등이 섞인 값으로 다른 조건을 끼워 넣는 필터 주입을 막습니다.
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(userId || ''))) {
+        return Promise.resolve(null);
+      }
       return selectRows(function (c) {
-        return c.from('notifications').select('*')
+        return c.from('notifications')
+          .select('id,user_id,target,title,body,link,is_read,created_at')
           .or('user_id.eq.' + userId + ',target.eq.all_members,target.eq.all_actors')
-          .order('created_at', { ascending: false });
+          .order('created_at', { ascending: false }).limit(100);
       }, 'listMyNotifications');
     },
     listAllNotifications: function () {
       return selectRows(function (c) {
-        return c.from('notifications').select('*')
-          .order('created_at', { ascending: false });
+        return c.from('notifications')
+          .select('id,user_id,target,title,body,link,is_read,created_at')
+          .order('created_at', { ascending: false }).limit(200);
       }, 'listAllNotifications');
     },
     insertNotification: function (row) {

@@ -3973,5 +3973,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "voice-murderer-2007": {
   "gallery": [{"src": "assets/gallery-voice-murderer-2007-1.jpg", "caption": "한경배와 오지선이 집 전화 수화기에 바짝 다가가 유괴범의 목소리를 듣는 장면."}, {"src": "assets/gallery-voice-murderer-2007-2.jpg", "caption": "한경배가 차량 옆에서 전화 수화기를 들고 긴장한 표정으로 통화하는 장면."}, {"src": "assets/gallery-voice-murderer-2007-3.jpg", "caption": "한경배가 빗속에 홀로 서서 두 손으로 얼굴을 감싸며 절망하는 장면."}]
+ },
+ "housemaid-2010": {
+  "gallery": [{"src": "assets/gallery-housemaid-2010-1.jpg", "caption": "흰 셔츠 차림의 은이가 두 손을 모으고 선 채 나이 든 가정부와 마주한 장면."}, {"src": "assets/gallery-housemaid-2010-2.jpg", "caption": "은이가 인형이 가득한 방에서 붉은 빈백에 앉은 어린 나미 곁에 기대어 잠든 장면."}, {"src": "assets/gallery-housemaid-2010-3.jpg", "caption": "계단 난간을 잡은 젊은 여인과 곁에 선 중년 여인이 같은 방향을 굳은 표정으로 바라보는 장면."}]
+ },
+ "poetry-2010": {
+  "gallery": [{"src": "assets/gallery-poetry-2010-1.jpg", "caption": "미자가 산을 배경으로 바위에 앉아 수첩과 펜을 든 채 하늘을 올려다보는 장면."}, {"src": "assets/gallery-poetry-2010-2.jpg", "caption": "미자가 강의실 책상에 앉아 다른 수강생들과 함께 앞을 바라보며 미소 짓는 장면."}, {"src": "assets/gallery-poetry-2010-3.jpg", "caption": "흰 모자를 쓴 미자가 풀숲에 앉아 작은 책을 펼쳐 읽는 장면."}]
+ },
+ "once-high-school-2004": {
+  "gallery": [{"src": "assets/gallery-once-high-school-2004-1.jpg", "caption": "현수가 쌍절곤을 치켜들고 학생들 앞에 선 장면."}, {"src": "assets/gallery-once-high-school-2004-2.jpg", "caption": "호숫가 풀밭에 앉아 기타를 든 여학생과 현수가 이야기를 나누는 장면."}, {"src": "assets/gallery-once-high-school-2004-3.jpg", "caption": "교복을 입은 학생들이 복도를 가득 메우고 걸어오는 장면."}]
+ },
+ "presidents-barber-2004": {
+  "gallery": [{"src": "assets/gallery-presidents-barber-2004-1.jpg", "caption": "이발사가 이발소에 앉은 손님의 머리를 다듬는 장면."}, {"src": "assets/gallery-presidents-barber-2004-2.jpg", "caption": "이발사가 앉아 있는 남자의 어깨를 솔로 털어주는 장면."}, {"src": "assets/gallery-presidents-barber-2004-3.jpg", "caption": "정장을 입은 이발사가 큰 초상화 앞에 서 있는 장면."}]
  }
 };
