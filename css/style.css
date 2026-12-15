@@ -4792,3 +4792,25 @@ input,select,textarea{
   .result-item:hover,a.cast-card:hover,button.cast-card:hover,
   .venue-map-btn:hover{transform:none}
 }
+
+/* ============================================================
+   가로 스크롤 드래그·초기 위치 마감 (2026-12-15)
+   배우 갤러리 줄에는 scroll-behavior:smooth가 걸려 있는데,
+   마우스 드래그는 pointermove마다 scrollLeft를 직접 지정합니다.
+   지정할 때마다 부드러운 애니메이션이 새로 걸려 손보다 한 박자
+   늦게 따라오는 고무줄 느낌이 났습니다. 끄는 동안만 즉시
+   이동으로 바꿔 손과 1:1로 붙게 하고, 화살표 이동은 JS가
+   behavior:'smooth'를 직접 지정하므로 그대로 부드럽습니다.
+   상단 메뉴도 마찬가지입니다. 페이지가 열릴 때 현재 메뉴를
+   가운데로 맞추는 직접 지정이 smooth에 걸려, 좁은 창에서는
+   메뉴가 로딩 직후 옆으로 미끄러져 보였습니다. 메뉴 줄 자체는
+   즉시 이동으로 두고 화살표 버튼의 smooth 지정만 남깁니다.
+   ============================================================ */
+.actor-gallery-strip.dragging,.work-gallery.dragging,
+.genre-row-track.dragging{scroll-behavior:auto}
+.nav-scroll .main-nav{scroll-behavior:auto}
+/* 지난 가로 스크롤 마감에서 빠진 칩 줄들: 끝에서 뒤 페이지가
+   끌려가지 않게 하고, 키보드로 이동한 칩이 가장자리에
+   딱 붙어 잘려 보이지 않게 안쪽 여백을 둡니다 */
+.community-chips,.segmented{
+  overscroll-behavior-x:contain;scroll-padding-inline:8px}
