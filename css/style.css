@@ -5312,3 +5312,23 @@ html{scrollbar-gutter:stable}
 }
 .community-chips,.admin-tabs{
   overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+
+/* ============================================================
+   비활성 상태 마감 (2026-12-16)
+   신청·저장·인증 중에는 버튼을 disabled로 잠그고, 비밀번호
+   재설정처럼 단계가 끝나기 전 입력 칸도 잠그는데, 비활성
+   모습이 정해진 곳은 인증번호 칸 등 몇 곳뿐이었습니다.
+   나머지는 잠긴 버튼도 평소와 같은 진한 색에 호버하면
+   떠오르고 그림자까지 번져, 눌리는 버튼처럼 보였습니다.
+   잠긴 동안에는 옅어지고 호버·눌림 움직임이 멈추게 해,
+   지금은 누를 수 없다는 것이 한눈에 읽히게 합니다.
+   투명도 전환은 버튼·칩의 기존 전환에 이미 들어 있어
+   잠기고 풀리는 순간도 부드럽게 이어집니다. 숨겨 둔
+   체크박스·라디오·파일 입력은 제외해 드러나지 않게 합니다.
+   ============================================================ */
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled:hover,.btn:disabled:active,
+.chip:disabled:hover{transform:none;box-shadow:none}
+.btn-ghost:disabled:hover{background:rgba(255,255,255,.1)}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):disabled,
+select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
