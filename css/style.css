@@ -4832,3 +4832,19 @@ input,select,textarea{
 .show-meta,.casting-meta,.comment-date,.community-time,
 .inquiry-date,.donation-date,time{
   font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   다크 네이티브 마감 (2026-12-15)
+   화면은 전부 다크인데 브라우저에는 그 사실을 알린 적이 없어,
+   날짜·시간 입력의 달력 아이콘이 어두운 칸 위에 어둡게 뜨고
+   스크롤바·선택 목록 같은 네이티브 부품이 밝은 테마로
+   그려졌습니다. color-scheme으로 다크임을 알려 부품이 화면과
+   같은 톤으로 나오게 합니다. 그때 선택 목록 배경도 어두워지므로,
+   밝은 목록 전제로 검게 칠해 둔 옵션 글자색을 언어 선택과
+   같은 밝은 색으로 맞춥니다. 가로로 돌릴 때 iOS가 본문 글자를
+   제멋대로 키우는 것도 막고, 입력 커서는 브랜드 색으로 둡니다.
+   ============================================================ */
+:root{color-scheme:dark}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+select.field option{background:#17171f;color:#f5f5f7}
+input,textarea{caret-color:var(--purple2)}
