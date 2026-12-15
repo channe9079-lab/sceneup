@@ -4333,5 +4333,17 @@ window.SCENEUP_SHOW_INFO = {
  },
  "gyeongjong-2019": {
   "gallery": [{"src": "assets/gallery-gyeongjong-2019-1.jpg", "caption": "2024년 시즌 캐릭터 사진 — 붉은 곤룡포를 입은 경종 역 주민진"}, {"src": "assets/gallery-gyeongjong-2019-2.jpg", "caption": "2024년 시즌 캐릭터 사진 — 푸른 용포를 입은 연잉군 역 김지온"}, {"src": "assets/gallery-gyeongjong-2019-3.jpg", "caption": "2024년 시즌 캐릭터 사진 — 사초를 앞에 두고 붓을 든 홍수찬 역 강찬"}]
+ },
+ "university-of-laughter-2024": {
+  "gallery": [{"src": "assets/gallery-university-of-laughter-2024-1.jpg", "caption": "2024 세종문화회관 S씨어터 공연, 검열관과 작가의 대립 장면"}, {"src": "assets/gallery-university-of-laughter-2024-2.jpg", "caption": "2024 공연, 희곡 허가를 두고 설득하는 작가와 검열관"}, {"src": "assets/gallery-university-of-laughter-2024-3.jpg", "caption": "2024 공연, 책상 앞에서 대본을 두고 맞서는 두 인물"}]
+ },
+ "via-air-mail-2024": {
+  "gallery": [{"src": "assets/gallery-via-air-mail-2024-1.jpg", "caption": "2020 쇼케이스 공연 사진, 로즈와 파비앙의 장면 (2024 초연 개막 전 기사에 실린 사진)"}, {"src": "assets/gallery-via-air-mail-2024-2.jpg", "caption": "2020 쇼케이스 공연 사진, 항공우편기 무대 전경 (2024 초연 개막 전 기사에 실린 사진)"}, {"src": "assets/gallery-via-air-mail-2024-3.jpg", "caption": "2024 대학로 TOM 1관 초연 무대 전경"}]
+ },
+ "lunatic-2019": {
+  "gallery": [{"src": "assets/gallery-lunatic-2019-1.jpg", "caption": "2019 대학로 문 씨어터 공연, 환자들과 굿닥터의 단체 장면"}, {"src": "assets/gallery-lunatic-2019-2.jpg", "caption": "2018 시즌 공연 사진, 굿닥터와 환자의 포옹 장면"}, {"src": "assets/gallery-lunatic-2019-3.jpg", "caption": "2018 시즌 공연 사진, 고독해가 진단서 팻말을 든 장면"}]
+ },
+ "final-testimony-2022": {
+  "gallery": [{"src": "assets/gallery-final-testimony-2022-1.jpg", "caption": "2019 시즌 공연 사진, 별빛 조명 아래 갈릴레오와 윌리엄이 책을 주고받는 장면 (작품 타이틀 표기 포함)"}, {"src": "assets/gallery-final-testimony-2022-2.jpg", "caption": "2019 시즌 공연 사진, 윌리엄이 갈릴레오를 안아주는 장면 (작품 타이틀 표기 포함)"}, {"src": "assets/gallery-final-testimony-2022-3.jpg", "caption": "2019 시즌 공연 사진, 장난감 말을 탄 갈릴레오와 윌리엄 (작품 타이틀 표기 포함)"}]
  }
 };
