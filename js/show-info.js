@@ -11224,5 +11224,37 @@ window.SCENEUP_SHOW_INFO = {
  },
  "flirting-2026": {
   "gallery": [{"caption": "사무실 책상에서 키보드를 치는 남성을 맞은편 여성이 두 손을 모으고 미소 지으며 바라보는 장면이에요.", "src": "assets/gallery-flirting-2026-1.jpg"}, {"caption": "KMS 프로덕션 사무실에서 네 인물이 서로를 가리키고 책상에 기대며 소동을 벌이는 장면이에요.", "src": "assets/gallery-flirting-2026-2.jpg"}, {"caption": "붉은 포장마차 같은 공간의 테이블에 둘러앉은 네 사람이 웃으며 잔을 부딪치는 장면이에요.", "src": "assets/gallery-flirting-2026-3.jpg"}]
+ },
+ "shoot-the-crow-2026": {
+  "gallery": [
+   {
+    "caption": "파란 타일 벽과 샤워기가 늘어선 공사 현장 세트에서 세 타일공이 위층에 앉고 한 사람이 아래층 칸막이 너머로 얼굴을 내미는 장면이에요.",
+    "src": "assets/gallery-shoot-the-crow-2026-1.jpg"
+   },
+   {
+    "caption": "작업복 차림의 네 타일공이 양동이와 공구 상자를 사이에 두고 나란히 앉아 웃으며 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-shoot-the-crow-2026-2.jpg"
+   },
+   {
+    "caption": "무대 위 네 타일공이 서로를 손가락질하고 팔을 벌리며 소동을 벌이는 장면이에요.",
+    "src": "assets/gallery-shoot-the-crow-2026-3.jpg"
+   }
+  ]
+ },
+ "trophy-boys-2026": {
+  "gallery": [
+   {
+    "caption": "교복 차림의 네 학생이 메달이 걸린 토론 준비실의 둥근 탁자에 모여 노트북을 들여다보는 장면이에요.",
+    "src": "assets/gallery-trophy-boys-2026-1.jpg"
+   },
+   {
+    "caption": "종이가 공중에 흩날리는 토론 준비실에서 네 학생이 각기 다른 자세로 멈춰 선 장면이에요.",
+    "src": "assets/gallery-trophy-boys-2026-2.jpg"
+   },
+   {
+    "caption": "트로피가 놓인 선반 앞에서 네 학생이 어깨동무를 하고 둥근 탁자 위에 올라 환호하는 장면이에요.",
+    "src": "assets/gallery-trophy-boys-2026-3.jpg"
+   }
+  ]
  }
 };

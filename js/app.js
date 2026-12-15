@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612155500';
+  const SCENEUP_BUILD = '202612155600';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -2299,7 +2299,7 @@
       </div>
       <div class="ticket-body">
         <div class="ticket-main">
-          ${pseudo.poster ? `<img class="ticket-poster" loading="lazy" decoding="async" src="${esc(pseudo.poster)}" alt="">` : `<span class="ticket-poster ticket-poster-empty">${ticketMotifHTML(theme)}</span>`}
+          ${pseudo.poster ? `<img referrerpolicy="no-referrer" class="ticket-poster" loading="lazy" decoding="async" src="${esc(pseudo.poster)}" alt="">` : `<span class="ticket-poster ticket-poster-empty">${ticketMotifHTML(theme)}</span>`}
           <div class="ticket-info">
             <span class="ticket-dest-label">DESTINATION · 공연</span>
             <h3>${esc(title)}</h3>
@@ -3195,7 +3195,7 @@
         .map(w => `${w[0]} ${w[1]}${w[2] ? ` · ${w[2]}` : ''}`).join(' / ');
       return `<label class="actor-claim-card">
         <input type="radio" name="actorClaimPick" value="${esc(actor.id)}">
-        <img src="${esc(actor.image)}" alt="${esc(actor.name)} 프로필 사진" loading="lazy" decoding="async">
+        <img referrerpolicy="no-referrer" src="${esc(actor.image)}" alt="${esc(actor.name)} 프로필 사진" loading="lazy" decoding="async">
         <span class="actor-claim-main">
           <strong>${esc(actor.name)} ${studentBadgeHTML(actor)}
             <span class="badge">${strong ? '정보가 잘 맞아요' : '확인 필요'}</span></strong>
@@ -3537,7 +3537,7 @@
     const popularActors = listedActors().slice(0, 24);
     const actorPickHTML = list => list.map(a => `
       <button type="button" class="taste-actor ${picked.actors.has(a.id) ? 'picked' : ''}" data-taste-actor="${esc(a.id)}" aria-pressed="${picked.actors.has(a.id)}">
-        <img src="${esc(a.image)}" alt="" loading="lazy" decoding="async"><span>${esc(a.name)}</span><i class="taste-check">✓</i>
+        <img referrerpolicy="no-referrer" src="${esc(a.image)}" alt="" loading="lazy" decoding="async"><span>${esc(a.name)}</span><i class="taste-check">✓</i>
       </button>`).join('');
     overlay.innerHTML = `<div class="taste-card">
       ${options.signupStep ? stepIndicatorHTML(3) : ''}
@@ -3589,7 +3589,7 @@
     let tasteWorkShown = 0;
     const workPickHTML = (w, isNew) => `
         <button type="button" class="taste-work ${isNew ? 'taste-work-new ' : ''}${picked.works.has(w.id) ? 'picked' : ''}" data-taste-work="${esc(w.id)}" aria-pressed="${picked.works.has(w.id)}">
-          ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : `<span class="taste-work-fallback" style="${posterStyle(w)}">${esc(w.title)}</span>`}
+          ${w.poster ? `<img referrerpolicy="no-referrer" src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : `<span class="taste-work-fallback" style="${posterStyle(w)}">${esc(w.title)}</span>`}
           <span class="taste-work-title">${esc(w.title)}</span>
           <span class="taste-work-sub">${esc(w.type)} · ${esc(genreById(w.genre).name)}</span>
           <i class="taste-check">✓</i>
@@ -4659,7 +4659,7 @@
   }
   function posterInner(show) {
     const posterSrc = safeImageSrc(show.poster);
-    if (posterSrc) return `<img class="poster-bg" src="${esc(posterSrc)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="poster-main" src="${esc(posterSrc)}" alt="${esc(show.title)} 포스터" loading="lazy" decoding="async">`;
+    if (posterSrc) return `<img referrerpolicy="no-referrer" class="poster-bg" src="${esc(posterSrc)}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img referrerpolicy="no-referrer" class="poster-main" src="${esc(posterSrc)}" alt="${esc(show.title)} 포스터" loading="lazy" decoding="async">`;
     return `<span class="poster-fallback"><span class="poster-type">${esc(show.type)} · ${esc(genreById(show.genre).name)}</span>
       <span class="poster-motif">${esc(show.motif || '✦')}</span>
       <span><span class="poster-title">${esc(show.title)}</span><span class="poster-sub">${esc(show.subtitle || '')}</span></span></span>`;
@@ -4747,7 +4747,7 @@
 
   function avatarHTML(user, className='avatar-dot') {
     if (!user) return `<span class="${className} avatar-up">UP</span>`;
-    return `<span class="${className}">${user.avatar ? `<img class="avatar-img" loading="lazy" decoding="async" src="${esc(user.avatar)}" alt="">` : esc(user.name.slice(0,1))}</span>`;
+    return `<span class="${className}">${user.avatar ? `<img referrerpolicy="no-referrer" class="avatar-img" loading="lazy" decoding="async" src="${esc(user.avatar)}" alt="">` : esc(user.name.slice(0,1))}</span>`;
   }
   function headerHTML() {
     const user = getUser();
@@ -6780,8 +6780,8 @@
     const truncated = shows.length > LIMIT || actors.length > LIMIT;
     box.innerHTML = (shows.length || actors.length) ? [
       `<p class="search-summary">작품 ${shows.length}개 · 배우 ${actors.length}개</p>`,
-      ...shownShows.map(s=>`<button class="result-item" data-result-show="${esc(s.id)}"><span class="result-left">${s.poster?`<img class="r-poster" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<span><strong>${esc(s.title)}</strong><span class="r-sub">${esc(s.type)} · ${esc(s.genreLabel || genreById(s.genre).name)} · ${esc(s.venue||'')}</span></span></span><span class="r-sub">${esc(s.date||'')}</span></button>`),
-      ...shownActors.map(a=>`<button class="result-item" data-result-actor="${esc(a.id)}"><span class="result-left"><img class="r-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><span><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong><span class="r-sub">${studentInfoText(a) ? esc(studentInfoText(a)) + ' · ' : ''}${esc(a.role)}</span></span></span><span class="r-sub">Actors →</span></button>`),
+      ...shownShows.map(s=>`<button class="result-item" data-result-show="${esc(s.id)}"><span class="result-left">${s.poster?`<img referrerpolicy="no-referrer" class="r-poster" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<span><strong>${esc(s.title)}</strong><span class="r-sub">${esc(s.type)} · ${esc(s.genreLabel || genreById(s.genre).name)} · ${esc(s.venue||'')}</span></span></span><span class="r-sub">${esc(s.date||'')}</span></button>`),
+      ...shownActors.map(a=>`<button class="result-item" data-result-actor="${esc(a.id)}"><span class="result-left"><img referrerpolicy="no-referrer" class="r-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><span><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong><span class="r-sub">${studentInfoText(a) ? esc(studentInfoText(a)) + ' · ' : ''}${esc(a.role)}</span></span></span><span class="r-sub">Actors →</span></button>`),
       ...(truncated ? ['<p class="search-more-note">결과가 많아 앞쪽만 보여드려요. 검색어를 조금 더 구체적으로 입력해보세요.</p>'] : [])
     ].join('') : '<div class="empty">검색 결과가 없습니다. 다른 키워드로 검색해보세요.</div>';
     $$('[data-result-show]',box).forEach(btn=>btn.addEventListener('click',()=>{closeOverlays();openShow(btn.dataset.resultShow);}));
@@ -6811,7 +6811,7 @@
     if (!list || !list.length) return '';
     return `<div class="cast-grid">${list.map(c=>{
       const actor = allActors().find(a=>a.name===c.name);
-      const inner = `${actor?`<img src="${esc(actor.image)}" alt="${esc(c.name)}" loading="lazy" decoding="async">`:`<span class="cast-initial">${esc((c.name||'?').slice(0,1))}</span>`}
+      const inner = `${actor?`<img referrerpolicy="no-referrer" src="${esc(actor.image)}" alt="${esc(c.name)}" loading="lazy" decoding="async">`:`<span class="cast-initial">${esc((c.name||'?').slice(0,1))}</span>`}
         <span class="cast-name">${esc(c.name)} ${actor?studentBadgeHTML(actor):''}</span>${c.role?`<span class="cast-role">${esc(c.role)} 역</span>`:''}`;
       // DB에 없는 캐스팅 배우도 죽은 클릭이 없도록 기본 프로필 화면으로 연결합니다.
       return actor
@@ -7394,7 +7394,7 @@
     if (!similar.length) return '';
     return `<div class="ai-similar-grid">${similar.map(({work:w, reason}) => `
       <button class="ai-similar-card" type="button" data-open-work="${esc(w.id)}">
-        ${w.poster ? `<img src="${esc(w.poster)}" alt="${esc(w.title)} 포스터" loading="lazy" decoding="async">` : `<span class="ai-similar-fallback">${esc(w.title.slice(0, 1))}</span>`}
+        ${w.poster ? `<img referrerpolicy="no-referrer" src="${esc(w.poster)}" alt="${esc(w.title)} 포스터" loading="lazy" decoding="async">` : `<span class="ai-similar-fallback">${esc(w.title.slice(0, 1))}</span>`}
         <span class="ai-similar-copy"><strong>${esc(w.title)}</strong>
         <small>${esc(w.type)} · ${esc(w.genreLabel || genreById(w.genre).name)} · ${esc(workStatusLabel(w))}</small>
         <em>${esc(reason)}</em></span>
@@ -7590,7 +7590,7 @@
           // 썸네일 크기를 인라인으로도 고정해 CSS가 늦게/옛 버전으로 와도
           // 포스터 원본 크기가 옆 텍스트를 찌그러뜨리지 않게 합니다.
           const inner = `<span class="work-item-thumb" style="position:relative;flex:none;width:42px;height:60px;max-width:42px;overflow:hidden;border-radius:9px"><span class="year">${esc(year || '')}</span>${poster
-              ? `<img src="${esc(poster)}" alt="" width="42" height="60" loading="lazy" decoding="async" style="width:42px;height:60px;max-width:42px;object-fit:cover;display:block" onerror="this.remove()">` : ''}</span>
+              ? `<img referrerpolicy="no-referrer" src="${esc(poster)}" alt="" width="42" height="60" loading="lazy" decoding="async" style="width:42px;height:60px;max-width:42px;object-fit:cover;display:block" onerror="this.remove()">` : ''}</span>
             <span class="work-item-main" style="flex:1 1 auto;min-width:0"><span class="title">${esc(title)}${poster && year
               ? ` <small class="work-item-year">${esc(year)}</small>` : ''}</span>
             ${part ? `<span class="part">${esc(part)}</span>` : ''}
@@ -7642,7 +7642,7 @@
     const sameWorkHTML = sameWorkActors.length ? `<div class="cast-grid">${sameWorkActors.slice(0, 18).map(({actor, part:role}) => `
       <button class="cast-card" type="button" data-open-actor="${esc(actor.id)}"
         aria-label="${esc(actor.name)} 배우 상세 보기">
-        ${actor.image ? `<img src="${esc(actor.image)}" alt="${esc(actor.name)}" loading="lazy" decoding="async">`
+        ${actor.image ? `<img referrerpolicy="no-referrer" src="${esc(actor.image)}" alt="${esc(actor.name)}" loading="lazy" decoding="async">`
           : `<span class="cast-initial">${esc(String(actor.name || '?').slice(0, 1))}</span>`}
         <span class="cast-name">${esc(actor.name)} ${studentBadgeHTML(actor)}</span>
         ${role ? `<span class="cast-role">${esc(role)} 역</span>` : ''}
@@ -7819,7 +7819,7 @@
     if (!similar.length) return '';
     return `<div class="ai-similar-actors">${similar.map(({actor:a, reason}) => `
       <button class="ai-actor-card" type="button" data-open-actor="${esc(a.id)}">
-        <img src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy" decoding="async">
+        <img referrerpolicy="no-referrer" src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy" decoding="async">
         <strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong>
         <small>${esc(a.role || '')}</small>
         <em>${esc(reason)}</em>
@@ -8032,7 +8032,7 @@
         ${items.map((item, i) => `
           <button type="button" class="actor-gallery-item" role="listitem" data-gallery-index="${i}"
             aria-label="${esc(item.title)} 사진 크게 보기">
-            <img src="${esc(item.src)}" alt="${esc(item.title)}" loading="lazy" decoding="async">
+            <img referrerpolicy="no-referrer" src="${esc(item.src)}" alt="${esc(item.title)}" loading="lazy" decoding="async">
             <span class="actor-gallery-caption">
               ${item.kind ? `<em>${esc(item.kind)}</em>` : ''}
               <strong>${esc(item.title)}</strong>
@@ -8054,7 +8054,7 @@
           <button type="button" class="lightbox-close" aria-label="닫기">×</button>
           <button type="button" class="lightbox-nav lightbox-prev" aria-label="이전 사진">‹</button>
           <figure class="lightbox-figure">
-            <img class="lightbox-img" alt="" decoding="async">
+            <img referrerpolicy="no-referrer" class="lightbox-img" alt="" decoding="async">
             <figcaption class="lightbox-caption"></figcaption>
           </figure>
           <button type="button" class="lightbox-nav lightbox-next" aria-label="다음 사진">›</button>
@@ -8201,16 +8201,16 @@
     if (!style || !hasActorStyle(style)) return '';
     const snsLabels = {instagram:'인스타그램', youtube:'유튜브', tiktok:'틱톡', x:'X', website:'웹사이트'};
     const sns = Object.entries(style.sns).map(([k, url]) =>
-      `<a class="actor-sns-chip" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${snsLabels[k]} ↗</a>`).join('');
+      `<a class="actor-sns-chip" href="${esc(safeExternalUrl(url))}" target="_blank" rel="noopener noreferrer">${snsLabels[k]} ↗</a>`).join('');
     const embed = youtubeEmbedUrl(style.videoUrl);
     return `
       ${sns ? `<div class="actor-sns-row" aria-label="배우 SNS">${sns}</div>` : ''}
       ${style.gallery.length ? `<section class="actor-custom-gallery"><h3>사진 갤러리</h3>
         <div class="actor-custom-gallery-grid">${style.gallery.map((src, i) =>
-          `<button type="button" class="actor-custom-photo" data-custom-photo="${i}" aria-label="갤러리 사진 ${i + 1} 크게 보기"><img src="${esc(src)}" alt="${esc(actor.name)} 갤러리 사진 ${i + 1}" loading="lazy" decoding="async"></button>`).join('')}</div></section>` : ''}
+          `<button type="button" class="actor-custom-photo" data-custom-photo="${i}" aria-label="갤러리 사진 ${i + 1} 크게 보기"><img referrerpolicy="no-referrer" src="${esc(safeImageSrc(src))}" alt="${esc(actor.name)} 갤러리 사진 ${i + 1}" loading="lazy" decoding="async"></button>`).join('')}</div></section>` : ''}
       ${embed ? `<section class="actor-custom-video"><h3>대표 영상</h3>
         <div class="actor-video-frame"><iframe src="${esc(embed)}" title="${esc(actor.name)} 대표 영상" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>`
-        : style.videoUrl ? `<div class="actor-sns-row"><a class="actor-sns-chip" href="${esc(style.videoUrl)}" target="_blank" rel="noopener noreferrer">대표 영상 보기 ↗</a></div>` : ''}`;
+        : style.videoUrl ? `<div class="actor-sns-row"><a class="actor-sns-chip" href="${esc(safeExternalUrl(style.videoUrl))}" target="_blank" rel="noopener noreferrer">대표 영상 보기 ↗</a></div>` : ''}`;
   }
   function applyActorStyleToDetail(actor) {
     const article = $('#actorOverlay .actor-detail-page');
@@ -8286,7 +8286,7 @@
     const galleryBox = panel.querySelector('[data-customize-gallery]');
     const renderGallery = () => {
       galleryBox.innerHTML = gallery.length ? gallery.map((src, i) =>
-        `<span class="actor-customize-thumb"><img src="${esc(src)}" alt="갤러리 사진 ${i + 1}" loading="lazy" decoding="async"><button type="button" data-customize-remove="${i}" aria-label="사진 ${i + 1} 삭제">×</button></span>`).join('')
+        `<span class="actor-customize-thumb"><img referrerpolicy="no-referrer" src="${esc(src)}" alt="갤러리 사진 ${i + 1}" loading="lazy" decoding="async"><button type="button" data-customize-remove="${i}" aria-label="사진 ${i + 1} 삭제">×</button></span>`).join('')
         : '<p class="panel-note">아직 추가한 사진이 없어요.</p>';
       $$('[data-customize-remove]', galleryBox).forEach(btn => btn.addEventListener('click', () => {
         gallery.splice(Number(btn.dataset.customizeRemove), 1); renderGallery();
@@ -8387,7 +8387,7 @@
         <p class="actor-headline" data-actor-headline hidden></p>
         ${mine ? actorCustomizePanelHTML(actor) : ''}
         <div class="actor-card">
-          <div class="actor-photo"><img src="${esc(actor.image)}" alt="${esc(actor.name)}" fetchpriority="high" decoding="async">
+          <div class="actor-photo"><img referrerpolicy="no-referrer" src="${esc(actor.image)}" alt="${esc(actor.name)}" fetchpriority="high" decoding="async">
             <div class="photo-name"><p>${esc(actor.role || '')}${studentBadgeHTML(actor)}</p><h2>${esc(actor.name)}</h2>${studentInfoText(actor) ? `<p class="photo-student-info">${esc(studentInfoText(actor))}</p>` : ''}</div>
           </div>
           <div class="actor-info">
@@ -8579,9 +8579,9 @@
         </span>
       </div>
       <header class="detail-hero">
-        ${show.poster?`<img class="detail-hero-bg" src="${esc(show.poster)}" alt="" aria-hidden="true" decoding="async">`:''}
+        ${show.poster?`<img referrerpolicy="no-referrer" class="detail-hero-bg" src="${esc(show.poster)}" alt="" aria-hidden="true" decoding="async">`:''}
         <div class="detail-hero-inner">
-          <figure class="detail-poster-frame" style="${posterStyle(show)}">${show.poster?`<img src="${esc(show.poster)}" alt="${esc(show.title)} 포스터" fetchpriority="high" decoding="async">`:posterInner(show)}</figure>
+          <figure class="detail-poster-frame" style="${posterStyle(show)}">${show.poster?`<img referrerpolicy="no-referrer" src="${esc(show.poster)}" alt="${esc(show.title)} 포스터" fetchpriority="high" decoding="async">`:posterInner(show)}</figure>
           <div class="detail-hero-copy">
             <p class="eyebrow">${esc(show.type)} · ${esc(show.genreLabel || genreById(show.genre).name)}</p>
             <h2>${esc(show.title)}</h2>
@@ -8608,7 +8608,7 @@
             const src = safeImageSrc(typeof g === 'string' ? g : g.src);
             if (!src) return '';
             const caption = typeof g === 'string' ? '' : (g.caption || '');
-            return `<figure><img src="${esc(src)}" alt="${esc(show.title)} ${show.isMovie ? '영화' : '공연'} 사진" loading="lazy" decoding="async">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
+            return `<figure><img referrerpolicy="no-referrer" src="${esc(src)}" alt="${esc(show.title)} ${show.isMovie ? '영화' : '공연'} 사진" loading="lazy" decoding="async">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
           }).join('');
           return figures ? detailSection(show.isMovie ? '영화 사진' : '공연 사진', `<div class="slide-viewport work-gallery-viewport"><div class="work-gallery" data-no-page-swipe>${figures}</div>${slideArrowsHTML('이전 사진 보기', '다음 사진 보기')}</div>`) : '';
         })()}
@@ -8738,7 +8738,7 @@
     heroSlideIds = ids; heroIndex = 0;
     slidesEl.innerHTML = works.map((w, i) => `
       <article class="hero-slide${i === 0 ? ' active' : ''}" data-hero-slide="${esc(w.id)}" aria-hidden="${i !== 0}">
-        <img class="hero-bg" src="${esc(w.heroImage || w.poster || '')}" alt="${esc(w.title)} 공연 장면" decoding="async"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>
+        <img referrerpolicy="no-referrer" class="hero-bg" src="${esc(w.heroImage || w.poster || '')}" alt="${esc(w.title)} 공연 장면" decoding="async"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>
         <div class="hero-content">
           <span class="hero-badge">${esc(workStatusLabel(w))} · ${esc(genreById(w.genre).name)} ${esc(w.type)}</span>
           <h1>${esc(w.title)}${w.subtitle ? `<small>${esc(String(w.subtitle).toUpperCase())}</small>` : ''}</h1>
@@ -9023,7 +9023,7 @@
         .map(g => ({...g, count: allWorks.filter(w => workHasSubGenre(w, g.id)).length}))
         .filter(g => g.count > 0)
         .sort((a, b) => b.count - a.count).slice(0, 10);
-      chips.innerHTML = DATA.genres.map(g=>`<a class="chip chip-genre" href="genres.html#${g.id}"><img src="assets/genre-${g.id}.jpg" alt="" loading="lazy" decoding="async">${g.name}</a>`).join('')
+      chips.innerHTML = DATA.genres.map(g=>`<a class="chip chip-genre" href="genres.html#${g.id}"><img referrerpolicy="no-referrer" src="assets/genre-${g.id}.jpg" alt="" loading="lazy" decoding="async">${g.name}</a>`).join('')
         + subChips.map(g=>`<a class="chip chip-subgenre" href="genres.html#all/${g.id}">${g.name} <small>${g.count}</small></a>`).join('');
     }
     const recentGrid = $('#recentMusicalGrid');
@@ -9055,7 +9055,7 @@
       MOVIES.filter(m=>movieFilter==='전체' || workStatusLabel(m)===movieFilter), profile, personalized)
       .map(({work, match})=>showCard(work,false,{match})).join('');
     const strip = $('#homeActors');
-    if (strip) strip.innerHTML = listedActors().slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${esc(a.id)}"><span class="strip-photo"><img src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy" decoding="async">${studentBadgeHTML(a)}</span><span>${esc(a.name)}</span><small>${esc(studentInfoText(a) || ((a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:''))}</small></a>`).join('');
+    if (strip) strip.innerHTML = listedActors().slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${esc(a.id)}"><span class="strip-photo"><img referrerpolicy="no-referrer" src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy" decoding="async">${studentBadgeHTML(a)}</span><span>${esc(a.name)}</span><small>${esc(studentInfoText(a) || ((a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:''))}</small></a>`).join('');
     bindShowCards();
     initHomeSectionReveal();
   }
@@ -9070,7 +9070,7 @@
   function renderGenres() {
     $('#genreRail').innerHTML = DATA.genres.map(g=>{
       const count = [...DATA.shows, ...MOVIES].filter(s=>s.genre===g.id).length;
-      return `<button class="genre-tile ${g.id===currentGenre?'active':''}" data-genre="${g.id}" style="--g1:${g.theme}"><img class="genre-tile-img" src="assets/genre-${g.id}.jpg" alt="${g.name} 대표 이미지" loading="lazy" decoding="async"><span>${g.name}</span><small>${count}개의 작품</small></button>`;
+      return `<button class="genre-tile ${g.id===currentGenre?'active':''}" data-genre="${g.id}" style="--g1:${g.theme}"><img referrerpolicy="no-referrer" class="genre-tile-img" src="assets/genre-${g.id}.jpg" alt="${g.name} 대표 이미지" loading="lazy" decoding="async"><span>${g.name}</span><small>${count}개의 작품</small></button>`;
     }).join('');
     $('#genreSide').innerHTML = `<button class="${currentGenre==='all'?'active':''}" data-genre="all">전체 장르</button>`
       + DATA.genres.map(g=>`<button class="${g.id===currentGenre?'active':''}" data-genre="${g.id}">${g.name}</button>`).join('');
@@ -9401,7 +9401,7 @@
   }
   const actorCellHTML = (a, favs, freshIndex) => `
       <button class="actor-cell ${a.id===currentActor?'active':''}${freshIndex===undefined?'':' actor-cell-new'}"${freshIndex===undefined?'':` style="animation-delay:${Math.min(freshIndex,11)*24}ms"`} data-actor="${esc(a.id)}" aria-label="${esc(a.name)} 선택">
-        <span class="ring"><img src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy" decoding="async">${studentBadgeHTML(a)}${favs.includes(a.id)?'<span class="fav-mark">♥</span>':''}</span>
+        <span class="ring"><img referrerpolicy="no-referrer" src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy" decoding="async">${studentBadgeHTML(a)}${favs.includes(a.id)?'<span class="fav-mark">♥</span>':''}</span>
         <span class="name">${esc(a.name)}</span>
         ${studentInfoText(a)?`<span class="student-school">${esc(studentInfoText(a))}</span>`:''}
         <span class="role">${esc((a.works&&a.works.length)?a.works[a.works.length-1][1]+' · '+a.works[a.works.length-1][2]:a.role)}</span>
@@ -10578,10 +10578,10 @@
         ${post.category === 'together' ? `<p class="community-safety" role="note">⚠ ${COMMUNITY_SAFETY_NOTICE}</p>` : ''}
         <div class="community-post-body">${communityBodyHTML(post.body)}</div>
         ${work ? `<button type="button" class="community-linked-card" data-community-work="${esc(work.id)}">
-          ${work.poster ? `<img src="${esc(safeImageSrc(work.poster))}" alt="" loading="lazy" decoding="async">` : ''}
+          ${work.poster ? `<img referrerpolicy="no-referrer" src="${esc(safeImageSrc(work.poster))}" alt="" loading="lazy" decoding="async">` : ''}
           <span><strong>${esc(work.title)}</strong><small>${esc(work.venue || '')} ${esc(work.date || '')}</small></span></button>` : communityTagHTML(post)}
         ${actor ? `<button type="button" class="community-linked-card" data-community-actor="${esc(actor.id)}">
-          ${actor.image ? `<img src="${esc(safeImageSrc(actor.image))}" alt="" loading="lazy" decoding="async">` : ''}
+          ${actor.image ? `<img referrerpolicy="no-referrer" src="${esc(safeImageSrc(actor.image))}" alt="" loading="lazy" decoding="async">` : ''}
           <span><strong>${esc(actor.name)} 배우</strong><small>배우 페이지 보기</small></span></button>` : ''}
         <div class="community-post-actions">
           <button type="button" class="btn ${liked ? 'btn-purple' : 'btn-ghost'}" data-community-like aria-pressed="${liked}">♥ 좋아요 ${Number(post.like_count) || 0}</button>
@@ -10747,11 +10747,24 @@
   function communityTagSearch(input, resultsEl, kind) {
     const q = input.value.trim().toLowerCase();
     if (!q) { resultsEl.innerHTML = ''; return; }
-    const items = kind === 'work'
-      ? [...DATA.shows, ...MOVIES].filter(w => w.title.toLowerCase().includes(q)).slice(0, 6)
-          .map(w => ({id:w.id, label:w.title, sub:`${w.type} · ${w.venue || w.date || ''}`}))
-      : allActors().filter(a => a.name.toLowerCase().includes(q)).slice(0, 6)
-          .map(a => ({id:a.id, label:a.name, sub:'배우'}));
+    // 보여줄 6개를 찾으면 바로 멈춥니다. 글자마다 배우 8천 명·작품 2천여 개를
+    // 끝까지 거르면 입력이 끊겨 보였습니다. 순서·결과는 기존과 같습니다.
+    const items = [];
+    if (kind === 'work') {
+      for (const w of [...DATA.shows, ...MOVIES]) {
+        if (w.title.toLowerCase().includes(q)) {
+          items.push({id:w.id, label:w.title, sub:`${w.type} · ${w.venue || w.date || ''}`});
+          if (items.length >= 6) break;
+        }
+      }
+    } else {
+      for (const a of allActors()) {
+        if (a.name.toLowerCase().includes(q)) {
+          items.push({id:a.id, label:a.name, sub:'배우'});
+          if (items.length >= 6) break;
+        }
+      }
+    }
     resultsEl.innerHTML = items.length
       ? items.map(item => `<button type="button" class="community-tag-result"
           data-community-tag-${kind}="${esc(item.id)}" data-label="${esc(item.label)}">
@@ -11898,11 +11911,20 @@
         if (count) count.textContent = `${bodyInput.value.length} / 3000`;
       });
       const workSearch = $('#communityWorkSearch', form);
-      workSearch?.addEventListener('input', () =>
-        communityTagSearch(workSearch, form.querySelector('[data-community-work-results]'), 'work'));
       const actorSearch = $('#communityActorSearch', form);
-      actorSearch?.addEventListener('input', () =>
-        communityTagSearch(actorSearch, form.querySelector('[data-community-actor-results]'), 'actor'));
+      // 타이핑을 짧게 모아 한 번만 찾습니다(비우면 바로 지움).
+      const bindTagSearch = (input, resultsSel, kind) => {
+        if (!input) return;
+        let timer = null;
+        input.addEventListener('input', () => {
+          clearTimeout(timer);
+          const run = () => communityTagSearch(input, form.querySelector(resultsSel), kind);
+          if (!input.value.trim()) run();
+          else timer = setTimeout(run, 90);
+        });
+      };
+      bindTagSearch(workSearch, '[data-community-work-results]', 'work');
+      bindTagSearch(actorSearch, '[data-community-actor-results]', 'actor');
       $('[data-community-clear-work]', form)?.addEventListener('click', () => {
         communityState.form.work_id = null; communityState.form.work_title = null;
         communityState.form.title = $('#communityTitle', form).value;
@@ -12185,7 +12207,7 @@
       return `<section class="admin-stat-grid">${cards.map(([label,value,sub]) =>
         `<article class="admin-stat-card"><span>${label}</span><strong>${value}</strong><small>${sub}</small></article>`).join('')}</section>
         <section class="panel admin-panel"><div class="panel-head"><h2>최근 검토 대기</h2><button class="btn btn-small btn-purple" data-admin-go="reviews">전체 검토하기</button></div>
-        ${pending.length ? pending.map(a => `<div class="list-item"><div class="list-main"><img class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-pending">검토 중</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a) ? ` · ${esc(studentInfoText(a))}` : ''} · ${esc(a.role || '')} · ${fmtDateTime(a.submittedAt)}</p></div></div><button class="btn btn-small btn-ghost" data-admin-go="reviews">검토</button></div>`).join('')
+        ${pending.length ? pending.map(a => `<div class="list-item"><div class="list-main"><img referrerpolicy="no-referrer" class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-pending">검토 중</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a) ? ` · ${esc(studentInfoText(a))}` : ''} · ${esc(a.role || '')} · ${fmtDateTime(a.submittedAt)}</p></div></div><button class="btn btn-small btn-ghost" data-admin-go="reviews">검토</button></div>`).join('')
           : '<div class="empty-state"><span class="e-icon">✓</span><p>검토 대기 중인 배우 등록 신청이 없습니다.</p></div>'}</section>`;
     }
     if (adminTab === 'reviews') {
@@ -12193,7 +12215,7 @@
       const decided = customActors().filter(a => actorStatus(a) !== 'pending');
       return `<section class="panel admin-panel"><div class="panel-head"><h2>배우 등록 검토</h2><span class="count">대기 ${pending.length}건</span></div>
         ${pending.length ? pending.map(a => `<article class="admin-review-card">
-          <div class="admin-review-main"><img src="${esc(a.image)}" alt="${esc(a.name)} 프로필 사진" loading="lazy" decoding="async">
+          <div class="admin-review-main"><img referrerpolicy="no-referrer" src="${esc(a.image)}" alt="${esc(a.name)} 프로필 사진" loading="lazy" decoding="async">
             <div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-pending">검토 중</span></h3>${actorDetailHTML(a)}</div></div>
           <div class="admin-review-actions">
             <input class="field" data-reject-reason="${esc(a.id)}" type="text" maxlength="200" placeholder="반려할 경우 사유를 입력하세요">
@@ -12204,7 +12226,7 @@
           : '<div class="empty-state"><span class="e-icon">✓</span><p>검토 대기 중인 신청이 없습니다.</p></div>'}
         </section>
         <section class="panel admin-panel"><div class="panel-head"><h2>검토 완료</h2><span class="count">${decided.length}명</span></div>
-        ${decided.length ? decided.map(a => { const st = actorStatus(a); return `<div class="list-item"><div class="list-main"><img class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a) ? ` · ${esc(studentInfoText(a))}` : ''} · ${esc(a.role || '')}${st === 'rejected' && a.rejectionReason ? ` · 반려 사유: ${esc(a.rejectionReason)}` : ''}</p></div></div><span class="list-actions"><button class="btn btn-small btn-ghost" data-admin-edit-actor="${esc(a.id)}">수정</button><button class="btn btn-small btn-danger" data-admin-delete-actor="${esc(a.id)}">삭제</button></span></div>`; }).join('')
+        ${decided.length ? decided.map(a => { const st = actorStatus(a); return `<div class="list-item"><div class="list-main"><img referrerpolicy="no-referrer" class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a) ? ` · ${esc(studentInfoText(a))}` : ''} · ${esc(a.role || '')}${st === 'rejected' && a.rejectionReason ? ` · 반려 사유: ${esc(a.rejectionReason)}` : ''}</p></div></div><span class="list-actions"><button class="btn btn-small btn-ghost" data-admin-edit-actor="${esc(a.id)}">수정</button><button class="btn btn-small btn-danger" data-admin-delete-actor="${esc(a.id)}">삭제</button></span></div>`; }).join('')
           : '<div class="empty-state"><p>아직 검토 완료된 신청이 없습니다.</p></div>'}</section>`;
     }
 
@@ -12216,7 +12238,7 @@
         const st = actorClaimStatusOf(c);
         return `<article class="admin-review-card actor-claim-admin-card">
           <div class="admin-review-main">
-            <img src="${esc(actor?.image || placeholderImage(c.actorName))}" alt="${esc(c.actorName)} 프로필 사진" loading="lazy" decoding="async">
+            <img referrerpolicy="no-referrer" src="${esc(actor?.image || placeholderImage(c.actorName))}" alt="${esc(c.actorName)} 프로필 사진" loading="lazy" decoding="async">
             <div><h3>${esc(c.actorName)} 배우 페이지 연결
               <span class="status-badge status-${st}">${statusLabel(st)}</span></h3>
               <dl class="admin-detail-grid">
@@ -12275,7 +12297,7 @@
         <p class="panel-note">승인된 제작사가 올린 공연은 검토 없이 바로 공개됩니다. 아래 대기 건은 제작사 승인 전이거나 이전에 접수된 공연이에요.${showApplicationsDbState === 'unavailable'
           ? ' 서버 공연 테이블이 아직 준비되지 않아 이 브라우저의 신청만 표시됩니다.' : ''}</p>
         ${pending.length ? pending.map(app => `<article class="admin-review-card">
-          <div class="admin-review-main"><img src="${esc(app.poster || placeholderImage(app.title))}" alt="${esc(app.title)} 포스터" loading="lazy" decoding="async">
+          <div class="admin-review-main"><img referrerpolicy="no-referrer" src="${esc(app.poster || placeholderImage(app.title))}" alt="${esc(app.title)} 포스터" loading="lazy" decoding="async">
             <div><h3>${esc(app.title)} <span class="status-badge status-pending">검토 중</span></h3>
             ${showApplicationDetailHTML(app)}</div></div>
           <div class="admin-review-actions">
@@ -12302,7 +12324,7 @@
         ${editing ? adminActorEditHTML(editing) : ''}
         <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>배우</th><th>구분</th><th>상태</th><th>소속사</th><th>관리</th></tr></thead>
         <tbody>${list.slice(0, 100).map(a => { const st = actorStatus(a); const isCustom = a.source === '등록 신청'; return `<tr>
-          <td><span class="admin-person"><img src="${esc(a.image)}" alt="" loading="lazy" decoding="async"><span><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong><small>${esc(actorTypeLabel(a))}${studentInfoText(a) ? ` · ${esc(studentInfoText(a))}` : ''} · ${esc(a.role || '')}</small></span></span></td>
+          <td><span class="admin-person"><img referrerpolicy="no-referrer" src="${esc(a.image)}" alt="" loading="lazy" decoding="async"><span><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong><small>${esc(actorTypeLabel(a))}${studentInfoText(a) ? ` · ${esc(studentInfoText(a))}` : ''} · ${esc(a.role || '')}</small></span></span></td>
           <td>${a.source}</td><td><span class="status-badge status-${st}">${statusLabel(st)}</span></td><td>${esc(a.agency || '-')}</td>
           <td><span class="list-actions">${st === 'approved' ? `<a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">보기</a>` : ''}${isCustom ? `<button class="btn btn-small btn-purple" data-admin-edit-actor="${esc(a.id)}">수정</button><button class="btn btn-small btn-danger" data-admin-delete-actor="${esc(a.id)}">삭제</button>` : ''}</span></td></tr>`; }).join('')}</tbody></table></div>
         ${list.length > 100 ? `<p class="panel-note">처음 100명만 표시했습니다. 검색어를 입력해 범위를 좁혀주세요.</p>` : ''}
@@ -12322,7 +12344,7 @@
           const favCount = favorites().includes(w.id) ? 1 : 0;
           const resCount = reservations().filter(r => r.showId === w.id).length;
           const reviewCount = reviews().filter(r => r.showId === w.id).length;
-          return `<article class="admin-work-card">${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : '<span class="admin-work-empty">포스터 없음</span>'}
+          return `<article class="admin-work-card">${w.poster ? `<img referrerpolicy="no-referrer" src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : '<span class="admin-work-empty">포스터 없음</span>'}
             <div><span class="badge">${esc(w.type)}</span><h3>${esc(w.title)}</h3><p>${esc(w.venue || '')}<br>${esc(w.date || '')}</p>
             <p class="admin-work-stats">찜 ${favCount} · 예매 ${resCount}건 · 후기 ${reviewCount}개</p>
             <button class="btn btn-small btn-ghost" data-admin-open-work="${esc(w.id)}">상세 보기</button></div></article>`;
@@ -12505,7 +12527,7 @@
     if (adminTab === 'activity') {
       const res = reservations(); const revs = reviews(); const favs = favorites().map(workById).filter(Boolean);
       return `<section class="panel admin-panel"><div class="panel-head"><h2>예매 관리</h2><span class="count">${res.length}건</span></div>
-        ${res.length ? res.map(r => { const w = workById(r.showId); return `<div class="list-item"><div class="list-main">${w?.poster ? `<img class="thumb" loading="lazy" decoding="async" src="${esc(w.poster)}" alt="">` : ''}<div><h3>${esc(w?.title || '작품')}</h3><p>${esc(r.date)} ${esc(r.time || '')} · ${esc(r.qty)}매 · ${esc(r.seat || '')}</p></div></div>
+        ${res.length ? res.map(r => { const w = workById(r.showId); return `<div class="list-item"><div class="list-main">${w?.poster ? `<img referrerpolicy="no-referrer" class="thumb" loading="lazy" decoding="async" src="${esc(w.poster)}" alt="">` : ''}<div><h3>${esc(w?.title || '작품')}</h3><p>${esc(r.date)} ${esc(r.time || '')} · ${esc(r.qty)}매 · ${esc(r.seat || '')}</p></div></div>
           <span class="list-actions"><select class="field admin-status-select" data-reservation-status="${esc(r.id)}">${['예매 완료','관람 완료','취소'].map(st => `<option ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select>
           <button class="btn btn-small btn-danger" data-admin-delete-reservation="${esc(r.id)}">삭제</button></span></div>`; }).join('')
           : '<div class="empty-state"><p>예매 내역이 없습니다.</p></div>'}</section>
@@ -12513,10 +12535,10 @@
         ${revs.length ? revs.map(r => `<div class="list-item"><div><h3>${esc(workById(r.showId)?.title || '작품')}</h3><p>${esc(r.text)}</p><p>${esc(r.date || '')}</p></div><button class="btn btn-small btn-danger" data-admin-delete-review="${esc(r.id)}">후기 삭제</button></div>`).join('')
           : '<div class="empty-state"><p>작성된 후기가 없습니다.</p></div>'}</section>
         <section class="panel admin-panel"><div class="panel-head"><h2>관람 기록 관리</h2><span class="count">${watchedRecords().length}건</span></div>
-        ${watchedRecords().length ? watchedRecords().map(r => { const w = workById(r.workId); return `<div class="list-item"><div class="list-main">${w?.poster ? `<img class="thumb" loading="lazy" decoding="async" src="${esc(w.poster)}" alt="">` : ''}<div><h3>${esc(w?.title || '작품')}</h3><p>${esc(r.date || '')} · ${esc(r.venue || '')} · ${esc(r.seat || '좌석 미입력')}${r.rating ? ` · ★ ${esc(r.rating)}` : ''}</p>${r.comment ? `<p>${esc(r.comment)}</p>` : ''}</div></div><button class="btn btn-small btn-danger" data-admin-delete-watched="${esc(r.id)}">기록 삭제</button></div>`; }).join('')
+        ${watchedRecords().length ? watchedRecords().map(r => { const w = workById(r.workId); return `<div class="list-item"><div class="list-main">${w?.poster ? `<img referrerpolicy="no-referrer" class="thumb" loading="lazy" decoding="async" src="${esc(w.poster)}" alt="">` : ''}<div><h3>${esc(w?.title || '작품')}</h3><p>${esc(r.date || '')} · ${esc(r.venue || '')} · ${esc(r.seat || '좌석 미입력')}${r.rating ? ` · ★ ${esc(r.rating)}` : ''}</p>${r.comment ? `<p>${esc(r.comment)}</p>` : ''}</div></div><button class="btn btn-small btn-danger" data-admin-delete-watched="${esc(r.id)}">기록 삭제</button></div>`; }).join('')
           : '<div class="empty-state"><p>등록된 관람 기록이 없습니다.</p></div>'}</section>
         <section class="panel admin-panel"><div class="panel-head"><h2>찜 현황</h2><span class="count">${favs.length}개</span></div>
-        ${favs.length ? favs.map(w => `<div class="list-item"><div class="list-main">${w.poster ? `<img class="thumb" loading="lazy" decoding="async" src="${esc(w.poster)}" alt="">` : ''}<div><h3>${esc(w.title)}</h3><p>${esc(w.type)} · ${esc(w.venue || '')}</p></div></div><button class="btn btn-small btn-ghost" data-admin-open-work="${esc(w.id)}">보기</button></div>`).join('')
+        ${favs.length ? favs.map(w => `<div class="list-item"><div class="list-main">${w.poster ? `<img referrerpolicy="no-referrer" class="thumb" loading="lazy" decoding="async" src="${esc(w.poster)}" alt="">` : ''}<div><h3>${esc(w.title)}</h3><p>${esc(w.type)} · ${esc(w.venue || '')}</p></div></div><button class="btn btn-small btn-ghost" data-admin-open-work="${esc(w.id)}">보기</button></div>`).join('')
           : '<div class="empty-state"><p>찜한 작품이 없습니다.</p></div>'}</section>`;
     }
     if (!isSuperAdminUser()) {
@@ -14341,7 +14363,7 @@ ${parts}
     let avatarDataUrl = account.avatar || user.avatar || '';
     root.innerHTML = `<div class="account-layout">
       <aside class="panel account-summary">
-        <div class="account-avatar-preview" id="accountAvatarPreview">${avatarDataUrl ? `<img src="${esc(avatarDataUrl)}" alt="프로필 이미지" decoding="async">` : esc(user.name.slice(0,1))}</div>
+        <div class="account-avatar-preview" id="accountAvatarPreview">${avatarDataUrl ? `<img referrerpolicy="no-referrer" src="${esc(avatarDataUrl)}" alt="프로필 이미지" decoding="async">` : esc(user.name.slice(0,1))}</div>
         <h2 id="accountSummaryName">${esc(displayNameOf(account))}</h2><p>${esc(user.email)}</p>
         ${account.region || account.interestTypes.length ? `<p class="account-summary-meta">${esc([account.region, account.interestTypes.join(' · ')].filter(Boolean).join(' · '))}</p>` : ''}
         <label class="btn btn-ghost btn-small" for="accountAvatarInput">프로필 이미지 변경</label>
@@ -14449,7 +14471,7 @@ ${parts}
           canvas.width = 400; canvas.height = 400;
           canvas.getContext('2d').drawImage(img, sx, sy, size, size, 0, 0, 400, 400);
           avatarDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          $('#accountAvatarPreview').innerHTML = `<img src="${esc(avatarDataUrl)}" alt="프로필 이미지" decoding="async">`;
+          $('#accountAvatarPreview').innerHTML = `<img referrerpolicy="no-referrer" src="${esc(avatarDataUrl)}" alt="프로필 이미지" decoding="async">`;
         };
         img.onerror = () => { err.textContent = '사진을 불러오지 못했습니다.'; };
         img.src = reader.result;
@@ -15058,7 +15080,7 @@ ${parts}
         <div class="passport-id-main">
           <div class="passport-id-photo">
             ${account.avatar
-              ? `<img src="${esc(account.avatar)}" alt="" decoding="async">`
+              ? `<img referrerpolicy="no-referrer" src="${esc(account.avatar)}" alt="" decoding="async">`
               : `<span aria-hidden="true">${esc((nickname || 'S').slice(0, 1).toUpperCase())}</span>`}
             <small>PHOTO</small>
           </div>
@@ -15122,7 +15144,7 @@ ${parts}
       </div>
       <div class="ticket-body">
         <div class="ticket-main">
-          ${work.poster ? `<img class="ticket-poster" loading="lazy" decoding="async" src="${esc(work.poster)}" alt="">` : `<span class="ticket-poster ticket-poster-empty">${ticketMotifHTML(theme)}</span>`}
+          ${work.poster ? `<img referrerpolicy="no-referrer" class="ticket-poster" loading="lazy" decoding="async" src="${esc(work.poster)}" alt="">` : `<span class="ticket-poster ticket-poster-empty">${ticketMotifHTML(theme)}</span>`}
           <div class="ticket-info">
             <span class="ticket-dest-label">DESTINATION · 작품</span>
             <h3>${esc(work.title)}</h3>
@@ -15158,13 +15180,23 @@ ${parts}
   const workYearOf = work => work.year
     || (String(work.date || work.releaseDate || '').match(/(\d{4})/) || [])[1] || '';
   const normalizeWorkQuery = q => String(q || '').toLowerCase().replace(/[\s·:：!！?？'"“”‘’()\[\]-]/g, '');
+  // 작품마다 정규화한 제목·검색어를 한 번만 만들어 재사용합니다.
+  // 글자마다 2천여 작품을 다시 정규화하면 입력이 끊겼습니다.
+  const workSearchTextCache = new WeakMap();
   function searchWorks(query, limit = 8) {
     const q = normalizeWorkQuery(query);
     const all = [...DATA.shows, ...MOVIES];
     if (!q) return [...all].sort((a, b) => (a.rank || 999) - (b.rank || 999)).slice(0, limit);
     return all.map(work => {
-      const title = normalizeWorkQuery(work.title);
-      const hay = normalizeWorkQuery(`${work.title} ${work.subtitle || ''} ${work.type} ${genreById(work.genre).name} ${workYearOf(work)}`);
+      let cached = workSearchTextCache.get(work);
+      if (!cached) {
+        cached = {
+          title: normalizeWorkQuery(work.title),
+          hay: normalizeWorkQuery(`${work.title} ${work.subtitle || ''} ${work.type} ${genreById(work.genre).name} ${workYearOf(work)}`)
+        };
+        workSearchTextCache.set(work, cached);
+      }
+      const {title, hay} = cached;
       let score = -1;
       if (title === q) score = 0;
       else if (title.startsWith(q)) score = 1;
@@ -15285,7 +15317,7 @@ ${parts}
         box.querySelector('.work-picker-input').value = parsed.work.title;
         const selected = box.querySelector('.work-picker-selected');
         selected.hidden = false;
-        selected.innerHTML = `${parsed.work.poster ? `<img src="${esc(parsed.work.poster)}" alt="" loading="lazy" decoding="async">` : ''}
+        selected.innerHTML = `${parsed.work.poster ? `<img referrerpolicy="no-referrer" src="${esc(parsed.work.poster)}" alt="" loading="lazy" decoding="async">` : ''}
           <span>${esc(parsed.work.title)}${workYearOf(parsed.work) ? ` (${esc(workYearOf(parsed.work))})` : ''} · ${esc(parsed.work.type)}</span>
           <button type="button" data-work-clear>다시 선택</button>`;
         selected.querySelector('[data-work-clear]').addEventListener('click', () => {
@@ -15372,7 +15404,7 @@ ${parts}
       <input type="hidden" id="${prefix}Work" value="${selectedWork ? esc(selectedWork.id) : ''}">
       <div class="work-picker-list" role="listbox" hidden></div>
       <div class="work-picker-selected"${selectedWork ? '' : ' hidden'}>${selectedWork
-        ? `${selectedWork.poster ? `<img src="${esc(selectedWork.poster)}" alt="" loading="lazy" decoding="async">` : ''}
+        ? `${selectedWork.poster ? `<img referrerpolicy="no-referrer" src="${esc(selectedWork.poster)}" alt="" loading="lazy" decoding="async">` : ''}
         <span>${esc(selectedWork.title)}${workYearOf(selectedWork) ? ` (${esc(workYearOf(selectedWork))})` : ''} · ${esc(selectedWork.type)}</span>
         <button type="button" data-work-clear>다시 선택</button>` : ''}</div>
     </div>`;
@@ -15393,7 +15425,7 @@ ${parts}
       hidden.value = work.id;
       input.value = work.title;
       selected.hidden = false;
-      selected.innerHTML = `${work.poster ? `<img src="${esc(work.poster)}" alt="" loading="lazy" decoding="async">` : ''}
+      selected.innerHTML = `${work.poster ? `<img referrerpolicy="no-referrer" src="${esc(work.poster)}" alt="" loading="lazy" decoding="async">` : ''}
         <span>${esc(work.title)}${workYearOf(work) ? ` (${esc(workYearOf(work))})` : ''} · ${esc(work.type)}</span>
         <button type="button" data-work-clear>다시 선택</button>`;
       selected.querySelector('[data-work-clear]').addEventListener('click', () => {
@@ -15407,7 +15439,7 @@ ${parts}
       const rows = searchWorks(input.value);
       list.innerHTML = rows.length ? rows.map(work => `
         <button type="button" class="work-picker-item" role="option" data-work-pick="${esc(work.id)}">
-          ${work.poster ? `<img src="${esc(work.poster)}" alt="" loading="lazy" decoding="async">`
+          ${work.poster ? `<img referrerpolicy="no-referrer" src="${esc(work.poster)}" alt="" loading="lazy" decoding="async">`
             : '<span class="work-picker-thumb-empty">✦</span>'}
           <span class="work-picker-main"><strong>${esc(work.title)}</strong>
             <small>${esc(work.type)} · ${esc(genreById(work.genre).name)}${workYearOf(work) ? ` · ${esc(workYearOf(work))}년` : ''}${work.venue ? ` · ${esc(work.venue)}` : ''}</small></span>
@@ -15422,12 +15454,15 @@ ${parts}
         if (work) choose(work);
       }));
     };
+    let workSearchTimer = null;
     input.addEventListener('input', () => {
       // 직접 타이핑하면 기존 선택은 해제됩니다. 목록에서 골라야 선택이 확정됩니다.
       if (hidden.value && workById(hidden.value)?.title !== input.value) {
         hidden.value = ''; selected.hidden = true; selected.innerHTML = '';
       }
-      renderList();
+      // 목록 다시 그리기는 타이핑을 짧게 모아 한 번만 합니다.
+      clearTimeout(workSearchTimer);
+      workSearchTimer = setTimeout(renderList, 90);
     });
     input.addEventListener('focus', renderList);
     input.addEventListener('keydown', e => {
@@ -15476,7 +15511,7 @@ ${parts}
     const st = showApplicationStatus(app);
     const poster = app.poster || placeholderImage(app.title || '?');
     return `<article class="producer-show-item">
-      <img src="${esc(poster)}" alt="${esc(app.title)} 포스터" loading="lazy" decoding="async">
+      <img referrerpolicy="no-referrer" src="${esc(poster)}" alt="${esc(app.title)} 포스터" loading="lazy" decoding="async">
       <div class="producer-show-main">
         <div class="producer-show-head"><h3>${esc(app.title)}</h3>
           <span class="status-badge status-${st}">${statusLabel(st)}</span></div>
@@ -15558,7 +15593,7 @@ ${parts}
   function castPickerSelectedHTML() {
     if (!uploadSelectedCast.length) return '<p class="field-hint">아직 선택한 배우가 없습니다. 아래에서 검색해 프로필을 눌러 선택하세요.</p>';
     return uploadSelectedCast.map((c, i) => `<div class="cast-selected-item">
-      ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)} 프로필 사진" loading="lazy" decoding="async">`
+      ${c.image ? `<img referrerpolicy="no-referrer" src="${esc(c.image)}" alt="${esc(c.name)} 프로필 사진" loading="lazy" decoding="async">`
         : `<span class="cast-selected-initial">${esc((c.name || '?').slice(0,1))}</span>`}
       <span class="cast-selected-main"><strong>${esc(c.name)}</strong>
       <small>${esc(c.actorInfo || '직접 입력한 배우')}</small></span>
@@ -15568,14 +15603,26 @@ ${parts}
       <button class="btn btn-small btn-danger" type="button" data-cast-remove="${i}">삭제</button>
     </div>`).join('');
   }
+  // 배우마다 캐스팅 검색어를 한 번만 만들어 재사용하고,
+  // 보여줄 30명을 찾으면 바로 멈춥니다(글자마다 8천 명 전체 검사 방지).
+  const castSearchTextCache = new WeakMap();
   function castPickerResultsHTML(query = '') {
     const q = query.trim().toLowerCase().replace(/\s/g, '');
     const selectedIds = new Set(uploadSelectedCast.map(c => c.actorId).filter(Boolean));
-    const list = allActors().filter(a => {
-      if (!q) return true;
-      return [a.name, a.agency, a.role, a.school, ...(a.works || []).map(w => w[1])]
-        .join(' ').toLowerCase().replace(/\s/g, '').includes(q);
-    }).slice(0, 30);
+    const list = [];
+    for (const a of allActors()) {
+      if (q) {
+        let text = castSearchTextCache.get(a);
+        if (text === undefined) {
+          text = [a.name, a.agency, a.role, a.school, ...(a.works || []).map(w => w[1])]
+            .join(' ').toLowerCase().replace(/\s/g, '');
+          castSearchTextCache.set(a, text);
+        }
+        if (!text.includes(q)) continue;
+      }
+      list.push(a);
+      if (list.length >= 30) break;
+    }
     if (!list.length) return '<p class="field-hint">검색 결과가 없습니다. 아래 직접 입력으로 배우를 추가할 수 있어요.</p>';
     return list.map(a => {
       const info = [actorTypeLabel(a), studentInfoText(a), a.agency, a.birth,
@@ -15583,7 +15630,7 @@ ${parts}
       const selected = selectedIds.has(a.id);
       return `<button type="button" class="cast-picker-item ${selected ? 'selected' : ''}"
         data-cast-pick="${esc(a.id)}" aria-pressed="${selected}">
-        <img src="${esc(a.image)}" alt="${esc(a.name)} 프로필 사진" loading="lazy" decoding="async">
+        <img referrerpolicy="no-referrer" src="${esc(a.image)}" alt="${esc(a.name)} 프로필 사진" loading="lazy" decoding="async">
         <span class="cast-picker-main"><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong>
         <small>${esc(info || a.role || '배우')}</small></span>
         <span class="cast-picker-check">${selected ? '선택됨 ✓' : '선택'}</span>
@@ -15691,7 +15738,7 @@ ${parts}
 
         <h3 class="upload-section-title">포스터</h3>
         <div class="upload-poster-row">
-          <img id="upPosterPreview" class="upload-poster-preview" alt="공연 포스터 미리보기" decoding="async"
+          <img referrerpolicy="no-referrer" id="upPosterPreview" class="upload-poster-preview" alt="공연 포스터 미리보기" decoding="async"
             src="${esc(app.poster || placeholderImage(app.title || '공연'))}">
           <div class="upload-poster-fields">
             <label class="btn btn-purple photo-upload-btn" for="upPosterFile">＋ 포스터 사진 업로드</label>
@@ -15868,8 +15915,13 @@ ${parts}
       }));
     };
     bindCastSelected();
+    let castSearchTimer = null;
     $('#castSearchInput')?.addEventListener('input', e => {
-      $('#castPickerList').innerHTML = castPickerResultsHTML(e.target.value);
+      clearTimeout(castSearchTimer);
+      const value = e.target.value;
+      const run = () => { $('#castPickerList').innerHTML = castPickerResultsHTML(value); };
+      if (!value.trim()) run();
+      else castSearchTimer = setTimeout(run, 90);
     });
     $('#castPickerList')?.addEventListener('click', e => {
       const btn = e.target.closest('[data-cast-pick]'); if (!btn) return;
@@ -16079,7 +16131,7 @@ ${parts}
         <div class="panel-head"><div><p class="eyebrow">My Artist Page</p><h2>내 배우 페이지</h2></div>
         <span class="status-badge status-approved">본인 확인 완료</span></div>
         <div class="list-item my-artist-item"><div class="list-main">
-          <img class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(claimed.image)}" alt="">
+          <img referrerpolicy="no-referrer" class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(claimed.image)}" alt="">
           <div><h3>${esc(claimed.name)} ${studentBadgeHTML(claimed)}</h3>
           <p>${esc([actorTypeLabel(claimed), studentInfoText(claimed), claimed.agency, claimed.role].filter(Boolean).join(' · '))}</p>
           <p>기존 배우 페이지를 넘겨받았어요. 꾸미기와 프로필 수정을 할 수 있습니다.</p></div></div>
@@ -16095,7 +16147,7 @@ ${parts}
         <div class="panel-head"><div><p class="eyebrow">My Artist Page</p><h2>내 배우 페이지</h2></div>
         <span class="status-badge status-pending">본인 확인 검토 중</span></div>
         <div class="list-item my-artist-item"><div class="list-main">
-          <img class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(actor?.image || placeholderImage(myClaim.actorName))}" alt="">
+          <img referrerpolicy="no-referrer" class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(actor?.image || placeholderImage(myClaim.actorName))}" alt="">
           <div><h3>${esc(myClaim.actorName)}</h3>
           <p>관리자 확인 후 이 배우 페이지를 넘겨드립니다. 승인되면 꾸미기와 프로필 수정을 할 수 있어요.</p></div></div>
         </div>
@@ -16158,7 +16210,7 @@ ${parts}
     const externalBookingsHTML = `
         <section class="panel mypage-record-panel" id="externalBookingsPanel"><div class="panel-head"><h2>외부 예매 기록</h2><span class="count">${res.length}건</span></div>
           <p class="panel-note">NOL 등 외부 예매처에서 예매한 기록입니다. 씬업에서 신청한 예약은 마이페이지의 씬업 예매 내역에서 확인하세요.</p>
-          ${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img class="thumb" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<div><span class="badge">${esc(r.status)}</span><h3 style="margin-top:8px">${esc(s?.title||'공연')}</h3><p>${esc(r.date)} ${esc(r.time||'')} · ${esc(r.qty)}매 · ${esc(r.seat)}</p></div></div>${r.status!=='취소'?`<button class="btn btn-small btn-danger" data-cancel-res="${esc(r.id)}">예매 취소</button>`:''}</div>`}).join(''):empty('🎟','외부 예매 기록이 없습니다.','index.html','공연 둘러보기')}
+          ${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img referrerpolicy="no-referrer" class="thumb" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<div><span class="badge">${esc(r.status)}</span><h3 style="margin-top:8px">${esc(s?.title||'공연')}</h3><p>${esc(r.date)} ${esc(r.time||'')} · ${esc(r.qty)}매 · ${esc(r.seat)}</p></div></div>${r.status!=='취소'?`<button class="btn btn-small btn-danger" data-cancel-res="${esc(r.id)}">예매 취소</button>`:''}</div>`}).join(''):empty('🎟','외부 예매 기록이 없습니다.','index.html','공연 둘러보기')}
         </section>`;
     const editingWatchedRecord = watchedRecords().find(r => r.id === editingWatchedId) || null;
     if (editingWatchedId && !editingWatchedRecord) editingWatchedId = '';
@@ -16173,7 +16225,7 @@ ${parts}
             </div>
             <label class="btn btn-purple ticket-ocr-btn" for="ticketPhotoInput">🎟 티켓 사진 올리기</label>
             <input id="ticketPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif" hidden>
-            <img id="ticketPhotoPreview" class="ticket-photo-preview" alt="올린 티켓 사진 미리보기" decoding="async" hidden>
+            <img referrerpolicy="no-referrer" id="ticketPhotoPreview" class="ticket-photo-preview" alt="올린 티켓 사진 미리보기" decoding="async" hidden>
             <p id="ticketOcrStatus" class="ticket-ocr-status" role="status" aria-live="polite" hidden></p>
           </div>
           ${editingWatchedRecord ? `<p class="panel-note watched-edit-note">‘${esc(editingWatchedWork?.title || '작품')}’ 관람 기록을 수정 중이에요. 내용을 바꾸고 관람 기록 수정을 눌러주세요.</p>` : ''}
@@ -16204,7 +16256,7 @@ ${parts}
                 <span>티켓을 선택하면 그 티켓의 스토리 이미지를 저장·공유할 수 있어요.</span></div>
               <div class="story-picker-list" role="radiogroup" aria-label="스토리 이미지로 만들 티켓 선택">
                 ${tickets.map(r => { const w = workById(r.workId); return w ? `<button type="button" role="radio" aria-checked="${r.id === selected.id}" class="story-pick ${r.id === selected.id ? 'active' : ''}" data-story-pick="${esc(r.id)}">
-                  ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : ''}
+                  ${w.poster ? `<img referrerpolicy="no-referrer" src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : ''}
                   <span><strong>${esc(w.title)}</strong><small>${esc(r.date || '')}${r.seat ? ' · ' + esc(r.seat) : ''}</small></span>
                   <i aria-hidden="true">${r.id === selected.id ? '✓' : ''}</i></button>` : ''; }).join('')}
               </div>
@@ -16277,7 +16329,7 @@ ${parts}
       ${myActors.length?`<section class="panel my-artist-panel" id="myArtistPanel">
         <div class="panel-head"><div><p class="eyebrow">My Artist</p><h2>내 배우 프로필</h2></div><span class="count">신청 ${myActors.length}명</span></div>
         <p class="panel-note">배우 등록 신청 상태와 공개 프로필을 관리할 수 있습니다. 승인된 배우의 일반 정보 수정은 즉시 반영되고, 이름·사진 변경은 관리자 재검토 후 공개됩니다.</p>
-        ${myActors.map(a=>{const st=actorStatus(a);return `<div class="my-artist-block"><div class="list-item my-artist-item"><div class="list-main"><img class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a)?` · ${esc(studentInfoText(a))}`:''} · ${esc(a.role||'')}${a.agency?` · ${esc(a.agency)}`:''}</p>${st==='rejected'?`<p class="reject-reason">반려 사유: ${esc(a.rejectionReason||'사유가 입력되지 않았습니다.')}</p>`:''}${st==='pending'?'<p>관리자 검토 후 배우 목록에 공개됩니다.</p>':''}</div></div><span class="list-actions">${st==='approved'?`<a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">공개 프로필 보기</a>`:''}<a class="btn btn-small btn-purple" href="edit-profile.html?id=${encodeURIComponent(a.id)}">${st==='approved'?'프로필 수정':st==='rejected'?'수정 후 다시 제출':'신청 내용 수정'}</a><button class="btn btn-small btn-danger" data-delete-actor="${esc(a.id)}">삭제</button></span></div>${donationAccountFormHTML(a)}</div>`}).join('')}
+        ${myActors.map(a=>{const st=actorStatus(a);return `<div class="my-artist-block"><div class="list-item my-artist-item"><div class="list-main"><img referrerpolicy="no-referrer" class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-${st}">${statusLabel(st)}</span></h3><p>${esc(actorTypeLabel(a))}${studentInfoText(a)?` · ${esc(studentInfoText(a))}`:''} · ${esc(a.role||'')}${a.agency?` · ${esc(a.agency)}`:''}</p>${st==='rejected'?`<p class="reject-reason">반려 사유: ${esc(a.rejectionReason||'사유가 입력되지 않았습니다.')}</p>`:''}${st==='pending'?'<p>관리자 검토 후 배우 목록에 공개됩니다.</p>':''}</div></div><span class="list-actions">${st==='approved'?`<a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">공개 프로필 보기</a>`:''}<a class="btn btn-small btn-purple" href="edit-profile.html?id=${encodeURIComponent(a.id)}">${st==='approved'?'프로필 수정':st==='rejected'?'수정 후 다시 제출':'신청 내용 수정'}</a><button class="btn btn-small btn-danger" data-delete-actor="${esc(a.id)}">삭제</button></span></div>${donationAccountFormHTML(a)}</div>`}).join('')}
         <div class="my-account-row"><p>배우 등록은 회원당 1개만 신청할 수 있어요.</p></div>
       </section>`:''}
 
@@ -16286,7 +16338,7 @@ ${parts}
       <div class="my-layout">
         <div class="my-main-column">
           <section class="panel"><div class="panel-head"><h2>찜한 작품</h2><span class="count">${favShows.length}개</span></div>
-            ${favShows.length?favShows.map(s=>`<div class="list-item"><div class="list-main">${s.poster?`<img class="thumb" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<div><h3>${esc(s.title)}</h3><p>${esc(s.venue||'')} · ${esc(s.date||'')}</p></div></div><button class="btn btn-small btn-ghost" data-open-show="${esc(s.id)}">보기</button></div>`).join(''):empty('♥','아직 찜한 작품이 없습니다.<br>마음에 드는 공연과 영화에 하트를 눌러보세요.','genres.html','작품 둘러보기')}
+            ${favShows.length?favShows.map(s=>`<div class="list-item"><div class="list-main">${s.poster?`<img referrerpolicy="no-referrer" class="thumb" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<div><h3>${esc(s.title)}</h3><p>${esc(s.venue||'')} · ${esc(s.date||'')}</p></div></div><button class="btn btn-small btn-ghost" data-open-show="${esc(s.id)}">보기</button></div>`).join(''):empty('♥','아직 찜한 작품이 없습니다.<br>마음에 드는 공연과 영화에 하트를 눌러보세요.','genres.html','작품 둘러보기')}
           </section>
 
           ${myBookingsPanelHTML()}
@@ -16294,7 +16346,7 @@ ${parts}
 
         <aside class="my-side-column">
           <section class="panel"><div class="panel-head"><h2>최애 배우</h2><span class="count">${favActors.length}명</span></div>
-            ${favActors.length?favActors.map(a=>`<div class="list-item"><div class="list-main"><img class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)}</h3><p>${studentInfoText(a)?`${esc(studentInfoText(a))} · `:''}${esc(a.role)}</p></div></div><a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">보기</a></div>`).join(''):empty('★','아직 등록한 최애 배우가 없습니다.','actors.html','배우 둘러보기')}
+            ${favActors.length?favActors.map(a=>`<div class="list-item"><div class="list-main"><img referrerpolicy="no-referrer" class="thumb actor-thumb" loading="lazy" decoding="async" src="${esc(a.image)}" alt=""><div><h3>${esc(a.name)} ${studentBadgeHTML(a)}</h3><p>${studentInfoText(a)?`${esc(studentInfoText(a))} · `:''}${esc(a.role)}</p></div></div><a class="btn btn-small btn-ghost" href="actors.html#${encodeURIComponent(a.id)}">보기</a></div>`).join(''):empty('★','아직 등록한 최애 배우가 없습니다.','actors.html','배우 둘러보기')}
           </section>
 
           <section class="panel wallet-panel"><div class="panel-head"><h2>포인트 · 쿠폰</h2><span class="count">쿠폰 ${activeCoupons.length}장</span></div>
@@ -16545,7 +16597,7 @@ ${parts}
   };
   function aiWorkCard(w, note) {
     return `<button type="button" class="ai-result-card" data-ai-work="${esc(w.id)}">
-      ${w.poster ? `<img src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : '<span class="ai-result-poster-fallback">✦</span>'}
+      ${w.poster ? `<img referrerpolicy="no-referrer" src="${esc(w.poster)}" alt="" loading="lazy" decoding="async">` : '<span class="ai-result-poster-fallback">✦</span>'}
       <span class="ai-result-main"><strong>${esc(w.title)}</strong>
       <small>${esc(w.type)} · ${esc(genreById(w.genre).name)} · ${esc(workStatusLabel(w))}</small>
       <small>${esc(w.venue || '')}${w.date ? ' · ' + esc(w.date) : (w.releaseDate ? ' · ' + esc(w.releaseDate) + ' 개봉' : '')}</small>
@@ -16553,7 +16605,7 @@ ${parts}
   }
   function aiActorCard(a, note) {
     return `<button type="button" class="ai-result-card" data-ai-actor="${esc(a.id)}">
-      <img class="ai-result-actor-img" src="${esc(a.image)}" alt="" loading="lazy" decoding="async">
+      <img referrerpolicy="no-referrer" class="ai-result-actor-img" src="${esc(a.image)}" alt="" loading="lazy" decoding="async">
       <span class="ai-result-main"><strong>${esc(a.name)} ${studentBadgeHTML(a)}</strong>
       <small>${esc(studentInfoText(a) || a.role || '')}</small>
       ${note ? `<small class="ai-result-note">${esc(note)}</small>` : ''}</span></button>`;
@@ -22493,7 +22545,8 @@ ${parts}
         chips: work ? [`${work.title} 좌석 추천`, `${work.title} 얼마야`] : ['이번 주말 공연']};
     }
     // 작가·극본·작곡 ("레베카 작가 누구야?")
-    if (work && /작가|극본|작곡|(?<!제)작사|대본\s*쓴|원작자/.test(q)) {
+    // 특정 배우를 지목한 질문("조승우 작곡해?")은 앞선 작품 맥락으로 가로채지 않습니다.
+    if (work && !(actor && !works.length) && /작가|극본|작곡|(?<!제)작사|대본\s*쓴|원작자/.test(q)) {
       const extra = SHOW_INFO[work.id] || {};
       const producer = work.producer || extra.producer || '';
       const director = work.director || extra.director || '';
@@ -24776,7 +24829,10 @@ ${parts}
         '발레': /발레/, '무술': /무술|태권도|합기도|복싱|격투/,
         '기타': /기타\s*연주|기타를|기타\s*실력|특기[^.]*기타/,
         '스키': /스키\s*(선수|강사|특기|가능|잘)|특기[^.]*스키/,
-        '그림': /그림\s*(실력|특기|잘)|특기[^.]*그림|화가|미술\s*(전공|과)/
+        '그림': /그림\s*(실력|특기|잘)|특기[^.]*그림|화가|미술\s*(전공|과)/,
+        '작곡': /작곡|싱어송라이터/, '작사': /작사|싱어송라이터/,
+        '안무': /안무/, '연출': /연출/, '극작': /극작|희곡/,
+        '작가': /작가|극작/, '대본': /대본|극작|희곡/
       }[skill] || new RegExp(skill);
       return mention.test(desc);
     };
@@ -24857,7 +24913,7 @@ ${parts}
         cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
     }
     const removeCond = !actors.length && !work
-      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기|경력|연차|외모|머리색|체형)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
+      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기|경력|연차|외모|머리색|체형|창작|작곡|작사|안무|연출|극작|대본)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
     if (removeCond) {
       if (!aiContext.lastCasting) {
         aiContext.lastTopic = 'casting-conditions';
@@ -24873,8 +24929,8 @@ ${parts}
         : target === '머리' ? !!cond.hair
         : ['외모', '머리색', '체형'].includes(target) ? !!cond.appearance
         : target === '경력' || target === '연차' ? !!cond.career
-        : ['노래', '춤', '연기', '특기'].includes(target)
-          ? (target === '특기' ? !!cond.skill : (cond.skill || '').split('+').includes(target))
+        : ['노래', '춤', '연기', '특기', '창작', '작곡', '작사', '안무', '연출', '극작', '대본'].includes(target)
+          ? (target === '특기' || target === '창작' ? !!cond.skill : (cond.skill || '').split('+').includes(target))
         : isFieldTarget ? (target === '분야' ? !!cond.field : cond.field === target)
         : false;
       if (target === '키') {
@@ -24886,9 +24942,9 @@ ${parts}
       else if (target === '머리') cond.hair = '';
       else if (['외모', '머리색', '체형'].includes(target)) cond.appearance = '';
       else if (target === '경력' || target === '연차') cond.career = null;
-      else if (['노래', '춤', '연기', '특기'].includes(target)) {
+      else if (['노래', '춤', '연기', '특기', '창작', '작곡', '작사', '안무', '연출', '극작', '대본'].includes(target)) {
         // 복합 특기("노래+춤")에서는 말한 조건만 빼고 나머지는 유지합니다.
-        cond.skill = target === '특기' ? ''
+        cond.skill = target === '특기' || target === '창작' ? ''
           : (cond.skill || '').split('+').filter(s => s && s !== target).join('+');
       }
       else if (target === '분야' || cond.field === target) cond.field = '';
@@ -25453,12 +25509,21 @@ ${parts}
     //  분야가 끼면 가수 핸들러를 놓치고 인기작으로 흘리던 것 수정.
     //  출신·가족 관계가 따로 분류된 정보가 아니라 소개 문구 언급을 근거로만 제시합니다.
     //  특정 배우를 지목한 질문("조승우 아역 출신이야?")은 여기서 가로채지 않습니다)
+    // 창작 겸업·아역 어순 (2026-12-16 강화): "작곡하는 배우"·"안무 가능한 배우"를
+    // 못 찾고 인기작으로, "연출도 하는 배우"·"극작가 출신 배우"를 작품으로,
+    // "아역 배우 출신"을 못 찾던 것 수정. 창작 가능 여부가 따로 분류된 정보가
+    // 아니라 소개 문구 언급을 근거로만 제시합니다.
     const bgMatch = !namedActorInQ && !work && /배우|사람/.test(q) && (
-      q.match(/(아역|아이돌|가수|개그맨|개그우먼|코미디언|성우|모델|운동선수)\s*(?:출신|겸)/)
+      q.match(/(아역|아이돌|가수|개그맨|개그우먼|코미디언|성우|모델|운동선수|작곡가|작사가|안무가|연출가|극작가|작가|작곡|작사|안무|연출|극작)\s*(?:출신|겸)/)
+      || q.match(/(아역|아이돌|가수|개그맨|개그우먼|코미디언|성우|모델|운동선수)\s*배우\s*(?:출신|겸)/)
+      || q.match(/(작곡|작사|안무|연출|극작|대본|글)(?:도|을|를|이|가)?\s*(?:하는|쓰는|쓸\s*수\s*있는|할\s*수\s*있는|가능한|가능|겸하는|맡는|잘하는)/)
       || q.match(/(쌍둥이|형제|자매|남매|부부|모녀|부녀)\s*(?:배우|있|누구|알려|보여)/));
     if (bgMatch) {
       const family = /쌍둥이|형제|자매|남매|부부|모녀|부녀/.test(bgMatch[1]);
-      const bg = /개그우먼|코미디언/.test(bgMatch[1]) ? '개그맨' : bgMatch[1];
+      const bg = /개그우먼|코미디언/.test(bgMatch[1]) ? '개그맨'
+        : /대본|글/.test(bgMatch[1]) ? '대본'
+        : bgMatch[1].replace(/^(작곡|작사|안무|연출|극작)가$/, '$1');
+      const creative = /^(작곡|작사|안무|연출|극작|작가|대본)$/.test(bg);
       const followUp = /(그\s*중에서|그중에서|그중에|그\s*중에|여기서|이\s*중에서|사람만|배우만)/.test(q)
         && aiContext.lastCasting;
       const prior = followUp ? aiContext.lastCasting : {};
@@ -25502,7 +25567,10 @@ ${parts}
         : ({
           '아역': /아역/, '아이돌': /아이돌/,
           '개그맨': /개그맨|개그우먼|코미디언|개그\s*출신/, '성우': /성우/,
-          '모델': /(?<!롤)모델/, '운동선수': /운동선수|선수\s*출신|국가대표/
+          '모델': /(?<!롤)모델/, '운동선수': /운동선수|선수\s*출신|국가대표/,
+          '작곡': /작곡|싱어송라이터/, '작사': /작사|싱어송라이터/,
+          '안무': /안무/, '연출': /연출/, '극작': /극작|희곡/,
+          '작가': /작가|극작/, '대본': /대본|극작|희곡/
         }[bg] || new RegExp(bg)).test(`${a.desc || ''} ${a.education || ''}`);
       const pool = allActors()
         .filter(a => (!g || a.gender === g)
@@ -25520,7 +25588,9 @@ ${parts}
           ? `배우 가족 관계는 씬업에 따로 분류돼 있지 않아요. 대신 소개 문구에 ${bg} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 가족인지는 프로필로 확인해줘요.`
           : bg === '가수'
             ? `가수·배우로 등록됐거나 소개 문구에 가수 출신·겸업이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 등록된 정보 기준이에요.`
-            : `${bg} 출신만 따로 분류돼 있지는 않지만, 소개 문구에 ${bg} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이에요.`,
+            : creative
+              ? `${bg} 가능 여부가 따로 분류돼 있지는 않지만, 소개 문구에 ${bg} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 가능 여부와 다를 수 있어요.`
+              : `${bg} 출신만 따로 분류돼 있지는 않지만, 소개 문구에 ${bg} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이에요.`,
         cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || '씬업 등록 배우')),
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
       return {text: family
