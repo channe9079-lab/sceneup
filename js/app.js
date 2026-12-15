@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612157300';
+  const SCENEUP_BUILD = '202612157400';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -29,6 +29,12 @@
   const reducedMotionQuery = window.matchMedia
     ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const smoothBehavior = () => reducedMotionQuery?.matches ? 'auto' : 'smooth';
+  // 카드 사진은 lazy 로딩이라 스크롤해 닿는 순간 툭 나타났습니다.
+  // 로딩이 끝난 사진에 표시를 남겨, CSS가 은은한 그라데이션 바탕에서
+  // 부드럽게 떠오르게 합니다. load는 버블링되지 않아 캡처로 받습니다.
+  document.addEventListener('load', e => {
+    if (e.target?.tagName === 'IMG') e.target.classList.add('img-loaded');
+  }, true);
   const money = n => n ? `${Number(n).toLocaleString('ko-KR')}원` : '';
   const genreIndex = new Map((DATA.genres || []).map(g => [g.id, g]));
   const genreById = id => genreIndex.get(id) || DATA.genres[0];
@@ -25208,7 +25214,7 @@ ${parts}
     const castingReply = (cond, intro) => {
       const {pool, total} = castingPool(cond);
       aiContext.lastCasting = cond;
-      if (!pool.length) return {text: `${castingLabels(cond)} 조건에 맞는 배우는 씬업에서 찾지 못했어요. 나이 범위를 넓혀서 말해줘도 돼요.`,
+      if (!pool.length) return {text: `${intro}${castingLabels(cond)} 조건에 맞는 배우는 씬업에서 찾지 못했어요. 나이 범위를 넓히거나 조건 하나를 빼달라고 말해줘도 돼요.`,
         cards: [], chips: ['인기 배우 보여줘', '20대 여자 뮤지컬 배우 찾아줘']};
       const hairNote = (cond.hair
         ? ` 다만 머리 길이는 프로필에 등록돼 있지 않아서, ${cond.hair}인지는 프로필 사진으로 확인해줘요.`
@@ -25223,7 +25229,7 @@ ${parts}
     // 캐스팅 조건 빼기·초기화 후속 질문: "키 조건 빼줘", "나이 조건도 빼고 보여줘",
     // "조건 초기화해줘" (기존엔 못 찾고 인기작으로 흘리거나 이름 비슷한 배우로 오인하던 것 수정)
     if (!actors.length && !work
-        && /(조건.*(초기화|리셋|다\s*빼|전부\s*빼|없애)|처음부터\s*다시\s*(찾|검색|골라))/.test(q)) {
+        && /(조건.*(초기화|리셋|다\s*빼|전부\s*빼|없애)|(?:검색\s*)?조건\s*(?:다\s*)?취소|처음부터\s*다시\s*(찾|검색|골라))/.test(q)) {
       aiContext.lastCasting = null; aiContext.castingMode = false;
       aiContext.lastTopic = 'casting-conditions';
       return {text: '좋아요, 캐스팅 조건을 다 지웠어요. 어떤 배우를 찾고 있어요? 성별, 나이대, 키, 분야(뮤지컬·연극·영화) 중 아는 것만 말해줘도 돼요.',
@@ -25462,6 +25468,86 @@ ${parts}
       const lastCode = toLabel.charCodeAt(toLabel.length - 1) - 0xac00;
       const roParticle = lastCode >= 0 && lastCode % 28 !== 0 && lastCode % 28 !== 8 ? '으로' : '로';
       return castingReply(cond, `좋아요, ${fromLabel} 말고 ${toLabel}${roParticle} 바꿨어요. `);
+    }
+
+    // 캐스팅 맥락 후속 질문: "연극으로 바꿔줘"(말고 없이), "지금 조건 뭐야?",
+    // "다른 사람 보여줘", "그 중에서 키 제일 큰 사람"
+    // (기존엔 분야 교체를 작품 장르 교체로, 조건 확인을 공연 중 작품으로,
+    //  다른 사람을 작품 '사람사이'로 오인해 앞 캐스팅 조건이 끊기던 것 수정.
+    //  저장된 캐스팅 조건이 있을 때만 가로채고, 작품 맥락의 같은 표현은 건드리지 않습니다)
+    if (!actors.length && !work && aiContext.lastCasting) {
+      const plainSwap = q.match(/^(?:그럼|그러면)?\s*(뮤지컬|연극|영화|드라마|여자|남자|여성|남성|(\d)0대)(?:\s*배우)?(?:로|으로)\s*(?:바꿔줘|바꿔|변경해줘|해줘)\s*$/);
+      if (plainSwap) {
+        const cond = {...aiContext.lastCasting};
+        let label = plainSwap[1];
+        if (/뮤지컬|연극|영화|드라마/.test(label)) cond.field = label;
+        else if (/여자|남자|여성|남성/.test(label)) {
+          cond.gender = /여자|여성/.test(label) ? 'female' : 'male';
+          label = cond.gender === 'female' ? '여자' : '남자';
+        } else {
+          const decadeBase = Number(plainSwap[2]) * 10;
+          cond.ageMin = decadeBase; cond.ageMax = decadeBase + 9;
+          cond.ageLabel = `${decadeBase}대`; label = cond.ageLabel;
+        }
+        aiContext.castingMode = true;
+        const lastCode = label.charCodeAt(label.length - 1) - 0xac00;
+        const roParticle = lastCode >= 0 && lastCode % 28 !== 0 && lastCode % 28 !== 8 ? '으로' : '로';
+        return castingReply(cond, `좋아요, ${label}${roParticle} 바꿨어요. 나머지 조건은 그대로예요. `);
+      }
+      if (/^(?:지금|현재|방금|아까\s*말한|내가\s*말한)?\s*(?:캐스팅\s*)?조건(?:이|은)?\s*(?:뭐야|뭐였어|뭐였지|뭐예요|알려줘|정리해줘|보여줘)\s*$/.test(q)) {
+        const cond = aiContext.lastCasting;
+        const {total} = castingPool(cond);
+        aiContext.lastTopic = 'casting-conditions';
+        return {text: `지금 걸린 캐스팅 조건은 ${castingLabels(cond)}예요. 이 조건에 맞는 배우가 ${total}명 있어요. `
+            + '바꾸고 싶은 조건만 말해줘요. 예를 들어 "연극으로 바꿔줘", "키 조건 빼줘"처럼요.',
+          cards: [], chips: ['다른 사람 보여줘', '조건 초기화해줘']};
+      }
+      if (/^(?:그럼|그러면)?\s*다른\s*(?:사람|배우|분)(?:으로)?\s*(?:보여줘|골라줘|추천해줘|해줘)?\s*$/.test(q)) {
+        const cond = aiContext.lastCasting;
+        const {pool, total} = castingPool(cond);
+        const seen = new Set([...(aiContext.castingShownIds || []), ...(aiContext.actorIds || [])]);
+        const fresh = pool.filter(a => !seen.has(a.id));
+        const list = (fresh.length >= 3 ? fresh
+          : [...fresh, ...pool.filter(a => seen.has(a.id))]).slice(0, 3);
+        aiContext.castingShownIds = [...seen, ...list.map(a => a.id)];
+        aiContext.castingMode = true;
+        if (list.length) return {text: fresh.length >= 3
+            ? `같은 조건(${castingLabels(cond)})에서 아직 안 보여드린 배우로 골라봤어요. 조건에 맞는 배우는 ${total}명 있어요.`
+            : `같은 조건(${castingLabels(cond)}) 배우는 ${total}명이라, 보여드렸던 배우까지 포함해서 다시 골라봤어요.`,
+          cards: list.map(a => aiActorCard(a, castingNote(a))),
+          chips: ['다른 사람 보여줘', '지금 조건 뭐야?']};
+        return {text: `${castingLabels(cond)} 배우는 씬업에서 찾지 못했어요. 조건을 조금 넓혀서 말해줘도 돼요.`,
+          cards: [], chips: ['조건 초기화해줘', '인기 배우 보여줘']};
+      }
+      const superMatch = q.match(/^(그럼|그러면|그\s*중에서|그중에서|여기서)?\s*(?:키\s*(?:가\s*)?(?:제일|가장)\s*(큰|작은)|(?:제일|가장)\s*(어린|젊은|나이\s*많은))\s*(사람|배우|분)?(?:으로)?\s*(?:보여줘|골라줘|해줘)?\s*$/);
+      // "키 가장 큰 배우"·"가장 젊은 배우" 같은 전역 최상급 질문은 기존 핸들러가 답하게 두고,
+      // 맥락 표현(그 중에서)이나 "사람"으로 말한 후속 질문만 조건 안에서 답합니다.
+      if (superMatch && (/중에서|여기서/.test(superMatch[1] || '') || /사람|분/.test(superMatch[4] || ''))) {
+        const cond = aiContext.lastCasting;
+        const {pool} = castingPool(cond);
+        const byHeight = !!superMatch[2];
+        const sorted = pool.filter(a => byHeight ? aiActorHeight(a) != null : aiActorAge(a) != null)
+          .sort((x, y) => byHeight
+            ? (superMatch[2] === '큰' ? aiActorHeight(y) - aiActorHeight(x) : aiActorHeight(x) - aiActorHeight(y))
+            : (/어린|젊은/.test(superMatch[3]) ? aiActorAge(x) - aiActorAge(y) : aiActorAge(y) - aiActorAge(x)));
+        const label = byHeight ? `키가 가장 ${superMatch[2]}` : /어린|젊은/.test(superMatch[3]) ? '가장 어린' : '나이 가장 많은';
+        aiContext.castingMode = true;
+        if (sorted.length) return {text: `${castingLabels(cond)} 배우 중 ${byHeight ? '키' : '나이'} 정보가 등록된 ${sorted.length}명 기준으로 ${label} 쪽부터 골라봤어요.`,
+          cards: sorted.slice(0, 3).map(a => aiActorCard(a, castingNote(a))),
+          chips: ['다른 사람 보여줘', '지금 조건 뭐야?']};
+        return {text: `${castingLabels(cond)} 배우 중 ${byHeight ? '키' : '나이'} 정보가 등록된 배우를 찾지 못했어요.`,
+          cards: [], chips: ['다른 사람 보여줘', '인기 배우 보여줘']};
+      }
+    }
+
+    // 걸린 캐스팅 조건이 없을 때의 조건 확인: "지금 조건 뭐야?"를 공연 중 작품으로 오인 방지
+    if (!actors.length && !work && !aiContext.lastCasting
+        && /^(?:지금|현재|방금|아까\s*말한|내가\s*말한)?\s*(?:캐스팅\s*)?조건(?:이|은)?\s*(?:뭐야|뭐였어|뭐였지|뭐예요|알려줘|정리해줘|보여줘)\s*$/.test(q)) {
+      const workParts = aiConditionParts(aiContext.cond || {});
+      if (workParts.length) return {text: `지금 걸린 작품 조건은 ${workParts.join(' + ')}예요. 캐스팅 조건은 따로 걸려 있지 않아요.`,
+        cards: [], chips: ['인기 공연 보여줘', '20대 여자 배우 찾아줘']};
+      return {text: '아직 걸린 캐스팅 조건이 없어요. 어떤 배우를 찾고 있어요? 성별, 나이대, 키, 분야(뮤지컬·연극·영화) 중 아는 것만 말해줘도 돼요.',
+        cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
     }
 
     // 성별·분야만으로 좁히는 후속 질문: "여자만 보여줘", "뮤지컬만으로 좁혀줘"

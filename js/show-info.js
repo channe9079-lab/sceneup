@@ -12628,5 +12628,85 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-time-2026-3.jpg"
    }
   ]
+ },
+ "into-the-woods-2026": {
+  "gallery": [
+   {
+    "caption": "잭과 제빵사 부부가 소 인형 밀키 화이트를 붙잡고 마녀와 마주한 장면이에요.",
+    "src": "assets/gallery-into-the-woods-2026-1.jpg"
+   },
+   {
+    "caption": "두 왕자가 숲속에서 놀란 표정으로 노래하는 장면이에요.",
+    "src": "assets/gallery-into-the-woods-2026-2.jpg"
+   },
+   {
+    "caption": "숲속에 모인 인물들이 쓰러진 할머니를 둘러싸고 바라보는 장면이에요.",
+    "src": "assets/gallery-into-the-woods-2026-3.jpg"
+   }
+  ]
+ },
+ "ticket-number-2026": {
+  "gallery": [
+   {
+    "caption": "2025년 12월 초연 당시 경찰서 세트 앞에서 네 인물이 마주 선 장면이에요.",
+    "src": "assets/gallery-ticket-number-2026-1.jpg"
+   },
+   {
+    "caption": "2025년 12월 초연 당시 노트북 앞 형사와 줄무늬 셔츠 인물이 대치한 장면이에요.",
+    "src": "assets/gallery-ticket-number-2026-2.jpg"
+   },
+   {
+    "caption": "2025년 12월 초연 커튼콜에서 여덟 배우가 경찰서 세트 앞에 나란히 선 장면이에요.",
+    "src": "assets/gallery-ticket-number-2026-3.jpg"
+   }
+  ]
+ },
+ "a-letter-for-you-2026": {
+  "gallery": [
+   {
+    "caption": "책 더미가 쌓인 무대 양쪽에서 세 인물이 손을 들어 올리는 장면이에요.",
+    "src": "assets/gallery-a-letter-for-you-2026-1.jpg"
+   },
+   {
+    "caption": "바구니를 건네는 이와 분홍 우산을 받쳐 든 이가 함께한 장면이에요.",
+    "src": "assets/gallery-a-letter-for-you-2026-2.jpg"
+   },
+   {
+    "caption": "둥근 무대 위에 세 인물이 흩어져 서서 각자의 이야기를 전하는 장면이에요.",
+    "src": "assets/gallery-a-letter-for-you-2026-3.jpg"
+   }
+  ]
+ },
+ "malsukgwa-haemiwa-nun-2026": {
+  "gallery": [
+   {
+    "caption": "식탁 앞에 홀로 선 말숙과 검은 창 너머의 그림자가 겹쳐 보이는 장면이에요.",
+    "src": "assets/gallery-malsukgwa-haemiwa-nun-2026-1.jpg"
+   },
+   {
+    "caption": "별이 뜬 창을 등지고 두 사람이 식탁에서 마주 앉아 밥을 먹는 장면이에요.",
+    "src": "assets/gallery-malsukgwa-haemiwa-nun-2026-2.jpg"
+   },
+   {
+    "caption": "식탁을 사이에 두고 세 사람이 조용히 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-malsukgwa-haemiwa-nun-2026-3.jpg"
+   }
+  ]
+ },
+ "sunny-ten-2025": {
+  "gallery": [
+   {
+    "caption": "노란 맨투맨을 입은 배우가 두 팔을 활짝 펼치며 무대를 채우는 장면이에요.",
+    "src": "assets/gallery-sunny-ten-2025-1.jpg"
+   },
+   {
+    "caption": "2026년 시즌 준호 역 김동한이 첫 공연을 마치고 무대에서 인사하는 장면이에요.",
+    "src": "assets/gallery-sunny-ten-2025-2.jpg"
+   },
+   {
+    "caption": "공연을 마친 배우들이 써니텐 무대 앞에서 다정하게 포즈를 취한 장면이에요.",
+    "src": "assets/gallery-sunny-ten-2025-3.jpg"
+   }
+  ]
  }
 };
