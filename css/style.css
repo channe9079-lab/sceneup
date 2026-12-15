@@ -5042,3 +5042,19 @@ img{color:transparent}
   img{max-width:100%}
   a{text-decoration:none}
 }
+
+/* ============================================================
+   배우 더 보기 이어 붙이기 마감 (2026-12-15)
+   '배우 더 보기'는 이제 이미 그린 카드를 그대로 두고 새
+   48장만 뒤에 붙입니다. 새로 붙은 카드만 살짝 떠오르며
+   나타나게 해, 갑자기 툭 생기는 느낌 없이 어디까지가
+   새 배우인지 눈이 따라갈 수 있게 합니다. 움직임은
+   transform·opacity만 쓰고, 지연은 앞 12장까지만
+   계단식으로 둬 나머지는 함께 나타납니다.
+   ============================================================ */
+@keyframes actorCellIn{from{opacity:0;transform:translate3d(0,14px,0)}
+  to{opacity:1;transform:none}}
+.actor-cell-new{animation:actorCellIn .5s var(--ease-out,ease) both}
+@media (prefers-reduced-motion:reduce){
+  .actor-cell-new{animation:none}
+}
