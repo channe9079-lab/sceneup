@@ -4582,3 +4582,31 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .header-mypage:hover{background:rgba(255,255,255,.09);color:#fff}
 .header-mypage.active{color:#fff;background:rgba(191,90,242,.22)}
 @media(max-width:640px){.header-mypage{padding:0 10px;font-size:13px}}
+
+/* ============================================================
+   스크롤 페인트 비용 절감 (2026-12-15)
+   작품 카드마다 찜 버튼·순위·종류 배지에 backdrop-filter 블러가
+   걸려 있어, 스크롤할 때마다 카드 수만큼 블러를 다시 계산합니다.
+   배지 배경이 이미 진해서 블러를 빼도 읽히는 정도는 그대로입니다.
+   ============================================================ */
+/* 종류 배지: 배경 불투명도 .92라 블러가 사실상 안 보입니다 */
+.type-badge{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* 그리드 전체를 한 레이어로 강제하면 메모리를 많이 쓰고
+   position:fixed 자손의 기준이 바뀌므로 되돌립니다 */
+.show-grid,.genre-grid,.actor-grid{transform:none}
+/* 터치 기기·좁은 화면: 카드 위 유리 블러를 빼고 배경만 살짝 진하게 */
+@media(hover:none),(max-width:880px){
+  .fav-btn,.rank-badge{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .fav-btn{background:rgba(0,0,0,.55)}
+  .rank-badge{background:rgba(0,0,0,.62)}
+  .rank-badge.top{background:#a259e6}
+}
+/* 터치에서 탭한 카드가 떠오른 채 남지 않게 호버 이동만 끕니다 */
+@media(hover:none){
+  .show-card:hover,.genre-tile:hover,.today-item:hover,
+  .home-type-tile:hover{transform:none}
+  .show-card:hover .poster img,.genre-tile:hover .genre-tile-img,
+  .today-main:hover img,.strip-actor:hover img,
+  .actor-cell:hover img,.fav-btn:hover{transform:none}
+  .actor-cell:hover .ring{transform:none}
+}
