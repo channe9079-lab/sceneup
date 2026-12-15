@@ -11880,5 +11880,53 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-zorro-2014-3.jpg"
    }
   ]
+ },
+ "inside-william-2023": {
+  "gallery": [
+   {
+    "caption": "붉은 커튼 앞에서 원고를 치켜든 햄릿과 줄리엣이 마주 선 장면이에요.",
+    "src": "assets/gallery-inside-william-2023-1.jpg"
+   },
+   {
+    "caption": "2021 초연 무대에서 줄리엣과 셰익스피어, 햄릿과 로미오가 책상을 사이에 두고 원고를 읽는 장면이에요.",
+    "src": "assets/gallery-inside-william-2023-2.jpg"
+   },
+   {
+    "caption": "2021 초연 무대에서 망토를 두른 두 인물이 가까이 마주 서서 대화하는 장면이에요.",
+    "src": "assets/gallery-inside-william-2023-3.jpg"
+   }
+  ]
+ },
+ "two-twenty-two-2023": {
+  "gallery": [
+   {
+    "caption": "거실 소파와 현관 사이에서 세 인물이 긴장감 있게 마주 선 장면이에요.",
+    "src": "assets/gallery-two-twenty-two-2023-1.jpg"
+   },
+   {
+    "caption": "식탁에 둘러앉은 네 인물이 어두운 조명 아래 대화를 나누는 장면이에요.",
+    "src": "assets/gallery-two-twenty-two-2023-2.jpg"
+   },
+   {
+    "caption": "소파에 앉아 아기를 안은 여성과 곁의 남성이 서로를 바라보는 장면이에요.",
+    "src": "assets/gallery-two-twenty-two-2023-3.jpg"
+   }
+  ]
+ },
+ "flower-star-2024": {
+  "gallery": [
+   {
+    "caption": "2026 재공연 무대에서 미호가 꽃다발을 들고 비눗방울 사이에서 미소 짓는 장면이에요.",
+    "src": "assets/gallery-flower-star-2024-1.jpg"
+   },
+   {
+    "caption": "2026 재공연 무대에서 푸른 조명 아래 선 인물과 어둠 속 인물이 대비를 이루는 장면이에요.",
+    "src": "assets/gallery-flower-star-2024-2.jpg"
+   },
+   {
+    "caption": "2026 재공연 무대에서 바닥에 마주 앉은 두 인물이 웃으며 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-flower-star-2024-3.jpg"
+   }
+  ]
  }
 };
