@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612154700';
+  const SCENEUP_BUILD = '202612154800';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -9049,13 +9049,27 @@
 
   // 넷플릭스식 장르 행: 분류별 가로 행 + 마우스 드래그(관성)·터치 스와이프.
   // 전체 장르에서는 인기 공연/곧 시작/예매율 영화/장르별 행(행당 30개, 전체 보기로 진입),
-  // 특정 장르·세분 장르에서는 인기/곧 시작 행 + 유형별(뮤지컬·연극·영화) 행에 전부 담습니다.
+  // 특정 장르·세분 장르에서는 인기/곧 시작 행 + 유형별(뮤지컬·연극·영화) 행을 둡니다.
+  // 유형별 행은 작품이 수백 개(드라마 연극만 700개+)라 처음부터 전부 그리면
+  // 카드·이미지·클릭 리스너가 천 장 넘게 생겨 장르 진입과 찜 토글 재렌더가
+  // 끊겼습니다. 48개씩만 그리고 행 끝 '더 보기'로 이어 붙여, 전부 볼 수
+  // 있으면서 첫 화면은 가볍게 유지합니다.
   let genreRowsSignature = '';
+  const GENRE_ROW_PAGE = 48;
+  let genreRowShown = {};
+  let genreRowContext = null;
   function genreRowHTML(row, favSet, views) {
     const title = row.titleParts.map(part => `<span>${esc(part)}</span>`).join(' ');
     const arrow = dir => `<button type="button" class="genre-row-arrow genre-row-${dir < 0 ? 'prev' : 'next'}"
       data-row-scroll="${dir}" aria-label="${dir < 0 ? '이전' : '다음'} 작품 보기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg></button>`;
+    const shown = row.expandable
+      ? Math.min(genreRowShown[row.key] || GENRE_ROW_PAGE, row.items.length)
+      : row.items.length;
+    const remaining = row.items.length - shown;
+    const loadMore = remaining > 0
+      ? `<button type="button" class="genre-row-load-more" data-row-more="${esc(row.key)}" aria-label="${esc(row.titleParts.join(' '))} 작품 ${remaining}개 더 보기"><span class="genre-row-load-more-title">더 보기</span><small>${shown} / ${row.items.length}개</small></button>`
+      : '';
     return `<section class="genre-row" data-genre-row="${esc(row.key)}">
       <div class="genre-row-head"><h3>${title}</h3>${row.copy ? `<span class="genre-row-copy">${esc(row.copy)}</span>` : ''}
         <span class="genre-row-count">${row.total}개의 작품</span>
@@ -9063,7 +9077,7 @@
       </div>
       <div class="genre-row-viewport">
         <div class="genre-row-track" data-no-page-swipe tabindex="0"
-          aria-label="${esc(row.titleParts.join(' '))} 작품 목록, 옆으로 끌어서 넘길 수 있어요">${row.items.map(w => showCard(w, false, {showViews:true, favSet, views})).join('')}</div>
+          aria-label="${esc(row.titleParts.join(' '))} 작품 목록, 옆으로 끌어서 넘길 수 있어요">${row.items.slice(0, shown).map(w => showCard(w, false, {showViews:true, favSet, views})).join('')}${loadMore}</div>
         ${arrow(-1)}${arrow(1)}
       </div>
     </section>`;
@@ -9090,6 +9104,33 @@
         track.scrollBy({left: Number(btn.dataset.rowScroll) * track.clientWidth * 0.85,
           behavior: reduced.matches ? 'auto' : 'smooth'});
       }));
+      // '더 보기': 행 전체를 다시 그리지 않고 새 카드만 버튼 앞에 이어 붙여
+      // 스크롤 위치와 이미 본 카드를 그대로 둡니다.
+      const loadMoreBtn = $('[data-row-more]', track);
+      loadMoreBtn?.addEventListener('click', () => {
+        const row = genreRowContext?.rows.get(loadMoreBtn.dataset.rowMore);
+        if (!row) return;
+        const from = Math.min(genreRowShown[row.key] || GENRE_ROW_PAGE, row.items.length);
+        const to = Math.min(from + GENRE_ROW_PAGE, row.items.length);
+        if (to <= from) { loadMoreBtn.remove(); return; }
+        genreRowShown[row.key] = to;
+        const before = track.querySelectorAll('.show-card').length;
+        loadMoreBtn.insertAdjacentHTML('beforebegin',
+          row.items.slice(from, to).map(w => showCard(w, false,
+            {showViews:true, favSet: genreRowContext.favSet, views: genreRowContext.views})).join(''));
+        bindShowCards(track);
+        $$('.show-card', track).slice(before).forEach((card, i) => {
+          card.classList.add('show-card-new');
+          card.style.animationDelay = `${Math.min(i, 11) * 24}ms`;
+        });
+        if (to >= row.items.length) loadMoreBtn.remove();
+        else {
+          loadMoreBtn.querySelector('small').textContent = `${to} / ${row.items.length}개`;
+          loadMoreBtn.setAttribute('aria-label',
+            `${row.titleParts.join(' ')} 작품 ${row.items.length - to}개 더 보기`);
+        }
+        requestAnimationFrame(syncArrows);
+      });
       // 마우스로 잡아서 끌기 (터치는 기본 가로 스크롤 그대로)
       let down = false, moved = false, startX = 0, startScroll = 0;
       let lastX = 0, lastTime = 0, velocity = 0, inertiaRaf = 0, suppressUntil = 0;
@@ -9183,8 +9224,8 @@
       .sort((a,b) => (startTime(a) || Infinity) - (startTime(b) || Infinity));
     const ROW_LIMIT = 30;
     const rows = [];
-    const pushRow = (key, titleParts, items, total = items.length, moreGenre = '', copy = '') => {
-      if (items.length) rows.push({key, titleParts, items, total, moreGenre, copy});
+    const pushRow = (key, titleParts, items, total = items.length, moreGenre = '', copy = '', expandable = false) => {
+      if (items.length) rows.push({key, titleParts, items, total, moreGenre, copy, expandable});
     };
     if (id === 'all' && !currentSubGenre) {
       const shows = list.filter(w => !w.isMovie);
@@ -9212,10 +9253,12 @@
       pushRow('popular', ['지금 인기 있는', label], byPopularity(list).slice(0, ROW_LIMIT), undefined, '', '순위·예매율 높은 순');
       pushRow('upcoming', ['곧 시작하는', label], upcoming.slice(0, ROW_LIMIT), undefined, '', '시작이 가까운 순');
       ['뮤지컬', '연극', '영화'].forEach(type => {
-        pushRow('type-' + type, [label, type], list.filter(w => w.type === type));
+        pushRow('type-' + type, [label, type], list.filter(w => w.type === type),
+          undefined, '', '', true);
       });
       pushRow('type-etc', [label, '기타 공연'],
-        list.filter(w => !['뮤지컬', '연극', '영화'].includes(w.type)));
+        list.filter(w => !['뮤지컬', '연극', '영화'].includes(w.type)),
+        undefined, '', '', true);
     }
     // 찜 토글 같은 재렌더에서는 행 스크롤 위치를 유지하고, 필터가 바뀌면 처음부터 봅니다.
     const signature = [id, currentSubGenre, genreStatusFilter, genreYearFilter, genreSort].join('|');
@@ -9225,8 +9268,13 @@
         const t = $('.genre-row-track', el);
         if (t) savedScroll[el.dataset.genreRow] = t.scrollLeft;
       });
+    } else {
+      // 장르·필터가 바뀌면 '더 보기'로 펼친 양도 처음부터 봅니다.
+      // 찜 토글 같은 같은 조건 재렌더에서는 펼친 양을 유지합니다.
+      genreRowShown = {};
     }
     genreRowsSignature = signature;
+    genreRowContext = {favSet, views, rows: new Map(rows.map(row => [row.key, row]))};
     grid.innerHTML = rows.map(row => genreRowHTML(row, favSet, views)).join('');
     bindShowCards(grid);
     bindGenreRows(grid);
@@ -24460,6 +24508,26 @@ ${parts}
     else if (/머리\s*(?:가\s*)?(?:짧은|짧고|짧아요)|짧은\s*머리|단발/.test(q)) castCond.hair = '짧은 머리';
     // 특기 조건(노래·춤·영어·피아노 등)도 캐스팅 조건에 저장해 후속 질문에서 지킵니다.
     // 실력 순위가 아니라 프로필·소개 문구 언급 기준입니다.
+    // 지역별 사투리(2026-12-15 22:29 강화): 소개에 "부산 사투리"처럼 직접
+    // 적혔거나, 사투리 언급이 있으면서 출생지가 그 지역으로 등록된 배우만
+    // 근거로 셉니다. 출신 지역만으로 사투리 가능을 단정하지 않습니다.
+    const AI_DIALECT_PLACES = {
+      '경상도': ['경상남도', '경상북도', '부산', '대구', '울산'],
+      '전라도': ['전라남도', '전라북도', '전북', '광주'],
+      '충청도': ['충청남도', '충청북도', '대전', '세종'],
+      '강원도': ['강원'], '제주도': ['제주'],
+      '부산': ['부산'], '대구': ['대구'], '광주': ['광주'], '울산': ['울산'],
+      '평안도': ['평안'], '함경도': ['함경'],
+      '경기도': ['경기', '인천'], '서울': ['서울']
+    };
+    const aiDialectOk = (region, a) => {
+      const desc = String(a.desc || '');
+      if (!/(사투리|방언)/.test(desc)) return false;
+      const places = AI_DIALECT_PLACES[region] || [region];
+      const near = new RegExp(`(${[region, ...places].join('|')}).{0,12}(사투리|방언)`
+        + `|(사투리|방언).{0,12}(${[region, ...places].join('|')})`);
+      return near.test(desc) || places.some(place => String(a.birth || '').includes(place));
+    };
     const aiSkillOk = (skill, a) => {
       if (!skill) return true;
       // 복합 특기("노래+춤")는 두 조건을 모두 만족해야 합니다.
@@ -24469,6 +24537,7 @@ ${parts}
       if (skill === '춤') return /무용|댄서/.test(a.role || '') || /춤|무용|안무|댄스/.test(desc);
       if (skill === '연기') return /연기력|연기파/.test(a.desc || '');
       if (skill === '가수') return /가수/.test(a.role || '') || /가수\s*(출신|겸)|싱어송라이터/.test(a.desc || '');
+      if (skill.endsWith(' 사투리')) return aiDialectOk(skill.replace(/ 사투리$/, ''), a);
       const mention = {
         '아역': /아역/, '아이돌': /아이돌/,
         '개그맨': /개그맨|개그우먼|코미디언|개그\s*출신/, '성우': /성우/,
@@ -24482,6 +24551,7 @@ ${parts}
         '승마': /승마/, '검술': /검술|펜싱|검도/, '요가': /요가|필라테스/,
         '발레': /발레/, '무술': /무술|태권도|합기도|복싱|격투/,
         '기타': /기타\s*연주|기타를|기타\s*실력|특기[^.]*기타/,
+        '스키': /(^|[^니모])스키/,
         '그림': /그림\s*(실력|특기|잘)|특기[^.]*그림|화가|미술\s*(전공|과)/
       }[skill] || new RegExp(skill);
       return mention.test(desc);
@@ -25449,7 +25519,7 @@ ${parts}
         chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
     }
 
-    // 특기·외모 캐스팅 조건: "악기 연주하는 배우", "외국어 되는 배우", "사투리 가능한 배우",
+    // 특기·외모 캐스팅 조건: "악기 연주하는 배우", "외국어 되는 배우", "경상도 사투리 배우",
     // "목소리 낮은 남자 배우", "쌍꺼풀 있는 배우", "운전 가능한 배우", "수영 잘하는 배우",
     // "랩 잘하는 배우", "요리·승마·검술·요가·발레·무술 가능한 배우"
     // (기존엔 여주하·문소리·수영 같은 배우 이름으로 오인하거나 못 찾고 인기작으로 흘리던 것 수정.
@@ -25458,7 +25528,7 @@ ${parts}
     const talentRaw = /배우|남자|여자|사람/.test(q) && (
       /(악기|피아노|바이올린|첼로|플루트|기타|드럼)\s*(잘\s*)?(연주|치는|칠\s*수|칠|켜는|다루는|다룰\s*수|할\s*수|가능|잘하는)/.test(q) ? '악기'
       : /(외국어|영어|일본어|중국어|프랑스어|독일어|스페인어).{0,6}(되는|가능|잘하는|할\s*수|구사)/.test(q) ? '외국어'
-      : /(사투리|방언).{0,6}(가능|되는|잘하는|할\s*수|쓰는)/.test(q) ? '사투리'
+      : /(사투리|방언)/.test(q) ? '사투리'
       : /목소리\s*(낮은|높은|굵은|허스키|중저음|저음|고음)|저음의|중저음의|허스키한/.test(q) ? '목소리'
       : /(운전|면허).{0,6}(가능|되는|잘하는|할\s*수|하는|있는|소지|보유)/.test(q) ? '운전'
       : /수영.{0,6}(가능|되는|잘하는|할\s*수|하는)/.test(q) ? '수영'
@@ -25467,9 +25537,15 @@ ${parts}
       : /승마.{0,6}(가능|되는|잘하는|하는|할\s*수)/.test(q) ? '승마'
       : /(검술|펜싱|검도).{0,6}(가능|되는|잘하는|하는|할\s*수)/.test(q) ? '검술'
       : /(요가|필라테스).{0,6}(가능|되는|잘하는|하는|할\s*수)/.test(q) ? '요가'
-      : /발레.{0,6}(하는|가능|잘하는|전공)/.test(q) ? '발레'
-      : /(무술|태권도|합기도|복싱|격투).{0,6}(잘하는|가능|되는|하는|할\s*수)/.test(q) ? '무술'
+      : /발레/.test(q) ? '발레'
+      : /(무술|태권도|합기도|복싱|격투|유도|씨름)/.test(q) ? '무술'
       : /(그림|미술).{0,6}(잘\s*그리는|그리는|잘하는|가능|특기|전공)/.test(q) ? '그림'
+      : /(축구|야구|농구|배구|탁구|골프|테니스)|(^|[^니모])스키/.test(q) ? '스포츠'
+      : /(판소리|국악|민요)/.test(q) ? '국악'
+      : /성대모사/.test(q) ? '성대모사'
+      : /마술/.test(q) ? '마술'
+      : /수화/.test(q) ? '수화'
+      : /탭댄스/.test(q) ? '탭댄스'
       : /쌍꺼풀/.test(q) ? '쌍꺼풀' : '');
     const talentMatch = talentRaw
       && (!actors.length || actors.every(a => a.name === talentRaw)) ? talentRaw : '';
@@ -25519,6 +25595,22 @@ ${parts}
       const language = talentMatch === '외국어'
         ? ['영어', '일본어', '중국어', '프랑스어', '독일어', '스페인어'].find(name => q.includes(name)) || ''
         : '';
+      // 지역을 콕 집은 사투리("경상도 사투리 배우", "부산 사투리 배우")와
+      // 특정 종목·분야("축구 잘하는 배우", "판소리 배우")는 그 조건만으로 좁힙니다.
+      const dialectRegion = talentMatch === '사투리'
+        ? (['경상도', '전라도', '충청도', '강원도', '제주도', '부산', '대구', '광주',
+            '울산', '평안도', '함경도', '경기도', '서울', '제주']
+            .find(name => q.includes(name)) || '').replace(/^제주$/, '제주도')
+        : '';
+      const sport = talentMatch === '스포츠'
+        ? ['축구', '야구', '농구', '배구', '탁구', '골프', '테니스', '스키']
+            .find(name => q.includes(name)) || ''
+        : '';
+      const traditional = talentMatch === '국악'
+        ? ['판소리', '민요', '국악'].find(name => q.includes(name)) || ''
+        : '';
+      const specificTalent = dialectRegion ? `${dialectRegion} 사투리`
+        : sport || traditional;
       const mentionRe = instrument === '기타' ? /기타\s*연주|기타를|기타\s*실력|특기[^.]*기타/
         : instrument ? new RegExp(instrument)
         : language ? new RegExp(language) : {
@@ -25536,6 +25628,9 @@ ${parts}
         '발레': /발레/,
         '무술': /무술|태권도|합기도|복싱|격투/,
         '그림': /그림\s*(실력|특기|잘)|특기[^.]*그림|화가|미술\s*(전공|과)/,
+        '스포츠': sport === '스키' ? /(^|[^니모])스키/ : new RegExp(sport || '축구'),
+        '국악': new RegExp(traditional || '국악'),
+        '성대모사': /성대모사/, '마술': /마술/, '수화': /수화/, '탭댄스': /탭댄스/,
         '쌍꺼풀': null
       }[talentMatch];
       const inCond = a => (!g || a.gender === g)
@@ -25548,7 +25643,8 @@ ${parts}
         .filter(Boolean).join(' ');
       aiContext.lastCasting = {gender: g, ageMin, ageMax, ageLabel,
         heightTall: false, heightShort: false, heightMin, heightMax, heightLabel,
-        field, skill: talentMatch === '쌍꺼풀' ? '' : (instrument || language || talentMatch),
+        field, skill: talentMatch === '쌍꺼풀' ? ''
+          : (specificTalent || instrument || language || talentMatch),
         hair: followUp ? (prior.hair || '') : ''};
       aiContext.castingMode = true;
       const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
@@ -25564,15 +25660,20 @@ ${parts}
           chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
       }
       const pool = allActors()
-        .filter(a => inCond(a) && mentionRe.test(`${a.desc || ''} ${a.education || ''}`))
+        .filter(a => inCond(a) && (dialectRegion ? aiDialectOk(dialectRegion, a)
+          : mentionRe.test(`${a.desc || ''} ${a.education || ''}`)))
         .sort((a, b) => (b.works || []).length - (a.works || []).length);
-      const basisLabel = {'악기': instrument || '악기·피아노 등', '외국어': language || '외국어', '사투리': '사투리',
+      const basisLabel = {'악기': instrument || '악기·피아노 등', '외국어': language || '외국어',
+        '사투리': dialectRegion ? `${dialectRegion} 사투리` : '사투리',
         '목소리': '목소리·저음', '운전': '운전·면허', '수영': '수영', '랩': '랩·힙합',
         '요리': '요리', '승마': '승마', '검술': '검술·펜싱', '요가': '요가·필라테스',
-        '발레': '발레', '무술': '무술·태권도', '그림': '그림·미술'}[talentMatch] || talentMatch;
+        '발레': '발레', '무술': '무술·태권도', '그림': '그림·미술',
+        '스포츠': sport, '국악': traditional}[talentMatch] || talentMatch;
       const talentLabel = talentMatch === '그림' ? '그림 그리기'
-        : instrument || language || talentMatch;
-      if (pool.length) return {text: talentMatch === '목소리'
+        : specificTalent || instrument || language || talentMatch;
+      if (pool.length) return {text: dialectRegion
+          ? `${dialectRegion} 사투리 가능 여부가 따로 분류돼 있지는 않지만, 소개에 ${dialectRegion} 사투리가 직접 적혔거나 사투리 언급이 있으면서 출생지가 그 지역으로 등록된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 출신만으로 사투리가 된다고 단정한 건 아니에요.`
+          : talentMatch === '목소리'
           ? `목소리 높낮이는 씬업 프로필에 등록돼 있지 않아요. 대신 소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 목소리와 다를 수 있어요.`
           : `${talentLabel} 가능 여부가 따로 분류돼 있지는 않지만, 소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 가능 여부와 다를 수 있어요.`,
         cards: pool.slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우')),
@@ -25581,6 +25682,7 @@ ${parts}
         .sort((a, b) => (b.works || []).length - (a.works || []).length);
       return {text: `소개 문구에 ${basisLabel} 관련 내용이 언급된 ${condLabel ? condLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. `
           + `${talentLabel} 가능 여부는 따로 분류돼 있지 않아서 단정해서 골라드리긴 어려워요. `
+          + (dialectRegion ? '출신 지역만으로는 사투리 가능을 단정할 수도 없어요. ' : '')
           + (condLabel
             ? `대신 ${condLabel} 배우 ${fallback.length}명 중에서 보여드릴게요. ${talentLabel} 가능 여부는 프로필이나 지원서로 확인해줘요.`
             : `성별이나 나이대를 말해주면 그 조건으로 좁혀서 보여드릴게요. 우선 많이 찾는 배우부터 보여드릴게요. ${talentLabel} 가능 여부는 프로필이나 지원서로 확인해줘요.`),

@@ -11120,5 +11120,37 @@ window.SCENEUP_SHOW_INFO = {
  },
  "man-through-wall-2015": {
   "gallery": [{"src": "assets/gallery-man-through-wall-2015-1.jpg", "caption": "체크무늬 정장의 두 주인공을 중심으로 여섯 배우가 무대에 나란히 선 장면이에요."}, {"src": "assets/gallery-man-through-wall-2015-2.jpg", "caption": "발코니 난간 뒤에서 남녀가 손을 맞잡고 서 있는 장면이에요. (2013 시즌)"}, {"src": "assets/gallery-man-through-wall-2015-3.jpg", "caption": "모자를 쓴 남자가 두 손을 들고 춤추듯 움직이고, 옆 인물이 병을 든 채 지켜보는 장면이에요. (2013 시즌)"}]
+ },
+ "praise-of-death-2024": {
+  "gallery": [
+   {
+    "caption": "2015년 공연에서 검은 드레스의 여성이 책상 옆에서 모자를 쓴 남성에게 총을 겨누는 장면이다.",
+    "src": "assets/gallery-praise-of-death-2024-1.jpg"
+   },
+   {
+    "caption": "이전 시즌 공연에서 흰 레이스 드레스를 입고 앉은 윤심덕과 몸을 기울여 마주 선 김우진의 장면이다.",
+    "src": "assets/gallery-praise-of-death-2024-2.jpg"
+   },
+   {
+    "caption": "2019년 공연에서 정장 차림의 남성과 레이스 드레스의 여성이 손을 맞잡고 춤추는 장면이다.",
+    "src": "assets/gallery-praise-of-death-2024-3.jpg"
+   }
+  ]
+ },
+ "evil-dead-2024": {
+  "gallery": [
+   {
+    "caption": "2017년 공연에서 피투성이 애쉬가 전기톱을 든 채 쓰러진 여성을 안고 있는 장면이다.",
+    "src": "assets/gallery-evil-dead-2024-1.jpg"
+   },
+   {
+    "caption": "2017년 공연에서 전기톱을 든 애쉬 뒤로 좀비들이 몰려드는 장면이다.",
+    "src": "assets/gallery-evil-dead-2024-2.jpg"
+   },
+   {
+    "caption": "2018년 공연에서 붉은 조명 아래 전기톱을 든 애쉬와 좀비들이 함께 서 있는 장면이다.",
+    "src": "assets/gallery-evil-dead-2024-3.jpg"
+   }
+  ]
  }
 };
