@@ -8,6 +8,8 @@ Disallow: /edit-account.html
 Disallow: /producer.html
 Disallow: /audition.html
 Disallow: /upload.html
+Disallow: /register.html
+Disallow: /community.html
 
 # 네이버 서치어드바이저 수집 봇
 User-agent: Yeti
@@ -19,6 +21,8 @@ Disallow: /edit-account.html
 Disallow: /producer.html
 Disallow: /audition.html
 Disallow: /upload.html
+Disallow: /register.html
+Disallow: /community.html
 
 Sitemap: https://sceneup.kro.kr/sitemap.xml
 Sitemap: https://sceneup.kro.kr/sitemap-actors.xml
