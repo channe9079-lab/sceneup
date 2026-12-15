@@ -1156,7 +1156,9 @@ a.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
 .taste-bars{display:grid;gap:9px;max-width:560px}
 .taste-bar-row{display:grid;grid-template-columns:74px 1fr 44px;align-items:center;gap:12px;font-size:13.5px;color:#ddd9ec}
 .taste-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
-.taste-bar i{display:block;height:100%;border-radius:999px;transition:width .5s ease}
+/* 막대는 너비 대신 transform으로 자라게 해 레이아웃 재계산 없이 부드럽게 채웁니다. */
+@keyframes barGrow{from{transform:scaleX(0)}}
+.taste-bar i{display:block;width:100%;height:100%;border-radius:999px;transform-origin:left center;animation:barGrow .6s var(--ease) both}
 .taste-bar-row strong{text-align:right;color:#fff}
 .taste-actors-label{margin:16px 0 8px;font-size:13px;color:var(--muted);font-weight:700}
 .taste-chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -1374,8 +1376,8 @@ button.cast-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3p
 .ai-match p{margin:10px 0 0;color:rgba(245,245,247,.85);font-size:14px;line-height:1.6}
 .ai-match-empty p{margin:0;color:var(--muted)}
 .ai-bar{display:block;height:9px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
-.ai-bar i{display:block;height:100%;border-radius:999px;
-  background:linear-gradient(90deg,#bf5af2,#ec4899);transition:width .9s var(--ease,ease)}
+.ai-bar i{display:block;width:100%;height:100%;border-radius:999px;transform-origin:left center;
+  background:linear-gradient(90deg,#bf5af2,#ec4899);animation:barGrow .9s var(--ease) both}
 .ai-bars{display:grid;gap:13px}
 .ai-bar-row{display:grid;grid-template-columns:104px 1fr 52px;align-items:center;gap:14px;font-size:14px}
 .ai-bar-label{color:rgba(245,245,247,.85);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
