@@ -9252,6 +9252,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "shinchan-yokai-vacation": {
+  "gallery": [
+   {
+    "caption": "마루에 앉아 짱구, 아빠, 할아버지가 수박을 먹는 장면이에요.",
+    "src": "assets/gallery-shinchan-yokai-vacation-1.jpg"
+   },
+   {
+    "caption": "요괴들이 오가는 요괴 마을 거리의 전경이에요.",
+    "src": "assets/gallery-shinchan-yokai-vacation-2.jpg"
+   },
+   {
+    "caption": "벤치에 앉은 짱구와 요괴 친구들이 분홍 옷을 입은 요괴를 마주하는 장면이에요.",
+    "src": "assets/gallery-shinchan-yokai-vacation-3.jpg"
+   }
+  ],
   "casting": [
    {
     "name": "박영남",
@@ -11926,6 +11940,86 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2026 재공연 무대에서 바닥에 마주 앉은 두 인물이 웃으며 이야기를 나누는 장면이에요.",
     "src": "assets/gallery-flower-star-2024-3.jpg"
+   }
+  ]
+ },
+ "boeing-boeing-2025": {
+  "gallery": [
+   {
+    "caption": "2025년 스페셜 시즌, 피옥희와 인물들이 거실에서 맞닥뜨리는 장면이에요.",
+    "src": "assets/gallery-boeing-boeing-2025-1.jpg"
+   },
+   {
+    "caption": "2018년 시즌, 순성이 옥희를 끌어안고 웃는 장면이에요.",
+    "src": "assets/gallery-boeing-boeing-2025-2.jpg"
+   },
+   {
+    "caption": "2018년 시즌, 승무원 여자친구들이 성기의 집을 오가는 장면이에요.",
+    "src": "assets/gallery-boeing-boeing-2025-3.jpg"
+   }
+  ]
+ },
+ "hyunam-bookshop-2025": {
+  "gallery": [
+   {
+    "caption": "서점 테이블에 앉아 뜨개질하는 정서와 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-hyunam-bookshop-2025-1.jpg"
+   },
+   {
+    "caption": "바리스타 민준이 서점 카운터 앞에서 손님들을 맞는 장면이에요.",
+    "src": "assets/gallery-hyunam-bookshop-2025-2.jpg"
+   },
+   {
+    "caption": "휴남동 서점에 모인 다섯 사람이 함께 노래하는 장면이에요.",
+    "src": "assets/gallery-hyunam-bookshop-2025-3.jpg"
+   }
+  ]
+ },
+ "imaginary-2025": {
+  "gallery": [
+   {
+    "caption": "기억 속 존재 리아가 준과 카이 사이에서 손을 뻗는 장면이에요.",
+    "src": "assets/gallery-imaginary-2025-1.jpg"
+   },
+   {
+    "caption": "별빛으로 가득한 이매지너리 맵 무대 전경 장면이에요.",
+    "src": "assets/gallery-imaginary-2025-2.jpg"
+   },
+   {
+    "caption": "무대 위에서 준, 카이, 리아 배우들이 함께 찍은 장면이에요.",
+    "src": "assets/gallery-imaginary-2025-3.jpg"
+   }
+  ]
+ },
+ "beautiful-life-2016": {
+  "gallery": [
+   {
+    "caption": "꽃을 든 순옥과 손을 번쩍 든 춘식이 젊은 시절의 설렘을 연기하는 장면이에요.",
+    "src": "assets/gallery-beautiful-life-2016-1.jpg"
+   },
+   {
+    "caption": "담요를 두른 순옥이 춘식에게 기대고 두 사람이 함께 웃는 장면이에요.",
+    "src": "assets/gallery-beautiful-life-2016-2.jpg"
+   },
+   {
+    "caption": "벤치에 나란히 앉아 손을 잡은 춘식과 순옥이에요.",
+    "src": "assets/gallery-beautiful-life-2016-3.jpg"
+   }
+  ]
+ },
+ "jamaica-health-club-2018": {
+  "gallery": [
+   {
+    "caption": "네 배우가 스피닝 바이크 위에서 팔을 뻗으며 스트레칭하는 장면이에요.",
+    "src": "assets/gallery-jamaica-health-club-2018-1.jpg"
+   },
+   {
+    "caption": "네 배우가 팔을 들어 올리며 운동 동작을 맞춰 추는 장면이에요.",
+    "src": "assets/gallery-jamaica-health-club-2018-2.jpg"
+   },
+   {
+    "caption": "스피닝 바이크에 탄 배우와 마주 선 배우가 손짓하며 이야기하는 장면이에요.",
+    "src": "assets/gallery-jamaica-health-club-2018-3.jpg"
    }
   ]
  }

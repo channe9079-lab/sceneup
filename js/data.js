@@ -416361,6 +416361,186 @@ window.SCENEUP_DATA = {
       "type": "뮤지컬",
       "venue": "동숭아트센터 동숭홀",
       "year": 2016
+    },
+    {
+      "cast": [
+        "최승열",
+        "손현정",
+        "전미도",
+        "이승현"
+      ],
+      "date": "2010.06.12 ~ 2010.06.13",
+      "desc": "1980년 5월 광주를 배경으로 평범한 시민들의 삶과 사랑을 그린 창작 뮤지컬.",
+      "genre": "history",
+      "grade": "",
+      "id": "splendid-holiday-2010-haeoreum",
+      "long": "2007년 동명 영화를 각색한 창작 뮤지컬로, 5·18 광주민주화운동 30주년을 기념해 제작됐다. 김정숙이 각색하고 권호성이 연출했으며, 광주 초연에 이어 서울 공연이 이어졌다. 포스터에서 ‘뮤지컬 화려한 휴가’와 ‘2010.6.12-13’ 표기를 확인했고, 2010년 6월 12일부터 13일까지 국립극장 해오름극장에서 공연됐다.",
+      "poster": "assets/poster-splendid-holiday-2010-haeoreum.jpg",
+      "price": 0,
+      "producer": "쇼앤라이프",
+      "runtime": "",
+      "subGenre": [
+        "original",
+        "large",
+        "epic"
+      ],
+      "subtitle": "",
+      "title": "화려한 휴가",
+      "type": "뮤지컬",
+      "venue": "국립극장 해오름극장",
+      "year": 2010
+    },
+    {
+      "cast": [
+        "유준상",
+        "이건명",
+        "엄기준",
+        "박성환",
+        "규현",
+        "양요섭",
+        "서지영",
+        "김아선"
+      ],
+      "date": "2015.01.23 ~ 2015.03.29",
+      "desc": "의적 로빈훗이 불의에 맞서 싸우는 이야기를 그린 라이선스 뮤지컬 국내 초연.",
+      "genre": "musical",
+      "grade": "",
+      "id": "robin-hood-2015-dcube",
+      "long": "독일 뮤지컬을 원작으로 엠뮤지컬컴퍼니가 제작하고 왕용범이 연출한 국내 초연으로, 중세 영국 설화 속 의적 로빈훗과 필립 왕세자의 대립을 그린다. 포스터에서 ‘DAS MUSICAL 로빈훗’, ‘2015.1.23-3.29 디큐브아트센터’와 유준상·이건명·엄기준·규현·양요섭 등 출연진 표기를 확인했고, 2015년 1월 23일부터 3월 29일까지 디큐브아트센터에서 공연됐다.",
+      "poster": "assets/poster-robin-hood-2015-dcube.jpg",
+      "price": 0,
+      "producer": "엠뮤지컬컴퍼니",
+      "runtime": "",
+      "subGenre": [
+        "licensed",
+        "large",
+        "action",
+        "epic"
+      ],
+      "subtitle": "DAS MUSICAL",
+      "title": "로빈훗",
+      "type": "뮤지컬",
+      "venue": "디큐브아트센터",
+      "year": 2015
+    },
+    {
+      "cast": [
+        "심욱",
+        "김정연",
+        "설혜선",
+        "이채",
+        "신준영",
+        "김은종",
+        "김진성",
+        "최준",
+        "박상현"
+      ],
+      "date": "2014.10.09 ~ 2014.12.31",
+      "desc": "천재인 줄 알면서도 바보로 살아온 빅터의 이야기를 그린 힐링 뮤지컬.",
+      "genre": "musical",
+      "grade": "",
+      "id": "babo-victor-2014-dmcc",
+      "long": "베스트셀러 원작을 바탕으로 2011·2012년 연극에 이어 뮤지컬로 새롭게 각색된 작품으로, 멘사 회장 빅터 세리브리아코프의 실화를 모티브로 한다. 포스터에서 ‘힐링뮤지컬 바보 빅터’와 ‘2011년 베스트셀러 원작’, ‘2013년 한국문화예술회관연합회 우수공연 선정’ 표기를 확인했고, 공연 기간과 장소는 출처에서 2014년 10월 9일부터 12월 31일까지 상암 DMCC 디지털공연장으로 확인했다.",
+      "poster": "assets/poster-babo-victor-2014-dmcc.jpg",
+      "price": 0,
+      "producer": "(주)휴아시스",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "original",
+        "healing",
+        "family"
+      ],
+      "subtitle": "힐링뮤지컬",
+      "title": "바보 빅터",
+      "type": "뮤지컬",
+      "venue": "상암 DMCC 디지털공연장",
+      "year": 2014
+    },
+    {
+      "cast": [
+        "이소영",
+        "방기범",
+        "이상근",
+        "박한돌",
+        "김민성",
+        "김다영"
+      ],
+      "date": "2019.01.09 ~ 2019.02.24",
+      "desc": "엄마가 입원해 단둘이 집을 지키게 된 비룡·백호 형제의 좌충우돌 성장기를 그린 학전 어린이 뮤지컬.",
+      "genre": "family",
+      "grade": "",
+      "id": "gochujang-tteokbokki-2019-hakchon-blue",
+      "long": "독일 그립스 극단의 작품을 김민기가 우리 정서에 맞게 번안·연출한 학전 어린이 무대 대표작으로, 2008년 초연해 대한민국연극대상 아동청소년연극상과 월간 한국연극 베스트 7에 선정됐다. 초등학교 3학년 비룡과 유치원생 백호 형제는 엄마가 병원에 입원하면서 처음으로 단둘이 집을 지키게 되고, 청소·요리 등을 스스로 해내며 성장해 엄마를 위한 깜짝 선물을 준비한다. 2019년 1월 9일부터 2월 24일까지 대학로 학전블루 소극장에서 공연됐다.",
+      "poster": "assets/poster-gochujang-tteokbokki-2019-hakchon-blue.jpg",
+      "price": 0,
+      "producer": "학전",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "family",
+        "youth",
+        "music"
+      ],
+      "subtitle": "GOCHUJANG TTEOKBOKKI",
+      "title": "고추장 떡볶이",
+      "type": "뮤지컬",
+      "venue": "학전블루 소극장",
+      "year": 2019
+    },
+    {
+      "cast": [],
+      "date": "2015.05.15 ~ 2015.07.19",
+      "desc": "놀이터에서 만난 민호·슬기 남매와 뭉치가 어른들의 오해를 뚫고 진정한 친구가 되어가는 학전 어린이 뮤지컬.",
+      "genre": "family",
+      "grade": "",
+      "id": "we-are-friends-2015-hakchon-blue",
+      "long": "독일 그립스 극단의 <Max und Milli>를 김민기가 번안·연출한 작품으로, 2004년 학전 어린이 무대의 시작을 알린 대표 레퍼토리다. 부모님의 이혼 이후 혼자 잠들지 못하는 초등학교 3학년 민호와 TV만 보는 동생 슬기는 놀이터에서 동네 악동 뭉치를 만나 장난감 총과 자전거를 바꿔 가지며 얽히고, 어른들의 오해와 하수구에 빠진 열쇠 소동을 거치며 세 아이는 진정한 친구가 되어간다. 2015년 5월 15일부터 7월 19일까지 대학로 학전블루 소극장에서 공연됐다.",
+      "poster": "assets/poster-we-are-friends-2015-hakchon-blue.jpg",
+      "price": 0,
+      "producer": "학전",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "family",
+        "youth",
+        "music"
+      ],
+      "subtitle": "WE ARE FRIENDS",
+      "title": "우리는 친구다",
+      "type": "뮤지컬",
+      "venue": "학전블루 소극장",
+      "year": 2015
+    },
+    {
+      "cast": [
+        "이혜영",
+        "방기범",
+        "전문지",
+        "안소연",
+        "이상근",
+        "박철완"
+      ],
+      "date": "2015.07.24 ~ 2015.08.23",
+      "desc": "독일 그립스 극단 원작을 김민기가 번안한 학전 어린이 무대 작품으로, 아이들의 일상과 우정을 그린 가족극.",
+      "genre": "family",
+      "grade": "",
+      "id": "invincible-three-musketeers-2015-hakchon-blue",
+      "long": "볼커 루드비히의 <Bella, Boss und Bulli>를 김민기가 번안·연출한 학전 어린이 무대 작품으로, 2009년 초연해 월간 한국연극 선정 2009년 공연 베스트 7에 올랐다. 판타지 영웅담 대신 새로운 친구와의 만남, 학교와 가정에서 아이들이 실제로 겪는 고민과 우정을 아이들의 시각에서 풀어내는 학전 어린이 무대 시리즈의 한 편이다. 2015년 7월 24일부터 8월 23일까지 대학로 학전블루 소극장에서 공연됐다.",
+      "poster": "assets/poster-invincible-three-musketeers-2015-hakchon-blue.jpg",
+      "price": 0,
+      "producer": "학전",
+      "runtime": "",
+      "subGenre": [
+        "small",
+        "family",
+        "youth"
+      ],
+      "subtitle": "THE INVINCIBLE THREE MUSKETEERS",
+      "title": "무적의 삼총사",
+      "type": "연극",
+      "venue": "학전블루 소극장",
+      "year": 2015
     }
   ],
   "subGenres": [

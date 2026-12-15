@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612156000';
+  const SCENEUP_BUILD = '202612156100';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -11649,6 +11649,22 @@
     }
   }
 
+  // 좋아요 하나 바꿨다고 글 전체를 다시 그리면, 댓글 입력창에
+  // 쓰던 글과 스크롤·포커스가 사라지고 등장 애니메이션이
+  // 재생됐습니다. 버튼 색·개수만 제자리에서 바꿉니다.
+  // 켜지는 순간에만 살짝 튀는 팝을 줘 눌렸다는 느낌을 분명히 합니다.
+  function syncLikeButton(btn, post, likedNow) {
+    btn.classList.toggle('btn-purple', likedNow);
+    btn.classList.toggle('btn-ghost', !likedNow);
+    btn.setAttribute('aria-pressed', String(likedNow));
+    btn.textContent = `♥ 좋아요 ${Number(post.like_count) || 0}`;
+    if (likedNow) {
+      btn.classList.remove('like-pop');
+      void btn.offsetWidth;
+      btn.classList.add('like-pop');
+    }
+  }
+
   function bindGroups(root) {
     $$('[data-group-tab]', root).forEach(btn => btn.addEventListener('click', () => {
       if (!groupState.group) return;
@@ -11814,9 +11830,7 @@
         if (error) { toast(groupErrorText(error)); return; }
         if (liked) { groupState.liked.delete(post.id); post.like_count = Math.max(0, (post.like_count || 0) - 1); }
         else { groupState.liked.add(post.id); post.like_count = (post.like_count || 0) + 1; }
-        root.innerHTML = groupPostDetailHTML();
-        bindCommunity(root);
-        applyLanguage(root);
+        syncLikeButton(btn, post, !liked);
       } finally { btn.disabled = false; }
     });
     const commentForm = $('[data-group-comment-form]', root);
@@ -11980,9 +11994,7 @@
         if (error) { toast(communityErrorText(error)); return; }
         if (liked) { communityState.liked.delete(post.id); post.like_count = Math.max(0, (post.like_count || 0) - 1); }
         else { communityState.liked.add(post.id); post.like_count = (post.like_count || 0) + 1; }
-        root.innerHTML = communityDetailHTML();
-        bindCommunity(root);
-        applyLanguage(root);
+        syncLikeButton(btn, post, !liked);
       } finally { btn.disabled = false; }
     });
     $$('[data-community-report]', root).forEach(btn => btn.addEventListener('click', () =>
@@ -20064,6 +20076,7 @@ ${parts}
       [/청소년/, '청소년', /청소년|초중고|학생/],
       [/대학생/, '대학생', /대학생|학생/],
       [/경로|어르신|시니어/, '경로·어르신', /경로|어르신|시니어|65세/],
+      [/복지/, '복지', /복지|장애인|장애/],
       [/장애인/, '장애인', /장애인|장애/],
       [/국가유공자|유공자/, '국가유공자', /국가유공자|유공자/],
       [/조기예매/, '조기예매', /조기예매|얼리버드/],
@@ -27929,11 +27942,69 @@ function aiCurrentAnswer(raw, q) {
         cards: [aiWorkCard(work, aiReasonNote(work))],
         chips: [`${work.title} 얼마야`, '이번 주말 공연']};
     }
-    // 시야 방해석·제한석 뜻
-    if (/시야\s*(방해|제한)석|시야가\s*(가려|막혀)/.test(q)) {
-      return {text: '시야 방해석(제한석)은 기둥이나 난간, 무대 장치 때문에 무대 일부가 가려질 수 있는 좌석이에요. 보통 가격이 조금 낮은 대신, 배우 동선이나 자막이 일부 안 보일 수 있어요. 어느 쪽이 가려지는지는 공연장마다 달라서 예매처 배치도 안내를 꼭 확인해줘요.',
-        cards: [],
+    // 시야 방해석·제한석·시제석 뜻 ("시제석이 뭐야"가 폴백으로 새던 것 수정)
+    if (/시제석|시야\s*(방해|제한)석|시야가\s*(가려|막혀)/.test(q)) {
+      return {text: (/시제석/.test(q) ? '시제석은 시야 제한석의 줄임말이에요. ' : '')
+          + '시야 방해석(제한석)은 기둥이나 난간, 무대 장치 때문에 무대 일부가 가려질 수 있는 좌석이에요. 보통 가격이 조금 낮은 대신, 배우 동선이나 자막이 일부 안 보일 수 있어요. 어느 쪽이 가려지는지는 공연장마다 달라서 예매처 배치도 안내를 꼭 확인해줘요.',
+        cards: works[0] ? [aiWorkCard(works[0], works[0].venue || aiReasonNote(works[0]))] : [],
         chips: ['좌석 배치도 보여줘', '이번 주말 공연']};
+    }
+    // 사이드석·끝자리 시야 ("사이드석 괜찮아?"가 '괜찮아, 안데르센'으로 오인되던 것 수정)
+    if (/(사이드\s*(석|자리|쪽)|왼쪽\s*끝자리|오른쪽\s*끝자리)/.test(q)
+        && !/얼마|가격/.test(q)) {
+      const exists = /(있어|있나|남아|남았)/.test(q);
+      return {text: (exists
+          ? `사이드석이 따로 판매되는지는 작품과 공연장마다 달라서 씬업에 등록돼 있지 않아요.${work ? ` '${work.title}'은 예매처 좌석 선택 화면에서 확인해줘요.` : ''} `
+          : '')
+          + '사이드석은 중앙보다 무대를 비스듬히 보는 자리예요. 무대와 가까운 사이드는 배우 표정이 잘 보이는 대신 반대쪽 동선이나 자막이 가릴 수 있고, 뒤쪽 사이드는 전체 그림은 보이지만 거리감이 커요. 같은 사이드라도 벽 쪽 끝보다 중앙에 가까운 안쪽이 무난해요. 실제 각도는 공연장마다 달라서 예매처 배치도를 확인해줘요.',
+        cards: works[0] ? [aiWorkCard(works[0], works[0].venue || aiReasonNote(works[0]))] : [],
+        chips: ['좌석 배치도 보여줘', '중앙 자리가 좋아?']};
+    }
+    // 구역 좌석 용어 (박스석·발코니석·합창석·입석 등 뜻·시야·존재 여부)
+    const zoneSeat = [
+      [/박스석/, '박스석은 객석 옆이나 위쪽에 칸막이로 나뉜 구역 좌석이에요. 일행끼리 앉기 편한 대신 무대를 비스듬히 봐서 일부 동선이 가릴 수 있어요.'],
+      [/발코니석|발코니\s*자리/, '발코니석은 2층 이상에서 무대 쪽으로 돌출된 구역 좌석이에요. 무대 전체 그림이 잘 들어오는 대신 난간에 시야 아래쪽이 가릴 수 있고, 배우 표정은 멀게 느껴질 수 있어요.'],
+      [/합창석|콰이어석/, '합창석은 원래 합창단이 앉는 무대 뒤·옆쪽 좌석이에요. 공연에 따라 관객석으로 여는 경우가 있는데, 배우 뒷모습을 보는 장면이 생길 수 있어요.'],
+      [/오케스트라석|피트석/, '오케스트라석·피트석은 공연장마다 뜻이 달라요. 오케스트라 피트 자리에 만든 객석(OP석)을 말하는 경우도 있고, 피트 바로 앞 구역을 말하는 경우도 있어요. 무대와 아주 가까운 대신 목을 들어 봐야 할 수 있어요.'],
+      [/입석|스탠딩석|스탠딩\s*자리/, '입석·스탠딩석은 앉지 않고 서서 보는 자리예요. 운영 여부와 위치는 작품·회차마다 다르고, 러닝타임이 길면 체력 부담이 커요.'],
+      [/커플석/, '커플석은 두 명이 붙어 앉는 좌석이에요. 소극장이나 일부 공연장에서만 운영해서, 있는지는 작품과 공연장마다 달라요.'],
+      [/테이블석/, '테이블석은 앞에 작은 테이블이 있는 좌석이에요. 음료를 올려두기 편한 대신 무대와의 거리와 각도는 공연장마다 달라요.']
+    ].find(([re]) => re.test(q));
+    if (zoneSeat && /(뭐|뜻|어때|괜찮|좋아|시야|있어|있나|남아|남았|추천|볼까|앉|어디)/.test(q)
+        && !/얼마|가격/.test(q)) {
+      const exists = /(있어|있나|남아|남았)/.test(q);
+      return {text: zoneSeat[1]
+          + (exists
+            ? ` 이 작품에 따로 있는지는 씬업에 등록돼 있지 않아서${work ? ` '${work.title}' 예매처` : ' 예매처'} 좌석 선택 화면에서 확인해줘요.`
+            : ' 실제 위치와 시야는 공연장마다 달라서 예매처 배치도를 함께 확인해줘요.'),
+        cards: works[0] ? [aiWorkCard(works[0], works[0].venue || aiReasonNote(works[0]))] : [],
+        chips: ['좌석 배치도 보여줘', '이번 주말 공연']};
+    }
+    // 단차 뜻·좌석 간격 ("단차가 뭐야", "다리 공간 좁아?")
+    if (/단차/.test(q) && /(뭐|뜻|좋|어때|있어|크|작|높|낮)/.test(q)) {
+      return {text: '단차는 앞줄과 뒷줄 사이의 높이 차이예요. 단차가 클수록 앞사람 머리에 무대가 덜 가리고, 단차가 작으면 뒷자리에서 시야가 답답할 수 있어요. 공연장마다 달라서 예매처 배치도나 후기에서 확인하면 좋아요.',
+        cards: works[0] ? [aiWorkCard(works[0], works[0].venue || aiReasonNote(works[0]))] : [],
+        chips: ['좌석 어디가 좋아?', '이번 주말 공연']};
+    }
+    if (/(좌석\s*간격|다리\s*공간|자리\s*좁|의자\s*(편|불편))/.test(q)) {
+      return {text: `좌석 간격과 다리 공간은 공연장마다 달라서 씬업에 등록돼 있지 않아요.${work && work.venue ? ` '${work.title}' 공연장은 ${work.venue}이고요.` : ''} 오래 앉아야 하는 작품이면 통로 쪽 자리가 다리를 펴기 조금 편해요.`,
+        cards: works[0] ? [aiWorkCard(works[0], works[0].venue || aiReasonNote(works[0]))] : [],
+        chips: ['통로석이 좋아?', '이번 주말 공연']};
+    }
+    // 열 단위 시야 ("1열 어때?", "5열 괜찮아?", "12열 멀어?")
+    const rowAsk = q.match(/(\d{1,2})\s*열/);
+    if (rowAsk && /(어때|괜찮|시야|좋아|멀어|가까워|목\s*아파|봐도|볼까|추천)/.test(q)
+        && !/배우|캐스팅|얼마|가격|있어|남아/.test(q)) {
+      const row = Number(rowAsk[1]);
+      return {text: `${row}열 시야는 공연장 크기와 OP석 운영 여부에 따라 체감이 달라요. `
+          + (row <= 3
+            ? '앞쪽 열이라 배우 표정과 숨소리가 가까이 느껴지는 대신, 무대 전체나 자막을 보려면 고개를 많이 움직여야 할 수 있어요.'
+            : row <= 8
+            ? '표정과 무대 전체를 함께 보기 무난한 구간인 경우가 많아요. 중앙에 가까울수록 좌우 균형이 좋아요.'
+            : '무대 전체 그림과 안무 동선이 한눈에 들어오는 대신 배우 표정은 멀게 느껴질 수 있어요. 오페라글라스가 있으면 도움이 돼요.')
+          + ' 실제 거리감은 공연장마다 달라서 예매처 배치도를 확인해줘요.',
+        cards: works[0] ? [aiWorkCard(works[0], works[0].venue || aiReasonNote(works[0]))] : [],
+        chips: ['좌석 배치도 보여줘', '오페라글라스 빌릴 수 있어?']};
     }
     // 층별 시야 ("2층에서 봐도 잘 보여?")
     const floorAsk = q.match(/([123])\s*층/);
@@ -28128,7 +28199,7 @@ function aiCurrentAnswer(raw, q) {
     // '포토타임' 속 '타임', '캐리어' 속 '리어'처럼 키워드에 포함된 제목은 작품 언급이 아님
     const works = aiFindWorksInQuery(compact).filter(w => {
       const t = String(w.title || '').replace(/\s/g, '');
-      return !(t.length >= 2 && '포토타임캐리어엘리베이터커피꽃다발보청기'.includes(t));
+      return !(t.length >= 2 && '포토타임캐리어엘리베이터커피꽃다발보청기편지선물'.includes(t));
     });
     const contextWork = aiContext.workIds.map(workById).filter(Boolean)[0] || null;
     const work = works[0] || contextWork;
@@ -28159,11 +28230,13 @@ function aiCurrentAnswer(raw, q) {
       return {text: '객석 안에는 커피·음료 반입이 대부분 제한되고, 뚜껑 있는 생수만 허용되는 경우가 많아요. 로비에서 다 마시거나 보관하고 들어가는 게 안전해요. 공연장마다 다르니 입장 전 안내를 확인해줘요.',
         cards: [], chips: ['음식 반입 가능해?', '물 마셔도 돼?']};
     }
-    // 꽃다발·선물 전달 ("꽃다발 전달할 수 있어?" 폴백 방지)
-    if (/(꽃다발|꽃\s*선물|화환)/.test(q)
-        && /(전달|줄\s*수|줘도|건네|보내|가능|돼|되)/.test(q)) {
-      return {text: '꽃다발을 배우에게 전달할 수 있는지는 작품과 제작사마다 달라요. 로비 안내 데스크에서 맡아주는 곳도 있고, 꽃·선물 반입 자체를 제한하는 곳도 있어요. 씬업에는 전달 방법이 등록돼 있지 않으니 예매처·제작사 공지를 먼저 확인해줘요.',
-        cards: card(), chips: ['배우한테 선물 줄 수 있어?', '퇴근길 볼 수 있어?']};
+    // 꽃다발·편지·선물 전달 ("배우한테 편지 주고 싶어"가 작품 '편지'로 새지 않게)
+    if (/(꽃다발|꽃\s*선물|화환|편지|선물)/.test(q)
+        && /(전달|줄\s*수|주고|줘도|건네|보내|가능|돼|되)/.test(q)
+        && (/배우/.test(q) || /(꽃다발|화환|전달)/.test(q))
+        && !/(줄거리|추천|보여줘|뭐야|어떤\s*작품)/.test(q)) {
+      return {text: '꽃다발을 배우에게 전달할 수 있는지는 작품과 제작사마다 달라요. 배우에게 선물이나 편지를 전할 수 있는지는 제작사 공지를 확인해야 해요. 로비 안내 데스크에서 맡아주는 곳도 있고, 꽃·선물 반입 자체를 제한하는 곳도 있어요. 씬업에는 전달 방법이 등록돼 있지 않으니 예매처·제작사 공지를 먼저 확인해줘요.',
+        cards: works.length ? card() : [], chips: ['배우한테 선물 줄 수 있어?', '퇴근길 볼 수 있어?']};
     }
     // 포토타임 ("포토타임 있어?"가 작품 '타임'으로 새지 않게)
     if (/포토\s*타임/.test(q)) {
@@ -28335,6 +28408,34 @@ function aiCurrentAnswer(raw, q) {
         || (/(몇\s*명까지|최대\s*인원)/.test(q) && /(예매|신청)/.test(q))) {
       return {text: '씬업 예매 신청은 한 번에 1명부터 10명까지 고를 수 있어요. 10명이 넘는 단체 관람은 신청 화면에서 바로 고를 수 없으니, 문의하기 페이지로 공연명과 인원을 알려주면 제작사 확인을 도와드릴게요. 단체 할인이 있는지는 작품과 제작사마다 달라서 씬업에 따로 등록돼 있지 않아요.',
         cards: [], chips: ['씬업에서 예매 어떻게 해?', '이번 주말 공연']};
+    }
+    const namedWork = aiFindWorksInQuery(q.replace(/\s/g, ''))[0] || null;
+    // 현금영수증·소득공제 ("현금영수증 돼?"가 인기작 폴백으로 새던 것 수정)
+    if (/현금\s*영수증|소득\s*공제|문화비\s*공제|세금\s*계산서/.test(q)
+        && !/배우|추천|줄거리|보여줘/.test(q)) {
+      return {text: '씬업 예매는 제작사 계좌로 직접 입금하거나 현장에서 결제하는 방식이라, 현금영수증을 발급하는 기능이 따로 없어요. 꼭 필요하면 문의하기 페이지로 공연명과 입금자명을 알려주세요. 외부 예매처에서 산 티켓은 결제 단계나 예매처 마이페이지에서 현금영수증 신청이 되는 경우가 많고, 소득공제 대상인지는 결제 방식과 예매처 안내를 확인해줘요.',
+        cards: namedWork ? [aiWorkCard(namedWork, aiReasonNote(namedWork))] : [],
+        chips: ['씬업에서 예매 어떻게 해?', '카드 결제 돼?']};
+    }
+    // 할부·무이자·상품권 (결제 수단 안내와 같은 기준)
+    if (/할부|무이자|상품권/.test(q) && !/배우|추천|줄거리|보여줘/.test(q)) {
+      return {text: '씬업 예매는 카드 결제가 없어서 할부·무이자도 안 되고, 상품권 결제도 받지 않아요. 제작사가 정한 방식대로 계좌이체하거나 공연 당일 현장에서 결제해요. 외부 예매처 티켓의 할부·상품권 사용은 그 예매처와 카드사 정책을 따라요.',
+        cards: namedWork ? [aiWorkCard(namedWork, aiReasonNote(namedWork))] : [],
+        chips: ['카드 결제 돼?', '씬업에서 예매 어떻게 해?']};
+    }
+    // 티켓 배송 ("티켓 배송돼?"가 인기작 폴백으로 새던 것 수정)
+    if (/(티켓|표).{0,8}(배송|우편|택배)|(배송|우편|택배).{0,8}(티켓|표)/.test(q)
+        && !/굿즈|md|프로그램북/i.test(q)) {
+      return {text: '씬업에서 신청한 예매는 티켓을 배송하지 않아요. 마이페이지 씬업 예매 내역에서 예약 상태를 확인하고, 현장 결제 공연은 당일 현장에서 확인해요. 외부 예매처 티켓은 수령 방식에서 배송을 고를 수 있는 작품만 우편으로 받을 수 있고, 배송료와 신청 마감은 예매처마다 달라요. 공연일이 가까우면 현장 수령만 되는 경우가 많아요.',
+        cards: namedWork ? [aiWorkCard(namedWork, aiReasonNote(namedWork))] : [],
+        chips: ['티켓 현장 수령 돼?', '예매 내역 어디서 봐?']};
+    }
+    // 현장 수령 (작품명이 없을 때만. "현장 수령 가능해?"를 배우로 오인하던 것 수정.
+    // 작품명을 말한 수령 질문은 등록된 수령 방법을 쓰는 뒤쪽 핸들러가 맡습니다)
+    if (!namedWork && /현장\s*수령/.test(q)
+        && !/배우|추천|줄거리|보여줘/.test(q)) {
+      return {text: '현장 수령이 되는지는 작품과 예매처마다 달라요. 보통 공연 시작 전 매표소나 키오스크에서 예매 번호로 받는 경우가 많고, 모바일 티켓만 되는 작품도 있어요. 씬업에서 신청한 예매는 마이페이지 씬업 예매 내역에서 예약 상태를 확인하면 돼요. 작품명을 말해주면 등록된 티켓 수령 방법을 찾아드릴게요.',
+        cards: [], chips: ['레베카 티켓 수령 방법', '신분증 필요해?']};
     }
     return null;
   }
@@ -28595,7 +28696,7 @@ function aiCurrentAnswer(raw, q) {
       return {text: '향수는 객석에서 냄새가 퍼지기 쉬워서, 진한 향수는 피하는 게 예절이에요. 옆 사람이 냄새에 민감할 수 있거든요. 가볍게 뿌리는 정도는 보통 괜찮지만, 공연 직전에 객석에서 뿌리는 건 피해줘요.',
         cards: [], chips: ['모자 쓰고 봐도 돼?', '공연 중 휴대폰 봐도 돼?']};
     }
-    if (/(모자|머리)/.test(q) && /(쓰고|묶고|묶어야|풀고|봐도|민폐|시야)/.test(q)
+    if (/(모자|머리)/.test(q) && /(쓰고|써도|쓰면|착용|묶고|묶어야|풀고|봐도|민폐|시야)/.test(q)
         || /뒤\s*사람/.test(q) && /(민폐|시야|안\s*보|가려)/.test(q)) {
       return {text: '모자나 큰 머리 장식은 뒤 사람 시야를 가릴 수 있어서 벗고 보는 게 예절이에요. 머리가 길면 낮게 묶으면 뒤 사람도 편해요. 몸을 앞으로 숙이거나 좌우로 크게 움직이는 것도 시야를 가리니, 등받이에 기대서 보는 게 좋아요.',
         cards: [], chips: ['향수 뿌려도 돼?', '박수는 언제 쳐?']};
@@ -29388,6 +29489,70 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+  // 오디션 준비·결과 안내 (2026-12-16 강화): "오디션 갈 때 뭐 준비해야 해?"가
+  // 공고 찾기 안내로만 답하고, "독백은 몇 분 준비해?"는 백은혜 배우로,
+  // "프로필 사진 규격 알려줘"는 '프로즌'으로, "불합격하면 알려줘?"는
+  // 감정 추천으로 오인하던 것을 공고 조건 우선 원칙으로 답합니다.
+  // 씬업 공고에는 합격·불합격 자동 통보 기능이 없고 제작사가 메시지로
+  // 직접 알리며, 씬업 프로필 사진은 3:4 자동 크롭·15MB 이하입니다.
+  function aiAuditionPrepAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (aiFindActorsInQuery(compact).length) return null;
+    // 오디션·지원 결과 통보 (합격했다고 자랑하는 말은 제외)
+    if (/(불합격|탈락|합격|오디션\s*결과|지원\s*결과)/.test(q)
+        && /(알려|통보|연락|언제|나와|받을|오나요|와요)/.test(q)
+        && !/(했어|했어요|됐어|됐어요|기분|슬퍼|힘들)/.test(q)) {
+      return {text: '씬업 공고는 합격·불합격을 자동으로 알려주는 기능이 아직 없어요. '
+          + '제작사가 "지원자 보기"에서 메시지를 보내 직접 알려주는 방식이라, 알림과 1대1 채팅을 확인해줘요. '
+          + '외부 오디션은 결과 안내 방식과 시점이 공고마다 달라서 원문 공지를 확인해야 해요. '
+          + '기다리는 동안 다른 공고도 함께 보는 게 좋아요.',
+        cards: [], chips: ['오디션 공고 뭐 있어', '오디션 갈 때 뭐 준비해야 해?']};
+    }
+    // 독백 길이·고르는 법 (배우 이름 오인 방지)
+    if (/독백/.test(q)) {
+      if (/(추천|뭐로|어떤|고르|골라)/.test(q)) {
+        return {text: '독백은 지원 배역과 나이대·분위기가 가까운 작품에서 고르는 게 좋아요. '
+            + '너무 유명한 장면만 고집하기보다, 내 목소리와 감정이 잘 드러나는 장면이 심사자에게 더 잘 닿아요. '
+            + '공고에서 지정 독백을 줬다면 그걸 최우선으로 준비해줘요. 어떤 배역에 지원해요? 나이대와 장르를 말해주면 고르는 기준을 더 좁혀드릴게요.',
+          cards: [], chips: ['독백은 몇 분 준비해?', '오디션 갈 때 뭐 준비해야 해?']};
+      }
+      return {text: '독백 길이는 공고에서 정한 시간이 있으면 그게 최우선이에요. '
+          + '지정이 없으면 1~2분 안에 끝나는 분량으로 준비하는 게 무난해요. 심사자가 중간에 끊을 수도 있어서, 인물의 감정이나 상황이 처음부터 드러나는 장면이 좋아요. '
+          + '짧은 버전과 조금 긴 버전을 둘 다 연습해두면 현장에서 길이를 조절하기 편해요.',
+        cards: [], chips: ['독백 뭐로 준비하면 좋아?', '자기소개는 어떻게 해?']};
+    }
+    // 프로필 사진 규격 (작품 '프로즌' 오인 방지)
+    if (/프로필\s*(사진|이미지)/.test(q)
+        && /(규격|사이즈|크기|비율|어떻게\s*찍|찍어야|준비)/.test(q)) {
+      return {text: '씬업 배우 등록 프로필 사진은 3:4 비율로 자동 크롭되고, 15MB 이하 사진만 올릴 수 있어요. '
+          + '얼굴이 잘 보이고 지금 모습과 가까운 사진이 좋아요. 과한 필터나 보정은 실물과 달라 보일 수 있어 피해줘요. '
+          + '외부 오디션은 공고마다 사진 규격과 전신 사진 요구가 달라서, 지원할 공고 안내를 먼저 확인해줘요.',
+        cards: [], chips: ['배우 등록 어떻게 해?', '오디션 갈 때 뭐 준비해야 해?']};
+    }
+    // 자기소개
+    if (/자기소개/.test(q) && /(오디션|준비|어떻게|뭐라고|몇\s*초|몇\s*분)/.test(q)) {
+      return {text: '오디션 자기소개는 공고에서 정한 방식이 있으면 그걸 따르고, 없으면 30초 안팎으로 짧게 준비해줘요. '
+          + '이름, 주로 해온 분야나 경력 한 줄, 이 배역에 지원한 이유 순서면 충분해요. '
+          + '경력을 길게 나열하기보다 배역과 이어지는 경험을 하나 골라 말하는 게 더 잘 들려요.',
+        cards: [], chips: ['독백은 몇 분 준비해?', '오디션 노래는 어떻게 준비해?']};
+    }
+    // 노래·MR·반주
+    if (/오디션/.test(q) && /(mr|엠알|반주|노래|악보)/.test(q)) {
+      return {text: '오디션 노래는 공고에서 MR, 무반주, 피아노 반주 중 어떤 방식인지 먼저 확인해줘요. '
+          + 'MR을 쓰면 현장 기기에서 바로 재생할 수 있게 파일명을 정리하고, 백업 파일도 챙겨두는 게 안전해요. 악보를 요구하면 인쇄본을 준비해줘요. '
+          + '곡은 지원 배역의 음역과 분위기에 맞는 걸로 고르고, 핵심이 드러나는 구간부터 부를 수 있게 연습해줘요.',
+        cards: [], chips: ['독백은 몇 분 준비해?', '자기소개는 어떻게 해?']};
+    }
+    // 준비물·준비 방법 (공고 찾기 안내로만 새지 않게)
+    if (/오디션/.test(q)
+        && /(준비물|뭐\s*준비|무엇을\s*준비|준비해야|준비해|갈\s*때|챙겨|어떻게\s*준비|준비.*어떻게|준비\s*방법)/.test(q)) {
+      return {text: '오디션 준비는 지원할 공고의 요구 조건부터 확인하는 게 순서예요. '
+          + '독백·노래·MR·프로필 사진·이력서 중 공고에서 요구한 것만 빠짐없이 챙기고, 움직이기 편한 복장과 신발, 물도 준비해줘요. '
+          + '씬업 Audition 화면에서 씬업 공고와 외부 오디션 공고를 볼 수 있어요. 씬업 공고는 배우 회원으로 로그인해 "지원하기"를 누르고 전할 한마디를 적으면 되고, 외부 공고는 원문 링크에서 지원해요.',
+        cards: [], chips: ['독백은 몇 분 준비해?', '프로필 사진 규격 알려줘']};
+    }
+    return null;
+  }
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -29418,6 +29583,8 @@ function aiCurrentAnswer(raw, q) {
     if (roleCasting) return aiRecordContext(roleCasting, raw);
     const workActorRelation = aiWorkActorRelationAnswer(raw, q);
     if (workActorRelation) return aiRecordContext(workActorRelation, raw);
+    const auditionPrep = aiAuditionPrepAnswer(raw, q);
+    if (auditionPrep) return aiRecordContext(auditionPrep, raw);
     const emberAnswer = aiEmberAnswer(raw, q);
     if (emberAnswer) return aiRecordContext(emberAnswer, raw);
     const driftAnswer = aiDriftAnswer(raw, q);
