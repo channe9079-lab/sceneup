@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612158100';
+  const SCENEUP_BUILD = '202612158200';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -7866,6 +7866,20 @@
       btn.addEventListener('click', () => closeOneOverlay($('#showOverlay'))));
   }
 
+  // 유사 배우 점수 계산용 분야 목록·데뷔 연도 캐시. 배우 상세 창을 열 때마다
+  // 8천여 명의 role을 쪼개고 debut에서 연도를 정규식으로 뽑던 것을 배우당
+  // 한 번으로 줄입니다. role·debut 문자열이 바뀌면 다시 계산합니다.
+  const actorSimilarMetaCache = new WeakMap();
+  const actorSimilarMeta = a => {
+    let meta = actorSimilarMetaCache.get(a);
+    if (!meta || meta.role !== a.role || meta.debut !== a.debut) {
+      meta = {role:a.role, debut:a.debut,
+        fields:String(a.role || '').split('·').map(x => x.trim()),
+        debutYear:Number((String(a.debut || '').match(/(19|20)\d{2}/) || [])[0]) || 0};
+      actorSimilarMetaCache.set(a, meta);
+    }
+    return meta;
+  };
   function actorAnalysis(actor) {
     const works = [...(actor.works || [])]
       .map(([year, title, part]) => ({year:Number(year) || 0, title, part}))
@@ -7955,20 +7969,35 @@
       `代表作<strong>${works.length}作品</strong>が登録された、フィルモグラフィーの厚い俳優です。`)});
     insights.sort((a, b) => b.w - a.w);
 
-    const similar = allActors().filter(a => a.id !== actor.id).map(a => {
-      const aFields = String(a.role || '').split('·').map(s => s.trim());
-      const sharedFields = aFields.filter(f => fields.includes(f)).length;
-      const aDebut = Number((String(a.debut || '').match(/(19|20)\d{2}/) || [])[0]) || 0;
+    // 유사 배우는 상위 4명만 쓰므로, 8천여 명 전원의 객체를 만들어 정렬하지
+    // 않고 한 번 훑으며 상위 4명만 유지합니다. 동점일 때는 기존 정렬과 같이
+    // 목록에서 먼저 나온 배우가 앞에 남습니다.
+    const fieldSet = new Set(fields);
+    const coCastSet = new Set(coCastNames);
+    const similar = [];
+    for (const a of allActors()) {
+      if (a.id === actor.id) continue;
+      const meta = actorSimilarMeta(a);
+      let sharedFields = 0, sharedField;
+      for (const f of meta.fields) {
+        if (!fieldSet.has(f)) continue;
+        if (sharedField === undefined) sharedField = f;
+        sharedFields++;
+      }
+      const coCastHit = coCastSet.has(a.name);
       let s = sharedFields * 22;
-      if (coCastNames.includes(a.name)) s += 46;
-      if (debutYear && aDebut) s += Math.max(0, 18 - Math.abs(debutYear - aDebut));
+      if (coCastHit) s += 46;
+      if (debutYear && meta.debutYear) s += Math.max(0, 18 - Math.abs(debutYear - meta.debutYear));
       if (a.gender && actor.gender && a.gender === actor.gender) s += 6;
-      const sharedField = aFields.find(f => fields.includes(f));
-      const reason = coCastNames.includes(a.name) ? t3('함께 출연 중', 'Appearing together', '共演中')
+      if (similar.length === 4 && s <= similar[3].score) continue;
+      let pos = similar.length;
+      while (pos > 0 && similar[pos - 1].score < s) pos--;
+      const reason = coCastHit ? t3('함께 출연 중', 'Appearing together', '共演中')
         : sharedFields ? t3(`${sharedField} 분야`, `${i18nWord(sharedField)} field`, `${i18nWord(sharedField)}分野`)
         : t3('비슷한 시기 데뷔', 'Debuted around the same time', '同時期にデビュー');
-      return {actor:a, score:s, reason};
-    }).sort((a, b) => b.score - a.score).slice(0, 4);
+      similar.splice(pos, 0, {actor:a, score:s, reason});
+      if (similar.length > 4) similar.length = 4;
+    }
 
     return {score, grade:gradeOf(score), axes, insights:insights.slice(0, 3).map(i => i.text),
       fieldRows, decadeRows, currentWorks, similar, careerYears, debutYear, latestYear, works};
