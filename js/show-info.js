@@ -13236,5 +13236,53 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-the-days-2017-3.jpg"
    }
   ]
+ },
+ "empress-myeongseong-2015": {
+  "gallery": [
+   {
+    "caption": "2015년 20주년 공연 장면 — 명성황후(김소현)와 고종(민영기)의 혼롓날",
+    "src": "assets/gallery-empress-myeongseong-2015-1.jpg"
+   },
+   {
+    "caption": "2015년 20주년 공연 장면 — 홍계훈의 도움으로 궁으로 돌아온 명성황후(신영숙)",
+    "src": "assets/gallery-empress-myeongseong-2015-2.jpg"
+   },
+   {
+    "caption": "이전 시즌 공연 장면 — 혼백이 된 명성황후(이태원)가 피날레곡 '백성이여, 일어나라'를 부르는 마지막 장면",
+    "src": "assets/gallery-empress-myeongseong-2015-3.jpg"
+   }
+  ]
+ },
+ "jesus-christ-superstar-2015": {
+  "gallery": [
+   {
+    "caption": "2015 공연 장면 — 지저스(박은태)와 마리아(이영미)의 '어떻게 사랑하니'",
+    "src": "assets/gallery-jesus-christ-superstar-2015-1.jpg"
+   },
+   {
+    "caption": "2015 공연 장면 — 지저스(마이클리)가 홀로 부르는 '겟세마네'",
+    "src": "assets/gallery-jesus-christ-superstar-2015-2.jpg"
+   },
+   {
+    "caption": "2015 공연 장면 — 유다(한지상)와 앙상블의 '수퍼스타'",
+    "src": "assets/gallery-jesus-christ-superstar-2015-3.jpg"
+   }
+  ]
+ },
+ "spring-awakening-2009": {
+  "gallery": [
+   {
+    "caption": "2009년 국내 초연 공연 장면 — 교실에 앉아 라틴어를 낭송하는 소년들",
+    "src": "assets/gallery-spring-awakening-2009-1.jpg"
+   },
+   {
+    "caption": "2009년 국내 초연 공연 장면 — 무대 위에 함께 선 소년 소녀들",
+    "src": "assets/gallery-spring-awakening-2009-2.jpg"
+   },
+   {
+    "caption": "2011 시즌 공연 장면 — 의자 위에 올라선 멜키어(윤현민)와 소년들",
+    "src": "assets/gallery-spring-awakening-2009-3.jpg"
+   }
+  ]
  }
 };
