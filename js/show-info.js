@@ -13092,5 +13092,53 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-widerstand-2023-3.jpg"
    }
   ]
+ },
+ "art-2018": {
+  "gallery": [
+   {
+    "caption": "2022 시즌 공연 장면 — 하얀 그림을 사이에 둔 세 친구",
+    "src": "assets/gallery-art-2018-1.jpg"
+   },
+   {
+    "caption": "2022 시즌 공연 장면 — 소파를 사이에 두고 마주 선 세 친구",
+    "src": "assets/gallery-art-2018-2.jpg"
+   },
+   {
+    "caption": "2022 시즌 공연 장면 — 소파에 나란히 앉은 세 친구",
+    "src": "assets/gallery-art-2018-3.jpg"
+   }
+  ]
+ },
+ "bungee-jumping-2018": {
+  "gallery": [
+   {
+    "caption": "2018 공연 장면 — 물빛 바닥 위에서 껴안은 인우와 태희",
+    "src": "assets/gallery-bungee-jumping-2018-1.jpg"
+   },
+   {
+    "caption": "2018 공연 장면 — 왈츠를 추는 인우와 태희",
+    "src": "assets/gallery-bungee-jumping-2018-2.jpg"
+   },
+   {
+    "caption": "2018 공연 장면 — 보랏빛 하늘 아래 절벽 끝의 두 사람",
+    "src": "assets/gallery-bungee-jumping-2018-3.jpg"
+   }
+  ]
+ },
+ "red-2019": {
+  "gallery": [
+   {
+    "caption": "2019 공연 장면 — 붉은 작업실의 로스코와 켄",
+    "src": "assets/gallery-red-2019-1.jpg"
+   },
+   {
+    "caption": "2019 공연 장면 — 의자에 앉아 이야기하는 로스코",
+    "src": "assets/gallery-red-2019-2.jpg"
+   },
+   {
+    "caption": "2019 공연 장면 — 붉은 캔버스 앞의 켄",
+    "src": "assets/gallery-red-2019-3.jpg"
+   }
+  ]
  }
 };
