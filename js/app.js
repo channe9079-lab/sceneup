@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612157700';
+  const SCENEUP_BUILD = '202612157800';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -1702,16 +1702,43 @@
     const m = String(value || '').match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
     return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
   };
+  // 작품 날짜 문자열은 바뀌지 않는데, 장르 화면 한 번 그릴 때
+  // 필터·정렬 비교·카드마다 수만 번 다시 파싱(정규식+Date 생성)해
+  // 필터 전환이 한 박자 늦게 반응했습니다. 작품 객체별로 한 번만
+  // 파싱해 두고, 날짜 문자열이 달라지면 다시 계산합니다.
+  const workDateRangeCache = new WeakMap();
   function workDateRange(work) {
+    const key = work.isMovie ? 'm|' + (work.releaseDate || '') : 's|' + (work.date || '');
+    const hit = workDateRangeCache.get(work);
+    if (hit && hit.key === key) return hit.range;
+    let range;
     if (work.isMovie) {
-      const release = parseWorkDate(work.releaseDate);
-      return {start:release, end:null};
+      range = {start:parseWorkDate(work.releaseDate), end:null};
+    } else {
+      const parts = String(work.date || '').split('~').map(x => parseWorkDate(x.trim()));
+      range = {start:parts[0] || null, end:parts[1] || parts[0] || null};
     }
-    const parts = String(work.date || '').split('~').map(x => parseWorkDate(x.trim()));
-    return {start:parts[0] || null, end:parts[1] || parts[0] || null};
+    workDateRangeCache.set(work, {key, range});
+    return range;
   }
-  function workStatus(work, today = new Date()) {
-    const day = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  // '오늘 자정'도 작품마다 새로 만들지 않고 하루 단위로 재사용합니다.
+  let workStatusDayCache = null;
+  function workStatus(work, today = null) {
+    let day;
+    if (today) {
+      day = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    } else {
+      const now = Date.now();
+      if (!workStatusDayCache || now >= workStatusDayCache.until) {
+        const t = new Date(now);
+        day = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+        workStatusDayCache = {
+          day,
+          until: new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1).getTime()
+        };
+      }
+      day = workStatusDayCache.day;
+    }
     const {start, end} = workDateRange(work);
     if (work.isMovie) {
       // 데이터 상태값은 '상영 종료'입니다. 옛 표기 '종영'도 함께 인정합니다.
@@ -17156,6 +17183,21 @@ ${parts}
     const m = grade.match(/(\d+)\s*세/);
     return m ? Number(m[1]) : 99;
   }
+  // 동반 추천에서 말한 유형(연극/뮤지컬/영화)을 존중합니다. (2026-12-16:
+  // "아빠랑 볼 만한 연극"에 뮤지컬만 나오던 것 수정. "뮤지컬 말고 연극"처럼
+  // 뒤에 말한 유형이 최종 선택이라 마지막 등장 위치로 정합니다)
+  function aiWantedType(q) {
+    let best = '', bestAt = -1;
+    for (const t of ['뮤지컬', '연극', '영화']) {
+      const at = q.lastIndexOf(t);
+      if (at > bestAt) { best = t; bestAt = at; }
+    }
+    return bestAt >= 0 ? best : '';
+  }
+  function aiMatchesType(work, type) {
+    if (!type) return true;
+    return type === '영화' ? !!work.isMovie : work.type === type;
+  }
   // 두 글자 배우 이름이 조사·다른 단어 속에 숨어 있으면 이름으로 보지 않습니다.
   // 예: "옥주현이랑 신영숙"의 이랑(조사), "가족이랑 같이"의 이랑, "차이 얼마야"의 이얼,
   // "왼손잡이 배우"의 이배는 배우 이름이 아니에요. 이름이 문장 맨 앞이거나
@@ -19705,6 +19747,22 @@ ${parts}
             ? ` 출생지가 ${broadRegion[2].join('·')}로 등록된 배우 기준이에요.`
             : ' 출생지가 서울·경기·인천이 아닌 국내 지역으로 등록된 배우 기준이에요.')
           : '';
+        // 후속 질문("나이 조건만 빼줘", "지금 조건 뭐야?", "다른 사람 보여줘")이
+        // 이 검색을 이어가도록 나이대·성별·키 조건을 저장합니다.
+        // (지역 출신 조건은 캐스팅 조건 모델에 없어 저장하지 않습니다)
+        if ((decade || gender || heightM) && !regionM && !broadRegion) {
+          const base = decade ? Number(decade[1]) * 10 : null;
+          const h = heightM ? Number(heightM[1]) : null;
+          const over = heightM ? /이상|넘는|초과/.test(heightM[2]) : false;
+          aiContext.lastCasting = {gender: gender || '',
+            ageMin: base, ageMax: base != null ? base + 9 : null,
+            ageLabel: base != null ? `${base}대` : '',
+            heightMin: h != null && over ? h : null,
+            heightMax: h != null && !over ? h : null,
+            heightLabel: h != null ? `키 ${h}cm ${over ? '이상' : '이하'}` : '',
+            heightTall: false, heightShort: false, hair: ''};
+          aiContext.castingMode = true;
+        }
         return {text: list.length ? `${labels.join(' ')} 배우 ${list.length}명을 찾았어요.${broadNote}` : `${labels.join(' ')} 배우로 등록된 분이 아직 없어요. 조건을 바꿔서 물어보세요.`,
           cards: list.slice(0, 3).map(a => aiActorCard(a, note(a))), chips: ['인기 배우 보여줘', '대학생 배우 보여줘']};
       }
@@ -19823,9 +19881,15 @@ ${parts}
         cards: pick(list, w => aiRuntimeMinutes(w) ? `러닝타임 ${aiRuntimeMinutes(w)}분` : ''),
         chips: ['짧은 공연 추천', '인터미션 있는 공연']};
     }
-    if (/어르신|할머니|할아버지|노인/.test(q) && /공연|작품|모시고|볼|추천/.test(q) && !work) {
-      const list = current().filter(w => ['drama', 'healing', 'history'].includes(w.genre) && aiGradeAge(w) <= 12);
-      return {text: '어르신 모시고 볼 거 찾으시는구나. 잔잔하게 몰입할 수 있고 관람 등급도 무난한 쪽으로 골라봤어요.',
+    if (/어르신|할머니|할아버지|노인/.test(q) && /공연|작품|모시고|볼|추천/.test(q) && !work
+        && !/역할|역\s*(가능|배우)|캐스팅/.test(q)) {
+      const wantType = aiWantedType(q);
+      let list = current().filter(w => ['drama', 'healing', 'history'].includes(w.genre)
+        && aiGradeAge(w) <= 12 && aiMatchesType(w, wantType));
+      if (!list.length && wantType) {
+        list = current().filter(w => aiGradeAge(w) <= 12 && aiMatchesType(w, wantType));
+      }
+      return {text: `어르신 모시고 볼 거 찾으시는구나. ${wantType ? `${wantType} 중에서 ` : ''}잔잔하게 몰입할 수 있고 관람 등급도 무난한 쪽으로 골라봤어요.`,
         cards: pick(list.length ? list : current()), chips: ['부모님 모시고 갈 공연', '잔잔한 공연']};
     }
 
@@ -22038,23 +22102,37 @@ ${parts}
 
     // 혼자·부모님·가족 추천은 되묻지 않고 바로 카드
     if (/혼자/.test(q) && /(보기|볼|추천|가도|공연|작품)/.test(q) && !work) {
-      const pool = byRank(live().filter(w => ['drama', 'thriller', 'comedy'].includes(w.genre)));
-      return {text: '혼자 봐도 전혀 어색하지 않아요. 오히려 몰입하기 좋죠. 혼자 보기 좋은 작품으로 골라봤어요.',
+      const wantType = aiWantedType(q);
+      let pool = byRank(live().filter(w => ['drama', 'thriller', 'comedy'].includes(w.genre)
+        && aiMatchesType(w, wantType)));
+      if (!pool.length && wantType) pool = byRank(live().filter(w => aiMatchesType(w, wantType)));
+      return {text: `혼자 봐도 전혀 어색하지 않아요. 오히려 몰입하기 좋죠. 혼자 보기 좋은 ${wantType ? `${wantType} ` : ''}작품으로 골라봤어요.`,
         cards: pool.slice(0, 6).map(w => aiWorkCard(w, aiReasonNote(w))),
         chips: ['더 보여줘', '힐링 공연 추천해줘']};
     }
-    if (/(부모님|엄마|아빠)/.test(q) && /(모시고|함께|같이|추천|볼|공연|작품|선물)/.test(q) && !work) {
-      const pool = byRank(live().filter(w =>
-        ['drama', 'comedy', 'romance'].includes(w.genre) && aiGradeAge(w) <= 12));
-      return {text: '부모님과 함께 보기 좋은, 너무 자극적이지 않고 마음이 따뜻해지는 쪽으로 골라봤어요. 관람 등급도 함께 확인해줘요.',
+    if (/(부모님|엄마|아빠)/.test(q) && /(모시고|함께|같이|추천|볼|공연|작품|선물)/.test(q) && !work
+        && !/역할|역\s*(가능|배우)|캐스팅/.test(q)) {
+      const wantType = aiWantedType(q);
+      let pool = byRank(live().filter(w =>
+        ['drama', 'comedy', 'romance'].includes(w.genre) && aiGradeAge(w) <= 12
+        && aiMatchesType(w, wantType)));
+      if (!pool.length && wantType) {
+        pool = byRank(live().filter(w => aiGradeAge(w) <= 12 && aiMatchesType(w, wantType)));
+      }
+      return {text: `부모님과 함께 보기 좋은 ${wantType ? `${wantType} 중에서, ` : ''}너무 자극적이지 않고 마음이 따뜻해지는 쪽으로 골라봤어요. 관람 등급도 함께 확인해줘요.`,
         cards: pool.slice(0, 6).map(w => aiWorkCard(w, `${w.grade || ''} · ${aiReasonNote(w)}`)),
         chips: ['더 보여줘', '이번 주말 공연']};
     }
     if (/(가족|아이들이랑|애들이랑)/.test(q) && /(함께|같이|추천|볼|공연|작품)/.test(q) && !work
         && !/(가족\s*할인)/.test(q)) {
-      const pool = byRank(live().filter(w =>
-        (w.subGenre || []).includes('family') || aiGradeAge(w) === 0));
-      if (pool.length) return {text: '온 가족이 함께 보기 좋은 작품으로 골라봤어요. 아이 나이 기준 관람 등급은 카드에서 확인해줘요.',
+      const wantType = aiWantedType(q);
+      let pool = byRank(live().filter(w =>
+        ((w.subGenre || []).includes('family') || aiGradeAge(w) === 0)
+        && aiMatchesType(w, wantType)));
+      if (!pool.length && wantType) {
+        pool = byRank(live().filter(w => aiGradeAge(w) === 0 && aiMatchesType(w, wantType)));
+      }
+      if (pool.length) return {text: `온 가족이 함께 보기 좋은 ${wantType ? `${wantType} ` : ''}작품으로 골라봤어요. 아이 나이 기준 관람 등급은 카드에서 확인해줘요.`,
         cards: pool.slice(0, 6).map(w => aiWorkCard(w, `${w.grade || ''} · ${aiReasonNote(w)}`)),
         chips: ['더 보여줘', '이번 주말 공연']};
     }
@@ -25240,7 +25318,7 @@ ${parts}
         cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
     }
     const removeCond = !actors.length && !work
-      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기|경력|연차|외모|머리색|체형|창작|작곡|작사|안무|연출|극작|대본|무대|주연|조연|앙상블|스윙|커버|초연|해외|대학로|대극장|소극장)\s*(?:조건)?(?:은|는|도)?\s*(?:빼|제거|없애|풀어|상관없|신경\s*쓰지\s*마)/);
+      && q.match(/(키|나이대|나이|성별|분야|뮤지컬|연극|영화|머리|노래|춤|연기|특기|경력|연차|외모|머리색|체형|창작|작곡|작사|안무|연출|극작|대본|무대|주연|조연|앙상블|스윙|커버|초연|해외|대학로|대극장|소극장)\s*(?:조건)?(?:은|는|도|만)?\s*(?:빼|제거|없애|풀어|지워|지우|삭제|상관없|신경\s*쓰지\s*마)/);
     if (removeCond) {
       if (!aiContext.lastCasting) {
         aiContext.lastTopic = 'casting-conditions';
@@ -29064,6 +29142,31 @@ function aiCurrentAnswer(raw, q) {
   // 일반적인 예절 기준으로 답합니다. 임산부·쌍둥이 역할 캐스팅은
   // 관람 안내와 구분해 조건을 되묻습니다.
   function aiVenueComfortAnswer(raw, q) {
+    // 당일 관람 걱정 (2026-12-16: "공연장 늦을 것 같아"·"옷차림 어떻게
+    // 입고 가?"를 못 찾고 인기작으로, "공연 중 전화 오면 어떡해"를
+    // 공연 중 작품 목록으로, 작품 없는 "공연 시간 몇 시야?"를 작품
+    // '시간을 파는 상점'으로 오인하던 것 수정)
+    if (/(늦을\s*것\s*같|늦겠|지각할\s*것\s*같|지각하겠|늦게\s*도착할\s*것\s*같)/.test(q)
+        && !/(추천|줄거리|보여줘|배우)/.test(q)) {
+      return {text: '늦을 것 같으면 마음이 급해지죠. 공연이 시작된 뒤에는 지연 입장이 제한되거나 정해진 장면 전환 때만 들여보내는 경우가 많아요. 도착하면 매표소나 안내 직원에게 먼저 말해줘요. 작품마다 규정이 달라서 예매처 공지의 지연 입장 안내를 확인하는 게 가장 정확해요.',
+        cards: [], chips: ['늦으면 입장할 수 있어?', '입장 몇 분 전부터 가능해?']};
+    }
+    if (/(옷차림|드레스\s*코드|뭐\s*입고\s*(가|봐)|어떻게\s*입고\s*(가|봐)|옷\s*어떻게\s*입)/.test(q)
+        && !/(추천|줄거리|보여줘|배우)/.test(q)) {
+      return {text: '공연장 옷차림은 정해진 드레스코드가 없는 경우가 대부분이라 편하게 입고 가도 돼요. 객석은 에어컨이 강할 수 있어 얇은 겉옷을 챙기면 좋고, 모자나 큰 머리 장식은 뒤 사람 시야를 가릴 수 있어 피하는 게 예절이에요. 바스락 소리가 큰 옷도 조용한 장면에서는 신경 쓰일 수 있어요.',
+        cards: [], chips: ['모자 쓰고 봐도 돼?', '객석 추워요']};
+    }
+    if (/(공연\s*중|관람\s*중|객석에서)[^?]*(전화|벨\s*소리|전화가\s*오|전화\s*오면)/.test(q)
+        || /(전화|벨\s*소리)[^?]*(오면|울리면)[^?]*(어떡|어떻게)/.test(q)) {
+      return {text: '공연 중에 전화가 오면 받지 말고 바로 무음으로 돌려줘요. 진동 소리도 조용한 장면에서는 잘 들리고, 화면 불빛도 옆 사람에게 방해가 돼요. 시작 전에 휴대폰과 스마트워치를 무음이나 비행기 모드로 해두는 게 가장 안전해요. 급한 전화면 인터미션에 확인해줘요.',
+        cards: [], chips: ['공연 중 휴대폰 봐도 돼?', '스마트워치 알림 꺼야 해?']};
+    }
+    if (/^공연\s*시간\s*(몇\s*시|언제|알려|뭐)/.test(q)
+        && !/시작해|시작하/.test(q)
+        && !aiFindWorksInQuery(q.replace(/\s/g, '')).length) {
+      return {text: '어떤 작품 공연 시간인지 말해줘요. 작품명을 알려주면 등록된 회차 시간을 바로 확인해드릴게요. 예를 들어 "레베카 몇 시 공연이야"처럼 물어봐줘요.',
+        cards: [], chips: ['이번 주말 공연', '저녁 공연만 보여줘']};
+    }
     // 팝콘·과자·간식 ("공연 보면서 팝콘 먹어도 돼?"를 배우로 오인하던 것
     // 수정. 음식 반입 기존 답과 같은 기준)
     if (/(팝콘|과자|간식|사탕|껌|초콜릿)/.test(q)

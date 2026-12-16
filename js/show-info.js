@@ -12852,5 +12852,101 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-sleep-2023-3.jpg"
    }
   ]
+ },
+ "rocky-horror-show-2019": {
+  "gallery": [
+   {
+    "caption": "2017년 첫 번째 시즌 공연에서 화려한 의상의 저택 인물들이 무대에 나란히 선 장면이에요.",
+    "src": "assets/gallery-rocky-horror-show-2019-1.jpg"
+   },
+   {
+    "caption": "2017년 첫 번째 시즌 공연에서 자넷과 브래드가 붉은 문 앞에서 저택 인물과 마주한 장면이에요.",
+    "src": "assets/gallery-rocky-horror-show-2019-2.jpg"
+   },
+   {
+    "caption": "2017년 첫 번째 시즌 공연에서 록키 호러가 금빛 의상으로 힘찬 포즈를 취하는 장면이에요.",
+    "src": "assets/gallery-rocky-horror-show-2019-3.jpg"
+   }
+  ]
+ },
+ "sandglass-2022": {
+  "gallery": [
+   {
+    "caption": "어두운 무대 오른쪽에 태수가 홀로 서서 앞을 바라보는 장면이에요.",
+    "src": "assets/gallery-sandglass-2022-1.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 혜린이 제복 차림의 인물과 마주 서 있는 장면이에요.",
+    "src": "assets/gallery-sandglass-2022-2.jpg"
+   },
+   {
+    "caption": "연기가 피어오르는 무대에서 종도와 인물들이 한데 모여 있는 장면이에요.",
+    "src": "assets/gallery-sandglass-2022-3.jpg"
+   }
+  ]
+ },
+ "werther-2020": {
+  "gallery": [
+   {
+    "caption": "베르테르가 어두운 무대 위에서 고개를 들어 노래하는 장면이에요.",
+    "src": "assets/gallery-werther-2020-1.jpg"
+   },
+   {
+    "caption": "베르테르와 롯데가 고풍스러운 방 안에서 나란히 앉아 있는 장면이에요.",
+    "src": "assets/gallery-werther-2020-2.jpg"
+   },
+   {
+    "caption": "꽃다발을 든 베르테르가 마을 사람들 사이에서 앞치마 차림의 인물과 마주한 장면이에요.",
+    "src": "assets/gallery-werther-2020-3.jpg"
+   }
+  ]
+ },
+ "dorian-gray-2016": {
+  "gallery": [
+   {
+    "caption": "흰 의상을 입은 인물들이 어두운 무대 위에서 한쪽으로 줄지어 서 있는 장면이에요.",
+    "src": "assets/gallery-dorian-gray-2016-1.jpg"
+   },
+   {
+    "caption": "화려한 드레스를 입은 인물들이 샹들리에 아래 무도회장에 모여 춤추는 장면이에요.",
+    "src": "assets/gallery-dorian-gray-2016-2.jpg"
+   },
+   {
+    "caption": "도리안과 시빌이 푸른 조명이 비치는 계단 위에서 마주 보고 손을 잡은 장면이에요.",
+    "src": "assets/gallery-dorian-gray-2016-3.jpg"
+   }
+  ]
+ },
+ "montecristo-2016": {
+  "gallery": [
+   {
+    "caption": "보랏빛 의상의 에드몬드가 붉은 계단 앞에서 자코포와 마주 서 있는 장면이에요.",
+    "src": "assets/gallery-montecristo-2016-1.jpg"
+   },
+   {
+    "caption": "에드몬드와 메르세데스가 푸른 돛 아래 배 위에서 서로를 끌어안은 장면이에요.",
+    "src": "assets/gallery-montecristo-2016-2.jpg"
+   },
+   {
+    "caption": "약혼식에서 에드몬드가 군인들 사이에 둘러싸여 끌려가는 장면이에요.",
+    "src": "assets/gallery-montecristo-2016-3.jpg"
+   }
+  ]
+ },
+ "sister-act-2017": {
+  "gallery": [
+   {
+    "caption": "2023~2024년 인터내셔널 프로덕션 공연에서 수녀들이 몸을 기울이며 함께 춤추는 장면이에요.",
+    "src": "assets/gallery-sister-act-2017-1.jpg"
+   },
+   {
+    "caption": "2023~2024년 인터내셔널 프로덕션 공연에서 수녀들이 붉은 조명 아래 팔을 들고 신나게 춤추는 장면이에요.",
+    "src": "assets/gallery-sister-act-2017-2.jpg"
+   },
+   {
+    "caption": "2023~2024년 인터내셔널 프로덕션 공연에서 지휘하는 수녀를 바라보며 수녀 합창단이 노래하는 장면이에요.",
+    "src": "assets/gallery-sister-act-2017-3.jpg"
+   }
+  ]
  }
 };
