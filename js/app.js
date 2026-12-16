@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612158000';
+  const SCENEUP_BUILD = '202612158100';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -10509,6 +10509,9 @@
   const communityHasPersonalPattern = text => {
     const t = String(text || '');
     return /01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)
+      || /\(\+82\)\s*1[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)
+      || /\(?0\d{1,2}\)\s*\d{3,4}[-\s.]?\d{4}/.test(t)
+      || /(?:\+82|0082)[-\s.]?1[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)
       || /\b\d{6}\s*-\s*[1-4]\d{6}\b/.test(t)
       || /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)
       || /\b\d{2,6}-\d{2,6}-\d{4,}\b/.test(t)
