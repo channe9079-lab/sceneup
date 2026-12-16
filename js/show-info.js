@@ -13284,5 +13284,53 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-spring-awakening-2009-3.jpg"
    }
   ]
+ },
+ "bballae-2017": {
+  "gallery": [
+   {
+    "caption": "2025년 20주년 시즌 공연 장면 — 옥탑에서 이불을 활짝 펼치는 나영과 이웃들",
+    "src": "assets/gallery-bballae-2017-1.jpg"
+   },
+   {
+    "caption": "2025년 20주년 시즌 공연 장면 — 대야에 발을 담그고 웃는 나영과 주인할매",
+    "src": "assets/gallery-bballae-2017-2.jpg"
+   },
+   {
+    "caption": "2025년 20주년 시즌 공연 장면 — 제일서점에서 펼쳐지는 '어서 오세요, 제일서점입니다'",
+    "src": "assets/gallery-bballae-2017-3.jpg"
+   }
+  ]
+ },
+ "once-2014": {
+  "gallery": [
+   {
+    "caption": "2025 시즌 공연 장면 — 더블린 펍 무대에 악기를 든 배우들이 모인 전경",
+    "src": "assets/gallery-once-2014-1.jpg"
+   },
+   {
+    "caption": "2025 시즌 공연 장면 — 마주 선 가이와 걸",
+    "src": "assets/gallery-once-2014-2.jpg"
+   },
+   {
+    "caption": "2025 시즌 공연 장면 — 악기를 연주하며 춤추는 앙상블",
+    "src": "assets/gallery-once-2014-3.jpg"
+   }
+  ]
+ },
+ "guys-and-dolls-2013": {
+  "gallery": [
+   {
+    "caption": "2013 공연 장면 — 사랑에 빠진 스카이(김다현)와 사라(이하늬)의 포옹",
+    "src": "assets/gallery-guys-and-dolls-2013-1.jpg"
+   },
+   {
+    "caption": "2013 프레스콜 공연 장면 — 선교사 사라(김지우)와 스카이",
+    "src": "assets/gallery-guys-and-dolls-2013-2.jpg"
+   },
+   {
+    "caption": "2013 프레스콜 공연 장면 — 네이슨(박준규)과 아들레이드(구원영)",
+    "src": "assets/gallery-guys-and-dolls-2013-3.jpg"
+   }
+  ]
  }
 };

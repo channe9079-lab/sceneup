@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612158600';
+  const SCENEUP_BUILD = '202612158700';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -7300,13 +7300,17 @@
       || (c.email && user.email && c.email.toLowerCase() === user.email.toLowerCase());
   }
   function commentItemHTML(c) {
+    // 작품 댓글도 공개 글이라 커뮤니티와 같은 표시 단계 마스킹을 거칩니다.
+    // 서버 마스킹이 아직 좁은 패턴이라 괄호·국제 표기 전화번호 등이
+    // 저장된 댓글에 남아 있어도 화면에서는 가려집니다.
+    const authorName = communityCleanText(c.authorName || '씬업 멤버') || '씬업 멤버';
     return `<article class="comment-item">
-      <div class="comment-head"><span class="comment-avatar" aria-hidden="true">${esc((c.authorName || '씬').slice(0, 1))}</span>
-        <strong class="comment-author">${esc(c.authorName || '씬업 멤버')}</strong>
+      <div class="comment-head"><span class="comment-avatar" aria-hidden="true">${esc(authorName.slice(0, 1))}</span>
+        <strong class="comment-author">${esc(authorName)}</strong>
         <span class="comment-date">${esc(commentDateText(c.createdAt))}</span>
         ${canDeleteComment(c) ? `<button class="btn btn-small btn-ghost comment-delete" type="button" data-comment-delete="${esc(c.id)}">댓글 삭제</button>` : ''}
       </div>
-      <p class="comment-body">${esc(c.body)}</p>
+      <p class="comment-body">${esc(communityCleanText(c.body))}</p>
     </article>`;
   }
   function commentsSectionHTML(show) {
@@ -7359,6 +7363,8 @@
       const body = (input?.value || '').trim().slice(0, COMMENT_MAX);
       if (!body) { toast('댓글 내용을 입력해주세요.'); input?.focus(); return; }
       if (!getUser()) { requireAuth('댓글을 남기려면 회원가입이 필요해요.'); return; }
+      if (communityHasPersonalPattern(body)
+          && !confirm('전화번호·이메일·계좌로 보이는 내용이 있어요. 공개 댓글에서는 자동으로 가려져서 올라갑니다. 그래도 올릴까요?')) return;
       const guard = commentGuard();
       const nowMs = Date.now();
       if (guard && nowMs - guard.at < COMMENT_COOLDOWN_MS) {
@@ -13945,9 +13951,14 @@ ${parts}
       if (error) { socialState.castingUnavailable = true; return false; }
       socialState.castingUnavailable = false;
       socialState.castingLoaded = true;
+      // 캐스팅 공고도 서버 마스킹이 아직 좁은 패턴이라, 이미 저장된
+      // 공고의 괄호·국제 표기 연락처 등이 화면에 남지 않게 커뮤니티와
+      // 같은 표시 단계 마스킹을 거칩니다(1:1 메시지는 그대로 둡니다).
       socialState.casting = (data || []).map(r => ({...r,
-        title:socialClean(r.title), body:socialClean(r.body),
-        company_name:socialClean(r.company_name), role_wanted:socialClean(r.role_wanted)}));
+        title:communityCleanText(r.title), body:communityCleanText(r.body),
+        company_name:communityCleanText(r.company_name),
+        role_wanted:communityCleanText(r.role_wanted),
+        region:communityCleanText(r.region)}));
       socialState.myApplications = new Set();
       if (dbLoggedIn()) {
         const mine = await DB.client.from('casting_applications')
@@ -20503,7 +20514,7 @@ ${parts}
       [/학생|초중고|수험생/, '학생', /학생|초중고|수험생|청소년/],
       [/청소년/, '청소년', /청소년|초중고|학생/],
       [/대학생/, '대학생', /대학생|학생/],
-      [/경로|어르신|시니어/, '경로·어르신', /경로|어르신|시니어|65세/],
+      [/경로|어르신|시니어|노인/, '경로·어르신', /경로|어르신|시니어|65세/],
       [/복지/, '복지', /복지|장애인|장애/],
       [/장애인/, '장애인', /장애인|장애/],
       [/국가유공자|유공자/, '국가유공자', /국가유공자|유공자/],
@@ -29108,6 +29119,14 @@ function aiCurrentAnswer(raw, q) {
         cards: namedWork ? [aiWorkCard(namedWork, aiReasonNote(namedWork))] : [],
         chips: ['씬업에서 예매 어떻게 해?', '카드 결제 돼?']};
     }
+    // 포인트·마일리지·기프트카드 (씬업 포인트는 활동으로 쌓이는 기록이고
+    // 예매 결제에서 차감하는 기능은 아직 없습니다)
+    if (/(포인트|마일리지|기프트\s*카드)/.test(q)
+        && /(쓸\s*수|사용|결제|차감|써도)/.test(q)
+        && !/배우|추천|줄거리|보여줘|몇\s*점|얼마나\s*있|내\s*포인트/.test(q)) {
+      return {text: '씬업 포인트는 예매와 후기 같은 활동으로 쌓이는 기록이라, 예매 결제에서 차감해서 쓰는 기능은 아직 없어요. 마이페이지 "포인트 · 쿠폰"에서 보유 포인트와 쿠폰을 볼 수 있어요. 마일리지나 기프트카드는 씬업 예매에서 받지 않고, 외부 예매처 티켓은 그 예매처 정책을 따라요.',
+        cards: [], chips: ['내 포인트 얼마야?', '카드 결제 돼?']};
+    }
     // 할부·무이자·상품권 (결제 수단 안내와 같은 기준)
     if (/할부|무이자|상품권/.test(q) && !/배우|추천|줄거리|보여줘/.test(q)) {
       return {text: '씬업 예매는 카드 결제가 없어서 할부·무이자도 안 되고, 상품권 결제도 받지 않아요. 제작사가 정한 방식대로 계좌이체하거나 공연 당일 현장에서 결제해요. 외부 예매처 티켓의 할부·상품권 사용은 그 예매처와 카드사 정책을 따라요.',
@@ -30350,12 +30369,96 @@ function aiCurrentAnswer(raw, q) {
   // "시험 망쳤어"를 못 찾음으로 흘리던 것 수정. 작품·배우 이름이 있으면 기존 흐름 유지.
   function aiSelfTalkAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
-    if ((aiFindActorsInQuery(compact).length || aiFindWorksInQuery(compact).length)
-        && !/(싸웠|다퉜|망쳤|차였|헤어졌)/.test(q)) return null;
     const picks = genreId => aiAllWorks()
       .filter(w => workStatus(w) === 'current' && (!genreId || w.genre === genreId))
       .sort((a, b) => (a.rank || 99) - (b.rank || 99)).slice(0, 3)
       .map(w => aiWorkCard(w, aiReasonNote(w)));
+    // 일상 공감·동반/이동 실용 (2026-12-16 강화): "다리 아파"를 리아 배우로,
+    // "아무것도 하기 싫어"를 '아무개'로, "반려견 데려가도 돼?"를 '반려인간'으로,
+    // "지하철 놓쳤어"를 '지하철 1호선'으로 오인하던 것 수정. 작품·배우를
+    // 직접 지목해 보여달라는 말은 아래 가드와 기존 흐름이 맡습니다.
+    if (!/(보여줘|찾아줘|추천해줘|줄거리|출연작|프로필)/.test(q)) {
+      if (/(다리|팔|어깨|허리|목|손목|발목|무릎|발)\s*(이|가)?\s*(아파|아프|쑤셔|저려)/.test(q)
+          && !/(공연|뮤지컬|연극|영화)/.test(q)) {
+        return {text: '몸이 아프면 하루가 더 길게 느껴지죠. 무리하지 말고 따뜻하게 쉬어요. '
+            + '계속 아프거나 붓고 열이 나면 병원도 꼭 가봐요. 괜찮아지면 가볍게 볼 공연은 제가 골라둘게요.',
+          cards: [], chips: ['이번 주말 공연', '잔잔한 공연']};
+      }
+      if (/(잠을\s*못\s*잤|잠\s*못\s*잤|밤\s*새웠|밤샜|잠이\s*부족|수면\s*부족)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '잠을 못 자면 몸도 마음도 축 처지죠. 오늘은 무리하지 말고 틈틈이 쉬어요. '
+            + '운전처럼 집중이 필요한 일은 더 조심해줘요. 컨디션 돌아오면 가볍게 볼 공연 골라드릴게요.',
+          cards: [], chips: ['잔잔한 공연', '이번 주말 공연']};
+      }
+      if (/^(배불러|배불러요|배부르다|목말라|목말라요|목\s*마르)/.test(q)) {
+        const thirsty = /목/.test(q);
+        return {text: thirsty
+            ? '목마르면 물 한 잔부터 마셔요. 공연 보러 갈 때도 시작 전에 물을 마셔두면 중간에 덜 힘들어요.'
+            : '배부르면 졸음도 같이 오죠. 조금 쉬었다가 가볍게 움직여봐요. 소화되고 나면 볼 공연도 골라드릴게요.',
+          cards: [], chips: ['이번 주말 공연', '심심해']};
+      }
+      if (/(아무것도\s*하기\s*싫|의욕이\s*없|의욕\s*없|하기\s*싫어\s*죽겠)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '아무것도 하기 싫은 날도 있어요. 오늘은 억지로 애쓰지 않아도 돼요. '
+            + '마음이 조금 풀리는 따뜻한 작품으로 골라봤어요. 보기 싫으면 찜만 해둬도 돼요.',
+          cards: picks('drama'), chips: ['더 보여줘', '웃고 싶어']};
+      }
+      if (/(자존감이\s*(떨어|낮)|자존감\s*낮|남과\s*비교|비교하게\s*돼|질투나|질투\s*나|부러워\s*죽겠)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천|줄거리)/.test(q)) {
+        return {text: '남과 비교하게 되면 마음이 자꾸 작아지죠. 보이는 모습이 전부는 아니니까 오늘은 자기 속도를 믿어봐요. '
+            + '위로가 되는 따뜻한 작품으로 골라봤어요.',
+          cards: picks('drama'), chips: ['더 보여줘', '웃고 싶어']};
+      }
+      if (/^(화가\s*나|화가\s*나요|열받아|열받네|빡쳐)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '화가 나면 속이 부글부글하죠. 잠깐 숨 고르고, 바로 반응하지 않아도 돼요. '
+            + '머리 비우기 좋은 가벼운 작품으로 골라봤어요.',
+          cards: picks('comedy'), chips: ['더 보여줘', '심심해']};
+      }
+      if (/^(두근거려|두근두근|설레|설렌다|기분\s*최고야|기분\s*좋아|기분\s*좋다)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '기분 좋은 설렘이네요. 그 기분 이어갈 수 있게 신나는 작품으로 골라봤어요. '
+            + '데이트나 기념일로 볼 거면 날짜를 말해줘도 돼요.',
+          cards: picks('comedy'), chips: ['더 보여줘', '데이트할 때 볼 거']};
+      }
+      if (/^축하해줘|^축하해\s*줘/.test(q)) {
+        return {text: '축하해요! 무슨 좋은 일인지 말해주면 같이 더 축하해드릴게요. '
+            + '기분 좋게 볼 작품도 골라봤어요.',
+          cards: picks('comedy'), chips: ['더 보여줘', '이번 주말 공연']};
+      }
+      if (/(월급|보너스|용돈)\s*(받았|들어왔|나왔)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '월급 들어오면 마음이 든든해지죠. 고생 많았어요. '
+            + '오늘은 기분 좋게 볼 작품으로 골라봤어요. 가격대까지 말해주면 그 안에서 좁혀드릴게요.',
+          cards: picks('comedy'), chips: ['5만원 이하 공연', '이번 주말 공연']};
+      }
+      if (/(공연|연극|뮤지컬|영화)\s*보고\s*(울었|울컥|눈물)/.test(q)) {
+        return {text: '보고 울었다면 마음이 많이 움직인 작품이었나 봐요. 그 여운이 참 소중하죠. '
+            + '비슷하게 마음이 풀리는 따뜻한 작품으로 골라봤어요.',
+          cards: picks('drama'), chips: ['더 보여줘', '잔잔한 공연']};
+      }
+      // 반려동물·아기 동반, 이동 중 늦음 (작품·배우 이름 오인 방지)
+      if (/(반려견|반려묘|반려동물|강아지|고양이)/.test(q)
+          && /(데려|동반|같이|함께|입장|볼\s*수\s*있|가도\s*돼)/.test(q)
+          && !/(키우|배우|추천)/.test(q)) {
+        return {text: '공연장 객석에는 반려동물 동반이 대부분 제한돼요. 보조견처럼 예외가 필요한 경우에는 공연장과 예매처에 먼저 문의해줘요. '
+            + '반려동물과 함께 볼 수 있는 야외 행사인지는 작품 상세와 예매처 공지를 확인해야 해요.',
+          cards: [], chips: ['이번 주말 공연', '대학로 공연 보여줘']};
+      }
+      if (/(아기|아이|유아|영유아)(랑|와|하고|를)?\s*(공연|연극|뮤지컬|영화)?\s*(볼\s*수\s*있|가도\s*돼|동반)/.test(q)
+          && !/(추천|보여)/.test(q)) {
+        return {text: '아기와 함께 볼 수 있는지는 작품 관람 등급과 연령 제한마다 달라요. '
+            + '등급을 먼저 확인하고, 중간에 나가기 쉬운 통로 쪽 좌석이면 더 편해요. 작품명을 말해주면 등록된 관람 등급을 찾아드릴게요.',
+          cards: [], chips: ['어린이 공연 보여줘', '가족이랑 볼 거']};
+      }
+      if (/((지하철|버스|기차)\s*놓쳤|택시\s*타고\s*가면\s*늦|길이\s*막혀서\s*늦)/.test(q)) {
+        return {text: '늦을 것 같으면 마음이 급해지죠. 공연이 시작된 뒤에는 지연 입장이 제한되거나 정해진 장면 전환 때만 들여보내는 경우가 많아요. '
+            + '도착하면 매표소나 안내 직원에게 먼저 말해줘요. 작품마다 규정이 달라서 예매처 공지의 지연 입장 안내를 확인하는 게 가장 정확해요.',
+          cards: [], chips: ['늦으면 입장할 수 있어?', '이번 주말 공연']};
+      }
+    }
+    if ((aiFindActorsInQuery(compact).length || aiFindWorksInQuery(compact).length)
+        && !/(싸웠|다퉜|망쳤|차였|헤어졌)/.test(q)) return null;
     const self = /(^|\s)(너|넌|너는|너도|네|니가|당신)/.test(q) || compact.length <= 12;
     // 좋아하는 것·취향
     if (self && /(공연|뮤지컬|연극|영화).*(좋아|취향)|좋아하는\s*(작품|공연|배우|뮤지컬|연극|영화|장르)|제일\s*좋아|취향이\s*뭐|취향은/.test(q)
@@ -30393,7 +30496,8 @@ function aiCurrentAnswer(raw, q) {
           + '대신 오늘 기분을 말해주면 맞는 작품으로 골라드릴게요.',
         cards: [], chips: ['심심해', '내 취향 추천해줘']};
     }
-    if (self && /(밥\s*먹었|식사\s*했|배고프지|피곤하지|힘들지\s*않|졸리지\s*않|월급\s*(받|얼마|있어)|돈\s*벌|쉬는\s*날)/.test(q)) {
+    if ((self && /(밥\s*먹었|식사\s*했|배고프지|피곤하지|힘들지\s*않|졸리지\s*않)/.test(q))
+        || /(너|넌|너는|당신).*(월급|돈\s*벌|쉬는\s*날)/.test(q)) {
       return {text: '저는 밥은 안 먹어요. 잠도 안 자서 피곤할 일도 없어요. 걱정해줘서 고마워요. '
           + '대신 물어보는 분이 쉬면서 볼 공연은 골라드릴 수 있어요.',
         cards: [], chips: ['심심해', '이번 주말 공연']};
