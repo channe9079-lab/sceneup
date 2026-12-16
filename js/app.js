@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612158200';
+  const SCENEUP_BUILD = '202612158300';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -9164,6 +9164,72 @@
     window.setTimeout(queueCheck, 1400);
   }
 
+  // 인기작 종류 칩·영화 필터는 해당 그리드만 다시 그립니다.
+  // 예전에는 칩 하나를 눌러도 홈 전체(히어로 확인, 오늘의 공연,
+  // 장르 칩 개수 계산, 최근작·연극·배우 스트립까지)를 innerHTML로
+  // 재생성해, 이미 떠 있던 포스터가 페이드인을 다시 하고 키보드로
+  // 누른 칩의 포커스가 사라졌습니다. 칩 노드는 그대로 두고 활성
+  // 표시만 바꿔 포커스와 화면 위치를 유지합니다.
+  function renderHomeTop(profile, personalized, ranked) {
+    const topChips = $('#topTypeChips');
+    if (topChips) {
+      if (!topChips.children.length) {
+        topChips.innerHTML = ['전체','뮤지컬','연극','영화'].map(t =>
+          `<button type="button" class="chip chip-type ${homeTopType===t?'active':''} ${t==='뮤지컬'?'type-musical':t==='연극'?'type-play':t==='영화'?'type-movie':''}" data-home-top-type="${t}" aria-pressed="${homeTopType===t}">${t}</button>`).join('');
+        $$('[data-home-top-type]', topChips).forEach(btn => btn.addEventListener('click', () => {
+          if (homeTopType === btn.dataset.homeTopType) return;
+          homeTopType = btn.dataset.homeTopType; renderHomeTop();
+        }));
+      } else {
+        $$('[data-home-top-type]', topChips).forEach(btn => {
+          const active = btn.dataset.homeTopType === homeTopType;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      }
+    }
+    const topGrid = $('#topGrid');
+    if (!topGrid) return;
+    if (!profile) { profile = tasteProfile(); personalized = hasTasteSignal(profile); }
+    if (!ranked) ranked = [...DATA.shows].sort((a,b)=>(a.rank||99)-(b.rank||99));
+    const pool = homeTopType === '뮤지컬'
+      ? ranked.filter(s => s.type === '뮤지컬').slice(0,10)
+      : homeTopType === '연극'
+        ? DATA.shows.filter(s => s.type === '연극' && workStatus(s) === 'current')
+            .sort((a,b) => (Number(b.rating)||0) - (Number(a.rating)||0)).slice(0,10)
+        : homeTopType === '영화'
+          ? MOVIES.filter(m => workStatus(m) !== 'ended')
+              .sort((a,b) => (Number(b.rating)||0) - (Number(a.rating)||0)).slice(0,10)
+          : ranked.slice(0,10);
+    topGrid.innerHTML = personalizedWorks(pool, profile, personalized)
+      .map(({work, match}, i)=>showCard({...work, rank:i+1},true,{match})).join('');
+    bindShowCards(topGrid);
+  }
+  function renderHomeMovies(profile, personalized) {
+    const movieChips = $('#movieChips');
+    if (movieChips) {
+      if (!movieChips.children.length) {
+        movieChips.innerHTML = ['전체','상영 중','개봉 예정'].map(f=>`<button type="button" class="chip ${movieFilter===f?'active':''}" data-movie-filter="${f}" aria-pressed="${movieFilter===f}">${f}</button>`).join('');
+        $$('[data-movie-filter]', movieChips).forEach(btn=>btn.addEventListener('click',()=>{
+          if (movieFilter === btn.dataset.movieFilter) return;
+          movieFilter = btn.dataset.movieFilter; renderHomeMovies();
+        }));
+      } else {
+        $$('[data-movie-filter]', movieChips).forEach(btn => {
+          const active = btn.dataset.movieFilter === movieFilter;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      }
+    }
+    const movieGrid = $('#movieGrid');
+    if (!movieGrid) return;
+    if (!profile) { profile = tasteProfile(); personalized = hasTasteSignal(profile); }
+    movieGrid.innerHTML = personalizedWorks(
+      MOVIES.filter(m=>movieFilter==='전체' || workStatusLabel(m)===movieFilter), profile, personalized)
+      .map(({work, match})=>showCard(work,false,{match})).join('');
+    bindShowCards(movieGrid);
+  }
   function renderHome() {
     renderRecommend();
     const user = getUser();
@@ -9182,36 +9248,15 @@
       todayList.innerHTML = todayItems.map(({work:s, match})=>`<button class="today-item" data-open-show="${esc(s.id)}"><span class="today-rank">${esc(s.rank||'')}</span><span><h3>${esc(s.title)}${s.type ? `<span class="type-chip ${s.type==='뮤지컬'?'type-musical':s.type==='연극'?'type-play':'type-other'}">${esc(s.type)}</span>` : ''}${match >= 60 ? `<span class="match-chip">취향 맞춤</span>` : ''}</h3><p>${esc(s.venue||'')} · ${esc(genreById(s.genre).name)} · ${esc(s.date||'')}</p></span></button>`).join('');
     }
     // 인기작 Top 10: 종류 칩으로 뮤지컬/연극/영화만 골라 볼 수 있습니다.
-    const topChips = $('#topTypeChips');
-    if (topChips) {
-      topChips.innerHTML = ['전체','뮤지컬','연극','영화'].map(t =>
-        `<button type="button" class="chip chip-type ${homeTopType===t?'active':''} ${t==='뮤지컬'?'type-musical':t==='연극'?'type-play':t==='영화'?'type-movie':''}" data-home-top-type="${t}">${t}</button>`).join('');
-      $$('[data-home-top-type]', topChips).forEach(btn => btn.addEventListener('click', () => {
-        homeTopType = btn.dataset.homeTopType; renderHome();
-      }));
-    }
+    renderHomeTop(profile, personalized, ranked);
     $$('[data-home-type]').forEach(tile => {
       if (tile.dataset.boundHomeType) return; tile.dataset.boundHomeType = '1';
       tile.addEventListener('click', e => {
         e.preventDefault();
-        homeTopType = tile.dataset.homeType; renderHome();
+        homeTopType = tile.dataset.homeType; renderHomeTop();
         $('#homePopular')?.scrollIntoView({behavior:smoothBehavior(), block:'start'});
       });
     });
-    const topGrid = $('#topGrid');
-    if (topGrid) {
-      const pool = homeTopType === '뮤지컬'
-        ? ranked.filter(s => s.type === '뮤지컬').slice(0,10)
-        : homeTopType === '연극'
-          ? DATA.shows.filter(s => s.type === '연극' && workStatus(s) === 'current')
-              .sort((a,b) => (Number(b.rating)||0) - (Number(a.rating)||0)).slice(0,10)
-          : homeTopType === '영화'
-            ? MOVIES.filter(m => workStatus(m) !== 'ended')
-                .sort((a,b) => (Number(b.rating)||0) - (Number(a.rating)||0)).slice(0,10)
-            : ranked.slice(0,10);
-      topGrid.innerHTML = personalizedWorks(pool, profile, personalized)
-        .map(({work, match}, i)=>showCard({...work, rank:i+1},true,{match})).join('');
-    }
     const chips = $('#genreChips');
     if (chips) {
       const allWorks = [...DATA.shows, ...MOVIES];
@@ -9241,15 +9286,7 @@
       playGrid.innerHTML = personalizedWorks(currentPlays, profile, personalized)
         .slice(0,8).map(({work, match})=>showCard(work,false,{match})).join('');
     }
-    const movieChips = $('#movieChips');
-    if (movieChips) {
-      movieChips.innerHTML = ['전체','상영 중','개봉 예정'].map(f=>`<button type="button" class="chip ${movieFilter===f?'active':''}" data-movie-filter="${f}">${f}</button>`).join('');
-      $$('[data-movie-filter]', movieChips).forEach(btn=>btn.addEventListener('click',()=>{ movieFilter = btn.dataset.movieFilter; renderHome(); }));
-    }
-    const movieGrid = $('#movieGrid');
-    if (movieGrid) movieGrid.innerHTML = personalizedWorks(
-      MOVIES.filter(m=>movieFilter==='전체' || workStatusLabel(m)===movieFilter), profile, personalized)
-      .map(({work, match})=>showCard(work,false,{match})).join('');
+    renderHomeMovies(profile, personalized);
     const strip = $('#homeActors');
     if (strip) strip.innerHTML = listedActors().slice(0,24).map(a=>`<a class="strip-actor" href="actors.html#${esc(a.id)}"><span class="strip-photo"><img referrerpolicy="no-referrer" src="${esc(a.image)}" alt="${esc(a.name)}" loading="lazy" decoding="async">${studentBadgeHTML(a)}</span><span>${esc(a.name)}</span><small>${esc(studentInfoText(a) || ((a.works&&a.works[a.works.length-1])?a.works[a.works.length-1][1]:''))}</small></a>`).join('');
     bindShowCards();
@@ -18031,7 +18068,7 @@ ${parts}
       // 실제 질문 학습 큐(2026-12-15, 아쉬워요): 조건 없이 "배우를 찾고 있어"라고만 하면
       // 이름이 비슷한 배우(배우희)로 오인하던 것 수정. 특정 배우 지목·공고·인기 배우는 제외하고 되묻습니다.
       if (actorSearch && !attributeCount && !aiFindActorInQuery(compact)
-          && !/공고|모집|등록|지원|최애|인기|유명한|누구|선물|편지|조공|후원|사인|싸인|퇴근길|어떻게|방법/.test(q)) {
+          && !/공고|모집|등록|지원|최애|인기|유명한|누구|선물|편지|조공|후원|사인|싸인|퇴근길|출근길|어떻게|방법/.test(q)) {
         aiContext.lastTopic = 'casting-conditions';
         return {text: '어떤 배우를 찾고 있어요? 성별, 나이대, 키, 분야(뮤지컬·연극·영화), 분위기 중 아는 것만 말해줘도 돼요. '
             + '예를 들면 "20대 여자 배우 키 165 이상"이나 "90대 배우 있나"처럼요. 특정 배우를 찾는 거면 이름만 말해줘도 돼요.',
@@ -19969,9 +20006,9 @@ ${parts}
     }
 
     // 팬미팅·팬사인회·퇴근길: 등록 정보 없음 정직 안내
-    if (/팬미팅|팬\s*사인회|팬싸|퇴근길|사인회/.test(q)) {
+    if (/팬미팅|팬\s*사인회|팬싸|퇴근길|출근길|사인회/.test(q)) {
       const who = actor ? `${actor.name} 배우 ` : '';
-      return {text: `${who}팬미팅·사인회·퇴근길 일정은 씬업에 등록돼 있지 않아요. 소속사 공식 공지나 작품 예매처 공지에서 확인해야 정확해요.${actor ? ` 대신 ${actor.name} 배우 출연작은 바로 보여드릴 수 있어요.` : ''}`,
+      return {text: `${who}팬미팅·사인회·출퇴근길 일정은 씬업에 등록돼 있지 않아요. 출퇴근길은 공식 행사가 아닌 경우가 많아 배우 동선을 기다리는 건 안전과 사생활 때문에 제한될 수 있어요. 소속사 공식 공지나 작품 예매처 공지에서 확인해야 정확해요.${actor ? ` 대신 ${actor.name} 배우 출연작은 바로 보여드릴 수 있어요.` : ''}`,
         cards: actor ? [aiActorCard(actor, actor.agency || '')] : [],
         chips: actor ? [`${actor.name} 출연 공연`, '인기 배우 보여줘'] : ['인기 배우 보여줘', '이번 주말 공연']};
     }
@@ -20229,7 +20266,7 @@ ${parts}
       return {text: '예매 수수료는 예매처와 결제 방식마다 달라서 씬업에 등록돼 있지 않아요. 결제 단계에서 최종 금액으로 확인할 수 있어요. 작품명을 말해주면 좌석 등급별 가격과 등록된 할인은 알려드릴게요.',
         cards: [], chips: ['레베카 얼마야', '레베카 할인 있어']};
     }
-    if (/당일\s*예매|현장\s*(구매|예매|판매)/.test(q)) {
+    if (/당일\s*예매|현장\s*(구매|예매|판매)|현장\s*에서\s*(표|티켓)\s*(사|살|구매|구할)/.test(q)) {
       return {text: '당일 예매와 현장 구매 가능 여부는 작품과 예매처마다 달라요. 보통 공연 시작 몇 시간 전까지 온라인 예매가 열리고, 현장 판매는 잔여석이 있을 때만 해요. 작품명을 말해주면 예매 마감 정보가 등록돼 있는지 확인해드릴게요.',
         cards: [], chips: ['오늘 공연 추천해줘', '레베카 표 있어?']};
     }
@@ -20394,7 +20431,10 @@ ${parts}
     // 잔여석·매진: 실시간 정보는 지어내지 않습니다.
     if (/잔여석|티켓.*남|표.*남|자리\s*있|매진/.test(q) && (work || /티켓|표|자리|매진/.test(q))) {
       const target = work || contextWork();
-      return {text: `실시간 잔여석이나 매진 여부는 씬업에 등록돼 있지 않아서 정확히 말씀드리긴 어려워요.${target ? ` '${target.title}' 작품 상세에서 예매처로 이동하면 남은 좌석을 바로 확인할 수 있어요.${extraOf(target).ticketOpen ? ` 티켓 오픈 정보는 ${extraOf(target).ticketOpen}예요.` : ''}` : ' 작품 상세에서 예매처로 이동하면 남은 좌석을 바로 확인할 수 있어요.'}`,
+      const waitNote = /대기|예대/.test(q)
+        ? ' 매진이면 예매처에 따라 예매 대기(예대) 신청이 가능한 곳도 있어요. 취소표가 나오면 자동으로 잡아주는 방식인데, 신청 방법과 수수료는 예매처마다 달라서 작품 상세에서 예매처로 이동해 확인해줘요. 씬업 예매에는 대기 신청 기능이 따로 없어요.'
+        : '';
+      return {text: `실시간 잔여석이나 매진 여부는 씬업에 등록돼 있지 않아서 정확히 말씀드리긴 어려워요.${waitNote}${target ? ` '${target.title}' 작품 상세에서 예매처로 이동하면 남은 좌석을 바로 확인할 수 있어요.${extraOf(target).ticketOpen ? ` 티켓 오픈 정보는 ${extraOf(target).ticketOpen}예요.` : ''}` : ' 작품 상세에서 예매처로 이동하면 남은 좌석을 바로 확인할 수 있어요.'}`,
         cards: target ? [aiWorkCard(target, '예매처에서 잔여석 확인')] : pick(live()),
         chips: ['이번 주말 공연', '인기 순위 보여줘']};
     }
@@ -21755,8 +21795,8 @@ ${parts}
     }
 
     // 공연장 시설 FAQ: 등록 정보가 없어 정직 안내
-    if (/물품\s*보관|짐\s*보관|락커|코트\s*보관/.test(q)) {
-      return {text: '물품 보관소나 락커는 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 큰 짐이 있으면 공연장 안내 데스크나 예매처 공지를 먼저 확인해줘요.',
+    if (/물품\s*보관|짐\s*보관|락커|클로크룸|(코트|외투|옷|짐|가방|우산).{0,6}(맡기|맡길|맡아|보관)|맡기는\s*곳/.test(q)) {
+      return {text: '물품 보관소나 락커, 코트·외투를 맡기는 클로크룸은 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 있는 공연장은 보통 로비 안내 데스크 근처에서 맡아줘요. 큰 짐이 있으면 공연장 안내 데스크나 예매처 공지를 먼저 확인해줘요.',
         cards: [], chips: ['이번 주말 공연']};
     }
     if (/와이파이|wifi/i.test(q)) {
@@ -28374,7 +28414,12 @@ function aiCurrentAnswer(raw, q) {
         cards: [], chips: ['공연 중 촬영 가능해?', '이번 주말 공연']};
     }
     // 막차·종료 시각 ("막차 시간 걱정돼", "공연 끝나고 몇 시야?", "7시 반 공연 끝나면 몇 시")
-    if (/막차|끝나고\s*몇\s*시|끝나면\s*몇\s*시|종료\s*(시간|시각)|끝나는\s*(시간|시각)|몇\s*시에\s*끝나/.test(q)) {
+    if (/막차|첫차|끝나고\s*몇\s*시|끝나면\s*몇\s*시|종료\s*(시간|시각)|끝나는\s*(시간|시각)|몇\s*시에\s*끝나/.test(q)) {
+      // 첫차만 물으면 맥락 작품 러닝타임으로 끌려가지 않게 따로 답합니다.
+      if (/첫차/.test(q) && !/막차|끝나|종료/.test(q)) {
+        return {text: '첫차 시간은 노선과 역마다 달라서 씬업에 등록돼 있지 않아요. 공연장이나 집 근처 역 이름으로 지도 앱에서 첫차 시간을 확인하는 게 정확해요. 공연이 늦게 끝나면 막차 시간도 같이 봐줘요.',
+          cards: [], chips: ['막차 시간 걱정돼', '이번 주말 공연']};
+      }
       const mins = work ? aiRuntimeMinutes(work) : 0;
       const extra = work ? (SHOW_INFO[work.id] || {}) : {};
       const startM = q.match(/(오후|저녁|밤)?\s*(\d{1,2})\s*시\s*(반|(\d{1,2})\s*분)?/)
@@ -28392,7 +28437,9 @@ function aiCurrentAnswer(raw, q) {
       }
       return {text: work
         ? `'${work.title}' 러닝타임은 ${work.runtime || '등록돼 있지 않아요'}${extra.intermission ? `, 인터미션은 ${extra.intermission}` : ''}예요.${endText || (extra.schedule ? ` 회차는 ${extra.schedule}이고, 시작 시간을 말해주면 끝나는 시간까지 계산해드릴게요.` : ' 시작 시간을 말해주면 끝나는 시간까지 계산해드릴게요.')} 러닝타임에 인터미션이 포함됐는지는 작품 공지마다 다를 수 있고, 막차 시간은 노선마다 달라서 지도 앱에서 공연장 출발로 확인해줘요.`
-        : '끝나는 시간은 작품 러닝타임과 시작 회차에 따라 달라요. 작품명과 시작 시간을 말해주면 대략 계산해드릴게요. 막차 시간은 노선과 공연장 위치마다 달라서, 공연장 이름으로 지도 앱에서 막차 경로를 확인하는 게 정확해요.',
+        : (/첫차/.test(q) && !/막차|끝나/.test(q)
+          ? '첫차 시간은 노선과 역마다 달라서 씬업에 등록돼 있지 않아요. 공연장이나 집 근처 역 이름으로 지도 앱에서 첫차 시간을 확인하는 게 정확해요. 공연이 늦게 끝나면 막차 시간도 같이 봐줘요.'
+          : '끝나는 시간은 작품 러닝타임과 시작 회차에 따라 달라요. 작품명과 시작 시간을 말해주면 대략 계산해드릴게요. 막차 시간은 노선과 공연장 위치마다 달라서, 공연장 이름으로 지도 앱에서 막차 경로를 확인하는 게 정확해요.'),
         cards: card(), chips: work ? [`${work.title} 러닝타임`, `${work.title} 공연장 주소`] : ['레베카 끝나면 몇 시야?', '이번 주말 공연']};
     }
     return null;
@@ -29200,6 +29247,32 @@ function aiCurrentAnswer(raw, q) {
       return {text: '예매한 티켓을 다른 사람에게 넘길 수 있는지는 예매처와 작품 규정마다 달라요. 영리 목적의 재판매·양도는 씬업 약관에서도 금지돼 있고, 본인 확인이 있는 공연은 양도받아도 입장이 거절될 수 있어요. 씬업에서 신청한 예매는 이름만 바꿔 넘기는 기능이 없어서, 못 가게 되면 마이페이지 씬업 예매 내역에서 "예약 취소"하고 친구가 새로 신청하는 쪽이 안전해요. 외부 예매처 티켓은 그 예매처의 양도 규정을 먼저 확인해줘요.',
         cards: [], chips: ['예매 취소 어떻게 해', '예매자 본인 확인해?']};
     }
+    // 배우 건강·부상·대타 (2026-12-16: "주연 배우 아프면 대타 나와?"가
+    // 주연 경험 배우 목록으로, "배우 부상당하면 공연 어떻게 돼?"가 인기작
+    // 폴백으로, "배우 아프면 공연 취소돼?"가 일반 취소 안내로 흘리던 것 수정.
+    // 대타 배우를 찾아달라는 캐스팅 검색과 아픈 역할 질문은 제외)
+    if (/(배우|주연|주인공)/.test(q)
+        && /(아프|아파|부상|다치|다쳤|건강\s*문제|대타|대역|언더스터디)/.test(q)
+        && !/(추천|찾아|뽑|모집|조건|역할|배역)/.test(q)) {
+      return {text: '배우가 아프거나 부상당하면 보통 대역(언더스터디) 배우가 대신 서고, 캐스팅 변경 공지가 나와요. 대신 설 배우가 없으면 그 회차가 취소되거나 연기될 수도 있어요. 씬업에는 실시간 캐스팅 변경 정보가 따로 등록돼 있지 않으니, 예매처와 제작사 공지를 먼저 확인해줘요. 캐스팅이 바뀌었을 때 취소·환불이 되는지는 작품과 예매처 규정마다 달라요.',
+        cards: [], chips: ['캐스팅 바뀌면 환불 가능해?', '오늘 캐스팅 누구야?']};
+    }
+    // 우천·기상 악화 취소 (2026-12-16: "우천 취소되면 어떡해?"·"기상 악화로
+    // 취소되면 환불돼?"가 날씨 안내가 아니라 일반 취소·환불 안내로 흘리던 것
+    // 수정. 비·눈·태풍 표현은 기존 날씨 안내가 맡습니다)
+    if (/(우천|기상|악천후|호우|폭설|한파|폭염)/.test(q)
+        && /(취소|연기|환불|어떡|어떻게|진행|돼|되나)/.test(q)) {
+      return {text: '실내 공연은 비가 와도 보통 그대로 진행돼요. 태풍이나 폭설처럼 안전이 걱정되는 기상 상황이면 취소·연기 공지가 따로 나오니, 당일 예매처와 제작사 공지를 확인해줘요. 기상 때문에 공연이 취소되면 환불 절차는 예매한 곳의 정책을 따르고, 씬업에서 신청한 예매는 이미 입금했다면 환불을 제작사가 따로 안내해요. 씬업에는 날씨로 인한 취소 정보가 따로 등록돼 있지 않아요.',
+        cards: [], chips: ['공연 취소되면 환불돼?', '비 오면 공연 취소돼?']};
+    }
+    // 연기된 공연 티켓 유효 여부 (2026-12-16: "공연 연기되면 티켓 그대로
+    // 써도 돼?"에 취소·연기 일반 안내만 하던 것을, 티켓 사용·환불 선택은
+    // 예매처 공지 기준이라고 직접 답하게 수정)
+    if (/연기|미뤄/.test(q) && /티켓|예매|예약/.test(q)
+        && /(그대로|유효|쓸\s*수|써도|사용|바꿔야|새로)/.test(q)) {
+      return {text: '공연이 연기되면 기존 티켓을 바뀐 날짜에 그대로 쓸 수 있는지, 환불을 선택할 수 있는지는 예매처 공지가 기준이에요. 보통은 기존 티켓이 새 날짜에 유효하거나, 원하면 수수료 없이 환불받는 선택지가 함께 안내돼요. 씬업에서 신청한 예매는 마이페이지 씬업 예매 내역에서 예약 상태를 확인하고, 일정이 안 맞으면 문의하기 페이지로 먼저 알려주세요.',
+        cards: [], chips: ['공연 취소되면 환불돼?', '예매 내역 어디서 봐?']};
+    }
     // 공연 취소·연기 (인기작 폴백 방지)
     if (/공연/.test(q) && /(연기|취소됐|취소되면|취소된|미뤄졌|미뤄지면)/.test(q)
         && !/추천|줄거리|예매자|어떻게\s*알려/.test(q)) {
@@ -29531,7 +29604,7 @@ function aiCurrentAnswer(raw, q) {
         cards: [], chips: ['화장실 어디야?', '공연장 안에 카페 있어?']};
     }
     // 구급약·AED (인기작 폴백 방지)
-    if (/(구급약|구급\s*상자|제세동기|aed|밴드\s*있어|약\s*있어)/i.test(q)
+    if (/(구급약|구급\s*상자|제세동기|aed|밴드\s*있어|상비약|진통제|두통약|소화제)/i.test(q)
         && !/추천|작품|배우|보여줘/.test(q)) {
       return {text: '구급약이나 자동제세동기(AED)가 어디 있는지는 공연장마다 달라서 씬업에 등록돼 있지 않아요. 몸이 안 좋거나 다쳤으면 안내 직원에게 바로 말해줘요. 공연장은 보통 구급 상자를 갖추고 있고, 응급 상황이면 119에 전화하는 게 먼저예요.',
         cards: [], chips: ['비상구 어디야?', '공연 중에 나가도 돼?']};

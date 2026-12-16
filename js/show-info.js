@@ -12948,5 +12948,149 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-sister-act-2017-3.jpg"
    }
   ]
+ },
+ "rach-hest-2022": {
+  "gallery": [
+   {
+    "caption": "동림 역 김주연과 향안 역 제이민이 마주 앉은 장면",
+    "src": "assets/gallery-rach-hest-2022-1.jpg"
+   },
+   {
+    "caption": "동림 역 임찬민과 이상 역 안지환의 장면",
+    "src": "assets/gallery-rach-hest-2022-2.jpg"
+   },
+   {
+    "caption": "환기 역 박영수와 향안 역 이지숙이 함께 춤추는 장면",
+    "src": "assets/gallery-rach-hest-2022-3.jpg"
+   }
+  ]
+ },
+ "bridges-of-madison-county-2018": {
+  "gallery": [
+   {
+    "caption": "로버트 킨케이드 역 강타와 프란체스카 역 김선영이 마주 선 장면",
+    "src": "assets/gallery-bridges-of-madison-county-2018-1.jpg"
+   },
+   {
+    "caption": "프란체스카 역 차지연과 로버트 킨케이드 역 박은태가 손을 맞잡은 장면",
+    "src": "assets/gallery-bridges-of-madison-county-2018-2.jpg"
+   },
+   {
+    "caption": "석양이 지는 아이오와 들판에 로버트가 홀로 선 장면",
+    "src": "assets/gallery-bridges-of-madison-county-2018-3.jpg"
+   }
+  ]
+ },
+ "the-days-2020": {
+  "gallery": [
+   {
+    "caption": "2019년 공연에서 청와대 경호실의 정학과 무영이 마주 선 장면",
+    "src": "assets/gallery-the-days-2020-1.jpg"
+   },
+   {
+    "caption": "2019년 공연에서 무영 역 남우현의 장면",
+    "src": "assets/gallery-the-days-2020-2.jpg"
+   },
+   {
+    "caption": "2019년 공연에서 무영 역 윤지성의 장면",
+    "src": "assets/gallery-the-days-2020-3.jpg"
+   }
+  ]
+ },
+ "legally-blonde-2012": {
+  "gallery": [
+   {
+    "caption": "엘 우즈 역 정은지의 공연 장면 (2012년 리걸리 블론드 프레스콜)",
+    "src": "assets/gallery-legally-blonde-2012-1.jpg"
+   },
+   {
+    "caption": "엘 우즈 역 정은지의 댄스 장면 (2012년 리걸리 블론드 프레스콜)",
+    "src": "assets/gallery-legally-blonde-2012-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 리걸리 블론드 공연 장면 (2012~2013년 시즌)",
+    "src": "assets/gallery-legally-blonde-2012-3.jpg"
+   }
+  ]
+ },
+ "december-2013": {
+  "gallery": [
+   {
+    "caption": "지욱 역 김준수의 공연 장면 (2013년 디셈버 프레스콜)",
+    "src": "assets/gallery-december-2013-1.jpg"
+   },
+   {
+    "caption": "지욱 역 김준수가 벤치에 앉은 장면 (2013년 디셈버 프레스콜)",
+    "src": "assets/gallery-december-2013-2.jpg"
+   },
+   {
+    "caption": "지욱 역 김준수의 공연 장면 (2013~2014년 디셈버)",
+    "src": "assets/gallery-december-2013-3.jpg"
+   }
+  ]
+ },
+ "all-shook-up-2016": {
+  "gallery": [
+   {
+    "caption": "엘비스 역 김성규의 공연 장면 (2016년 올슉업)",
+    "src": "assets/gallery-all-shook-up-2016-1.jpg"
+   },
+   {
+    "caption": "제이민의 공연 장면 (2016년 올슉업)",
+    "src": "assets/gallery-all-shook-up-2016-2.jpg"
+   },
+   {
+    "caption": "엘비스 역 휘성과 앙상블의 공연 장면 (2016년 올슉업)",
+    "src": "assets/gallery-all-shook-up-2016-3.jpg"
+   }
+  ]
+ },
+ "march-of-youth-2016": {
+  "gallery": [
+   {
+    "caption": "2018 시즌 공연 장면 — 창가의 영심이",
+    "src": "assets/gallery-march-of-youth-2016-1.jpg"
+   },
+   {
+    "caption": "2018 시즌 공연 장면 — 교복 차림 학생들의 군무",
+    "src": "assets/gallery-march-of-youth-2016-2.jpg"
+   },
+   {
+    "caption": "2018 시즌 프레스콜 — 붉은 조명 아래 콘서트 장면",
+    "src": "assets/gallery-march-of-youth-2016-3.jpg"
+   }
+  ]
+ },
+ "midnight-sun-2022": {
+  "gallery": [
+   {
+    "caption": "2022 공연 장면 — 서핑보드를 든 하람과 해나",
+    "src": "assets/gallery-midnight-sun-2022-1.jpg"
+   },
+   {
+    "caption": "2022 공연 장면 — 손을 맞잡은 하람과 해나",
+    "src": "assets/gallery-midnight-sun-2022-2.jpg"
+   },
+   {
+    "caption": "2022 공연 장면 — 한밤 버스킹을 여는 해나",
+    "src": "assets/gallery-midnight-sun-2022-3.jpg"
+   }
+  ]
+ },
+ "widerstand-2023": {
+  "gallery": [
+   {
+    "caption": "2022 초연 공연 장면 — 펜싱부 소년들과 클레어",
+    "src": "assets/gallery-widerstand-2023-1.jpg"
+   },
+   {
+    "caption": "2022 초연 공연 장면 — 편지를 함께 읽는 소년들",
+    "src": "assets/gallery-widerstand-2023-2.jpg"
+   },
+   {
+    "caption": "2022 초연 공연 장면 — 보라빛 조명 아래 두 소년",
+    "src": "assets/gallery-widerstand-2023-3.jpg"
+   }
+  ]
  }
 };
