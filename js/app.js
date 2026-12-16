@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612158400';
+  const SCENEUP_BUILD = '202612158500';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -3727,23 +3727,61 @@
     };
     renderTasteWorks();
     $('#tasteWorkMore', overlay)?.addEventListener('click', () => renderTasteWorks(true));
+    // 취향 검색 두 칸만 글자마다 전체를 거르고 다시 그려, 빠르게
+    // 치면 입력이 밀렸습니다. 다른 검색 칸처럼 짧게 모아 한 번만
+    // 그리고, 작품 검색 글자는 작품별로 한 번만 만들어 재사용합니다.
+    // 칸을 비우면 바로 원래 목록으로 돌아갑니다.
+    const tasteWorkSearchText = new WeakMap();
+    const tasteWorkText = w => {
+      let text = tasteWorkSearchText.get(w);
+      if (text === undefined) {
+        text = [w.title, w.subtitle || '', w.type, genreById(w.genre).name]
+          .join(' ').toLowerCase();
+        tasteWorkSearchText.set(w, text);
+      }
+      return text;
+    };
+    let tasteWorkSearchTimer = null;
     $('#tasteWorkSearch', overlay)?.addEventListener('input', e => {
-      const q = e.target.value.trim().toLowerCase();
-      tasteWorkPool = q
-        ? orderedWorks.filter(w => [w.title, w.subtitle || '', w.type, genreById(w.genre).name]
-            .join(' ').toLowerCase().includes(q))
-        : orderedWorks;
-      renderTasteWorks();
+      const input = e.target;
+      const q = input.value.trim().toLowerCase();
+      clearTimeout(tasteWorkSearchTimer);
+      const run = () => {
+        // 그 사이 취향 창을 닫았다 다시 열었으면 옛 검색은 버립니다.
+        if (!document.contains(input)) return;
+        tasteWorkPool = q
+          ? orderedWorks.filter(w => tasteWorkText(w).includes(q))
+          : orderedWorks;
+        renderTasteWorks();
+      };
+      if (!q) run();
+      else tasteWorkSearchTimer = setTimeout(run, 110);
     });
     const bindActors = () => bindPick('[data-taste-actor]', picked.actors, 'tasteActor');
     bindActors();
+    let tasteActorSearchTimer = null;
     $('#tasteActorSearch', overlay)?.addEventListener('input', e => {
-      const q = e.target.value.trim().toLowerCase();
-      const list = q
-        ? allActors().filter(a => a.name.toLowerCase().includes(q)).slice(0, 24)
-        : popularActors;
-      $('#tasteActorGrid', overlay).innerHTML = list.length ? actorPickHTML(list) : '<p class="muted">검색 결과가 없습니다.</p>';
-      bindActors();
+      const input = e.target;
+      const q = input.value.trim().toLowerCase();
+      clearTimeout(tasteActorSearchTimer);
+      const run = () => {
+        if (!document.contains(input)) return;
+        let list = popularActors;
+        if (q) {
+          // 보여줄 24명을 채우면 나머지 배우는 더 훑지 않습니다.
+          list = [];
+          for (const a of allActors()) {
+            if (a.name.toLowerCase().includes(q)) {
+              list.push(a);
+              if (list.length >= 24) break;
+            }
+          }
+        }
+        $('#tasteActorGrid', overlay).innerHTML = list.length ? actorPickHTML(list) : '<p class="muted">검색 결과가 없습니다.</p>';
+        bindActors();
+      };
+      if (!q) run();
+      else tasteActorSearchTimer = setTimeout(run, 110);
     });
     const finish = save => {
       if (save) {
@@ -10548,8 +10586,24 @@
     return new Date(value).toLocaleDateString('ko-KR', {dateStyle:'medium'});
   }
   // 제어문자·양방향 텍스트 조작 문자(U+202A~202E 등)는 표시 단계에서 제거합니다.
+  // 서버 마스킹(community_mask_personal 등)이 괄호·국제 표기 전화번호,
+  // 유선전화, 하이픈 없는 주민등록번호, 공백 카드번호, 골뱅이 이메일을
+  // 아직 가리지 못해, 표시 단계에서도 같은 패턴을 가립니다(이미 저장된
+  // 글도 함께 가려집니다). 서버 함수 확장은
+  // supabase/schema-security-20261216-community-mask.sql 참고.
   const communityCleanText = value => String(value ?? '')
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '');
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
+    .replace(/https?:\/\/open\.kakao\.com[^\s]*/gi, '[가림]')
+    .replace(/\d{6}\s*-\s*[1-4]\d{6}/g, '[가림]')
+    .replace(/\b\d{6}[1-4]\d{6}\b/g, '[가림]')
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[가림]')
+    .replace(/[A-Za-z0-9._%+-]+\s*(골뱅이|@)\s*[A-Za-z0-9.-]+\s*(닷|점|\.)\s*(com|net|kr|org|io|me)\b/gi, '[가림]')
+    .replace(/\(\+82\)\s*1[016789][-. ]?\d{3,4}[-. ]?\d{4}|\(?0\d{1,2}\)\s*\d{3,4}[-. ]?\d{4}/g, '[가림]')
+    .replace(/(?:\+82|0082)[-. ]?1[016789][-. ]?\d{3,4}[-. ]?\d{4}/g, '[가림]')
+    .replace(/01[016789][-. ]?\d{3,4}[-. ]?\d{4}/g, '[가림]')
+    .replace(/(?:02|0[3-9]\d)[-. ]\d{3,4}[-. ]\d{4}/g, '[가림]')
+    .replace(/\d{4}[-. ]\d{4}[-. ]\d{4}[-. ]\d{4}/g, '[가림]')
+    .replace(/\d{2,6}-\d{2,6}-\d{4,}(-\d{2,6})*/g, '[가림]');
   const communityCleanRow = row => {
     if (!row || typeof row !== 'object') return row;
     ['title', 'body', 'author_name', 'work_title', 'actor_name', 'detail', 'name', 'description', 'owner_name', 'nickname'].forEach(key => {
@@ -10579,7 +10633,11 @@
       || /\(?0\d{1,2}\)\s*\d{3,4}[-\s.]?\d{4}/.test(t)
       || /(?:\+82|0082)[-\s.]?1[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)
       || /\b\d{6}\s*-\s*[1-4]\d{6}\b/.test(t)
+      || /\b\d{6}[1-4]\d{6}\b/.test(t)
       || /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)
+      || /[A-Za-z0-9._%+-]+\s*(골뱅이|@)\s*[A-Za-z0-9.-]+\s*(닷|점|\.)\s*(com|net|kr|org|io|me)\b/i.test(t)
+      || /(?:02|0[3-9]\d)[-. ]\d{3,4}[-. ]\d{4}/.test(t)
+      || /\d{4}[-. ]\d{4}[-. ]\d{4}[-. ]\d{4}/.test(t)
       || /\b\d{2,6}-\d{2,6}-\d{4,}\b/.test(t)
       || /(카카오톡|카톡)\s*(아이디|id|오픈채팅)/i.test(t)
       || /open\.kakao\.com/i.test(t);

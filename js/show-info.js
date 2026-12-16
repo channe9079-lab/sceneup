@@ -13140,5 +13140,101 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-red-2019-3.jpg"
    }
   ]
+ },
+ "dreamgirls-2009": {
+  "gallery": [
+   {
+    "caption": "2009 공연 장면 — 붉은 드레스의 앙상블이 무대를 가득 채운 장면",
+    "src": "assets/gallery-dreamgirls-2009-1.jpg"
+   },
+   {
+    "caption": "2009 공연 장면 — 은빛 드레스를 입고 나란히 노래하는 세 주인공",
+    "src": "assets/gallery-dreamgirls-2009-2.jpg"
+   },
+   {
+    "caption": "2015 시즌 공연 장면 — 보랏빛 조명 아래 춤추는 세 주인공과 앙상블",
+    "src": "assets/gallery-dreamgirls-2009-3.jpg"
+   }
+  ]
+ },
+ "gone-with-the-wind-2018": {
+  "gallery": [
+   {
+    "caption": "2018 공연 장면 — 무도회에서 여인들과 춤추는 스칼렛",
+    "src": "assets/gallery-gone-with-the-wind-2018-1.jpg"
+   },
+   {
+    "caption": "2018 공연 장면 — 초록 드레스를 입고 노래하는 스칼렛",
+    "src": "assets/gallery-gone-with-the-wind-2018-2.jpg"
+   },
+   {
+    "caption": "2018 공연 장면 — 무릎을 꿇고 노래하는 레트",
+    "src": "assets/gallery-gone-with-the-wind-2018-3.jpg"
+   }
+  ]
+ },
+ "miss-saigon-2010": {
+  "gallery": [
+   {
+    "caption": "2010 공연 장면 — 서로를 끌어안은 킴과 크리스",
+    "src": "assets/gallery-miss-saigon-2010-1.jpg"
+   },
+   {
+    "caption": "2010 공연 장면 — 헬리콥터가 등장하는 사이공 철수 장면",
+    "src": "assets/gallery-miss-saigon-2010-2.jpg"
+   },
+   {
+    "caption": "2010 공연 장면 — 분홍 드레스의 여인과 병사들이 어울리는 장면",
+    "src": "assets/gallery-miss-saigon-2010-3.jpg"
+   }
+  ]
+ },
+ "werther-2015": {
+  "gallery": [
+   {
+    "caption": "2015 공연 장면 — 온실 앞에서 마주 선 베르테르와 롯데",
+    "src": "assets/gallery-werther-2015-1.jpg"
+   },
+   {
+    "caption": "2015 공연 장면 — 책을 들고 노래하는 베르테르",
+    "src": "assets/gallery-werther-2015-2.jpg"
+   },
+   {
+    "caption": "2020 시즌 공연 장면 — 마을 사람들과 어울리는 베르테르",
+    "src": "assets/gallery-werther-2015-3.jpg"
+   }
+  ]
+ },
+ "goong-2010": {
+  "gallery": [
+   {
+    "caption": "2011 시즌 공연 장면 — 신과 채경의 친영례 가례행렬",
+    "src": "assets/gallery-goong-2010-1.jpg"
+   },
+   {
+    "caption": "2011 시즌 공연 장면 — 율과 채경이 함께하는 장면",
+    "src": "assets/gallery-goong-2010-2.jpg"
+   },
+   {
+    "caption": "2011 시즌 공연 장면 — 채경의 친정에서 가족과 함께하는 신",
+    "src": "assets/gallery-goong-2010-3.jpg"
+   }
+  ]
+ },
+ "the-days-2017": {
+  "gallery": [
+   {
+    "caption": "2019 시즌 공연 장면 — '변해가네'에 맞춘 경호원들의 군무",
+    "src": "assets/gallery-the-days-2017-1.jpg"
+   },
+   {
+    "caption": "2023 시즌 공연 장면 — 무대 위 상구",
+    "src": "assets/gallery-the-days-2017-2.jpg"
+   },
+   {
+    "caption": "2023 시즌 공연 장면 — 벤치에 앉아 노래하는 상구",
+    "src": "assets/gallery-the-days-2017-3.jpg"
+   }
+  ]
  }
 };
