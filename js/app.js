@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612158800';
+  const SCENEUP_BUILD = '202612158900';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -6078,7 +6078,7 @@
   }
 
   // ---------- 기존 미인증 계정 인증 ----------
-  // 신규 회원가입은 이메일 인증 없이 바로 가입됩니다(Supabase Confirm email 꺼짐 전제).
+  // 신규 회원가입은 이메일 인증번호 확인 후 완료됩니다(Supabase Confirm email 켜짐 전제, 꺼짐도 호환).
   // 아래 재발송·인증번호 입력은 인증을 마치지 못한 기존 계정이 로그인할 때만 씁니다.
   const emailRedirectUrl = () => {
     try {
@@ -6578,14 +6578,24 @@
             return;
           }
           if (!result.session) {
-            // 이메일 인증 없이 바로 가입되는 설정에서는 세션이 바로 생깁니다.
-            // 세션이 없으면 방금 정한 비밀번호로 바로 로그인해 가입을 마칩니다.
-            // (Supabase 대시보드에서 Confirm email이 꺼져 있어야 합니다)
+            // Confirm email이 켜져 있으면 세션 없이 인증번호 메일이 발송됩니다.
+            // 먼저 바로 로그인을 시도해 보고(인증 꺼짐 설정 호환),
+            // 미인증 계정이면 인증번호 입력 화면으로 이어갑니다.
             setBusy(true);
             const signedIn = await DB.signIn(step1.email, step1.password);
             setBusy(false);
             if (!signedIn.error && signedIn.user) {
               await completeDbSignup(step1, step2, signedIn.user);
+              return;
+            }
+            if (/not confirmed|confirm/i.test(String(signedIn.error?.message || ''))) {
+              closeOverlays();
+              openEmailVerifyPending(step1.email, {
+                justSent: true,
+                onVerified: async verifiedUser => {
+                  await completeDbSignup(step1, step2, verifiedUser);
+                }
+              });
               return;
             }
             if (prevAutoLogin === null) storage.remove('autoLogin'); else storage.set('autoLogin', prevAutoLogin);
@@ -7029,8 +7039,23 @@
       || /((?:트위터|틱톡|유튜브|페이스북|스레드)\s*(?:아이디|id|계정|채널)?\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
       || /((?<![A-Za-z])(?:twitter|tiktok|youtube|facebook|threads|[Xx])\s*(?:아이디|id|계정|채널)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
       || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:www\.)?(?:facebook\.com\/profile\.php\?id=\d+|instagram\.com\/(?!p\/|reel\/|reels\/|stories\/|explore\/|accounts\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:x|twitter)\.com\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|tiktok\.com\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:vm|vt)\.tiktok\.com\/[A-Za-z0-9]{4,}|youtube\.com\/(?:@|c\/|channel\/|user\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|facebook\.com\/(?!watch|groups\/|events\/|share\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|threads\.net\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29})/i.test(t)
+      || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:www\.|m\.)?(?:blog\.naver\.com\/[^\s?]*\?[^\s]*?blogId=[A-Za-z0-9][A-Za-z0-9._-]{2,29}|blog\.naver\.com\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|github\.com\/(?!login\b|settings\b|explore\b|features\b|pricing\b|about\b|join\b|search\b)[A-Za-z0-9][A-Za-z0-9-]{0,38}|linktr\.ee\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|velog\.io\/@[A-Za-z0-9][A-Za-z0-9._-]{2,29}|brunch\.co\.kr\/@[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?!(?:www|m)\.tistory\.com)[A-Za-z0-9][A-Za-z0-9-]{2,29}\.tistory\.com)/i.test(t)
+      || /((?:네이버|깃허브|구글|블로그)\s*(?:블로그\s*)?(?:아이디|id|계정|주소)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._-]{2,29}/i.test(t)
+      || /((?<![A-Za-z])(?:naver|github|google)\s*(?:아이디|id|계정)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._-]{2,29}/i.test(t)
       || /(^|\s)@[A-Za-z0-9._]{3,30}\b/.test(t)
-      || /\b\d{2,3}[가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주아바사자배하허호]\s?\d{4}\b/.test(t);
+      || /\b\d{2,3}[가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주아바사자배하허호]\s?\d{4}\b/.test(t)
+      || /[가-힣A-Za-z0-9]+(?:아파트|빌라|오피스텔|맨션)\s*\d+동\s*\d+호|\d+동\s*\d+호|(?:[가-힣A-Za-z0-9]+)?(?:아파트|빌라|오피스텔|맨션)\s*\d+호/.test(t)
+      || /(?:생년월일|생일)\s*(?:은|는|이|가|:|=)?\s*(?:\d{4}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}일?|\d{2}년\s*\d{1,2}월\s*\d{1,2}일|\d{6}\b|\d{1,2}월\s*\d{1,2}일)/.test(t)
+      || /(?:계좌\s*번호|입금\s*계좌|계좌|카드\s*번호)\s*(?:는|은|이|가|:|=)?\s*[0-9][0-9-]{8,}[0-9]/.test(t)
+      || /(?:국민|신한|우리|하나|농협|기업|카카오|토스|케이|새마을|우체국|부산|대구|광주|전북|경남|제주|수협|신협|산업)(?:은행|뱅크)\s*(?:계좌\s*)?(?:는|은|이|가|:|=)?\s*[0-9][0-9-]{8,}[0-9]/.test(t)
+      || /(?:cvc|cvv|보안\s*코드)\s*(?:는|은|이|가|:|=)?\s*\d{3,4}\b/i.test(t)
+      || /(?:카드\s*)?유효기간\s*(?:은|는|이|가|:|=)?\s*(?:0?[1-9]|1[0-2])\s*\/\s*(?:2[5-9]|3\d)\b(?!\s*까지)/.test(t)
+      || /(?:예매\s*번호|티켓\s*번호|주문\s*번호|운송장\s*번호|송장\s*번호|접수\s*번호|신청\s*번호|기프티콘\s*(?:번호|코드)|상품권\s*(?:번호|코드)|쿠폰\s*(?:번호|코드))\s*(?:는|은|이|가|:|=)?\s*[A-Za-z0-9][A-Za-z0-9-]{5,}/.test(t)
+      || /(?:공동\s*현관|도어락)\s*(?:는|은|:|=)?\s*\d{4,8}\b/.test(t)
+      || /((?:^|[\s?&#])(?:access_token|refresh_token|provider_token|provider_refresh_token|token_hash|api_key|apikey|verification_code|token|secret|session|auth|code|key)=)[A-Za-z0-9._~%+-]{8,}/i.test(t)
+      || /(((?:초대\s*코드|추천인\s*코드))\s*(?:는|은|이|가|:|=)?\s*)[A-Za-z0-9][A-Za-z0-9-]{5,}/.test(t)
+      || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:qr\.kakaopay\.com\/[A-Za-z0-9_-]+|toss\.me\/[A-Za-z0-9_-]+|(?:[A-Za-z0-9-]+\.)?zoom\.us\/j\/\d+(?:\?[^\s]*)?|meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3})/i.test(t)
+      || /(((?:줌|zoom|회의)\s*(?:아이디|id))\s*(?:는|은|이|가|:|=)?\s*)\d{3}[- ]?\d{3,4}[- ]?\d{4}\b/i.test(t);
   };
   const cleanRecentSearchList = list => (Array.isArray(list) ? list : [])
     .filter(x => typeof x === 'string' && x.trim() && x.trim().length <= 100
@@ -10967,6 +10992,17 @@
     .replace(/\bBearer\s+\S+/gi, 'Bearer [가림]')
     .replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, '[가림]')
     .replace(/\b(?:sb_secret|ghp|github_pat)_[A-Za-z0-9_-]{8,}\b|\bsk-[A-Za-z0-9_-]{16,}\b/g, '[가림]')
+    // 인증·비밀번호 재설정 링크 주소에 붙은 토큰(access_token·
+    // token_hash·code 등)과 초대·추천인 코드는 그 값만으로 계정에
+    // 들어가거나 가입 혜택을 쓰는 비밀값이라 가립니다. 짧은 code=123
+    // 같은 표기와 "초대 코드 입력하세요" 문장은 그대로 둡니다.
+    .replace(/((?:^|[\s?&#])(?:access_token|refresh_token|provider_token|provider_refresh_token|token_hash|api_key|apikey|verification_code|token|secret|session|auth|code|key)=)[A-Za-z0-9._~%+-]{8,}/gi, '$1[가림]')
+    .replace(/(((?:초대\s*코드|추천인\s*코드))\s*(?:는|은|이|가|:|=)?\s*)[A-Za-z0-9][A-Za-z0-9-]{5,}/g, '$1[가림]')
+    // 카카오페이·토스 송금 링크는 받는 사람 이름이 드러나고, 줌·구글미트
+    // 회의 링크와 회의 아이디는 모르는 사람이 회의에 들어올 수 있어
+    // 가립니다. "카카오페이로 결제"·"줌으로 회의" 같은 문장은 그대로 둡니다.
+    .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:qr\.kakaopay\.com\/[A-Za-z0-9_-]+|toss\.me\/[A-Za-z0-9_-]+|(?:[A-Za-z0-9-]+\.)?zoom\.us\/j\/\d+(?:\?[^\s]*)?|meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3})/gi, '[가림]')
+    .replace(/(((?:줌|zoom|회의)\s*(?:아이디|id))\s*(?:는|은|이|가|:|=)?\s*)\d{3}[- ]?\d{3,4}[- ]?\d{4}\b/gi, '$1[가림]')
     .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[가림]')
     // 오픈채팅 주소는 https:// 없이 적어도, 카카오 채널(pf.kakao.com)
     // 주소도 연락처라 함께 가립니다.
@@ -10996,6 +11032,13 @@
     .replace(/((?:트위터|틱톡|유튜브|페이스북|스레드)\s*(?:아이디|id|계정|채널)?\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/gi, '$1[가림]')
     .replace(/((?<![A-Za-z])(?:twitter|tiktok|youtube|facebook|threads|[Xx])\s*(?:아이디|id|계정|채널)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/gi, '$1[가림]')
     .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:www\.)?(?:facebook\.com\/profile\.php\?id=\d+|instagram\.com\/(?!p\/|reel\/|reels\/|stories\/|explore\/|accounts\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:x|twitter)\.com\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|tiktok\.com\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:vm|vt)\.tiktok\.com\/[A-Za-z0-9]{4,}|youtube\.com\/(?:@|c\/|channel\/|user\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|facebook\.com\/(?!watch|groups\/|events\/|share\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|threads\.net\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29})/gi, '[가림]')
+    // 네이버·깃허브·구글·블로그 아이디와 블로그·깃허브·링크인바이오
+    // 프로필 링크도 SNS 아이디와 같은 연락·특정 정보라 가립니다.
+    // "네이버에서 봤어요"·"블로그 글" 같은 문장과 아이디 없는
+    // 도메인 주소는 그대로 둡니다.
+    .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:www\.|m\.)?(?:blog\.naver\.com\/[^\s?]*\?[^\s]*?blogId=[A-Za-z0-9][A-Za-z0-9._-]{2,29}|blog\.naver\.com\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|github\.com\/(?!login\b|settings\b|explore\b|features\b|pricing\b|about\b|join\b|search\b)[A-Za-z0-9][A-Za-z0-9-]{0,38}|linktr\.ee\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|velog\.io\/@[A-Za-z0-9][A-Za-z0-9._-]{2,29}|brunch\.co\.kr\/@[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?!(?:www|m)\.tistory\.com)[A-Za-z0-9][A-Za-z0-9-]{2,29}\.tistory\.com)/gi, '[가림]')
+    .replace(/((?:네이버|깃허브|구글|블로그)\s*(?:블로그\s*)?(?:아이디|id|계정|주소)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._-]{2,29}/gi, '$1[가림]')
+    .replace(/((?<![A-Za-z])(?:naver|github|google)\s*(?:아이디|id|계정)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._-]{2,29}/gi, '$1[가림]')
     .replace(/(^|\s)@[A-Za-z0-9._]{3,30}\b/g, '$1[가림]')
     .replace(/\b\d{2,3}[가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주아바사자배하허호]\s?\d{4}\b/g, '[가림]')
     // 주민등록번호 뒷자리 첫 숫자는 1~4만 있는 게 아닙니다(외국인등록번호
@@ -11015,6 +11058,25 @@
     // 시작하는 9~11자리)도 가립니다. 날짜·시간·가격은 그대로 둡니다.
     .replace(/\b\d{16}\b/g, '[가림]')
     .replace(/\b(?:02\d{7,8}|0[3-9]\d\d{7,8})\b/g, '[가림]')
+    // 아파트 동·호수, 생년월일, 숫자만 쓴 계좌·카드번호, CVC·카드
+    // 유효기간도 집 주소·본인 확인 정보라 가립니다. 공연장 도로명
+    // 주소·공연 날짜·쿠폰 유효기간(월·일 표기, ~까지)은 그대로 둡니다.
+    .replace(/[가-힣A-Za-z0-9]+(?:아파트|빌라|오피스텔|맨션)\s*\d+동\s*\d+호|\d+동\s*\d+호|(?:[가-힣A-Za-z0-9]+)?(?:아파트|빌라|오피스텔|맨션)\s*\d+호/g, '[가림]')
+    .replace(/((?:생년월일|생일)\s*(?:은|는|이|가|:|=)?\s*)(?:\d{4}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}일?|\d{2}년\s*\d{1,2}월\s*\d{1,2}일|\d{6}\b|\d{1,2}월\s*\d{1,2}일)/g, '$1[가림]')
+    .replace(/((?:계좌\s*번호|입금\s*계좌|계좌|카드\s*번호)\s*(?:는|은|이|가|:|=)?\s*)[0-9][0-9-]{8,}[0-9]/g,
+      (m, label) => m.replace(/\D/g, '').length >= 9 ? label + '[가림]' : m)
+    .replace(/((?:국민|신한|우리|하나|농협|기업|카카오|토스|케이|새마을|우체국|부산|대구|광주|전북|경남|제주|수협|신협|산업)(?:은행|뱅크)\s*(?:계좌\s*)?(?:는|은|이|가|:|=)?\s*)[0-9][0-9-]{8,}[0-9]/g,
+      (m, label) => m.replace(/\D/g, '').length >= 9 ? label + '[가림]' : m)
+    .replace(/((?:cvc|cvv|보안\s*코드)\s*(?:는|은|이|가|:|=)?\s*)\d{3,4}\b/gi, '$1[가림]')
+    .replace(/((?:카드\s*)?유효기간\s*(?:은|는|이|가|:|=)?\s*)(?:0?[1-9]|1[0-2])\s*\/\s*(?:2[5-9]|3\d)\b(?!\s*까지)/g, '$1[가림]')
+    // 예매·티켓·주문·운송장 번호와 기프티콘·상품권·쿠폰 코드는
+    // 조회·사용에 그대로 쓰이는 값이라 가립니다. "예매번호 알려주세요"
+    // "쿠폰 코드 입력하세요" 같은 문장은 그대로 둡니다.
+    .replace(/(((?:예매\s*번호|티켓\s*번호|주문\s*번호|운송장\s*번호|송장\s*번호|접수\s*번호|신청\s*번호|기프티콘\s*(?:번호|코드)|상품권\s*(?:번호|코드)|쿠폰\s*(?:번호|코드)))\s*(?:는|은|이|가|:|=)?\s*)[A-Za-z0-9][A-Za-z0-9-]{5,}/g, '$1[가림]')
+    // 공동현관·도어락 번호와 숫자만 쓴 비밀번호(4자리)는 기존
+    // 비밀번호 패턴(조사+6자 이상)을 빠져나가 함께 가립니다.
+    .replace(/(((?:공동\s*현관|도어락))\s*(?:는|은|:|=)?\s*)\d{4,8}\b/g, '$1[가림]')
+    .replace(/(((?:비밀번호|비번|암호))\s*(?:는|은|이|가|:|=)?\s*)\d{4,8}\b/g, '$1[가림]')
     .replace(/\d{2,6}-\d{2,6}-\d{4,}(-\d{2,6})*/g, '[가림]');
   }
   const communityCleanRow = row => {
@@ -11077,9 +11139,25 @@
       || /((?:트위터|틱톡|유튜브|페이스북|스레드)\s*(?:아이디|id|계정|채널)?\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
       || /((?<![A-Za-z])(?:twitter|tiktok|youtube|facebook|threads|[Xx])\s*(?:아이디|id|계정|채널)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
       || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:www\.)?(?:facebook\.com\/profile\.php\?id=\d+|instagram\.com\/(?!p\/|reel\/|reels\/|stories\/|explore\/|accounts\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:x|twitter)\.com\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|tiktok\.com\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:vm|vt)\.tiktok\.com\/[A-Za-z0-9]{4,}|youtube\.com\/(?:@|c\/|channel\/|user\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|facebook\.com\/(?!watch|groups\/|events\/|share\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|threads\.net\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29})/i.test(t)
+      || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:www\.|m\.)?(?:blog\.naver\.com\/[^\s?]*\?[^\s]*?blogId=[A-Za-z0-9][A-Za-z0-9._-]{2,29}|blog\.naver\.com\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|github\.com\/(?!login\b|settings\b|explore\b|features\b|pricing\b|about\b|join\b|search\b)[A-Za-z0-9][A-Za-z0-9-]{0,38}|linktr\.ee\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|velog\.io\/@[A-Za-z0-9][A-Za-z0-9._-]{2,29}|brunch\.co\.kr\/@[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?!(?:www|m)\.tistory\.com)[A-Za-z0-9][A-Za-z0-9-]{2,29}\.tistory\.com)/i.test(t)
+      || /((?:네이버|깃허브|구글|블로그)\s*(?:블로그\s*)?(?:아이디|id|계정|주소)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._-]{2,29}/i.test(t)
+      || /((?<![A-Za-z])(?:naver|github|google)\s*(?:아이디|id|계정)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._-]{2,29}/i.test(t)
       || /(^|\s)@[A-Za-z0-9._]{3,30}\b/.test(t)
       || /\b\d{2,3}[가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주아바사자배하허호]\s?\d{4}\b/.test(t)
-      || /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i.test(t);
+      || /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i.test(t)
+      || /[가-힣A-Za-z0-9]+(?:아파트|빌라|오피스텔|맨션)\s*\d+동\s*\d+호|\d+동\s*\d+호|(?:[가-힣A-Za-z0-9]+)?(?:아파트|빌라|오피스텔|맨션)\s*\d+호/.test(t)
+      || /(?:생년월일|생일)\s*(?:은|는|이|가|:|=)?\s*(?:\d{4}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}일?|\d{2}년\s*\d{1,2}월\s*\d{1,2}일|\d{6}\b|\d{1,2}월\s*\d{1,2}일)/.test(t)
+      || /(?:계좌\s*번호|입금\s*계좌|계좌|카드\s*번호)\s*(?:는|은|이|가|:|=)?\s*[0-9][0-9-]{8,}[0-9]/.test(t)
+      || /(?:국민|신한|우리|하나|농협|기업|카카오|토스|케이|새마을|우체국|부산|대구|광주|전북|경남|제주|수협|신협|산업)(?:은행|뱅크)\s*(?:계좌\s*)?(?:는|은|이|가|:|=)?\s*[0-9][0-9-]{8,}[0-9]/.test(t)
+      || /(?:cvc|cvv|보안\s*코드)\s*(?:는|은|이|가|:|=)?\s*\d{3,4}\b/i.test(t)
+      || /(?:카드\s*)?유효기간\s*(?:은|는|이|가|:|=)?\s*(?:0?[1-9]|1[0-2])\s*\/\s*(?:2[5-9]|3\d)\b(?!\s*까지)/.test(t)
+      || /(?:예매\s*번호|티켓\s*번호|주문\s*번호|운송장\s*번호|송장\s*번호|접수\s*번호|신청\s*번호|기프티콘\s*(?:번호|코드)|상품권\s*(?:번호|코드)|쿠폰\s*(?:번호|코드))\s*(?:는|은|이|가|:|=)?\s*[A-Za-z0-9][A-Za-z0-9-]{5,}/.test(t)
+      || /(?:공동\s*현관|도어락)\s*(?:는|은|:|=)?\s*\d{4,8}\b/.test(t)
+      || /(?:비밀번호|비번|암호)\s*(?:는|은|이|가|:|=)?\s*\d{4,8}\b/.test(t)
+      || /((?:^|[\s?&#])(?:access_token|refresh_token|provider_token|provider_refresh_token|token_hash|api_key|apikey|verification_code|token|secret|session|auth|code|key)=)[A-Za-z0-9._~%+-]{8,}/i.test(t)
+      || /(((?:초대\s*코드|추천인\s*코드))\s*(?:는|은|이|가|:|=)?\s*)[A-Za-z0-9][A-Za-z0-9-]{5,}/.test(t)
+      || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:qr\.kakaopay\.com\/[A-Za-z0-9_-]+|toss\.me\/[A-Za-z0-9_-]+|(?:[A-Za-z0-9-]+\.)?zoom\.us\/j\/\d+(?:\?[^\s]*)?|meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3})/i.test(t)
+      || /(((?:줌|zoom|회의)\s*(?:아이디|id))\s*(?:는|은|이|가|:|=)?\s*)\d{3}[- ]?\d{3,4}[- ]?\d{4}\b/i.test(t);
   };
   function communityErrorText(error) {
     const msg = String(error?.message || '');
@@ -14777,7 +14855,7 @@ ${parts}
   // 수집·갱신: OTR 오디션(배우), 필름메이커스, 링커리어, 제작사 공식
   // 인스타그램 등에서 제목·게시일·마감일·원문 주소를 확인해 아래 배열을
   // 교체하세요(확인일 함께 갱신). 자동 수집은 하지 않습니다.
-  const EXTERNAL_AUDITIONS_CHECKED_AT = '2026-12-14';
+  const EXTERNAL_AUDITIONS_CHECKED_AT = '2026-12-17';
   const EXTERNAL_AUDITIONS = [
     {id:'otr-22864', category:'연극', title:'셰익스피어 로망스 비희극 <두 귀족 친척> 남·여 주/조연 포함 모든 배우 오디션', author:'estc', postedAt:'2026-12-13', deadline:'2026-12-27', source:'OTR 오디션(배우)', url:'https://otr.co.kr/audition/?vid=22864'},
     {id:'insta-yaganbihaeng', category:'단원', title:'2027 극단 야간비행 신입단원 모집 (배우·연출·스탭)', author:'극단 야간비행', postedAt:'2026-12-11', deadline:'2027-01-31', source:'극단 야간비행 인스타그램', url:'https://www.instagram.com/p/DgzhbC9lMAH/'},
@@ -18919,7 +18997,7 @@ ${parts}
     // 실제 질문 학습 큐(2026-12-14 17:39, 아쉬워요): "로그인 하면 뭐가 좋아"를
     // 못 알아듣고 인기작으로 흘리던 것 수정. 비회원과 로그인 후를 나눠 답합니다.
     if (/로그인.*(어떻게|방법|어디서|하는\s*법)/.test(q)) {
-      return answer('오른쪽 위 로그인 버튼을 누르고 가입한 이메일과 비밀번호를 입력하면 돼요. 아직 회원이 아니면 같은 화면에서 회원가입으로 가면 되고, 이메일 인증 없이 바로 로그인돼요.',
+      return answer('오른쪽 위 로그인 버튼을 누르고 가입한 이메일과 비밀번호를 입력하면 돼요. 아직 회원이 아니면 같은 화면에서 회원가입으로 가면 되고, 이메일로 받은 인증번호를 입력하면 가입이 완료돼요.',
         ['로그인 하면 뭐가 좋아', '회원가입 어떻게 해?']);
     }
     if (/로그인.*(뭐가\s*좋|좋은\s*점|혜택|장점|왜\s*해야|해야\s*해|하면\s*뭐|안\s*하면|없으면)/.test(q)
@@ -18952,7 +19030,7 @@ ${parts}
         ['씬업이 뭐야?', '배우 등록 어떻게 해?', '공연 업로드 어떻게 해?']);
     }
     if (/회원가입|가입해야|가입하면|가입\s*혜택|비회원/.test(q)) {
-      return answer('둘러보기와 검색은 비회원도 할 수 있어요. 회원가입은 오른쪽 위 로그인 버튼에서 시작하면 되고, 이메일 인증 없이 바로 로그인돼요. 가입하면 찜·최애 배우·관람 기록·취향 추천·포인트와 쿠폰을 쓸 수 있고, 배우 등록도 신청할 수 있어요. 공연 업로드는 제작사로 회원가입한 회원에게만 열려 있어요.',
+      return answer('둘러보기와 검색은 비회원도 할 수 있어요. 회원가입은 오른쪽 위 로그인 버튼에서 시작하면 되고, 이메일로 받은 인증번호를 입력하면 가입이 완료돼요. 가입하면 찜·최애 배우·관람 기록·취향 추천·포인트와 쿠폰을 쓸 수 있고, 배우 등록도 신청할 수 있어요. 공연 업로드는 제작사로 회원가입한 회원에게만 열려 있어요.',
         ['내 정보 알려줘', '배우 등록 어떻게 해?', '공연 업로드 어떻게 해?']);
     }
     if (/배우\s*(등록|신청)|배우로\s*등록|프로필\s*등록|내\s*배우\s*페이지|배우\s*본인\s*확인/.test(q)) {
@@ -33342,6 +33420,444 @@ function aiCurrentAnswer(raw, q) {
       cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
   }
 
+
+  // 소재·원작 작품(셰익스피어·동화/전래동화·스포츠 종목)과 계정 안내
+  // (자동로그인·로그인 유지·다른 기기 로그인·가입 나이) (2026-12-17 강화):
+  // "셰익스피어 작품 추천해줘"·"야구 공연 추천해줘"를 장르 되묻기로,
+  // "동화 뮤지컬"·"전래동화 공연"을 판타지 목록으로, "스포츠 연극"을
+  // 일반 연극 목록으로, "셰익스피어가 누구야"를 '셰익스피어 인 러브'로,
+  // "로그인 유지할 수 있어?"를 유지호 배우로, "다른 기기에서도
+  // 로그인돼?"를 서도호 배우로, "몇 살부터 가입할 수 있어?"를 관람
+  // 등급으로, "초등학생도 가입할 수 있어?"를 어린이 공연 추천으로
+  // 오인하던 것 수정. 소재 작품은 소개 문구에 근거 있는 아직 끝나지
+  // 않은 공연만 세고, 자동로그인은 로그인 화면 체크박스 기준, 가입
+  // 나이는 만 14세 미만 보호자 동의 기준으로 정직하게 안내합니다.
+  function aiSourceAccountAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+
+    // 계정: 자동로그인·로그인 유지 (로그인 화면 체크박스 기준)
+    if (/(자동\s*로그인|로그인\s*유지|로그인\s*상태\s*유지)/.test(q)) {
+      return {text: '네, 로그인할 때 로그인 화면의 "자동로그인"을 체크하면 다음에 와도 로그인 상태가 유지돼요. 체크하지 않으면 그 탭에서만 유지되고 다시 접속하면 로그아웃돼요. 다른 사람이 쓰는 기기에서는 체크하지 않는 게 안전해요.',
+        cards: [], chips: ['비밀번호 잊어버렸어', '회원 탈퇴 어떻게 해?']};
+    }
+    // 계정: 다른 기기·동시 로그인 (같은 이메일로 로그인하면 기록 공유)
+    if (/((다른|새|여러)\s*(기기|휴대폰|폰|컴퓨터|pc|태블릿).{0,14}로그인|동시\s*로그인|기기\s*바꿔.{0,10}로그인)/i.test(q)) {
+      return {text: '네, 다른 기기에서도 가입한 이메일과 비밀번호로 로그인하면 돼요. 찜·최애 배우·관람 기록은 계정에 저장돼서 기기가 바뀌어도 그대로 이어져요. 자동로그인을 켜둔 기기가 있으면, 다 쓴 뒤에는 로그아웃해두는 게 안전해요.',
+        cards: [], chips: ['자동로그인 어떻게 해?', '비밀번호 잊어버렸어']};
+    }
+    // 계정: 가입 나이 (관람 등급 오인 방지, 만 14세 미만 보호자 동의)
+    if (/(몇\s*살부터|몇\s*세부터|나이\s*제한|연령\s*제한).{0,14}(가입|회원)|(가입|회원).{0,14}(몇\s*살|몇\s*세|나이\s*제한|연령)/.test(q)
+        || /(초등학생|어린이|아이|청소년|중학생|고등학생).{0,10}(가입|회원\s*가입)/.test(q)
+        || /만\s*14세/.test(q)) {
+      return {text: '씬업 회원가입에 따로 정해진 최소 나이는 없어요. 다만 만 14세 미만은 법정대리인(보호자)의 동의가 필요해서, 가입 화면에서 보호자와 함께 확인하고 동의 항목에 체크해야 가입할 수 있어요. 공연마다 정해진 관람 연령과는 다른 기준이에요.',
+        cards: [], chips: ['회원가입 어떻게 해?', '어린이 공연 추천해줘']};
+    }
+    // 동화책은 책 추천 범위 밖 (동화 공연으로 연결)
+    if (/동화책/.test(q) && !/(공연|뮤지컬|연극)/.test(q)) {
+      return {text: '책 추천은 씬업에서 따로 해드리지 못해요. 대신 동화를 무대로 옮긴 공연은 찾아드릴 수 있어요. 동화 소재 공연을 보여드릴까요?',
+        cards: [], chips: ['동화 공연 추천해줘', '인기 공연 보여줘']};
+    }
+
+    // 소재·원작 작품 찾기 (배우를 찾는 말은 캐스팅 흐름 유지, 부정 조건 제외)
+    if (/배우/.test(q) || /(말고|빼고|제외|싫어|싫은)/.test(q)) return null;
+    const sport = (q.match(/(축구|야구|농구|배구|탁구|골프|테니스|복싱|권투|마라톤)/) || [])[1] || '';
+    const kind = /셰익스피어/.test(q) ? '셰익스피어'
+      : /전래동화/.test(q) ? '전래동화'
+      : /동화/.test(q) ? '동화'
+      : /(스포츠|운동\s*(소재|이야기|공연|연극|뮤지컬))/.test(q) || sport ? '스포츠' : '';
+    if (!kind) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|누구|뜻|의미|이야|인가|맞아|원작)/.test(q)) return null;
+    const themeText = w => `${w.desc || ''} ${w.long || ''}`;
+    const matches = w => kind === '셰익스피어' ? /셰익스피어/.test(themeText(w))
+      : kind === '전래동화' ? /전래동화/.test(themeText(w))
+      : kind === '동화' ? /동화/.test(themeText(w))
+      : sport ? themeText(w).includes(sport)
+      : /(스포츠|축구|야구|농구|배구|탁구|골프|테니스|복싱|권투|마라톤|운동선수)/.test(themeText(w));
+    const label = kind === '스포츠' && sport ? `${sport} 소재` : kind;
+    const basis = kind === '셰익스피어' ? '소개에 셰익스피어 작품이라고 적힌'
+      : kind === '스포츠' ? `소개에 ${sport || '스포츠'} 소재라고 적힌`
+      : `소개에 ${kind}라고 적힌`;
+
+    if (/(뭐야|뭔가요|누구|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '셰익스피어': '셰익스피어는 햄릿, 맥베스, 로미오와 줄리엣 같은 작품을 쓴 영국의 극작가예요. 지금도 연극과 뮤지컬로 자주 다시 만들어지는 고전이라, 씬업에도 셰익스피어 작품이 여럿 등록돼 있어요.',
+        '전래동화': '전래동화는 옛날부터 입으로 전해 내려온 이야기예요. 흥부와 놀부, 콩쥐팥쥐처럼 익숙한 이야기가 무대 공연으로 다시 만들어지기도 해요.',
+        '동화': '동화는 어린이를 위해 쓴 이야기예요. 피터팬이나 어린왕자처럼 동화를 무대로 옮긴 뮤지컬과 연극이 많아서, 어른이 봐도 따뜻한 작품이 많아요.',
+        '스포츠': '스포츠 소재 작품은 축구, 야구, 농구 같은 운동과 선수의 이야기를 다룬 공연이에요. 경기 장면보다 팀워크와 성장 이야기에 집중하는 작품이 많아요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${label} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|원작|야\s*\??$|예요\s*\??$|이에요\s*\??$)/.test(q) && !/추천|같은/.test(q)) {
+      const titleJosa = (namedWork.title.charCodeAt(namedWork.title.length - 1) - 0xAC00) % 28 ? '은' : '는';
+      return {text: matches(namedWork)
+          ? `'${namedWork.title}'${titleJosa} ${basis} 작품이에요. 자세한 이야기는 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}'${titleJosa} ${basis} 작품으로는 등록돼 있지 않아서, ${label}인지는 제가 단정할 수 없어요. ${label} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${label} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여|원작)/.test(q)) return null;
+    const typeFilter = /연극/.test(q) && !/뮤지컬/.test(q) ? '연극'
+      : /뮤지컬/.test(q) && !/연극/.test(q) ? '뮤지컬' : '';
+    const typed = list => typeFilter ? list.filter(w => w.type === typeFilter) : list;
+    const seen = new Set();
+    const pool = sortPool(typed(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended' && matches(w))))
+      .filter(w => !seen.has(w.title) && seen.add(w.title));
+    if (pool.length) {
+      return {text: `${basis} 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 해당해도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    const registered = typed(DATA.shows.filter(matches)).length;
+    return {text: registered
+        ? `${basis} 작품은 등록돼 있지만, 아직 끝나지 않은 공연 중에서는 찾지 못했어요. 지난 공연이라 지금은 볼 수 없을 수 있어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`
+        : `${basis} 아직 끝나지 않은 공연은 찾지 못했어요. 해당해도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
+  // 신화 소재 작품과 계정 안내(비밀번호 바꿀·아이디 확인) (2026-12-17 강화):
+  // "그리스 로마 신화 공연"·"그리스 신화 뮤지컬"을 '그리스' 작품으로,
+  // "북유럽 신화 공연"을 '유럽블로그'로, "신화 뮤지컬"을 일반 뮤지컬
+  // 목록으로, "신화가 뭐야"를 폴백으로, "비밀번호 바꿀 수 있어?"를
+  // '비밀의 화원'으로, "아이디가 뭐야"·"아이디 확인 어떻게 해?"를
+  // 아이비 배우로 오인하던 것 수정. 신화 작품은 소개 문구에 근거 있는
+  // 아직 끝나지 않은 공연만 세되, 극단 이름(작은신화)이나 비유 표현
+  // (신화로 불린·신화 너머)은 소재로 세지 않습니다. 가수 그룹 신화를
+  // 묻는 말과 배우를 찾는 말은 기존 흐름을 유지합니다.
+  function aiMythAccountAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+
+    // 계정: 비밀번호 바꿀·바꾸고 싶어 (바꾸/변경만 잡던 안내의 어미 빈틈)
+    if (/비밀번호/.test(q) && /(바꿀|바꾸|변경|수정|재설정|새로\s*정)/.test(q)
+        && !/(줄거리|작품|주인공)/.test(q)) {
+      return {text: '네, 비밀번호는 마이페이지 내 정보 수정의 "비밀번호 변경"에서 바꿀 수 있어요. 현재 비밀번호를 확인한 뒤 새 비밀번호(8자 이상, 영문+숫자)를 정하면 돼요. 로그인이 안 돼서 현재 비밀번호를 모르면, 로그인 화면의 비밀번호 찾기에서 이메일 인증번호로 새로 정할 수 있어요.',
+        cards: [], chips: ['비밀번호 잊어버렸어', '자동로그인 어떻게 해?']};
+    }
+    // 계정: 아이디가 뭐야·확인 (이메일이 곧 아이디, 실제 주소는 말하지 않음)
+    if (/아이디/.test(q) && /(뭐야|뭔가요|뭐예요|알려|확인|어디서|보는|볼\s*수)/.test(q)
+        && !/(배우|작품|공연|추천)/.test(q)) {
+      return {text: '씬업은 따로 아이디를 만들지 않아서 가입한 이메일이 곧 아이디예요. 로그인한 상태면 마이페이지 내 정보 수정에서 가입한 이메일을 확인할 수 있어요. 보안상 제가 여기서 실제 이메일 주소를 직접 말해드리지는 않아요.',
+        cards: [], chips: ['아이디 찾기', '비밀번호 잊어버렸어']};
+    }
+
+    // 신화 소재 작품 찾기
+    if (!/신화/.test(q)) return null;
+    if (/배우/.test(q) || /(말고|빼고|제외|싫어|싫은)/.test(q)) return null;
+    if (/(멤버|가수|그룹|노래|앨범|아이돌)/.test(q)) return null;
+    const region = /그리스/.test(q) && /로마/.test(q) ? '그리스 로마'
+      : /그리스/.test(q) ? '그리스'
+      : /북유럽/.test(q) ? '북유럽'
+      : /로마/.test(q) ? '로마'
+      : /단군/.test(q) ? '단군' : '';
+    const label = region ? `${region} 신화` : '신화';
+    const basis = `소개에 ${label}라고 적힌`;
+    const themeText = w => `${w.desc || ''} ${w.long || ''}`.replace(/작은신화/g, '');
+    const matches = w => {
+      const t = themeText(w);
+      if (!/신화/.test(t)) return false;
+      if (!/(신화\s*(속|이야기|소재|인물|를|의|처럼|에서)|신화로\s*옮|신화를)/.test(t)
+          && /(신화로\s*불린|신화\s*너머|4강\s*신화)/.test(t)) return false;
+      if (region === '그리스 로마') return /(그리스|로마)/.test(t);
+      if (region) return t.includes(region);
+      return true;
+    };
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아|공연|뮤지컬|연극)/.test(q)) {
+      return {text: '신화는 아주 옛날 사람들이 세상이 어떻게 생겼는지, 신과 영웅이 어떤 일을 했는지를 이야기로 전해 온 거예요. 그리스 신화의 오르페우스처럼 익숙한 신화 이야기가 뮤지컬과 연극으로 다시 만들어지기도 해요.',
+        cards: [], chips: ['신화 공연 추천해줘', '인기 공연 보여줘']};
+    }
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/신화/.test(w.title))[0];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|소재|야\s*\??$|예요\s*\??$|이에요\s*\??$)/.test(q) && !/추천|같은/.test(q)) {
+      const titleJosa = (namedWork.title.charCodeAt(namedWork.title.length - 1) - 0xAC00) % 28 ? '은' : '는';
+      return {text: matches(namedWork)
+          ? `'${namedWork.title}'${titleJosa} ${basis} 작품이에요. 자세한 이야기는 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}'${titleJosa} ${basis} 작품으로는 등록돼 있지 않아서, ${label} 소재인지는 제가 단정할 수 없어요. ${label} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${label} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여|소재)/.test(q)) return null;
+    const typeFilter = /연극/.test(q) && !/뮤지컬/.test(q) ? '연극'
+      : /뮤지컬/.test(q) && !/연극/.test(q) ? '뮤지컬' : '';
+    const typed = list => typeFilter ? list.filter(w => w.type === typeFilter) : list;
+    const seen = new Set();
+    const pool = [...typed(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended' && matches(w)))]
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0))
+      .filter(w => !seen.has(w.title) && seen.add(w.title));
+    if (pool.length) {
+      return {text: `${basis} 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 해당해도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    const registered = typed(DATA.shows.filter(matches)).length;
+    return {text: registered
+        ? `${basis} 작품은 등록돼 있지만, 아직 끝나지 않은 공연 중에서는 찾지 못했어요. 지난 공연이라 지금은 볼 수 없을 수 있어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`
+        : `${basis} 아직 끝나지 않은 공연은 찾지 못했어요. 해당해도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
+
+  // 우주·외계인·시간여행 소재 작품과 계정 안내(내 정보 확인·관심 분야 변경)
+  // (2026-12-17 강화): "우주 소재 공연"을 우주 배우로, "우주 뮤지컬"·
+  // "우주 연극"을 조건 없음으로, "외계인 공연"을 이계인 배우로,
+  // "시간여행 공연"을 장르 되묻기로, "타임슬립 뮤지컬"을 일반 뮤지컬
+  // 목록으로, "레베카 시간여행이야?"를 러닝타임으로, "내 정보 어디서
+  // 봐?"를 정보석 배우로, "관심 분야 바꿀 수 있어?"를 폴백으로 오인하던
+  // 것 수정. 소재 작품은 소개 문구에 근거 있는 아직 끝나지 않은 공연만
+  // 세되, 여우주연상·남우주연상 같은 수상 표현, 인물 이름이 우주인 경우,
+  // 시간여행축제·비유 표현은 소재로 세지 않습니다. 배우를 찾는 말과
+  // 부정 조건은 기존 흐름을 유지합니다.
+  function aiSpaceTimeAccountAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+
+    // 계정: 내 정보 확인·수정 위치 (실제 값은 말하지 않음)
+    if (/내\s*정보/.test(q) && /(어디|봐|보여|확인|수정|바꿀|바꾸|변경|어떻게)/.test(q)
+        && !/(배우|작품|공연|추천)/.test(q)) {
+      return {text: '내 정보는 로그인한 뒤 마이페이지의 "내 정보 수정"에서 보고 바꿀 수 있어요. 닉네임, 프로필 사진, 관심 분야·관심 장르, 알림 설정, 비밀번호를 거기서 바꿀 수 있고, 가입 이메일은 계정 식별자라 변경할 수 없어요. 보안상 제가 여기서 실제 이메일 같은 값을 직접 말해드리지는 않아요.',
+        cards: [], chips: ['관심 분야 바꿀 수 있어?', '비밀번호 바꿀 수 있어?']};
+    }
+    // 계정: 관심 분야·관심 장르 변경 (맞춤 추천 반영, 저장 필요)
+    if (/(관심\s*(분야|장르)|취향\s*설정)/.test(q)
+        && /(바꿀|바꾸|변경|수정|설정|어디|어떻게|고를|선택)/.test(q)
+        && !/(배우|작품|공연\s*추천)/.test(q)) {
+      return {text: '네, 마이페이지 "내 정보 수정"의 관심 분야와 관심 장르에서 체크를 바꾸면 돼요. 선택한 분야는 맞춤 추천에 반영돼요. 바꾼 뒤에는 아래 "내 정보 저장"을 눌러야 적용돼요.',
+        cards: [], chips: ['내 정보 어디서 봐?', '인기 공연 보여줘']};
+    }
+
+    // 우주·외계인·시간여행 소재 작품 찾기
+    const kind = /외계/.test(q) ? '외계인'
+      : /(시간\s*여행|타임\s*슬립)/.test(q) ? '시간여행'
+      : /우주/.test(q) ? '우주' : '';
+    if (!kind) return null;
+    if (/배우/.test(q) || /(말고|빼고|제외|싫어|싫은)/.test(q)) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|이야|인가|맞아|소재)/.test(q)) return null;
+    const themeText = w => `${w.desc || ''} ${w.long || ''}`
+      .replace(/(여|남)우주연상/g, '').replace(/시간여행축제/g, '');
+    const matches = w => {
+      const t = themeText(w);
+      if (kind === '우주') return /우주\s*(비행사|벙커|개발|탐사|선|복|관|여행|소재|이야기|배경|에서|에\s*간|를\s*향한|로\s*간|로\s*떠나|와\s*로켓)/.test(t);
+      if (kind === '외계인') return /외계\s*(인|에서|생명|문명)/.test(t);
+      return /(시간\s*여행|타임\s*슬립)/.test(t) && !/시간\s*여행에\s*빠져/.test(t);
+    };
+    const basis = `소개에 ${kind} 소재라고 적힌`;
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아|공연|뮤지컬|연극)/.test(q)) {
+      const def = {
+        '우주': '우주는 지구 밖의 넓은 공간이에요. 별과 행성, 우주선 이야기가 무대에 오르면 SF 공연이 되는 경우가 많아요.',
+        '외계인': '외계인은 지구가 아닌 다른 행성에 산다고 상상하는 존재예요. 외계인을 소재로 한 공연은 SF나 코미디로 풀어내는 경우가 많아요.',
+        '시간여행': '시간여행은 과거나 미래로 이동하는 상상이에요. 옛날로 돌아가 첫사랑을 다시 만나는 식으로, 뮤지컬과 연극에서 자주 쓰이는 소재예요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !w.title.includes(kind))[0];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|소재|야\s*\??$|예요\s*\??$|이에요\s*\??$)/.test(q) && !/추천|같은/.test(q)) {
+      const titleJosa = (namedWork.title.charCodeAt(namedWork.title.length - 1) - 0xAC00) % 28 ? '은' : '는';
+      return {text: matches(namedWork)
+          ? `'${namedWork.title}'${titleJosa} ${basis} 작품이에요. 자세한 이야기는 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}'${titleJosa} ${basis} 작품으로는 등록돼 있지 않아서, ${kind} 소재인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여|소재)/.test(q)) return null;
+    const typeFilter = /연극/.test(q) && !/뮤지컬/.test(q) ? '연극'
+      : /뮤지컬/.test(q) && !/연극/.test(q) ? '뮤지컬' : '';
+    const typed = list => typeFilter ? list.filter(w => w.type === typeFilter) : list;
+    const seen = new Set();
+    const pool = [...typed(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended' && matches(w)))]
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0))
+      .filter(w => !seen.has(w.title) && seen.add(w.title));
+    if (pool.length) {
+      return {text: `${basis} 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 해당해도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    const registered = typed(DATA.shows.filter(matches)).length;
+    return {text: registered
+        ? `${basis} 작품은 등록돼 있지만, 아직 끝나지 않은 공연 중에서는 찾지 못했어요. 지난 공연이라 지금은 볼 수 없을 수 있어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`
+        : `${basis} 아직 끝나지 않은 공연은 찾지 못했어요. 해당해도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
+  function aiSeaCookAccountAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+
+    // 계정: 기본 정보(생년월일·휴대폰·거주 지역·성별) 변경 위치.
+    // 실제 값은 말하지 않고, 배우·작품 질문은 기존 흐름으로 넘깁니다.
+    const field = /(생년월일|생일)/.test(q) ? '생년월일'
+      : /(휴대폰\s*번호|핸드폰\s*번호|전화번호|연락처)/.test(q) ? '휴대폰 번호'
+      : /(거주\s*지역|사는\s*지역)/.test(q) ? '거주 지역'
+      : /성별/.test(q) ? '성별' : '';
+    if (field && !/(배우|작품|공연|추천|줄거리)/.test(q)
+        && (/(바꿀|바꾸|변경|수정|고칠|어떻게|어디서)/.test(q)
+          || (/내/.test(q) && /(알려줘|확인|뭐야)/.test(q)))) {
+      const detail = {
+        '생년월일': '연·월·일을 골라 바꿀 수 있어요. 보안상 제가 여기서 실제 생년월일을 직접 말해드리지는 않아요.',
+        '휴대폰 번호': '선택 항목이라 비워둘 수도 있고, 적을 때는 010-1234-5678처럼 휴대폰 번호 형식으로 입력해줘요. 보안상 제가 여기서 실제 번호를 직접 말해드리지는 않아요.',
+        '거주 지역': '목록에서 지역을 고르거나 선택 안 함으로 둘 수 있어요. 상세 주소까지 적는 칸은 따로 없어요.',
+        '성별': '선택 안 함, 여성, 남성, 기타 중에서 고를 수 있는 선택 항목이에요.',
+      }[field];
+      return {text: `${field}${(field.charCodeAt(field.length - 1) - 0xAC00) % 28 ? '은' : '는'} 마이페이지 "내 정보 수정"의 기본 정보에서 바꿀 수 있어요. ${detail} 바꾼 뒤에는 아래 "내 정보 저장"을 눌러야 적용돼요.`,
+        cards: [], chips: ['내 정보 어디서 봐?', '관심 분야 바꿀 수 있어?']};
+    }
+
+    // 바다·요리 소재 작품 찾기 ("바다" 배우, 바다컴퍼니 같은 제작사 이름은 제외)
+    const kind = /(바다|해양)/.test(q) ? '바다'
+      : /(요리|셰프|주방)/.test(q) ? '요리' : '';
+    if (!kind) return null;
+    if (/배우/.test(q) || /(말고|빼고|제외|싫어|싫은)/.test(q)) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|이야|인가|맞아|소재)/.test(q)) return null;
+    const matches = w => {
+      const t = `${w.desc || ''} ${w.long || ''}`;
+      if (kind === '요리') return /(요리사|요리\s*(대결|경쟁|소동)|요리를|요리\s*등|셰프|주방\s*(도구|에서))/.test(t);
+      return /(바다를\s*(향한|향해|건너)|바다로\s*(몸을|가야|향하는|나서는|향하며|표현|돌아와)|바다에서\s*돌아오지|같은\s*바다에\s*있어|밤바다\s*위)/.test(t);
+    };
+    const basis = `소개에 ${kind} 소재라고 적힌`;
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아|공연|뮤지컬|연극)/.test(q)) {
+      const def = kind === '바다'
+        ? '바다는 육지를 둘러싼 넓은 소금물이에요. 바다를 향한 여정이나 배 위 이야기가 무대에 오르면 그리움과 떠남의 정서가 되는 경우가 많아요.'
+        : '요리는 재료를 다듬고 익혀 음식을 만드는 일이에요. 주방을 무대로 한 공연은 요리 대결이나 소동으로 웃음을 주는 경우가 많아요.';
+      return {text: def, cards: [], chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2
+        && !w.title.includes(kind))[0];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|소재|야\s*\??$|예요\s*\??$|이에요\s*\??$)/.test(q) && !/추천|같은/.test(q)) {
+      const titleJosa = (namedWork.title.charCodeAt(namedWork.title.length - 1) - 0xAC00) % 28 ? '은' : '는';
+      return {text: matches(namedWork)
+          ? `'${namedWork.title}'${titleJosa} ${basis} 작품이에요. 자세한 이야기는 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}'${titleJosa} ${basis} 작품으로는 등록돼 있지 않아서, ${kind} 소재인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여|소재)/.test(q)) return null;
+    const typeFilter = /연극/.test(q) && !/뮤지컬/.test(q) ? '연극'
+      : /뮤지컬/.test(q) && !/연극/.test(q) ? '뮤지컬' : '';
+    const typed = list => typeFilter ? list.filter(w => w.type === typeFilter) : list;
+    const seen = new Set();
+    const pool = [...typed(DATA.shows.filter(w =>
+      (workStatus(w) !== 'ended' || /오픈런/.test(w.date || '')) && matches(w)))]
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0))
+      .filter(w => !seen.has(w.title) && seen.add(w.title));
+    if (pool.length) {
+      return {text: `${basis} 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 해당해도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    const registered = typed(DATA.shows.filter(matches)).length;
+    return {text: registered
+        ? `${basis} 작품은 등록돼 있지만, 아직 끝나지 않은 공연 중에서는 찾지 못했어요. 지난 공연이라 지금은 볼 수 없을 수 있어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`
+        : `${basis} 아직 끝나지 않은 공연은 찾지 못했어요. 해당해도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
+  // 동물·고양이·강아지와 로봇·인공지능 소재 작품 찾기
+  // (2026-12-17 강화): "동물 공연 추천해줘"·"로봇 공연 추천해줘"를 장르
+  // 되묻기로, "강아지 연극"·"의사 연극"처럼 소재를 빼고 일반 연극 목록으로,
+  // "고양이 공연"을 제목이 비슷한 작품으로, "AI 공연"을 폴백으로,
+  // "인공지능 뮤지컬"을 AI 자기소개로 오인하던 것 수정. 소재 작품은 소개
+  // 문구에 근거 있는 아직 끝나지 않은 공연만 세되, 밴드·그룹 이름인
+  // 동물원, 유리동물원·유일한 동물 같은 비유, 포스터에만 그려진
+  // 고양이·강아지, ON AIR·ENTERTAINMENT 같은 영문 표기 속 ai는 소재로
+  // 세지 않습니다. 배우를 찾는 말, 부정 조건, 동물원 제목 질문,
+  // "너 인공지능이야?" 같은 자기 질문은 기존 흐름을 유지합니다.
+  function aiAnimalRobotAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    if (/동물원/.test(q)) return null;
+    const kind = /고양이/.test(q) ? '고양이'
+      : /(강아지|반려견)/.test(q) ? '강아지'
+      : /동물/.test(q) ? '동물'
+      : /(인공지능|(^|[^a-z])ai([^a-z]|$))/.test(q) ? (/인공지능/.test(q) ? '인공지능' : 'AI')
+      : /(로봇|안드로이드|휴머노이드|기계인간)/.test(q) ? '로봇' : '';
+    if (!kind) return null;
+    if (/배우/.test(q) || /(말고|빼고|제외|싫어|싫은)/.test(q)) return null;
+    // AI 자신에 대한 질문은 기존 자기소개 흐름으로 넘깁니다.
+    if ((kind === 'AI' || kind === '인공지능')
+        && !/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여|소재|이야|인가|맞아)/.test(q)) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|이야|인가|맞아|소재)/.test(q)) return null;
+    const matches = w => {
+      let t = `${w.desc || ''} ${w.long || ''}`;
+      if (kind === '동물') {
+        t = t.replace(/(밴드|포크그룹|그룹)\s*동물원/g, '')
+          .replace(/유리\s*동물/g, '').replace(/유일한\s*동물/g, '')
+          .replace(/동물적인/g, '').replace(/동물원/g, '');
+        return /동물/.test(t);
+      }
+      if (kind === '고양이') return /고양이/.test(t.replace(/포스터[^.]*고양이[^.]*/g, ''));
+      if (kind === '강아지') return /(강아지|반려견)/.test(t.replace(/포스터[^.]*강아지[^.]*/g, ''));
+      if (kind === '로봇') return /(로봇|안드로이드|휴머노이드|기계인간)/.test(t);
+      return /(인공지능|(^|[^A-Za-z])AI([^A-Za-z]|$))/.test(t);
+    };
+    const basis = `소개에 ${kind} 소재라고 적힌`;
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아|공연|뮤지컬|연극)/.test(q)) {
+      const def = {
+        '동물': '동물은 사람과 함께 이 땅에 사는 살아 있는 존재들이에요. 동물과 대화하거나 동물의 시선으로 세상을 보는 이야기가 무대에 오르면 우화나 따뜻한 가족극이 되는 경우가 많아요.',
+        '고양이': '고양이는 사람 곁에서 오래 살아온 작은 반려동물이에요. 고양이의 시선을 곁들인 공연은 동거 소동이나 이별 이야기로 풀어내는 경우가 많아요.',
+        '강아지': '강아지는 어린 개를 부르는 말로, 사람과 가장 가까이 지내는 반려동물 중 하나예요. 반려견과의 만남과 이별은 공연에서 자주 다루는 소재예요.',
+        '로봇': '로봇은 사람 대신 일을 하도록 만든 기계예요. 사람과 닮은 로봇이 등장하는 공연은 사랑과 기억, 인간다움이 무엇인지 묻는 경우가 많아요.',
+      }[kind];
+      if (!def) return null;
+      return {text: def, cards: [], chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2
+        && !w.title.includes(kind))[0];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|소재|야\s*\??$|예요\s*\??$|이에요\s*\??$)/.test(q) && !/추천|같은/.test(q)) {
+      const titleJosa = (namedWork.title.charCodeAt(namedWork.title.length - 1) - 0xAC00) % 28 ? '은' : '는';
+      return {text: matches(namedWork)
+          ? `'${namedWork.title}'${titleJosa} ${basis} 작품이에요. 자세한 이야기는 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}'${titleJosa} ${basis} 작품으로는 등록돼 있지 않아서, ${kind} 소재인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여|소재)/.test(q)) return null;
+    const typeFilter = /연극/.test(q) && !/뮤지컬/.test(q) ? '연극'
+      : /뮤지컬/.test(q) && !/연극/.test(q) ? '뮤지컬' : '';
+    const typed = list => typeFilter ? list.filter(w => w.type === typeFilter) : list;
+    const seen = new Set();
+    const pool = [...typed(DATA.shows.filter(w =>
+      (workStatus(w) !== 'ended' || /오픈런/.test(w.date || '')) && matches(w)))]
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0))
+      .filter(w => !seen.has(w.title) && seen.add(w.title));
+    if (pool.length) {
+      return {text: `${basis} 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 해당해도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    const registered = typed(DATA.shows.filter(matches)).length;
+    return {text: registered
+        ? `${basis} 작품은 등록돼 있지만, 아직 끝나지 않은 공연 중에서는 찾지 못했어요. 지난 공연이라 지금은 볼 수 없을 수 있어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`
+        : `${basis} 아직 끝나지 않은 공연은 찾지 못했어요. 해당해도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -33370,6 +33886,16 @@ function aiCurrentAnswer(raw, q) {
 
     const castingFollowUp = aiCastingFollowUpAnswer(raw, q);
     if (castingFollowUp) return aiRecordContext(castingFollowUp, raw);
+    const animalRobot = aiAnimalRobotAnswer(raw, q);
+    if (animalRobot) return aiRecordContext(animalRobot, raw);
+    const seaCookAccount = aiSeaCookAccountAnswer(raw, q);
+    if (seaCookAccount) return aiRecordContext(seaCookAccount, raw);
+    const mythAccount = aiMythAccountAnswer(raw, q);
+    if (mythAccount) return aiRecordContext(mythAccount, raw);
+    const spaceTimeAccount = aiSpaceTimeAccountAnswer(raw, q);
+    if (spaceTimeAccount) return aiRecordContext(spaceTimeAccount, raw);
+    const sourceAccount = aiSourceAccountAnswer(raw, q);
+    if (sourceAccount) return aiRecordContext(sourceAccount, raw);
     const topicSave = aiTopicSaveAnswer(raw, q);
     if (topicSave) return aiRecordContext(topicSave, raw);
     const showTime = aiShowTimeAnswer(raw, q);

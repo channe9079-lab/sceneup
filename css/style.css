@@ -6022,3 +6022,127 @@ input::placeholder,textarea::placeholder,
     background-position:calc(100% - 17px) 55%,
       calc(100% - 11px) 55%}
 }
+
+/* ============================================================
+   숨김 속성 전역 마감 (2026-12-17)
+   hidden 속성은 브라우저 기본 규칙(display:none)으로만
+   숨겨지는데, 클래스에 display를 직접 준 요소는 그 규칙을
+   이겨서 hidden이어도 그대로 보입니다. 실제로 알림 배너
+   상세(.notif-banner-detail{display:block})는 접힌
+   상태에서도 이동 버튼까지 항상 펼쳐져 보였고, 그동안
+   화면마다 [hidden] 규칙을 따로 붙여 막아 왔습니다.
+   전역 규칙 하나로 모든 숨김을 확정해, 앞으로 display를
+   준 요소를 hidden으로 토글해도 같은 문제가 생기지
+   않게 합니다. 기존 개별 [hidden] 규칙과 방향이 같아
+   다른 화면의 동작은 바뀌지 않습니다.
+   ============================================================ */
+[hidden]{display:none!important}
+
+/* ============================================================
+   날짜·시간·숫자 입력 부품 마감 (2026-12-17)
+   예매·공연 등록의 날짜·시간 칸은 브라우저 기본 부품이라
+   iOS에서는 값이 가운데로 몰려 왼쪽 축이 어긋나고, 칸이
+   좁은 격자에서는 고유 최소 폭 때문에 칸 밖으로 밀릴 수
+   있었습니다. 값을 왼쪽으로 맞추고 최소 폭을 풀어 다른
+   입력 칸과 같은 리듬으로 둡니다. 달력 아이콘은 어두운
+   배경에서 옅게 보이던 것을 조금 또렷하게 합니다.
+   숫자 칸(연도·가격·인원 등)의 위아래 화살표는 좁은 칸
+   폭을 먹고 다크 화면에서 튀어 보여 감춥니다. 직접 입력과
+   키보드 위아래 화살표, 최소·최대 검사는 그대로입니다.
+   ============================================================ */
+input[type="date"].field,input[type="time"].field{min-width:0}
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value{text-align:left}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator{
+  opacity:.65;cursor:pointer}
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button{
+  -webkit-appearance:none;margin:0}
+
+/* ============================================================
+   스와이프 힌트 유리 블러 마감 (2026-12-17)
+   모바일 스와이프로 페이지를 넘길 때 뜨는 힌트 알약은
+   배경이 88% 불투명한데도 backdrop-filter 블러가 걸려
+   있었습니다. 힌트가 떠 있는 동안 본문(main)이 손가락을
+   따라 매 프레임 이동하므로, 알약 뒤 그림을 프레임마다
+   다시 블러 계산해 스와이프가 미세하게 끊기는 자리였습니다.
+   다른 고정 알약(토스트)과 같은 방식으로 블러를 빼고
+   배경만 조금 진하게 하면 글자 읽힘은 그대로입니다.
+   ============================================================ */
+.swipe-nav-hint{background:rgba(28,24,44,.94);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* ============================================================
+   인쇄 누락 마감 (2026-12-17)
+   지난 인쇄 마감에서 고정 헤더·AI 버튼·오버레이는 숨겼지만,
+   알림 패널과 사진 라이트박스는 목록에서 빠져 있어 열어 둔
+   채 인쇄하면 화면 위에 그대로 찍혔습니다. 또 홈 섹션은
+   스크롤해 닿기 전까지 투명하게 숨어 있는 상태라, 아래쪽을
+   보지 않고 인쇄하면 그 섹션들이 빈칸으로 나왔고, 페이지
+   등장 애니메이션 도중에 인쇄하면 본문이 옅게 찍힐 수
+   있었습니다. 인쇄에서는 패널·라이트박스를 숨기고, 숨은
+   섹션과 등장 애니메이션을 최종 모습으로 확정합니다.
+   히어로는 화면 높이(94svh)라 종이 첫 페이지를 통째로
+   차지하므로 인쇄에서는 내용 높이만큼만 둡니다.
+   ============================================================ */
+@media print{
+  .notif-panel,.lightbox{display:none!important}
+  body.home-reveal-ready .home-reveal-section,
+  body.home-reveal-ready .home-reveal-section
+    :is(.section-head,.recommend-banner,.recommend-row-head,
+      .chips,.today-main,.today-item,.show-card,.strip-actor){
+    opacity:1!important;transform:none!important;
+    transition:none!important;animation:none!important}
+  main,.section,.genre-intro,.actor-stage,.mypage-head,
+  .register-head,.hero-content{animation:none!important}
+  .hero{min-height:0;height:auto}
+}
+
+/* ============================================================
+   남은 화면 높이 단위 마감 (2026-12-17)
+   히어로와 모달 카드는 svh·dvh로 바꿨는데, 본문 최소 높이
+   (main 100vh)와 그룹 채팅 목록 높이(56vh·52vh)만 옛 vh로
+   남아 있었습니다. 모바일 브라우저에서 vh는 주소창이 가린
+   부분까지 포함한 높이라, 내용이 짧은 페이지는 실제로
+   보이는 화면보다 본문이 길어져 푸터가 주소창 뒤에 걸리고
+   살짝 스크롤이 생겼으며, 그룹 채팅은 입력 칸이 주소창에
+   가려질 만큼 목록이 길어졌습니다. 본문은 주소창이 접히고
+   펴져도 높이가 흔들리지 않는 svh로, 채팅 목록은 지금
+   보이는 높이를 따르는 dvh로 맞춥니다. 데스크톱은 vh와
+   같은 값이라 변화가 없습니다.
+   ============================================================ */
+main{min-height:100vh;min-height:100svh}
+.group-chat-messages{max-height:min(56vh,520px);
+  max-height:min(56dvh,520px)}
+@media (max-width:560px){
+  .group-chat-messages{max-height:52vh;max-height:52dvh}
+}
+
+/* ============================================================
+   고정 패널 너비 단위 마감 (2026-12-17)
+   AI 패널·토스트·알림 배너·알림 패널·라이트박스 그림은
+   너비를 100vw 기준으로 잡고 있었습니다. vw는 세로
+   스크롤바 폭까지 포함한 값이라, 스크롤바 자리를 고정해
+   둔 화면에서는 패널이 스크롤바 아래로 그만큼 파고들어
+   오른쪽 가장자리가 잘리고, 가운데 맞춘 토스트는 반 폭
+   만큼 한쪽으로 치우쳤습니다. 고정 요소의 너비를 실제로
+   보이는 영역 기준인 %로 바꿔, 스크롤바가 있어도 패널이
+   화면 안에 정확히 들어오고 토스트가 정중앙에 섭니다.
+   스크롤바가 겹쳐 뜨는 모바일은 값이 같아 변화가 없습니다.
+   ============================================================ */
+#aiPanel{width:min(400px,100%)}
+.notif-banner{width:min(400px,calc(100% - 24px))}
+.notif-panel{width:min(400px,calc(100% - 24px))}
+.lightbox-figure{width:min(920px,100%)}
+@media (max-width:880px){
+  .toast{width:calc(100% - 32px)}
+}
+@media (max-width:640px){
+  #aiPanel{width:100%}
+}
+@media (max-width:560px){
+  /* 좁은 화면에서는 양쪽 여백으로 너비를 잡는 기존 규칙 유지 */
+  .notif-banner{width:auto}
+}
