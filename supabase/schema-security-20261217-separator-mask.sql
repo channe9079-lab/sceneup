@@ -1,0 +1,244 @@
+-- 씬업 보안 2026-12-17: 구분자 바꿔 쓴 개인정보 마스킹 (서버 측)
+-- 구분자를 슬래시·언더스코어·중점·콜론으로 바꿔 쓴 전화·카드·
+-- 주민번호(010/1234/5678 등)와 (at)/(dot) 표기 이메일,
+-- 보이지 않는 문자(제로폭 등)를 끼운 번호가 기존 서버 마스킹
+-- 패턴을 빠져나갑니다. 클라이언트(js/app.js communityCleanText,
+-- js/supabase-client.js maskPersonal)에는 같은 기준을 이미 넣었습니다.
+-- 실행 순서: schema-security-20261216-secret-mask.sql,
+-- schema-security-20261216-nickname-invisible.sql,
+-- schema-security-20261217-fullwidth-mask.sql 실행 뒤에 이 파일을
+-- 실행하세요(먼저 실행하면 앞 파일이 덮어씁니다).
+-- Supabase SQL Editor에서 실행해야 적용됩니다(미실행 시 클라이언트
+-- 표시 마스킹만 동작). 공연 날짜(2026/12/17)·시간·가격은 그대로 둡니다.
+
+create or replace function public.community_mask_personal(p_text text)
+returns text
+language sql
+immutable
+as $$
+  select regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(translate(coalesce(p_text, ''), '０１２３４５６７８９ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ＠．－＿＋（）］：⓪①②③④⑤⑥⑦⑧⑨　', '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz@.-_+()]:0123456789 '), '([0-9])[\u2010-\u2015\u2212]([0-9])', '\1-\2', 'g'),
+      '(비밀번호|패스워드|비번|암호|password)\s*(는|은|이|가|:|=)\s*["']?[A-Za-z0-9!@#$%^&*._~+-]{6,}', '\1 [가림]', 'gi'),
+      '(인증번호|인증\s*코드|otp)\s*(는|은|이|가|:|=)?\s*[0-9]{4,8}', '\1 [가림]', 'gi'),
+      '(여권\s*번호|운전면허\s*번호|면허\s*번호|학번|사번)\s*(는|은|이|가|:|=)?\s*[A-Za-z0-9-]{6,}', '\1 [가림]', 'gi'),
+      'Bearer\s+[^[:space:]]+', 'Bearer [가림]', 'gi'),
+      'eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}', '[가림]', 'g'),
+      '(sb_secret|ghp|github_pat)_[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{16,}', '[가림]', 'g'),
+      '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', '[가림]', 'gi'),
+      '[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]', '', 'g'),
+      '[\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]', '', 'g'),
+      'https?://open\.kakao\.com[^\s]*', '[가림]', 'gi'),
+      '[0-9]{6}\s*[-/_·•:]\s*[1-4][0-9]{6}', '[가림]', 'g'),
+      '[0-9]{6}[1-4][0-9]{6}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+\s*(골뱅이|@|\(at\)|\[at\]|\{at\})\s*[A-Za-z0-9.-]+\s*(닷|점|\.|\(dot\)|\[dot\]|\{dot\})\s*(com|net|kr|org|io|me)', '[가림]', 'gi'),
+      '[A-Za-z0-9._%+-]+\s+at\s+[A-Za-z0-9-]+\s+dot\s+(com|net|kr|org|io|me)', '[가림]', 'gi'),
+      '[0-9]{4}[-. /_·•:;,~|][0-9]{4}[-. /_·•:;,~|][0-9]{4}[-. /_·•:;,~|][0-9]{4}', '[가림]', 'g'),
+      '\(\+82\)\s*1[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '\(?0[0-9]{1,2}\)\s*[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '(\+82|0082)[-. /_·•:;,~|]?1[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '01[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '(02|0[3-9][0-9])[-. /_·•:;,~|][0-9]{3,4}[-. /_·•:;,~|][0-9]{4}', '[가림]', 'g'),
+      '[0-9]{2,6}-[0-9]{2,6}-[0-9]{4,}(-[0-9]{2,6})*', '[가림]', 'g')
+$$;
+
+create or replace function public.group_mask_personal(p_text text)
+returns text
+language sql
+immutable
+as $$
+  select regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(translate(coalesce(p_text, ''), '０１２３４５６７８９ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ＠．－＿＋（）］：⓪①②③④⑤⑥⑦⑧⑨　', '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz@.-_+()]:0123456789 '), '([0-9])[\u2010-\u2015\u2212]([0-9])', '\1-\2', 'g'),
+      '(비밀번호|패스워드|비번|암호|password)\s*(는|은|이|가|:|=)\s*["']?[A-Za-z0-9!@#$%^&*._~+-]{6,}', '\1 [가림]', 'gi'),
+      '(인증번호|인증\s*코드|otp)\s*(는|은|이|가|:|=)?\s*[0-9]{4,8}', '\1 [가림]', 'gi'),
+      '(여권\s*번호|운전면허\s*번호|면허\s*번호|학번|사번)\s*(는|은|이|가|:|=)?\s*[A-Za-z0-9-]{6,}', '\1 [가림]', 'gi'),
+      'Bearer\s+[^[:space:]]+', 'Bearer [가림]', 'gi'),
+      'eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}', '[가림]', 'g'),
+      '(sb_secret|ghp|github_pat)_[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{16,}', '[가림]', 'g'),
+      '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', '[가림]', 'gi'),
+      '[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]', '', 'g'),
+      '[\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]', '', 'g'),
+      'https?://open\.kakao\.com[^\s]*', '[가림]', 'gi'),
+      '[0-9]{6}\s*[-/_·•:]\s*[1-4][0-9]{6}', '[가림]', 'g'),
+      '[0-9]{6}[1-4][0-9]{6}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+\s*(골뱅이|@|\(at\)|\[at\]|\{at\})\s*[A-Za-z0-9.-]+\s*(닷|점|\.|\(dot\)|\[dot\]|\{dot\})\s*(com|net|kr|org|io|me)', '[가림]', 'gi'),
+      '[A-Za-z0-9._%+-]+\s+at\s+[A-Za-z0-9-]+\s+dot\s+(com|net|kr|org|io|me)', '[가림]', 'gi'),
+      '[0-9]{4}[-. /_·•:;,~|][0-9]{4}[-. /_·•:;,~|][0-9]{4}[-. /_·•:;,~|][0-9]{4}', '[가림]', 'g'),
+      '\(\+82\)\s*1[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '\(?0[0-9]{1,2}\)\s*[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '(\+82|0082)[-. /_·•:;,~|]?1[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '01[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '(02|0[3-9][0-9])[-. /_·•:;,~|][0-9]{3,4}[-. /_·•:;,~|][0-9]{4}', '[가림]', 'g'),
+      '[0-9]{2,6}-[0-9]{2,6}-[0-9]{4,}(-[0-9]{2,6})*', '[가림]', 'g')
+$$;
+
+create or replace function public.comments_mask_personal(p_text text)
+returns text
+language sql
+immutable
+as $$
+  select regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(translate(coalesce(p_text, ''), '０１２３４５６７８９ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ＠．－＿＋（）］：⓪①②③④⑤⑥⑦⑧⑨　', '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz@.-_+()]:0123456789 '), '([0-9])[\u2010-\u2015\u2212]([0-9])', '\1-\2', 'g'),
+      '(비밀번호|패스워드|비번|암호|password)\s*(는|은|이|가|:|=)\s*["']?[A-Za-z0-9!@#$%^&*._~+-]{6,}', '\1 [가림]', 'gi'),
+      '(인증번호|인증\s*코드|otp)\s*(는|은|이|가|:|=)?\s*[0-9]{4,8}', '\1 [가림]', 'gi'),
+      '(여권\s*번호|운전면허\s*번호|면허\s*번호|학번|사번)\s*(는|은|이|가|:|=)?\s*[A-Za-z0-9-]{6,}', '\1 [가림]', 'gi'),
+      'Bearer\s+[^[:space:]]+', 'Bearer [가림]', 'gi'),
+      'eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}', '[가림]', 'g'),
+      '(sb_secret|ghp|github_pat)_[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{16,}', '[가림]', 'g'),
+      '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', '[가림]', 'gi'),
+      '[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]', '', 'g'),
+      '[\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]', '', 'g'),
+      'https?://open\.kakao\.com[^\s]*', '[가림]', 'gi'),
+      '[0-9]{6}\s*[-/_·•:]\s*[1-4][0-9]{6}', '[가림]', 'g'),
+      '[0-9]{6}[1-4][0-9]{6}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+\s*(골뱅이|@|\(at\)|\[at\]|\{at\})\s*[A-Za-z0-9.-]+\s*(닷|점|\.|\(dot\)|\[dot\]|\{dot\})\s*(com|net|kr|org|io|me)', '[가림]', 'gi'),
+      '[A-Za-z0-9._%+-]+\s+at\s+[A-Za-z0-9-]+\s+dot\s+(com|net|kr|org|io|me)', '[가림]', 'gi'),
+      '[0-9]{4}[-. /_·•:;,~|][0-9]{4}[-. /_·•:;,~|][0-9]{4}[-. /_·•:;,~|][0-9]{4}', '[가림]', 'g'),
+      '\(\+82\)\s*1[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '\(?0[0-9]{1,2}\)\s*[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '(\+82|0082)[-. /_·•:;,~|]?1[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '01[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '(02|0[3-9][0-9])[-. /_·•:;,~|][0-9]{3,4}[-. /_·•:;,~|][0-9]{4}', '[가림]', 'g'),
+      '[0-9]{2,6}-[0-9]{2,6}-[0-9]{4,}(-[0-9]{2,6})*', '[가림]', 'g')
+$$;
+
+create or replace function public.social_mask_personal(p_text text)
+returns text
+language sql
+immutable
+as $$
+  select regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(translate(coalesce(p_text, ''), '０１２３４５６７８９ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ＠．－＿＋（）］：⓪①②③④⑤⑥⑦⑧⑨　', '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz@.-_+()]:0123456789 '), '([0-9])[\u2010-\u2015\u2212]([0-9])', '\1-\2', 'g'),
+      '(비밀번호|패스워드|비번|암호|password)\s*(는|은|이|가|:|=)\s*["']?[A-Za-z0-9!@#$%^&*._~+-]{6,}', '\1 [가림]', 'gi'),
+      '(인증번호|인증\s*코드|otp)\s*(는|은|이|가|:|=)?\s*[0-9]{4,8}', '\1 [가림]', 'gi'),
+      '(여권\s*번호|운전면허\s*번호|면허\s*번호|학번|사번)\s*(는|은|이|가|:|=)?\s*[A-Za-z0-9-]{6,}', '\1 [가림]', 'gi'),
+      'Bearer\s+[^[:space:]]+', 'Bearer [가림]', 'gi'),
+      'eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}', '[가림]', 'g'),
+      '(sb_secret|ghp|github_pat)_[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{16,}', '[가림]', 'g'),
+      '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', '[가림]', 'gi'),
+      '[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]', '', 'g'),
+      '[\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]', '', 'g'),
+      'https?://open\.kakao\.com[^\s]*', '[가림]', 'gi'),
+      '[0-9]{6}\s*[-/_·•:]\s*[1-4][0-9]{6}', '[가림]', 'g'),
+      '[0-9]{6}[1-4][0-9]{6}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+\s*(골뱅이|@|\(at\)|\[at\]|\{at\})\s*[A-Za-z0-9.-]+\s*(닷|점|\.|\(dot\)|\[dot\]|\{dot\})\s*(com|net|kr|org|io|me)', '[가림]', 'gi'),
+      '[A-Za-z0-9._%+-]+\s+at\s+[A-Za-z0-9-]+\s+dot\s+(com|net|kr|org|io|me)', '[가림]', 'gi'),
+      '[0-9]{4}[-. /_·•:;,~|][0-9]{4}[-. /_·•:;,~|][0-9]{4}[-. /_·•:;,~|][0-9]{4}', '[가림]', 'g'),
+      '\(\+82\)\s*1[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '\(?0[0-9]{1,2}\)\s*[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '(\+82|0082)[-. /_·•:;,~|]?1[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '01[016789][-. /_·•:;,~|]?[0-9]{3,4}[-. /_·•:;,~|]?[0-9]{4}', '[가림]', 'g'),
+      '(02|0[3-9][0-9])[-. /_·•:;,~|][0-9]{3,4}[-. /_·•:;,~|][0-9]{4}', '[가림]', 'g'),
+      '[0-9]{2,6}-[0-9]{2,6}-[0-9]{4,}(-[0-9]{2,6})*', '[가림]', 'g')
+$$;
+
+-- 이미 저장된 글도 새 패턴으로 다시 가립니다.
+update public.community_posts
+   set title = public.community_mask_personal(title),
+       body = public.community_mask_personal(body)
+ where title <> public.community_mask_personal(title)
+    or body <> public.community_mask_personal(body);
+update public.community_comments
+   set body = public.community_mask_personal(body)
+ where body <> public.community_mask_personal(body);
+update public.groups
+   set name = public.group_mask_personal(name),
+       description = public.group_mask_personal(description)
+ where name <> public.group_mask_personal(name)
+    or description <> public.group_mask_personal(description);
+update public.group_posts
+   set title = public.group_mask_personal(title),
+       body = public.group_mask_personal(body)
+ where title <> public.group_mask_personal(title)
+    or body <> public.group_mask_personal(body);
+update public.group_comments
+   set body = public.group_mask_personal(body)
+ where body <> public.group_mask_personal(body);
+update public.group_messages
+   set body = public.group_mask_personal(body)
+ where body <> public.group_mask_personal(body);
+update public.comments
+   set body = public.comments_mask_personal(body)
+ where body is distinct from public.comments_mask_personal(body);
+update public.casting_posts
+   set title = public.social_mask_personal(title),
+       body = public.social_mask_personal(body)
+ where title <> public.social_mask_personal(title)
+    or body <> public.social_mask_personal(body);
+
+create or replace function public.sceneup_mask_ai_text(p_text text)
+returns text
+language sql
+immutable
+as $$
+  select regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(
+    regexp_replace(translate(coalesce(p_text, ''), '０１２３４５６７８９ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ＠．－＿＋（）］：⓪①②③④⑤⑥⑦⑧⑨　', '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz@.-_+()]:0123456789 '), '([0-9])[\u2010-\u2015\u2212]([0-9])', '\1-\2', 'g'),
+      '[\x01-\x08\x0B\x0C\x0E-\x1F\x7F\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]', '', 'g'),
+      '(비밀번호|패스워드|비번|암호|password|인증번호|인증\s*코드|otp)\s*(는|은|이|가|:|=)?\s*\S+', '\1 [가림]', 'gi'),
+      '(여권\s*번호|운전면허\s*번호|면허\s*번호|주민등록\s*번호|주민\s*번호|계좌\s*번호|카드\s*번호|학번|사번)\s*(는|은|이|가|:|=)?\s*\S+', '\1 [가림]', 'gi'),
+      'Bearer\s+\S+', 'Bearer [가림]', 'gi'),
+      '[A-Za-z0-9_-]{32,}', '[가림]', 'g'),
+      '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', '[가림]', 'gi'),
+      '(\d{1,3}\.){3}\d{1,3}', '[가림]', 'g'),
+      '(19|20)\d{2}년생', '[가림]년생', 'g'),
+      '(^|[^0-9])\d{2}년생', '\1[가림]년생', 'g'),
+      '(카카오톡|카톡|인스타그램|인스타|instagram|insta)\s*(아이디|id|계정)?\s*(는|은|이|가|:|=|@)?\s*@?[A-Za-z0-9._]{3,30}', '\1 [가림]', 'gi'),
+      '\d{6}\s*[-/_·•:]\s*[1-4]\d{6}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[가림]', 'g'),
+      '[A-Za-z0-9._%+-]+\s*(골뱅이|@|\(at\)|\[at\]|\{at\})\s*[A-Za-z0-9.-]+\s*(닷|점|\.|\(dot\)|\[dot\]|\{dot\})\s*(com|net|kr|org|io|me)', '[가림]', 'gi'),
+      '[A-Za-z0-9._%+-]+\s+at\s+[A-Za-z0-9-]+\s+dot\s+(com|net|kr|org|io|me)', '[가림]', 'gi'),
+      '(^|\s)@[A-Za-z0-9._]{3,30}', '\1[가림]', 'g'),
+      'open\.kakao\.com/\S+', '[가림]', 'gi'),
+      '(https?://[^\s?]+)\?[^\s]*', '\1?[가림]', 'g'),
+      '(https?://[^\s#]+)#[^\s]*=[^\s]*', '\1#[가림]', 'g'),
+      '(\(\+82\)\s*1[016789][-. /_·•:;,~|]?\d{3,4}[-. /_·•:;,~|]?\d{4}|\(?0\d{1,2}\)\s*\d{3,4}[-. /_·•:;,~|]?\d{4})', '[가림]', 'g'),
+      '(\+82|0082)[-. /_·•:;,~|]?1[016789][-. /_·•:;,~|]?\d{3,4}[-. /_·•:;,~|]?\d{4}', '[가림]', 'g'),
+      '(01[016789]|02|0[3-9]\d)[-. /_·•:;,~|]?\d{3,4}[-. /_·•:;,~|]?\d{4}', '[가림]', 'g'),
+      '(19\d{2}|200\d|201[0-5])\s*[-./]\s*(0?[1-9]|1[0-2])\s*[-./]\s*(0?[1-9]|[12]\d|3[01])', '[가림]', 'g'),
+      '(19\d{2}|200\d|201[0-5])년\s*\d{1,2}월\s*\d{1,2}일', '[가림]', 'g'),
+      '(생일|생년월일)\s*(은|는|이|가|:|=)?\s*\d{1,2}월\s*\d{1,2}일', '\1 [가림]', 'g'),
+      '(생일|생년월일)\s*(은|는|이|가|:|=)?\s*\d{1,2}[-./]\d{1,2}', '\1 [가림]', 'g'),
+      '\d{4}[-. /_·•:;,~|]\d{4}[-. /_·•:;,~|]\d{4}[-. /_·•:;,~|]\d{4}', '[가림]', 'g'),
+      '(\d{3,6}-\d{2,6}-\d{2,6}|\d{2,6}-\d{3,6}-\d{2,6}|\d{2,6}-\d{2,6}-\d{3,6})(-\d{2,6})*', '[가림]', 'g'),
+      '[가-힣]+(로|길)\s*\d+(-\d+)?', '[가림]', 'g'),
+      '\d+동\s*\d+호', '[가림]', 'g'),
+      '(내 이름은|제 이름은|이름은|이름이)\s*[가-힣]{2,4}', '\1 [가림]', 'g'),
+      '(저는|나는|전)\s*[가-힣]{2,4}(입니다|이에요|예요|이야|야)([\s,.!?]|$)', '\1 [가림]\2\3', 'g'),
+      '(저는|나는|전)\s*[가-힣]{2,4}(라고|이라)\s*(해요|합니다|불러)', '\1 [가림]\2 \3', 'g'),
+      '[가-힣A-Za-z0-9]+(초등학교|중학교|고등학교)\s*\d학년(\s*\d반)?', '[가림]', 'g'),
+      '등록된 이름은\s*\S+', '등록된 이름은 [가림]', 'g'),
+      '\d{6,}', '[가림]', 'g')
+$$;
