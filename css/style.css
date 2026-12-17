@@ -543,7 +543,7 @@ body{background:#000;color:var(--text);
   letter-spacing:-.01em;text-rendering:optimizeLegibility;
   -webkit-tap-highlight-color:transparent}
 ::selection{background:rgba(191,90,242,.45);color:#fff}
-:focus-visible{outline:2px solid rgba(191,90,242,.9);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid rgba(191,90,242,.9);outline-offset:3px}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:99px;border:3px solid #000}
@@ -5470,4 +5470,555 @@ select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
 @supports (field-sizing:content){
   .comment-input{field-sizing:content;resize:none;
     max-height:min(320px,40dvh);overflow-y:auto}
+}
+
+/* ============================================================
+   카드 호버 그림자 페인트 마감 (2026-12-16)
+   작품·장르·배우·갤러리 카드와 관람 티켓은 호버 때
+   떠오름(transform)과 함께 큰 블러 그림자(box-shadow)까지
+   0.4~0.5초 동안 애니메이션했습니다. 그림자는 프레임마다
+   카드보다 넓은 영역을 다시 그려야 해서, 포스터 확대와
+   겹치면 저사양 기기에서 떠오름이 끊겨 보였습니다.
+   버튼류에서 이미 한 방식대로 그림자는 즉시 나타나게 하고
+   떠오름·테두리만 부드럽게 잇습니다. 그림자가 먼저 깔린
+   위로 카드가 떠오르는 모양이라 체감 차이는 거의 없고,
+   선택 표시(.active) 그림자도 같은 규칙을 따릅니다.
+   입력 칸 포커스 링은 면적이 작아 기존 부드러움을 둡니다.
+   ============================================================ */
+.show-card,.actor-cell .ring{
+  transition:transform .45s var(--ease),border-color .3s}
+.genre-tile{transition:transform .5s var(--ease)}
+.actor-gallery-item{
+  transition:transform .4s var(--ease,ease),border-color .3s}
+.boarding-ticket{
+  transition:transform .35s cubic-bezier(.22,1,.36,1),
+    border-color .35s}
+
+/* ============================================================
+   가로 줄 호버 그림자 아래 잘림 마감 (2026-12-16)
+   가로 스크롤 줄은 세로 방향도 함께 잘라 냅니다. 장르 행
+   (아래 여백 24px)·추천 줄(14px)·배우 갤러리 줄(16px)은
+   호버 그림자(아래로 24~26px, 블러 48~56px)가 닿을 자리보다
+   여백이 좁아, 그림자 아래쪽이 줄 경계에서 평평하게 잘려
+   보였습니다. 호버가 되는 기기에서만 아래 안쪽 여백을
+   그림자가 번질 만큼 넓히고 같은 만큼 바깥 여백을 음수로
+   당겨, 카드 위치와 섹션 간격은 그대로 두고 잘림만
+   없앱니다. 터치 기기는 호버 그림자가 없어 지금 그대로입니다.
+   ============================================================ */
+@media (hover:hover){
+  .genre-row-track{padding-bottom:44px;margin-bottom:-20px}
+  .recommend-strip{padding-bottom:38px;margin-bottom:-28px}
+  .actor-gallery-strip{padding-bottom:42px;margin-bottom:-26px}
+}
+
+/* ============================================================
+   겹친 유리 블러 마감 (2026-12-16)
+   검색·모달·취향 카드는 이미 흐려진 오버레이 위에 다시
+   blur(22~28px)를 걸고 있어, 열릴 때 떠오르는 애니메이션
+   내내 두 겹의 블러를 프레임마다 다시 계산했습니다.
+   카드 배경이 82~94% 불투명이라 두 번째 블러는 사실상
+   보이지 않으므로, 블러를 빼고 배경만 살짝 진하게 해
+   같은 유리 느낌을 한 겹으로 냅니다. 라이트박스(검정
+   94%)와 토스트(흰색 94%)도 같은 이유로 블러를 뺍니다.
+   오버레이 자체 블러는 데스크톱에서 20px→14px로 줄이고
+   (모바일 6px 규칙은 그대로), 페이지 위에 떠서 미끄러져
+   들어오는 AI·알림 패널과 알림 배너는 유리 느낌을
+   유지하되 반경만 24~28px→18px로 줄입니다.
+   ============================================================ */
+.search-box{background:rgba(28,28,30,.9);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.modal-card{background:rgba(28,28,30,.94);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.taste-card{background:rgba(16,13,26,.96);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.lightbox{background:rgba(0,0,0,.96);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.toast{backdrop-filter:none;-webkit-backdrop-filter:none}
+@media (min-width:881px){
+  .overlay{backdrop-filter:saturate(160%) blur(14px);
+    -webkit-backdrop-filter:saturate(160%) blur(14px)}
+}
+#aiPanel{background:rgba(22,20,30,.86);
+  backdrop-filter:saturate(170%) blur(18px);
+  -webkit-backdrop-filter:saturate(170%) blur(18px)}
+.notif-panel{background:rgba(28,26,38,.92);
+  backdrop-filter:saturate(170%) blur(18px);
+  -webkit-backdrop-filter:saturate(170%) blur(18px)}
+.notif-banner{background:rgba(38,36,48,.78);
+  backdrop-filter:saturate(170%) blur(18px);
+  -webkit-backdrop-filter:saturate(170%) blur(18px)}
+
+/* ============================================================
+   배우 이름 한 줄 정렬 마감 (2026-12-16)
+   배우 그리드·스트립·캐스트·AI 배우 카드는 역할 줄만
+   한 줄 말줄임이고 이름은 그대로 감겼습니다. 긴 외국
+   이름이 한 명만 섞여도 그 줄 전체 높이가 늘어나 옆
+   카드들의 역할 줄 위치가 어긋나고, 스트립에서는 카드
+   높이가 서로 달라졌습니다. 작품 카드 제목과 같은
+   방식으로 이름·역할을 한 줄로 맞추고, 넘치는 이름은
+   말줄임으로 보여줍니다. 전체 이름은 카드를 누르면
+   상세에서 그대로 보입니다.
+   ============================================================ */
+.actor-cell .name,.strip-actor span,
+.cast-name,.cast-role,
+.ai-actor-card strong,.ai-actor-card small{
+  max-width:100%;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.cast-name,.cast-role,
+.ai-actor-card strong,.ai-actor-card small{width:100%}
+
+/* ============================================================
+   가로 화면 낮은 높이 마감 (2026-12-16)
+   휴대폰을 가로로 돌리면 높이가 360~430px인데, 히어로는
+   너비 기준 규칙(min-height 560~680px)이 그대로 걸려
+   화면보다 훨씬 커졌습니다. 제목·버튼이 첫 화면 아래로
+   밀려나고, 장르 타일(340px)도 한 화면을 다 차지했습니다.
+   높이가 낮은 터치 기기에서만 히어로를 화면 높이에 맞추고
+   제목 크기를 높이 기준으로 줄여, 배지부터 버튼까지
+   한 화면에 들어오게 합니다. 페이지 상단 여백(130~150px)도
+   헤더 아래 최소한만 남겨 내용이 바로 보이게 합니다.
+   세로 화면과 아이패드 가로(높이 768px 이상)는 그대로입니다.
+   ============================================================ */
+@media (pointer:coarse) and (max-height:540px){
+  .hero{min-height:0;height:100svh}
+  .hero-content{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+  .hero h1{font-size:clamp(32px,11vh,46px);margin:14px 0 10px}
+  .hero h1 small{margin-top:8px}
+  .hero-lead{font-size:16px;margin-bottom:6px}
+  .hero-desc{font-size:14px;line-height:1.55}
+  .hero-actions{margin-top:18px}
+  .hero-dots{bottom:calc(12px + env(safe-area-inset-bottom))}
+  .section{padding:52px 0}
+  .genre-intro{padding:104px 0 40px}
+  .actor-stage{padding:104px 0 16px}
+  .mypage,.register-page{padding-top:104px;padding-bottom:64px}
+  .producer-page{padding-top:96px}
+  .genre-tile{height:240px}
+  .detail-hero-inner{padding:36px 0 32px}
+  .about-hero{padding:40px clamp(24px,6vw,72px)}
+}
+
+/* ============================================================
+   히어로 점 표시 마감 (2026-12-16)
+   슬라이드 점은 데스크톱에서 너비(9→30px)를 애니메이션해
+   자동 전환 때마다 옆 점들이 레이아웃으로 밀렸고, 모바일
+   에서는 너비 전환이 없어 알약 모양이 툭 바뀌었습니다.
+   점 버튼 크기는 고정하고 안쪽 알약만 가로로 늘리는
+   transform으로 바꿔, 두 화면 모두 같은 부드러움으로
+   이어지게 합니다. 데스크톱 클릭 영역도 9px에서 넓어집니다.
+   ============================================================ */
+.hero-dots{gap:0}
+.hero-dot{width:22px;height:22px;background:transparent;position:relative;
+  flex:none;transition:none}
+.hero-dot:after{content:"";position:absolute;left:50%;top:50%;
+  width:9px;height:9px;border-radius:999px;
+  background:rgba(255,255,255,.35);
+  transform:translate(-50%,-50%) scaleX(1);
+  transition:transform .55s var(--ease-out),
+    background-color .45s var(--ease-soft)}
+.hero-dot.active{width:22px;background:transparent}
+.hero-dot.active:after{width:9px;background:#fff;
+  transform:translate(-50%,-50%) scaleX(2.89)}
+@media(max-width:880px){
+  .hero-dots{gap:2px}
+  .hero-dot,.hero-dot.active{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-dot:after{transition:none}
+}
+
+/* ============================================================
+   단색 배경 위 유리 블러 마감 (2026-12-16)
+   지난 마감에서 오버레이 위 카드의 겹친 블러를 정리했는데,
+   고스트 버튼·검색 알약·프로필 카드·AI 카드에는 아직
+   backdrop-filter가 남아 있었습니다. 고스트 버튼은 모달·
+   목록·마이페이지 등 145곳에서 쓰이는데 대부분 단색
+   배경이나 이미 흐려진 오버레이 위에 있어 블러가 보이지
+   않으면서도, 스크롤·모달 등장 때마다 뒤 그림을 다시
+   계산했습니다. 배경만 살짝 진하게 해 같은 유리 느낌을
+   블러 없이 내고, 히어로 사진 위에 떠 있는 고스트 버튼만
+   실제 서리 효과가 보이는 자리라 블러를 그대로 둡니다.
+   고정 헤더와 상세 상단 바는 스크롤 내내 화면 전체 너비로
+   블러를 다시 계산하는 자리라, 오버레이와 같은 14px로
+   줄이고 배경을 조금 진하게 해 글자 읽힘은 그대로 둡니다.
+   좁은 화면 헤더의 10px 규칙은 그대로 유지합니다.
+   ============================================================ */
+.btn-ghost{background:rgba(255,255,255,.13);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.hero-actions .btn-ghost{background:rgba(255,255,255,.1);
+  backdrop-filter:saturate(160%) blur(12px);
+  -webkit-backdrop-filter:saturate(160%) blur(12px)}
+.hero-actions .btn-ghost:hover{background:rgba(255,255,255,.18)}
+.search-pill,.profile-card,.ai-card{
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.site-header,.detail-topbar{background:rgba(10,10,12,.78);
+  backdrop-filter:saturate(170%) blur(14px);
+  -webkit-backdrop-filter:saturate(170%) blur(14px)}
+@media(max-width:880px){
+  .site-header{backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px)}
+}
+
+/* ============================================================
+   다크 기본 요소 마감 (2026-12-16)
+   사이트는 어두운 화면인데 브라우저 기본 요소에는 다크
+   선언이 없어, 날짜·시간 입력의 달력 아이콘과 선택 목록
+   드롭다운, 파이어폭스 스크롤바가 밝은 모습으로 튀어
+   보였습니다. color-scheme을 어둡게 선언해 기본 요소가
+   화면과 같은 톤으로 그려지게 하고, 입력 커서 색도
+   브랜드 보라로 맞춰 타이핑 자리까지 한 톤으로 잇습니다.
+   ============================================================ */
+:root{color-scheme:dark}
+input,textarea{caret-color:var(--purple2)}
+
+/* ============================================================
+   제작사·오디션 머리말 왼쪽 축 마감 (2026-12-16)
+   다른 페이지 머리말(커뮤니티·장르·마이페이지 등)은 전부
+   왼쪽 한 축인데, 제작사·오디션 페이지만 머리말이 가운데
+   정렬에 최대 폭 760px로 가운데 떠 있어 아래 공고 목록의
+   왼쪽 축과 어긋났습니다. 설명 문단(.lead)도 이 페이지만
+   전용 규칙이 없어 본문 색 그대로에 기본 여백으로 나왔습니다.
+   머리말을 목록과 같은 왼쪽 축에 맞추고, 설명은 다른
+   페이지와 같은 흐린 색·읽기 좋은 폭으로 정리합니다.
+   ============================================================ */
+.producer-head{max-width:none;margin:0 0 28px;text-align:left}
+.producer-head .lead{color:var(--muted);font-size:16px;
+  line-height:1.65;margin:0;max-width:640px}
+
+/* ============================================================
+   투명도 줄이기 설정 마감 (2026-12-16)
+   기기에서 투명도 줄이기(prefers-reduced-transparency)를
+   켠 사용자는 반투명 유리 배경 뒤로 글자가 비쳐 읽기
+   어렵다고 느낀 분들인데, 사이트는 이 설정을 보지 않고
+   헤더·오버레이·AI/알림 패널에 블러와 반투명을 그대로
+   걸었습니다. 이 설정에서는 블러를 끄고 배경을 불투명하게
+   바꿔, 글자 읽힘과 스크롤 페인트 비용을 함께 잡습니다.
+   설정을 끈 사용자에게는 아무 변화가 없습니다.
+   ============================================================ */
+@media (prefers-reduced-transparency:reduce){
+  .site-header,.detail-topbar{background:#0a0a0c;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .overlay{background:rgba(0,0,0,.88);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .search-box,.modal-card{background:#1c1c1e}
+  #aiPanel{background:#16141e;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .notif-panel{background:#1c1a26;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .notif-banner{background:#262430;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-actions .btn-ghost{background:rgba(10,10,16,.78);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-actions .btn-ghost:hover{background:rgba(10,10,16,.9)}
+  .about-logo{background:#0a0a12;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .fav-btn{background:rgba(0,0,0,.72);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .rank-badge{background:rgba(0,0,0,.78);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .rank-badge.top{background:#a259e6}
+}
+
+/* ============================================================
+   키보드 포커스 테두리 마감 (2026-12-16)
+   전역 :focus-visible 규칙이 border-radius:6px까지 함께
+   바꿔, 알약 버튼·동그란 찜 버튼·카드에 키보드로 닿는
+   순간 모서리가 각지게 튀었습니다. 반경 지정을 빼면
+   테두리가 요소 원래 모양을 그대로 따라갑니다.
+   입력 칸은 포커스 그림자 링과 전역 테두리가 겹쳐 이중
+   링으로 보였으므로, 테두리는 끄고 링 하나만 또렷하게
+   둡니다. 스위치와 장르 선택은 실제 입력이 투명하게
+   숨겨져 있어 키보드 포커스가 어디 있는지 보이지
+   않았으므로, 보이는 껍데기(스위치 트랙·선택 알약)에
+   테두리를 그립니다. 선택 칩·테마 칩·배우 확인 카드는
+   이미 같은 방식이 있어 그대로 둡니다.
+   ============================================================ */
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:none;box-shadow:0 0 0 3px rgba(191,90,242,.55)}
+.switch input:focus-visible+i{
+  outline:2px solid rgba(191,90,242,.9);outline-offset:3px}
+.genre-check input:focus-visible+span{
+  outline:2px solid var(--purple2);outline-offset:2px}
+
+/* ============================================================
+   고대비 모드 마감 (2026-12-16)
+   윈도우 고대비(forced-colors)에서는 배경색·그라데이션·
+   그림자가 시스템 색으로 강제 교체돼, 흰 배경으로만
+   표시하던 선택 상태(칩·탭·장르)와 히어로 점, 스위치
+   켜짐이 선택 안 된 것과 구분되지 않았습니다. 이 모드
+   에서만 선택 상태를 시스템 강조색(Highlight)으로,
+   포스터 위 배지와 찜 버튼은 테두리로 구분합니다.
+   고대비를 끈 사용자에게는 아무 변화가 없습니다.
+   ============================================================ */
+@media (forced-colors:active){
+  :focus-visible{outline-color:Highlight}
+  .chip.active,.genre-side button.active,.admin-tabs button.active,
+  .segmented button.active,.community-chip.active,
+  .community-tabs button.active,.genre-sub-filter button.active,
+  .donation-amount-chip.active,.genre-check input:checked+span,
+  .choice-chip input:checked+span{
+    background:Highlight;color:HighlightText;border-color:Highlight}
+  .main-nav a.active,.header-mypage.active,.mypage-menu-item.active,
+  .community-sort button.active{
+    color:Highlight;text-decoration:underline;
+    text-underline-offset:4px}
+  .hero-dot:after{background:ButtonText}
+  .hero-dot.active:after{background:Highlight}
+  .fav-btn{border:1px solid ButtonText}
+  .fav-btn.active{color:Highlight;border-color:Highlight}
+  .rank-badge,.type-badge,.match-badge,.work-badge{
+    border:1px solid CanvasText}
+  .switch i{border:1px solid ButtonText;background:ButtonFace}
+  .switch i:after{background:ButtonText}
+  .switch input:checked+i{background:Highlight;
+    border-color:Highlight}
+  .switch input:checked+i:after{background:HighlightText}
+}
+
+/* ============================================================
+   흐린 작은 글자 대비 마감 (2026-12-17)
+   푸터 안내문·상세 출처·AI 각주·가입 단계 이름은 12px 안팎
+   작은 글자인데 색이 #636366이라 검은 배경 대비가 3.5:1에
+   그쳐, 밝은 곳이나 작은 화면에서는 거의 읽히지 않았습니다.
+   흐린 위계는 그대로 두고 #86868b(5.8:1)로 한 단계만
+   올립니다. 가입 단계는 현재·완료 색이 따로 있어 그대로
+   구분되고, 예매 탑승권의 9px 라벨도 투명도 .42(3.8:1)에서
+   .55로 올려 값보다 흐린 위계는 유지합니다.
+   ============================================================ */
+.footer .fine,.detail-source,.ai-footnote{color:#86868b}
+.signup-steps ol{color:#86868b}
+.ticket-dest-label,.ticket-field span,.ticket-stub-label,
+.ticket-stub-field span{color:rgba(245,245,247,.55)}
+
+/* ============================================================
+   대비 증가 설정 마감 (2026-12-17)
+   지난 마감에서 윈도우 고대비(forced-colors)를 다뤘는데,
+   맥·아이폰의 대비 증가(prefers-contrast)는 다른 설정이라
+   켜도 흐린 설명 글자·옅은 테두리·입력 안내문이 그대로
+   였습니다. 이 설정에서만 설명 글자와 테두리 변수를
+   진하게 하고, 입력 안내문과 키보드 포커스 테두리도
+   또렷하게 합니다. 설정을 끈 사용자는 변화가 없습니다.
+   ============================================================ */
+@media (prefers-contrast:more){
+  :root{--muted:#c9c9ce;--line:rgba(255,255,255,.34)}
+  input::placeholder,textarea::placeholder{color:#aeaeb2}
+  :focus-visible{outline:3px solid var(--purple2)}
+  .chip{border-color:rgba(255,255,255,.42)}
+  .show-card,.actor-cell .ring,.genre-tile{
+    border-color:rgba(255,255,255,.3)}
+}
+
+/* ============================================================
+   가로 화면 노치 안전 영역 마감 (2026-12-17)
+   지난 가로 화면 마감은 낮은 높이만 다뤘습니다. 휴대폰을
+   가로로 돌리면 노치·다이내믹 아일랜드가 왼쪽(또는 오른쪽)
+   가장자리에 오는데, 본문 상자(.wrap·히어로·상세)는 양옆
+   여백이 20~28px뿐이라 안전 영역(최대 47px)보다 좁아
+   제목·카드 첫 열이 노치 아래로 들어갈 수 있었습니다.
+   헤더는 이미 안전 영역을 보지만 본문은 보지 않았습니다.
+   가로 터치 화면에서만, 안전 영역이 기존 여백을 넘는
+   만큼만 안쪽 여백을 더해 내용 축을 노치 밖으로 밀어냅니다.
+   세로 화면과 안전 영역이 없는 기기는 변화가 없습니다.
+   ============================================================ */
+@media (pointer:coarse) and (orientation:landscape){
+  .wrap,.hero-content{
+    padding-left:max(0px,calc(env(safe-area-inset-left) - 24px));
+    padding-right:max(0px,calc(env(safe-area-inset-right) - 24px))}
+  .detail-wrap{
+    padding-left:max(0px,calc(env(safe-area-inset-left) - 20px));
+    padding-right:max(0px,calc(env(safe-area-inset-right) - 20px))}
+  .overlay{
+    padding-left:max(20px,calc(env(safe-area-inset-left) + 12px));
+    padding-right:max(20px,calc(env(safe-area-inset-right) + 12px))}
+}
+
+/* ============================================================
+   커뮤니티 버튼 터치 영역 마감 (2026-12-17)
+   다른 화면 버튼은 터치 기기에서 44px 높이를 지키는데,
+   커뮤니티·그룹·오디션의 카테고리 칩·구분 탭·정렬 버튼은
+   그 규칙에서 빠져 있어 높이가 37~41px에 그쳤습니다.
+   가로로 붙은 칩 줄에서는 옆 칩을 잘못 누르기 쉬운
+   자리라, 터치 기기에서만 44px로 맞추고 글자는 가운데
+   그대로 둡니다. 카드 안 작품·배우 태그와 선택한 태그의
+   지우기 버튼은 보이는 알약 크기를 키우면 카드 높이가
+   흔들리므로, 투명한 눌림 영역만 위아래로 넓혀 같은
+   44px 안팎으로 만듭니다. 마우스 화면은 변화가 없습니다.
+   ============================================================ */
+@media (pointer:coarse){
+  .community-chip,.community-tabs button,.community-sort button,
+  .community-cat-option{
+    min-height:44px;display:inline-flex;align-items:center;
+    justify-content:center}
+  .community-tag{position:relative}
+  .community-tag:after{content:"";position:absolute;
+    inset:-8px -4px}
+  .community-selected-tag button{position:relative}
+  .community-selected-tag button:after{content:"";position:absolute;
+    inset:-10px}
+}
+
+/* ============================================================
+   장르 머리말 왼쪽 축 마감 (2026-12-17)
+   제작사 머리말을 왼쪽 축으로 맞출 때 장르 페이지는 이미
+   왼쪽인 줄 알았지만, 실제로는 눈썹 글자·제목·설명이 모두
+   가운데 정렬로 남아 있었습니다. 바로 아래 장르 제목과
+   작품 줄은 왼쪽 축이라, 머리말만 가운데 떠 있어 시선이
+   한 번 꺾였습니다. 다른 페이지 머리말과 같은 왼쪽 축에
+   맞추고, 설명은 읽기 좋은 폭으로 묶습니다.
+   ============================================================ */
+.genre-intro h1,.genre-intro .lead{text-align:left}
+.genre-intro .lead{max-width:640px;line-height:1.65}
+
+/* ============================================================
+   길게 누르기 팝업 마감 (2026-12-17)
+   아이폰·아이패드에서 포스터나 배우 사진을 길게 누르면
+   이미지 저장 팝업이, 배우·메뉴 링크를 길게 누르면 링크
+   미리보기가 떠서 가로 줄을 끌거나 카드를 누르려던 흐름이
+   끊겼습니다. 사진과 버튼·카드처럼 누르는 요소에서만
+   팝업을 끄고, 본문 글자는 길게 눌러 복사하는 기존 동작을
+   그대로 둡니다. 마우스 화면은 변화가 없습니다.
+   ============================================================ */
+@media (pointer:coarse){
+  img,button,.strip-actor,.main-nav a,.show-card{
+    -webkit-touch-callout:none}
+  button,.strip-actor{
+    -webkit-user-select:none;user-select:none}
+}
+
+/* ============================================================
+   남은 전체 속성 전환 마감 (2026-12-17)
+   카드·버튼 큰 것들은 전환 속성을 이미 좁혔는데, 커뮤니티
+   칩·카드·탭, 선택 칩, 구분 탭, 관리자 탭처럼 작은 요소
+   열아홉 곳은 transition:.2s(모든 속성)가 남아 있었습니다.
+   모든 속성 전환은 호버·선택 때 바뀌는 배경·글자색뿐 아니라
+   화면 폭이 바뀔 때의 여백·크기 변화까지 애니메이션으로
+   끌고 가, 창을 줄이거나 글자가 길어질 때 요소가 늦게
+   따라오는 느낌을 줍니다. 실제로 바뀌는 속성(움직임·배경·
+   글자색·테두리색)만 남기고, 그림자는 앞선 마감처럼 즉시
+   나타나게 둬 프레임마다 다시 그리지 않습니다. 속도와
+   보이는 모습은 그대로입니다.
+   ============================================================ */
+.genre-side button,.admin-tabs button,.genre-check span,
+.segmented button,.choice-chip span,.ai-panel-chips button,
+.ai-result-card,.community-chip,.community-card,
+.community-linked-card,.community-tabs button{
+  transition:transform .2s,background-color .2s,color .2s,
+    border-color .2s}
+.keyword-list button,.result-item,.cast-card,.venue-map-btn,
+.genre-sub-filter button,.story-pick{
+  transition:transform .15s,background-color .15s,color .15s,
+    border-color .15s}
+.actor-cell .ring,.work-item{
+  transition:transform .25s,background-color .25s,color .25s,
+    border-color .25s}
+
+/* ============================================================
+   패널 안쪽 스크롤바 마감 (2026-12-17)
+   페이지 전체 스크롤바는 검은 배경에 맞춰 테두리까지 검게
+   칠한 10px인데, AI 대화·알림 목록·채팅·모달 카드처럼
+   회보라 패널 안에서 스크롤되는 곳에도 같은 규칙이 걸려
+   검은 테두리 줄이 패널 위에 떠 보였습니다. 패널 안에서는
+   테두리 없는 얇은 막대로 바꿔 패널 색과 한 톤으로 잇고,
+   파이어폭스에서도 같은 얇기로 맞춥니다. 페이지 전체와
+   가로 줄 스크롤바는 그대로입니다.
+   ============================================================ */
+.ai-panel-messages,.notif-panel-list,.notif-picker-list,
+.social-chat-messages,.group-chat-messages,.work-picker-list,
+.cast-picker-list,.modal-card,.search-box,.auth-card,
+.terms-body,.donation-card,.actor-claim-card-wrap,
+.mypage-side-menu{
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.28) transparent}
+.ai-panel-messages::-webkit-scrollbar,
+.notif-panel-list::-webkit-scrollbar,
+.notif-picker-list::-webkit-scrollbar,
+.social-chat-messages::-webkit-scrollbar,
+.group-chat-messages::-webkit-scrollbar,
+.work-picker-list::-webkit-scrollbar,
+.cast-picker-list::-webkit-scrollbar,
+.modal-card::-webkit-scrollbar,.search-box::-webkit-scrollbar,
+.auth-card::-webkit-scrollbar,.terms-body::-webkit-scrollbar,
+.donation-card::-webkit-scrollbar,
+.actor-claim-card-wrap::-webkit-scrollbar,
+.mypage-side-menu::-webkit-scrollbar{width:6px;height:6px}
+.ai-panel-messages::-webkit-scrollbar-thumb,
+.notif-panel-list::-webkit-scrollbar-thumb,
+.notif-picker-list::-webkit-scrollbar-thumb,
+.social-chat-messages::-webkit-scrollbar-thumb,
+.group-chat-messages::-webkit-scrollbar-thumb,
+.work-picker-list::-webkit-scrollbar-thumb,
+.cast-picker-list::-webkit-scrollbar-thumb,
+.modal-card::-webkit-scrollbar-thumb,
+.search-box::-webkit-scrollbar-thumb,
+.auth-card::-webkit-scrollbar-thumb,
+.terms-body::-webkit-scrollbar-thumb,
+.donation-card::-webkit-scrollbar-thumb,
+.actor-claim-card-wrap::-webkit-scrollbar-thumb,
+.mypage-side-menu::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.26);border:0;border-radius:99px}
+.ai-panel-messages::-webkit-scrollbar-thumb:hover,
+.notif-panel-list::-webkit-scrollbar-thumb:hover,
+.social-chat-messages::-webkit-scrollbar-thumb:hover,
+.group-chat-messages::-webkit-scrollbar-thumb:hover,
+.modal-card::-webkit-scrollbar-thumb:hover,
+.mypage-side-menu::-webkit-scrollbar-thumb:hover{
+  background:rgba(255,255,255,.42)}
+
+/* ============================================================
+   소개 히어로 제목 잘림 마감 (2026-12-17)
+   소개 페이지 히어로 제목은 한 줄 고정(nowrap)인데, 560px
+   이하에서는 글자가 오히려 커지는 규칙(clamp 상한 40px,
+   380px 이하 34px)이 걸려 제목 폭이 카드 안쪽 폭을 넘고
+   카드의 overflow:hidden에 양끝이 잘렸습니다. 예를 들어
+   430px 화면에서는 제목이 약 410px인데 쓸 수 있는 폭은
+   약 340px뿐입니다. 태블릿 이상에서는 한 줄 그대로 두고,
+   휴대폰에서만 단어 단위로 두 줄로 접히게 해 가운데
+   균형을 맞춥니다. 380px 이하의 34px 고정도 접힌 두 줄이
+   카드에 넉넉히 들어가도록 원래 clamp 흐름으로 되돌립니다.
+   ============================================================ */
+@media(max-width:560px){
+  .about-hero h1{white-space:normal;word-break:keep-all;
+    text-wrap:balance;line-height:1.18}
+}
+@media(max-width:380px){
+  .about-hero h1{font-size:clamp(24px,7.4vw,28px)}
+}
+
+/* ============================================================
+   입력 안내문 대비 마감 (2026-12-17)
+   입력 칸 안내문(placeholder)은 .field와 배우 검색만
+   #86868b로 맞춰져 있고, 전역 검색창은 #636366(대비
+   3.5:1)이라 검은 검색 상자 위에서 흐릿했으며, 나머지
+   입력 칸(채팅·댓글·AI 질문 등)은 브라우저 기본색이라
+   파이어폭스에서는 투명도까지 겹쳐 더 옅게 보였습니다.
+   모든 입력 칸 안내문을 같은 #86868b(5.8:1)로 통일하고
+   투명도를 1로 고정해, 입력한 글자보다 흐린 위계는
+   유지하면서 어느 화면에서나 같은 진하기로 읽히게 합니다.
+   대비 증가 설정의 더 진한 안내문 규칙은 그대로입니다.
+   ============================================================ */
+input::placeholder,textarea::placeholder,
+.search-input-row input::placeholder{
+  color:#86868b;opacity:1}
+@media (prefers-contrast:more){
+  input::placeholder,textarea::placeholder,
+  .search-input-row input::placeholder{color:#aeaeb2}
+}
+
+/* ============================================================
+   관람 날짜 선택 화살표 겹침 마감 (2026-12-17)
+   880px 이하에서는 select.field에 직접 그린 꺾쇠 화살표가
+   붙고 오른쪽 여백 38px로 글자와 떨어져 있는데, 관람 날짜
+   연·월·일 칸(.date-selects)만 좁은 칸에 맞추려고 오른쪽
+   여백을 6px로 줄인 규칙이 우선순위가 더 높아 화살표가
+   "2026"·"12월" 글자 위에 겹쳐 그려졌습니다. 좁은 칸인
+   만큼 화살표를 오른쪽 가장자리 쪽으로 4px 당기고 여백은
+   24px로 되돌려, 글자와 화살표 사이 간격은 다른 선택 칸과
+   같은 리듬으로 두면서 칸 폭은 그대로 씁니다. 생년월일
+   칸과 데스크톱 기본 화살표는 변화가 없습니다.
+   ============================================================ */
+@media(max-width:880px){
+  .date-selects select.field{padding-right:24px;
+    background-position:calc(100% - 17px) 55%,
+      calc(100% - 11px) 55%}
 }
