@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612158900';
+  const SCENEUP_BUILD = '202612159000';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -2683,6 +2683,13 @@
       }).join('')}
     </section>`;
   }
+  // 서버 예매 함수는 사용자에게 보여줄 한글 안내를 오류 메시지로 돌려줍니다.
+  // 그 밖의 오류(RLS 정책·제약 조건 이름·함수 없음 등 내부 정보가 섞인
+  // 영문 메시지)는 그대로 보여주지 않고 일반 안내로 바꿉니다.
+  function bookingErrorText(error, fallback) {
+    const msg = String(error?.message || '').trim();
+    return msg.length <= 80 && /^[가-힣0-9\s.,·:()!?~'"-]+$/.test(msg) ? msg : fallback;
+  }
   function bindBookingActions(root, rerender) {
     $$('[data-booking-confirm]', root).forEach(btn =>
       btn.addEventListener('click', async () => {
@@ -2691,7 +2698,7 @@
         try {
           const {error} = await DB.client.rpc('confirm_show_booking',
             {p_booking_id: btn.dataset.bookingConfirm});
-          if (error) { toast(error.message || '예약을 확정하지 못했어요.'); btn.disabled = false; return; }
+          if (error) { toast(bookingErrorText(error, '예약을 확정하지 못했어요. 잠시 후 다시 시도해주세요.')); btn.disabled = false; return; }
           toast('예약이 확정됐어요. 회원에게 알림을 보냈어요.');
           producerBookingsLoadedFor = ''; myBookingsLoadedFor = '';
           await loadProducerBookings();
@@ -2705,7 +2712,7 @@
         try {
           const {error} = await DB.client.rpc('cancel_show_booking',
             {p_booking_id: btn.dataset.bookingCancel});
-          if (error) { toast(error.message || '예약을 취소하지 못했어요.'); btn.disabled = false; return; }
+          if (error) { toast(bookingErrorText(error, '예약을 취소하지 못했어요. 잠시 후 다시 시도해주세요.')); btn.disabled = false; return; }
           toast('예약이 취소됐어요.');
           producerBookingsLoadedFor = ''; myBookingsLoadedFor = '';
           await Promise.all([loadProducerBookings(), loadMyBookings()]);
@@ -2819,7 +2826,7 @@
           p_depositor_name: depositor
         });
         if (error || !data) {
-          err.textContent = error?.message || '예매 신청에 실패했어요. 다시 시도해주세요.';
+          err.textContent = bookingErrorText(error, '예매 신청에 실패했어요. 다시 시도해주세요.');
           btn.disabled = false; btn.textContent = '예매 신청하기';
           delete form.dataset.submitting;
           return;
@@ -7055,7 +7062,11 @@
       || /((?:^|[\s?&#])(?:access_token|refresh_token|provider_token|provider_refresh_token|token_hash|api_key|apikey|verification_code|token|secret|session|auth|code|key)=)[A-Za-z0-9._~%+-]{8,}/i.test(t)
       || /(((?:초대\s*코드|추천인\s*코드))\s*(?:는|은|이|가|:|=)?\s*)[A-Za-z0-9][A-Za-z0-9-]{5,}/.test(t)
       || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:qr\.kakaopay\.com\/[A-Za-z0-9_-]+|toss\.me\/[A-Za-z0-9_-]+|(?:[A-Za-z0-9-]+\.)?zoom\.us\/j\/\d+(?:\?[^\s]*)?|meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3})/i.test(t)
-      || /(((?:줌|zoom|회의)\s*(?:아이디|id))\s*(?:는|은|이|가|:|=)?\s*)\d{3}[- ]?\d{3,4}[- ]?\d{4}\b/i.test(t);
+      || /(((?:줌|zoom|회의)\s*(?:아이디|id))\s*(?:는|은|이|가|:|=)?\s*)\d{3}[- ]?\d{3,4}[- ]?\d{4}\b/i.test(t)
+      || /\b(?:\d{1,3}\.){3}\d{1,3}\b/.test(t)
+      || /-?\d{1,3}\.\d{4,}\s*,\s*-?\d{1,3}\.\d{4,}/.test(t)
+      || /(?:위도|경도)\s*(?:는|은|이|가|:|=)?\s*-?\d{1,3}\.\d{3,}/.test(t)
+      || /(?<![A-Za-z])(?:zero|oh)[\s-]one[\s-](?:zero|one|six|seven|eight|nine)(?:[\s-]?(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|\d)){7,8}(?![A-Za-z])|(?<!\d)01[016789][\s-]?(?:(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)[\s-]?){3,4}(?:(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|\d)[\s-]?){0,4}(?![A-Za-z])|零[\s.-]?一[\s.-]?[零一六七八九](?:[\s.-]?[零一二三四五六七八九0-9]){7,8}|(?:[零一二三四五六七八九][\s.-]?){10}[零一二三四五六七八九]/i.test(t);
   };
   const cleanRecentSearchList = list => (Array.isArray(list) ? list : [])
     .filter(x => typeof x === 'string' && x.trim() && x.trim().length <= 100
@@ -10986,6 +10997,10 @@
     // 한글 숫자만 11자 이상 이어진 덩어리를 가립니다. 십이월·이십오일 같은
     // 날짜 말이나 일이삼사…구까지 세는 문장은 그대로 둡니다.
     .replace(/(?:[공영일이삼사오육칠팔구][\s.-]?){10}[공영일이삼사오육칠팔구]|(?:공|영)[\s.-]?일[\s.-]?(?:공|영|일|육|칠|팔|구)(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){7,8}|(?:공|영)[\s.-]?이(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){7,8}|(?:010|011|016|017|018|019|02)[\s.-]?(?:[0-9]{3,4}[\s.-]?)?(?:[공영일이삼사오육칠팔구][\s.-]?){3,4}(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){0,4}/g, '[가림]')
+    // 영문(zero one zero…)·한자(零一零…) 숫자로 풀어 쓰거나 010 뒤만
+    // 영문으로 섞어 쓴 전화번호도 같은 이유로 가립니다. 숫자 세는
+    // 문장(one two three…)은 그대로 둡니다.
+    .replace(/(?<![A-Za-z])(?:zero|oh)[\s-]one[\s-](?:zero|one|six|seven|eight|nine)(?:[\s-]?(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|\d)){7,8}(?![A-Za-z])|(?<!\d)01[016789][\s-]?(?:(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)[\s-]?){3,4}(?:(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|\d)[\s-]?){0,4}(?![A-Za-z])|零[\s.-]?一[\s.-]?[零一六七八九](?:[\s.-]?[零一二三四五六七八九0-9]){7,8}|(?:[零一二三四五六七八九][\s.-]?){10}[零一二三四五六七八九]/gi, '[가림]')
     .replace(/(비밀번호|패스워드|비번|암호|password)\s*(는|은|이|가|:|=)\s*["']?[A-Za-z0-9!@#$%^&*._~+-]{6,}/gi, '$1 [가림]')
     .replace(/(인증번호|인증\s*코드|otp)\s*(는|은|이|가|:|=)?\s*\d{4,8}\b/gi, '$1 [가림]')
     .replace(/(여권\s*번호|운전면허\s*번호|면허\s*번호|학번|사번)\s*(는|은|이|가|:|=)?\s*[A-Za-z0-9-]{6,}/gi, '$1 [가림]')
@@ -11003,6 +11018,11 @@
     // 가립니다. "카카오페이로 결제"·"줌으로 회의" 같은 문장은 그대로 둡니다.
     .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:qr\.kakaopay\.com\/[A-Za-z0-9_-]+|toss\.me\/[A-Za-z0-9_-]+|(?:[A-Za-z0-9-]+\.)?zoom\.us\/j\/\d+(?:\?[^\s]*)?|meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3})/gi, '[가림]')
     .replace(/(((?:줌|zoom|회의)\s*(?:아이디|id))\s*(?:는|은|이|가|:|=)?\s*)\d{3}[- ]?\d{3,4}[- ]?\d{4}\b/gi, '$1[가림]')
+    // IP 주소와 정밀 GPS 좌표(위도·경도)는 기기·집 위치를 특정할 수
+    // 있어 가립니다. "IP 주소 알려주세요"·평점·공연 날짜 표기는 그대로 둡니다.
+    .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '[가림]')
+    .replace(/-?\d{1,3}\.\d{4,}\s*,\s*-?\d{1,3}\.\d{4,}/g, '[가림]')
+    .replace(/((?:위도|경도)\s*(?:는|은|이|가|:|=)?\s*)-?\d{1,3}\.\d{3,}/g, '$1[가림]')
     .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[가림]')
     // 오픈채팅 주소는 https:// 없이 적어도, 카카오 채널(pf.kakao.com)
     // 주소도 연락처라 함께 가립니다.
@@ -11107,6 +11127,7 @@
   const communityHasPersonalPattern = text => {
     const t = normalizeMaskChars(text);
     return /(?:[공영일이삼사오육칠팔구][\s.-]?){10}[공영일이삼사오육칠팔구]|(?:공|영)[\s.-]?일[\s.-]?(?:공|영|일|육|칠|팔|구)(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){7,8}|(?:공|영)[\s.-]?이(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){7,8}|(?:010|011|016|017|018|019|02)[\s.-]?(?:[0-9]{3,4}[\s.-]?)?(?:[공영일이삼사오육칠팔구][\s.-]?){3,4}(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){0,4}/.test(t)
+      || /(?<![A-Za-z])(?:zero|oh)[\s-]one[\s-](?:zero|one|six|seven|eight|nine)(?:[\s-]?(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|\d)){7,8}(?![A-Za-z])|(?<!\d)01[016789][\s-]?(?:(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)[\s-]?){3,4}(?:(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|\d)[\s-]?){0,4}(?![A-Za-z])|零[\s.-]?一[\s.-]?[零一六七八九](?:[\s.-]?[零一二三四五六七八九0-9]){7,8}|(?:[零一二三四五六七八九][\s.-]?){10}[零一二三四五六七八九]/i.test(t)
       || /01[016789][-\s./_·•:;,~|★☆#*+=]?\d{3,4}[-\s./_·•:;,~|★☆#*+=]?\d{4}/.test(t)
       || /\(\+82\)\s*1[016789][-\s./_·•:;,~|★☆#*+=]?\d{3,4}[-\s./_·•:;,~|★☆#*+=]?\d{4}/.test(t)
       || /\(?0\d{1,2}\)\s*\d{3,4}[-\s./_·•:;,~|★☆#*+=]?\d{4}/.test(t)
@@ -11157,7 +11178,10 @@
       || /((?:^|[\s?&#])(?:access_token|refresh_token|provider_token|provider_refresh_token|token_hash|api_key|apikey|verification_code|token|secret|session|auth|code|key)=)[A-Za-z0-9._~%+-]{8,}/i.test(t)
       || /(((?:초대\s*코드|추천인\s*코드))\s*(?:는|은|이|가|:|=)?\s*)[A-Za-z0-9][A-Za-z0-9-]{5,}/.test(t)
       || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:qr\.kakaopay\.com\/[A-Za-z0-9_-]+|toss\.me\/[A-Za-z0-9_-]+|(?:[A-Za-z0-9-]+\.)?zoom\.us\/j\/\d+(?:\?[^\s]*)?|meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3})/i.test(t)
-      || /(((?:줌|zoom|회의)\s*(?:아이디|id))\s*(?:는|은|이|가|:|=)?\s*)\d{3}[- ]?\d{3,4}[- ]?\d{4}\b/i.test(t);
+      || /(((?:줌|zoom|회의)\s*(?:아이디|id))\s*(?:는|은|이|가|:|=)?\s*)\d{3}[- ]?\d{3,4}[- ]?\d{4}\b/i.test(t)
+      || /\b(?:\d{1,3}\.){3}\d{1,3}\b/.test(t)
+      || /-?\d{1,3}\.\d{4,}\s*,\s*-?\d{1,3}\.\d{4,}/.test(t)
+      || /(?:위도|경도)\s*(?:는|은|이|가|:|=)?\s*-?\d{1,3}\.\d{3,}/.test(t);
   };
   function communityErrorText(error) {
     const msg = String(error?.message || '');
@@ -13798,14 +13822,24 @@
         else adminNotifState.actorMode = mode;
         syncNotifTargetUI();
       }));
-      $$('[data-notif-search]', notifForm).forEach(input =>
+      $$('[data-notif-search]', notifForm).forEach(input => {
+        let notifSearchTimer = null;
         input.addEventListener('input', () => {
           const group = input.dataset.notifSearch;
           if (group === 'member') adminNotifState.memberQuery = input.value;
           else adminNotifState.actorQuery = input.value;
-          const list = $(`[data-notif-list="${group}"]`, notifForm);
-          if (list) list.innerHTML = notifPickerListHTML(group);
-        }));
+          // 목록은 최대 200줄을 다시 그리므로, 다른 검색창처럼
+          // 타이핑을 짧게 모아 한 번만 그립니다(비우면 바로).
+          clearTimeout(notifSearchTimer);
+          const run = () => {
+            if (!document.contains(input)) return;
+            const list = $(`[data-notif-list="${group}"]`, notifForm);
+            if (list) list.innerHTML = notifPickerListHTML(group);
+          };
+          if (!input.value.trim()) run();
+          else notifSearchTimer = setTimeout(run, 110);
+        });
+      });
       notifForm.addEventListener('change', e => {
         const box = e.target.closest?.('[data-notif-pick]');
         if (!box) return;
@@ -33773,6 +33807,81 @@ function aiCurrentAnswer(raw, q) {
       cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
   }
 
+  // 추리·좀비, 결혼·복수 소재 작품 (2026-12-17 강화):
+  // "추리 공연 추천해줘"·"결혼 공연 추천해줘"를 장르 되묻기로,
+  // "좀비 공연 있어?"를 제목 비슷한 작품으로, "복수 연극 있어?"를
+  // 주제를 무시한 일반 연극 목록으로 오인하던 것 수정. 소재 작품은
+  // 소개 문구에 근거 있는 아직 끝나지 않은 공연만 세되, 포스터 문구에만
+  // 적힌 복수는 제외하고 오픈런은 종료로 세지 않습니다. 추리극·추리
+  // 연극/뮤지컬은 기존 미스터리 흐름을, 배우를 찾는 말과 부정 조건은
+  // 기존 흐름을 유지합니다.
+  function aiMysteryWeddingAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    if (/배우/.test(q) || /(말고|빼고|제외|싫어|싫은)/.test(q)) return null;
+    if (/추리극/.test(q) || /추리\s*(연극|뮤지컬)/.test(q)) return null;
+    const kind = /좀비/.test(q) ? '좀비'
+      : /복수/.test(q) ? '복수'
+      : /(결혼|신혼)/.test(q) ? '결혼'
+      : /추리/.test(q) ? '추리' : '';
+    if (!kind) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|이야|인가|맞아|소재|야\s*\??$)/.test(q)) return null;
+    const matches = w => {
+      const t = `${w.desc || ''} ${w.long || ''}`;
+      if (kind === '추리') return /추리/.test(t) || (w.subGenre || []).includes('mystery');
+      if (kind === '좀비') return /좀비/.test(t);
+      if (kind === '결혼') return /(결혼|신혼)/.test(t);
+      return /복수/.test(t.replace(/포스터[^.]*복수[^.]*/g, ''));
+    };
+    const basis = kind === '추리' ? '추리라고 적혔거나 미스터리로 분류된'
+      : kind === '결혼' ? '소개에 결혼·신혼이라고 적힌'
+      : `소개에 ${kind}라고 적힌`;
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아|공연|뮤지컬|연극)/.test(q)) {
+      const def = {
+        '추리': '추리는 사건의 단서를 모아 범인이나 진실을 밝혀내는 거예요. 추리 공연은 관객도 함께 단서를 따라가며 반전을 기다리는 재미가 커요.',
+        '좀비': '좀비는 죽은 사람이 되살아나 사람을 쫓는 존재로 그려지는 상상의 괴물이에요. 좀비 공연은 공포에 코믹한 소동을 섞는 경우가 많아요.',
+        '결혼': '결혼은 두 사람이 부부가 되어 함께 살아가기로 약속하는 일이에요. 결혼을 다룬 공연은 설렘보다 결혼식 소동이나 부부의 현실을 웃기게 풀어내는 경우가 많아요.',
+        '복수': '복수는 입은 피해나 원한을 되갚으려는 마음과 행동이에요. 복수를 다룬 공연은 그 마음이 사람을 어디까지 몰아가는지 묻는 경우가 많아요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2
+        && !w.title.includes(kind))[0];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|소재|야\s*\??$|예요\s*\??$|이에요\s*\??$)/.test(q) && !/추천|같은/.test(q)) {
+      const titleJosa = (namedWork.title.charCodeAt(namedWork.title.length - 1) - 0xAC00) % 28 ? '은' : '는';
+      return {text: matches(namedWork)
+          ? `'${namedWork.title}'${titleJosa} ${basis} 작품이에요. 자세한 이야기는 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}'${titleJosa} ${basis} 작품으로는 등록돼 있지 않아서, ${kind} 소재인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여|소재)/.test(q)) return null;
+    const typeFilter = /연극/.test(q) && !/뮤지컬/.test(q) ? '연극'
+      : /뮤지컬/.test(q) && !/연극/.test(q) ? '뮤지컬' : '';
+    const typed = list => typeFilter ? list.filter(w => w.type === typeFilter) : list;
+    const seen = new Set();
+    const pool = [...typed(DATA.shows.filter(w =>
+      (workStatus(w) !== 'ended' || /오픈런/.test(w.date || '')) && matches(w)))]
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0))
+      .filter(w => !seen.has(w.title) && seen.add(w.title));
+    if (pool.length) {
+      return {text: `${basis} 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 해당해도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    const registered = typed(DATA.shows.filter(matches)).length;
+    return {text: registered
+        ? `${basis} 작품은 등록돼 있지만, 아직 끝나지 않은 공연 중에서는 찾지 못했어요. 지난 공연이라 지금은 볼 수 없을 수 있어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`
+        : `${basis} 아직 끝나지 않은 공연은 찾지 못했어요. 해당해도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
+
   // 동물·고양이·강아지와 로봇·인공지능 소재 작품 찾기
   // (2026-12-17 강화): "동물 공연 추천해줘"·"로봇 공연 추천해줘"를 장르
   // 되묻기로, "강아지 연극"·"의사 연극"처럼 소재를 빼고 일반 연극 목록으로,
@@ -33858,6 +33967,163 @@ function aiCurrentAnswer(raw, q) {
       cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
   }
 
+  // 마법, 경찰·법정·변호사 소재 작품 (2026-12-17 강화):
+  // "마법 공연 추천해줘"를 장르 되묻기로, "마법 연극"을 판타지 목록으로,
+  // "경찰 공연 추천해줘"·"법정 공연 추천해줘"·"변호사 공연 추천해줘"를
+  // 장르 되묻기로, "경찰 뮤지컬"·"변호사 뮤지컬"을 일반 뮤지컬 목록으로,
+  // "경찰이 뭐야"·"법정이 뭐야"를 폴백·배우 오인으로, "시카고 변호사야?"를
+  // 제목 비슷한 작품으로 오인하던 것 수정. 소재 작품은 소개 문구에 근거
+  // 있는 아직 끝나지 않은 공연만 세되, "마법 같은" 비유와 포스터 문구에만
+  // 적힌 마법은 제외하고 오픈런은 종료로 세지 않습니다. 마술 공연, 판타지
+  // 장르, 배우를 찾는 말과 부정 조건은 기존 흐름을 유지합니다.
+  function aiMagicLawAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    if (/배우/.test(q) || /(말고|빼고|제외|싫어|싫은)/.test(q)) return null;
+    const kind = /법정/.test(q) ? '법정'
+      : /변호사/.test(q) ? '변호사'
+      : /경찰/.test(q) ? '경찰'
+      : /마법/.test(q) ? '마법' : '';
+    if (!kind) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|이야|인가|맞아|소재|야\s*\??$)/.test(q)) return null;
+    const matches = w => {
+      const t = `${w.desc || ''} ${w.long || ''}`;
+      if (kind === '마법') {
+        return /마법/.test(t.replace(/마법\s*같은/g, '')
+          .replace(/포스터[^.]*마법[^.]*/g, ''));
+      }
+      return t.includes(kind);
+    };
+    const basis = `소개에 ${kind} 소재라고 적힌`;
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아|공연|뮤지컬|연극)/.test(q)) {
+      const def = {
+        '마법': '마법은 주문이나 초자연적인 힘으로 불가능한 일을 일으키는 상상이에요. 마법이 나오는 공연은 얼음 마법이나 마법 램프처럼 판타지 세계를 무대에 펼치는 경우가 많아요. 손기술로 보여주는 마술과는 달라요.',
+        '경찰': '경찰은 범죄를 막고 수사하며 시민의 안전을 지키는 사람이에요. 경찰이 나오는 공연은 잠복 수사나 사건을 쫓는 이야기로 긴장감을 주는 경우가 많아요.',
+        '법정': '법정은 재판이 열리는 곳이에요. 법정을 다룬 공연은 변호사와 검사가 증거를 두고 맞붙으며 진실이 무엇인지 묻는 경우가 많아요.',
+        '변호사': '변호사는 법을 근거로 의뢰인을 돕고 재판에서 변론하는 사람이에요. 변호사가 나오는 공연은 재판 장면과 함께 그 사람의 선택과 양심을 그리는 경우가 많아요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2)[0];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|소재|야\s*\??$|예요\s*\??$|이에요\s*\??$)/.test(q) && !/추천|같은/.test(q)) {
+      const titleJosa = (namedWork.title.charCodeAt(namedWork.title.length - 1) - 0xAC00) % 28 ? '은' : '는';
+      return {text: matches(namedWork)
+          ? `'${namedWork.title}'${titleJosa} ${basis} 작품이에요. 자세한 이야기는 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}'${titleJosa} ${basis} 작품으로는 등록돼 있지 않아서, ${kind} 소재인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여|소재)/.test(q)) return null;
+    const typeFilter = /연극/.test(q) && !/뮤지컬/.test(q) ? '연극'
+      : /뮤지컬/.test(q) && !/연극/.test(q) ? '뮤지컬' : '';
+    const typed = list => typeFilter ? list.filter(w => w.type === typeFilter) : list;
+    const seen = new Set();
+    const pool = [...typed(DATA.shows.filter(w =>
+      (workStatus(w) !== 'ended' || /오픈런/.test(w.date || '')) && matches(w)))]
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0))
+      .filter(w => !seen.has(w.title) && seen.add(w.title));
+    if (pool.length) {
+      return {text: `${basis} 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 해당해도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    const registered = typed(DATA.shows.filter(matches)).length;
+    return {text: registered
+        ? `${basis} 작품은 등록돼 있지만, 아직 끝나지 않은 공연 중에서는 찾지 못했어요. 지난 공연이라 지금은 볼 수 없을 수 있어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`
+        : `${basis} 아직 끝나지 않은 공연은 찾지 못했어요. 해당해도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
+  // 의사·병원, 학생·선생님 소재 작품 (2026-12-17 강화):
+  // "의사 공연 추천해줘"·"병원 공연 추천해줘"·"학생 공연 추천해줘"·
+  // "선생님 공연 추천해줘"를 장르 되묻기로, "의사 뮤지컬"·"학생 뮤지컬"·
+  // "선생님 뮤지컬"을 일반 뮤지컬 목록으로, "병원 연극"·"선생님 연극"을
+  // 일반 연극 목록으로, "의사가 뭐야"·"병원이 뭐야"·"학생이 뭐야"·
+  // "선생님이 뭐야"를 폴백으로, "닥터 두리틀 의사야?"를 배우 오인으로,
+  // "타자기 치는 남자 선생님이야?"를 제목 비슷한 작품으로 오인하던 것 수정.
+  // 소재 작품은 소개 문구에 근거 있는 아직 끝나지 않은 공연만 세되,
+  // 의사소통·장의사·안중근 의사(애국지사 호칭), 병원비, 조교사,
+  // 포스터에만 그려진 학생·병원은 소재로 세지 않고 오픈런은 종료로 세지
+  // 않습니다. 학생 할인, 학교 배경, 배우를 찾는 말과 부정 조건은 기존
+  // 흐름을 유지합니다.
+  function aiMedicalStudentAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    if (/배우/.test(q) || /(말고|빼고|제외|싫어|싫은|할인)/.test(q)) return null;
+    if (/안중근/.test(q)) return null;
+    const probe = q.replace(/의사소통/g, '').replace(/장의사/g, '')
+      .replace(/조교사/g, '').replace(/병원비/g, '');
+    const kind = /병원/.test(probe) ? '병원'
+      : /의사/.test(probe) ? '의사'
+      : /(선생님|교사)/.test(probe) ? '선생님'
+      : /학생/.test(probe) ? '학생' : '';
+    if (!kind) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|이야|인가|맞아|소재|야\s*\??$)/.test(q)) return null;
+    const matches = w => {
+      let t = `${w.desc || ''} ${w.long || ''}`;
+      if (kind === '의사') {
+        return /의사/.test(t.replace(/의사소통/g, '').replace(/장의사/g, '')
+          .replace(/안중근\s*의사/g, ''));
+      }
+      if (kind === '병원') {
+        return /병원/.test(t.replace(/병원비/g, '')
+          .replace(/포스터[^.]*병원[^.]*/g, ''));
+      }
+      if (kind === '선생님') return /(선생님|교사)/.test(t.replace(/조교사/g, ''));
+      return /학생/.test(t.replace(/포스터[^.]*학생[^.]*/g, ''));
+    };
+    const basis = kind === '선생님'
+      ? '소개에 선생님·교사 소재라고 적힌'
+      : `소개에 ${kind} 소재라고 적힌`;
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아|공연|뮤지컬|연극)/.test(q)) {
+      const def = {
+        '의사': '의사는 병을 진단하고 치료하는 의료인이에요. 의사가 나오는 공연은 환자와의 만남 속에서 삶과 죽음, 선택의 무게를 그리는 경우가 많아요. 애국지사를 높여 부르는 의사(義士)와는 다른 말이에요.',
+        '병원': '병원은 아픈 사람을 진단하고 치료하는 곳이에요. 병원을 배경으로 한 공연은 환자들의 사연이 모이며 웃음과 위로를 전하는 경우가 많아요.',
+        '학생': '학생은 학교에서 배우는 사람이에요. 학생이 주인공인 공연은 성장과 우정, 처음 마주하는 선택을 그리는 경우가 많아요.',
+        '선생님': '선생님은 학생을 가르치고 이끄는 사람이에요. 선생님이 나오는 공연은 배움의 의미와 세대 사이의 마음을 묻는 경우가 많아요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2)[0];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|소재|야\s*\??$|예요\s*\??$|이에요\s*\??$)/.test(q) && !/추천|같은/.test(q)) {
+      const titleJosa = (namedWork.title.charCodeAt(namedWork.title.length - 1) - 0xAC00) % 28 ? '은' : '는';
+      return {text: matches(namedWork)
+          ? `'${namedWork.title}'${titleJosa} ${basis} 작품이에요. 자세한 이야기는 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}'${titleJosa} ${basis} 작품으로는 등록돼 있지 않아서, ${kind} 소재인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여|소재)/.test(q)) return null;
+    const typeFilter = /연극/.test(q) && !/뮤지컬/.test(q) ? '연극'
+      : /뮤지컬/.test(q) && !/연극/.test(q) ? '뮤지컬' : '';
+    const typed = list => typeFilter ? list.filter(w => w.type === typeFilter) : list;
+    const seen = new Set();
+    const pool = [...typed(DATA.shows.filter(w =>
+      (workStatus(w) !== 'ended' || /오픈런/.test(w.date || '')) && matches(w)))]
+      .sort((a, b) => (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0))
+      .filter(w => !seen.has(w.title) && seen.add(w.title));
+    if (pool.length) {
+      return {text: `${basis} 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 해당해도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    const registered = typed(DATA.shows.filter(matches)).length;
+    return {text: registered
+        ? `${basis} 작품은 등록돼 있지만, 아직 끝나지 않은 공연 중에서는 찾지 못했어요. 지난 공연이라 지금은 볼 수 없을 수 있어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`
+        : `${basis} 아직 끝나지 않은 공연은 찾지 못했어요. 해당해도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -33886,6 +34152,12 @@ function aiCurrentAnswer(raw, q) {
 
     const castingFollowUp = aiCastingFollowUpAnswer(raw, q);
     if (castingFollowUp) return aiRecordContext(castingFollowUp, raw);
+    const mysteryWedding = aiMysteryWeddingAnswer(raw, q);
+    if (mysteryWedding) return aiRecordContext(mysteryWedding, raw);
+    const magicLaw = aiMagicLawAnswer(raw, q);
+    if (magicLaw) return aiRecordContext(magicLaw, raw);
+    const medicalStudent = aiMedicalStudentAnswer(raw, q);
+    if (medicalStudent) return aiRecordContext(medicalStudent, raw);
     const animalRobot = aiAnimalRobotAnswer(raw, q);
     if (animalRobot) return aiRecordContext(animalRobot, raw);
     const seaCookAccount = aiSeaCookAccountAnswer(raw, q);

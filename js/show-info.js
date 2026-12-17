@@ -16054,5 +16054,293 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-that-night-you-and-i-2023-3.jpg"
    }
   ]
+ },
+ "midsummer-night-dream-2019": {
+  "gallery": [
+   {
+    "caption": "달 위 실루엣 장면 (2019년 공연사진)",
+    "src": "assets/gallery-midsummer-night-dream-2019-1.jpg"
+   },
+   {
+    "caption": "라이샌더와 허미아 장면 (2019년 공연사진)",
+    "src": "assets/gallery-midsummer-night-dream-2019-2.jpg"
+   },
+   {
+    "caption": "요괴들이 모인 숲 장면 (2019년 공연사진)",
+    "src": "assets/gallery-midsummer-night-dream-2019-3.jpg"
+   }
+  ]
+ },
+ "yeomjaengi-yussi-2014": {
+  "gallery": [
+   {
+    "caption": "임형택·유순웅 배우의 무대 포즈 (2018년 공연사진)",
+    "src": "assets/gallery-yeomjaengi-yussi-2014-1.jpg"
+   },
+   {
+    "caption": "염쟁이 유씨 장면 (2018년 공연사진)",
+    "src": "assets/gallery-yeomjaengi-yussi-2014-2.jpg"
+   },
+   {
+    "caption": "무대 위 염쟁이 장면 (2023년 공연사진)",
+    "src": "assets/gallery-yeomjaengi-yussi-2014-3.jpg"
+   }
+  ]
+ },
+ "kkotsooni-2016": {
+  "gallery": [
+   {
+    "caption": "순이와 춘호 장면 (2016년 공연사진)",
+    "src": "assets/gallery-kkotsooni-2016-1.jpg"
+   },
+   {
+    "caption": "골목 무대 전경 (2015년 공연사진)",
+    "src": "assets/gallery-kkotsooni-2016-2.jpg"
+   },
+   {
+    "caption": "춘호와 순이 장면 (2015년 공연사진)",
+    "src": "assets/gallery-kkotsooni-2016-3.jpg"
+   }
+  ]
+ },
+ "purpose-of-dating-2015": {
+  "gallery": [
+   {
+    "caption": "두 주인공 장면 (2015년 공연사진)",
+    "src": "assets/gallery-purpose-of-dating-2015-1.jpg"
+   },
+   {
+    "caption": "선글라스 군무 장면 (2015년 공연사진)",
+    "src": "assets/gallery-purpose-of-dating-2015-2.jpg"
+   },
+   {
+    "caption": "바에서 마주한 장면 (2015년 공연사진)",
+    "src": "assets/gallery-purpose-of-dating-2015-3.jpg"
+   }
+  ]
+ },
+ "sound-of-music-2020": {
+  "gallery": [
+   {
+    "caption": "마리아와 아이들 장면 (2014년 공연사진)",
+    "src": "assets/gallery-sound-of-music-2020-1.jpg"
+   },
+   {
+    "caption": "마리아와 본 트랩 아이들 장면 (2015년 공연사진)",
+    "src": "assets/gallery-sound-of-music-2020-2.jpg"
+   },
+   {
+    "caption": "출연진 커튼콜 (2014년 공연사진)",
+    "src": "assets/gallery-sound-of-music-2020-3.jpg"
+   }
+  ]
+ },
+ "jaesaeng-bullyang-sonyeon-2018": {
+  "gallery": [
+   {
+    "caption": "병실의 두 소년 장면 (2018년 공연사진)",
+    "src": "assets/gallery-jaesaeng-bullyang-sonyeon-2018-1.jpg"
+   },
+   {
+    "caption": "출연진 커튼콜 (2018년 공연사진)",
+    "src": "assets/gallery-jaesaeng-bullyang-sonyeon-2018-2.jpg"
+   },
+   {
+    "caption": "이층 무대 장면 (2016년 공연사진)",
+    "src": "assets/gallery-jaesaeng-bullyang-sonyeon-2018-3.jpg"
+   }
+  ]
+ },
+ "jeongi-eomneun-maeul-2024": {
+  "gallery": [
+   {
+    "caption": "격자 배경 앞 배우 장면 (2024년 공연사진)",
+    "src": "assets/gallery-jeongi-eomneun-maeul-2024-1.jpg"
+   },
+   {
+    "caption": "잔해 더미 곁 장면 (2024년 공연사진)",
+    "src": "assets/gallery-jeongi-eomneun-maeul-2024-2.jpg"
+   },
+   {
+    "caption": "손을 든 배우 장면 (2024년 공연사진)",
+    "src": "assets/gallery-jeongi-eomneun-maeul-2024-3.jpg"
+   }
+  ]
+ },
+ "migung-ui-seolgyeja-2024": {
+  "gallery": [
+   {
+    "caption": "설계도면 배경 앞 장면 (2023년 공연사진)",
+    "src": "assets/gallery-migung-ui-seolgyeja-2024-1.jpg"
+   },
+   {
+    "caption": "도면을 든 배우들 장면 (2023년 공연사진)",
+    "src": "assets/gallery-migung-ui-seolgyeja-2024-2.jpg"
+   },
+   {
+    "caption": "붙잡힌 배우 장면 (2023년 공연사진)",
+    "src": "assets/gallery-migung-ui-seolgyeja-2024-3.jpg"
+   }
+  ]
+ },
+ "heukbaek-dabang-2015": {
+  "gallery": [
+   {
+    "caption": "찻잔을 사이에 둔 두 남자 (2020년 공연사진)",
+    "src": "assets/gallery-heukbaek-dabang-2015-1.jpg"
+   },
+   {
+    "caption": "테이블에 마주 앉은 두 남자 (2020년 공연사진)",
+    "src": "assets/gallery-heukbaek-dabang-2015-2.jpg"
+   },
+   {
+    "caption": "다방 안 주인 장면 (2020년 공연사진)",
+    "src": "assets/gallery-heukbaek-dabang-2015-3.jpg"
+   }
+  ]
+ },
+ "this-restless-house-2023-myeongdong": {
+  "gallery": [
+   {
+    "caption": "서 있는 남자와 무릎 꿇은 여자 장면 (2023년 공연사진)",
+    "src": "assets/gallery-this-restless-house-2023-myeongdong-1.jpg"
+   },
+   {
+    "caption": "팔을 벌린 배우 장면 (2023년 공연사진)",
+    "src": "assets/gallery-this-restless-house-2023-myeongdong-2.jpg"
+   },
+   {
+    "caption": "주저앉은 여자 장면 (2023년 공연사진)",
+    "src": "assets/gallery-this-restless-house-2023-myeongdong-3.jpg"
+   }
+  ]
+ },
+ "angels-in-america-2024-lg": {
+  "gallery": [
+   {
+    "caption": "책상 앞 두 인물 장면 (2021년 공연사진)",
+    "src": "assets/gallery-angels-in-america-2024-lg-1.jpg"
+   },
+   {
+    "caption": "그림자가 드리운 장면 (2021년 공연사진)",
+    "src": "assets/gallery-angels-in-america-2024-lg-2.jpg"
+   },
+   {
+    "caption": "병상의 인물 장면 (2021년 공연사진)",
+    "src": "assets/gallery-angels-in-america-2024-lg-3.jpg"
+   }
+  ]
+ },
+ "chronicles-of-alibis-2019-myeongdong": {
+  "gallery": [
+   {
+    "caption": "주먹을 든 출연진 장면 (2019년 공연사진)",
+    "src": "assets/gallery-chronicles-of-alibis-2019-myeongdong-1.jpg"
+   },
+   {
+    "caption": "가족이 모인 장면 (2019년 공연사진)",
+    "src": "assets/gallery-chronicles-of-alibis-2019-myeongdong-2.jpg"
+   },
+   {
+    "caption": "신문을 읽는 장면 (2019년 공연사진)",
+    "src": "assets/gallery-chronicles-of-alibis-2019-myeongdong-3.jpg"
+   }
+  ]
+ },
+ "manseon-2021-myeongdong": {
+  "gallery": [
+   {
+    "caption": "깃발 아래 마주 선 두 인물 장면 (2025년 공연사진)",
+    "src": "assets/gallery-manseon-2021-myeongdong-1.jpg"
+   },
+   {
+    "caption": "기울어진 집 앞 가족 장면 (2025년 공연사진)",
+    "src": "assets/gallery-manseon-2021-myeongdong-2.jpg"
+   },
+   {
+    "caption": "빗속에 선 노부부 장면 (2025년 공연사진)",
+    "src": "assets/gallery-manseon-2021-myeongdong-3.jpg"
+   }
+  ]
+ },
+ "endlings-2025": {
+  "gallery": [
+   {
+    "caption": "계단 무대에서 춤추는 배우들 장면 (2025년 공연사진)",
+    "src": "assets/gallery-endlings-2025-1.jpg"
+   },
+   {
+    "caption": "소파에 앉은 두 인물 장면 (2025년 공연사진)",
+    "src": "assets/gallery-endlings-2025-2.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 해녀 장면 (2025년 공연사진)",
+    "src": "assets/gallery-endlings-2025-3.jpg"
+   }
+  ]
+ },
+ "rosetta-2025": {
+  "gallery": [
+   {
+    "caption": "바닥에 모여 누운 배우들 장면 (2025년 공연사진)",
+    "src": "assets/gallery-rosetta-2025-1.jpg"
+   },
+   {
+    "caption": "원형 무대에 나란히 앉은 배우들 장면 (2025년 공연사진)",
+    "src": "assets/gallery-rosetta-2025-2.jpg"
+   },
+   {
+    "caption": "천을 들고 올려다보는 로제타 장면 (2025년 공연사진)",
+    "src": "assets/gallery-rosetta-2025-3.jpg"
+   }
+  ]
+ },
+ "empire-of-light-2016-myeongdong": {
+  "gallery": [
+   {
+    "caption": "도시 풍경 배경 앞 두 남자 장면 (2016년 공연사진)",
+    "src": "assets/gallery-empire-of-light-2016-myeongdong-1.jpg"
+   },
+   {
+    "caption": "소파 양쪽에 앉은 두 남자 장면 (2016년 공연사진)",
+    "src": "assets/gallery-empire-of-light-2016-myeongdong-2.jpg"
+   },
+   {
+    "caption": "숲 배경 앞 배우들 장면 (2016년 공연사진)",
+    "src": "assets/gallery-empire-of-light-2016-myeongdong-3.jpg"
+   }
+  ]
+ },
+ "measure-for-measure-2017-myeongdong": {
+  "gallery": [
+   {
+    "caption": "세 인물이 마주 선 장면 (2017년 공연사진)",
+    "src": "assets/gallery-measure-for-measure-2017-myeongdong-1.jpg"
+   },
+   {
+    "caption": "의자에 앉은 코트 차림 남자 장면 (2017년 공연사진)",
+    "src": "assets/gallery-measure-for-measure-2017-myeongdong-2.jpg"
+   },
+   {
+    "caption": "책상을 사이에 둔 남녀 장면 (2017년 공연사진)",
+    "src": "assets/gallery-measure-for-measure-2017-myeongdong-3.jpg"
+   }
+  ]
+ },
+ "matsuko-life-2017": {
+  "gallery": [
+   {
+    "caption": "테이블을 사이에 둔 남녀 장면 (2017년 공연사진)",
+    "src": "assets/gallery-matsuko-life-2017-1.jpg"
+   },
+   {
+    "caption": "꽃무늬 원피스를 입고 앉은 마츠코 장면 (2017년 공연사진)",
+    "src": "assets/gallery-matsuko-life-2017-2.jpg"
+   },
+   {
+    "caption": "노란 카디건을 입고 노래하는 마츠코 장면 (2017년 공연사진)",
+    "src": "assets/gallery-matsuko-life-2017-3.jpg"
+   }
+  ]
  }
 };
