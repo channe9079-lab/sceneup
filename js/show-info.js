@@ -6942,6 +6942,7 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "discounts": [
    "1차 조기예매 할인: 평일 15%, 주말·공휴일 5% (11/30까지 예매 시)",
+   "마지막 조기예매 할인: 평일 15%, 주말·공휴일 5% (1인 4매, 2027-01-07까지 예매 시)",
    "청소년 할인 20% (S·A석 한정, 1인 1매)",
    "복지 할인 50%: 장애인 1~3급(중증) 1인 2매, 4~6급(경증)·국가유공자 1인 1매"
   ],
@@ -6961,6 +6962,7 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "intermission": "20분",
   "notices": [
+   "마지막 티켓오픈: 12월 24일 11시 (티켓링크, 2027-02-02~02-21 공연분)",
    "프랭크 역 캐스팅 변경: 12월 23일 14시30분·19시30분 육현욱→임기홍, 12월 24일 19시30분 임기홍→육현욱"
   ],
   "prices": [
@@ -15570,6 +15572,486 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2017 프레스콜 공연 장면 — 전화기를 들고 다급하게 말하는 남자",
     "src": "assets/gallery-special-liar-2017-3.jpg"
+   }
+  ]
+ },
+ "dekabri-2025": {
+  "gallery": [
+   {
+    "caption": "초연 공연 장면 — 서재 세트에서 랜턴을 든 청년",
+    "src": "assets/gallery-dekabri-2025-1.jpg"
+   },
+   {
+    "caption": "초연 공연 장면 — 검은 망토 차림으로 총을 겨눈 남자",
+    "src": "assets/gallery-dekabri-2025-2.jpg"
+   },
+   {
+    "caption": "초연 공연 장면 — 어두운 무대에서 편지를 건네는 두 사람",
+    "src": "assets/gallery-dekabri-2025-3.jpg"
+   }
+  ]
+ },
+ "james-byron-dean-2026": {
+  "gallery": [
+   {
+    "caption": "공연 장면 — 카우보이 모자와 붉은 재킷 차림의 제임스 딘",
+    "src": "assets/gallery-james-byron-dean-2026-1.jpg"
+   },
+   {
+    "caption": "공연 장면 — 사다리 위에 올라선 청년과 아래에서 올려다보는 남자",
+    "src": "assets/gallery-james-byron-dean-2026-2.jpg"
+   },
+   {
+    "caption": "공연 장면 — 의자에 앉아 정면을 바라보는 청년",
+    "src": "assets/gallery-james-byron-dean-2026-3.jpg"
+   }
+  ]
+ },
+ "the-effect-2025": {
+  "gallery": [
+   {
+    "caption": "2025 프레스콜 공연 장면 — 얼굴 영상이 가득한 무대 위 세 인물",
+    "src": "assets/gallery-the-effect-2025-1.jpg"
+   },
+   {
+    "caption": "2025 프레스콜 공연 장면 — 마주 서서 대화하는 두 박사",
+    "src": "assets/gallery-the-effect-2025-2.jpg"
+   },
+   {
+    "caption": "2025 프레스콜 공연 장면 — 흰 옷 차림으로 노래하듯 말하는 청년",
+    "src": "assets/gallery-the-effect-2025-3.jpg"
+   }
+  ]
+ },
+ "audition-2011": {
+  "gallery": [
+   {
+    "caption": "2011 시즌 공연 장면 — 소파에 앉아 기타를 연주하는 밴드 멤버들",
+    "src": "assets/gallery-audition-2011-1.jpg"
+   },
+   {
+    "caption": "2012 시즌 공연 장면 — 기타와 베이스 앞에 앉은 두 멤버",
+    "src": "assets/gallery-audition-2011-2.jpg"
+   },
+   {
+    "caption": "2010 시즌 공연 장면 — 악기와 함께 무대에 선 밴드",
+    "src": "assets/gallery-audition-2011-3.jpg"
+   }
+  ]
+ },
+ "mirror-princess-2017": {
+  "gallery": [
+   {
+    "caption": "2017 시즌 공연 장면 — 어두운 무대에서 거꾸로 선 몸짓의 배우들",
+    "src": "assets/gallery-mirror-princess-2017-1.jpg"
+   },
+   {
+    "caption": "2013 시즌 공연 장면 — 붉은 옷의 공주와 몸싸움하는 청년",
+    "src": "assets/gallery-mirror-princess-2017-2.jpg"
+   },
+   {
+    "caption": "2008 시즌 공연 장면 — 숲 세트에서 춤추는 배우들",
+    "src": "assets/gallery-mirror-princess-2017-3.jpg"
+   }
+  ]
+ },
+ "sachoom-2018": {
+  "gallery": [
+   {
+    "caption": "2008 시즌 공연 장면 — 조명 아래 춤추는 앙상블",
+    "src": "assets/gallery-sachoom-2018-1.jpg"
+   },
+   {
+    "caption": "2017 시즌 공연 장면 — 팔을 벌리고 춤추는 배우들",
+    "src": "assets/gallery-sachoom-2018-2.jpg"
+   },
+   {
+    "caption": "2019 시즌 공연 장면 — 힙합 의상으로 춤추는 배우들",
+    "src": "assets/gallery-sachoom-2018-3.jpg"
+   }
+  ]
+ },
+ "daehakro-return-2026": {
+  "gallery": [
+   {
+    "caption": "무대 장면 (2025년 시즌 공연사진)",
+    "src": "assets/gallery-daehakro-return-2026-1.jpg"
+   },
+   {
+    "caption": "무대 장면 (2025년 시즌 공연사진)",
+    "src": "assets/gallery-daehakro-return-2026-2.jpg"
+   },
+   {
+    "caption": "포옹 장면 (2025년 시즌 공연사진)",
+    "src": "assets/gallery-daehakro-return-2026-3.jpg"
+   }
+  ]
+ },
+ "anarchist-2026-artone": {
+  "gallery": [
+   {
+    "caption": "무대 장면 (2025년 초연 공연사진)",
+    "src": "assets/gallery-anarchist-2026-artone-1.jpg"
+   },
+   {
+    "caption": "커튼콜 (2025년 초연 공연사진)",
+    "src": "assets/gallery-anarchist-2026-artone-2.jpg"
+   },
+   {
+    "caption": "덕형·자경·무혁 단체 사진 (2025년 초연)",
+    "src": "assets/gallery-anarchist-2026-artone-3.jpg"
+   }
+  ]
+ },
+ "praise-of-death-2nd-2026-payco": {
+  "gallery": [
+   {
+    "caption": "김우진의 방 무대 전경 (2015년 시즌 공연사진)",
+    "src": "assets/gallery-praise-of-death-2nd-2026-payco-1.jpg"
+   },
+   {
+    "caption": "윤심덕과 김우진 (2014년 글루미데이 시즌 공연사진)",
+    "src": "assets/gallery-praise-of-death-2nd-2026-payco-2.jpg"
+   },
+   {
+    "caption": "윤심덕과 김우진 (2022년 10주년 시즌 공연사진)",
+    "src": "assets/gallery-praise-of-death-2nd-2026-payco-3.jpg"
+   }
+  ]
+ },
+ "night-on-galactic-railroad-2025-yes24": {
+  "gallery": [
+   {
+    "caption": "조반니와 캄파넬라 (2022년 시즌 공연사진)",
+    "src": "assets/gallery-night-on-galactic-railroad-2025-yes24-1.jpg"
+   },
+   {
+    "caption": "조반니와 캄파넬라 (2022년 시즌 공연사진)",
+    "src": "assets/gallery-night-on-galactic-railroad-2025-yes24-2.jpg"
+   },
+   {
+    "caption": "은하철도 무대 전경 (2022년 시즌 공연사진)",
+    "src": "assets/gallery-night-on-galactic-railroad-2025-yes24-3.jpg"
+   }
+  ]
+ },
+ "eternity-2025": {
+  "gallery": [
+   {
+    "caption": "머머와 카이퍼 공연 장면 (2025-26 시즌)",
+    "src": "assets/gallery-eternity-2025-1.jpg"
+   },
+   {
+    "caption": "무대 전경 (2025-26 시즌)",
+    "src": "assets/gallery-eternity-2025-2.jpg"
+   },
+   {
+    "caption": "무대 전경 (2025-26 시즌)",
+    "src": "assets/gallery-eternity-2025-3.jpg"
+   }
+  ]
+ },
+ "nanse-2026": {
+  "gallery": [
+   {
+    "caption": "무대 전경 (2026년 재연)",
+    "src": "assets/gallery-nanse-2026-1.jpg"
+   },
+   {
+    "caption": "대결 장면 (2022년 초연 공연사진)",
+    "src": "assets/gallery-nanse-2026-2.jpg"
+   },
+   {
+    "caption": "백성들 군무 장면 (2022년 초연 공연사진)",
+    "src": "assets/gallery-nanse-2026-3.jpg"
+   }
+  ]
+ },
+ "hwalhwasan-2024-myeongdong": {
+  "gallery": [
+   {
+    "caption": "거대한 돼지 조형물 앞 종갓집 가족 장면 (2024년 공연사진)",
+    "src": "assets/gallery-hwalhwasan-2024-myeongdong-1.jpg"
+   },
+   {
+    "caption": "돼지 앞에서 구호를 외치는 마을 사람들 장면 (2024년 공연사진)",
+    "src": "assets/gallery-hwalhwasan-2024-myeongdong-2.jpg"
+   },
+   {
+    "caption": "두 팔을 치켜든 정숙의 연설 장면 (2024년 공연사진)",
+    "src": "assets/gallery-hwalhwasan-2024-myeongdong-3.jpg"
+   }
+  ]
+ },
+ "capone-trilogy-2016-hongik": {
+  "gallery": [
+   {
+    "caption": "렉싱턴 호텔 661호 침실 장면 (2025년 시즌 공연사진)",
+    "src": "assets/gallery-capone-trilogy-2016-hongik-1.jpg"
+   },
+   {
+    "caption": "옛 전화기를 든 올드맨 장면 (2025년 시즌 공연사진)",
+    "src": "assets/gallery-capone-trilogy-2016-hongik-2.jpg"
+   },
+   {
+    "caption": "빨간 풍선을 사이에 둔 두 인물 장면 (2025년 시즌 공연사진)",
+    "src": "assets/gallery-capone-trilogy-2016-hongik-3.jpg"
+   }
+  ]
+ },
+ "bea-2019": {
+  "gallery": [
+   {
+    "caption": "침대 위 비와 가족의 무대 장면 (2024년 삼연 공연사진)",
+    "src": "assets/gallery-bea-2019-1.jpg"
+   },
+   {
+    "caption": "침대에 누운 비와 곁을 지키는 엄마 장면 (2024년 삼연 공연사진)",
+    "src": "assets/gallery-bea-2019-2.jpg"
+   },
+   {
+    "caption": "침대에 모인 세 인물의 장면 (2024년 삼연 공연사진)",
+    "src": "assets/gallery-bea-2019-3.jpg"
+   }
+  ]
+ },
+ "cheongchun-yechan-2016": {
+  "gallery": [
+   {
+    "caption": "청년과 친구가 기대앉은 장면 (2016-17 시즌 공연사진)",
+    "src": "assets/gallery-cheongchun-yechan-2016-1.jpg"
+   },
+   {
+    "caption": "양복 차림 청년의 무대 장면 (2016-17 시즌 공연사진)",
+    "src": "assets/gallery-cheongchun-yechan-2016-2.jpg"
+   },
+   {
+    "caption": "아버지와 청년이 마주 앉은 장면 (2016-17 시즌 공연사진)",
+    "src": "assets/gallery-cheongchun-yechan-2016-3.jpg"
+   }
+  ]
+ },
+ "gyeongsook-2015": {
+  "gallery": [
+   {
+    "caption": "경숙의 눈물 장면 (2015년 프레스콜 공연사진)",
+    "src": "assets/gallery-gyeongsook-2015-1.jpg"
+   },
+   {
+    "caption": "경숙의 졸업식 가족 장면 (2015년 프레스콜 공연사진)",
+    "src": "assets/gallery-gyeongsook-2015-2.jpg"
+   },
+   {
+    "caption": "손을 모으고 기도하는 경숙어메 장면 (2015년 프레스콜 공연사진)",
+    "src": "assets/gallery-gyeongsook-2015-3.jpg"
+   }
+  ]
+ },
+ "samjin-2020": {
+  "gallery": [
+   {
+    "caption": "사무실에서 마주한 유나 장면 (영화 스틸컷)",
+    "src": "assets/gallery-samjin-2020-1.jpg"
+   },
+   {
+    "caption": "출근길 인파 속 유나 장면 (영화 스틸컷)",
+    "src": "assets/gallery-samjin-2020-2.jpg"
+   },
+   {
+    "caption": "토익반 직원들이 함께 걷는 장면 (영화 스틸컷)",
+    "src": "assets/gallery-samjin-2020-3.jpg"
+   }
+  ]
+ },
+ "boy-in-the-last-row-2019": {
+  "gallery": [
+   {
+    "caption": "책상과 의자가 놓인 무대에 선 클라우디오와 인물들 장면 (2019년 공연사진)",
+    "src": "assets/gallery-boy-in-the-last-row-2019-1.jpg"
+   },
+   {
+    "caption": "초록 램프가 켜진 책상 앞 헤르만과 클라우디오 장면 (2019년 공연사진)",
+    "src": "assets/gallery-boy-in-the-last-row-2019-2.jpg"
+   },
+   {
+    "caption": "램프가 놓인 탁자 옆에서 마주 선 두 인물 장면 (2015년 초연 공연사진)",
+    "src": "assets/gallery-boy-in-the-last-row-2019-3.jpg"
+   }
+  ]
+ },
+ "new-humanity-debate-2017": {
+  "gallery": [
+   {
+    "caption": "모니터 아래 토론 패널들이 발언하는 장면 (2018년 시즌 공연사진)",
+    "src": "assets/gallery-new-humanity-debate-2017-1.jpg"
+   },
+   {
+    "caption": "관객을 향해 손짓하며 말하는 패널 장면 (2018년 시즌 공연사진)",
+    "src": "assets/gallery-new-humanity-debate-2017-2.jpg"
+   },
+   {
+    "caption": "마이크 앞에서 열띤 토론을 벌이는 패널들 장면 (2018년 시즌 공연사진)",
+    "src": "assets/gallery-new-humanity-debate-2017-3.jpg"
+   }
+  ]
+ },
+ "unchain-2020": {
+  "gallery": [
+   {
+    "caption": "의자에 마주 앉은 마크와 싱어 장면 (2020년 공연사진)",
+    "src": "assets/gallery-unchain-2020-1.jpg"
+   },
+   {
+    "caption": "바닥에 무릎 꿇고 마주한 싱어와 마크 장면 (2020년 공연사진)",
+    "src": "assets/gallery-unchain-2020-2.jpg"
+   },
+   {
+    "caption": "전화 통화를 하는 마크와 이를 바라보는 싱어 장면 (2020년 공연사진)",
+    "src": "assets/gallery-unchain-2020-3.jpg"
+   }
+  ]
+ },
+ "sogopalag-2023": {
+  "gallery": [
+   {
+    "caption": "캐리어를 든 일곱 인간이 앞을 바라보는 장면 (2023년 공연사진)",
+    "src": "assets/gallery-sogopalag-2023-1.jpg"
+   },
+   {
+    "caption": "종이가 흩어진 원형 무대에 둘러앉은 장면 (2023년 공연사진)",
+    "src": "assets/gallery-sogopalag-2023-2.jpg"
+   },
+   {
+    "caption": "줄지어 서 있는 일곱 인간 장면 (2023년 공연사진)",
+    "src": "assets/gallery-sogopalag-2023-3.jpg"
+   }
+  ]
+ },
+ "i-love-you-you-2017": {
+  "gallery": [
+   {
+    "caption": "주방 식탁 앞 노부부의 장면 (2017년 공연사진)",
+    "src": "assets/gallery-i-love-you-you-2017-1.jpg"
+   },
+   {
+    "caption": "부엌에서 아내 곁을 지키는 남편 장면 (2017년 공연사진)",
+    "src": "assets/gallery-i-love-you-you-2017-2.jpg"
+   },
+   {
+    "caption": "거실에 떨어져 앉은 가족 장면 (2017년 공연사진)",
+    "src": "assets/gallery-i-love-you-you-2017-3.jpg"
+   }
+  ]
+ },
+ "sarang-byeolgok-2016": {
+  "gallery": [
+   {
+    "caption": "붉은 갈대밭 앞 흰 우산을 든 순자 장면 (2014년 시즌 프레스콜 공연사진)",
+    "src": "assets/gallery-sarang-byeolgok-2016-1.jpg"
+   },
+   {
+    "caption": "평상에서 서로 끌어안고 웃는 장면 (2014년 시즌 프레스콜 공연사진)",
+    "src": "assets/gallery-sarang-byeolgok-2016-2.jpg"
+   },
+   {
+    "caption": "평상에 누운 순자와 서 있는 박씨 장면 (2014년 시즌 프레스콜 공연사진)",
+    "src": "assets/gallery-sarang-byeolgok-2016-3.jpg"
+   }
+  ]
+ },
+ "dongchimi-2016": {
+  "gallery": [
+   {
+    "caption": "노부부의 대화 장면 (2012년 공연사진)",
+    "src": "assets/gallery-dongchimi-2016-1.jpg"
+   },
+   {
+    "caption": "노부부의 몸짓 장면 (2012년 공연사진)",
+    "src": "assets/gallery-dongchimi-2016-2.jpg"
+   },
+   {
+    "caption": "가족이 모인 장면 (2012년 공연사진)",
+    "src": "assets/gallery-dongchimi-2016-3.jpg"
+   }
+  ]
+ },
+ "geunamja-geuyeoja-2017": {
+  "gallery": [
+   {
+    "caption": "빨간 우산 아래 두 사람 (2012년 공연사진)",
+    "src": "assets/gallery-geunamja-geuyeoja-2017-1.jpg"
+   },
+   {
+    "caption": "식탁에서 마주한 장면 (2012년 공연사진)",
+    "src": "assets/gallery-geunamja-geuyeoja-2017-2.jpg"
+   },
+   {
+    "caption": "서로 다른 언어로 사랑을 말하는 두 사람 (2017년 공연사진)",
+    "src": "assets/gallery-geunamja-geuyeoja-2017-3.jpg"
+   }
+  ]
+ },
+ "chinjeong-mom-2015": {
+  "gallery": [
+   {
+    "caption": "엄마와 딸의 만남 (2015년 공연사진)",
+    "src": "assets/gallery-chinjeong-mom-2015-1.jpg"
+   },
+   {
+    "caption": "딸을 감싸 안은 엄마 (2015년 공연사진)",
+    "src": "assets/gallery-chinjeong-mom-2015-2.jpg"
+   },
+   {
+    "caption": "엄마와 딸의 일상 장면 (2015년 공연사진)",
+    "src": "assets/gallery-chinjeong-mom-2015-3.jpg"
+   }
+  ]
+ },
+ "yeonnam-laundry-2024": {
+  "gallery": [
+   {
+    "caption": "빨래방 손님들의 대화 (2024년 공연사진)",
+    "src": "assets/gallery-yeonnam-laundry-2024-1.jpg"
+   },
+   {
+    "caption": "골목에서 마주한 두 사람 (2024년 공연사진)",
+    "src": "assets/gallery-yeonnam-laundry-2024-2.jpg"
+   },
+   {
+    "caption": "버스킹 장면 (2024년 공연사진)",
+    "src": "assets/gallery-yeonnam-laundry-2024-3.jpg"
+   }
+  ]
+ },
+ "namsachin-yeosachin-2024": {
+  "gallery": [
+   {
+    "caption": "미리와 민석의 장면 (2024년 공연사진)",
+    "src": "assets/gallery-namsachin-yeosachin-2024-1.jpg"
+   },
+   {
+    "caption": "여행지 술자리 장면 (2024년 공연사진)",
+    "src": "assets/gallery-namsachin-yeosachin-2024-2.jpg"
+   },
+   {
+    "caption": "성진과 미리의 장면 (2024년 공연사진)",
+    "src": "assets/gallery-namsachin-yeosachin-2024-3.jpg"
+   }
+  ]
+ },
+ "that-night-you-and-i-2023": {
+  "gallery": [
+   {
+    "caption": "학창 시절 회상 장면 (2015년 공연사진)",
+    "src": "assets/gallery-that-night-you-and-i-2023-1.jpg"
+   },
+   {
+    "caption": "복고 노래 장면 (2015년 공연사진)",
+    "src": "assets/gallery-that-night-you-and-i-2023-2.jpg"
+   },
+   {
+    "caption": "하룻밤 소동 장면 (2015년 공연사진)",
+    "src": "assets/gallery-that-night-you-and-i-2023-3.jpg"
    }
   ]
  }
