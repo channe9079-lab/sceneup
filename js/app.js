@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612158700';
+  const SCENEUP_BUILD = '202612158800';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -52,12 +52,50 @@
   const workById = id => showIndex.get(id) || movieIndex.get(id);
   const actorById = id => actorIndex().get(id);
   // 사용자 입력 URL은 https만 허용하고, 자격 증명이 박힌 주소는 버립니다.
+  // 로컬·사설망 주소도 버립니다: 포스터 이미지 주소로 넣으면 방문자 브라우저가
+  // 자기 공유기·내부 기기로 요청을 보내게 되고, 링크로 넣으면 내부 화면으로
+  // 유도할 수 있습니다. 2130706433·0x7f000001 같은 인코딩 형태는 URL 파서가
+  // 127.0.0.1로 풀어주므로, 파싱된 호스트만 검사하면 함께 걸립니다.
+  const isLocalOrPrivateHostname = hostname => {
+    const host = String(hostname || '').toLowerCase()
+      .replace(/^\[|\]$/g, '').replace(/\.$/, '');
+    if (!host || host.includes('_')) return true;
+    if (host === 'localhost' || host.endsWith('.localhost')
+        || /\.(local|internal|home|lan|intranet|corp)$/.test(host)) return true;
+    if (host.includes(':')) { // IPv6 (URL 파서가 정규화한 형태)
+      if (host === '::' || host === '::1') return true;
+      if (/^f[cd]/.test(host) || /^fe[89ab]/.test(host) || /^ff/.test(host)) return true;
+      const mapped = host.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+      if (mapped) {
+        const hi = parseInt(mapped[1], 16), lo = parseInt(mapped[2], 16);
+        return isLocalOrPrivateHostname(`${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`);
+      }
+      return false;
+    }
+    const parts = host.split('.');
+    if (parts.length === 4 && parts.every(p => /^\d+$/.test(p))) {
+      const [a, b, c] = parts.map(Number);
+      return a === 0 || a === 10 || a === 127
+        || (a === 100 && b >= 64 && b <= 127) // CGNAT
+        || (a === 169 && b === 254) // 링크 로컬
+        || (a === 172 && b >= 16 && b <= 31)
+        || (a === 192 && b === 168)
+        || (a === 192 && b === 0 && (c === 0 || c === 2))
+        || (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100)))
+        || (a === 203 && b === 0 && c === 113)
+        || a >= 224; // 멀티캐스트·예약
+    }
+    // 점 없는 단일 이름(router, intranet 등)은 공개 사이트 주소가 아닙니다.
+    return parts.length < 2 || parts.some(p => !p);
+  };
   const safeExternalUrl = value => {
     const v = String(value || '').trim();
-    if (!v || v.length > 2048) return '';
+    // 역슬래시는 브라우저가 /로 바꿔 읽어, 보이는 주소와 실제 목적지가 달라집니다.
+    if (!v || v.length > 2048 || v.includes('\\')) return '';
     try {
       const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`);
-      if (u.protocol !== 'https:' || u.username || u.password || !u.hostname) return '';
+      if (u.protocol !== 'https:' || u.username || u.password
+          || isLocalOrPrivateHostname(u.hostname)) return '';
       return u.href;
     } catch { return ''; }
   };
@@ -1521,6 +1559,47 @@
     storage.set('personalByOwner', byOwner);
     return true;
   }
+  // 배우 페이지 꾸미기(갤러리 사진·SNS 주소·한줄 소개)는 배우 id로만
+  // 저장돼, 배우 신청·계정을 지워도 이 브라우저에 그대로 남았습니다.
+  // 삭제된 배우의 사진과 연락처가 관리자 내보내기 파일에 실리고, 같은
+  // id가 다시 생기면 옛 꾸미기가 되살아나므로 함께 지웁니다.
+  function dropActorPageStyles(actorIds) {
+    const ids = [...new Set((actorIds || []).filter(Boolean).map(String))];
+    if (!ids.length) return;
+    const styles = storage.get('actorPageStyles', {});
+    if (styles && typeof styles === 'object' && !Array.isArray(styles)) {
+      let changed = false;
+      ids.forEach(id => { if (id in styles) { delete styles[id]; changed = true; } });
+      if (changed) storage.set('actorPageStyles', styles);
+    }
+    // 메모리 캐시(actorStyleCache)는 뒤에서 선언되지만 호출은 화면이
+    // 뜬 뒤에만 일어나므로, 지운 꾸미기가 같은 탭에서 다시 그려지지 않게
+    // 캐시에서도 함께 뺍니다.
+    try { ids.forEach(id => { delete actorStyleCache[id]; }); } catch {}
+  }
+  // 회원이 소유한 배우 id(등록 신청·넘겨받은 기존 페이지·본인 확인 신청)를
+  // 기록이 지워지기 전에 모아 꾸미기까지 정리합니다.
+  function dropMemberActorPageStyles(normalizedEmail, id = '') {
+    const mineEmail = v => String(v || '').trim().toLowerCase() === normalizedEmail;
+    const ids = [];
+    const rows = storage.get('customActors', []);
+    if (Array.isArray(rows)) rows.forEach(a => {
+      if (a?.id && (mineEmail(a.ownerEmail || a.owner_email)
+          || (!!id && (a.ownerId === id || a.owner_id === id)))) ids.push(a.id);
+    });
+    const claims = storage.get('actorClaims', []);
+    if (Array.isArray(claims)) claims.forEach(c => {
+      const key = c?.actorKey || c?.actor_key;
+      if (key && (mineEmail(c.ownerEmail || c.owner_email)
+          || (!!id && (c.userId === id || c.user_id === id)))) ids.push(key);
+    });
+    const accounts = storage.get('accounts', {});
+    if (accounts && typeof accounts === 'object') Object.entries(accounts).forEach(([key, a]) => {
+      if (a?.claimedActorId && (mineEmail(key) || mineEmail(a.email)
+          || (!!id && a.id === id))) ids.push(a.claimedActorId);
+    });
+    dropActorPageStyles(ids);
+  }
   // 배우 본인 확인 신청(생년월일·이메일 포함)·문의·로컬 댓글·후원 계좌처럼
   // 민감한 로컬 기록은 탈퇴·관리자 삭제·같은 이메일 재가입 때 남기지 않습니다.
   function dropLocalMemberPrivateRows(normalizedEmail, id = '') {
@@ -1556,6 +1635,8 @@
   function initializeNewMemberRecords(email) {
     const normalizedEmail = String(email || '').trim().toLowerCase();
     if (!normalizedEmail) return;
+    // 이전 회원의 배우 꾸미기(사진·SNS)는 신청 기록이 지워지기 전에 먼저 정리합니다.
+    dropMemberActorPageStyles(normalizedEmail);
     const owner = memberOwnerKey(normalizedEmail);
     const byOwner = personalByOwner();
     byOwner[owner] = emptyPersonalRecords();
@@ -1635,6 +1716,8 @@
   function purgeLocalMemberRecords(email, id = '') {
     const normalized = String(email || '').trim().toLowerCase();
     if (!normalized) return;
+    // 배우 꾸미기(사진·SNS)는 소유자 기록이 지워지기 전에 먼저 정리합니다.
+    dropMemberActorPageStyles(normalized, id);
     const accounts = storage.get('accounts', {});
     Object.keys(accounts).forEach(key => {
       if (String(key).trim().toLowerCase() === normalized
@@ -1867,7 +1950,35 @@
     if (allActorsCache && allActorsCacheDb === dbActorsCache && allActorsCacheRaw === raw)
       return allActorsCache;
     // 새로 등록한 배우(등록 신청 승인 배우)는 기본 목록에 나오지 않고 검색하면 나옵니다.
-    const approved = approvedCustomActors().map(a => ({...a, hiddenFromList: true}));
+    // 공개 목록·상세·AI 답변에 쓰는 복사본에서는 소유자 이메일·회원 id·
+    // 반려 사유를 빼고, 이름·소개·소속사·학교·학년·신체·출생·대표작
+    // 같은 공개 칸에 적힌 전화번호·이메일·계좌 패턴을 표시 단계에서
+    // 가립니다(학년·출생은 선택 칸이지만 직접 API로 다른 값을 넣을 수
+    // 있어 같은 기준으로 봅니다). 원본 신청 데이터는 그대로라 본인
+    // 수정·관리자 검토에서는 원문을 확인할 수 있습니다
+    // (communityCleanText는 함수 선언이라 여기서도 쓸 수 있습니다).
+    const publicActorCopy = a => {
+      const copy = {...a, hiddenFromList: true, ownerId: '', ownerEmail: '', rejectionReason: ''};
+      ['name', 'desc', 'agency', 'school', 'department', 'grade', 'education',
+        'debut', 'role', 'body', 'birth'].forEach(key => {
+        if (typeof copy[key] === 'string') copy[key] = communityCleanText(copy[key]);
+      });
+      if (Array.isArray(copy.works)) {
+        copy.works = copy.works.map(w => {
+          if (Array.isArray(w))
+            return w.map(x => typeof x === 'string' ? communityCleanText(x) : x);
+          if (!w || typeof w !== 'object') return w;
+          // 객체형 대표작({year,title,part})도 문자열 칸은 같은 기준으로 가립니다.
+          const clean = {...w};
+          Object.keys(clean).forEach(key => {
+            if (typeof clean[key] === 'string') clean[key] = communityCleanText(clean[key]);
+          });
+          return clean;
+        });
+      }
+      return copy;
+    };
+    const approved = approvedCustomActors().map(publicActorCopy);
     const seenIds = new Set(approved.map(a => a.id));
     const seenNames = new Set(approved.map(a => a.name));
     allActorsCache = [...approved, ...DATA.actors.filter(a => !seenIds.has(a.id) && !seenNames.has(a.name))];
@@ -2073,35 +2184,71 @@
     const m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
     return m ? `${m[1]}.${m[2]}.${m[3]}` : String(value || '');
   };
+  // 승인된 제작사 공연은 검토 없이 공개 목록에 들어가므로, 공개 데이터로
+  // 바꿀 때 자유 입력 칸(제목·소개·공지·제작진·예매 안내 등)에 섞인
+  // 전화번호·이메일·계좌 같은 개인정보를 커뮤니티와 같은 기준으로
+  // 가립니다. 원본 신청 데이터는 그대로라 제작사 본인 수정 화면과
+  // 관리자 검토에서는 원래 내용을 볼 수 있습니다. 공연장 주소는
+  // 찾아가라고 공개하는 정보라 주소 자체는 그대로 두되, 주소 칸에
+  // 섞인 전화번호·계좌 패턴만 가립니다(지도 링크 주소에도 실립니다).
+  // 입금 계좌는 예매 신청 뒤에만 안내되므로 예매 안내 칸에 적힌
+  // 계좌도 가립니다.
+  function cleanPublicCast(cast) {
+    return (Array.isArray(cast) ? cast : []).map(c => ({...c,
+      name: communityCleanText(c?.name), role: communityCleanText(c?.role || ''),
+      actorInfo: communityCleanText(c?.actorInfo || '')}));
+  }
+  function cleanPublicDailyCasting(dailyCasting) {
+    return (Array.isArray(dailyCasting) ? dailyCasting : []).map(entry => ({
+      ...entry, time: communityCleanText(entry?.time || ''),
+      cast: cleanPublicCast(entry?.cast)}));
+  }
+  function cleanPublicCredits(credits) {
+    const clean = {};
+    Object.entries(credits && typeof credits === 'object' ? credits : {})
+      .forEach(([key, value]) => {
+        clean[key] = typeof value === 'string' ? communityCleanText(value) : value;
+      });
+    return clean;
+  }
   function showApplicationToWork(app) {
     const a = normalizeShowApplication(app);
+    const cleanTitle = communityCleanText(a.title);
     const prices = a.prices.length ? a.prices
       : (a.price ? [{grade:'기본가', price:a.price}] : []);
     const minPrice = prices.length
       ? Math.min(...prices.map(x => Number(x.price) || Infinity)) : a.price;
     return {
-      id: a.id, title: a.title, subtitle: a.subtitle, genre: a.genre,
+      id: a.id, title: cleanTitle, subtitle: communityCleanText(a.subtitle),
+      genre: a.genre,
       genreLabel: genreById(a.genre).name, subGenre: a.subGenre,
-      type: a.type, venue: a.venue,
+      type: a.type, venue: communityCleanText(a.venue),
       date: [formatShowDate(a.startDate), formatShowDate(a.endDate)].filter(Boolean).join(' ~ '),
       price: Number.isFinite(minPrice) ? minPrice : 0,
-      grade: a.grade, runtime: a.runtime, desc: a.desc, long: a.long || a.desc,
-      poster: a.poster || placeholderImage(a.title), ticketUrl: a.ticketUrl,
+      grade: communityCleanText(a.grade), runtime: communityCleanText(a.runtime),
+      desc: communityCleanText(a.desc),
+      long: communityCleanText(a.long || a.desc),
+      poster: a.poster || placeholderImage(cleanTitle), ticketUrl: a.ticketUrl,
       year: Number(String(a.startDate).slice(0,4)) || new Date().getFullYear(),
-      cast: a.cast.map(c => c.name), producer: a.companyName,
-      director: a.credits?.director || '',
+      cast: cleanPublicCast(a.cast).map(c => c.name),
+      producer: communityCleanText(a.companyName),
+      director: communityCleanText(a.credits?.director || ''),
       isMovie: a.type === '영화',
       releaseDate: formatShowDate(a.startDate),
       status: a.endDate && a.endDate < new Date().toISOString().slice(0,10)
         ? '상영 종료'
         : a.startDate && a.startDate > new Date().toISOString().slice(0,10)
           ? '개봉 예정' : '상영 중',
-      startDate: a.startDate, endDate: a.endDate, performanceTime: a.performanceTime,
+      startDate: a.startDate, endDate: a.endDate,
+      performanceTime: communityCleanText(a.performanceTime),
       bookingEnabled: a.bookingEnabled, bookingPrice: a.bookingPrice,
       bookingPaymentMethod: a.bookingPaymentMethod,
-      bookingCapacity: a.bookingCapacity, bookingNote: a.bookingNote,
-      dailyCasting: a.dailyCasting,
-      customShow: true, producerShow: true, ownerEmail: a.ownerEmail
+      bookingCapacity: a.bookingCapacity,
+      bookingNote: communityCleanText(a.bookingNote),
+      dailyCasting: cleanPublicDailyCasting(a.dailyCasting),
+      // 공개 작품 객체에는 소유자 이메일을 넣지 않습니다(본인·관리자
+      // 조회는 신청 데이터 쪽에서 따로 합니다).
+      customShow: true, producerShow: true
     };
   }
   // 승인된 제작사 공연만 DATA.shows에 주입해 홈·장르·검색·상세·AI가 같은 목록을 씁니다.
@@ -2131,14 +2278,21 @@
       if (window.SCENEUP_SHOW_INFO) {
         window.SCENEUP_SHOW_INFO[work.id] = {
           ...(window.SCENEUP_SHOW_INFO[work.id] || {}),
-          synopsis: app.long || app.desc, casting: app.cast,
-          prices: app.prices.length ? app.prices
+          synopsis: communityCleanText(app.long || app.desc),
+          casting: cleanPublicCast(app.cast),
+          prices: app.prices.length
+            ? app.prices.map(p => ({...p, grade: communityCleanText(p.grade)}))
             : (app.price ? [{grade:'기본가', price:app.price}] : []),
-          venueAddress: app.venueAddress, producer: app.companyName,
-          host: app.companyName, schedule: app.schedule,
-          performanceTime: app.performanceTime, credits: app.credits,
-          notices: app.notices ? app.notices.split('\n').map(x => x.trim()).filter(Boolean) : [],
-          dailyCasting: app.dailyCasting,
+          venueAddress: communityCleanText(app.venueAddress),
+          producer: communityCleanText(app.companyName),
+          host: communityCleanText(app.companyName),
+          schedule: communityCleanText(app.schedule),
+          performanceTime: communityCleanText(app.performanceTime),
+          credits: cleanPublicCredits(app.credits),
+          notices: app.notices
+            ? app.notices.split('\n').map(x => communityCleanText(x.trim())).filter(Boolean)
+            : [],
+          dailyCasting: cleanPublicDailyCasting(app.dailyCasting),
           ticketUrl: app.ticketUrl
         };
       }
@@ -3911,8 +4065,28 @@
   const unreadChatCount = () =>
     (getUser() && unreadChatState.for === dbUserId()) ? unreadChatState.count : 0;
   const chatCleanText = value => String(value ?? '')
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
+    .replace(/[\u0000-\u001F\u007F-\u009F\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g, '')
     .replace(/\s+/g, ' ').trim();
+  // 1대1 채팅 본문 자체는 두 사람 사이에서 그대로 보이지만, 알림 배너·
+  // 패널 미리보기는 어느 화면에서든 갑자기 떠서 옆 사람·화면 공유에
+  // 그대로 노출됩니다. 미리보기에서만 전화번호·이메일·계좌·비밀번호
+  // 값 같은 개인정보 패턴을 커뮤니티와 같은 기준으로 가립니다.
+  // 자르기 전에 가려야 경계에 걸린 번호 뒷부분이 남지 않습니다.
+  // (communityCleanText는 함수 선언이라 여기서도 쓸 수 있습니다.)
+  const chatPreviewText = value =>
+    chatCleanText(communityCleanText(
+      String(value ?? '').replace(/\s+/g, ' '))).slice(0, 120);
+  // 일반 알림도 마찬가지입니다. 반려 사유·관리자 공지처럼 자유롭게 적은
+  // 제목·본문이 배너로 갑자기 뜨거나 패널 미리보기에 실리면, 그 안에 섞인
+  // 전화번호·이메일·계좌·비밀번호 값이 옆 사람·화면 공유에 그대로
+  // 노출됩니다. 배너·패널 표시 단계에서만 같은 기준으로 가리고, 줄바꿈과
+  // 길이는 펼쳐 읽을 수 있게 유지합니다. 마이페이지 알림함에서는 본인이
+  // 직접 열어 읽는 원문 그대로 보여줍니다.
+  const notificationPreviewText = value => String(value ?? '')
+    // 줄바꿈으로 쪼개 적은 번호·메일이 줄 단위 가림을 빠져나가지 않게,
+    // 숫자·주소 문자 사이 줄바꿈만 먼저 이어 붙입니다.
+    .replace(/([A-Za-z0-9@._%+\-])\r?\n(?=[A-Za-z0-9@._%+\-])/g, '$1')
+    .split('\n').map(line => communityCleanText(line)).join('\n');
   const chatSenderName = senderId =>
     unreadChatState.names.get(senderId) || '씬업 멤버';
   function resetUnreadChatState() {
@@ -3957,7 +4131,7 @@
       if (error || !data || unreadChatState.for !== uid) return;
       data.forEach(f => {
         if (f.friend_id) unreadChatState.names.set(f.friend_id,
-          chatCleanText(f.nickname) || '씬업 멤버');
+          communityCleanText(chatCleanText(f.nickname)) || '씬업 멤버');
       });
     } catch {}
   }
@@ -4006,7 +4180,7 @@
         showNotificationBanner({
           id:`chat-${latest.id}`, chatWith:latest.sender_id, chatName:name,
           title:`${name}님의 새 메시지`,
-          body:chatCleanText(latest.body).slice(0, 120),
+          body:chatPreviewText(latest.body),
           createdAt:latest.created_at, link:'mypage.html#friendsPanel'
         });
       }
@@ -4045,14 +4219,15 @@
     const el = document.createElement('div');
     el.className = 'notif-banner';
     el.setAttribute('role', 'status');
-    el.setAttribute('aria-label', `알림: ${n.title}`);
+    const previewTitle = notificationPreviewText(n.title);
+    el.setAttribute('aria-label', `알림: ${previewTitle}`);
     el.innerHTML = `<span class="notif-banner-icon">UP</span>
       <span class="notif-banner-main">
         <button type="button" class="notif-banner-open" aria-expanded="false"
-          aria-label="알림 내용 펼치기: ${esc(n.title)}">
+          aria-label="알림 내용 펼치기: ${esc(previewTitle)}">
           <span class="notif-banner-top"><strong>scene up</strong><small>지금</small></span>
-          <span class="notif-banner-title">${esc(n.title)}</span>
-          <span class="notif-banner-body">${esc(n.body)}</span>
+          <span class="notif-banner-title">${esc(previewTitle)}</span>
+          <span class="notif-banner-body">${esc(notificationPreviewText(n.body))}</span>
         </button>
         <span class="notif-banner-detail" hidden>${notificationDetailHTML(n)}</span>
       </span>
@@ -4171,8 +4346,8 @@
               data-chat-notif-name="${esc(g.name)}">
               <span class="notice-dot" aria-hidden="true"></span>
               <span class="notif-panel-main">
-                <strong>${esc(g.name)}님의 새 메시지</strong>
-                <span class="notif-panel-body">${esc(chatCleanText(g.latest.body).slice(0, 120))}</span>
+                <strong>${esc(communityCleanText(g.name) || '씬업 멤버')}님의 새 메시지</strong>
+                <span class="notif-panel-body">${esc(chatPreviewText(g.latest.body))}</span>
                 <small>${esc(fmtDateTime(g.latest.created_at))}</small>
               </span>
               <span class="badge">새 메시지 ${g.count}</span>
@@ -4196,15 +4371,15 @@
               aria-expanded="${expandedNotificationId === n.id}">
               <span class="notice-dot" aria-hidden="true"></span>
               <span class="notif-panel-main">
-                <strong>${esc(n.title)}</strong>
-                <span class="notif-panel-body">${esc(n.body || '')}</span>
+                <strong>${esc(notificationPreviewText(n.title))}</strong>
+                <span class="notif-panel-body">${esc(notificationPreviewText(n.body || ''))}</span>
                 <small>${esc(fmtDateTime(n.createdAt))}</small>
               </span>
               ${isNotificationRead(n) ? '' : '<span class="badge">새 알림</span>'}
             </button>
             ${expandedNotificationId === n.id ? notificationDetailHTML(n) : ''}
             <button type="button" class="notif-delete-btn" data-notif-delete="${esc(n.id)}"
-              aria-label="${esc(n.title)} 알림 지우기" title="지우기">×</button>
+              aria-label="${esc(notificationPreviewText(n.title))} 알림 지우기" title="지우기">×</button>
           </div>`).join('')}</div>`
         : '<div class="notif-panel-empty"><p>아직 받은 알림이 없어요.</p></div>'}`;
     // 8초 폴링이 패널을 열어 둔 채로 다시 그려도, 내용이 그대로면
@@ -5586,9 +5761,47 @@
   }
   // 닉네임 중복 기준: 앞뒤 공백 제거 + 연속 공백 축소 + 대소문자 무시.
   // 서버(schema-nickname-unique-20261214.sql)도 같은 기준으로 막습니다.
-  const cleanNickname = value => String(value || '').normalize('NFC').trim().replace(/\s+/g, ' ');
+  // 보이지 않는 문자(너비 없는 공백·접합자, 양방향 조작, 소프트 하이픈 등)를
+  // 이름 사이에 끼우면 화면에서는 기존 회원·관리자와 똑같아 보이면서
+  // 중복 검사는 다른 닉네임으로 통과하므로, 입력 단계에서 걷어냅니다.
+  // 이름·제작사명처럼 신원을 나타내는 칸도 같은 정리를 거칩니다.
+  const INVISIBLE_CHARS = /[\u0000-\u001F\u007F-\u009F\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g;
+  const cleanNickname = value => String(value || '').normalize('NFC')
+    .replace(INVISIBLE_CHARS, '').trim().replace(/\s+/g, ' ');
   const nicknameKey = value => cleanNickname(value).toLowerCase();
   const NICKNAME_TAKEN_MESSAGE = '이미 사용 중인 닉네임입니다. 다른 닉네임을 입력해주세요.';
+  // 닉네임은 커뮤니티·그룹·친구 목록·알림처럼 다른 회원에게 그대로
+  // 보이는 이름이라, 전화번호·이메일·계좌번호 같은 개인정보 패턴을
+  // 닉네임으로 정하면 본인 정보가 공개 이름으로 돌아다닙니다.
+  // 공개 글 표시 단계 가림(communityCleanText)과 같은 기준으로,
+  // 가려지는 패턴이 섞인 닉네임은 가입·변경 단계에서 막습니다.
+  // 이미 그렇게 정한 닉네임은 알림 패널 미리보기 등에서 가려 보여줍니다.
+  const NICKNAME_PERSONAL_MESSAGE = '전화번호·이메일 같은 개인정보는 닉네임으로 사용할 수 없어요.';
+  const nicknameHasPersonalInfo = nickname =>
+    communityCleanText(nickname) !== normalizeMaskChars(nickname);
+  // 운영자·공식 계정 사칭 차단: 닉네임은 커뮤니티·채팅·친구 요청에서
+  // 그대로 보이는 이름이라, '씬업 운영자'·'admin' 같은 닉네임을 누구나
+  // 만들 수 있으면 공식 안내인 것처럼 속여 개인정보·입금을 요구할 수
+  // 있습니다. 공백·구분자·전각 문자로 바꿔 쓴 형태도 같은 이름으로 보고
+  // 막습니다. '씬업팬'처럼 팬임을 밝히는 닉네임은 그대로 허용합니다.
+  // 서버 강제는 supabase/schema-security-20261217-nickname-reserved.sql.
+  const NICKNAME_RESERVED_MESSAGE = '운영자·공식 계정으로 보일 수 있는 닉네임은 사용할 수 없어요.';
+  const nicknameIsReserved = nickname => {
+    const compact = normalizeMaskChars(cleanNickname(nickname)).toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, '');
+    if (!compact) return false;
+    // adm1n·0fficial처럼 숫자로 바꾼 영문도 같은 단어로 봅니다.
+    // 뒤에 붙은 숫자(admin123)는 먼저 떼고 봅니다.
+    const core = compact.replace(/\d+$/, '');
+    const leet = core.replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e')
+      .replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't');
+    return /^(씬업|sceneup)(운영자|관리자|운영팀|관리팀|공식|공식계정|고객센터|고객지원|문의|팀장|팀|대표|계정|님|admin|official|support|team|help)?\d*$/.test(compact)
+      || /^(공식|official)(씬업|sceneup)$/.test(leet)
+      || /^(씬업|sceneup)(운영자|관리자|운영팀|공식계정)/.test(compact)
+      || /(운영자|관리자)(씬업|sceneup)$/.test(compact)
+      || /^(진짜|공식)?(운영자|관리자|운영팀|관리팀|고객센터|고객지원|시스템관리자|최고관리자|공식계정)(님|입니다|계정|문의)?\d*$/.test(compact)
+      || /^(admin|administrator|superadmin|sysadmin|moderator|official|support|system|root)$/.test(leet);
+  };
   // 서버에 사용 가능 여부만 묻습니다. true=사용 가능, false=이미 사용 중,
   // null=확인 불가(SQL 미실행·오프라인 — 이때는 막지 않고 서버 트리거에 맡김).
   async function checkNicknameAvailable(nickname) {
@@ -5601,7 +5814,7 @@
   function validateSignupStep1() {
     clearAuthErrors();
     const accounts = storage.get('accounts', {});
-    const name = $('#signupName').value.trim();
+    const name = cleanNickname($('#signupName').value);
     const nickname = cleanNickname($('#signupNickname').value);
     const email = $('#signupEmail').value.trim().toLowerCase();
     const password = $('#signupPassword').value;
@@ -5611,6 +5824,8 @@
     ok = setFieldError('signupNickname',
       !nickname ? '닉네임을 입력해주세요.'
       : nickname.length < 2 ? '닉네임은 2자 이상 입력해주세요.'
+      : nicknameHasPersonalInfo(nickname) ? NICKNAME_PERSONAL_MESSAGE
+      : nicknameIsReserved(nickname) ? NICKNAME_RESERVED_MESSAGE
       : !dbAvailable() && Object.values(accounts).some(a => nicknameKey(a.nickname || a.name) === nicknameKey(nickname)) ? NICKNAME_TAKEN_MESSAGE
       : '') && ok;
     ok = setFieldError('signupEmail',
@@ -5635,8 +5850,8 @@
     ok = setFieldError('signupBirthdate', birthdateError(birthdate)) && ok;
     ok = setFieldError('signupPhone', validPhone(phone) ? '' : '휴대폰 번호 형식을 확인해주세요. 예: 010-1234-5678') && ok;
     const memberType = signupMemberType();
-    const companyName = $('#signupCompanyName')?.value.trim() || '';
-    const companyContactName = $('#signupCompanyContactName')?.value.trim() || '';
+    const companyName = cleanNickname($('#signupCompanyName')?.value || '');
+    const companyContactName = cleanNickname($('#signupCompanyContactName')?.value || '');
     const companyPhone = formatPhone($('#signupCompanyPhone')?.value || '');
     if ($('#signupCompanyPhone')) $('#signupCompanyPhone').value = companyPhone;
     const companyEmail = ($('#signupCompanyEmail')?.value || '').trim().toLowerCase();
@@ -5713,13 +5928,18 @@
       companyEmail: profile?.company_email || meta.company_email || fallback.companyEmail || '',
       companyWebsite: profile?.company_website || meta.company_website || fallback.companyWebsite || '',
       companyIntro: profile?.company_intro || meta.company_intro || fallback.companyIntro || '',
-      producerStatus: profile?.producer_status || meta.producer_status || fallback.producerStatus || '',
-      producerRejectReason: profile?.producer_reject_reason || fallback.producerRejectReason || '',
-      producerReviewedAt: profile?.producer_reviewed_at || fallback.producerReviewedAt || '',
-      claimedActorId: profile?.claimed_actor_id || meta.claimed_actor_id || fallback.claimedActorId || '',
-      claimedActorName: profile?.claimed_actor_name || meta.claimed_actor_name || fallback.claimedActorName || '',
-      actorClaimStatus: profile?.actor_claim_status || meta.actor_claim_status || fallback.actorClaimStatus || '',
-      role: profile?.role || fallback.role || 'member',
+      // 권한 값(제작사 승인·배우 본인확인·관리자 역할)은 DB 프로필 행에서만
+      // 가져옵니다. user_metadata는 본인이 API로 고칠 수 있고 fallback은
+      // localStorage라, 거기 적힌 'approved'·'admin'을 믿으면 스스로
+      // 승인된 제작사·본인확인된 배우·관리자인 것처럼 화면이 열립니다.
+      // 프로필 행에 값이 없으면 안전한 기본값(검토 중·미확인·일반 회원)으로 둡니다.
+      producerStatus: profile?.producer_status || '',
+      producerRejectReason: profile?.producer_reject_reason || '',
+      producerReviewedAt: profile?.producer_reviewed_at || '',
+      claimedActorId: profile?.claimed_actor_id || '',
+      claimedActorName: profile?.claimed_actor_name || '',
+      actorClaimStatus: profile?.actor_claim_status || '',
+      role: profile?.role || 'member',
       createdAt: profile?.created_at || fallback.createdAt || ''
     });
   }
@@ -5758,9 +5978,11 @@
           company_phone: meta.company_phone || '', company_email: meta.company_email || '',
           company_website: meta.company_website || '', company_intro: meta.company_intro || '',
           producer_status: meta.member_type === 'producer' ? 'pending' : null,
-          claimed_actor_id: meta.claimed_actor_id || null,
-          claimed_actor_name: meta.claimed_actor_name || '',
-          actor_claim_status: meta.actor_claim_status || null,
+          // 배우 본인확인은 actor_claims 검토로만 정해집니다. 가입
+          // 메타데이터에 적힌 값을 프로필 생성 행에 싣지 않습니다.
+          claimed_actor_id: null,
+          claimed_actor_name: '',
+          actor_claim_status: null,
           role: 'member'
         };
         profile = await DB.upsertProfile(row);
@@ -5881,6 +6103,14 @@
     $('#signupNickname')?.addEventListener('blur', async e => {
       const nickname = cleanNickname(e.target.value);
       if (nickname.length < 2) return;
+      if (nicknameHasPersonalInfo(nickname)) {
+        setFieldError('signupNickname', NICKNAME_PERSONAL_MESSAGE);
+        return;
+      }
+      if (nicknameIsReserved(nickname)) {
+        setFieldError('signupNickname', NICKNAME_RESERVED_MESSAGE);
+        return;
+      }
       if (await checkNicknameAvailable(nickname) === false
           && cleanNickname(e.target.value) === nickname) {
         setFieldError('signupNickname', NICKNAME_TAKEN_MESSAGE);
@@ -6773,6 +7003,41 @@
   }
 
   // 최근 검색어는 회원별로 나눠 저장합니다. 비로그인은 이 브라우저(guest) 기준입니다.
+  // 전화번호·이메일·비밀번호처럼 보이는 검색어는 공용 기기에서 다음 사람에게
+  // 그대로 보이지 않게 저장 자체를 막고, 예전에 저장된 것도 읽을 때 지웁니다.
+  const isSensitiveSearchKeyword = word => {
+    // 전각·수학 볼드·키캡 숫자 등으로 쓴 연락처도 저장되지 않게
+    // 공개 글 가림과 같은 기준으로 보통 문자로 바꿔 검사합니다.
+    const t = normalizeMaskChars(word);
+    return /01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)
+      || /(?:\+82|0082)[-\s.]?1[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)
+      || /\b\d{6}(?:\s*[-._/·•:]\s*|\s+)?\d{7}\b/.test(t)
+      || /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)
+      || /\d{4}[-\s.]\d{4}[-\s.]\d{4}[-\s.]\d{4}/.test(t)
+      || /\b\d{2,6}-\d{2,6}-\d{4,}\b/.test(t)
+      || /(비밀번호|패스워드|비번|암호|password|인증번호|otp)\s*(는|은|이|가|:|=)?\s*\S{4,}/i.test(t)
+      || /\bBearer\s+\S+/i.test(t)
+      || /\b(?:sb_secret|ghp|github_pat)_[A-Za-z0-9_-]{8,}\b|\bsk-[A-Za-z0-9_-]{16,}\b/.test(t)
+      || /(?:open|pf)\.kakao\.com/i.test(t)
+      || /((?:네이버\s*밴드|밴드|band)\s*(?:아이디|id|계정)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9._]{3,30}/i.test(t)
+      || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?band\.us\//i.test(t)
+      || /(?<!\d)(?:0[-\s★☆#*+=.]?1[-\s★☆#*+=.]?[016789]|01[016789]|0[-\s★☆#*+=.]?2|0[-\s★☆#*+=.]?[3-9][-\s★☆#*+=.]?\d)(?:[-\s★☆#*+=./_·•:;,~|]?\d){7,8}/.test(t)
+      || /((?:인스타그램|인스타|instagram|insta)\s*(?:아이디|id|계정)?\s*(?:는|은|이|가|:|=|@)?\s*@?)(?![A-Za-z0-9._]*\.(?:com|me|net|gg)(?![A-Za-z0-9]))[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
+      || /((?:텔레그램|telegram|디스코드|discord)\s*(?:아이디|id|계정)?\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
+      || /((?:라인|line)\s*(?:아이디|id|계정)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9._]{3,30}/i.test(t)
+      || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:t\.me|telegram\.me|discord\.gg|discord\.com\/invite|line\.me|wa\.me|chat\.whatsapp\.com)\//i.test(t)
+      || /((?:트위터|틱톡|유튜브|페이스북|스레드)\s*(?:아이디|id|계정|채널)?\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
+      || /((?<![A-Za-z])(?:twitter|tiktok|youtube|facebook|threads|[Xx])\s*(?:아이디|id|계정|채널)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
+      || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:www\.)?(?:facebook\.com\/profile\.php\?id=\d+|instagram\.com\/(?!p\/|reel\/|reels\/|stories\/|explore\/|accounts\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:x|twitter)\.com\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|tiktok\.com\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:vm|vt)\.tiktok\.com\/[A-Za-z0-9]{4,}|youtube\.com\/(?:@|c\/|channel\/|user\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|facebook\.com\/(?!watch|groups\/|events\/|share\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|threads\.net\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29})/i.test(t)
+      || /(^|\s)@[A-Za-z0-9._]{3,30}\b/.test(t)
+      || /\b\d{2,3}[가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주아바사자배하허호]\s?\d{4}\b/.test(t);
+  };
+  const cleanRecentSearchList = list => (Array.isArray(list) ? list : [])
+    .filter(x => typeof x === 'string' && x.trim() && x.trim().length <= 100
+      && !isSensitiveSearchKeyword(x))
+    .map(x => x.trim())
+    .filter((x, i, arr) => arr.indexOf(x) === i)
+    .slice(0, 8);
   function recentSearchOwnerKey() {
     const user = getUser();
     return user?.email ? memberOwnerKey(user.email) : 'guest';
@@ -6793,7 +7058,14 @@
         const current = Array.isArray(byOwner[hashed]) ? byOwner[hashed] : [];
         byOwner[hashed] = [...current, ...legacy.filter(x => !current.includes(x))].slice(0, 8);
       });
-      if (migratedKeys) storage.set('recentSearchesByOwner', byOwner);
+      // 예전에 저장된 개인정보형 검색어·비정상 항목은 읽는 시점에 지웁니다.
+      let cleaned = migratedKeys;
+      Object.keys(byOwner).forEach(key => {
+        const next = cleanRecentSearchList(byOwner[key]);
+        if (JSON.stringify(next) !== JSON.stringify(byOwner[key])) cleaned = true;
+        byOwner[key] = next;
+      });
+      if (cleaned) storage.set('recentSearchesByOwner', byOwner);
       // 회원별 저장으로 바뀐 뒤 남은 예전 공용 키는 소유자를 알 수 없는
       // 잔여 기록이므로, 비회원·다음 회원에게 되살아나지 않게 지웁니다.
       if (storage.get('recentSearches', null) !== null) storage.remove('recentSearches');
@@ -6802,7 +7074,7 @@
     // 예전 공용 최근 검색어는 지금 로그인한 회원이 있으면 그 회원 기록으로,
     // 없으면 비로그인(guest) 기록으로 옮기고 공용 키는 지웁니다.
     const legacy = storage.get('recentSearches', []);
-    const migrated = {[recentSearchOwnerKey()]: Array.isArray(legacy) ? legacy : []};
+    const migrated = {[recentSearchOwnerKey()]: cleanRecentSearchList(legacy)};
     storage.set('recentSearchesByOwner', migrated);
     storage.remove('recentSearches');
     return migrated;
@@ -6813,10 +7085,11 @@
   }
   function saveRecentSearch(keyword) {
     const word = String(keyword || '').trim();
-    if (!word) return;
+    if (!word || word.length > 100 || isSensitiveSearchKeyword(word)) return;
     const byOwner = recentSearchesByOwner();
     const owner = recentSearchOwnerKey();
-    byOwner[owner] = [word, ...(byOwner[owner] || []).filter(x => x !== word)].slice(0, 8);
+    byOwner[owner] = cleanRecentSearchList(
+      [word, ...(byOwner[owner] || []).filter(x => x !== word)]);
     storage.set('recentSearchesByOwner', byOwner);
   }
   function removeRecentSearch(keyword) {
@@ -6904,6 +7177,10 @@
       if (swipeStartX === null) return;
       const dx = e.clientX - swipeStartX;
       if (Math.abs(dx) < 6) return;
+      // 끌기 시작한 뒤에만 포인터를 붙잡습니다. 그래야 슬라이더 밖에서
+      // 손을 떼도 pointerup이 닿아 제자리로 돌아오고, 그냥 누른
+      // 검색어 클릭은 캡처에 가로채이지 않습니다.
+      if (!swipeMoved) { try { slider.setPointerCapture(e.pointerId); } catch {} }
       swipeMoved = true;
       track.style.transition = 'none';
       track.style.transform = `translate3d(calc(-${popularKeywordIndex * 100}% + ${dx}px),0,0)`;
@@ -8466,7 +8743,9 @@
         : theme.gradient;
     }
     const headline = article.querySelector('[data-actor-headline]');
-    if (headline) { headline.textContent = style?.headline || ''; headline.hidden = !style?.headline; }
+    // 한줄 소개는 공개 프로필에 나가는 글이라 전화번호·이메일·계좌
+    // 패턴은 표시 단계에서 가립니다(저장 원문과 수정 칸은 그대로).
+    if (headline) { headline.textContent = communityCleanText(style?.headline || ''); headline.hidden = !style?.headline; }
     const slot = article.querySelector('[data-actor-custom-sections]');
     if (slot) {
       slot.innerHTML = actorCustomSectionsHTML(actor, style);
@@ -8567,6 +8846,8 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const val = name => (form.elements[name]?.value || '').trim();
+      if (communityHasPersonalPattern(val('headline'))
+          && !confirm('한줄 소개에 전화번호·이메일·계좌로 보이는 내용이 있어요. 공개 프로필에서는 자동으로 가려져서 올라갑니다. 그래도 저장할까요?')) return;
       const saveBtn = panel.querySelector('[data-customize-save]');
       saveBtn.disabled = true; saveBtn.textContent = '저장 중…';
       try {
@@ -9043,6 +9324,10 @@
       if (startX === null) return;
       const dx = e.clientX - startX, dy = e.clientY - startY;
       if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
+      // 끌기 시작한 뒤에만 포인터를 붙잡습니다. 히어로 밖에서 손을
+      // 떼도 pointerup이 닿아 밀린 화면이 어긋난 채 남지 않고,
+      // 그냥 누른 버튼 클릭은 캡처에 가로채이지 않습니다.
+      if (!heroDragged) { try { root.setPointerCapture(e.pointerId); } catch {} }
       heroDragged = true;
       slidesEl.style.transition = 'none';
       slidesEl.style.transform = `translate3d(${dx * 0.18}px,0,0)`;
@@ -9983,6 +10268,14 @@
         row.querySelector('.work-title').value.trim(),
         row.querySelector('.work-part').value.trim()
       ]).filter(([,title]) => title).map(([y,t,p]) => [esc(y), esc(t), esc(p)]);
+      // 승인되면 소개·소속사·학교·대표작이 공개 프로필에 나갑니다.
+      // 공개 칸에 전화번호·이메일·계좌로 보이는 내용이 있으면, 공개
+      // 화면에서는 자동으로 가려진다는 것을 신청 전에 알려줍니다.
+      const publicActorText = [val('#regDesc'), val('#regAgency'), val('#regEducation'),
+        val('#regSchool'), val('#regDepartment'), val('#regRole'), debutWork,
+        ...works.flat()].join(' ');
+      if (communityHasPersonalPattern(publicActorText)
+          && !confirm('소개·소속사 같은 공개 칸에 전화번호·이메일·계좌로 보이는 내용이 있어요. 승인 후 공개 프로필에서는 자동으로 가려져서 올라갑니다. 그래도 신청할까요?')) return;
       const now = new Date().toISOString();
       const previousStatus = existing ? actorStatus(existing) : 'pending';
       const coreChanged = !!existing && (esc(name) !== existing.name || photoChanged);
@@ -10107,6 +10400,8 @@
     });
   }
   function deleteCustomActor(id) {
+    // 신청만 지우면 갤러리 사진·SNS 꾸미기가 이 브라우저에 남습니다.
+    dropActorPageStyles([id]);
     if (dbLoggedIn() && isDbId(id)) dbPush(DB.deleteApplication(id));
     dbActorsCache = dbActorsCache.filter(a => a.id !== id);
     storage.set('customActors', customActors().filter(a => a.id !== id));
@@ -10597,19 +10892,131 @@
   // 아직 가리지 못해, 표시 단계에서도 같은 패턴을 가립니다(이미 저장된
   // 글도 함께 가려집니다). 서버 함수 확장은
   // supabase/schema-security-20261216-community-mask.sql 참고.
-  const communityCleanText = value => String(value ?? '')
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
-    .replace(/https?:\/\/open\.kakao\.com[^\s]*/gi, '[가림]')
-    .replace(/\d{6}\s*-\s*[1-4]\d{6}/g, '[가림]')
-    .replace(/\b\d{6}[1-4]\d{6}\b/g, '[가림]')
+  // 비밀번호·인증번호·토큰처럼 실수로 공개 글에 적힌 비밀값도 같은
+  // 단계에서 가립니다(AI 질문 수집 마스킹과 같은 기준, 서버 확장은
+  // supabase/schema-security-20261216-secret-mask.sql 참고).
+  // 함수 선언이라 스크립트 앞부분(승인 공연 공개 데이터 변환)이
+  // 먼저 실행돼도 쓸 수 있습니다.
+  // 구분자를 슬래시·언더스코어·중점·콜론으로 바꿔 쓴 전화·카드·
+  // 주민번호와 (at)/(dot) 표기 이메일도 같은 단계에서 가립니다.
+  // 전각 숫자·영문(０１０, ｔｅｓｔ＠…), 동그라미 숫자(⓪①⓪),
+  // 긴 하이픈(010–1234)으로 쓰면 아래 가림 패턴을 전부 빠져나갑니다.
+  // 가리기 전에 보통 문자로 바꿉니다. 전각 문장부호(！？)는 그대로 둡니다.
+  // 함수 선언이라 닉네임 검사처럼 앞부분에서도 쓸 수 있습니다.
+  function normalizeMaskChars(value) {
+    // 수학 볼드 숫자(𝟎𝟏𝟎)·위첨자·아래첨자·동그라미 영문(ⓣⓔⓢⓣ)·
+    // 다른 나라 숫자(٠١٠)로 써도 보통 숫자·영문으로 바꿉니다. 키캡
+    // 이모지 숫자(0️⃣)에 붙은 보이지 않는 표시와 숫자·영문 사이에
+    // 끼운 결합 악센트도 떼어, 표기만 바꿔 가림을 빠져나가지 못하게
+    // 합니다(전각 문장부호 ！？와 이모지 표시는 그대로 둡니다).
+    const digitStarts = [0x1D7CE, 0x1D7D8, 0x1D7E2, 0x1D7EC, 0x1D7F6,
+      0x1FBF0, 0x0660, 0x06F0, 0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66,
+      0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0x0E50, 0x0ED0, 0x0F20, 0x1040,
+      0x17E0, 0x1810, 0xA900, 0xA9D0, 0xA9F0, 0xAA50, 0xABF0];
+    const letterStarts = [0x1D400, 0x1D434, 0x1D468, 0x1D49C, 0x1D4D0,
+      0x1D504, 0x1D538, 0x1D56C, 0x1D5A0, 0x1D5D4, 0x1D608, 0x1D63C, 0x1D670];
+    const superscript = {'⁰':'0', '¹':'1', '²':'2', '³':'3', '⁴':'4',
+      '⁵':'5', '⁶':'6', '⁷':'7', '⁸':'8', '⁹':'9'};
+    let out = '';
+    for (const ch of String(value ?? '')) {
+      const cp = ch.codePointAt(0);
+      let mapped = superscript[ch] || ch;
+      for (const start of digitStarts) {
+        if (cp >= start && cp < start + 10) mapped = String(cp - start);
+      }
+      for (const start of letterStarts) {
+        if (cp >= start && cp < start + 26) mapped = String.fromCharCode(65 + cp - start);
+        if (cp >= start + 26 && cp < start + 52) mapped = String.fromCharCode(97 + cp - start - 26);
+      }
+      if (cp >= 0x24B6 && cp <= 0x24CF) mapped = String.fromCharCode(65 + cp - 0x24B6);
+      if (cp >= 0x24D0 && cp <= 0x24E9) mapped = String.fromCharCode(97 + cp - 0x24D0);
+      if (cp >= 0x249C && cp <= 0x24B5) mapped = String.fromCharCode(97 + cp - 0x249C);
+      if (cp >= 0x2080 && cp <= 0x2089) mapped = String(cp - 0x2080);
+      if (cp >= 0x24F5 && cp <= 0x24FD) mapped = String(cp - 0x24F4);
+      if (cp >= 0x2776 && cp <= 0x277E) mapped = String(cp - 0x2775);
+      if (cp >= 0x278A && cp <= 0x2792) mapped = String(cp - 0x2789);
+      if (cp >= 0x2474 && cp <= 0x247C) mapped = String(cp - 0x2473);
+      if (cp >= 0x2469 && cp <= 0x2473) mapped = String(cp - 0x2469 + 10);
+      if (cp >= 0x247D && cp <= 0x2487) mapped = String(cp - 0x247D + 10);
+      if (cp === 0xFE6B) mapped = '@';
+      if (cp === 0xFE52) mapped = '.';
+      out += mapped;
+    }
+    return out
+      .replace(/([0-9A-Za-z#*])[\uFE00-\uFE0F\u20D0-\u20F0]+/g, '$1')
+      .replace(/([A-Za-z0-9])[\u0300-\u036F]+(?=[A-Za-z0-9@.\-])/g, '$1')
+      .replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A\uFF20\uFF0E\uFF0D\uFF3F\uFF0B\uFF08\uFF09\uFF3D\uFF1A]/g,
+        ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+      .replace(/[\u24EA\u2460-\u2468]/g,
+        ch => ch === '\u24EA' ? '0' : String(ch.charCodeAt(0) - 0x245F))
+      .replace(/(\d)[\u2010-\u2015\u2212](?=\d)/g, '$1-')
+      .replace(/\u3000/g, ' ');
+  }
+  function communityCleanText(value) {
+    return normalizeMaskChars(value)
+    .replace(/[\u0000-\u001F\u007F-\u009F\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g, '')
+    // 전화번호를 한글 숫자로 풀어 쓰면(공일공 일이삼사 오육칠팔,
+    // 010-일이삼사-5678처럼 섞어 써도) 숫자 패턴을 전부 빠져나갑니다.
+    // 휴대폰·서울 유선 앞자리로 시작하는 10~11자리와, 주민·카드·계좌처럼
+    // 한글 숫자만 11자 이상 이어진 덩어리를 가립니다. 십이월·이십오일 같은
+    // 날짜 말이나 일이삼사…구까지 세는 문장은 그대로 둡니다.
+    .replace(/(?:[공영일이삼사오육칠팔구][\s.-]?){10}[공영일이삼사오육칠팔구]|(?:공|영)[\s.-]?일[\s.-]?(?:공|영|일|육|칠|팔|구)(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){7,8}|(?:공|영)[\s.-]?이(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){7,8}|(?:010|011|016|017|018|019|02)[\s.-]?(?:[0-9]{3,4}[\s.-]?)?(?:[공영일이삼사오육칠팔구][\s.-]?){3,4}(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){0,4}/g, '[가림]')
+    .replace(/(비밀번호|패스워드|비번|암호|password)\s*(는|은|이|가|:|=)\s*["']?[A-Za-z0-9!@#$%^&*._~+-]{6,}/gi, '$1 [가림]')
+    .replace(/(인증번호|인증\s*코드|otp)\s*(는|은|이|가|:|=)?\s*\d{4,8}\b/gi, '$1 [가림]')
+    .replace(/(여권\s*번호|운전면허\s*번호|면허\s*번호|학번|사번)\s*(는|은|이|가|:|=)?\s*[A-Za-z0-9-]{6,}/gi, '$1 [가림]')
+    .replace(/\bBearer\s+\S+/gi, 'Bearer [가림]')
+    .replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, '[가림]')
+    .replace(/\b(?:sb_secret|ghp|github_pat)_[A-Za-z0-9_-]{8,}\b|\bsk-[A-Za-z0-9_-]{16,}\b/g, '[가림]')
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[가림]')
+    // 오픈채팅 주소는 https:// 없이 적어도, 카카오 채널(pf.kakao.com)
+    // 주소도 연락처라 함께 가립니다.
+    .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:open|pf)\.kakao\.com\/[^\s]*/gi, '[가림]')
+    // 네이버 밴드 초대 링크와 밴드 아이디도 같은 연락처입니다.
+    // "밴드"는 음악 밴드와 헷갈리므로 아이디·id·계정이 붙을 때만 가립니다.
+    .replace(/((?:네이버\s*밴드|밴드|band)\s*(?:아이디|id|계정)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9._]{3,30}/gi, '$1[가림]')
+    .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?band\.us\/[^\s]*/gi, '[가림]')
+    // 카톡 아이디 값도 가립니다. 제출 전 경고는 이 패턴을 잡는데
+    // 표시 마스킹이 없어, 가려진다는 안내와 달리 아이디가 그대로
+    // 보이던 구멍입니다(한글 문장 "카톡 아이디 알려주세요"는 유지).
+    .replace(/((?:카카오톡|카톡)\s*(?:아이디|id)\s*(?:는|은|이|가|:|=)?\s*)[A-Za-z0-9][A-Za-z0-9._-]{2,}/gi, '$1[가림]')
+    // 숫자를 한 자리씩 띄우거나(0 1 0 …) 별표·샵 기호를 끼운 전화번호,
+    // 인스타 아이디·@핸들, 차량번호도 연락·특정 정보라 가립니다.
+    // (인스타그램에서 봤어요 같은 문장과 12월 날짜는 그대로 둡니다.)
+    .replace(/(?<!\d)(?:0[-\s★☆#*+=.]?1[-\s★☆#*+=.]?[016789]|01[016789]|0[-\s★☆#*+=.]?2|0[-\s★☆#*+=.]?[3-9][-\s★☆#*+=.]?\d)(?:[-\s★☆#*+=./_·•:;,~|]?\d){7,8}/g, '[가림]')
+    .replace(/((?:인스타그램|인스타|instagram|insta)\s*(?:아이디|id|계정)?\s*(?:는|은|이|가|:|=|@)?\s*@?)(?![A-Za-z0-9._]*\.(?:com|me|net|gg)(?![A-Za-z0-9]))[A-Za-z0-9][A-Za-z0-9._]{2,29}/gi, '$1[가림]')
+    // 텔레그램·디스코드·라인 아이디와 초대 링크(t.me·discord.gg 등)도
+    // 카톡·인스타와 같은 연락처라 가립니다. "라인"은 코러스 라인·
+    // 라인업과 헷갈리므로 아이디·id·계정이 붙을 때만 가립니다.
+    .replace(/((?:텔레그램|telegram|디스코드|discord)\s*(?:아이디|id|계정)?\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/gi, '$1[가림]')
+    .replace(/((?:라인|line)\s*(?:아이디|id|계정)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9._]{3,30}/gi, '$1[가림]')
+    .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:t\.me|telegram\.me|discord\.gg|discord\.com\/invite|line\.me|wa\.me|chat\.whatsapp\.com)\/[^\s]*/gi, '[가림]')
+    // 트위터(X)·틱톡·유튜브·페이스북·스레드 아이디와 SNS 프로필 링크도
+    // 같은 연락처라 가립니다. 유튜브 영상·인스타 게시물 링크와
+    // "유튜브에서 봤어요" 같은 문장은 그대로 둡니다.
+    .replace(/((?:트위터|틱톡|유튜브|페이스북|스레드)\s*(?:아이디|id|계정|채널)?\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/gi, '$1[가림]')
+    .replace(/((?<![A-Za-z])(?:twitter|tiktok|youtube|facebook|threads|[Xx])\s*(?:아이디|id|계정|채널)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/gi, '$1[가림]')
+    .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:www\.)?(?:facebook\.com\/profile\.php\?id=\d+|instagram\.com\/(?!p\/|reel\/|reels\/|stories\/|explore\/|accounts\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:x|twitter)\.com\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|tiktok\.com\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:vm|vt)\.tiktok\.com\/[A-Za-z0-9]{4,}|youtube\.com\/(?:@|c\/|channel\/|user\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|facebook\.com\/(?!watch|groups\/|events\/|share\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|threads\.net\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29})/gi, '[가림]')
+    .replace(/(^|\s)@[A-Za-z0-9._]{3,30}\b/g, '$1[가림]')
+    .replace(/\b\d{2,3}[가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주아바사자배하허호]\s?\d{4}\b/g, '[가림]')
+    // 주민등록번호 뒷자리 첫 숫자는 1~4만 있는 게 아닙니다(외국인등록번호
+    // 5~8, 1800년대 9·0). 1~4로 좁히면 외국인등록번호가 그대로 보이고,
+    // 공백·점 구분자로 써도 빠져나가므로 6자리+7자리 형태를 전부 가립니다.
+    .replace(/\d{6}(?:\s*[-._/·•:]\s*|\s+)\d{7}/g, '[가림]')
+    .replace(/\b\d{13}\b/g, '[가림]')
     .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[가림]')
-    .replace(/[A-Za-z0-9._%+-]+\s*(골뱅이|@)\s*[A-Za-z0-9.-]+\s*(닷|점|\.)\s*(com|net|kr|org|io|me)\b/gi, '[가림]')
-    .replace(/\(\+82\)\s*1[016789][-. ]?\d{3,4}[-. ]?\d{4}|\(?0\d{1,2}\)\s*\d{3,4}[-. ]?\d{4}/g, '[가림]')
-    .replace(/(?:\+82|0082)[-. ]?1[016789][-. ]?\d{3,4}[-. ]?\d{4}/g, '[가림]')
-    .replace(/01[016789][-. ]?\d{3,4}[-. ]?\d{4}/g, '[가림]')
-    .replace(/(?:02|0[3-9]\d)[-. ]\d{3,4}[-. ]\d{4}/g, '[가림]')
-    .replace(/\d{4}[-. ]\d{4}[-. ]\d{4}[-. ]\d{4}/g, '[가림]')
+    .replace(/[A-Za-z0-9._%+-]+\s*(?:골뱅이|@|\(at\)|\[at\]|\{at\})\s*[A-Za-z0-9.-]+\s*(?:닷|점|\.|\(dot\)|\[dot\]|\{dot\})\s*(com|net|kr|org|io|me)\b/gi, '[가림]')
+    .replace(/\b[A-Za-z0-9._%+-]+\s+at\s+[A-Za-z0-9-]+\s+dot\s+(com|net|kr|org|io|me)\b/gi, '[가림]')
+    .replace(/\(\+82\)\s*1[016789][-. /_·•:;,~|★☆#*+=]?\d{3,4}[-. /_·•:;,~|★☆#*+=]?\d{4}|\(?0\d{1,2}\)\s*\d{3,4}[-. /_·•:;,~|★☆#*+=]?\d{4}/g, '[가림]')
+    .replace(/(?:\+82|0082)[-. /_·•:;,~|★☆#*+=]?1[016789][-. /_·•:;,~|★☆#*+=]?\d{3,4}[-. /_·•:;,~|★☆#*+=]?\d{4}/g, '[가림]')
+    .replace(/01[016789][-. /_·•:;,~|★☆#*+=]?\d{3,4}[-. /_·•:;,~|★☆#*+=]?\d{4}/g, '[가림]')
+    .replace(/(?:02|0[3-9]\d)[-. /_·•:;,~|★☆#*+=]\d{3,4}[-. /_·•:;,~|★☆#*+=]\d{4}/g, '[가림]')
+    .replace(/\d{4}[-. /_·•:;,~|★☆#*+=]\d{4}[-. /_·•:;,~|★☆#*+=]\d{4}[-. /_·•:;,~|★☆#*+=]\d{4}/g, '[가림]')
+    // 구분자 없는 카드번호(16자리)와 유선전화(서울 02·지역번호로
+    // 시작하는 9~11자리)도 가립니다. 날짜·시간·가격은 그대로 둡니다.
+    .replace(/\b\d{16}\b/g, '[가림]')
+    .replace(/\b(?:02\d{7,8}|0[3-9]\d\d{7,8})\b/g, '[가림]')
     .replace(/\d{2,6}-\d{2,6}-\d{4,}(-\d{2,6})*/g, '[가림]');
+  }
   const communityCleanRow = row => {
     if (!row || typeof row !== 'object') return row;
     ['title', 'body', 'author_name', 'work_title', 'actor_name', 'detail', 'name', 'description', 'owner_name', 'nickname'].forEach(key => {
@@ -10624,29 +11031,55 @@
     const linked = escaped.replace(/https:\/\/[^\s<]+/g, url => {
       const clean = url.replace(/[.,!?)\]]+$/, '');
       const tail = url.slice(clean.length);
-      const host = clean.slice('https://'.length).split(/[/?#]/)[0];
-      if (!host.includes('.') || host.includes('@')
-          || clean.includes('&quot;') || clean.includes('&#39;')) return url;
-      return `<a href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${tail}`;
+      if (clean.includes('&quot;') || clean.includes('&#39;')
+          || clean.includes('&lt;') || clean.includes('&gt;')) return url;
+      // 다른 외부 링크와 같은 검증(자격 증명·로컬/사설 주소 차단)을 거치고,
+      // href에는 검증된 주소만 넣습니다. 쿼리의 &는 이스케이프를 풀어 검사합니다.
+      const safe = safeExternalUrl(clean.replace(/&amp;/g, '&'));
+      if (!safe) return url;
+      return `<a href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${clean}</a>${tail}`;
     });
     return linked.replace(/\n/g, '<br>');
   }
   const communityLinkCount = text => (String(text || '').match(/https?:\/\//gi) || []).length;
   const communityHasPersonalPattern = text => {
-    const t = String(text || '');
-    return /01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)
-      || /\(\+82\)\s*1[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)
-      || /\(?0\d{1,2}\)\s*\d{3,4}[-\s.]?\d{4}/.test(t)
-      || /(?:\+82|0082)[-\s.]?1[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)
-      || /\b\d{6}\s*-\s*[1-4]\d{6}\b/.test(t)
-      || /\b\d{6}[1-4]\d{6}\b/.test(t)
+    const t = normalizeMaskChars(text);
+    return /(?:[공영일이삼사오육칠팔구][\s.-]?){10}[공영일이삼사오육칠팔구]|(?:공|영)[\s.-]?일[\s.-]?(?:공|영|일|육|칠|팔|구)(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){7,8}|(?:공|영)[\s.-]?이(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){7,8}|(?:010|011|016|017|018|019|02)[\s.-]?(?:[0-9]{3,4}[\s.-]?)?(?:[공영일이삼사오육칠팔구][\s.-]?){3,4}(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){0,4}/.test(t)
+      || /01[016789][-\s./_·•:;,~|★☆#*+=]?\d{3,4}[-\s./_·•:;,~|★☆#*+=]?\d{4}/.test(t)
+      || /\(\+82\)\s*1[016789][-\s./_·•:;,~|★☆#*+=]?\d{3,4}[-\s./_·•:;,~|★☆#*+=]?\d{4}/.test(t)
+      || /\(?0\d{1,2}\)\s*\d{3,4}[-\s./_·•:;,~|★☆#*+=]?\d{4}/.test(t)
+      || /(?:\+82|0082)[-\s./_·•:;,~|★☆#*+=]?1[016789][-\s./_·•:;,~|★☆#*+=]?\d{3,4}[-\s./_·•:;,~|★☆#*+=]?\d{4}/.test(t)
+      || /\b\d{6}(?:\s*[-._/·•:]\s*|\s+)\d{7}\b/.test(t)
+      || /\b\d{13}\b/.test(t)
       || /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)
-      || /[A-Za-z0-9._%+-]+\s*(골뱅이|@)\s*[A-Za-z0-9.-]+\s*(닷|점|\.)\s*(com|net|kr|org|io|me)\b/i.test(t)
-      || /(?:02|0[3-9]\d)[-. ]\d{3,4}[-. ]\d{4}/.test(t)
-      || /\d{4}[-. ]\d{4}[-. ]\d{4}[-. ]\d{4}/.test(t)
+      || /[A-Za-z0-9._%+-]+\s*(?:골뱅이|@|\(at\)|\[at\]|\{at\})\s*[A-Za-z0-9.-]+\s*(?:닷|점|\.|\(dot\)|\[dot\]|\{dot\})\s*(com|net|kr|org|io|me)\b/i.test(t)
+      || /\b[A-Za-z0-9._%+-]+\s+at\s+[A-Za-z0-9-]+\s+dot\s+(com|net|kr|org|io|me)\b/i.test(t)
+      || /(?:02|0[3-9]\d)[-. /_·•:;,~|★☆#*+=]\d{3,4}[-. /_·•:;,~|★☆#*+=]\d{4}/.test(t)
+      || /\d{4}[-. /_·•:;,~|★☆#*+=]\d{4}[-. /_·•:;,~|★☆#*+=]\d{4}[-. /_·•:;,~|★☆#*+=]\d{4}/.test(t)
       || /\b\d{2,6}-\d{2,6}-\d{4,}\b/.test(t)
-      || /(카카오톡|카톡)\s*(아이디|id|오픈채팅)/i.test(t)
-      || /open\.kakao\.com/i.test(t);
+      || /(?:카카오톡|카톡)\s*(?:아이디|id)\s*(?:는|은|이|가|:|=)?\s*[A-Za-z0-9][A-Za-z0-9._-]{2,}/i.test(t)
+      || /\b\d{16}\b/.test(t)
+      || /\b(?:02\d{7,8}|0[3-9]\d\d{7,8})\b/.test(t)
+      || /(?:open|pf)\.kakao\.com/i.test(t)
+      || /((?:네이버\s*밴드|밴드|band)\s*(?:아이디|id|계정)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9._]{3,30}/i.test(t)
+      || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?band\.us\//i.test(t)
+      || /(비밀번호|패스워드|비번|암호|password)\s*(는|은|이|가|:|=)\s*["']?[A-Za-z0-9!@#$%^&*._~+-]{6,}/i.test(t)
+      || /(인증번호|인증\s*코드|otp)\s*(는|은|이|가|:|=)?\s*\d{4,8}\b/i.test(t)
+      || /(여권\s*번호|운전면허\s*번호|면허\s*번호|학번|사번)\s*(는|은|이|가|:|=)?\s*[A-Za-z0-9-]{6,}/i.test(t)
+      || /\bBearer\s+\S+/i.test(t)
+      || /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/.test(t)
+      || /\b(?:sb_secret|ghp|github_pat)_[A-Za-z0-9_-]{8,}\b|\bsk-[A-Za-z0-9_-]{16,}\b/.test(t)
+      || /(?<!\d)(?:0[-\s★☆#*+=.]?1[-\s★☆#*+=.]?[016789]|01[016789]|0[-\s★☆#*+=.]?2|0[-\s★☆#*+=.]?[3-9][-\s★☆#*+=.]?\d)(?:[-\s★☆#*+=./_·•:;,~|]?\d){7,8}/.test(t)
+      || /((?:인스타그램|인스타|instagram|insta)\s*(?:아이디|id|계정)?\s*(?:는|은|이|가|:|=|@)?\s*@?)(?![A-Za-z0-9._]*\.(?:com|me|net|gg)(?![A-Za-z0-9]))[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
+      || /((?:텔레그램|telegram|디스코드|discord)\s*(?:아이디|id|계정)?\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
+      || /((?:라인|line)\s*(?:아이디|id|계정)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9._]{3,30}/i.test(t)
+      || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:t\.me|telegram\.me|discord\.gg|discord\.com\/invite|line\.me|wa\.me|chat\.whatsapp\.com)\//i.test(t)
+      || /((?:트위터|틱톡|유튜브|페이스북|스레드)\s*(?:아이디|id|계정|채널)?\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
+      || /((?<![A-Za-z])(?:twitter|tiktok|youtube|facebook|threads|[Xx])\s*(?:아이디|id|계정|채널)\s*(?:는|은|이|가|:|=|@)?\s*@?)[A-Za-z0-9][A-Za-z0-9._]{2,29}/i.test(t)
+      || /(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:www\.)?(?:facebook\.com\/profile\.php\?id=\d+|instagram\.com\/(?!p\/|reel\/|reels\/|stories\/|explore\/|accounts\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:x|twitter)\.com\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|tiktok\.com\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:vm|vt)\.tiktok\.com\/[A-Za-z0-9]{4,}|youtube\.com\/(?:@|c\/|channel\/|user\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|facebook\.com\/(?!watch|groups\/|events\/|share\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|threads\.net\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29})/i.test(t)
+      || /(^|\s)@[A-Za-z0-9._]{3,30}\b/.test(t)
+      || /\b\d{2,3}[가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주아바사자배하허호]\s?\d{4}\b/.test(t)
+      || /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i.test(t);
   };
   function communityErrorText(error) {
     const msg = String(error?.message || '');
@@ -13359,6 +13792,7 @@ ${parts}
     $$('[data-admin-delete-actor]', root).forEach(btn => btn.addEventListener('click', () => {
       const actor = customActors().find(a => a.id === btn.dataset.adminDeleteActor);
       if (!confirm(`${actor?.name || '이 배우'} 등록 신청을 삭제할까요?`)) return;
+      dropActorPageStyles([btn.dataset.adminDeleteActor]);
       if (dbLoggedIn() && isDbId(btn.dataset.adminDeleteActor)) dbPush(DB.deleteApplication(btn.dataset.adminDeleteActor));
       dbActorsCache = dbActorsCache.filter(a => a.id !== btn.dataset.adminDeleteActor);
       if (saveCustomActors(customActors().filter(a => a.id !== btn.dataset.adminDeleteActor))) {
@@ -13593,7 +14027,13 @@ ${parts}
   let socialRenderToken = 0;
 
   const socialClean = value => String(value ?? '')
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '');
+    .replace(/[\u0000-\u001F\u007F-\u009F\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g, '');
+  // 다른 회원에게 보이는 이름(친구 목록·지원자 이름·채팅 머리글)은
+  // 닉네임에 전화번호·이메일·계좌 패턴을 넣어 둔 기존 회원 때문에
+  // 표시 단계에서도 커뮤니티와 같은 기준으로 가립니다. 채팅·지원
+  // 메시지 본문은 두 사람 사이의 사적 공유라 그대로 둡니다.
+  const socialDisplayName = value =>
+    communityCleanText(socialClean(value)).trim() || '씬업 멤버';
   const socialMemberLabel = type => MEMBER_TYPES[type] || '일반 회원';
   function socialErrorText(error) {
     const msg = String(error?.message || '');
@@ -13619,7 +14059,7 @@ ${parts}
       if (error) { socialState.friendsUnavailable = true; return false; }
       socialState.friendsUnavailable = false;
       socialState.friendsLoaded = true;
-      socialState.friends = (data || []).map(r => ({...r, nickname:socialClean(r.nickname)}));
+      socialState.friends = (data || []).map(r => ({...r, nickname:socialDisplayName(r.nickname)}));
       return true;
     } catch { socialState.friendsUnavailable = true; return false; }
   }
@@ -13789,7 +14229,7 @@ ${parts}
   async function openChat(friendId, name) {
     socialState.chatFor = dbUserId();
     socialState.chatWith = friendId;
-    socialState.chatName = name || '씬업 멤버';
+    socialState.chatName = socialDisplayName(name);
     socialState.messages = [];
     paintChat();
     await loadMessages();
@@ -14088,14 +14528,15 @@ ${parts}
       if (error) { area.innerHTML = socialUnavailableHTML('지원자'); return; }
       const rows = data || [];
       area.innerHTML = rows.length ? `<h4 class="social-subhead">지원자 ${rows.length}명</h4>`
-        + rows.map(a => `<div class="list-item social-applicant-item">
-            <div class="list-main"><span class="avatar-dot">${esc((a.applicant_name || '?').slice(0,1))}</span>
-            <div><h3>${esc(socialClean(a.applicant_name))}</h3>
+        + rows.map(a => { const applicantName = socialDisplayName(a.applicant_name);
+            return `<div class="list-item social-applicant-item">
+            <div class="list-main"><span class="avatar-dot">${esc(applicantName.slice(0,1))}</span>
+            <div><h3>${esc(applicantName)}</h3>
             <p>${esc(communityRelativeTime(a.created_at))} 지원</p>
             ${a.message ? `<p class="casting-apply-message">${esc(socialClean(a.message)).replace(/\n/g, '<br>')}</p>` : ''}</div></div>
             <span class="list-actions"><button type="button" class="btn btn-small btn-purple"
-              data-chat-open="${esc(a.applicant_id)}" data-chat-name="${esc(socialClean(a.applicant_name))}">메시지 보내기</button></span>
-          </div>`).join('')
+              data-chat-open="${esc(a.applicant_id)}" data-chat-name="${esc(applicantName)}">메시지 보내기</button></span>
+          </div>`; }).join('')
         : '<p class="panel-note">아직 지원자가 없어요.</p>';
       $$('[data-chat-open]', area).forEach(btn =>
         btn.addEventListener('click', () => openChat(btn.dataset.chatOpen, btn.dataset.chatName)));
@@ -14911,6 +15352,14 @@ ${parts}
     $('#accountNickname')?.addEventListener('blur', async e => {
       const nickname = cleanNickname(e.target.value);
       if (nickname.length < 2 || nicknameKey(nickname) === nicknameKey(account.nickname)) return;
+      if (nicknameHasPersonalInfo(nickname)) {
+        setFieldError('accountNickname', NICKNAME_PERSONAL_MESSAGE);
+        return;
+      }
+      if (nicknameIsReserved(nickname)) {
+        setFieldError('accountNickname', NICKNAME_RESERVED_MESSAGE);
+        return;
+      }
       if (await checkNicknameAvailable(nickname) === false
           && cleanNickname(e.target.value) === nickname) {
         setFieldError('accountNickname', NICKNAME_TAKEN_MESSAGE);
@@ -14919,7 +15368,7 @@ ${parts}
     $('#accountForm').addEventListener('submit', async e => {
       e.preventDefault();
       const err = $('#accountError'); err.textContent = '';
-      const name = $('#accountName').value.trim();
+      const name = cleanNickname($('#accountName').value);
       const nickname = cleanNickname($('#accountNickname').value);
       const birthdate = $('#accountBirthdate').value;
       const phone = formatPhone($('#accountPhone').value);
@@ -14930,6 +15379,10 @@ ${parts}
       valid = setFieldError('accountNickname',
         !nickname ? '닉네임을 입력해주세요.'
         : nickname.length < 2 ? '닉네임은 2자 이상 입력해주세요.'
+        : nicknameKey(nickname) !== nicknameKey(account.nickname)
+            && nicknameHasPersonalInfo(nickname) ? NICKNAME_PERSONAL_MESSAGE
+        : nicknameKey(nickname) !== nicknameKey(account.nickname)
+            && nicknameIsReserved(nickname) ? NICKNAME_RESERVED_MESSAGE
         : !dbLoggedIn() && Object.entries(latestForCheck).some(([email,a]) => email !== user.email && nicknameKey(a.nickname || a.name) === nicknameKey(nickname)) ? NICKNAME_TAKEN_MESSAGE
         : '') && valid;
       valid = setFieldError('accountBirthdate', birthdate ? birthdateError(birthdate) : '') && valid;
@@ -16485,6 +16938,18 @@ ${parts}
         actorId: c.actorId || '', name: c.name, role: (c.role || '').trim(),
         image: c.image || '', actorInfo: c.actorInfo || ''
       })).filter(c => c.name);
+      // 공개 칸에 전화번호·이메일·계좌로 보이는 내용이 있으면, 공개
+      // 화면에서는 자동으로 가려진다는 것을 등록 전에 알려줍니다.
+      // 담당자 연락처 칸은 공개되지 않으므로 검사에서 제외합니다.
+      const publicShowText = [title, val('#upSubtitle'), venue, val('#upDesc'), long,
+        val('#upSchedule'), val('#upNotices'), companyName,
+        bookingEnabled ? val('#upBookingNote') : '',
+        ...Object.values(credits), ...prices.map(p => p.grade),
+        ...cast.flatMap(c => [c.name, c.role, c.actorInfo]),
+        ...dailyCasting.flatMap(d => d.cast.flatMap(c => [c.name, c.role]))
+      ].join(' ');
+      if (communityHasPersonalPattern(publicShowText)
+          && !confirm('공연 소개·공지 같은 공개 칸에 전화번호·이메일·계좌로 보이는 내용이 있어요. 공개 화면에서는 자동으로 가려져서 올라갑니다. 담당자 연락처는 공개되지 않는 칸에 적어주세요. 그래도 등록할까요?')) return;
       form.dataset.submitting = '1';
       const btn = $('#upSubmitBtn'); btn.disabled = true; btn.textContent = '등록 중…';
       try {
@@ -17100,10 +17565,27 @@ ${parts}
           return m ? [m[1], m[1]] : null; })();
     if (schoolHit && /출신|나온|졸업|학교|배우|찾아/.test(q)) {
       const [alias, full] = schoolHit;
+      const g = /여배우|여자|여성/.test(q) ? 'female' : /남배우|남자|남성/.test(q) ? 'male' : '';
+      const decade = q.match(/(\d)0대/);
       const list = allActors().filter(a =>
-        (a.education || '').includes(full) || (a.school || '').includes(full) || (a.school || '').includes(alias));
-      if (list.length) return reply(`${full} 출신 배우 ${list.length}명을 찾았어요.`,
-        list.slice(0,8).map(a => aiActorCard(a, a.education || a.school || '')));
+        ((a.education || '').includes(full) || (a.school || '').includes(full) || (a.school || '').includes(alias))
+        && (!g || a.gender === g)
+        && (!decade || (aiActorAge(a) != null
+          && aiActorAge(a) >= Number(decade[1]) * 10
+          && aiActorAge(a) <= Number(decade[1]) * 10 + 9)));
+      if (list.length) {
+        // 학교 조건을 저장해 "같은 조건 다른 사람" 후속이 전체 배우로 풀리지 않게 합니다.
+        aiContext.lastCasting = {gender: g,
+          ageMin: decade ? Number(decade[1]) * 10 : null,
+          ageMax: decade ? Number(decade[1]) * 10 + 9 : null,
+          ageLabel: decade ? `${decade[1]}0대` : '',
+          heightTall: false, heightShort: false, field: '',
+          skill: `${full} 출신`, hair: ''};
+        aiContext.castingMode = true;
+        aiContext.castingShownKey = '';
+        return reply(`${full} 출신 ${[decade ? `${decade[1]}0대` : '', g === 'female' ? '여자' : g === 'male' ? '남자' : ''].filter(Boolean).join(' ')}${g || decade ? ' ' : ''}배우 ${list.length}명을 찾았어요.`,
+          list.slice(0,8).map(a => aiActorCard(a, a.education || a.school || '')));
+      }
       return reply(`${full} 출신으로 등록된 배우가 아직 없어요. 다른 학교로 물어보거나, "대학생 배우 보여줘"처럼 찾아보세요.`, []);
     }
 
@@ -19014,7 +19496,7 @@ ${parts}
       [/후기|(?<!프)리뷰/, '후기는 본 작품 상세나 마이페이지 관람 기록에서 남길 수 있어요. 로그인해야 하고, 후기를 남기면 포인트도 쌓여요.'],
       [/로그아웃/, '로그아웃은 오른쪽 위 내 계정 메뉴에서 할 수 있어요. 로그아웃해도 찜·관람 기록은 계정에 그대로 남아 있어요.'],
       [/탈퇴|계정\s*삭제/, '회원 탈퇴는 마이페이지 내 정보 수정 쪽에서 할 수 있어요. 탈퇴하면 찜·관람 기록·포인트가 사라지니 한 번 더 생각해보고 진행해줘요. 막히면 문의하기로 남겨주세요.'],
-      [/알림.*(끄|꺼|차단|안\s*받)|알림\s*설정/, '알림 설정은 마이페이지 내 정보 수정에서 바꿀 수 있어요. 끄고 싶은 알림만 골라서 조정하면 돼요.'],
+      [/알림.*(끄|꺼|끌|켜|켤|차단|안\s*받)|알림\s*설정/, '알림 설정은 마이페이지 내 정보 수정에서 바꿀 수 있어요. 끄고 싶은 알림만 골라서 조정하면 돼요.'],
       [/비밀번호.*(바꾸|변경|잊|찾기|재설정)/, '비밀번호 변경은 마이페이지 내 정보 수정에서 할 수 있어요. 로그인이 안 되면 로그인 화면의 비밀번호 찾기 흐름을 이용해줘요.'],
       [/프로필\s*(사진|이미지).*(바꾸|바꿀|변경|수정|올리|어떻게)/, '프로필 사진은 마이페이지 내 정보 수정에서 바꿀 수 있어요. 닉네임이랑 관심 분야도 거기서 같이 바꿀 수 있어요.'],
       [/닉네임.{0,10}(바꾸|바꿀|변경|수정|어떻게)/, '닉네임은 마이페이지 내 정보 수정에서 바꿀 수 있어요. 프로필 사진이랑 관심 분야도 거기서 같이 바꿀 수 있어요.'],
@@ -19022,7 +19504,7 @@ ${parts}
       [/조공|배우.{0,10}선물|선물.{0,10}(전달|줘도|줄\s*수|보내)/, '배우에게 선물이나 편지를 전할 수 있는지는 작품과 제작사마다 달라요. 씬업에는 선물 전달 방법이 등록돼 있지 않으니 예매처·제작사 공지를 확인해줘요. 퇴근길에서 직접 건네는 건 배우 일정과 안전 때문에 제한되는 경우가 많아요.'],
       [/암표|양도.{0,10}(사도|조심|안전|괜찮|믿)/, '암표나 개인 양도 거래는 사기와 입장 거절 위험이 있어요. 공식 예매처의 취소표나 양도 제도를 이용하는 게 안전하고, 개인 거래를 한다면 예매 내역과 본인 확인 방법을 꼭 확인해줘요.'],
       [/(동아리|그룹|모임).{0,10}(만들|개설|가입|어떻게|있어)/, '씬업 커뮤니티의 "그룹 · 동아리" 탭에서 동아리를 만들 수 있어요. 상단 Community로 들어가 그룹 탭에서 "＋ 그룹 만들기"를 누르면 돼요. 공개 그룹은 누구나 읽을 수 있고, 글은 멤버만 남길 수 있어요. 만들려면 로그인이 필요해요.'],
-      [/신고(어떻게|할|해|하고|방법|버튼|\s|\?|$)|욕설.{0,10}(댓글|글|봤|신고)|스팸.{0,10}(글|댓글|신고)/, '부적절한 글·댓글은 해당 글의 신고하기 버튼으로 신고할 수 있어요. 신고 사유를 골라 보내면 운영자가 확인하고 필요하면 숨김 처리해요. 신고하려면 로그인이 필요하고, 신고한 사실은 작성자에게 알려지지 않아요.'],
+      [/신고(?:은|는|이|가)?\s*(?:어떻게|할|해|하고|방법|버튼)|신고(?:\s|\?|$)|욕설.{0,10}(댓글|글|봤|신고)|스팸.{0,10}(글|댓글|신고)/, '부적절한 글·댓글은 해당 글의 신고하기 버튼으로 신고할 수 있어요. 신고 사유를 골라 보내면 운영자가 확인하고 필요하면 숨김 처리해요. 신고하려면 로그인이 필요하고, 신고한 사실은 작성자에게 알려지지 않아요.'],
       [/차단(어떻게|할|해|하고|방법|\s|\?|$)/, '특정 회원을 차단하는 기능은 아직 없어요. 부적절한 글·댓글은 신고하기 버튼으로 신고하면 운영자가 확인해요. 친구 채팅이 불편하면 마이페이지 친구 목록에서 "친구 끊기"를 누를 수 있어요.'],
       [/주차/, '주차 가능 여부와 요금은 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 작품 상세의 공연장을 확인하고, 공연장 안내나 예매처 공지를 봐줘요. 대중교통이 편한 공연장도 많아요.'],
       [/휠체어|장애인|배리어프리|접근성/, '휠체어석과 접근성 안내는 공연장·작품마다 달라서 예매처 공지에서 확인해야 정확해요. 씬업에 따로 등록된 정보는 아직 없어요. 필요한 좌석이 있으면 예매처에 먼저 문의하는 게 안전해요.'],
@@ -19229,7 +19711,8 @@ ${parts}
           + '생각 많이 안 해도 되는, 가볍게 웃을 수 있는 작품으로 골라봤어요.',
         cards: lightPicks('comedy'), chips: ['더 보여줘', '울고 싶어']};
     }
-    if (/시험\s*(끝|끝났|끝남)|합격|월급|보너스|승진|취업\s*(했|성공)|졸업했/.test(q)) {
+    if (/시험\s*(끝|끝났|끝남)|합격|월급|보너스|승진|취업\s*(했|성공)|졸업했/.test(q)
+        && !/(합격자|발표|통보|지원자)/.test(q)) {
       return {text: '수고 많았어요. 그 기분으로 공연 한 편 보는 것도 좋겠네요. 가볍게 웃고 나올 수 있는 걸로 골라봤어요.',
         cards: lightPicks('comedy'), chips: ['더 보여줘', '데이트할 때 볼 거']};
     }
@@ -19332,6 +19815,13 @@ ${parts}
     if (cards.length > 3) {
       aiContext.pendingCards = cards.slice(3);
       cards = cards.slice(0, 3);
+      // 실제로 보여준 3개만 순서 맥락으로 남깁니다 ("마지막 거"가
+      // 아직 안 보여준 네 번째 카드로 새지 않게).
+      const shownHtml = cards.join('');
+      const shownWorks = [...shownHtml.matchAll(/data-ai-work="([^"]+)"/g)].map(m => m[1]);
+      const shownActors = [...shownHtml.matchAll(/data-ai-actor="([^"]+)"/g)].map(m => m[1]);
+      if (shownWorks.length) aiContext.workIds = shownWorks;
+      if (shownActors.length) aiContext.actorIds = shownActors;
       if (!/더 볼까요|더 보여/.test(text)) {
         text += /^[A-Za-z'"]/.test(text) && !/[가-힣]{4,}/.test(text.slice(0, 40))
           ? ' Here are the first three. Want more?'
@@ -19510,6 +20000,7 @@ ${parts}
     const ordinalMap = {'첫': 0, '1': 0, '두': 1, '2': 1, '세': 2, '3': 2, '네': 3, '4': 3, '다섯': 4, '5': 4};
     const ordinalMatch = q.match(/(첫|두|세|네|다섯|\d)\s*(?:번째|째|번)/);
     const isLast = /마지막\s*(거|작품|공연|배우)/.test(q);
+    const isFirst = /^(처음|맨\s*처음|첫)\s*(거|작품|공연|배우)/.test(q);
     const actorPronoun = /그\s*배우|그분|그\s*사람|방금\s*배우|아까\s*배우/.test(q);
     const workPronoun = /그\s*작품|그\s*공연|그\s*뮤지컬|그\s*연극|그\s*영화|그거|그것|방금\s*거|아까\s*거/.test(q)
       && !/그거\s*말고|그것\s*말고/.test(q);
@@ -19524,15 +20015,15 @@ ${parts}
       && !/가장|제일|평균|통계|몇\s*(명|개|편)|너|전체/.test(q)
       && !/추천|공연\s*보여|작품\s*보여|배우\s*보여/.test(q)
       && (hasContext || /얼마|어디서|몇\s*살|소속사/.test(q));
-    if (!ordinalMatch && !isLast && !actorPronoun && !workPronoun && !bareAspect) return null;
+    if (!ordinalMatch && !isLast && !isFirst && !actorPronoun && !workPronoun && !bareAspect) return null;
     const clarify = kind => ({text: kind === 'actor'
       ? '어느 배우를 말하는 건지 아직 모르겠어요. 배우 이름을 말해주거나, 배우를 먼저 찾아본 뒤에 "그 배우"라고 해줘요.'
       : '어느 작품을 말하는 건지 아직 모르겠어요. 작품 이름을 말해주거나, 먼저 추천을 받아본 뒤에 "첫 번째 거"처럼 말해줘요.',
       cards: [], chips: kind === 'actor' ? ['인기 배우 보여줘'] : ['이번 주말 공연', '내 취향 추천해줘']});
     // 배우 참조
-    if (actorPronoun || (ordinalMatch && /배우/.test(q)) || (bareAspect && /몇\s*살|나이|소속|학교|학력|데뷔|필모|키|신체/.test(q) && contextActors.length)) {
+    if (actorPronoun || ((ordinalMatch || isFirst || isLast) && /배우/.test(q)) || (bareAspect && /몇\s*살|나이|소속|학교|학력|데뷔|필모|키|신체/.test(q) && contextActors.length)) {
       const idx = ordinalMatch ? (ordinalMap[ordinalMatch[1]] ?? 0) : 0;
-      const actor = ordinalMatch ? contextActors[idx] : focusActor;
+      const actor = isLast ? contextActors[contextActors.length - 1] : (ordinalMatch || isFirst) ? contextActors[idx] : focusActor;
       if (!actor) return clarify('actor');
       if (/비슷한/.test(q)) return aiCastingAnswer(`${actor.name}랑 비슷한 배우 추천해줘`, aiNorm(`${actor.name}랑 비슷한 배우 추천해줘`));
       if (/필모|출연작|작품\s*목록/.test(q)) {
@@ -19548,7 +20039,7 @@ ${parts}
     }
     // 작품 참조
     const idx = isLast ? contextWorks.length - 1 : ordinalMatch ? (ordinalMap[ordinalMatch[1]] ?? 0) : 0;
-    const work = (ordinalMatch || isLast) ? contextWorks[idx] : focusWork;
+    const work = (ordinalMatch || isLast || isFirst) ? contextWorks[idx] : focusWork;
     if (!work) return clarify('work');
     if (/예매/.test(q) && /어떻게|방법|어디|할래|하고/.test(q)) {
       return {text: `'${work.title}' 카드를 누르면 상세에서 기간·가격·캐스팅을 볼 수 있고, 예매 버튼으로 외부 예매처로 이동해요. 실시간 잔여석은 예매처에서 확인하는 게 정확해요.`,
@@ -20635,8 +21126,8 @@ ${parts}
         label = '밤 회차가 있는 공연';
         list = withSchedule.filter(w => /19시|20시|19:|20:|7시\s*30분|7시30분|8시/.test(extraOf(w).schedule));
       } else {
-        label = '조조·아침 회차';
-        list = withSchedule.filter(w => /오전\s*(9|10|11)시|9시|10시|11시/.test(extraOf(w).schedule));
+        label = '조조·아침 공연';
+        list = withSchedule.filter(w => /오전\s*(9|10|11)시|(?<!\d)(9|10|11)시|(?<!\d)(9|10|11):/.test(extraOf(w).schedule));
       }
       if (list.length) {
         return {text: `${label} ${list.length}개를 찾았어요. 정확한 회차는 작품 상세에서 확인해줘요.`,
@@ -21569,14 +22060,37 @@ ${parts}
         cards: list.slice(0, 6).map(a => aiActorCard(a, a.role || '')), chips: ['인기 배우 보여줘']};
     }
     // 외국 배우 (국적 미등록, 해외 출생지 등록 배우만)
-    if (/외국\s*(인\s*)?배우|해외\s*배우/.test(q)) {
+    // "외국인 여자 배우"를 여자경 배우로 오인하던 것 수정. 성별·나이대·분야를
+    // 함께 좁히고 조건을 저장해 "같은 조건 다른 사람" 후속이 이어지게 합니다.
+    if (!/(역할|소재|줄거리)/.test(q)
+        && (/외국\s*(인\s*)?배우|해외\s*배우/.test(q)
+          || /(외국인|외국\s*출신|해외\s*출신)/.test(q) && /배우/.test(q))) {
+      const fGender = /여배우|여자|여성/.test(q) ? 'female'
+        : /남배우|남자|남성/.test(q) ? 'male' : '';
+      const fDecade = q.match(/(\d)0대\s*(초반|중반|후반)?/);
+      const fAgeMin = fDecade ? Number(fDecade[1]) * 10
+        + (fDecade[2] === '중반' ? 4 : fDecade[2] === '후반' ? 7 : 0) : null;
+      const fAgeMax = fDecade ? Number(fDecade[1]) * 10
+        + (fDecade[2] === '초반' ? 3 : fDecade[2] === '중반' ? 6 : 9) : null;
+      const fAgeLabel = fDecade ? `${Number(fDecade[1]) * 10}대${fDecade[2] ? ' ' + fDecade[2] : ''}` : '';
+      const fField = /뮤지컬\s*배우/.test(q) ? '뮤지컬' : /연극\s*배우/.test(q) ? '연극'
+        : /영화\s*배우/.test(q) ? '영화' : /드라마\s*배우/.test(q) ? '드라마' : '';
+      const fLabel = [fAgeLabel, fGender === 'female' ? '여자' : fGender === 'male' ? '남자' : '', fField]
+        .filter(Boolean).join(' ');
       const foreign = allActors().filter(a =>
-        /미국|이탈리아|일본|중국|캐나다|호주|영국|프랑스|독일|러시아|베트남|태국|필리핀|몽골|뉴질랜드|스페인/.test(a.birth || ''));
+        /미국|이탈리아|일본|중국|캐나다|호주|영국|프랑스|독일|러시아|베트남|태국|필리핀|몽골|뉴질랜드|스페인|대만|인도|브라질|우크라이나|우즈베키스탄|카자흐스탄/.test(a.birth || '')
+        && (!fGender || a.gender === fGender)
+        && (fAgeMin == null || (aiActorAge(a) != null && aiActorAge(a) >= fAgeMin && aiActorAge(a) <= fAgeMax))
+        && (!fField || String(a.role || '').includes(fField)))
+        .sort((x, y) => (y.works || []).length - (x.works || []).length);
+      aiContext.lastCasting = {gender: fGender, ageMin: fAgeMin, ageMax: fAgeMax,
+        ageLabel: fAgeLabel, field: fField, foreign: true, hair: ''};
+      aiContext.castingMode = true;
       return {text: foreign.length
-        ? `배우 국적은 씬업에 따로 등록돼 있지 않아요. 출생지가 해외로 등록된 배우는 ${foreign.length}명이에요.`
-        : '배우 국적은 씬업에 따로 등록돼 있지 않고, 출생지가 해외로 등록된 배우도 아직 없어요.',
-        cards: foreign.slice(0, 6).map(a => aiActorCard(a, a.birth || '')),
-        chips: ['인기 배우 보여줘', '이번 주말 공연']};
+        ? `배우 국적은 씬업에 따로 등록돼 있지 않아요. 출생지가 해외로 등록된 ${fLabel ? fLabel + ' ' : ''}배우는 ${foreign.length}명이에요. 출생지 등록 기준이라 국적과는 다를 수 있어요.`
+        : `배우 국적은 씬업에 따로 등록돼 있지 않고, 출생지가 해외로 등록된 ${fLabel ? fLabel + ' ' : ''}배우도 아직 찾지 못했어요. 출생지가 비어 있는 배우는 제외하고 셌어요.`,
+        cards: foreign.slice(0, 3).map(a => aiActorCard(a, a.birth || '')),
+        chips: ['같은 조건 다른 사람 보여줘', '인기 배우 보여줘']};
     }
 
     // 날짜 + 최상급 (오늘/주말 공연 중 제일 싼·비싼·인기·평점 높은)
@@ -23617,7 +24131,8 @@ ${parts}
         chips: [`${target.title} 막공 언제야`, '곧 끝나는 공연']};
     }
     // 무서운 장면·수위 (공포 장르 추천으로 새지 않게)
-    if (/무서운\s*장면|잔인한\s*장면|선정|욕설|수위|폭력적인\s*장면|노출\s*장면/.test(q)) {
+    if (/무서운\s*장면|잔인한\s*장면|선정|욕설|수위|폭력적인\s*장면|노출\s*장면/.test(q)
+        && !/(댓글|게시글|커뮤니티)/.test(q)) {
       const target = work || null;
       return {text: target
         ? `'${target.title}'에 무서운 장면이나 수위가 어느 정도인지는 씬업에 따로 등록돼 있지 않아요.${target.grade ? ` 관람 등급은 ${target.grade}으로 등록돼 있어요.` : ''} 아이와 함께라면 등급을 먼저 보고, 자세한 안내는 예매처 공지에서 확인해줘요.`
@@ -25375,6 +25890,16 @@ ${parts}
       if (skill === '춤') return /무용|댄서/.test(a.role || '') || /춤|무용|안무|댄스/.test(desc);
       if (skill === '연기') return /연기력|연기파/.test(a.desc || '');
       if (skill === '가수') return /가수/.test(a.role || '') || /가수\s*(출신|겸)|싱어송라이터/.test(a.desc || '');
+      if (skill.endsWith(' 전공')) {
+        const major = skill.replace(/ 전공$/, '');
+        const edu = String(a.education || '');
+        if (major === '영화') return /(?<!연극)영화(?:학)?과|영화\s*전공/.test(edu);
+        if (major === '연극') return /연극(?!영화)(?:학)?과|연극\s*전공/.test(edu);
+        return new RegExp(`${major}(?:학)?과|${major}\\s*전공`).test(edu);
+      }
+      if (skill.endsWith(' 출신')) {
+        return String(a.education || '').includes(skill.replace(/ 출신$/, ''));
+      }
       if (skill.endsWith(' 사투리')) return aiDialectOk(skill.replace(/ 사투리$/, ''), a);
       const mention = {
         '아역': /아역/, '아이돌': /아이돌/,
@@ -26366,9 +26891,16 @@ ${parts}
           && (ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= ageMax)))
         .sort((a, b) => (b.works || []).length - (a.works || []).length);
       const condLabel = [decade ? `${decade[1]}0대` : '', genderLabel(g).trim()].filter(Boolean).join(' ');
+      // 전공 조건을 저장해 "같은 조건 다른 사람"·"더 어린 사람" 후속이 이어가게 합니다.
+      aiContext.lastCasting = {gender: g, ageMin, ageMax,
+        ageLabel: decade ? `${decade[1]}0대` : '',
+        heightTall: false, heightShort: false, field: '',
+        skill: `${major} 전공`, hair: ''};
+      aiContext.castingMode = true;
+      aiContext.castingShownKey = '';
       if (pool.length) return {text: `학력에 ${majorLabel}${/전공$/.test(majorLabel) ? '이' : '가'} 등록된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 학력이 등록된 배우 기준이에요.`,
         cards: pool.slice(0, 3).map(a => aiActorCard(a, a.education || '씬업 등록 배우')),
-        chips: ['인기 배우 보여줘', '이번 주말 공연']};
+        chips: ['같은 조건 다른 사람 보여줘', '인기 배우 보여줘']};
       return {text: `학력에 ${majorLabel}${/전공$/.test(majorLabel) ? '이' : '가'} 등록된 ${condLabel ? condLabel + ' ' : ''}배우는 씬업에서 찾지 못했어요. 학력이 등록된 배우 기준이라, 전공 정보가 비어 있는 배우는 제외하고 셌어요.`,
         cards: [], chips: ['인기 배우 보여줘']};
     }
@@ -27566,9 +28098,10 @@ function aiCurrentAnswer(raw, q) {
     const byWorks = (x, y) => (y.works || []).length - (x.works || []).length;
     const noteOf = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
       aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : ''].filter(Boolean).join(' · ');
-    const setCasting = () => {
+    const setCasting = (extra = {}) => {
       aiContext.lastCasting = {gender, ageMin, ageMax, ageLabel,
-        heightTall: false, heightShort: false, hair: ''};
+        heightTall: false, heightShort: false, hair: '', ...extra};
+      aiContext.castingMode = true;
     };
     const fallbackCards = () => allActors().filter(inCond).sort(byWorks)
       .slice(0, 3).map(a => aiActorCard(a, noteOf(a) || a.role || '씬업 등록 배우'));
@@ -27629,11 +28162,12 @@ function aiCurrentAnswer(raw, q) {
         return m ? m[1] : '';
       };
       const pool = allActors().filter(a => inCond(a) && bloodOf(a) === blood).sort(byWorks);
-      setCasting();
+      // 혈액형 조건을 저장해 "같은 조건 다른 사람" 후속이 전체 배우로 풀리지 않게 합니다.
+      setCasting({blood});
       if (pool.length) return {text: `혈액형이 ${blood}형으로 등록된 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요.`,
         cards: pool.slice(0, 3).map(a => aiActorCard(a,
           [noteOf(a), `${blood}형`].filter(Boolean).join(' · '))),
-        chips: ['더 어린 사람 보여줘', '인기 배우 보여줘']};
+        chips: ['같은 조건 다른 사람 보여줘', '인기 배우 보여줘']};
       return {text: `혈액형이 ${blood}형으로 등록된 ${condLabel ? condLabel + ' ' : ''}배우는 찾지 못했어요. 혈액형이 등록되지 않은 배우도 많아서, 조건을 넓혀서 말해줘도 돼요.`,
         cards: fallbackCards(), chips: ['인기 배우 보여줘']};
     }
@@ -27657,7 +28191,7 @@ function aiCurrentAnswer(raw, q) {
       if (!signAsk) return {text: '어떤 별자리 배우를 찾고 있어요? 사자자리, 물고기자리처럼 별자리 이름을 말해주면 생일이 등록된 배우 중에서 계산해서 찾아드릴게요.',
         cards: [], chips: ['사자자리 배우', '물고기자리 여자 배우']};
       const pool = allActors().filter(a => inCond(a) && signOf(a) === signAsk).sort(byWorks);
-      setCasting();
+      setCasting({sign: signAsk});
       if (pool.length) return {text: `생일 기준으로 ${signAsk}인 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 생일이 등록된 배우만 계산한 거예요.`,
         cards: pool.slice(0, 3).map(a => {
           const p = birthParts(a);
@@ -27674,7 +28208,7 @@ function aiCurrentAnswer(raw, q) {
         const p = birthParts(a);
         return inCond(a) && p && zodiacNames[(p[0] - 4) % 12] === zodiacAsk;
       }).sort(byWorks);
-      setCasting();
+      setCasting({zodiac: zodiacAsk});
       if (pool.length) return {text: `생년 기준으로 ${zodiacAsk}띠인 ${condLabel ? condLabel + ' ' : ''}배우가 ${pool.length}명 있어요. 생일이 등록된 배우만 계산한 거예요.`,
         cards: pool.slice(0, 3).map(a => aiActorCard(a,
           `${birthParts(a)[0]}년생 · ${zodiacAsk}띠`)),
@@ -28115,9 +28649,37 @@ function aiCurrentAnswer(raw, q) {
       return {text: '배우에게 바로 캐스팅 제안을 보내는 기능은 아직 없어요. 제작사라면 배우 모집 공고를 올려 지원을 받고, 지원한 배우와는 "지원자 보기"의 메시지 보내기로 대화할 수 있어요. 원하는 배우 조건을 말해주면 맞는 배우부터 찾아드릴게요.',
         cards: [], chips: ['20대 여자 배우 찾아줘', '배우 모집 공고 어떻게 올려?']};
     }
+    // 지원자 메모·평가 (2026-12-17 강화): "지원자 메모 남길 수 있어?"를
+    // 지원자 수 세기로 오인하던 것 수정. 메모 기능은 없다고 정직하게 안내.
+    if (/지원자.{0,14}(메모|평가|별점|태그|기록).{0,10}(남기|남길|달|쓰|할|붙이|매기|매길)|메모.{0,10}지원자/.test(q)) {
+      return {text: '지원자 한 명 한 명에게 메모나 평가를 남기는 기능은 아직 없어요. 제작사 전용 페이지(Producer)의 "지원자 보기"에서 프로필과 전한 한마디를 확인하고, 궁금한 점은 "메시지 보내기"로 바로 물어볼 수 있어요. 결과도 메시지로 직접 알려주는 게 좋아요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자 합격 처리 어떻게 해?']};
+    }
+    // 지원자 수·현황 질문 (2026-12-16 강화): "지원자 몇 명 왔어"를
+    // 지원근 배우로 오인하던 것 수정. 개인 공고 현황은 AI가 세어 말하지 않고
+    // 제작사 전용 페이지에서 공고별로 확인하는 길을 안내합니다.
+    if (/지원자/.test(q) && /(몇\s*명|몇명|현황|왔어|들어왔|있어|있나|확인)/.test(q)
+        && !/(합격|불합격|탈락|선발|뽑|어떻게\s*봐|보는\s*법)/.test(q)) {
+      return {text: '지원자가 몇 명인지는 제가 여기서 바로 세어드릴 수는 없어요. 제작사 전용 페이지(Producer)에서 내 공고의 "지원자 보기"를 누르면 공고별로 지원한 배우를 확인할 수 있어요. 지원이 들어오면 알림으로도 알려줘요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '공고 마감 어떻게 해?']};
+    }
     if (/지원자/.test(q) && /(합격|불합격|탈락|떨어뜨|선발|뽑)/.test(q)) {
       return {text: '지원자를 합격·불합격으로 처리하거나 자동으로 알림을 보내는 기능은 아직 없어요. "지원자 보기"에서 배우에게 메시지를 보내 결과를 직접 알려주세요. 기다리는 배우를 위해 마감 뒤에는 결과를 알려주는 게 좋아요.',
         cards: [], chips: ['지원자 어떻게 봐?', '공고 마감 어떻게 해?']};
+    }
+    // 제작사 면접·합격자 발표 (2026-12-16 강화): "면접 일정 어떻게 잡아"를
+    // 못 찾음 폴백으로, "지원자 면접 보려면"을 지원근 배우로,
+    // "합격자 발표 어떻게 해"를 합격 축하 공감으로 흘리던 것 수정.
+    // 면접 일정·합격 발표 전용 기능은 없어서 메시지 조율을 정직하게 안내합니다.
+    if (/면접/.test(q) && /(지원자|공고|일정|잡|보려면|보게|어떻게)/.test(q)
+        && !/(준비|긴장|떨려|망했|떨어졌|봤어|앞두고|보러\s*가)/.test(q)) {
+      return {text: '면접 일정을 잡는 전용 기능은 아직 없어요. 제작사 전용 페이지(Producer)에서 내 공고의 "지원자 보기"를 열고, 배우에게 "메시지 보내기"로 가능한 날짜와 장소를 주고받아 정해주세요. 배우 연락처가 공개되는 방식은 아니니 첫 연락은 씬업 메시지로 해주세요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자한테 연락 어떻게 해?']};
+    }
+    if (/(합격자|결과|합격|불합격)/.test(q) && /(발표|통보)/.test(q)
+        && /(어떻게|해야|할|해)/.test(q) && !/(했어|됐어|기분)/.test(q)) {
+      return {text: '합격자를 한 번에 발표하거나 자동으로 알림을 보내는 기능은 아직 없어요. "지원자 보기"에서 배우 한 명씩 메시지를 보내 결과를 직접 알려주세요. 합격한 배우에게는 다음 일정까지 같이 적어주면 좋고, 기다리는 배우를 위해 불합격 결과도 알려주는 게 좋아요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자한테 연락 어떻게 해?']};
     }
     if (/(예매|예약)\s*(내역|기록)?/.test(q) && /(어디서|어디에|확인할|찾아)/.test(q)
         && /(내역|기록|내\s*(예매|예약))/.test(q)) {
@@ -28997,8 +29559,9 @@ function aiCurrentAnswer(raw, q) {
       return {text: '씬업은 이메일이 아이디라서 따로 아이디를 찾아주는 기능은 없어요. 자주 쓰는 메일함에서 씬업 메일이 온 주소가 있는지 찾아보고, 비밀번호 찾기 인증번호도 그 주소로 받아야 해요. 그래도 모르겠으면 문의하기 페이지로 이름과 함께 알려주면 확인을 도와드릴게요. 새 계정을 만들면 기존 찜·기록과는 이어지지 않아요.',
         cards: [], chips: ['로그인이 안 돼요', '인증번호가 안 와요']};
     }
-    // 알림이 너무 많이 옴·끄기
-    if (/알림/.test(q) && /(너무|많이|끄|꺼|안\s*받|줄이|설정|시끄러)/.test(q)) {
+    // 알림이 너무 많이 옴·끄기·켜기 ("알림 끌 수 있어?"·"알림 켤 수 있어?"의
+    // 끌·켤 글자도 잡습니다)
+    if (/알림/.test(q) && /(너무|많이|끄|꺼|끌|켜|켤|안\s*받|줄이|설정|시끄러)/.test(q)) {
       return {text: '알림은 마이페이지 내 정보 수정의 알림 설정에서 줄일 수 있어요. 공연 알림, 배우 알림, 마케팅 정보 수신 동의를 각각 켜고 끌 수 있으니, 받고 싶은 것만 남겨줘요. 승인·예매처럼 꼭 필요한 알림은 설정과 별개로 올 수 있어요.',
         cards: [], chips: ['닉네임 바꾸고 싶어', '비밀번호 변경 어떻게 해']};
     }
@@ -29830,13 +30393,20 @@ function aiCurrentAnswer(raw, q) {
     }
     // 친구·가족에게 공연 선물: "친구한테 공연 선물하고 싶어" ('친구' 작품 오인 방지.
     // 배우에게 주는 선물·티켓 양도·졸업 선물은 기존 안내 유지)
-    if (!work && /(친구|부모님|엄마|아빠|연인|여자친구|남자친구|동생|언니|오빠|누나|형)/.test(q)
-      && /선물/.test(q) && /(공연|뮤지컬|연극|영화|작품|보여|데려)/.test(q)
+    // 선물·기념일 확장 (2026-12-16 강화): "여자친구 생일 선물로 뭐 볼까"를
+    // '친구'·'생일' 작품 비교로, "100일 선물로 뭐 볼까"를 되묻기로,
+    // "어버이날 선물 공연 추천"을 그 날짜 작품 목록으로 흘리던 것 수정.
+    // 상대·기념일이 말에 있으면 '친구'·'생일' 같은 일반 제목 매칭은 작품 지목으로 보지 않습니다.
+    const giftWho = (q.match(/(여자친구|남자친구|친구|부모님|엄마|아빠|연인|동생|언니|오빠|누나|형|아내|남편|할머니|할아버지)/) || [])[1];
+    const giftOccasion = (q.match(/(생일|결혼\s*기념일|기념일|100일|어버이날|스승의날|크리스마스|발렌타인데이|화이트데이)/) || [])[1];
+    if (works.every(w => ['친구', '생일', '선물'].includes(w.title))
+      && (giftWho || giftOccasion)
+      && /선물/.test(q) && /(공연|뮤지컬|연극|영화|작품|보여|데려|뭐|볼|추천|어때)/.test(q)
       && !/(배우|티켓|예매|졸업|입학|꽃다발|편지)/.test(q)) {
-      const who = (q.match(/(친구|부모님|엄마|아빠|연인|여자친구|남자친구|동생|언니|오빠|누나|형)/) || [])[1] || '상대';
+      const who = giftWho || (/어버이날/.test(q) ? '부모님' : /스승의날/.test(q) ? '선생님' : '연인');
       const pool = byRank(live().filter(w => (!typeInQ || w.type === typeInQ)
         && !/공포|스릴러/.test(genreById(w.genre).name || '')));
-      return {text: `${who}한테 공연 선물이라니 좋은 생각이에요. 취향을 아직 몰라서, 부담 없이 보기 좋은 인기 작품부터 골라봤어요. ${who} 취향이나 같이 볼 날짜를 말해주면 더 좁혀드릴게요. 씬업 예매를 선물로 넘기는 기능은 없어서, 날짜를 정해서 함께 예매하는 쪽이 안전해요.`,
+      return {text: `${who}한테 ${giftOccasion ? giftOccasion.replace(/\s/g, '') + ' ' : ''}공연 선물이라니 좋은 생각이에요. 취향을 아직 몰라서, 부담 없이 보기 좋은 인기 작품부터 골라봤어요. ${who} 취향이나 같이 볼 날짜를 말해주면 더 좁혀드릴게요. 씬업 예매를 선물로 넘기는 기능은 없어서, 날짜를 정해서 함께 예매하는 쪽이 안전해요.`,
         cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
         chips: ['로맨스 뮤지컬 추천해줘', '코미디 공연 추천해줘', '이번 주말 공연']};
     }
@@ -30367,6 +30937,695 @@ function aiCurrentAnswer(raw, q) {
   // AI 자신에게 묻는 말·일상 공감 (2026-12-16 강화)
   // "어디 살아?"를 '살아있는 자를 수선하기'로, "결혼했어?"를 '결혼정보공사'로,
   // "시험 망쳤어"를 못 찾음으로 흘리던 것 수정. 작품·배우 이름이 있으면 기존 흐름 유지.
+
+  // 캐스팅 후속·국가별 배우 (2026-12-16 강화): "같은 조건 다른 사람 보여줘"가
+  // 작품 '사람사이'로, "분위기 바꿔줘"가 방금 작품 순서 바꾸기로 새고,
+  // "일본 배우 있어?"가 조건 되묻기로 흘리던 것 수정. 국적은 미등록이라
+  // 출생지 등록 기준으로만 답하고, 같은 조건에서는 이미 보여준 배우를 뺍니다.
+  function aiCastingFollowUpAnswer(raw, q) {
+    const note = a => [aiActorAge(a) != null ? `${aiActorAge(a)}세` : '',
+      aiActorHeight(a) != null ? `${aiActorHeight(a)}cm` : '',
+      aiActorWeight(a) != null ? `${aiActorWeight(a)}kg` : ''].filter(Boolean).join(' · ');
+    const skillLabel = skill => !skill ? ''
+      : skill.includes('+') ? `${skill.split('+').join('·')} 잘하는`
+      : ({'노래': '노래 잘하는', '춤': '춤 잘 추는', '연기': '연기 잘하는',
+        '외국어': '외국어 관련 언급 있는', '성량': '성량 언급 있는',
+        '목소리-high': '높은 목소리 언급 있는',
+        '목소리-low': '낮은 목소리 언급 있는'}[skill]
+        || (/ 전공$| 출신$/.test(skill) ? `학력에 ${skill}이 등록된`
+          : `${skill} 관련 언급 있는`));
+    const condLabel = cond => [cond.ageLabel || '',
+      cond.gender === 'female' ? '여자' : cond.gender === 'male' ? '남자' : '',
+      cond.field || '', cond.heightLabel || '', cond.weightLabel || '',
+      skillLabel(cond.skill),
+      cond.edu ? (AI_EDU_LABELS[cond.edu] || '') : '',
+      cond.debut ? (AI_DEBUT_LABELS[cond.debut] || '') : '',
+      cond.stage ? (AI_STAGE_LABELS[cond.stage] || '') : '',
+      cond.region ? `출생지가 ${cond.region}인` : '',
+      cond.blood ? `혈액형이 ${cond.blood}형으로 등록된` : '',
+      cond.sign ? `생일 기준으로 ${cond.sign}인` : '',
+      cond.zodiac ? `생년 기준으로 ${cond.zodiac}띠인` : '',
+      cond.foreign ? '출생지가 해외로 등록된' : '',
+      cond.moodLabel || '', cond.careerLabel || '',
+      cond.country ? `출생지가 ${cond.country}${((cond.country.charCodeAt(cond.country.length - 1) - 0xac00) % 28) === 0 || ((cond.country.charCodeAt(cond.country.length - 1) - 0xac00) % 28) === 8 ? '로' : '으로'} 등록된` : ''].filter(Boolean).join(' ');
+    const skillOk = (skill, a) => {
+      if (!skill) return true;
+      if (skill.includes('+')) return skill.split('+').every(s => skillOk(s, a));
+      const desc = `${a.desc || ''} ${a.education || ''}`;
+      if (skill === '노래') return /가수/.test(a.role || '') || /가창력|보컬|성량/.test(a.desc || '');
+      if (skill === '춤') return /무용|댄서/.test(a.role || '') || /춤|무용|안무|댄스/.test(desc);
+      if (skill === '연기') return /연기력|연기파/.test(a.desc || '');
+      if (skill === '외국어') return /외국어|영어|일본어|중국어|프랑스어|독일어|스페인어/.test(desc);
+      if (skill === '성량') return /성량/.test(desc);
+      // 특기·출신 배경·전공·학교 조건도 후속 질문에서 그대로 지킵니다
+      // (2026-12-16: "피아노 칠 수 있는 배우" 뒤 "같은 조건 다른 사람"이
+      // 전체 배우로 풀리던 것 수정. 소개·학력 문구 언급 기준입니다).
+      if (skill.endsWith(' 전공')) {
+        const major = skill.replace(/ 전공$/, '');
+        const edu = String(a.education || '');
+        if (major === '영화') return /(?<!연극)영화(?:학)?과|영화\s*전공/.test(edu);
+        if (major === '연극') return /연극(?!영화)(?:학)?과|연극\s*전공/.test(edu);
+        return new RegExp(`${major}(?:학)?과|${major}\\s*전공`).test(edu);
+      }
+      if (skill.endsWith(' 출신')) {
+        return String(a.education || '').includes(skill.replace(/ 출신$/, ''));
+      }
+      if (skill.endsWith(' 사투리')) return aiDialectOk(skill.replace(/ 사투리$/, ''), a);
+      const mention = {
+        '아역': /아역/, '아이돌': /아이돌/,
+        '개그맨': /개그맨|개그우먼|코미디언|개그\s*출신/, '성우': /성우/,
+        '모델': /(?<!롤)모델/, '운동선수': /운동선수|선수\s*출신|국가대표/,
+        '악기': /악기|피아노|바이올린|첼로|플루트|드럼|기타\s*연주|기타를/,
+        '사투리': /사투리|방언/, '목소리': /목소리|저음|중저음|허스키/,
+        '목소리-high': /고음|높은\s*목소리|맑은\s*목소리|청아한\s*목소리/,
+        '목소리-low': /저음|중저음|허스키|낮은\s*목소리|굵은\s*목소리/,
+        '운전': /운전|면허/, '수영': /수영\s*(선수|강사|가능|특기)|특기[^.]*수영/,
+        '랩': /래퍼|힙합|랩\s*(실력|특기)|특기[^.]*랩/,
+        '요리': /요리\s*(실력|특기|가능)|특기[^.]*요리|셰프/,
+        '승마': /승마/, '검술': /검술|펜싱|검도/, '요가': /요가|필라테스/,
+        '발레': /발레/, '무술': /무술|태권도|합기도|복싱|격투|유도|씨름/,
+        '기타': /기타\s*연주|기타를|기타\s*실력|특기[^.]*기타/,
+        '스키': /스키\s*(선수|강사|특기|가능|잘)|특기[^.]*스키/,
+        '그림': /그림\s*(실력|특기|잘)|특기[^.]*그림|화가|미술\s*(전공|과)/,
+        '작곡': /작곡|싱어송라이터/, '작사': /작사|싱어송라이터/,
+        '안무': /안무/, '연출': /연출/, '극작': /극작|희곡/,
+        '작가': /작가|극작/, '대본': /대본|극작|희곡/
+      }[skill] || new RegExp(skill);
+      return mention.test(desc);
+    };
+    // 혈액형·별자리·띠·해외 출생 조건도 후속 질문에서 그대로 지킵니다
+    // (2026-12-16: "O형 배우" 뒤 "같은 조건 다른 사람"이 전체 배우로 풀리던 것 수정).
+    const bloodOf = a => {
+      const m = String(a.body || '').match(/(?<![A-Z])(AB|A|B|O)형/);
+      return m ? m[1] : '';
+    };
+    const birthPartsOf = a => {
+      const m = String(a.birthdate || a.birth || '')
+        .match(/(\d{4})(?:년|-)\s*(\d{1,2})(?:월|-)\s*(\d{1,2})/);
+      return m ? m.slice(1).map(Number) : null;
+    };
+    const signRangesOf = [[1,19,'염소자리'],[2,18,'물병자리'],[3,20,'물고기자리'],[4,19,'양자리'],
+      [5,20,'황소자리'],[6,21,'쌍둥이자리'],[7,22,'게자리'],[8,22,'사자자리'],[9,22,'처녀자리'],
+      [10,22,'천칭자리'],[11,22,'전갈자리'],[12,21,'사수자리'],[12,31,'염소자리']];
+    const signOf = a => {
+      const parts = birthPartsOf(a);
+      if (!parts) return '';
+      return signRangesOf.find(([sm, sd]) => parts[1] < sm || (parts[1] === sm && parts[2] <= sd))[2];
+    };
+    const zodiacNamesOf = ['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+    const zodiacOf = a => {
+      const parts = birthPartsOf(a);
+      return parts ? zodiacNamesOf[(parts[0] - 4) % 12] : '';
+    };
+    const foreignBirth = a =>
+      /미국|이탈리아|일본|중국|캐나다|호주|영국|프랑스|독일|러시아|베트남|태국|필리핀|몽골|뉴질랜드|스페인|대만|인도|브라질|우크라이나|우즈베키스탄|카자흐스탄/.test(a.birth || '');
+    const moodOf = cond => AI_CASTING_MOODS.find(m => m.label === cond.moodLabel) || null;
+    // 분위기는 소개 문구에 직접 언급된 경우만 셉니다(장르까지 넓히면
+    // 조건에 맞는 배우 수가 실제보다 부풀려 보여요).
+    const moodHit = (mood, a) => !mood
+      || mood.desc.some(w => String(a.desc || '').includes(w));
+    const poolOf = cond => {
+      const mood = moodOf(cond);
+      return allActors().filter(a =>
+      (!cond.gender || a.gender === cond.gender)
+      && (cond.ageMin == null || (aiActorAge(a) != null && aiActorAge(a) >= cond.ageMin))
+      && (cond.ageMax == null || (aiActorAge(a) != null && aiActorAge(a) <= cond.ageMax))
+      && (cond.heightMin == null || (aiActorHeight(a) != null && aiActorHeight(a) >= cond.heightMin))
+      && (cond.heightMax == null || (aiActorHeight(a) != null && aiActorHeight(a) <= cond.heightMax))
+      && (cond.weightMin == null || (aiActorWeight(a) != null && aiActorWeight(a) >= cond.weightMin))
+      && (cond.weightMax == null || (aiActorWeight(a) != null && aiActorWeight(a) <= cond.weightMax))
+      && (!cond.field || String(a.role || '').includes(cond.field))
+      && (!cond.country || String(a.birth || '').includes(cond.country))
+      && aiEduOk(cond.edu, a) && aiDebutOk(cond.debut, a)
+      && aiCareerOk(cond.career, a) && aiStageOk(cond.stage, a)
+      && (!cond.region || String(a.birth || '').includes(cond.region))
+      && (!cond.blood || bloodOf(a) === cond.blood)
+      && (!cond.sign || signOf(a) === cond.sign)
+      && (!cond.zodiac || zodiacOf(a) === cond.zodiac)
+      && (!cond.foreign || foreignBirth(a))
+      && moodHit(mood, a)
+      && skillOk(cond.skill, a))
+      .sort((x, y) => (y.works || []).length - (x.works || []).length);
+    };
+    // 국가별 배우: "일본 배우 있어?" (국적 미등록, 출생지 기준)
+    const country = q.match(/(일본|중국|미국|영국|프랑스|독일|캐나다|호주|러시아|베트남|태국|필리핀|몽골|스페인|이탈리아|뉴질랜드)\s*(인\s*)?배우/);
+    if (country && !/(줄거리|공연|작품|나오는|출연)/.test(q)
+        && !/\d+대|여자|남자|키\s*\d/.test(q)) {
+      const cond = {gender: '', ageMin: null, ageMax: null, ageLabel: '', country: country[1]};
+      const pool = poolOf(cond);
+      aiContext.lastCasting = cond;
+      aiContext.castingShownKey = '';
+      return {text: pool.length
+          ? `배우 국적은 씬업에 따로 등록돼 있지 않아요. 출생지가 ${country[1]}${((country[1].charCodeAt(country[1].length - 1) - 0xac00) % 28) === 0 || ((country[1].charCodeAt(country[1].length - 1) - 0xac00) % 28) === 8 ? '로' : '으로'} 등록된 배우는 ${pool.length}명이에요.`
+          : `배우 국적은 씬업에 따로 등록돼 있지 않고, 출생지가 ${country[1]}${((country[1].charCodeAt(country[1].length - 1) - 0xac00) % 28) === 0 || ((country[1].charCodeAt(country[1].length - 1) - 0xac00) % 28) === 8 ? '로' : '으로'} 등록된 배우도 아직 찾지 못했어요.`,
+        cards: pool.slice(0, 6).map(a => aiActorCard(a, a.birth || note(a))),
+        chips: ['같은 조건 다른 사람 보여줘', '외국인 배우']};
+    }
+    // 학력·분위기·지역 상관없어: 저장된 조건이 없어도 작품명으로 오인하지 않습니다.
+    const dropMatch = q.match(/^(학력|학교|분위기|지역|거주지?|출신지?)\s*(은|는|도)?\s*(상관\s*없어|상관없어|신경\s*쓰지\s*마|빼줘|빼|없애줘)\s*$/);
+    if (dropMatch && !aiContext.lastCasting) {
+      return {text: '아직 저장된 캐스팅 조건이 없어요. 어떤 배우를 찾고 있어요? 성별, 나이대, 키, 분야 중 아는 것만 말해줘도 돼요.',
+        cards: [], chips: ['20대 여자 배우 찾아줘', '30대 남자 뮤지컬 배우 찾아줘']};
+    }
+    // 경력 후속: "신인 말고 경력 있는 사람", "경력 많은 사람으로 바꿔줘",
+    // "데뷔한 지 오래된 사람" (기존엔 고경표·한지민 배우로 오인하던 것 수정.
+    // 경력은 데뷔 연도가 등록된 배우만 세고, 기준 연수를 함께 말합니다)
+    const careerMatch = q.match(/^(?:그럼|그러면)?\s*(신인\s*말고\s*)?(경력\s*(?:있는|많은)|데뷔한\s*지\s*오래된|오래\s*활동한)\s*(사람|배우|분)?\s*(만|으로|로)?\s*(보여줘|바꿔줘|바꿔|골라줘|해줘)?\s*$/);
+    if (careerMatch && (careerMatch[1] || careerMatch[3] === '사람'
+        || /바꿔|보여줘|골라줘/.test(careerMatch[5] || '')
+        || /데뷔한|오래\s*활동한/.test(careerMatch[2]))) {
+      const min = /많은|오래/.test(careerMatch[2]) ? 10 : 5;
+      const next = {...(aiContext.lastCasting
+          || {gender: '', ageMin: null, ageMax: null, ageLabel: ''}),
+        career: {min}, careerLabel: `데뷔 ${min}년 이상으로 등록된`};
+      const pool = poolOf(next);
+      const careerFresh = pool.filter(a => !(aiContext.actorIds || []).includes(a.id));
+      aiContext.lastCasting = next;
+      aiContext.castingShownKey = '';
+      const debutNote = a => [aiDebutYear(a) ? `${aiDebutYear(a)}년 데뷔` : '',
+        note(a)].filter(Boolean).join(' · ');
+      return {text: pool.length
+          ? `좋아요, ${careerMatch[1] ? '신인 말고 ' : ''}경력 있는 쪽으로 골라봤어요. 경력은 데뷔 연도가 등록된 배우만 데뷔 ${min}년 이상 기준으로 셌어요. ${condLabel(next)} 배우가 ${pool.length}명 있어요.`
+          : `데뷔 ${min}년 이상으로 등록된 배우는 지금 조건에서 찾지 못했어요. 데뷔 연도가 비어 있는 배우는 경력으로 세지 않아서예요. 조건을 넓혀 말해줘도 돼요.`,
+        cards: (careerFresh.length >= 3 ? careerFresh : pool).slice(0, 3).map(a => aiActorCard(a, debutNote(a))),
+        chips: ['같은 조건 다른 사람 보여줘', '경력 많은 사람으로 바꿔줘']};
+    }
+    // 외모·목소리 좋은 조건: "잘생긴 배우 추천해줘", "예쁜 배우 있어?",
+    // "목소리 좋은 배우 추천해줘", 후속 "잘생긴 사람으로 바꿔줘"
+    // (기존엔 조건 되묻기로만 흘러 외모·목소리 기준을 말해주지 못하던 것 수정.
+    // 외모는 주관적이라 순위를 매기지 않고 사진 확인을 안내하고, 목소리는
+    // 소개 문구 언급 기준으로만 셉니다. "귀여운 배우 추천해줘"는 작품
+    // 추천으로 새던 것을 발랄한 이미지 소개 언급 기준으로 함께 답하고,
+    // 특정 배우를 지목한 말은 그 배우 흐름으로 넘깁니다. 새로 묻는 말은
+    // 낡은 캐스팅 조건을 물려받지 않고, "바꿔줘" 후속만 조건을 이어갑니다)
+    const lookMatch = /(잘생긴|잘생겼|예쁜|예쁘|멋진|멋있|훈훈한|미남|미녀|꽃미남|얼굴\s*(?:작은|예쁜))/.test(q);
+    const voiceGoodMatch = /(목소리|음색)(?:가|이)?\s*(?:좋은|예쁜|멋진|매력적인|좋아)/.test(q);
+    const cuteMatch = /(귀여운|발랄한|사랑스러운)/.test(q);
+    if ((lookMatch || voiceGoodMatch || cuteMatch) && /(배우|사람|분)/.test(q)
+        && /(추천|찾아|보여|있어|있나|골라|바꿔|누구|알려)/.test(q)
+        && !/(줄거리|작품|공연\s*추천)/.test(q)
+        && !aiFindActorInQuery(q.replace(/\s/g, ''))) {
+      const parsed = {gender: '', ageMin: null, ageMax: null, ageLabel: ''};
+      if (/여배우|여자|여성/.test(q)) parsed.gender = 'female';
+      else if (/남배우|남자|남성/.test(q)) parsed.gender = 'male';
+      const decadeHit = q.match(/(\d)0대/);
+      if (decadeHit) {
+        const base = Number(decadeHit[1]) * 10;
+        parsed.ageMin = base; parsed.ageMax = base + 9;
+        parsed.ageLabel = `${base}대`;
+      }
+      const fieldHit = q.match(/(뮤지컬|연극|영화|드라마)\s*배우/);
+      if (fieldHit) parsed.field = fieldHit[1];
+      const heightHit = q.match(/키\s*(\d{3})\s*(?:cm)?\s*(이상|이하)/);
+      if (heightHit && Number(heightHit[1]) >= 130 && Number(heightHit[1]) <= 210) {
+        if (heightHit[2] === '이상') parsed.heightMin = Number(heightHit[1]);
+        else parsed.heightMax = Number(heightHit[1]);
+        parsed.heightLabel = `키 ${heightHit[1]}cm ${heightHit[2]}`;
+      }
+      const hasParsed = !!(parsed.gender || parsed.ageLabel || parsed.field || parsed.heightLabel);
+      const followupStyle = /(바꿔|쪽으로|으로\s*해줘)/.test(q);
+      const hasCond = hasParsed || (followupStyle && !!aiContext.lastCasting);
+      const lookCond = hasParsed ? parsed
+        : followupStyle && aiContext.lastCasting ? {...aiContext.lastCasting} : parsed;
+      if (cuteMatch && !lookMatch && !voiceGoodMatch) {
+        const pool = poolOf(lookCond)
+          .filter(a => /귀여|발랄|사랑스/.test(a.desc || ''));
+        if (hasCond) {
+          aiContext.lastCasting = {...lookCond, moodLabel: '발랄한 이미지'};
+          aiContext.castingShownKey = '';
+        }
+        return {text: pool.length
+            ? `귀여운·발랄한 이미지는 프로필에 따로 분류돼 있지 않아서, 소개 문구에 그런 내용이 언급된 ${condLabel(lookCond) ? condLabel(lookCond) + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이에요.`
+            : '소개 문구에 귀여운·발랄한 이미지가 언급된 배우는 지금 조건에서 찾지 못했어요. 성별이나 나이대를 넓혀 말해줘도 돼요.',
+          cards: pool.slice(0, 3).map(a => aiActorCard(a, note(a))),
+          chips: ['같은 조건 다른 사람 보여줘', '청순한 분위기 배우']};
+      }
+      if (voiceGoodMatch) {
+        const pool = poolOf(lookCond)
+          .filter(a => /목소리|음색|성량|저음|고음|허스키/.test(a.desc || ''));
+        if (hasCond) {
+          aiContext.lastCasting = lookCond;
+          aiContext.castingShownKey = '';
+        }
+        return {text: pool.length
+            ? `목소리가 좋은지는 순위로 매긴 정보가 없어요. 대신 소개 문구에 목소리·음색 관련 내용이 언급된 ${condLabel(lookCond) ? condLabel(lookCond) + ' ' : ''}배우가 ${pool.length}명 있어요. 소개에 적힌 내용 기준이라 실제 목소리와 다를 수 있어요.`
+            : `소개 문구에 목소리·음색 관련 내용이 언급된 배우는 지금 조건에서 찾지 못했어요. 성별이나 나이대를 넓혀 말해줘도 돼요.`,
+          cards: pool.slice(0, 3).map(a => aiActorCard(a, note(a))),
+          chips: ['같은 조건 다른 사람 보여줘', '노래 잘하는 배우 추천해줘']};
+      }
+      const pool = hasCond ? poolOf(lookCond) : listedActors();
+      if (hasCond) {
+        aiContext.lastCasting = lookCond;
+        aiContext.castingShownKey = '';
+      }
+      return {text: hasCond
+          ? `외모는 주관적이라 순위로 매기지 않고, 프로필에도 따로 등록돼 있지 않아요. 대신 ${condLabel(lookCond) ? condLabel(lookCond) + ' ' : ''}조건에 맞는 배우가 ${pool.length}명 있어요. 외모는 프로필 사진으로 확인해줘요.`
+          : '외모는 주관적이라 순위로 매기지 않고, 프로필에도 따로 등록돼 있지 않아요. 많이 찾는 배우부터 보여드릴게요. 외모는 프로필 사진으로 확인해줘요. 성별이나 나이대, 분야를 말해주면 그 조건으로 좁혀서 보여드릴게요.',
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, note(a))),
+        chips: ['20대 여자 배우 찾아줘', '30대 남자 배우 찾아줘']};
+    }
+    // 몸무게 범위·정확값 캐스팅: "몸무게 60kg인 배우", "50kg대 여자 배우",
+    // "60킬로 배우 추천해줘", "몸무게 50kg 이상 60kg 이하 배우",
+    // 후속 "50kg대로 바꿔줘" (기존엔 정확값·kg대를 못 찾음 폴백으로,
+    // "몸무게 50kg대"는 AI 자기 몸무게 답변으로, "50kg대로 바꿔줘"는
+    // 작품 순서 바꾸기로 새던 것 수정. 몸무게가 등록된 배우만 셉니다.
+    // 이하·이상 단독 조건은 기존 프로필 조건 답변이 맡고, 바꿔줘 후속만
+    // 여기서 나머지 조건을 이어갑니다)
+    const weightUnit = '(?:kg|키로그램|킬로그램|키로|킬로)';
+    const weightBoth = q.match(new RegExp(`(\\d{2,3})\\s*${weightUnit}?\\s*(이상|초과|넘는)[^0-9]{0,12}(\\d{2,3})\\s*${weightUnit}?\\s*(이하|미만)`))
+      || q.match(new RegExp(`(\\d{2,3})\\s*${weightUnit}?\\s*(이하|미만)[^0-9]{0,12}(\\d{2,3})\\s*${weightUnit}?\\s*(이상|초과|넘는)`));
+    const weightRange = !weightBoth
+      && q.match(new RegExp(`(\\d{2,3})\\s*${weightUnit}?\\s*(?:에서|부터|~|-)\\s*(\\d{2,3})\\s*${weightUnit}`));
+    const weightDecade = !weightBoth && !weightRange
+      && (q.match(new RegExp(`(\\d{2,3})\\s*${weightUnit}\\s*대\\s*(초반|중반|후반)?`))
+        || q.match(/(?:몸무게|체중)\s*(\d{2,3})\s*대\s*(초반|중반|후반)?/));
+    const weightSwap = !weightBoth && !weightRange && !weightDecade
+      && /(바꿔|쪽으로)/.test(q)
+      && q.match(new RegExp(`(\\d{2,3})\\s*${weightUnit}\\s*(이하|미만|이상|초과|넘는|안\\s*넘는)`));
+    const weightExact = !weightBoth && !weightRange && !weightDecade && !weightSwap
+      && q.match(new RegExp(`(\\d{2,3})\\s*${weightUnit}\\s*(?:인|정도|쯤|배우|사람|분|으로|로|만)?`));
+    const weightHit = weightBoth || weightRange || weightDecade || weightSwap || weightExact;
+    if (weightHit && /(배우|사람|분|바꿔|보여줘|골라줘|찾아줘|추천)/.test(q)
+        && !/(줄거리|작품|내\s*몸무게|제\s*몸무게|몇\s*kg|몇\s*키로)/.test(q)
+        && !aiFindActorInQuery(q.replace(/\s/g, ''))) {
+      let weightMin = null, weightMax = null, weightLabel = '';
+      const sane = n => n >= 30 && n <= 150;
+      if (weightBoth) {
+        const firstOver = /이상|초과|넘는/.test(weightBoth[2]);
+        const overNum = Number(firstOver ? weightBoth[1] : weightBoth[3]);
+        const underNum = Number(firstOver ? weightBoth[3] : weightBoth[1]);
+        const overWord = firstOver ? weightBoth[2] : weightBoth[4];
+        const underWord = firstOver ? weightBoth[4] : weightBoth[2];
+        if (sane(overNum) && sane(underNum)) {
+          weightMin = overWord === '이상' ? overNum : overNum + 1;
+          weightMax = underWord === '이하' ? underNum : underNum - 1;
+          weightLabel = `몸무게 ${overNum}kg ${overWord} ${underNum}kg ${underWord}`;
+        }
+      } else if (weightRange) {
+        const lo = Math.min(Number(weightRange[1]), Number(weightRange[2]));
+        const hi = Math.max(Number(weightRange[1]), Number(weightRange[2]));
+        if (sane(lo) && sane(hi)) {
+          weightMin = lo; weightMax = hi;
+          weightLabel = `몸무게 ${lo}~${hi}kg`;
+        }
+      } else if (weightDecade) {
+        const base = Math.floor(Number(weightDecade[1]) / 10) * 10;
+        const sub = weightDecade[2] || '';
+        if (sane(base)) {
+          weightMin = sub === '중반' ? base + 4 : sub === '후반' ? base + 7 : base;
+          weightMax = sub === '초반' ? base + 3 : sub === '중반' ? base + 6 : base + 9;
+          weightLabel = `몸무게 ${base}kg대${sub ? ' ' + sub : ''}(${weightMin}~${weightMax}kg)`;
+        }
+      } else if (weightSwap) {
+        const v = Number(weightSwap[1]);
+        if (sane(v)) {
+          const under = /이하|미만|안\s*넘는/.test(weightSwap[2]);
+          if (under) weightMax = v; else weightMin = v;
+          weightLabel = `몸무게 ${v}kg ${under ? '이하' : '이상'}`;
+        }
+      } else if (weightExact) {
+        const v = Number(weightExact[1]);
+        // 이하·이상 단독 조건은 기존 답변이 맡습니다.
+        if (sane(v) && !new RegExp(`^\\s*(?:이하|미만|이상|초과|넘는)`).test(q.slice(weightExact.index + weightExact[0].length))) {
+          weightMin = v; weightMax = v;
+          weightLabel = `몸무게 ${v}kg`;
+        }
+      }
+      if (weightLabel) {
+        const qNoWeight = q.replace(weightHit[0], ' ');
+        const parsed = {gender: '', ageMin: null, ageMax: null, ageLabel: ''};
+        if (/여배우|여자|여성/.test(qNoWeight)) parsed.gender = 'female';
+        else if (/남배우|남자|남성/.test(qNoWeight)) parsed.gender = 'male';
+        const ageDecade = qNoWeight.match(/(?<!\d)(\d)0대\s*(초반|중반|후반)?/);
+        if (ageDecade) {
+          const base = Number(ageDecade[1]) * 10;
+          parsed.ageMin = ageDecade[2] === '중반' ? base + 4 : ageDecade[2] === '후반' ? base + 7 : base;
+          parsed.ageMax = ageDecade[2] === '초반' ? base + 3 : ageDecade[2] === '중반' ? base + 6 : base + 9;
+          parsed.ageLabel = `${base}대${ageDecade[2] ? ' ' + ageDecade[2] : ''}`;
+        }
+        const fieldHit = qNoWeight.match(/(뮤지컬|연극|영화|드라마)\s*(?:배우|쪽|분야)/);
+        if (fieldHit) parsed.field = fieldHit[1];
+        const heightDecadeHit = qNoWeight.match(/(?:키\s*(?:가\s*)?)?(1[3-9]\d|2[01]\d)\s*대/);
+        const heightHit = qNoWeight.match(/키\s*(\d{3})\s*(?:cm)?\s*(이상|이하)/);
+        if (heightDecadeHit) {
+          const base = Math.floor(Number(heightDecadeHit[1]) / 10) * 10;
+          parsed.heightMin = base; parsed.heightMax = base + 9;
+          parsed.heightLabel = `키 ${base}대(${base}~${base + 9}cm)`;
+        } else if (heightHit && Number(heightHit[1]) >= 130 && Number(heightHit[1]) <= 210) {
+          if (heightHit[2] === '이상') parsed.heightMin = Number(heightHit[1]);
+          else parsed.heightMax = Number(heightHit[1]);
+          parsed.heightLabel = `키 ${heightHit[1]}cm ${heightHit[2]}`;
+        }
+        if (/노래\s*잘하|가창력/.test(q)) parsed.skill = '노래';
+        else if (/춤\s*잘\s*추|춤\s*잘하/.test(q)) parsed.skill = '춤';
+        else if (/연기\s*잘하/.test(q)) parsed.skill = '연기';
+        const moodHit2 = AI_CASTING_MOODS.find(m => m.query.test(qNoWeight));
+        if (moodHit2) parsed.moodLabel = moodHit2.label;
+        const hasParsed = !!(parsed.gender || parsed.ageLabel || parsed.field
+          || parsed.heightLabel || parsed.skill || parsed.moodLabel);
+        const followupStyle = /(바꿔|쪽으로|으로\s*해줘)/.test(q);
+        const hadPrior = !!aiContext.lastCasting;
+        const next = {...(!hasParsed && followupStyle && aiContext.lastCasting
+            ? aiContext.lastCasting : parsed),
+          weightMin, weightMax, weightLabel};
+        const pool = poolOf(next);
+        const weightFresh = pool.filter(a => !(aiContext.actorIds || []).includes(a.id));
+        const skillText = next.skill ? `${next.skill} 잘하는 ` : '';
+        aiContext.lastCasting = next;
+        aiContext.castingShownKey = '';
+        return {text: pool.length
+            ? `${followupStyle && !hasParsed && hadPrior ? `좋아요, ${weightLabel} 쪽으로 바꿨어요. 나머지 조건은 그대로예요. ` : ''}${skillText}${condLabel(next)} 배우가 ${pool.length}명 있어요. 몸무게가 등록된 배우 기준이라 실제와 다를 수 있어요.`
+            : `${skillText}${condLabel(next)} 배우는 찾지 못했어요. 몸무게 정보가 없는 배우도 많아서, 범위를 조금 넓혀 말해줘도 돼요.`,
+          cards: (followupStyle && weightFresh.length >= 3 ? weightFresh : pool)
+            .slice(0, 3).map(a => aiActorCard(a, note(a))),
+          chips: ['같은 조건 다른 사람 보여줘', '지금 조건 뭐야?']};
+      }
+    }
+    // 키 범위 표현 캐스팅: "키 170대 배우", "키 160대 여자 배우", "160 후반 배우",
+    // "키 170 중반 배우", "170센티 넘는 배우", "키 175 이상 185 이하 배우",
+    // 후속 "170대로 바꿔줘" (기존엔 170대를 70대 나이로 읽거나, 160 후반을
+    // 못 찾음 폴백으로, 170 중반·170센티를 '701호' 작품으로, 이상+이하
+    // 조합은 이상 조건만 적용하던 것 수정. 키가 등록된 배우만 셉니다)
+    const heightDecade = q.match(/(?:키\s*(?:가\s*)?)?(1[3-9]\d|2[01]\d)\s*대\s*(초반|중반|후반)?/);
+    const heightSub = !heightDecade
+      && q.match(/(?:키\s*(?:가\s*)?)?(1[3-9]\d|2[01]\d)\s*(초반|중반|후반)/);
+    const heightBoth = q.match(/(\d{3})\s*(?:cm|센티미터|센티)?\s*(이상|넘는|초과)[^0-9]{0,12}(\d{3})\s*(?:cm|센티미터|센티)?\s*(이하|미만)/)
+      || q.match(/(\d{3})\s*(?:cm|센티미터|센티)?\s*(이하|미만)[^0-9]{0,12}(\d{3})\s*(?:cm|센티미터|센티)?\s*(이상|넘는|초과)/);
+    const heightCenti = !heightBoth
+      && q.match(/(?:키\s*(?:가\s*)?)?(\d{3})\s*(?:센티미터|센티)\s*(이상|넘는|넘게|초과|이하|미만|아래)?/);
+    const heightRangeHit = heightDecade || heightSub || heightBoth || heightCenti;
+    if (heightRangeHit && /(배우|사람|분|바꿔|보여줘|골라줘|찾아줘)/.test(q)
+        && !/(줄거리|작품|몸무게|kg)/.test(q)
+        && !aiFindActorInQuery(q.replace(/\s/g, ''))) {
+      let heightMin = null, heightMax = null, heightLabel = '';
+      if (heightDecade || heightSub) {
+        const hit = heightDecade || heightSub;
+        const base = Math.floor(Number(hit[1]) / 10) * 10;
+        const sub = hit[2] || '';
+        heightMin = sub === '중반' ? base + 4 : sub === '후반' ? base + 7 : base;
+        heightMax = sub === '초반' ? base + 3 : sub === '중반' ? base + 6 : base + 9;
+        heightLabel = heightDecade
+          ? `키 ${base}대${sub ? ' ' + sub : ''}(${heightMin}~${heightMax}cm)`
+          : `키 ${base} ${sub}(${heightMin}~${heightMax}cm)`;
+      } else if (heightBoth) {
+        const firstOver = /이상|넘는|초과/.test(heightBoth[2]);
+        const overNum = Number(firstOver ? heightBoth[1] : heightBoth[3]);
+        const underNum = Number(firstOver ? heightBoth[3] : heightBoth[1]);
+        const overWord = firstOver ? heightBoth[2] : heightBoth[4];
+        const underWord = firstOver ? heightBoth[4] : heightBoth[2];
+        heightMin = overWord === '이상' ? overNum : overNum + 1;
+        heightMax = underWord === '이하' ? underNum : underNum - 1;
+        heightLabel = `키 ${overNum}cm ${overWord} ${underNum}cm ${underWord}`;
+      } else {
+        const h = Number(heightCenti[1]);
+        const word = heightCenti[2] || '';
+        if (/이상/.test(word)) { heightMin = h; heightLabel = `키 ${h}cm 이상`; }
+        else if (/넘는|넘게|초과/.test(word)) { heightMin = h + 1; heightLabel = `키 ${h}cm 넘는`; }
+        else if (/이하|아래/.test(word)) { heightMax = h; heightLabel = `키 ${h}cm 이하`; }
+        else if (/미만/.test(word)) { heightMax = h - 1; heightLabel = `키 ${h}cm 미만`; }
+        else { heightMin = h - 3; heightMax = h + 3; heightLabel = `키 ${h}cm쯤(${heightMin}~${heightMax}cm)`; }
+      }
+      const qNoHeight = q.replace(heightRangeHit[0], ' ');
+      const parsed = {gender: '', ageMin: null, ageMax: null, ageLabel: ''};
+      if (/여배우|여자|여성/.test(qNoHeight)) parsed.gender = 'female';
+      else if (/남배우|남자|남성/.test(qNoHeight)) parsed.gender = 'male';
+      const ageDecade = qNoHeight.match(/(\d)0대\s*(초반|중반|후반)?/);
+      if (ageDecade) {
+        const base = Number(ageDecade[1]) * 10;
+        parsed.ageMin = ageDecade[2] === '중반' ? base + 4 : ageDecade[2] === '후반' ? base + 7 : base;
+        parsed.ageMax = ageDecade[2] === '초반' ? base + 3 : ageDecade[2] === '중반' ? base + 6 : base + 9;
+        parsed.ageLabel = `${base}대${ageDecade[2] ? ' ' + ageDecade[2] : ''}`;
+      }
+      const fieldHit = qNoHeight.match(/(뮤지컬|연극|영화|드라마)\s*(?:배우|쪽|분야)/);
+      if (fieldHit) parsed.field = fieldHit[1];
+      if (/노래\s*잘하|가창력/.test(q)) parsed.skill = '노래';
+      else if (/춤\s*잘\s*추|춤\s*잘하/.test(q)) parsed.skill = '춤';
+      else if (/연기\s*잘하/.test(q)) parsed.skill = '연기';
+      const moodHit2 = AI_CASTING_MOODS.find(m => m.query.test(qNoHeight));
+      if (moodHit2) parsed.moodLabel = moodHit2.label;
+      const hasParsed = !!(parsed.gender || parsed.ageLabel || parsed.field
+        || parsed.skill || parsed.moodLabel);
+      const followupStyle = /(바꿔|쪽으로|으로\s*해줘)/.test(q);
+      const next = {...(!hasParsed && followupStyle && aiContext.lastCasting
+          ? aiContext.lastCasting : parsed),
+        heightMin, heightMax, heightLabel, heightTall: false, heightShort: false};
+      const pool = poolOf(next);
+      const heightFresh = pool.filter(a => !(aiContext.actorIds || []).includes(a.id));
+      const skillText = next.skill ? `${next.skill} 잘하는 ` : '';
+      const hadPrior = !!aiContext.lastCasting;
+      aiContext.lastCasting = next;
+      aiContext.castingShownKey = '';
+      return {text: pool.length
+          ? `${followupStyle && !hasParsed && hadPrior ? `좋아요, ${heightLabel} 쪽으로 바꿨어요. 나머지 조건은 그대로예요. ` : ''}${skillText}${condLabel(next)} 배우가 ${pool.length}명 있어요. 키가 등록된 배우 기준이에요.`
+          : `${skillText}${condLabel(next)} 배우는 찾지 못했어요. 키 정보가 없는 배우도 많아서, 범위를 조금 넓혀 말해줘도 돼요.`,
+        cards: (followupStyle && heightFresh.length >= 3 ? heightFresh : pool)
+          .slice(0, 3).map(a => aiActorCard(a, note(a))),
+        chips: ['같은 조건 다른 사람 보여줘', '지금 조건 뭐야?']};
+    }
+    if (!aiContext.lastCasting) return null;
+    const cond = aiContext.lastCasting;
+    // 특정 배우 빼기 후속: "그 사람 빼고 보여줘", "첫번째 사람 빼고 보여줘"
+    // (기존엔 그 배우를 다시 보여주거나 작품을 묻던 것 수정. 나머지는 그대로 두고
+    // 빈자리만 같은 조건의 다음 배우로 채웁니다)
+    const excludeMatch = q.match(/^(그|이|첫\s*번째|첫번째|두\s*번째|두번째|세\s*번째|세번째|마지막)\s*(사람|배우|분)?\s*(은|는)?\s*빼고\s*(다른\s*(사람|배우)?\s*)?(보여줘|골라줘|해줘)?\s*$/);
+    if (excludeMatch && (aiContext.actorIds || []).length) {
+      const shownActors = (aiContext.actorIds || []).map(actorById).filter(Boolean);
+      const ord = excludeMatch[1].replace(/\s/g, '');
+      const idx = ord.startsWith('두') ? 1 : ord.startsWith('세') ? 2
+        : ord === '마지막' ? shownActors.length - 1 : 0;
+      const target = shownActors[idx] || shownActors[0];
+      if (target) {
+        const shownIds = new Set(shownActors.map(a => a.id));
+        const pool = poolOf(cond);
+        const seenIds = new Set(aiContext.castingShownIds || []);
+        const list = [...shownActors.filter(a => a.id !== target.id),
+          ...pool.filter(a => !shownIds.has(a.id) && !seenIds.has(a.id))].slice(0, 3);
+        aiContext.castingShownIds = [...new Set([...(aiContext.castingShownIds || []),
+          ...shownIds, ...list.map(a => a.id)])];
+        return {text: `${target.name} 배우는 빼고 보여드릴게요. 나머지 조건은 그대로예요.`,
+          cards: list.map(a => aiActorCard(a, note(a))),
+          chips: ['같은 조건 다른 사람 보여줘', '지금 조건 뭐야?']};
+      }
+    }
+    // 키 수치만 말하는 후속: "170 이상으로 바꿔줘", "165 이하로 바꿔줘",
+    // "키는 165 이상으로" (기존엔 '이상'을 이상엽 배우로, '이하'를 작품
+    // 순서 바꾸기로 오인하던 것 수정. "키는"이 붙은 형태도 같은 후속으로 봅니다)
+    const heightSwap = q.match(/^(?:그럼|그러면)?\s*(?:키\s*(?:는|가)?\s*)?(\d{3})\s*(?:cm|센티미터|센티)?\s*(이상|넘게|넘는|초과|이하|미만|아래|까지)\s*(?:인\s*(?:사람|배우))?\s*(?:으로|로|만)?\s*(바꿔줘|바꿔|보여줘|골라줘|해줘)?\s*$/);
+    if (heightSwap && Number(heightSwap[1]) >= 130 && Number(heightSwap[1]) <= 210) {
+      const h = Number(heightSwap[1]);
+      const over = /이상|넘게|넘는|초과/.test(heightSwap[2]);
+      const next = {...cond, heightMin: over ? h : null, heightMax: over ? null : h,
+        heightLabel: `키 ${h}cm ${over ? '이상' : '이하'}`,
+        heightTall: false, heightShort: false};
+      const pool = poolOf(next);
+      const heightFresh = pool.filter(a => !(aiContext.actorIds || []).includes(a.id));
+      aiContext.lastCasting = next;
+      aiContext.castingShownKey = '';
+      return {text: pool.length
+          ? `좋아요, 키 ${h}cm ${over ? '이상으로' : '이하로'} 바꿨어요. 나머지 조건은 그대로고, 키가 등록된 배우 기준이에요. ${condLabel(next)} 배우가 ${pool.length}명 있어요.`
+          : `키 ${h}cm ${over ? '이상' : '이하'}로 등록된 배우는 지금 조건에서 찾지 못했어요. 키 정보가 없는 배우도 많아서, 조건을 조금 넓혀 말해줘도 돼요.`,
+        cards: (heightFresh.length >= 3 ? heightFresh : pool).slice(0, 3).map(a => aiActorCard(a, note(a))),
+        chips: ['같은 조건 다른 사람 보여줘', '키 상관없어']};
+    }
+    // 나이·키 방향 후속: "나이 많은 쪽으로 바꿔줘", "키 작은 쪽으로 바꿔줘"
+    // (기존엔 인기작 폴백이나 작품 순서 바꾸기로 새던 것 수정)
+    const dirSwap = q.match(/^(?:그럼|그러면)?\s*(나이\s*많은|나이\s*적은|연령\s*높은|연령\s*낮은|키\s*작은|키\s*큰)\s*(쪽|사람|배우|분)?\s*(?:으로|로)?\s*(바꿔줘|바꿔|보여줘|골라줘|해줘)?\s*$/);
+    if (dirSwap) {
+      const byHeight = /^키/.test(dirSwap[1]);
+      const desc = /많은|높은|큰/.test(dirSwap[1]);
+      const value = a => byHeight ? aiActorHeight(a) : aiActorAge(a);
+      const shownIds = new Set(aiContext.actorIds || []);
+      const fresh = poolOf(cond).filter(a => !shownIds.has(a.id) && value(a) != null)
+        .sort((x, y) => desc ? value(y) - value(x) : value(x) - value(y));
+      const label = dirSwap[1].replace(/\s+/g, ' ');
+      if (!fresh.length) {
+        return {text: `${condLabel(cond) ? condLabel(cond) + ' ' : ''}조건에서 아직 안 보여드린 ${label} 배우를 찾지 못했어요. 조건 하나를 빼거나 넓혀서 말해줘도 돼요.`,
+          cards: [], chips: ['같은 조건 다른 사람 보여줘', '나이 상관없어']};
+      }
+      const list = fresh.slice(0, 3);
+      aiContext.castingShownIds = [...new Set([...(aiContext.castingShownIds || []),
+        ...list.map(a => a.id)])];
+      return {text: `좋아요, ${label} 쪽으로 바꿨어요. 방금 보여드린 배우는 빼고 같은 조건에서 골라봤어요.`,
+        cards: list.map(a => aiActorCard(a, note(a))),
+        chips: ['같은 조건 다른 사람 보여줘', '지금 조건 뭐야?']};
+    }
+    // 분야 교체 후속: "연극 쪽으로 바꿔줘", "뮤지컬 말고 연극 쪽으로"
+    // (기존엔 '쪽'이 붙으면 작품 장르 교체로 새던 것 수정)
+    const fieldSwap = q.match(/^(?:그럼|그러면)?\s*(?:(뮤지컬|연극|영화|드라마)\s*말고\s*)?(뮤지컬|연극|영화|드라마)\s*(쪽|분야)?\s*(?:으로|로)?\s*(바꿔줘|바꿔|보여줘|골라줘|해줘)?\s*$/);
+    if (fieldSwap && (fieldSwap[1] || fieldSwap[3] || /바꿔/.test(fieldSwap[4] || ''))) {
+      const next = {...cond, field: fieldSwap[2]};
+      const pool = poolOf(next);
+      aiContext.lastCasting = next;
+      aiContext.castingShownKey = '';
+      return {text: pool.length
+          ? `좋아요, ${fieldSwap[2]} 쪽으로 바꿨어요. 나머지 조건은 그대로예요. ${condLabel(next)} 배우가 ${pool.length}명 있어요.`
+          : `좋아요, ${fieldSwap[2]} 쪽으로 바꿨는데 나머지 조건까지 맞는 배우는 찾지 못했어요. 조건 하나를 빼거나 넓혀서 말해줘도 돼요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, note(a))),
+        chips: ['같은 조건 다른 사람 보여줘', '지금 조건 뭐야?']};
+    }
+    // 지역 좁히기 후속: "서울 사는 사람만 보여줘"
+    // (거주 지역은 미등록이라 출생지 등록 기준으로만 좁히고 그 사실을 말합니다)
+    const regionNames = {'서울': '서울특별시', '부산': '부산광역시', '인천': '인천광역시',
+      '대구': '대구광역시', '광주': '광주광역시', '대전': '대전광역시', '울산': '울산광역시',
+      '세종': '세종특별자치시', '경기': '경기도', '강원': '강원특별자치도', '제주': '제주특별자치도',
+      '충북': '충청북도', '충남': '충청남도', '전북': '전북특별자치도', '전남': '전라남도',
+      '경북': '경상북도', '경남': '경상남도'};
+    const regionMatch = q.match(/^(?:그럼|그러면)?\s*(서울|부산|인천|대구|광주|대전|울산|세종|경기|강원|제주|충북|충남|전북|전남|경북|경남)(?:특별시|광역시|특별자치시|특별자치도|도|시)?\s*(?:에\s*)?(사는|거주하는|출신인|쪽|지역)?\s*(사람|배우|분)?\s*만(?:으로)?\s*(?:보여줘|골라줘|좁혀줘|해줘)?\s*$/);
+    const regionHit = regionMatch ? [regionNames[regionMatch[1]]] : null;
+    if (regionHit) {
+      const next = {...cond, region: regionHit[0]};
+      const pool = poolOf(next);
+      aiContext.lastCasting = next;
+      aiContext.castingShownKey = '';
+      return {text: pool.length
+          ? `배우 거주 지역은 씬업에 등록돼 있지 않아서, 산다고 단정할 수는 없어요. 대신 출생지가 ${regionHit[0]}로 등록된 배우로 좁혀봤어요. ${condLabel(next)} 배우가 ${pool.length}명 있어요.`
+          : `배우 거주 지역은 씬업에 등록돼 있지 않고, 출생지가 ${regionHit[0]}로 등록된 배우도 지금 조건에서는 찾지 못했어요. 지역 조건을 빼달라고 말해줘도 돼요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, a.birth || note(a))),
+        chips: ['같은 조건 다른 사람 보여줘', '지역 상관없어']};
+    }
+    // 분위기 지정 후속: "카리스마 있는 분위기로", "청순한 분위기로 바꿔줘"
+    // (기존엔 이름이 비슷한 배우로 오인하던 것 수정. 소개·대표작 장르 언급 기준)
+    const moodPick = AI_CASTING_MOODS.find(m => m.query.test(q));
+    if (moodPick && /(분위기|이미지|느낌|쪽으로)/.test(q)
+        && !/(줄거리|공연|작품|추천해줘)/.test(q)) {
+      const next = {...cond, moodLabel: moodPick.label};
+      const pool = poolOf(next);
+      if (!pool.length) {
+        return {text: `${condLabel(cond)} 조건에서 ${moodPick.label} 언급이 있는 배우는 찾지 못했어요. 분위기는 프로필에 따로 분류돼 있지 않아 소개 문구 언급으로만 골라요. 다른 분위기로 말해줘도 돼요.`,
+          cards: [], chips: ['다른 분위기로 보여줘', '같은 조건 다른 사람 보여줘']};
+      }
+      aiContext.lastCasting = next;
+      aiContext.castingShownKey = '';
+      return {text: `좋아요, ${moodPick.label} 쪽으로 바꿨어요. 분위기는 프로필에 따로 분류돼 있지 않아서 소개 문구 언급 기준으로 골랐어요. ${condLabel(next)} 배우가 ${pool.length}명 있어요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, note(a))),
+        chips: ['같은 조건 다른 사람 보여줘', '분위기 상관없어']};
+    }
+    // 학력·분위기·지역 조건 빼기: "학력 상관없어", "분위기 상관없어"
+    if (dropMatch) {
+      const next = {...cond};
+      const target = dropMatch[1];
+      const had = target === '학력' || target === '학교' ? !!next.edu
+        : target === '분위기' ? !!next.moodLabel : !!next.region;
+      if (target === '학력' || target === '학교') next.edu = '';
+      else if (target === '분위기') next.moodLabel = '';
+      else next.region = '';
+      const pool = poolOf(next);
+      aiContext.lastCasting = next;
+      aiContext.castingShownKey = '';
+      return {text: `${had ? `${target} 조건은 뺐어요.` : `${target} 조건은 원래 걸려 있지 않았어요.`} ${condLabel(next) ? condLabel(next) + ' ' : ''}배우가 ${pool.length}명 있어요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, note(a))),
+        chips: ['같은 조건 다른 사람 보여줘', '지금 조건 뭐야?']};
+    }
+    // 분위기만 바꿔달라는 말은 어떤 분위기인지 되묻습니다.
+    if (/분위기/.test(q) && /(바꾸|바꿔|다른|다르게)/.test(q)
+        && !AI_CASTING_MOODS.some(m => m.query.test(q))) {
+      return {text: `좋아요, ${condLabel(cond) ? condLabel(cond) + ' ' : ''}조건은 그대로 두고 분위기만 바꿔볼게요. 어떤 분위기가 좋아요? 청순한 쪽, 카리스마 있는 쪽처럼 말해줘도 돼요. 분위기는 프로필에 따로 분류돼 있지 않아서 소개 문구 언급 기준으로 골라드려요.`,
+        cards: [], chips: ['청순한 분위기 배우', '카리스마 있는 배우', '같은 조건 다른 사람 보여줘']};
+    }
+    // 같은 조건 다른 사람: 이미 보여준 배우를 빼고 다음 배우를 보여줍니다.
+    if (/((같은|그)\s*조건|조건\s*그대로).*(다른|또|더)|다른\s*(사람|배우)|또\s*다른\s*(사람|배우)/.test(q)
+        && !/(작품|공연|뮤지컬|연극|영화)/.test(q)) {
+      const key = JSON.stringify([cond.gender, cond.ageMin, cond.ageMax,
+        cond.heightMin, cond.heightMax, cond.weightMin, cond.weightMax,
+        cond.field, cond.country, cond.skill,
+        cond.edu, cond.debut, cond.stage, cond.region, cond.moodLabel,
+        cond.blood, cond.sign, cond.zodiac, cond.foreign,
+        cond.birthMin, cond.birthMax, cond.award,
+        cond.career && cond.career.min]);
+      if (aiContext.castingShownKey !== key) {
+        aiContext.castingShownKey = key;
+        aiContext.castingShownIds = [...(aiContext.actorIds || [])];
+      }
+      const shown = new Set(aiContext.castingShownIds || []);
+      const pool = poolOf(cond);
+      const rest = pool.filter(a => !shown.has(a.id));
+      if (!rest.length) return {text: `${condLabel(cond)} 조건으로는 이미 보여드린 ${pool.length}명이 전부예요. 조건 하나를 빼거나 넓히면 더 보여드릴 수 있어요.`,
+        cards: [], chips: ['인기 배우 보여줘', '20대 여자 배우 찾아줘']};
+      const next = rest.slice(0, 3);
+      aiContext.castingShownIds = [...shown, ...next.map(a => a.id)];
+      return {text: `같은 조건으로 다른 배우를 골라봤어요. ${condLabel(cond)} 배우가 모두 ${pool.length}명이고, 아직 안 보여드린 배우가 ${rest.length}명 남았어요.`,
+        cards: next.map(a => aiActorCard(a, note(a))),
+        chips: ['같은 조건 다른 사람 보여줘', '더 어린 사람 보여줘']};
+    }
+    return null;
+  }
+  // 공연 시간 표현: "오후 2시 공연", "7시 반 공연", "19시 공연", "19:30 공연",
+  // "오전 공연", "오후 공연 추천해줘" (기존엔 오후 2시를 '저녁 2시'로 말하거나
+  // 7시 반을 7시 회차로, 19시를 배우로, 오전 11시를 작품 '113'으로 오인하고
+  // 오전·오후 단독 표현은 못 찾음 폴백으로 새던 것 수정. 일정이 등록된
+  // 작품의 schedule 시간만 세고, 요일·오늘·내일이 붙은 말은 기존 흐름이 맡습니다)
+  function aiShowTimeAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (aiFindWorksInQuery(compact).length || aiFindActorsInQuery(compact).length) return null;
+    if (/요일|오늘|내일|모레|주말|평일|끝나|러닝타임/.test(q)) return null;
+    const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : '';
+    const scheduleTimes = w => {
+      const schedule = (SHOW_INFO[w.id] || {}).schedule || '';
+      const times = [];
+      for (const m of schedule.matchAll(/(\d{1,2}):(\d{2})/g)) {
+        const h = Number(m[1]), min = Number(m[2]);
+        if (h < 24 && min < 60) times.push(h * 60 + min);
+      }
+      for (const m of schedule.matchAll(/(오전|오후)?\s*(\d{1,2})시\s*(반|(\d{1,2})분)?/g)) {
+        let h = Number(m[2]);
+        const min = m[3] === '반' ? 30 : Number(m[4] || 0);
+        if (min >= 60) continue;
+        if (m[1] === '오전') h %= 12;
+        else if (m[1] === '오후') h = h === 12 ? 12 : h + 12;
+        else if (h <= 8) h += 12;
+        if (h < 24) times.push(h * 60 + min);
+      }
+      return times;
+    };
+    const liveWorks = aiAllWorks().filter(w => workStatus(w) !== 'ended' && !w.isMovie
+      && (!type || w.type === type) && (SHOW_INFO[w.id] || {}).schedule);
+    const byRank = list => [...list].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    const answer = (label, test) => {
+      const list = byRank(liveWorks.filter(w => scheduleTimes(w).some(test)));
+      if (list.length) return {text: `${label} 회차가 일정에 적힌 ${type || '공연'} ${list.length}개를 찾았어요. 공연 일정이 등록된 작품 기준이고, 요일마다 시간이 다를 수 있어 정확한 회차는 작품 상세에서 확인해줘요.`,
+        cards: list.slice(0, 3).map(w => aiWorkCard(w, (SHOW_INFO[w.id] || {}).schedule || '')),
+        chips: ['저녁 공연 추천해줘', '이번 주말 공연']};
+      const matinee = byRank(liveWorks.filter(w =>
+        scheduleTimes(w).some(t => t >= 12 * 60 && t < 17 * 60)));
+      return {text: `${label} 회차가 일정에 적힌 작품은 찾지 못했어요. 공연 일정이 등록된 작품이 아직 많지 않아서예요. 대신 낮 회차가 있는 작품부터 보여드릴게요.`,
+        cards: (matinee.length ? matinee : byRank(liveWorks)).slice(0, 3)
+          .map(w => aiWorkCard(w, (SHOW_INFO[w.id] || {}).schedule || '')),
+        chips: ['저녁 공연 추천해줘', '이번 주말 공연']};
+    };
+    const colon = q.match(/(\d{1,2}):(\d{2})\s*(이후|부터)?\s*(?:에\s*)?(공연|회차|뮤지컬|연극|시작)/);
+    const clock = !colon
+      && q.match(/(오전|오후|저녁|밤|낮)?\s*(\d{1,2})\s*시\s*(반|(\d{1,2})\s*분)?\s*(이후|부터|넘어)?\s*(?:에\s*)?(공연|회차|뮤지컬|연극|시작하는|시작)/);
+    if (colon || clock) {
+      let hour, minute, label, after;
+      if (colon) {
+        hour = Number(colon[1]); minute = Number(colon[2]); after = colon[3];
+        if (hour >= 24 || minute >= 60) return null;
+        label = `${hour}:${String(minute).padStart(2, '0')}${after ? ' 이후' : ''}`;
+      } else {
+        const marker = clock[1] || '';
+        const h = Number(clock[2]);
+        minute = clock[3] === '반' ? 30 : Number(clock[4] || 0);
+        after = clock[5];
+        if (minute >= 60) return null;
+        if (marker && (h < 1 || h > 12)) return null;
+        if (!marker && (h < 1 || h > 23)) return null;
+        hour = marker === '오전' ? h % 12
+          : marker ? (h === 12 ? 12 : h + 12)
+          : h <= 8 ? h + 12 : h;
+        const shownMarker = marker || (h <= 8 ? '저녁' : h <= 11 ? '오전' : h === 12 ? '낮' : '');
+        label = `${shownMarker ? shownMarker + ' ' : ''}${h}시${minute ? ` ${minute}분` : ''}${after ? ' 이후' : ''}`;
+      }
+      const target = hour * 60 + minute;
+      return answer(label, t => after ? t >= target : t === target);
+    }
+    const period = q.match(/(오전|오후)\s*(?:에|에는)?\s*(?:볼|보는)?\s*(공연|회차|뮤지컬|연극)/);
+    if (period) {
+      const morning = period[1] === '오전';
+      return answer(morning ? '오전' : '오후(낮)',
+        t => morning ? t < 12 * 60 : t >= 12 * 60 && t < 17 * 60);
+    }
+    return null;
+  }
   function aiSelfTalkAnswer(raw, q) {
     const compact = q.replace(/\s/g, '');
     const picks = genreId => aiAllWorks()
@@ -30378,11 +31637,79 @@ function aiCurrentAnswer(raw, q) {
     // "지하철 놓쳤어"를 '지하철 1호선'으로 오인하던 것 수정. 작품·배우를
     // 직접 지목해 보여달라는 말은 아래 가드와 기존 흐름이 맡습니다.
     if (!/(보여줘|찾아줘|추천해줘|줄거리|출연작|프로필)/.test(q)) {
-      if (/(다리|팔|어깨|허리|목|손목|발목|무릎|발)\s*(이|가)?\s*(아파|아프|쑤셔|저려)/.test(q)
+      if (/(다리|팔|어깨|허리|목|손목|발목|무릎|발|눈|귀)\s*(이|가)?\s*(아파|아프|쑤셔|저려)/.test(q)
           && !/(공연|뮤지컬|연극|영화)/.test(q)) {
         return {text: '몸이 아프면 하루가 더 길게 느껴지죠. 무리하지 말고 따뜻하게 쉬어요. '
             + '계속 아프거나 붓고 열이 나면 병원도 꼭 가봐요. 괜찮아지면 가볍게 볼 공연은 제가 골라둘게요.',
           cards: [], chips: ['이번 주말 공연', '잔잔한 공연']};
+      }
+      // 어지러움·멀미·소화·감기 증상·치통·숨참 (2026-12-16:
+      // "어지러워"·"소화 안 돼"·"숨이 차"를 인기작 폴백으로, "멀미 나"를
+      // '미나리'로, "기침이 나"·"열이 나"·"콧물이 나"를 이나영 배우로,
+      // "이빨이 아파"를 이아진 배우로 오인하던 것 수정)
+      if (/(어지러|어지럽|멀미|속이\s*울렁|울렁거)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '어지럽거나 속이 울렁거리면 일단 앉아서 쉬어요. 물은 조금씩 마시고, 화면은 잠깐 멀리해봐요. '
+            + '계속 어지럽거나 토하고, 한쪽 팔다리에 힘이 빠지면 바로 병원에 가봐요. 괜찮아지면 가볍게 볼 공연은 제가 골라둘게요.',
+          cards: [], chips: ['잔잔한 공연', '이번 주말 공연']};
+      }
+      if (/(소화가\s*안|소화\s*안\s*돼|더부룩|속이\s*답답)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '소화가 안 되면 속이 답답하고 졸음도 오죠. 조금씩 천천히 움직이고 자극적인 음식은 잠깐 피해봐요. '
+            + '통증이 심하거나 계속 안 좋아지면 병원도 꼭 가봐요. 속이 편해지면 볼 공연 골라드릴게요.',
+          cards: [], chips: ['잔잔한 공연', '이번 주말 공연']};
+      }
+      if ((/(기침이?|콧물이?|열이?|오한이?)\s*(나|나요|나와|나와요)\s*$/.test(q) || /^열나(요)?$/.test(q))
+          && !/(공연|뮤지컬|연극|영화|추천|줄거리)/.test(q)) {
+        return {text: '기침이나 열이 나면 몸이 쉬어달라는 신호예요. 따뜻하게 하고 물 자주 마시면서 푹 쉬어요. '
+            + '열이 높거나 오래 가고 숨쉬기 힘들면 병원도 꼭 가봐요. 다 나으면 가볍게 볼 공연 골라드릴게요.',
+          cards: [], chips: ['잔잔한 공연', '이번 주말 공연']};
+      }
+      if (/(이빨|치아|잇몸|어금니)(이|가)?\s*(아파|아프|쑤셔)/.test(q)
+          && !/(공연|뮤지컬|연극|영화)/.test(q)) {
+        return {text: '이 아프면 신경이 온통 거기로 가죠. 차갑거나 뜨거운 건 잠깐 피하고, 붓거나 열이 나면 치과에 빨리 가봐요. '
+            + '괜찮아지면 가볍게 볼 공연은 제가 골라둘게요.',
+          cards: [], chips: ['잔잔한 공연', '이번 주말 공연']};
+      }
+      if (/(숨이\s*차|숨차|호흡이\s*힘들|숨쉬기\s*힘들)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '숨이 차면 일단 멈추고 앉아서 천천히 쉬어요. 가슴 통증이 있거나 숨쉬기 계속 힘들면 바로 주변에 도움을 청하고 병원에 가봐요. '
+            + '괜찮아진 뒤에 가볍게 볼 공연은 제가 골라둘게요.',
+          cards: [], chips: ['잔잔한 공연', '이번 주말 공연']};
+      }
+      // 손발 시림·속 쓰림·추위/더위 단독 표현, 계절 인사 (2026-12-16:
+      // "눈 아파"·"손 시려"·"속 쓰려"·"새해 복 많이 받아"가 인기작 폴백으로,
+      // "추워"·"더워"가 날씨 안내로, "메리 크리스마스"가 날짜 검색으로 흘리던 것 수정)
+      if (/(손|발)(이|가)?\s*(시려|시렵|시리고|차갑)/.test(q)
+          && !/(공연|뮤지컬|연극|영화)/.test(q)) {
+        return {text: '손발이 시리면 몸 전체가 으슬으슬하죠. 따뜻하게 감싸고 따뜻한 음료 한 잔 마셔봐요. '
+            + '공연 보러 갈 때도 극장 안은 생각보다 쌀쌀할 수 있으니 겉옷 챙기면 좋아요.',
+          cards: [], chips: ['이번 주말 공연', '잔잔한 공연']};
+      }
+      if (/(속\s*쓰려|속쓰림|속이\s*쓰려|위\s*아파)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '속이 쓰리면 아무것도 하기 싫어지죠. 자극적인 음식은 피하고 천천히 쉬어요. '
+            + '계속 쓰리거나 통증이 심하면 병원도 꼭 가봐요. 괜찮아지면 가볍게 볼 공연은 제가 골라둘게요.',
+          cards: [], chips: ['이번 주말 공연', '잔잔한 공연']};
+      }
+      if (/^(추워|춥다|추워요|추운데|더워|덥다|더워요|더운데)$/.test(q)) {
+        const cold = /추|춥/.test(q);
+        return {text: cold
+            ? '추운 날은 몸이 잔뜩 움츠러들죠. 따뜻하게 입고 다녀요. 마음까지 따뜻해지는 작품으로 골라봤어요.'
+            : '더운 날은 가만히 있어도 지치죠. 물 자주 마시고 시원한 데서 쉬어요. 시원하게 웃을 수 있는 작품으로 골라봤어요.',
+          cards: picks(cold ? 'drama' : 'comedy'), chips: ['더 보여줘', '이번 주말 공연']};
+      }
+      if (/(새해\s*복|해피\s*뉴이어|happy\s*new\s*year)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '새해 복 많이 받으세요! 올해도 좋은 공연 많이 만나는 한 해가 되면 좋겠어요. '
+            + '기분 좋게 시작할 작품으로 골라봤어요.',
+          cards: picks('comedy'), chips: ['더 보여줘', '이번 주말 공연']};
+      }
+      if (/(메리\s*크리스마스|메리크리스마스|merry\s*christmas)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천|볼\s*거)/.test(q)) {
+        return {text: '메리 크리스마스예요! 따뜻하고 기분 좋은 하루 보내요. '
+            + '연말 분위기에 어울리는 작품으로 골라봤어요.',
+          cards: picks('romance'), chips: ['크리스마스 공연', '이번 주말 공연']};
       }
       if (/(잠을\s*못\s*잤|잠\s*못\s*잤|밤\s*새웠|밤샜|잠이\s*부족|수면\s*부족)/.test(q)
           && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
@@ -30432,6 +31759,124 @@ function aiCurrentAnswer(raw, q) {
             + '오늘은 기분 좋게 볼 작품으로 골라봤어요. 가격대까지 말해주면 그 안에서 좁혀드릴게요.',
           cards: picks('comedy'), chips: ['5만원 이하 공연', '이번 주말 공연']};
       }
+      // 결혼 소식·운동 결심·숙제/공부·집에 가고 싶음 (2026-12-16:
+      // "결혼해"를 검색 결과로, "운동해야 돼"를 동해 배우로,
+      // "숙제 하기 싫어"를 못 찾음으로, "집에 가고 싶어"를
+      // '집에 사는 몬스터'로 오인하던 것 수정)
+      if (/^(나\s*)?(결혼해|결혼했어|결혼해요|결혼합니다|결혼할\s*거야|결혼\s*예정이야|결혼\s*예정이에요)\s*$/.test(q)) {
+        return {text: '와, 결혼 축하해요! 정말 좋은 소식이네요. '
+            + '기분 좋게 볼 로맨스 작품으로 골라봤어요. 둘이 같이 보러 가도 좋겠어요.',
+          cards: picks('romance'), chips: ['더 보여줘', '데이트할 때 볼 거']};
+      }
+      if (/(운동해야|운동\s*시작해야|운동하고\s*싶|헬스장\s*가야|러닝해야)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|배우|추천)/.test(q)) {
+        return {text: '운동해야겠다는 마음먹은 것만으로도 반은 시작이에요. 오늘은 가볍게 몸 푸는 것부터 해요. '
+            + '운동 끝나고 가볍게 웃을 수 있는 작품도 골라뒀어요.',
+          cards: picks('comedy'), chips: ['더 보여줘', '심심해']};
+      }
+      if (/((숙제|과제|공부)(가|를|는)?\s*(하기\s*)?싫|공부하기\s*싫)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '숙제 하기 싫은 마음, 너무 잘 알아요. 일단 딱 하나만 끝내고 쉬어요. '
+            + '다 끝나면 가볍게 웃을 수 있는 작품으로 골라뒀어요.',
+          cards: picks('comedy'), chips: ['더 보여줘', '심심해']};
+      }
+      if (/^(집에\s*가고\s*싶어|집\s*가고\s*싶어|집에\s*가고\s*싶다|집으로\s*가고\s*싶어)\s*$/.test(q)) {
+        return {text: '집에 가고 싶은 날은 마음이 먼저 지친 거예요. 오늘은 무리하지 말고 푹 쉬어요. '
+            + '집에서 쉬고 나면 마음이 풀리는 따뜻한 작품도 골라뒀어요.',
+          cards: picks('drama'), chips: ['더 보여줘', '잔잔한 공연']};
+      }
+      // 군대·전역 소식, 비/눈 단독 표현, 영어 일상 표현 (2026-12-16:
+      // "군대 가야 돼"를 '가야십이지곡'으로, "전역했어"를 전역산 배우로,
+      // "비 와"를 '비와 당신의 이야기'로, "I'm tired"·"who are you"를
+      // 못 찾음 폴백으로 흘리던 것 수정. "군대 다녀온 배우"·"조승우 군대
+      // 갔다 왔어"·"군대 가기 전에 볼 공연" 같은 기존 흐름은 가드로 유지)
+      if (/(군대\s*(가야|간다|가게|입대)|입대\s*(해야|해|했|한다|예정))/.test(q)
+          && !/(배우|공연|뮤지컬|연극|영화|추천|보여)/.test(q)) {
+        return {text: '군대 갈 일이 다가오면 마음이 복잡하죠. 준비할 것도 많을 텐데 무리하지 말고 하나씩 챙겨요. '
+            + '가기 전에 가볍게 웃을 수 있는 작품으로 골라봤어요.',
+          cards: picks('comedy'), chips: ['더 보여줘', '이번 주말 공연']};
+      }
+      if (/(전역했|전역해|전역\s*했|군대\s*갔다\s*왔어|군대\s*다녀왔어)/.test(q)
+          && !/(배우|공연|뮤지컬|연극|영화|추천|보여)/.test(q)
+          && !aiFindActorInQuery(compact)) {
+        return {text: '전역 축하해요! 고생 많았어요. 이제는 마음 편히 쉬면서 하고 싶은 거 하나씩 해봐요. '
+            + '기분 좋게 볼 작품으로 골라봤어요.',
+          cards: picks('comedy'), chips: ['더 보여줘', '이번 주말 공연']};
+      }
+      if (/^(비|눈)\s*(와|온다|오네|내려|내린다|내리네)\s*$/.test(q)) {
+        const snow = /^눈/.test(q);
+        return {text: snow
+            ? '눈 오는 날은 세상이 조용해지는 느낌이죠. 길 미끄러우니 조심해서 다녀요. 마음이 따뜻해지는 작품으로 골라봤어요.'
+            : '비 오는 날은 마음도 차분해지죠. 우산 챙기고, 젖지 않게 조심해요. 잔잔하게 볼 수 있는 작품으로 골라봤어요.',
+          cards: picks(snow ? 'romance' : 'drama'), chips: ['더 보여줘', '이번 주말 공연']};
+      }
+      if (/^(who are you|how are you)\s*$/.test(q)) {
+        return {text: q.startsWith('who')
+            ? "I'm the scene up AI. I help you find shows and actors on scene up, using only the information registered here. Tell me a genre, a date, or just how you feel."
+            : "I'm doing well, thanks for asking. How about you? If you tell me your mood today, I can pick a show for you.",
+          cards: [], chips: ['Recommend a musical', '이번 주말 공연']};
+      }
+      const englishMood = q.match(/^(?:i m|im|i am)\s+(tired|hungry|sad|happy|bored|lonely)\s*$/);
+      if (englishMood) {
+        const mood = englishMood[1];
+        const lines = {
+          tired: "Sounds like a long day. Take it easy tonight — here are some light, easy shows for when you feel up to it.",
+          hungry: "Time to eat something good first. After that, here are some fun shows to enjoy with a full stomach.",
+          sad: "I'm sorry you're feeling sad. No need to force anything today — here are some warm shows that might comfort you.",
+          happy: "Love to hear that. Here are some joyful shows to keep the good mood going.",
+          bored: "Bored? Let's fix that. Here are some shows people are enjoying right now.",
+          lonely: "Feeling lonely is tough. You're not alone here — here are some warm shows to keep you company."
+        };
+        return {text: lines[mood],
+          cards: picks(mood === 'sad' || mood === 'lonely' ? 'drama' : 'comedy'),
+          chips: ['Recommend a musical', '이번 주말 공연']};
+      }
+      // 생활 소식·부담 (2026-12-16: "병원/치과/미용실 가야 돼"를
+      // '가야십이지곡'으로, "월세 너무 비싸"를 '너무 시끄러운 고독'으로,
+      // "카드값 많이 나왔어"를 이나영 배우로, "안경 새로 맞췄어"를 안경진
+      // 배우로, "열쇠 잃어버렸어"를 '잃어버린 얼굴 1895'로 오인하고,
+      // "치과 무서워"·"월세 냈어"·"머리 잘랐어"·"약 먹어야 돼"를 못 찾음
+      // 폴백으로 흘리던 것 수정. 작품·배우를 직접 지목한 말은 위 가드와
+      // 기존 흐름이 맡습니다)
+      if (/(병원|치과|약국|미용실|은행|우체국|동물병원)(에|를)?\s*(가야|갈\s*거|가려고|다녀와야)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천|배우)/.test(q)) {
+        const place = q.match(/(병원|치과|약국|미용실|은행|우체국|동물병원)/)[1];
+        return {text: place === '미용실'
+            ? '미용실 가는 날이네요. 마음에 드는 머리로 나오면 기분도 달라지죠. 다녀오면 가볍게 볼 공연도 골라둘게요.'
+            : `${place} 가는 일은 괜히 긴장되죠. 무리하지 말고 잘 다녀와요. 다녀오면 가볍게 볼 공연은 제가 골라둘게요.`,
+          cards: [], chips: ['잔잔한 공연', '이번 주말 공연']};
+      }
+      if (/(치과|병원|주사|수술)(가|이)?\s*(무서워|무섭|겁나)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '무서운 마음 충분히 이해해요. 그래도 미루면 더 힘들어질 수 있으니, 천천히 숨 쉬고 다녀와요. '
+            + '끝나고 나면 가볍게 웃을 수 있는 작품으로 골라둘게요.',
+          cards: [], chips: ['잔잔한 공연', '이번 주말 공연']};
+      }
+      if (/(약\s*(먹어야|먹을\s*시간|먹었|챙겨\s*먹))/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '약은 시간 맞춰 챙겨 먹어요. 몸이 먼저예요. '
+            + '컨디션 괜찮아지면 가볍게 볼 공연은 제가 골라둘게요.',
+          cards: [], chips: ['잔잔한 공연', '이번 주말 공연']};
+      }
+      if (/((월세|카드값|생활비|버스비|교통비|물가|전기세|관리비)(가|이)?\s*(너무\s*)?(비싸|많이\s*나왔|올랐|부담|힘들)|통장\s*잔고\s*(없|바닥)|월세\s*냈)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천|티켓|예매)/.test(q)) {
+        return {text: '생활비 부담이 커지면 마음까지 무거워지죠. 고생 많았어요. '
+            + '오늘은 지갑이 가벼워도 볼 수 있게, 가볍게 웃을 수 있는 작품으로 골라봤어요. 가격대를 말해주면 그 안에서 좁혀드릴게요.',
+          cards: picks('comedy'), chips: ['5만원 이하 공연', '이번 주말 공연']};
+      }
+      if (/(머리\s*(잘랐|자르고|염색했|펌했)|안경\s*(새로\s*)?(맞췄|바꿨|샀)|렌즈\s*(꼈|바꿨))/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천|배우)/.test(q)) {
+        return {text: '새 모습으로 바뀌었네요. 기분 전환 제대로 됐겠어요. '
+            + '그 기분 이어서 가볍게 볼 작품으로 골라봤어요.',
+          cards: picks('comedy'), chips: ['더 보여줘', '이번 주말 공연']};
+      }
+      if (/(열쇠|우산|장갑|모자|목도리|충전기|이어폰)(를|을)?\s*(잃어버렸|잃어버림|어디\s*뒀는지)/.test(q)
+          && !/(공연|뮤지컬|연극|영화|추천)/.test(q)) {
+        return {text: '잃어버리면 당황스럽죠. 마지막으로 쓴 곳이랑 가방·주머니를 천천히 다시 봐요. '
+            + '공연장에서 잃어버린 거면 그 공연장 안내 데스크에, 집 열쇠면 관리사무소에 먼저 문의해줘요. '
+            + '찾고 나면 마음이 풀리는 작품도 골라둘게요.',
+          cards: [], chips: ['잔잔한 공연', '이번 주말 공연']};
+      }
       if (/(공연|연극|뮤지컬|영화)\s*보고\s*(울었|울컥|눈물)/.test(q)) {
         return {text: '보고 울었다면 마음이 많이 움직인 작품이었나 봐요. 그 여운이 참 소중하죠. '
             + '비슷하게 마음이 풀리는 따뜻한 작품으로 골라봤어요.',
@@ -30440,7 +31885,7 @@ function aiCurrentAnswer(raw, q) {
       // 반려동물·아기 동반, 이동 중 늦음 (작품·배우 이름 오인 방지)
       if (/(반려견|반려묘|반려동물|강아지|고양이)/.test(q)
           && /(데려|동반|같이|함께|입장|볼\s*수\s*있|가도\s*돼)/.test(q)
-          && !/(키우|배우|추천)/.test(q)) {
+          && !/(키우|배우|추천|데려왔|입양)/.test(q)) {
         return {text: '공연장 객석에는 반려동물 동반이 대부분 제한돼요. 보조견처럼 예외가 필요한 경우에는 공연장과 예매처에 먼저 문의해줘요. '
             + '반려동물과 함께 볼 수 있는 야외 행사인지는 작품 상세와 예매처 공지를 확인해야 해요.',
           cards: [], chips: ['이번 주말 공연', '대학로 공연 보여줘']};
@@ -30470,7 +31915,7 @@ function aiCurrentAnswer(raw, q) {
     }
     // 나이·키·생일 (배우 맥락이 없을 때만 AI 자신으로 답함)
     if (!aiContext.focusActorId && /^(몇\s*살|나이\s*(몇|뭐|어떻게)|키\s*몇|몸무게|생일\s*(언제|뭐|몇))/.test(q)
-        && !/(부터|볼\s*수|봐도|관람|입장)/.test(q)) {
+        && !/(부터|볼\s*수|봐도|관람|입장|배우|사람|\d|kg|키로|킬로)/.test(q)) {
       return {text: '저는 나이도 키도 생일도 없어요. 씬업 안에서 작품이랑 배우를 찾아드리는 안내 역할이에요. '
           + '배우 이름이랑 같이 물어보면 그 배우 나이·생일은 정확히 알려드릴게요.',
         cards: [], chips: ['인기 배우 보여줘', '씬업이 뭐야?']};
@@ -30632,6 +32077,1271 @@ function aiCurrentAnswer(raw, q) {
     }
     return null;
   }
+
+  // 학교·직장 일상 공감 (2026-12-16 강화): "휴학했어"·"복학했어"·"개강했어"·
+  // "시험 기간이야"·"면접 봤어"·"퇴근했어"·"야근했어"를 못 찾음 폴백으로,
+  // "과제가 너무 많아"를 '너무 시끄러운 고독'으로, "알바 가야 돼"·"수업 가야 돼"를
+  // '가야십이지곡'으로, "회의 많아"를 '회의실'로 오인하던 것 수정.
+  // 작품·배우를 직접 지목하거나 오디션·캐스팅 발표를 묻는 말은 기존 흐름이 맡습니다.
+  function aiSchoolWorkLifeAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/오디션|캐스팅|공고|지원/.test(q)) return null;
+    if (/(보여줘|알려줘|줄거리|캐스팅|가격|예매)/.test(q)
+        && (aiFindWorksInQuery(compact).length || aiFindActorsInQuery(compact).length)) return null;
+    // 기존 공감 흐름(출근하기 싫어·퇴근하고 싶어·야근 중이야)은 그대로 둡니다.
+    if (/(출근|회사\s*가기|학교\s*가기)(하기)?\s*(가\s*)?싫|퇴근(하고\s*싶|마렵|하고파)|야근\s*(중|이야|이네|해요|하고\s*있)/.test(q)) return null;
+    const light = () => aiPopularCards([], 3);
+    const chips = ['코미디 추천해줘', '이번 주말 공연'];
+    if (/(휴학|복학|개강|종강|방학)(했어|했어요|이야|이네|이다|시작|끝났|끝나|중이야|중|했|함|해)?/.test(q)
+        && !/(공연|뮤지컬|연극|영화|작품|배우)/.test(q)) {
+      const lead = /휴학/.test(q) ? '휴학했으면 잠깐 숨 돌릴 시간이 생겼네요. 쉬는 동안 하고 싶었던 것도 하나씩 해봐요.'
+        : /복학/.test(q) ? '복학하면 다시 적응하느라 정신없죠. 무리하지 말고 천천히 리듬을 찾아봐요.'
+        : /개강/.test(q) ? '개강하면 생활 리듬이 확 바뀌죠. 첫 주는 무리하지 말고 천천히 적응해요.'
+        : /종강/.test(q) ? '종강 축하해요! 한 학기 고생 많았어요. 이제 좀 쉬어도 돼요.'
+        : '방학이면 드디어 숨 돌릴 때네요. 쉬는 날엔 가볍게 볼 공연도 하나 골라둘게요.';
+      return {text: `${lead} 가볍게 웃으면서 볼 수 있는 작품으로 골라봤어요.`,
+        cards: light(), chips};
+    }
+    if (/(시험\s*기간|시험\s*공부|과제|레포트|리포트|발표\s*(해야|준비|앞두고)|면접\s*(봤어|봤어요|준비|앞두고|보러|가야))/.test(q)
+        && !/(공연|뮤지컬|연극|영화|작품|배우|캐스팅)/.test(q)) {
+      const lead = /면접/.test(q) ? '면접 보고 오면 긴장이 확 풀리면서도 결과가 계속 신경 쓰이죠. 오늘은 일단 쉬어요. 잘했을 거예요.'
+        : /발표/.test(q) ? '발표 앞두고 있으면 계속 신경 쓰이죠. 준비한 만큼만 보여주면 돼요. 천천히 숨 쉬고 시작해요.'
+        : /시험/.test(q) ? '시험 기간이면 머리도 몸도 지치죠. 무리하지 말고 중간중간 쉬어가요.'
+        : '과제가 쌓이면 끝이 안 보이는 기분이죠. 하나씩만 쳐내도 충분해요. 잠깐 머리 비울 작품도 골라둘게요.';
+      return {text: `${lead} 끝나고 가볍게 볼 수 있는 작품으로 골라봤어요.`,
+        cards: light(), chips};
+    }
+    if (/(퇴근했어|퇴근했어요|야근했어|야근했어요|회의\s*(많아|많았어|길어|길었어)|알바\s*(가야|끝났|했어)|수업\s*(가야|끝났|들었어)|학교\s*가야|회사\s*가야)/.test(q)
+        && !/(공연|뮤지컬|연극|영화|작품|배우)/.test(q)) {
+      const lead = /야근/.test(q) ? '야근까지 했으면 오늘 정말 고생 많았어요. 집에 가서 푹 쉬어요.'
+        : /퇴근/.test(q) ? '퇴근했으면 오늘 하루도 잘 버텼어요. 이제 좀 쉬어도 돼요.'
+        : /회의/.test(q) ? '회의가 많으면 하루가 다 간 기분이죠. 잠깐 머리 비울 시간이 필요해요.'
+        : /알바/.test(q) && /끝났|했어/.test(q) ? '알바 끝나면 몸이 확 풀리죠. 오늘도 고생 많았어요.'
+        : '가야 하는 일정이 있으면 마음이 먼저 바빠지죠. 무리하지 말고 천천히 다녀와요.';
+      return {text: `${lead} 끝나고 가볍게 웃으면서 볼 수 있는 작품으로 골라봤어요.`,
+        cards: light(), chips};
+    }
+    return null;
+  }
+  // 생활 소식 일상 공감 (2026-12-16 강화): "눈 왔어"·"운동했어"·"커피 마셨어"·
+  // "꿈 꿨어"를 못 찾음 폴백으로, "결혼식 가야 돼"를 '결혼식 2시간 전'으로,
+  // "장례식 가야 돼"를 '가야십이지곡'으로, "여행 가고 싶어"를 '여행의 지도'로,
+  // "제주도 가고 싶어"를 '도가니'로 오인하던 것 수정.
+  // 작품·배우를 직접 지목하거나 공연 추천을 묻는 말은 기존 흐름이 맡습니다.
+  function aiLifeEventAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(공연|뮤지컬|연극|영화|작품|배우|추천|줄거리|예매|가격)/.test(q)) return null;
+    if (/(보여줘|알려줘)/.test(q)
+        && (aiFindWorksInQuery(compact).length || aiFindActorsInQuery(compact).length)) return null;
+    const light = () => aiPopularCards([], 3);
+    const chips = ['코미디 추천해줘', '이번 주말 공연'];
+    // 경조사·모임 소식은 공감 먼저 (장례식은 카드 없이 차분하게)
+    if (/(장례식|조문|상갓집|빈소)/.test(q)) {
+      return {text: '그런 자리에 가야 하면 마음이 무겁죠. 조심히 다녀오고, 오늘은 무리하지 않아도 돼요. '
+          + '마음이 좀 가라앉으면 그때 가볍게 볼 공연을 골라둘게요.',
+        cards: [], chips: ['이번 주말 공연', '잔잔한 공연']};
+    }
+    if (/(결혼식|돌잔치|집들이|동창회|회식|모임\s*(가야|있어|다녀왔))/.test(q)) {
+      const lead = /결혼식/.test(q) ? '결혼식 가면 축하하는 마음에 기분도 같이 좋아지죠. 예쁘게 차려입고 조심히 다녀와요.'
+        : /돌잔치/.test(q) ? '돌잔치 가면 아기 보는 재미가 있죠. 조심히 다녀와요.'
+        : /집들이/.test(q) ? '집들이 가면 새집 구경하는 재미가 있죠. 좋은 시간 보내고 와요.'
+        : /동창회/.test(q) ? '동창회 가면 오랜만에 보는 얼굴들이 반갑죠. 좋은 시간 보내고 와요.'
+        : '모임 자리 다녀오면 이야기도 많이 나누고 기분 전환도 되죠. 무리하지 말고 즐기고 와요.';
+      return {text: `${lead} 끝나고 가볍게 볼 수 있는 작품도 골라뒀어요.`,
+        cards: light(), chips};
+    }
+    // 여행·휴가 소식
+    if (/(여행\s*(가고\s*싶|가야|다녀왔|갈\s*거|준비)|제주도|해외여행|휴가\s*(가고\s*싶|야|다녀왔|준비|갈\s*거))/.test(q)) {
+      const lead = /제주도/.test(q) ? '제주도 가고 싶은 마음 이해해요. 바다 보면서 쉬면 머리가 확 비워지죠.'
+        : /해외여행/.test(q) ? '해외여행 가고 싶어지는 날이 있죠. 어디로 떠나고 싶어요? 계획 세우는 것만으로도 설레죠.'
+        : /휴가/.test(q) ? '휴가 생각만 해도 숨이 트이죠. 푹 쉬는 게 제일 중요해요.'
+        : /다녀왔/.test(q) ? '여행 다녀오면 사진 보면서 여운이 오래 남죠. 잘 쉬다 왔어요?'
+        : '여행 가고 싶은 날이 있죠. 멀리 못 가도 가까운 곳에서 공연 한 편 보는 것도 작은 여행이 돼요.';
+      return {text: `${lead} 떠나기 전이나 다녀온 뒤에 가볍게 볼 작품도 골라뒀어요.`,
+        cards: light(), chips};
+    }
+    // 날씨 소식 (실시간 날씨는 모른다고 정직하게, 공감 먼저)
+    if (/^(눈\s*(왔어|와|내렸어|내려|온다)|첫눈|비\s*(왔어|내렸어))/.test(q)
+        && !/눈물/.test(q)) {
+      const lead = /첫눈/.test(q) ? '첫눈 오면 괜히 설레죠. 길 미끄러우니까 조심히 다녀요.'
+        : /^눈/.test(q) ? '눈 오면 세상이 조용해지는 기분이 들죠. 길 미끄러우니까 조심히 다녀요.'
+        : '비 오면 공기가 촉촉해지죠. 우산 챙기고 조심히 다녀요.';
+      return {text: `${lead} 실시간 날씨는 제가 알 수 없어서, 나가기 전에 날씨 앱 한 번 확인해줘요. 따뜻하게 볼 작품도 골라뒀어요.`,
+        cards: light(), chips};
+    }
+    // 운동·몸 소식
+    if (/(운동\s*(했어|다녀왔|끝났)|헬스\s*(다녀왔|했어)|러닝\s*(뛰었어|했어)|수영\s*(다녀왔|했어)|살\s*(쪘어|빠졌어))/.test(q)) {
+      const lead = /살\s*쪘어/.test(q) ? '살 조금 쪘다고 너무 신경 쓰지 않아도 돼요. 몸은 원래 오르내리는 거예요.'
+        : /살\s*빠졌어/.test(q) ? '살 빠졌으면 그동안 애쓴 보람이 있네요. 무리하지 말고 건강하게 유지해요.'
+        : '운동하고 나면 몸은 피곤해도 기분은 개운하죠. 오늘도 잘했어요.';
+      return {text: `${lead} 쉬면서 가볍게 볼 작품도 골라뒀어요.`,
+        cards: light(), chips};
+    }
+    // 먹고 마신 소식·취미 소식
+    if (/(커피\s*마셨어|술\s*마셨어|맥주\s*마셨어|게임\s*(했어|하다\s*왔어)|책\s*(읽었어|읽다\s*왔어)|드라마\s*(봤어|정주행))/.test(q)) {
+      if (/(술|맥주)\s*마셨어/.test(q)) {
+        return {text: '한잔하고 왔으면 오늘은 푹 쉬어요. 물도 챙겨 마시고, 운전은 절대 하면 안 돼요. '
+            + '내일 가볍게 볼 공연은 제가 골라둘게요.',
+          cards: [], chips: ['이번 주말 공연', '코미디 추천해줘']};
+      }
+      const lead = /커피/.test(q) ? '커피 마시면 잠깐 여유가 생기죠. 그 기분 이어서 가볍게 볼 작품도 골라뒀어요.'
+        : /게임/.test(q) ? '게임하고 나면 시간 가는 줄 모르죠. 재미있었어요? 머리 식힐 겸 가볍게 볼 작품도 골라뒀어요.'
+        : /책/.test(q) ? '책 읽고 나면 마음이 차분해지죠. 그 여운 이어서 잔잔하게 볼 작품도 골라뒀어요.'
+        : '드라마 정주행하면 다음 화가 계속 궁금해지죠. 무대 작품도 그만큼 몰입감이 있어요.';
+      return {text: lead, cards: light(), chips};
+    }
+    // 꿈 소식 (악몽은 앞의 공감 흐름이 맡습니다)
+    if (/(꿈\s*(꿨어|꿨는데|에서)|좋은\s*꿈|길몽)/.test(q)) {
+      const lead = /좋은\s*꿈|길몽/.test(q)
+        ? '좋은 꿈 꿨으면 오늘 기분 좋게 시작할 수 있겠네요. 좋은 일이 생기길 바라요.'
+        : '꿈 꿨으면 깨고 나서도 한참 생각나죠. 어떤 꿈이었어요?';
+      return {text: `${lead} 기분 좋게 볼 작품도 골라뒀어요.`,
+        cards: light(), chips};
+    }
+    return null;
+  }
+  // 공연 용어 뜻 + 성취·생활 변화 소식 (2026-12-16 강화):
+  // "앙상블이 뭐야"를 작품 '앙상블'로, "리프라이즈가 뭐야"를 '프라이드'로,
+  // "리딩 공연이 뭐야"·"쇼케이스가 뭐야"를 배우로 오인하던 것과,
+  // "운전면허 땄어"·"자격증 땄어"·"봉사활동 했어"·"헌혈했어"·"휴대폰 바꿨어"·
+  // "새 차 샀어"·"자취 시작했어"·"입원했어"를 못 찾음 폴백으로 흘리던 것 수정.
+  // 용어는 뜻을 묻는 말일 때만, 소식은 작품·배우를 찾는 말이 아닐 때만 맡습니다.
+  function aiMilestoneTermsAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const chips = ['코미디 추천해줘', '이번 주말 공연'];
+    // 공연 용어 뜻 (추천·검색·캐스팅 조건 질문은 기존 흐름 유지)
+    if (/(뭐야|뭔데|뜻|무슨\s*(뜻|말)|의미)/.test(q)
+        && !/(추천|보여줘|찾아줘|경험\s*있는|할\s*수\s*있는)/.test(q)) {
+      const terms = [
+        [/스윙/, '스윙은 앙상블 배우 중 여러 배역의 동선과 노래를 모두 익혀서, 누군가 빠지면 그 자리를 대신 채우는 배우예요. 맡는 자리가 매번 달라서 준비가 많이 필요한 역할이에요.', ['언더스터디가 뭐야?', '앙상블이 뭐야?']],
+        [/앙상블/, '앙상블은 주인공들 곁에서 군무와 합창, 여러 작은 배역으로 무대를 채우는 배우들이에요. 작품의 규모와 분위기를 만드는 데 큰 역할을 해요.', ['스윙 배우가 뭐야?', '커튼콜이 뭐야?']],
+        [/리프라이즈/, '리프라이즈는 뮤지컬에서 앞에 나왔던 노래가 뒤에 다시 나오는 거예요. 같은 멜로디라도 가사나 상황이 달라져서 인물의 마음 변화를 보여주는 경우가 많아요.', ['넘버가 뭐야?', '오버추어가 뭐야?']],
+        [/오버추어|서곡/, '오버추어는 공연이 시작되기 전에 오케스트라가 연주하는 서곡이에요. 작품의 대표 멜로디를 미리 들려주면서 분위기를 열어줘요.', ['리프라이즈가 뭐야?', '프리뷰 공연이 뭐야?']],
+        [/리딩\s*공연|리딩/, '리딩 공연은 대본을 들고 읽으면서 선보이는 공연이에요. 정식 무대보다 장치와 의상이 간소하고, 새 작품을 다듬거나 처음 공개할 때 많이 해요.', ['쇼케이스가 뭐야?', '프리뷰 공연이 뭐야?']],
+        [/갈라/, '갈라 콘서트는 여러 작품의 대표 넘버나 장면만 모아 보여주는 공연이에요. 한 작품을 처음부터 끝까지 보는 게 아니라, 좋아하는 노래들을 한자리에서 만나는 자리예요.', ['넘버가 뭐야?', '쇼케이스가 뭐야?']],
+        [/쇼케이스/, '쇼케이스는 새 작품이나 배우를 처음 선보이는 자리예요. 정식 공연 전에 주요 장면을 보여주면서 반응을 살피는 경우가 많아요.', ['리딩 공연이 뭐야?', '프레스콜이 뭐야?']],
+        // 관극 문화 용어 (2026-12-16 강화): "관극이 뭐야"·"오글이 뭐야"·"R석이 뭐야"를
+        // 못 찾음 폴백으로, "캐스팅보드가 뭐야"를 촬영 안내로, "예매대기·취소표·MD·
+        // 프로그램북이 뭐야"를 기능·판매 안내만으로 답하던 것을 뜻 먼저로 교체.
+        [/관극/, '관극은 공연을 보러 가는 것을 말해요. 뮤지컬·연극 팬들이 "오늘 관극해요"처럼 쓰는 말이에요.', ['회전문이 뭐야?', '자첫이 뭐야?']],
+        [/오글|오페라\s*글라스/, '오글은 오페라글라스의 줄임말이에요. 먼 좌석에서도 배우 표정을 가까이 볼 수 있게 해주는 작은 쌍안경이에요. 공연장 로비에서 빌려주는 곳도 있어요.', ['시제석이 뭐야?', 'R석이 뭐야?']],
+        [/(vip|op|r|s|a|b)\s*석/, 'R석·S석·A석·B석은 좌석 등급이에요. 보통 VIP석과 R석이 무대와 가깝고 비싼 쪽, S·A·B석으로 갈수록 멀어지거나 옆쪽이 많아져요. OP석은 오케스트라 피트 앞쪽 좌석을 말해요. 등급 기준과 가격은 공연장마다 달라서 예매처 좌석 배치도를 확인해줘요.', ['시제석이 뭐야?', '오글이 뭐야?']],
+        [/캐스팅\s*보드/, '캐스팅보드는 공연장 로비에 그날 출연하는 배우들을 사진과 이름으로 붙여둔 게시판이에요. 관극 인증 사진으로 많이 찍는 곳이에요.', ['퇴근길이 뭐야?', '커튼콜이 뭐야?']],
+        [/예매\s*대기/, '예매대기는 매진된 회차에 취소표가 나오면 먼저 예매할 기회를 주는 제도예요. 씬업에는 아직 대기 예매 기능이 없어서, 외부 예매처 티켓은 그 예매처 안내를 따라줘요.', ['취소표가 뭐야?', '이번 주말 공연']],
+        [/취소표/, '취소표는 다른 사람이 예매했다가 취소해서 다시 풀린 표예요. 매진 회차라도 취소표가 가끔 나오니 예매처에서 확인해보는 방법이 있어요. 씬업에는 취소표 알림 기능이 아직 없어요.', ['예매대기가 뭐야?', '이번 주말 공연']],
+        [/프로그램\s*북/, '프로그램북은 작품 소개, 출연 배우, 제작진 이야기가 담긴 책자예요. 공연장 로비에서 파는 경우가 많고, 판매 여부는 작품마다 달라요.', ['MD가 뭐야?', '굿즈 있어?']],
+        [/(^|\s)md(?=[\s가이은는을를]|$)|굿즈/, 'MD는 공연 관련 굿즈를 말해요. 프로그램북, 포스터, 엽서 같은 기념품을 공연장 로비에서 파는 경우가 많아요. 판매 여부는 작품마다 달라서 예매처 공지를 확인해줘요.', ['프로그램북이 뭐야?', '굿즈 있어?']],
+      ];
+      for (const [re, text, termChips] of terms) {
+        if (re.test(q)) return {text, cards: [], chips: termChips};
+      }
+    }
+    // 성취·생활 변화 소식 (작품·배우·추천을 찾는 말은 제외)
+    if (/(공연|뮤지컬|연극|영화|작품|배우|추천|줄거리|예매|가격|캐스팅|오디션)/.test(q)) return null;
+    if (/(보여줘|알려줘)/.test(q)
+        && (aiFindWorksInQuery(compact).length || aiFindActorsInQuery(compact).length)) return null;
+    // 건강 소식은 카드 없이 차분하게, 의료 판단은 하지 않습니다.
+    if (/(입원했어|입원\s*중|수술\s*(받았어|했어|앞두고)|깁스했어|다쳤어|골절)/.test(q)) {
+      return {text: '아이고, 몸이 제일 중요해요. 지금은 무리하지 말고 치료와 휴식에 집중해줘요. '
+          + '걱정되는 증상이 있으면 의료진 안내를 먼저 따르고, 공연은 몸이 나아진 뒤에 천천히 골라도 돼요.',
+        cards: [], chips: ['이번 주말 공연', '잔잔한 공연']};
+    }
+    if (/(퇴원했어|퇴원했어요)/.test(q)) {
+      return {text: '퇴원했으면 정말 다행이에요. 아직은 무리하지 말고 천천히 회복해줘요. '
+          + '몸이 괜찮아지면 가볍게 볼 공연도 골라둘게요.',
+        cards: light(), chips};
+    }
+    if (/(운전면허|면허)\s*(땄어|땄어요|합격|취득)/.test(q)
+        || /(자격증|토익|토플|시험)\s*(땄어|땄어요|합격했어|합격|붙었어)/.test(q)) {
+      const lead = /운전면허|면허/.test(q)
+        ? '운전면허 딴 거 축하해요! 처음 운전할 때는 천천히, 안전이 제일 중요해요.'
+        : '합격 소식 축하해요! 그동안 준비하느라 정말 고생 많았어요.';
+      return {text: `${lead} 기분 좋게 가볍게 볼 작품도 골라뒀어요.`, cards: light(), chips};
+    }
+    if (/(자격증|토익|토플|운전면허|면허)\s*(시험\s*)?(준비\s*중|공부\s*중|준비하고\s*있)/.test(q)) {
+      return {text: '준비하는 동안은 마음이 계속 바쁘죠. 무리하지 말고 조금씩 꾸준히 하면 돼요. '
+          + '잠깐 머리 식힐 때 가볍게 볼 작품도 골라뒀어요.', cards: light(), chips};
+    }
+    if (/(봉사활동|봉사)\s*(했어|다녀왔어|하고\s*왔어)/.test(q)
+        || /(헌혈)\s*(했어|하고\s*왔어|다녀왔어)/.test(q)) {
+      const lead = /헌혈/.test(q)
+        ? '헌혈하고 왔으면 오늘은 몸을 아껴줘요. 물도 챙겨 마시고 무리한 운동은 피해요. 좋은 일 했어요.'
+        : '봉사활동 다녀오면 몸은 피곤해도 마음은 뿌듯하죠. 오늘 정말 수고 많았어요.';
+      return {text: `${lead} 쉬면서 가볍게 볼 작품도 골라뒀어요.`, cards: light(), chips};
+    }
+    if (/(휴대폰|핸드폰|스마트폰)\s*(바꿨어|샀어|새로\s*샀어)|새\s*(차|자동차|옷|신발|가방)\s*(샀어|뽑았어)/.test(q)) {
+      const lead = /차|자동차/.test(q) ? '새 차 축하해요! 처음에는 천천히 익숙해지는 게 중요해요. 안전 운전해줘요.'
+        : /휴대폰|핸드폰|스마트폰/.test(q) ? '휴대폰 바꾸면 새 기분 나죠. 데이터 옮기는 것만 잘 챙기면 돼요.'
+        : '새로 산 거 있으면 기분이 확 좋아지죠. 잘 어울릴 거예요.';
+      return {text: `${lead} 그 기분 이어서 가볍게 볼 작품도 골라뒀어요.`, cards: light(), chips};
+    }
+    if (/(자취\s*(시작했어|시작|하게\s*됐어)|독립했어|혼자\s*살기\s*시작)/.test(q)) {
+      return {text: '혼자 살기 시작하면 설레면서도 챙길 게 많죠. 첫날부터 다 완벽하지 않아도 돼요. '
+          + '집 정리하다 지치면 가볍게 볼 작품도 골라뒀어요.', cards: light(), chips};
+    }
+    if (/(은퇴했어|은퇴했어요|퇴직했어)/.test(q)) {
+      return {text: '그동안 정말 고생 많았어요. 이제는 쉬면서 하고 싶었던 것도 천천히 해봐요. '
+          + '여유롭게 볼 작품도 골라뒀어요.', cards: light(), chips};
+    }
+    // 시작 소식 (2026-12-16 강화): "알바 시작했어"·"인턴 시작했어"를 못 찾음 폴백으로,
+    // "강아지 입양했어"를 배우로 오인하던 것을 공감 먼저 답변으로 교체.
+    if (/(강아지|고양이|반려견|반려묘|반려동물).*(입양|데려왔|키우기\s*시작|생겼|왔어)/.test(q)
+        || /입양했어/.test(q)) {
+      const lead = /고양이|반려묘/.test(q)
+        ? '고양이 가족이 생겼네요! 처음에는 낯설어할 수 있으니 천천히 적응할 시간을 줘요.'
+        : '새 가족이 생겼네요! 처음 며칠은 서로 적응하는 시간이 필요해요. 산책이랑 밥 챙기는 것만 익숙해지면 금방 가까워져요.';
+      return {text: `${lead} 축하하는 마음으로 가볍게 볼 작품도 골라뒀어요.`, cards: light(), chips};
+    }
+    if (/(알바|아르바이트|인턴|과외|동아리|학원).*(시작했어|시작하게|구했어|들어갔어|다니기\s*시작|합격했어|됐어)/.test(q)
+        || /첫\s*출근/.test(q)) {
+      const lead = /첫\s*출근|인턴/.test(q)
+        ? '첫 출근 축하해요! 처음에는 모르는 게 당연하니까 천천히 익숙해지면 돼요.'
+        : /동아리/.test(q) ? '동아리 들어간 거 축하해요! 마음 맞는 사람들이랑 같이하면 훨씬 재미있어요.'
+        : /학원|과외/.test(q) ? '새로 배우기 시작하는 거 응원해요. 처음이 제일 어렵고, 조금씩 익숙해져요.'
+        : '알바 시작 축하해요! 처음 며칠은 몸이 피곤할 수 있으니 쉬는 시간도 꼭 챙겨요.';
+      return {text: `${lead} 쉬는 날 가볍게 볼 작품도 골라뒀어요.`, cards: light(), chips};
+    }
+    // 가족·연애 소식 (2026-12-16 강화): "아기가 태어났어"를 작품 '아기상어'로,
+    // "연애 시작했어"를 로맨스 목록으로 오인하고, "출산했어"·"사귀게 됐어"를
+    // 못 찾음 폴백으로 흘리던 것을 공감 먼저 답변으로 교체. "임신했어"도
+    // 관람 안내보다 축하를 먼저 합니다(공연 관람을 묻는 말은 위 가드에서
+    // 기존 임산부 관람 안내로 넘어갑니다).
+    if (/(출산했|아기(가|를)?\s*(태어났|낳았)|아이(가)?\s*태어났|딸을\s*낳았|아들을\s*낳았|손주(가)?\s*태어났|조카(가)?\s*태어났)/.test(q)) {
+      const lead = /조카/.test(q)
+        ? '조카가 태어났으면 집안에 축하할 일이 생겼네요! 아기도 산모도 건강하길 바라요.'
+        : /손주/.test(q)
+          ? '손주가 태어났으면 정말 기쁘겠어요! 아기도 산모도 건강하길 바라요.'
+          : '출산 축하해요! 정말 고생 많았어요. 지금은 몸 회복이 제일 먼저니까 무리하지 말고 푹 쉬어줘요.';
+      return {text: `${lead} 나중에 가볍게 볼 작품도 골라뒀어요.`, cards: light(), chips};
+    }
+    if (/(임신했|임신\s*중이야|아기\s*가졌)/.test(q)) {
+      return {text: '임신 축하해요! 몸이 예전 같지 않을 수 있으니 무리하지 말고 쉬엄쉬엄 해줘요. '
+          + '공연을 보러 갈 때는 러닝타임이 짧고 통로 쪽 좌석이면 편해요. 가볍게 볼 작품도 골라뒀어요.',
+        cards: light(), chips};
+    }
+    if (/(연애\s*시작했|사귀게\s*됐|사귀기\s*시작했|고백\s*(성공했|받아줬)|소개팅\s*(성공했|잘\s*됐)|약혼했|프로포즈\s*받았)/.test(q)) {
+      const lead = /약혼|프로포즈/.test(q)
+        ? '정말 축하해요! 큰 약속을 한 날이네요. 둘이 오래오래 행복하길 바라요.'
+        : '연애 시작 축하해요! 설레는 시기네요. 둘이 같이 보면 좋을 작품도 골라뒀어요.';
+      return {text: lead, cards: light(), chips: ['로맨스 추천해줘', '이번 주말 공연']};
+    }
+    return null;
+  }
+  // 원작·실화 작품 찾기, 크리스마스 이브, 생활 소식, 프로필 다운로드
+  // (2026-12-17 강화): "원작 있는 뮤지컬"·"영화 원작 뮤지컬"을 고전 목록으로,
+  // "크리스마스 이브 공연"을 이브 배우 출연 조건으로, "차 샀어"를 폴백으로,
+  // "금연 중이야"를 작품 '십이야'로, "프로필 다운로드 어떻게 해"를 작품
+  // '프로즌'으로 오인하던 것 수정. 원작·실화는 소개 문구와 분류에 적힌
+  // 것만 근거로 세고, 없는 기능은 없다고 정직하게 말합니다.
+  function aiExamJobProducerAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+
+    // 제작사: 공고 복사·지원자 단체 메시지 (없는 기능은 없다고 안내)
+    if (/(공고|모집글).{0,10}(복사|복제|그대로\s*다시|똑같이\s*다시)|(복사|복제).{0,10}(공고|모집글)/.test(q)) {
+      return {text: '올린 공고를 그대로 복사해서 다시 올리는 기능은 아직 없어요. 같은 내용으로 또 모집하려면 제작사 전용 페이지(Producer)에서 새 공고를 올려야 해요. 기존 공고를 삭제하면 지원 내역도 함께 사라지니, 지원자가 있으면 삭제 전에 메시지로 알려주세요.',
+        cards: [], chips: ['공고 어떻게 올려?', '지원자 어떻게 봐?']};
+    }
+    if (/(지원자|공고).{0,16}(단체|일괄|한\s*번에|모두에게|전원에게).{0,10}(메시지|쪽지|연락|알림)|(단체|일괄)\s*(메시지|쪽지).{0,12}(지원자|공고)/.test(q)) {
+      return {text: '지원자 전원에게 한 번에 단체 메시지를 보내는 기능은 아직 없어요. 제작사 전용 페이지(Producer)의 "지원자 보기"에서 한 명씩 "메시지 보내기"로 연락해야 해요. 결과를 알릴 때도 한 명씩 메시지로 직접 알려주세요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자 합격 처리 어떻게 해?']};
+    }
+
+    // 좌석 용어: 자유석 (배우 이름으로 오인하지 않게 뜻을 먼저)
+    if (/자유석/.test(q) && /(뭐야|뭔가요|무엇|뜻|의미|차이)/.test(q) && !namedWork) {
+      return {text: '자유석은 정해진 좌석 번호 없이, 입장 순서대로 원하는 자리에 앉는 좌석이에요. 보통 지정석보다 일찍 가야 좋은 자리를 잡을 수 있어요. 번호표 배부나 입장 순서는 공연장마다 다르니 예매처 안내를 확인해줘요.',
+        cards: [], chips: ['지정석이 뭐야?', '좌석 등급 차이 알려줘']};
+    }
+
+    // 생활 소식: 시험 끝·취직 (할인·작품·배우를 찾는 말은 기존 흐름 유지)
+    if (/(할인|혜택|배우|줄거리|예매|가격|캐스팅|오디션)/.test(q) || namedWork) return null;
+    if (/(수능|기말고사|중간고사|기말|중간)\s*(끝났어|끝났어요|끝|봤어|봤어요|마쳤어|치렀어|끝나고)/.test(q)
+        || /수능\s*끝/.test(q)) {
+      const lead = /수능/.test(q)
+        ? '수능 끝났으면 정말 수고 많았어요. 결과는 잠시 잊고, 오늘은 마음 편히 쉬어도 돼요.'
+        : '시험 끝났으면 수고 많았어요. 이제는 마음 편히 쉬어도 돼요.';
+      return {text: `${lead} 그 기분으로 가볍게 볼 작품도 골라뒀어요.`,
+        cards: light(), chips: ['코미디 추천해줘', '이번 주말 공연']};
+    }
+    if (/(취직|취업)\s*(했어|했어요|성공|됐어|뽀개|뽀갰어)|취뽀|정규직\s*(됐어|전환됐어|됐어요)/.test(q)) {
+      return {text: '취직 축하해요! 준비하느라 고생 많았어요. 첫 출근 전까지는 마음 편히 쉬어도 돼요. '
+          + '그 기분 이어서 가볍게 볼 작품도 골라뒀어요.',
+        cards: light(), chips: ['코미디 추천해줘', '이번 주말 공연']};
+    }
+    return null;
+  }
+  function aiAdaptationLifeAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+
+    // 제작사·배우 프로필 다운로드·인쇄 (없는 기능은 없다고 안내)
+    if (/(프로필|이력서|지원자).{0,14}(다운로드|다운|인쇄|출력|pdf)|(다운로드|인쇄|출력).{0,14}(프로필|이력서)/.test(q)) {
+      if (/사진/.test(q)) {
+        return {text: '배우 프로필 사진을 따로 다운로드하는 기능은 아직 없어요. 배우 페이지에서 프로필과 대표작을 바로 확인할 수 있어요. 제작사라면 지원자 보기에서 지원한 배우 프로필을 확인하고 메시지로 연락해줘요.',
+          cards: [], chips: ['지원자 어떻게 봐?', '인기 배우 보여줘']};
+      }
+      return {text: '배우 프로필이나 이력서를 파일로 다운로드·인쇄하는 기능은 아직 없어요. 제작사라면 제작사 전용 페이지(Producer)의 "지원자 보기"에서 지원한 배우의 프로필과 전한 한마디를 확인하고, "메시지 보내기"로 바로 연락할 수 있어요. 배우 본인 프로필도 배우 페이지에서 그대로 보여줄 수 있어요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자한테 연락 어떻게 해?']};
+    }
+
+    // 크리스마스 이브 날짜 공연 ("이브"를 배우 이름으로 오인하지 않게 먼저)
+    if (/(크리스마스|성탄)\s*이브/.test(q) && !/선물/.test(q) && !namedWork
+        && /(공연|뮤지컬|연극|영화|추천|볼|있어|뭐)/.test(q)) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const target = new Date(today.getFullYear(), 11, 24);
+      if (target < today) target.setFullYear(target.getFullYear() + 1);
+      const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : /영화/.test(q) ? '영화' : '';
+      const pool = sortPool([...DATA.shows, ...MOVIES].filter(w => {
+        if (type && w.type !== type && !(type === '영화' && w.isMovie)) return false;
+        const {start, end} = workDateRange(w);
+        if (!start) return false;
+        return w.isMovie ? (start <= target && workStatus(w) !== 'ended')
+          : (start <= target && (!end || end >= target));
+      }));
+      if (pool.length) {
+        return {text: `크리스마스 이브(12월 24일)에 볼 수 있는 ${type || '작품'}이 ${pool.length}개 있어요. 그날 공연하는지는 작품마다 회차가 다를 수 있으니, 마음에 드는 작품을 눌러 기간과 예매처 회차를 확인해줘요.`,
+          cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+          chips: ['크리스마스 공연', '연말 공연 추천해줘']};
+      }
+      return {text: '크리스마스 이브(12월 24일)에 볼 수 있는 작품을 찾지 못했어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.',
+        cards: light(), chips: ['연말 공연 추천해줘', '이번 주말 공연']};
+    }
+
+    // 원작·실화 바탕 작품 찾기 (특정 작품의 원작을 묻는 말은 기존 흐름 유지)
+    const asksAdaptation = /(원작|실화|실존\s*인물|실제\s*이야기)/.test(q)
+      && /(추천|보여|있어|있나|공연|뮤지컬|연극|작품|볼\s*만|찾아)/.test(q)
+      && !(namedWork && /(뭐야|무엇|이야|인지|맞아|알려줘)/.test(q) && !/추천|같은/.test(q));
+    if (asksAdaptation) {
+      const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : '';
+      const current = DATA.shows.filter(w =>
+        workStatus(w) !== 'ended' && (!type || w.type === type));
+      const mentioned = re => current.filter(w => re.test(`${w.desc || ''} ${w.long || ''}`));
+      if (/실화|실존\s*인물|실제\s*이야기/.test(q) && !/원작/.test(q)) {
+        const pool = sortPool(current.filter(w =>
+          (w.subGenre || []).includes('biography')
+          || /실화|실존\s*인물/.test(`${w.desc || ''} ${w.long || ''}`)));
+        if (pool.length) {
+          return {text: `실화·인물로 분류됐거나 소개에 실화가 언급된 아직 끝나지 않은 ${type || '공연'}이 ${pool.length}개 있어요. 실제 이야기를 얼마나 그대로 옮겼는지는 작품마다 달라요.`,
+            cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+            chips: ['원작 있는 공연 추천해줘', '인기 공연 보여줘']};
+        }
+        return {text: `실화·인물로 분류된 아직 끝나지 않은 ${type || '공연'}은 찾지 못했어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+          cards: light(), chips: ['원작 있는 공연 추천해줘', '인기 공연 보여줘']};
+      }
+      const kind = /영화\s*원작|원작\s*영화|영화가\s*원작/.test(q) ? '영화'
+        : /소설\s*원작|원작\s*소설|소설이\s*원작/.test(q) ? '소설'
+        : /웹툰/.test(q) ? '웹툰'
+        : /만화\s*원작|원작\s*만화/.test(q) ? '만화' : '';
+      const kindRe = {
+        '영화': /영화\s*원작|원작\s*영화|동명\s*영화|영화를\s*원작/,
+        '소설': /소설\s*원작|원작\s*소설|동명\s*소설|소설을\s*원작/,
+        '웹툰': /웹툰/,
+        '만화': /만화\s*원작|원작\s*만화|동명\s*만화/,
+      }[kind];
+      const pool = sortPool(kind ? mentioned(kindRe) : mentioned(/원작/));
+      if (pool.length) {
+        return {text: kind
+            ? `${kind} 원작이라고 소개에 적힌 아직 끝나지 않은 ${type || '공연'}이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 원작이 있어도 소개에 안 적힌 작품은 빠질 수 있어요.`
+            : `원작이 있다고 소개에 적힌 아직 끝나지 않은 ${type || '공연'}이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 원작이 있어도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+          cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+          chips: ['실화 바탕 공연 추천해줘', '소설 원작 공연 추천해줘']};
+      }
+      const general = sortPool(mentioned(/원작/));
+      return {text: `소개에 ${kind ? kind + ' ' : ''}원작이라고 적힌 아직 끝나지 않은 ${type || '공연'}은 찾지 못했어요. 원작이 있어도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 원작이 있다고 적힌 작품부터 보여드릴게요.`,
+        cards: (general.length ? general.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))) : light()),
+        chips: ['실화 바탕 공연 추천해줘', '인기 공연 보여줘']};
+    }
+
+    // 생활 소식 (작품·배우·추천을 찾는 말은 제외)
+    if (/(공연|뮤지컬|연극|영화|작품|배우|추천|줄거리|예매|가격|캐스팅|오디션)/.test(q)) return null;
+    if (/(금연|금주)\s*(중|시작|성공|했어|하고\s*있)|담배\s*(끊었어|끊었어요|끊기\s*시작|끊는\s*중)|술\s*(끊었어|끊었어요|끊기\s*시작)/.test(q)) {
+      const lead = /술|금주/.test(q)
+        ? '술 끊기로 한 거 응원해요. 처음이 제일 어렵다고 하니까, 무리하지 말고 하루씩 이어가면 돼요.'
+        : '금연 중이면 정말 대단해요. 참기 힘든 순간이 와도 지금까지 온 것만으로 충분히 잘하고 있어요.';
+      return {text: `${lead} 기분 전환으로 가볍게 볼 작품도 골라뒀어요.`,
+        cards: light(), chips: ['코미디 추천해줘', '이번 주말 공연']};
+    }
+    if (/(^|\s)(차|자동차)\s*(샀어|샀어요|뽑았어|구매했어|장만했어|계약했어)/.test(q)) {
+      return {text: '차 샀으면 축하해요! 처음에는 천천히 익숙해지는 게 중요해요. 안전 운전해줘요. '
+          + '그 기분 이어서 가볍게 볼 작품도 골라뒀어요.',
+        cards: light(), chips: ['코미디 추천해줘', '이번 주말 공연']};
+    }
+    return null;
+  }
+  // 공연 형식(1인극·2인극·관객 참여형) 찾기와 제작사 지원자 내보내기·수 제한
+  // (2026-12-17 강화): "2인극 추천해줘"를 장르 되묻기로, "1인극 있어"를
+  // 폴백으로, "관객 참여형 공연"을 작품 '관객모독'으로, "지원자 목록
+  // 엑셀로 받고 싶어"를 지원근 배우로, "지원자 수 제한 걸 수 있어"를
+  // 지원자 수 세기로 오인하던 것 수정. 형식은 소개 문구에 적힌 것만
+  // 근거로 세고, 없는 기능은 없다고 정직하게 말합니다.
+  function aiFormatProducerAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+
+    // 제작사: 지원자 목록 엑셀·CSV 내보내기 (없는 기능은 없다고 안내)
+    if (/(지원자|지원\s*목록|지원\s*명단|명단).{0,16}(엑셀|csv|스프레드시트|내보내기|다운로드|파일로)|(엑셀|csv|스프레드시트).{0,12}(지원자|명단|목록)/.test(q)) {
+      return {text: '지원자 목록을 엑셀이나 CSV 파일로 내보내는 기능은 아직 없어요. 제작사 전용 페이지(Producer)의 "지원자 보기"에서 공고별로 지원한 배우와 전한 한마디를 확인하고, "메시지 보내기"로 바로 연락할 수 있어요. 배우 연락처가 파일로 나가는 방식은 아니에요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자 수 제한 걸 수 있어?']};
+    }
+    // 제작사: 지원자 수 제한·선착순 마감 (지원자 수를 묻는 말은 기존 흐름 유지)
+    if (!/모집\s*인원/.test(q)
+        && (/(지원자|지원|모집).{0,14}(제한|상한|몇\s*명까지|선착순)|(제한|상한).{0,10}(지원자|지원|모집)|선착순.{0,8}(마감|모집|지원)/.test(q))) {
+      return {text: '지원자 수를 정해두고 자동으로 마감하는 제한 기능은 아직 없어요. 원하는 만큼 지원이 모이면 제작사 전용 페이지(Producer)에서 내 공고의 "모집 마감하기"를 눌러 직접 마감해줘요. 마감 뒤에는 새 지원이 들어오지 않고, 이미 지원한 배우는 "지원자 보기"에서 계속 확인할 수 있어요.',
+        cards: [], chips: ['공고 마감 어떻게 해?', '지원자 어떻게 봐?']};
+    }
+
+    // 공연 형식 찾기
+    const kind = /(1인극|일인극|모노드라마|혼자\s*(나오는|하는)|배우\s*한\s*명만|한\s*명만\s*나오는)/.test(q) ? '1인극'
+      : /(2인극|이인극|두\s*명만\s*나오는|배우\s*두\s*명만)/.test(q) ? '2인극'
+      : /(관객\s*참여|참여형|이머시브|관객이\s*(참여|함께|무대에))/.test(q) ? '관객 참여형' : '';
+    if (!kind) return null;
+    const kindRe = {
+      '1인극': /1인극|일인극|모노드라마/,
+      '2인극': /2인극|이인극/,
+      '관객 참여형': /관객\s*참여|관객참여|참여형|이머시브/,
+    }[kind];
+    // 뜻을 묻는 말은 뜻부터
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '1인극': '1인극은 배우 한 명이 혼자 무대를 이끌어가는 공연이에요. 모노드라마라고도 불러요. 한 사람의 연기만으로 이야기가 채워져서 몰입감이 커요.',
+        '2인극': '2인극은 배우 두 명이 주고받으며 이야기를 이끌어가는 공연이에요. 두 사람의 호흡과 긴장감이 중심이라 가까이서 보기 좋아요.',
+        '관객 참여형': '관객 참여형 공연은 관객이 그냥 보는 데서 끝나지 않고, 말하거나 움직이는 식으로 공연에 함께 참여하는 형식이에요. 이머시브 공연도 비슷한 결이에요. 참여 방식은 작품마다 달라요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    // 특정 작품이 그 형식인지 묻는 말은 소개 문구 기준으로 정직하게
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|형식)/.test(q) && !/추천|같은/.test(q)) {
+      const mentioned = kindRe.test(`${namedWork.desc || ''} ${namedWork.long || ''}`);
+      return {text: mentioned
+          ? `'${namedWork.title}' 소개에 ${kind}이라고 적혀 있어요. 자세한 형식은 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}' 소개에는 ${kind}이라고 적혀 있지 않아서, 그 형식인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|뮤지컬|연극|작품|볼|찾아|보여)/.test(q)) return null;
+    const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : '';
+    const pool = sortPool(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended' && (!type || w.type === type)
+      && kindRe.test(`${w.desc || ''} ${w.long || ''}`)));
+    const otherChips = kind === '1인극' ? ['2인극 추천해줘', '관객 참여형 공연 추천해줘']
+      : kind === '2인극' ? ['1인극 추천해줘', '관객 참여형 공연 추천해줘']
+      : ['1인극 추천해줘', '2인극 추천해줘'];
+    if (pool.length) {
+      return {text: `소개에 ${kind}이라고 적힌 아직 끝나지 않은 ${type || '공연'}이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, ${kind}이어도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: otherChips};
+    }
+    return {text: `소개에 ${kind}이라고 적힌 아직 끝나지 않은 ${type || '공연'}은 찾지 못했어요. ${kind}이어도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: otherChips};
+  }
+
+  // 공연 형식(인형극·창극·넌버벌·마임)·좌석 용어(지정석·비지정석·좌석 선택)와
+  // 제작사 모집 연장·지원자 메모·즐겨찾기 안내 (2026-12-17 강화):
+  // "인형극 추천해줘"·"창극 추천해줘"·"마임 공연"을 장르 되묻기로,
+  // "넌버벌 공연 있어?"를 버벌진트 배우로, "지정석이 뭐야"를 조정석 배우로,
+  // "비지정석 공연 있어?"를 비지 배우로, "좌석 선택할 수 있어?"를 작품
+  // '선택'으로, "모집 기간 연장할 수 있어?"·"배우 즐겨찾기 어떻게 해"를
+  // 폴백으로, "지원자 메모 남길 수 있어?"를 지원자 수 세기로 오인하던 것
+  // 수정. 형식은 소개 문구에 적힌 것만 근거로 세고, 없는 기능은 없다고
+  // 정직하게 말합니다.
+  function aiGenreSeatProducerAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+
+    // 제작사: 모집 기간·마감일 연장 (공고 수정 기능이 없어 연장도 불가)
+    if (/(모집|공고).{0,12}(기간|마감|날짜|일정)?.{0,8}(연장|늘리|미루|늦추|뒤로)|(연장|늘리).{0,10}(모집|공고)/.test(q)) {
+      return {text: '올린 공고의 모집 기간이나 마감일을 연장하는 기능은 아직 없어요. 공고 수정 자체가 안 돼서, 기간을 바꾸려면 제작사 전용 페이지(Producer)에서 기존 공고를 삭제하고 마감일을 새로 정해 다시 올려야 해요. 삭제하면 지원 내역도 함께 사라지니, 지원자가 있으면 먼저 메시지로 알려주세요.',
+        cards: [], chips: ['공고 어떻게 올려?', '지원자 어떻게 봐?']};
+    }
+    // 즐겨찾기·북마크: 배우는 최애 등록, 작품은 찜하기
+    if (/(즐겨찾기|북마크)/.test(q) && /(배우|작품|공연|뮤지컬|연극|영화|어떻게|등록|추가|하고|해)/.test(q)) {
+      const actor = /배우/.test(q);
+      return {text: actor
+          ? '배우 즐겨찾기는 배우 프로필에서 "♡ 최애로 등록"을 누르면 돼요. 로그인한 회원만 등록할 수 있고, 등록한 배우는 마이페이지 최애 배우에서 모아 볼 수 있어요.'
+          : '공연 즐겨찾기는 작품 카드나 상세 화면의 하트(♡ 찜하기)를 누르면 돼요. 로그인한 회원만 저장할 수 있고, 찜한 작품은 마이페이지에서 모아 볼 수 있어요. 배우를 저장하고 싶으면 배우 프로필에서 "♡ 최애로 등록"을 눌러줘요.',
+        cards: [], chips: actor ? ['인기 배우 보여줘', '찜한 작품 보여줘'] : ['인기 공연 보여줘', '찜한 작품 보여줘']};
+    }
+
+    // 좌석 용어: 지정석·비지정석 뜻과 차이 (배우 이름으로 오인하지 않게 먼저)
+    if (/(비지정석|지정석)/.test(q) && /(뭐야|뭔가요|무엇|뜻|의미|차이)/.test(q) && !namedWork) {
+      const non = /비지정석/.test(q);
+      return {text: non
+          ? '비지정석은 좌석 번호가 정해져 있지 않아서, 입장 순서대로 원하는 자리에 앉는 좌석이에요. 자유석과 비슷한 말이에요. 좋은 자리를 잡으려면 일찍 가는 게 좋아요. 번호표 배부나 입장 순서는 공연장마다 다르니 예매처 안내를 확인해줘요.'
+          : '지정석은 예매할 때 좌석 번호가 정해지는 좌석이에요. 표에 적힌 자리에 앉으면 되고, 자유석·비지정석과 달리 일찍 가서 자리 경쟁을 할 필요가 없어요. 어떤 자리가 지정석인지는 작품과 공연장마다 달라요.',
+        cards: [], chips: ['자유석이 뭐야?', '좌석 등급 차이 알려줘']};
+    }
+    if (/비지정석|자유석/.test(q) && /(공연|작품|뮤지컬|연극).{0,8}(있어|있나|추천|찾아)|있어/.test(q) && !namedWork) {
+      return {text: '좌석이 지정석인지 비지정석(자유석)인지는 씬업 작품 정보에 따로 등록돼 있지 않아서, 비지정석 공연만 골라드리긴 어려워요. 보통 소극장 공연이 비지정석인 경우가 많으니, 마음에 드는 작품을 눌러 예매처 좌석 안내를 확인해줘요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.',
+        cards: light(), chips: ['연극 추천해줘', '이번 주말 공연']};
+    }
+    // 좌석 선택 가능 여부 (씬업 예매는 좌석 미지정, 작품 '선택' 오인 방지)
+    if (/좌석\s*(선택|지정).{0,10}(할\s*수|가능|돼|되나|어떻게)|자리\s*(고를|선택할)\s*수/.test(q)) {
+      return {text: `${namedWork ? `'${namedWork.title}' ` : ''}씬업에서 신청하는 예매는 좌석을 지정하지 않아서, 원하는 자리를 골라 잡는 방식은 아니에요. 외부 예매처에서 사는 티켓은 예매처 좌석 선택 화면에서 남은 자리 중 골라 예매할 수 있어요. 작품 상세에서 예매처로 이동하면 실시간 잔여석과 좌석 배치를 확인할 수 있어요.`,
+        cards: namedWork ? [aiWorkCard(namedWork, aiReasonNote(namedWork))] : [],
+        chips: ['좌석 등급 차이 알려줘', '예매 어떻게 해?']};
+    }
+
+    // 공연 형식 찾기: 인형극·창극·넌버벌·마임 (배우를 찾는 말은 캐스팅 흐름 유지)
+    if (/배우/.test(q)) return null;
+    const kind = /(인형극|인형\s*공연)/.test(q) ? '인형극'
+      : /창극/.test(q) ? '창극'
+      : /(넌버벌|non-?verbal)/i.test(q) ? '넌버벌'
+      : /(마임|무언극)/.test(q) ? '마임' : '';
+    if (!kind) return null;
+    const kindRe = {
+      '인형극': /인형극/,
+      '창극': /창극/,
+      '넌버벌': /넌버벌/,
+      '마임': /마임|무언극/,
+    }[kind];
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '인형극': '인형극은 배우가 직접 연기하는 대신 인형을 움직여 이야기를 전하는 공연이에요. 인형의 움직임과 목소리 연기가 중심이에요.',
+        '창극': '창극은 판소리 창자가 소리와 연기를 함께 하며 이야기를 무대에 올리는 한국 전통 공연이에요. 노래하듯 부르는 창이 중심이에요.',
+        '넌버벌': '넌버벌 공연은 대사 없이 몸짓, 표정, 음악, 리듬으로 이야기를 전하는 공연이에요. 언어가 달라도 누구나 즐길 수 있는 게 매력이에요.',
+        '마임': '마임은 대사 없이 몸짓과 표정만으로 상황을 표현하는 공연이에요. 없는 물건을 있는 것처럼 보여주는 움직임이 특징이에요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|형식)/.test(q) && !/추천|같은/.test(q)) {
+      const mentioned = kindRe.test(`${namedWork.desc || ''} ${namedWork.long || ''}`);
+      return {text: mentioned
+          ? `'${namedWork.title}' 소개에 ${kind}이라고 적혀 있어요. 자세한 형식은 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}' 소개에는 ${kind}이라고 적혀 있지 않아서, 그 형식인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|뮤지컬|연극|작품|볼|찾아|보여)/.test(q)) return null;
+    const pool = sortPool(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended'
+      && kindRe.test(`${w.desc || ''} ${w.long || ''}`)));
+    if (pool.length) {
+      return {text: `소개에 ${kind}이라고 적힌 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, ${kind}이어도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['연극 추천해줘', '이번 주말 공연']};
+    }
+    return {text: `씬업은 뮤지컬·연극·영화 중심이라 소개에 ${kind}이라고 적힌 아직 끝나지 않은 공연은 찾지 못했어요. ${kind}이어도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['연극 추천해줘', '이번 주말 공연']};
+  }
+
+  // 공연 형식(낭독극·단막극·옴니버스·쇼케이스·어린이극·청소년극)과
+  // 제작사 공고 임시저장·미리보기, 지원자 검색·연락처, 중복 지원 안내
+  // (2026-12-17 강화): "낭독극 추천해줘"·"어린이극 추천해줘"를 장르
+  // 되묻기로, "옴니버스 공연"을 종료된 특정 작품으로, "쇼케이스 공연"을
+  // 배우로, "공고 임시저장 할 수 있어?"를 배우 지원 안내로,
+  // "지원자 검색할 수 있어?"·"지원자 연락처 볼 수 있어?"를 지원자 수
+  // 세기로, "중복 지원 할 수 있어?"를 배우 이름으로 오인하던 것 수정.
+  // 형식은 소개 문구에 적힌 것만 근거로 세고, 없는 기능은 없다고
+  // 정직하게 말합니다. 지원자 목록에는 이름·지원 시각·전한 한마디와
+  // 메시지 보내기만 있고, 같은 공고 중복 지원은 서버에서 막혀 있습니다.
+  function aiStageFormatCastingAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+
+    // 제작사: 공고 임시저장·초안·미리보기 (작성 폼에 해당 기능 없음)
+    if (/(공고|모집).{0,12}(임시\s*저장|초안\s*저장|미리\s*보기)|(임시\s*저장|미리\s*보기).{0,12}(공고|모집)/.test(q)) {
+      return {text: '배우 모집 공고를 임시저장하거나 올리기 전에 미리보기로 확인하는 기능은 아직 없어요. 작성 화면에서 제목과 내용을 다 적고 "공고 올리기"를 눌러야 올라가고, 올린 뒤에는 수정도 안 돼서 바꾸려면 삭제하고 다시 올려야 해요. 그래서 올리기 전에 제목·배역·마감일·내용을 한 번 더 확인해줘요.',
+        cards: [], chips: ['공고 어떻게 올려?', '지원자 어떻게 봐?']};
+    }
+    // 제작사: 지원자 검색·필터·정렬 (목록은 지원 순서대로만 보임)
+    if (/지원자.{0,12}(검색|필터|정렬)/.test(q)) {
+      return {text: '지원자 목록에서 이름으로 검색하거나 조건으로 거르거나 순서를 바꾸는 기능은 아직 없어요. 제작사 전용 페이지(Producer)의 "지원자 보기"에서 지원한 순서대로 이름, 지원 시각, 전한 한마디를 확인할 수 있어요. 지원자가 많으면 한 명씩 눌러 메시지로 물어보는 게 가장 빨라요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자한테 메시지 어떻게 보내?']};
+    }
+    // 제작사: 지원자 연락처 (개인정보라 목록에 없음, 메시지로 소통)
+    if (/지원자.{0,14}(연락처|전화번호|이메일|휴대폰\s*번호)/.test(q)) {
+      return {text: '지원자 목록에는 전화번호나 이메일 같은 개인 연락처가 보이지 않아요. 개인정보 보호를 위해 이름, 지원 시각, 전한 한마디만 보여요. 연락이 필요하면 "지원자 보기"에서 "메시지 보내기"로 먼저 이야기하고, 상대가 괜찮다고 하면 그때 연락처를 주고받으면 돼요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자한테 메시지 어떻게 보내?']};
+    }
+    // 배우: 같은 공고 중복 지원 / 여러 공고 지원
+    if (/(중복\s*지원|같은\s*공고.{0,12}(두\s*번|또|다시).{0,6}지원|여러\s*공고.{0,12}지원|공고.{0,10}여러\s*개.{0,10}지원)/.test(q)) {
+      return {text: '같은 공고에는 한 번만 지원할 수 있어요. 이미 지원한 공고는 "지원 완료"로 표시되고 다시 지원할 수 없어요. 서로 다른 공고 여러 개에 지원하는 건 괜찮아요. 전한 한마디를 바꾸고 싶으면 제작사에게 메시지로 알려주세요.',
+        cards: [], chips: ['공고에 지원 어떻게 해?', '지원 취소할 수 있어?']};
+    }
+
+    // 공연 형식 찾기 (배우를 찾는 말은 캐스팅 흐름 유지)
+    if (/배우/.test(q)) return null;
+    const kind = /(어린이극|가족극)/.test(q) ? '어린이극'
+      : /청소년극/.test(q) ? '청소년극'
+      : /(낭독극|낭독\s*공연|리딩\s*공연)/.test(q) ? '낭독극'
+      : /단막극/.test(q) ? '단막극'
+      : /옴니버스/.test(q) ? '옴니버스'
+      : /쇼케이스/.test(q) ? '쇼케이스' : '';
+    if (!kind) return null;
+    // 작품 제목을 직접 말한 경우는 그 작품 흐름을 유지합니다.
+    // (제목 끝 물음표처럼 기호가 붙은 제목은 기호를 뗀 형태로 비교)
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|형식|이야|인가|맞아)/.test(q)) return null;
+    const kindRe = {
+      '어린이극': /어린이극|가족극/,
+      '청소년극': /청소년극/,
+      '낭독극': /낭독극|낭독\s*공연|리딩/,
+      '단막극': /단막/,
+      '옴니버스': /옴니버스/,
+      '쇼케이스': /쇼케이스/,
+    }[kind];
+    const kindLabel = kind === '어린이극' ? '어린이극·가족극' : kind;
+    const kindQuote = kindLabel + (/(옴니버스|쇼케이스)$/.test(kindLabel) ? '라고' : '이라고');
+    const kindEven = kindLabel + (/(옴니버스|쇼케이스)$/.test(kindLabel) ? '여도' : '이어도');
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '어린이극': '어린이극은 어린이 관객의 눈높이에 맞춰 만든 공연이에요. 가족이 함께 보는 가족극도 비슷한 결이라, 보통 밝고 쉬운 이야기가 많아요.',
+        '청소년극': '청소년극은 청소년 관객을 대상으로 하거나 청소년의 이야기를 다룬 공연이에요. 학교·성장·관계 같은 주제가 자주 나와요.',
+        '낭독극': '낭독극은 배우가 대본을 들고 읽으며 연기하는 공연이에요. 무대 장치와 의상이 간소한 대신 대사와 연기에 집중할 수 있고, 작품을 개발하는 단계의 리딩 공연으로 열리기도 해요.',
+        '단막극': '단막극은 한 막으로 짧게 끝나는 연극이에요. 긴 작품보다 분량이 짧아서 가볍게 보기 좋고, 여러 단막극을 묶어 올리기도 해요.',
+        '옴니버스': '옴니버스 공연은 여러 짧은 이야기가 한 공연 안에 이어지는 구성이에요. 이야기마다 분위기가 달라서 지루할 틈이 적은 편이에요.',
+        '쇼케이스': '쇼케이스는 완성된 공연 전에 일부 장면이나 넘버를 먼저 선보이는 자리예요. 제작 발표 성격이라 본공연과 내용이 달라질 수도 있어요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|형식)/.test(q) && !/추천|같은/.test(q)) {
+      const mentioned = kindRe.test(`${namedWork.desc || ''} ${namedWork.long || ''}`);
+      return {text: mentioned
+          ? `'${namedWork.title}' 소개에 ${kindQuote} 적혀 있어요. 자세한 형식은 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}' 소개에는 ${kindQuote} 적혀 있지 않아서, 그 형식인지는 제가 단정할 수 없어요. ${kindLabel} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|뮤지컬|연극|작품|볼|찾아|보여)/.test(q)) return null;
+    const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : '';
+    const pool = sortPool(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended' && (!type || w.type === type)
+      && kindRe.test(`${w.desc || ''} ${w.long || ''}`)));
+    const otherChips = kind === '낭독극' ? ['단막극 추천해줘', '옴니버스 공연 추천해줘']
+      : kind === '어린이극' ? ['청소년극 추천해줘', '가족이랑 볼 공연 추천해줘']
+      : ['낭독극 추천해줘', '어린이극 추천해줘'];
+    if (pool.length) {
+      return {text: `소개에 ${kindQuote} 적힌 아직 끝나지 않은 ${type || '공연'}이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, ${kindEven} 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: otherChips};
+    }
+    return {text: `소개에 ${kindQuote} 적힌 아직 끝나지 않은 ${type || '공연'}은 찾지 못했어요. ${kindEven} 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: otherChips};
+  }
+
+  // 전통·야외 공연 형식(그림자극·마당극·탈춤·거리극)과 제작사 공고
+  // 조회수·링크 공유·지원 알림 안내 (2026-12-17 강화):
+  // "그림자극 추천해줘"·"마당극 추천해줘"·"탈춤 공연"을 장르 되묻기로,
+  // "거리극 공연 있어?"를 폴백으로, "공고 조회수 볼 수 있어?"·
+  // "공고 링크 공유할 수 있어?"를 배우 지원 안내로, "지원자 오면 알림
+  // 받을 수 있어?"를 지원자 수 세기로 오인하던 것 수정. 형식은 소개
+  // 문구에 적힌 것만 근거로 세고, 없는 기능은 없다고 정직하게 말합니다.
+  // 공고에는 조회수 표시와 전용 공유 링크가 없고, 공고 자체도
+  // 배우·제작사 회원만 볼 수 있습니다.
+  function aiTraditionalProducerAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+
+    // 제작사: 공고 조회수 (표시 기능 없음)
+    if (/(공고|모집).{0,12}조회수|조회수.{0,12}(공고|모집)/.test(q)) {
+      return {text: '공고 조회수를 보여주는 기능은 아직 없어요. 몇 명이 봤는지는 제가 알 수 없고, 실제로 지원한 배우는 제작사 전용 페이지(Producer)의 "지원자 보기"에서 확인할 수 있어요. 지원이 들어오면 알림으로도 알려줘요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자 오면 알림 받을 수 있어?']};
+    }
+    // 제작사: 공고 링크 공유 (전용 공유 링크 없음, 회원만 열람)
+    if (/(공고|모집).{0,14}(링크|공유|url)|(링크|공유).{0,12}(공고|모집)/i.test(q)
+        && !/(넣|첨부|붙이|적어|적으|적을)/.test(q)) {
+      return {text: '공고만 따로 여는 공유 링크는 아직 없어요. 씬업 공고는 배우·제작사 회원만 볼 수 있어서, 링크를 보내도 로그인한 배우·제작사 회원이 아니면 열리지 않아요. 알리고 싶은 배우에게는 Audition 화면에서 공고 제목을 검색해보라고 안내해줘요.',
+        cards: [], chips: ['공고 어떻게 올려?', '지원자 어떻게 봐?']};
+    }
+    // 제작사: 지원이 들어오면 알림 (결과 알림을 묻는 말은 기존 흐름 유지)
+    if (/지원.{0,14}알림|알림.{0,14}지원/.test(q) && !/(결과|합격|불합격|단체|일괄)/.test(q)) {
+      return {text: '네, 지원이 들어오면 알림으로도 알려줘요. 알림을 누르거나 제작사 전용 페이지(Producer)에서 내 공고의 "지원자 보기"를 열면 지원한 배우와 전한 한마디를 확인할 수 있어요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자한테 메시지 어떻게 보내?']};
+    }
+
+    // 공연 형식 찾기 (배우를 찾는 말은 캐스팅 흐름 유지)
+    if (/배우/.test(q)) return null;
+    const kind = /그림자극/.test(q) ? '그림자극'
+      : /마당극/.test(q) ? '마당극'
+      : /탈춤/.test(q) ? '탈춤'
+      : /거리극/.test(q) ? '거리극' : '';
+    if (!kind) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|형식|이야|인가|맞아)/.test(q)) return null;
+    const kindRe = new RegExp(kind);
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '그림자극': '그림자극은 인형이나 배우의 그림자를 막에 비춰 이야기를 전하는 공연이에요. 빛과 그림자의 움직임이 중심이라 몽환적인 분위기가 많아요.',
+        '마당극': '마당극은 마당처럼 열린 공간에서 관객과 호흡하며 펼치는 한국 전통 연희 바탕의 공연이에요. 풍자와 해학, 노래와 춤이 어우러지는 경우가 많아요.',
+        '탈춤': '탈춤은 탈을 쓰고 춤과 대사, 노래로 이야기를 전하는 한국 전통 공연이에요. 양반이나 사회를 풍자하는 해학이 특징이에요.',
+        '거리극': '거리극은 극장이 아닌 거리나 광장 같은 야외 공간에서 펼치는 공연이에요. 지나가던 관객도 자연스럽게 함께 보는 열린 분위기가 특징이에요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|형식)/.test(q) && !/추천|같은/.test(q)) {
+      const mentioned = kindRe.test(`${namedWork.desc || ''} ${namedWork.long || ''}`);
+      return {text: mentioned
+          ? `'${namedWork.title}' 소개에 ${kind}이라고 적혀 있어요. 자세한 형식은 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}' 소개에는 ${kind}이라고 적혀 있지 않아서, 그 형식인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|뮤지컬|연극|작품|볼|찾아|보여)/.test(q)) return null;
+    const type = /뮤지컬/.test(q) ? '뮤지컬' : /연극/.test(q) ? '연극' : '';
+    const pool = sortPool(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended' && (!type || w.type === type)
+      && kindRe.test(`${w.desc || ''} ${w.long || ''}`)));
+    const otherChips = kind === '마당극' ? ['탈춤 공연 추천해줘', '그림자극 추천해줘']
+      : kind === '탈춤' ? ['마당극 추천해줘', '거리극 공연 추천해줘']
+      : ['마당극 추천해줘', '탈춤 공연 추천해줘'];
+    if (pool.length) {
+      return {text: `소개에 ${kind}이라고 적힌 아직 끝나지 않은 ${type || '공연'}이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, ${kind}이어도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: otherChips};
+    }
+    return {text: `소개에 ${kind}이라고 적힌 아직 끝나지 않은 ${type || '공연'}은 찾지 못했어요. ${kind}이어도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: otherChips};
+  }
+
+  // 다른 무대 형식(오페라·발레·무용·판소리·국악·서커스·마술쇼)과
+  // 제작사 공고 상단 고정·홍보·신고 안내 (2026-12-17 강화):
+  // "오페라가 뭐야"·"발레가 뭐야" 같은 뜻 질문에 추천 카드부터 내밀던 것,
+  // "공고 상단에 고정할 수 있어?"·"공고 홍보할 수 있어?"·"공고 신고할 수
+  // 있어?"를 배우 지원 안내로 오인하던 것 수정. 씬업은 뮤지컬·연극·영화
+  // 중심이라 해당 형식 자체의 공연은 따로 등록돼 있지 않고, 소개에 그
+  // 소재가 적힌 작품만 근거로 보여줍니다. 공고에는 상단 고정·홍보·신고
+  // 버튼이 없어서, 신고는 문의하기로 안내합니다.
+  function aiOtherStageProducerAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+
+    // 제작사: 공고 상단 고정·홍보·광고 노출 (없는 기능은 없다고 안내)
+    if (/(공고|모집).{0,16}(상단|고정|홍보|광고|노출|띄우|올려\s*놓)|(상단\s*고정|홍보|광고).{0,12}(공고|모집)/.test(q)) {
+      return {text: '공고를 목록 상단에 고정하거나 홍보·광고로 더 띄우는 기능은 아직 없어요. 공고는 배우·제작사 회원에게만 보이고, 배우에게는 프로필(성별·나이대·분야·지역)과 맞는 공고가 이유와 함께 먼저 보여요. 그래서 제목에 작품명과 배역을, 내용에 모집 조건과 마감일을 또렷하게 적는 게 가장 도움이 돼요.',
+        cards: [], chips: ['공고 어떻게 올려?', '지원자 오면 알림 받을 수 있어?']};
+    }
+    // 공고 신고 (공고에는 신고 버튼이 없음, 문의하기로 안내)
+    if (/(공고|모집글|모집\s*글).{0,14}신고|신고.{0,12}(공고|모집글)/.test(q)) {
+      return {text: '배우 모집 공고에는 따로 신고 버튼이 없어요. 문제가 있는 공고를 봤으면 문의하기 페이지에서 공고 제목과 어떤 점이 문제인지 알려주세요. 운영자가 확인해요. 커뮤니티 글·댓글은 각 글의 신고하기 버튼으로 바로 신고할 수 있어요.',
+        cards: [], chips: ['문의 어떻게 해?', '공고에 지원 어떻게 해?']};
+    }
+
+    // 다른 무대 형식 (배우를 찾는 말은 캐스팅 흐름 유지)
+    if (/배우/.test(q)) return null;
+    const kind = /오페라/.test(q) ? '오페라'
+      : /발레/.test(q) ? '발레'
+      : /판소리/.test(q) ? '판소리'
+      : /국악/.test(q) ? '국악'
+      : /서커스/.test(q) ? '서커스'
+      : /(마술쇼|마술\s*공연|마술\s*쇼)/.test(q) ? '마술쇼'
+      : /무용/.test(q) ? '무용' : '';
+    if (!kind) return null;
+    // 작품 제목을 직접 말한 경우는 그 작품 흐름을 유지합니다.
+    // ('오페라의 유령'처럼 형식 이름이 제목에 든 경우 포함)
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|차이)/.test(q)) return null;
+    const kindRe = new RegExp(kind === '마술쇼' ? '마술' : kind);
+    if (/(뭐야|뭔가요|무엇|뜻|의미|차이)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '오페라': '오페라는 대사를 노래로 부르며 오케스트라와 함께 이야기를 전하는 공연이에요. 뮤지컬과 달리 거의 모든 대사가 노래로 이어지는 경우가 많아요. 씬업은 뮤지컬·연극·영화 중심이라 오페라 공연 자체는 따로 등록돼 있지 않아요.',
+        '발레': '발레는 대사 없이 춤과 음악으로 이야기를 전하는 공연이에요. 몸의 움직임과 표정으로 감정을 표현해요. 씬업은 뮤지컬·연극·영화 중심이라 발레 공연 자체는 따로 등록돼 있지 않아요.',
+        '무용': '무용 공연은 춤이 중심이 되는 공연이에요. 발레, 현대무용, 한국무용처럼 갈래가 다양해요. 씬업은 뮤지컬·연극·영화 중심이라 무용 공연 자체는 따로 등록돼 있지 않아요.',
+        '판소리': '판소리는 한 명의 소리꾼이 북 장단에 맞춰 노래와 이야기로 긴 서사를 전하는 한국 전통 공연이에요. 씬업은 뮤지컬·연극·영화 중심이라 판소리 공연 자체는 따로 등록돼 있지 않아요.',
+        '국악': '국악은 한국의 전통 음악과 그 연주를 말해요. 판소리, 가야금, 대금 같은 악기와 소리가 중심이에요. 씬업은 뮤지컬·연극·영화 중심이라 국악 공연 자체는 따로 등록돼 있지 않아요.',
+        '서커스': '서커스는 곡예, 공중 묘기, 저글링 같은 볼거리로 즐거움을 주는 공연이에요. 씬업은 뮤지컬·연극·영화 중심이라 서커스 공연 자체는 따로 등록돼 있지 않아요.',
+        '마술쇼': '마술쇼는 마술사의 손기술과 연출로 불가능해 보이는 장면을 보여주는 공연이에요. 씬업은 뮤지컬·연극·영화 중심이라 마술쇼 자체는 따로 등록돼 있지 않아요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 공연 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|뮤지컬|연극|작품|볼|찾아|보여)/.test(q)) return null;
+    const pool = sortPool(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended'
+      && kindRe.test(`${w.desc || ''} ${w.long || ''}`)));
+    if (pool.length) {
+      return {text: `씬업은 뮤지컬·연극·영화 중심이라 ${kind} 공연 자체는 따로 등록돼 있지 않아요. 대신 소개에 ${kind} 소재가 적힌 아직 끝나지 않은 공연이 ${pool.length}개 있어서, 그중에서 보여드릴게요. 실제 ${kind} 공연은 아니니 작품 소개를 확인해줘요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    return {text: `씬업은 뮤지컬·연극·영화 중심이라 ${kind} 공연 자체는 따로 등록돼 있지 않아요. 소개에 ${kind} 소재가 적힌 작품도 찾지 못해서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
+  // 즉흥·스탠드업·오디오드라마 형식과 제작사 공고 지원 양식·첨부파일·
+  // 모집 인원 변경·마감 공고 다시 열기 안내 (2026-12-17 강화):
+  // "즉흥극 추천해줘"를 장르 되묻기로, "즉흥극이 뭐야"를 폴백으로,
+  // "스탠드업 코미디 공연 있어?"를 일반 코미디 추천으로,
+  // "오디오드라마 있어?"를 드라마 장르 추천으로, "지원 양식에 질문
+  // 추가할 수 있어?"·"지원할 때 첨부파일 올릴 수 있어?"를 배우 오인으로,
+  // "모집 인원 바꿀 수 있어?"를 폴백으로, "마감한 공고 다시 열 수
+  // 있어?"·"공고 다시 올릴 수 있어?"를 배우 지원 안내로 오인하던 것
+  // 수정. 즉흥은 소개에 즉흥극·즉흥연기라고 적힌 작품만 근거로 세고
+  // (극중 설정이나 성격 묘사는 제외), 스탠드업·오디오드라마는 씬업에
+  // 따로 등록돼 있지 않다고 정직하게 말합니다. 공고 양식은 제목·모집
+  // 배역·모집 인원·활동 지역·마감일·내용으로 고정돼 있고, 지원은
+  // 전할 한마디만 받으며, 올린 공고 수정과 마감 뒤 다시 열기는
+  // 기능이 없습니다.
+  function aiImprovProducerAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+
+    // 제작사: 지원 양식에 질문 추가 (양식 고정, 커스텀 질문 없음)
+    if (/(지원|공고|모집).{0,16}(양식|질문|문항)|(양식|질문|문항).{0,12}(추가|넣|만들|바꾸|설정)/.test(q)
+        && /(추가|넣|만들|바꾸|설정|양식)/.test(q)) {
+      return {text: '지원 양식에 질문을 따로 추가하는 기능은 아직 없어요. 공고 양식은 제목, 모집 배역, 모집 인원, 활동 지역, 마감일, 공고 내용으로 고정돼 있고, 지원자는 제작사에게 전할 한마디만 적어요. 꼭 묻고 싶은 게 있으면 공고 내용에 "지원할 때 ○○도 함께 적어주세요"처럼 적어두면, 지원자가 한마디에 답해서 보낼 수 있어요.',
+        cards: [], chips: ['공고 어떻게 올려?', '지원자 어떻게 봐?']};
+    }
+    // 지원 첨부파일 (이력서·영상은 기존 안내 흐름 유지)
+    if (/(첨부\s*파일|파일\s*첨부)/.test(q)
+        && !/(이력서|포트폴리오|영상|동영상|비디오)/.test(q)) {
+      return {text: '지원할 때 파일을 첨부하는 기능은 아직 없어요. 지원은 제작사에게 전할 한마디만 적는 방식이에요. 경력이나 보여주고 싶은 게 있으면 배우 프로필 소개와 대표작에 적어두고, 한마디에 짧게 덧붙여주세요. 제작사가 지원자 목록에서 이름과 한마디를 볼 수 있어요.',
+        cards: [], chips: ['배우 모집 공고에 지원하려면?', '이력서 올릴 수 있어?']};
+    }
+    // 제작사: 모집 인원 변경·최대 인원 (수정 기능 없음, 양식은 1~100명)
+    if (/(모집\s*인원|모집\s*인원수)/.test(q)) {
+      if (/(몇\s*명|최대|까지|제한)/.test(q) && !/(바꾸|변경|수정|늘리|줄이)/.test(q)) {
+        return {text: '공고를 올릴 때 모집 인원은 1명부터 100명까지 적을 수 있어요. 비워두면 인원을 정하지 않은 공고로 올라가요. 다만 인원을 다 채워도 자동으로 마감되지는 않아서, 원하는 만큼 지원이 모이면 "모집 마감하기"를 직접 눌러줘요.',
+          cards: [], chips: ['공고 어떻게 올려?', '공고 마감 어떻게 해?']};
+      }
+      return {text: '올린 공고의 모집 인원을 바꾸는 수정 기능은 아직 없어요. 인원을 바꾸려면 제작사 전용 페이지(Producer)에서 기존 공고를 삭제하고 인원을 새로 정해 다시 올려야 해요. 삭제하면 지원 내역도 함께 사라지니, 지원자가 있으면 먼저 메시지로 알려주세요. 인원만 살짝 달라진 거라면 공고 내용과 다르게 진행해도 지원자 확인에는 문제가 없어요.',
+        cards: [], chips: ['공고 삭제 어떻게 해?', '지원자 어떻게 봐?']};
+    }
+    // 제작사: 마감한 공고 다시 열기·다시 올리기 (재개 기능 없음)
+    if (/(마감|닫은|종료).{0,14}(공고|모집).{0,14}(다시|재개|열|올리|올릴|살리)|(공고|모집글).{0,12}다시\s*(올리|올릴|열|등록|게시)/.test(q)) {
+      return {text: '마감한 공고를 다시 여는 기능은 아직 없어요. 모집을 이어가려면 제작사 전용 페이지(Producer)에서 공고를 새로 올려야 해요. 마감된 공고에 이미 지원한 배우는 "지원자 보기"에서 계속 확인할 수 있으니, 새로 올린 공고와 헷갈리지 않게 제목에 모집 차수를 적어두면 좋아요.',
+        cards: [], chips: ['공고 어떻게 올려?', '지원자 어떻게 봐?']};
+    }
+
+    // 공연 형식 찾기 (배우를 찾는 말은 캐스팅 흐름 유지)
+    if (/배우/.test(q)) return null;
+    const kind = /(즉흥극|즉흥연극|즉흥\s*공연)/.test(q) ? '즉흥극'
+      : /스탠드업/.test(q) ? '스탠드업 코미디'
+      : /(오디오드라마|오디오\s*드라마)/.test(q) ? '오디오드라마' : '';
+    if (!kind) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|형식|이야|인가|맞아)/.test(q)) return null;
+    if (/(뭐야|뭔가요|무엇|뜻|의미)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '즉흥극': '즉흥극은 정해진 대본 없이 그날의 제안이나 상황으로 배우가 즉석에서 장면과 대사를 만들어가는 공연이에요. 매 회차가 달라서 같은 공연을 두 번 봐도 다른 이야기가 돼요.',
+        '스탠드업 코미디': '스탠드업 코미디는 코미디언 한 명이 무대에 서서 관객에게 직접 농담과 이야기를 던지는 공연이에요. 씬업은 뮤지컬·연극·영화 중심이라 스탠드업 코미디 자체는 따로 등록돼 있지 않아요.',
+        '오디오드라마': '오디오드라마는 화면 없이 목소리와 소리만으로 이야기를 듣는 드라마예요. 씬업은 뮤지컬·연극·영화 중심이라 오디오드라마 자체는 따로 등록돼 있지 않아요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|형식)/.test(q) && !/추천|같은/.test(q)) {
+      const mentioned = kind === '즉흥극'
+        ? /(즉흥극|즉흥연극|즉흥연기|즉흥\s*1인극|즉흥\s*뮤지컬|즉흥과 관객)/.test(`${namedWork.desc || ''} ${namedWork.long || ''}`)
+        : new RegExp(kind.replace(/\s/g, '\\s*')).test(`${namedWork.desc || ''} ${namedWork.long || ''}`);
+      return {text: mentioned
+          ? `'${namedWork.title}' 소개에 ${kind}이라고 적혀 있어요. 자세한 형식은 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}' 소개에는 ${kind}이라고 적혀 있지 않아서, 그 형식인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|뮤지컬|연극|작품|볼|찾아|보여)/.test(q)) return null;
+    if (kind === '즉흥극') {
+      const pool = sortPool(DATA.shows.filter(w =>
+        workStatus(w) !== 'ended'
+        && /(즉흥극|즉흥연극|즉흥연기|즉흥\s*1인극|즉흥\s*뮤지컬|즉흥과 관객)/.test(`${w.desc || ''} ${w.long || ''}`)));
+      if (pool.length) {
+        return {text: `소개에 즉흥극·즉흥연기라고 적힌 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 즉흥극이어도 소개에 안 적힌 작품은 빠질 수 있어요. 매 회차 이야기가 달라지는 게 매력이에요.`,
+          cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+          chips: ['관객 참여형 공연', '인기 공연 보여줘']};
+      }
+      return {text: '소개에 즉흥극·즉흥연기라고 적힌 아직 끝나지 않은 공연은 찾지 못했어요. 즉흥극이어도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.',
+        cards: light(), chips: ['관객 참여형 공연', '인기 공연 보여줘']};
+    }
+    return {text: `씬업은 뮤지컬·연극·영화 중심이라 ${kind} 자체는 따로 등록돼 있지 않아요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
+  // 개발 단계 공연 형식(워크숍 공연·트라이아웃·프리뷰 공연)과 제작사
+  // 공고 사진·지원자 사진·오디션 장소/일정 변경 안내 (2026-12-17 강화):
+  // "워크숍 공연이 뭐야"를 워크맨 작품으로, "프리뷰 공연 있어?"를 프리다로,
+  // "트라이아웃 공연 추천해줘"를 장르 되묻기로, "공고에 사진 올릴 수
+  // 있어?"·"오디션 장소 바꿀 수 있어?"를 배우 지원 안내로, "지원자 프로필
+  // 사진 볼 수 있어?"를 지원자 수 세기로 오인하던 것 수정. 작품 소개에
+  // 워크숍·트라이아웃·프리뷰가 적힌 경우는 지난 개발 과정 이야기인
+  // 경우가 많아 지금 그 형식의 회차라고 단정하지 않습니다. 공고 양식에는
+  // 사진 칸이 없고(공연 업로드의 포스터와 다름), 지원자 목록에는 이름과
+  // 전한 한마디만 보이며, 오디션 장소·일정은 공고 내용에 글로 적는
+  // 방식이라 따로 바꾸는 기능이 없습니다.
+  function aiWorkshopProducerAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+
+    // 제작사: 공고에 사진·포스터 올리기 (공고 양식에 사진 칸 없음,
+    // 공연 업로드 Upload의 포스터와 구분)
+    if (/(공고|모집글|캐스팅).{0,16}(사진|포스터|이미지)|(사진|포스터|이미지).{0,12}(공고|모집글)/.test(q)
+        && /(올리|올릴|첨부|넣|추가|가능|돼|되나|수\s*있)/.test(q)) {
+      return {text: '배우 모집 공고에는 사진이나 포스터를 올리는 칸이 아직 없어요. 공고 양식은 제목, 모집 배역, 모집 인원, 활동 지역, 마감일, 공고 내용만 적는 방식이에요. 공연 자체를 등록하는 Upload에서는 포스터 사진을 올릴 수 있으니, 공고에는 공연 소개와 원하는 배우상을 글로 또렷하게 적어줘요.',
+        cards: [], chips: ['공고 어떻게 올려?', '공연 업로드 어떻게 해?']};
+    }
+    // 제작사: 지원자 프로필·얼굴 사진 보기 (목록에는 이름·한마디만)
+    if (/지원자.{0,14}(사진|프로필|얼굴)|(사진|프로필|얼굴).{0,12}지원자/.test(q)) {
+      return {text: '지원자 목록에는 프로필 사진이 보이지 않아요. 제작사 전용 페이지(Producer)의 "지원자 보기"에서는 지원한 배우의 이름, 지원한 때, 제작사에게 전한 한마디를 확인할 수 있고, 궁금한 점은 "메시지 보내기"로 바로 물어볼 수 있어요. 사진이나 자세한 소개가 필요하면 메시지로 본인이 괜찮은 범위에서 공유해달라고 부탁해줘요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자 연락처 볼 수 있어?']};
+    }
+    // 제작사: 오디션 장소·일정 변경 (따로 칸이 없고 공고 수정도 불가)
+    if (/(오디션|면접|공고).{0,16}(장소|일정|날짜|시간).{0,14}(바꾸|바꿀|변경|수정|옮기|옮길)|(오디션|면접)\s*(장소|일정).{0,10}(바꾸|변경|수정)/.test(q)) {
+      return {text: '오디션 장소나 일정만 따로 바꾸는 기능은 아직 없어요. 오디션 안내는 공고 내용에 글로 적는 방식이고, 올린 공고 자체도 수정이 안 돼요. 이미 지원한 배우가 있으면 삭제부터 하지 말고 "지원자 보기"에서 메시지로 바뀐 장소·일정을 먼저 알려줘요. 공고를 삭제하고 다시 올리면 지원 내역도 함께 사라져요.',
+        cards: [], chips: ['공고 수정할 수 있어?', '지원자 어떻게 봐?']};
+    }
+
+    // 개발 단계 공연 형식 (연기 수업 워크숍, 배우를 찾는 말은 기존 흐름)
+    if (/배우/.test(q)) return null;
+    const kind = /(워크숍\s*공연|워크숍\s*형식|워크숍이\s*뭐|워크숍\s*뜻)/.test(q) ? '워크숍 공연'
+      : /트라이아웃/.test(q) ? '트라이아웃'
+      : /(프리뷰\s*공연|프리뷰\s*기간|프리뷰\s*회차)/.test(q) ? '프리뷰 공연' : '';
+    if (!kind) return null;
+    if (/(뭐야|뭔가요|무엇|뜻|의미|차이)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '워크숍 공연': '워크숍 공연은 정식 공연으로 올리기 전 개발 단계에서 대본과 장면을 시험해보는 공연이에요. 관객 반응을 보며 작품을 다듬는 자리라, 완성된 본공연과는 결이 조금 달라요.',
+        '트라이아웃': '트라이아웃은 본공연 전에 작은 규모로 먼저 올려 반응과 완성도를 점검하는 시범 단계 공연이에요. 여기서 다듬어져 정식 공연으로 이어지는 경우가 많아요.',
+        '프리뷰 공연': '프리뷰 공연은 정식 개막 전에 미리 여는 회차예요. 실제 관객 앞에서 연출과 연기를 마지막으로 조정하는 기간이라, 개막 뒤와 조금 달라질 수도 있어요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|형식|이었|였어)/.test(q) && !/추천|같은/.test(q)) {
+      const mentioned = new RegExp(kind.split(' ')[0])
+        .test(`${namedWork.desc || ''} ${namedWork.long || ''}`);
+      return {text: mentioned
+          ? `'${namedWork.title}' 소개에 ${kind.split(' ')[0]} 이야기가 적혀 있어요. 다만 지난 개발 과정을 설명한 것일 수 있어서, 지금 회차가 ${kind}인지는 소개만으로 단정할 수 없어요. 작품을 눌러 일정과 소개를 확인해줘요.`
+          : `'${namedWork.title}' 소개에는 ${kind}이라고 적혀 있지 않아서, 그 형식인지는 제가 단정할 수 없어요.`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    if (!/(추천|있어|있나|공연|작품|볼|찾아|보여)/.test(q)) return null;
+    return {text: `씬업에는 ${kind} 회차만 따로 표시돼 있지 않아요. 작품 소개에 ${kind.split(' ')[0]} 이야기가 적혀 있어도 지난 개발 과정 이야기인 경우가 많아서, 지금 그 형식으로 볼 수 있다고 단정하기 어려워요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['쇼케이스 공연 추천해줘', '인기 공연 보여줘']};
+  }
+
+
+  // 음악극·가무극·악극·갈라쇼 형식과 제작사 공고 숨기기·링크·지원자
+  // 나이/성별 안내 (2026-12-17 강화):
+  // "음악극 추천해줘"·"가무극 추천해줘"·"갈라쇼 추천해줘"를 장르 되묻기로,
+  // "음악극이 뭐야"를 음악·콘서트형 추천으로, "가무극이 뭐야"·"악극 공연
+  // 있어?"를 폴백으로, "창작가무극 추천해줘"를 작가 질문으로, "뮤지컬
+  // 갈라쇼 있어?"를 일반 뮤지컬 목록으로, "레베카 음악극이야?"를 콘서트형
+  // 추천으로 오인하던 것 수정. 형식 이름이 소개에 적힌 아직 끝나지 않은
+  // 작품만 근거로 세고(악극은 음악극에 포함된 글자는 제외), 없으면 없다고
+  // 정직하게 말합니다. 공고는 숨기기·비공개 전환이 없고 마감해도 목록에
+  // 모집 마감으로 보이며, 공고 본문 링크는 눌러지는 링크로 바뀌지 않고,
+  // 지원자 목록에는 나이·성별·키가 보이지 않습니다.
+  function aiMusicDramaProducerAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+
+    // 제작사: 공고 숨기기·비공개 전환 (마감해도 목록에는 보임)
+    if (/(공고|모집글|모집).{0,14}(숨기|숨길|감추|비공개)|(비공개|숨김).{0,10}(공고|모집)/.test(q)) {
+      return {text: '올린 공고를 숨기거나 비공개로 바꾸는 기능은 아직 없어요. "모집 마감하기"를 누르면 새 지원은 막히지만 공고 자체는 배우·제작사 회원 목록에 "모집 마감"으로 계속 보여요. 완전히 없애려면 "공고 삭제"뿐인데, 삭제하면 지원 내역도 함께 사라지고 되돌릴 수 없으니 지원자가 있으면 먼저 메시지로 알려주세요.',
+        cards: [], chips: ['공고 마감 어떻게 해?', '공고 삭제 어떻게 해?']};
+    }
+    // 제작사: 공고 본문에 링크 넣기 (전용 칸 없음, 눌러지는 링크 아님)
+    if (/(공고|모집글).{0,16}링크.{0,12}(넣|올리|첨부|적|붙이|가능|돼|되나)|링크.{0,10}(공고|모집글).{0,10}(넣|적)/.test(q)
+        && !/공유/.test(q)) {
+      return {text: '공고에 링크를 넣는 전용 칸은 아직 없어요. 공고 내용에 주소를 글로 적을 수는 있지만 눌러서 이동하는 링크로 바뀌지는 않아요. 연락처·이메일·오픈카톡 주소는 공고에 적을 수 없게 막혀 있으니, 지원과 문의는 씬업 안의 지원하기와 메시지로 받는 게 가장 확실해요.',
+        cards: [], chips: ['공고 어떻게 올려?', '공고 링크 공유할 수 있어?']};
+    }
+    // 제작사: 지원자 나이·성별·키 보기 (목록에는 이름·시각·한마디만)
+    if (/지원자.{0,16}(나이|연령|성별|키|몸무게|생년|생일)/.test(q)) {
+      return {text: '지원자 목록에서는 나이·성별·키 같은 프로필 정보를 볼 수 없어요. 제작사 전용 페이지(Producer)의 "지원자 보기"에는 지원한 배우의 이름, 지원한 때, 제작사에게 전한 한마디만 보여요. 배역상 꼭 확인해야 하면 "메시지 보내기"로 본인이 괜찮은 범위에서 알려달라고 부탁해줘요. 이름만으로 나이·성별을 짐작하지는 마세요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자 프로필 사진 볼 수 있어?']};
+    }
+
+    // 공연 형식 찾기 (배우를 찾는 말은 캐스팅 흐름 유지)
+    if (/배우/.test(q)) return null;
+    const kind = /가무극/.test(q) ? '가무극'
+      : /음악극/.test(q) ? '음악극'
+      : /(?<!음)악극/.test(q) ? '악극'
+      : /갈라\s*(콘서트|쇼)/.test(q) ? '갈라콘서트' : '';
+    if (!kind) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|형식|이야|인가|맞아|차이)/.test(q)) return null;
+    if (/(뭐야|뭔가요|무엇|뜻|의미|차이)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '음악극': '음악극은 연극의 이야기에 노래와 연주가 깊이 결합된 공연이에요. 넘버가 중심인 뮤지컬과 달리 대사극의 흐름을 음악이 밀어주는 경우가 많아서, 작품마다 연극과 뮤지컬 사이 어디쯤인지가 조금씩 달라요.',
+        '가무극': '가무극은 노래(가)와 춤(무), 연극이 결합된 공연 형식이에요. 서울예술단의 창작가무극처럼 한국적인 소재와 군무를 살린 작품이 잘 알려져 있어요.',
+        '악극': '악극은 음악과 연극을 결합한 옛 대중 공연 형식이에요. 노래·춤·연기가 한 무대에 섞여 있고, 오늘날 뮤지컬의 뿌리 중 하나로 이야기되기도 해요. 씬업 소개에 악극이라고 적힌 작품은 아직 찾지 못했어요.',
+        '갈라콘서트': '갈라 콘서트는 여러 작품의 대표 넘버나 장면만 모아 보여주는 공연이에요. 한 작품을 처음부터 끝까지 보는 게 아니라, 좋아하는 노래들을 한자리에서 만나는 자리예요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    const poolRe = {
+      '음악극': /음악극/,
+      '가무극': /가무극/,
+      '악극': /(?<!음)악극/,
+      '갈라콘서트': /갈라\s*(콘서트|쇼)/,
+    }[kind];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|형식|야\s*\??$|예요\s*\??$|이에요\s*\??$)/.test(q) && !/추천|같은/.test(q)) {
+      const mentioned = poolRe.test(`${namedWork.desc || ''} ${namedWork.long || ''}`);
+      return {text: mentioned
+          ? `'${namedWork.title}' 소개에 ${kind === '갈라콘서트' ? '갈라콘서트라고' : kind + '이라고'} 적혀 있어요. 자세한 형식은 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}' 소개에는 ${kind === '갈라콘서트' ? '갈라콘서트라고' : kind + '이라고'} 적혀 있지 않아서, 그 형식인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|뮤지컬|연극|작품|볼|찾아|보여)/.test(q)) return null;
+    const pool = sortPool(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended'
+      && poolRe.test(`${w.desc || ''} ${w.long || ''}`)));
+    if (pool.length) {
+      return {text: `소개에 ${kind === '갈라콘서트' ? '갈라콘서트라고' : kind + '이라고'} 적힌 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, ${kind === '갈라콘서트' ? '갈라콘서트여도' : kind + '이어도'} 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    return {text: `소개에 ${kind === '갈라콘서트' ? '갈라콘서트라고' : kind + '이라고'} 적힌 아직 끝나지 않은 공연은 찾지 못했어요. ${kind === '갈라콘서트' ? '갈라콘서트여도' : kind + '이어도'} 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
+  // 주제·소재 작품(퀴어·페미니즘·추리극·역사극/사극/시대극)과 알림음
+  // 안내 (2026-12-17 강화):
+  // "퀴어 연극 추천해줘"·"페미니즘 연극 있어?"를 주제를 무시한 일반 연극
+  // 목록으로, "역사극 추천해줘"·"추리극 추천해줘"·"사극 추천해줘"를 장르
+  // 되묻기로, "시대극이 뭐야"를 작품 목록으로, "사극이 뭐야"·"알림음 끌 수
+  // 있어?"를 폴백으로, "알림 소리 켤 수 있어?"를 작품 '소리도 없이'로
+  // 오인하던 것 수정. 소개 문구·장르 분류에 근거가 있는 아직 끝나지 않은
+  // 작품만 세고, 지난 공연만 있으면 그렇다고 정직하게 말합니다. 씬업
+  // 알림은 종·배너 방식이라 소리·진동 설정이 따로 없습니다.
+  function aiThemeNotificationAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+
+    // 알림음·알림 소리·진동 (작품 제목 오인 방지)
+    if (/(알림음|알림\s*소리|알림\s*진동)/.test(q)) {
+      return {text: '알림 소리나 진동만 따로 켜고 끄는 설정은 아직 없어요. 씬업 알림은 휴대폰 푸시가 아니라 사이트 상단 종과 배너로 보여주는 방식이에요. 어떤 종류의 알림을 받을지는 마이페이지 내 정보 수정의 알림 설정에서 공연 알림, 배우 알림, 마케팅 정보 수신 동의를 각각 켜고 끌 수 있어요.',
+        cards: [], chips: ['알림 설정 어떻게 해?', '알림 끌 수 있어?']};
+    }
+
+    // 주제·소재 작품 찾기 (배우를 찾는 말은 캐스팅 흐름 유지, 부정 조건 제외)
+    if (/배우/.test(q) || /(말고|빼고|제외|싫어|싫은)/.test(q)) return null;
+    const kind = /퀴어/.test(q) ? '퀴어'
+      : /(페미니즘|여성주의)/.test(q) ? '페미니즘'
+      : /추리극/.test(q) ? '추리극'
+      : /(역사극|역사\s*(공연|연극|뮤지컬|작품))/.test(q) ? '역사극'
+      : /시대극/.test(q) ? '시대극'
+      : /사극/.test(q) ? '사극' : '';
+    if (!kind) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|이야|인가|맞아|차이)/.test(q)) return null;
+    const themeText = w => `${w.title || ''} ${w.desc || ''} ${w.long || ''}`;
+    const matches = w => kind === '퀴어' ? /퀴어/.test(themeText(w))
+      : kind === '페미니즘' ? /(페미니즘|여성주의)/.test(themeText(w))
+      : kind === '추리극' ? /추리/.test(themeText(w)) || (w.subGenre || []).includes('mystery')
+      : w.genre === 'history' || /(역사극|시대극|사극)/.test(`${w.desc || ''} ${w.long || ''}`);
+    const basis = kind === '추리극' ? '추리라고 적혔거나 미스터리로 분류된'
+      : (kind === '역사극' || kind === '시대극' || kind === '사극')
+        ? '시대/역사 장르로 등록됐거나 소개에 역사극·시대극·사극이라고 적힌'
+        : `소개에 ${kind === '퀴어' ? '퀴어라고' : kind + '이라고'} 적힌`;
+
+    if (/(뭐야|뭔가요|무엇|뜻|의미|차이)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '퀴어': '퀴어 연극은 성소수자의 삶과 사랑, 정체성을 다루는 연극이에요. 숨겨야 했던 마음을 무대 위에서 솔직하게 이야기하는 작품이 많아요.',
+        '페미니즘': '페미니즘 연극은 여성의 삶과 권리, 성평등을 주제로 다루는 연극이에요. 일상에서 당연하게 여겨지던 것들을 다시 보게 만드는 작품이 많아요.',
+        '추리극': '추리극은 사건의 단서를 따라가며 범인이나 진실을 밝혀내는 연극이에요. 관객도 함께 추리하게 만드는 반전이 재미예요.',
+        '역사극': '역사극은 실제 역사 속 사건이나 인물을 바탕으로 한 공연이에요. 기록에 남은 이야기 위에 상상을 더해 그 시대를 무대에 올려요.',
+        '시대극': '시대극은 지금이 아닌 과거의 한 시대를 배경으로 한 공연이에요. 의상과 말투, 생활 모습까지 그 시대처럼 재현하는 게 특징이에요.',
+        '사극': '사극은 조선 같은 과거 한국의 역사 시대를 배경으로 한 공연이에요. 왕실 이야기부터 서민의 삶까지, 그 시대의 옷과 말투로 이야기를 전해요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|예요|이에요)/.test(q) && !/추천|같은/.test(q)) {
+      const titleJosa = (namedWork.title.charCodeAt(namedWork.title.length - 1) - 0xAC00) % 28 ? '은' : '는';
+      return {text: matches(namedWork)
+          ? `'${namedWork.title}'${titleJosa} ${basis} 작품이에요. 자세한 이야기는 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}'${titleJosa} ${basis} 작품으로는 등록돼 있지 않아서, ${kind}인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여)/.test(q)) return null;
+    const typeFilter = /연극/.test(q) && !/뮤지컬/.test(q) ? '연극'
+      : /뮤지컬/.test(q) && !/연극/.test(q) ? '뮤지컬' : '';
+    const typed = list => typeFilter ? list.filter(w => w.type === typeFilter) : list;
+    const pool = sortPool(typed(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended' && matches(w))));
+    if (pool.length) {
+      const extra = kind === '사극'
+        ? ' 사극만 따로 분류돼 있지는 않아서, 해외 역사 소재 작품도 섞여 있을 수 있어요.' : '';
+      return {text: `${basis} 아직 끝나지 않은 공연이 ${pool.length}개 있어요.${extra} 소개와 분류에 근거가 있는 것만 센 거라, 해당해도 적혀 있지 않은 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    const registered = typed(DATA.shows.filter(matches)).length;
+    return {text: registered
+        ? `${basis} 작품은 등록돼 있지만, 아직 끝나지 않은 공연 중에서는 찾지 못했어요. 지난 공연이라 지금은 볼 수 없을 수 있어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`
+        : `${basis} 아직 끝나지 않은 공연은 찾지 못했어요. 해당해도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
+  // 주제·소재 작품(전쟁극·멜로·학원물·직장인·로맨틱코미디·SF)과
+  // 저장·찜·지원자 상태/파일/영상 안내 (2026-12-17 강화):
+  // "전쟁 연극 추천해줘"·"멜로 연극 추천해줘"·"학원물 연극 추천해줘"·
+  // "직장인 연극 추천해줘"를 주제를 무시한 일반 연극 목록으로,
+  // "로맨틱코미디 추천해줘"를 코미디만으로, "SF가 뭐야"·"전쟁극이 뭐야"·
+  // "멜로가 뭐야"를 작품 추천으로, "학원물이 뭐야"·"작품 찜할 수 있어?"를
+  // 폴백으로, "배우 찜할 수 있어?"를 캐스팅 되묻기로, "공고 찜/저장할 수
+  // 있어?"를 배우 지원 안내로, "지원자 즐겨찾기/북마크/찜/상태/파일/영상"
+  // 질문을 지원자 수 세기로 오인하던 것 수정. 주제 작품은 소개 문구에
+  // 근거가 있는 아직 끝나지 않은 공연만 세고, 공고·지원자 저장과 지원자
+  // 상태 표시·파일 전송·영상 확인 기능은 아직 없다고 정직하게 말합니다.
+  // 작품 찜(하트)과 배우 최애 등록은 실제로 있는 기능이라 그 길을 안내합니다.
+  function aiTopicSaveAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const light = () => aiPopularCards([], 3);
+    const sortPool = list => [...list].sort((a, b) =>
+      (a.rank || 99) - (b.rank || 99) || (b.year || 0) - (a.year || 0));
+
+    // 지원자 저장·상태·파일·영상 (지원자 수 세기 오인 방지)
+    if (/지원자/.test(q) && /(즐겨찾기|북마크|찜|저장)/.test(q)) {
+      return {text: '지원자 목록에서 지원자를 따로 즐겨찾기·북마크·찜해두는 기능은 아직 없어요. 마음에 드는 배우는 배우 페이지에서 이름을 검색해 "♡ 최애로 등록"을 눌러두면 마이페이지 최애 배우에서 모아 볼 수 있어요. 지원자 목록에서는 이름과 전한 한마디를 확인하고 "메시지 보내기"로 바로 연락할 수 있어요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '공고 어떻게 올려?']};
+    }
+    if (/지원자/.test(q) && /(상태|검토\s*중|검토중|읽음|확인\s*표시)/.test(q)
+        && /(바꾸|바꿀|변경|표시|체크|할\s*수|돼|되나|가능)/.test(q)) {
+      return {text: '지원자 상태를 검토 중·읽음처럼 바꿔 표시하는 기능은 아직 없어요. 지원자 목록에는 이름, 지원한 때, 전한 한마디가 보이고, 합격·불합격도 자동으로 처리되지 않아서 결과는 "메시지 보내기"로 한 명씩 직접 알려줘야 해요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '지원자 합격 처리할 수 있어?']};
+    }
+    if (/지원자/.test(q) && /(파일|첨부)/.test(q)
+        && /(보내|보낼|전송|첨부|올리|받을|받아|할\s*수)/.test(q)) {
+      return {text: '지원자에게 파일을 보내거나 첨부하는 기능은 아직 없어요. 씬업 1대1 메시지는 글만 주고받는 방식이라, 대본이나 안내문은 메시지 본문에 적어 보내주세요. 연락처나 외부 링크를 주고받는 방식은 아니에요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '공고 어떻게 올려?']};
+    }
+    if (/지원자/.test(q) && /(영상|동영상|비디오)/.test(q)) {
+      return {text: '지원자 목록에서는 지원자의 영상을 볼 수 없어요. 목록에는 이름, 지원한 때, 전한 한마디만 보여요. 배우 본인이 대표 영상 링크를 넣어둔 경우도 있어서, 배우 페이지에서 이름을 검색해 확인하거나 "메시지 보내기"로 영상을 보여달라고 부탁해줘요.',
+        cards: [], chips: ['지원자 어떻게 봐?', '공고 어떻게 올려?']};
+    }
+    // 공고 저장·찜 (배우 지원 안내 오인 방지, 임시저장은 기존 안내 유지)
+    if (/(공고|모집글)/.test(q) && /(찜|북마크|즐겨찾기|저장)/.test(q)
+        && !/임시/.test(q)) {
+      return {text: '배우 모집 공고를 찜하거나 북마크·저장해두는 기능은 아직 없어요. 공고 카드의 마감일을 확인하고, 마음에 들면 마감 전에 "지원하기"를 눌러 제작사에게 전할 한마디를 적어 지원해줘요. 지원한 뒤에는 제작사에게 메시지도 보낼 수 있어요.',
+        cards: [], chips: ['공고 어떻게 지원해?', '공고 어떻게 올려?']};
+    }
+    // 배우·작품 찜 (캐스팅 되묻기·폴백 방지)
+    if (/배우/.test(q) && /(찜할|찜하기|찜\s*어떻게|즐겨찾기|북마크)/.test(q)
+        && !/(추천|찾아|골라|취소|목록|어디서|보여줘)/.test(q)) {
+      return {text: '배우는 찜 대신 "최애 배우"로 저장해요. 배우 상세 페이지에서 "♡ 최애로 등록"을 누르면 마이페이지 최애 배우에 모이고, 로그인한 회원만 등록할 수 있어요. 작품을 저장하고 싶으면 작품 카드나 상세 화면의 하트(♡ 찜하기)를 눌러줘요.',
+        cards: [], chips: ['인기 배우 보여줘', '인기 공연 보여줘']};
+    }
+    if (/(찜할|찜하기|찜\s*어떻게|즐겨찾기|북마크)/.test(q)
+        && /(작품|공연|뮤지컬|연극|영화|할\s*수|돼|되나|가능|어떻게)/.test(q)
+        && !/(추천|찾아|골라|배우|공고|지원자|찜한|취소|목록|어디서|보여줘)/.test(q)) {
+      return {text: '네, 작품은 찜할 수 있어요. 작품 카드나 상세 화면의 하트(♡ 찜하기)를 누르면 저장되고, 로그인한 회원만 저장할 수 있어요. 찜한 작품은 마이페이지에서 모아 볼 수 있고, 배우를 저장하고 싶으면 배우 상세에서 "♡ 최애로 등록"을 눌러줘요.',
+        cards: [], chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+
+    // 주제·소재 작품 찾기 (배우를 찾는 말은 캐스팅 흐름 유지, 부정 조건 제외)
+    if (/배우/.test(q) || /(말고|빼고|제외|싫어|싫은)/.test(q)) return null;
+    const kind = /(로맨틱\s*코미디|로코)/.test(q) ? '로맨틱코미디'
+      : /(학원물|학원\s*(연극|뮤지컬|공연|작품)|학교\s*(연극|뮤지컬|공연|작품|이야기))/.test(q) ? '학원물'
+      : /(직장인|직장물|직장\s*(연극|뮤지컬|공연|작품|이야기)|회사원\s*(연극|뮤지컬|공연|작품|이야기))/.test(q) ? '직장인'
+      : /멜로(?!디)/.test(q) ? '멜로'
+      : /전쟁/.test(q) ? '전쟁극'
+      : /(sf|공상과학|에스에프)/i.test(q) ? 'SF' : '';
+    if (!kind) return null;
+    // "전쟁 이야기 공연" 같은 줄거리 키워드 검색은 기존 흐름 유지
+    if (kind === '전쟁극' && /(이야기|줄거리)/.test(q) && !/전쟁극/.test(q)) return null;
+    const directTitle = aiAllWorks().some(w => {
+      const t = String(w.title || '').replace(/[^0-9a-z가-힣]/gi, '');
+      return t.length >= 5 && compact.includes(t);
+    });
+    if (directTitle && !/(뭐야|뭔가요|뜻|의미|이야|인가|맞아|차이)/.test(q)) return null;
+    const themeText = w => `${w.desc || ''} ${w.long || ''} ${w.genreLabel || ''}`;
+    const matches = w => kind === '로맨틱코미디' ? /(로맨틱\s*코미디|로코)/.test(themeText(w))
+      : kind === '학원물' ? /(학원물|학원|학교를 배경|학교에서 벌어|학교 생활|학생들의 이야기|고등학교|중학교)/.test(themeText(w))
+      : kind === '직장인' ? /(직장|회사원|오피스(?!텔))/.test(themeText(w))
+      : kind === '멜로' ? /멜로(?!디)/.test(themeText(w))
+      : kind === '전쟁극' ? /전쟁/.test(themeText(w))
+      : /(^|[^A-Za-z])SF([^A-Za-z]|$)|공상과학/.test(themeText(w));
+    const basis = kind === '학원물' ? '소개에 학원·학교 배경이라고 적힌'
+      : kind === '직장인' ? '소개에 직장·회사원 이야기가 적힌'
+      : kind === '로맨틱코미디' ? '소개에 로맨틱 코미디라고 적힌'
+      : `소개에 ${kind === 'SF' ? 'SF라고' : kind === '멜로' ? '멜로라고' : '전쟁이라고'} 적힌`;
+
+    if (/(뭐야|뭔가요|무엇|뜻|의미|차이)/.test(q) && !/(추천|있어|보여|찾아)/.test(q)) {
+      const def = {
+        '로맨틱코미디': '로맨틱코미디는 사랑 이야기를 웃기게 풀어낸 작품이에요. 설레는 장면과 웃긴 장면이 번갈아 나와서 가볍게 보기 좋아요. 줄여서 로코라고도 해요.',
+        '학원물': '학원물은 학교를 배경으로 학생들의 우정과 사랑, 성장을 다루는 작품이에요. 교실과 동아리, 시험 같은 익숙한 장면이 많이 나와요.',
+        '직장인': '직장인 이야기는 회사와 일을 배경으로 직장인의 일상과 고민을 다루는 작품이에요. 출퇴근과 상사, 동료 이야기에 공감하며 보기 좋아요.',
+        '멜로': '멜로는 사랑과 이별 같은 감정을 진하게 다루는 작품이에요. 로맨스보다 더 애틋하고 눈물 나는 분위기가 특징이에요.',
+        '전쟁극': '전쟁극은 전쟁을 배경으로 그 속에서 살아가는 사람들의 이야기를 다루는 공연이에요. 전투 장면보다 전쟁이 남긴 상처와 선택을 그리는 작품이 많아요.',
+        'SF': 'SF는 과학과 미래 기술을 바탕으로 상상한 세계를 다루는 작품이에요. 우주, 로봇, 시간여행 같은 소재가 자주 나와요. 공상과학이라고도 해요.',
+      }[kind];
+      return {text: def, cards: [], chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    const namedWork = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0];
+    if (namedWork && /(이야|인가요|인가|맞아|맞나요|야\s*\??$|예요\s*\??$|이에요\s*\??$)/.test(q) && !/추천|같은/.test(q)) {
+      const titleJosa = (namedWork.title.charCodeAt(namedWork.title.length - 1) - 0xAC00) % 28 ? '은' : '는';
+      return {text: matches(namedWork)
+          ? `'${namedWork.title}'${titleJosa} ${basis} 작품이에요. 자세한 이야기는 작품을 눌러 소개를 확인해줘요.`
+          : `'${namedWork.title}'${titleJosa} ${basis} 작품으로는 등록돼 있지 않아서, ${kind}인지는 제가 단정할 수 없어요. ${kind} 작품을 따로 찾아드릴까요?`,
+        cards: [aiWorkCard(namedWork, aiReasonNote(namedWork))],
+        chips: [`${kind} 추천해줘`, '인기 공연 보여줘']};
+    }
+    if (!/(추천|있어|있나|공연|연극|뮤지컬|작품|볼|찾아|보여)/.test(q)) return null;
+    const typeFilter = /연극/.test(q) && !/뮤지컬/.test(q) ? '연극'
+      : /뮤지컬/.test(q) && !/연극/.test(q) ? '뮤지컬' : '';
+    const typed = list => typeFilter ? list.filter(w => w.type === typeFilter) : list;
+    const pool = sortPool(typed(DATA.shows.filter(w =>
+      workStatus(w) !== 'ended' && matches(w))));
+    if (pool.length) {
+      return {text: `${basis} 아직 끝나지 않은 공연이 ${pool.length}개 있어요. 소개 문구에 적힌 것만 센 거라, 해당해도 소개에 안 적힌 작품은 빠질 수 있어요.`,
+        cards: pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w))),
+        chips: ['인기 공연 보여줘', '이번 주말 공연']};
+    }
+    const registered = typed(DATA.shows.filter(matches)).length;
+    return {text: registered
+        ? `${basis} 작품은 등록돼 있지만, 아직 끝나지 않은 공연 중에서는 찾지 못했어요. 지난 공연이라 지금은 볼 수 없을 수 있어요. 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`
+        : `${basis} 아직 끝나지 않은 공연은 찾지 못했어요. 해당해도 소개에 안 적힌 작품은 빠질 수 있어서, 대신 지금 볼 수 있는 인기 작품부터 보여드릴게요.`,
+      cards: light(), chips: ['인기 공연 보여줘', '이번 주말 공연']};
+  }
+
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -30658,8 +33368,42 @@ function aiCurrentAnswer(raw, q) {
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const castingFollowUp = aiCastingFollowUpAnswer(raw, q);
+    if (castingFollowUp) return aiRecordContext(castingFollowUp, raw);
+    const topicSave = aiTopicSaveAnswer(raw, q);
+    if (topicSave) return aiRecordContext(topicSave, raw);
+    const showTime = aiShowTimeAnswer(raw, q);
+    if (showTime) return aiRecordContext(showTime, raw);
     const selfTalk = aiSelfTalkAnswer(raw, q);
     if (selfTalk) return aiRecordContext(selfTalk, raw);
+    const schoolWorkLife = aiSchoolWorkLifeAnswer(raw, q);
+    if (schoolWorkLife) return aiRecordContext(schoolWorkLife, raw);
+    const lifeEvent = aiLifeEventAnswer(raw, q);
+    if (lifeEvent) return aiRecordContext(lifeEvent, raw);
+    const milestoneTerms = aiMilestoneTermsAnswer(raw, q);
+    if (milestoneTerms) return aiRecordContext(milestoneTerms, raw);
+    const examJobProducer = aiExamJobProducerAnswer(raw, q);
+    if (examJobProducer) return aiRecordContext(examJobProducer, raw);
+    const adaptationLife = aiAdaptationLifeAnswer(raw, q);
+    if (adaptationLife) return aiRecordContext(adaptationLife, raw);
+    const formatProducer = aiFormatProducerAnswer(raw, q);
+    if (formatProducer) return aiRecordContext(formatProducer, raw);
+    const genreSeatProducer = aiGenreSeatProducerAnswer(raw, q);
+    if (genreSeatProducer) return aiRecordContext(genreSeatProducer, raw);
+    const stageFormatCasting = aiStageFormatCastingAnswer(raw, q);
+    if (stageFormatCasting) return aiRecordContext(stageFormatCasting, raw);
+    const traditionalProducer = aiTraditionalProducerAnswer(raw, q);
+    if (traditionalProducer) return aiRecordContext(traditionalProducer, raw);
+    const otherStageProducer = aiOtherStageProducerAnswer(raw, q);
+    if (otherStageProducer) return aiRecordContext(otherStageProducer, raw);
+    const improvProducer = aiImprovProducerAnswer(raw, q);
+    if (improvProducer) return aiRecordContext(improvProducer, raw);
+    const workshopProducer = aiWorkshopProducerAnswer(raw, q);
+    if (workshopProducer) return aiRecordContext(workshopProducer, raw);
+    const musicDramaProducer = aiMusicDramaProducerAnswer(raw, q);
+    if (musicDramaProducer) return aiRecordContext(musicDramaProducer, raw);
+    const themeNotification = aiThemeNotificationAnswer(raw, q);
+    if (themeNotification) return aiRecordContext(themeNotification, raw);
     const roleCasting = aiRoleCastingAnswer(raw, q);
     if (roleCasting) return aiRecordContext(roleCasting, raw);
     const workActorRelation = aiWorkActorRelationAnswer(raw, q);

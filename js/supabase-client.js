@@ -612,7 +612,63 @@
         });
       }
       function maskPersonal(text) {
-        return String(text || '')
+        // 수학 볼드 숫자(𝟎𝟏𝟎)·위첨자·아래첨자·동그라미 영문(ⓣⓔⓢⓣ)·
+        // 다른 나라 숫자(٠١٠)로 써도 보통 숫자·영문으로 바꿉니다. 키캡
+        // 이모지 숫자(0️⃣)의 보이지 않는 표시와 결합 악센트도 떼어냅니다.
+        // 커뮤니티 표시 마스킹(js/app.js normalizeMaskChars)과 같은 기준입니다.
+        var digitStarts = [0x1D7CE, 0x1D7D8, 0x1D7E2, 0x1D7EC, 0x1D7F6,
+          0x1FBF0, 0x0660, 0x06F0, 0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66,
+          0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0x0E50, 0x0ED0, 0x0F20, 0x1040,
+          0x17E0, 0x1810, 0xA900, 0xA9D0, 0xA9F0, 0xAA50, 0xABF0];
+        var letterStarts = [0x1D400, 0x1D434, 0x1D468, 0x1D49C, 0x1D4D0,
+          0x1D504, 0x1D538, 0x1D56C, 0x1D5A0, 0x1D5D4, 0x1D608, 0x1D63C, 0x1D670];
+        var superscript = {'⁰':'0', '¹':'1', '²':'2', '³':'3', '⁴':'4',
+          '⁵':'5', '⁶':'6', '⁷':'7', '⁸':'8', '⁹':'9'};
+        var normalized = '';
+        var chars = Array.from(String(text || ''));
+        for (var ci = 0; ci < chars.length; ci++) {
+          var ch = chars[ci];
+          var cp = ch.codePointAt(0);
+          var mapped = superscript[ch] || ch;
+          for (var di = 0; di < digitStarts.length; di++) {
+            if (cp >= digitStarts[di] && cp < digitStarts[di] + 10) mapped = String(cp - digitStarts[di]);
+          }
+          for (var li = 0; li < letterStarts.length; li++) {
+            if (cp >= letterStarts[li] && cp < letterStarts[li] + 26) mapped = String.fromCharCode(65 + cp - letterStarts[li]);
+            if (cp >= letterStarts[li] + 26 && cp < letterStarts[li] + 52) mapped = String.fromCharCode(97 + cp - letterStarts[li] - 26);
+          }
+          if (cp >= 0x24B6 && cp <= 0x24CF) mapped = String.fromCharCode(65 + cp - 0x24B6);
+          if (cp >= 0x24D0 && cp <= 0x24E9) mapped = String.fromCharCode(97 + cp - 0x24D0);
+          if (cp >= 0x249C && cp <= 0x24B5) mapped = String.fromCharCode(97 + cp - 0x249C);
+          if (cp >= 0x2080 && cp <= 0x2089) mapped = String(cp - 0x2080);
+          if (cp >= 0x24F5 && cp <= 0x24FD) mapped = String(cp - 0x24F4);
+          if (cp >= 0x2776 && cp <= 0x277E) mapped = String(cp - 0x2775);
+          if (cp >= 0x278A && cp <= 0x2792) mapped = String(cp - 0x2789);
+          if (cp >= 0x2474 && cp <= 0x247C) mapped = String(cp - 0x2473);
+          if (cp >= 0x2469 && cp <= 0x2473) mapped = String(cp - 0x2469 + 10);
+          if (cp >= 0x247D && cp <= 0x2487) mapped = String(cp - 0x247D + 10);
+          if (cp === 0xFE6B) mapped = '@';
+          if (cp === 0xFE52) mapped = '.';
+          normalized += mapped;
+        }
+        return normalized
+          .replace(/([0-9A-Za-z#*])[\uFE00-\uFE0F\u20D0-\u20F0]+/g, '$1')
+          .replace(/([A-Za-z0-9])[\u0300-\u036F]+(?=[A-Za-z0-9@.\-])/g, '$1')
+          // 전각 숫자·영문, 동그라미 숫자, 긴 하이픈으로 쓰면 아래
+          // 가림 패턴을 빠져나가므로 먼저 보통 문자로 바꿉니다.
+          .replace(/[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A\uFF20\uFF0E\uFF0D\uFF3F\uFF0B\uFF08\uFF09\uFF3D\uFF1A]/g,
+            function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); })
+          .replace(/[\u24EA\u2460-\u2468]/g,
+            function (ch) { return ch === '\u24EA' ? '0' : String(ch.charCodeAt(0) - 0x245F); })
+          .replace(/(\d)[\u2010-\u2015\u2212](?=\d)/g, '$1-')
+          .replace(/\u3000/g, ' ')
+          // 보이지 않는 문자(제로폭 등)를 숫자 사이에 끼우면 아래
+          // 가림 패턴을 빠져나가므로 먼저 제거합니다.
+          .replace(/[\u0000-\u001F\u007F-\u009F\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g, '')
+          // 전화번호를 한글 숫자로 풀어 쓰면(공일공 일이삼사 오육칠팔,
+          // 010-일이삼사-5678처럼 섞어 써도) 숫자 패턴을 전부 빠져나갑니다.
+          // 커뮤니티 표시 마스킹(js/app.js communityCleanText)과 같은 기준입니다.
+          .replace(/(?:[공영일이삼사오육칠팔구][\s.-]?){10}[공영일이삼사오육칠팔구]|(?:공|영)[\s.-]?일[\s.-]?(?:공|영|일|육|칠|팔|구)(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){7,8}|(?:공|영)[\s.-]?이(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){7,8}|(?:010|011|016|017|018|019|02)[\s.-]?(?:[0-9]{3,4}[\s.-]?)?(?:[공영일이삼사오육칠팔구][\s.-]?){3,4}(?:[\s.-]?[공영일이삼사오육칠팔구0-9]){0,4}/g, '[가림]')
           // 비밀번호·인증번호처럼 말한 값 자체를 가립니다.
           .replace(/(비밀번호|패스워드|비번|암호|password|인증번호|인증\s*코드|otp)\s*(는|은|이|가|:|=)?\s*\S+/gi, '$1 [가림]')
           // 여권·면허·주민등록처럼 번호를 말한 경우도 값까지 가립니다.
@@ -627,20 +683,38 @@
           .replace(/(?:19|20)\d{2}년생/g, '[가림]년생')
           .replace(/\b\d{2}년생/g, '[가림]년생')
           // 카톡·인스타 등 연락용 아이디를 말한 경우
-          .replace(/(카카오톡|카톡|인스타그램|인스타|instagram|insta)\s*(아이디|id|계정)?\s*(는|은|이|가|:|=|@)?\s*@?[A-Za-z0-9._]{3,30}/gi, '$1 [가림]')
-          .replace(/\d{6}\s*-\s*[1-4]\d{6}/g, '[가림]')
+          .replace(/(카카오톡|카톡|인스타그램|인스타|instagram|insta|텔레그램|telegram|디스코드|discord)\s*(아이디|id|계정)?\s*(는|은|이|가|:|=|@)?\s*@?(?![A-Za-z0-9._]*\.(?:com|me|net|gg)(?![A-Za-z0-9]))[A-Za-z0-9][A-Za-z0-9._]{2,29}/gi, '$1 [가림]')
+          // 라인 아이디(코러스 라인·라인업과 구분해 아이디가 붙을 때만)와
+          // 텔레그램·디스코드 등 초대 링크도 연락처라 가립니다.
+          .replace(/(라인|line)\s*(아이디|id|계정)\s*(는|은|이|가|:|=|@)?\s*@?[A-Za-z0-9._]{3,30}/gi, '$1 [가림]')
+          .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:t\.me|telegram\.me|discord\.gg|discord\.com\/invite|line\.me|wa\.me|chat\.whatsapp\.com)\/\S*/gi, '[가림]')
+          // 외국인등록번호(뒷자리 첫 숫자 5~8)와 공백·점 구분자 형태까지
+          // 커뮤니티 표시 마스킹(js/app.js communityCleanText)과 같은 기준.
+          .replace(/\d{6}(?:\s*[-._/·•:]\s*|\s+)\d{7}/g, '[가림]')
+          .replace(/\b\d{13}\b/g, '[가림]')
           .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[가림]')
           // SNS·메신저 아이디(@핸들)와 오픈채팅 주소는 연락처라 가립니다.
           .replace(/(^|\s)@[A-Za-z0-9._]{3,30}\b/g, '$1[가림]')
-          .replace(/open\.kakao\.com\/\S+/gi, '[가림]')
+          // 카카오 채널(pf.kakao.com)과 네이버 밴드 초대 링크·아이디도
+          // 연락처라 가립니다("밴드"는 아이디·id·계정이 붙을 때만).
+          .replace(/(?:open|pf)\.kakao\.com\/\S+/gi, '[가림]')
+          .replace(/(네이버\s*밴드|밴드|band)\s*(아이디|id|계정)\s*(는|은|이|가|:|=|@)?\s*@?[A-Za-z0-9._]{3,30}/gi, '$1 [가림]')
+          .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?band\.us\/\S*/gi, '[가림]')
+          // 트위터(X)·틱톡·유튜브·페이스북·스레드 아이디와 SNS 프로필
+          // 링크도 같은 연락처라 가립니다(영상·게시물 링크는 유지).
+          .replace(/(트위터|틱톡|유튜브|페이스북|스레드)\s*(아이디|id|계정|채널)?\s*(는|은|이|가|:|=|@)?\s*@?[A-Za-z0-9][A-Za-z0-9._]{2,29}/gi, '$1 [가림]')
+          .replace(/(?<![A-Za-z])(twitter|tiktok|youtube|facebook|threads|[Xx])\s*(아이디|id|계정|채널)\s*(는|은|이|가|:|=|@)?\s*@?[A-Za-z0-9][A-Za-z0-9._]{2,29}/gi, '$1 [가림]')
+          .replace(/(?<![A-Za-z0-9.-])(?:https?:\/\/)?(?:www\.)?(?:facebook\.com\/profile\.php\?id=\d+|instagram\.com\/(?!p\/|reel\/|reels\/|stories\/|explore\/|accounts\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:x|twitter)\.com\/[A-Za-z0-9][A-Za-z0-9._-]{2,29}|tiktok\.com\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29}|(?:vm|vt)\.tiktok\.com\/[A-Za-z0-9]{4,}|youtube\.com\/(?:@|c\/|channel\/|user\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|facebook\.com\/(?!watch|groups\/|events\/|share\/)[A-Za-z0-9][A-Za-z0-9._-]{2,29}|threads\.net\/@?[A-Za-z0-9][A-Za-z0-9._-]{2,29})/gi, '[가림]')
           // 주소에 붙은 토큰·코드가 새지 않게 쿼리스트링과
           // 값이 붙은 프래그먼트(#access_token=… 등)를 통째로 가립니다.
           .replace(/(https?:\/\/[^\s?]+)\?[^\s]*/g, '$1?[가림]')
           .replace(/(https?:\/\/[^\s#]+)#[^\s]*=[^\s]*/g, '$1#[가림]')
           // 국제 표기(+82)와 괄호 지역번호((010) 1234-5678) 전화번호까지 가립니다.
-          .replace(/\(\+82\)\s*1[016789][-. ]?\d{3,4}[-. ]?\d{4}|\(?0\d{1,2}\)\s*\d{3,4}[-. ]?\d{4}/g, '[가림]')
-          .replace(/(?:\+82|0082)[-. ]?1[016789][-. ]?\d{3,4}[-. ]?\d{4}/g, '[가림]')
-          .replace(/(?:01[016789]|02|0[3-9]\d)[-. ]?\d{3,4}[-. ]?\d{4}/g, '[가림]')
+          .replace(/\(\+82\)\s*1[016789][-. /_·•:;,~|★☆#*+=]?\d{3,4}[-. /_·•:;,~|★☆#*+=]?\d{4}|\(?0\d{1,2}\)\s*\d{3,4}[-. /_·•:;,~|★☆#*+=]?\d{4}/g, '[가림]')
+          .replace(/(?:\+82|0082)[-. /_·•:;,~|★☆#*+=]?1[016789][-. /_·•:;,~|★☆#*+=]?\d{3,4}[-. /_·•:;,~|★☆#*+=]?\d{4}/g, '[가림]')
+          .replace(/(?:01[016789]|02|0[3-9]\d)[-. /_·•:;,~|★☆#*+=]?\d{3,4}[-. /_·•:;,~|★☆#*+=]?\d{4}/g, '[가림]')
+          // 숫자를 한 자리씩 띄우거나 별표·샵 기호를 끼운 전화번호도 가립니다.
+          .replace(/(?<!\d)(?:0[-\s★☆#*+=.]?1[-\s★☆#*+=.]?[016789]|01[016789]|0[-\s★☆#*+=.]?2|0[-\s★☆#*+=.]?[3-9][-\s★☆#*+=.]?\d)(?:[-\s★☆#*+=./_·•:;,~|]?\d){7,8}/g, '[가림]')
           // 생년월일 표기(1990-01-01, 1990.1.1, 1990년 1월 1일)
           .replace(/(?:19\d{2}|200\d|201[0-5])\s*[-./]\s*(?:0?[1-9]|1[0-2])\s*[-./]\s*(?:0?[1-9]|[12]\d|3[01])/g, '[가림]')
           .replace(/(?:19\d{2}|200\d|201[0-5])년\s*\d{1,2}월\s*\d{1,2}일/g, '[가림]')
@@ -652,7 +726,7 @@
           .replace(/(생일|생년월일)\s*(은|는|이|가|:|=)?\s*\d{1,2}월\s*\d{1,2}일/g, '$1 [가림]')
           .replace(/(생일|생년월일)\s*(은|는|이|가|:|=)?\s*\d{1,2}[-./]\d{1,2}\b/g, '$1 [가림]')
           // 카드·계좌번호처럼 하이픈·점·공백으로 이어진 숫자 묶음
-          .replace(/\d{4}[-. ]\d{4}[-. ]\d{4}[-. ]\d{4}/g, '[가림]')
+          .replace(/\d{4}[-. /_·•:;,~|★☆#*+=]\d{4}[-. /_·•:;,~|★☆#*+=]\d{4}[-. /_·•:;,~|★☆#*+=]\d{4}/g, '[가림]')
           .replace(/\d{2,6}(?:-\d{2,6}){2,}/g, m => m.replace(/\D/g, '').length >= 9 ? '[가림]' : m)
           // 상세 주소(도로명 번지, 동·호수)와 자기소개 이름
           .replace(/[가-힣]+(?:로|길)\s*\d+(?:-\d+)?/g, '[가림]')
@@ -672,10 +746,11 @@
           .replace(/[가-힣A-Za-z0-9]+아파트\s*\d+동/g, '[가림]')
           // 월·일만 말한 생일 표기(3월 5일생)도 가립니다.
           .replace(/\d{1,2}월\s*\d{1,2}일생/g, '[가림]')
-          // 골뱅이·닷으로 풀어 쓴 이메일도 가립니다.
-          .replace(/[A-Za-z0-9._%+-]+\s*(골뱅이|@)\s*[A-Za-z0-9.-]+\s*(닷|점|\.)\s*(com|net|kr|org|io|me)\b/gi, '[가림]')
+          // 골뱅이·닷, (at)/(dot)으로 풀어 쓴 이메일도 가립니다.
+          .replace(/[A-Za-z0-9._%+-]+\s*(?:골뱅이|@|\(at\)|\[at\]|\{at\})\s*[A-Za-z0-9.-]+\s*(?:닷|점|\.|\(dot\)|\[dot\]|\{dot\})\s*(com|net|kr|org|io|me)\b/gi, '[가림]')
+          .replace(/\b[A-Za-z0-9._%+-]+\s+at\s+[A-Za-z0-9-]+\s+dot\s+(com|net|kr|org|io|me)\b/gi, '[가림]')
           // 차량 번호판(12가3456, 123가 4567)도 가립니다.
-          .replace(/\b\d{2,3}[가-힣]\s?\d{4}\b/g, '[가림]')
+          .replace(/\b\d{2,3}[가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주아바사자배하허호]\s?\d{4}\b/g, '[가림]')
           .replace(/\d{6,}/g, '[가림]');
       }
       // 포인트·쿠폰·예매처럼 본인 정보가 담긴 답변은 미리보기를 수집하지 않습니다.
