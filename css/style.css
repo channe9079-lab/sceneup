@@ -6160,3 +6160,629 @@ main{min-height:100vh;min-height:100svh}
    ============================================================ */
 .passport-book{transition:width .85s cubic-bezier(.3,.7,.25,1),
   aspect-ratio .85s cubic-bezier(.3,.7,.25,1)}
+
+/* ============================================================
+   장르 가로 줄 가장자리 페이드 마감 (2026-12-17)
+   장르 줄은 마우스 화면에서만 좌우 화살표가 보이고 터치
+   화면에서는 화살표를 숨겨, 옆으로 더 있는지는 잘린 카드로만
+   짐작해야 했습니다. 스크롤 위치에 따라 이미 붙는
+   can-prev·can-next 표시를 이용해, 더 볼 수 있는 쪽
+   가장자리에만 배경색으로 옅어지는 페이드를 얹습니다.
+   끝에 닿으면 그쪽 페이드가 사라져 끝임을 알 수 있고,
+   카드 위를 덮는 층이라 스크롤 다시 그리기 비용은 없습니다.
+   화살표(z-index 4) 아래에 두고 눌림은 통과시킵니다.
+   ============================================================ */
+.genre-row-viewport::before,.genre-row-viewport::after{
+  content:"";position:absolute;top:0;bottom:0;width:56px;
+  z-index:3;pointer-events:none;opacity:0;
+  transition:opacity .3s var(--ease-soft,ease)}
+.genre-row-viewport::before{left:0;
+  background:linear-gradient(to right,#000,transparent)}
+.genre-row-viewport::after{right:0;
+  background:linear-gradient(to left,#000,transparent)}
+.genre-row-viewport.can-prev::before{opacity:1}
+.genre-row-viewport.can-next::after{opacity:1}
+@media (max-width:760px){
+  .genre-row-viewport::before,.genre-row-viewport::after{
+    width:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .genre-row-viewport::before,.genre-row-viewport::after{
+    transition:none}
+}
+@media print{
+  .genre-row-viewport::before,.genre-row-viewport::after{
+    display:none}
+}
+
+/* ============================================================
+   남은 호버 잔상 마감 (2026-12-17)
+   터치 호버 잔상은 지난 마감에서 대부분 되돌렸는데, 작품
+   포스터 밝기(brightness)는 마우스 전용 규칙으로만 꺼져
+   있어 터치에서 카드를 탭하면 포스터가 밝아진 채 남았고,
+   배우 원형 사진·배우 셀 테두리와 여권 도장 투명도도
+   눌린 채로 남았습니다. 전환 없이 즉시 바뀌는 밝기라
+   탭한 카드만 튀어 보였습니다. 터치에서만 평소 모습으로
+   되돌리고, 선택된 배우 셀(.active)의 테두리는 선택
+   표시이므로 제외합니다.
+   ============================================================ */
+@media (hover:none){
+  .show-card:hover .poster img.poster-main{filter:none}
+  .strip-actor:hover img{border-color:rgba(255,255,255,.14)}
+  .actor-cell:not(.active):hover .ring{
+    border-color:rgba(255,255,255,.1)}
+  .passport-stamp:hover{opacity:.92}
+}
+
+/* ============================================================
+   첫 화면 활주로 페인트 마감 (2026-12-17)
+   스플래시 활주로 점선은 background-position을 2.15초 동안
+   움직여, 화면 폭 전체를 매 프레임 다시 칠했습니다. 하필
+   그때는 큰 데이터 파일을 읽고 첫 화면을 그리는 중이라
+   점선과 비행기가 같이 끊기기 쉬웠습니다. 점선 무늬는
+   86px마다 반복되므로, 줄을 왼쪽으로 1290px(86×15) 늘려
+   두고 transform으로 같은 거리·같은 곡선만큼 밀면 모습은
+   그대로고 합성만으로 움직입니다. 태그라인 자간 전환도
+   매 프레임 글자를 다시 배치하므로, 투명한 동안 최종
+   자간으로 바로 두고 투명도·위치만 이어지게 합니다.
+   ============================================================ */
+.splash-runway-line{left:-1290px;right:0;will-change:transform}
+.sceneup-splash.splash-in .splash-runway-line{
+  animation:splashRunwaySlide 2.15s cubic-bezier(.45,.05,.35,1) both}
+@keyframes splashRunwaySlide{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(1290px,0,0)}}
+.splash-tagline{letter-spacing:.06em}
+.sceneup-splash.splash-in .splash-tagline{
+  transition:opacity .9s var(--ease-soft) 1.35s,
+    transform .9s var(--ease-out) 1.35s}
+@media (prefers-reduced-motion:reduce){
+  .sceneup-splash.splash-in .splash-runway-line{animation:none}
+  .splash-runway-line{will-change:auto}
+}
+
+/* ============================================================
+   장르 행 지연 렌더 스켈레톤 + 인증번호 입력 마감 (2026-12-18)
+   장르 전체 화면은 행 열 개 안팎의 카드 300장·이미지 600장을
+   진입하자마자 전부 그려 첫 화면이 무거웠습니다. 첫 행만 바로
+   그리고 나머지 행은 화면에 가까워질 때 채우는데(js/app.js
+   renderGenreShows), 채우기 전 빈자리는 실제 카드와 같은
+   높이의 빈 카드로 메워 아래 행이 튀지 않게 합니다. 포스터
+   비율(3/4.1)과 메타 줄 높이를 실제 카드와 맞췄고, 움직임은
+   투명도만으로 은은하게 둡니다.
+   인증번호 입력은 숫자 폭이 제각각이라 입력할 때마다 자리가
+   흔들렸고, 좁은 화면에서는 자간까지 겹쳐 버튼과 붙어
+   보였습니다. 고정폭 숫자로 맞추고 좁은 화면에서만 글자·자간을
+   줄이며, 다시 받기 버튼은 다른 인증 화면과 같은 눌림 높이를
+   줍니다.
+   ============================================================ */
+.genre-row-skeleton{pointer-events:none}
+.genre-skeleton-poster{display:block;width:100%;aspect-ratio:3/4.1;
+  background:rgba(255,255,255,.06)}
+.genre-skeleton-meta{display:block;padding:15px 16px 16px}
+.genre-skeleton-meta i{display:block;border-radius:6px;
+  background:rgba(255,255,255,.07)}
+.genre-skeleton-meta i:nth-child(1){height:19px;margin-bottom:4px;width:82%}
+.genre-skeleton-meta i:nth-child(2){height:19px;margin-bottom:1px;width:64%}
+.genre-skeleton-meta i:nth-child(3){height:19px;width:52%}
+.genre-skeleton-meta i:nth-child(4){height:19px;margin-top:23px;width:70%}
+.genre-skeleton-meta i:nth-child(5){height:17px;margin-top:8px;width:44%}
+@keyframes genreSkeletonPulse{from{opacity:.55}to{opacity:1}}
+.genre-skeleton-poster,.genre-skeleton-meta i{
+  animation:genreSkeletonPulse 1.4s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){
+  .genre-skeleton-poster,.genre-skeleton-meta i{animation:none}
+}
+@media print{
+  .genre-row-skeleton{display:none}
+}
+.email-otp-input,.signup-otp-input{font-variant-numeric:tabular-nums}
+.signup-otp-sub .consent-view{min-height:44px;padding:0 4px;
+  font-size:13px}
+@media (max-width:380px){
+  .signup-otp-row{gap:8px}
+  .signup-otp-input{font-size:20px;letter-spacing:.3em;
+    text-indent:.3em}
+  .email-otp-input{font-size:24px;letter-spacing:.34em;
+    text-indent:.34em}
+}
+
+/* ============================================================
+   한글 제목 줄바꿈 + 스켈레톤 펄스 합치기 마감 (2026-12-18)
+   제목·짧은 설명은 어절 중간에서 끊기면 읽는 흐름이 꺾이고,
+   두 줄 제목은 첫 줄만 길고 둘째 줄에 한 단어만 남는 모습이
+   자주 나왔습니다. 제목은 어절 단위로 끊고 줄 길이를 고르게
+   맞추며(balance), 짧은 설명은 마지막 줄 홀로 남는 단어를
+   줄입니다(pretty). 공백 없는 긴 영문 제목은 break-word로
+   여전히 줄 안에서 끊어 넘치지 않습니다. 긴 본문은 좁은
+   화면에서 빈틈이 커지지 않도록 pretty만 적용합니다.
+   장르 지연 행 스켈레톤은 포스터·메타 막대마다 펄스가 따로
+   돌아 행 아홉 개면 300개 넘는 투명도 애니메이션이 화면
+   밖에서도 계속 돌았습니다. 아직 안 채운 행 전체에 펄스를
+   한 번만 걸어 같은 모습으로 합치고, 행이 채워지면 표시가
+   사라지며 펄스도 함께 멈춥니다.
+   ============================================================ */
+h1,h2,h3{word-break:keep-all;overflow-wrap:break-word;
+  text-wrap:balance}
+.lead,.hero-lead,.hero-desc,.detail-lead{
+  word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+.detail-body{text-wrap:pretty}
+.genre-skeleton-poster,.genre-skeleton-meta i{animation:none}
+.genre-row-track[data-deferred-row]{
+  animation:genreSkeletonPulse 1.4s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){
+  .genre-row-track[data-deferred-row]{animation:none}
+}
+
+/* ============================================================
+   모바일 히어로 점 표시 마감 (2026-12-18)
+   데스크톱 히어로 점은 너비가 9px에서 30px로 부드럽게
+   늘어나는데, 좁은 화면에서는 눌림 영역(30px) 안의 점
+   (::after)이 전환 목록에 너비가 없어 9px에서 26px로
+   한 번에 뚝 바뀌었습니다. 슬라이드는 1초 넘게 크로스
+   페이드하는데 점만 순간이동해, 자동 전환 때마다 아래
+   표시가 튀어 보였습니다. 점 너비는 26px로 고정하고
+   가로 배율(scaleX)만 9/26에서 1로 이어, 레이아웃을
+   다시 재지 않고 합성만으로 같은 모습으로 늘어납니다.
+   눌림 영역과 점의 최종 크기는 그대로입니다.
+   ============================================================ */
+@media (max-width:880px){
+  .hero-dot:after{width:26px;
+    transform:translate(-50%,-50%) scaleX(.346);
+    transition:transform .55s var(--ease-out),
+      background-color .45s var(--ease-soft)}
+  .hero-dot.active:after{width:26px;
+    transform:translate(-50%,-50%) scaleX(1)}
+}
+
+/* ============================================================
+   모달 오버레이 닫힘 페이드 마감 (2026-12-18)
+   검색·로그인·예매 같은 모달 오버레이는 열릴 때만 배경
+   페이드와 카드 팝업이 부드럽게 이어지고, 닫힐 때는
+   display가 곧바로 꺼져 툭 사라졌습니다. 알림 패널·
+   라이트박스·AI 패널은 지난 마감에서 닫힘까지 맞췄는데
+   모달 오버레이만 남아 있었습니다. display 전환
+   (allow-discrete)과 시작 스타일(@starting-style)을 쓰면
+   JS를 건드리지 않고 열림·닫힘 모두 투명도·위치만으로
+   이어집니다. 사라지는 동안에는 클릭이 아래 화면으로
+   넘어가게 막지 않고, 작품·배우 상세 전체 화면은 긴
+   본문이 흐려 보이지 않도록 지금처럼 즉시 닫힙니다.
+   지원하지 않는 옛 브라우저는 지금처럼 즉시 열리고
+   닫힙니다. 움직임 줄이기 전역 규칙이 전환 시간을
+   줄여 그대로 적용됩니다.
+   ============================================================ */
+.overlay:not(#showOverlay):not(#actorOverlay){
+  opacity:0;pointer-events:none;
+  transition:opacity .3s var(--ease-soft,ease),
+    display .3s allow-discrete}
+.overlay:not(#showOverlay):not(#actorOverlay).open{
+  opacity:1;pointer-events:auto;animation:none}
+@starting-style{
+  .overlay:not(#showOverlay):not(#actorOverlay).open{opacity:0}
+}
+.overlay:not(#showOverlay):not(#actorOverlay)
+  :is(.search-box,.modal-card,.taste-card){
+  transition:opacity .34s var(--ease-soft,ease),
+    transform .38s cubic-bezier(.22,1,.36,1)}
+.overlay:not(#showOverlay):not(#actorOverlay):not(.open)
+  :is(.search-box,.modal-card,.taste-card){
+  opacity:0;transform:translate3d(0,14px,0) scale(.985)}
+.overlay:not(#showOverlay):not(#actorOverlay).open
+  :is(.search-box,.modal-card,.taste-card){animation:none}
+@starting-style{
+  .overlay:not(#showOverlay):not(#actorOverlay).open
+    :is(.search-box,.modal-card,.taste-card){
+    opacity:0;transform:translate3d(0,18px,0) scale(.98)}
+}
+@media print{
+  .overlay:not(#showOverlay):not(#actorOverlay){display:none!important}
+}
+
+/* ============================================================
+   장르 가로 줄 터치 스냅 마감 (2026-12-18)
+   배우 줄·추천 줄·갤러리는 밀어 넘긴 뒤 카드 시작점에
+   가볍게 자리 잡는데, 정작 작품을 가장 많이 넘겨 보는
+   장르 줄만 스냅이 없어 터치로 밀면 카드가 어중간하게
+   잘린 채 멈췄습니다. 터치 화면에서만 가까운 카드
+   시작점에 맞춰 주고(proximity라 세게 밀면 그대로
+   지나갑니다), 마우스 드래그·관성은 지금처럼 방해받지
+   않습니다. 스냅 기준과 키보드 포커스 도착 지점은 줄
+   안쪽 여백(4px, 좁은 화면 2px)과 같은 축으로 맞춰,
+   처음 보이는 첫 카드 위치와 어긋나지 않습니다.
+   ============================================================ */
+.genre-row-track{scroll-padding-inline:4px}
+@media (max-width:760px){
+  .genre-row-track{scroll-padding-inline:2px}
+}
+@media (hover:none){
+  .genre-row-track{scroll-snap-type:x proximity}
+  .genre-row-track .show-card{scroll-snap-align:start}
+}
+
+/* ============================================================
+   앵커 도착 여백 겹침 마감 (2026-12-18)
+   고정 헤더 아래에 도착하게 하는 여백은 이미 html의
+   scroll-padding-top(데스크톱 72px, 모바일 두 줄 헤더
+   122px+안전 영역)이 맡고 있습니다. 그런데 홈 인기작·
+   장르 결과·마이페이지 기록 패널에는 같은 목적의
+   scroll-margin-top이 따로 또 붙어 있어, 두 여백이
+   합쳐져 도착 지점이 헤더에서 148~244px나 떨어졌습니다.
+   종류 타일을 눌러 인기작으로 내려가도 제목이 화면
+   한참 아래에 떠 앞 섹션이 그대로 보여, 다 도착하지
+   않은 느낌이었습니다. 겹친 여백만 걷어 내면 다른
+   앵커(친구 패널 등)와 같은 높이로 도착합니다.
+   ============================================================ */
+#homePopular,#genreResults,.mypage-records>.panel{
+  scroll-margin-top:0}
+
+/* ============================================================
+   상세 포스터 자리 예약 마감 (2026-12-18)
+   작품 상세 대표 포스터만 높이를 미리 잡지 않아, 사진이
+   도착하기 전에는 액자가 납작했다가 로딩이 끝나면 히어로
+   전체가 포스터 높이만큼 늘어나 아래 본문이 한 번에
+   밀려 내려갔습니다(모바일은 제목·설명까지 함께 점프).
+   카드 포스터(3/4.1)와 배우 사진(min-height)은 이미
+   자리를 예약하는데 상세만 빠져 있었습니다. 등록 포스터
+   대부분이 2:3이라 그 비율로 자리를 잡으면 도착 전후
+   높이가 같고, 가로 포스터는 지금처럼 잘리지 않고
+   어두운 바탕 가운데에 그대로 보입니다.
+   ============================================================ */
+.detail-poster-frame img{aspect-ratio:2/3}
+
+/* ============================================================
+   오디션 카드 읽기 폭·남은 순간 호버 마감 (2026-12-18)
+   오디션·제작사 공고 카드는 패널 폭(최대 1280px)을 그대로
+   써서, 데스크톱에서는 본문 한 줄이 화면 끝까지 길어져
+   다음 줄 첫머리를 찾기 어려웠습니다. 커뮤니티(860px
+   한 열)·상세 설명(640px)과 같은 읽기 폭으로 본문만
+   720px에서 끊고, 제목·마감·버튼 배치는 그대로 둡니다.
+   또 공고 카드·다른 공고 카드·외부 공고 제목을 비롯해
+   알림·마이페이지 메뉴·캐스팅 선택·배우 확인 카드 등
+   몇몇 호버는 전환이 없어 색이 한 번에 툭 바뀌었습니다.
+   커뮤니티 카드와 같은 곡선으로 배경·테두리·글자색만
+   부드럽게 잇고, 움직임은 새로 만들지 않습니다.
+   ============================================================ */
+.casting-body{max-width:720px}
+.audition-detail-checklist{max-width:720px}
+.casting-card{transition:border-color .3s var(--ease-soft,ease),
+  background .3s var(--ease-soft,ease)}
+.casting-card:hover{border-color:rgba(167,139,250,.55);
+  background:rgba(139,92,246,.07)}
+.audition-other-card{transition:border-color .3s var(--ease-soft,ease),
+  background .3s var(--ease-soft,ease)}
+.audition-other-card:hover{background:rgba(139,92,246,.07)}
+.audition-external-title,.consent-view,.footer-links a{
+  transition:color .25s var(--ease-soft,ease)}
+.notif-picker-item,.notif-panel-open,.mypage-menu-item,
+.cast-picker-item,.actor-claim-card,.popular-slide{
+  transition:background .25s var(--ease-soft,ease),
+    border-color .25s var(--ease-soft,ease)}
+.community-tag-result{
+  transition:border-color .25s var(--ease-soft,ease),
+    background .25s var(--ease-soft,ease)}
+.popular-slider-controls button,.notif-delete-btn,
+.notif-banner-close,.notif-go-btn,.group-chat-delete{
+  transition:background .25s var(--ease-soft,ease),
+    color .25s var(--ease-soft,ease),
+    border-color .25s var(--ease-soft,ease)}
+
+/* ============================================================
+   소개 페이지 글로우 필터 마감 (2026-12-18)
+   소개 히어로 위 보라 글로우(340px 원에 blur 72px)와 가치
+   카드 모서리 글로우(150px 원에 blur 34px)는 단색 원을
+   필터로 흐리게 만든 것이라, 스크롤할 때마다 큰 블러를
+   다시 계산하고 카드 호버로 떠오르는 동안에도 필터 레이어를
+   함께 들고 다녔습니다. 같은 중심·같은 진하기의 방사형
+   그라데이션으로 바꾸면 모습은 그대로고 필터 계산이
+   사라집니다. 히어로 글로우는 중심(가로 가운데, 카드 위
+   40px)을 맞추고, 카드 글로우는 모서리 중심을 맞춥니다.
+   ============================================================ */
+.about-hero::after{width:620px;height:620px;top:-350px;
+  background:radial-gradient(circle,
+    rgba(162,89,230,.42) 0,rgba(162,89,230,.18) 42%,
+    rgba(162,89,230,0) 70%);
+  filter:none}
+.about-value::after{width:280px;height:280px;
+  right:-139px;top:-139px;
+  background:radial-gradient(circle,
+    rgba(162,89,230,.24) 0,rgba(162,89,230,.1) 45%,
+    rgba(162,89,230,0) 70%);
+  filter:none}
+
+/* ============================================================
+   히어로 뒷슬라이드 지연 로딩 마감 (2026-12-18)
+   뒷슬라이드 사진은 첫 화면과 대역폭을 다투지 않게 src 없이
+   두었다가 한가할 때 미리 받습니다(js/app.js renderHeroSlider).
+   src가 없는 동안 alt 글자나 깨진 이미지 표시가 그라데이션
+   위에 떠 보이지 않게 사진 자체를 숨겨 두고, src가 붙는
+   순간부터는 평소대로 보입니다.
+   ============================================================ */
+.hero-slide .hero-bg:not([src]){opacity:0}
+
+/* ============================================================
+   개인정보처리방침 읽기 타이포 마감 (2026-12-18)
+   방침 본문은 문의 화면 틀(contact-page)을 빌려 쓰는데,
+   제목·문단에는 전용 규칙이 없어 브라우저 기본 크기와
+   여백으로 1280px 폭 전체를 한 줄로 흘렀습니다. 데스크톱
+   에서는 한 줄이 너무 길어 다음 줄 첫머리를 찾기 어렵고,
+   본문 속 링크(내 정보 수정·문의하기)는 전역 링크 규칙
+   때문에 밑줄도 색도 없어 링크인 줄 알 수 없었습니다.
+   오디션·커뮤니티와 같은 읽기 폭(720px)으로 끊고, 제목과
+   본문 사이 여백 리듬과 링크 표시만 맞춥니다. 왼쪽 축은
+   머리말과 같은 자리에서 시작합니다.
+   ============================================================ */
+body[data-page="privacy"] .contact-head .lead{max-width:720px}
+body[data-page="privacy"] .contact-page>h2{
+  max-width:720px;font-size:20px;letter-spacing:-.02em;
+  margin:42px 0 12px}
+body[data-page="privacy"] .contact-page>p{
+  max-width:720px;margin:0;color:rgba(245,245,247,.86);
+  font-size:15px;line-height:1.8;text-wrap:pretty}
+body[data-page="privacy"] .contact-page>p a{
+  color:var(--purple2);text-decoration:underline;
+  text-underline-offset:3px;
+  transition:color .25s var(--ease-soft,ease)}
+@media (hover:hover){
+  body[data-page="privacy"] .contact-page>p a:hover{color:#fff}
+}
+
+/* ============================================================
+   문의 화면 데스크톱 2열 마감 (2026-12-19)
+   문의 폼과 내 문의 내역 패널이 1200px 폭을 그대로 써서
+   데스크톱에서는 입력칸이 화면 끝까지 길어지고, 머리말
+   설명도 한 줄로 길게 흘렀습니다. 설명은 방침 화면과 같은
+   읽기 폭(720px)으로 끊고, 넓은 화면에서는 폼(왼쪽)과
+   내 문의 내역(오른쪽)을 나란히 놓아 입력 폭을 줄이고
+   답변 확인 자리도 한눈에 보이게 합니다. 좁은 화면은
+   기존처럼 한 열로 쌓입니다.
+   ============================================================ */
+body[data-page="contact"] .contact-head .lead{
+  max-width:720px;text-wrap:pretty}
+body[data-page="contact"] .inquiry-mine .empty-state{
+  text-align:left;padding:26px 22px}
+body[data-page="contact"] .inquiry-mine .empty-state p{margin:0}
+@media (min-width:1024px){
+  body[data-page="contact"] #contactRoot{
+    display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+    gap:20px;align-items:start}
+  body[data-page="contact"] .inquiry-form{margin-bottom:0}
+  body[data-page="contact"] .inquiry-mine{min-width:0}
+}
+
+/* ============================================================
+   공연 등록 화면 폭 마감 (2026-12-19)
+   공연 업로드 폼은 1200px 폭을 그대로 써서 데스크톱에서
+   두 열 입력칸이 각각 550px 넘게 길어지고, 머리말 설명과
+   제작사 안내 패널 본문도 한 줄로 길게 흘렀습니다. 설명은
+   방침·문의 화면과 같은 읽기 폭 720px로 끊고, 넓은
+   화면에서는 폼을 920px로 좁혀 입력칸이 한눈에 들어오게
+   합니다(출연 배우 선택 두 열도 그대로 유지됩니다).
+   왼쪽 축은 머리말과 같은 자리에서 시작하고, 좁은 화면은
+   기존 한 열 그대로입니다.
+   ============================================================ */
+.upload-head .lead{max-width:720px;text-wrap:pretty}
+.producer-gate p{max-width:720px;text-wrap:pretty}
+@media (min-width:1024px){
+  .upload-form{max-width:920px}
+}
+
+/* ============================================================
+   배우 등록·정보 수정 화면 폭 마감 (2026-12-19)
+   등록 폼(register.html)과 정보 수정 폼(edit-profile.html)은
+   같은 틀을 쓰는데 1200px 폭을 그대로 써서, 사진 열(280px)
+   옆 입력 열이 800px 가까이 길어져 이름·소속 같은 짧은
+   입력칸까지 화면 끝까지 늘어났습니다. 머리말 설명은 방침·
+   문의·공연 등록 화면과 같은 읽기 폭(720px)으로 끊고, 넓은
+   화면에서는 폼을 980px로 좁혀 입력 열이 한눈에 들어오게
+   합니다(작품 이력 행의 네 열도 그대로 유지됩니다). 왼쪽
+   축은 머리말과 같은 자리에서 시작하고, 좁은 화면은 기존
+   한 열 그대로입니다.
+   ============================================================ */
+.register-head .lead{max-width:720px;text-wrap:pretty}
+@media (min-width:1024px){
+  .register-form{max-width:980px}
+}
+
+/* ============================================================
+   내 정보 수정 화면 폭 마감 (2026-12-19)
+   내 정보 수정(edit-account.html)은 요약 카드(300px) 옆
+   폼 열이 1200px 폭을 그대로 써서 880px 가까이 길어졌고,
+   알림 토글 행은 설명 글자와 스위치가 양끝으로 멀리
+   떨어져 어느 스위치가 어느 설정인지 눈으로 이어야
+   했습니다. 머리말 설명은 다른 화면과 같은 읽기 폭
+   (720px)으로 끊고, 넓은 화면에서는 배치를 배우 등록
+   폼과 같은 980px로 좁혀 토글·입력칸이 한눈에 들어오게
+   합니다. 왼쪽 축은 머리말과 같은 자리에서 시작하고,
+   좁은 화면은 기존 한 열 그대로입니다.
+   ============================================================ */
+.account-head .lead{max-width:720px;text-wrap:pretty}
+@media (min-width:1024px){
+  .account-layout{max-width:980px}
+}
+
+/* ============================================================
+   관리자·마이페이지 머리말 폭 마감 (2026-12-19)
+   두 화면 머리말 설명만 읽기 폭이 잡혀 있지 않아, 넓은
+   화면에서는 설명이 머리말 폭 전체로 흘렀습니다. 다른
+   화면 머리말과 같은 읽기 폭(720px)으로 끊고 마지막 줄
+   홀로 남는 단어를 줄입니다. 왼쪽 축과 좁은 화면은
+   기존 그대로입니다.
+   ============================================================ */
+.admin-head .lead,.mypage-head .lead{max-width:720px;text-wrap:pretty}
+
+/* ============================================================
+   소개 화면 본문 폭·통계 카드 블러 마감 (2026-12-19)
+   소개 본문(.about-copy)만 다른 화면 읽기 폭(720px)보다 넓은
+   820px로 흘러 한 줄이 길었고, 히어로 통계 카드는 단색
+   그라데이션 위에 backdrop-filter 블러가 걸려 스크롤할
+   때마다 다시 계산됐습니다. 본문은 다른 화면과 같은
+   720px로 끊고, 통계 카드는 배경을 살짝 진하게 해 블러
+   없이 같은 유리 느낌을 유지합니다.
+   ============================================================ */
+.about-section>.about-copy{max-width:720px;text-wrap:pretty}
+.about-stat{background:rgba(255,255,255,.07);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* ============================================================
+   소개 로고·상세 히어로 블러 마감 (2026-12-19)
+   소개 히어로 로고 알약은 그라데이션과 글로우 위에
+   backdrop-filter 블러가 걸려 있어 스크롤할 때마다 뒤
+   그림을 다시 흐리게 계산했습니다. 지난 통계 카드 마감과
+   같은 방식으로 배경을 살짝 진하게 해 블러 없이 같은
+   유리 느낌을 유지합니다. 작품 상세 히어로 배경 사진도
+   화면 너비 전체에 blur(32px)가 걸려 있는데, 그라데이션과
+   투명도(.45) 아래라 반경을 줄여도 보이는 차이는 거의
+   없어 스크롤 페인트 비용만 낮춥니다.
+   ============================================================ */
+.about-logo{background:rgba(10,10,18,.62);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.detail-hero-bg{filter:blur(22px) saturate(1.2)}
+
+/* ============================================================
+   배우 화면 검색·필터 왼쪽 축 마감 (2026-12-19)
+   배우 화면 머리말(제목·설명)은 왼쪽 한 축으로 정리됐는데,
+   검색 알약(너비 600px, 가운데 여백)과 분류 칩·초성 필터는
+   가운데 정렬로 남아 넓은 화면에서는 제목 아래 한참 안쪽에서
+   시작해 축이 어긋나 보였습니다. 검색·칩·초성을 머리말과
+   같은 왼쪽 자리에서 시작하게 맞추고, 초성 필터의 최대 폭은
+   그대로 둬 두 줄로 접힐 때도 왼쪽에서 읽히게 합니다.
+   좁은 화면에서는 검색이 폭 전체를 써 기존과 같습니다.
+   ============================================================ */
+.actor-stage .search-pill{margin-left:0;margin-right:0}
+.actor-stage .actor-filters{justify-content:flex-start}
+.actor-stage .actor-initials{justify-content:flex-start;
+  margin-left:0;margin-right:0}
+
+/* ============================================================
+   커뮤니티 화면 왼쪽 축 마감 (2026-12-19)
+   커뮤니티만 본문 상자(.wrap, 최대 1200px) 안에서 860px로
+   좁힌 열이 가운데 떠 있어, 넓은 화면에서는 머리말·글
+   목록이 헤더와 다른 화면들의 왼쪽 자리보다 한참 안쪽에서
+   시작했습니다. 읽는 폭 860px은 그대로 두고, 왼쪽 가장자리만
+   다른 화면과 같은 자리에 맞춥니다(화면 폭 구간별 본문 상자
+   여백 28/24/18px을 그대로 따릅니다). 좁은 화면에서는 열이
+   폭 전체를 써 기존과 같습니다.
+   ============================================================ */
+.community-page{width:min(860px,calc(100% - 56px));
+  margin-left:max(28px,calc((100% - 1200px)/2));margin-right:auto}
+@media (min-width:561px) and (max-width:1180px){
+  .community-page{width:min(860px,calc(100% - 48px));
+    margin-left:max(24px,calc((100% - 1120px)/2))}
+}
+@media (max-width:560px){
+  .community-page{width:calc(100% - 36px);
+    margin-left:auto;margin-right:auto}
+}
+
+/* ============================================================
+   작품·배우 상세 화면 왼쪽 축 마감 (2026-12-19)
+   상세 화면만 히어로(1080px)와 본문(920px)이 각각 가운데
+   떠 있어, 넓은 화면에서는 포스터·제목·본문이 서로 다른
+   자리에서 시작하고 다른 화면들의 왼쪽 자리와도 어긋났
+   습니다. 읽는 폭은 그대로 두고 왼쪽 가장자리만 본문
+   상자(.wrap)와 같은 자리에 맞춥니다(화면 폭 구간별 여백
+   28/24/18px을 그대로 따릅니다). 좁은 화면에서는 열이
+   폭 전체를 써 기존과 같습니다.
+   ============================================================ */
+.detail-hero-inner{width:min(1080px,calc(100% - 56px));
+  margin-left:max(28px,calc((100% - 1200px)/2));margin-right:auto}
+.detail-wrap{width:min(920px,calc(100% - 56px));
+  margin-left:max(28px,calc((100% - 1200px)/2));margin-right:auto}
+@media (min-width:561px) and (max-width:1180px){
+  .detail-hero-inner{width:min(1080px,calc(100% - 48px));
+    margin-left:max(24px,calc((100% - 1120px)/2))}
+  .detail-wrap{width:min(920px,calc(100% - 48px));
+    margin-left:max(24px,calc((100% - 1120px)/2))}
+}
+@media (max-width:560px){
+  .detail-hero-inner,.detail-wrap{width:calc(100% - 36px);
+    margin-left:auto;margin-right:auto}
+}
+
+/* ============================================================
+   제작사·오디션·커뮤니티·방침 머리말 줄바꿈 마감 (2026-12-19)
+   다른 화면 머리말 설명은 text-wrap:pretty로 마지막 줄
+   홀로 남는 단어를 줄였는데, 제작사·오디션(producer-head)·
+   커뮤니티 머리말과 개인정보처리방침 머리말 설명만 빠져
+   있어 좁은 화면에서 마지막 줄에 한 단어만 남을 수
+   있었습니다. 폭과 왼쪽 축은 그대로 두고 줄바꿈만
+   다른 화면과 같은 방식으로 맞춥니다.
+   ============================================================ */
+.producer-head .lead,.community-head .lead,
+body[data-page="privacy"] .contact-head .lead{text-wrap:pretty}
+
+/* ============================================================
+   넓은 터치 화면 눌림 영역 마감 (2026-12-20)
+   터치 영역 44px 규칙은 화면 폭 880px 이하에만 걸려 있어,
+   아이패드처럼 넓은 터치 화면에서는 찜·닫기 버튼(38px 안팎)과
+   선택 칩·AI 칩·키워드·스위치가 다시 작아졌습니다. 커뮤니티
+   칩은 지난 마감에서 pointer:coarse로 고쳤지만 나머지는 폭
+   기준에 남아 있었습니다. 881px 이상 터치 화면에만 같은
+   44px 기준을 적용해, 마우스 화면의 촘촘한 모습과 휴대폰
+   모습은 그대로 둡니다. 히어로 점은 옆 점과 붙어 있어
+   36px까지만 넓히고, 그룹 채팅 삭제 버튼(26px)은 모든 터치
+   화면에서 보이는 크기는 그대로 두고 투명한 눌림 영역만
+   44px로 넓힙니다.
+   ============================================================ */
+@media (pointer:coarse){
+  .group-chat-delete{position:relative}
+  .group-chat-delete:after{content:"";position:absolute;inset:-9px}
+}
+@media (pointer:coarse) and (min-width:881px){
+  .fav-btn{width:44px;height:44px}
+  .close-btn,.modal-close,#aiPanelClose{
+    width:44px;height:44px;display:grid;place-items:center;padding:0}
+  .modal-close{top:13px;right:15px}
+  .header-register,.detail-back,.genre-side button,
+  .keyword-list button{min-height:44px}
+  .detail-back{display:inline-flex;align-items:center}
+  .choice-chip span,.genre-check span{
+    min-height:44px;display:inline-flex;align-items:center}
+  .ai-panel-chips button,.ai-follow-chips button{
+    min-height:44px;padding:10px 14px}
+  .auth-switch button{min-height:44px;padding:0 6px;
+    display:inline-flex;align-items:center}
+  .consent-view{min-height:44px;padding:0 4px;
+    display:inline-flex;align-items:center}
+  .consent-row,.consent-row label,.check-row{min-height:44px}
+  .consent-row input[type=checkbox],
+  .check-row input[type=checkbox]{
+    width:22px;height:22px;flex:none;accent-color:var(--purple)}
+  .switch{width:56px;height:44px}
+  .switch i{top:6px;bottom:6px}
+  .switch i:after{top:2px}
+  .toggle-row{min-height:60px}
+  .hero-dot,.hero-dot.active{width:36px;height:36px}
+}
+
+/* ============================================================
+   카드·라벨 탭 표시 마감 (2026-12-20)
+   탭 하이라이트 투명 규칙은 button·a에만 걸려 있어, article·
+   div로 만든 작품 카드와 커뮤니티 카드, 취향·AI 결과 카드,
+   선택 칩 라벨처럼 눌리는 카드·라벨은 휴대폰에서 누를 때
+   모서리가 각진 회색 번쩍임이 둥근 카드 위에 남았습니다.
+   카드들은 눌림(:active) 축소·색 전환으로 이미 반응하므로,
+   회색 번쩍임만 button·a와 같은 기준으로 지웁니다. 가로
+   드래그 행 안 카드도 manipulation이 가로·세로 패닝을
+   허용해 스크롤·드래그는 기존 그대로입니다.
+   ============================================================ */
+.show-card,.genre-tile,.today-item,.strip-actor,.actor-cell,
+.taste-work,.taste-actor,.ai-result-card,.ai-similar-card,
+.ai-actor-card,.community-card,.notice-item,.notif-panel-item,
+.actor-gallery-item,.story-pick,.passport-stamp,.passport-book,
+.boarding-ticket,.work-item-link,.cast-picker-item,
+.work-picker-item,.notif-picker-item,.actor-claim-card,
+label,summary{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation}
+
+/* ============================================================
+   가로 화면 글자 자동 확대 방지 마감 (2026-12-20)
+   아이폰·아이패드 사파리는 화면을 가로로 돌리면 본문 글자를
+   제멋대로 키워, 카드 제목·설명 줄바꿈과 헤더 배치가 세로
+   화면과 다르게 어긋날 수 있었습니다. text-size-adjust 선언이
+   없어 그 자동 확대가 그대로 걸리고 있었습니다. 글자 크기를
+   설계한 그대로 고정하되, 손가락으로 벌려 확대하는 것은
+   그대로 둡니다(maximum-scale은 건드리지 않음).
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
