@@ -3,30 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="sceneup-build" content="202612159100">
+  <meta name="sceneup-build" content="202612200900">
   <meta name="theme-color" content="#0b0b12">
+  <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>오프라인 | 씬업 scene up</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <style>
-    body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#0b0b12;color:#f4f2ff;
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;text-align:center;padding:24px}
-    .logo{font-size:40px;font-weight:800;letter-spacing:-.02em}
-    .logo span{background:linear-gradient(90deg,#a259e6,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-    p{color:#b9b4d6;line-height:1.6}
-    button{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:#a259e6;color:#fff;
-      font-size:16px;font-weight:700;cursor:pointer}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    :root{color-scheme:dark}
+    body{margin:0;min-height:100dvh;display:grid;place-items:center;color:#f4f2ff;
+      background:
+        radial-gradient(620px 420px at 18% -8%,rgba(162,89,230,.34),rgba(162,89,230,0) 70%),
+        radial-gradient(520px 380px at 92% 108%,rgba(125,211,252,.16),rgba(125,211,252,0) 70%),
+        #0b0b12;
+      font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+      -webkit-font-smoothing:antialiased;
+      padding:calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right))
+        calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
+    main{width:min(520px,100%);animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+    @keyframes rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+    .logo{font-size:26px;font-weight:850;letter-spacing:-.04em}
+    .logo span{background:linear-gradient(90deg,#a259e6,#7dd3fc);
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+    .eyebrow{margin:56px 0 12px;color:#c4b5fd;font-size:12px;font-weight:800;
+      letter-spacing:.22em;text-transform:uppercase}
+    h1{margin:0;font-size:clamp(34px,8vw,48px);line-height:1.14;letter-spacing:-.035em;
+      word-break:keep-all;text-wrap:balance}
+    p{margin:16px 0 0;color:#b9b4d6;font-size:16px;line-height:1.75;word-break:keep-all;
+      text-wrap:pretty}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+    button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+      padding:0 24px;border:0;border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+      color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;
+      transition:transform .35s cubic-bezier(.22,1,.36,1),background .3s ease;
+      -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    button:active{transform:scale(.97)}
+    button:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px}
+    @media (hover:hover){
+      button:hover{transform:translateY(-1px)}
+    }
+    @media (prefers-reduced-motion:reduce){
+      main{animation:none}
+      button{transition:none}
+      button:hover,button:active{transform:none}
+    }
   </style>
-  <link rel="preconnect" href="https://xtnrcqnwgnboobfvvghw.supabase.co" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
 <body>
   <main>
     <div class="logo">scene <span>up</span></div>
-    <h1>인터넷 연결이 없어요</h1>
-    <p>연결이 돌아오면 공연과 배우 정보를 다시 볼 수 있어요.</p>
-    <button type="button" id="offlineRetry">다시 시도</button>
+    <p class="eyebrow">Offline</p>
+    <h1>인터넷 연결이<br>잠시 끊겼어요</h1>
+    <p>연결이 돌아오면 공연과 배우 정보를 다시 볼 수 있어요. 연결을 확인한 뒤 다시 시도해 주세요.</p>
+    <div class="actions">
+      <button type="button" id="offlineRetry">다시 시도</button>
+    </div>
   </main>
-<script src="js/pwa.js?v=202612159100" defer></script>
+<script src="js/pwa.js?v=202612200900" defer></script>
 </body>
 </html>
