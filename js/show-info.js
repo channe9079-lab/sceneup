@@ -1,4 +1,3 @@
-// 씬업 공연·영화 상세 정보 (2026-12-13 수집, 출처: shows-research/show-info-sources.md)
 window.SCENEUP_SHOW_INFO = {
  "1984-2017": {
   "gallery": [
@@ -668,19 +667,19 @@ window.SCENEUP_SHOW_INFO = {
   "country": "미국",
   "director": "존 라이스",
   "gallery": [
-  {
-   "caption": "레드와 실버가 삼남매와 반려동물 퍼지를 꼭 끌어안고 있는 장면이에요.",
-   "src": "assets/gallery-angry-birds-3-1.jpg"
-  },
-  {
-   "caption": "밤이 두 날개를 활짝 펼치고 그 발치에서 척이 환하게 웃는 장면이에요.",
-   "src": "assets/gallery-angry-birds-3-2.jpg"
-  },
-  {
-   "caption": "레드가 아들 글라이더와 노란 안경을 쓴 막내 올리와 함께 서 있는 장면이에요.",
-   "src": "assets/gallery-angry-birds-3-3.jpg"
-  }
- ],
+   {
+    "caption": "레드와 실버가 삼남매와 반려동물 퍼지를 꼭 끌어안고 있는 장면이에요.",
+    "src": "assets/gallery-angry-birds-3-1.jpg"
+   },
+   {
+    "caption": "밤이 두 날개를 활짝 펼치고 그 발치에서 척이 환하게 웃는 장면이에요.",
+    "src": "assets/gallery-angry-birds-3-2.jpg"
+   },
+   {
+    "caption": "레드가 아들 글라이더와 노란 안경을 쓴 막내 올리와 함께 서 있는 장면이에요.",
+    "src": "assets/gallery-angry-birds-3-3.jpg"
+   }
+  ],
   "producer": "제작 로비오·세가·프라임 포커스 스튜디오 등, 배급 파라마운트 픽처스 (국내 롯데엔터테인먼트)",
   "synopsis": "섬을 지켜낸 영웅 레드는 실버와 결혼해 삼남매의 아빠가 되어 육아에 쩔쩔맨다. 실버가 직장에 복귀하면서 레드는 막내를 돌보는 난도 높은 육아 미션에 뛰어들고, 척과 밤까지 도우미로 끼어들며 소동이 커진다. 정체불명의 지진이 버드 아일랜드를 뒤흔들자 레드는 실버와 아이들과 함께 다시 섬을 지키러 나선다."
  },
@@ -796,7 +795,7 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
-  "art-2022": {
+ "art-2022": {
   "gallery": [
    {
     "caption": "하얀 캔버스 그림 앞에 모인 세 친구의 장면이에요.",
@@ -906,19 +905,19 @@ window.SCENEUP_SHOW_INFO = {
   "country": "미국",
   "director": "앤서니 루소, 조 루소",
   "gallery": [
-  {
-   "caption": "후드를 쓴 닥터 둠이 노을빛 하늘 아래에서 옆을 응시하는 장면이에요.",
-   "src": "assets/gallery-avengers-doomsday-1.jpg"
-  },
-  {
-   "caption": "토르가 폭풍우 치는 하늘을 향해 스톰브레이커를 들어 번개를 부르는 장면이에요.",
-   "src": "assets/gallery-avengers-doomsday-2.jpg"
-  },
-  {
-   "caption": "앤트맨과 레드 가디언, 휴먼 토치가 우주선 안에서 나란히 앞을 바라보는 장면이에요.",
-   "src": "assets/gallery-avengers-doomsday-3.jpg"
-  }
- ],
+   {
+    "caption": "후드를 쓴 닥터 둠이 노을빛 하늘 아래에서 옆을 응시하는 장면이에요.",
+    "src": "assets/gallery-avengers-doomsday-1.jpg"
+   },
+   {
+    "caption": "토르가 폭풍우 치는 하늘을 향해 스톰브레이커를 들어 번개를 부르는 장면이에요.",
+    "src": "assets/gallery-avengers-doomsday-2.jpg"
+   },
+   {
+    "caption": "앤트맨과 레드 가디언, 휴먼 토치가 우주선 안에서 나란히 앞을 바라보는 장면이에요.",
+    "src": "assets/gallery-avengers-doomsday-3.jpg"
+   }
+  ],
   "producer": "제작 마블 스튜디오, 배급 월트디즈니 스튜디오 모션 픽처스",
   "synopsis": "멀티버스가 무너지는 위기 속에서 닥터 둠이 전 세계를 위협하는 존재로 등장한다. 서로 다른 우주에서 온 어벤져스와 와칸다, 뉴 어벤져스, 판타스틱 4, 엑스맨이 한 전선에 모인다. 각자의 세계를 지켜온 히어로들은 둠을 막기 위해 충돌과 협력을 오가며 결전에 나선다."
  },
@@ -984,19 +983,19 @@ window.SCENEUP_SHOW_INFO = {
   "country": "한국",
   "director": "변희선",
   "gallery": [
-  {
-   "caption": "아기상어와 검은 복면을 쓴 도둑아기상어가 서로를 노려보며 맞서는 장면이에요.",
-   "src": "assets/gallery-baby-shark-christmas-1.jpg"
-  },
-  {
-   "caption": "산타 모자를 쓴 도둑아기상어가 커다란 선물 상자 곁에서 선글라스를 고쳐 쓰는 장면이에요.",
-   "src": "assets/gallery-baby-shark-christmas-2.jpg"
-  },
-  {
-   "caption": "뾰족이빨마을 한가운데 크리스마스트리가 환하게 빛나는 바닷속 마을 전경이에요.",
-   "src": "assets/gallery-baby-shark-christmas-3.jpg"
-  }
- ],
+   {
+    "caption": "아기상어와 검은 복면을 쓴 도둑아기상어가 서로를 노려보며 맞서는 장면이에요.",
+    "src": "assets/gallery-baby-shark-christmas-1.jpg"
+   },
+   {
+    "caption": "산타 모자를 쓴 도둑아기상어가 커다란 선물 상자 곁에서 선글라스를 고쳐 쓰는 장면이에요.",
+    "src": "assets/gallery-baby-shark-christmas-2.jpg"
+   },
+   {
+    "caption": "뾰족이빨마을 한가운데 크리스마스트리가 환하게 빛나는 바닷속 마을 전경이에요.",
+    "src": "assets/gallery-baby-shark-christmas-3.jpg"
+   }
+  ],
   "producer": "제작·배급 더핑크퐁컴퍼니",
   "synopsis": "크리스마스를 이틀 앞둔 바닷속 뾰족이빨마을에서 산타 할아버지가 다치는 일이 벌어진다. 새로운 산타를 뽑는 선발 대회가 열리고 아기상어와 단짝 윌리엄, 라이벌 도둑아기상어가 각기 다른 소원을 품고 도전한다. 굴뚝 통과와 선물 배달 같은 미션을 거치며 참가자들은 협력하고 기쁨을 나누는 크리스마스의 의미를 배워 간다."
  },
@@ -2138,19 +2137,19 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "director": "데이비드 핀처",
   "gallery": [
-  {
-   "caption": "별무늬 헬멧과 고글을 쓴 클리프 부스가 데몰리션 더비 차 안에서 소리치며 운전하는 장면이에요.",
-   "src": "assets/gallery-cliff-booth-1.jpg"
-  },
-  {
-   "caption": "테니스 코트에서 클리프와 카런, 찰리, 토니가 흰 테니스복 차림으로 모인 장면이에요.",
-   "src": "assets/gallery-cliff-booth-2.jpg"
-  },
-  {
-   "caption": "거실에서 클리프가 소파에 기대어 서 있고 아버지 거스가 식탁에서 식사하는 장면이에요.",
-   "src": "assets/gallery-cliff-booth-3.jpg"
-  }
- ],
+   {
+    "caption": "별무늬 헬멧과 고글을 쓴 클리프 부스가 데몰리션 더비 차 안에서 소리치며 운전하는 장면이에요.",
+    "src": "assets/gallery-cliff-booth-1.jpg"
+   },
+   {
+    "caption": "테니스 코트에서 클리프와 카런, 찰리, 토니가 흰 테니스복 차림으로 모인 장면이에요.",
+    "src": "assets/gallery-cliff-booth-2.jpg"
+   },
+   {
+    "caption": "거실에서 클리프가 소파에 기대어 서 있고 아버지 거스가 식탁에서 식사하는 장면이에요.",
+    "src": "assets/gallery-cliff-booth-3.jpg"
+   }
+  ],
   "producer": "넷플릭스 제작 (Plan B Entertainment, Columbia Pictures)",
   "synopsis": "1977년 로스앤젤레스, 스턴트 일이 끊긴 클리프 부스는 극장 영사기사와 바텐더로 일하며 할리우드 인사들의 곤란한 일을 몰래 정리하는 해결사로 살아간다. 에이전트 캐런 크로스비를 통해 스타 배우 찰리 피터스의 의뢰를 받은 그는 베르두스코 형제가 얽힌 위험한 사건에 휘말린다. 법의 경계를 넘나드는 뒷수습이 이어지며 클리프는 할리우드의 어두운 범죄 세계와 정면으로 마주한다."
  },
@@ -2378,7 +2377,7 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
-  "daddy-long-legs-2023": {
+ "daddy-long-legs-2023": {
   "gallery": [
    {
     "caption": "트렁크 위에 나란히 앉은 제루샤(유주혜)와 제르비스(김종구)의 장면이에요.",
@@ -2819,19 +2818,19 @@ window.SCENEUP_SHOW_INFO = {
   "country": "미국",
   "director": "드니 빌뇌브",
   "gallery": [
-  {
-   "caption": "흰 베일을 쓴 알리아가 서 있고 황제가 된 폴이 옥좌 곁에 앉아 있는 장면이에요.",
-   "src": "assets/gallery-dune-part-3-1.jpg"
-  },
-  {
-   "caption": "챠니가 사막 한가운데 무릎을 꿇고 전투를 앞둔 듯 앞을 응시하는 장면이에요.",
-   "src": "assets/gallery-dune-part-3-2.jpg"
-  },
-  {
-   "caption": "어두운 망토를 두른 두 인물이 실내에서 나란히 서서 앞을 바라보는 장면이에요.",
-   "src": "assets/gallery-dune-part-3-3.jpg"
-  }
- ],
+   {
+    "caption": "흰 베일을 쓴 알리아가 서 있고 황제가 된 폴이 옥좌 곁에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-dune-part-3-1.jpg"
+   },
+   {
+    "caption": "챠니가 사막 한가운데 무릎을 꿇고 전투를 앞둔 듯 앞을 응시하는 장면이에요.",
+    "src": "assets/gallery-dune-part-3-2.jpg"
+   },
+   {
+    "caption": "어두운 망토를 두른 두 인물이 실내에서 나란히 서서 앞을 바라보는 장면이에요.",
+    "src": "assets/gallery-dune-part-3-3.jpg"
+   }
+  ],
   "producer": "제작 레전더리 픽처스, 배급 워너브러더스 픽처스",
   "synopsis": "폴 아트레이데스가 제국을 장악한 지 거의 20년이 지난 시점, 그는 무자비한 황제가 되어 있다. 그의 통치에 대한 반발과 제국 붕괴의 환영이 폴을 압박하고, 오래된 동료와 새로운 위협이 잇달아 나타난다. 챠니를 중심에 둔 음모가 드러나면서 폴은 권력의 대가와 소중한 사람들의 운명을 마주한다."
  },
@@ -4435,19 +4434,19 @@ window.SCENEUP_SHOW_INFO = {
   "country": "미국",
   "director": "제이슨 핸드, 조시 트리니다드, 폰 비라선손",
   "gallery": [
-  {
-   "caption": "보랏빛 하늘 아래에서 손끝에 마법의 불꽃을 일으키는 빌리의 장면이에요.",
-   "src": "assets/gallery-hexed-1.jpg"
-  },
-  {
-   "caption": "아기 빌리가 엄마 앨리스의 얼굴을 작은 손으로 어루만지는 장면이에요.",
-   "src": "assets/gallery-hexed-2.jpg"
-  },
-  {
-   "caption": "손바닥에 붉은 마법의 빛이 번지는 것을 놀란 표정으로 바라보는 빌리의 장면이에요.",
-   "src": "assets/gallery-hexed-3.jpg"
-  }
- ],
+   {
+    "caption": "보랏빛 하늘 아래에서 손끝에 마법의 불꽃을 일으키는 빌리의 장면이에요.",
+    "src": "assets/gallery-hexed-1.jpg"
+   },
+   {
+    "caption": "아기 빌리가 엄마 앨리스의 얼굴을 작은 손으로 어루만지는 장면이에요.",
+    "src": "assets/gallery-hexed-2.jpg"
+   },
+   {
+    "caption": "손바닥에 붉은 마법의 빛이 번지는 것을 놀란 표정으로 바라보는 빌리의 장면이에요.",
+    "src": "assets/gallery-hexed-3.jpg"
+   }
+  ],
   "producer": "월트 디즈니 애니메이션 스튜디오 제작, 수입·배급 월트디즈니 컴퍼니 코리아",
   "synopsis": "남들과 조금 다른 소녀 빌리는 마법 제어 팔찌가 풀리면서 숨겨져 있던 마법의 힘을 깨운다. 엄마 앨리스와 함께 마녀들의 세계 헥스에 들어간 빌리는 그곳의 자유로운 마법에 빠져든다. 그러나 자신의 정체를 둘러싼 예언과 엄마가 감춰온 비밀, 모녀를 노리는 강력한 세력이 드러나며 빌리는 헥스와 엄마를 구해야 하는 운명을 받아들여야 한다."
  },
@@ -8787,6 +8786,20 @@ window.SCENEUP_SHOW_INFO = {
    }
   ],
   "director": "민진기",
+  "gallery": [
+   {
+    "caption": "간호장교 유정연 퍼스트룩 스틸",
+    "src": "assets/gallery-rookie-soldier-movie-1.jpg"
+   },
+   {
+    "caption": "군병원 창밖을 바라보는 유재훈 스틸",
+    "src": "assets/gallery-rookie-soldier-movie-2.jpg"
+   },
+   {
+    "caption": "군병원 병실에 모인 신병즈 스틸",
+    "src": "assets/gallery-rookie-soldier-movie-3.jpg"
+   }
+  ],
   "producer": "제작 스토리아일랜드, 제공·배급·공동제작 KT스튜디오지니",
   "synopsis": "사고로 군병원에 입원한 신병즈는 달콤한 휴식을 기대하지만, 병원은 천국이 아닌 또 다른 지옥이었다. 밤마다 기괴한 사건이 벌어지고 정체를 알 수 없는 환자 유재훈이 등장하며 병원 곳곳에 소문이 퍼진다. 신병들은 간호장교 유정연 등과 함께 군병원이 숨기고 있던 비밀을 파헤치기 시작한다."
  },
@@ -9286,6 +9299,20 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "country": "대한민국",
   "director": "임선애",
+  "gallery": [
+   {
+    "caption": "파란 머플러를 두른 사강이 난간에 기대어 어딘가를 바라보는 장면이에요.",
+    "src": "assets/gallery-seven-oclock-breakfast-1.jpg"
+   },
+   {
+    "caption": "사강과 지훈이 밤거리에서 나란히 걷는 장면이에요.",
+    "src": "assets/gallery-seven-oclock-breakfast-2.jpg"
+   },
+   {
+    "caption": "호텔 로비에서 마주 선 사강과 지훈이 웃으며 이야기하는 장면이에요.",
+    "src": "assets/gallery-seven-oclock-breakfast-3.jpg"
+   }
+  ],
   "producer": "제작 위드에이스튜디오·위지윅스튜디오·매니지먼트 숲, 배급 바이포엠스튜디오",
   "synopsis": "승무원 사강과 컨설턴트 지훈은 각자의 이별을 안고 실연당한 사람들이 아침 일곱 시에 모이는 조찬모임에 참석한다. 모임에서는 이별을 다룬 영화를 보고 서로의 실연 기념품을 교환하는데, 두 사람의 물건이 우연히 뒤바뀌는 일이 생긴다. 뒤바뀐 흔적의 주인을 찾아 나서는 과정에서 두 사람은 정리하지 못했던 과거의 관계와 감정을 마주한다."
  },
@@ -10651,7 +10678,7 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
-  "the-fiction-2023": {
+ "the-fiction-2023": {
   "gallery": [
    {
     "caption": "작가의 집필실을 배경으로 세 인물이 무대에 선 장면이에요.",
@@ -11125,19 +11152,19 @@ window.SCENEUP_SHOW_INFO = {
   "country": "대한민국",
   "director": "박훈정",
   "gallery": [
-  {
-   "caption": "비에 젖은 밤거리에서 한 남자가 뒤를 돌아보며 서 있는 장면이에요.",
-   "src": "assets/gallery-tristes-tropiques-1.jpg"
-  },
-  {
-   "caption": "고풍스러운 실내에서 책상 너머의 인물과 정장 차림의 남자가 마주한 장면이에요.",
-   "src": "assets/gallery-tristes-tropiques-2.jpg"
-  },
-  {
-   "caption": "붉은 기둥이 늘어선 건물 안에서 검은 정장의 남자가 정면을 응시하는 장면이에요.",
-   "src": "assets/gallery-tristes-tropiques-3.jpg"
-  }
- ],
+   {
+    "caption": "비에 젖은 밤거리에서 한 남자가 뒤를 돌아보며 서 있는 장면이에요.",
+    "src": "assets/gallery-tristes-tropiques-1.jpg"
+   },
+   {
+    "caption": "고풍스러운 실내에서 책상 너머의 인물과 정장 차림의 남자가 마주한 장면이에요.",
+    "src": "assets/gallery-tristes-tropiques-2.jpg"
+   },
+   {
+    "caption": "붉은 기둥이 늘어선 건물 안에서 검은 정장의 남자가 정면을 응시하는 장면이에요.",
+    "src": "assets/gallery-tristes-tropiques-3.jpg"
+   }
+  ],
   "producer": "제작 영화사 금월, 공동제작 스튜디오앤뉴, 제공·배급 마인드마크",
   "synopsis": "열대우림에서 버려진 아이들을 킬러로 길러낸 조직 '슬픈 열대'의 절대자 사부가 살해당한다. 형제처럼 자란 조직원들은 범인을 알 수 없는 상황에서 서로를 의심하기 시작한다. 사부의 오랜 동업자들까지 빈자리를 노리고 움직이면서 조직은 복수와 권력 다툼의 소용돌이에 빠진다."
  },
@@ -11724,19 +11751,19 @@ window.SCENEUP_SHOW_INFO = {
   ],
   "director": "홍의정, 박선우",
   "gallery": [
-  {
-   "caption": "선로 위에 쓰러진 사람을 사이에 두고 두 남자가 마주 앉아 긴장감 있게 대치하는 장면이에요.",
-   "src": "assets/gallery-white-blast-1.jpg"
-  },
-  {
-   "caption": "눈 덮인 숲길에서 역장 모자를 쓴 남자와 젊은 남자가 나란히 서 있는 장면이에요.",
-   "src": "assets/gallery-white-blast-2.jpg"
-  },
-  {
-   "caption": "간이역 사무실 안에서 제복 차림의 두 남자가 떨어져 앉아 서로를 살피는 장면이에요.",
-   "src": "assets/gallery-white-blast-3.jpg"
-  }
- ],
+   {
+    "caption": "선로 위에 쓰러진 사람을 사이에 두고 두 남자가 마주 앉아 긴장감 있게 대치하는 장면이에요.",
+    "src": "assets/gallery-white-blast-1.jpg"
+   },
+   {
+    "caption": "눈 덮인 숲길에서 역장 모자를 쓴 남자와 젊은 남자가 나란히 서 있는 장면이에요.",
+    "src": "assets/gallery-white-blast-2.jpg"
+   },
+   {
+    "caption": "간이역 사무실 안에서 제복 차림의 두 남자가 떨어져 앉아 서로를 살피는 장면이에요.",
+    "src": "assets/gallery-white-blast-3.jpg"
+   }
+  ],
   "producer": "제작 루이스픽쳐스, 제공·배급 쇼박스",
   "synopsis": "강원도 외딴 간이역 설오역의 역장 정갑수는 퇴직을 하루 앞두고 마지막 근무를 맞는다. 폭설로 역이 고립된 가운데 후임이라 소개하는 이현택이 도착하지만, 인근에서 죄수 호송 차량 전복과 탈주 소식이 전해진다. 선로 근처에서 의문의 시신까지 발견되며 두 남자는 서로를 의심하고, 경찰이 합류하면서 긴장 어린 탐색이 이어진다."
  },
@@ -11927,19 +11954,19 @@ window.SCENEUP_SHOW_INFO = {
   "country": "미국",
   "director": "네이선 필더, 랜스 오펜하임",
   "gallery": [
-  {
-   "caption": "네이선 필더와 엘리자베스 홈즈가 나란히 앉아 카메라 쪽을 바라보는 장면이에요.",
-   "src": "assets/gallery-you-can-see-everything-1.jpg"
-  },
-  {
-   "caption": "빌리 에번스와 홈즈, 필더가 침대에 앉아 노트북 화면을 함께 보는 장면이에요.",
-   "src": "assets/gallery-you-can-see-everything-2.jpg"
-  },
-  {
-   "caption": "어두운 푸른빛 속에서 어맨다 사이프리드의 옆모습이 클로즈업으로 잡힌 장면이에요.",
-   "src": "assets/gallery-you-can-see-everything-3.jpg"
-  }
- ],
+   {
+    "caption": "네이선 필더와 엘리자베스 홈즈가 나란히 앉아 카메라 쪽을 바라보는 장면이에요.",
+    "src": "assets/gallery-you-can-see-everything-1.jpg"
+   },
+   {
+    "caption": "빌리 에번스와 홈즈, 필더가 침대에 앉아 노트북 화면을 함께 보는 장면이에요.",
+    "src": "assets/gallery-you-can-see-everything-2.jpg"
+   },
+   {
+    "caption": "어두운 푸른빛 속에서 어맨다 사이프리드의 옆모습이 클로즈업으로 잡힌 장면이에요.",
+    "src": "assets/gallery-you-can-see-everything-3.jpg"
+   }
+  ],
   "producer": "제작 A24, 투 비 폼드, 블로우 아웃 프로덕션스, 배급 A24",
   "synopsis": "테라노스 창립자 엘리자베스 홈즈는 투자자 사기 혐의로 수감을 34일 앞두고 다큐멘터리 제작진을 집으로 초대한다. 파트너 빌리 에번스와 어린 자녀들과 보내는 일상이 카메라에 담기지만, 홈즈가 보여주려 한 모습과 실제 상황 사이에는 균열이 생긴다. 수감 이후에는 홈즈를 연기했던 어맨다 사이프리드가 촬영되지 못한 장면을 재연하며 진실과 연기의 경계를 흔든다."
  },
@@ -16342,5 +16369,3651 @@ window.SCENEUP_SHOW_INFO = {
     "src": "assets/gallery-matsuko-life-2017-3.jpg"
    }
   ]
+ },
+ "bare-2015-doosan": {
+  "gallery": [
+   {
+    "caption": "십자가가 빛나는 성 세실리아 무대 전경 (2025년 공연사진)",
+    "src": "assets/gallery-bare-2015-doosan-1.jpg"
+   },
+   {
+    "caption": "무릎 꿇고 기도하는 피터 장면 (2025년 공연사진)",
+    "src": "assets/gallery-bare-2015-doosan-2.jpg"
+   },
+   {
+    "caption": "침대에 앉아 고개를 숙인 제이슨 장면 (2025년 공연사진)",
+    "src": "assets/gallery-bare-2015-doosan-3.jpg"
+   }
+  ]
+ },
+ "goddess-is-watching-2013-artone1": {
+  "gallery": [
+   {
+    "caption": "여신님과 군인들이 함께 추는 춤 장면 (2026년 공연사진)",
+    "src": "assets/gallery-goddess-is-watching-2013-artone1-1.jpg"
+   },
+   {
+    "caption": "보름달 아래 선 여신님 장면 (2026년 공연사진)",
+    "src": "assets/gallery-goddess-is-watching-2013-artone1-2.jpg"
+   },
+   {
+    "caption": "무인도에 앉은 여섯 군인 장면 (2026년 공연사진)",
+    "src": "assets/gallery-goddess-is-watching-2013-artone1-3.jpg"
+   }
+  ]
+ },
+ "hear-me-our-summer-2024": {
+  "gallery": [
+   {
+    "caption": "호숫가에서 마주 선 용준과 여름 장면",
+    "src": "assets/gallery-hear-me-our-summer-2024-1.jpg"
+   },
+   {
+    "caption": "스쿠터를 함께 탄 용준과 여름 장면",
+    "src": "assets/gallery-hear-me-our-summer-2024-2.jpg"
+   },
+   {
+    "caption": "담장 앞 벤치에 앉은 용준과 여름 장면",
+    "src": "assets/gallery-hear-me-our-summer-2024-3.jpg"
+   }
+  ]
+ },
+ "jeokbyeok-2025": {
+  "gallery": [
+   {
+    "caption": "부채를 펼친 앙상블 무대 전경 (2025년 공연사진)",
+    "src": "assets/gallery-jeokbyeok-2025-1.jpg"
+   },
+   {
+    "caption": "부채를 든 공명 장면 (2025년 공연사진)",
+    "src": "assets/gallery-jeokbyeok-2025-2.jpg"
+   },
+   {
+    "caption": "한데 모인 배우들의 군무 장면 (2025년 공연사진)",
+    "src": "assets/gallery-jeokbyeok-2025-3.jpg"
+   }
+  ]
+ },
+ "love-in-the-big-city-2024": {
+  "gallery": [
+   {
+    "caption": "식탁에서 마주 앉은 재희와 흥수 장면",
+    "src": "assets/gallery-love-in-the-big-city-2024-1.jpg"
+   },
+   {
+    "caption": "방 안에 앉아 명상하는 재희 장면",
+    "src": "assets/gallery-love-in-the-big-city-2024-2.jpg"
+   },
+   {
+    "caption": "나란히 잠든 재희와 흥수 장면",
+    "src": "assets/gallery-love-in-the-big-city-2024-3.jpg"
+   }
+  ]
+ },
+ "the-firefighters-2024": {
+  "gallery": [
+   {
+    "caption": "화염 속에서 동료를 구하는 소방관들 장면",
+    "src": "assets/gallery-the-firefighters-2024-1.jpg"
+   },
+   {
+    "caption": "차량 사고 현장에서 구조하는 소방관들 장면",
+    "src": "assets/gallery-the-firefighters-2024-2.jpg"
+   },
+   {
+    "caption": "불타는 건물에 물을 뿌리는 소방관들 장면",
+    "src": "assets/gallery-the-firefighters-2024-3.jpg"
+   }
+  ]
+ },
+ "once-we-were-us-2025": {
+  "gallery": [
+   {
+    "caption": "햇살 아래 나란히 책을 읽는 은호와 정원",
+    "src": "assets/gallery-once-we-were-us-2025-1.jpg"
+   },
+   {
+    "caption": "붉은 응원복을 입고 함께 경기를 보는 은호와 정원",
+    "src": "assets/gallery-once-we-were-us-2025-2.jpg"
+   },
+   {
+    "caption": "10년 만에 다시 마주 앉은 은호와 정원",
+    "src": "assets/gallery-once-we-were-us-2025-3.jpg"
+   }
+  ]
+ },
+ "the-world-of-love-2025": {
+  "gallery": [
+   {
+    "caption": "교실에서 친구들과 웃는 주인",
+    "src": "assets/gallery-the-world-of-love-2025-1.jpg"
+   },
+   {
+    "caption": "교실 책상에 앉은 주인",
+    "src": "assets/gallery-the-world-of-love-2025-2.jpg"
+   },
+   {
+    "caption": "식탁에 앉아 주인을 바라보는 어머니 태선",
+    "src": "assets/gallery-the-world-of-love-2025-3.jpg"
+   }
+  ]
+ },
+ "boss-2025": {
+  "gallery": [
+   {
+    "caption": "조직 멤버들과 대치하는 액션 장면",
+    "src": "assets/gallery-boss-2025-1.jpg"
+   },
+   {
+    "caption": "어둠 속에서 몸을 맞대고 춤추듯 싸우는 액션 장면",
+    "src": "assets/gallery-boss-2025-2.jpg"
+   },
+   {
+    "caption": "실내에서 벌어지는 난투 장면",
+    "src": "assets/gallery-boss-2025-3.jpg"
+   }
+  ]
+ },
+ "pretty-crazy-2025": {
+  "gallery": [
+   {
+    "caption": "밤의 클럽에서 악마로 변한 선지",
+    "src": "assets/gallery-pretty-crazy-2025-1.jpg"
+   },
+   {
+    "caption": "트램펄린 위에서 신나게 뛰어오르는 선지",
+    "src": "assets/gallery-pretty-crazy-2025-2.jpg"
+   },
+   {
+    "caption": "당황한 표정으로 앞을 바라보는 장수",
+    "src": "assets/gallery-pretty-crazy-2025-3.jpg"
+   }
+  ]
+ },
+ "hi-five-2025": {
+  "gallery": [
+   {
+    "caption": "치킨집에서 처음 마주 앉은 완서와 지성, 선녀",
+    "src": "assets/gallery-hi-five-2025-1.jpg"
+   },
+   {
+    "caption": "골목 계단 앞에 모인 하이파이브 팀",
+    "src": "assets/gallery-hi-five-2025-2.jpg"
+   },
+   {
+    "caption": "무대 위로 뛰어오르는 영춘",
+    "src": "assets/gallery-hi-five-2025-3.jpg"
+   }
+  ]
+ },
+ "elemental-2023": {
+  "gallery": [
+   {
+    "caption": "사이클론 스타디움에서 게일을 찾은 앰버와 웨이드",
+    "src": "assets/gallery-elemental-2023-1.jpg"
+   },
+   {
+    "caption": "웨이드의 어머니 브룩을 만나는 앰버",
+    "src": "assets/gallery-elemental-2023-2.jpg"
+   },
+   {
+    "caption": "열기구 위에서 마주한 앰버와 웨이드",
+    "src": "assets/gallery-elemental-2023-3.jpg"
+   }
+  ]
+ },
+ "the-people-upstairs-2025": {
+  "gallery": [
+   {
+    "caption": "식탁을 사이에 두고 악수하는 두 부부",
+    "src": "assets/gallery-the-people-upstairs-2025-1.jpg"
+   },
+   {
+    "caption": "윗집 부부 수경과 김 선생",
+    "src": "assets/gallery-the-people-upstairs-2025-2.jpg"
+   },
+   {
+    "caption": "소파에 나란히 앉아 이야기를 듣는 두 사람",
+    "src": "assets/gallery-the-people-upstairs-2025-3.jpg"
+   }
+  ]
+ },
+ "even-if-this-love-disappears-tonight-2025": {
+  "gallery": [
+   {
+    "caption": "벤치에 앉은 서윤의 신발끈을 묶어주는 재원",
+    "src": "assets/gallery-even-if-this-love-disappears-tonight-2025-1.jpg"
+   },
+   {
+    "caption": "나란히 서서 비눗방울을 부는 재원과 서윤",
+    "src": "assets/gallery-even-if-this-love-disappears-tonight-2025-2.jpg"
+   },
+   {
+    "caption": "바닷가에 홀로 선 서윤",
+    "src": "assets/gallery-even-if-this-love-disappears-tonight-2025-3.jpg"
+   }
+  ]
+ },
+ "the-first-ride-2025": {
+  "gallery": [
+   {
+    "caption": "캐리어를 끌고 공항에 선 태정",
+    "src": "assets/gallery-the-first-ride-2025-1.jpg"
+   },
+   {
+    "caption": "여행지에서 함께 웃는 친구들",
+    "src": "assets/gallery-the-first-ride-2025-2.jpg"
+   },
+   {
+    "caption": "디제이 부스에서 음악을 트는 연민",
+    "src": "assets/gallery-the-first-ride-2025-3.jpg"
+   }
+  ]
+ },
+ "good-news-2025": {
+  "gallery": [
+   {
+    "caption": "관제탑에 선 아무개",
+    "src": "assets/gallery-good-news-2025-1.jpg"
+   },
+   {
+    "caption": "작전에 투입된 공군 중위 서고명",
+    "src": "assets/gallery-good-news-2025-2.jpg"
+   },
+   {
+    "caption": "집무실에 선 중앙정보부장 박상현",
+    "src": "assets/gallery-good-news-2025-3.jpg"
+   }
+  ]
+ },
+ "the-ugly-2025": {
+  "gallery": [
+   {
+    "caption": "도장을 새기는 젊은 영규",
+    "src": "assets/gallery-the-ugly-2025-1.jpg"
+   },
+   {
+    "caption": "다큐멘터리 촬영 중인 노년의 영규",
+    "src": "assets/gallery-the-ugly-2025-2.jpg"
+   },
+   {
+    "caption": "어머니의 장례식장에 앉은 동환과 영규",
+    "src": "assets/gallery-the-ugly-2025-3.jpg"
+   }
+  ]
+ },
+ "omniscient-reader-2025": {
+  "gallery": [
+   {
+    "caption": "지하철역 벤치에 앉은 김독자",
+    "src": "assets/gallery-omniscient-reader-2025-1.jpg"
+   },
+   {
+    "caption": "생존자들 앞에 선 김독자",
+    "src": "assets/gallery-omniscient-reader-2025-2.jpg"
+   },
+   {
+    "caption": "소설의 주인공 유중혁",
+    "src": "assets/gallery-omniscient-reader-2025-3.jpg"
+   }
+  ]
+ },
+ "kuroi-mansion-2024-plus": {
+  "gallery": [
+   {
+    "caption": "2023 시즌, 쿠로이 저택 무대 전경",
+    "src": "assets/gallery-kuroi-mansion-2024-plus-1.jpg"
+   },
+   {
+    "caption": "2023 시즌, 해웅과 옥희의 만남",
+    "src": "assets/gallery-kuroi-mansion-2024-plus-2.jpg"
+   },
+   {
+    "caption": "2023 시즌, 원귀들의 흥겨운 무대",
+    "src": "assets/gallery-kuroi-mansion-2024-plus-3.jpg"
+   }
+  ]
+ },
+ "the-fiction-2024-yes24": {
+  "gallery": [
+   {
+    "caption": "2023 시즌, 작가의 집필실에서 마주한 두 사람",
+    "src": "assets/gallery-the-fiction-2024-yes24-1.jpg"
+   },
+   {
+    "caption": "2023 시즌, 조명 아래 선 세 인물",
+    "src": "assets/gallery-the-fiction-2024-yes24-2.jpg"
+   },
+   {
+    "caption": "2019 시즌, 붉은 신문 벽 앞의 와이트 히스만",
+    "src": "assets/gallery-the-fiction-2024-yes24-3.jpg"
+   }
+  ]
+ },
+ "the-informant-2025": {
+  "gallery": [
+   {
+    "caption": "형사 오남혁과 이소영의 대면",
+    "src": "assets/gallery-the-informant-2025-1.jpg"
+   },
+   {
+    "caption": "사무실에서 벌어지는 소동",
+    "src": "assets/gallery-the-informant-2025-2.jpg"
+   },
+   {
+    "caption": "배 위에서 붙잡힌 조태봉",
+    "src": "assets/gallery-the-informant-2025-3.jpg"
+   }
+  ]
+ },
+ "noise-2025": {
+  "gallery": [
+   {
+    "caption": "소리에 예민해진 주영",
+    "src": "assets/gallery-noise-2025-1.jpg"
+   },
+   {
+    "caption": "주희를 찾는 기훈과 주영",
+    "src": "assets/gallery-noise-2025-2.jpg"
+   },
+   {
+    "caption": "부엌에 선 주희",
+    "src": "assets/gallery-noise-2025-3.jpg"
+   }
+  ]
+ },
+ "yadang-2025": {
+  "gallery": [
+   {
+    "caption": "거리에서 손을 든 이강수",
+    "src": "assets/gallery-yadang-2025-1.jpg"
+   },
+   {
+    "caption": "총을 겨눈 이강수",
+    "src": "assets/gallery-yadang-2025-2.jpg"
+   },
+   {
+    "caption": "밤 다리 위에서 마주한 두 남자",
+    "src": "assets/gallery-yadang-2025-3.jpg"
+   }
+  ]
+ },
+ "the-favor-2025": {
+  "gallery": [
+   {
+    "caption": "춘서의 눈에 손을 얹은 선희",
+    "src": "assets/gallery-the-favor-2025-1.jpg"
+   },
+   {
+    "caption": "한자리에 모인 영범 가족과 춘서",
+    "src": "assets/gallery-the-favor-2025-2.jpg"
+   },
+   {
+    "caption": "선희와 영범의 대면",
+    "src": "assets/gallery-the-favor-2025-3.jpg"
+   }
+  ]
+ },
+ "desert-island-escape-2024": {
+  "gallery": [
+   {
+    "caption": "2021 시즌 막공 무대 단체 사진",
+    "src": "assets/gallery-desert-island-escape-2024-1.jpg"
+   },
+   {
+    "caption": "지하 단칸방 무대 위 세 주인공",
+    "src": "assets/gallery-desert-island-escape-2024-2.jpg"
+   },
+   {
+    "caption": "2021 시즌 홍보 사진 속 세 주인공",
+    "src": "assets/gallery-desert-island-escape-2024-3.jpg"
+   }
+  ]
+ },
+ "orlando-in-virginia-2025": {
+  "gallery": [
+   {
+    "caption": "커튼콜데이 무대 위 두 배우",
+    "src": "assets/gallery-orlando-in-virginia-2025-1.jpg"
+   },
+   {
+    "caption": "스페셜 커튼콜 '다 허상이야' 장면",
+    "src": "assets/gallery-orlando-in-virginia-2025-2.jpg"
+   },
+   {
+    "caption": "무대 위 의자에 앉은 올랜도",
+    "src": "assets/gallery-orlando-in-virginia-2025-3.jpg"
+   }
+  ]
+ },
+ "secret-untold-melody-2025": {
+  "gallery": [
+   {
+    "caption": "레코드 가게에서 마주친 유준과 정아",
+    "src": "assets/gallery-secret-untold-melody-2025-1.jpg"
+   },
+   {
+    "caption": "피아노 앞에 나란히 앉은 두 사람",
+    "src": "assets/gallery-secret-untold-melody-2025-2.jpg"
+   },
+   {
+    "caption": "강의실 창가에 앉은 정아",
+    "src": "assets/gallery-secret-untold-melody-2025-3.jpg"
+   }
+  ]
+ },
+ "the-match-2025": {
+  "gallery": [
+   {
+    "caption": "바둑판 앞에 앉은 조훈현",
+    "src": "assets/gallery-the-match-2025-1.jpg"
+   },
+   {
+    "caption": "어린 이창호와 대국하는 조훈현",
+    "src": "assets/gallery-the-match-2025-2.jpg"
+   },
+   {
+    "caption": "한집에서 식사하는 스승과 제자",
+    "src": "assets/gallery-the-match-2025-3.jpg"
+   }
+  ]
+ },
+ "the-old-woman-with-the-knife-2025": {
+  "gallery": [
+   {
+    "caption": "조각과 투우의 팽팽한 대립",
+    "src": "assets/gallery-the-old-woman-with-the-knife-2025-1.jpg"
+   },
+   {
+    "caption": "오토바이에 오른 투우",
+    "src": "assets/gallery-the-old-woman-with-the-knife-2025-2.jpg"
+   },
+   {
+    "caption": "강선생을 위협하는 조각",
+    "src": "assets/gallery-the-old-woman-with-the-knife-2025-3.jpg"
+   }
+  ]
+ },
+ "broken-2025": {
+  "gallery": [
+   {
+    "caption": "호령의 멱살을 잡은 민태",
+    "src": "assets/gallery-broken-2025-1.jpg"
+   },
+   {
+    "caption": "카페에서 마주 앉은 민태와 호령",
+    "src": "assets/gallery-broken-2025-2.jpg"
+   },
+   {
+    "caption": "민태를 바라보는 작가 호령",
+    "src": "assets/gallery-broken-2025-3.jpg"
+   }
+  ]
+ },
+ "hitman-2-2025": {
+  "gallery": [
+   {
+    "caption": "다시 뭉쳐 껴안은 방패연 멤버들",
+    "src": "assets/gallery-hitman-2-2025-1.jpg"
+   },
+   {
+    "caption": "옥상에서 준을 달래는 덕규와 철",
+    "src": "assets/gallery-hitman-2-2025-2.jpg"
+   },
+   {
+    "caption": "회의실에서 소동이 벌어진 장면",
+    "src": "assets/gallery-hitman-2-2025-3.jpg"
+   }
+  ]
+ },
+ "holy-night-2025": {
+  "gallery": [
+   {
+    "caption": "밤거리에 출격한 거룩한 밤 팀",
+    "src": "assets/gallery-holy-night-2025-1.jpg"
+   },
+   {
+    "caption": "퇴마 의식을 준비하는 샤론",
+    "src": "assets/gallery-holy-night-2025-2.jpg"
+   },
+   {
+    "caption": "악의 무리와 맞붙은 바우",
+    "src": "assets/gallery-holy-night-2025-3.jpg"
+   }
+  ]
+ },
+ "lobby-2025": {
+  "gallery": [
+   {
+    "caption": "골프채를 어색하게 쥔 창욱",
+    "src": "assets/gallery-lobby-2025-1.jpg"
+   },
+   {
+    "caption": "필드에서 공을 바라보는 로비 팀",
+    "src": "assets/gallery-lobby-2025-2.jpg"
+   },
+   {
+    "caption": "최 실장 앞에서 고개 숙인 창욱",
+    "src": "assets/gallery-lobby-2025-3.jpg"
+   }
+  ]
+ },
+ "mickey-17-2025": {
+  "gallery": [
+   {
+    "caption": "얼음 행성에 나란히 선 미키 17과 18",
+    "src": "assets/gallery-mickey-17-2025-1.jpg"
+   },
+   {
+    "caption": "우주선 밖 임무에 나선 미키",
+    "src": "assets/gallery-mickey-17-2025-2.jpg"
+   },
+   {
+    "caption": "나샤와 미키의 다정한 한 장면",
+    "src": "assets/gallery-mickey-17-2025-3.jpg"
+   }
+  ]
+ },
+ "soju-war-2025": {
+  "gallery": [
+   {
+    "caption": "소주잔을 들고 웃는 종록",
+    "src": "assets/gallery-soju-war-2025-1.jpg"
+   },
+   {
+    "caption": "소주 팩을 양손에 든 종록",
+    "src": "assets/gallery-soju-war-2025-2.jpg"
+   },
+   {
+    "caption": "식당에서 마주 앉은 인범과 종록",
+    "src": "assets/gallery-soju-war-2025-3.jpg"
+   }
+  ]
+ },
+ "unjust-2010": {
+  "gallery": [
+   {
+    "caption": "거리로 나서는 최철기와 광수대 형사들",
+    "src": "assets/gallery-unjust-2010-1.jpg"
+   },
+   {
+    "caption": "검사실에 선 주양 검사",
+    "src": "assets/gallery-unjust-2010-2.jpg"
+   },
+   {
+    "caption": "다리 밑에서 마주 앉은 장석구와 최철기",
+    "src": "assets/gallery-unjust-2010-3.jpg"
+   }
+  ]
+ },
+ "front-line-2011": {
+  "gallery": [
+   {
+    "caption": "애록고지 부대에 선 수혁과 은표",
+    "src": "assets/gallery-front-line-2011-1.jpg"
+   },
+   {
+    "caption": "애록고지를 두고 벌어지는 전투",
+    "src": "assets/gallery-front-line-2011-2.jpg"
+   },
+   {
+    "caption": "헬멧을 쓴 병사의 클로즈업",
+    "src": "assets/gallery-front-line-2011-3.jpg"
+   }
+  ]
+ },
+ "kundo-2014": {
+  "gallery": [
+   {
+    "caption": "마을로 들어서는 군도 무리",
+    "src": "assets/gallery-kundo-2014-1.jpg"
+   },
+   {
+    "caption": "촛불 아래 관인을 파는 이태기",
+    "src": "assets/gallery-kundo-2014-2.jpg"
+   },
+   {
+    "caption": "석양이 지는 들판의 백성들",
+    "src": "assets/gallery-kundo-2014-3.jpg"
+   }
+  ]
+ },
+ "fortress-2017": {
+  "gallery": [
+   {
+    "caption": "고개를 숙인 최명길",
+    "src": "assets/gallery-fortress-2017-1.jpg"
+   },
+   {
+    "caption": "행궁에 선 김상헌",
+    "src": "assets/gallery-fortress-2017-2.jpg"
+   },
+   {
+    "caption": "눈 덮인 산성에서 싸우는 날쇠",
+    "src": "assets/gallery-fortress-2017-3.jpg"
+   }
+  ]
+ },
+ "default-2018": {
+  "gallery": [
+   {
+    "caption": "위기 상황을 보고하는 한시현",
+    "src": "assets/gallery-default-2018-1.jpg"
+   },
+   {
+    "caption": "느긋하게 대화하는 경제수석과 재정국 차관",
+    "src": "assets/gallery-default-2018-2.jpg"
+   },
+   {
+    "caption": "바닥에 흩어진 사연 엽서들",
+    "src": "assets/gallery-default-2018-3.jpg"
+   }
+  ]
+ },
+ "deliver-evil-2020": {
+  "gallery": [
+   {
+    "caption": "방콕 거리에서 총을 쏘는 레이",
+    "src": "assets/gallery-deliver-evil-2020-1.jpg"
+   },
+   {
+    "caption": "시장 골목을 달리는 인남",
+    "src": "assets/gallery-deliver-evil-2020-2.jpg"
+   },
+   {
+    "caption": "맞붙어 싸우는 인남과 레이",
+    "src": "assets/gallery-deliver-evil-2020-3.jpg"
+   }
+  ]
+ },
+ "asura-2016": {
+  "gallery": [
+   {
+    "caption": "어두운 실내에서 긴장 속에 마주 선 한도경과 인물들",
+    "src": "assets/gallery-asura-2016-1.jpg"
+   },
+   {
+    "caption": "박성배가 한도경의 목을 움켜쥐며 위협하는 장면",
+    "src": "assets/gallery-asura-2016-2.jpg"
+   },
+   {
+    "caption": "총을 든 문선모가 한도경을 노려보는 장면",
+    "src": "assets/gallery-asura-2016-3.jpg"
+   }
+  ]
+ },
+ "baekdu-2019": {
+  "gallery": [
+   {
+    "caption": "수갑을 찬 리준평과 무장한 조인창이 같은 곳을 올려다보는 장면",
+    "src": "assets/gallery-baekdu-2019-1.jpg"
+   },
+   {
+    "caption": "군인들 사이에서 최지영의 손을 붙잡은 강봉래",
+    "src": "assets/gallery-baekdu-2019-2.jpg"
+   },
+   {
+    "caption": "화산재가 덮인 차 안에서 운전대를 잡은 최지영",
+    "src": "assets/gallery-baekdu-2019-3.jpg"
+   }
+  ]
+ },
+ "drug-king-2018": {
+  "gallery": [
+   {
+    "caption": "호화로운 저택의 책상에 홀로 앉은 이두삼",
+    "src": "assets/gallery-drug-king-2018-1.jpg"
+   },
+   {
+    "caption": "환영 인파 속에서 흰 정장으로 손을 흔드는 이두삼",
+    "src": "assets/gallery-drug-king-2018-2.jpg"
+   },
+   {
+    "caption": "비행기 안에서 마주 앉은 이두삼과 김정아",
+    "src": "assets/gallery-drug-king-2018-3.jpg"
+   }
+  ]
+ },
+ "escape-2024": {
+  "gallery": [
+   {
+    "caption": "문틈 사이로 경계하며 바라보는 임규남",
+    "src": "assets/gallery-escape-2024-1.jpg"
+   },
+   {
+    "caption": "갈대밭에 몸을 숨긴 임규남과 김동혁",
+    "src": "assets/gallery-escape-2024-2.jpg"
+   },
+   {
+    "caption": "차 안에서 규남을 쫓는 리현상",
+    "src": "assets/gallery-escape-2024-3.jpg"
+   }
+  ]
+ },
+ "kingmaker-2022": {
+  "gallery": [
+   {
+    "caption": "책상 위에 올라서서 선거사무소 사람들을 독려하는 서창대",
+    "src": "assets/gallery-kingmaker-2022-1.jpg"
+   },
+   {
+    "caption": "사무실에서 일어서서 결의를 다지는 김운범과 곁의 서창대",
+    "src": "assets/gallery-kingmaker-2022-2.jpg"
+   },
+   {
+    "caption": "빗속에서 두 손을 모으는 김운범",
+    "src": "assets/gallery-kingmaker-2022-3.jpg"
+   }
+  ]
+ },
+ "land-of-happiness-2024": {
+  "gallery": [
+   {
+    "caption": "군사재판 법정에 앉은 변호사 정인후",
+    "src": "assets/gallery-land-of-happiness-2024-1.jpg"
+   },
+   {
+    "caption": "수감복을 입고 재판을 기다리는 박태주",
+    "src": "assets/gallery-land-of-happiness-2024-2.jpg"
+   },
+   {
+    "caption": "헤드폰을 쓰고 재판을 엿듣는 전상두",
+    "src": "assets/gallery-land-of-happiness-2024-3.jpg"
+   }
+  ]
+ },
+ "battle-bongodong-2019": {
+  "gallery": [
+   {
+    "caption": "숲속에서 총을 겨누는 장하와 독립군들",
+    "src": "assets/gallery-battle-bongodong-2019-1.jpg"
+   },
+   {
+    "caption": "지도를 펴고 작전을 짜는 해철과 장하",
+    "src": "assets/gallery-battle-bongodong-2019-2.jpg"
+   },
+   {
+    "caption": "칼을 들고 절벽 비탈을 내달리는 해철",
+    "src": "assets/gallery-battle-bongodong-2019-3.jpg"
+   }
+  ]
+ },
+ "fatal-encounter-2014": {
+  "gallery": [
+   {
+    "caption": "활시위를 당기며 적을 노려보는 정조",
+    "src": "assets/gallery-fatal-encounter-2014-1.jpg"
+   },
+   {
+    "caption": "빗속에서 얼굴 앞을 스치는 화살과 마주한 살수",
+    "src": "assets/gallery-fatal-encounter-2014-2.jpg"
+   },
+   {
+    "caption": "정순왕후와 팽팽하게 마주 보는 정조",
+    "src": "assets/gallery-fatal-encounter-2014-3.jpg"
+   }
+  ]
+ },
+ "gangnam-1970": {
+  "gallery": [
+   {
+    "caption": "풀밭에 마주 선 용기와 종대",
+    "src": "assets/gallery-gangnam-1970-1.jpg"
+   },
+   {
+    "caption": "밤, 담배 가게 앞에 홀로 기대선 종대",
+    "src": "assets/gallery-gangnam-1970-2.jpg"
+   },
+   {
+    "caption": "빗속 진흙탕으로 조직원들을 이끌고 나서는 종대",
+    "src": "assets/gallery-gangnam-1970-3.jpg"
+   }
+  ]
+ },
+ "keys-heart-2018": {
+  "gallery": [
+   {
+    "caption": "고깔모자를 쓴 진태·인숙·조하, 세 사람의 식탁",
+    "src": "assets/gallery-keys-heart-2018-1.jpg"
+   },
+   {
+    "caption": "링 위에서 주먹을 겨누는 조하",
+    "src": "assets/gallery-keys-heart-2018-2.jpg"
+   },
+   {
+    "caption": "오케스트라와 함께 피아노를 연주하는 진태",
+    "src": "assets/gallery-keys-heart-2018-3.jpg"
+   }
+  ]
+ },
+ "kimjiyoung-2019": {
+  "gallery": [
+   {
+    "caption": "김지영이 세탁실 베란다에 홀로 앉아 생각에 잠긴 장면",
+    "src": "assets/gallery-kimjiyoung-2019-1.jpg"
+   },
+   {
+    "caption": "김지영이 어린 딸을 안은 채 식탁에서 아이의 식사를 챙기는 장면",
+    "src": "assets/gallery-kimjiyoung-2019-2.jpg"
+   },
+   {
+    "caption": "정대현과 김지영이 케이크를 사이에 두고 식탁에 마주 앉아 이야기하는 장면",
+    "src": "assets/gallery-kimjiyoung-2019-3.jpg"
+   }
+  ]
+ },
+ "swing-kids-2018": {
+  "gallery": [
+   {
+    "caption": "‘Swing Kids’ 전구 간판이 빛나는 무대에서 다섯 멤버가 함께 탭댄스를 추는 공연 장면",
+    "src": "assets/gallery-swing-kids-2018-1.jpg"
+   },
+   {
+    "caption": "장식으로 꾸며진 홀 한가운데서 잭슨이 높이 뛰어오르며 춤추고 주변 사람들이 지켜보는 장면",
+    "src": "assets/gallery-swing-kids-2018-2.jpg"
+   },
+   {
+    "caption": "거제 포로수용소를 배경으로 잭슨과 로기수가 나란히 뛰어오르며 춤추는 장면",
+    "src": "assets/gallery-swing-kids-2018-3.jpg"
+   }
+  ]
+ },
+ "dongju-2016": {
+  "gallery": [
+   {
+    "caption": "노트에 시를 쓰는 동주 곁에 몽규가 기대어 있는 장면",
+    "src": "assets/gallery-dongju-2016-1.jpg"
+   },
+   {
+    "caption": "동주와 몽규가 마주 서서 긴장감 있게 대면하는 장면",
+    "src": "assets/gallery-dongju-2016-2.jpg"
+   },
+   {
+    "caption": "취조실에서 동주가 수사관 앞에 앉아 있는 장면",
+    "src": "assets/gallery-dongju-2016-3.jpg"
+   }
+  ]
+ },
+ "the-call-2020": {
+  "gallery": [
+   {
+    "caption": "어두운 방 바닥에 앉아 전화기를 바라보는 영숙의 장면",
+    "src": "assets/gallery-the-call-2020-1.jpg"
+   },
+   {
+    "caption": "차 안에서 빨간 휴대전화를 손에 쥔 서연의 장면",
+    "src": "assets/gallery-the-call-2020-2.jpg"
+   },
+   {
+    "caption": "푸른 빛이 감도는 공간에서 뒤를 돌아보는 영숙의 장면",
+    "src": "assets/gallery-the-call-2020-3.jpg"
+   }
+  ]
+ },
+ "space-sweepers-2021": {
+  "gallery": [
+   {
+    "caption": "승리호 선원들이 우주선 내부에 나란히 서 있는 장면",
+    "src": "assets/gallery-space-sweepers-2021-1.jpg"
+   },
+   {
+    "caption": "선원들이 조명 장치 주변에 모여 무언가를 살펴보는 장면",
+    "src": "assets/gallery-space-sweepers-2021-2.jpg"
+   },
+   {
+    "caption": "조종사 태호가 우주선 안에서 정면을 바라보는 장면",
+    "src": "assets/gallery-space-sweepers-2021-3.jpg"
+   }
+  ]
+ },
+ "book-of-fish-2021": {
+  "gallery": [
+   {
+    "caption": "정약전이 창대에게 책을 건네며 마주 앉은 장면",
+    "src": "assets/gallery-book-of-fish-2021-1.jpg"
+   },
+   {
+    "caption": "흑산도 바닷가를 나란히 걷는 정약전과 창대의 장면",
+    "src": "assets/gallery-book-of-fish-2021-2.jpg"
+   },
+   {
+    "caption": "작은 배 위에서 바다를 바라보는 창대의 장면",
+    "src": "assets/gallery-book-of-fish-2021-3.jpg"
+   }
+  ]
+ },
+ "cobweb-2023": {
+  "gallery": [
+   {
+    "caption": "1970년대 촬영 세트에서 카메라를 돌리는 김감독과 배우들의 장면",
+    "src": "assets/gallery-cobweb-2023-1.jpg"
+   },
+   {
+    "caption": "흑백으로 촬영되는 극중 영화 속 인물들이 마주한 장면",
+    "src": "assets/gallery-cobweb-2023-2.jpg"
+   },
+   {
+    "caption": "숲 세트에서 여공 캐릭터로 분한 배우들이 모인 장면",
+    "src": "assets/gallery-cobweb-2023-3.jpg"
+   }
+  ]
+ },
+ "love-reset-2023": {
+  "gallery": [
+   {
+    "caption": "꽃다발을 안고 환하게 웃는 정열과 나라의 장면",
+    "src": "assets/gallery-love-reset-2023-1.jpg"
+   },
+   {
+    "caption": "튜브와 선글라스로 여름 분위기를 낸 정열과 나라의 장면",
+    "src": "assets/gallery-love-reset-2023-2.jpg"
+   },
+   {
+    "caption": "코트 차림으로 티격태격하는 정열과 나라의 장면",
+    "src": "assets/gallery-love-reset-2023-3.jpg"
+   }
+  ]
+ },
+ "alive-2020": {
+  "gallery": [
+   {
+    "caption": "현관문에 기대어 바닥에 주저앉은 준우가 지친 표정을 짓는 장면",
+    "src": "assets/gallery-alive-2020-1.jpg"
+   },
+   {
+    "caption": "배낭을 멘 준우가 어두운 아파트 복도를 달려가는 장면",
+    "src": "assets/gallery-alive-2020-2.jpg"
+   },
+   {
+    "caption": "무전기를 쥐고 창가에서 밖을 살피는 유빈의 장면",
+    "src": "assets/gallery-alive-2020-3.jpg"
+   }
+  ]
+ },
+ "confidential-assignment-2-2022": {
+  "gallery": [
+   {
+    "caption": "망원렌즈를 단 카메라로 창밖을 감시하는 림철령의 장면",
+    "src": "assets/gallery-confidential-assignment-2-2022-1.jpg"
+   },
+   {
+    "caption": "깨진 유리 곁 바닥에 앉아 총을 쥐고 경계하는 림철령의 장면",
+    "src": "assets/gallery-confidential-assignment-2-2022-2.jpg"
+   },
+   {
+    "caption": "거실에서 가슴에 손을 얹고 놀란 표정을 짓는 박민영의 장면",
+    "src": "assets/gallery-confidential-assignment-2-2022-3.jpg"
+   }
+  ]
+ },
+ "handsome-guys-2024": {
+  "gallery": [
+   {
+    "caption": "재필과 상구, 미나가 기둥 뒤에 몸을 숨긴 채 내다보는 장면",
+    "src": "assets/gallery-handsome-guys-2024-1.jpg"
+   },
+   {
+    "caption": "미나가 서 있고 재필과 상구가 나란히 앉아 같은 방향을 바라보는 장면",
+    "src": "assets/gallery-handsome-guys-2024-2.jpg"
+   },
+   {
+    "caption": "주방에서 설거지를 하며 함께 웃는 상구와 미나의 장면",
+    "src": "assets/gallery-handsome-guys-2024-3.jpg"
+   }
+  ]
+ },
+ "kill-boksoon-2023": {
+  "gallery": [
+   {
+    "caption": "채소가 든 장보기 봉투를 안고 환하게 웃는 길복순의 장면",
+    "src": "assets/gallery-kill-boksoon-2023-1.jpg"
+   },
+   {
+    "caption": "킬러들이 모인 어두운 술자리에서 차민규가 홀로 일어선 장면",
+    "src": "assets/gallery-kill-boksoon-2023-2.jpg"
+   },
+   {
+    "caption": "교복을 입은 길재영이 남학생과 마주 서서 바라보는 장면",
+    "src": "assets/gallery-kill-boksoon-2023-3.jpg"
+   }
+  ]
+ },
+ "revolver-2024": {
+  "gallery": [
+   {
+    "caption": "삼단봉을 들고 어두운 방 안에 서서 상대를 바라보는 하수영의 장면",
+    "src": "assets/gallery-revolver-2024-1.jpg"
+   },
+   {
+    "caption": "밤거리에서 휠체어에 앉아 있는 앤디의 장면",
+    "src": "assets/gallery-revolver-2024-2.jpg"
+   },
+   {
+    "caption": "차 안에서 놀란 표정으로 뒤를 돌아보는 정윤선의 장면",
+    "src": "assets/gallery-revolver-2024-3.jpg"
+   }
+  ]
+ },
+ "the-childe-2023": {
+  "gallery": [
+   {
+    "caption": "비행기 안에서 헤드폰을 쓴 마르코에게 웃으며 다가온 귀공자의 장면",
+    "src": "assets/gallery-the-childe-2023-1.jpg"
+   },
+   {
+    "caption": "귀공자가 마르코를 향해 총을 겨누는 장면",
+    "src": "assets/gallery-the-childe-2023-2.jpg"
+   },
+   {
+    "caption": "숲에서 연기가 피어오르는 가운데 머리를 감싸쥐고 몸을 피하는 마르코의 장면",
+    "src": "assets/gallery-the-childe-2023-3.jpg"
+   }
+  ]
+ },
+ "ballerina-2023": {
+  "gallery": [
+   {
+    "caption": "팔에 피를 흘리는 옥주가 복수를 다짐하며 서 있는 장면.",
+    "src": "assets/gallery-ballerina-2023-1.jpg"
+   },
+   {
+    "caption": "옥주와 민희가 바닷가 방파제를 따라 함께 달리는 장면.",
+    "src": "assets/gallery-ballerina-2023-2.jpg"
+   },
+   {
+    "caption": "옥주가 밤에 집 앞에서 뒤를 돌아보는 장면.",
+    "src": "assets/gallery-ballerina-2023-3.jpg"
+   }
+  ]
+ },
+ "dream-2023": {
+  "gallery": [
+   {
+    "caption": "홈리스 월드컵 대표팀 선수들이 사무실에서 노트북 화면을 지켜보는 장면.",
+    "src": "assets/gallery-dream-2023-1.jpg"
+   },
+   {
+    "caption": "PD 소민이 대회장에서 카메라로 대표팀을 촬영하는 장면.",
+    "src": "assets/gallery-dream-2023-2.jpg"
+   },
+   {
+    "caption": "감독 홍대와 선수들이 경기장 펜스 너머로 경기를 응원하는 장면.",
+    "src": "assets/gallery-dream-2023-3.jpg"
+   }
+  ]
+ },
+ "gangster-cop-devil-2019": {
+  "gallery": [
+   {
+    "caption": "조직 보스 장동수가 부하들을 이끌고 건물 로비를 걷는 장면.",
+    "src": "assets/gallery-gangster-cop-devil-2019-1.jpg"
+   },
+   {
+    "caption": "어두운 방에서 책을 펼쳐 든 남자와 책상 곁에 쌓인 돈뭉치.",
+    "src": "assets/gallery-gangster-cop-devil-2019-2.jpg"
+   },
+   {
+    "caption": "장동수가 실내에서 상대 조직원들과 몸싸움을 벌이는 장면.",
+    "src": "assets/gallery-gangster-cop-devil-2019-3.jpg"
+   }
+  ]
+ },
+ "hidden-face-2024": {
+  "gallery": [
+   {
+    "caption": "성진이 음반이 가득한 방에서 여자를 끌어안는 장면.",
+    "src": "assets/gallery-hidden-face-2024-1.jpg"
+   },
+   {
+    "caption": "비밀 공간에 갇힌 수연이 놀란 표정으로 밖을 바라보는 장면.",
+    "src": "assets/gallery-hidden-face-2024-2.jpg"
+   },
+   {
+    "caption": "수연이 오케스트라에서 첼로를 연주하는 장면.",
+    "src": "assets/gallery-hidden-face-2024-3.jpg"
+   }
+  ]
+ },
+ "peninsula-2020": {
+  "gallery": [
+   {
+    "caption": "민정이 차량에 몸을 붙이고 소총을 든 채 주변을 경계하는 장면.",
+    "src": "assets/gallery-peninsula-2020-1.jpg"
+   },
+   {
+    "caption": "정석이 일행과 함께 어두운 폐허를 조심스럽게 이동하는 장면.",
+    "src": "assets/gallery-peninsula-2020-2.jpg"
+   },
+   {
+    "caption": "민정이 좀비를 향해 소총을 겨누고 사격하는 장면.",
+    "src": "assets/gallery-peninsula-2020-3.jpg"
+   }
+  ]
+ },
+ "sinkhole-2021": {
+  "gallery": [
+   {
+    "caption": "이웃 만수와 동원이 비 오는 빌라 앞에서 마주 서 있는 장면.",
+    "src": "assets/gallery-sinkhole-2021-1.jpg"
+   },
+   {
+    "caption": "흙투성이가 된 만수와 동원이 싱크홀 안에서 놀란 표정을 짓는 장면.",
+    "src": "assets/gallery-sinkhole-2021-2.jpg"
+   },
+   {
+    "caption": "승현과 은주가 케이블을 붙잡고 탈출을 시도하는 장면.",
+    "src": "assets/gallery-sinkhole-2021-3.jpg"
+   }
+  ]
+ },
+ "svaha-2019": {
+  "gallery": [
+   {
+    "caption": "박 목사 일행이 노트북 화면을 함께 들여다보며 단서를 확인한다.",
+    "src": "assets/gallery-svaha-2019-1.jpg"
+   },
+   {
+    "caption": "박 목사가 어두운 법당 벽화 앞에서 손전등 빛으로 책을 비춘다.",
+    "src": "assets/gallery-svaha-2019-2.jpg"
+   },
+   {
+    "caption": "박 목사가 노트북 앞에 앉아 상대와 마주 이야기한다.",
+    "src": "assets/gallery-svaha-2019-3.jpg"
+   }
+  ]
+ },
+ "start-up-2019": {
+  "gallery": [
+   {
+    "caption": "택일과 상필이 도시가 내려다보이는 곳에 나란히 앉아 이야기를 나눈다.",
+    "src": "assets/gallery-start-up-2019-1.jpg"
+   },
+   {
+    "caption": "밤거리에서 오토바이에 탄 택일과 상필이 놀란 표정으로 뒤를 돌아본다.",
+    "src": "assets/gallery-start-up-2019-2.jpg"
+   },
+   {
+    "caption": "장풍반점 주방에서 택일과 거석이형이 몸싸움을 벌이며 티격태격한다.",
+    "src": "assets/gallery-start-up-2019-3.jpg"
+   }
+  ]
+ },
+ "voice-of-silence-2020": {
+  "gallery": [
+   {
+    "caption": "태인과 창복이 창고에서 작업복과 장갑을 착용하며 일을 준비한다.",
+    "src": "assets/gallery-voice-of-silence-2020-1.jpg"
+   },
+   {
+    "caption": "태인과 초희, 창복이 트럭에 함께 타고 시골길을 이동한다.",
+    "src": "assets/gallery-voice-of-silence-2020-2.jpg"
+   },
+   {
+    "caption": "위생모를 쓴 태인이 실내에서 뒤를 돌아본다.",
+    "src": "assets/gallery-voice-of-silence-2020-3.jpg"
+   }
+  ]
+ },
+ "hostage-2021": {
+  "gallery": [
+   {
+    "caption": "몸이 묶인 황정민이 총구를 마주하고 겁에 질린 표정을 짓는다.",
+    "src": "assets/gallery-hostage-2021-1.jpg"
+   },
+   {
+    "caption": "황정민이 숲속 나무를 붙잡고 탈출을 시도한다.",
+    "src": "assets/gallery-hostage-2021-2.jpg"
+   },
+   {
+    "caption": "납치범 두 명이 어두운 아지트 안에서 나란히 서 있다.",
+    "src": "assets/gallery-hostage-2021-3.jpg"
+   }
+  ]
+ },
+ "645-2022": {
+  "gallery": [
+   {
+    "caption": "천우가 사무실에서 놀란 표정으로 상대와 이야기한다.",
+    "src": "assets/gallery-645-2022-1.jpg"
+   },
+   {
+    "caption": "북한군 병사와 여군이 꽃이 핀 계단에 나란히 앉아 있다.",
+    "src": "assets/gallery-645-2022-2.jpg"
+   },
+   {
+    "caption": "남한군과 북한군 병사들이 마주 서서 서로를 바라본다.",
+    "src": "assets/gallery-645-2022-3.jpg"
+   }
+  ]
+ },
+ "next-sohee-2023": {
+  "gallery": [
+   {
+    "caption": "소희가 산을 배경으로 서서 먼 곳을 바라본다.",
+    "src": "assets/gallery-next-sohee-2023-1.jpg"
+   },
+   {
+    "caption": "소희가 상대와 마주 서서 굳은 표정으로 이야기한다.",
+    "src": "assets/gallery-next-sohee-2023-2.jpg"
+   },
+   {
+    "caption": "유진이 신분증을 보여주며 상대에게 말을 건넨다.",
+    "src": "assets/gallery-next-sohee-2023-3.jpg"
+   }
+  ]
+ },
+ "forbidden-dream-2019": {
+  "gallery": [
+   {
+    "caption": "세종이 붉은 곤룡포를 입고 나무로 만든 천문 기구를 가까이 들여다보고 있다.",
+    "src": "assets/gallery-forbidden-dream-2019-1.jpg"
+   },
+   {
+    "caption": "장영실이 어두운 작업실 안에서 커다란 둥근 천문 기구 곁에 서 있다.",
+    "src": "assets/gallery-forbidden-dream-2019-2.jpg"
+   },
+   {
+    "caption": "장영실이 붓으로 빛나는 별자리 판에 점을 찍고 있다.",
+    "src": "assets/gallery-forbidden-dream-2019-3.jpg"
+   }
+  ]
+ },
+ "malmoe-2019": {
+  "gallery": [
+   {
+    "caption": "정환이 원고 뭉치가 가득 쌓인 서고의 계단에 서서 종이를 들고 있다.",
+    "src": "assets/gallery-malmoe-2019-1.jpg"
+   },
+   {
+    "caption": "판수가 책장 아래에 앉아 책을 펼친 채 생각에 잠겨 있다.",
+    "src": "assets/gallery-malmoe-2019-2.jpg"
+   },
+   {
+    "caption": "정환이 박수치는 사람들 사이 통로를 걸어 들어오고 있다.",
+    "src": "assets/gallery-malmoe-2019-3.jpg"
+   }
+  ]
+ },
+ "miracle-letters-to-the-president-2021": {
+  "gallery": [
+   {
+    "caption": "준경이 자전거를 세운 채 빨간 우체통에 편지를 넣고 있다.",
+    "src": "assets/gallery-miracle-letters-to-the-president-2021-1.jpg"
+   },
+   {
+    "caption": "준경과 아버지 태윤이 자동차 앞좌석에 나란히 앉아 앞을 바라보고 있다.",
+    "src": "assets/gallery-miracle-letters-to-the-president-2021-2.jpg"
+   },
+   {
+    "caption": "보경이 옷장 앞에서 준경에게 노란 옷을 대어 보며 마주 서 있다.",
+    "src": "assets/gallery-miracle-letters-to-the-president-2021-3.jpg"
+   }
+  ]
+ },
+ "soulmate-2023": {
+  "gallery": [
+   {
+    "caption": "미소가 푸른 숲을 배경으로 분홍 티셔츠를 입고 웃고 있다.",
+    "src": "assets/gallery-soulmate-2023-1.jpg"
+   },
+   {
+    "caption": "미소가 베개에 머리를 대고 누워 앞의 사람을 바라보며 웃고 있다.",
+    "src": "assets/gallery-soulmate-2023-2.jpg"
+   },
+   {
+    "caption": "큰 창 너머 도시와 강이 보이는 전망대에서 한 친구가 다른 친구의 사진을 찍고 있다.",
+    "src": "assets/gallery-soulmate-2023-3.jpg"
+   }
+  ]
+ },
+ "the-point-men-2023": {
+  "gallery": [
+   {
+    "caption": "대식이 선글라스를 쓴 채 무장한 요원과 마주 서 있다.",
+    "src": "assets/gallery-the-point-men-2023-1.jpg"
+   },
+   {
+    "caption": "대식이 방탄조끼를 걸치고 차량 운전석에 앉아 앞을 바라보고 있다.",
+    "src": "assets/gallery-the-point-men-2023-2.jpg"
+   },
+   {
+    "caption": "재호와 대식이 무장 경비원이 선 건물 앞에서 마주 서 있다.",
+    "src": "assets/gallery-the-point-men-2023-3.jpg"
+   }
+  ]
+ },
+ "tune-in-for-love-2019": {
+  "gallery": [
+   {
+    "caption": "현우가 빵집 카운터에서 여학생들 앞에 놓인 빵을 봉투에 담고 있다.",
+    "src": "assets/gallery-tune-in-for-love-2019-1.jpg"
+   },
+   {
+    "caption": "미수와 현우가 불빛이 켜진 크리스마스 트리를 사이에 두고 웃고 있다.",
+    "src": "assets/gallery-tune-in-for-love-2019-2.jpg"
+   },
+   {
+    "caption": "미수와 현우가 밤의 큰 나무 아래에서 마주 서서 이야기하고 있다.",
+    "src": "assets/gallery-tune-in-for-love-2019-3.jpg"
+   }
+  ]
+ },
+ "dwarfs-2015-chungmu-black": {
+  "gallery": [
+   {
+    "caption": "2017년 세 번째 시즌 공연에서 네 난쟁이가 숲 세트 앞에서 익살스러운 표정을 짓고 있다.",
+    "src": "assets/gallery-dwarfs-2015-chungmu-black-1.jpg"
+   },
+   {
+    "caption": "2017년 세 번째 시즌 공연에서 노란 치마를 입은 여인과 긴 수염의 난쟁이가 나란히 앉아 있다.",
+    "src": "assets/gallery-dwarfs-2015-chungmu-black-2.jpg"
+   },
+   {
+    "caption": "2016년 공연에서 네 난쟁이가 푸른 조명 아래 무릎을 꿇고 팔을 펼쳐 노래하고 있다.",
+    "src": "assets/gallery-dwarfs-2015-chungmu-black-3.jpg"
+   }
+  ]
+ },
+ "grease-2013-uniplex1": {
+  "gallery": [
+   {
+    "caption": "2019년 공연에서 배우들이 붉은 조명 아래 무대 중앙을 향해 춤추고 있다.",
+    "src": "assets/gallery-grease-2013-uniplex1-1.jpg"
+   },
+   {
+    "caption": "2019년 공연에서 다이너 세트 앞 무대에서 여러 커플이 조명을 받으며 춤추고 있다.",
+    "src": "assets/gallery-grease-2013-uniplex1-2.jpg"
+   },
+   {
+    "caption": "2019년 공연 Summer Nights 장면에서 가죽 재킷을 입은 티버드 멤버들이 파란 계단에 모여 이야기하고 있다.",
+    "src": "assets/gallery-grease-2013-uniplex1-3.jpg"
+   }
+  ]
+ },
+ "hedwig-2005-live-theater": {
+  "gallery": [
+   {
+    "caption": "2019년 공연에서 분홍색 퍼 코트를 입은 헤드윅이 마이크를 들고 한 손을 들어 노래하고 있다.",
+    "src": "assets/gallery-hedwig-2005-live-theater-1.jpg"
+   },
+   {
+    "caption": "2024년 열네 번째 공연에서 주황색 곱슬 가발과 푸른 레이스 드레스를 입은 헤드윅이 마이크를 들고 노래하고 있다.",
+    "src": "assets/gallery-hedwig-2005-live-theater-2.jpg"
+   },
+   {
+    "caption": "2017년 인문360 글에 실린 장면에서 금발 가발을 쓴 헤드윅이 푸른 조명 아래 마이크를 들고 노래하고 있다.",
+    "src": "assets/gallery-hedwig-2005-live-theater-3.jpg"
+   }
+  ]
+ },
+ "maybe-happy-ending-2016-dcf-lifeway": {
+  "gallery": [
+   {
+    "caption": "2024년 5연 공연에서 올리버와 클레어가 책장 앞에 나란히 앉아 있다.",
+    "src": "assets/gallery-maybe-happy-ending-2016-dcf-lifeway-1.jpg"
+   },
+   {
+    "caption": "2024년 5연 공연에서 올리버와 클레어가 보랏빛 조명 아래 얼굴을 마주하고 손을 맞대고 있다.",
+    "src": "assets/gallery-maybe-happy-ending-2016-dcf-lifeway-2.jpg"
+   },
+   {
+    "caption": "2025년 10주년 공연에서 클레어와 올리버가 반딧불이가 빛나는 밤하늘 아래에서 빛나는 병을 함께 들고 있다.",
+    "src": "assets/gallery-maybe-happy-ending-2016-dcf-lifeway-3.jpg"
+   }
+  ]
+ },
+ "ppallae-2016-dongyang1": {
+  "gallery": [
+   {
+    "caption": "2025년 20주년 기사에 소개된 공연 장면에서 세 사람이 커다란 이불을 펼쳐 들고 웃고 있다.",
+    "src": "assets/gallery-ppallae-2016-dongyang1-1.jpg"
+   },
+   {
+    "caption": "2009년 5차 공연에서 주민들이 우산을 들고 골목 세트 곳곳에 서 있다.",
+    "src": "assets/gallery-ppallae-2016-dongyang1-2.jpg"
+   },
+   {
+    "caption": "2010년 7차 공연에서 한 청년이 빨랫줄이 걸린 지붕 곁에 앉아 환하게 웃고 있다.",
+    "src": "assets/gallery-ppallae-2016-dongyang1-3.jpg"
+   }
+  ]
+ },
+ "rimbaud-2018-tom1": {
+  "gallery": [
+   {
+    "caption": "2022년 공연에서 한 시인이 돌계단에 앉아 서 있는 상대 시인을 올려다보며 손을 내밀고 있다.",
+    "src": "assets/gallery-rimbaud-2018-tom1-1.jpg"
+   },
+   {
+    "caption": "2022년 공연에서 두 시인이 푸른 하늘 배경의 갑판 세트에서 마주 서 있다.",
+    "src": "assets/gallery-rimbaud-2018-tom1-2.jpg"
+   },
+   {
+    "caption": "2022년 공연에서 한 시인이 봉인된 편지를 들고 서 있고, 다른 시인은 책상에 앉아 고개를 숙이고 있다.",
+    "src": "assets/gallery-rimbaud-2018-tom1-3.jpg"
+   }
+  ]
+ },
+ "arcadia-2025": {
+  "gallery": [
+   {
+    "caption": "시대 의상을 입은 인물들이 책상 앞에서 대립하는 장면이에요.",
+    "src": "assets/gallery-arcadia-2025-1.jpg"
+   },
+   {
+    "caption": "부채를 든 인물을 중심으로 한 아르카디아 공연 장면이에요.",
+    "src": "assets/gallery-arcadia-2025-2.jpg"
+   },
+   {
+    "caption": "공연을 마친 배우들이 무대에서 인사하는 커튼콜 장면이에요.",
+    "src": "assets/gallery-arcadia-2025-3.jpg"
+   }
+  ]
+ },
+ "delta-boys-2024": {
+  "gallery": [
+   {
+    "caption": "수산물 가게를 배경으로 한 델타 보이즈의 공연 장면이에요.",
+    "src": "assets/gallery-delta-boys-2024-1.jpg"
+   },
+   {
+    "caption": "옥상에서 전화 통화를 하는 인물의 공연 장면이에요.",
+    "src": "assets/gallery-delta-boys-2024-2.jpg"
+   },
+   {
+    "caption": "네 명의 배우가 함께 호흡을 맞추는 단체 장면이에요.",
+    "src": "assets/gallery-delta-boys-2024-3.jpg"
+   }
+  ]
+ },
+ "neil-armstrong-moon-2025": {
+  "gallery": [
+   {
+    "caption": "커튼콜에서 세 명의 배우가 무대에 서 있는 장면이에요.",
+    "src": "assets/gallery-neil-armstrong-moon-2025-1.jpg"
+   },
+   {
+    "caption": "커튼콜에서 흰 가운 차림의 배우가 인사하는 장면이에요.",
+    "src": "assets/gallery-neil-armstrong-moon-2025-2.jpg"
+   },
+   {
+    "caption": "커튼콜에서 배우가 관객을 향해 서 있는 장면이에요.",
+    "src": "assets/gallery-neil-armstrong-moon-2025-3.jpg"
+   }
+  ]
+ },
+ "puberty-medley-2024": {
+  "gallery": [
+   {
+    "caption": "2015년 시즌 공연에서 교복 차림의 학생들이 마주 보는 장면이에요.",
+    "src": "assets/gallery-puberty-medley-2024-1.jpg"
+   },
+   {
+    "caption": "2015년 시즌 공연에서 두 학생이 나란히 앉아 있는 장면이에요.",
+    "src": "assets/gallery-puberty-medley-2024-2.jpg"
+   },
+   {
+    "caption": "2015년 시즌 공연에서 두 학생이 의자에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-puberty-medley-2024-3.jpg"
+   }
+  ]
+ },
+ "simulacrum-2025": {
+  "gallery": [
+   {
+    "caption": "2024년 시즌 공연에서 푸른 조명 아래 두 인물이 등장하는 장면이에요.",
+    "src": "assets/gallery-simulacrum-2025-1.jpg"
+   },
+   {
+    "caption": "2024년 시즌 공연의 푸른 조명으로 채워진 무대 전경이에요.",
+    "src": "assets/gallery-simulacrum-2025-2.jpg"
+   },
+   {
+    "caption": "2024년 시즌 공연을 마친 배우들의 커튼콜 장면이에요.",
+    "src": "assets/gallery-simulacrum-2025-3.jpg"
+   }
+  ]
+ },
+ "treasure-hunt-2024": {
+  "gallery": [
+   {
+    "caption": "2025년 시즌 공연에서 집 마당을 배경으로 한 장면이에요.",
+    "src": "assets/gallery-treasure-hunt-2024-1.jpg"
+   },
+   {
+    "caption": "2025년 시즌 공연에서 인물들이 마주 서서 대화하는 장면이에요.",
+    "src": "assets/gallery-treasure-hunt-2024-2.jpg"
+   },
+   {
+    "caption": "2025년 시즌 공연에서 가족이 한자리에 모인 장면이에요.",
+    "src": "assets/gallery-treasure-hunt-2024-3.jpg"
+   }
+  ]
+ },
+ "big-mother-2026": {
+  "gallery": [
+   {
+    "caption": "기자들이 유리벽 너머 편집국 테이블에 모여 노트북 화면을 들여다보는 장면이에요.",
+    "src": "assets/gallery-big-mother-2026-1.jpg"
+   },
+   {
+    "caption": "바닥에 앉은 기자들이 노트북을 사이에 두고 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-big-mother-2026-2.jpg"
+   },
+   {
+    "caption": "기자 한 명이 노란 종이를 높이 들고 외치는 장면이에요.",
+    "src": "assets/gallery-big-mother-2026-3.jpg"
+   }
+  ]
+ },
+ "the-wasp-2026": {
+  "gallery": [
+   {
+    "caption": "의자에 앉은 카알라와 그 앞에 무릎을 꿇은 헤더가 마주 보는 장면이에요.",
+    "src": "assets/gallery-the-wasp-2026-1.jpg"
+   },
+   {
+    "caption": "카알라가 쪽지를 읽으며 굳은 표정을 짓는 장면이에요.",
+    "src": "assets/gallery-the-wasp-2026-2.jpg"
+   },
+   {
+    "caption": "의자에 앉은 카알라가 눈을 감고 고개를 젖힌 장면이에요.",
+    "src": "assets/gallery-the-wasp-2026-3.jpg"
+   }
+  ]
+ },
+ "jellyfish-2025": {
+  "gallery": [
+   {
+    "caption": "켈리와 닐이 나무 무대 바닥에 마주 앉아 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-jellyfish-2025-1.jpg"
+   },
+   {
+    "caption": "색색 조명이 비치는 무대 위에서 두 사람이 마주 서 있는 장면이에요.",
+    "src": "assets/gallery-jellyfish-2025-2.jpg"
+   },
+   {
+    "caption": "켈리가 무대 앞쪽에 앉아 정면을 바라보는 장면이에요.",
+    "src": "assets/gallery-jellyfish-2025-3.jpg"
+   }
+  ]
+ },
+ "thin-girls-2025": {
+  "gallery": [
+   {
+    "caption": "한 여성이 무대 앞쪽에서 손을 모으고 이야기하는 장면이에요.",
+    "src": "assets/gallery-thin-girls-2025-1.jpg"
+   },
+   {
+    "caption": "여성들이 손으로 음식을 먹는 흉내를 내는 장면이에요.",
+    "src": "assets/gallery-thin-girls-2025-2.jpg"
+   },
+   {
+    "caption": "형형색색 운동복을 입은 두 여성이 나란히 서 있는 장면이에요.",
+    "src": "assets/gallery-thin-girls-2025-3.jpg"
+   }
+  ]
+ },
+ "waiting-for-waiting-for-godot-2025": {
+  "gallery": [
+   {
+    "caption": "에스터와 밸이 대기실에서 서로를 붙잡고 웃는 장면이에요.",
+    "src": "assets/gallery-waiting-for-waiting-for-godot-2025-1.jpg"
+   },
+   {
+    "caption": "두 언더스터디 배우가 손을 맞잡고 무대를 바라보는 장면이에요.",
+    "src": "assets/gallery-waiting-for-waiting-for-godot-2025-2.jpg"
+   },
+   {
+    "caption": "무대조감독이 대본을 들고 두 배우 사이에 서 있는 장면이에요.",
+    "src": "assets/gallery-waiting-for-waiting-for-godot-2025-3.jpg"
+   }
+  ]
+ },
+ "the-dresser-2025": {
+  "gallery": [
+   {
+    "caption": "2024년 시즌 공연에서 노먼이 의자에 앉은 선생님의 손을 붙잡고 살피는 장면이에요.",
+    "src": "assets/gallery-the-dresser-2025-1.jpg"
+   },
+   {
+    "caption": "2024년 시즌 공연에서 노먼이 옷을 들고 앉아 있는 배우와 이야기하는 장면이에요.",
+    "src": "assets/gallery-the-dresser-2025-2.jpg"
+   },
+   {
+    "caption": "2024년 시즌 공연에서 배우들이 커튼콜로 관객에게 인사하는 장면이에요.",
+    "src": "assets/gallery-the-dresser-2025-3.jpg"
+   }
+  ]
+ },
+ "gwito-2026": {
+  "gallery": [
+   {
+    "caption": "푸른 파도 영상이 흐르는 무대 위에서 토자와 토녀가 수궁 백성들 앞에 나서는 장면이에요.",
+    "src": "assets/gallery-gwito-2026-1.jpg"
+   },
+   {
+    "caption": "어두운 무대 한가운데 조명 아래 토자와 토녀가 나란히 엎드려 서로를 바라보는 장면이에요.",
+    "src": "assets/gallery-gwito-2026-2.jpg"
+   },
+   {
+    "caption": "수궁에서 용왕이 뒤로 넘어지고 신하들이 놀라 둘러싼 소동 장면이에요.",
+    "src": "assets/gallery-gwito-2026-3.jpg"
+   }
+  ]
+ },
+ "joseon-jeongisu-2025": {
+  "gallery": [
+   {
+    "caption": "푸른 조명 아래 두 전기수가 무대 앞뒤로 갈라서서 대결을 앞둔 장면이에요.",
+    "src": "assets/gallery-joseon-jeongisu-2025-1.jpg"
+   },
+   {
+    "caption": "기울어진 액자 모양 무대 위에서 배우들이 춤추며 이야기판을 여는 장면이에요.",
+    "src": "assets/gallery-joseon-jeongisu-2025-2.jpg"
+   },
+   {
+    "caption": "갓 쓴 전기수가 동료들에게 번쩍 들려 환호를 받는 장면이에요.",
+    "src": "assets/gallery-joseon-jeongisu-2025-3.jpg"
+   }
+  ]
+ },
+ "magnolia-balloon-2025": {
+  "gallery": [
+   {
+    "caption": "하얀 목련꽃이 만개한 나무 앞에서 분옥이 손짓하며 이야기하는 장면이에요.",
+    "src": "assets/gallery-magnolia-balloon-2025-1.jpg"
+   },
+   {
+    "caption": "어두운 무대에서 두 사람이 서로를 꼭 끌어안는 장면이에요.",
+    "src": "assets/gallery-magnolia-balloon-2025-2.jpg"
+   },
+   {
+    "caption": "푸른 어둠 속 언덕 무대를 상여 행렬이 천천히 가로지르는 장면이에요.",
+    "src": "assets/gallery-magnolia-balloon-2025-3.jpg"
+   }
+  ]
+ },
+ "nagwon-2025": {
+  "gallery": [
+   {
+    "caption": "네 사람이 무대 계단에 나란히 앉아 무거운 표정으로 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-nagwon-2025-1.jpg"
+   },
+   {
+    "caption": "푸른 조명과 붉은 조명이 갈리는 무대에서 두 남자가 마주 서서 대치하는 장면이에요.",
+    "src": "assets/gallery-nagwon-2025-2.jpg"
+   },
+   {
+    "caption": "정장 차림의 남자가 앉아 있는 여자에게 손을 내밀어 붙잡는 장면이에요.",
+    "src": "assets/gallery-nagwon-2025-3.jpg"
+   }
+  ]
+ },
+ "red-leaves-2025": {
+  "gallery": [
+   {
+    "caption": "붉은 셔츠 차림의 에릭이 어두운 거실에 홀로 서서 정면을 바라보는 장면이에요.",
+    "src": "assets/gallery-red-leaves-2025-1.jpg"
+   },
+   {
+    "caption": "스탠드 조명 옆 소파에 앉은 에릭이 전화기를 귀에 대고 심각한 표정을 짓는 장면이에요.",
+    "src": "assets/gallery-red-leaves-2025-2.jpg"
+   },
+   {
+    "caption": "꽃무늬 벽지를 배경으로 에릭이 맞은편 인물을 굳은 표정으로 바라보는 장면이에요.",
+    "src": "assets/gallery-red-leaves-2025-3.jpg"
+   }
+  ]
+ },
+ "rendezvous-2025": {
+  "gallery": [
+   {
+    "caption": "두 사람이 서로를 향해 손을 높이 들어 올려 맞대려는 장면이에요.",
+    "src": "assets/gallery-rendezvous-2025-1.jpg"
+   },
+   {
+    "caption": "어두운 무대에서 두 사람이 등을 맞대고 앉아 작은 빛을 올려다보는 장면이에요.",
+    "src": "assets/gallery-rendezvous-2025-2.jpg"
+   },
+   {
+    "caption": "푸른 조명이 깔린 무대 양쪽에 두 사람이 멀찍이 떨어져 마주 앉은 장면이에요.",
+    "src": "assets/gallery-rendezvous-2025-3.jpg"
+   }
+  ]
+ },
+ "gwangaek-modok-2024": {
+  "gallery": [
+   {
+    "caption": "2014년 시즌, 배우 한 명이 앞으로 나와 관객에게 말을 거는 장면이에요.",
+    "src": "assets/gallery-gwangaek-modok-2024-1.jpg"
+   },
+   {
+    "caption": "2014년 시즌, 두 배우가 마주 서서 격하게 대사를 주고받는 장면이에요.",
+    "src": "assets/gallery-gwangaek-modok-2024-2.jpg"
+   },
+   {
+    "caption": "2014년 시즌, 의자에 앉은 배우들이 관객을 향해 손짓하는 장면이에요.",
+    "src": "assets/gallery-gwangaek-modok-2024-3.jpg"
+   }
+  ]
+ },
+ "jinsil-geojit-2018": {
+  "gallery": [
+   {
+    "caption": "두 부부가 식탁에 둘러앉아 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-jinsil-geojit-2018-1.jpg"
+   },
+   {
+    "caption": "오랜 부부 로렌스와 미셸이 각자 책과 신문을 읽는 장면이에요.",
+    "src": "assets/gallery-jinsil-geojit-2018-2.jpg"
+   },
+   {
+    "caption": "저녁 식사에 초대받은 두 부부가 웃음을 터뜨리는 장면이에요.",
+    "src": "assets/gallery-jinsil-geojit-2018-3.jpg"
+   }
+  ]
+ },
+ "killology-2019-artone2": {
+  "gallery": [
+   {
+    "caption": "2018년 시즌, 폴이 어두운 무대 위에 홀로 서서 이야기하는 장면이에요.",
+    "src": "assets/gallery-killology-2019-artone2-1.jpg"
+   },
+   {
+    "caption": "2018년 시즌, 데이비가 의자에 앉아 두 팔을 벌리며 말하는 장면이에요.",
+    "src": "assets/gallery-killology-2019-artone2-2.jpg"
+   },
+   {
+    "caption": "2018년 시즌, 데이비가 의자 등받이를 붙잡고 앞을 바라보는 장면이에요.",
+    "src": "assets/gallery-killology-2019-artone2-3.jpg"
+   }
+  ]
+ },
+ "roger-2026": {
+  "gallery": [
+   {
+    "caption": "디디와 스카일러가 책상을 사이에 두고 마주 서는 장면이에요.",
+    "src": "assets/gallery-roger-2026-1.jpg"
+   },
+   {
+    "caption": "서로 다른 공간에 있는 디디와 스카일러가 주파수로 이어지는 장면이에요.",
+    "src": "assets/gallery-roger-2026-2.jpg"
+   },
+   {
+    "caption": "두 사람이 별빛 가득한 밤하늘을 함께 바라보는 장면이에요.",
+    "src": "assets/gallery-roger-2026-3.jpg"
+   }
+  ]
+ },
+ "romeo-and-julie-2024": {
+  "gallery": [
+   {
+    "caption": "줄리가 글을 읽지 못하는 로미 곁에서 책을 함께 읽어주는 장면이에요.",
+    "src": "assets/gallery-romeo-and-julie-2024-1.jpg"
+   },
+   {
+    "caption": "육아로 지친 로미 대신 아기를 돌봐주겠다고 줄리가 제안하는 장면이에요.",
+    "src": "assets/gallery-romeo-and-julie-2024-2.jpg"
+   },
+   {
+    "caption": "로미와 줄리가 급속도로 사랑에 빠지는 장면이에요.",
+    "src": "assets/gallery-romeo-and-julie-2024-3.jpg"
+   }
+  ]
+ },
+ "yakiniku-dragon-2026": {
+  "gallery": [
+   {
+    "caption": "2025년 시즌, 곱창집에 모인 가족이 악기를 연주하며 축하하는 장면이에요.",
+    "src": "assets/gallery-yakiniku-dragon-2026-1.jpg"
+   },
+   {
+    "caption": "2025년 시즌, 격해진 용길이를 가족들이 붙잡고 말리는 장면이에요.",
+    "src": "assets/gallery-yakiniku-dragon-2026-2.jpg"
+   },
+   {
+    "caption": "2025년 시즌, 눈 내리는 지붕 위 토키오와 아래의 영순이 보이는 장면이에요.",
+    "src": "assets/gallery-yakiniku-dragon-2026-3.jpg"
+   }
+  ]
+ },
+ "bogota-2024": {
+  "gallery": [
+   {
+    "caption": "좁은 거리에서 사람들이 악수하며 마주치는 장면이에요.",
+    "src": "assets/gallery-bogota-2024-1.jpg"
+   },
+   {
+    "caption": "국희가 빨간 트럭 운전석에서 창밖을 내다보는 장면이에요.",
+    "src": "assets/gallery-bogota-2024-2.jpg"
+   },
+   {
+    "caption": "수영이 국희의 머리에 손을 얹고 마주 서는 장면이에요.",
+    "src": "assets/gallery-bogota-2024-3.jpg"
+   }
+  ]
+ },
+ "exorcism-chronicles-2025": {
+  "gallery": [
+   {
+    "caption": "박 신부가 십자가와 묵주를 움켜쥐고 고개를 숙이는 장면이에요.",
+    "src": "assets/gallery-exorcism-chronicles-2025-1.jpg"
+   },
+   {
+    "caption": "준후가 빛나는 부적을 들고 정면을 노려보는 장면이에요.",
+    "src": "assets/gallery-exorcism-chronicles-2025-2.jpg"
+   },
+   {
+    "caption": "박 신부가 초록 연기 속에서 빛나는 손을 뻗는 장면이에요.",
+    "src": "assets/gallery-exorcism-chronicles-2025-3.jpg"
+   }
+  ]
+ },
+ "revelations-2025": {
+  "gallery": [
+   {
+    "caption": "경찰차와 구급차가 있는 흙길에서 민찬이 사람들과 마주 서는 장면이에요.",
+    "src": "assets/gallery-revelations-2025-1.jpg"
+   },
+   {
+    "caption": "십자가가 걸린 교회 안에서 민찬이 두 손을 모으고 앉아 있는 장면이에요.",
+    "src": "assets/gallery-revelations-2025-2.jpg"
+   },
+   {
+    "caption": "형사가 손전등을 들고 어두운 창고 같은 공간을 걷는 장면이에요.",
+    "src": "assets/gallery-revelations-2025-3.jpg"
+   }
+  ]
+ },
+ "streaming-2025": {
+  "gallery": [
+   {
+    "caption": "우상이 다른 남자와 함께 카메라를 향해 포즈를 취하는 장면이에요.",
+    "src": "assets/gallery-streaming-2025-1.jpg"
+   },
+   {
+    "caption": "무명 시절의 우상이 스튜디오에서 카메라 쪽을 바라보는 장면이에요.",
+    "src": "assets/gallery-streaming-2025-2.jpg"
+   },
+   {
+    "caption": "정장을 입은 우상이 의자에 앉아 펜을 만지작거리는 장면이에요.",
+    "src": "assets/gallery-streaming-2025-3.jpg"
+   }
+  ]
+ },
+ "virus-2025": {
+  "gallery": [
+   {
+    "caption": "분홍 방호복을 입은 두 사람이 벽에 기대어 나란히 앉아 있는 장면이에요.",
+    "src": "assets/gallery-virus-2025-1.jpg"
+   },
+   {
+    "caption": "수필이 커다란 장미 꽃다발을 택선에게 건네는 장면이에요.",
+    "src": "assets/gallery-virus-2025-2.jpg"
+   },
+   {
+    "caption": "벤치에 앉은 이균이 택선을 향해 이야기하는 장면이에요.",
+    "src": "assets/gallery-virus-2025-3.jpg"
+   }
+  ]
+ },
+ "officer-black-belt-2024": {
+  "gallery": [
+   {
+    "caption": "이정도와 김선민이 복도를 나란히 걸어오는 장면이에요.",
+    "src": "assets/gallery-officer-black-belt-2024-1.jpg"
+   },
+   {
+    "caption": "쓰러진 남자를 앞에 두고 이정도와 김선민이 쪼그려 앉아 살피는 장면이에요.",
+    "src": "assets/gallery-officer-black-belt-2024-2.jpg"
+   },
+   {
+    "caption": "우편함 앞에 앉은 금발의 이정도가 정면을 바라보는 장면이에요.",
+    "src": "assets/gallery-officer-black-belt-2024-3.jpg"
+   }
+  ]
+ },
+ "alienoid-2-2024": {
+  "gallery": [
+   {
+    "caption": "이안이 칼을 겨누며 전투 자세를 취하는 장면이에요.",
+    "src": "assets/gallery-alienoid-2-2024-1.jpg"
+   },
+   {
+    "caption": "이안이 총을 겨누고 민개인이 마주 서 있는 긴장감 넘치는 장면이에요.",
+    "src": "assets/gallery-alienoid-2-2024-2.jpg"
+   },
+   {
+    "caption": "이안이 구조물 위에서 공중으로 뛰어오르는 액션 장면이에요.",
+    "src": "assets/gallery-alienoid-2-2024-3.jpg"
+   }
+  ]
+ },
+ "wonderland-2024": {
+  "gallery": [
+   {
+    "caption": "정인이 병실 침대에 누운 태주를 내려다보는 장면이에요.",
+    "src": "assets/gallery-wonderland-2024-1.jpg"
+   },
+   {
+    "caption": "바이리가 딸에게 귓속말을 듣고 놀란 표정을 짓는 장면이에요.",
+    "src": "assets/gallery-wonderland-2024-2.jpg"
+   },
+   {
+    "caption": "정인이 태주의 품에 기대어 함께 쉬는 장면이에요.",
+    "src": "assets/gallery-wonderland-2024-3.jpg"
+   }
+  ]
+ },
+ "citizen-of-a-kind-2024": {
+  "gallery": [
+   {
+    "caption": "덕희와 동료들이 차 안에서 긴장한 표정으로 앞을 보는 장면이에요.",
+    "src": "assets/gallery-citizen-of-a-kind-2024-1.jpg"
+   },
+   {
+    "caption": "덕희가 재봉틀 앞에 앉아 일하는 일상 장면이에요.",
+    "src": "assets/gallery-citizen-of-a-kind-2024-2.jpg"
+   },
+   {
+    "caption": "덕희와 숙자가 낯선 거리를 나란히 걸으며 두리번거리는 장면이에요.",
+    "src": "assets/gallery-citizen-of-a-kind-2024-3.jpg"
+   }
+  ]
+ },
+ "following-2024": {
+  "gallery": [
+   {
+    "caption": "한소라가 거리를 걷고 구정태가 뒤에서 따라가는 장면이에요.",
+    "src": "assets/gallery-following-2024-1.jpg"
+   },
+   {
+    "caption": "오영주 형사와 구정태가 사건 현장의 단서를 살피는 장면이에요.",
+    "src": "assets/gallery-following-2024-2.jpg"
+   },
+   {
+    "caption": "한소라가 침대에 엎드려 휴대전화를 보며 놀라는 장면이에요.",
+    "src": "assets/gallery-following-2024-3.jpg"
+   }
+  ]
+ },
+ "a-normal-family-2024": {
+  "gallery": [
+   {
+    "caption": "밤길 차 안에서 가족들이 굳은 표정으로 앉아 있는 장면이에요.",
+    "src": "assets/gallery-a-normal-family-2024-1.jpg"
+   },
+   {
+    "caption": "연경이 아들의 목을 감싸며 얼굴을 가까이 마주하는 장면이에요.",
+    "src": "assets/gallery-a-normal-family-2024-2.jpg"
+   },
+   {
+    "caption": "재완과 재규 형제가 얼굴을 맞대고 격하게 대치하는 장면이에요.",
+    "src": "assets/gallery-a-normal-family-2024-3.jpg"
+   }
+  ]
+ },
+ "victory-2024": {
+  "gallery": [
+   {
+    "caption": "학교 화장실에서 세 친구가 신나게 춤 연습을 하는 장면이에요.",
+    "src": "assets/gallery-victory-2024-1.jpg"
+   },
+   {
+    "caption": "밀레니엄 걸스 단원들이 유니폼을 입고 복도에 나란히 선 장면이에요.",
+    "src": "assets/gallery-victory-2024-2.jpg"
+   },
+   {
+    "caption": "교실에서 한 학생이 춤 동작을 선보이는 장면이에요.",
+    "src": "assets/gallery-victory-2024-3.jpg"
+   }
+  ]
+ },
+ "hijack-1971-2024": {
+  "gallery": [
+   {
+    "caption": "조종석에서 기장과 납치범이 마주한 긴장감 넘치는 장면이에요.",
+    "src": "assets/gallery-hijack-1971-2024-1.jpg"
+   },
+   {
+    "caption": "조종석 안에서 납치범이 총을 들고 서 있는 장면이에요.",
+    "src": "assets/gallery-hijack-1971-2024-2.jpg"
+   },
+   {
+    "caption": "비행 전 조종석에서 운항 서류를 살펴보는 장면이에요.",
+    "src": "assets/gallery-hijack-1971-2024-3.jpg"
+   }
+  ]
+ },
+ "past-lives-2023": {
+  "gallery": [
+   {
+    "caption": "자유의 여신상을 배경으로 두 사람이 마주 서 있는 장면이에요.",
+    "src": "assets/gallery-past-lives-2023-1.jpg"
+   },
+   {
+    "caption": "지하철 안에서 두 사람이 서로를 바라보는 장면이에요.",
+    "src": "assets/gallery-past-lives-2023-2.jpg"
+   },
+   {
+    "caption": "차 안에서 창밖을 바라보며 미소 짓는 장면이에요.",
+    "src": "assets/gallery-past-lives-2023-3.jpg"
+   }
+  ]
+ },
+ "rebound-2023": {
+  "gallery": [
+   {
+    "caption": "경기 중 환호하며 코치와 하이파이브하는 장면이에요.",
+    "src": "assets/gallery-rebound-2023-1.jpg"
+   },
+   {
+    "caption": "라커룸에서 선수들이 지친 모습으로 쉬고 있는 장면이에요.",
+    "src": "assets/gallery-rebound-2023-2.jpg"
+   },
+   {
+    "caption": "체육관에서 선수들이 손을 들어 환호하는 장면이에요.",
+    "src": "assets/gallery-rebound-2023-3.jpg"
+   }
+  ]
+ },
+ "honeysweet-2023": {
+  "gallery": [
+   {
+    "caption": "회사 공간에서 주인공이 종이봉투를 건네는 장면이에요.",
+    "src": "assets/gallery-honeysweet-2023-1.jpg"
+   },
+   {
+    "caption": "바닷가에서 두 사람이 마주 보며 웃는 장면이에요.",
+    "src": "assets/gallery-honeysweet-2023-2.jpg"
+   },
+   {
+    "caption": "식당에서 두 사람이 마주 앉아 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-honeysweet-2023-3.jpg"
+   }
+  ]
+ },
+ "single-in-seoul-2023": {
+  "gallery": [
+   {
+    "caption": "사무실에서 컴퓨터 앞에 앉아 생각에 잠긴 장면이에요.",
+    "src": "assets/gallery-single-in-seoul-2023-1.jpg"
+   },
+   {
+    "caption": "카페에서 한 남자가 옆을 바라보며 서 있는 장면이에요.",
+    "src": "assets/gallery-single-in-seoul-2023-2.jpg"
+   },
+   {
+    "caption": "안경을 고쳐 쓰며 책을 들여다보는 장면이에요.",
+    "src": "assets/gallery-single-in-seoul-2023-3.jpg"
+   }
+  ]
+ },
+ "alienoid-1-2022": {
+  "gallery": [
+   {
+    "caption": "밤의 사찰에서 도술을 펼치는 두 도사의 장면이에요.",
+    "src": "assets/gallery-alienoid-1-2022-1.jpg"
+   },
+   {
+    "caption": "붉은 옷을 입은 이안이 긴장한 얼굴로 서 있는 장면이에요.",
+    "src": "assets/gallery-alienoid-1-2022-2.jpg"
+   },
+   {
+    "caption": "분홍 재킷의 가드가 어린 이안과 마주 앉은 장면이에요.",
+    "src": "assets/gallery-alienoid-1-2022-3.jpg"
+   }
+  ]
+ },
+ "ransomed-2023": {
+  "gallery": [
+   {
+    "caption": "택시 옆에서 몸싸움을 벌이는 두 남자의 장면이에요.",
+    "src": "assets/gallery-ransomed-2023-1.jpg"
+   },
+   {
+    "caption": "돈가방을 든 외교관과 운전사가 나란히 선 장면이에요.",
+    "src": "assets/gallery-ransomed-2023-2.jpg"
+   },
+   {
+    "caption": "레바논 마을을 배경으로 어깨동무한 두 남자의 장면이에요.",
+    "src": "assets/gallery-ransomed-2023-3.jpg"
+   }
+  ]
+ },
+ "dr-cheon-2023": {
+  "gallery": [
+   {
+    "caption": "천박사가 부적을 들어 보이는 장면이에요.",
+    "src": "assets/gallery-dr-cheon-2023-1.jpg"
+   },
+   {
+    "caption": "천박사 일행이 장비를 끌고 길을 건너는 장면이에요.",
+    "src": "assets/gallery-dr-cheon-2023-2.jpg"
+   },
+   {
+    "caption": "천박사가 차 옆에서 상대의 얼굴을 살피는 장면이에요.",
+    "src": "assets/gallery-dr-cheon-2023-3.jpg"
+   }
+  ]
+ },
+ "troll-factory-2024": {
+  "gallery": [
+   {
+    "caption": "기자가 사무실에서 문서를 살펴보는 장면이에요.",
+    "src": "assets/gallery-troll-factory-2024-1.jpg"
+   },
+   {
+    "caption": "댓글 조작에 얽힌 세 청년이 나란히 선 장면이에요.",
+    "src": "assets/gallery-troll-factory-2024-2.jpg"
+   },
+   {
+    "caption": "늦은 밤 사무실에서 노트북을 붙잡고 있는 장면이에요.",
+    "src": "assets/gallery-troll-factory-2024-3.jpg"
+   }
+  ]
+ },
+ "about-family-2024": {
+  "gallery": [
+   {
+    "caption": "스님이 된 아들이 법문하는 장면이에요.",
+    "src": "assets/gallery-about-family-2024-1.jpg"
+   },
+   {
+    "caption": "만둣집 앞에서 가족이 마주한 장면이에요.",
+    "src": "assets/gallery-about-family-2024-2.jpg"
+   },
+   {
+    "caption": "스님들이 함께 밥상에 앉은 장면이에요.",
+    "src": "assets/gallery-about-family-2024-3.jpg"
+   }
+  ]
+ },
+ "project-silence-2024": {
+  "gallery": [
+   {
+    "caption": "안개 낀 다리에서 딸과 강아지를 지키는 장면이에요.",
+    "src": "assets/gallery-project-silence-2024-1.jpg"
+   },
+   {
+    "caption": "고립된 다리 위에서 생존자들이 모인 장면이에요.",
+    "src": "assets/gallery-project-silence-2024-2.jpg"
+   },
+   {
+    "caption": "차 안에 숨어 숨을 죽인 사람들의 장면이에요.",
+    "src": "assets/gallery-project-silence-2024-3.jpg"
+   }
+  ]
+ },
+ "gwanbu-ferry-2025": {
+  "gallery": [
+   {
+    "caption": "배 위에서 두 팔을 벌린 심덕과 그를 바라보는 석주와 뿌이의 장면이에요.",
+    "src": "assets/gallery-gwanbu-ferry-2025-1.jpg"
+   },
+   {
+    "caption": "심덕과 석주가 손을 맞잡고 마주 선 장면이에요.",
+    "src": "assets/gallery-gwanbu-ferry-2025-2.jpg"
+   },
+   {
+    "caption": "선실에 나란히 앉아 서로에게 기댄 심덕과 석주의 장면이에요.",
+    "src": "assets/gallery-gwanbu-ferry-2025-3.jpg"
+   }
+  ]
+ },
+ "joripsik-gajok-2026": {
+  "gallery": [
+   {
+    "caption": "흰 인형을 가운데 두고 네 인물이 모여 있는 장면이에요.",
+    "src": "assets/gallery-joripsik-gajok-2026-1.jpg"
+   },
+   {
+    "caption": "소파와 식탁이 놓인 무대 전경이에요.",
+    "src": "assets/gallery-joripsik-gajok-2026-2.jpg"
+   },
+   {
+    "caption": "2025년 시즌 연습 현장에서 마주 앉은 두 배우의 모습이에요.",
+    "src": "assets/gallery-joripsik-gajok-2026-3.jpg"
+   }
+  ]
+ },
+ "matdongsan-eun-anda-2026": {
+  "gallery": [
+   {
+    "caption": "커튼콜 무대에 오른 세 배우의 모습이에요.",
+    "src": "assets/gallery-matdongsan-eun-anda-2026-1.jpg"
+   },
+   {
+    "caption": "연습실에서 장면을 맞춰 보는 배우들의 모습이에요.",
+    "src": "assets/gallery-matdongsan-eun-anda-2026-2.jpg"
+   },
+   {
+    "caption": "세 인물이 나란히 선 콘셉트 컷이에요.",
+    "src": "assets/gallery-matdongsan-eun-anda-2026-3.jpg"
+   }
+  ]
+ },
+ "paul-walking-in-love-2026": {
+  "gallery": [
+   {
+    "caption": "돌담 무대에서 마주 선 두 인물의 장면이에요.",
+    "src": "assets/gallery-paul-walking-in-love-2026-1.jpg"
+   },
+   {
+    "caption": "책상에 앉은 인물과 그 앞에 선 인물의 장면이에요.",
+    "src": "assets/gallery-paul-walking-in-love-2026-2.jpg"
+   },
+   {
+    "caption": "무대 위 인물들이 각자의 자리에서 노래하는 장면이에요.",
+    "src": "assets/gallery-paul-walking-in-love-2026-3.jpg"
+   }
+  ]
+ },
+ "pijangpajang-ui-oryu-2026": {
+  "gallery": [
+   {
+    "caption": "침대와 소파가 놓인 룸메이트들의 집 무대 전경이에요.",
+    "src": "assets/gallery-pijangpajang-ui-oryu-2026-1.jpg"
+   },
+   {
+    "caption": "보랏빛 조명이 내려앉은 무대 전경이에요.",
+    "src": "assets/gallery-pijangpajang-ui-oryu-2026-2.jpg"
+   },
+   {
+    "caption": "윤대녕 역 배우의 프로필 사진이에요.",
+    "src": "assets/gallery-pijangpajang-ui-oryu-2026-3.jpg"
+   }
+  ]
+ },
+ "seoan-hwacha-2026": {
+  "gallery": [
+   {
+    "caption": "검은 옷을 입은 세 배우가 나란히 선 콘셉트 사진이에요.",
+    "src": "assets/gallery-seoan-hwacha-2026-1.jpg"
+   },
+   {
+    "caption": "등을 맞대고 서로 다른 방향을 바라보는 콘셉트 사진이에요.",
+    "src": "assets/gallery-seoan-hwacha-2026-2.jpg"
+   },
+   {
+    "caption": "세 배우의 옆모습을 담은 콘셉트 사진이에요.",
+    "src": "assets/gallery-seoan-hwacha-2026-3.jpg"
+   }
+  ]
+ },
+ "seojae-gyeolhon-sikigi-2025": {
+  "gallery": [
+   {
+    "caption": "서재에서 책을 함께 보며 웃는 두 사람이에요",
+    "src": "assets/gallery-seojae-gyeolhon-sikigi-2025-1.jpg"
+   },
+   {
+    "caption": "책장 앞에 나란히 앉아 이야기를 나누는 장면이에요",
+    "src": "assets/gallery-seojae-gyeolhon-sikigi-2025-2.jpg"
+   },
+   {
+    "caption": "책으로 가득한 서재 무대의 전경이에요",
+    "src": "assets/gallery-seojae-gyeolhon-sikigi-2025-3.jpg"
+   }
+  ]
+ },
+ "bungee-jumping-2013-doosan": {
+  "gallery": [
+   {
+    "caption": "2018년 삼연에서 이불 위에 앉아 포옹하는 인우와 태희예요",
+    "src": "assets/gallery-bungee-jumping-2013-doosan-1.jpg"
+   },
+   {
+    "caption": "2018년 삼연에서 앙상블 사이로 왈츠를 추는 두 사람이에요",
+    "src": "assets/gallery-bungee-jumping-2013-doosan-2.jpg"
+   },
+   {
+    "caption": "2018년 삼연에서 보랏빛 하늘 아래 두 팔을 벌린 장면이에요",
+    "src": "assets/gallery-bungee-jumping-2013-doosan-3.jpg"
+   }
+  ]
+ },
+ "history-boys-2014-yeonkang": {
+  "gallery": [
+   {
+    "caption": "2013년 초연에서 의자에 앉은 헥터 선생님이에요",
+    "src": "assets/gallery-history-boys-2014-yeonkang-1.jpg"
+   },
+   {
+    "caption": "교실에서 마주 앉은 헥터와 어윈 선생님이에요",
+    "src": "assets/gallery-history-boys-2014-yeonkang-2.jpg"
+   },
+   {
+    "caption": "2014년 재연 프레스콜에서 함께 포즈를 취한 출연진이에요",
+    "src": "assets/gallery-history-boys-2014-yeonkang-3.jpg"
+   }
+  ]
+ },
+ "the-devil-2014-doosan": {
+  "gallery": [
+   {
+    "caption": "2022년 네 번째 시즌의 X자 계단 무대와 가디언들이에요",
+    "src": "assets/gallery-the-devil-2014-doosan-1.jpg"
+   },
+   {
+    "caption": "2022년 네 번째 시즌에서 분홍빛 조명 아래 선 존 파우스트예요",
+    "src": "assets/gallery-the-devil-2014-doosan-2.jpg"
+   },
+   {
+    "caption": "2022년 네 번째 시즌에서 노란 조명이 쏟아지는 무대예요",
+    "src": "assets/gallery-the-devil-2014-doosan-3.jpg"
+   }
+  ]
+ },
+ "terror-live-2013": {
+  "gallery": [
+   {
+    "caption": "방송국에서 이어폰을 끼고 긴장한 윤영화예요",
+    "src": "assets/gallery-terror-live-2013-1.jpg"
+   },
+   {
+    "caption": "폭발로 무너지는 마포대교의 모습이에요",
+    "src": "assets/gallery-terror-live-2013-2.jpg"
+   },
+   {
+    "caption": "거울 앞에서 전화 통화를 하는 윤영화예요",
+    "src": "assets/gallery-terror-live-2013-3.jpg"
+   }
+  ]
+ },
+ "hello-ghost-2010": {
+  "gallery": [
+   {
+    "caption": "밤에 자동차 옆에서 운전자를 바라보는 상만이에요",
+    "src": "assets/gallery-hello-ghost-2010-1.jpg"
+   },
+   {
+    "caption": "버스 뒷좌석에 나란히 앉은 상만과 귀신들이에요",
+    "src": "assets/gallery-hello-ghost-2010-2.jpg"
+   },
+   {
+    "caption": "커다란 황금 잉어를 함께 들고 있는 귀신들이에요",
+    "src": "assets/gallery-hello-ghost-2010-3.jpg"
+   }
+  ]
+ },
+ "young-ae-2011": {
+  "gallery": [
+   {
+    "caption": "2011년 초연 공연 장면",
+    "src": "assets/gallery-young-ae-2011-1.jpg"
+   },
+   {
+    "caption": "영애 역 김현숙 (2011년 제작발표회)",
+    "src": "assets/gallery-young-ae-2011-2.jpg"
+   },
+   {
+    "caption": "넘버 '아름다운 사람들' 공연 장면 (2011~2012년 시즌)",
+    "src": "assets/gallery-young-ae-2011-3.jpg"
+   }
+  ]
+ },
+ "life-is-beautiful-2022": {
+  "gallery": [
+   {
+    "caption": "진봉과 세연의 춤 장면 스틸",
+    "src": "assets/gallery-life-is-beautiful-2022-1.jpg"
+   },
+   {
+    "caption": "보트에 탄 진봉과 세연 비하인드컷",
+    "src": "assets/gallery-life-is-beautiful-2022-2.jpg"
+   },
+   {
+    "caption": "바닷가에서 함께한 진봉과 세연 스틸",
+    "src": "assets/gallery-life-is-beautiful-2022-3.jpg"
+   }
+  ]
+ },
+ "the-plot-2024": {
+  "gallery": [
+   {
+    "caption": "영일 역 강동원 스틸",
+    "src": "assets/gallery-the-plot-2024-1.jpg"
+   },
+   {
+    "caption": "치현 역 이무생 스틸",
+    "src": "assets/gallery-the-plot-2024-2.jpg"
+   },
+   {
+    "caption": "빗속 우산 장면 스틸",
+    "src": "assets/gallery-the-plot-2024-3.jpg"
+   }
+  ]
+ },
+ "badland-hunters-2024": {
+  "gallery": [
+   {
+    "caption": "남산 역 마동석 스틸",
+    "src": "assets/gallery-badland-hunters-2024-1.jpg"
+   },
+   {
+    "caption": "사냥꾼 남산 스틸",
+    "src": "assets/gallery-badland-hunters-2024-2.jpg"
+   },
+   {
+    "caption": "지완 일행 스틸",
+    "src": "assets/gallery-badland-hunters-2024-3.jpg"
+   }
+  ]
+ },
+ "collectors-2020": {
+  "gallery": [
+   {
+    "caption": "강동구 역 이제훈 스틸",
+    "src": "assets/gallery-collectors-2020-1.jpg"
+   },
+   {
+    "caption": "작전 중인 동구와 존스 박사 스틸",
+    "src": "assets/gallery-collectors-2020-2.jpg"
+   },
+   {
+    "caption": "동굴 속 동구와 존스 박사 스틸",
+    "src": "assets/gallery-collectors-2020-3.jpg"
+   }
+  ]
+ },
+ "special-delivery-2022": {
+  "gallery": [
+   {
+    "caption": "은하와 서원 스틸",
+    "src": "assets/gallery-special-delivery-2022-1.jpg"
+   },
+   {
+    "caption": "은하 역 박소담 스틸",
+    "src": "assets/gallery-special-delivery-2022-2.jpg"
+   },
+   {
+    "caption": "경필 역 송새벽 스틸",
+    "src": "assets/gallery-special-delivery-2022-3.jpg"
+   }
+  ]
+ },
+ "modeun-2024": {
+  "gallery": [
+   {
+    "caption": "국립극단 연극 〈모든〉 공연 장면",
+    "src": "assets/gallery-modeun-2024-1.jpg"
+   },
+   {
+    "caption": "국립극단 연극 〈모든〉 공연 장면",
+    "src": "assets/gallery-modeun-2024-2.jpg"
+   },
+   {
+    "caption": "국립극단 연극 〈모든〉 공연 장면",
+    "src": "assets/gallery-modeun-2024-3.jpg"
+   }
+  ]
+ },
+ "beasts-clawing-at-straws-2020": {
+  "gallery": [
+   {
+    "caption": "영화 〈지푸라기라도 잡고 싶은 짐승들〉 연희(전도연) 스틸",
+    "src": "assets/gallery-beasts-clawing-at-straws-2020-1.jpg"
+   },
+   {
+    "caption": "영화 〈지푸라기라도 잡고 싶은 짐승들〉 태영(정우성) 스틸",
+    "src": "assets/gallery-beasts-clawing-at-straws-2020-2.jpg"
+   },
+   {
+    "caption": "영화 〈지푸라기라도 잡고 싶은 짐승들〉 캐릭터 스틸",
+    "src": "assets/gallery-beasts-clawing-at-straws-2020-3.jpg"
+   }
+  ]
+ },
+ "ditto-2000": {
+  "gallery": [
+   {
+    "caption": "영화 〈동감〉 소은(김하늘)과 인(유지태) 스틸",
+    "src": "assets/gallery-ditto-2000-1.jpg"
+   },
+   {
+    "caption": "영화 〈동감〉 소은(김하늘) 스틸",
+    "src": "assets/gallery-ditto-2000-2.jpg"
+   },
+   {
+    "caption": "영화 〈동감〉 인(유지태)과 현지(하지원) 스틸",
+    "src": "assets/gallery-ditto-2000-3.jpg"
+   }
+  ]
+ },
+ "castaway-2009": {
+  "gallery": [
+   {
+    "caption": "영화 〈김씨 표류기〉 밤섬 스틸",
+    "src": "assets/gallery-castaway-2009-1.jpg"
+   },
+   {
+    "caption": "영화 〈김씨 표류기〉 여자 김 씨(정려원) 스틸",
+    "src": "assets/gallery-castaway-2009-2.jpg"
+   },
+   {
+    "caption": "영화 〈김씨 표류기〉 남자 김 씨(정재영) 스틸",
+    "src": "assets/gallery-castaway-2009-3.jpg"
+   }
+  ]
+ },
+ "the-moon-2023": {
+  "gallery": [
+   {
+    "caption": "영화 〈더 문〉 선우(도경수) 스틸",
+    "src": "assets/gallery-the-moon-2023-1.jpg"
+   },
+   {
+    "caption": "영화 〈더 문〉 재국(설경구) 스틸",
+    "src": "assets/gallery-the-moon-2023-2.jpg"
+   },
+   {
+    "caption": "영화 〈더 문〉 문영(김희애) 스틸",
+    "src": "assets/gallery-the-moon-2023-3.jpg"
+   }
+  ]
+ },
+ "road-to-boston-2023": {
+  "gallery": [
+   {
+    "caption": "영화 〈1947 보스톤〉 서윤복(임시완) 스틸",
+    "src": "assets/gallery-road-to-boston-2023-1.jpg"
+   },
+   {
+    "caption": "영화 〈1947 보스톤〉 응원 장면 스틸",
+    "src": "assets/gallery-road-to-boston-2023-2.jpg"
+   },
+   {
+    "caption": "영화 〈1947 보스톤〉 서윤복(임시완)과 손기정(하정우) 스틸",
+    "src": "assets/gallery-road-to-boston-2023-3.jpg"
+   }
+  ]
+ },
+ "baeksu-apartment-2025": {
+  "gallery": [
+   {
+    "caption": "영화 〈백수아파트〉 거울(경수진) 스틸",
+    "src": "assets/gallery-baeksu-apartment-2025-1.jpg"
+   },
+   {
+    "caption": "영화 〈백수아파트〉 거울(경수진)과 이웃들 스틸",
+    "src": "assets/gallery-baeksu-apartment-2025-2.jpg"
+   },
+   {
+    "caption": "영화 〈백수아파트〉 두온(이지훈) 스틸",
+    "src": "assets/gallery-baeksu-apartment-2025-3.jpg"
+   }
+  ]
+ },
+ "somebody-2025": {
+  "gallery": [
+   {
+    "caption": "영화 〈침범〉 영은(곽선영)과 소현(기소유) 스틸",
+    "src": "assets/gallery-somebody-2025-1.jpg"
+   },
+   {
+    "caption": "영화 〈침범〉 민(권유리) 스틸",
+    "src": "assets/gallery-somebody-2025-2.jpg"
+   },
+   {
+    "caption": "영화 〈침범〉 해영(이설)과 민(권유리) 스틸",
+    "src": "assets/gallery-somebody-2025-3.jpg"
+   }
+  ]
+ },
+ "one-win-2024": {
+  "gallery": [
+   {
+    "caption": "영화 〈1승〉 김우진 감독(송강호) 스틸",
+    "src": "assets/gallery-one-win-2024-1.jpg"
+   },
+   {
+    "caption": "영화 〈1승〉 강정원 구단주(박정민) 스틸",
+    "src": "assets/gallery-one-win-2024-2.jpg"
+   },
+   {
+    "caption": "영화 〈1승〉 핑크스톰 선수들 스틸",
+    "src": "assets/gallery-one-win-2024-3.jpg"
+   }
+  ]
+ },
+ "dog-days-2024": {
+  "gallery": [
+   {
+    "caption": "영화 〈도그데이즈〉 민서(윤여정)와 민상(유해진) 스틸",
+    "src": "assets/gallery-dog-days-2024-1.jpg"
+   },
+   {
+    "caption": "영화 〈도그데이즈〉 진영(김서형)과 민상(유해진) 스틸",
+    "src": "assets/gallery-dog-days-2024-2.jpg"
+   },
+   {
+    "caption": "영화 〈도그데이즈〉 선용(정성화)과 정아(김윤진) 스틸",
+    "src": "assets/gallery-dog-days-2024-3.jpg"
+   }
+  ]
+ },
+ "brave-citizen-2023": {
+  "gallery": [
+   {
+    "caption": "영화 〈용감한 시민〉 소시민(신혜선) 스틸",
+    "src": "assets/gallery-brave-citizen-2023-1.jpg"
+   },
+   {
+    "caption": "영화 〈용감한 시민〉 복싱 링 위의 소시민(신혜선) 스틸",
+    "src": "assets/gallery-brave-citizen-2023-2.jpg"
+   },
+   {
+    "caption": "영화 〈용감한 시민〉 한수강(이준영) 스틸",
+    "src": "assets/gallery-brave-citizen-2023-3.jpg"
+   }
+  ]
+ },
+ "the-boys-2023": {
+  "gallery": [
+   {
+    "caption": "영화 〈소년들〉 황준철(설경구)과 박정규(허성태) 스틸",
+    "src": "assets/gallery-the-boys-2023-1.jpg"
+   },
+   {
+    "caption": "영화 〈소년들〉 세 소년 스틸",
+    "src": "assets/gallery-the-boys-2023-2.jpg"
+   },
+   {
+    "caption": "영화 〈소년들〉 황준철(설경구) 스틸",
+    "src": "assets/gallery-the-boys-2023-3.jpg"
+   }
+  ]
+ },
+ "frozen-2-2019": {
+  "gallery": [
+   {
+    "caption": "영화 〈겨울왕국 2〉 안나와 엘사가 황혼의 대지에 선 장면이에요",
+    "src": "assets/gallery-frozen-2-2019-1.jpg"
+   },
+   {
+    "caption": "영화 〈겨울왕국 2〉 엘사가 물의 정령 노크와 마주하는 장면이에요",
+    "src": "assets/gallery-frozen-2-2019-2.jpg"
+   },
+   {
+    "caption": "영화 〈겨울왕국 2〉 스벤과 올라프가 다정하게 있는 장면이에요",
+    "src": "assets/gallery-frozen-2-2019-3.jpg"
+   }
+  ]
+ },
+ "top-gun-maverick-2022": {
+  "gallery": [
+   {
+    "caption": "영화 〈탑건: 매버릭〉 매버릭이 전투기 조종석에 앉은 장면이에요",
+    "src": "assets/gallery-top-gun-maverick-2022-1.jpg"
+   },
+   {
+    "caption": "영화 〈탑건: 매버릭〉 해변에서 풋볼을 하는 훈련생들이에요",
+    "src": "assets/gallery-top-gun-maverick-2022-2.jpg"
+   },
+   {
+    "caption": "영화 〈탑건: 매버릭〉 루스터와 행맨이 마주 선 장면이에요",
+    "src": "assets/gallery-top-gun-maverick-2022-3.jpg"
+   }
+  ]
+ },
+ "la-la-land-2016": {
+  "gallery": [
+   {
+    "caption": "영화 〈라라랜드〉 미아와 세바스찬이 언덕에서 춤추는 장면이에요",
+    "src": "assets/gallery-la-la-land-2016-1.jpg"
+   },
+   {
+    "caption": "영화 〈라라랜드〉 천문관에서 별빛 아래 춤추는 장면이에요",
+    "src": "assets/gallery-la-la-land-2016-2.jpg"
+   },
+   {
+    "caption": "영화 〈라라랜드〉 재즈 클럽에서 마주 앉은 미아와 세바스찬이에요",
+    "src": "assets/gallery-la-la-land-2016-3.jpg"
+   }
+  ]
+ },
+ "interstellar-2014": {
+  "gallery": [
+   {
+    "caption": "영화 〈인터스텔라〉 쿠퍼가 얼음 행성에 홀로 선 장면이에요",
+    "src": "assets/gallery-interstellar-2014-1.jpg"
+   },
+   {
+    "caption": "영화 〈인터스텔라〉 블랙홀 가르강튀아를 마주한 장면이에요",
+    "src": "assets/gallery-interstellar-2014-2.jpg"
+   },
+   {
+    "caption": "영화 〈인터스텔라〉 물의 행성에서 우주선을 향해 걷는 장면이에요",
+    "src": "assets/gallery-interstellar-2014-3.jpg"
+   }
+  ]
+ },
+ "inception-2010": {
+  "gallery": [
+   {
+    "caption": "영화 〈인셉션〉 무중력 복도에서 벌어지는 격투 장면이에요",
+    "src": "assets/gallery-inception-2010-1.jpg"
+   },
+   {
+    "caption": "영화 〈인셉션〉 파리 카페 거리가 꿈속에서 무너지는 장면이에요",
+    "src": "assets/gallery-inception-2010-2.jpg"
+   },
+   {
+    "caption": "영화 〈인셉션〉 설원 요새가 폭발하는 장면이에요",
+    "src": "assets/gallery-inception-2010-3.jpg"
+   }
+  ]
+ },
+ "twenty-2015": {
+  "gallery": [
+   {
+    "caption": "영화 〈스물〉 세 친구가 식당 바닥에 주저앉은 장면이에요",
+    "src": "assets/gallery-twenty-2015-1.jpg"
+   },
+   {
+    "caption": "영화 〈스물〉 세 친구가 차 안에서 이동하는 장면이에요",
+    "src": "assets/gallery-twenty-2015-2.jpg"
+   },
+   {
+    "caption": "영화 〈스물〉 세 친구가 거리에 나란히 선 장면이에요",
+    "src": "assets/gallery-twenty-2015-3.jpg"
+   }
+  ]
+ },
+ "first-slam-dunk-2023": {
+  "gallery": [
+   {
+    "caption": "영화 〈더 퍼스트 슬램덩크〉 북산 선수들이 코트에 나란히 서서 경기를 바라보는 장면이에요",
+    "src": "assets/gallery-first-slam-dunk-2023-1.jpg"
+   },
+   {
+    "caption": "영화 〈더 퍼스트 슬램덩크〉 벤치에 앉은 북산 선수들이 경기를 지켜보는 장면이에요",
+    "src": "assets/gallery-first-slam-dunk-2023-2.jpg"
+   },
+   {
+    "caption": "영화 〈더 퍼스트 슬램덩크〉 골밑에서 슛을 올려 넣는 장면이에요",
+    "src": "assets/gallery-first-slam-dunk-2023-3.jpg"
+   }
+  ]
+ },
+ "along-with-gods-2-2018": {
+  "gallery": [
+   {
+    "caption": "영화 〈신과함께-인과 연〉 저승에서 심판을 기다리며 무릎 꿇은 일행이에요",
+    "src": "assets/gallery-along-with-gods-2-2018-1.jpg"
+   },
+   {
+    "caption": "영화 〈신과함께-인과 연〉 성주신과 마주 앉아 이야기하는 강림과 덕춘이에요",
+    "src": "assets/gallery-along-with-gods-2-2018-2.jpg"
+   },
+   {
+    "caption": "영화 〈신과함께-인과 연〉 불길이 이는 저승을 배경으로 선 강림이에요",
+    "src": "assets/gallery-along-with-gods-2-2018-3.jpg"
+   }
+  ]
+ },
+ "gonjiam-2018": {
+  "gallery": [
+   {
+    "caption": "영화 〈곤지암〉 어둠 속에서 카메라를 들고 긴장한 탐험대원들이에요",
+    "src": "assets/gallery-gonjiam-2018-1.jpg"
+   },
+   {
+    "caption": "영화 〈곤지암〉 낙서 가득한 폐병원 복도를 헤드랜턴으로 비추며 걷는 장면이에요",
+    "src": "assets/gallery-gonjiam-2018-2.jpg"
+   },
+   {
+    "caption": "영화 〈곤지암〉 공포에 질려 비명을 지르는 대원을 비추는 장면이에요",
+    "src": "assets/gallery-gonjiam-2018-3.jpg"
+   }
+  ]
+ },
+ "the-villainess-2017": {
+  "gallery": [
+   {
+    "caption": "영화 〈악녀〉 훈련장에서 나무봉을 쥐고 자세를 잡은 숙희예요",
+    "src": "assets/gallery-the-villainess-2017-1.jpg"
+   },
+   {
+    "caption": "영화 〈악녀〉 웨딩드레스를 입고 소총을 겨누는 숙희예요",
+    "src": "assets/gallery-the-villainess-2017-2.jpg"
+   },
+   {
+    "caption": "영화 〈악녀〉 달리는 버스 위에서 벌어지는 격투 장면이에요",
+    "src": "assets/gallery-the-villainess-2017-3.jpg"
+   }
+  ]
+ },
+ "forgotten-2017": {
+  "gallery": [
+   {
+    "caption": "영화 〈기억의 밤〉 비 내리는 언덕에서 우산을 쓰고 마주 선 형제예요",
+    "src": "assets/gallery-forgotten-2017-1.jpg"
+   },
+   {
+    "caption": "영화 〈기억의 밤〉 의자에 웅크린 채 불안해하는 진석이에요",
+    "src": "assets/gallery-forgotten-2017-2.jpg"
+   },
+   {
+    "caption": "영화 〈기억의 밤〉 책상에 엎드려 지친 표정을 짓는 진석이에요",
+    "src": "assets/gallery-forgotten-2017-3.jpg"
+   }
+  ]
+ },
+ "be-with-you-2018": {
+  "gallery": [
+   {
+    "caption": "영화 〈지금 만나러 갑니다〉 버스 창가에서 마주 보는 수아와 우진이에요",
+    "src": "assets/gallery-be-with-you-2018-1.jpg"
+   },
+   {
+    "caption": "영화 〈지금 만나러 갑니다〉 비 속에서 각자 우산을 쓰고 나란히 선 두 사람이에요",
+    "src": "assets/gallery-be-with-you-2018-2.jpg"
+   },
+   {
+    "caption": "영화 〈지금 만나러 갑니다〉 아들의 생일을 함께 축하하는 가족이에요",
+    "src": "assets/gallery-be-with-you-2018-3.jpg"
+   }
+  ]
+ },
+ "nothing-serious-2021": {
+  "gallery": [
+   {
+    "caption": "영화 〈연애 빠진 로맨스〉에서 이마에 메모를 붙인 채 침대 옆에 앉은 자영의 장면이에요",
+    "src": "assets/gallery-nothing-serious-2021-1.jpg"
+   },
+   {
+    "caption": "영화 〈연애 빠진 로맨스〉에서 놀이공원에서 장난스러운 머리띠를 쓰고 웃는 자영과 우리의 장면이에요",
+    "src": "assets/gallery-nothing-serious-2021-2.jpg"
+   },
+   {
+    "caption": "영화 〈연애 빠진 로맨스〉에서 밤거리에 홀로 서서 생각에 잠긴 자영의 장면이에요",
+    "src": "assets/gallery-nothing-serious-2021-3.jpg"
+   }
+  ]
+ },
+ "phantom-2023": {
+  "gallery": [
+   {
+    "caption": "영화 〈유령〉에서 총을 겨누며 긴장감 넘치는 대치를 벌이는 박차경의 장면이에요",
+    "src": "assets/gallery-phantom-2023-1.jpg"
+   },
+   {
+    "caption": "영화 〈유령〉에서 침실에 마주 앉아 팽팽한 대화를 나누는 장면이에요",
+    "src": "assets/gallery-phantom-2023-2.jpg"
+   },
+   {
+    "caption": "영화 〈유령〉에서 인파 속을 헤치며 걸어가는 박차경의 장면이에요",
+    "src": "assets/gallery-phantom-2023-3.jpg"
+   }
+  ]
+ },
+ "dancing-queen-2012": {
+  "gallery": [
+   {
+    "caption": "영화 〈댄싱퀸〉에서 반짝이는 무대 의상을 입고 춤추는 정화의 장면이에요",
+    "src": "assets/gallery-dancing-queen-2012-1.jpg"
+   },
+   {
+    "caption": "영화 〈댄싱퀸〉에서 연습실에서 걸그룹 멤버들과 춤을 맞춰보는 정화의 장면이에요",
+    "src": "assets/gallery-dancing-queen-2012-2.jpg"
+   },
+   {
+    "caption": "영화 〈댄싱퀸〉에서 앞치마를 두르고 주방에서 함께 일하는 정화와 정민의 장면이에요",
+    "src": "assets/gallery-dancing-queen-2012-3.jpg"
+   }
+  ]
+ },
+ "detective-k-2011": {
+  "gallery": [
+   {
+    "caption": "영화 〈조선명탐정: 각시투구꽃의 비밀〉에서 나란히 앉아 사건을 궁리하는 김민과 서필의 장면이에요",
+    "src": "assets/gallery-detective-k-2011-1.jpg"
+   },
+   {
+    "caption": "영화 〈조선명탐정: 각시투구꽃의 비밀〉에서 저잣거리를 달려가는 김민과 서필의 장면이에요",
+    "src": "assets/gallery-detective-k-2011-2.jpg"
+   },
+   {
+    "caption": "영화 〈조선명탐정: 각시투구꽃의 비밀〉에서 숲속에서 단서를 적은 종이를 살펴보는 장면이에요",
+    "src": "assets/gallery-detective-k-2011-3.jpg"
+   }
+  ]
+ },
+ "harmony-2010": {
+  "gallery": [
+   {
+    "caption": "영화 〈하모니〉에서 돌잔치 상 앞에 모여 앉은 정혜와 동료들의 장면이에요",
+    "src": "assets/gallery-harmony-2010-1.jpg"
+   },
+   {
+    "caption": "영화 〈하모니〉에서 아기를 안고 박수를 치며 환하게 웃는 정혜의 장면이에요",
+    "src": "assets/gallery-harmony-2010-2.jpg"
+   },
+   {
+    "caption": "영화 〈하모니〉에서 악보를 들고 합창단과 함께 노래하는 정혜의 장면이에요",
+    "src": "assets/gallery-harmony-2010-3.jpg"
+   }
+  ]
+ },
+ "hwayi-2013": {
+  "gallery": [
+   {
+    "caption": "영화 〈화이: 괴물을 삼킨 아이〉에서 소파에 앉아 골똘히 생각하는 석태의 장면이에요",
+    "src": "assets/gallery-hwayi-2013-1.jpg"
+   },
+   {
+    "caption": "영화 〈화이: 괴물을 삼킨 아이〉에서 교복을 입고 사진을 들여다보는 화이의 장면이에요",
+    "src": "assets/gallery-hwayi-2013-2.jpg"
+   },
+   {
+    "caption": "영화 〈화이: 괴물을 삼킨 아이〉에서 나란히 서서 굳은 표정을 짓는 화이와 석태의 장면이에요",
+    "src": "assets/gallery-hwayi-2013-3.jpg"
+   }
+  ]
+ },
+ "pirates-last-royal-treasure-2022": {
+  "gallery": [
+   {
+    "caption": "산길에서 무치가 하늘을 가리키고, 해랑이 검을 찬 채 앞을 응시해요",
+    "src": "assets/gallery-pirates-last-royal-treasure-2022-1.jpg"
+   },
+   {
+    "caption": "바위틈에 몸을 숨긴 막이가 놀란 얼굴로 밖을 살펴요",
+    "src": "assets/gallery-pirates-last-royal-treasure-2022-2.jpg"
+   },
+   {
+    "caption": "돛줄이 얽힌 배 위에서 무치가 웃으며 몸을 낮춰요",
+    "src": "assets/gallery-pirates-last-royal-treasure-2022-3.jpg"
+   }
+  ]
+ },
+ "the-witch-part-2-2022": {
+  "gallery": [
+   {
+    "caption": "피 묻은 후드를 입은 소녀가 어둠 속에서 상대를 붙잡아요",
+    "src": "assets/gallery-the-witch-part-2-2022-1.jpg"
+   },
+   {
+    "caption": "집 안에서 경희가 소녀를 마주 보고 미소 지어요",
+    "src": "assets/gallery-the-witch-part-2-2022-2.jpg"
+   },
+   {
+    "caption": "피 묻은 얼굴의 소녀가 밤숲에서 한쪽을 응시해요",
+    "src": "assets/gallery-the-witch-part-2-2022-3.jpg"
+   }
+  ]
+ },
+ "seoul-vibe-2022": {
+  "gallery": [
+   {
+    "caption": "안경을 쓴 동욱이 운전석에서 정면을 응시해요",
+    "src": "assets/gallery-seoul-vibe-2022-1.jpg"
+   },
+   {
+    "caption": "빨간 차 창밖으로 몸을 내민 동욱이 옆 차를 노려봐요",
+    "src": "assets/gallery-seoul-vibe-2022-2.jpg"
+   },
+   {
+    "caption": "정비소 앞에 모인 상계동 슈프림팀이 검은 차를 바라봐요",
+    "src": "assets/gallery-seoul-vibe-2022-3.jpg"
+   }
+  ]
+ },
+ "my-name-is-loh-kiwan-2024": {
+  "gallery": [
+   {
+    "caption": "비행기 좌석 사이에서 기완이 낯선 땅으로 향하는 길에 앉아 있어요",
+    "src": "assets/gallery-my-name-is-loh-kiwan-2024-1.jpg"
+   },
+   {
+    "caption": "창구 너머에서 마리가 걱정스러운 얼굴로 바라봐요",
+    "src": "assets/gallery-my-name-is-loh-kiwan-2024-2.jpg"
+   },
+   {
+    "caption": "정장을 입은 기완이 법정 증언대에 서 있어요",
+    "src": "assets/gallery-my-name-is-loh-kiwan-2024-3.jpg"
+   }
+  ]
+ },
+ "hopeless-2023": {
+  "gallery": [
+   {
+    "caption": "얼굴에 상처를 입은 연규와 치건이 마주 앉아 대치해요",
+    "src": "assets/gallery-hopeless-2023-1.jpg"
+   },
+   {
+    "caption": "바닥에 쓰러진 연규의 얼굴을 운동화가 짓눌러요",
+    "src": "assets/gallery-hopeless-2023-2.jpg"
+   },
+   {
+    "caption": "상처 난 얼굴의 치건이 차갑게 아래를 응시해요",
+    "src": "assets/gallery-hopeless-2023-3.jpg"
+   }
+  ]
+ },
+ "confession-2022": {
+  "gallery": [
+   {
+    "caption": "책상에 앉은 양신애 변호사가 맞은편을 바라봐요",
+    "src": "assets/gallery-confession-2022-1.jpg"
+   },
+   {
+    "caption": "장작이 쌓인 별장 거실에서 양신애가 유민호를 마주해요",
+    "src": "assets/gallery-confession-2022-2.jpg"
+   },
+   {
+    "caption": "기자들에게 둘러싸인 유민호가 굳은 얼굴로 서 있어요",
+    "src": "assets/gallery-confession-2022-3.jpg"
+   }
+  ]
+ },
+ "il-mare-2000": {
+  "gallery": [
+   {
+    "caption": "파란 하늘 아래 우편함 곁에 앉은 은주의 모습이에요.",
+    "src": "assets/gallery-il-mare-2000-1.jpg"
+   },
+   {
+    "caption": "우편함 앞에서 편지 봉투를 들여다보는 은주예요.",
+    "src": "assets/gallery-il-mare-2000-2.jpg"
+   },
+   {
+    "caption": "노을 진 하늘을 배경으로 뒤돌아보는 은주의 표정이에요.",
+    "src": "assets/gallery-il-mare-2000-3.jpg"
+   }
+  ]
+ },
+ "public-enemy-2002": {
+  "gallery": [
+   {
+    "caption": "취조실에서 수갑 찬 용의자에게 담배를 건네는 강철중이에요.",
+    "src": "assets/gallery-public-enemy-2002-1.jpg"
+   },
+   {
+    "caption": "빗속에서 젖은 얼굴로 응시하는 강철중의 모습이에요.",
+    "src": "assets/gallery-public-enemy-2002-2.jpg"
+   },
+   {
+    "caption": "얼굴에 상처를 입은 채 조규환과 마주한 강철중이에요.",
+    "src": "assets/gallery-public-enemy-2002-3.jpg"
+   }
+  ]
+ },
+ "big-swindle-2004": {
+  "gallery": [
+   {
+    "caption": "장갑을 낀 채 놀란 표정으로 몸을 기울이는 장면이에요.",
+    "src": "assets/gallery-big-swindle-2004-1.jpg"
+   },
+   {
+    "caption": "담배를 들고 책을 읽으며 생각에 잠긴 모습이에요.",
+    "src": "assets/gallery-big-swindle-2004-2.jpg"
+   },
+   {
+    "caption": "지도 위에 모형 자동차를 놓고 작전을 짜는 장면이에요.",
+    "src": "assets/gallery-big-swindle-2004-3.jpg"
+   }
+  ]
+ },
+ "crying-fist-2005": {
+  "gallery": [
+   {
+    "caption": "링 위에서 상처 입은 아버지를 돌보는 아들의 모습이에요.",
+    "src": "assets/gallery-crying-fist-2005-1.jpg"
+   },
+   {
+    "caption": "옥상에서 샌드백을 치며 훈련하는 강태식이에요.",
+    "src": "assets/gallery-crying-fist-2005-2.jpg"
+   },
+   {
+    "caption": "링 위에서 마주 서서 대결하는 두 복서의 모습이에요.",
+    "src": "assets/gallery-crying-fist-2005-3.jpg"
+   }
+  ]
+ },
+ "killing-romance-2023": {
+  "gallery": [
+   {
+    "caption": "주황색 모자를 맞춰 쓴 조나단과 여래의 모습이에요.",
+    "src": "assets/gallery-killing-romance-2023-1.jpg"
+   },
+   {
+    "caption": "붉은 드레스를 입고 창가에 선 여래예요.",
+    "src": "assets/gallery-killing-romance-2023-2.jpg"
+   },
+   {
+    "caption": "반짝이는 의상으로 광선총을 겨누는 톱스타 시절 여래예요.",
+    "src": "assets/gallery-killing-romance-2023-3.jpg"
+   }
+  ]
+ },
+ "remember-2022": {
+  "gallery": [
+   {
+    "caption": "빨간 차 안에서 마주 보며 이야기하는 필주와 인규예요.",
+    "src": "assets/gallery-remember-2022-1.jpg"
+   },
+   {
+    "caption": "멱살을 잡힌 채 상대와 대치하는 필주의 모습이에요.",
+    "src": "assets/gallery-remember-2022-2.jpg"
+   },
+   {
+    "caption": "밤 강변 벤치에 앉아 이야기를 나누는 필주와 인규예요.",
+    "src": "assets/gallery-remember-2022-3.jpg"
+   }
+  ]
+ },
+ "innocent-witness-2019": {
+  "gallery": [
+   {
+    "caption": "나무를 사이에 두고 마주 선 순호와 지우예요.",
+    "src": "assets/gallery-innocent-witness-2019-1.jpg"
+   },
+   {
+    "caption": "교문 앞에서 지우와 이야기를 나누는 순호예요.",
+    "src": "assets/gallery-innocent-witness-2019-2.jpg"
+   },
+   {
+    "caption": "야외 테이블에서 함께 컵라면을 먹는 장면이에요.",
+    "src": "assets/gallery-innocent-witness-2019-3.jpg"
+   }
+  ]
+ },
+ "anarchist-from-colony-2017": {
+  "gallery": [
+   {
+    "caption": "붙잡힌 채 위를 올려다보는 박열의 모습이에요.",
+    "src": "assets/gallery-anarchist-from-colony-2017-1.jpg"
+   },
+   {
+    "caption": "법정에 나란히 앉은 박열과 후미코예요.",
+    "src": "assets/gallery-anarchist-from-colony-2017-2.jpg"
+   },
+   {
+    "caption": "감방 창살 너머에 모인 동지들의 모습이에요.",
+    "src": "assets/gallery-anarchist-from-colony-2017-3.jpg"
+   }
+  ]
+ },
+ "moss-2010": {
+  "gallery": [
+   {
+    "caption": "목조 실내에서 마주 선 두 남자의 대치예요.",
+    "src": "assets/gallery-moss-2010-1.jpg"
+   },
+   {
+    "caption": "밤, 목조 건물 앞에 선 두 남자예요.",
+    "src": "assets/gallery-moss-2010-2.jpg"
+   },
+   {
+    "caption": "어두운 실내에 나란히 앉은 남녀의 모습이에요.",
+    "src": "assets/gallery-moss-2010-3.jpg"
+   }
+  ]
+ },
+ "miss-baek-2018": {
+  "gallery": [
+   {
+    "caption": "식당 테이블에 앉아 먼 곳을 보는 상아예요.",
+    "src": "assets/gallery-miss-baek-2018-1.jpg"
+   },
+   {
+    "caption": "창가 빛을 받으며 정면을 응시하는 상아예요.",
+    "src": "assets/gallery-miss-baek-2018-2.jpg"
+   },
+   {
+    "caption": "작업장 한켠에 쭈그려 앉은 상아의 모습이에요.",
+    "src": "assets/gallery-miss-baek-2018-3.jpg"
+   }
+  ]
+ },
+ "moonlit-winter-2019": {
+  "gallery": [
+   {
+    "caption": "눈밭에 쭈그려 앉아 미소 짓는 윤희예요.",
+    "src": "assets/gallery-moonlit-winter-2019-1.jpg"
+   },
+   {
+    "caption": "밤 다리 위에서 불빛을 바라보는 윤희예요.",
+    "src": "assets/gallery-moonlit-winter-2019-2.jpg"
+   },
+   {
+    "caption": "카페 창가에서 마주 앉아 이야기하는 두 사람이에요.",
+    "src": "assets/gallery-moonlit-winter-2019-3.jpg"
+   }
+  ]
+ },
+ "the-merciless-2017": {
+  "gallery": [
+   {
+    "caption": "빨간 컨버터블 곁에서 마주 선 재호와 현수예요.",
+    "src": "assets/gallery-the-merciless-2017-1.jpg"
+   },
+   {
+    "caption": "차 안에 나란히 앉은 현수와 재호예요.",
+    "src": "assets/gallery-the-merciless-2017-2.jpg"
+   },
+   {
+    "caption": "테이블을 사이에 두고 마주 앉은 두 남자예요.",
+    "src": "assets/gallery-the-merciless-2017-3.jpg"
+   }
+  ]
+ },
+ "love-and-leashes-2022": {
+  "gallery": []
+ },
+ "men-of-plastic-2022": {
+  "gallery": []
+ },
+ "the-devils-deal-2023": {
+  "gallery": []
+ },
+ "target-2023": {
+  "gallery": []
+ },
+ "its-okay-2025": {
+  "gallery": []
+ },
+ "dead-man-2024": {
+  "gallery": []
+ },
+ "smoke-2018-dcf2": {
+  "gallery": []
+ },
+ "black-mary-poppins-2013-ihaerang": {
+  "gallery": []
+ },
+ "pungwolju-2012-culturespace-nu": {
+  "gallery": []
+ },
+ "thrill-me-2014-uniplex2": {
+  "gallery": []
+ },
+ "praise-of-death-2015-dcf1": {
+  "gallery": []
+ },
+ "mama-dont-cry-2015-petitzel": {
+  "gallery": []
+ },
+ "spirited-away-stage-2026": {
+  "gallery": []
+ },
+ "lempicka-2026": {
+  "gallery": []
+ },
+ "pureun-kkot-2026": {
+  "gallery": []
+ },
+ "socrates-paradox-2026": {
+  "gallery": []
+ },
+ "threepenny-opera-2026": {
+  "gallery": []
+ },
+ "the-way-home-2002": {
+  "gallery": []
+ },
+ "failan-2001": {
+  "gallery": []
+ },
+ "gas-station-1999": {
+  "gallery": []
+ },
+ "hitman-agent-jun-2020": {
+  "gallery": []
+ },
+ "honest-candidate-2020": {
+  "gallery": []
+ },
+ "okay-madam-2020": {
+  "gallery": []
+ },
+ "the-flu-2013": {
+  "gallery": []
+ },
+ "cats-2008": {
+  "gallery": []
+ },
+ "goddess-is-watching-2015-uniplex1": {
+  "gallery": []
+ },
+ "haemongga-2025": {
+  "gallery": []
+ },
+ "lee-seondong-clean-center-2019": {
+  "gallery": []
+ },
+ "man-in-hanbok-2025": {
+  "gallery": []
+ },
+ "spring-awakening-2011-doosan": {
+  "gallery": []
+ },
+ "as-if-seeing-a-flower-2027": {
+  "gallery": []
+ },
+ "black-mary-poppins-2012-artone1": {
+  "gallery": []
+ },
+ "model-students-2013-jiyu": {
+  "gallery": []
+ },
+ "numero-deux-2026": {
+  "gallery": []
+ },
+ "thrill-me-2007-artsyard1": {
+  "gallery": []
+ },
+ "wbb-2026": {
+  "gallery": []
+ },
+ "oppenheimer-2023": {
+  "gallery": []
+ },
+ "inside-out-2-2024": {
+  "gallery": []
+ },
+ "anora-2024": {
+  "gallery": []
+ },
+ "the-substance-2024": {
+  "gallery": []
+ },
+ "joker-2019": {
+  "gallery": []
+ },
+ "bohemian-rhapsody-2018": {
+  "gallery": []
+ },
+ "believer-2-2023": {
+  "gallery": []
+ },
+ "our-season-2023": {
+  "gallery": []
+ },
+ "coco-2017": {
+  "gallery": []
+ },
+ "the-greatest-showman-2017": {
+  "gallery": []
+ },
+ "begin-again-2013": {
+  "gallery": []
+ },
+ "a-man-of-reason-2023": {
+  "gallery": []
+ },
+ "bleak-night-2011": {
+  "gallery": []
+ },
+ "crazy-romance-2019": {
+  "gallery": []
+ },
+ "microhabitat-2018": {
+  "gallery": []
+ },
+ "tazza-the-hidden-card-2014": {
+  "gallery": []
+ },
+ "the-negotiation-2018": {
+  "gallery": []
+ },
+ "the-tiger-2015": {
+  "gallery": []
+ },
+ "door-lock-2018": {
+  "gallery": []
+ },
+ "fabricated-city-2017": {
+  "gallery": []
+ },
+ "golden-slumber-2018": {
+  "gallery": []
+ },
+ "hope-2013": {
+  "gallery": []
+ },
+ "illang-2018": {
+  "gallery": []
+ },
+ "memoir-of-a-murderer-2017": {
+  "gallery": []
+ },
+ "shawshank-redemption-1994": {
+  "gallery": []
+ },
+ "forrest-gump-1994": {
+  "gallery": []
+ },
+ "cinema-paradiso-1988": {
+  "gallery": []
+ },
+ "avatar-2009": {
+  "gallery": []
+ },
+ "avengers-2012": {
+  "gallery": []
+ },
+ "harry-potter-sorcerers-stone-2001": {
+  "gallery": []
+ },
+ "the-matrix-1999": {
+  "gallery": []
+ },
+ "the-dark-knight-2008": {
+  "gallery": []
+ },
+ "gladiator-2000": {
+  "gallery": []
+ },
+ "perfect-game-2011": {
+  "gallery": []
+ },
+ "miss-and-mrs-cops-2019": {
+  "gallery": []
+ },
+ "as-one-2012": {
+  "gallery": []
+ },
+ "hard-hit-2021": {
+  "gallery": []
+ },
+ "the-policemans-lineage-2022": {
+  "gallery": []
+ },
+ "yaksha-2022": {
+  "gallery": []
+ },
+ "decibel-2022": {
+  "gallery": []
+ },
+ "anchor-2022": {
+  "gallery": []
+ },
+ "carter-2022": {
+  "gallery": []
+ },
+ "seobok-2021": {
+  "gallery": []
+ },
+ "on-the-line-2021": {
+  "gallery": []
+ },
+ "night-in-paradise-2021": {
+  "gallery": []
+ },
+ "perhaps-love-2021": {
+  "gallery": []
+ },
+ "happy-new-year-2021": {
+  "gallery": []
+ },
+ "in-our-prime-2022": {
+  "gallery": []
+ },
+ "show-must-go-on-2007": {
+  "gallery": []
+ },
+ "beat-1997": {
+  "gallery": []
+ },
+ "promise-1998": {
+  "gallery": []
+ },
+ "foul-king-2000": {
+  "gallery": []
+ },
+ "dharma-2001": {
+  "gallery": []
+ },
+ "frozen-flower-2008": {
+  "gallery": []
+ },
+ "chihwaseon-2002": {
+  "gallery": []
+ },
+ "untold-scandal-2003": {
+  "gallery": []
+ },
+ "sunflower-2006": {
+  "gallery": []
+ },
+ "le-grand-chef-2007": {
+  "gallery": []
+ },
+ "pieta-2012": {
+  "gallery": []
+ },
+ "forever-moment-2008": {
+  "gallery": []
+ },
+ "gingko-bed-1996": {
+  "gallery": []
+ },
+ "letter-1997": {
+  "gallery": []
+ },
+ "kick-moon-2001": {
+  "gallery": []
+ },
+ "cest-si-bon-2015": {
+  "gallery": []
+ },
+ "quick-2011": {
+  "gallery": []
+ },
+ "white-night-2009": {
+  "gallery": []
+ },
+ "whispering-corridors-1998": {
+  "gallery": []
+ },
+ "the-quiet-family-1998": {
+  "gallery": []
+ },
+ "barking-dogs-never-bite-2000": {
+  "gallery": []
+ },
+ "spring-summer-fall-winter-and-spring-2003": {
+  "gallery": []
+ },
+ "you-are-my-sunshine-2005": {
+  "gallery": []
+ },
+ "hwangsanbeol-2003": {
+  "gallery": []
+ },
+ "hanbando-2006": {
+  "gallery": []
+ },
+ "blood-rain-2005": {
+  "gallery": []
+ },
+ "northern-limit-line-2015": {
+  "gallery": []
+ },
+ "confession-of-murder-2012": {
+  "gallery": []
+ },
+ "pandora-2016": {
+  "gallery": []
+ },
+ "psychokinesis-2018": {
+  "gallery": []
+ },
+ "honest-candidate-2-2022": {
+  "gallery": []
+ },
+ "project-wolf-hunting-2022": {
+  "gallery": []
+ },
+ "gentleman-2022": {
+  "gallery": []
+ },
+ "time-to-hunt-2020": {
+  "gallery": []
+ },
+ "deranged-2012": {
+  "gallery": []
+ },
+ "han-gong-ju-2014": {
+  "gallery": []
+ },
+ "the-suspect-2013": {
+  "gallery": []
+ },
+ "the-divine-fury-2019": {
+  "gallery": []
+ },
+ "my-paparotti-2013": {
+  "gallery": []
+ },
+ "love-911-2012": {
+  "gallery": []
+ },
+ "another-child-2019": {
+  "gallery": []
+ },
+ "the-neighbors-2012": {
+  "gallery": []
+ },
+ "the-prison-2017": {
+  "gallery": []
+ },
+ "hide-and-seek-2013": {
+  "gallery": []
+ },
+ "cart-2014": {
+  "gallery": []
+ },
+ "rampant-2018": {
+  "gallery": []
+ },
+ "the-swindlers-2017": {
+  "gallery": []
+ },
+ "fengshui-2018": {
+  "gallery": []
+ },
+ "a-birth-2022": {
+  "gallery": []
+ },
+ "woongnami-2023": {
+  "gallery": []
+ },
+ "secret-horny-diaries-2025": {
+  "gallery": []
+ },
+ "gangneung-2021": {
+  "gallery": []
+ },
+ "seoul-ghost-story-2022": {
+  "gallery": []
+ },
+ "comeback-home-2022": {
+  "gallery": []
  }
 };
