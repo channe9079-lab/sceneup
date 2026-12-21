@@ -507,12 +507,19 @@
     var bottom = document.createElement('div');
     bottom.setAttribute('style', 'padding:10px 20px 0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:16px');
     var dots = document.createElement('div');
-    dots.setAttribute('style', 'display:flex;gap:7px;align-items:center');
+    dots.setAttribute('style', 'display:flex;gap:0;align-items:center');
     var dotEls = slides.map(function (_, i) {
       var dot = document.createElement('button');
       dot.type = 'button';
       dot.setAttribute('aria-label', (i + 1) + '번째 소개로 이동');
-      dot.setAttribute('style', 'border:0;padding:0;cursor:pointer;height:8px;border-radius:999px;background:rgba(255,255,255,.32);transition:all .3s ease');
+      // 버튼 크기는 고정하고 안쪽 알약만 가로로 늘립니다. 예전에는
+      // 너비(8px→24px)를 직접 애니메이션해 옆 점들이 레이아웃으로
+      // 밀렸고, 눌리는 영역도 8px 높이뿐이었습니다. 히어로 점과
+      // 같은 방식으로 transform만 움직이고 영역은 16×24px로 넓힙니다.
+      dot.setAttribute('style', 'border:0;padding:0;cursor:pointer;width:16px;height:24px;background:transparent;display:flex;align-items:center;justify-content:center');
+      var pill = document.createElement('span');
+      pill.setAttribute('style', 'display:block;width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.32);transition:' + (reduced ? 'none' : 'transform .45s cubic-bezier(.22,1,.36,1),background-color .35s ease'));
+      dot.appendChild(pill);
       dot.addEventListener('click', function () { goTo(i); });
       dots.appendChild(dot);
       return dot;
@@ -543,8 +550,9 @@
     function paint() {
       track.style.transform = 'translateX(' + (-index * 100) + '%)';
       dotEls.forEach(function (dot, i) {
-        dot.style.width = i === index ? '24px' : '8px';
-        dot.style.background = i === index ? '#a78bfa' : 'rgba(255,255,255,.32)';
+        var pill = dot.firstChild;
+        pill.style.transform = i === index ? 'scaleX(3)' : 'scaleX(1)';
+        pill.style.background = i === index ? '#a78bfa' : 'rgba(255,255,255,.32)';
       });
       prevBtn.style.visibility = index === 0 ? 'hidden' : 'visible';
       nextBtn.textContent = index === slides.length - 1 ? '씬업 시작하기' : '다음';
