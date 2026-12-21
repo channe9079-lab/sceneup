@@ -6786,3 +6786,480 @@ label,summary{
    그대로 둡니다(maximum-scale은 건드리지 않음).
    ============================================================ */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* ============================================================
+   길게 누르기 팝업 마감 확장 (2026-12-20)
+   2026-12-17 마감은 사진·버튼·작품 카드·배우 스트립·메뉴
+   링크에만 걸려 있어, 장르 타일·오늘의 작품·배우 셀·
+   커뮤니티 카드·취향/AI 결과 카드처럼 눌리는 나머지
+   카드들은 아이폰·아이패드에서 길게 누르면 링크 미리보기·
+   복사 팝업이 떠 가로 줄을 끌거나 카드를 누르려던 흐름이
+   끊길 수 있었습니다. 탭 표시 마감에서 확인한 눌리는
+   카드 목록과 같은 범위로 넓히되, 본문 글자를 길게 눌러
+   복사하는 동작과 마우스 화면은 기존 그대로 둡니다.
+   ============================================================ */
+@media (pointer:coarse){
+  .genre-tile,.today-item,.actor-cell,.taste-work,.taste-actor,
+  .ai-result-card,.ai-similar-card,.ai-actor-card,
+  .community-card,.notice-item,.notif-panel-item,
+  .actor-gallery-item,.story-pick,.passport-stamp,.passport-book,
+  .boarding-ticket,.work-item-link,.cast-picker-item,
+  .work-picker-item,.notif-picker-item,.actor-claim-card,
+  summary{
+    -webkit-touch-callout:none}
+}
+
+/* ============================================================
+   남은 순간 호버 마감 (2026-12-20)
+   지난 마감에서 공고·알림·메뉴·선택 카드 호버를 부드럽게
+   이었는데, 검색·모달 닫기 버튼(투명도), 상세 뒤로가기와
+   AI 패널 닫기(글자색), 작품 선택 항목(배경), 커뮤니티
+   태그(테두리·글자색)는 전환이 없어 마우스를 올리는 순간
+   색이 한 번에 툭 바뀌었습니다. 주변 버튼·카드와 같은
+   곡선으로 바뀌는 속성만 잇고, 움직임은 새로 만들지
+   않습니다. 모션 줄이기 설정에서는 전역 규칙이 그대로
+   적용됩니다.
+   ============================================================ */
+.close-btn{transition:opacity .25s var(--ease-soft,ease)}
+.detail-back,#aiPanelClose{
+  transition:color .25s var(--ease-soft,ease)}
+.work-picker-item{
+  transition:background .25s var(--ease-soft,ease)}
+.community-tag{
+  transition:border-color .25s var(--ease-soft,ease),
+    color .25s var(--ease-soft,ease)}
+
+/* ============================================================
+   잠긴 입력·버튼 투명도 전환 마감 (2026-12-20)
+   잠긴(disabled) 버튼·입력 칸은 투명도가 옅어져 누를 수
+   없음을 알리는데, 투명도가 전환 목록에 있는 것은 .btn
+   등 일부뿐이었습니다. 인증번호·비밀번호 재설정처럼 입력
+   칸이 잠겼다 풀리는 화면과 칩·아이콘 버튼·화살표·탭
+   버튼은 옅어짐이 한 번에 툭 바뀌어, 주변의 부드러운
+   전환과 따로 놀았습니다. 각 요소의 기존 전환 목록은
+   그대로 두고 투명도만 같은 곡선으로 덧붙입니다.
+   후원 금액 칩은 전환 자체가 없어 선택 배경까지 함께
+   잇습니다. 모션 줄이기 설정에서는 전역 규칙이 그대로
+   적용됩니다.
+   ============================================================ */
+input,select,textarea{
+  transition:border-color .3s var(--ease-soft),
+    background .3s var(--ease-soft),
+    opacity .25s var(--ease-soft)}
+.field{
+  transition:border-color .25s,background .25s,
+    opacity .25s var(--ease-soft)}
+.chip{
+  transition:background .3s var(--ease-soft),
+    color .3s var(--ease-soft),
+    border-color .3s var(--ease-soft),
+    transform .35s var(--ease-out),
+    opacity .25s var(--ease-soft)}
+.icon-btn{
+  transition:background .3s var(--ease-soft),
+    transform .3s var(--ease-out),
+    opacity .25s var(--ease-soft)}
+.hero-arrow{
+  transition:background .3s var(--ease-soft),
+    transform .4s var(--ease-out),
+    opacity .25s var(--ease-soft)}
+.lightbox-nav{
+  transition:background .2s,transform .2s,
+    opacity .25s var(--ease-soft)}
+.nav-arrow{
+  transition:background .3s var(--ease-soft),
+    transform .35s var(--ease-out),
+    opacity .25s var(--ease-soft)}
+.community-tabs button{
+  transition:transform .2s,background-color .2s,color .2s,
+    border-color .2s,opacity .25s var(--ease-soft)}
+.keyword-list button,.genre-sub-filter button{
+  transition:transform .15s,background-color .15s,color .15s,
+    border-color .15s,opacity .25s var(--ease-soft)}
+.ai-follow-chips button{
+  transition:background .2s,transform .2s,
+    opacity .25s var(--ease-soft)}
+.donation-amount-chip{
+  transition:background .25s var(--ease-soft),
+    border-color .25s var(--ease-soft),
+    color .25s var(--ease-soft),
+    opacity .25s var(--ease-soft)}
+.community-tag{
+  transition:border-color .25s var(--ease-soft,ease),
+    color .25s var(--ease-soft,ease),
+    opacity .25s var(--ease-soft)}
+.genre-row-more{
+  transition:color .2s,opacity .25s var(--ease-soft)}
+
+/* ============================================================
+   선택·단계 표시 전환 마감 (2026-12-20)
+   호버·잠금 전환은 지난 마감들로 이어졌는데, 선택 상태가
+   바뀌는 자리 몇 곳은 아직 한 번에 툭 바뀌었습니다.
+   커뮤니티 정렬 버튼은 전환 자체가 없어 선택 배경·글자색이
+   순간 바뀌었고, 가입 단계 이름은 위 진행 막대만 부드럽게
+   차오르고 이름 색은 순간 바뀌었으며, 스토리 선택의 체크
+   동그라미와 배우 선택 이름, 마이페이지 메뉴 글자색,
+   장르 타일 선택 테두리도 같은 상태였습니다. 커뮤니티
+   태그는 눌림 축소(:active)가 있는데 전환 목록에 움직임이
+   빠져 있어 눌리고 풀리는 순간 크기가 툭 바뀌었습니다.
+   각 요소가 실제로 바뀌는 속성만 주변과 같은 속도로 잇고,
+   보이는 모습과 속도는 그대로 둡니다. 모션 줄이기 설정
+   에서는 전역 규칙이 그대로 적용됩니다.
+   ============================================================ */
+.community-sort button{
+  transition:background .25s var(--ease-soft),
+    color .25s var(--ease-soft)}
+.signup-steps li{transition:color .3s var(--ease-soft)}
+.story-pick i{
+  transition:background .15s,border-color .15s}
+.actor-cell .name{transition:color .25s var(--ease-soft)}
+.mypage-menu-item{
+  transition:background .25s var(--ease-soft,ease),
+    border-color .25s var(--ease-soft,ease),
+    color .25s var(--ease-soft,ease)}
+.genre-tile{
+  transition:transform .5s var(--ease),
+    border-color .3s var(--ease-soft)}
+.community-tag{
+  transition:border-color .25s var(--ease-soft,ease),
+    color .25s var(--ease-soft,ease),
+    opacity .25s var(--ease-soft),
+    transform .2s}
+
+/* ============================================================
+   체크·포커스 표시 전환 마감 (2026-12-20)
+   선택 상태 마감 뒤에도 체크 입력으로 바뀌는 자리 몇 곳은
+   한 번에 툭 바뀌었습니다. 배우 테마 칩과 커뮤니티 분류
+   칩은 선택 배경·테두리가 순간 바뀌었고, 배우 본인 확인
+   카드의 체크 동그라미도 같은 상태였으며, 알림 선택 항목은
+   배경만 부드럽고 안쪽 테두리 그림자는 순간 나타났습니다.
+   AI 입력 칸은 포커스 테두리가, 티켓 스토리 버튼은 호버
+   밝기가 전환 없이 바뀌었습니다. 실제로 바뀌는 속성만
+   주변과 같은 속도로 잇고 모습·속도는 그대로 둡니다.
+   모션 줄이기 설정에서는 전역 규칙이 그대로 적용됩니다.
+   ============================================================ */
+.actor-theme-chip span{
+  transition:border-color .25s var(--ease-soft,ease),
+    background .25s var(--ease-soft,ease)}
+.community-cat-option{
+  transition:background .25s var(--ease-soft,ease),
+    border-color .25s var(--ease-soft,ease),
+    color .25s var(--ease-soft,ease)}
+.actor-claim-check{
+  transition:background .2s var(--ease-soft,ease),
+    border-color .2s var(--ease-soft,ease),
+    color .2s var(--ease-soft,ease)}
+.notif-picker-item{
+  transition:background .25s var(--ease-soft,ease),
+    border-color .25s var(--ease-soft,ease),
+    box-shadow .25s var(--ease-soft,ease)}
+.ai-panel-form input{
+  transition:border-color .25s var(--ease-soft,ease)}
+.ticket-story-btn{
+  transition:filter .25s var(--ease-soft,ease),
+    opacity .25s var(--ease-soft,ease)}
+
+/* ============================================================
+   남은 카드 눌림 반응 마감 (2026-12-20)
+   작품·장르·커뮤니티 카드와 칩류는 누르는 순간 살짝
+   들어가는데, 출연 배우 카드·취향 작품·AI 결과·검색
+   결과·배우 갤러리·관람 티켓은 호버 떠오름만 있고
+   눌림 반응이 없어 터치에서는 화면이 열릴 때까지
+   먹통처럼 느껴졌습니다. 줄 형태 항목(오디션 다른
+   공고·커뮤니티 연결 작품·인기 검색어·마이페이지
+   메뉴·배우/작품 선택·스토리 선택)은 크기 대신 배경이
+   눌린 느낌을 주게 하고, 취향 배우는 움직임 전환을
+   더해 살짝 눌리게 합니다. 취소된 예매 티켓은 눌리지
+   않게 제외하고, 커뮤니티 글 속 링크는 다른 본문
+   링크와 같은 호버 색 전환을 더합니다. 모션 줄이기
+   설정에서는 눌림 축소를 끕니다.
+   ============================================================ */
+a.cast-card:active,button.cast-card:active,
+.taste-work:active,.ai-result-card:active,
+.result-item:active,.actor-gallery-item:active{
+  transform:scale(.982);transition-duration:.14s}
+.boarding-ticket[data-ticket-work]:active{
+  transform:scale(.992);transition-duration:.14s}
+.taste-actor{
+  transition:border-color .18s ease,background .18s ease,
+    transform .18s ease}
+.taste-actor:active{transform:scale(.97);transition-duration:.12s}
+.audition-other-card:active,.community-linked-card:active,
+.popular-slide:active,.mypage-menu-item:not(.active):active,
+.cast-picker-item:not(.selected):active,
+.work-picker-item:not(.active):active,
+.story-pick:not(.active):active{
+  background:rgba(255,255,255,.1);transition-duration:.1s}
+.community-post-body a{
+  transition:color .25s var(--ease-soft,ease)}
+@media (hover:hover){
+  .community-post-body a:hover{color:#fff}
+}
+@media (prefers-reduced-motion:reduce){
+  a.cast-card:active,button.cast-card:active,
+  .taste-work:active,.taste-actor:active,
+  .ai-result-card:active,.result-item:active,
+  .actor-gallery-item:active,
+  .boarding-ticket[data-ticket-work]:active{transform:none}
+}
+
+/* ============================================================
+   남은 작은 사진 페이드인 마감 (2026-12-20)
+   큰 카드 사진은 로딩이 끝나면 부드럽게 떠오르는데, 목록
+   썸네일·관람 티켓 포스터·취향 배우·캐스팅 선택·배우 본인
+   확인·관리자/제작사 작품·스토리/작품 선택의 작은 사진은
+   lazy 로딩이라 스크롤하거나 목록이 열릴 때 빈자리 위로
+   툭 나타났습니다. 같은 img-loaded 표시를 이용해 투명도만
+   같은 속도로 잇고, 바탕이 없던 자리는 옅은 회색 자리를
+   미리 깔아 로딩 전에도 사진 자리임이 보이게 합니다.
+   프로필·업로드 미리보기처럼 바로 보여야 하는 사진과
+   히어로·상세 대표 사진은 기존처럼 제외합니다. 모션
+   줄이기에서는 전환 없이 바로 보이고, 인쇄에서는 아직
+   안 뜬 사진도 그대로 찍힙니다.
+   ============================================================ */
+.list-item .thumb,img.ticket-poster,
+.ai-result-card img.ai-result-actor-img,.taste-actor img,
+.cast-picker-item img,.cast-selected-item img,
+.actor-claim-card img,.admin-work-card>img,
+.producer-show-item>img,.story-pick img,
+.work-picker-item img,.work-picker-selected img{
+  opacity:0;transition:opacity .5s var(--ease-soft,ease)}
+.list-item .thumb,.ai-result-card img.ai-result-actor-img,
+.taste-actor img,.cast-picker-item img,
+.cast-selected-item img,.actor-claim-card img{
+  background:rgba(255,255,255,.06)}
+.list-item .thumb.img-loaded,img.ticket-poster.img-loaded,
+.ai-result-card img.ai-result-actor-img.img-loaded,
+.taste-actor img.img-loaded,.cast-picker-item img.img-loaded,
+.cast-selected-item img.img-loaded,
+.actor-claim-card img.img-loaded,
+.admin-work-card>img.img-loaded,
+.producer-show-item>img.img-loaded,.story-pick img.img-loaded,
+.work-picker-item img.img-loaded,
+.work-picker-selected img.img-loaded{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .list-item .thumb,img.ticket-poster,
+  .ai-result-card img.ai-result-actor-img,.taste-actor img,
+  .cast-picker-item img,.cast-selected-item img,
+  .actor-claim-card img,.admin-work-card>img,
+  .producer-show-item>img,.story-pick img,
+  .work-picker-item img,.work-picker-selected img{
+    transition:none}
+}
+@media print{
+  .list-item .thumb,img.ticket-poster,
+  .ai-result-card img.ai-result-actor-img,.taste-actor img,
+  .cast-picker-item img,.cast-selected-item img,
+  .actor-claim-card img,.admin-work-card>img,
+  .producer-show-item>img,.story-pick img,
+  .work-picker-item img,.work-picker-selected img{opacity:1}
+}
+
+/* ============================================================
+   남은 내부 스크롤 체이닝 마감 (2026-12-21)
+   모달·AI 패널·알림 목록은 끝까지 스크롤해도 뒤 페이지가
+   따라 움직이지 않는데, 친구·그룹 채팅 메시지, 여권 뒷면,
+   약관 본문, 댓글 입력 칸은 끝에 닿으면 스크롤이 뒤
+   페이지로 넘어가 화면이 함께 밀렸습니다. 가로 줄 중에도
+   배우·추천 줄, 커뮤니티 분류 칩, 장르 연도·옆 목록,
+   구분 탭, 관리자 탭·표, 약관 표, 상단 메뉴는 끝에 닿으면
+   브라우저 뒤로 가기 제스처나 페이지 스크롤로 이어질 수
+   있었습니다. 같은 contain으로 안쪽 스크롤만 멈추게 하고,
+   모습·스크롤 방식은 그대로 둡니다.
+   ============================================================ */
+.social-chat-messages,.passport-face-back .passport-id,
+.terms-body,.comment-input{
+  overscroll-behavior:contain}
+.actor-strip,.recommend-strip,.community-chips,
+.genre-year,.genre-side,.segmented,.admin-tabs,
+.admin-table-wrap,.terms-table-wrap,
+.site-header .main-nav{
+  overscroll-behavior-x:contain}
+
+/* ============================================================
+   좁은 화면 패널 블러 마감 (2026-12-21)
+   고정 헤더와 오버레이는 좁은 화면에서 블러를 10px·6px로
+   줄여 두었는데, 상세 상단 바(14px)와 화면 높이만큼 미끄러져
+   들어오는 AI·알림 패널, 알림 배너(18px)는 좁은 화면에서도
+   데스크톱 반경 그대로였습니다. 패널이 움직이는 동안과
+   뒤 화면을 스크롤할 때마다 넓은 면적의 블러를 다시
+   계산해, 저사양 휴대폰에서 패널 등장과 스크롤이 함께
+   끊기기 쉬웠습니다. 좁은 화면에서만 반경을 헤더와 같은
+   결로 줄이고 배경을 살짝 진하게 해, 유리 느낌과 글자
+   읽힘은 그대로 두고 페인트 비용만 낮춥니다.
+   ============================================================ */
+@media(max-width:880px){
+  .detail-topbar{backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px)}
+  #aiPanel{background:rgba(22,20,30,.9);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px)}
+  .notif-panel{background:rgba(28,26,38,.94);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px)}
+  .notif-banner{background:rgba(38,36,48,.84);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px)}
+}
+
+/* ============================================================
+   남은 화살표·닫기 버튼 눌림 반응 마감 (2026-12-21)
+   카드·칩·아이콘 버튼은 누르는 순간 살짝 들어가는데,
+   장르 행 화살표와 라이트박스 화살표, AI 버튼은 호버
+   떠오름·확대만 있고 눌림 반응이 없어 터치에서는 화면이
+   넘어갈 때까지 먹통처럼 느껴졌습니다. 터치 호버를
+   되돌리는 규칙도 :not(:active)로 눌림 피드백을 살릴
+   준비만 돼 있고 실제 눌림 규칙이 빠져 있었습니다.
+   검색·모달·AI 패널 닫기 버튼도 투명도·글자색 전환만
+   있고 눌림이 없었으며, 모달 닫기는 전환 자체가 없어
+   호버도 한 번에 툭 바뀌었습니다. 가운데 정렬용
+   translateY는 그대로 둔 채 크기만 살짝 줄이고,
+   모달 닫기는 다른 닫기 버튼과 같은 투명도 결로 잇습니다.
+   모션 줄이기 설정에서는 눌림 축소를 끕니다.
+   ============================================================ */
+#aiFab:active{transform:scale(.94)}
+.lightbox-nav:active{transform:translateY(-50%) scale(.94)}
+@media(max-width:640px){
+  .lightbox-nav:active{transform:scale(.94)}
+}
+.genre-row-arrow{
+  transition:opacity .2s,background .2s,transform .2s}
+.genre-row-arrow:active{transform:translateY(-58%) scale(.94)}
+.close-btn,.modal-close,#aiPanelClose{
+  transition:opacity .25s var(--ease-soft,ease),
+    color .25s var(--ease-soft,ease),
+    transform .2s var(--ease-out,ease)}
+.modal-close{opacity:.85}
+.modal-close:hover{opacity:1}
+.close-btn:active,.modal-close:active,
+#aiPanelClose:active{transform:scale(.92)}
+@media (prefers-reduced-motion:reduce){
+  #aiFab:active,.close-btn:active,.modal-close:active,
+  #aiPanelClose:active{transform:none}
+  .lightbox-nav:active{transform:translateY(-50%)}
+  .genre-row-arrow:active{transform:translateY(-58%)}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:640px){
+  .lightbox-nav:active{transform:none}
+}
+
+/* ============================================================
+   히어로 서리 블러 마감 (2026-12-21)
+   히어로 배지와 히어로 위 고스트 버튼은 사진 위에 떠 있어
+   backdrop-filter 블러 12px가 걸려 있는데, 뒤 배경 사진은
+   9초 켄번즈 드리프트로 계속 움직이고 슬라이드 전환 때도
+   겹쳐 흐려집니다. 사진이 움직이는 내내 두 알약 뒤 그림을
+   매 프레임 다시 블러 계산해, 저사양 기기에서는 히어로
+   움직임이 미세하게 끊기기 쉬웠습니다. 반경을 8px로 줄이고
+   배경을 살짝 진하게 하면 서리 느낌과 글자 읽힘은 그대로
+   두고 프레임마다의 페인트 비용만 낮춥니다. 투명도 줄이기
+   설정에서는 고스트 버튼만 불투명하게 바뀌고 배지가 빠져
+   있어, 배지도 같은 방식으로 맞춥니다.
+   ============================================================ */
+.hero-badge{background:rgba(10,10,16,.42);
+  backdrop-filter:saturate(150%) blur(8px);
+  -webkit-backdrop-filter:saturate(150%) blur(8px)}
+.hero-actions .btn-ghost{background:rgba(255,255,255,.13);
+  backdrop-filter:saturate(150%) blur(8px);
+  -webkit-backdrop-filter:saturate(150%) blur(8px)}
+.hero-actions .btn-ghost:hover{background:rgba(255,255,255,.2)}
+@media (prefers-reduced-transparency:reduce){
+  .hero-badge{background:rgba(10,10,16,.82);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+/* ============================================================
+   소개 화면 글로우 블러 마감 (2026-12-21)
+   소개 히어로 위쪽 보라 글로우와 가치 카드 모서리 글로우는
+   단색 원을 filter:blur(72px·34px)로 번지게 한 것이라,
+   스크롤할 때마다 큰 면적의 블러를 다시 그렸고 가치 카드는
+   호버로 떠오르는 동안에도 매 프레임 블러를 다시 계산해
+   움직임이 미세하게 끊기기 쉬웠습니다. 같은 중심·같은 색의
+   방사형 그라데이션으로 바꾸면 번지는 모습은 그대로 두고
+   페인트 비용만 낮춥니다. 원 크기는 그라데이션이 닿는
+   범위만큼 넓히고 중심 자리는 기존과 같게 맞춥니다.
+   ============================================================ */
+.about-hero::after{width:560px;height:560px;top:-320px;
+  background:radial-gradient(circle,
+    rgba(162,89,230,.42) 0%,rgba(162,89,230,.26) 38%,
+    rgba(162,89,230,0) 72%);
+  filter:none}
+.about-value::after{width:260px;height:260px;
+  right:-131px;top:-131px;
+  background:radial-gradient(circle,
+    rgba(191,90,242,.24) 0%,rgba(191,90,242,.13) 42%,
+    rgba(191,90,242,0) 72%);
+  filter:none}
+
+/* ============================================================
+   숫자 자릿수 고정 마감 (2026-12-21)
+   통계·평점·가격·순위·날짜처럼 숫자만 모인 자리는 글꼴의
+   기본 숫자 폭이 자릿수마다 달라, 좋아요·댓글 수나
+   라이트박스 순서(1/12 → 10/12)가 바뀔 때 옆 글자가
+   미세하게 밀리고 표의 숫자 열도 오른쪽 끝이 들쭉날쭉
+   했습니다. 숫자 전용 자리에만 고정 폭 숫자를 써서 값이
+   바뀌어도 자리 너비가 그대로이게 하고, 본문 속 숫자는
+   기존 글꼴 결 그대로 둡니다.
+   ============================================================ */
+.about-stat strong,.profile-stat strong,
+.admin-stat-card strong,.ai-stat-grid strong,
+.rating,.detail-rating,.price,.price-table,
+.rank-badge,.popular-rank,.today-rank,
+.actor-count,.actor-gallery-count,.genre-row-count,
+.home-type-count,.community-counts,.comment-count,
+.community-form-count,.notif-panel-count,
+.notif-target-count,.panel-head .count,
+.lightbox-counter,.passport-stamp-date,
+.comment-date,.community-time,.notice-date,
+.inquiry-date,.donation-date,.donation-account-box strong,
+.admin-table,.terms-table-wrap table,.ad-table-wrap table{
+  font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   긴 사용자 글 줄바꿈 마감 (2026-12-21)
+   제목과 머리말 설명은 balance·pretty로 마지막 줄 홀로
+   남는 단어를 줄여 두었는데, 커뮤니티 글 본문·댓글·문의
+   본문·AI 답변·채팅 말풍선처럼 회원이 길게 쓰는 글은
+   기본 줄바꿈이라 마지막 줄에 한 단어만 덩그러니 남는
+   경우가 잦았습니다. 같은 pretty를 얹어 마지막 줄만
+   고르게 나누고, 줄 수·글자 크기·왼쪽 축은 그대로 둡니다.
+   ============================================================ */
+.community-post-body,.comment-body,.inquiry-body,
+.ai-msg,.social-msg{text-wrap:pretty}
+
+/* ============================================================
+   갤러리 줄 마우스 스냅 완화 마감 (2026-12-21)
+   배우 갤러리 줄과 작품 갤러리 줄은 카드 시작점에 반드시
+   맞춰 앉는 강제 스냅(mandatory)이라, 터치로 한 장씩
+   넘길 때는 또렷하지만 마우스 화면에서는 Shift+휠로
+   조금만 굴리거나 끌다 놓으면 반 장도 못 가 제자리로
+   되당겨져 중간 지점에서 멈춰 볼 수 없었습니다. 다른
+   가로 줄(배우·추천·장르)은 이미 가까운 자리에서만
+   앉는 proximity입니다. 마우스처럼 정밀한 포인터에서만
+   같은 방식으로 풀고, 터치 화면의 한 장씩 넘기는
+   감각과 화살표 이동은 그대로 둡니다.
+   ============================================================ */
+@media (hover:hover) and (pointer:fine){
+  .actor-gallery-strip,.work-gallery{
+    scroll-snap-type:x proximity}
+}
+
+/* ============================================================
+   좁은 화면 포스터·상세 히어로 블러 마감 (2026-12-21)
+   고정 헤더·오버레이·패널·히어로 배지는 좁은 화면에서
+   블러 반경을 줄여 두었는데, 작품 카드마다 포스터 뒤에
+   깔리는 블러 배경(16px)과 작품 상세 히어로 배경(22px)은
+   좁은 화면에서도 데스크톱 반경 그대로였습니다. 장르·홈
+   화면에서는 카드 수십 장의 블러를 스크롤할 때마다 다시
+   그리고, 상세 히어로는 화면 너비 전체 면적을 차지해
+   저사양 휴대폰에서 스크롤이 미세하게 끊기기 쉬웠습니다.
+   포스터 배경은 본체에 가려 양옆·위아래 여백에만 보이고
+   상세 히어로는 그라데이션과 투명도 아래라, 좁은 화면
+   에서만 반경을 줄여도 번지는 모습은 그대로 두고
+   프레임마다의 페인트 비용만 낮춥니다.
+   ============================================================ */
+@media(max-width:880px){
+  .poster img.poster-bg{
+    filter:blur(10px) saturate(1.25) brightness(.72)}
+  .detail-hero-bg{filter:blur(14px) saturate(1.2)}
+}
