@@ -97,29 +97,59 @@
   var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   var isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
 
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // 설치 안내는 스크롤 중인 화면 위에 떠 있어, 나타날 때와
+  // 사라질 때 모두 투명도·위치만으로 부드럽게 잇습니다.
+  // 배경이 거의 불투명해 뒤를 흐리는 블러는 빼고(스크롤마다
+  // 다시 계산되는 비용 절감), 닫기 버튼은 보이는 원(36px)은 그대로 두고
+  // 눌림 영역만 44px로 넓혀 손가락으로 짚기 쉽게 합니다. 모션 줄이기 설정에서는
+  // 지금처럼 바로 나타나고 바로 사라집니다.
+  function dismissButton(wrap) {
+    if (!wrap || wrap.dataset.leaving) return;
+    wrap.dataset.leaving = '1';
+    if (reducedMotion.matches) { wrap.remove(); return; }
+    wrap.style.opacity = '0';
+    wrap.style.transform = 'translateY(10px)';
+    wrap.style.pointerEvents = 'none';
+    setTimeout(function () { wrap.remove(); }, 280);
+  }
+  function removeButton() {
+    dismissButton(document.getElementById('sceneupInstallBtn'));
+  }
+
   function showButton(onClick) {
     if (!isMobileOrTablet()) return;
     if (document.getElementById('sceneupInstallBtn')) return;
     var wrap = document.createElement('div');
     wrap.id = 'sceneupInstallBtn';
-    wrap.setAttribute('style', 'position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9998;display:flex;align-items:center;gap:2px;background:rgba(20,16,34,.92);border:1px solid rgba(167,139,250,.55);border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(10px);font-family:inherit');
+    wrap.setAttribute('style', 'position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:9998;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 32px - env(safe-area-inset-left));box-sizing:border-box;background:rgba(20,16,34,.96);border:1px solid rgba(167,139,250,.55);border-radius:999px;padding:1px 1px 1px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:inherit' +
+      (reducedMotion.matches ? '' : ';opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1)'));
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.textContent = '씬업 앱 설치하기';
-    btn.setAttribute('style', 'background:none;border:0;color:#fff;font-size:14px;font-weight:700;cursor:pointer;padding:6px 4px;font-family:inherit');
+    btn.setAttribute('style', 'background:none;border:0;color:#fff;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;padding:8px 4px;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation');
     btn.addEventListener('click', onClick);
     var close = document.createElement('button');
     close.type = 'button';
     close.setAttribute('aria-label', '앱 설치 안내 닫기');
     close.textContent = '×';
-    close.setAttribute('style', 'background:rgba(255,255,255,.12);border:0;color:#fff;width:28px;height:28px;border-radius:999px;font-size:16px;line-height:1;cursor:pointer;font-family:inherit');
+    close.setAttribute('style', 'background:radial-gradient(circle,rgba(255,255,255,.12) 18px,transparent 18px);border:0;color:#fff;width:44px;height:44px;flex:none;border-radius:999px;font-size:16px;line-height:1;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation');
     close.addEventListener('click', function () {
       try { localStorage.setItem('sceneup-install-dismissed', String(Date.now())); } catch (e) {}
-      wrap.remove();
+      dismissButton(wrap);
     });
     wrap.appendChild(btn);
     wrap.appendChild(close);
     document.body.appendChild(wrap);
+    if (!reducedMotion.matches) {
+      // 처음 모습을 한 프레임 그린 뒤에야 전환이 시작됩니다.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          wrap.style.opacity = '1';
+          wrap.style.transform = 'translateY(0)';
+        });
+      });
+    }
   }
 
   window.addEventListener('beforeinstallprompt', function (event) {
@@ -130,8 +160,7 @@
       deferredPrompt.prompt();
       deferredPrompt.userChoice.then(function () {
         deferredPrompt = null;
-        var el = document.getElementById('sceneupInstallBtn');
-        if (el) el.remove();
+        removeButton();
       });
     });
   });
@@ -147,16 +176,14 @@
   }
 
   window.addEventListener('appinstalled', function () {
-    var el = document.getElementById('sceneupInstallBtn');
-    if (el) el.remove();
+    removeButton();
   });
 
   // 입력 방식이 데스크톱으로 바뀌면(기기 전환 등) 이미 뜬 버튼도 치웁니다.
   if (coarsePointer.addEventListener) {
     coarsePointer.addEventListener('change', function () {
       if (isMobileOrTablet()) return;
-      var el = document.getElementById('sceneupInstallBtn');
-      if (el) el.remove();
+      removeButton();
     });
   }
 })();
@@ -168,8 +195,8 @@
   if (window.SceneUpOnboarding) return;
   var script = document.currentScript;
   var src = script && script.src
-    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612212100')
-    : 'js/onboarding.js?v=202612212100';
+    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612240100')
+    : 'js/onboarding.js?v=202612240100';
   var el = document.createElement('script');
   el.src = src;
   el.defer = true;

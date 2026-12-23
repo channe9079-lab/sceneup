@@ -273,7 +273,7 @@
       'background:radial-gradient(120% 90% at 50% 0%, #2b1b4d 0%, #14101f 55%, #0b0b12 100%)',
       'color:#fff', 'font-family:inherit',
       'display:flex', 'flex-direction:column',
-      'padding:calc(14px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom))',
+      'padding:calc(14px + env(safe-area-inset-top)) env(safe-area-inset-right) calc(18px + env(safe-area-inset-bottom)) env(safe-area-inset-left)',
       'box-sizing:border-box', 'overflow:hidden',
       'opacity:0', 'transition:' + (reduced ? 'none' : 'opacity .35s ease')
     ].join(';'));
@@ -286,7 +286,7 @@
     var skipBtn = document.createElement('button');
     skipBtn.type = 'button';
     skipBtn.textContent = '건너뛰기';
-    skipBtn.setAttribute('style', 'background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;font-family:inherit');
+    skipBtn.setAttribute('style', 'background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:600;padding:11px 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation');
     topBar.appendChild(wordmark);
     topBar.appendChild(skipBtn);
 
@@ -301,7 +301,7 @@
       var page = document.createElement('section');
       page.setAttribute('style', 'flex:0 0 100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 24px;box-sizing:border-box');
       var imgWrap = document.createElement('div');
-      imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);background:#1c1630;flex:none');
+      imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42svh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);background:#1c1630;flex:none');
       if (visual === 'passport') {
         // 첫 장: 세로 여권 표지가 가운데에 떠 있는 모습.
         imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;flex:none;display:flex;align-items:center;justify-content:center');
@@ -315,7 +315,7 @@
         imgWrap.appendChild(passport);
       } else if (visual === 'actors') {
         // 배우 슬라이드: 실제 배우 리스트가 흐릿하게 있다가 차례로 샤악 나타난다.
-        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42svh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
         var actors = (window.SCENEUP_DATA && window.SCENEUP_DATA.actors || []).slice(0, 5);
         if (!actors.length) actors = [{ name: '조승우', role: '뮤지컬 배우' }, { name: '김소현', role: '뮤지컬 배우' }];
         actors.forEach(function (actor, rowIndex) {
@@ -343,7 +343,7 @@
         });
       } else if (visual === 'transfer') {
         // 환승 슬라이드: 작품 카드와 배우 카드가 슉슉 오가는 모션.
-        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;position:relative;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42svh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;position:relative;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
         var data = window.SCENEUP_DATA || {};
         var work = (data.shows || [])[0] || {};
         var actor2 = (data.actors || [])[0] || {};
@@ -381,7 +381,7 @@
         imgWrap.appendChild(arrow);
       } else if (visual === 'mascot') {
         // AI 크루 슬라이드: 사진 대신 귀여운 씬업 AI 캐릭터만 모션으로.
-        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 90% at 50% 30%,#33205e 0%,#1a1332 60%,#120d24 100%)');
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42svh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 90% at 50% 30%,#33205e 0%,#1a1332 60%,#120d24 100%)');
         var mascot = document.createElement('div');
         mascot.className = 'ob-mascot';
         mascot.setAttribute('style', 'width:min(250px,68%);will-change:transform');
@@ -403,7 +403,7 @@
         imgWrap.appendChild(mascot);
       } else if (visual === 'ticket') {
         // 여정 기록 슬라이드: 우리가 만든 탑승권 디자인이 흐릿하게 있다가 올라온다.
-        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:radial-gradient(90% 90% at 50% 20%,#33205e 0%,#1a1332 60%,#120d24 100%)');
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42svh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:radial-gradient(90% 90% at 50% 20%,#33205e 0%,#1a1332 60%,#120d24 100%)');
         var ticket = document.createElement('div');
         ticket.className = 'ob-ticket';
         ticket.setAttribute('style', 'width:min(360px,100%);border-radius:18px;overflow:hidden;text-align:left;color:#221a3d;background:linear-gradient(160deg,#fdfbff,#ece5fb);box-shadow:0 22px 44px rgba(0,0,0,.45);opacity:.18;transform:translateY(34px) rotate(-2deg);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.28,1);will-change:transform,opacity');
@@ -429,7 +429,7 @@
         imgWrap.appendChild(ticket);
       } else if (visual === 'seats') {
         // 목적지 슬라이드: 좌석 도식표에서 취향 좌석을 고르는 모습.
-        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42vh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:36px 18px 24px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
+        imgWrap.setAttribute('style', 'width:min(420px,100%);margin-left:auto;margin-right:auto;aspect-ratio:4/3;max-height:42svh;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(167,139,250,.35);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:36px 18px 24px;box-sizing:border-box;background:linear-gradient(165deg,#241547 0%,#151024 70%)');
         var stage = document.createElement('div');
         stage.textContent = 'STAGE · 무대';
         stage.setAttribute('style', 'width:min(300px,86%);text-align:center;font-size:10px;font-weight:900;letter-spacing:.3em;color:#c4b5fd;border:1px solid rgba(196,181,253,.5);border-radius:999px;padding:7px 0;background:rgba(139,92,246,.16)');
@@ -515,8 +515,8 @@
       // 버튼 크기는 고정하고 안쪽 알약만 가로로 늘립니다. 예전에는
       // 너비(8px→24px)를 직접 애니메이션해 옆 점들이 레이아웃으로
       // 밀렸고, 눌리는 영역도 8px 높이뿐이었습니다. 히어로 점과
-      // 같은 방식으로 transform만 움직이고 영역은 16×24px로 넓힙니다.
-      dot.setAttribute('style', 'border:0;padding:0;cursor:pointer;width:16px;height:24px;background:transparent;display:flex;align-items:center;justify-content:center');
+      // 같은 방식으로 transform만 움직이고 영역은 30×36px로 넓힙니다.
+      dot.setAttribute('style', 'border:0;padding:0;cursor:pointer;width:30px;height:36px;background:transparent;display:flex;align-items:center;justify-content:center');
       var pill = document.createElement('span');
       pill.setAttribute('style', 'display:block;width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.32);transition:' + (reduced ? 'none' : 'transform .45s cubic-bezier(.22,1,.36,1),background-color .35s ease'));
       dot.appendChild(pill);
@@ -762,7 +762,7 @@
         + '<span style="width:7px;height:7px;border-radius:50%;background:#e8cf8a;box-shadow:0 0 12px #e8cf8a"></span>'.repeat(9)
         + '</div>'
         + '<div class="ob-plane-shadow" style="position:absolute;left:50%;bottom:calc(16% + 22px);width:min(300px,62vw);height:22px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 70%);opacity:0;will-change:transform,opacity"></div>'
-        + '<div class="ob-plane" style="position:absolute;left:50%;bottom:calc(16% + 34px);width:min(340px,72vw);will-change:transform,opacity;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))">'
+        + '<div class="ob-plane" style="position:absolute;left:50%;bottom:calc(16% + 34px);width:min(340px,72vw);will-change:transform,opacity;filter:drop-shadow(0 10px 16px rgba(0,0,0,.38))">'
         + '<svg viewBox="0 0 360 142" width="100%">'
         + '<defs>'
         + '<linearGradient id="obPlaneBody" x1="0" y1="0" x2="0" y2="1">'
