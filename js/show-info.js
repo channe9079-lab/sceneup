@@ -1,7 +1,20 @@
 // 씬업 공연·영화 상세 정보 (2026-12-13 수집, 출처: shows-research/show-info-sources.md)
 window.SCENEUP_SHOW_INFO = {
  "12-angry-men-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 영국 버밍엄 Alexandra Theatre 투어 공연 — 배심원실에 흩어져 대치하는 열두 배심원",
+    "src": "assets/gallery-12-angry-men-2025-1.jpg"
+   },
+   {
+    "caption": "2023년 영국 버밍엄 Alexandra Theatre 투어 공연 — 긴 탁자에서 유·무죄를 두고 손을 들어 표결하는 배심원들",
+    "src": "assets/gallery-12-angry-men-2025-2.jpg"
+   },
+   {
+    "caption": "2024년 영국 투어 공연 — 탁자를 둘러싸고 격렬하게 논쟁하는 배심원들",
+    "src": "assets/gallery-12-angry-men-2025-3.jpg"
+   }
+  ]
  },
  "1984-2017": {
   "gallery": [
@@ -84,7 +97,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "20th-century-blues-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈20세기 블루스〉 2023년 두산아트센터 Space111 공연, 소파에 모여 환호하는 네 친구",
+    "src": "assets/gallery-20th-century-blues-2023-1.jpg"
+   },
+   {
+    "caption": "연극 〈20세기 블루스〉 2023년 두산아트센터 Space111 공연, 사진을 건네며 웃는 친구들",
+    "src": "assets/gallery-20th-century-blues-2023-2.jpg"
+   },
+   {
+    "caption": "연극 〈20세기 블루스〉 2023년 두산아트센터 Space111 공연, 카메라를 들고 선 사진작가",
+    "src": "assets/gallery-20th-century-blues-2023-3.jpg"
+   }
+  ]
  },
  "20th-century-girl-2022": {
   "gallery": [
@@ -183,7 +209,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "a-chorus-line-1975": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "오디션 라인의 앙상블 군무 (2024년 뉴욕 아가일 시어터 공연)",
+    "src": "assets/gallery-a-chorus-line-1975-1.jpg"
+   },
+   {
+    "caption": "모자를 높이 든 피날레 (2024년 뉴욕 아가일 시어터 공연)",
+    "src": "assets/gallery-a-chorus-line-1975-2.jpg"
+   },
+   {
+    "caption": "라인 앞에서 뛰어오르는 댄서 (2024년 뉴욕 아가일 시어터 공연)",
+    "src": "assets/gallery-a-chorus-line-1975-3.jpg"
+   }
+  ]
  },
  "a-christmas-carol": {
   "bookingDeadline": "공연시간 2시간 전까지",
@@ -268,10 +307,36 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 세종대로 175"
  },
  "a-complete-unknown-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 스틸 — 밥 딜런(티모시 샬라메)의 연주 장면",
+    "src": "assets/gallery-a-complete-unknown-2024-1.jpg"
+   },
+   {
+    "caption": "영화 스틸 — 실비와 밥 딜런",
+    "src": "assets/gallery-a-complete-unknown-2024-2.jpg"
+   },
+   {
+    "caption": "영화 스틸 — 뉴욕에 도착한 밥 딜런",
+    "src": "assets/gallery-a-complete-unknown-2024-3.jpg"
+   }
+  ]
  },
  "a-dolls-house-part-2-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "나무 벽 무대의 문이 열리고 노라가 다시 집 안으로 들어서는 장면이에요. (2019년 공연)",
+    "src": "assets/gallery-a-dolls-house-part-2-2019-1.jpg"
+   },
+   {
+    "caption": "작은 인형의 집 옆에 나란히 앉은 토르발트와 노라의 모습이에요. (2019년 공연)",
+    "src": "assets/gallery-a-dolls-house-part-2-2019-2.jpg"
+   },
+   {
+    "caption": "여행 가방을 사이에 두고 모인 노라와 가족들의 모습이에요. (2019년 공연)",
+    "src": "assets/gallery-a-dolls-house-part-2-2019-3.jpg"
+   }
+  ]
  },
  "a-girl-at-my-door-2014": {
   "gallery": [
@@ -306,7 +371,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "a-hot-roof-1995": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "아파트 옥상에 모여 앉아 이야기를 나누는 여자들이에요.",
+    "src": "assets/gallery-a-hot-roof-1995-1.jpg"
+   },
+   {
+    "caption": "카메라를 향해 환하게 웃으며 손을 흔드는 세 여자들이에요.",
+    "src": "assets/gallery-a-hot-roof-1995-2.jpg"
+   },
+   {
+    "caption": "주차장에 쓰러진 여자와 곁에서 지켜보는 여자의 모습이에요.",
+    "src": "assets/gallery-a-hot-roof-1995-3.jpg"
+   }
+  ]
  },
  "a-letter-for-you-2026": {
   "gallery": [
@@ -325,7 +403,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "a-little-night-music-1973": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "프레드릭, 데지레, 칼 마그누스가 함께한 장면 (2009 월터 커 시어터 공연)",
+    "src": "assets/gallery-a-little-night-music-1973-1.jpg"
+   },
+   {
+    "caption": "페트라 역의 리 앤 라킨 (2009 월터 커 시어터 공연)",
+    "src": "assets/gallery-a-little-night-music-1973-2.jpg"
+   },
+   {
+    "caption": "페트라와 안네의 장면 (2009 월터 커 시어터 공연)",
+    "src": "assets/gallery-a-little-night-music-1973-3.jpg"
+   }
+  ]
  },
  "a-man-of-reason-2023": {
   "gallery": [
@@ -376,7 +467,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "a-petal-1996": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "소녀가 카메라를 바라보고 뒤편 남자가 편지를 읽는 영화 장면이에요.",
+    "src": "assets/gallery-a-petal-1996-1.jpg"
+   },
+   {
+    "caption": "꽃 머리핀을 한 소녀가 태극기 앞에서 정면을 응시하는 영화 장면이에요.",
+    "src": "assets/gallery-a-petal-1996-2.jpg"
+   },
+   {
+    "caption": "갈대 우거진 흙길에서 남자와 소녀가 마주 서 있는 영화 장면이에요.",
+    "src": "assets/gallery-a-petal-1996-3.jpg"
+   }
+  ]
  },
  "a-resistance-2019": {
   "gallery": [
@@ -395,7 +499,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "a-star-is-born-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈스타 이즈 본〉(2018) 스틸, 결혼식 케이크를 나눠 먹는 앨리와 잭슨",
+    "src": "assets/gallery-a-star-is-born-2018-1.jpg"
+   },
+   {
+    "caption": "영화 〈스타 이즈 본〉(2018) 스틸, 무대에서 함께 공연하는 앨리와 잭슨",
+    "src": "assets/gallery-a-star-is-born-2018-2.jpg"
+   },
+   {
+    "caption": "영화 〈스타 이즈 본〉(2018) 스틸, 한 마이크를 나눠 부르는 앨리와 잭슨",
+    "src": "assets/gallery-a-star-is-born-2018-3.jpg"
+   }
+  ]
  },
  "a-taxi-driver-2017": {
   "gallery": [
@@ -462,7 +579,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "aftersun-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "수영장 옆 타일 바닥에 나란히 누워 하늘을 바라보는 소피와 캘럼이에요.",
+    "src": "assets/gallery-aftersun-2022-1.jpg"
+   },
+   {
+    "caption": "언덕 위에서 팔을 벌린 채 마주 서서 춤추듯 노는 캘럼과 소피예요.",
+    "src": "assets/gallery-aftersun-2022-2.jpg"
+   },
+   {
+    "caption": "깁스를 한 팔을 안고 소파에서 캘럼에게 기대어 있는 소피예요.",
+    "src": "assets/gallery-aftersun-2022-3.jpg"
+   }
+  ]
  },
  "agatha": {
   "cancelPolicy": "예매 당일 23:59까지 취소 시 취소수수료가 없으며 예매 수수료가 환불됩니다(취소기한 내). 관람일 10일 전까지는 장당 4,000원(티켓 금액의 10% 이내)의 취소수수료가 적용됩니다.",
@@ -601,7 +731,20 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 동숭길 148"
  },
  "agatha-2015-hongik": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 '아가사' 2021 시즌 공연 사진 — 아가사와 주변 인물들",
+    "src": "assets/gallery-agatha-2015-hongik-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 '아가사' 2021 시즌 공연 사진 — 실종 사건을 둘러싼 대면",
+    "src": "assets/gallery-agatha-2015-hongik-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 '아가사' 2021 시즌 공연 사진 — 앙상블 장면",
+    "src": "assets/gallery-agatha-2015-hongik-3.jpg"
+   }
+  ]
  },
  "age-of-shadows-2016": {
   "gallery": [
@@ -668,10 +811,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "airport-baby-2016-artone": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "딜리아와 조씨가 딜리델리에서 마주한 장면 (2016 대학로 아트원씨어터 1관 공연)",
+    "src": "assets/gallery-airport-baby-2016-artone-1.jpg"
+   },
+   {
+    "caption": "생모와 조씨, 준수 장면 (2016 대학로 아트원씨어터 1관 공연)",
+    "src": "assets/gallery-airport-baby-2016-artone-2.jpg"
+   },
+   {
+    "caption": "딜리델리 식구들과 조씨 (2016 대학로 아트원씨어터 1관 공연)",
+    "src": "assets/gallery-airport-baby-2016-artone-3.jpg"
+   }
+  ]
  },
  "aje-aje-baraaje-1989": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "회색 승복을 입고 합장하며 웃는 순녀의 장면이에요.",
+    "src": "assets/gallery-aje-aje-baraaje-1989-1.jpg"
+   },
+   {
+    "caption": "겨울 거리에서 순녀가 고개를 숙인 채 서 있는 장면이에요.",
+    "src": "assets/gallery-aje-aje-baraaje-1989-2.jpg"
+   },
+   {
+    "caption": "노트를 든 여인과 남자가 아파트 단지 길을 걷는 장면이에요.",
+    "src": "assets/gallery-aje-aje-baraaje-1989-3.jpg"
+   }
+  ]
  },
  "aladdin-2025": {
   "gallery": [
@@ -878,7 +1047,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "all-that-jazz-1979": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연습실 거울 앞에 앉아 지친 표정으로 앞을 바라보는 조 기디언이에요.",
+    "src": "assets/gallery-all-that-jazz-1979-1.jpg"
+   },
+   {
+    "caption": "반짝이는 무대 의상을 입고 동료 가수와 함께 노래하는 조예요.",
+    "src": "assets/gallery-all-that-jazz-1979-2.jpg"
+   },
+   {
+    "caption": "연습실에서 무용수를 들어 올리며 안무를 맞추는 조예요.",
+    "src": "assets/gallery-all-that-jazz-1979-3.jpg"
+   }
+  ]
  },
  "almond-2022": {
   "gallery": [
@@ -913,10 +1095,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "almost-maine-2026-changdeokgung": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 미국 타코마 리틀 시어터 공연 — 겨울밤 오로라 아래 마주 선 남녀",
+    "src": "assets/gallery-almost-maine-2026-changdeokgung-1.jpg"
+   },
+   {
+    "caption": "2024년 미국 타코마 리틀 시어터 공연 — 창문 앞 거실에서 대화하는 남녀",
+    "src": "assets/gallery-almost-maine-2026-changdeokgung-2.jpg"
+   },
+   {
+    "caption": "2024년 미국 타코마 리틀 시어터 공연 — 벤치에 앉은 남자를 위로하는 여자",
+    "src": "assets/gallery-almost-maine-2026-changdeokgung-3.jpg"
+   }
+  ]
  },
  "almost-maine-2026-gongyu": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2013년 시즌 공연에서 신문을 함께 들여다보는 두 사람이에요.",
+    "src": "assets/gallery-almost-maine-2026-gongyu-1.jpg"
+   },
+   {
+    "caption": "2013년 시즌 공연에서 밤하늘을 가리키며 환호하는 커플이에요.",
+    "src": "assets/gallery-almost-maine-2026-gongyu-2.jpg"
+   },
+   {
+    "caption": "이전 시즌 공연에서 가로등 아래 오렌지색 벤치에 나란히 앉은 두 사람이에요.",
+    "src": "assets/gallery-almost-maine-2026-gongyu-3.jpg"
+   }
+  ]
  },
  "alone-anyway-2022-hongik": {
   "gallery": [
@@ -1119,7 +1327,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "amazing-scandal-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2016년 대학로 공연 장면 — 거실 소파를 두고 대치하는 세 여자",
+    "src": "assets/gallery-amazing-scandal-2016-1.jpg"
+   },
+   {
+    "caption": "2016년 대학로 공연 장면 — 분홍 조명의 거실 세트에 선 배우들",
+    "src": "assets/gallery-amazing-scandal-2016-2.jpg"
+   },
+   {
+    "caption": "2011년 이전 시즌 출연진 콘셉트 사진 — 풍선 앞에 선 다섯 배우",
+    "src": "assets/gallery-amazing-scandal-2016-3.jpg"
+   }
+  ]
  },
  "amelie-2001": {
   "gallery": [
@@ -1138,10 +1359,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "an-american-in-paris-1951": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "꽃시장 세트에서 제리와 리즈가 추는 발레 장면",
+    "src": "assets/gallery-an-american-in-paris-1951-1.jpg"
+   },
+   {
+    "caption": "센강 다리 아래에서 마주 선 제리와 리즈",
+    "src": "assets/gallery-an-american-in-paris-1951-2.jpg"
+   },
+   {
+    "caption": "아이들과 함께 부르는 'I Got Rhythm' 장면",
+    "src": "assets/gallery-an-american-in-paris-1951-3.jpg"
+   }
+  ]
  },
  "an-american-in-paris-2015": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "파리 카페를 배경으로 한 앙상블 댄스 장면 (2016 팰리스 시어터 공연)",
+    "src": "assets/gallery-an-american-in-paris-2015-1.jpg"
+   },
+   {
+    "caption": "백화점 세트 위로 뛰어오르는 제리 (2016 팰리스 시어터 공연)",
+    "src": "assets/gallery-an-american-in-paris-2015-2.jpg"
+   },
+   {
+    "caption": "제리와 리즈의 발레 장면 (2015 팰리스 시어터 공연)",
+    "src": "assets/gallery-an-american-in-paris-2015-3.jpg"
+   }
+  ]
  },
  "an-iliad-2021": {
   "gallery": [
@@ -1208,7 +1455,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "anastasia-musical-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2017년 브로드웨이 공연에서 붉은 드레스의 아냐가 드미트리와 손을 맞잡아요.",
+    "src": "assets/gallery-anastasia-musical-2017-1.jpg"
+   },
+   {
+    "caption": "2017년 브로드웨이 공연에서 드미트리와 아냐가 밤거리에서 마주 서요.",
+    "src": "assets/gallery-anastasia-musical-2017-2.jpg"
+   },
+   {
+    "caption": "2017년 브로드웨이 공연에서 글렙과 아냐가 대치해요.",
+    "src": "assets/gallery-anastasia-musical-2017-3.jpg"
+   }
+  ]
  },
  "anchor-2022": {
   "gallery": [
@@ -1227,10 +1487,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "anchors-aweigh-1945": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "수병 클래런스와 조 사이에 선 수전이 웃으며 두 사람을 바라보는 홍보 스틸이다.",
+    "src": "assets/gallery-anchors-aweigh-1945-1.jpg"
+   },
+   {
+    "caption": "조와 클래런스가 수병복 차림으로 나란히 춤추는 장면이다.",
+    "src": "assets/gallery-anchors-aweigh-1945-2.jpg"
+   },
+   {
+    "caption": "조가 공중전화 수화기를 들고 클래런스와 동료 수병들이 곁에서 귀를 기울이는 장면이다.",
+    "src": "assets/gallery-anchors-aweigh-1945-3.jpg"
+   }
+  ]
  },
  "and-juliet-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "발코니에서 마이크를 든 줄리엣 (2021년 런던 Shaftesbury Theatre 공연)",
+    "src": "assets/gallery-and-juliet-2019-1.jpg"
+   },
+   {
+    "caption": "유모와 손을 맞잡은 줄리엣 (2021년 런던 Shaftesbury Theatre 공연)",
+    "src": "assets/gallery-and-juliet-2019-2.jpg"
+   },
+   {
+    "caption": "마주 선 프랑수아와 메이 (2021년 런던 Shaftesbury Theatre 공연)",
+    "src": "assets/gallery-and-juliet-2019-3.jpg"
+   }
+  ]
  },
  "angels-in-america-2024-lg": {
   "gallery": [
@@ -1295,7 +1581,20 @@ window.SCENEUP_SHOW_INFO = {
   "synopsis": "섬을 지켜낸 영웅 레드는 실버와 결혼해 삼남매의 아빠가 되어 육아에 쩔쩔맨다. 실버가 직장에 복귀하면서 레드는 막내를 돌보는 난도 높은 육아 미션에 뛰어들고, 척과 밤까지 도우미로 끼어들며 소동이 커진다. 정체불명의 지진이 버드 아일랜드를 뒤흔들자 레드는 실버와 아이들과 함께 다시 섬을 지키러 나선다."
  },
  "animal-farm-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈동물농장〉 2022년 영국 투어 공연, 인형 돼지 스퀼라와 말 클로버를 조종하는 배우들",
+    "src": "assets/gallery-animal-farm-2024-1.jpg"
+   },
+   {
+    "caption": "연극 〈동물농장〉 2022년 영국 투어 공연, 정면을 향해 다가오는 인형 돼지 스퀼라와 두 조종 배우",
+    "src": "assets/gallery-animal-farm-2024-2.jpg"
+   },
+   {
+    "caption": "연극 〈동물농장〉 2022년 영국 투어 공연, 마주 선 인형 돼지 스노볼과 나폴레옹",
+    "src": "assets/gallery-animal-farm-2024-3.jpg"
+   }
+  ]
  },
  "anna-karenina-2018": {
   "gallery": [
@@ -1314,7 +1613,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "anna-tchaikovsky-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈안나, 차이코프스키〉 2022년 대학로 유니플렉스 1관 공연, 2층 발코니 세트 전경",
+    "src": "assets/gallery-anna-tchaikovsky-2022-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈안나, 차이코프스키〉 2022년 대학로 유니플렉스 1관 공연, 피아노 앞 차이코프스키와 안나",
+    "src": "assets/gallery-anna-tchaikovsky-2022-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈안나, 차이코프스키〉 2022년 대학로 유니플렉스 1관 공연, 러시아 국기를 든 인물들",
+    "src": "assets/gallery-anna-tchaikovsky-2022-3.jpg"
+   }
+  ]
  },
  "anne-2025": {
   "gallery": [
@@ -1397,16 +1709,68 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "anthropolis-antigone-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 12월 명동예술극장 공연에서 지팡이를 짚고 무대 한가운데 선 고 이호재예요.",
+    "src": "assets/gallery-anthropolis-antigone-2026-1.jpg"
+   },
+   {
+    "caption": "이오카스테 역 남기애가 가슴에 손을 얹고 앉아 있는 장면이에요.",
+    "src": "assets/gallery-anthropolis-antigone-2026-2.jpg"
+   },
+   {
+    "caption": "스크린과 상자형 무대 장치가 어우러진 〈안트로폴리스 Ⅴ〉의 무대 전경이에요.",
+    "src": "assets/gallery-anthropolis-antigone-2026-3.jpg"
+   }
+  ]
  },
  "anti-people-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "어두운 무대에서 마이크를 든 두 사람이 마주 서서 말을 주고받는 장면이에요.",
+    "src": "assets/gallery-anti-people-2026-1.jpg"
+   },
+   {
+    "caption": "두 남자가 얼굴을 가까이 마주한 채 팽팽하게 대치하는 장면이에요.",
+    "src": "assets/gallery-anti-people-2026-2.jpg"
+   },
+   {
+    "caption": "탁자를 사이에 두고 마주 앉은 인물들이 마이크 앞에서 대화를 나누는 장면이에요.",
+    "src": "assets/gallery-anti-people-2026-3.jpg"
+   }
+  ]
  },
  "antigone-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "해외 공연 사진 — 2024 미국 시카고 Court Theatre <Antigone>",
+    "src": "assets/gallery-antigone-2024-1.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 2024 미국 시카고 Court Theatre <Antigone>",
+    "src": "assets/gallery-antigone-2024-2.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 2024 미국 시카고 Court Theatre <Antigone>, 안티고네 역 Aeriel Williams",
+    "src": "assets/gallery-antigone-2024-3.jpg"
+   }
+  ]
  },
  "antigone-2025-ddeutbakk": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2022년 런던 리젠트 파크 야외극장 공연 — 안티고네와 앙상블",
+    "src": "assets/gallery-antigone-2025-ddeutbakk-1.jpg"
+   },
+   {
+    "caption": "2022년 런던 리젠트 파크 야외극장 공연 — 연설하는 크레온",
+    "src": "assets/gallery-antigone-2025-ddeutbakk-2.jpg"
+   },
+   {
+    "caption": "2022년 런던 리젠트 파크 야외극장 공연 — 불길 앞 폴리네이케스, 안티고네, 테이레시아스",
+    "src": "assets/gallery-antigone-2025-ddeutbakk-3.jpg"
+   }
+  ]
  },
  "antigone-epilogue-2026": {
   "gallery": [
@@ -1425,10 +1789,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "any-room-2026-huam": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2021년 40주년 기념공연(대학로 열림홀) — 여관 주인 부부와 덕구가 무대에 선 장면",
+    "src": "assets/gallery-any-room-2026-huam-1.jpg"
+   },
+   {
+    "caption": "2021년 40주년 기념공연(대학로 열림홀) — 무릎 꿇고 웃는 덕구",
+    "src": "assets/gallery-any-room-2026-huam-2.jpg"
+   },
+   {
+    "caption": "2021년 40주년 기념공연(대학로 열림홀) 커튼콜 — 출연진 단체 인사",
+    "src": "assets/gallery-any-room-2026-huam-3.jpg"
+   }
+  ]
  },
  "anything-goes-1934": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "리노 스위니와 승객들의 장면 (2021 바비칸 시어터 공연)",
+    "src": "assets/gallery-anything-goes-1934-1.jpg"
+   },
+   {
+    "caption": "여객선 갑판 위 앙상블의 군무 장면 (2021 바비칸 시어터 공연)",
+    "src": "assets/gallery-anything-goes-1934-2.jpg"
+   },
+   {
+    "caption": "여객선 세트 앞 앙상블의 군무 장면 (2021 바비칸 시어터 공연)",
+    "src": "assets/gallery-anything-goes-1934-3.jpg"
+   }
+  ]
  },
  "arangga-2020": {
   "gallery": [
@@ -1495,10 +1885,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "army-on-the-tree-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 LG아트센터 서울 U+ 스테이지 공연 — 거대한 가쥬마루 나무 위에 앉아 마주 보는 두 병사",
+    "src": "assets/gallery-army-on-the-tree-2023-1.jpg"
+   },
+   {
+    "caption": "2023년 LG아트센터 서울 U+ 스테이지 공연 — 나무뿌리 세트 위에서 몸을 낮춘 상관과 신병(손석구)",
+    "src": "assets/gallery-army-on-the-tree-2023-2.jpg"
+   },
+   {
+    "caption": "2023년 LG아트센터 서울 U+ 스테이지 공연 — 붉은 조명 아래 나무를 붙잡은 신병 역 손석구",
+    "src": "assets/gallery-army-on-the-tree-2023-3.jpg"
+   }
+  ]
  },
  "arsene-lupin-2013": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "긴 코트를 입은 인물 곁에서 다른 인물이 몸을 낮춰 붙잡은 장면이에요.",
+    "src": "assets/gallery-arsene-lupin-2013-1.jpg"
+   },
+   {
+    "caption": "붉은 의자가 놓인 방에서 드레스를 입은 여성과 코트를 입은 남성이 마주 선 장면이에요.",
+    "src": "assets/gallery-arsene-lupin-2013-2.jpg"
+   },
+   {
+    "caption": "실크해트를 쓴 남성이 여성을 안고, 곁에서 다른 커플이 춤추는 장면이에요.",
+    "src": "assets/gallery-arsene-lupin-2013-3.jpg"
+   }
+  ]
  },
  "art-2018": {
   "gallery": [
@@ -1597,7 +2013,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "as-you-like-it-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "밝은 나무 벽을 배경으로 네 배우가 나란히 서서 앞을 바라보는 장면이에요.",
+    "src": "assets/gallery-as-you-like-it-2026-1.jpg"
+   },
+   {
+    "caption": "청바지 차림의 여섯 배우가 몸을 낮춰 카메라를 향해 포즈를 취한 장면이에요.",
+    "src": "assets/gallery-as-you-like-it-2026-2.jpg"
+   },
+   {
+    "caption": "휠체어에 앉은 배우가 손을 번쩍 들어 올리며 웃는 장면이에요.",
+    "src": "assets/gallery-as-you-like-it-2026-3.jpg"
+   }
+  ]
  },
  "assassination-2015": {
   "gallery": [
@@ -1712,7 +2141,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "avatar-the-way-of-water-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "물속에서 헤엄치는 키리의 장면이에요.",
+    "src": "assets/gallery-avatar-the-way-of-water-2022-1.jpg"
+   },
+   {
+    "caption": "바다에서 마주한 제이크와 네이티리의 장면이에요.",
+    "src": "assets/gallery-avatar-the-way-of-water-2022-2.jpg"
+   },
+   {
+    "caption": "미소 짓는 키리의 장면이에요.",
+    "src": "assets/gallery-avatar-the-way-of-water-2022-3.jpg"
+   }
+  ]
  },
  "avengers-2012": {
   "gallery": [
@@ -1793,7 +2235,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "b-class-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "지난 시즌 공연 장면 (2019년 기사 공개 사진)",
+    "src": "assets/gallery-b-class-2017-1.jpg"
+   },
+   {
+    "caption": "2019 시즌 이수현 역 박은석 (제작사 제공 사진)",
+    "src": "assets/gallery-b-class-2017-2.jpg"
+   },
+   {
+    "caption": "2022 시즌 김찬종·정지우 인터뷰 사진",
+    "src": "assets/gallery-b-class-2017-3.jpg"
+   }
+  ]
  },
  "b-class-2024": {
   "gallery": [
@@ -1938,7 +2393,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "bad-magnet-2019-artone1": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2019년 공연에서 교복을 입은 두 친구가 무대 위에서 마주 서요.",
+    "src": "assets/gallery-bad-magnet-2019-artone1-1.jpg"
+   },
+   {
+    "caption": "2019년 시즌 연습실에서 배우들이 인형을 둘러싸고 장면을 맞춰 봐요.",
+    "src": "assets/gallery-bad-magnet-2019-artone1-2.jpg"
+   },
+   {
+    "caption": "2023년 시즌 공연에서 세 친구가 무대 가장자리에 앉아 이야기해요.",
+    "src": "assets/gallery-bad-magnet-2019-artone1-3.jpg"
+   }
+  ]
  },
  "badland-hunters-2024": {
   "gallery": [
@@ -1957,10 +2425,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "badugi-and-seri-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈바둑이와 세리〉 공연 장면",
+    "src": "assets/gallery-badugi-and-seri-2026-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈바둑이와 세리〉 공연 장면",
+    "src": "assets/gallery-badugi-and-seri-2026-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈바둑이와 세리〉 공연 장면 — 늑대의 등장",
+    "src": "assets/gallery-badugi-and-seri-2026-3.jpg"
+   }
+  ]
  },
  "baekbeom-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "창작가무극 〈백범〉 2026년 국립극장 공연, 전 출연진이 김구의 모습으로 합창하는 마지막 장면",
+    "src": "assets/gallery-baekbeom-2026-1.jpg"
+   },
+   {
+    "caption": "창작가무극 〈백범〉 2026년 대구 공연 장면",
+    "src": "assets/gallery-baekbeom-2026-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈백범〉 2020년 초연 공연 모습",
+    "src": "assets/gallery-baekbeom-2026-3.jpg"
+   }
+  ]
  },
  "baekdu-2019": {
   "gallery": [
@@ -1995,10 +2489,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "bald-soprano-2011-smarthall": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "스미스 부부와 마틴 부부, 소방서장 (2026년 뉴욕 쉰 센터 공연)",
+    "src": "assets/gallery-bald-soprano-2011-smarthall-1.jpg"
+   },
+   {
+    "caption": "하녀 메리와 마틴 부부 (2026년 뉴욕 쉰 센터 공연)",
+    "src": "assets/gallery-bald-soprano-2011-smarthall-2.jpg"
+   },
+   {
+    "caption": "거실에 마주 앉은 스미스 부부 (2026년 뉴욕 쉰 센터 공연)",
+    "src": "assets/gallery-bald-soprano-2011-smarthall-3.jpg"
+   }
+  ]
  },
  "ballads-for-roxane-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈록산느를 위한 발라드〉 2025년 명동예술극장 공연, 스포트라이트 아래 편지를 든 록산느",
+    "src": "assets/gallery-ballads-for-roxane-2025-1.jpg"
+   },
+   {
+    "caption": "연극 〈록산느를 위한 발라드〉 2025년 명동예술극장 공연, 커다란 보름달 아래 꽃가지 곁에서 마주한 두 사람",
+    "src": "assets/gallery-ballads-for-roxane-2025-2.jpg"
+   },
+   {
+    "caption": "연극 〈록산느를 위한 발라드〉 2025년 명동예술극장 공연, 달과 꽃나무 아래 네 배우가 선 무대 전경",
+    "src": "assets/gallery-ballads-for-roxane-2025-3.jpg"
+   }
+  ]
  },
  "ballerina-2023": {
   "gallery": [
@@ -2017,7 +2537,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "ballerina-who-loved-a-bboy-2005": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "발레리나와 비보이의 만남 (2007년 공연 사진)",
+    "src": "assets/gallery-ballerina-who-loved-a-bboy-2005-1.jpg"
+   },
+   {
+    "caption": "힙합 광장의 비보이들 (2007년 공연 사진)",
+    "src": "assets/gallery-ballerina-who-loved-a-bboy-2005-2.jpg"
+   },
+   {
+    "caption": "무대 위 비보잉 장면 (2014년 공연 사진)",
+    "src": "assets/gallery-ballerina-who-loved-a-bboy-2005-3.jpg"
+   }
+  ]
  },
  "bangya-2026": {
   "gallery": [
@@ -2100,10 +2633,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "baskerville-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈바스커빌: 셜록홈즈 미스터리〉 2024년 예스24아트원 공연, 저택 거실에 모인 일행이 사건의 단서를 놓고 이야기를 나누는 장면",
+    "src": "assets/gallery-baskerville-2024-1.jpg"
+   },
+   {
+    "caption": "연극 〈바스커빌: 셜록홈즈 미스터리〉 2025년 성남아트센터 공연, 등장인물들이 한 방향을 가리키며 소란스럽게 반응하는 장면",
+    "src": "assets/gallery-baskerville-2024-2.jpg"
+   },
+   {
+    "caption": "연극 〈바스커빌: 셜록홈즈 미스터리〉 2025년 미국 휴스턴 Alley Theatre 공연, 긴 코트 차림의 인물이 모자를 들고 여성과 마주 서 있는 장면",
+    "src": "assets/gallery-baskerville-2024-3.jpg"
+   }
+  ]
  },
  "batman-1989": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "배트맨과 조커가 푸른 조명 아래에서 얼굴을 마주하고 대치해요.",
+    "src": "assets/gallery-batman-1989-1.jpg"
+   },
+   {
+    "caption": "젖은 밤거리에 배트모빌이 서 있고 배트맨이 그 옆에 서 있어요.",
+    "src": "assets/gallery-batman-1989-2.jpg"
+   },
+   {
+    "caption": "배트맨과 비키 베일이 어두운 실내에서 긴장한 얼굴로 앞을 봐요.",
+    "src": "assets/gallery-batman-1989-3.jpg"
+   }
+  ]
  },
  "battle-bongodong-2019": {
   "gallery": [
@@ -2218,7 +2777,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "beastie-2020": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2017년 DCF대명문화공장 1관 비발디파크홀 공연에서 호스트바 개츠비 무대 전체가 보이는 장면이에요.",
+    "src": "assets/gallery-beastie-2020-1.jpg"
+   },
+   {
+    "caption": "2017년 DCF대명문화공장 1관 비발디파크홀 공연에서 마담이 발코니에서 노래하는 장면이에요.",
+    "src": "assets/gallery-beastie-2020-2.jpg"
+   },
+   {
+    "caption": "2020년 시즌 마담 이재현 역 정동화 배우의 무대 모습이에요.",
+    "src": "assets/gallery-beastie-2020-3.jpg"
+   }
+  ]
  },
  "beastie-2026": {
   "gallery": [
@@ -2237,7 +2809,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "beastie-boys-2014-dcf1": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈비스티 보이즈〉 2017년 DCF대명문화공장 공연(당시 제목 〈비스티〉), 클럽 개츠비의 다섯 남자가 소파에 모여 앉은 장면",
+    "src": "assets/gallery-beastie-boys-2014-dcf1-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈비스티 보이즈〉 2017년 DCF대명문화공장 공연(당시 제목 〈비스티〉), 2층 구조의 개츠비 무대에서 선수들이 각자 자리를 잡고 서 있는 장면",
+    "src": "assets/gallery-beastie-boys-2014-dcf1-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈비스티 보이즈〉 2017년 DCF대명문화공장 공연(당시 제목 〈비스티〉), 마담 이재현이 무릎을 꿇고 알렉스와 마주 보는 장면",
+    "src": "assets/gallery-beastie-boys-2014-dcf1-3.jpg"
+   }
+  ]
  },
  "beasts-clawing-at-straws-2020": {
   "gallery": [
@@ -2320,7 +2905,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "beauty-and-the-beast-1991": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연회장에서 춤추는 벨과 야수 (1991 영화)",
+    "src": "assets/gallery-beauty-and-the-beast-1991-1.jpg"
+   },
+   {
+    "caption": "연회장에서 마주 보는 벨과 야수 (1991 영화)",
+    "src": "assets/gallery-beauty-and-the-beast-1991-2.jpg"
+   },
+   {
+    "caption": "계단 아래에서 손을 맞잡은 벨과 야수 (1991 영화)",
+    "src": "assets/gallery-beauty-and-the-beast-1991-3.jpg"
+   }
+  ]
  },
  "beauty-inside-2015": {
   "gallery": [
@@ -2387,7 +2985,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "before-sunrise-1995": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "제시와 셀린이 트램 안에서 웃으며 이야기 나누는 영화 장면이에요.",
+    "src": "assets/gallery-before-sunrise-1995-1.jpg"
+   },
+   {
+    "caption": "제시와 셀린이 비엔나 다리 위를 함께 걷는 영화 장면이에요.",
+    "src": "assets/gallery-before-sunrise-1995-2.jpg"
+   },
+   {
+    "caption": "제시와 셀린이 해 질 녘 옥상에서 서로를 바라보는 영화 장면이에요.",
+    "src": "assets/gallery-before-sunrise-1995-3.jpg"
+   }
+  ]
  },
  "begin-again-2013": {
   "gallery": [
@@ -2518,7 +3129,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "berliner-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025 시즌 공연 장면",
+    "src": "assets/gallery-berliner-2025-1.jpg"
+   },
+   {
+    "caption": "2025 시즌 공연 장면",
+    "src": "assets/gallery-berliner-2025-2.jpg"
+   },
+   {
+    "caption": "2025 시즌 공연 장면",
+    "src": "assets/gallery-berliner-2025-3.jpg"
+   }
+  ]
  },
  "bernarda-alba-2023": {
   "gallery": [
@@ -2537,16 +3161,68 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "bernarda-alba-house-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "해외 공연 사진 — 스페인 테아트로 에스파뇰 <베르나르다 알바의 집> (2022)",
+    "src": "assets/gallery-bernarda-alba-house-2026-1.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 스페인 테아트로 에스파뇰 <베르나르다 알바의 집> 상복 장면 (2022)",
+    "src": "assets/gallery-bernarda-alba-house-2026-2.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 스페인 테아트로 에스파뇰 <베르나르다 알바의 집> 아델라 장면 (2022)",
+    "src": "assets/gallery-bernarda-alba-house-2026-3.jpg"
+   }
+  ]
  },
  "bernarda-alba-house-2026-dalbamen": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 런던 내셔널 시어터 리틀턴 공연 — 딸을 붙잡고 다투는 베르나르다",
+    "src": "assets/gallery-bernarda-alba-house-2026-dalbamen-1.jpg"
+   },
+   {
+    "caption": "2023년 런던 내셔널 시어터 리틀턴 공연 — 집 안에서 몸을 젖힌 베르나르다",
+    "src": "assets/gallery-bernarda-alba-house-2026-dalbamen-2.jpg"
+   },
+   {
+    "caption": "2023년 런던 내셔널 시어터 리틀턴 공연 — 식탁에 앉은 베르나르다",
+    "src": "assets/gallery-bernarda-alba-house-2026-dalbamen-3.jpg"
+   }
+  ]
  },
  "better-man-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "런던 리전트 스트리트의 크리스마스 조명 아래에서 군무가 펼쳐지는 'Rock DJ' 장면이에요.",
+    "src": "assets/gallery-better-man-2024-1.jpg"
+   },
+   {
+    "caption": "빗속 무대에서 우산을 든 여성과 마주 선 로비예요.",
+    "src": "assets/gallery-better-man-2024-2.jpg"
+   },
+   {
+    "caption": "관객의 환호 속에 밴드와 함께 무대에서 노래하는 로비예요.",
+    "src": "assets/gallery-better-man-2024-3.jpg"
+   }
+  ]
  },
  "bibap-2012": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "비빔밥을 완성한 셰프들 (2018년 공연 사진)",
+    "src": "assets/gallery-bibap-2012-1.jpg"
+   },
+   {
+    "caption": "주방 무대의 셰프들 (일본 공연 사진)",
+    "src": "assets/gallery-bibap-2012-2.jpg"
+   },
+   {
+    "caption": "피자 대결 장면 (일본 공연 사진)",
+    "src": "assets/gallery-bibap-2012-3.jpg"
+   }
+  ]
  },
  "bicycle-thieves-1948": {
   "gallery": [
@@ -2629,7 +3305,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "billy-elliot-2010": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2017년 시즌, 발레 수업 장면이에요.",
+    "src": "assets/gallery-billy-elliot-2010-1.jpg"
+   },
+   {
+    "caption": "2017년 시즌, 빌리가 춤추는 장면이에요.",
+    "src": "assets/gallery-billy-elliot-2010-2.jpg"
+   },
+   {
+    "caption": "2017년 시즌, 발레걸들의 군무 장면이에요.",
+    "src": "assets/gallery-billy-elliot-2010-3.jpg"
+   }
+  ]
  },
  "billy-elliot-2026": {
   "gallery": [
@@ -2664,7 +3353,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "birdman-2014": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "분장실 거울 앞에 앉아 지친 표정으로 앞을 바라보는 리건이에요.",
+    "src": "assets/gallery-birdman-2014-1.jpg"
+   },
+   {
+    "caption": "분장실에서 마이크와 장난스럽게 주먹을 맞대며 마주 선 리건이에요.",
+    "src": "assets/gallery-birdman-2014-2.jpg"
+   },
+   {
+    "caption": "밤의 극장 옥상 난간에 앉은 샘과 마주 서서 이야기하는 마이크예요.",
+    "src": "assets/gallery-birdman-2014-3.jpg"
+   }
+  ]
  },
  "birthday-2019": {
   "gallery": [
@@ -2699,7 +3401,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "black-comedy-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "브린즐리와 멜켓 대령, 해럴드 (2026년 런던 오렌지 트리 시어터 공연)",
+    "src": "assets/gallery-black-comedy-2025-1.jpg"
+   },
+   {
+    "caption": "클레아 역의 퍼트리샤 앨리슨 (2026년 런던 오렌지 트리 시어터 공연)",
+    "src": "assets/gallery-black-comedy-2025-2.jpg"
+   },
+   {
+    "caption": "캐럴과 멜켓 대령, 퍼니벌 부인 (2026년 런던 오렌지 트리 시어터 공연)",
+    "src": "assets/gallery-black-comedy-2025-3.jpg"
+   }
+  ]
  },
  "black-mary-poppins-2012-artone1": {
   "gallery": [
@@ -2734,7 +3449,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "black-mary-poppins-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈블랙메리포핀스〉 2026년 공연, 팔을 펼친 네 배우와 지켜보는 메리",
+    "src": "assets/gallery-black-mary-poppins-2016-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈블랙메리포핀스〉 2026년 공연, 푸른 조명 아래 나란히 선 다섯 인물",
+    "src": "assets/gallery-black-mary-poppins-2016-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈블랙메리포핀스〉 2026년 공연, 방 안에 흩어져 앉은 네 인물",
+    "src": "assets/gallery-black-mary-poppins-2016-3.jpg"
+   }
+  ]
  },
  "black-mary-poppins-2026": {
   "gallery": [
@@ -2769,7 +3497,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "black-panther-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "와칸다의 왕좌에 앉은 티찰라의 모습이에요.",
+    "src": "assets/gallery-black-panther-2018-1.jpg"
+   },
+   {
+    "caption": "블랙 팬서 슈트를 입은 티찰라가 정글에서 상대를 응시하는 장면이에요.",
+    "src": "assets/gallery-black-panther-2018-2.jpg"
+   },
+   {
+    "caption": "티찰라가 상대와 마주해 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-black-panther-2018-3.jpg"
+   }
+  ]
  },
  "black-priests-2021": {
   "gallery": [
@@ -2788,10 +3529,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "black-swan-2010": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "백조 의상을 입고 무대에서 한 팔을 높이 들어 올린 니나예요.",
+    "src": "assets/gallery-black-swan-2010-1.jpg"
+   },
+   {
+    "caption": "연습실에서 예술감독 토마스와 가까이 마주 선 니나예요.",
+    "src": "assets/gallery-black-swan-2010-2.jpg"
+   },
+   {
+    "caption": "연습실 거울 속 자기 모습을 응시하는 니나예요.",
+    "src": "assets/gallery-black-swan-2010-3.jpg"
+   }
+  ]
  },
  "blackbird-2016-daemyung": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "사무실에 앉은 우나와 그 앞에 선 레이가 어색하게 마주한 장면이에요. (2016년 공연)",
+    "src": "assets/gallery-blackbird-2016-daemyung-1.jpg"
+   },
+   {
+    "caption": "테이블 위에 누운 레이 곁에 우나가 앉아 있는 장면이에요. (2016년 공연)",
+    "src": "assets/gallery-blackbird-2016-daemyung-2.jpg"
+   },
+   {
+    "caption": "어질러진 사무실 테이블을 사이에 두고 우나와 레이가 마주 선 장면이에요. (2016년 공연)",
+    "src": "assets/gallery-blackbird-2016-daemyung-3.jpg"
+   }
+  ]
  },
  "bleak-night-2011": {
   "gallery": [
@@ -2810,7 +3577,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "blood-brothers-2014-hongik": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "린다와 미키 (2014년 프레스콜 사진)",
+    "src": "assets/gallery-blood-brothers-2014-hongik-1.jpg"
+   },
+   {
+    "caption": "미키의 장면 (2014년 프레스콜 사진)",
+    "src": "assets/gallery-blood-brothers-2014-hongik-2.jpg"
+   },
+   {
+    "caption": "어린 미키와 친구 (2014년 프레스콜 사진)",
+    "src": "assets/gallery-blood-brothers-2014-hongik-3.jpg"
+   }
+  ]
  },
  "blood-rain-2005": {
   "gallery": [
@@ -2829,10 +3609,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "blood-wedding-2004-dongsung": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "신부에게 붉은 천을 건네는 신랑의 어머니 (2019년 런던 Young Vic 공연)",
+    "src": "assets/gallery-blood-wedding-2004-dongsung-1.jpg"
+   },
+   {
+    "caption": "두 손 모아 기도하는 신부 (2019년 런던 Young Vic 공연)",
+    "src": "assets/gallery-blood-wedding-2004-dongsung-2.jpg"
+   },
+   {
+    "caption": "레오나르도와 그의 아내 (2019년 런던 Young Vic 공연)",
+    "src": "assets/gallery-blood-wedding-2004-dongsung-3.jpg"
+   }
+  ]
  },
  "bloody-love-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 한전아트센터 — 불꽃 조명을 등지고 두 팔을 벌린 반헬싱의 프레스콜 장면",
+    "src": "assets/gallery-bloody-love-2024-1.jpg"
+   },
+   {
+    "caption": "2024년 한전아트센터 — 보름달 아래 한 줄기 빛 속에 선 드라큘라의 프레스콜 장면",
+    "src": "assets/gallery-bloody-love-2024-2.jpg"
+   },
+   {
+    "caption": "2024년 한전아트센터 — 라스베이거스 클럽 무대에서 앙상블과 춤추는 로레인과 드미트루의 프레스콜 장면",
+    "src": "assets/gallery-bloody-love-2024-3.jpg"
+   }
+  ]
  },
  "blue-marlin-2026": {
   "gallery": [
@@ -2867,7 +3673,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "bobusangeul-gidarimyeo-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 11월 대학로 공간아울 공연 — 봇짐을 진 고와 장구를 치는 국악연주자",
+    "src": "assets/gallery-bobusangeul-gidarimyeo-2026-1.jpg"
+   },
+   {
+    "caption": "2026년 11월 대학로 공간아울 공연 — 붉은 끈의 매듭을 사이에 두고 마주 선 두 인물",
+    "src": "assets/gallery-bobusangeul-gidarimyeo-2026-2.jpg"
+   },
+   {
+    "caption": "2026년 11월 대학로 공간아울 공연 — 탈을 들고 춤추는 고와 큰 봇짐",
+    "src": "assets/gallery-bobusangeul-gidarimyeo-2026-3.jpg"
+   }
+  ]
  },
  "bodo-jichim-2025": {
   "gallery": [
@@ -2950,10 +3769,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "bokgil-general-store-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "잡화점 안에서 서로를 바라보며 웃는 경석과 연화의 장면이에요. (2022년 앵콜 공연)",
+    "src": "assets/gallery-bokgil-general-store-2022-1.jpg"
+   },
+   {
+    "caption": "밤의 잡화점에서 마주 앉아 이야기 나누는 두 사람의 장면이에요. (2022년 앵콜 공연)",
+    "src": "assets/gallery-bokgil-general-store-2022-2.jpg"
+   },
+   {
+    "caption": "복길잡화점 가족들이 함께 모여 웃고 있는 장면이에요. (2022년 앵콜 공연)",
+    "src": "assets/gallery-bokgil-general-store-2022-3.jpg"
+   }
+  ]
  },
  "bonnie-and-clyde-2013": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 시즌 홍익대 대학로 아트센터 공연 — 자동차 위에 올라선 보니와 클라이드를 둘러싼 앙상블 장면이에요.",
+    "src": "assets/gallery-bonnie-and-clyde-2013-1.jpg"
+   },
+   {
+    "caption": "2025년 시즌 홍익대 대학로 아트센터 공연 — 자동차 옆에 나란히 앉은 보니와 클라이드예요.",
+    "src": "assets/gallery-bonnie-and-clyde-2013-2.jpg"
+   },
+   {
+    "caption": "2025년 시즌 홍익대 대학로 아트센터 공연 — 자동차를 사이에 두고 마주 보는 보니와 클라이드예요.",
+    "src": "assets/gallery-bonnie-and-clyde-2013-3.jpg"
+   }
+  ]
  },
  "bonnie-and-clyde-2025": {
   "gallery": [
@@ -2988,10 +3833,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "book-of-mormon-2011": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2011년 브로드웨이 유진 오닐 시어터 오리지널 캐스트 공연 — 노을빛 우간다 마을을 배경으로 커닝햄·나불룽기·프라이스가 손을 잡고 선 장면이에요.",
+    "src": "assets/gallery-book-of-mormon-2011-1.jpg"
+   },
+   {
+    "caption": "2011년 브로드웨이 유진 오닐 시어터 오리지널 캐스트 공연 — 여행 가방을 든 프라이스와 커닝햄이 화려한 의상의 인물과 마주한 장면이에요.",
+    "src": "assets/gallery-book-of-mormon-2011-2.jpg"
+   },
+   {
+    "caption": "2011년 브로드웨이 유진 오닐 시어터 오리지널 캐스트 공연 — 커닝햄이 우간다 마을 주민들 앞에서 두 팔을 벌려 이야기하는 장면이에요.",
+    "src": "assets/gallery-book-of-mormon-2011-3.jpg"
+   }
+  ]
  },
  "boop-the-musical-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "침대 곁의 베티와 팔을 벌린 트리샤 (2025년 뉴욕 Broadhurst Theatre 공연)",
+    "src": "assets/gallery-boop-the-musical-2025-1.jpg"
+   },
+   {
+    "caption": "흑백 의상의 앙상블과 함께 춤추는 베티 (2025년 뉴욕 Broadhurst Theatre 공연)",
+    "src": "assets/gallery-boop-the-musical-2025-2.jpg"
+   },
+   {
+    "caption": "식탁 곁의 그램피와 베티, 퍼지 (2025년 뉴욕 Broadhurst Theatre 공연)",
+    "src": "assets/gallery-boop-the-musical-2025-3.jpg"
+   }
+  ]
  },
  "boss-2025": {
   "gallery": [
@@ -3010,10 +3881,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "boss-baby-2-2021": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "벽난로 앞에서 노는 티나·테드·팀",
+    "src": "assets/gallery-boss-baby-2-2021-1.jpg"
+   },
+   {
+    "caption": "말 인형을 타고 돈을 든 테드",
+    "src": "assets/gallery-boss-baby-2-2021-2.jpg"
+   },
+   {
+    "caption": "작업실에서 마주한 테드와 티나",
+    "src": "assets/gallery-boss-baby-2-2021-3.jpg"
+   }
+  ]
  },
  "boss-baby-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "팀의 책상 위에 올라선 보스 베이비와 마주 보는 팀의 장면이에요.",
+    "src": "assets/gallery-boss-baby-2017-1.jpg"
+   },
+   {
+    "caption": "정장을 입은 보스 베이비의 자신만만한 표정을 담은 클로즈업이에요.",
+    "src": "assets/gallery-boss-baby-2017-2.jpg"
+   },
+   {
+    "caption": "식탁 의자에 앉아 여유롭게 발을 올린 보스 베이비의 장면이에요.",
+    "src": "assets/gallery-boss-baby-2017-3.jpg"
+   }
+  ]
  },
  "boy-in-the-last-row-2019": {
   "gallery": [
@@ -3248,7 +4145,20 @@ window.SCENEUP_SHOW_INFO = {
   "synopsis": "도스토옙스키의 '카라마조프가의 형제들'을 원작으로 한 창작 뮤지컬. 2027년 여섯 번째 시즌은 전 배역을 여성 배우로 캐스팅해 대학로 자유극장에서 공연된다."
  },
  "brothers-were-brave-2008-pmcjayu": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2015년 홍익대 대학로 아트센터 공연 장면",
+    "src": "assets/gallery-brothers-were-brave-2008-pmcjayu-1.jpg"
+   },
+   {
+    "caption": "2015년 홍익대 대학로 아트센터 공연 장면",
+    "src": "assets/gallery-brothers-were-brave-2008-pmcjayu-2.jpg"
+   },
+   {
+    "caption": "2015년 홍익대 대학로 아트센터 공연 장면",
+    "src": "assets/gallery-brothers-were-brave-2008-pmcjayu-3.jpg"
+   }
+  ]
  },
  "brothers-were-brave-2015": {
   "gallery": [
@@ -3267,10 +4177,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "buchihanan-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 홍익대 대학로 아트센터 대극장 공연 — 바위 동굴 세트와 푸른 조명 아래 펼쳐지는 앙상블 장면",
+    "src": "assets/gallery-buchihanan-2024-1.jpg"
+   },
+   {
+    "caption": "2024년 홍익대 대학로 아트센터 대극장 공연 — 실물 크기 고래 모형이 무대 위를 유영하는 장면",
+    "src": "assets/gallery-buchihanan-2024-2.jpg"
+   },
+   {
+    "caption": "2024년 홍익대 대학로 아트센터 대극장 공연 — 무릎을 꿇고 마주 앉아 서로를 바라보는 두 주인공",
+    "src": "assets/gallery-buchihanan-2024-3.jpg"
+   }
+  ]
  },
  "buena-vista-social-club-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈부에나 비스타 소셜 클럽〉 2025년 브로드웨이 제럴드 쇼엔펠드 시어터 공연, 노을빛 창문 아래 악기를 든 이브라힘과 오마라",
+    "src": "assets/gallery-buena-vista-social-club-2025-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈부에나 비스타 소셜 클럽〉 2025년 브로드웨이 제럴드 쇼엔펠드 시어터 공연, 푸른 조명 속 붉은 드레스로 노래하는 젊은 오마라",
+    "src": "assets/gallery-buena-vista-social-club-2025-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈부에나 비스타 소셜 클럽〉 2025년 브로드웨이 제럴드 쇼엔펠드 시어터 공연, 붉은 조명 아래 뛰며 춤추는 앙상블과 밴드",
+    "src": "assets/gallery-buena-vista-social-club-2025-3.jpg"
+   }
+  ]
  },
  "bungee-2001": {
   "gallery": [
@@ -3337,7 +4273,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "bunker-trilogy-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 삼연 시즌 공연사진 — '모르가나' 가웨인과 모르가나",
+    "src": "assets/gallery-bunker-trilogy-2018-1.jpg"
+   },
+   {
+    "caption": "2026년 삼연 시즌 공연사진 — '아가멤논' 알베르트",
+    "src": "assets/gallery-bunker-trilogy-2018-2.jpg"
+   },
+   {
+    "caption": "2026년 삼연 시즌 공연사진 — '맥베스' 마지막 장면 추모",
+    "src": "assets/gallery-bunker-trilogy-2018-3.jpg"
+   }
+  ]
  },
  "bunker-trilogy-2025": {
   "gallery": [
@@ -3420,22 +4369,100 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "butterfly-bund-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈접변〉 2024년 대학로 TOM 2관 공연, 공원별장에서 마주 선 만만과 심문군",
+    "src": "assets/gallery-butterfly-bund-2024-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈접변〉 2024년 대학로 TOM 2관 공연, 문을 사이에 두고 마주 선 두 인물",
+    "src": "assets/gallery-butterfly-bund-2024-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈접변〉 2024년 대학로 TOM 2관 공연, 책상 앞 만만과 심문군",
+    "src": "assets/gallery-butterfly-bund-2024-3.jpg"
+   }
+  ]
  },
  "byeolmuri-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "별빛 아래 마주 선 롤랜드와 마누엘 (2026년 시카고 후버-레펜 시어터 공연)",
+    "src": "assets/gallery-byeolmuri-2026-1.jpg"
+   },
+   {
+    "caption": "손을 맞잡은 롤랜드와 마누엘 (2026년 시카고 후버-레펜 시어터 공연)",
+    "src": "assets/gallery-byeolmuri-2026-2.jpg"
+   },
+   {
+    "caption": "별을 가리키는 두 사람 (2026년 시카고 후버-레펜 시어터 공연)",
+    "src": "assets/gallery-byeolmuri-2026-3.jpg"
+   }
+  ]
  },
  "cabaret-1966": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "엠씨 역의 에디 레드메인 (2024년 브로드웨이 오거스트 윌슨 시어터 킷캣클럽 공연)",
+    "src": "assets/gallery-cabaret-1966-1.jpg"
+   },
+   {
+    "caption": "샐리 보울스와 엠씨, 킷캣 걸스 (2024년 브로드웨이 오거스트 윌슨 시어터 킷캣클럽 공연)",
+    "src": "assets/gallery-cabaret-1966-2.jpg"
+   },
+   {
+    "caption": "엠씨와 킷캣 걸스의 점프 장면 (2024년 브로드웨이 오거스트 윌슨 시어터 킷캣클럽 공연)",
+    "src": "assets/gallery-cabaret-1966-3.jpg"
+   }
+  ]
  },
  "cabaret-1972": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "의자에 앉아 공연하는 샐리 보울스 (1972 영화)",
+    "src": "assets/gallery-cabaret-1972-1.jpg"
+   },
+   {
+    "caption": "'Money, Money' 장면의 샐리와 사회자 (1972 영화)",
+    "src": "assets/gallery-cabaret-1972-2.jpg"
+   },
+   {
+    "caption": "잔디에 누운 브라이언과 샐리 (1972 영화)",
+    "src": "assets/gallery-cabaret-1972-3.jpg"
+   }
+  ]
  },
  "cabaret-2002": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 '캬바레' 해외 공연 사진 — 킷캣 클럽 앙상블",
+    "src": "assets/gallery-cabaret-2002-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 '캬바레' 해외 공연 사진 — 킷캣 클럽 장면",
+    "src": "assets/gallery-cabaret-2002-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 '캬바레' 해외 공연 사진 — 샐리 보울스",
+    "src": "assets/gallery-cabaret-2002-3.jpg"
+   }
+  ]
  },
  "cabaret-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "원형 무대에서 뛰는 킷캣클럽 앙상블 (2024년 뉴욕 August Wilson Theatre 공연)",
+    "src": "assets/gallery-cabaret-2024-1.jpg"
+   },
+   {
+    "caption": "테이블에 누운 샐리에게 가까이 다가선 클리프 (2024년 뉴욕 August Wilson Theatre 공연)",
+    "src": "assets/gallery-cabaret-2024-2.jpg"
+   },
+   {
+    "caption": "마이크를 든 샐리와 킷캣 걸스 (2024년 뉴욕 August Wilson Theatre 공연)",
+    "src": "assets/gallery-cabaret-2024-3.jpg"
+   }
+  ]
  },
  "cabin-2025": {
   "gallery": [
@@ -3470,13 +4497,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "calamity-jane-1953": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈캘러미티 제인〉(1953) 스틸, 역마차 창가에 앉아 밖을 내다보는 캘러미티(도리스 데이)",
+    "src": "assets/gallery-calamity-jane-1953-1.jpg"
+   },
+   {
+    "caption": "영화 〈캘러미티 제인〉(1953) 스틸, 골든 가터 술집에서 남자들 사이에 서서 노래하는 캘러미티",
+    "src": "assets/gallery-calamity-jane-1953-2.jpg"
+   },
+   {
+    "caption": "영화 〈캘러미티 제인〉(1953) 스틸, 바닥에 앉은 캘러미티와 곁에 선 와일드 빌 히콕(하워드 킬)",
+    "src": "assets/gallery-calamity-jane-1953-3.jpg"
+   }
+  ]
  },
  "call-me-by-your-name-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "엘리오와 올리버가 이탈리아 광장 카페 테이블에 마주 앉은 영화 장면이에요.",
+    "src": "assets/gallery-call-me-by-your-name-2017-1.jpg"
+   },
+   {
+    "caption": "엘리오가 책 더미에 턱을 괴고 창밖을 바라보는 영화 장면이에요.",
+    "src": "assets/gallery-call-me-by-your-name-2017-2.jpg"
+   },
+   {
+    "caption": "엘리오와 올리버가 자전거를 끌고 이탈리아 마을 골목을 걷는 영화 장면이에요.",
+    "src": "assets/gallery-call-me-by-your-name-2017-3.jpg"
+   }
+  ]
  },
  "camelot-1960": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "귀네비어와 아서, 원탁의 기사들이 모인 장면 (2023 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-camelot-1960-1.jpg"
+   },
+   {
+    "caption": "테이블을 사이에 둔 귀네비어와 아서 (2023 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-camelot-1960-2.jpg"
+   },
+   {
+    "caption": "랜슬롯과 아서의 결투 장면 (2023 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-camelot-1960-3.jpg"
+   }
+  ]
  },
  "capone-milk-2024": {
   "gallery": [
@@ -3527,7 +4593,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "capone-trilogy-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2018년 삼연 공연사진 — 로키(LOKI) 에피소드",
+    "src": "assets/gallery-capone-trilogy-2018-1.jpg"
+   },
+   {
+    "caption": "2018년 삼연 공연사진 — 렉싱턴 호텔 661호",
+    "src": "assets/gallery-capone-trilogy-2018-2.jpg"
+   },
+   {
+    "caption": "2018년 삼연 공연사진 — 빈디치(VINDICI) 에피소드",
+    "src": "assets/gallery-capone-trilogy-2018-3.jpg"
+   }
+  ]
  },
  "capone-trilogy-2025": {
   "gallery": [
@@ -3578,7 +4657,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "carousel-1945": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "벤치에 앉은 줄리 역의 제시 뮬러와 빌리 역의 조슈아 헨리 (2018년 브로드웨이 임페리얼 시어터 공연)",
+    "src": "assets/gallery-carousel-1945-1.jpg"
+   },
+   {
+    "caption": "줄리를 안아주는 네티 역의 르네 플레밍 (2018년 브로드웨이 임페리얼 시어터 공연)",
+    "src": "assets/gallery-carousel-1945-2.jpg"
+   },
+   {
+    "caption": "앙상블의 춤 장면 (2018년 브로드웨이 임페리얼 시어터 공연)",
+    "src": "assets/gallery-carousel-1945-3.jpg"
+   }
+  ]
  },
  "carrying-you-2026": {
   "gallery": [
@@ -3733,7 +4825,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "chajip-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "‘막담국사’ 팻말이 걸린 찻집 무대에서 세 배우가 탁자를 사이에 두고 마주하는 장면이에요.",
+    "src": "assets/gallery-chajip-2026-1.jpg"
+   },
+   {
+    "caption": "목재 기둥으로 지은 찻집 세트 안에 여러 인물이 모여 각자의 사연을 펼치는 장면이에요.",
+    "src": "assets/gallery-chajip-2026-2.jpg"
+   },
+   {
+    "caption": "공연을 마친 배우들이 손을 들어 인사하는 커튼콜 장면이에요.",
+    "src": "assets/gallery-chajip-2026-3.jpg"
+   }
+  ]
  },
  "chame-2025": {
   "gallery": [
@@ -3752,7 +4857,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "charlie-chocolate-factory-2013-westend": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2013년 웨스트엔드 공연에서 윌리 웡카와 아이들이 함께 춤추는 장면이에요.",
+    "src": "assets/gallery-charlie-chocolate-factory-2013-westend-1.jpg"
+   },
+   {
+    "caption": "2013년 웨스트엔드 공연에서 공장 안으로 안내하는 윌리 웡카의 모습이에요.",
+    "src": "assets/gallery-charlie-chocolate-factory-2013-westend-2.jpg"
+   },
+   {
+    "caption": "2013년 웨스트엔드 공연에서 거대한 공장 문 앞에 모인 등장인물들의 모습이에요.",
+    "src": "assets/gallery-charlie-chocolate-factory-2013-westend-3.jpg"
+   }
+  ]
  },
  "cheon-gae-ui-parang-2024": {
   "gallery": [
@@ -3771,7 +4889,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "cheongchun-soeum-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 동덕여자대학교 공연예술센터 코튼홀 — 덕용맨션 세트 앞에 모인 청춘소음 출연진",
+    "src": "assets/gallery-cheongchun-soeum-2023-1.jpg"
+   },
+   {
+    "caption": "2023년 동덕여자대학교 공연예술센터 코튼홀 — 화려한 셔츠 차림으로 응원봉을 흔들며 춤추는 두 이웃",
+    "src": "assets/gallery-cheongchun-soeum-2023-2.jpg"
+   },
+   {
+    "caption": "2023년 동덕여자대학교 공연예술센터 코튼홀 — 덕용맨션 방 세트에서 가슴에 손을 얹고 노래하는 아름",
+    "src": "assets/gallery-cheongchun-soeum-2023-3.jpg"
+   }
+  ]
  },
  "cheongchun-yechan-2016": {
   "gallery": [
@@ -3806,7 +4937,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "cherry-orchard-2026-theaterkum": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "의자에 앉은 남자와 그 뒤에 선 라네프스까야가 함께 있는 장면이에요.",
+    "src": "assets/gallery-cherry-orchard-2026-theaterkum-1.jpg"
+   },
+   {
+    "caption": "초록빛 조명 아래 파티가 한창인 무대에서 홀로 서 있는 라네프스까야예요.",
+    "src": "assets/gallery-cherry-orchard-2026-theaterkum-2.jpg"
+   },
+   {
+    "caption": "푸른 창문 앞에 무릎을 꿇은 인물의 실루엣이 보이는 장면이에요.",
+    "src": "assets/gallery-cherry-orchard-2026-theaterkum-3.jpg"
+   }
+  ]
  },
  "chess-2015": {
   "gallery": [
@@ -3943,10 +5087,36 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울시 강서구 마곡중앙로 136"
  },
  "chicago-2002": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 '시카고'에서 벨마 켈리와 록시 하트가 무대 위에서 춤을 춰요.",
+    "src": "assets/gallery-chicago-2002-1.jpg"
+   },
+   {
+    "caption": "영화 '시카고'에서 변호사 빌리 플린이 책상에 앉아 미소 지어요.",
+    "src": "assets/gallery-chicago-2002-2.jpg"
+   },
+   {
+    "caption": "영화 '시카고'에서 벨마 켈리가 팔을 들어 올리며 무대를 바라봐요.",
+    "src": "assets/gallery-chicago-2002-3.jpg"
+   }
+  ]
  },
  "chicago-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2018년 시즌, 앙상블이 줄지어 선 무대 장면이에요.",
+    "src": "assets/gallery-chicago-2017-1.jpg"
+   },
+   {
+    "caption": "2018년 시즌, 록시 하트의 무대 장면이에요.",
+    "src": "assets/gallery-chicago-2017-2.jpg"
+   },
+   {
+    "caption": "2018년 시즌, 출연진이 모인 공연 장면이에요.",
+    "src": "assets/gallery-chicago-2017-3.jpg"
+   }
+  ]
  },
  "chihwaseon-2002": {
   "gallery": [
@@ -4284,7 +5454,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "city-of-angels-1989": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "원고 더미 벽 앞의 스타인 (2014 돈마 웨어하우스 공연)",
+    "src": "assets/gallery-city-of-angels-1989-1.jpg"
+   },
+   {
+    "caption": "도나/울리와 개비/보비의 장면 (2014 돈마 웨어하우스 공연)",
+    "src": "assets/gallery-city-of-angels-1989-2.jpg"
+   },
+   {
+    "caption": "개비/보비 역의 로잘리 크레이그 (2014 돈마 웨어하우스 공연)",
+    "src": "assets/gallery-city-of-angels-1989-3.jpg"
+   }
+  ]
  },
  "city-of-the-rising-sun-1999": {
   "gallery": [
@@ -4492,7 +5675,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "coda-2021": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "프랭크와 재키",
+    "src": "assets/gallery-coda-2021-1.jpg"
+   },
+   {
+    "caption": "레오와 루비",
+    "src": "assets/gallery-coda-2021-2.jpg"
+   },
+   {
+    "caption": "로시 가족의 포옹",
+    "src": "assets/gallery-coda-2021-3.jpg"
+   }
+  ]
  },
  "coin-locker-girl-2015": {
   "gallery": [
@@ -4527,7 +5723,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "collected-stories-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2012년 미국 밀워키 챔버 시어터(브로드웨이 시어터 센터 스튜디오) 공연 — 루스와 리사",
+    "src": "assets/gallery-collected-stories-2026-1.jpg"
+   },
+   {
+    "caption": "2012년 미국 밀워키 챔버 시어터(브로드웨이 시어터 센터 스튜디오) 공연 — 서재에서 마주한 두 작가",
+    "src": "assets/gallery-collected-stories-2026-2.jpg"
+   },
+   {
+    "caption": "2012년 미국 밀워키 챔버 시어터(브로드웨이 시어터 센터 스튜디오) 공연 — 원고를 읽는 루스와 지켜보는 리사",
+    "src": "assets/gallery-collected-stories-2026-3.jpg"
+   }
+  ]
  },
  "collectors-2020": {
   "gallery": [
@@ -4738,7 +5947,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "cover-girl-1944": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "얼굴을 가까이 마주한 남녀 주인공의 클로즈업 장면이다.",
+    "src": "assets/gallery-cover-girl-1944-1.jpg"
+   },
+   {
+    "caption": "대니와 러스티가 무대 위에서 손을 잡고 관객을 향해 서 있는 장면이다.",
+    "src": "assets/gallery-cover-girl-1944-2.jpg"
+   },
+   {
+    "caption": "초록 드레스의 러스티와 대니가 무대 세트 앞에서 함께 춤추는 장면이다.",
+    "src": "assets/gallery-cover-girl-1944-3.jpg"
+   }
+  ]
  },
  "crash-landing-2022": {
   "gallery": [
@@ -4773,7 +5995,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "creditors-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "해외 공연 사진 — 영국 오렌지 트리 극장 <채권자들> (2025)",
+    "src": "assets/gallery-creditors-2026-1.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 영국 오렌지 트리 극장 <채권자들> 세 인물 장면 (2025)",
+    "src": "assets/gallery-creditors-2026-2.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 영국 오렌지 트리 극장 <채권자들> 구스타브와 아돌프 (2025)",
+    "src": "assets/gallery-creditors-2026-3.jpg"
+   }
+  ]
  },
  "criminal-2024-bomnal": {
   "gallery": [
@@ -4792,7 +6027,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "crown-prince-disappearance-2012": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "바둑판 무늬 무대 위 궁궐 인물들의 단체 장면 (2015 대학로예술극장 대극장 공연)",
+    "src": "assets/gallery-crown-prince-disappearance-2012-1.jpg"
+   },
+   {
+    "caption": "무릎 꿇고 마주한 구동과 자숙 (2010 두산아트센터 공연)",
+    "src": "assets/gallery-crown-prince-disappearance-2012-2.jpg"
+   },
+   {
+    "caption": "무대 앞쪽에 앉은 인물과 뒤에 선 자숙 (2015 대학로예술극장 대극장 공연)",
+    "src": "assets/gallery-crown-prince-disappearance-2012-3.jpg"
+   }
+  ]
  },
  "crown-prince-rudolf-2012": {
   "gallery": [
@@ -4811,7 +6059,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "cruise-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 대학로 씨어터 쿰 공연 홍보 촬영 B컷 — 포스터 벽 앞에 선 잭 역 한민우",
+    "src": "assets/gallery-cruise-2026-1.jpg"
+   },
+   {
+    "caption": "2026년 대학로 씨어터 쿰 공연 홍보 촬영 B컷 — 분홍·파랑 조명 아래 잭 역 킹키",
+    "src": "assets/gallery-cruise-2026-2.jpg"
+   },
+   {
+    "caption": "2026년 대학로 씨어터 쿰 공연 홍보 촬영 B컷 — 격자 벽 앞 잭 역 킹키",
+    "src": "assets/gallery-cruise-2026-3.jpg"
+   }
+  ]
  },
  "crush-and-blush-2008": {
   "gallery": [
@@ -4846,7 +6107,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "curious-incident-2015": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "별자리 아래 누운 크리스토퍼 (2022년 영국 투어 공연)",
+    "src": "assets/gallery-curious-incident-2015-1.jpg"
+   },
+   {
+    "caption": "공중에 떠오른 크리스토퍼 (2017년 내셔널시어터 투어 공연)",
+    "src": "assets/gallery-curious-incident-2015-2.jpg"
+   },
+   {
+    "caption": "런던 지도 앞에 선 크리스토퍼 (영국 투어 공연)",
+    "src": "assets/gallery-curious-incident-2015-3.jpg"
+   }
+  ]
  },
  "cyrano-2017": {
   "gallery": [
@@ -4993,13 +6267,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "damn-yankees-1955": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "애플게이트와 롤라의 장면 (1955 46번가 극장 오리지널 공연)",
+    "src": "assets/gallery-damn-yankees-1955-1.jpg"
+   },
+   {
+    "caption": "롤라 역의 그웬 버던 (1955 46번가 극장 오리지널 공연)",
+    "src": "assets/gallery-damn-yankees-1955-2.jpg"
+   },
+   {
+    "caption": "애플게이트, 조 보이드, 메그 보이드의 장면 (1955 46번가 극장 오리지널 공연)",
+    "src": "assets/gallery-damn-yankees-1955-3.jpg"
+   }
+  ]
  },
  "dance-nation-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈댄스 네이션〉 2023년 두산아트센터 Space111 공연, 바닥에 마주 앉은 두 무용수",
+    "src": "assets/gallery-dance-nation-2023-1.jpg"
+   },
+   {
+    "caption": "연극 〈댄스 네이션〉 2023년 두산아트센터 Space111 공연, 손을 치켜들고 모인 댄스팀",
+    "src": "assets/gallery-dance-nation-2023-2.jpg"
+   },
+   {
+    "caption": "연극 〈댄스 네이션〉 2023년 두산아트센터 Space111 공연, 붉은 조명 아래 군무 장면",
+    "src": "assets/gallery-dance-nation-2023-3.jpg"
+   }
+  ]
  },
  "dance-of-revolution-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 10~11월 대학로극장 쿼드 공연 — 어둠 속에서 사다리와 소품을 들고 움직이는 배우들",
+    "src": "assets/gallery-dance-of-revolution-2026-1.jpg"
+   },
+   {
+    "caption": "2026년 10~11월 대학로극장 쿼드 공연 — 붉은 천과 확성기를 든 앙상블이 뒤엉킨 장면",
+    "src": "assets/gallery-dance-of-revolution-2026-2.jpg"
+   },
+   {
+    "caption": "2026년 10~11월 대학로극장 쿼드 공연 — 한 줄기 빛 아래 홀로 앉은 배우",
+    "src": "assets/gallery-dance-of-revolution-2026-3.jpg"
+   }
+  ]
  },
  "dancers-innocence-2007": {
   "gallery": [
@@ -5098,7 +6411,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "darwin-young-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2018년 예술의전당 CJ토월극장 초연 공연에서 프라임 스쿨 학생들이 푸른 조명 아래 나란히 선 장면이에요.",
+    "src": "assets/gallery-darwin-young-2019-1.jpg"
+   },
+   {
+    "caption": "2018년 예술의전당 CJ토월극장 초연 공연에서 교실 세트에 학생들이 모이고 위층에 인물들이 선 장면이에요.",
+    "src": "assets/gallery-darwin-young-2019-2.jpg"
+   },
+   {
+    "caption": "2018년 예술의전당 CJ토월극장 초연 공연에서 덩굴 배경 앞에 다윈이 홀로 서 있는 장면이에요.",
+    "src": "assets/gallery-darwin-young-2019-3.jpg"
+   }
+  ]
  },
  "dasi-dongmulwon-2025": {
   "gallery": [
@@ -5133,13 +6459,39 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dating-manual-2012-ollaehal": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "벤치에 나란히 앉은 멀티 남녀 배우 (2014년 대학로 공연 사진)",
+    "src": "assets/gallery-dating-manual-2012-ollaehal-1.jpg"
+   },
+   {
+    "caption": "상자를 들고 웃는 남자와 놀란 여자 (2016년 울산 공연 사진)",
+    "src": "assets/gallery-dating-manual-2012-ollaehal-2.jpg"
+   },
+   {
+    "caption": "의자에 앉아 익살스러운 표정을 짓는 멀티남 (2014년 대학로 공연 사진)",
+    "src": "assets/gallery-dating-manual-2012-ollaehal-3.jpg"
+   }
+  ]
  },
  "dazzling-shadow-2027": {
   "ticketOpen": "1차 티켓 오픈 2026년 12월 15일(화) 오후 2시 (NOL 티켓·티켓링크)"
  },
  "ddak-han-siganman-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 12월 대학로 공간아울 공연 — 공사업자 레오(신구)와 미셸이 거실에서 마주 선 장면",
+    "src": "assets/gallery-ddak-han-siganman-2026-1.jpg"
+   },
+   {
+    "caption": "2026년 12월 대학로 공간아울 공연 — 거실 소파를 사이에 두고 대치하는 미셸과 두 여자",
+    "src": "assets/gallery-ddak-han-siganman-2026-2.jpg"
+   },
+   {
+    "caption": "2026년 12월 대학로 공간아울 공연 — 거실에 모인 인물들이 한꺼번에 얽히는 소동 장면",
+    "src": "assets/gallery-ddak-han-siganman-2026-3.jpg"
+   }
+  ]
  },
  "dead-man-2024": {
   "gallery": [
@@ -5158,7 +6510,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dead-poets-society-2025-bukchon": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026 NOL 씨어터 대학로 우리카드홀 프레스콜, 키팅 선생과 학생들",
+    "src": "assets/gallery-dead-poets-society-2025-bukchon-1.jpg"
+   },
+   {
+    "caption": "2026 NOL 씨어터 대학로 우리카드홀 프레스콜, 오만석의 키팅",
+    "src": "assets/gallery-dead-poets-society-2025-bukchon-2.jpg"
+   },
+   {
+    "caption": "2026 NOL 씨어터 대학로 우리카드홀 프레스콜, 학생들의 장면",
+    "src": "assets/gallery-dead-poets-society-2025-bukchon-3.jpg"
+   }
+  ]
  },
  "dead-poets-society-2026": {
   "gallery": [
@@ -5225,7 +6590,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "death-becomes-her-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈데스 비컴스 허〉 2024년 브로드웨이 런트폰테인 시어터 공연, 보라빛 무대 중앙의 비올라와 앙상블",
+    "src": "assets/gallery-death-becomes-her-2024-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈데스 비컴스 허〉 2024년 브로드웨이 런트폰테인 시어터 공연, 안개 속 드레스 차림 주인공들과 앙상블",
+    "src": "assets/gallery-death-becomes-her-2024-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈데스 비컴스 허〉 2024년 브로드웨이 런트폰테인 시어터 공연, 촛불 계단 앞 물약을 든 비올라",
+    "src": "assets/gallery-death-becomes-her-2024-3.jpg"
+   }
+  ]
  },
  "death-note-2022": {
   "gallery": [
@@ -5452,10 +6830,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "despicable-me-2-2013": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "그루와 루시의 결혼식에 모인 미니언즈",
+    "src": "assets/gallery-despicable-me-2-2013-1.jpg"
+   },
+   {
+    "caption": "소파에 모인 그루와 세 딸",
+    "src": "assets/gallery-despicable-me-2-2013-2.jpg"
+   },
+   {
+    "caption": "바닥에 쓰러진 그루를 바라보는 미니언즈와 루시",
+    "src": "assets/gallery-despicable-me-2-2013-3.jpg"
+   }
+  ]
  },
  "despicable-me-2010": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "미니언즈 무리에 둘러싸인 그루",
+    "src": "assets/gallery-despicable-me-2010-1.jpg"
+   },
+   {
+    "caption": "실험실에서 미니언즈와 마주한 그루",
+    "src": "assets/gallery-despicable-me-2010-2.jpg"
+   },
+   {
+    "caption": "롤러코스터를 타는 그루와 세 자매",
+    "src": "assets/gallery-despicable-me-2010-3.jpg"
+   }
+  ]
  },
  "detective-k-2011": {
   "gallery": [
@@ -5538,7 +6942,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dilkusha-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 국립정동극장 재연 공연 — 책상에 앉아 편지를 쓰는 노년의 브루스 테일러",
+    "src": "assets/gallery-dilkusha-2022-1.jpg"
+   },
+   {
+    "caption": "2023년 국립정동극장 재연 공연 — 은행잎을 들어 올리며 웃는 금자",
+    "src": "assets/gallery-dilkusha-2022-2.jpg"
+   },
+   {
+    "caption": "2023년 국립정동극장 재연 공연 — 어두운 무대 양쪽 책상에서 편지를 주고받는 두 인물",
+    "src": "assets/gallery-dilkusha-2022-3.jpg"
+   }
+  ]
  },
  "dirty-carnival-2006": {
   "gallery": [
@@ -5589,7 +7006,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dna-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "존 테이트와 캐시, 대니 (2025년 토론토 시어터 센터 공연)",
+    "src": "assets/gallery-dna-2026-1.jpg"
+   },
+   {
+    "caption": "레이와 리아 (2025년 토론토 시어터 센터 공연)",
+    "src": "assets/gallery-dna-2026-2.jpg"
+   },
+   {
+    "caption": "숲속 아지트에 모인 아이들 (2025년 토론토 시어터 센터 공연)",
+    "src": "assets/gallery-dna-2026-3.jpg"
+   }
+  ]
  },
  "doctor-dolittle-2026": {
   "gallery": [
@@ -5688,7 +7118,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dongbaekdang-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 아르코예술극장 대극장 공연사진",
+    "src": "assets/gallery-dongbaekdang-2025-1.jpg"
+   },
+   {
+    "caption": "2025년 아르코예술극장 대극장 공연사진 — 관객에게 빵을 나누는 장면",
+    "src": "assets/gallery-dongbaekdang-2025-2.jpg"
+   },
+   {
+    "caption": "2025년 아르코예술극장 대극장 공연사진",
+    "src": "assets/gallery-dongbaekdang-2025-3.jpg"
+   }
+  ]
  },
  "dongchimi-2016": {
   "gallery": [
@@ -5787,10 +7230,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dorian-gray-portrait-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2019년 대학로 유니플렉스 1관 공연 — 겹겹의 커튼과 영상 무대 위에서 춤추는 배우들",
+    "src": "assets/gallery-dorian-gray-portrait-2019-1.jpg"
+   },
+   {
+    "caption": "2019년 프레스콜 공연 장면 — 흰 옷의 배우를 여러 손이 감싸는 무용 장면",
+    "src": "assets/gallery-dorian-gray-portrait-2019-2.jpg"
+   },
+   {
+    "caption": "2019년 프레스콜 공연 장면 — 어두운 무대에서 마주 선 두 배우",
+    "src": "assets/gallery-dorian-gray-portrait-2019-3.jpg"
+   }
+  ]
  },
  "doubt-2015": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "플린 신부와 알로이시어스 수녀 (2024년 뉴욕 브로드웨이 Todd Haimes Theatre 공연)",
+    "src": "assets/gallery-doubt-2015-1.jpg"
+   },
+   {
+    "caption": "교장실 책상을 사이에 두고 마주 앉은 알로이시어스 수녀와 멀러 부인 (2024년 뉴욕 브로드웨이 Todd Haimes Theatre 공연)",
+    "src": "assets/gallery-doubt-2015-2.jpg"
+   },
+   {
+    "caption": "성당 앞마당에 선 플린 신부와 벤치에 앉은 멀러 부인 (2024년 뉴욕 브로드웨이 Todd Haimes Theatre 공연)",
+    "src": "assets/gallery-doubt-2015-3.jpg"
+   }
+  ]
  },
  "dr-cheon-2023": {
   "gallery": [
@@ -5841,7 +7310,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dramatic-night-2019-dreamart4": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "기타를 든 정훈과 곁에 선 시후 (2019년 10주년 시즌 공연 사진)",
+    "src": "assets/gallery-dramatic-night-2019-dreamart4-1.jpg"
+   },
+   {
+    "caption": "태권도복 차림으로 마주 앉아 대화하는 정훈과 시후 (2011년 프레스콜 사진)",
+    "src": "assets/gallery-dramatic-night-2019-dreamart4-2.jpg"
+   },
+   {
+    "caption": "침대 곁에서 마주 보고 웃는 정훈과 시후 (2010년 연우 소극장 시즌 공연 사진)",
+    "src": "assets/gallery-dramatic-night-2019-dreamart4-3.jpg"
+   }
+  ]
  },
  "dream-2023": {
   "gallery": [
@@ -5876,7 +7358,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dreamgirls-2006": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "무대에서 공연하는 드림메츠 세 사람 (2006 영화)",
+    "src": "assets/gallery-dreamgirls-2006-1.jpg"
+   },
+   {
+    "caption": "노래하는 에피 화이트 (2006 영화)",
+    "src": "assets/gallery-dreamgirls-2006-2.jpg"
+   },
+   {
+    "caption": "무대에서 공연하는 제임스 '썬더' 얼리 (2006 영화)",
+    "src": "assets/gallery-dreamgirls-2006-3.jpg"
+   }
+  ]
  },
  "dreamgirls-2009": {
   "gallery": [
@@ -5895,7 +7390,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dressing-room-2023-scone2": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 서경대학교 공연예술센터 스콘 2관 — 분장실에 모여 앉은 네 배우의 무대 전경",
+    "src": "assets/gallery-dressing-room-2023-scone2-1.jpg"
+   },
+   {
+    "caption": "2023년 서경대학교 공연예술센터 스콘 2관 — 벽난로가 있는 분장실에서 마주 선 배우들",
+    "src": "assets/gallery-dressing-room-2023-scone2-2.jpg"
+   },
+   {
+    "caption": "2021년 남자 버전(VER 2) 대학로 자유극장 — 분장실에 나란히 앉아 무대를 기다리는 두 배우",
+    "src": "assets/gallery-dressing-room-2023-scone2-3.jpg"
+   }
+  ]
  },
  "drip-boys-2024-sketch": {
   "gallery": [
@@ -5930,7 +7438,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dry-flower-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 대학로 드림아트센터 3관 초연 — 기타 케이스를 멘 지석·준혁·성호가 아지트인 교실에서 마주 선 장면",
+    "src": "assets/gallery-dry-flower-2023-1.jpg"
+   },
+   {
+    "caption": "2023년 대학로 드림아트센터 3관 초연 — 푸른 조명 아래 교실 세트에서 노래하는 정민과 유석",
+    "src": "assets/gallery-dry-flower-2023-2.jpg"
+   },
+   {
+    "caption": "드라이 플라워 공연 장면 — 기타를 든 현재의 세 친구와 피아노 곁 과거의 두 친구가 한 무대에 모인 장면",
+    "src": "assets/gallery-dry-flower-2023-3.jpg"
+   }
+  ]
  },
  "du-yeoja-2013": {
   "gallery": [
@@ -5965,7 +7486,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "dune-2021": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "사막에서 거대한 모래벌레와 마주한 폴과 제시카.",
+    "src": "assets/gallery-dune-2021-1.jpg"
+   },
+   {
+    "caption": "프레멘의 의식을 거친 레이디 제시카의 모습.",
+    "src": "assets/gallery-dune-2021-2.jpg"
+   },
+   {
+    "caption": "아라키스의 운명을 마주하는 폴 아트레이데스.",
+    "src": "assets/gallery-dune-2021-3.jpg"
+   }
+  ]
  },
  "dune-part-3": {
   "casting": [
@@ -6022,7 +7556,20 @@ window.SCENEUP_SHOW_INFO = {
   "synopsis": "폴 아트레이데스가 제국을 장악한 지 거의 20년이 지난 시점, 그는 무자비한 황제가 되어 있다. 그의 통치에 대한 반발과 제국 붕괴의 환영이 폴을 압박하고, 오래된 동료와 새로운 위협이 잇달아 나타난다. 챠니를 중심에 둔 음모가 드러나면서 폴은 권력의 대가와 소중한 사람들의 운명을 마주한다."
  },
  "dune-part-two-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "사막 한가운데 선 폴의 장면이에요.",
+    "src": "assets/gallery-dune-part-two-2024-1.jpg"
+   },
+   {
+    "caption": "모래언덕에 나란히 앉은 폴과 차니의 장면이에요.",
+    "src": "assets/gallery-dune-part-two-2024-2.jpg"
+   },
+   {
+    "caption": "가까이 마주한 폴과 차니의 장면이에요.",
+    "src": "assets/gallery-dune-part-two-2024-3.jpg"
+   }
+  ]
  },
  "dunkirk-2017": {
   "gallery": [
@@ -6073,7 +7620,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "easter-parade-1948": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈부활절 퍼레이드〉(1948) 스틸, 피아노 곁에서 노래하는 해나(주디 갈런드)와 듣는 돈(프레드 아스테어)",
+    "src": "assets/gallery-easter-parade-1948-1.jpg"
+   },
+   {
+    "caption": "영화 〈부활절 퍼레이드〉(1948) 스틸, 부랑자 차림으로 무대에서 춤추는 'A Couple of Swells'",
+    "src": "assets/gallery-easter-parade-1948-2.jpg"
+   },
+   {
+    "caption": "영화 〈부활절 퍼레이드〉(1948) 스틸, 큰 흰 모자를 쓰고 부활절 퍼레이드를 걷는 해나와 돈",
+    "src": "assets/gallery-easter-parade-1948-3.jpg"
+   }
+  ]
  },
  "edgar-allan-poe-2016": {
   "gallery": [
@@ -6092,13 +7652,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "egalia-2019-doosan": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈이갈리아의 딸들〉 2019년 두산아트센터 스페이스111 공연, 붉은 조명 아래 무대 전경",
+    "src": "assets/gallery-egalia-2019-doosan-1.jpg"
+   },
+   {
+    "caption": "연극 〈이갈리아의 딸들〉 2019년 두산아트센터 스페이스111 공연, 문 앞에 모인 인물들",
+    "src": "assets/gallery-egalia-2019-doosan-2.jpg"
+   },
+   {
+    "caption": "연극 〈이갈리아의 딸들〉 2019년 두산아트센터 스페이스111 공연, 아기를 머리 위로 들어 올린 인물",
+    "src": "assets/gallery-egalia-2019-doosan-3.jpg"
+   }
+  ]
  },
  "egon-schiele-2022-yes24stage2": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023~2024년 두 번째 시즌 공연 장면",
+    "src": "assets/gallery-egon-schiele-2022-yes24stage2-1.jpg"
+   },
+   {
+    "caption": "2023~2024년 두 번째 시즌 공연 장면",
+    "src": "assets/gallery-egon-schiele-2022-yes24stage2-2.jpg"
+   },
+   {
+    "caption": "2023~2024년 두 번째 시즌 공연 장면",
+    "src": "assets/gallery-egon-schiele-2022-yes24stage2-3.jpg"
+   }
+  ]
  },
  "electra-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 런던 듀크 오브 요크스 시어터 공연 — 마이크를 든 엘렉트라와 클리템네스트라",
+    "src": "assets/gallery-electra-2025-1.jpg"
+   },
+   {
+    "caption": "2025년 런던 듀크 오브 요크스 시어터 공연 — 회전 무대 위 코러스와 등장인물들",
+    "src": "assets/gallery-electra-2025-2.jpg"
+   },
+   {
+    "caption": "2025년 런던 듀크 오브 요크스 시어터 공연 — 마이크를 들고 선 엘렉트라",
+    "src": "assets/gallery-electra-2025-3.jpg"
+   }
+  ]
  },
  "elegant-lies-2014": {
   "gallery": [
@@ -6133,7 +7732,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "elephant-song-2015": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2015년 대학로 수현재씨어터 초연 공연사진",
+    "src": "assets/gallery-elephant-song-2015-1.jpg"
+   },
+   {
+    "caption": "2015년 대학로 수현재씨어터 초연 공연사진 — 코끼리 인형을 안은 마이클",
+    "src": "assets/gallery-elephant-song-2015-2.jpg"
+   },
+   {
+    "caption": "2015년 대학로 수현재씨어터 초연 공연사진",
+    "src": "assets/gallery-elephant-song-2015-3.jpg"
+   }
+  ]
  },
  "elephant-song-2017-soohyunjae": {
   "gallery": [
@@ -6184,7 +7796,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "eli-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈일라이〉 2023년 링크아트센터 페이코홀 공연, 상자를 둘러싼 브릭스턴 아카데미 학생들",
+    "src": "assets/gallery-eli-2023-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈일라이〉 2023년 링크아트센터 페이코홀 공연, 회전 무대 위 학생들의 군무",
+    "src": "assets/gallery-eli-2023-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈일라이〉 2023년 링크아트센터 페이코홀 공연, 손을 맞잡은 두 학생",
+    "src": "assets/gallery-eli-2023-3.jpg"
+   }
+  ]
  },
  "elisabeth-2015": {
   "gallery": [
@@ -6219,7 +7844,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "elvis-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "밤의 유원지에서 매니저 톰 파커와 나란히 앉아 이야기하는 엘비스예요.",
+    "src": "assets/gallery-elvis-2022-1.jpg"
+   },
+   {
+    "caption": "분홍 슈트를 입고 무대에서 관객들의 손을 잡으며 노래하는 엘비스예요.",
+    "src": "assets/gallery-elvis-2022-2.jpg"
+   },
+   {
+    "caption": "프리실라의 어깨에 손을 얹고 함께 카메라를 바라보는 엘비스예요.",
+    "src": "assets/gallery-elvis-2022-3.jpg"
+   }
+  ]
  },
  "emergency-declaration-2022": {
   "gallery": [
@@ -6254,7 +7892,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "emilia-perez-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "시장 한복판에서 누군가를 바라보는 변호사 리타.",
+    "src": "assets/gallery-emilia-perez-2024-1.jpg"
+   },
+   {
+    "caption": "클럽 무대에서 춤추는 제시와 사람들.",
+    "src": "assets/gallery-emilia-perez-2024-2.jpg"
+   },
+   {
+    "caption": "새로운 삶 앞에 선 에밀리아 페레즈.",
+    "src": "assets/gallery-emilia-perez-2024-3.jpg"
+   }
+  ]
  },
  "empire-of-light-2016-myeongdong": {
   "gallery": [
@@ -6305,7 +7956,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "enchanted-2007": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈마법에 걸린 사랑〉(2007) 스틸, 센트럴파크에서 팔을 벌리고 노래하는 지젤",
+    "src": "assets/gallery-enchanted-2007-1.jpg"
+   },
+   {
+    "caption": "영화 〈마법에 걸린 사랑〉(2007) 스틸, 무도회에서 춤추는 지젤과 로버트",
+    "src": "assets/gallery-enchanted-2007-2.jpg"
+   },
+   {
+    "caption": "영화 〈마법에 걸린 사랑〉(2007) 스틸, 호숫가 바위에 앉은 지젤과 로버트",
+    "src": "assets/gallery-enchanted-2007-3.jpg"
+   }
+  ]
  },
  "endlings-2025": {
   "gallery": [
@@ -6324,7 +7988,16 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "enemy-makeup-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2019년 극단 실루엣 공연 장면 (공항 대기실)",
+    "src": "assets/gallery-enemy-makeup-2017-1.jpg"
+   },
+   {
+    "caption": "2026년 극단 실루엣 시즌 출연진 (장지영·강지구·서다원·이종국)",
+    "src": "assets/gallery-enemy-makeup-2017-2.jpg"
+   }
+  ]
  },
  "equal-2022": {
   "gallery": [
@@ -6471,7 +8144,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "evil-dead-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "피투성이 인물들이 무대 한쪽에 모여 팔을 뻗고, 앞쪽 인물이 전기톱을 든 장면이에요.",
+    "src": "assets/gallery-evil-dead-2017-1.jpg"
+   },
+   {
+    "caption": "찢어진 옷을 입은 인물이 양팔을 높이 들고 비명을 지르는 장면이에요.",
+    "src": "assets/gallery-evil-dead-2017-2.jpg"
+   },
+   {
+    "caption": "노란 원피스를 입은 여성과 파란 셔츠를 입은 남성이 손을 맞잡고 노래하는 장면이에요.",
+    "src": "assets/gallery-evil-dead-2017-3.jpg"
+   }
+  ]
  },
  "evil-dead-2024": {
   "gallery": [
@@ -6586,7 +8272,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "eye-for-eye-tooth-for-tooth-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "앤젤로와 빈센시오 공작, 에스컬러스 (2025년 스트랫퍼드어폰에이번 로열 셰익스피어 시어터 공연)",
+    "src": "assets/gallery-eye-for-eye-tooth-for-tooth-2026-1.jpg"
+   },
+   {
+    "caption": "이사벨라의 호소 (2025년 스트랫퍼드어폰에이번 로열 셰익스피어 시어터 공연)",
+    "src": "assets/gallery-eye-for-eye-tooth-for-tooth-2026-2.jpg"
+   },
+   {
+    "caption": "신부로 변장한 공작과 끌려가는 클라우디오 (2025년 스트랫퍼드어폰에이번 로열 셰익스피어 시어터 공연)",
+    "src": "assets/gallery-eye-for-eye-tooth-for-tooth-2026-3.jpg"
+   }
+  ]
  },
  "eyes-of-dawn-2020": {
   "gallery": [
@@ -6669,7 +8368,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "fame-2011": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "타이론에게 몸을 맡겨 춤추는 아이리스 (2019년 런던 Peacock Theatre 공연)",
+    "src": "assets/gallery-fame-2011-1.jpg"
+   },
+   {
+    "caption": "졸업사진 벽 앞에 선 셔먼 선생님 (2019년 런던 Peacock Theatre 공연)",
+    "src": "assets/gallery-fame-2011-2.jpg"
+   },
+   {
+    "caption": "스포트라이트 아래 앞을 가리키는 두 학생 (2019년 런던 Peacock Theatre 공연)",
+    "src": "assets/gallery-fame-2011-3.jpg"
+   }
+  ]
  },
  "fan-letter-2016-ihaerang": {
   "gallery": [
@@ -6720,7 +8432,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "farinelli-2015-arko": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "합창단과 앙상블이 무대를 채운 단체 장면 (2015 유니버설아트센터 공연)",
+    "src": "assets/gallery-farinelli-2015-arko-1.jpg"
+   },
+   {
+    "caption": "화려한 깃털 장식을 쓰고 노래하는 파리넬리 (2015 유니버설아트센터 공연)",
+    "src": "assets/gallery-farinelli-2015-arko-2.jpg"
+   },
+   {
+    "caption": "악보를 들고 마주 선 파리넬리와 리카르도 (2015 유니버설아트센터 공연)",
+    "src": "assets/gallery-farinelli-2015-arko-3.jpg"
+   }
+  ]
  },
  "fatal-encounter-2014": {
   "gallery": [
@@ -6787,7 +8512,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "festival-1996": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "상복을 입은 가족과 조문객들이 마루에 모여 앉은 장면이에요.",
+    "src": "assets/gallery-festival-1996-1.jpg"
+   },
+   {
+    "caption": "흰 상복 차림의 사람들이 장례식 마당에 모여 있는 장면이에요.",
+    "src": "assets/gallery-festival-1996-2.jpg"
+   },
+   {
+    "caption": "카메라를 든 여인과 상복 차림의 남자가 나란히 앉아 있는 장면이에요.",
+    "src": "assets/gallery-festival-1996-3.jpg"
+   }
+  ]
  },
  "fiddler-on-the-roof-2022": {
   "gallery": [
@@ -6822,7 +8560,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "final-testimony-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈최후진술〉 2020년 공연, 별자리 조명 아래 갈릴레이와 셰익스피어",
+    "src": "assets/gallery-final-testimony-2019-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈최후진술〉 2020년 공연, 스페셜 커튼콜의 백형훈과 최성욱",
+    "src": "assets/gallery-final-testimony-2019-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈최후진술〉 2020년 공연, 책상에 앉아 미소 짓는 갈릴레이",
+    "src": "assets/gallery-final-testimony-2019-3.jpg"
+   }
+  ]
  },
  "final-testimony-2022": {
   "gallery": [
@@ -6841,10 +8592,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "finding-kim-jongwook-2006-artsyard1": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2012년 공연에서 세 인물이 인도 여행 장면을 연기하는 모습이에요.",
+    "src": "assets/gallery-finding-kim-jongwook-2006-artsyard1-1.jpg"
+   },
+   {
+    "caption": "2019년 공연에서 남녀 주인공이 춤추듯 마주 선 장면이에요.",
+    "src": "assets/gallery-finding-kim-jongwook-2006-artsyard1-2.jpg"
+   },
+   {
+    "caption": "2010년 공연에서 택시 장면을 연기하는 세 인물의 모습이에요.",
+    "src": "assets/gallery-finding-kim-jongwook-2006-artsyard1-3.jpg"
+   }
+  ]
  },
  "finding-kim-jongwook-2013-plus": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "별빛 아래에서 마주 본 남녀 (2013 공연 사진)",
+    "src": "assets/gallery-finding-kim-jongwook-2013-plus-1.jpg"
+   },
+   {
+    "caption": "택시를 타고 신나게 달리는 세 사람 (2018 공연 사진)",
+    "src": "assets/gallery-finding-kim-jongwook-2013-plus-2.jpg"
+   },
+   {
+    "caption": "배낭을 멘 남녀의 키스 장면 (2018 공연 사진)",
+    "src": "assets/gallery-finding-kim-jongwook-2013-plus-3.jpg"
+   }
+  ]
  },
  "finding-kim-jongwook-2026": {
   "gallery": [
@@ -6927,7 +8704,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "fleabag-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "한국 초연에서 김히어라가 홀로 무대에 서서 관객을 응시해요.",
+    "src": "assets/gallery-fleabag-2026-1.jpg"
+   },
+   {
+    "caption": "어두운 무대 바닥에 무릎을 꿇고 앉은 플리백의 모습이에요.",
+    "src": "assets/gallery-fleabag-2026-2.jpg"
+   },
+   {
+    "caption": "두 손을 모으고 고백하듯 이야기를 이어가는 장면이에요.",
+    "src": "assets/gallery-fleabag-2026-3.jpg"
+   }
+  ]
  },
  "flirting-2026": {
   "gallery": [
@@ -6978,7 +8768,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "footlight-parade-1933": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "'By a Waterfall' 넘버에서 수영복 차림 코러스들이 회전 무대 위로 기하학적 대형을 만드는 장면이다.",
+    "src": "assets/gallery-footlight-parade-1933-1.jpg"
+   },
+   {
+    "caption": "제임스 캐그니가 피아노 곁에서 상대 배우와 기대어 있는 장면이다.",
+    "src": "assets/gallery-footlight-parade-1933-2.jpg"
+   },
+   {
+    "caption": "북을 든 코러스 라인이 반짝이는 무대 바닥 위에 줄지어 행진하는 뮤지컬 넘버 장면이다.",
+    "src": "assets/gallery-footlight-parade-1933-3.jpg"
+   }
+  ]
  },
  "forbidden-dream-2019": {
   "gallery": [
@@ -7407,7 +9210,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "full-monty-2003": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 '풀몬티' 해외 공연 사진 — 여섯 남자의 군무",
+    "src": "assets/gallery-full-monty-2003-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 '풀몬티' 해외 공연 사진 — 공장 장면",
+    "src": "assets/gallery-full-monty-2003-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 '풀몬티' 해외 공연 사진 — 쇼 연습 장면",
+    "src": "assets/gallery-full-monty-2003-3.jpg"
+   }
+  ]
  },
  "fun-home-2020": {
   "gallery": [
@@ -7426,22 +9242,100 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "funny-face-1957": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "루브르에서 붉은 드레스를 입고 포즈를 취한 조",
+    "src": "assets/gallery-funny-face-1957-1.jpg"
+   },
+   {
+    "caption": "기차에서 작은 개와 함께한 조의 촬영 장면",
+    "src": "assets/gallery-funny-face-1957-2.jpg"
+   },
+   {
+    "caption": "웨딩드레스 차림으로 눈물을 흘리는 조",
+    "src": "assets/gallery-funny-face-1957-3.jpg"
+   }
+  ]
  },
  "funny-girl-1964": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "키니스 극장 무대에서 춤추는 패니와 앙상블 (2022 어거스트 윌슨 시어터 공연)",
+    "src": "assets/gallery-funny-girl-1964-1.jpg"
+   },
+   {
+    "caption": "패니 브라이스와 닉 아른스타인의 장면 (2022 어거스트 윌슨 시어터 공연)",
+    "src": "assets/gallery-funny-girl-1964-2.jpg"
+   },
+   {
+    "caption": "'마젤 토브 패니' 현수막 아래 축하 장면 (2022 어거스트 윌슨 시어터 공연)",
+    "src": "assets/gallery-funny-girl-1964-3.jpg"
+   }
+  ]
  },
  "funny-girl-1968": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "반짝이는 무대 의상을 입은 패니 브라이스",
+    "src": "assets/gallery-funny-girl-1968-1.jpg"
+   },
+   {
+    "caption": "실내에서 생각에 잠긴 패니",
+    "src": "assets/gallery-funny-girl-1968-2.jpg"
+   },
+   {
+    "caption": "닉 아른스타인과 마주 선 패니",
+    "src": "assets/gallery-funny-girl-1968-3.jpg"
+   }
+  ]
  },
  "galmaegi-2026-joy": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026 티켓링크1975씨어터 맨씨어터, 갈매기를 안은 니나(전미도)",
+    "src": "assets/gallery-galmaegi-2026-joy-1.jpg"
+   },
+   {
+    "caption": "2026 티켓링크1975씨어터 맨씨어터, 니나(전미도)와 뜨레쁠레프(임철수)",
+    "src": "assets/gallery-galmaegi-2026-joy-2.jpg"
+   },
+   {
+    "caption": "2026 티켓링크1975씨어터 맨씨어터, 니나(전미도)와 아르까지나(우현주)",
+    "src": "assets/gallery-galmaegi-2026-joy-3.jpg"
+   }
+  ]
  },
  "galmaegi-encore-2025-joy": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "그네에 앉은 아르카디나 (2025년 에든버러 로열 라이시엄 시어터 공연)",
+    "src": "assets/gallery-galmaegi-encore-2025-joy-1.jpg"
+   },
+   {
+    "caption": "아르카디나와 도른 박사를 비롯한 등장인물들 (2025년 에든버러 로열 라이시엄 시어터 공연)",
+    "src": "assets/gallery-galmaegi-encore-2025-joy-2.jpg"
+   },
+   {
+    "caption": "호숫가 별장에 모인 등장인물들 (2025년 에든버러 로열 라이시엄 시어터 공연)",
+    "src": "assets/gallery-galmaegi-encore-2025-joy-3.jpg"
+   }
+  ]
  },
  "galmaegi-j1-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈갈매기〉 2022년 런던 해럴드 핀터 시어터 공연, 초록 의자에 앉아 미소 짓는 니나(에밀리아 클라크)",
+    "src": "assets/gallery-galmaegi-j1-2025-1.jpg"
+   },
+   {
+    "caption": "연극 〈갈매기〉 2022년 런던 해럴드 핀터 시어터 공연, 합판 벽 앞에 의자를 놓고 나란히 앉은 출연진",
+    "src": "assets/gallery-galmaegi-j1-2025-2.jpg"
+   },
+   {
+    "caption": "연극 〈갈매기〉 2022년 런던 해럴드 핀터 시어터 공연, 간격을 두고 의자에 앉아 서로를 바라보는 니나(에밀리아 클라크)와 출연진",
+    "src": "assets/gallery-galmaegi-j1-2025-3.jpg"
+   }
+  ]
  },
  "gangnam-1970": {
   "gallery": [
@@ -7572,10 +9466,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "gentlemen-prefer-blondes-1953": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "선실에서 나란히 앉은 로렐라이와 도로시",
+    "src": "assets/gallery-gentlemen-prefer-blondes-1953-1.jpg"
+   },
+   {
+    "caption": "붉은 무대 의상으로 공연하는 로렐라이와 도로시",
+    "src": "assets/gallery-gentlemen-prefer-blondes-1953-2.jpg"
+   },
+   {
+    "caption": "핑크 드레스로 부르는 'Diamonds Are a Girl's Best Friend' 장면",
+    "src": "assets/gallery-gentlemen-prefer-blondes-1953-3.jpg"
+   }
+  ]
  },
  "geomsalgwan-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "흘레스타코프를 둘러싼 시장 가족과 마을 사람들 (2025년 영국 Chichester Festival Theatre 공연)",
+    "src": "assets/gallery-geomsalgwan-2025-1.jpg"
+   },
+   {
+    "caption": "소파 위에 올라선 흘레스타코프와 그를 올려다보는 사람들 (2025년 영국 Chichester Festival Theatre 공연)",
+    "src": "assets/gallery-geomsalgwan-2025-2.jpg"
+   },
+   {
+    "caption": "술잔을 든 흘레스타코프와 시장 (2025년 영국 Chichester Festival Theatre 공연)",
+    "src": "assets/gallery-geomsalgwan-2025-3.jpg"
+   }
+  ]
  },
  "georgia-mcbride-2019": {
   "gallery": [
@@ -7594,10 +9514,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "geudaewa-yeongwonhi-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2015년 대학로 소리아트홀 시즌 공연 장면이에요.",
+    "src": "assets/gallery-geudaewa-yeongwonhi-2025-1.jpg"
+   },
+   {
+    "caption": "2015년 대학로 소리아트홀 시즌 커튼콜 장면이에요.",
+    "src": "assets/gallery-geudaewa-yeongwonhi-2025-2.jpg"
+   },
+   {
+    "caption": "2015년 시즌 배우들이 함께 노래하는 앙상블 장면이에요.",
+    "src": "assets/gallery-geudaewa-yeongwonhi-2025-3.jpg"
+   }
+  ]
  },
  "geumranbang-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "창작가무극 〈금란방〉 2024년 국립극장 하늘극장 공연, 밀주방 손님들의 군무 장면",
+    "src": "assets/gallery-geumranbang-2024-1.jpg"
+   },
+   {
+    "caption": "창작가무극 〈금란방〉 2024년 국립극장 하늘극장 공연, 객석이 둘러싼 정사각 무대 전경",
+    "src": "assets/gallery-geumranbang-2024-2.jpg"
+   },
+   {
+    "caption": "창작가무극 〈금란방〉 2024년 국립극장 하늘극장 공연, 서로 끌어안는 두 인물",
+    "src": "assets/gallery-geumranbang-2024-3.jpg"
+   }
+  ]
  },
  "geunamja-geuyeoja-2017": {
   "gallery": [
@@ -7616,7 +9562,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "geuttaedo-oneul-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "1920년대 경성, 벽을 사이에 두고 마주 앉은 두 남자의 장면이에요.",
+    "src": "assets/gallery-geuttaedo-oneul-2024-1.jpg"
+   },
+   {
+    "caption": "1980년대 부산 유치장에서 만난 두 남자가 벽 너머로 이야기하는 장면이에요.",
+    "src": "assets/gallery-geuttaedo-oneul-2024-2.jpg"
+   },
+   {
+    "caption": "2020년대 최전방에서 경계근무를 서는 두 군인의 장면이에요.",
+    "src": "assets/gallery-geuttaedo-oneul-2024-3.jpg"
+   }
+  ]
  },
  "geuttaedo-oneul2-kkotsin-2025-seogyeong": {
   "gallery": [
@@ -7651,13 +9610,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "ghost-bakery-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024-2025년 두산아트센터 연강홀 초연 공연사진 — 순희와 유령",
+    "src": "assets/gallery-ghost-bakery-2024-1.jpg"
+   },
+   {
+    "caption": "2024-2025년 두산아트센터 연강홀 초연 공연사진 — 크리스마스 장면",
+    "src": "assets/gallery-ghost-bakery-2024-2.jpg"
+   },
+   {
+    "caption": "2024-2025년 두산아트센터 연강홀 초연 공연사진 — 빵집 전경",
+    "src": "assets/gallery-ghost-bakery-2024-3.jpg"
+   }
+  ]
  },
  "ghost-walk-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "침대에 누워 잠 못 드는 혜정",
+    "src": "assets/gallery-ghost-walk-2019-1.jpg"
+   },
+   {
+    "caption": "밤거리에서 마주 선 혜정과 효연",
+    "src": "assets/gallery-ghost-walk-2019-2.jpg"
+   },
+   {
+    "caption": "밤거리에서 휴대폰을 들여다보는 혜정",
+    "src": "assets/gallery-ghost-walk-2019-3.jpg"
+   }
+  ]
  },
  "gigi-1958": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈지지〉(1958) 스틸, 보석 상자 앞에 턱을 괴고 앉은 지지(레슬리 카론)",
+    "src": "assets/gallery-gigi-1958-1.jpg"
+   },
+   {
+    "caption": "영화 〈지지〉(1958) 스틸, 레스토랑에서 마주한 오노레(모리스 슈발리에)와 노란 모자의 지지",
+    "src": "assets/gallery-gigi-1958-2.jpg"
+   },
+   {
+    "caption": "영화 〈지지〉(1958) 스틸, 소파에서 이야기를 나누는 지지와 할머니(에르미온 깅골드)",
+    "src": "assets/gallery-gigi-1958-3.jpg"
+   }
+  ]
  },
  "gihyeongdo-play-2025": {
   "gallery": [
@@ -7740,7 +9738,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "glengarry-glen-ross-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈글렌게리 글렌 로스〉 2025년 브로드웨이 공연, 붉은 부스석 테이블에서 마주 앉아 이야기하는 윌리엄슨(도널드 웨버 주니어)과 르빈(밥 오든커크)",
+    "src": "assets/gallery-glengarry-glen-ross-2026-1.jpg"
+   },
+   {
+    "caption": "연극 〈글렌게리 글렌 로스〉 2025년 브로드웨이 공연, 식당 부스석에서 대화하는 모스(빌 버)와 에어로노(마이클 매킨)",
+    "src": "assets/gallery-glengarry-glen-ross-2026-2.jpg"
+   },
+   {
+    "caption": "연극 〈글렌게리 글렌 로스〉 2025년 브로드웨이 공연, 부동산 사무실 전경에 흩어져 있는 일곱 명의 영업사원들",
+    "src": "assets/gallery-glengarry-glen-ross-2026-3.jpg"
+   }
+  ]
  },
  "gloomy-day-2024": {
   "gallery": [
@@ -7759,10 +9770,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "gloomy-sunday-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "레스토랑에서 마주한 자보와 일로나의 장면이에요.",
+    "src": "assets/gallery-gloomy-sunday-2024-1.jpg"
+   },
+   {
+    "caption": "피아노 곁에서 이야기를 나누는 두 사람의 장면이에요.",
+    "src": "assets/gallery-gloomy-sunday-2024-2.jpg"
+   },
+   {
+    "caption": "피아노를 사이에 두고 마주 앉은 인물들의 장면이에요.",
+    "src": "assets/gallery-gloomy-sunday-2024-3.jpg"
+   }
+  ]
  },
  "gloria-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2017 재연 시즌 공연 장면 (노네임씨어터 제공)",
+    "src": "assets/gallery-gloria-2016-1.jpg"
+   },
+   {
+    "caption": "2017 재연 시즌 공연 장면 (노네임씨어터 제공)",
+    "src": "assets/gallery-gloria-2016-2.jpg"
+   },
+   {
+    "caption": "2017 재연 시즌 잡지 편집부 장면",
+    "src": "assets/gallery-gloria-2016-3.jpg"
+   }
+  ]
  },
  "go-go-70-2008": {
   "gallery": [
@@ -7987,7 +10024,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "goddess-is-watching-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈여신님이 보고 계셔〉 2026년 대학로 NOL 유니플렉스 1관 공연, 보랏빛 숲 무대에서 마주 앉은 두 병사",
+    "src": "assets/gallery-goddess-is-watching-2017-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈여신님이 보고 계셔〉 2026년 대학로 NOL 유니플렉스 1관 공연, 장교 앞에 나란히 선 세 병사",
+    "src": "assets/gallery-goddess-is-watching-2017-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈여신님이 보고 계셔〉 2026년 대학로 NOL 유니플렉스 1관 공연, 보름달 아래 흰 드레스의 여신과 잠든 병사들",
+    "src": "assets/gallery-goddess-is-watching-2017-3.jpg"
+   }
+  ]
  },
  "goddess-is-watching-2024-uniplex1": {
   "gallery": [
@@ -8022,10 +10072,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "goebbels-geukjang-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 괴벨스 극장 2016년 공연 사진",
+    "src": "assets/gallery-goebbels-geukjang-2025-1.jpg"
+   },
+   {
+    "caption": "연극 괴벨스 극장 2017년 공연 사진",
+    "src": "assets/gallery-goebbels-geukjang-2025-2.jpg"
+   },
+   {
+    "caption": "연극 괴벨스 극장 2017년 공연 사진",
+    "src": "assets/gallery-goebbels-geukjang-2025-3.jpg"
+   }
+  ]
  },
  "gold-diggers-of-1933": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "'Shadow Waltz' 넘버에서 흰 드레스의 코러스들이 곡선 무대 위를 가득 채우는 장면이다.",
+    "src": "assets/gallery-gold-diggers-of-1933-1.jpg"
+   },
+   {
+    "caption": "진저 로저스가 동전 장식 의상으로 'We're in the Money' 넘버를 선보이는 장면이다.",
+    "src": "assets/gallery-gold-diggers-of-1933-2.jpg"
+   },
+   {
+    "caption": "조안 블론델이 다리 세트 앞에서 'Remember My Forgotten Man'을 노래하는 장면이다.",
+    "src": "assets/gallery-gold-diggers-of-1933-3.jpg"
+   }
+  ]
  },
  "golden-slumber-2018": {
   "gallery": [
@@ -8140,7 +10216,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "good-night-and-good-luck-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈굿 나이트 앤 굿 럭〉 2025년 브로드웨이 윈터 가든 시어터 공연, 거대한 스크린 속 머로우와 그 아래 선 동료들",
+    "src": "assets/gallery-good-night-and-good-luck-2025-1.jpg"
+   },
+   {
+    "caption": "연극 〈굿 나이트 앤 굿 럭〉 2025년 브로드웨이 윈터 가든 시어터 공연, 옛 방송국 세트에서 신문을 읽는 동료들",
+    "src": "assets/gallery-good-night-and-good-luck-2025-2.jpg"
+   },
+   {
+    "caption": "연극 〈굿 나이트 앤 굿 럭〉 2025년 브로드웨이 윈터 가든 시어터 공연, 연기 자욱한 회의 테이블에 둘러앉은 기자들",
+    "src": "assets/gallery-good-night-and-good-luck-2025-3.jpg"
+   }
+  ]
  },
  "good-will-hunting-1997": {
   "gallery": [
@@ -8271,7 +10360,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "great-catsby-2017-uniplex2": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "조명 아래 무대에 흩어져 선 출연진 (2015 Reboot 프레스콜)",
+    "src": "assets/gallery-great-catsby-2017-uniplex2-1.jpg"
+   },
+   {
+    "caption": "침대 위에서 손을 맞잡은 남녀 (2015 Reboot 프레스콜)",
+    "src": "assets/gallery-great-catsby-2017-uniplex2-2.jpg"
+   },
+   {
+    "caption": "침대 곁에서 마주한 남녀 (2015 Reboot 프레스콜)",
+    "src": "assets/gallery-great-catsby-2017-uniplex2-3.jpg"
+   }
+  ]
  },
  "great-comet-2024": {
   "gallery": [
@@ -8386,7 +10488,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "guys-and-dolls-1950": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "객석 사이 무대에 모인 앙상블 (2023년 런던 브리지 시어터 공연)",
+    "src": "assets/gallery-guys-and-dolls-1950-1.jpg"
+   },
+   {
+    "caption": "애들레이드 역의 마리샤 월리스 (2023년 런던 브리지 시어터 공연)",
+    "src": "assets/gallery-guys-and-dolls-1950-2.jpg"
+   },
+   {
+    "caption": "모자를 쓴 남자를 둘러싼 도박꾼들 (2023년 런던 브리지 시어터 공연)",
+    "src": "assets/gallery-guys-and-dolls-1950-3.jpg"
+   }
+  ]
  },
  "guys-and-dolls-2013": {
   "gallery": [
@@ -8533,10 +10648,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "gypsy-1959": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "허비, 루이즈, 로즈의 장면 (2024 매제스틱 시어터 공연)",
+    "src": "assets/gallery-gypsy-1959-1.jpg"
+   },
+   {
+    "caption": "버레스크 무대의 루이즈와 스트리퍼들의 장면 (2024 매제스틱 시어터 공연)",
+    "src": "assets/gallery-gypsy-1959-2.jpg"
+   },
+   {
+    "caption": "로즈와 루이즈의 장면 (2024 매제스틱 시어터 공연)",
+    "src": "assets/gallery-gypsy-1959-3.jpg"
+   }
+  ]
  },
  "gypsy-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024-2025년 브로드웨이 공연사진 — 로즈 역 오드라 맥도널드 (Majestic Theatre)",
+    "src": "assets/gallery-gypsy-2024-1.jpg"
+   },
+   {
+    "caption": "2024-2025년 브로드웨이 공연사진 — 허비 역 대니 버스틴, 루이즈 역 조이 우즈, 로즈 역 오드라 맥도널드 (Majestic Theatre)",
+    "src": "assets/gallery-gypsy-2024-2.jpg"
+   },
+   {
+    "caption": "2024-2025년 브로드웨이 공연사진 — 일렉트라 역 밀린다 헐, 루이즈 역 조이 우즈, 테시 투라 역 레슬리 마게리타, 마제파 역 릴리 토머스 (Majestic Theatre)",
+    "src": "assets/gallery-gypsy-2024-3.jpg"
+   }
+  ]
  },
  "hadestown-2021": {
   "gallery": [
@@ -8603,7 +10744,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "hair-1968": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "실라, 디온, 지니와 트라이브의 장면 (2009 알 허쉬펠드 시어터 공연)",
+    "src": "assets/gallery-hair-1968-1.jpg"
+   },
+   {
+    "caption": "클로드와 트라이브의 장면 (2009 알 허쉬펠드 시어터 공연)",
+    "src": "assets/gallery-hair-1968-2.jpg"
+   },
+   {
+    "caption": "성조기 앞 버거와 트라이브의 장면 (2009 알 허쉬펠드 시어터 공연)",
+    "src": "assets/gallery-hair-1968-3.jpg"
+   }
+  ]
  },
  "hairspray-2007": {
   "gallery": [
@@ -8622,16 +10776,68 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "hairy-ape-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "노란 화부실 한가운데 선 양크와 화부들 (2017년 뉴욕 Park Avenue Armory 공연)",
+    "src": "assets/gallery-hairy-ape-2025-1.jpg"
+   },
+   {
+    "caption": "한데 뒤엉킨 화부들 (2017년 뉴욕 Park Avenue Armory 공연)",
+    "src": "assets/gallery-hairy-ape-2025-2.jpg"
+   },
+   {
+    "caption": "바닥에 주저앉은 양크 (2017년 뉴욕 Park Avenue Armory 공연)",
+    "src": "assets/gallery-hairy-ape-2025-3.jpg"
+   }
+  ]
  },
  "hami-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈하미〉 2025년 아르코예술극장 소극장 공연, 캐리어를 든 평화여행단 단체 장면",
+    "src": "assets/gallery-hami-2025-1.jpg"
+   },
+   {
+    "caption": "연극 〈하미〉 2024년 아르코예술극장 소극장 공연, 쓰러진 이를 붙잡고 실랑이하는 세 배우",
+    "src": "assets/gallery-hami-2025-2.jpg"
+   },
+   {
+    "caption": "연극 〈하미〉 2024년 아르코예술극장 소극장 공연, 돗자리에 나란히 누운 젊은 여행자들",
+    "src": "assets/gallery-hami-2025-3.jpg"
+   }
+  ]
  },
  "hamick-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2016년 세종문화회관 M씨어터 프레스콜 — 검은 정장 차림의 함익(최나라)",
+    "src": "assets/gallery-hamick-2016-1.jpg"
+   },
+   {
+    "caption": "2016년 프레스콜 공연 장면 — 손을 펼치며 말하는 연우(윤나무)",
+    "src": "assets/gallery-hamick-2016-2.jpg"
+   },
+   {
+    "caption": "2016년 프레스콜 공연 장면 — 보라빛 조명 아래 무대에 선 배우들",
+    "src": "assets/gallery-hamick-2016-3.jpg"
+   }
+  ]
  },
  "hamilton-2015": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 브로드웨이 캐스트가 다층 무대 곳곳에서 팔을 펼친 피날레 장면이에요.",
+    "src": "assets/gallery-hamilton-2015-1.jpg"
+   },
+   {
+    "caption": "오리지널 캐스트의 린마누엘 미란다가 상자 위에 서고 앙상블이 둘러싼 장면이에요.",
+    "src": "assets/gallery-hamilton-2015-2.jpg"
+   },
+   {
+    "caption": "오리지널 브로드웨이 공연에서 해밀턴이 무대 중앙 상자 위에 선 장면이에요.",
+    "src": "assets/gallery-hamilton-2015-3.jpg"
+   }
+  ]
  },
  "hamilton-busan": {
   "bookingDeadline": "월~토요일 관람시 전일 17시까지 / 일요일 관람시 전일 11시까지",
@@ -8940,7 +11146,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "hanyeoreumbam-ui-kkum-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026 대전예술의전당 <한여름밤의 꿈> 공연 사진",
+    "src": "assets/gallery-hanyeoreumbam-ui-kkum-2025-1.jpg"
+   },
+   {
+    "caption": "2026 대전예술의전당 <한여름밤의 꿈> 공연 사진 — 극장 무대",
+    "src": "assets/gallery-hanyeoreumbam-ui-kkum-2025-2.jpg"
+   },
+   {
+    "caption": "2026 대전예술의전당 <한여름밤의 꿈> 공연 사진 — 숲속 장면",
+    "src": "assets/gallery-hanyeoreumbam-ui-kkum-2025-3.jpg"
+   }
+  ]
  },
  "happiness-not-in-grades-1989": {
   "gallery": [
@@ -9055,7 +11274,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "harlan-county-2021": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2021년 충무아트센터 공연 — 파업 피켓을 든 광부들이 탄광 세트 앞에 줄지어 선 장면이에요.",
+    "src": "assets/gallery-harlan-county-2021-1.jpg"
+   },
+   {
+    "caption": "2024년 부산국제공연예술마켓 초청작으로 공개된 공연 사진 — 헬멧등을 켠 광부들이 어두운 갱도에서 대치하듯 모인 장면이에요.",
+    "src": "assets/gallery-harlan-county-2021-2.jpg"
+   },
+   {
+    "caption": "2019년 부산 영화의전당 하늘연극장 공연 — 편지를 펼쳐 읽는 여성과 마주 선 남성이에요.",
+    "src": "assets/gallery-harlan-county-2021-3.jpg"
+   }
+  ]
  },
  "harmony-2010": {
   "gallery": [
@@ -9090,7 +11322,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "harry-potter-cursed-child-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "호그와트 기숙사 깃발 아래 알버스가 분류 모자를 쓰는 브로드웨이 공연 장면이에요.",
+    "src": "assets/gallery-harry-potter-cursed-child-2016-1.jpg"
+   },
+   {
+    "caption": "주요 인물들이 지팡이를 들고 나란히 선 브로드웨이 공연 장면이에요.",
+    "src": "assets/gallery-harry-potter-cursed-child-2016-2.jpg"
+   },
+   {
+    "caption": "마법 대결로 한 인물이 공중에 거꾸로 떠오른 브로드웨이 공연 장면이에요.",
+    "src": "assets/gallery-harry-potter-cursed-child-2016-3.jpg"
+   }
+  ]
  },
  "harry-potter-sorcerers-stone-2001": {
   "gallery": [
@@ -9125,7 +11370,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "hatshepsut-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "조명 아래 무대 전경 (2025 공연 사진)",
+    "src": "assets/gallery-hatshepsut-2025-1.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 떨어져 선 두 배우 (2025 공연 사진)",
+    "src": "assets/gallery-hatshepsut-2025-2.jpg"
+   },
+   {
+    "caption": "검을 든 배우와 마주 선 상대 배우 (2025 공연 사진)",
+    "src": "assets/gallery-hatshepsut-2025-3.jpg"
+   }
+  ]
  },
  "hear-me-our-summer-2024": {
   "gallery": [
@@ -9272,7 +11530,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "hello-dolly-1964": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "붉은 깃털 장식과 드레스의 돌리 역 베트 미들러 (2017년 브로드웨이 슈버트 시어터 공연)",
+    "src": "assets/gallery-hello-dolly-1964-1.jpg"
+   },
+   {
+    "caption": "계단을 내려오는 돌리 역의 베트 미들러 (2017년 브로드웨이 슈버트 시어터 공연)",
+    "src": "assets/gallery-hello-dolly-1964-2.jpg"
+   },
+   {
+    "caption": "네 등장인물이 함께 선 장면 (2017년 브로드웨이 슈버트 시어터 공연)",
+    "src": "assets/gallery-hello-dolly-1964-3.jpg"
+   }
+  ]
  },
  "hello-ghost-2010": {
   "gallery": [
@@ -9291,7 +11562,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "hells-kitchen-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 브로드웨이 슈버트 시어터 공연사진 — 뉴욕 스카이라인을 배경으로 펼쳐지는 군무 장면 (촬영 Marc J. Franklin)",
+    "src": "assets/gallery-hells-kitchen-2024-1.jpg"
+   },
+   {
+    "caption": "2024년 브로드웨이 슈버트 시어터 공연사진 — 저지 역 쇼샤나 빈과 알리 역 말레아 조이 문 (촬영 Marc J. Franklin)",
+    "src": "assets/gallery-hells-kitchen-2024-2.jpg"
+   },
+   {
+    "caption": "2024년 브로드웨이 슈버트 시어터 공연사진 — 알리 역 말레아 조이 문과 넉 역 크리스 리의 댄스 장면 (촬영 Marc J. Franklin)",
+    "src": "assets/gallery-hells-kitchen-2024-3.jpg"
+   }
+  ]
  },
  "hells-kitchen-2026": {
   "bookingDeadline": "관람 2시간 전까지",
@@ -9620,7 +11904,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "high-society-1956": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈상류사회〉(1956) 스틸, 요트 '트루 러브'에서 나란히 앉은 덱스터(빙 크로스비)와 트레이시(그레이스 켈리)",
+    "src": "assets/gallery-high-society-1956-1.jpg"
+   },
+   {
+    "caption": "영화 〈상류사회〉(1956) 스틸, 버스 안에서 연주하는 루이 암스트롱과 밴드",
+    "src": "assets/gallery-high-society-1956-2.jpg"
+   },
+   {
+    "caption": "영화 〈상류사회〉(1956) 스틸, 서재에서 팔짱을 끼고 마주 선 트레이시와 덱스터",
+    "src": "assets/gallery-high-society-1956-3.jpg"
+   }
+  ]
  },
  "highway-star-2007": {
   "gallery": [
@@ -9767,7 +12064,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "holiday-inn-1942": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈홀리데이 인〉(1942) 스틸, 눈 덮인 홀리데이 인 앞에 도착한 말썰매 택시",
+    "src": "assets/gallery-holiday-inn-1942-1.jpg"
+   },
+   {
+    "caption": "영화 〈홀리데이 인〉(1942) 스틸, 새해 전야 공연으로 꾸민 홀리데이 인 무대와 관객들",
+    "src": "assets/gallery-holiday-inn-1942-2.jpg"
+   },
+   {
+    "caption": "영화 〈홀리데이 인〉(1942) 스틸, 문 앞에서 서로를 껴안는 짐(빙 크로스비)과 린다(마저리 레이놀즈)",
+    "src": "assets/gallery-holiday-inn-1942-3.jpg"
+   }
+  ]
  },
  "holy-night-2025": {
   "gallery": [
@@ -9786,7 +12096,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "home-alone-1990": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "빨간 스웨터를 입고 두 손을 모은 채 미소 짓는 케빈이에요.",
+    "src": "assets/gallery-home-alone-1990-1.jpg"
+   },
+   {
+    "caption": "스킨을 바른 얼굴을 두 손으로 감싸고 비명을 지르는 케빈이에요.",
+    "src": "assets/gallery-home-alone-1990-2.jpg"
+   },
+   {
+    "caption": "카운터에 턱을 괴고 장난스럽게 웃는 케빈이에요.",
+    "src": "assets/gallery-home-alone-1990-3.jpg"
+   }
+  ]
  },
  "honest-candidate-2-2022": {
   "gallery": [
@@ -10029,7 +12352,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "how-to-train-your-dragon-2-2014": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "드래곤 무리 속을 나는 히컵과 투슬리스",
+    "src": "assets/gallery-how-to-train-your-dragon-2-2014-1.jpg"
+   },
+   {
+    "caption": "언덕 위에 선 히컵과 투슬리스",
+    "src": "assets/gallery-how-to-train-your-dragon-2-2014-2.jpg"
+   },
+   {
+    "caption": "날개옷으로 하늘을 나는 히컵과 투슬리스",
+    "src": "assets/gallery-how-to-train-your-dragon-2-2014-3.jpg"
+   }
+  ]
  },
  "how-to-train-your-dragon-2010": {
   "gallery": [
@@ -10048,7 +12384,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "how-to-train-your-dragon-3-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "히든 월드에서 투슬리스와 라이트 퓨리가 마주 보는 장면이에요.",
+    "src": "assets/gallery-how-to-train-your-dragon-3-2019-1.jpg"
+   },
+   {
+    "caption": "히컵이 투슬리스의 코에 손을 얹고 교감하는 장면이에요.",
+    "src": "assets/gallery-how-to-train-your-dragon-3-2019-2.jpg"
+   },
+   {
+    "caption": "해 질 녘 히컵과 투슬리스가 이마를 맞대는 장면이에요.",
+    "src": "assets/gallery-how-to-train-your-dragon-3-2019-3.jpg"
+   }
+  ]
  },
  "howling-2012": {
   "gallery": [
@@ -10083,7 +12432,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "human-court-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈인간의 법정〉 2022년 대학로 아트원씨어터 2관 공연, 법정 무대 전경",
+    "src": "assets/gallery-human-court-2022-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈인간의 법정〉 2022년 대학로 아트원씨어터 2관 공연, 벤치에 나란히 앉은 두 인물",
+    "src": "assets/gallery-human-court-2022-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈인간의 법정〉 2022년 대학로 아트원씨어터 2관 공연, 창문 앞 안드로이드 아오와 변호사",
+    "src": "assets/gallery-human-court-2022-3.jpg"
+   }
+  ]
  },
  "hundred-year-old-man-2018": {
   "gallery": [
@@ -10102,7 +12464,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "hunky-show-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "'HUNKY' 간판 아래 배우들이 하트 포즈로 인사하는 커튼콜 포토타임이에요.",
+    "src": "assets/gallery-hunky-show-2025-1.jpg"
+   },
+   {
+    "caption": "조명 아래 붉은 바지 차림의 배우들이 단체 포즈를 취하는 커튼콜 포토타임이에요.",
+    "src": "assets/gallery-hunky-show-2025-2.jpg"
+   },
+   {
+    "caption": "바 세트 앞에서 배우들이 관객을 향해 포즈를 취하는 커튼콜 포토타임이에요.",
+    "src": "assets/gallery-hunky-show-2025-3.jpg"
+   }
+  ]
  },
  "hunt-2022": {
   "gallery": [
@@ -10201,7 +12576,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "hwayeom-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈화염〉 2026년 대학로극장 쿼드 공연, 갓 태어난 아들을 안은 어린 나왈",
+    "src": "assets/gallery-hwayeom-2026-1.jpg"
+   },
+   {
+    "caption": "연극 〈화염〉 2026년 대학로극장 쿼드 공연, 쌍둥이 남매 잔느와 시몽",
+    "src": "assets/gallery-hwayeom-2026-2.jpg"
+   },
+   {
+    "caption": "연극 〈화염〉 2026년 대학로극장 쿼드 공연, 사우다와 나왈",
+    "src": "assets/gallery-hwayeom-2026-3.jpg"
+   }
+  ]
  },
  "hwayi-2013": {
   "gallery": [
@@ -10284,7 +12672,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "i-love-you-2017-artone": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2017년 아트원씨어터 1관 공연 장면",
+    "src": "assets/gallery-i-love-you-2017-artone-1.jpg"
+   },
+   {
+    "caption": "2017년 아트원씨어터 1관 공연 장면 — 간미연·이하나·고영빈·김찬호",
+    "src": "assets/gallery-i-love-you-2017-artone-2.jpg"
+   },
+   {
+    "caption": "2017년 아트원씨어터 1관 공연 장면 — 최수진과 안은진",
+    "src": "assets/gallery-i-love-you-2017-artone-3.jpg"
+   }
+  ]
  },
  "i-love-you-mom-2026": {
   "gallery": [
@@ -10335,7 +12736,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "ice-2016-soohyunjae": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈얼음〉 2016년 수현재씨어터 공연, 두 형사가 취조실에 서서 보이지 않는 소년을 바라보는 장면",
+    "src": "assets/gallery-ice-2016-soohyunjae-1.jpg"
+   },
+   {
+    "caption": "연극 〈얼음〉 2016년 수현재씨어터 공연, 윤계장과 김순경으로 분한 두 형사가 전화 통화로 소란을 피우는 장면",
+    "src": "assets/gallery-ice-2016-soohyunjae-2.jpg"
+   },
+   {
+    "caption": "연극 〈얼음〉 2016년 수현재씨어터 공연, 한 형사가 서 있고 다른 형사가 의자에 앉아 취조를 이어가는 장면",
+    "src": "assets/gallery-ice-2016-soohyunjae-3.jpg"
+   }
+  ]
  },
  "idol-2019": {
   "gallery": [
@@ -10370,7 +12784,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "if-im-with-you-2010": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "아유미와 연인 케니가 손을 맞잡는 장면 (2014년 일본 도쿄 PARCO극장 공연)",
+    "src": "assets/gallery-if-im-with-you-2010-1.jpg"
+   },
+   {
+    "caption": "천을 뒤집어쓴 케니를 둘러싸고 가족이 소동을 벌이는 장면 (2014년 일본 도쿄 PARCO극장 공연)",
+    "src": "assets/gallery-if-im-with-you-2010-2.jpg"
+   },
+   {
+    "caption": "거짓말에 몰려 좌불안석인 아버지 구니타로 (2014년 일본 도쿄 PARCO극장 공연)",
+    "src": "assets/gallery-if-im-with-you-2010-3.jpg"
+   }
+  ]
  },
  "if-then-2024": {
   "gallery": [
@@ -10469,7 +12896,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "illinoise-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈일리노이즈〉 2024년 브로드웨이 세인트 제임스 시어터 공연, 노란 무대 위 몸을 젖히며 춤추는 댄서",
+    "src": "assets/gallery-illinoise-2024-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈일리노이즈〉 2024년 브로드웨이 세인트 제임스 시어터 공연, 붉은 구조물 앞 앙상블의 군무",
+    "src": "assets/gallery-illinoise-2024-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈일리노이즈〉 2024년 브로드웨이 세인트 제임스 시어터 공연, 모닥불 랜턴 위로 뛰어오르는 댄서와 둘러앉은 동료들",
+    "src": "assets/gallery-illinoise-2024-3.jpg"
+   }
+  ]
  },
  "imaginary-2025": {
   "gallery": [
@@ -10712,7 +13152,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "interview-2016-soohyunjae": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2017년 재연 시즌 공연 장면",
+    "src": "assets/gallery-interview-2016-soohyunjae-1.jpg"
+   },
+   {
+    "caption": "2017년 재연 시즌 공연 장면 — 유진 킴과 싱클레어의 대면",
+    "src": "assets/gallery-interview-2016-soohyunjae-2.jpg"
+   },
+   {
+    "caption": "2017년 재연 시즌 공연 장면",
+    "src": "assets/gallery-interview-2016-soohyunjae-3.jpg"
+   }
+  ]
  },
  "interview-2018": {
   "gallery": [
@@ -10919,7 +13372,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "intruders-2014": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "눈 덮인 펜션에서 총을 들고 긴장한 상진.",
+    "src": "assets/gallery-intruders-2014-1.jpg"
+   },
+   {
+    "caption": "눈밭에서 쓰러진 사람을 바라보는 학수.",
+    "src": "assets/gallery-intruders-2014-2.jpg"
+   },
+   {
+    "caption": "밤의 펜션 앞에서 놀란 표정의 세 남자.",
+    "src": "assets/gallery-intruders-2014-3.jpg"
+   }
+  ]
  },
  "invisible-hand-2022": {
   "gallery": [
@@ -10970,13 +13436,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "island-1933-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 국립정동극장 공연 — 벤치에 앉아 노래하는 목소리들",
+    "src": "assets/gallery-island-1933-2024-1.jpg"
+   },
+   {
+    "caption": "2024년 국립정동극장 공연 — 빛 속에 무릎 꿇은 인물을 둘러싼 앙상블",
+    "src": "assets/gallery-island-1933-2024-2.jpg"
+   },
+   {
+    "caption": "2024년 국립정동극장 공연 — 붉은 조명 아래 홀로 선 배우와 양쪽의 목소리들",
+    "src": "assets/gallery-island-1933-2024-3.jpg"
+   }
+  ]
  },
  "islander-2021-uran": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2021년 국내 초연 공연 장면 — 원형 무대 위 정인지와 이예은",
+    "src": "assets/gallery-islander-2021-uran-1.jpg"
+   },
+   {
+    "caption": "2021년 국내 초연 공연 장면 — 루프스테이션으로 음악을 만드는 두 배우",
+    "src": "assets/gallery-islander-2021-uran-2.jpg"
+   },
+   {
+    "caption": "2021년 국내 초연 공연 장면 — 루프스테이션 옆에서 노래하는 정인지",
+    "src": "assets/gallery-islander-2021-uran-3.jpg"
+   }
+  ]
  },
  "it-rains-cats-and-dogs-2020": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2020년 초연 대학로 드림아트센터 공연 — 미니어처 하우스를 바라보는 랩터의 장면이에요.",
+    "src": "assets/gallery-it-rains-cats-and-dogs-2020-1.jpg"
+   },
+   {
+    "caption": "2021년 재연 공연 — 바닥에 마주 앉아 시계를 함께 보는 랩터와 플루토예요.",
+    "src": "assets/gallery-it-rains-cats-and-dogs-2020-2.jpg"
+   },
+   {
+    "caption": "2021년 재연 공연 — 무지개빛 하늘 아래 골목 무대에 마주 앉은 랩터와 플루토예요.",
+    "src": "assets/gallery-it-rains-cats-and-dogs-2020-3.jpg"
+   }
+  ]
  },
  "it-rains-cats-and-dogs-2025": {
   "gallery": [
@@ -11027,7 +13532,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "jack-the-ripper-2010": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2012년 공연에서 돌계단 세트 위에 인물들이 모여 팔을 뻗은 장면이에요.",
+    "src": "assets/gallery-jack-the-ripper-2010-1.jpg"
+   },
+   {
+    "caption": "2012년 공연에서 붉은 드레스를 입은 여성 뒤에 가죽 조끼를 입은 남성이 선 장면이에요.",
+    "src": "assets/gallery-jack-the-ripper-2010-2.jpg"
+   },
+   {
+    "caption": "2021년 공연에서 정장을 입은 인물이 무릎을 꿇고, 뒤에 긴 머리 인물이 서 있는 장면이에요.",
+    "src": "assets/gallery-jack-the-ripper-2010-3.jpg"
+   }
+  ]
  },
  "jack-the-ripper-2021": {
   "gallery": [
@@ -11126,10 +13644,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "jane-eyre-2000-broadway": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2000년 브로드웨이 공연에서 제인과 로체스터가 마주한 장면이에요.",
+    "src": "assets/gallery-jane-eyre-2000-broadway-1.jpg"
+   },
+   {
+    "caption": "2000년 브로드웨이 공연에서 제인과 로체스터가 서로를 끌어안는 장면이에요.",
+    "src": "assets/gallery-jane-eyre-2000-broadway-2.jpg"
+   },
+   {
+    "caption": "2000년 브로드웨이 공연에서 손필드 저택의 제인과 아델이 함께한 장면이에요.",
+    "src": "assets/gallery-jane-eyre-2000-broadway-3.jpg"
+   }
+  ]
  },
  "jangnyeodeul-2024-daehakro-small": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈장녀들〉 2024년 대학로예술극장 소극장 공연, 병상의 노모 곁을 지키는 딸",
+    "src": "assets/gallery-jangnyeodeul-2024-daehakro-small-1.jpg"
+   },
+   {
+    "caption": "연극 〈장녀들〉 2024년 대학로예술극장 소극장 공연, 식탁에 앉아 무언가를 적는 인물들",
+    "src": "assets/gallery-jangnyeodeul-2024-daehakro-small-2.jpg"
+   },
+   {
+    "caption": "연극 〈장녀들〉 2024년 대학로예술극장 소극장 공연, 텐트와 오색 깃발 앞 모인 가족들",
+    "src": "assets/gallery-jangnyeodeul-2024-daehakro-small-3.jpg"
+   }
+  ]
  },
  "jangsu-sanghoe-2016": {
   "gallery": [
@@ -11229,7 +13773,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "jekyll-and-hyde-2025-tom": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "가슴에 손을 얹고 위를 바라보는 배우 (2025 공연 사진)",
+    "src": "assets/gallery-jekyll-and-hyde-2025-tom-1.jpg"
+   },
+   {
+    "caption": "손가락으로 앞을 가리키며 연기하는 배우 (2025 공연 사진)",
+    "src": "assets/gallery-jekyll-and-hyde-2025-tom-2.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 몸을 숙인 배우 (2025 공연 사진)",
+    "src": "assets/gallery-jekyll-and-hyde-2025-tom-3.jpg"
+   }
+  ]
  },
  "jellyfish-2025": {
   "gallery": [
@@ -11360,7 +13917,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "jigsaw-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026 시즌 스페셜 커튼콜, 유다 역 손채연",
+    "src": "assets/gallery-jigsaw-2026-1.jpg"
+   },
+   {
+    "caption": "2026 시즌 커튼콜, 예수 역 이소혜와 유다 역 손채연",
+    "src": "assets/gallery-jigsaw-2026-2.jpg"
+   },
+   {
+    "caption": "2026 시즌 스페셜 커튼콜 '예루살렘', 예수 역 이소혜",
+    "src": "assets/gallery-jigsaw-2026-3.jpg"
+   }
+  ]
  },
  "jinsil-geojit-2018": {
   "gallery": [
@@ -11395,10 +13965,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "jogak-2015": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2022년 대학로 댕로홀 공연 사진 — 붉은 조명 아래 빈집에서 몸싸움을 벌이는 배우들이에요.",
+    "src": "assets/gallery-jogak-2015-1.jpg"
+   },
+   {
+    "caption": "2022년 대학로 댕로홀 공연 사진 — 붉은 빛이 새어 나오는 문 앞에서 그림자처럼 서 있는 인물이 공포 분위기를 만들어요.",
+    "src": "assets/gallery-jogak-2015-2.jpg"
+   },
+   {
+    "caption": "2022년 대학로 댕로홀 공연 사진 — 소파와 주방이 있는 빈집 세트에서 쓰러진 사람을 사이에 두고 마주 선 배우들이에요.",
+    "src": "assets/gallery-jogak-2015-3.jpg"
+   }
+  ]
  },
  "jogak-sarajin-gieok-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2022년 공연 사진이에요. 붉은 조명 아래 검은 옷의 여자가 희태의 목을 조르는 장면이에요.",
+    "src": "assets/gallery-jogak-sarajin-gieok-2024-1.jpg"
+   },
+   {
+    "caption": "2022년 공연 사진이에요. 붉은 조명이 번진 문 앞에서 검은 옷의 여자가 서 있는 장면이에요.",
+    "src": "assets/gallery-jogak-sarajin-gieok-2024-2.jpg"
+   },
+   {
+    "caption": "2022년 공연 사진이에요. 거실 바닥에 쓰러진 인물 곁에서 다른 인물이 지켜보는 장면이에요.",
+    "src": "assets/gallery-jogak-sarajin-gieok-2024-3.jpg"
+   }
+  ]
  },
  "john-doe-2025": {
   "gallery": [
@@ -11417,7 +14013,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "john-wick-chapter-4-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "깨진 유리 앞에서 손목의 무언가를 살피는 존 윅이에요.",
+    "src": "assets/gallery-john-wick-chapter-4-2023-1.jpg"
+   },
+   {
+    "caption": "촛불이 켜진 어두운 공간에서 굳은 표정으로 앞을 보는 존 윅이에요.",
+    "src": "assets/gallery-john-wick-chapter-4-2023-2.jpg"
+   },
+   {
+    "caption": "붉은 조명이 비치는 공간에서 옆모습으로 서 있는 존 윅이에요.",
+    "src": "assets/gallery-john-wick-chapter-4-2023-3.jpg"
+   }
+  ]
  },
  "joint-security-area-2000": {
   "gallery": [
@@ -11452,7 +14061,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "jojo-rabbit-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "숲에서 상상 속 친구 히틀러와 이야기를 나누는 조조.",
+    "src": "assets/gallery-jojo-rabbit-2019-1.jpg"
+   },
+   {
+    "caption": "소년단 훈련 캠프에서 마주한 클렌젠도프 대위와 프롤라인 람.",
+    "src": "assets/gallery-jojo-rabbit-2019-2.jpg"
+   },
+   {
+    "caption": "다락방에 숨은 엘사와 조조의 첫 만남.",
+    "src": "assets/gallery-jojo-rabbit-2019-3.jpg"
+   }
+  ]
  },
  "joker-2019": {
   "gallery": [
@@ -11551,7 +14173,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "journey-into-the-wind-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "대학가요제 무대에서 연주하는 밴드 (2025 공연 사진)",
+    "src": "assets/gallery-journey-into-the-wind-2024-1.jpg"
+   },
+   {
+    "caption": "대동제 무대에 모인 출연진 (2025 공연 사진)",
+    "src": "assets/gallery-journey-into-the-wind-2024-2.jpg"
+   },
+   {
+    "caption": "기타를 든 주인공과 밴드의 커튼콜 (2025 공연 사진)",
+    "src": "assets/gallery-journey-into-the-wind-2024-3.jpg"
+   }
+  ]
  },
  "journey-into-the-wind-2026": {
   "gallery": [
@@ -11570,13 +14205,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "journeys-end-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈저니스 엔드〉 2007년 브로드웨이 공연, 철모를 쓴 세 병사 스타크 샌즈·제퍼슨 메이스·보이드 게인즈",
+    "src": "assets/gallery-journeys-end-2026-1.jpg"
+   },
+   {
+    "caption": "연극 〈저니스 엔드〉 2007년 브로드웨이 공연, 병을 든 채 앉아 올려다보는 스탠호프(휴 댄시)와 접시를 들고 선 메이슨(제퍼슨 메이스)",
+    "src": "assets/gallery-journeys-end-2026-2.jpg"
+   },
+   {
+    "caption": "연극 〈저니스 엔드〉 2007년 브로드웨이 공연, 촛불 켜진 테이블에 둘러앉은 스타크 샌즈·존 알린·보이드 게인즈",
+    "src": "assets/gallery-journeys-end-2026-3.jpg"
+   }
+  ]
  },
  "journeys-end-2027": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2014년 미국 캔자스시티 액터스 시어터(UMKC 공동 제작) 공연 — 참호 속 장교 숙소에서 병사를 부축하는 장면",
+    "src": "assets/gallery-journeys-end-2027-1.jpg"
+   },
+   {
+    "caption": "2014년 미국 캔자스시티 액터스 시어터(UMKC 공동 제작) 공연 — 일렬로 선 영국군 장교들",
+    "src": "assets/gallery-journeys-end-2027-2.jpg"
+   },
+   {
+    "caption": "2014년 미국 캔자스시티 액터스 시어터(UMKC 공동 제작) 공연 — 촛불 아래 편지를 읽는 장교",
+    "src": "assets/gallery-journeys-end-2027-3.jpg"
+   }
+  ]
  },
  "judo-boy-2014-artone3": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "유도복 차림 경찬과 민욱의 맞대결 (2017년 시즌 공연 사진)",
+    "src": "assets/gallery-judo-boy-2014-artone3-1.jpg"
+   },
+   {
+    "caption": "청·백 유도복을 입고 대련하는 두 선수 (2014년 초연 공연 사진)",
+    "src": "assets/gallery-judo-boy-2014-artone3-2.jpg"
+   },
+   {
+    "caption": "벤치에 앉아 이어폰을 나눠 듣는 두 사람 (2014년 초연 공연 사진)",
+    "src": "assets/gallery-judo-boy-2014-artone3-3.jpg"
+   }
+  ]
  },
  "judo-boy-2015": {
   "gallery": [
@@ -11595,13 +14269,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "judy-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "꽃무늬 드레스를 입고 마이크를 든 채 무대에서 노래하는 주디예요.",
+    "src": "assets/gallery-judy-2019-1.jpg"
+   },
+   {
+    "caption": "무대 끝에 앉아 관객을 바라보며 마이크를 든 주디예요.",
+    "src": "assets/gallery-judy-2019-2.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 테이블에 앉은 관객들 앞에서 노래하는 주디예요.",
+    "src": "assets/gallery-judy-2019-3.jpg"
+   }
+  ]
  },
  "juliet-and-juliet-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2019 창작집단 LAS <줄리엣과 줄리엣> 공연 사진",
+    "src": "assets/gallery-juliet-and-juliet-2019-1.jpg"
+   },
+   {
+    "caption": "2019 창작집단 LAS <줄리엣과 줄리엣> 공연 사진",
+    "src": "assets/gallery-juliet-and-juliet-2019-2.jpg"
+   },
+   {
+    "caption": "2019 창작집단 LAS <줄리엣과 줄리엣> 공연 사진 — 두 줄리엣",
+    "src": "assets/gallery-juliet-and-juliet-2019-3.jpg"
+   }
+  ]
  },
  "julius-caesar-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 영국 로열 셰익스피어 시어터(RSC) 공연 — 쓰러진 카이사르와 브루투스",
+    "src": "assets/gallery-julius-caesar-2024-1.jpg"
+   },
+   {
+    "caption": "2023년 영국 로열 셰익스피어 시어터(RSC) 공연 — 카시우스와 앙상블",
+    "src": "assets/gallery-julius-caesar-2024-2.jpg"
+   },
+   {
+    "caption": "2023년 영국 로열 셰익스피어 시어터(RSC) 공연 — 붉은 조명 아래 칼푸르니아와 카이사르",
+    "src": "assets/gallery-julius-caesar-2024-3.jpg"
+   }
+  ]
  },
  "jump": {
   "gallery": [
@@ -11652,7 +14365,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "just-in-time-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 브로드웨이 서클 인 더 스퀘어 극장, 나이트클럽으로 꾸민 무대에서 조너선 그로프와 컴퍼니가 공연하는 장면",
+    "src": "assets/gallery-just-in-time-2025-1.jpg"
+   },
+   {
+    "caption": "2025년 브로드웨이 서클 인 더 스퀘어 극장, 바비 대린 역 조너선 그로프의 솔로 넘버 장면",
+    "src": "assets/gallery-just-in-time-2025-2.jpg"
+   },
+   {
+    "caption": "2025년 브로드웨이 서클 인 더 스퀘어 극장, 크리스틴 코니시·조너선 그로프·줄리아 그론딘의 댄스 장면",
+    "src": "assets/gallery-just-in-time-2025-3.jpg"
+   }
+  ]
  },
  "kamome-diner-2006": {
   "gallery": [
@@ -11671,10 +14397,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "karamazov-brothers-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2017년 대학로예술극장 대극장 공연 — 어두운 무대에서 두 배우가 몸을 숙인 채 마주 보고 대치하는 장면이에요.",
+    "src": "assets/gallery-karamazov-brothers-2017-1.jpg"
+   },
+   {
+    "caption": "2017년 대학로예술극장 대극장 공연 — 어두운 무대에서 코트 차림의 배우가 서 있고 다른 배우가 곁에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-karamazov-brothers-2017-2.jpg"
+   },
+   {
+    "caption": "2017년 대학로예술극장 대극장 공연 — 유리벽 구조물 안에서 여러 배우가 흩어져 연기하는 넓은 무대 장면이에요.",
+    "src": "assets/gallery-karamazov-brothers-2017-3.jpg"
+   }
+  ]
  },
  "kazuo-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 12월 대학로 예술공간 혜화 공연 장면 — 테이블 앞에 나란히 앉은 두 배우",
+    "src": "assets/gallery-kazuo-2026-1.jpg"
+   },
+   {
+    "caption": "2026년 12월 대학로 예술공간 혜화 공연 연습 현장 — 최나라와 이지하",
+    "src": "assets/gallery-kazuo-2026-2.jpg"
+   },
+   {
+    "caption": "2026년 12월 대학로 예술공간 혜화 공연 연습 현장 — 대본을 들고 앉은 최나라와 이지하",
+    "src": "assets/gallery-kazuo-2026-3.jpg"
+   }
+  ]
  },
  "keys-heart-2018": {
   "gallery": [
@@ -11741,7 +14493,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "kill-me-now-2016-chungmu": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2016년 초연 공연 장면",
+    "src": "assets/gallery-kill-me-now-2016-chungmu-1.jpg"
+   },
+   {
+    "caption": "2016년 초연 공연 장면",
+    "src": "assets/gallery-kill-me-now-2016-chungmu-2.jpg"
+   },
+   {
+    "caption": "2017년 재연 공연 장면",
+    "src": "assets/gallery-kill-me-now-2016-chungmu-3.jpg"
+   }
+  ]
  },
  "kill-me-now-2017": {
   "gallery": [
@@ -11856,7 +14621,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "kimberly-akimbo-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈킴벌리 아킴보〉 2022년 브로드웨이 부스 시어터 공연, 파란 사물함 앞 마주 보고 웃는 킴벌리와 세스",
+    "src": "assets/gallery-kimberly-akimbo-2022-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈킴벌리 아킴보〉 2022년 브로드웨이 부스 시어터 공연, 도서관에서 바닥에 둘러앉아 카드놀이를 하는 친구들",
+    "src": "assets/gallery-kimberly-akimbo-2022-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈킴벌리 아킴보〉 2022년 브로드웨이 부스 시어터 공연, 고깔모자를 쓰고 생일 케이크 곁에서 춤추는 전 출연진",
+    "src": "assets/gallery-kimberly-akimbo-2022-3.jpg"
+   }
+  ]
  },
  "kimdonghee-rpg-2027": {
   "ticketOpen": "티켓 오픈 2026년 12월 14일(월) 오전 10시 (티켓링크 단독)"
@@ -11926,7 +14704,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "king-is-dying-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 미국 패서디나 A Noise Within 공연 — 왕관을 쓴 베랑제 왕이 궁정 사람들 앞에서 몸을 기울이는 장면",
+    "src": "assets/gallery-king-is-dying-2025-1.jpg"
+   },
+   {
+    "caption": "2026년 미국 패서디나 A Noise Within 공연 — 왕좌 계단에 앉은 왕의 손을 잡아주는 하녀",
+    "src": "assets/gallery-king-is-dying-2025-2.jpg"
+   },
+   {
+    "caption": "2026년 미국 패서디나 A Noise Within 공연 — 무릎 꿇은 궁정 사람들 사이에서 죽음을 맞는 왕",
+    "src": "assets/gallery-king-is-dying-2025-3.jpg"
+   }
+  ]
  },
  "king-lear-2021": {
   "gallery": [
@@ -11945,7 +14736,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "kingdom-of-old-boys-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 밀양공연예술축제 성벽극장 공연에서 리어와 돈키가 무대에 주저앉아 다투는 장면이에요.",
+    "src": "assets/gallery-kingdom-of-old-boys-2025-1.jpg"
+   },
+   {
+    "caption": "소년을 지키려는 두 노인과 부랑자들이 뒤엉킨 2025년 축제 공연 장면이에요.",
+    "src": "assets/gallery-kingdom-of-old-boys-2025-2.jpg"
+   },
+   {
+    "caption": "상자로 쌓은 작은 왕국 성벽 앞에서 인물들이 모인 장면이에요.",
+    "src": "assets/gallery-kingdom-of-old-boys-2025-3.jpg"
+   }
+  ]
  },
  "kingdom-of-winds-2006": {
   "gallery": [
@@ -12044,13 +14848,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "kiss-me-kate-1948": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "전화하는 릴리 역의 켈리 오하라와 신문을 읽는 프레드 역의 윌 체이스 (2019년 브로드웨이 스튜디오 54 공연)",
+    "src": "assets/gallery-kiss-me-kate-1948-1.jpg"
+   },
+   {
+    "caption": "앙상블이 뛰어오르는 군무 장면 (2019년 브로드웨이 스튜디오 54 공연)",
+    "src": "assets/gallery-kiss-me-kate-1948-2.jpg"
+   },
+   {
+    "caption": "철봉에 매달린 빌 역의 코빈 블루 (2019년 브로드웨이 스튜디오 54 공연)",
+    "src": "assets/gallery-kiss-me-kate-1948-3.jpg"
+   }
+  ]
  },
  "kiss-me-kate-2010": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "사다리 위 프레드를 둘러싼 극단 사람들 (2024년 런던 Barbican Theatre 공연)",
+    "src": "assets/gallery-kiss-me-kate-2010-1.jpg"
+   },
+   {
+    "caption": "가운 차림으로 마주 앉은 릴리와 프레드 (2024년 런던 Barbican Theatre 공연)",
+    "src": "assets/gallery-kiss-me-kate-2010-2.jpg"
+   },
+   {
+    "caption": "두 갱스터와 마주한 프레드 (2024년 런던 Barbican Theatre 공연)",
+    "src": "assets/gallery-kiss-me-kate-2010-3.jpg"
+   }
+  ]
  },
  "kiss-of-spider-woman-2017-artone2": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "꽃무늬 가운을 걸친 몰리나와 침대에 앉은 발렌틴 (2024년 예그린씨어터 시즌 공연 사진)",
+    "src": "assets/gallery-kiss-of-spider-woman-2017-artone2-1.jpg"
+   },
+   {
+    "caption": "상처 난 발렌틴 곁에서 대야를 든 몰리나 (2024년 예그린씨어터 시즌 공연 사진)",
+    "src": "assets/gallery-kiss-of-spider-woman-2017-artone2-2.jpg"
+   },
+   {
+    "caption": "감방 무대를 거니는 몰리나와 침대에 누운 발렌틴 (2024년 예그린씨어터 시즌 공연 사진)",
+    "src": "assets/gallery-kiss-of-spider-woman-2017-artone2-3.jpg"
+   }
+  ]
  },
  "kiss-of-spider-woman-2024": {
   "gallery": [
@@ -12069,7 +14912,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "kkot-ui-bimil-2015-dcf2": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 재연 공연 — 거실 세트에서 네 여자가 춤추듯 몸을 흔드는 장면",
+    "src": "assets/gallery-kkot-ui-bimil-2015-dcf2-1.jpg"
+   },
+   {
+    "caption": "2025년 재연 공연 현장 — 거실에 선 두 남자 배우 (하단 매체 로고 크롭)",
+    "src": "assets/gallery-kkot-ui-bimil-2015-dcf2-2.jpg"
+   },
+   {
+    "caption": "2025년 재연 공연 첫 공연을 마친 배우의 백스테이지 모습",
+    "src": "assets/gallery-kkot-ui-bimil-2015-dcf2-3.jpg"
+   }
+  ]
  },
  "kkotsooni-2016": {
   "gallery": [
@@ -12104,7 +14960,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "kung-fu-panda-2-2011": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "셴 선생 일당과 맞서는 포와 타이그리스",
+    "src": "assets/gallery-kung-fu-panda-2-2011-1.jpg"
+   },
+   {
+    "caption": "아버지 핑 선생과 식탁에 앉은 포",
+    "src": "assets/gallery-kung-fu-panda-2-2011-2.jpg"
+   },
+   {
+    "caption": "내면의 평화를 가르치는 시푸 사부와 포",
+    "src": "assets/gallery-kung-fu-panda-2-2011-3.jpg"
+   }
+  ]
  },
  "kung-fu-panda-2008": {
   "gallery": [
@@ -12123,10 +14992,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "kung-fu-panda-3-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "팬더 마을에서 포가 팬더 친구들에게 쿵푸를 가르치는 장면이에요.",
+    "src": "assets/gallery-kung-fu-panda-3-2016-1.jpg"
+   },
+   {
+    "caption": "포가 갑옷을 입은 곰과 마주 서 있는 장면이에요.",
+    "src": "assets/gallery-kung-fu-panda-3-2016-2.jpg"
+   },
+   {
+    "caption": "영혼계에서 포가 악당 카이와 맞서는 장면이에요.",
+    "src": "assets/gallery-kung-fu-panda-3-2016-3.jpg"
+   }
+  ]
  },
  "kuroi-mansion-2021": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "무릎을 꿇고 두 손을 모은 남자 뒤로 여자가 다가선 장면이에요.",
+    "src": "assets/gallery-kuroi-mansion-2021-1.jpg"
+   },
+   {
+    "caption": "붉은 모자를 쓴 귀신과 분홍 목도리의 여자가 마주한 장면이에요.",
+    "src": "assets/gallery-kuroi-mansion-2021-2.jpg"
+   },
+   {
+    "caption": "다락에 선 귀신들 아래 바닥에 앉은 여자가 보이는 저택 장면이에요.",
+    "src": "assets/gallery-kuroi-mansion-2021-3.jpg"
+   }
+  ]
  },
  "kuroi-mansion-2023": {
   "gallery": [
@@ -12353,7 +15248,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "legally-blonde-2009": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "한국 공연에서 분홍 바니 의상을 입은 엘 우즈가 상대 배우를 향해 손가락으로 가리켜요.",
+    "src": "assets/gallery-legally-blonde-2009-1.jpg"
+   },
+   {
+    "caption": "한국 공연의 분홍빛 방 무대에서 두 배우가 책상을 사이에 두고 연기해요.",
+    "src": "assets/gallery-legally-blonde-2009-2.jpg"
+   },
+   {
+    "caption": "한국 공연에서 졸업 가운을 입은 배우들이 무대에 모여 함께 웃어요.",
+    "src": "assets/gallery-legally-blonde-2009-3.jpg"
+   }
+  ]
  },
  "legally-blonde-2012": {
   "gallery": [
@@ -12372,7 +15280,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "legendary-basketball-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 10주년 시즌 플러스씨어터 공연사진",
+    "src": "assets/gallery-legendary-basketball-2018-1.jpg"
+   },
+   {
+    "caption": "2026년 10주년 시즌 플러스씨어터 공연사진",
+    "src": "assets/gallery-legendary-basketball-2018-2.jpg"
+   },
+   {
+    "caption": "2026년 10주년 시즌 플러스씨어터 공연사진",
+    "src": "assets/gallery-legendary-basketball-2018-3.jpg"
+   }
+  ]
  },
  "legendary-basketball-2026": {
   "gallery": [
@@ -12423,7 +15344,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "les-miserables-2012": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "붉은 깃발을 든 앙졸라와 시민들 (2013 공연 사진)",
+    "src": "assets/gallery-les-miserables-2012-1.jpg"
+   },
+   {
+    "caption": "코제트와 마주 앉은 장발장, 곁의 판틴 (2013 공연 사진)",
+    "src": "assets/gallery-les-miserables-2012-2.jpg"
+   },
+   {
+    "caption": "화려한 의상의 출연진이 모인 결혼식 장면 (2013 공연 사진)",
+    "src": "assets/gallery-les-miserables-2012-3.jpg"
+   }
+  ]
  },
  "les-miserables-2015": {
   "gallery": [
@@ -12562,7 +15496,20 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 종로구 종로33길 15 두산아트센터 연강홀"
  },
  "let-me-in-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2016년 초연에서 오스카와 일라이가 정글짐 앞에서 마주 선 장면이에요.",
+    "src": "assets/gallery-let-me-in-2016-1.jpg"
+   },
+   {
+    "caption": "2025년 재연에서 자작나무 숲 무대 전체가 푸른 조명으로 물든 장면이에요.",
+    "src": "assets/gallery-let-me-in-2016-2.jpg"
+   },
+   {
+    "caption": "2025년 재연에서 일라이가 쓰러진 인물 위에 올라탄 장면이에요.",
+    "src": "assets/gallery-let-me-in-2016-3.jpg"
+   }
+  ]
  },
  "letter-1997": {
   "gallery": [
@@ -12581,7 +15528,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "liar-1998-batangol": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "존과 스탠리의 소동 장면 (2014년 공연 사진)",
+    "src": "assets/gallery-liar-1998-batangol-1.jpg"
+   },
+   {
+    "caption": "포터하우스 형사의 추궁 장면 (2014년 공연 사진)",
+    "src": "assets/gallery-liar-1998-batangol-2.jpg"
+   },
+   {
+    "caption": "존의 이중생활이 꼬여가는 장면 (2022년 대구 공연 사진)",
+    "src": "assets/gallery-liar-1998-batangol-3.jpg"
+   }
+  ]
  },
  "liar-2025": {
   "gallery": [
@@ -12600,7 +15560,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "liar-3-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 대구 시즌 '라이어 3탄-튀어' 공연에서 거실 세트에 배우들이 모여 소동이 벌어지는 장면이에요.",
+    "src": "assets/gallery-liar-3-2016-1.jpg"
+   },
+   {
+    "caption": "2025년 대구 시즌 '라이어 3탄-튀어' 공연에서 네 배우가 소파 앞에서 함께 뛰어오르는 장면이에요.",
+    "src": "assets/gallery-liar-3-2016-2.jpg"
+   },
+   {
+    "caption": "2008년 인천 공연에서 소파에 앉은 두 사람과 서 있는 여자가 마주 보는 장면이에요.",
+    "src": "assets/gallery-liar-3-2016-3.jpg"
+   }
+  ]
  },
  "life-is-beautiful-2022": {
   "gallery": [
@@ -12683,7 +15656,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "lion-king-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2018년 인터내셔널 투어, 라피키가 등장하는 오프닝 장면이에요.",
+    "src": "assets/gallery-lion-king-2018-1.jpg"
+   },
+   {
+    "caption": "2018년 인터내셔널 투어, 해가 떠오르는 프라이드랜드 장면이에요.",
+    "src": "assets/gallery-lion-king-2018-2.jpg"
+   },
+   {
+    "caption": "인터내셔널 투어, 심바와 날라가 마주한 장면이에요.",
+    "src": "assets/gallery-lion-king-2018-3.jpg"
+   }
+  ]
  },
  "lion-king-2022": {
   "gallery": [
@@ -12734,7 +15720,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "little-jack-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2017년 홍익대 대학로 아트센터 소극장 공연에서 잭이 클럽 마틴 무대에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-little-jack-2019-1.jpg"
+   },
+   {
+    "caption": "2017년 홍익대 대학로 아트센터 소극장 공연에서 줄리가 피아노 앞에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-little-jack-2019-2.jpg"
+   },
+   {
+    "caption": "2017년 홍익대 대학로 아트센터 소극장 공연의 줄리 해리슨 역 랑연 배우 모습이에요.",
+    "src": "assets/gallery-little-jack-2019-3.jpg"
+   }
+  ]
  },
  "little-jack-2025-artone": {
   "gallery": [
@@ -12769,13 +15768,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "little-shop-of-horrors-2005": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "거대해진 오드리 2세와 시모어 (2024년 사우스 코스트 레퍼토리 공연)",
+    "src": "assets/gallery-little-shop-of-horrors-2005-1.jpg"
+   },
+   {
+    "caption": "스키드 로의 세 가수 (2024년 사우스 코스트 레퍼토리 공연)",
+    "src": "assets/gallery-little-shop-of-horrors-2005-2.jpg"
+   },
+   {
+    "caption": "치과의사 오린과 시모어 (2024년 사우스 코스트 레퍼토리 공연)",
+    "src": "assets/gallery-little-shop-of-horrors-2005-3.jpg"
+   }
+  ]
  },
  "little-women-2021-dreamart2": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2021년 대학로 드림아트센터 2관 — 마치 자매들의 극단에 객원 배우로 합류한 로리와 네 자매",
+    "src": "assets/gallery-little-women-2021-dreamart2-1.jpg"
+   },
+   {
+    "caption": "2021년 대학로 드림아트센터 2관 — 베스의 마지막 순간에 다시 한자리에 모인 가족",
+    "src": "assets/gallery-little-women-2021-dreamart2-2.jpg"
+   },
+   {
+    "caption": "2021년 대학로 드림아트센터 2관 — 촛불 같은 존재였던 베스를 이야기하는 조와 에이미·메그",
+    "src": "assets/gallery-little-women-2021-dreamart2-3.jpg"
+   }
+  ]
  },
  "lives-of-others-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈타인의 삶〉 2024년 LG아트센터 서울 U+ 스테이지 공연, 의자를 사이에 두고 마주한 두 남자",
+    "src": "assets/gallery-lives-of-others-2024-1.jpg"
+   },
+   {
+    "caption": "연극 〈타인의 삶〉 2024년 LG아트센터 서울 U+ 스테이지 공연, 주황 의자 곁에 웅크린 두 배우",
+    "src": "assets/gallery-lives-of-others-2024-2.jpg"
+   },
+   {
+    "caption": "연극 〈타인의 삶〉 2024년 LG아트센터 서울 U+ 스테이지 공연, 무대 양쪽에서 전화기를 든 두 인물",
+    "src": "assets/gallery-lives-of-others-2024-3.jpg"
+   }
+  ]
  },
  "lizzie-2022": {
   "gallery": [
@@ -12810,7 +15848,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "long-days-journey-2012-myeongdong": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "제임스 티론과 큰아들 제이미 (2022년 뉴욕 미네타 레인 시어터 공연)",
+    "src": "assets/gallery-long-days-journey-2012-myeongdong-1.jpg"
+   },
+   {
+    "caption": "제임스와 메리 티론 부부 (2022년 뉴욕 미네타 레인 시어터 공연)",
+    "src": "assets/gallery-long-days-journey-2012-myeongdong-2.jpg"
+   },
+   {
+    "caption": "티론 가족이 모인 거실 (2022년 뉴욕 미네타 레인 시어터 공연)",
+    "src": "assets/gallery-long-days-journey-2012-myeongdong-3.jpg"
+   }
+  ]
  },
  "long-long-night-2024": {
   "gallery": [
@@ -12893,7 +15944,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "lost-in-yonkers-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "할머니 커니츠의 집에 모인 가족 (2022년 미국 Hartford Stage 공연)",
+    "src": "assets/gallery-lost-in-yonkers-2025-1.jpg"
+   },
+   {
+    "caption": "소파에 앉은 벨라와 두 조카 제이와 아티 (2022년 미국 Hartford Stage 공연)",
+    "src": "assets/gallery-lost-in-yonkers-2025-2.jpg"
+   },
+   {
+    "caption": "마주 선 에디와 벨라 (2022년 미국 Hartford Stage 공연)",
+    "src": "assets/gallery-lost-in-yonkers-2025-3.jpg"
+   }
+  ]
  },
  "love-911-2012": {
   "gallery": [
@@ -12928,7 +15992,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "love-five-sketches-2017-dongyang": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "침대를 가운데 두고 인물들이 붉은 천을 흔들며 춤추는 장면이에요.",
+    "src": "assets/gallery-love-five-sketches-2017-dongyang-1.jpg"
+   },
+   {
+    "caption": "모자를 쓴 노인과 할머니 분장을 한 인물이 나란히 춤추는 장면이에요.",
+    "src": "assets/gallery-love-five-sketches-2017-dongyang-2.jpg"
+   },
+   {
+    "caption": "출연진 전원이 침대 세트 앞에서 각자 포즈를 취하며 춤추는 장면이에요.",
+    "src": "assets/gallery-love-five-sketches-2017-dongyang-3.jpg"
+   }
+  ]
  },
  "love-grant-2026": {
   "gallery": [
@@ -13068,10 +16145,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "love-never-dies-2010": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "크리스틴 뒤에 선 유령 (2010 런던 애덜피 시어터 공연)",
+    "src": "assets/gallery-love-never-dies-2010-1.jpg"
+   },
+   {
+    "caption": "흰 드레스의 크리스틴과 무대 위 인물들 (2010 런던 애덜피 시어터 공연)",
+    "src": "assets/gallery-love-never-dies-2010-2.jpg"
+   },
+   {
+    "caption": "유령과 크리스틴의 클로즈업 장면 (2010 런던 애덜피 시어터 공연)",
+    "src": "assets/gallery-love-never-dies-2010-3.jpg"
+   }
+  ]
  },
  "love-playlist-2018-uniplex": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2018년 대학로 유니플렉스 공연 실황에서 출연진이 무대에 모인 장면이에요.",
+    "src": "assets/gallery-love-playlist-2018-uniplex-1.jpg"
+   },
+   {
+    "caption": "2018년 대학로 유니플렉스 공연 실황에서 세 인물이 나란히 선 장면이에요.",
+    "src": "assets/gallery-love-playlist-2018-uniplex-2.jpg"
+   },
+   {
+    "caption": "2018년 대학로 유니플렉스 공연 실황에서 벤치에 앉아 이야기하는 장면이에요.",
+    "src": "assets/gallery-love-playlist-2018-uniplex-3.jpg"
+   }
+  ]
  },
  "love-reset-2023": {
   "gallery": [
@@ -13234,7 +16337,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "m-butterfly-play-2017-artone": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "르네와 경극 의상의 송 릴링이 마주 선 장면 (2024년 두산아트센터 연강홀 시즌 공연 사진)",
+    "src": "assets/gallery-m-butterfly-play-2017-artone-1.jpg"
+   },
+   {
+    "caption": "송 릴링이 르네의 얼굴을 감싸는 장면 (2024년 두산아트센터 연강홀 시즌 공연 사진)",
+    "src": "assets/gallery-m-butterfly-play-2017-artone-2.jpg"
+   },
+   {
+    "caption": "붉은 장막으로 둘러싸인 무대 전경 (2024년 두산아트센터 연강홀 시즌 공연 사진)",
+    "src": "assets/gallery-m-butterfly-play-2017-artone-3.jpg"
+   }
+  ]
  },
  "macbeth-2024": {
   "gallery": [
@@ -13285,13 +16401,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "mad-max-fury-road-2015": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "황량한 사막에 홀로 선 맥스와 그의 차가 보이는 영화 장면이에요.",
+    "src": "assets/gallery-mad-max-fury-road-2015-1.jpg"
+   },
+   {
+    "caption": "맥스가 거칠게 운전대를 잡고 질주하는 영화 장면이에요.",
+    "src": "assets/gallery-mad-max-fury-road-2015-2.jpg"
+   },
+   {
+    "caption": "무장 차량 위에서 전사가 추격전을 벌이는 영화 장면이에요.",
+    "src": "assets/gallery-mad-max-fury-road-2015-3.jpg"
+   }
+  ]
  },
  "madagascar-2-2009": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "알렉스, 마티, 글로리아, 멜먼이 비행기 잔해 앞에서 카메라를 바라본다.",
+    "src": "assets/gallery-madagascar-2-2009-1.jpg"
+   },
+   {
+    "caption": "펭귄 네 마리가 비행기 조종석 계기판 위에 서 있다.",
+    "src": "assets/gallery-madagascar-2-2009-2.jpg"
+   },
+   {
+    "caption": "줄리언 왕이 해 질 녘 사바나에서 멜먼의 주둥이를 붙잡고 있다.",
+    "src": "assets/gallery-madagascar-2-2009-3.jpg"
+   }
+  ]
  },
  "madagascar-2005": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "정글에서 놀란 표정의 알렉스와 친구들",
+    "src": "assets/gallery-madagascar-2005-1.jpg"
+   },
+   {
+    "caption": "동물원 벽 앞에서 모인 알렉스와 친구들",
+    "src": "assets/gallery-madagascar-2005-2.jpg"
+   },
+   {
+    "caption": "얼굴을 맞대고 놀란 알렉스와 친구들",
+    "src": "assets/gallery-madagascar-2005-3.jpg"
+   }
+  ]
  },
  "madame-freedom-1956": {
   "gallery": [
@@ -13406,7 +16561,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "mallin-gochu-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈말린 고추와 복숭아향 립스틱〉 2025년 아르코예술극장 소극장 공연, 노란 평상 위에 나란히 앉은 네 배우",
+    "src": "assets/gallery-mallin-gochu-2025-1.jpg"
+   },
+   {
+    "caption": "연극 〈말린 고추와 복숭아향 립스틱〉 2025년 아르코예술극장 소극장 공연, 서로를 붙잡고 마주한 두 배우",
+    "src": "assets/gallery-mallin-gochu-2025-2.jpg"
+   },
+   {
+    "caption": "연극 〈말린 고추와 복숭아향 립스틱〉 2024년 아르코예술극장 소극장 공연, 초승달을 배경으로 팔을 뻗어 노래하는 두 배우",
+    "src": "assets/gallery-mallin-gochu-2025-3.jpg"
+   }
+  ]
  },
  "malmoe-2019": {
   "gallery": [
@@ -13489,10 +16657,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "mamma-mia-2004": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 시즌 공연에서 화려한 의상을 입고 노래하는 도나와 친구들이에요.",
+    "src": "assets/gallery-mamma-mia-2004-1.jpg"
+   },
+   {
+    "caption": "2023년 시즌 공연에서 마이크를 들고 춤추는 세 친구의 무대예요.",
+    "src": "assets/gallery-mamma-mia-2004-2.jpg"
+   },
+   {
+    "caption": "후대 시즌 공연에서 은빛 의상을 입고 피날레를 장식하는 장면이에요.",
+    "src": "assets/gallery-mamma-mia-2004-3.jpg"
+   }
+  ]
  },
  "mamma-mia-2008": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 '맘마미아!'에서 도나와 소피가 손을 맞잡고 마주 봐요.",
+    "src": "assets/gallery-mamma-mia-2008-1.jpg"
+   },
+   {
+    "caption": "영화 '맘마미아!'에서 도나와 마을 여성들이 돌계단 앞에서 함께 춤을 춰요.",
+    "src": "assets/gallery-mamma-mia-2008-2.jpg"
+   },
+   {
+    "caption": "영화 '맘마미아!'에서 웨딩드레스를 입은 소피가 도나와 함께 걸어 나와요.",
+    "src": "assets/gallery-mamma-mia-2008-3.jpg"
+   }
+  ]
  },
  "mamma-mia-2023": {
   "gallery": [
@@ -13511,7 +16705,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "man-from-earth-2014-uniplex2": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2014년 초연 시즌 공연 장면이에요. 한 인물이 활을 겨누고 동료가 뒤에서 지켜보고 있어요.",
+    "src": "assets/gallery-man-from-earth-2014-uniplex2-1.jpg"
+   },
+   {
+    "caption": "2014년 초연 시즌, 소파에 모인 교수들이 그림을 들여다보는 장면이에요.",
+    "src": "assets/gallery-man-from-earth-2014-uniplex2-2.jpg"
+   },
+   {
+    "caption": "2014년 초연 시즌, 코트를 펼쳐 보이며 마주 선 두 인물의 장면이에요.",
+    "src": "assets/gallery-man-from-earth-2014-uniplex2-3.jpg"
+   }
+  ]
  },
  "man-from-nowhere-2010": {
   "gallery": [
@@ -13626,7 +16833,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "man-who-sold-shadow-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2019년 홍익대 대학로 아트센터 대극장 공연에서 LED 벽과 반사 바닥으로 그림자 세계를 표현한 무대 장면이에요.",
+    "src": "assets/gallery-man-who-sold-shadow-2019-1.jpg"
+   },
+   {
+    "caption": "2019년 홍익대 대학로 아트센터 대극장 공연에서 붉은 배경 앞에 그림자 앙상블이 격렬한 안무를 선보이는 장면이에요.",
+    "src": "assets/gallery-man-who-sold-shadow-2019-2.jpg"
+   },
+   {
+    "caption": "2019년 홍익대 대학로 아트센터 대극장 공연에서 아치형 무대 세트 앞에 출연진이 모인 장면이에요.",
+    "src": "assets/gallery-man-who-sold-shadow-2019-3.jpg"
+   }
+  ]
  },
  "mandala-1981": {
   "gallery": [
@@ -13725,7 +16945,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "march-of-youth-2013-hanjeon": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "학창시절 친구들의 무대 (2013년 공연 사진)",
+    "src": "assets/gallery-march-of-youth-2013-hanjeon-1.jpg"
+   },
+   {
+    "caption": "콘서트 장면 (2018년 공연 사진)",
+    "src": "assets/gallery-march-of-youth-2013-hanjeon-2.jpg"
+   },
+   {
+    "caption": "앙상블 무대 (2018년 공연 사진)",
+    "src": "assets/gallery-march-of-youth-2013-hanjeon-3.jpg"
+   }
+  ]
  },
  "march-of-youth-2016": {
   "gallery": [
@@ -13744,7 +16977,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "maria-maria-2003-yeollin": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "십자가를 진 예수와 이를 지켜보는 군중 (2016년 광림아트센터 BBCH홀 시즌 공연 사진)",
+    "src": "assets/gallery-maria-maria-2003-yeollin-1.jpg"
+   },
+   {
+    "caption": "붉은 드레스를 입고 노래하는 마리아 (2016년 광림아트센터 BBCH홀 시즌 공연 사진)",
+    "src": "assets/gallery-maria-maria-2003-yeollin-2.jpg"
+   },
+   {
+    "caption": "아티바스 장군과 예수, 분노한 군중이 대치하는 장면 (2016년 광림아트센터 BBCH홀 시즌 공연 사진)",
+    "src": "assets/gallery-maria-maria-2003-yeollin-3.jpg"
+   }
+  ]
  },
  "marie-antoinette-2024": {
   "gallery": [
@@ -13763,7 +17009,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "marie-curie-2020": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈마리 퀴리〉 2020년 공연, 실험실 책상 앞의 마리",
+    "src": "assets/gallery-marie-curie-2020-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈마리 퀴리〉 2023년 공연, 실험 기구 앞에서 설명하는 마리",
+    "src": "assets/gallery-marie-curie-2020-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈마리 퀴리〉 2025년 공연, 계단 위에서 손을 맞잡은 두 인물",
+    "src": "assets/gallery-marie-curie-2020-3.jpg"
+   }
+  ]
  },
  "marie-curie-2025": {
   "gallery": [
@@ -13830,16 +17089,68 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "mary-jane-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 브로드웨이 Samuel J. Friedman Theatre 공연 — 작은 탁자를 사이에 두고 마주 앉아 이야기하는 메리제인과 상대",
+    "src": "assets/gallery-mary-jane-2019-1.jpg"
+   },
+   {
+    "caption": "2024년 브로드웨이 Samuel J. Friedman Theatre 공연 — 병원 침대 곁에 앉은 메리제인에게 설명하는 의료진",
+    "src": "assets/gallery-mary-jane-2019-2.jpg"
+   },
+   {
+    "caption": "2024년 브로드웨이 Samuel J. Friedman Theatre 공연 — 집 안 소파베드에 앉은 메리제인과 찾아온 손님",
+    "src": "assets/gallery-mary-jane-2019-3.jpg"
+   }
+  ]
  },
  "mary-poppins-1964": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "우산을 든 메리 포핀스 (1964 영화)",
+    "src": "assets/gallery-mary-poppins-1964-1.jpg"
+   },
+   {
+    "caption": "지붕 위 굴뚝 청소부들과 버트의 'Step in Time' 장면 (1964 영화)",
+    "src": "assets/gallery-mary-poppins-1964-2.jpg"
+   },
+   {
+    "caption": "애니메이션 펭귄들과 춤추는 버트와 메리 포핀스 (1964 영화)",
+    "src": "assets/gallery-mary-poppins-1964-3.jpg"
+   }
+  ]
  },
  "mary-poppins-musical-2006": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "메리 포핀스와 앙상블의 피날레 장면 (2006 뉴암스테르담 시어터 공연)",
+    "src": "assets/gallery-mary-poppins-musical-2006-1.jpg"
+   },
+   {
+    "caption": "런던 지붕 위 메리 포핀스, 버트와 뱅크스 남매 (2006 뉴암스테르담 시어터 공연)",
+    "src": "assets/gallery-mary-poppins-musical-2006-2.jpg"
+   },
+   {
+    "caption": "버트와 굴뚝청소부들의 '스텝 인 타임' 장면 (2006 뉴암스테르담 시어터 공연)",
+    "src": "assets/gallery-mary-poppins-musical-2006-3.jpg"
+   }
+  ]
  },
  "mary-poppins-returns-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈메리 포핀스 리턴즈〉(2018) 스틸, 뱅크스 아이들과 함께 선 메리 포핀스",
+    "src": "assets/gallery-mary-poppins-returns-2018-1.jpg"
+   },
+   {
+    "caption": "영화 〈메리 포핀스 리턴즈〉(2018) 스틸, 지붕 위로 뛰어오르는 메리 포핀스와 잭, 아이들",
+    "src": "assets/gallery-mary-poppins-returns-2018-2.jpg"
+   },
+   {
+    "caption": "영화 〈메리 포핀스 리턴즈〉(2018) 스틸, 애니메이션 세계 속 마차를 탄 일행",
+    "src": "assets/gallery-mary-poppins-returns-2018-3.jpg"
+   }
+  ]
  },
  "mary-shelley-2021": {
   "gallery": [
@@ -14098,7 +17409,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "mean-girls-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "브로드웨이 공연에서 케이디가 학교 복도 무대 가운데 서서 노래해요.",
+    "src": "assets/gallery-mean-girls-2018-1.jpg"
+   },
+   {
+    "caption": "브로드웨이 공연에서 분홍 침실 무대에 모인 네 사람이 책을 펼쳐 봐요.",
+    "src": "assets/gallery-mean-girls-2018-2.jpg"
+   },
+   {
+    "caption": "브로드웨이 공연에서 분홍 의상의 플라스틱스가 쇼핑몰 무대를 걸어와요.",
+    "src": "assets/gallery-mean-girls-2018-3.jpg"
+   }
+  ]
  },
  "measure-for-measure-2017-myeongdong": {
   "gallery": [
@@ -14133,10 +17457,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "medeia-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2017 국립극단 <메디아> 공연 사진 — 명동예술극장 무대와 앙상블",
+    "src": "assets/gallery-medeia-2025-1.jpg"
+   },
+   {
+    "caption": "2017 국립극단 <메디아> 공연 사진 — 메디아 역 이혜영",
+    "src": "assets/gallery-medeia-2025-2.jpg"
+   },
+   {
+    "caption": "2017 국립극단 <메디아> 공연 사진",
+    "src": "assets/gallery-medeia-2025-3.jpg"
+   }
+  ]
  },
  "meet-me-in-st-louis-1944": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "창가에서 밖을 내다보는 에스더",
+    "src": "assets/gallery-meet-me-in-st-louis-1944-1.jpg"
+   },
+   {
+    "caption": "전차에서 부르는 'The Trolley Song' 장면",
+    "src": "assets/gallery-meet-me-in-st-louis-1944-2.jpg"
+   },
+   {
+    "caption": "겨울 마당의 눈사람들과 스미스 가족",
+    "src": "assets/gallery-meet-me-in-st-louis-1944-3.jpg"
+   }
+  ]
  },
  "melo-setback-2026": {
   "gallery": [
@@ -14283,10 +17633,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "merrily-we-roll-along-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈메릴리 위 롤 어롱〉 2023년 브로드웨이 허드슨 시어터 공연, 체크 코트를 입고 나란히 앉아 웃는 세 친구",
+    "src": "assets/gallery-merrily-we-roll-along-2023-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈메릴리 위 롤 어롱〉 2023년 브로드웨이 허드슨 시어터 공연, 선글라스의 거시 카네기를 둘러싼 기자들과 카메라",
+    "src": "assets/gallery-merrily-we-roll-along-2023-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈메릴리 위 롤 어롱〉 2023년 브로드웨이 허드슨 시어터 공연, 팔을 활짝 펼친 앙상블 전원의 무대",
+    "src": "assets/gallery-merrily-we-roll-along-2023-3.jpg"
+   }
+  ]
  },
  "mia-famiglia-2024-dream": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈미아 파밀리아〉 2019년 대학로 드림아트센터 공연, 마피아 스티비가 두 보드빌 배우와 대치하는 장면",
+    "src": "assets/gallery-mia-famiglia-2024-dream-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈미아 파밀리아〉 2019년 대학로 드림아트센터 공연, 세 남자가 보라색 조명 아래에서 극중극의 춤 동작을 선보이는 장면",
+    "src": "assets/gallery-mia-famiglia-2024-dream-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈미아 파밀리아〉 2019년 대학로 드림아트센터 공연, 두 배우가 분홍빛 조명 아래에서 등을 맞대고 포즈를 취하는 장면",
+    "src": "assets/gallery-mia-famiglia-2024-dream-3.jpg"
+   }
+  ]
  },
  "mia-famiglia-2027": {
   "gallery": [
@@ -14631,10 +18007,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "minions-2015": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뉴욕 거리에 도착한 케빈·스튜어트·밥",
+    "src": "assets/gallery-minions-2015-1.jpg"
+   },
+   {
+    "caption": "스칼렛 오버킬에게 매달린 미니언즈",
+    "src": "assets/gallery-minions-2015-2.jpg"
+   },
+   {
+    "caption": "스칼렛 오버킬의 침실에서 쉬는 미니언즈",
+    "src": "assets/gallery-minions-2015-3.jpg"
+   }
+  ]
  },
  "mio-fratello-2020": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2020년 시즌 대학로 드림아트센터 공연 — 총을 겨누며 대치하는 두 마피아의 장면이에요.",
+    "src": "assets/gallery-mio-fratello-2020-1.jpg"
+   },
+   {
+    "caption": "2020년 시즌 대학로 드림아트센터 공연 — 노란 꽃다발을 든 배우와 마주 선 상대역의 장면이에요.",
+    "src": "assets/gallery-mio-fratello-2020-2.jpg"
+   },
+   {
+    "caption": "2020년 시즌 대학로 드림아트센터 공연 — 꽃다발을 든 세 배우가 무대에 흩어져 서 있는 장면이에요.",
+    "src": "assets/gallery-mio-fratello-2020-3.jpg"
+   }
+  ]
  },
  "mio-fratello-2022": {
   "gallery": [
@@ -14813,13 +18215,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "mitbadageseo-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 미국 시애틀 Erickson Theatre 공연 — 침상에 누운 안나 곁에서 병을 들어 보이는 루카",
+    "src": "assets/gallery-mitbadageseo-2025-1.jpg"
+   },
+   {
+    "caption": "2024년 미국 시애틀 Erickson Theatre 공연 — 탁자에 앉아 술병을 앞에 두고 이야기하는 루카",
+    "src": "assets/gallery-mitbadageseo-2025-2.jpg"
+   },
+   {
+    "caption": "2024년 미국 시애틀 Erickson Theatre 공연 — 지하 합숙소 탁자에서 카드놀이를 하는 사람들",
+    "src": "assets/gallery-mitbadageseo-2025-3.jpg"
+   }
+  ]
  },
  "mj-the-musical-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2022년 브로드웨이 닐 사이먼 시어터 공연 — 중절모와 검은 재킷 차림의 마일스 프로스트가 의자에 기대어 춤추는 장면이에요.",
+    "src": "assets/gallery-mj-the-musical-2022-1.jpg"
+   },
+   {
+    "caption": "2022년 브로드웨이 닐 사이먼 시어터 공연 — 마일스 프로스트와 앙상블이 창문 세트 앞에서 군무를 펼치는 장면이에요.",
+    "src": "assets/gallery-mj-the-musical-2022-2.jpg"
+   },
+   {
+    "caption": "2022년 브로드웨이 닐 사이먼 시어터 공연 — 파란 레이저 빛 아래 무대 위에 선 마일스 프로스트와 댄서들이에요.",
+    "src": "assets/gallery-mj-the-musical-2022-3.jpg"
+   }
+  ]
  },
  "moana-2-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "밤바다를 배경으로 배 옆에 나란히 선 마우이와 모아나예요.",
+    "src": "assets/gallery-moana-2-2024-1.jpg"
+   },
+   {
+    "caption": "꽃목걸이를 걸고 마을 사람들 앞에서 코코넛 그릇을 든 모아나와 마우이예요.",
+    "src": "assets/gallery-moana-2-2024-2.jpg"
+   },
+   {
+    "caption": "보랏빛 밤하늘 아래에서 다시 만나 손을 맞잡은 모아나와 마우이예요.",
+    "src": "assets/gallery-moana-2-2024-3.jpg"
+   }
+  ]
  },
  "moana-2016": {
   "gallery": [
@@ -14934,13 +18375,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "mokran-unni-2012-space111": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈목란언니〉 2012년 두산아트센터 Space111 공연, 누운 이를 내려다보는 목란",
+    "src": "assets/gallery-mokran-unni-2012-space111-1.jpg"
+   },
+   {
+    "caption": "연극 〈목란언니〉 2012년 두산아트센터 Space111 공연, 기타를 치며 노래하는 목란",
+    "src": "assets/gallery-mokran-unni-2012-space111-2.jpg"
+   },
+   {
+    "caption": "연극 〈목란언니〉 2012년 두산아트센터 Space111 공연, 꽃다발을 들고 환하게 웃는 목란",
+    "src": "assets/gallery-mokran-unni-2012-space111-3.jpg"
+   }
+  ]
  },
  "molta-ui-yudaein-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈몰타의 유대인〉 2024년 대학로예술극장 소극장 공연, 붉은 조명 아래 선 바라바스",
+    "src": "assets/gallery-molta-ui-yudaein-2024-1.jpg"
+   },
+   {
+    "caption": "연극 〈몰타의 유대인〉 2024년 대학로예술극장 소극장 공연, 검은 드레스의 여성과 모자 쓴 남성의 대치",
+    "src": "assets/gallery-molta-ui-yudaein-2024-2.jpg"
+   },
+   {
+    "caption": "연극 〈몰타의 유대인〉 2024년 대학로예술극장 소극장 공연, 쓰러진 여성 곁 검은 후드의 두 인물",
+    "src": "assets/gallery-molta-ui-yudaein-2024-3.jpg"
+   }
+  ]
  },
  "mom-planet-women-2026-seoultheater101": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 앙코르 공연을 앞두고 공개된 공연 장면으로, 흰 블록에 앉은 인물과 그 앞에 쪼그려 앉은 인물이 마주 보고 있어요.",
+    "src": "assets/gallery-mom-planet-women-2026-seoultheater101-1.jpg"
+   },
+   {
+    "caption": "2026년 앙코르 공연을 앞두고 공개된 공연 장면으로, 붉은 옷의 인물과 초록 후드의 인물이 흰 블록 곁에 앉아 있어요.",
+    "src": "assets/gallery-mom-planet-women-2026-seoultheater101-2.jpg"
+   },
+   {
+    "caption": "2026년 앙코르 공연을 앞두고 공개된 공연 장면으로, 흰 블록에 앉은 파란 옷의 인물이 마주 선 인물을 바라보고 있어요.",
+    "src": "assets/gallery-mom-planet-women-2026-seoultheater101-3.jpg"
+   }
+  ]
  },
  "moment-remember-2004": {
   "gallery": [
@@ -15055,10 +18535,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "moon-and-sixpence-2019-tom2": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "이젤 앞에서 붓을 든 화가와 마주한 장면 (2019 대학로 TOM 2관 공연)",
+    "src": "assets/gallery-moon-and-sixpence-2019-tom2-1.jpg"
+   },
+   {
+    "caption": "보랏빛 조명 아래 격하게 마주한 두 화가 (2019 대학로 TOM 2관 공연)",
+    "src": "assets/gallery-moon-and-sixpence-2019-tom2-2.jpg"
+   },
+   {
+    "caption": "찻상 곁에서 마주 앉은 미셸과 화가 (2019 대학로 TOM 2관 공연)",
+    "src": "assets/gallery-moon-and-sixpence-2019-tom2-3.jpg"
+   }
+  ]
  },
  "moon-story-2021": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈문스토리〉 2023년 재공연, 소파 앞뒤에 자리한 세 인물",
+    "src": "assets/gallery-moon-story-2021-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈문스토리〉 2023년 재공연, 우체통 옆 소파에서 대화하는 두 인물",
+    "src": "assets/gallery-moon-story-2021-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈문스토리〉 2023년 재공연, 푸른 조명 아래 모인 인물들",
+    "src": "assets/gallery-moon-story-2021-3.jpg"
+   }
+  ]
  },
  "moon-story-2023": {
   "gallery": [
@@ -15077,7 +18583,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "moonlight-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "어린 샤이론과 후안이 바닷가 벤치에 나란히 앉아 있는 영화 장면이에요.",
+    "src": "assets/gallery-moonlight-2016-1.jpg"
+   },
+   {
+    "caption": "후안이 바다에서 어린 샤이론에게 수영을 가르치는 영화 장면이에요.",
+    "src": "assets/gallery-moonlight-2016-2.jpg"
+   },
+   {
+    "caption": "어른이 된 샤이론과 케빈이 밤의 식당에서 마주 앉아 이야기하는 영화 장면이에요.",
+    "src": "assets/gallery-moonlight-2016-3.jpg"
+   }
+  ]
  },
  "moonlit-winter-2019": {
   "gallery": [
@@ -15160,10 +18679,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "mother-courage-2006-guerrilla": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "장사 밴 앞에 선 억척어멈 (2019년 맨체스터 Royal Exchange Theatre 공연)",
+    "src": "assets/gallery-mother-courage-2006-guerrilla-1.jpg"
+   },
+   {
+    "caption": "밴 지붕 위에 올라선 억척어멈 (2019년 맨체스터 Royal Exchange Theatre 공연)",
+    "src": "assets/gallery-mother-courage-2006-guerrilla-2.jpg"
+   },
+   {
+    "caption": "밴을 끄는 아들 아일리프와 운전석의 억척어멈 (2019년 맨체스터 Royal Exchange Theatre 공연)",
+    "src": "assets/gallery-mother-courage-2006-guerrilla-3.jpg"
+   }
+  ]
  },
  "moulin-rouge-2001": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 스틸 — 물랑 루즈 무대 뒤에서 서로를 바라보며 웃는 사틴(니콜 키드먼)과 크리스티안(이완 맥그리거)이에요.",
+    "src": "assets/gallery-moulin-rouge-2001-1.jpg"
+   },
+   {
+    "caption": "영화 스틸 — 화려한 무대 의상을 입은 사틴과 크리스티안이 코끝을 맞대고 노래하는 장면이에요.",
+    "src": "assets/gallery-moulin-rouge-2001-2.jpg"
+   },
+   {
+    "caption": "영화 스틸 — 다이아몬드 목걸이를 찬 사틴과 그 뒤에서 지켜보는 공작이에요.",
+    "src": "assets/gallery-moulin-rouge-2001-3.jpg"
+   }
+  ]
  },
  "moulin-rouge-2022": {
   "gallery": [
@@ -15182,13 +18727,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "mousetrap-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "몽크스웰 매너 응접실에 모인 여덟 사람 (2026년 런던 St Martin's Theatre 공연)",
+    "src": "assets/gallery-mousetrap-2018-1.jpg"
+   },
+   {
+    "caption": "소파 곁에서 손님들을 바라보는 사람들 (2026년 런던 St Martin's Theatre 공연)",
+    "src": "assets/gallery-mousetrap-2018-2.jpg"
+   },
+   {
+    "caption": "수첩을 든 트로터 경사와 자일스 (2026년 런던 St Martin's Theatre 공연)",
+    "src": "assets/gallery-mousetrap-2018-3.jpg"
+   }
+  ]
  },
  "mousetrap-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 런던 St Martin's Theatre 공연 — 몽크스웰 저택 거실에서 마주 선 보일 부인과 케이스웰 양",
+    "src": "assets/gallery-mousetrap-2024-1.jpg"
+   },
+   {
+    "caption": "2026년 런던 St Martin's Theatre 공연 — 눈 덮인 저택 거실에 모인 투숙객들",
+    "src": "assets/gallery-mousetrap-2024-2.jpg"
+   },
+   {
+    "caption": "2026년 런던 St Martin's Theatre 공연 — 수첩을 들고 용의자들을 살피는 트로터 경사",
+    "src": "assets/gallery-mousetrap-2024-3.jpg"
+   }
+  ]
  },
  "mouthpiece-2020-artone": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "글자가 투사된 무대, 책상 앞 리비와 바닥에 앉은 데클란 (2020년 아트원씨어터 공연 사진)",
+    "src": "assets/gallery-mouthpiece-2020-artone-1.jpg"
+   },
+   {
+    "caption": "노트를 펼쳐 읽는 데클란 (2020년 아트원씨어터 공연 사진)",
+    "src": "assets/gallery-mouthpiece-2020-artone-2.jpg"
+   },
+   {
+    "caption": "두 손을 모으고 이야기하는 리비 (2020년 아트원씨어터 공연 사진)",
+    "src": "assets/gallery-mouthpiece-2020-artone-3.jpg"
+   }
+  ]
  },
  "moving-on-2020": {
   "gallery": [
@@ -15324,7 +18908,20 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 서초구 서초동 700번지 예술의전당 오페라극장"
  },
  "mozart-opera-rock-2012": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2012년 한국 공연에서 화려한 의상의 출연진이 무대를 채우는 장면이에요.",
+    "src": "assets/gallery-mozart-opera-rock-2012-1.jpg"
+   },
+   {
+    "caption": "2012년 한국 공연에서 붉은 코트를 입은 모차르트의 모습이에요.",
+    "src": "assets/gallery-mozart-opera-rock-2012-2.jpg"
+   },
+   {
+    "caption": "2012년 한국 공연에서 모차르트가 여성 출연진 사이에서 노래하는 장면이에요.",
+    "src": "assets/gallery-mozart-opera-rock-2012-3.jpg"
+   }
+  ]
  },
  "mr-zoo-2020": {
   "gallery": [
@@ -15458,7 +19055,20 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 강남구 논현로 508(역삼동)"
  },
  "mufasa-the-lion-king-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "어린 무파사가 바위 위에서 올려다보는 장면이에요.",
+    "src": "assets/gallery-mufasa-the-lion-king-2024-1.jpg"
+   },
+   {
+    "caption": "노을 진 사바나에서 사자들이 마주 서 있는 장면이에요.",
+    "src": "assets/gallery-mufasa-the-lion-king-2024-2.jpg"
+   },
+   {
+    "caption": "어린 무파사가 마른 나무 앞에서 뛰어오르는 장면이에요.",
+    "src": "assets/gallery-mufasa-the-lion-king-2024-3.jpg"
+   }
+  ]
  },
  "mulan-1998": {
   "gallery": [
@@ -15525,7 +19135,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "musical-chef-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2012년 공개된 뮤지컬 셰프 공연 사진 — 완성한 요리를 들고 환호하는 셰프와 주방 팀이에요.",
+    "src": "assets/gallery-musical-chef-2017-1.jpg"
+   },
+   {
+    "caption": "2012년 공개된 뮤지컬 셰프 공연 사진 — 주방에서 노래하며 요리 대결을 펼치는 셰프들이에요.",
+    "src": "assets/gallery-musical-chef-2017-2.jpg"
+   },
+   {
+    "caption": "2024년 여주 세종국악당 뮤지컬 셰프 공연 — 주방 세트에 모여 음식을 맛보는 배우들이에요.",
+    "src": "assets/gallery-musical-chef-2017-3.jpg"
+   }
+  ]
  },
  "my-boss-my-hero-2001": {
   "gallery": [
@@ -15576,10 +19199,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "my-fair-lady-1956": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "히긴스 교수와 새장을 든 일라이자 (2018년 링컨센터 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-my-fair-lady-1956-1.jpg"
+   },
+   {
+    "caption": "히긴스와 일라이자, 피커링 대령의 춤 장면 (2018년 링컨센터 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-my-fair-lady-1956-2.jpg"
+   },
+   {
+    "caption": "꽃바구니 곁에 앉은 일라이자 (2018년 링컨센터 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-my-fair-lady-1956-3.jpg"
+   }
+  ]
  },
  "my-fair-lady-2008": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 '마이 페어 레이디' 해외 공연 사진 — 일라이자와 히긴스",
+    "src": "assets/gallery-my-fair-lady-2008-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 '마이 페어 레이디' 해외 공연 사진 — 애스콧 경마 장면",
+    "src": "assets/gallery-my-fair-lady-2008-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 '마이 페어 레이디' 해외 공연 사진 — 코벤트 가든 장면",
+    "src": "assets/gallery-my-fair-lady-2008-3.jpg"
+   }
+  ]
  },
  "my-girlfriend-is-an-agent-2009": {
   "gallery": [
@@ -15838,7 +19487,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "naeireun-naeirege-2024-chorok": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "카페 ‘이상’ 앞에서 케이크를 들고 축하받는 연두와 곁에서 박수 치는 인물들이에요.",
+    "src": "assets/gallery-naeireun-naeirege-2024-chorok-1.jpg"
+   },
+   {
+    "caption": "선글라스를 쓴 인물이 마이크를 들고 랩을 하고, 뒤에서 연두가 지켜보는 장면이에요.",
+    "src": "assets/gallery-naeireun-naeirege-2024-chorok-2.jpg"
+   },
+   {
+    "caption": "카페 세트 앞에서 네 인물이 서로를 가리키며 노래하고 연기하는 장면이에요.",
+    "src": "assets/gallery-naeireun-naeirege-2024-chorok-3.jpg"
+   }
+  ]
  },
  "nagwon-2025": {
   "gallery": [
@@ -15937,7 +19599,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "namiya-2018-daemyung": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈나미야 잡화점의 기적〉 2018년 대명문화공장 공연, 하루미가 고민을 털어놓고 세 청년이 뒤에서 귀 기울이는 장면",
+    "src": "assets/gallery-namiya-2018-daemyung-1.jpg"
+   },
+   {
+    "caption": "연극 〈나미야 잡화점의 기적〉 2018년 대명문화공장 공연, 하루미와 세 청년이 나란히 앉아 같은 곳을 바라보는 장면",
+    "src": "assets/gallery-namiya-2018-daemyung-2.jpg"
+   },
+   {
+    "caption": "연극 〈나미야 잡화점의 기적〉 2018년 대명문화공장 공연, 한 청년이 바닥에 엎드려 편지를 쓰고 다른 두 명이 곁에서 지켜보는 장면",
+    "src": "assets/gallery-namiya-2018-daemyung-3.jpg"
+   }
+  ]
  },
  "namsachin-yeosachin-2024": {
   "gallery": [
@@ -16100,13 +19775,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "nellie-bly-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 공연사진 — 넬리 블라이",
+    "src": "assets/gallery-nellie-bly-2025-1.jpg"
+   },
+   {
+    "caption": "2025년 공연사진",
+    "src": "assets/gallery-nellie-bly-2025-2.jpg"
+   },
+   {
+    "caption": "2025년 공연사진",
+    "src": "assets/gallery-nellie-bly-2025-3.jpg"
+   }
+  ]
  },
  "neulgeun-doduk-iyagi-2008-sadari": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "담요를 뒤집어쓰고 웅크린 두 도둑 박철민·박원상 (2008년 공연 사진)",
+    "src": "assets/gallery-neulgeun-doduk-iyagi-2008-sadari-1.jpg"
+   },
+   {
+    "caption": "수사관에게 취조받는 두 도둑 (2008년 공연 사진)",
+    "src": "assets/gallery-neulgeun-doduk-iyagi-2008-sadari-2.jpg"
+   },
+   {
+    "caption": "술잔을 기울이며 너털웃음 짓는 노진원·박철민 (2024년 공연 사진)",
+    "src": "assets/gallery-neulgeun-doduk-iyagi-2008-sadari-3.jpg"
+   }
+  ]
  },
  "new-boeing-boeing-2009-dure3": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "돼지저금통을 안고 소동 벌이는 옥희와 성기·순성 (2017년 공연 사진)",
+    "src": "assets/gallery-new-boeing-boeing-2009-dure3-1.jpg"
+   },
+   {
+    "caption": "소파에 앉은 옥희를 달래는 성기·순성과 스튜어디스 (2017년 공연 사진)",
+    "src": "assets/gallery-new-boeing-boeing-2009-dure3-2.jpg"
+   },
+   {
+    "caption": "놀란 표정으로 마주 선 스튜어디스와 옥희 (2016년 대구 공연 사진)",
+    "src": "assets/gallery-new-boeing-boeing-2009-dure3-3.jpg"
+   }
+  ]
  },
  "new-humanity-debate-2017": {
   "gallery": [
@@ -16157,13 +19871,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "new-york-new-york-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 브로드웨이 세인트 제임스 시어터 공연 — 뉴욕 거리 세트에서 클라이드 앨브스·콜튼 라이언·애나 우젤레가 춤추는 장면이에요.",
+    "src": "assets/gallery-new-york-new-york-2023-1.jpg"
+   },
+   {
+    "caption": "2023년 브로드웨이 세인트 제임스 시어터 공연 — 피아노와 악기가 걸린 방에서 콜튼 라이언이 무릎을 꿇고 팔을 뻗은 장면이에요.",
+    "src": "assets/gallery-new-york-new-york-2023-2.jpg"
+   },
+   {
+    "caption": "2023년 브로드웨이 세인트 제임스 시어터 공연 — 아치형 창문의 역 대합실 세트에서 마주 선 콜튼 라이언과 애나 우젤레예요.",
+    "src": "assets/gallery-new-york-new-york-2023-3.jpg"
+   }
+  ]
  },
  "newsies-2012": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "주먹을 치켜든 뉴스보이들 (브로드웨이 공연 사진)",
+    "src": "assets/gallery-newsies-2012-1.jpg"
+   },
+   {
+    "caption": "신문 더미 앞에서 뉴스보이들을 이끄는 잭 (브로드웨이 공연 사진)",
+    "src": "assets/gallery-newsies-2012-2.jpg"
+   },
+   {
+    "caption": "무대 위를 뛰어오르는 뉴스보이들의 군무 (브로드웨이 공연 사진)",
+    "src": "assets/gallery-newsies-2012-3.jpg"
+   }
+  ]
  },
  "newsies-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2016년 충무아트홀 대극장 공연 사진",
+    "src": "assets/gallery-newsies-2016-1.jpg"
+   },
+   {
+    "caption": "2016년 충무아트홀 대극장 공연 사진",
+    "src": "assets/gallery-newsies-2016-2.jpg"
+   },
+   {
+    "caption": "2016년 충무아트홀 대극장 공연 사진",
+    "src": "assets/gallery-newsies-2016-3.jpg"
+   }
+  ]
  },
  "next-door-2022": {
   "gallery": [
@@ -16326,10 +20079,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "nine-to-five-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "주디와 도랄리, 바이올렛 (2022년 에드먼턴 시타델 시어터 공연)",
+    "src": "assets/gallery-nine-to-five-2023-1.jpg"
+   },
+   {
+    "caption": "사무실 책상 앞의 세 사람 (2022년 에드먼턴 시타델 시어터 공연)",
+    "src": "assets/gallery-nine-to-five-2023-2.jpg"
+   },
+   {
+    "caption": "책상에 앉은 바이올렛 (2022년 에드먼턴 시타델 시어터 공연)",
+    "src": "assets/gallery-nine-to-five-2023-3.jpg"
+   }
+  ]
  },
  "no-longer-human-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "요조 역 안재영·박정원·정재환의 캐릭터 프로필이에요.",
+    "src": "assets/gallery-no-longer-human-2026-1.jpg"
+   },
+   {
+    "caption": "한수야·김주연·박새힘의 캐릭터 프로필이에요.",
+    "src": "assets/gallery-no-longer-human-2026-2.jpg"
+   },
+   {
+    "caption": "강정우·손유동·반정모의 캐릭터 프로필이에요.",
+    "src": "assets/gallery-no-longer-human-2026-3.jpg"
+   }
+  ]
  },
  "no-other-choice-2025": {
   "gallery": [
@@ -16540,10 +20319,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "nunsense-2011-good-theater": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "노래하는 수녀들 (2011년 공연 사진)",
+    "src": "assets/gallery-nunsense-2011-good-theater-1.jpg"
+   },
+   {
+    "caption": "합창 장면 (2011년 공연 사진)",
+    "src": "assets/gallery-nunsense-2011-good-theater-2.jpg"
+   },
+   {
+    "caption": "수녀들의 코믹한 장면 (2012년 공연 사진)",
+    "src": "assets/gallery-nunsense-2011-good-theater-3.jpg"
+   }
+  ]
  },
  "nutcracker-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026 국립발레단 예술의전당 오페라극장, 2막 마리와 호두까기 왕자의 결혼식",
+    "src": "assets/gallery-nutcracker-2026-1.jpg"
+   },
+   {
+    "caption": "2026 국립발레단 예술의전당 오페라극장 공연 장면",
+    "src": "assets/gallery-nutcracker-2026-2.jpg"
+   },
+   {
+    "caption": "2026 국립발레단 예술의전당 오페라극장, 눈송이 왈츠 군무",
+    "src": "assets/gallery-nutcracker-2026-3.jpg"
+   }
+  ]
  },
  "oasis-2002": {
   "gallery": [
@@ -16658,7 +20463,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "of-mice-and-men-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "합숙소 탁자를 사이에 두고 웃는 조지와 레니 (2014년 뉴욕 Longacre Theatre 공연)",
+    "src": "assets/gallery-of-mice-and-men-2018-1.jpg"
+   },
+   {
+    "caption": "탁자 곁의 조지와 캔디 (2014년 뉴욕 Longacre Theatre 공연)",
+    "src": "assets/gallery-of-mice-and-men-2018-2.jpg"
+   },
+   {
+    "caption": "모닥불 곁에 앉은 레니와 조지 (2014년 뉴욕 Longacre Theatre 공연)",
+    "src": "assets/gallery-of-mice-and-men-2018-3.jpg"
+   }
+  ]
  },
  "office-romance-report-2024": {
   "gallery": [
@@ -16725,7 +20543,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "oh-mary-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "브로드웨이 오리지널 캐스트 공연에서 메리(콜 에스콜라)와 메리의 선생님(제임스 스컬리)이 마주한 장면이에요.",
+    "src": "assets/gallery-oh-mary-2024-1.jpg"
+   },
+   {
+    "caption": "브로드웨이 오리지널 캐스트 공연에서 남편(콘래드 리카모라) 앞에 주저앉아 팔을 펼친 메리(콜 에스콜라)예요.",
+    "src": "assets/gallery-oh-mary-2024-2.jpg"
+   },
+   {
+    "caption": "브로드웨이 오리지널 캐스트 공연에서 손가락으로 가리키며 소리치는 메리(콜 에스콜라)의 장면이에요.",
+    "src": "assets/gallery-oh-mary-2024-3.jpg"
+   }
+  ]
  },
  "oh-my-god-2026": {
   "gallery": [
@@ -16744,7 +20575,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "oh-while-you-were-sleeping-2005-yeonwoo": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2009년 경기아트센터 시즌 공연에서 여섯 인물이 무대 중앙에 모여 포즈를 취하는 장면이에요.",
+    "src": "assets/gallery-oh-while-you-were-sleeping-2005-yeonwoo-1.jpg"
+   },
+   {
+    "caption": "2009년 경기아트센터 시즌 공연에서 청소 도구를 든 인물들이 춤추고 의사가 빗자루를 드는 장면이에요.",
+    "src": "assets/gallery-oh-while-you-were-sleeping-2005-yeonwoo-2.jpg"
+   },
+   {
+    "caption": "2009년 경기아트센터 시즌 공연에서 검은 드레스의 여자와 은빛 정장의 남자가 손을 맞대는 장면이에요.",
+    "src": "assets/gallery-oh-while-you-were-sleeping-2005-yeonwoo-3.jpg"
+   }
+  ]
  },
  "oh-while-you-were-sleeping-2013-yesulmadang1": {
   "gallery": [
@@ -16814,7 +20658,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "oklahoma-1943": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "객석에 둘러싸인 컬리와 로리 (2019년 브로드웨이 서클 인 더 스퀘어 공연)",
+    "src": "assets/gallery-oklahoma-1943-1.jpg"
+   },
+   {
+    "caption": "기타를 높이 든 남자와 부엌 장면 (2019년 브로드웨이 서클 인 더 스퀘어 공연)",
+    "src": "assets/gallery-oklahoma-1943-2.jpg"
+   },
+   {
+    "caption": "애도 애니 역의 앨리 스트로커 (2019년 브로드웨이 서클 인 더 스퀘어 공연)",
+    "src": "assets/gallery-oklahoma-1943-3.jpg"
+   }
+  ]
  },
  "oktapbang-cat-2010": {
   "gallery": [
@@ -17009,7 +20866,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "once-in-a-summer-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 인터파크 서경스퀘어 스콘 2관 공연 — 서정인(허혜진)과 윤석영(홍승안)이 슬픈 사랑을 연기하는 장면",
+    "src": "assets/gallery-once-in-a-summer-2025-1.jpg"
+   },
+   {
+    "caption": "2025년 인터파크 서경스퀘어 스콘 2관 공연 — 수내리 마을을 배경으로 펼쳐지는 뮤지컬 '그해 여름'의 한 장면",
+    "src": "assets/gallery-once-in-a-summer-2025-2.jpg"
+   },
+   {
+    "caption": "2025년 1월 31일 공연 커튼콜 — 왼쪽부터 김지훈·안지환·홍나현·김석환·이유경",
+    "src": "assets/gallery-once-in-a-summer-2025-3.jpg"
+   }
+  ]
  },
  "once-we-were-us-2025": {
   "gallery": [
@@ -17060,7 +20930,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "ongals-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "옹알스 2023년 공연 사진",
+    "src": "assets/gallery-ongals-2026-1.jpg"
+   },
+   {
+    "caption": "옹알스 2023년 공연 사진",
+    "src": "assets/gallery-ongals-2026-2.jpg"
+   },
+   {
+    "caption": "옹알스 2017년 공연 사진",
+    "src": "assets/gallery-ongals-2026-3.jpg"
+   }
+  ]
  },
  "only-you-2011": {
   "gallery": [
@@ -17169,7 +21052,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "operation-mincemeat-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈오퍼레이션 민스미트〉 2025년 브로드웨이 존 골든 시어터 공연, 파란 타일 벽 앞 모자를 쓰고 춤추는 세 배우",
+    "src": "assets/gallery-operation-mincemeat-2025-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈오퍼레이션 민스미트〉 2025년 브로드웨이 존 골든 시어터 공연, 실로 연결된 모형 비행기를 들고 다리를 차올리는 배우들",
+    "src": "assets/gallery-operation-mincemeat-2025-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈오퍼레이션 민스미트〉 2025년 브로드웨이 존 골든 시어터 공연, 푸른 조명 아래 어깨동무하고 선 다섯 배우",
+    "src": "assets/gallery-operation-mincemeat-2025-3.jpg"
+   }
+  ]
  },
  "oppenheimer-2023": {
   "gallery": [
@@ -17349,10 +21245,36 @@ window.SCENEUP_SHOW_INFO = {
   "ticketOpen": "1차 티켓 오픈 2026년 12월 18일(금) 오전 11시 (NOL 티켓·티켓링크), 오픈 기간 2027년 1월 14일~1월 31일"
  },
  "othello-two-eras-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2022년 런던 내셔널 시어터 리틀턴 공연 — 데스데모나와 에밀리아",
+    "src": "assets/gallery-othello-two-eras-2025-1.jpg"
+   },
+   {
+    "caption": "2022년 런던 내셔널 시어터 리틀턴 공연 — 계단 무대에서 손을 들어 올린 오셀로",
+    "src": "assets/gallery-othello-two-eras-2025-2.jpg"
+   },
+   {
+    "caption": "2022년 런던 내셔널 시어터 리틀턴 공연 — 앙상블 장면",
+    "src": "assets/gallery-othello-two-eras-2025-3.jpg"
+   }
+  ]
  },
  "our-bad-magnet-2017-artone": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "용바위 언덕 다리 위에서 포즈를 취하는 교복 차림 네 친구 (2014년 공연 사진)",
+    "src": "assets/gallery-our-bad-magnet-2017-artone-1.jpg"
+   },
+   {
+    "caption": "마이크 앞에서 노래하는 밴드 장면 (2014년 공연 사진)",
+    "src": "assets/gallery-our-bad-magnet-2017-artone-2.jpg"
+   },
+   {
+    "caption": "별빛 무대 위에 흩어져 선 네 친구 (2012년 아트원씨어터 공연 사진)",
+    "src": "assets/gallery-our-bad-magnet-2017-artone-3.jpg"
+   }
+  ]
  },
  "our-season-2023": {
   "gallery": [
@@ -17387,7 +21309,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "our-town-2025-studioblue": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈우리 읍내〉 2024년 브로드웨이 에설 배리모어 시어터 공연, 등불을 든 무대감독(짐 파슨스)과 그 뒤에 앉은 그로버스 코너스 주민들",
+    "src": "assets/gallery-our-town-2025-studioblue-1.jpg"
+   },
+   {
+    "caption": "연극 〈우리 읍내〉 2024년 브로드웨이 에설 배리모어 시어터 공연, 의자 사이에 선 주민들 앞에서 두 손을 든 무대감독(짐 파슨스)",
+    "src": "assets/gallery-our-town-2025-studioblue-2.jpg"
+   },
+   {
+    "caption": "연극 〈우리 읍내〉 2024년 브로드웨이 에설 배리모어 시어터 공연, 낡은 식탁을 사이에 두고 마주 선 에프라임 사이크스·케이티 홈즈·리처드 토머스",
+    "src": "assets/gallery-our-town-2025-studioblue-3.jpg"
+   }
+  ]
  },
  "our-twisted-hero-1992": {
   "gallery": [
@@ -17422,7 +21357,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "paddington-the-musical-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈패딩턴 더 뮤지컬〉 2025년 웨스트엔드 공연, 침대 곁의 패딩턴",
+    "src": "assets/gallery-paddington-the-musical-2025-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈패딩턴 더 뮤지컬〉 2025년 웨스트엔드 공연, 브라운 가족과 패딩턴",
+    "src": "assets/gallery-paddington-the-musical-2025-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈패딩턴 더 뮤지컬〉 2025년 웨스트엔드 공연, 사람들 사이를 걷는 패딩턴",
+    "src": "assets/gallery-paddington-the-musical-2025-3.jpg"
+   }
+  ]
  },
  "paewang-byeolhui-2023": {
   "gallery": [
@@ -17473,7 +21421,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "painters-season2-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 국립아시아문화전당재단 브런치콘서트 〈페인터즈〉 공연 — 클림트와 고흐의 명화가 빛나는 무대에서 그림을 완성해 가는 배우들이에요.",
+    "src": "assets/gallery-painters-season2-2022-1.jpg"
+   },
+   {
+    "caption": "2025년 국립아시아문화전당재단 브런치콘서트 〈페인터즈〉 공연 — 초록빛으로 그려낸 한옥 지붕 앞에서 빛 드로잉을 선보이는 장면이에요.",
+    "src": "assets/gallery-painters-season2-2022-2.jpg"
+   },
+   {
+    "caption": "2025년 국립아시아문화전당재단 브런치콘서트 〈페인터즈〉 공연 — 팝아트 초상화를 배경으로 다섯 배우가 춤추는 장면이에요.",
+    "src": "assets/gallery-painters-season2-2022-3.jpg"
+   }
+  ]
  },
  "pan-2025": {
   "gallery": [
@@ -17508,7 +21469,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "parade-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "무대 위에 모인 아틀랜타 사람들 (2023년 뉴욕 Bernard B. Jacobs Theatre 공연)",
+    "src": "assets/gallery-parade-2023-1.jpg"
+   },
+   {
+    "caption": "식탁에 앉은 레오의 어깨를 잡은 루실 (2023년 뉴욕 Bernard B. Jacobs Theatre 공연)",
+    "src": "assets/gallery-parade-2023-2.jpg"
+   },
+   {
+    "caption": "신문을 든 사람들 앞의 휴 도어시와 짐 콘리 (2023년 뉴욕 Bernard B. Jacobs Theatre 공연)",
+    "src": "assets/gallery-parade-2023-3.jpg"
+   }
+  ]
  },
  "parasite-2019": {
   "gallery": [
@@ -17527,7 +21501,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "parents-face-2026-jone": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 5월 대학로 미마지아트센터 물빛극장 공연 — 가해 학생 부모들이 한자리에 모인 장면",
+    "src": "assets/gallery-parents-face-2026-jone-1.jpg"
+   },
+   {
+    "caption": "2026년 5월 대학로 미마지아트센터 물빛극장 공연 — 부모들 사이의 긴장이 드러나는 장면",
+    "src": "assets/gallery-parents-face-2026-jone-2.jpg"
+   },
+   {
+    "caption": "2026년 5월 대학로 미마지아트센터 물빛극장 공연 — 학교에서 마주 선 두 부모",
+    "src": "assets/gallery-parents-face-2026-jone-3.jpg"
+   }
+  ]
  },
  "park-yeol-2021": {
   "gallery": [
@@ -17690,10 +21677,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "peter-pan-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "해외 공연 사진 — 미국 투어 뮤지컬 <피터팬> 네버랜드 장면 (2024)",
+    "src": "assets/gallery-peter-pan-2026-1.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 미국 투어 뮤지컬 <피터팬> 침실 비행 장면 (2024)",
+    "src": "assets/gallery-peter-pan-2026-2.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 미국 투어 뮤지컬 <피터팬> 피터 팬과 웬디 (2024)",
+    "src": "assets/gallery-peter-pan-2026-3.jpg"
+   }
+  ]
  },
  "phaedra-2020-contentground": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "유리벽 너머 집 안에 모인 헬렌의 가족 (2023년 런던 National Theatre Lyttelton 공연)",
+    "src": "assets/gallery-phaedra-2020-contentground-1.jpg"
+   },
+   {
+    "caption": "유리벽에 손을 댄 헬렌 (2023년 런던 National Theatre Lyttelton 공연)",
+    "src": "assets/gallery-phaedra-2020-contentground-2.jpg"
+   },
+   {
+    "caption": "소피안을 끌어안는 헬렌 (2023년 런던 National Theatre Lyttelton 공연)",
+    "src": "assets/gallery-phaedra-2020-contentground-3.jpg"
+   }
+  ]
  },
  "phantom-2016": {
   "gallery": [
@@ -17927,13 +21940,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "pillowman-2015-space111": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "취조실에 앉은 카투리안과 두 형사 아리엘·투폴스키 (2023년 런던 Duke of York's Theatre 공연)",
+    "src": "assets/gallery-pillowman-2015-space111-1.jpg"
+   },
+   {
+    "caption": "놀란 표정의 카투리안과 동생 미할 (2023년 런던 Duke of York's Theatre 공연)",
+    "src": "assets/gallery-pillowman-2015-space111-2.jpg"
+   },
+   {
+    "caption": "투폴스키 형사에게 이야기를 늘어놓는 카투리안 (2023년 런던 Duke of York's Theatre 공연)",
+    "src": "assets/gallery-pillowman-2015-space111-3.jpg"
+   }
+  ]
  },
  "pillowman-2025-ddeutbakk": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 런던 듀크 오브 요크스 시어터 공연 — 카투리안과 미할",
+    "src": "assets/gallery-pillowman-2025-ddeutbakk-1.jpg"
+   },
+   {
+    "caption": "2023년 런던 듀크 오브 요크스 시어터 공연 — 취조실의 아리엘과 투폴스키",
+    "src": "assets/gallery-pillowman-2025-ddeutbakk-2.jpg"
+   },
+   {
+    "caption": "2023년 런던 듀크 오브 요크스 시어터 공연 — 취조받는 카투리안과 두 형사",
+    "src": "assets/gallery-pillowman-2025-ddeutbakk-3.jpg"
+   }
+  ]
  },
  "pillowman-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈필로우맨〉 2023년 웨스트엔드 공연, 취조실에서 의자에 앉은 카투리안(릴리 앨런)과 두 형사 에리얼(폴 케이)·투폴스키(스티브 펨버턴)",
+    "src": "assets/gallery-pillowman-2026-1.jpg"
+   },
+   {
+    "caption": "연극 〈필로우맨〉 2023년 웨스트엔드 공연, 벽에 기대앉아 두 손을 들고 놀란 표정을 짓는 카투리안(릴리 앨런)과 마이클(매슈 테니슨)",
+    "src": "assets/gallery-pillowman-2026-2.jpg"
+   },
+   {
+    "caption": "연극 〈필로우맨〉 2023년 웨스트엔드 공연, 책상 너머 투폴스키(스티브 펨버턴)를 향해 손짓하며 말하는 카투리안(릴리 앨런)",
+    "src": "assets/gallery-pillowman-2026-3.jpg"
+   }
+  ]
  },
  "pilot-2024": {
   "gallery": [
@@ -18048,7 +22100,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "please-lead-2025-sketch": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "공연을 마친 배우들이 제목 화면 앞에서 관객에게 인사하는 모습이에요.",
+    "src": "assets/gallery-please-lead-2025-sketch-1.jpg"
+   },
+   {
+    "caption": "배우 다섯 명이 무대에 나란히 서서 커튼콜 인사를 하는 모습이에요.",
+    "src": "assets/gallery-please-lead-2025-sketch-2.jpg"
+   },
+   {
+    "caption": "종이비행기가 흩어진 무대에서 배우들이 함께 포즈를 취한 커튼콜 모습이에요.",
+    "src": "assets/gallery-please-lead-2025-sketch-3.jpg"
+   }
+  ]
  },
  "poetry-2010": {
   "gallery": [
@@ -18067,7 +22132,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "poor-things-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "노란 드레스를 입은 벨라를 던컨이 뒤에서 끌어안는 장면이에요.",
+    "src": "assets/gallery-poor-things-2023-1.jpg"
+   },
+   {
+    "caption": "분홍빛 하늘 아래 리스본의 전경을 내려다보는 벨라예요.",
+    "src": "assets/gallery-poor-things-2023-2.jpg"
+   },
+   {
+    "caption": "눈 내리는 벤치에 우산을 쓰고 앉아 있는 던컨이에요.",
+    "src": "assets/gallery-poor-things-2023-3.jpg"
+   }
+  ]
  },
  "posh-2026": {
   "gallery": [
@@ -18246,10 +22324,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "pretty-woman-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "로데오 드라이브 쇼핑 장면의 비비안과 앙상블 (2018 네덜랜더 시어터 공연)",
+    "src": "assets/gallery-pretty-woman-2018-1.jpg"
+   },
+   {
+    "caption": "할리우드 거리에서 만난 에드워드와 비비안 (2018 네덜랜더 시어터 공연)",
+    "src": "assets/gallery-pretty-woman-2018-2.jpg"
+   },
+   {
+    "caption": "붉은 드레스의 비비안과 에드워드의 춤 장면 (2018 네덜랜더 시어터 공연)",
+    "src": "assets/gallery-pretty-woman-2018-3.jpg"
+   }
+  ]
  },
  "pride-2014": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈프라이드〉 2025년 예스24 아트원 2관 공연, 세 인물이 벤치에 나란히 앉아 환하게 웃는 장면",
+    "src": "assets/gallery-pride-2014-1.jpg"
+   },
+   {
+    "caption": "연극 〈프라이드〉 2025년 예스24 아트원 2관 공연, 두 남자가 마주 서서 한 사람이 상대의 가슴에 손을 얹는 장면",
+    "src": "assets/gallery-pride-2014-2.jpg"
+   },
+   {
+    "caption": "연극 〈프라이드〉 2019년 대학로 아트원씨어터 2관 공연, 1958년 실비아의 저녁 초대로 처음 만난 필립과 올리버가 마주 서 있는 장면",
+    "src": "assets/gallery-pride-2014-3.jpg"
+   }
+  ]
  },
  "pride-2015-soohyunjae": {
   "gallery": [
@@ -18332,7 +22436,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "priscilla-2014": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "버스 앞에서 춤추는 세 주인공과 앙상블 (2011년 뉴욕 Palace Theatre 공연)",
+    "src": "assets/gallery-priscilla-2014-1.jpg"
+   },
+   {
+    "caption": "손을 들어 인사하는 버나뎃·틱·아담 (2011년 뉴욕 Palace Theatre 공연)",
+    "src": "assets/gallery-priscilla-2014-2.jpg"
+   },
+   {
+    "caption": "술집에서 환호하는 마을 사람들 (2011년 뉴욕 Palace Theatre 공연)",
+    "src": "assets/gallery-priscilla-2014-3.jpg"
+   }
+  ]
  },
  "prison-2010": {
   "gallery": [
@@ -18447,10 +22564,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "psychopath-cat-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 싸이코패스는 고양이를 죽인다 2016년 공연 사진",
+    "src": "assets/gallery-psychopath-cat-2026-1.jpg"
+   },
+   {
+    "caption": "연극 싸이코패스는 고양이를 죽인다 2016년 공연 사진",
+    "src": "assets/gallery-psychopath-cat-2026-2.jpg"
+   },
+   {
+    "caption": "연극 싸이코패스는 고양이를 죽인다 2016년 공연 사진",
+    "src": "assets/gallery-psychopath-cat-2026-3.jpg"
+   }
+  ]
  },
  "puberty-medley-2015-isustarhall": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2015년 시즌 공연에서 교복 차림의 두 학생이 자전거를 타듯 나란히 앉아 웃는 장면이에요.",
+    "src": "assets/gallery-puberty-medley-2015-isustarhall-1.jpg"
+   },
+   {
+    "caption": "2015년 시즌 공연에서 교복 차림의 학생이 가방을 멘 친구와 마주 서서 이야기하는 장면이에요.",
+    "src": "assets/gallery-puberty-medley-2015-isustarhall-2.jpg"
+   },
+   {
+    "caption": "2025년 시즌 커튼콜에서 다섯 배우가 학교 복도 세트 앞에 모여 인사하는 장면이에요.",
+    "src": "assets/gallery-puberty-medley-2015-isustarhall-3.jpg"
+   }
+  ]
  },
  "puberty-medley-2024": {
   "gallery": [
@@ -18613,7 +22756,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "queen-of-versailles-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈퀸 오브 베르사유〉 2025년 브로드웨이 공연, 핑크 의상의 재키",
+    "src": "assets/gallery-queen-of-versailles-2025-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈퀸 오브 베르사유〉 2025년 브로드웨이 공연, 대저택 계단 앞의 재키",
+    "src": "assets/gallery-queen-of-versailles-2025-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈퀸 오브 베르사유〉 2024년 보스턴 공연, 왕좌에 앉은 재키",
+    "src": "assets/gallery-queen-of-versailles-2025-3.jpg"
+   }
+  ]
  },
  "quick-2011": {
   "gallery": [
@@ -18712,7 +22868,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "rachmaninoff-2016-dongsung": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 '라흐마니노프' 2017 시즌 공연 사진 — 라흐마니노프와 달 박사",
+    "src": "assets/gallery-rachmaninoff-2016-dongsung-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 '라흐마니노프' 2023년 가든 콘서트 공연 사진",
+    "src": "assets/gallery-rachmaninoff-2016-dongsung-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 '라흐마니노프' 2023 시즌 공연 사진 — 피아노 앞의 두 사람",
+    "src": "assets/gallery-rachmaninoff-2016-dongsung-3.jpg"
+   }
+  ]
  },
  "rachmaninoff-2025": {
   "gallery": [
@@ -18811,7 +22980,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "rappaccini-garden-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 대학로 플러스씨어터 초연 공연사진 — 베아트리체",
+    "src": "assets/gallery-rappaccini-garden-2025-1.jpg"
+   },
+   {
+    "caption": "2025년 대학로 플러스씨어터 초연 공연사진 — 라파치니의 정원",
+    "src": "assets/gallery-rappaccini-garden-2025-2.jpg"
+   },
+   {
+    "caption": "2025년 대학로 플러스씨어터 초연 공연사진",
+    "src": "assets/gallery-rappaccini-garden-2025-3.jpg"
+   }
+  ]
  },
  "rashomon-1950": {
   "gallery": [
@@ -19060,7 +23242,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "red-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "로스코가 두 팔을 벌리고, 켄이 바닥에서 캔버스 틀을 만지는 장면이에요.",
+    "src": "assets/gallery-red-2022-1.jpg"
+   },
+   {
+    "caption": "붉은 그림 앞에 홀로 선 인물의 실루엣이 보이는 장면이에요.",
+    "src": "assets/gallery-red-2022-2.jpg"
+   },
+   {
+    "caption": "물감 묻은 작업복 차림의 로스코가 무대에 선 장면이에요.",
+    "src": "assets/gallery-red-2022-3.jpg"
+   }
+  ]
  },
  "red-book-2025": {
   "gallery": [
@@ -19111,7 +23306,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "redwood-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "거대한 레드우드 줄기를 오르는 제시 (2025년 뉴욕 Nederlander Theatre 공연)",
+    "src": "assets/gallery-redwood-2025-1.jpg"
+   },
+   {
+    "caption": "나무 위 플랫폼에서 마주한 베카와 제시 (2025년 뉴욕 Nederlander Theatre 공연)",
+    "src": "assets/gallery-redwood-2025-2.jpg"
+   },
+   {
+    "caption": "앉아 있는 제시를 바라보며 노래하는 스펜서 (2025년 뉴욕 Nederlander Theatre 공연)",
+    "src": "assets/gallery-redwood-2025-3.jpg"
+   }
+  ]
  },
  "remember-2022": {
   "gallery": [
@@ -19258,7 +23466,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "rimbaud-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2022년 시즌 공연에서 랭보와 베를렌느가 책상을 사이에 두고 마주해요.",
+    "src": "assets/gallery-rimbaud-2019-1.jpg"
+   },
+   {
+    "caption": "2022년 시즌 공연에서 랭보가 베를렌느에게 손을 내밀어요.",
+    "src": "assets/gallery-rimbaud-2019-2.jpg"
+   },
+   {
+    "caption": "2022년 시즌 공연에서 랭보와 들라에가 바닷가 무대에 서요.",
+    "src": "assets/gallery-rimbaud-2019-3.jpg"
+   }
+  ]
  },
  "rimbaud-2024": {
   "gallery": [
@@ -19309,10 +23530,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "robin-hood-2015-dcube": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "왕좌에 앉은 필립 왕세자 (2015 디큐브아트센터 공연)",
+    "src": "assets/gallery-robin-hood-2015-dcube-1.jpg"
+   },
+   {
+    "caption": "로빈훗과 필립이 마주한 장면 (2015 디큐브아트센터 공연)",
+    "src": "assets/gallery-robin-hood-2015-dcube-2.jpg"
+   },
+   {
+    "caption": "의적들과 등장인물들의 단체 장면 (2015 디큐브아트센터 공연)",
+    "src": "assets/gallery-robin-hood-2015-dcube-3.jpg"
+   }
+  ]
  },
  "robot-dreams-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "도그가 거실에서 설명서를 읽으며 로봇을 조립하려는 영화 장면이에요.",
+    "src": "assets/gallery-robot-dreams-2023-1.jpg"
+   },
+   {
+    "caption": "도그와 로봇이 해변 수건에 나란히 누워 쉬는 영화 장면이에요.",
+    "src": "assets/gallery-robot-dreams-2023-2.jpg"
+   },
+   {
+    "caption": "도그와 로봇이 눈 쌓인 뉴욕 거리를 손잡고 걷는 영화 장면이에요.",
+    "src": "assets/gallery-robot-dreams-2023-3.jpg"
+   }
+  ]
  },
  "rock-of-ages-2010": {
   "gallery": [
@@ -19331,7 +23578,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "rocketman-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 스틸 — 엘튼 존(태런 에저튼)과 버니 토핀(제이미 벨)",
+    "src": "assets/gallery-rocketman-2019-1.jpg"
+   },
+   {
+    "caption": "영화 스틸 — 녹음 스튜디오의 엘튼 존",
+    "src": "assets/gallery-rocketman-2019-2.jpg"
+   },
+   {
+    "caption": "영화 스틸 — 다저 스타디움 공연 장면",
+    "src": "assets/gallery-rocketman-2019-3.jpg"
+   }
+  ]
  },
  "rocky-horror-show-2019": {
   "gallery": [
@@ -19709,13 +23969,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "royal-wedding-1951": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈로열 웨딩〉(1951) 스틸, 나란히 서서 놀란 표정을 짓는 톰(프레드 아스테어)과 엘런(제인 파월) 남매",
+    "src": "assets/gallery-royal-wedding-1951-1.jpg"
+   },
+   {
+    "caption": "영화 〈로열 웨딩〉(1951) 스틸, 호텔 방 벽과 천장을 거꾸로 오가며 춤추는 톰(프레드 아스테어)",
+    "src": "assets/gallery-royal-wedding-1951-2.jpg"
+   },
+   {
+    "caption": "영화 〈로열 웨딩〉(1951) 스틸, 커튼과 선실 문 곁에 기대어 선 톰(프레드 아스테어)",
+    "src": "assets/gallery-royal-wedding-1951-3.jpg"
+   }
+  ]
  },
  "run-to-family-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "배우 대기실에서 재준이 깜짝 놀라며 물러서는 장면이에요.",
+    "src": "assets/gallery-run-to-family-2024-1.jpg"
+   },
+   {
+    "caption": "세 인물이 한곳을 바라보며 몸을 웅크리는 장면이에요.",
+    "src": "assets/gallery-run-to-family-2024-2.jpg"
+   },
+   {
+    "caption": "대기실 소파를 사이에 두고 인물들이 마주 선 장면이에요.",
+    "src": "assets/gallery-run-to-family-2024-3.jpg"
+   }
+  ]
  },
  "sachil-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026 시즌, 안정원 역 선한국",
+    "src": "assets/gallery-sachil-2026-1.jpg"
+   },
+   {
+    "caption": "2026 시즌, 강이준 역 김재한",
+    "src": "assets/gallery-sachil-2026-2.jpg"
+   },
+   {
+    "caption": "2023 초연 시즌 커튼콜 '출동을 나간다', 변희상·홍기범",
+    "src": "assets/gallery-sachil-2026-3.jpg"
+   }
+  ]
  },
  "sachoom-2018": {
   "gallery": [
@@ -19782,7 +24081,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "salome-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 대학로예술극장 대극장 공연 — 붉은 달 아래 대치하는 살로메와 궁정 인물들",
+    "src": "assets/gallery-salome-2024-1.jpg"
+   },
+   {
+    "caption": "2024년 대학로예술극장 대극장 공연 — 흰 드레스 차림의 살로메",
+    "src": "assets/gallery-salome-2024-2.jpg"
+   },
+   {
+    "caption": "2024년 대학로예술극장 대극장 공연 — 요한의 머리를 안고 주저앉은 살로메",
+    "src": "assets/gallery-salome-2024-3.jpg"
+   }
+  ]
  },
  "samjin-2020": {
   "gallery": [
@@ -19849,10 +24161,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "sangnoksu-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 12월 대학로 피카소 소극장 공연 — 손을 맞잡고 마주 보는 박동혁과 채영신",
+    "src": "assets/gallery-sangnoksu-2026-1.jpg"
+   },
+   {
+    "caption": "2026년 12월 대학로 피카소 소극장 공연 — 십자가를 배경으로 인물들이 한쪽으로 몰려 대치하는 장면",
+    "src": "assets/gallery-sangnoksu-2026-2.jpg"
+   },
+   {
+    "caption": "2026년 12월 대학로 피카소 소극장 공연 — 병상에 누운 채영신을 둘러싼 인물들",
+    "src": "assets/gallery-sangnoksu-2026-3.jpg"
+   }
+  ]
  },
  "sara-ineun-bang-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈살아 있는 방〉 2026년 연극실험실 혜화동1번지 공연, 벽지를 바르는 배우 정제이",
+    "src": "assets/gallery-sara-ineun-bang-2026-1.jpg"
+   },
+   {
+    "caption": "연극 〈살아 있는 방〉 2026년 연극실험실 혜화동1번지 공연, 붉은 방 안에 앉은 배우",
+    "src": "assets/gallery-sara-ineun-bang-2026-2.jpg"
+   },
+   {
+    "caption": "연극 〈살아 있는 방〉 2026년 연극실험실 혜화동1번지 공연, 벽지가 뜯긴 작은 방 무대",
+    "src": "assets/gallery-sara-ineun-bang-2026-3.jpg"
+   }
+  ]
  },
  "sarang-byeolgok-2016": {
   "gallery": [
@@ -19983,10 +24321,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "scarlet-letter-2017-tom": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "책을 읽는 인물과 그 아래 앉은 아이 (2017 대학로 TOM 1관 공연)",
+    "src": "assets/gallery-scarlet-letter-2017-tom-1.jpg"
+   },
+   {
+    "caption": "책을 펼쳐 든 헤스터 (주홍글씨 공연 사진)",
+    "src": "assets/gallery-scarlet-letter-2017-tom-2.jpg"
+   },
+   {
+    "caption": "책상 곁에서 대립하는 두 인물 (주홍글씨 공연 사진)",
+    "src": "assets/gallery-scarlet-letter-2017-tom-3.jpg"
+   }
+  ]
  },
  "scarlet-pimpernel-2013": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "흰 의상으로 나란히 선 퍼시와 마르그리트 (2023년 노스포트 John W. Engeman Theater 공연)",
+    "src": "assets/gallery-scarlet-pimpernel-2013-1.jpg"
+   },
+   {
+    "caption": "마주 선 퍼시와 쇼블랭 (2023년 노스포트 John W. Engeman Theater 공연)",
+    "src": "assets/gallery-scarlet-pimpernel-2013-2.jpg"
+   },
+   {
+    "caption": "붉은 의상으로 노래하는 마르그리트 (2023년 노스포트 John W. Engeman Theater 공연)",
+    "src": "assets/gallery-scarlet-pimpernel-2013-3.jpg"
+   }
+  ]
  },
  "schindlers-list-1993": {
   "gallery": [
@@ -20021,10 +24385,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "science-heart-2027-hanseong": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 과학하는 마음 2026 공연 사진",
+    "src": "assets/gallery-science-heart-2027-hanseong-1.jpg"
+   },
+   {
+    "caption": "연극 과학하는 마음 2026 공연 사진",
+    "src": "assets/gallery-science-heart-2027-hanseong-2.jpg"
+   },
+   {
+    "caption": "연극 과학하는 마음 2026 공연 사진",
+    "src": "assets/gallery-science-heart-2027-hanseong-3.jpg"
+   }
+  ]
  },
  "screwtape-letters-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "해외 공연 사진 — 미국 Fellowship for Performing Arts <스크루테이프의 편지> 스크루테이프",
+    "src": "assets/gallery-screwtape-letters-2026-1.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 미국 Fellowship for Performing Arts <스크루테이프의 편지> 무대 전경",
+    "src": "assets/gallery-screwtape-letters-2026-2.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 미국 Fellowship for Performing Arts <스크루테이프의 편지> 편지를 읽는 장면",
+    "src": "assets/gallery-screwtape-letters-2026-3.jpg"
+   }
+  ]
  },
  "sea-fog-2014": {
   "gallery": [
@@ -20092,7 +24482,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "secret-life-of-pets-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "케이티와 다시 만난 맥스와 듀크",
+    "src": "assets/gallery-secret-life-of-pets-2016-1.jpg"
+   },
+   {
+    "caption": "맥스를 찾으러 모인 반려동물 친구들",
+    "src": "assets/gallery-secret-life-of-pets-2016-2.jpg"
+   },
+   {
+    "caption": "집 안에서 놀란 표정의 맥스",
+    "src": "assets/gallery-secret-life-of-pets-2016-3.jpg"
+   }
+  ]
  },
  "secret-of-flower-2026-bugs": {
   "gallery": [
@@ -20297,7 +24700,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "secret-zoo-2020": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "동물 탈을 쓴 직원들이 동물원 마당에 나란히 서서 손을 흔드는 장면이에요. (2020년 개봉)",
+    "src": "assets/gallery-secret-zoo-2020-1.jpg"
+   },
+   {
+    "caption": "사무실 의자에 앉아 여유롭게 이야기하는 황대표의 장면이에요. (2020년 개봉)",
+    "src": "assets/gallery-secret-zoo-2020-2.jpg"
+   },
+   {
+    "caption": "가을 나무 아래에서 어딘가를 바라보는 성민의 장면이에요. (2020년 개봉)",
+    "src": "assets/gallery-secret-zoo-2020-3.jpg"
+   }
+  ]
  },
  "secretly-greatly-2013": {
   "gallery": [
@@ -20332,7 +24748,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "sejamae-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "올가와 마샤, 이리나 세 자매 (2019년 런던 알메이다 시어터 공연)",
+    "src": "assets/gallery-sejamae-2023-1.jpg"
+   },
+   {
+    "caption": "이리나를 중심으로 모인 등장인물들 (2019년 런던 알메이다 시어터 공연)",
+    "src": "assets/gallery-sejamae-2023-2.jpg"
+   },
+   {
+    "caption": "마샤와 안드레이, 올가 (2019년 런던 알메이다 시어터 공연)",
+    "src": "assets/gallery-sejamae-2023-3.jpg"
+   }
+  ]
  },
  "sejong-1446-2019": {
   "gallery": [
@@ -20495,7 +24924,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "seven-brides-for-seven-brothers-1954": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "오두막 문 앞에서 형제들을 맞는 밀리",
+    "src": "assets/gallery-seven-brides-for-seven-brothers-1954-1.jpg"
+   },
+   {
+    "caption": "오두막 안에서 노래하는 형제들",
+    "src": "assets/gallery-seven-brides-for-seven-brothers-1954-2.jpg"
+   },
+   {
+    "caption": "형제들과 신부들이 함께 모인 단체 장면",
+    "src": "assets/gallery-seven-brides-for-seven-brothers-1954-3.jpg"
+   }
+  ]
  },
  "seven-oclock-breakfast": {
   "casting": [
@@ -20600,7 +25042,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "shall-we-dance-1937": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈쉘 위 댄스〉(1937) 스틸, 검은 드레스의 린다(진저 로저스)를 깊이 젖히며 춤추는 피터(프레드 아스테어)",
+    "src": "assets/gallery-shall-we-dance-1937-1.jpg"
+   },
+   {
+    "caption": "영화 〈쉘 위 댄스〉(1937) 스틸, 모자를 들고 무대에서 인사하는 피터와 지켜보는 린다",
+    "src": "assets/gallery-shall-we-dance-1937-2.jpg"
+   },
+   {
+    "caption": "영화 〈쉘 위 댄스〉(1937) 스틸, 모자를 든 피터와 털 코트 차림의 린다가 사람들 사이에 선 장면",
+    "src": "assets/gallery-shall-we-dance-1937-3.jpg"
+   }
+  ]
  },
  "shawshank-redemption-1994": {
   "gallery": [
@@ -20619,7 +25074,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "she-loves-me-1963": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2016년 브로드웨이 리바이벌 공연 — 향수 가게 세트 안에서 배우들이 모여 연기하는 장면이에요.",
+    "src": "assets/gallery-she-loves-me-1963-1.jpg"
+   },
+   {
+    "caption": "2016년 브로드웨이 리바이벌 공연 — 밤의 향수 가게 세트 앞에 흰 코트 차림의 여주인공이 서 있는 장면이에요.",
+    "src": "assets/gallery-she-loves-me-1963-2.jpg"
+   },
+   {
+    "caption": "2016년 브로드웨이 리바이벌 공연 — 가게 세트 앞에서 개빈 크릴과 제인 크라코프스키가 함께 선 장면이에요.",
+    "src": "assets/gallery-she-loves-me-1963-3.jpg"
+   }
+  ]
  },
  "shear-madness": {
   "gallery": [
@@ -20638,7 +25106,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "sherlock-holmes-2011": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 '셜록홈즈: 앤더슨가의 비밀' 2012 시즌 공연 사진",
+    "src": "assets/gallery-sherlock-holmes-2011-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 '셜록홈즈: 앤더슨가의 비밀' 2014 시즌 공연 사진",
+    "src": "assets/gallery-sherlock-holmes-2011-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 '셜록홈즈: 앤더슨가의 비밀' 2014 시즌 공연 사진 — 커튼콜",
+    "src": "assets/gallery-sherlock-holmes-2011-3.jpg"
+   }
+  ]
  },
  "sherlock-holmes-2023": {
   "gallery": [
@@ -20796,7 +25277,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "shrek-2-2004": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "머나먼 왕국 성에서 피오나, 동키, 해롤드 왕이 식탁에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-shrek-2-2004-1.jpg"
+   },
+   {
+    "caption": "피오나와 슈렉이 나란히 서 있고 뒤에서 동키가 얼굴을 내밀고 있어요.",
+    "src": "assets/gallery-shrek-2-2004-2.jpg"
+   },
+   {
+    "caption": "숲에서 슈렉이 장화 신은 고양이를 한 손으로 들어 올리고 동키가 바라보고 있어요.",
+    "src": "assets/gallery-shrek-2-2004-3.jpg"
+   }
+  ]
  },
  "shrek-musical-2008": {
   "gallery": [
@@ -20815,7 +25309,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "shucked-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "헛간 무대에 모인 콥 카운티 사람들 (2023년 뉴욕 Nederlander Theatre 공연)",
+    "src": "assets/gallery-shucked-2023-1.jpg"
+   },
+   {
+    "caption": "옥수수밭 울타리 뒤의 두 이야기꾼 (2023년 뉴욕 Nederlander Theatre 공연)",
+    "src": "assets/gallery-shucked-2023-2.jpg"
+   },
+   {
+    "caption": "양조 장치 위에 선 룰루 (2023년 뉴욕 Nederlander Theatre 공연)",
+    "src": "assets/gallery-shucked-2023-3.jpg"
+   }
+  ]
  },
  "sidereus-2024": {
   "gallery": [
@@ -20914,7 +25421,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "silver-stallion-1991": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "흰 울타리 앞에서 여인이 카메라를 바라보는 장면이에요.",
+    "src": "assets/gallery-silver-stallion-1991-1.jpg"
+   },
+   {
+    "caption": "밤에 남녀가 마주 보며 이야기하는 장면이에요.",
+    "src": "assets/gallery-silver-stallion-1991-2.jpg"
+   },
+   {
+    "caption": "실내에서 한 여인이 다른 여인의 화장을 도와주는 장면이에요.",
+    "src": "assets/gallery-silver-stallion-1991-3.jpg"
+   }
+  ]
  },
  "silver-tongue-2024": {
   "gallery": [
@@ -20949,13 +25469,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "sinbaram-samdae-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "모자를 쓴 두 인물이 손가락으로 어딘가를 가리키는 장면이에요.",
+    "src": "assets/gallery-sinbaram-samdae-2024-1.jpg"
+   },
+   {
+    "caption": "피아노 앞에서 남녀가 마주 보고 이야기하는 장면이에요.",
+    "src": "assets/gallery-sinbaram-samdae-2024-2.jpg"
+   },
+   {
+    "caption": "할머니와 할아버지로 변신한 두 배우가 마주 앉은 장면이에요.",
+    "src": "assets/gallery-sinbaram-samdae-2024-3.jpg"
+   }
+  ]
  },
  "sing-street-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "각자 다른 스타일로 차려입고 골목 벽 앞에 줄지어 선 밴드 멤버들이에요.",
+    "src": "assets/gallery-sing-street-2016-1.jpg"
+   },
+   {
+    "caption": "거실에서 키보드와 기타, 드럼을 연주하며 합주하는 밴드예요.",
+    "src": "assets/gallery-sing-street-2016-2.jpg"
+   },
+   {
+    "caption": "교복 차림의 소년들과 라피나가 골목을 나란히 걸어오고 있어요.",
+    "src": "assets/gallery-sing-street-2016-3.jpg"
+   }
+  ]
  },
  "singin-in-the-rain-1952": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "빗속 가로등에 매달려 춤추는 돈 록우드 (1952 영화)",
+    "src": "assets/gallery-singin-in-the-rain-1952-1.jpg"
+   },
+   {
+    "caption": "'Good Morning' 장면의 돈, 캐시, 코스모 (1952 영화)",
+    "src": "assets/gallery-singin-in-the-rain-1952-2.jpg"
+   },
+   {
+    "caption": "'Moses Supposes' 장면에서 뛰어오르는 돈과 코스모 (1952 영화)",
+    "src": "assets/gallery-singin-in-the-rain-1952-3.jpg"
+   }
+  ]
  },
  "singin-in-the-rain-2014": {
   "gallery": [
@@ -21054,7 +25613,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "siryeon-mugeum-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "침대에 누운 베티 곁에서 대립하는 애비게일과 헤일 목사 (2022년 런던 National Theatre Olivier 공연)",
+    "src": "assets/gallery-siryeon-mugeum-2025-1.jpg"
+   },
+   {
+    "caption": "쏟아지는 비 속의 존 프록터와 메리 워런 (2022년 런던 National Theatre Olivier 공연)",
+    "src": "assets/gallery-siryeon-mugeum-2025-2.jpg"
+   },
+   {
+    "caption": "고발하는 소녀들과 법정 장면 (2022년 런던 National Theatre Olivier 공연)",
+    "src": "assets/gallery-siryeon-mugeum-2025-3.jpg"
+   }
+  ]
  },
  "sister-act-2017": {
   "gallery": [
@@ -21255,10 +25827,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "smash-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈스매시〉 2025년 브로드웨이 공연, 리허설 장면",
+    "src": "assets/gallery-smash-2025-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈스매시〉 2025년 브로드웨이 공연, 마릴린 먼로를 연기하는 주인공",
+    "src": "assets/gallery-smash-2025-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈스매시〉 2025년 브로드웨이 공연, 앙상블 댄스 장면",
+    "src": "assets/gallery-smash-2025-3.jpg"
+   }
+  ]
  },
  "smoke-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "어두운 방 책상에 앉아 글을 쓰는 남자의 모습이에요.",
+    "src": "assets/gallery-smoke-2017-1.jpg"
+   },
+   {
+    "caption": "탁자를 사이에 두고 세 사람이 마주 앉아 이야기하는 장면이에요.",
+    "src": "assets/gallery-smoke-2017-2.jpg"
+   },
+   {
+    "caption": "낡은 문을 사이에 두고 푸른 옷의 여자와 남자가 마주 선 장면이에요.",
+    "src": "assets/gallery-smoke-2017-3.jpg"
+   }
+  ]
  },
  "smoke-2018-dcf2": {
   "gallery": [
@@ -21405,7 +26003,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "some-like-it-hot-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "아르데코 무대 위 조와 제리 (2022 슈버트 시어터 공연)",
+    "src": "assets/gallery-some-like-it-hot-2022-1.jpg"
+   },
+   {
+    "caption": "웃으며 노래하는 조와 제리 (2022 슈버트 시어터 공연)",
+    "src": "assets/gallery-some-like-it-hot-2022-2.jpg"
+   },
+   {
+    "caption": "앙상블이 함께 뛰어오르는 피날레 장면 (2022 슈버트 시어터 공연)",
+    "src": "assets/gallery-some-like-it-hot-2022-3.jpg"
+   }
+  ]
  },
  "somebody-2025": {
   "gallery": [
@@ -21660,7 +26271,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "sound-has-disappeared-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 12월 대학로 이음아트홀 공연 — 소리공장 무대에 나란히 선 덕이와 보라",
+    "src": "assets/gallery-sound-has-disappeared-2026-1.jpg"
+   },
+   {
+    "caption": "2026년 12월 대학로 이음아트홀 공연 — 선풍기를 사이에 두고 마주 선 두 배우",
+    "src": "assets/gallery-sound-has-disappeared-2026-2.jpg"
+   },
+   {
+    "caption": "2026년 12월 대학로 이음아트홀 공연 홍보 촬영 — 작은 악기를 들고 뛰는 출연진",
+    "src": "assets/gallery-sound-has-disappeared-2026-3.jpg"
+   }
+  ]
  },
  "sound-of-macbeth-2026": {
   "gallery": [
@@ -21695,7 +26319,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "south-pacific-1949": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "블러디 메리와 수병들의 장면 (2008 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-south-pacific-1949-1.jpg"
+   },
+   {
+    "caption": "케이블 중위와 리앗의 장면 (2008 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-south-pacific-1949-2.jpg"
+   },
+   {
+    "caption": "넬리와 에밀의 장면 (2008 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-south-pacific-1949-3.jpg"
+   }
+  ]
  },
  "space-sweepers-2021": {
   "gallery": [
@@ -21730,7 +26367,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "special-boeing-2025-starit": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 프레스콜에서 출연진 일곱 명이 거실 세트 앞에 나란히 서서 포즈를 취한 장면이에요.",
+    "src": "assets/gallery-special-boeing-2025-starit-1.jpg"
+   },
+   {
+    "caption": "2025년 프레스콜에서 헬멧을 쓴 인물이 노란 돼지 저금통을 들고 두 사람 사이에 선 장면이에요.",
+    "src": "assets/gallery-special-boeing-2025-starit-2.jpg"
+   },
+   {
+    "caption": "2025년 프레스콜에서 분홍 헬멧과 위장 재킷을 입은 이경실이 옆을 바라보는 장면이에요.",
+    "src": "assets/gallery-special-boeing-2025-starit-3.jpg"
+   }
+  ]
  },
  "special-delivery-2022": {
   "gallery": [
@@ -21973,7 +26623,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "stereophonic-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 브로드웨이 존 골든 극장, 1976년 녹음 스튜디오 세트 전경과 오리지널 캐스트",
+    "src": "assets/gallery-stereophonic-2024-1.jpg"
+   },
+   {
+    "caption": "2024년 브로드웨이 존 골든 극장, 부스 안에서 밴드가 녹음하는 장면",
+    "src": "assets/gallery-stereophonic-2024-2.jpg"
+   },
+   {
+    "caption": "2024년 브로드웨이 존 골든 극장, 피터 역 톰 페친카와 다이애나 역 세라 피전",
+    "src": "assets/gallery-stereophonic-2024-3.jpg"
+   }
+  ]
  },
  "story-of-aesop-2024": {
   "gallery": [
@@ -21992,7 +26655,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "story-of-my-life-2010-dongsung": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 '스토리 오브 마이 라이프' 2018~2019 시즌 공연 사진 — 토마스와 앨빈",
+    "src": "assets/gallery-story-of-my-life-2010-dongsung-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 '스토리 오브 마이 라이프' 2020 시즌 공연 사진 — 서재 장면",
+    "src": "assets/gallery-story-of-my-life-2010-dongsung-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 '스토리 오브 마이 라이프' 2023~2024 시즌(7번째 시즌) 공연 사진",
+    "src": "assets/gallery-story-of-my-life-2010-dongsung-3.jpg"
+   }
+  ]
  },
  "story-of-my-life-2019": {
   "gallery": [
@@ -22011,7 +26687,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "strange-country-chunja-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "체크무늬 옷을 입은 인물들과 우산을 든 장면이 펼쳐지는 춘자의 환상 세계예요. (2026년 재연)",
+    "src": "assets/gallery-strange-country-chunja-2025-1.jpg"
+   },
+   {
+    "caption": "초록빛 원 앞에서 두 팔을 벌린 춘자와 인물들의 장면이에요. (2026년 재연)",
+    "src": "assets/gallery-strange-country-chunja-2025-2.jpg"
+   },
+   {
+    "caption": "작은 집 모형 옆 무대에 가족들이 둘러앉은 장면이에요. (2026년 재연)",
+    "src": "assets/gallery-strange-country-chunja-2025-3.jpg"
+   }
+  ]
  },
  "stravinsky-2025": {
   "gallery": [
@@ -22046,7 +26735,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "street-life-2011": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2011년 공연에서 배우들이 힙합 리듬에 맞춰 춤추는 장면이에요.",
+    "src": "assets/gallery-street-life-2011-1.jpg"
+   },
+   {
+    "caption": "2011년 공연에서 주인공이 무대 위에서 랩을 선보이는 장면이에요.",
+    "src": "assets/gallery-street-life-2011-2.jpg"
+   },
+   {
+    "caption": "2011년 공연에서 출연진이 함께 환호하며 마무리하는 장면이에요.",
+    "src": "assets/gallery-street-life-2011-3.jpg"
+   }
+  ]
  },
  "streetcar-named-desire-2026": {
   "gallery": [
@@ -22097,7 +26799,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "suffs-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 브로드웨이 뮤직 박스 시어터 공연사진 — 앨리스 폴 역 샤이나 토브 (촬영 Joan Marcus)",
+    "src": "assets/gallery-suffs-2024-1.jpg"
+   },
+   {
+    "caption": "2024년 브로드웨이 뮤직 박스 시어터 공연사진 — 캐리 채프먼 캣 역 젠 콜렐라",
+    "src": "assets/gallery-suffs-2024-2.jpg"
+   },
+   {
+    "caption": "2024년 브로드웨이 뮤직 박스 시어터 공연사진 — 참정권 운동가들이 모인 장면",
+    "src": "assets/gallery-suffs-2024-3.jpg"
+   }
+  ]
  },
  "sugar-2025": {
   "gallery": [
@@ -22132,13 +26847,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "summer-stock-1950": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "헛간 무대에서 극단원들이 수레를 중심으로 단체 안무를 펼치는 장면이다.",
+    "src": "assets/gallery-summer-stock-1950-1.jpg"
+   },
+   {
+    "caption": "조가 부엌에서 신문지를 활용한 탭댄스를 추고 사람들이 둘러앉아 지켜보는 장면이다.",
+    "src": "assets/gallery-summer-stock-1950-2.jpg"
+   },
+   {
+    "caption": "제인이 검은 턱시도풍 의상과 모자로 'Get Happy' 무대를 선보이는 장면이다.",
+    "src": "assets/gallery-summer-stock-1950-3.jpg"
+   }
+  ]
  },
  "sun-sin-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 예술의전당 CJ토월극장 서울예술단 창작가무극 '순신' — 푸른 조명 아래 무용수들 사이에 선 순신",
+    "src": "assets/gallery-sun-sin-2023-1.jpg"
+   },
+   {
+    "caption": "2023년 예술의전당 CJ토월극장 공연 — 군함 같은 세트와 붉은 조명 아래 펼쳐지는 총체극 무대",
+    "src": "assets/gallery-sun-sin-2023-2.jpg"
+   },
+   {
+    "caption": "2023년 예술의전당 CJ토월극장 공연 — 순신과 아들 면의 2인무를 연상시키는 무용 장면",
+    "src": "assets/gallery-sun-sin-2023-3.jpg"
+   }
+  ]
  },
  "sunday-in-the-park-with-george-1984": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈선데이 인 더 파크 위드 조지〉 2017년 브로드웨이 허드슨 시어터 공연, 쇠라의 그림처럼 공원에 모인 인물들의 전경",
+    "src": "assets/gallery-sunday-in-the-park-with-george-1984-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈선데이 인 더 파크 위드 조지〉 2017년 브로드웨이 허드슨 시어터 공연, 스케치북을 들고 무릎 꿇은 조지(제이크 질런홀)와 앉아 있는 어머니(페니 풀러)",
+    "src": "assets/gallery-sunday-in-the-park-with-george-1984-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈선데이 인 더 파크 위드 조지〉 2017년 브로드웨이 허드슨 시어터 공연, 화장대 앞에 앉은 도트(애널리 애시포드)와 곁에 선 조지(제이크 질런홀)",
+    "src": "assets/gallery-sunday-in-the-park-with-george-1984-3.jpg"
+   }
+  ]
  },
  "sunflower-2006": {
   "gallery": [
@@ -22189,13 +26943,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "sunset-boulevard-1994": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연기 속 스포트라이트 아래 선 노마 데스몬드 역의 니콜 셔징어 (2024년 브로드웨이 세인트 제임스 시어터 공연)",
+    "src": "assets/gallery-sunset-boulevard-1994-1.jpg"
+   },
+   {
+    "caption": "앙상블의 군무 장면 (2024년 브로드웨이 세인트 제임스 시어터 공연)",
+    "src": "assets/gallery-sunset-boulevard-1994-2.jpg"
+   },
+   {
+    "caption": "거대한 얼굴 영상 앞 앙상블의 실루엣 (2024년 브로드웨이 세인트 제임스 시어터 공연)",
+    "src": "assets/gallery-sunset-boulevard-1994-3.jpg"
+   }
+  ]
  },
  "sunset-boulevard-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈선셋 대로〉 2024년 브로드웨이 세인트 제임스 시어터 공연, 은빛 커튼 앞 검은 드레스의 노마와 조의 대치",
+    "src": "assets/gallery-sunset-boulevard-2024-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈선셋 대로〉 2024년 브로드웨이 세인트 제임스 시어터 공연, 카메라를 든 조를 둘러싼 앙상블의 군무",
+    "src": "assets/gallery-sunset-boulevard-2024-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈선셋 대로〉 2024년 브로드웨이 세인트 제임스 시어터 공연, 거대한 스크린에 투사된 노마의 얼굴 아래 앉은 조",
+    "src": "assets/gallery-sunset-boulevard-2024-3.jpg"
+   }
+  ]
  },
  "super-mario-bros-movie-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "마리오와 키노피오가 버섯 왕국을 내려다보는 영화 장면이에요.",
+    "src": "assets/gallery-super-mario-bros-movie-2023-1.jpg"
+   },
+   {
+    "caption": "마리오가 키노피오들과 버섯 왕국 거리를 걷는 영화 장면이에요.",
+    "src": "assets/gallery-super-mario-bros-movie-2023-2.jpg"
+   },
+   {
+    "caption": "마리오가 투명한 파이프 앞에서 몸을 숙이는 영화 장면이에요.",
+    "src": "assets/gallery-super-mario-bros-movie-2023-3.jpg"
+   }
+  ]
  },
  "superstar-gamsayong-2004": {
   "gallery": [
@@ -22246,7 +27039,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "suspicious-agency-2-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "책방 세트 소파에 앉아 이야기하는 오상우와 지연 (2020년 대학로 공연 사진)",
+    "src": "assets/gallery-suspicious-agency-2-2018-1.jpg"
+   },
+   {
+    "caption": "흥신소 세트에 나란히 앉은 지연과 오상우 (2014년 공연 사진)",
+    "src": "assets/gallery-suspicious-agency-2-2018-2.jpg"
+   },
+   {
+    "caption": "소파에 앉은 지연 (2014년 공연 사진)",
+    "src": "assets/gallery-suspicious-agency-2-2018-3.jpg"
+   }
+  ]
  },
  "suspicious-agency-2010": {
   "gallery": [
@@ -22461,7 +27267,20 @@ window.SCENEUP_SHOW_INFO = {
   "venueAddress": "서울특별시 구로구 경인로 662 (신도림동, 디큐브시티) 디큐브 링크아트센터"
  },
  "sweeney-todd-film-2007": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈스위니 토드: 어느 잔혹한 이발사 이야기〉(2007) 스틸, 파이 가게의 스위니 토드와 러빗 부인",
+    "src": "assets/gallery-sweeney-todd-film-2007-1.jpg"
+   },
+   {
+    "caption": "영화 〈스위니 토드: 어느 잔혹한 이발사 이야기〉(2007) 스틸, 이발 의자 앞의 스위니 토드",
+    "src": "assets/gallery-sweeney-todd-film-2007-2.jpg"
+   },
+   {
+    "caption": "영화 〈스위니 토드: 어느 잔혹한 이발사 이야기〉(2007) 스틸, 실내에서 마주한 인물들",
+    "src": "assets/gallery-sweeney-todd-film-2007-3.jpg"
+   }
+  ]
  },
  "swing-days-2024": {
   "gallery": [
@@ -22496,7 +27315,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "swing-time-1936": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈스윙 타임〉(1936) 스틸, 검은 드레스의 페니(진저 로저스)와 웃으며 마주한 럭키(프레드 아스테어)",
+    "src": "assets/gallery-swing-time-1936-1.jpg"
+   },
+   {
+    "caption": "영화 〈스윙 타임〉(1936) 스틸, 흰 드레스 자락을 휘날리며 춤추는 페니와 럭키",
+    "src": "assets/gallery-swing-time-1936-2.jpg"
+   },
+   {
+    "caption": "영화 〈스윙 타임〉(1936) 스틸, 빅밴드 앞에서 왈츠를 추는 럭키와 페니",
+    "src": "assets/gallery-swing-time-1936-3.jpg"
+   }
+  ]
  },
  "switch-2022": {
   "gallery": [
@@ -22563,7 +27395,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "taeil-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 대학로 TOM 2관 오연 공연사진",
+    "src": "assets/gallery-taeil-2025-1.jpg"
+   },
+   {
+    "caption": "2025년 대학로 TOM 2관 오연 공연사진",
+    "src": "assets/gallery-taeil-2025-2.jpg"
+   },
+   {
+    "caption": "2025년 대학로 TOM 2관 오연 공연사진 — 촛불 앞의 태일",
+    "src": "assets/gallery-taeil-2025-3.jpg"
+   }
+  ]
  },
  "take-care-cat-2001": {
   "gallery": [
@@ -22742,7 +27587,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "taming-of-the-shrew-2018-sangsang": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "엘리자베스 시대 의상의 등장인물들 (2019년 스트랫퍼드어폰에이번 Royal Shakespeare Theatre 공연)",
+    "src": "assets/gallery-taming-of-the-shrew-2018-sangsang-1.jpg"
+   },
+   {
+    "caption": "바닥에 주저앉은 카테리나의 손을 잡은 페트루키아 (2019년 스트랫퍼드어폰에이번 Royal Shakespeare Theatre 공연)",
+    "src": "assets/gallery-taming-of-the-shrew-2018-sangsang-2.jpg"
+   },
+   {
+    "caption": "가족이 지켜보는 가운데 껴안는 페트루키아와 카테리나 (2019년 스트랫퍼드어폰에이번 Royal Shakespeare Theatre 공연)",
+    "src": "assets/gallery-taming-of-the-shrew-2018-sangsang-3.jpg"
+   }
+  ]
  },
  "tangled-2010": {
   "gallery": [
@@ -22761,10 +27619,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "tape-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "모텔 방의 존과 빈스 (2026년 하이브 콜라보레이티브 공연)",
+    "src": "assets/gallery-tape-2025-1.jpg"
+   },
+   {
+    "caption": "에이미와 존의 대면 (2026년 하이브 콜라보레이티브 공연)",
+    "src": "assets/gallery-tape-2025-2.jpg"
+   },
+   {
+    "caption": "에이미 역의 브리트니 렉스 (2026년 런던 라이언 앤 유니콘 시어터 공연)",
+    "src": "assets/gallery-tape-2025-3.jpg"
+   }
+  ]
  },
  "tar-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "빈 객석에 혼자 앉아 정면을 바라보는 리디아 타르예요.",
+    "src": "assets/gallery-tar-2022-1.jpg"
+   },
+   {
+    "caption": "공연 중 고개를 숙인 채 지휘에 몰입한 리디아 타르예요.",
+    "src": "assets/gallery-tar-2022-2.jpg"
+   },
+   {
+    "caption": "낡은 벽 앞에서 불안한 표정으로 어딘가를 바라보는 리디아 타르예요.",
+    "src": "assets/gallery-tar-2022-3.jpg"
+   }
+  ]
  },
  "target-2023": {
   "gallery": [
@@ -22783,7 +27667,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "tartuffe-2027": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈타르튀프〉 2019년 런던 내셔널시어터 공연, 바닥에 앉아 파란 침낭을 끌어안은 타르튀프(데니스 오헤어)",
+    "src": "assets/gallery-tartuffe-2027-1.jpg"
+   },
+   {
+    "caption": "연극 〈타르튀프〉 2018년 웨스트엔드 헤이마켓 공연, 유리 상자 무대 앞에서 두 팔을 벌린 인물과 그 뒤에 선 가족들",
+    "src": "assets/gallery-tartuffe-2027-2.jpg"
+   },
+   {
+    "caption": "연극 〈타르튀프〉 2018년 RSC 스완 시어터 공연, 긴 수염에 흰 옷 차림으로 셀카봉을 들고 웃는 타르튀프(아시프 칸)",
+    "src": "assets/gallery-tartuffe-2027-3.jpg"
+   }
+  ]
  },
  "taste-of-money-2012": {
   "gallery": [
@@ -22802,7 +27699,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "taxi-dribal-2015-yeongang": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "화이와 덕배의 연습 장면 (2015 두산아트센터 연강홀 공연 연습공개)",
+    "src": "assets/gallery-taxi-dribal-2015-yeongang-1.jpg"
+   },
+   {
+    "caption": "화이의 목소리를 듣는 덕배의 연습 장면 (2015 두산아트센터 연강홀 공연 연습공개)",
+    "src": "assets/gallery-taxi-dribal-2015-yeongang-2.jpg"
+   },
+   {
+    "caption": "어깨1 역 김수로의 연습 장면 (2015 두산아트센터 연강홀 공연 연습공개)",
+    "src": "assets/gallery-taxi-dribal-2015-yeongang-3.jpg"
+   }
+  ]
  },
  "taxi-dribeol-2015": {
   "gallery": [
@@ -22885,7 +27795,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "tebas-land-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2023년 충무아트센터 중극장 블랙 공연 사진",
+    "src": "assets/gallery-tebas-land-2023-1.jpg"
+   },
+   {
+    "caption": "2023년 충무아트센터 중극장 블랙 공연 사진",
+    "src": "assets/gallery-tebas-land-2023-2.jpg"
+   },
+   {
+    "caption": "2023년 충무아트센터 중극장 블랙 공연 사진",
+    "src": "assets/gallery-tebas-land-2023-3.jpg"
+   }
+  ]
  },
  "tell-me-something-1999": {
   "gallery": [
@@ -23000,7 +27923,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-addams-family-2010": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "계단 앞에 모인 아담스 가족 (2025년 영국 투어 공연)",
+    "src": "assets/gallery-the-addams-family-2010-1.jpg"
+   },
+   {
+    "caption": "긴 식탁에 모인 아담스 가족 (2022년 영국 투어 공연)",
+    "src": "assets/gallery-the-addams-family-2010-2.jpg"
+   },
+   {
+    "caption": "보름달 아래 앙상블 (2025년 영국 투어 공연)",
+    "src": "assets/gallery-the-addams-family-2010-3.jpg"
+   }
+  ]
  },
  "the-attorney-2013": {
   "gallery": [
@@ -23019,7 +27955,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-band-wagon-1953": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈밴드 웨건〉(1953) 스틸, 연습실에서 다리를 높이 들어 올리는 개비(시드 채리스)와 지켜보는 토니(프레드 아스테어)",
+    "src": "assets/gallery-the-band-wagon-1953-1.jpg"
+   },
+   {
+    "caption": "영화 〈밴드 웨건〉(1953) 스틸, 센트럴파크에서 'Dancing in the Dark'을 추는 토니와 개비",
+    "src": "assets/gallery-the-band-wagon-1953-2.jpg"
+   },
+   {
+    "caption": "영화 〈밴드 웨건〉(1953) 스틸, 지하철역 세트에서 벌어지는 'Girl Hunt' 발레의 한 장면",
+    "src": "assets/gallery-the-band-wagon-1953-3.jpg"
+   }
+  ]
  },
  "the-beauty-2018": {
   "gallery": [
@@ -23070,7 +28019,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-castle-2019-yes24": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2019년 대학로 예스24스테이지 1관 공연에서 호텔 방 세트 안에 세 인물이 마주 선 장면이에요.",
+    "src": "assets/gallery-the-castle-2019-yes24-1.jpg"
+   },
+   {
+    "caption": "2019년 대학로 예스24스테이지 1관 공연에서 정장 차림의 두 남자가 악수하는 장면이에요.",
+    "src": "assets/gallery-the-castle-2019-yes24-2.jpg"
+   },
+   {
+    "caption": "2019년 대학로 예스24스테이지 1관 공연에서 붉은 조명 아래 정장 차림의 남자가 홀로 서 있는 장면이에요.",
+    "src": "assets/gallery-the-castle-2019-yes24-3.jpg"
+   }
+  ]
  },
  "the-chaser-2008": {
   "gallery": [
@@ -23105,10 +28067,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-christians-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈크리스천스〉 2024년 두산아트센터 Space111 공연, 양쪽에 앉은 신도들 사이 긴 무대 전경",
+    "src": "assets/gallery-the-christians-2024-1.jpg"
+   },
+   {
+    "caption": "연극 〈크리스천스〉 2024년 두산아트센터 Space111 공연, 마이크를 들고 설교하는 폴 목사",
+    "src": "assets/gallery-the-christians-2024-2.jpg"
+   },
+   {
+    "caption": "연극 〈크리스천스〉 2024년 두산아트센터 Space111 프레스콜 공연, 푸른 조명 아래 무릎 꿇고 마이크를 든 배우",
+    "src": "assets/gallery-the-christians-2024-3.jpg"
+   }
+  ]
  },
  "the-circle-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈더 서클〉 2016년 캐나다 타라곤 시어터 공연, 차고 안에서 한 청소년이 다른 청소년을 들어 올리고 친구들이 지켜보는 장면",
+    "src": "assets/gallery-the-circle-2026-1.jpg"
+   },
+   {
+    "caption": "연극 〈더 서클〉 2015년 캐나다 앨버타 시어터 프로젝트 공연, 차고의 체크무늬 소파 주변에 모인 다섯 청소년",
+    "src": "assets/gallery-the-circle-2026-2.jpg"
+   },
+   {
+    "caption": "연극 〈더 서클〉 2016년 캐나다 타라곤 시어터 공연, 차고 안에 흩어져 있는 여섯 청소년과 작은 냉장고",
+    "src": "assets/gallery-the-circle-2026-3.jpg"
+   }
+  ]
  },
  "the-classic-2027": {
   "gallery": [
@@ -23240,7 +28228,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-devil-2017": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2021-2022 시즌 대학로 드림아트센터 1관 공연 사진",
+    "src": "assets/gallery-the-devil-2017-1.jpg"
+   },
+   {
+    "caption": "2021-2022 시즌 대학로 드림아트센터 1관 공연 사진",
+    "src": "assets/gallery-the-devil-2017-2.jpg"
+   },
+   {
+    "caption": "2021-2022 시즌 대학로 드림아트센터 1관 공연 사진",
+    "src": "assets/gallery-the-devil-2017-3.jpg"
+   }
+  ]
  },
  "the-devil-2021": {
   "gallery": [
@@ -23275,7 +28276,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-devil-wears-prada-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈악마는 프라다를 입는다〉 2024년 웨스트엔드 공연, 사무실의 미란다와 직원들",
+    "src": "assets/gallery-the-devil-wears-prada-2024-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈악마는 프라다를 입는다〉 2024년 웨스트엔드 공연, 노래하는 미란다",
+    "src": "assets/gallery-the-devil-wears-prada-2024-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈악마는 프라다를 입는다〉 2024년 웨스트엔드 공연, 앤디와 에밀리",
+    "src": "assets/gallery-the-devil-wears-prada-2024-3.jpg"
+   }
+  ]
  },
  "the-devils-deal-2023": {
   "gallery": [
@@ -23358,7 +28372,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-enemy-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "전광판이 가득한 무대에서 두 인물이 마주 서 있는 장면이에요.",
+    "src": "assets/gallery-the-enemy-2026-1.jpg"
+   },
+   {
+    "caption": "커다란 곰인형 옆에 앉은 인물이 마이크를 들고 말하는 장면이에요.",
+    "src": "assets/gallery-the-enemy-2026-2.jpg"
+   },
+   {
+    "caption": "탁자에 기대선 인물과 마주 선 인물이 긴장감 있게 대화를 나누는 장면이에요.",
+    "src": "assets/gallery-the-enemy-2026-3.jpg"
+   }
+  ]
  },
  "the-father-2024": {
   "gallery": [
@@ -23393,7 +28420,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-fiction-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "신문이 붙은 벽 아래 작가의 집필 공간에서 세 사람이 마주한 장면이에요.",
+    "src": "assets/gallery-the-fiction-2019-1.jpg"
+   },
+   {
+    "caption": "붉게 물든 신문 벽 앞에서 원고를 들고 선 남자의 모습이에요.",
+    "src": "assets/gallery-the-fiction-2019-2.jpg"
+   },
+   {
+    "caption": "2023 시즌 공연에서 타자기 앞 원고를 함께 들여다보는 두 남자의 모습이에요.",
+    "src": "assets/gallery-the-fiction-2019-3.jpg"
+   }
+  ]
  },
  "the-fiction-2023": {
   "gallery": [
@@ -23460,7 +28500,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-flick-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2016년 미국 시카고 Steppenwolf Upstairs Theatre 공연 — 빈 영화관 좌석에 앉아 쉬는 샘과 로즈",
+    "src": "assets/gallery-the-flick-2025-1.jpg"
+   },
+   {
+    "caption": "2016년 미국 시카고 Steppenwolf Upstairs Theatre 공연 — 상영이 끝난 객석을 청소하는 세 직원",
+    "src": "assets/gallery-the-flick-2025-2.jpg"
+   },
+   {
+    "caption": "2016년 미국 시카고 Steppenwolf Upstairs Theatre 공연 — 대걸레와 양동이를 들고 통로에서 마주 선 직원들",
+    "src": "assets/gallery-the-flick-2025-3.jpg"
+   }
+  ]
  },
  "the-flu-2013": {
   "gallery": [
@@ -23607,7 +28660,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-incredibles-2004": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "도심 거리에서 나란히 선 인크레더블 가족",
+    "src": "assets/gallery-the-incredibles-2004-1.jpg"
+   },
+   {
+    "caption": "나무 아래에서 서로 껴안은 인크레더블 가족",
+    "src": "assets/gallery-the-incredibles-2004-2.jpg"
+   },
+   {
+    "caption": "검은 배경 앞에 모인 인크레더블 가족",
+    "src": "assets/gallery-the-incredibles-2004-3.jpg"
+   }
+  ]
  },
  "the-informant-2025": {
   "gallery": [
@@ -23626,16 +28692,68 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-intern-2015": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "벤과 줄스가 사무실에서 마주 서서 이야기 나누는 영화 장면이에요.",
+    "src": "assets/gallery-the-intern-2015-1.jpg"
+   },
+   {
+    "caption": "줄스가 사무실 안에서 자전거를 타고 이동하는 영화 장면이에요.",
+    "src": "assets/gallery-the-intern-2015-2.jpg"
+   },
+   {
+    "caption": "벤이 책상 앞에서 머그잔을 들고 노트북을 보는 영화 장면이에요.",
+    "src": "assets/gallery-the-intern-2015-3.jpg"
+   }
+  ]
  },
  "the-island-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈아일랜드〉 2015년 미국 메트로스테이지 공연, 카키색 수감복 차림으로 주먹을 치켜든 존(마이클 앤서니 윌리엄스)과 곁에 선 윈스턴(더그 브라운)",
+    "src": "assets/gallery-the-island-2026-1.jpg"
+   },
+   {
+    "caption": "연극 〈아일랜드〉 2015년 미국 메트로스테이지 공연, 손을 앞으로 뻗으며 말하는 윈스턴(더그 브라운)",
+    "src": "assets/gallery-the-island-2026-2.jpg"
+   },
+   {
+    "caption": "연극 〈아일랜드〉 2015년 미국 메트로스테이지 공연, 앉은 채 손을 펼치며 외치는 존(마이클 앤서니 윌리엄스)",
+    "src": "assets/gallery-the-island-2026-3.jpg"
+   }
+  ]
  },
  "the-just-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 링크아트센터 공연에서 스테판과 야네크가 마주 서서 대립하는 장면이에요.",
+    "src": "assets/gallery-the-just-2025-1.jpg"
+   },
+   {
+    "caption": "2026년 공연에서 십자가가 그려진 벽 앞에 홀로 선 스테판 역 김준식 배우예요.",
+    "src": "assets/gallery-the-just-2025-2.jpg"
+   },
+   {
+    "caption": "2026년 공연에서 의자가 쌓인 무대 위 인물들의 감정이 폭발하는 장면이에요.",
+    "src": "assets/gallery-the-just-2025-3.jpg"
+   }
+  ]
  },
  "the-just-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 파리 테아트르 드 포슈-몽파르나스 공연 — 아지트에서 마주 선 두 혁명가",
+    "src": "assets/gallery-the-just-2026-1.jpg"
+   },
+   {
+    "caption": "2025년 파리 테아트르 드 포슈-몽파르나스 공연 — 빈 무대에서 대치하는 두 남자",
+    "src": "assets/gallery-the-just-2026-2.jpg"
+   },
+   {
+    "caption": "2025년 파리 테아트르 드 포슈-몽파르나스 공연 — 도라와 코트 차림의 남자",
+    "src": "assets/gallery-the-just-2026-3.jpg"
+   }
+  ]
  },
  "the-just-2026-dream": {
   "gallery": [
@@ -23670,7 +28788,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-king-and-i-1951": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "안나와 왕의 장면 (2015 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-the-king-and-i-1951-1.jpg"
+   },
+   {
+    "caption": "왕궁 무용수들과 앙상블의 군무 장면 (2015 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-the-king-and-i-1951-2.jpg"
+   },
+   {
+    "caption": "텁팀 역의 애슐리 박 (2015 비비언 보몬트 시어터 공연)",
+    "src": "assets/gallery-the-king-and-i-1951-3.jpg"
+   }
+  ]
  },
  "the-kings-letters-2019": {
   "gallery": [
@@ -23705,7 +28836,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-little-mermaid-1989": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "손을 맞잡고 마주 보는 에리얼과 에릭 (1989 영화)",
+    "src": "assets/gallery-the-little-mermaid-1989-1.jpg"
+   },
+   {
+    "caption": "보트 위 에리얼과 에릭, 물고기들의 합창 장면 (1989 영화)",
+    "src": "assets/gallery-the-little-mermaid-1989-2.jpg"
+   },
+   {
+    "caption": "보트에서 가까이 마주한 에리얼과 에릭 (1989 영화)",
+    "src": "assets/gallery-the-little-mermaid-1989-3.jpg"
+   }
+  ]
  },
  "the-lord-of-the-rings-fellowship-2001": {
   "gallery": [
@@ -23884,7 +29028,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-music-man-1957": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "흰 유니폼의 해럴드 힐과 메리언, 마칭 밴드 장면 (2022 윈터가든 시어터 공연)",
+    "src": "assets/gallery-the-music-man-1957-1.jpg"
+   },
+   {
+    "caption": "해럴드 힐과 메리언 파루의 장면 (2022 윈터가든 시어터 공연)",
+    "src": "assets/gallery-the-music-man-1957-2.jpg"
+   },
+   {
+    "caption": "리버시티 젊은이들의 군무 장면 (2022 윈터가든 시어터 공연)",
+    "src": "assets/gallery-the-music-man-1957-3.jpg"
+   }
+  ]
  },
  "the-negotiation-2018": {
   "gallery": [
@@ -23983,10 +29140,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-outsiders-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "브로드웨이 오리지널 캐스트 공연에서 그리저 무리가 자동차 앞에 모인 장면이에요.",
+    "src": "assets/gallery-the-outsiders-2024-1.jpg"
+   },
+   {
+    "caption": "브로드웨이 오리지널 캐스트 공연에서 커티스 형제들이 집 앞에서 몸싸움을 벌이는 장면이에요.",
+    "src": "assets/gallery-the-outsiders-2024-2.jpg"
+   },
+   {
+    "caption": "브로드웨이 오리지널 캐스트 공연에서 빗속에 그리저와 소시가 맞붙는 럼블 장면이에요.",
+    "src": "assets/gallery-the-outsiders-2024-3.jpg"
+   }
+  ]
  },
  "the-pajama-game-1954": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "베이브와 시드의 장면 (2006 아메리칸 에어라인스 시어터 공연)",
+    "src": "assets/gallery-the-pajama-game-1954-1.jpg"
+   },
+   {
+    "caption": "'에르난도스 하이드어웨이' 장면의 앙상블 (2006 아메리칸 에어라인스 시어터 공연)",
+    "src": "assets/gallery-the-pajama-game-1954-2.jpg"
+   },
+   {
+    "caption": "하인스와 공장 직원들의 장면 (2006 아메리칸 에어라인스 시어터 공연)",
+    "src": "assets/gallery-the-pajama-game-1954-3.jpg"
+   }
+  ]
  },
  "the-people-upstairs-2025": {
   "gallery": [
@@ -24085,7 +29268,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-producers-2006": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 '프로듀서스' 해외 공연 사진 — 맥스와 레오",
+    "src": "assets/gallery-the-producers-2006-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 '프로듀서스' 해외 공연 사진 — 울라와 맥스·레오",
+    "src": "assets/gallery-the-producers-2006-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 '프로듀서스' 해외 공연 사진 — 울라",
+    "src": "assets/gallery-the-producers-2006-3.jpg"
+   }
+  ]
  },
  "the-quiet-family-1998": {
   "gallery": [
@@ -24152,7 +29348,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-seagull-2026-anton": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 에든버러 로열 라이시엄 시어터 공연 — 호숫가 별장에 모인 인물들",
+    "src": "assets/gallery-the-seagull-2026-anton-1.jpg"
+   },
+   {
+    "caption": "2025년 에든버러 로열 라이시엄 시어터 공연 — 갈대밭 무대에 흩어진 등장인물들",
+    "src": "assets/gallery-the-seagull-2026-anton-2.jpg"
+   },
+   {
+    "caption": "2025년 에든버러 로열 라이시엄 시어터 공연 — 실내에서 대치하는 인물들",
+    "src": "assets/gallery-the-seagull-2026-anton-3.jpg"
+   }
+  ]
  },
  "the-servant-2010": {
   "gallery": [
@@ -24187,7 +29396,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-sound-of-music-1965": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 스틸 — 알프스 초원에서 두 팔을 벌리고 노래하는 마리아(줄리 앤드루스)예요.",
+    "src": "assets/gallery-the-sound-of-music-1965-1.jpg"
+   },
+   {
+    "caption": "영화 스틸 — 언덕에서 기타를 치며 폰 트라프 아이들과 노래하는 마리아예요.",
+    "src": "assets/gallery-the-sound-of-music-1965-2.jpg"
+   },
+   {
+    "caption": "영화 스틸 — 유리 정자 안에서 실루엣으로 마주 선 마리아와 폰 트라프 대령이에요.",
+    "src": "assets/gallery-the-sound-of-music-1965-3.jpg"
+   }
+  ]
  },
  "the-substance-2024": {
   "gallery": [
@@ -24238,7 +29460,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-tale-april-fools-2022-skon2": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2022년 초연 서경대학교 공연예술센터 스콘2관 — 19세기 런던 폴리도리의 하숙집을 재현한 무대 전경",
+    "src": "assets/gallery-the-tale-april-fools-2022-skon2-1.jpg"
+   },
+   {
+    "caption": "2023년 재연 서경대학교 공연예술센터 스콘2관 — 푸른 조명 아래 나란히 서서 손을 뻗는 존과 바이런",
+    "src": "assets/gallery-the-tale-april-fools-2022-skon2-2.jpg"
+   },
+   {
+    "caption": "2023년 재연 서경대학교 공연예술센터 스콘2관 — 약병이 늘어선 책상을 사이에 두고 마주 보는 두 사람",
+    "src": "assets/gallery-the-tale-april-fools-2022-skon2-3.jpg"
+   }
+  ]
  },
  "the-target-2014": {
   "gallery": [
@@ -24305,7 +29540,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-two-popes-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2022년 한전아트센터 공연 — 바티칸을 재현한 무대에서 마주 선 두 교황",
+    "src": "assets/gallery-the-two-popes-2022-1.jpg"
+   },
+   {
+    "caption": "2022년 한전아트센터 공연 — 빨간 의자에 나란히 앉아 텔레비전을 바라보는 두 교황",
+    "src": "assets/gallery-the-two-popes-2022-2.jpg"
+   },
+   {
+    "caption": "2022년 한전아트센터 공연 — 식탁 앞에서 수녀와 마주한 베네딕토 16세",
+    "src": "assets/gallery-the-two-popes-2022-3.jpg"
+   }
+  ]
  },
  "the-ugly-2025": {
   "gallery": [
@@ -24324,7 +29572,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-umbrellas-of-cherbourg-1964": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈쉘부르의 우산〉(1964) 스틸, 노란 옷을 입고 기를 바라보는 주느비에브(카트린 드뇌브)",
+    "src": "assets/gallery-the-umbrellas-of-cherbourg-1964-1.jpg"
+   },
+   {
+    "caption": "영화 〈쉘부르의 우산〉(1964) 스틸, 비 내리는 기차역 플랫폼에 선 주느비에브와 기",
+    "src": "assets/gallery-the-umbrellas-of-cherbourg-1964-2.jpg"
+   },
+   {
+    "caption": "영화 〈쉘부르의 우산〉(1964) 스틸, 웨딩드레스 차림의 주느비에브와 곁의 롤랑(마르크 미셸)",
+    "src": "assets/gallery-the-umbrellas-of-cherbourg-1964-3.jpg"
+   }
+  ]
  },
  "the-villainess-2017": {
   "gallery": [
@@ -24391,7 +29652,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-wild-robot-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "밤의 숲에서 로즈가 동물들과 모닥불 곁에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-the-wild-robot-2024-1.jpg"
+   },
+   {
+    "caption": "로즈가 숲에서 기러기 떼와 함께 달리는 장면이에요.",
+    "src": "assets/gallery-the-wild-robot-2024-2.jpg"
+   },
+   {
+    "caption": "아기 기러기 브라이트빌이 로즈의 얼굴을 마주 보는 장면이에요.",
+    "src": "assets/gallery-the-wild-robot-2024-3.jpg"
+   }
+  ]
  },
  "the-witch-part-2-2022": {
   "gallery": [
@@ -24410,7 +29684,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "the-wizard-of-oz-1939": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "허수아비, 도로시, 양철 나무꾼의 장면 (1939 영화)",
+    "src": "assets/gallery-the-wizard-of-oz-1939-1.jpg"
+   },
+   {
+    "caption": "양귀비 들판을 지나는 도로시와 동료들 (1939 영화)",
+    "src": "assets/gallery-the-wizard-of-oz-1939-2.jpg"
+   },
+   {
+    "caption": "도로시를 위협하는 서쪽 마녀 (1939 영화)",
+    "src": "assets/gallery-the-wizard-of-oz-1939-3.jpg"
+   }
+  ]
  },
  "the-world-of-love-2025": {
   "gallery": [
@@ -24509,7 +29796,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "thor-2011": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "아스가르드에서 묠니르를 들고 무릎 꿇은 토르의 모습이에요.",
+    "src": "assets/gallery-thor-2011-1.jpg"
+   },
+   {
+    "caption": "붉은 망토를 두른 토르가 환하게 웃는 장면이에요.",
+    "src": "assets/gallery-thor-2011-2.jpg"
+   },
+   {
+    "caption": "비프로스트 앞에서 아스가르드 전사들과 함께한 토르의 모습이에요.",
+    "src": "assets/gallery-thor-2011-3.jpg"
+   }
+  ]
  },
  "those-days-2023": {
   "gallery": [
@@ -24560,7 +29860,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "three-sisters-2009": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈세 자매〉 2025년 런던 샘 워너메이커 플레이하우스 공연, 바닥에 앉은 이리나(루비 톰슨)와 마샤(섀넌 타벳), 뒤에 선 올가(미셸 테리)",
+    "src": "assets/gallery-three-sisters-2009-1.jpg"
+   },
+   {
+    "caption": "연극 〈세 자매〉 2025년 런던 샘 워너메이커 플레이하우스 공연, 촛불을 든 채 바닥에 앉아 서로를 감싸 안은 두 자매",
+    "src": "assets/gallery-three-sisters-2009-2.jpg"
+   },
+   {
+    "caption": "연극 〈세 자매〉 2025년 런던 샘 워너메이커 플레이하우스 공연, 촛불 곁 난간에 기대어 같은 곳을 바라보는 올가(미셸 테리)와 남성 인물",
+    "src": "assets/gallery-three-sisters-2009-3.jpg"
+   }
+  ]
  },
  "threepenny-opera-2026": {
   "gallery": [
@@ -24595,7 +29908,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "thrill-me-2010": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2019-2020 시즌 예스24스테이지 공연사진",
+    "src": "assets/gallery-thrill-me-2010-1.jpg"
+   },
+   {
+    "caption": "2021년 시즌 공연사진 — 배나라·이주순",
+    "src": "assets/gallery-thrill-me-2010-2.jpg"
+   },
+   {
+    "caption": "2021년 시즌 공연사진 — 이석준·김우석",
+    "src": "assets/gallery-thrill-me-2010-3.jpg"
+   }
+  ]
  },
  "thrill-me-2014-uniplex2": {
   "gallery": [
@@ -24630,7 +29956,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "tick-tick-boom-2021": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 스틸 — 식당 주방에서 두 손을 들고 노래하는 조너선 라슨(앤드류 가필드)이에요.",
+    "src": "assets/gallery-tick-tick-boom-2021-1.jpg"
+   },
+   {
+    "caption": "영화 스틸 — 가사가 적힌 벽 앞 그랜드피아노에서 노래하는 조너선 라슨이에요.",
+    "src": "assets/gallery-tick-tick-boom-2021-2.jpg"
+   },
+   {
+    "caption": "영화 스틸 — 노을 지는 뉴욕 옥상에서 마주 선 조너선과 수전이에요.",
+    "src": "assets/gallery-tick-tick-boom-2021-3.jpg"
+   }
+  ]
  },
  "tick-tick-boom-2024": {
   "gallery": [
@@ -24697,10 +30036,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "tina-the-musical-2018": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2018년 런던 올드위치 시어터 초연 공연 — 금빛 프린지 드레스의 티나 역 에이드리언 워런과 댄서들이 조명 아래 춤추는 장면이에요.",
+    "src": "assets/gallery-tina-the-musical-2018-1.jpg"
+   },
+   {
+    "caption": "2018년 런던 올드위치 시어터 초연 공연 — 마이크를 잡고 노래하는 티나 역 에이드리언 워런과 아이크 역 코브나 홀드브룩스미스예요.",
+    "src": "assets/gallery-tina-the-musical-2018-2.jpg"
+   },
+   {
+    "caption": "2018년 런던 올드위치 시어터 공연 — 스탠드 마이크 앞에서 팔을 벌려 노래하는 티나와 밴드예요.",
+    "src": "assets/gallery-tina-the-musical-2018-3.jpg"
+   }
+  ]
  },
  "titanic-1997": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연미복을 입은 잭이 대계단 앞에서 로즈의 장갑 낀 손에 입을 맞춰요.",
+    "src": "assets/gallery-titanic-1997-1.jpg"
+   },
+   {
+    "caption": "로즈와 잭이 일등석 대계단 옆에서 나란히 서서 웃어요.",
+    "src": "assets/gallery-titanic-1997-2.jpg"
+   },
+   {
+    "caption": "밤바다에서 조명탄이 오르는 가운데 기울어진 타이타닉호가 떠 있어요.",
+    "src": "assets/gallery-titanic-1997-3.jpg"
+   }
+  ]
  },
  "titanic-2017": {
   "gallery": [
@@ -24719,10 +30084,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "titanique-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2024년 12월 웨스트엔드 크라이테리언 시어터 공연 — 붉은 격자 세트의 계단에서 셀린 디온 역 로런 드루가 노래하고 승객들이 둘러선 장면이에요.",
+    "src": "assets/gallery-titanique-2024-1.jpg"
+   },
+   {
+    "caption": "2024년 12월 웨스트엔드 크라이테리언 시어터 공연 — 붉은 드레스의 로즈가 팔을 들어 올리고, 뒤에서 셀린 디온 역 로런 드루가 노래하는 장면이에요.",
+    "src": "assets/gallery-titanique-2024-2.jpg"
+   },
+   {
+    "caption": "2024년 12월 웨스트엔드 크라이테리언 시어터 공연 — 잭과 로즈가 배 선수에 선 것처럼 팔을 벌린 장면이에요.",
+    "src": "assets/gallery-titanique-2024-3.jpg"
+   }
+  ]
  },
  "to-the-end-play-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈끝까지 간다〉 2025년 대학로 북극곰소극장 재공연, 칼을 맞잡고 실랑이하는 배우들",
+    "src": "assets/gallery-to-the-end-play-2023-1.jpg"
+   },
+   {
+    "caption": "연극 〈끝까지 간다〉 2025년 대학로 북극곰소극장 재공연, 보름달 무대 앞 배우들",
+    "src": "assets/gallery-to-the-end-play-2023-2.jpg"
+   },
+   {
+    "caption": "연극 〈끝까지 간다〉 2025년 대학로 북극곰소극장 재공연, 대본을 들고 마주 선 두 배우",
+    "src": "assets/gallery-to-the-end-play-2023-3.jpg"
+   }
+  ]
  },
  "toc-toc-2024": {
   "gallery": [
@@ -24757,10 +30148,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "too-loud-solitude-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 너무 시끄러운 고독 2026년 공연 사진",
+    "src": "assets/gallery-too-loud-solitude-2026-1.jpg"
+   },
+   {
+    "caption": "연극 너무 시끄러운 고독 2026년 공연 사진",
+    "src": "assets/gallery-too-loud-solitude-2026-2.jpg"
+   },
+   {
+    "caption": "연극 너무 시끄러운 고독 2026년 공연 사진",
+    "src": "assets/gallery-too-loud-solitude-2026-3.jpg"
+   }
+  ]
  },
  "tootsie-2019": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "붉은 드레스의 도로시 마이클스 등장 장면 (2019 마퀴스 시어터 공연)",
+    "src": "assets/gallery-tootsie-2019-1.jpg"
+   },
+   {
+    "caption": "도로시와 앙상블의 뮤지컬 넘버 장면 (2019 마퀴스 시어터 공연)",
+    "src": "assets/gallery-tootsie-2019-2.jpg"
+   },
+   {
+    "caption": "푸른 원피스의 도로시 마이클스 (2019 마퀴스 시어터 공연)",
+    "src": "assets/gallery-tootsie-2019-3.jpg"
+   }
+  ]
  },
  "top-gun-maverick-2022": {
   "gallery": [
@@ -24779,7 +30196,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "top-hat-1935": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈탑 햇〉(1935) 스틸, 깃털 드레스의 데일(진저 로저스)과 제리(프레드 아스테어)의 춤",
+    "src": "assets/gallery-top-hat-1935-1.jpg"
+   },
+   {
+    "caption": "영화 〈탑 햇〉(1935) 스틸, 'Cheek to Cheek'에서 깊이 몸을 젖히는 데일과 받쳐 주는 제리",
+    "src": "assets/gallery-top-hat-1935-2.jpg"
+   },
+   {
+    "caption": "영화 〈탑 햇〉(1935) 스틸, 흰 드레스를 입고 제리와 마주 보며 춤추는 데일",
+    "src": "assets/gallery-top-hat-1935-3.jpg"
+   }
+  ]
  },
  "touche-2026": {
   "gallery": [
@@ -24814,7 +30244,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "tough-as-iron-2013": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "사이드카 오토바이를 타고 달리는 강철과 어머니.",
+    "src": "assets/gallery-tough-as-iron-2013-1.jpg"
+   },
+   {
+    "caption": "어머니를 지키려는 강철의 굳은 표정.",
+    "src": "assets/gallery-tough-as-iron-2013-2.jpg"
+   },
+   {
+    "caption": "어머니와 기대어 웃는 강철.",
+    "src": "assets/gallery-tough-as-iron-2013-3.jpg"
+   }
+  ]
  },
  "toy-story-1995": {
   "gallery": [
@@ -24833,10 +30276,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "trace-u-2012-culturespace-nu": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "클럽 드바이 무대에서 노래하는 본하 (2023 링크아트센터 벅스홀 공연)",
+    "src": "assets/gallery-trace-u-2012-culturespace-nu-1.jpg"
+   },
+   {
+    "caption": "마이크를 잡고 노래하는 우빈 (2023 링크아트센터 벅스홀 공연)",
+    "src": "assets/gallery-trace-u-2012-culturespace-nu-2.jpg"
+   },
+   {
+    "caption": "드바이 네온 아래서 노래하는 본하 (2021 백암아트홀 공연)",
+    "src": "assets/gallery-trace-u-2012-culturespace-nu-3.jpg"
+   }
+  ]
  },
  "trace-u-2013-artone1": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2013년 대학로 아트원씨어터 1관 프레스콜 — 가죽 재킷 차림의 최재웅과 윤소호가 무대에서 포즈를 취한 장면이에요.",
+    "src": "assets/gallery-trace-u-2013-artone1-1.jpg"
+   },
+   {
+    "caption": "2021년 백암아트홀 시즌 프리뷰 공연 사진 — 록 클럽 무대에서 노래하고 연주하는 배우들의 장면을 모은 사진이에요.",
+    "src": "assets/gallery-trace-u-2013-artone1-2.jpg"
+   },
+   {
+    "caption": "2017년 대학로 아트원씨어터 1관 재공연 캐스트 단체 사진 — 일곱 배우가 무대에 모여 포즈를 취했어요.",
+    "src": "assets/gallery-trace-u-2013-artone1-3.jpg"
+   }
+  ]
  },
  "trace-u-2025": {
   "gallery": [
@@ -24945,7 +30414,20 @@ window.SCENEUP_SHOW_INFO = {
   "synopsis": "열대우림에서 버려진 아이들을 킬러로 길러낸 조직 '슬픈 열대'의 절대자 사부가 살해당한다. 형제처럼 자란 조직원들은 범인을 알 수 없는 상황에서 서로를 의심하기 시작한다. 사부의 오랜 동업자들까지 빈자리를 노리고 움직이면서 조직은 복수와 권력 다툼의 소용돌이에 빠진다."
  },
  "trojan-women-2020-nt": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "국립창극단 <트로이의 여인들> 공연 사진 — 코러스 (국립극장 제공)",
+    "src": "assets/gallery-trojan-women-2020-nt-1.jpg"
+   },
+   {
+    "caption": "국립창극단 <트로이의 여인들> 2017 싱가포르 공연 오프닝 장면",
+    "src": "assets/gallery-trojan-women-2020-nt-2.jpg"
+   },
+   {
+    "caption": "국립창극단 <트로이의 여인들> 공연 사진 — 파리스 역 정재일 (국립극장 제공)",
+    "src": "assets/gallery-trojan-women-2020-nt-3.jpg"
+   }
+  ]
  },
  "troll-factory-2024": {
   "gallery": [
@@ -25076,7 +30558,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "tungso-sori-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "커다란 노란 달과 배 그림을 배경으로 한복 차림의 배우들이 줄지어 서 있는 장면이에요.",
+    "src": "assets/gallery-tungso-sori-2025-1.jpg"
+   },
+   {
+    "caption": "배 모형 위에 올라선 인물들이 서로를 바라보며 이야기하는 장면이에요.",
+    "src": "assets/gallery-tungso-sori-2025-2.jpg"
+   },
+   {
+    "caption": "푸른 밤하늘과 초승달 아래 인물들이 무대에 둘러앉아 있는 장면이에요.",
+    "src": "assets/gallery-tungso-sori-2025-3.jpg"
+   }
+  ]
  },
  "tunnel-2016": {
   "gallery": [
@@ -25111,7 +30606,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "turing-machine-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "조끼를 입은 앨런 튜링이 상대와 마주 서서 이야기하는 장면이에요. (2026년 재연)",
+    "src": "assets/gallery-turing-machine-2023-1.jpg"
+   },
+   {
+    "caption": "테이블을 사이에 두고 손가락으로 가리키며 팽팽하게 맞서는 두 사람의 장면이에요. (2026년 재연)",
+    "src": "assets/gallery-turing-machine-2023-2.jpg"
+   },
+   {
+    "caption": "파란 테이블에 앉아 상대를 바라보는 앨런 튜링의 장면이에요. (2026년 재연)",
+    "src": "assets/gallery-turing-machine-2023-3.jpg"
+   }
+  ]
  },
  "turning-gate-2002": {
   "gallery": [
@@ -25146,7 +30654,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "twelfth-night-2025-jiguin": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2017년 런던 내셔널 시어터 올리비에 공연 — 말볼리아와 페스테",
+    "src": "assets/gallery-twelfth-night-2025-jiguin-1.jpg"
+   },
+   {
+    "caption": "2017년 런던 내셔널 시어터 올리비에 공연 — 세바스찬과 안토니오",
+    "src": "assets/gallery-twelfth-night-2025-jiguin-2.jpg"
+   },
+   {
+    "caption": "2017년 런던 내셔널 시어터 올리비에 공연 — 앤드루 경과 마리아",
+    "src": "assets/gallery-twelfth-night-2025-jiguin-3.jpg"
+   }
+  ]
  },
  "twenty-2015": {
   "gallery": [
@@ -25229,7 +30750,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "uncle-vanya-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026 LG아트센터 <바냐 삼촌> 공연 사진 — 소냐 역 고아성",
+    "src": "assets/gallery-uncle-vanya-2024-1.jpg"
+   },
+   {
+    "caption": "2026 LG아트센터 <바냐 삼촌> 공연 사진 — 바냐 역 이서진과 소냐 역 고아성",
+    "src": "assets/gallery-uncle-vanya-2024-2.jpg"
+   },
+   {
+    "caption": "2026 LG아트센터 <바냐 삼촌> 공연 사진 — 바냐 역 이서진과 소냐 역 고아성",
+    "src": "assets/gallery-uncle-vanya-2024-3.jpg"
+   }
+  ]
  },
  "uncle-vanya-2026": {
   "gallery": [
@@ -25426,7 +30960,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "until-the-day-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 언틸더데이 2024년 공연 사진",
+    "src": "assets/gallery-until-the-day-2025-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 언틸더데이 2024년 공연 사진",
+    "src": "assets/gallery-until-the-day-2025-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 언틸더데이 2024년 공연 사진",
+    "src": "assets/gallery-until-the-day-2025-3.jpg"
+   }
+  ]
  },
  "untold-scandal-2003": {
   "gallery": [
@@ -25509,7 +31056,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "vamp-hunter-2024-js": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "보라색 조명 아래 계단 위 인물과 배우 (2025 공연 사진)",
+    "src": "assets/gallery-vamp-hunter-2024-js-1.jpg"
+   },
+   {
+    "caption": "팔을 들고 춤추는 네 배우 (2025 공연 사진)",
+    "src": "assets/gallery-vamp-hunter-2024-js-2.jpg"
+   },
+   {
+    "caption": "책상 앞에서 마주한 두 배우 (2025 공연 사진)",
+    "src": "assets/gallery-vamp-hunter-2024-js-3.jpg"
+   }
+  ]
  },
  "vanishing-2025": {
   "gallery": [
@@ -25528,10 +31088,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "vanya-sonia-masha-spike-2014": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈바냐와 소냐와 마샤와 스파이크〉 2014년 로스앤젤레스 마크 테이퍼 포럼 공연, 등나무 의자에 앉은 마샤(크리스틴 에버솔)와 바닥에 앉은 니나(리젤 앨런 예거), 바냐(마크 블럼)",
+    "src": "assets/gallery-vanya-sonia-masha-spike-2014-1.jpg"
+   },
+   {
+    "caption": "연극 〈바냐와 소냐와 마샤와 스파이크〉 2014년 로스앤젤레스 마크 테이퍼 포럼 공연, 잠옷 차림의 소냐(크리스틴 닐슨)와 카산드라(샬리타 그랜트), 바냐(마크 블럼)",
+    "src": "assets/gallery-vanya-sonia-masha-spike-2014-2.jpg"
+   },
+   {
+    "caption": "연극 〈바냐와 소냐와 마샤와 스파이크〉 2014년 로스앤젤레스 마크 테이퍼 포럼 공연, 두 팔을 벌린 마샤(크리스틴 에버솔)를 바라보는 소냐(크리스틴 닐슨)와 바냐(마크 블럼)",
+    "src": "assets/gallery-vanya-sonia-masha-spike-2014-3.jpg"
+   }
+  ]
  },
  "venus-in-fur-2017-space111": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈비너스 인 퍼〉 2017년 두산아트센터 Space111 공연, 대본을 든 배우와 연출가",
+    "src": "assets/gallery-venus-in-fur-2017-space111-1.jpg"
+   },
+   {
+    "caption": "연극 〈비너스 인 퍼〉 2017년 두산아트센터 Space111 공연, 책상 앞 연출가와 서 있는 배우",
+    "src": "assets/gallery-venus-in-fur-2017-space111-2.jpg"
+   },
+   {
+    "caption": "연극 〈비너스 인 퍼〉 2017년 두산아트센터 Space111 공연, 조명 아래 테이블에 기대선 배우",
+    "src": "assets/gallery-venus-in-fur-2017-space111-3.jpg"
+   }
+  ]
  },
  "vertigo-1958": {
   "gallery": [
@@ -25630,7 +31216,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "vincent-river-2022": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "식탁에 마주 앉은 아니타와 데이비 (2022 대학로 드림아트센터 4관 공연)",
+    "src": "assets/gallery-vincent-river-2022-1.jpg"
+   },
+   {
+    "caption": "식탁에서 책을 읽는 아니타 (2022 대학로 드림아트센터 4관 공연)",
+    "src": "assets/gallery-vincent-river-2022-2.jpg"
+   },
+   {
+    "caption": "데이비 앞에서 감정을 드러내는 아니타 (2022 대학로 드림아트센터 4관 공연)",
+    "src": "assets/gallery-vincent-river-2022-3.jpg"
+   }
+  ]
  },
  "vincent-van-gogh-2024": {
   "gallery": [
@@ -25825,7 +31424,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "waitress-2016": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2016년 브로드웨이 공연에서 제나를 둘러싼 사람들이 파이를 들어 올려요.",
+    "src": "assets/gallery-waitress-2016-1.jpg"
+   },
+   {
+    "caption": "2016년 브로드웨이 공연에서 포매터 박사가 제나 곁에서 설탕을 부어요.",
+    "src": "assets/gallery-waitress-2016-2.jpg"
+   },
+   {
+    "caption": "2016년 브로드웨이 공연에서 세 웨이트리스가 주문서를 들어 올려요.",
+    "src": "assets/gallery-waitress-2016-3.jpg"
+   }
+  ]
  },
  "wall-e-2008": {
   "gallery": [
@@ -25860,7 +31472,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "war-horse-2011": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "앨버트와 말 인형 조이 (2013년 미국 투어 공연)",
+    "src": "assets/gallery-war-horse-2011-1.jpg"
+   },
+   {
+    "caption": "조이와 톱손, 두 말 인형 (2013년 미국 투어 공연)",
+    "src": "assets/gallery-war-horse-2011-2.jpg"
+   },
+   {
+    "caption": "어린 조이를 둘러싼 등장인물들 (2013년 미국 투어 공연)",
+    "src": "assets/gallery-war-horse-2011-3.jpg"
+   }
+  ]
  },
  "war-of-arrows-2011": {
   "gallery": [
@@ -25911,10 +31536,36 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "water-for-elephants-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈워터 포 엘리펀트〉 2024년 브로드웨이 임페리얼 시어터 공연, 노을빛 하늘 아래 수레에 나란히 앉은 세 사람",
+    "src": "assets/gallery-water-for-elephants-2024-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈워터 포 엘리펀트〉 2024년 브로드웨이 임페리얼 시어터 공연, 공중 곡예와 서커스 단원들의 무대",
+    "src": "assets/gallery-water-for-elephants-2024-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈워터 포 엘리펀트〉 2024년 브로드웨이 임페리얼 시어터 공연, 붉은 조명 아래 채찍을 든 서커스 단장과 단원들",
+    "src": "assets/gallery-water-for-elephants-2024-3.jpg"
+   }
+  ]
  },
  "way-home-brothers-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2025년 연우소극장 공연에서 배우들이 무대 위에서 형제복지원의 기억을 전하는 장면이에요.",
+    "src": "assets/gallery-way-home-brothers-2025-1.jpg"
+   },
+   {
+    "caption": "무대 중앙에 놓인 형제복지원 미니어처와 그 곁에 선 배우들의 모습이에요.",
+    "src": "assets/gallery-way-home-brothers-2025-2.jpg"
+   },
+   {
+    "caption": "배우가 액자를 들고 증언을 전하는 2025년 공연 장면이에요.",
+    "src": "assets/gallery-way-home-brothers-2025-3.jpg"
+   }
+  ]
  },
  "wbb-2026": {
   "gallery": [
@@ -25933,7 +31584,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "wedding-singer-2013-doosan": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "부케를 들고 무대 중앙에 선 로비 (2013 두산아트센터 연강홀 공연)",
+    "src": "assets/gallery-wedding-singer-2013-doosan-1.jpg"
+   },
+   {
+    "caption": "결혼식 장면에서 마주 보는 신랑 신부와 로비 (2013 두산아트센터 연강홀 공연)",
+    "src": "assets/gallery-wedding-singer-2013-doosan-2.jpg"
+   },
+   {
+    "caption": "기타를 든 로비를 중심으로 한 웨딩 밴드 공연 장면 (2013 두산아트센터 연강홀 공연)",
+    "src": "assets/gallery-wedding-singer-2013-doosan-3.jpg"
+   }
+  ]
  },
  "welcome-dongmakgol-2005": {
   "gallery": [
@@ -25952,7 +31616,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "welkin-2022-space111": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈웰킨〉 2022년 두산아트센터 Space111 공연, 천창 아래 방에 모인 여인들 무대 전경",
+    "src": "assets/gallery-welkin-2022-space111-1.jpg"
+   },
+   {
+    "caption": "연극 〈웰킨〉 2022년 두산아트센터 Space111 공연, 바닥에 둘러앉아 기도하는 여인들",
+    "src": "assets/gallery-welkin-2022-space111-2.jpg"
+   },
+   {
+    "caption": "연극 〈웰킨〉 2022년 두산아트센터 Space111 공연, 마주 서서 손을 맞잡은 두 여인",
+    "src": "assets/gallery-welkin-2022-space111-3.jpg"
+   }
+  ]
  },
  "werewolf-boy-2012": {
   "gallery": [
@@ -26019,7 +31696,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "west-side-story-1961": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "제트파와 샤크파의 대결 장면 (1961 영화)",
+    "src": "assets/gallery-west-side-story-1961-1.jpg"
+   },
+   {
+    "caption": "옥상에서 'America'를 추는 아니타와 여인들 (1961 영화)",
+    "src": "assets/gallery-west-side-story-1961-2.jpg"
+   },
+   {
+    "caption": "비상계단에서 만나는 토니와 마리아 (1961 영화)",
+    "src": "assets/gallery-west-side-story-1961-3.jpg"
+   }
+  ]
  },
  "west-side-story-2022": {
   "gallery": [
@@ -26171,7 +31861,20 @@ window.SCENEUP_SHOW_INFO = {
   "synopsis": "강원도 외딴 간이역 설오역의 역장 정갑수는 퇴직을 하루 앞두고 마지막 근무를 맞는다. 폭설로 역이 고립된 가운데 후임이라 소개하는 이현택이 도착하지만, 인근에서 죄수 호송 차량 전복과 탈주 소식이 전해진다. 선로 근처에서 의문의 시신까지 발견되며 두 남자는 서로를 의심하고, 경찰이 합류하면서 긴장 어린 탐색이 이어진다."
  },
  "white-christmas-1954": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "영화 〈화이트 크리스마스〉(1954) 스틸, 군복 차림으로 무대에 선 밥(빙 크로스비)과 필(대니 케이)",
+    "src": "assets/gallery-white-christmas-1954-1.jpg"
+   },
+   {
+    "caption": "영화 〈화이트 크리스마스〉(1954) 스틸, 파란 드레스를 맞춰 입은 헤인스 자매(로즈메리 클루니·베라-엘렌)",
+    "src": "assets/gallery-white-christmas-1954-2.jpg"
+   },
+   {
+    "caption": "영화 〈화이트 크리스마스〉(1954) 스틸, 빨간 산타 의상의 피날레 무대에 선 베티와 필",
+    "src": "assets/gallery-white-christmas-1954-3.jpg"
+   }
+  ]
  },
  "white-night-2009": {
   "gallery": [
@@ -26190,7 +31893,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "why-bodhidharma-east-1989": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "가을 산길에서 두 스님이 걸어가는 뒷모습이에요.",
+    "src": "assets/gallery-why-bodhidharma-east-1989-1.jpg"
+   },
+   {
+    "caption": "노스님이 고개를 숙이고 생각에 잠긴 장면이에요.",
+    "src": "assets/gallery-why-bodhidharma-east-1989-2.jpg"
+   },
+   {
+    "caption": "앙상한 나뭇가지 아래 스님들의 실루엣이 보이는 장면이에요.",
+    "src": "assets/gallery-why-bodhidharma-east-1989-3.jpg"
+   }
+  ]
  },
  "wicked-2016": {
   "gallery": [
@@ -26209,7 +31925,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "wicked-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "에메랄드 시티로 향하며 나란히 선 엘파바와 글린다.",
+    "src": "assets/gallery-wicked-2024-1.jpg"
+   },
+   {
+    "caption": "쉬즈 대학교 학생들 사이에 선 글린다.",
+    "src": "assets/gallery-wicked-2024-2.jpg"
+   },
+   {
+    "caption": "분홍 드레스를 입고 버블 마차에 오른 글린다.",
+    "src": "assets/gallery-wicked-2024-3.jpg"
+   }
+  ]
  },
  "wicked-for-good-2025": {
   "gallery": [
@@ -26292,7 +32021,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "wild-duck-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "해외 공연 사진 — 미국 듀크대학교 연극 <들오리> (2016)",
+    "src": "assets/gallery-wild-duck-2026-1.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 미국 듀크대학교 연극 <들오리> (2016)",
+    "src": "assets/gallery-wild-duck-2026-2.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 미국 듀크대학교 연극 <들오리> 에크달 가족 장면 (2016)",
+    "src": "assets/gallery-wild-duck-2026-3.jpg"
+   }
+  ]
  },
  "wild-gray-2023": {
   "gallery": [
@@ -26455,7 +32197,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "wonka-2023": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "웡카와 누들이 사람들 사이를 나란히 걸어가는 장면이에요.",
+    "src": "assets/gallery-wonka-2023-1.jpg"
+   },
+   {
+    "caption": "밤하늘 아래 지붕 위에 올라선 웡카와 누들이 손을 맞잡은 장면이에요.",
+    "src": "assets/gallery-wonka-2023-2.jpg"
+   },
+   {
+    "caption": "누들이 환하게 웃으며 앞을 바라보는 장면이에요.",
+    "src": "assets/gallery-wonka-2023-3.jpg"
+   }
+  ]
  },
  "woongnami-2023": {
   "gallery": [
@@ -26474,13 +32229,52 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "wreck-it-ralph-2012": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "슈가 러시에서 사탕 지팡이에 거꾸로 매달린 바넬로피와 랄프의 장면이에요.",
+    "src": "assets/gallery-wreck-it-ralph-2012-1.jpg"
+   },
+   {
+    "caption": "랄프의 큰 주먹에 손을 맞대는 바넬로피의 장면이에요.",
+    "src": "assets/gallery-wreck-it-ralph-2012-2.jpg"
+   },
+   {
+    "caption": "랄프의 품에 안겨 올려다보는 바넬로피의 장면이에요.",
+    "src": "assets/gallery-wreck-it-ralph-2012-3.jpg"
+   }
+  ]
  },
  "wtfartuffe-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "소파 위에서 타르튀프에게 다가가는 엘미르 (2019년 런던 National Theatre Lyttelton 공연)",
+    "src": "assets/gallery-wtfartuffe-2025-1.jpg"
+   },
+   {
+    "caption": "바닥에 엎드린 가족과 타르튀프의 소동 (2019년 런던 National Theatre Lyttelton 공연)",
+    "src": "assets/gallery-wtfartuffe-2025-2.jpg"
+   },
+   {
+    "caption": "다미스의 얼굴을 붙잡은 타르튀프 (2019년 런던 National Theatre Lyttelton 공연)",
+    "src": "assets/gallery-wtfartuffe-2025-3.jpg"
+   }
+  ]
  },
  "wuthering-heights-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "해외 공연 사진 — 영국 Wise Children <폭풍의 언덕> 히스클리프와 캐시",
+    "src": "assets/gallery-wuthering-heights-2026-1.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 영국 Wise Children <폭풍의 언덕> 문 장면",
+    "src": "assets/gallery-wuthering-heights-2026-2.jpg"
+   },
+   {
+    "caption": "해외 공연 사진 — 영국 Wise Children <폭풍의 언덕> 앙상블 장면",
+    "src": "assets/gallery-wuthering-heights-2026-3.jpg"
+   }
+  ]
  },
  "wuthering-heights-2027": {
   "gallery": [
@@ -26564,7 +32358,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "yankee-doodle-dandy-1942": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "조지 M. 코핸이 군악대와 계단 무대 앞에서 노래하는 장면이다.",
+    "src": "assets/gallery-yankee-doodle-dandy-1942-1.jpg"
+   },
+   {
+    "caption": "시대 의상을 입은 출연진이 코핸을 둘러싸고 무대 장면을 연기하는 모습이다.",
+    "src": "assets/gallery-yankee-doodle-dandy-1942-2.jpg"
+   },
+   {
+    "caption": "코핸이 피아노가 있는 방에서 메리와 함께 노래를 선보이는 장면이다.",
+    "src": "assets/gallery-yankee-doodle-dandy-1942-3.jpg"
+   }
+  ]
  },
  "yellow-sea-2010": {
   "gallery": [
@@ -26647,7 +32454,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "yeonggukwang-simbeollin-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "벨라리우스와 두 왕자, 이모젠 (2023년 스트랫퍼드어폰에이번 로열 셰익스피어 시어터 공연)",
+    "src": "assets/gallery-yeonggukwang-simbeollin-2026-1.jpg"
+   },
+   {
+    "caption": "로마 장군 카이우스 루키우스 (2023년 스트랫퍼드어폰에이번 로열 셰익스피어 시어터 공연)",
+    "src": "assets/gallery-yeonggukwang-simbeollin-2026-2.jpg"
+   },
+   {
+    "caption": "하늘에서 내려오는 주피터 (2023년 스트랫퍼드어폰에이번 로열 셰익스피어 시어터 공연)",
+    "src": "assets/gallery-yeonggukwang-simbeollin-2026-3.jpg"
+   }
+  ]
  },
  "yeongja-heydays-1975": {
   "gallery": [
@@ -26666,7 +32486,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "yeonmo-2026": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "2026년 대학로 열린극장 공연 장면",
+    "src": "assets/gallery-yeonmo-2026-1.jpg"
+   },
+   {
+    "caption": "개막 전 연습 장면",
+    "src": "assets/gallery-yeonmo-2026-2.jpg"
+   },
+   {
+    "caption": "박상궁 역 나르샤 캐릭터 사진",
+    "src": "assets/gallery-yeonmo-2026-3.jpg"
+   }
+  ]
  },
  "yeonnam-laundry-2024": {
   "gallery": [
@@ -26759,7 +32592,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "young-frankenstein-2007": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "실험실에서 괴물을 되살리는 'Life, Life' 장면 (2007년 브로드웨이 오리지널 프로덕션)",
+    "src": "assets/gallery-young-frankenstein-2007-1.jpg"
+   },
+   {
+    "caption": "건초 마차 위 'Roll in the Hay' 장면 (2007년 브로드웨이 오리지널 프로덕션)",
+    "src": "assets/gallery-young-frankenstein-2007-2.jpg"
+   },
+   {
+    "caption": "연미복 차림의 괴물과 프레더릭의 'Puttin' on the Ritz' 장면 (2007년 브로드웨이 오리지널 프로덕션)",
+    "src": "assets/gallery-young-frankenstein-2007-3.jpg"
+   }
+  ]
  },
  "young-werther-2012": {
   "gallery": [
@@ -26794,7 +32640,16 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "your-voice-2023-dotori": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "편의점 무대에서 네 배우가 커튼콜 인사를 하는 장면이에요.",
+    "src": "assets/gallery-your-voice-2023-dotori-1.jpg"
+   },
+   {
+    "caption": "편의점 세트 앞에서 배우들이 관객과 호흡하며 연기하는 무대 장면이에요.",
+    "src": "assets/gallery-your-voice-2023-dotori-2.jpg"
+   }
+  ]
  },
  "your-wedding-2025": {
   "gallery": [
@@ -26877,7 +32732,20 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "yutnori-2025": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "연극 〈요새는 아무도 하려 하지 않는 그, 윷놀이〉 2025년 대학로예술극장 소극장 공연, 윷놀이에 몰입한 배우들",
+    "src": "assets/gallery-yutnori-2025-1.jpg"
+   },
+   {
+    "caption": "연극 〈요새는 아무도 하려 하지 않는 그, 윷놀이〉 2025년 극단 코너스톤 공연, 나뭇가지 세트 앞 배우들의 대치",
+    "src": "assets/gallery-yutnori-2025-2.jpg"
+   },
+   {
+    "caption": "연극 〈요새는 아무도 하려 하지 않는 그, 윷놀이〉 2025년 극단 코너스톤 공연, 전구 조명 아래 줄지어 선 배우들",
+    "src": "assets/gallery-yutnori-2025-3.jpg"
+   }
+  ]
  },
  "zootopia-2-2025": {
   "gallery": [
@@ -26928,6 +32796,19 @@ window.SCENEUP_SHOW_INFO = {
   ]
  },
  "zorro-actor-musician-2024": {
-  "gallery": []
+  "gallery": [
+   {
+    "caption": "수레 위에 올라선 인물이 검을 들고 마을 사람들을 마주한 장면이에요.",
+    "src": "assets/gallery-zorro-actor-musician-2024-1.jpg"
+   },
+   {
+    "caption": "붉은 치마를 입은 여성이 상자 위에 서서 팔을 들고, 주위 사람들이 올려다보는 장면이에요.",
+    "src": "assets/gallery-zorro-actor-musician-2024-2.jpg"
+   },
+   {
+    "caption": "검은 망토를 두른 인물이 붉고 푸른 조명 아래에서 노래하는 장면이에요.",
+    "src": "assets/gallery-zorro-actor-musician-2024-3.jpg"
+   }
+  ]
  }
 };

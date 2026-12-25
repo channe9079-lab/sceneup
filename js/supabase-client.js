@@ -583,7 +583,17 @@
    * - 수집 실패는 조용히 무시해 패널 동작을 방해하지 않습니다. */
   (function initAiLearning() {
     try {
-      var NOTE_TEXT = '씬업 데이터로 찾아드려요. 질문은 개인정보를 가린 뒤 AI 개선에 활용돼요.';
+      // 브라우저 추적 거부 신호(Global Privacy Control·Do Not Track)를
+      // 켠 방문자는 질문·피드백을 수집하지 않습니다. 안내 문구도 실제
+      // 동작과 같게 바꿔, 수집하지 않으면서 수집한다고 말하지 않습니다.
+      var trackingOptedOut = false;
+      try {
+        trackingOptedOut = navigator.globalPrivacyControl === true
+          || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+      } catch (e) { trackingOptedOut = false; }
+      var NOTE_TEXT = trackingOptedOut
+        ? '씬업 데이터로 찾아드려요. 추적 거부 신호가 켜져 있어 질문은 수집하지 않아요.'
+        : '씬업 데이터로 찾아드려요. 질문은 개인정보를 가린 뒤 AI 개선에 활용돼요.';
       var FALLBACK_PHRASES = [
         '딱 맞는 결과를 찾지 못했', '찾지 못했어요', '찾지 못했습니다',
         '정보가 없어요', '정보가 없습니다', '모르겠어요', '모르겠습니다',
@@ -1421,6 +1431,9 @@
         botMsg.appendChild(wrap);
       }
       function handleBotMessage(botMsg) {
+        // 추적 거부 신호를 켠 방문자는 기록도, 기록되지 않는 피드백
+        // 버튼도 만들지 않습니다.
+        if (trackingOptedOut) return;
         if (!botMsg || botMsg.dataset.aiLogged) return;
         if (botMsg.classList.contains('ai-msg-initial')) return;
         botMsg.dataset.aiLogged = '1';
@@ -1463,6 +1476,8 @@
 
       // 폼 제출을 capture 단계에서 잡아, app.js가 입력값을 비우기 전에 질문을 보관합니다.
       document.addEventListener('submit', function (event) {
+        // 추적 거부 신호를 켠 방문자는 가리기 전 원문 질문도 보관하지 않습니다.
+        if (trackingOptedOut) return;
         var form = event.target;
         if (!form || form.id !== 'aiForm') return;
         var input = form.querySelector('#aiInput') || document.getElementById('aiInput');

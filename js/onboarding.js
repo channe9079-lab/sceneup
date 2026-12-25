@@ -173,7 +173,44 @@
     return LEGACY_SEEN_PREFIX + String(email || '').trim().toLowerCase();
   }
 
+  // 예전 원문 이메일 키와 정식 해시 형태가 아닌 본 기록, 값이 '1'이
+  // 아닌 기록은 읽는 시점에 전부 정리합니다. 지금 계정 것만 옮기면
+  // 다른 계정의 이메일 원문이 localStorage와 관리자 내보내기 파일에
+  // 무기한 남고, 가져오기·조작된 값의 임의 항목도 그대로 남았습니다.
+  // 정식 기록이 너무 많으면 오래된 것부터 버려 상한을 둡니다.
+  function cleanupSeenRecords() {
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key) keys.push(key);
+      }
+      var valid = [];
+      keys.forEach(function (key) {
+        if (key.indexOf(LEGACY_SEEN_PREFIX) === 0) {
+          var legacyEmail = key.slice(LEGACY_SEEN_PREFIX.length);
+          if (localStorage.getItem(key) === '1' && legacyEmail) {
+            try { localStorage.setItem(seenKey(legacyEmail), '1'); } catch (e) {}
+          }
+          localStorage.removeItem(key);
+          return;
+        }
+        if (key.indexOf(SEEN_PREFIX) !== 0) return;
+        var suffix = key.slice(SEEN_PREFIX.length);
+        if (!/^[0-9a-z]{1,7}-[0-9a-z]{1,7}$/.test(suffix)
+            || localStorage.getItem(key) !== '1') {
+          localStorage.removeItem(key);
+          return;
+        }
+        valid.push(key);
+      });
+      valid.slice(0, Math.max(0, valid.length - 200))
+        .forEach(function (key) { localStorage.removeItem(key); });
+    } catch (e) {}
+  }
+
   function hasSeen(email) {
+    email = validEmail(email);
     if (!email) return false;
     try {
       if (localStorage.getItem(seenKey(email)) === '1') return true;
@@ -188,6 +225,7 @@
   }
 
   function markSeen(email) {
+    email = validEmail(email);
     if (!email) return;
     try {
       localStorage.setItem(seenKey(email), '1');
@@ -195,11 +233,21 @@
     } catch (e) {}
   }
 
+  // 로그인 미러는 app.js가 정규화하지만, 온보딩이 먼저 읽는 경우까지
+  // 대비해 이메일 형태·길이를 여기서도 확인합니다. 검증 없이 쓰면
+  // 조작된 미러의 초대형 문자열이 해시 계산과 예전 원문 키 조회에
+  // 그대로 들어가고, 이메일이 아닌 값으로도 온보딩이 열렸습니다.
+  function validEmail(value) {
+    var email = typeof value === 'string' ? value.trim().toLowerCase() : '';
+    return email.length <= 254
+      && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? email : '';
+  }
+
   function currentEmail() {
     try {
       var raw = localStorage.getItem('sceneup:user') || sessionStorage.getItem('sceneup:user');
       var user = raw ? JSON.parse(raw) : null;
-      return (user && user.email) || '';
+      return validEmail(user && user.email);
     } catch (e) { return ''; }
   }
 
@@ -207,14 +255,18 @@
 
   function open(onDone, email, nickname, memberType) {
     var done = typeof onDone === 'function' ? onDone : function () {};
-    var accountEmail = String(email || currentEmail() || '').trim().toLowerCase();
+    cleanupSeenRecords();
+    // 이메일이 넘어왔는데 형태가 아니면 다른 계정 기록으로 대신 열지 않습니다.
+    var accountEmail = email ? validEmail(email) : currentEmail();
     // 이미 본 계정이거나, 누구인지 알 수 없으면(게스트 등) 표시하지 않습니다.
     if (!accountEmail || hasSeen(accountEmail) || openState) {
       done();
       return;
     }
     try {
-      render(done, String(nickname || '').trim(), memberType, accountEmail);
+      // 닉네임은 가입 화면 상한(20자)보다 조금 넉넉히만 인정합니다.
+      // 상한이 없으면 초대형 문자열이 온보딩 화면 DOM에 그대로 실렸습니다.
+      render(done, String(nickname || '').trim().slice(0, 30), memberType, accountEmail);
     } catch (e) {
       // 렌더링이 실패하면 본 것으로 기록하지 않고, 스크롤 잠금도 풀어 다음 가입 흐름을 막지 않습니다.
       var broken = document.getElementById('sceneupOnboarding');
@@ -325,6 +377,12 @@
           var photo = document.createElement('img');
           photo.alt = '';
           photo.setAttribute('draggable', 'false');
+          // 온보딩 사진은 첫 화면이 아니라 뒤 슬라이드에서 보이므로,
+          // 디코딩이 스와이프 움직임을 붙잡지 않게 비동기로 풀고
+          // 우선순위도 낮춰 가입 직후 화면 그리기를 먼저 끝냅니다.
+          photo.decoding = 'async';
+          photo.fetchPriority = 'low';
+          photo.referrerPolicy = 'no-referrer';
           if (actor.image) photo.src = actor.image;
           photo.setAttribute('style', 'width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 8%;flex:none;background:#3b2a63;pointer-events:none');
           var text = document.createElement('div');
@@ -354,6 +412,9 @@
           var pic = document.createElement('img');
           pic.alt = '';
           pic.setAttribute('draggable', 'false');
+          pic.decoding = 'async';
+          pic.fetchPriority = 'low';
+          pic.referrerPolicy = 'no-referrer';
           if (image) pic.src = image;
           pic.setAttribute('style', 'width:100%;height:150px;object-fit:cover;object-position:center 12%;display:block;pointer-events:none;background:#3b2a63');
           var cap = document.createElement('div');
@@ -458,6 +519,9 @@
         imgWrap.appendChild(legend);
       } else {
         var img = document.createElement('img');
+        img.decoding = 'async';
+        img.fetchPriority = 'low';
+        img.referrerPolicy = 'no-referrer';
         img.src = slide.image;
         img.alt = '';
         img.setAttribute('draggable', 'false');

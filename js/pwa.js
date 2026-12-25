@@ -18,6 +18,33 @@
       try {
         url = new URL(location.href);
         if (/\/offline\.html$/.test(url.pathname)) url = new URL('/', location.origin);
+        // 오프라인 화면은 app.js의 인증 주소 정리를 거치지 않으므로,
+        // 인증 링크로 돌아오다 오프라인이 된 주소의 토큰·오류 단서를
+        // 재시도 주소와 방문 기록에 그대로 들고 가지 않게 여기서 지웁니다.
+        var authKeys = ['code', 'token_hash', 'access_token', 'refresh_token',
+          'provider_token', 'provider_refresh_token', 'error_code',
+          'confirmation_token', 'recovery_token', 'email_change_token',
+          'invite_token', 'error', 'error_description', 'expires_at',
+          'expires_in', 'token_type'];
+        var authType = /^(?:signup|email_change|recovery|magiclink|invite|email)$/;
+        var hasAuth = authKeys.some(function (k) { return url.searchParams.has(k); })
+          || authType.test(url.searchParams.get('type') || '');
+        if (hasAuth) {
+          authKeys.forEach(function (k) { url.searchParams.delete(k); });
+          if (authType.test(url.searchParams.get('type') || '')) url.searchParams.delete('type');
+        }
+        var hashBody = (url.hash || '').replace(/^#/, '');
+        if (hashBody.indexOf('=') >= 0) {
+          var hashParams = new URLSearchParams(hashBody);
+          var hashHasAuth = authKeys.some(function (k) { return hashParams.has(k); })
+            || authType.test(hashParams.get('type') || '');
+          if (hashHasAuth) {
+            authKeys.forEach(function (k) { hashParams.delete(k); });
+            if (authType.test(hashParams.get('type') || '')) hashParams.delete('type');
+            var rest = hashParams.toString();
+            url.hash = rest ? '#' + rest : '';
+          }
+        }
         url.searchParams.set('cb', String(Date.now()));
       } catch (e) {
         location.reload();
@@ -32,7 +59,18 @@
     // 서비스워커를 우회하는 probe로 실제 연결을 확인한 뒤에만 이동하고,
     // 1분에 한 번으로 제한해 실패가 반복돼도 새로고침 루프가 되지 않게 한다.
     try {
-      var lastAutoRetry = Number(sessionStorage.getItem('sceneup:offlineAutoRetry') || 0);
+      // 정식 기록(과거 타임스탬프)만 인정합니다. Number()로 읽으면
+      // 공백으로 감싼 초대형 문자열·지수 표기 같은 비정식 값도
+      // 시각으로 읽혀 탭 세션 내내 저장소에 그대로 남았습니다.
+      var rawAutoRetry = sessionStorage.getItem('sceneup:offlineAutoRetry');
+      var lastAutoRetry = 0;
+      if (rawAutoRetry !== null) {
+        if (/^\d{10,}$/.test(rawAutoRetry) && Number(rawAutoRetry) <= Date.now()) {
+          lastAutoRetry = Number(rawAutoRetry);
+        } else {
+          try { sessionStorage.removeItem('sceneup:offlineAutoRetry'); } catch (e) {}
+        }
+      }
       if (navigator.onLine && window.fetch && Date.now() - lastAutoRetry > 60000) {
         fetch('/?sceneup-probe=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' })
           .then(function (response) {
@@ -53,7 +91,14 @@
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (!hadController || swReloaded) return;
     try {
-      if (sessionStorage.getItem('sceneup:swReloaded')) return;
+      // 정식 기록(과거 타임스탬프)만 이미 새로고침한 것으로 봅니다.
+      // 조작된 임의 값·초대형 값이 남아 있으면 새 서비스워커로
+      // 넘어간 뒤의 새로고침이 탭 세션 내내 막혀 옛 화면이 남습니다.
+      var prevSwReload = sessionStorage.getItem('sceneup:swReloaded');
+      if (prevSwReload !== null) {
+        if (/^\d{10,}$/.test(prevSwReload) && Number(prevSwReload) <= Date.now()) return;
+        sessionStorage.removeItem('sceneup:swReloaded');
+      }
       sessionStorage.setItem('sceneup:swReloaded', String(Date.now()));
     } catch (e) {}
     swReloaded = true;
@@ -89,9 +134,26 @@
   }
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
   if (standalone) return;
+  // 정식 기록(과거 타임스탬프)만 인정합니다. Number()로 읽으면
+  // 공백으로 감싼 초대형 문자열·지수 표기 같은 비정식 값도
+  // 시각으로 읽혀 localStorage에 무기한 남았고, 14일이 지난
+  // 기록도 목적이 끝난 뒤 계속 남아 있었습니다.
   var dismissedAt = 0;
-  try { dismissedAt = Number(localStorage.getItem('sceneup-install-dismissed') || 0); } catch (e) {}
-  if (Date.now() - dismissedAt < 14 * 24 * 60 * 60 * 1000) return;
+  try {
+    var rawDismissed = localStorage.getItem('sceneup-install-dismissed');
+    if (rawDismissed !== null) {
+      if (/^\d{10,}$/.test(rawDismissed) && Number(rawDismissed) <= Date.now()) {
+        dismissedAt = Number(rawDismissed);
+      } else {
+        localStorage.removeItem('sceneup-install-dismissed');
+      }
+    }
+  } catch (e) {}
+  if (dismissedAt && Date.now() - dismissedAt >= 14 * 24 * 60 * 60 * 1000) {
+    dismissedAt = 0;
+    try { localStorage.removeItem('sceneup-install-dismissed'); } catch (e) {}
+  }
+  if (dismissedAt) return;
 
   var deferredPrompt = null;
   var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
@@ -195,8 +257,8 @@
   if (window.SceneUpOnboarding) return;
   var script = document.currentScript;
   var src = script && script.src
-    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612240100')
-    : 'js/onboarding.js?v=202612240100';
+    ? script.src.replace(/pwa\.js(\?.*)?$/, 'onboarding.js?v=202612251309')
+    : 'js/onboarding.js?v=202612251309';
   var el = document.createElement('script');
   el.src = src;
   el.defer = true;

@@ -7,13 +7,20 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612240100';
+  const SCENEUP_BUILD = '202612251309';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
       if (!meta || meta === SCENEUP_BUILD) return false;
       const key = `sceneup:buildReload:${meta}:${SCENEUP_BUILD}:${location.pathname}`;
-      if (sessionStorage.getItem(key)) return false; // 무한 새로고침 방지: 조합당 1회만
+      // 정식 기록(과거 타임스탬프)만 이미 새로고침한 것으로 봅니다.
+      // 조작된 임의 값·초대형 값이 남아 있으면 빌드 불일치 새로고침이
+      // 탭 세션 내내 막혀 옛 HTML/JS 조합이 그대로 남을 수 있었습니다.
+      const prevReload = sessionStorage.getItem(key);
+      if (prevReload !== null) {
+        if (/^\d{10,}$/.test(prevReload) && Number(prevReload) <= Date.now()) return false;
+        sessionStorage.removeItem(key);
+      }
       sessionStorage.setItem(key, String(Date.now()));
       const url = new URL(location.href);
       url.searchParams.set('refresh', SCENEUP_BUILD);
@@ -173,23 +180,41 @@
   const storage = {
     // 옛 버전·캐시가 남긴 다른 형태의 저장값이 .filter/.map 등에서
     // 페이지 전체를 깨지 않게, 기본값과 같은 형태일 때만 돌려줍니다.
+    // 형태가 달라 어느 호출에서도 쓰이지 않는 값과 JSON으로 읽을 수
+    // 없는 원문은, 메모리에서만 기본값으로 바꿔 읽고 원본은 그대로
+    // 뒀습니다. 가져오기·조작된 값의 임의 항목(전화번호·비밀번호 등)과
+    // 초대형 문자열이 localStorage와 관리자 내보내기 파일에 무기한
+    // 남았으므로, 읽는 시점에 지웁니다. 기본값이 null인 읽기는 호출
+    // 쪽 정규화(로그인 미러·자동로그인·언어 등)가 형태를 판정하므로
+    // 여기서는 형태만으로 지우지 않습니다.
     get(key, fallback) {
-      try {
-        const raw = localStorage.getItem(`sceneup:${key}`);
-        if (!raw) { storageCache.delete(key); return fallback; }
-        let entry = storageCache.get(key);
-        if (!entry || entry.raw !== raw) {
-          entry = {raw, value: JSON.parse(raw)};
-          storageCache.set(key, entry);
-        }
-        const value = cloneStored(entry.value);
-        if (Array.isArray(fallback)) return Array.isArray(value) ? value : fallback;
-        if (fallback && typeof fallback === 'object')
-          return (value && typeof value === 'object' && !Array.isArray(value)) ? value : fallback;
-        if (fallback !== null && fallback !== undefined && typeof value !== typeof fallback)
-          return fallback;
-        return value;
-      } catch { return fallback; }
+      const dropRaw = () => {
+        storageCache.delete(key);
+        try { localStorage.removeItem(`sceneup:${key}`); } catch {}
+      };
+      let raw;
+      try { raw = localStorage.getItem(`sceneup:${key}`); }
+      catch { return fallback; }
+      if (raw === null || raw === undefined) {
+        storageCache.delete(key);
+        return fallback;
+      }
+      if (!raw) { dropRaw(); return fallback; }
+      let entry = storageCache.get(key);
+      if (!entry || entry.raw !== raw) {
+        try { entry = {raw, value: JSON.parse(raw)}; }
+        catch { dropRaw(); return fallback; }
+        storageCache.set(key, entry);
+      }
+      const value = cloneStored(entry.value);
+      const shapeOk = Array.isArray(fallback) ? Array.isArray(value)
+        : (fallback && typeof fallback === 'object')
+          ? (!!value && typeof value === 'object' && !Array.isArray(value))
+          : (fallback === null || fallback === undefined)
+            ? true
+            : typeof value === typeof fallback;
+      if (!shapeOk) { dropRaw(); return fallback; }
+      return value;
     },
     set(key, value) {
       try {
@@ -203,25 +228,180 @@
       try { localStorage.removeItem(`sceneup:${key}`); } catch {}
     }
   };
+  // 로그인 세션 미러(sceneup:user)는 저장할 때 sessionFromAccount로
+  // 정규화되지만, 읽을 때는 이메일 문자열인지만 보고 원본을 그대로
+  // 믿었습니다. 옛 캐시·손상·조작된 값의 임의 항목(비밀번호·토큰 등)과
+  // 초대형 이름·소개, 허용 목록 밖 역할·승인 상태가 화면 판정과
+  // 마이페이지·관리자 화면 렌더링에 그대로 넘어가고, 저장소에
+  // 무기한 남았습니다. 계정 저장소와 같은 허용 목록·상한으로
+  // 정식 칸만 남기고, 이메일 형태가 아니면 로그인 기록으로 보지
+  // 않습니다. name은 표시 이름(닉네임 우선), realName은 실명이라
+  // 둘을 섞지 않게 나눠 정규화합니다.
+  function normalizeLocalUserSession(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const cap = (value, max) => String(value ?? '').slice(0, max);
+    const email = cap(raw.email, 254).trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return null;
+    const realName = cap(
+      typeof raw.realName === 'string' && raw.realName ? raw.realName
+        : (raw.nickname ? '' : raw.name), 100);
+    const nickname = cap(raw.nickname || realName, 100);
+    const notif = (raw.notifications && typeof raw.notifications === 'object'
+      && !Array.isArray(raw.notifications)) ? raw.notifications : {};
+    const boolOr = (value, fallback) =>
+      value === undefined ? fallback : !!value;
+    const cleanDateTime = value => {
+      const text = cap(value, 40);
+      return text && !Number.isNaN(Date.parse(text)) ? text : '';
+    };
+    const birthdate = /^\d{4}-\d{2}-\d{2}$/.test(String(raw.birthdate || ''))
+      ? String(raw.birthdate) : '';
+    const birthParts = birthdate.split('-').map(Number);
+    const birthOk = birthdate && birthParts[0] >= 1900
+      && new Date(Date.UTC(birthParts[0], birthParts[1] - 1, birthParts[2]))
+        .toISOString().slice(0, 10) === birthdate
+      && birthdate <= new Date(Date.now() + 24 * 60 * 60 * 1000)
+        .toISOString().slice(0, 10);
+    const companyEmail = cap(raw.companyEmail, 254).trim().toLowerCase();
+    return {
+      id: cap(raw.id, 100),
+      name: nickname || realName || email.split('@')[0],
+      realName,
+      nickname,
+      email,
+      role: raw.role === 'admin' ? 'admin' : 'member',
+      avatar: safeImageSrc(raw.avatar),
+      memberType: ['general', 'actor', 'producer'].includes(raw.memberType)
+        ? raw.memberType : 'general',
+      companyName: cap(raw.companyName, 120),
+      companyContactName: cap(raw.companyContactName, 60),
+      companyPhone: cap(raw.companyPhone, 30),
+      companyEmail: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(companyEmail)
+        ? companyEmail : '',
+      companyWebsite: safeExternalUrl(raw.companyWebsite),
+      companyIntro: cap(raw.companyIntro, 500),
+      producerStatus: ['pending', 'approved', 'rejected']
+        .includes(raw.producerStatus) ? raw.producerStatus : '',
+      producerRejectReason: cap(raw.producerRejectReason, 1000),
+      producerReviewedAt: cleanDateTime(raw.producerReviewedAt),
+      claimedActorId: cap(raw.claimedActorId, 100),
+      claimedActorName: cap(raw.claimedActorName, 100),
+      actorClaimStatus: ['pending', 'approved', 'rejected']
+        .includes(raw.actorClaimStatus) ? raw.actorClaimStatus : '',
+      actorClaimRejectReason: cap(raw.actorClaimRejectReason, 1000),
+      birthdate: birthOk ? birthdate : '',
+      gender: ['female', 'male', 'other'].includes(raw.gender)
+        ? raw.gender : '',
+      phone: cap(raw.phone, 30),
+      region: cap(raw.region, 50),
+      interestTypes: Array.isArray(raw.interestTypes)
+        ? [...new Set(raw.interestTypes
+            .filter(t => ['뮤지컬', '연극', '영화'].includes(t)))] : [],
+      interests: Array.isArray(raw.interests)
+        ? raw.interests.filter(t => typeof t === 'string' && t.trim())
+            .slice(0, 20).map(t => cap(t, 50)) : [],
+      notifications: {
+        shows: boolOr(notif.shows, true),
+        actors: boolOr(notif.actors, true),
+        marketing: boolOr(notif.marketing, !!raw.marketingConsent)
+      },
+      marketingConsent: !!raw.marketingConsent,
+      createdAt: cleanDateTime(raw.createdAt)
+    };
+  }
+  // getUser는 화면을 그릴 때마다 자주 불립니다. 원문 문자열이
+  // 그대로면 정규화 결과를 재사용해, 프로필 사진 data URL이
+  // 큰 계정에서도 매번 다시 검사·직렬화하지 않습니다.
+  let userSessionCache = {source: '', raw: '', clean: null};
+  const localUserSessionDiffers = (raw, clean) =>
+    Object.keys(raw).length !== Object.keys(clean).length
+    || Object.entries(clean).some(([key, value]) =>
+      (value && typeof value === 'object')
+        ? JSON.stringify(raw[key]) !== JSON.stringify(value)
+        : raw[key] !== value);
   const getUser = () => {
-    const raw = storage.get('user', null)
-      || (() => { try { return JSON.parse(sessionStorage.getItem('sceneup:user')); } catch { return null; } })();
-    // 옛 캐시·손상된 저장값(문자열 등)이 마이페이지를 깨지 않게 형태를 검증합니다.
-    return (raw && typeof raw === 'object' && !Array.isArray(raw) && typeof raw.email === 'string' && raw.email)
-      ? raw : null;
+    const readMirror = (source, readRaw, writeClean, removeRaw) => {
+      let rawText = null;
+      try { rawText = readRaw(); } catch { rawText = null; }
+      if (rawText === null || rawText === undefined || rawText === '')
+        return undefined; // 이 저장소에는 기록이 없음
+      if (userSessionCache.source === source
+          && userSessionCache.raw === rawText)
+        return cloneStored(userSessionCache.clean);
+      let parsed = null;
+      try { parsed = JSON.parse(rawText); } catch { parsed = null; }
+      const clean = normalizeLocalUserSession(parsed);
+      if (!clean) {
+        // 깨진 미러가 멀쩡한 다른 저장소 미러까지 가리지 않게 지웁니다.
+        try { removeRaw(); } catch {}
+        userSessionCache = {source: '', raw: '', clean: null};
+        return undefined;
+      }
+      let storedText = rawText;
+      if (localUserSessionDiffers(parsed, clean)) {
+        // 임의 항목·초대형 값이 저장소에 남지 않게 정식 형태로 다시 저장합니다.
+        storedText = JSON.stringify(clean);
+        try { writeClean(storedText, clean); } catch {}
+      }
+      userSessionCache = {source, raw: storedText, clean};
+      return cloneStored(clean);
+    };
+    const local = readMirror('local',
+      () => localStorage.getItem('sceneup:user'),
+      (text, clean) => storage.set('user', clean),
+      () => storage.remove('user'));
+    if (local !== undefined) return local;
+    const session = readMirror('session',
+      () => sessionStorage.getItem('sceneup:user'),
+      text => sessionStorage.setItem('sceneup:user', text),
+      () => sessionStorage.removeItem('sceneup:user'));
+    return session === undefined ? null : session;
   };
   // ---------- 자동로그인 ----------
   // 로그인 화면에서 자동로그인을 선택하면 다음 접속에도 로그인 유지(localStorage 미러),
   // 선택하지 않으면 이 탭 세션에서만 유지(sessionStorage 미러)되고 다시 접속하면 로그아웃됩니다.
   // Supabase 세션 자체는 localStorage에 남으므로, 자동로그인 꺼짐 + 새 브라우저 세션이면
   // 세션 복원을 막고 DB 세션까지 정리해 재접속 시 로그아웃 상태를 보장합니다.
-  const sessionAlive = () => { try { return sessionStorage.getItem('sceneup:sessionAlive') === '1'; } catch { return false; } };
+  // 탭 세션 일회성 표시(sessionAlive·introShown·editProfileReloaded)는
+  // '1'만 정식 기록으로 인정합니다. 예전에는 아무 값이나 있으면 표시된
+  // 것으로 읽어, 조작된 임의 항목·초대형 값이 탭 세션 내내 남고
+  // 인트로·프로필 새로고침 같은 일회성 동작이 무기한 막혔습니다.
+  function readSessionFlag(key) {
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (raw === '1') return true;
+      if (raw !== null) sessionStorage.removeItem(key);
+      return false;
+    } catch { return false; }
+  }
+  const sessionAlive = () => readSessionFlag('sceneup:sessionAlive');
   const markSessionAlive = () => { try { sessionStorage.setItem('sceneup:sessionAlive', '1'); } catch {} };
+  // 자동로그인·언어 같은 작은 설정값은 읽을 때 허용 값인지 보고,
+  // 아니면 저장소에서 지웠습니다. 가져오기·조작된 값의 임의 항목과
+  // 초대형 값이 무기한 남았고, 자동로그인은 참으로 읽히는 객체가
+  // 있으면 세션 전용으로 로그인한 회원까지 localStorage 미러로
+  // 옮겨져 다음 접속에도 로그인이 유지될 수 있었습니다.
+  function normalizeLocalAutoLogin(raw) {
+    return raw === true || raw === false ? raw : null;
+  }
+  function readLocalAutoLoginFlag() {
+    const flag = normalizeLocalAutoLogin(storage.get('autoLogin', null));
+    // JSON으로 읽을 수 없는 원문도 남지 않게 원문 존재로 판정합니다.
+    let hasRaw = false;
+    try { hasRaw = localStorage.getItem('sceneup:autoLogin') !== null; }
+    catch {}
+    if (flag === null && hasRaw) storage.remove('autoLogin');
+    return flag;
+  }
+  function normalizeLocalLanguage(raw) {
+    return I18N_LANGS.includes(raw) ? raw : null;
+  }
   function autoLoginEnabled() {
-    const flag = storage.get('autoLogin', null);
-    if (flag === true || flag === false) return flag;
-    // 자동로그인 도입 전 로그인: localStorage 미러가 있으면 유지 선택으로 간주합니다.
-    return !!storage.get('user', null);
+    const flag = readLocalAutoLoginFlag();
+    if (flag !== null) return flag;
+    // 자동로그인 도입 전 로그인: 정식 형태의 localStorage 미러가
+    // 있을 때만 유지 선택으로 간주합니다(깨진 값은 로그인 기록이 아닙니다).
+    return !!normalizeLocalUserSession(storage.get('user', null));
   }
   // 자동로그인 꺼짐 상태로 새 브라우저 세션에 접속했는지 (세션 복원 차단 대상)
   const shouldBlockSessionRestore = () => !autoLoginEnabled() && !sessionAlive()
@@ -234,7 +414,13 @@
   // UI 문구만 번역하고 작품명·배우명 등 고유명사와 소개글 본문은 그대로 둡니다.
   // 선택한 언어는 localStorage(sceneup:language)에 저장돼 다음 방문에도 유지됩니다.
   const I18N_LANGS = ['ko', 'en', 'ja'];
-  let currentLang = I18N_LANGS.includes(storage.get('language', 'ko')) ? storage.get('language', 'ko') : 'ko';
+  let currentLang = normalizeLocalLanguage(storage.get('language', null)) || 'ko';
+  if (!normalizeLocalLanguage(storage.get('language', null))) {
+    try {
+      if (localStorage.getItem('sceneup:language') !== null)
+        storage.remove('language');
+    } catch {}
+  }
   const I18N = {
     '씬업 공고':['Scene Up postings','scene upの募集'], '외부 공고':['External postings','外部の募集'],
     '나에게 맞는 공고 찾기':['Find postings for me','自分に合う募集を探す'],
@@ -1378,7 +1564,19 @@
   // 서버(profiles.role / is_super_admin RPC)가 알려준 값으로만 합니다.
   // 화면 표시용 판정일 뿐, 실제 권한 차단은 서버 RLS가 담당합니다.
   let superAdminVerifiedFor = '';
-  try { superAdminVerifiedFor = normalizeUuidRecord(sessionStorage.getItem('sceneup:superAdminFor')); } catch {}
+  try {
+    const rawSuperAdminFor = sessionStorage.getItem('sceneup:superAdminFor');
+    superAdminVerifiedFor = normalizeUuidRecord(rawSuperAdminFor);
+    // 메모리에서만 정규화하고 원본을 그대로 두면, 조작된 임의 값·초대형
+    // 문자열이 서버 재확인(refreshSuperAdminFlag)이 돌지 않는 오프라인·
+    // 비로그인 탭 세션 내내 남았습니다. 정식 UUID만 다시 저장하고
+    // 그 외 값은 읽을 때 지웁니다.
+    if (rawSuperAdminFor !== null && rawSuperAdminFor !== superAdminVerifiedFor) {
+      if (superAdminVerifiedFor)
+        sessionStorage.setItem('sceneup:superAdminFor', superAdminVerifiedFor);
+      else sessionStorage.removeItem('sceneup:superAdminFor');
+    }
+  } catch {}
   const isSuperAdminUser = (user = getUser()) => !!user && !!user.id
     && superAdminVerifiedFor === user.id;
   const isOwnSuperAdminEmail = email => isSuperAdminUser()
@@ -1417,16 +1615,35 @@
       return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
     });
   };
-  let analyticsVisitorId = normalizeUuidRecord(storage.get('analyticsVisitor', ''));
-  if (!analyticsVisitorId) {
-    analyticsVisitorId = analyticsRandomId();
+  // 브라우저 추적 거부 신호(Global Privacy Control·Do Not Track)를
+  // 켠 방문자는 통계 수집 대상에서 뺍니다. 신호를 켜기 전에 저장된
+  // 방문자·세션 식별자도 브라우저에서 지워, 거부한 뒤에도 옛 식별자가
+  // 남아 다음 방문과 이어지지 않게 합니다.
+  const trackingOptedOut = (() => {
+    try {
+      return navigator.globalPrivacyControl === true
+        || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    } catch { return false; }
+  })();
+  const storedAnalyticsVisitorId = storage.get('analyticsVisitor', '');
+  let analyticsVisitorId = normalizeUuidRecord(storedAnalyticsVisitorId);
+  if (!analyticsVisitorId) analyticsVisitorId = analyticsRandomId();
+  // 공백으로 감싼 값처럼 메모리에서만 다듬어진 원본이 localStorage에
+  // 무기한 남지 않게, 정식 UUID와 다르면 읽을 때 다시 저장합니다.
+  if (trackingOptedOut) storage.remove('analyticsVisitor');
+  else if (storedAnalyticsVisitorId !== analyticsVisitorId)
     storage.set('analyticsVisitor', analyticsVisitorId);
-  }
   let analyticsSessionId = '';
-  try { analyticsSessionId = normalizeUuidRecord(sessionStorage.getItem('sceneup:analyticsSession')); } catch {}
-  if (!analyticsSessionId) {
-    analyticsSessionId = analyticsRandomId();
-    try { sessionStorage.setItem('sceneup:analyticsSession', analyticsSessionId); } catch {}
+  try {
+    const rawAnalyticsSessionId =
+      sessionStorage.getItem('sceneup:analyticsSession');
+    analyticsSessionId = normalizeUuidRecord(rawAnalyticsSessionId);
+    if (!analyticsSessionId) analyticsSessionId = analyticsRandomId();
+    if (trackingOptedOut) sessionStorage.removeItem('sceneup:analyticsSession');
+    else if (rawAnalyticsSessionId !== analyticsSessionId)
+      sessionStorage.setItem('sceneup:analyticsSession', analyticsSessionId);
+  } catch {
+    if (!analyticsSessionId) analyticsSessionId = analyticsRandomId();
   }
   let analyticsStarted = false;
   let analyticsLastBeat = Date.now();
@@ -1435,6 +1652,7 @@
     try { Promise.resolve(DB.client.rpc(name, args)).catch(() => {}); } catch {}
   }
   function trackVisit(countPageView = true) {
+    if (trackingOptedOut) return;
     // 최종 관리자 본인의 페이지뷰는 기록하지 않습니다. 로그인 연결용
     // trackVisit(false)는 서버가 기존 행을 지울 수 있게 그대로 보냅니다.
     if (countPageView && isSuperAdminUser()) return;
@@ -1446,6 +1664,7 @@
     });
   }
   function trackHeartbeat() {
+    if (trackingOptedOut) return;
     if (isSuperAdminUser()) return; // 최종 관리자 본인 체류 시간 제외
     const now = Date.now();
     const seconds = Math.round((now - analyticsLastBeat) / 1000);
@@ -1474,9 +1693,15 @@
   // 같은 방문자 ID로 연결될 수 있습니다.
   function rotateAnalyticsIdentity() {
     analyticsVisitorId = analyticsRandomId();
-    storage.set('analyticsVisitor', analyticsVisitorId);
     analyticsSessionId = analyticsRandomId();
-    try { sessionStorage.setItem('sceneup:analyticsSession', analyticsSessionId); } catch {}
+    // 추적 거부 신호를 켠 브라우저에서는 새 식별자도 저장하지 않습니다.
+    if (trackingOptedOut) {
+      storage.remove('analyticsVisitor');
+      try { sessionStorage.removeItem('sceneup:analyticsSession'); } catch {}
+    } else {
+      storage.set('analyticsVisitor', analyticsVisitorId);
+      try { sessionStorage.setItem('sceneup:analyticsSession', analyticsSessionId); } catch {}
+    }
     analyticsLastBeat = Date.now();
   }
   // 개인 기록(찜·최애·예매·후기·관람·조회)은 로그인한 회원별로만 분리해 저장합니다.
@@ -1553,6 +1778,29 @@
       }
     });
     if (pruneOwnerKeyedStore(all, currentOwnerKeepKeys())) changed = true;
+    // 지갑·취향과 가드 기록(로그인 실패·숨긴 알림·삭제 기록·배우 확인
+    // 거절), 오디션 맞춤 조건은 지금 회원 것만 정규화해 읽고 다른
+    // 회원의 원본은 그대로 뒀습니다. 포인트·쿠폰·취향 id와 이름·
+    // 생년월일, 성별·나이대·지역·키워드가 실린 저장소라 가져오기·
+    // 조작된 값의 임의 항목(전화번호·비밀번호 등)과 초대형 값이 다른
+    // 회원 항목까지 포함해 localStorage와 관리자 내보내기 파일에
+    // 무기한 남았고, 저장 경로에서는 원본 그대로 재저장됐습니다.
+    // 읽을 때 저장소 전체를 정식 칸만 남긴 형태로 바꿔 다시 저장합니다.
+    const whole = name === 'wallets' ? normalizeLocalWallets(all)
+      : name === 'tastes' ? normalizeLocalTastes(all)
+      : name === 'loginFails' ? normalizeLocalLoginFails(all)
+      : name === 'hiddenNotifications'
+        ? normalizeLocalHiddenNotifications(all)
+      : name === 'deletedAccounts' ? normalizeLocalDeletedAccounts(all)
+      : name === 'actorClaimDismissed'
+        ? normalizeLocalActorClaimDismissed(all)
+      : name === 'auditionMatchFilters'
+        ? normalizeLocalAuditionMatchFilters(all) : null;
+    if (whole) {
+      if (changed || JSON.stringify(all) !== JSON.stringify(whole))
+        storage.set(name, whole);
+      return whole;
+    }
     if (changed) storage.set(name, all);
     return all;
   }
@@ -1609,6 +1857,81 @@
       birthdate: /^\d{4}-\d{2}-\d{2}$/.test(birthdate) ? birthdate : ''
     };
   }
+  // 가드 기록 저장소 전체 정규화: 정식 해시 키가 아닌 소유자와
+  // 아무 정보도 없는 껍데기는 버리고, 나머지는 정식 칸만 남깁니다.
+  // 삭제 기록은 껍데기라도 있으면 재로그인·프로필 자동 재생성을
+  // 막는 기록이라, 값이 있던 소유자는 빈 정식 기록으로 남깁니다.
+  function normalizeLocalLoginFails(raw) {
+    const source = (raw && typeof raw === 'object' && !Array.isArray(raw))
+      ? raw : {};
+    const out = {};
+    Object.entries(source).forEach(([owner, value]) => {
+      if (!isMemberOwnerKey(owner)
+          || !value || typeof value !== 'object' || Array.isArray(value))
+        return;
+      const clean = normalizeLoginFailRecord(value);
+      if (!clean.count) return;
+      out[owner] = clean;
+    });
+    return out;
+  }
+  function normalizeLocalHiddenNotifications(raw) {
+    const source = (raw && typeof raw === 'object' && !Array.isArray(raw))
+      ? raw : {};
+    const out = {};
+    Object.entries(source).forEach(([owner, value]) => {
+      if (!isMemberOwnerKey(owner)) return;
+      const clean = normalizeHiddenNotificationIds(value);
+      if (!clean.length) return;
+      out[owner] = clean;
+    });
+    return out;
+  }
+  function normalizeLocalDeletedAccounts(raw) {
+    const source = (raw && typeof raw === 'object' && !Array.isArray(raw))
+      ? raw : {};
+    const out = {};
+    Object.entries(source).forEach(([owner, value]) => {
+      if (!isMemberOwnerKey(owner)) return;
+      const clean = normalizeDeletedAccountRecord(value);
+      if (!clean) return;
+      out[owner] = clean;
+    });
+    return out;
+  }
+  function normalizeLocalActorClaimDismissed(raw) {
+    const source = (raw && typeof raw === 'object' && !Array.isArray(raw))
+      ? raw : {};
+    const out = {};
+    Object.entries(source).forEach(([owner, value]) => {
+      if (!isMemberOwnerKey(owner)
+          || !value || typeof value !== 'object' || Array.isArray(value))
+        return;
+      const clean = normalizeActorClaimDismissed(value);
+      if (!clean.name && !clean.birthdate) return;
+      out[owner] = clean;
+    });
+    return out;
+  }
+  // 오디션 맞춤 조건 저장소 전체 정규화: 정식 해시 키가 아닌 소유자와
+  // 객체가 아닌 값은 버리고, 나머지는 정식 칸만 남깁니다. 조건을
+  // 초기화한 기록(빈 조건)은 지우면 프로필 기반 기본 조건이 되살아나
+  // 사용자의 초기화를 되돌리므로, 객체였던 소유자는 빈 정식 기록으로
+  // 남깁니다. normalizeAuditionMatchFilter는 아래 오디션 절에 있지만
+  // 함수 선언이라 끌어올려지고, 호출은 스크립트 실행이 끝난 뒤에만
+  // 일어나 허용 목록 상수도 이미 준비돼 있습니다.
+  function normalizeLocalAuditionMatchFilters(raw) {
+    const source = (raw && typeof raw === 'object' && !Array.isArray(raw))
+      ? raw : {};
+    const out = {};
+    Object.entries(source).forEach(([owner, value]) => {
+      if (!isMemberOwnerKey(owner)
+          || !value || typeof value !== 'object' || Array.isArray(value))
+        return;
+      out[owner] = normalizeAuditionMatchFilter(value);
+    });
+    return out;
+  }
   // 도배 방지 기록의 시각이 미래면(시계 변경·조작된 값) 경과 시간이
   // 음수가 돼 쿨다운 문구에 거대한 초가 뜨고 그 시각까지 계속 막혔습니다.
   // 중복 차단 창보다 먼 미래 시각은 깨진 기록으로 보고 무시하고,
@@ -1636,6 +1959,68 @@
     const id = normalizeUuidRecord(r.id);
     if (!id) return null;
     return {id, name: String(r.name ?? '').slice(0, 100)};
+  }
+  // 도배 방지 가드 기록(commentGuard·*Guard)은 읽을 때 시각만 검사하고
+  // 원본을 그대로 뒀습니다. 옛 버전이 남긴 원문 지문(body·fingerprint,
+  // 후기·문의·글 본문 그대로)과 조작된 값의 임의 항목·초대형 값이
+  // 중복 차단 창이 지난 뒤에도 탭 세션 내내 남았습니다. 정식 칸
+  // (시각·해시)만 남기고, 원문 지문은 해시로 바꿔 중복 차단은
+  // 유지한 채 원문은 지우며, 창이 지난 기록은 버립니다.
+  // guardFingerprintHash는 아래 댓글 절에 있지만 함수 선언이라
+  // 끌어올려지고, 호출은 스크립트 실행이 끝난 뒤에만 일어납니다.
+  function normalizeGuardHash(value) {
+    const v = String(value ?? '');
+    return /^[0-9a-f]{1,8}-[0-9a-f]{1,8}-\d{1,7}$/.test(v) ? v : '';
+  }
+  function normalizeGuardRecord(raw, duplicateMs, hashField, rawField) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const elapsed = guardElapsedMs(raw.at, duplicateMs);
+    if (elapsed === null || elapsed > duplicateMs) return null;
+    const hash = normalizeGuardHash(raw[hashField])
+      || (typeof raw[rawField] === 'string' && raw[rawField].length <= 10000
+        ? guardFingerprintHash(raw[rawField]) : '');
+    const clean = {at: Date.now() - elapsed};
+    if (hash) clean[hashField] = hash;
+    return clean;
+  }
+  function readSessionGuardRecord(key, duplicateMs, hashField, rawField) {
+    let rawText = null;
+    try { rawText = sessionStorage.getItem(key); } catch { return null; }
+    if (rawText === null) return null;
+    let clean = null;
+    try {
+      clean = normalizeGuardRecord(
+        JSON.parse(rawText), duplicateMs, hashField, rawField);
+    } catch {}
+    try {
+      if (clean) {
+        const text = JSON.stringify(clean);
+        if (text !== rawText) sessionStorage.setItem(key, text);
+      } else sessionStorage.removeItem(key);
+    } catch {}
+    return clean;
+  }
+  // 배너로 이미 보여준 알림 id 목록도 읽을 때 정규화만 하고 원본은
+  // 그대로 뒀습니다. 새 배너를 띄울 때만 다시 저장돼, 보여줄 알림이
+  // 없으면 조작된 값의 임의 항목·초대형 id가 탭 세션 내내 남았습니다.
+  // 읽을 때 정식 목록으로 다시 저장하고, 남는 id가 없으면 지웁니다.
+  function readShownNotificationBannerIds() {
+    let rawText = null;
+    try { rawText = sessionStorage.getItem('sceneup:notifBannerShown'); }
+    catch { return []; }
+    if (rawText === null) return [];
+    let shown = [];
+    try {
+      shown = normalizeHiddenNotificationIds(JSON.parse(rawText)).slice(-500);
+    } catch {}
+    try {
+      if (shown.length) {
+        const text = JSON.stringify(shown);
+        if (text !== rawText)
+          sessionStorage.setItem('sceneup:notifBannerShown', text);
+      } else sessionStorage.removeItem('sceneup:notifBannerShown');
+    } catch {}
+    return shown;
   }
   // 가입 중 배우 본인 확인 대기 기록은 이름·생년월일·성별·지역을 담는데
   // 형태 검사도 만료도 없이 localStorage에 무기한 남았습니다. 가입을
@@ -1677,6 +2062,12 @@
     // 만료·손상된 기록은 읽는 시점에 지워 개인정보가 남지 않게 합니다.
     if (raw !== null && raw !== undefined && !pending)
       storage.remove('pendingActorClaim');
+    // 유효한 기록도 메모리에서만 정규화하고 원본을 그대로 두면,
+    // 가져오기·조작된 값의 전화번호·비밀번호 같은 임의 항목과 초대형
+    // 값이 가입 흐름이 끝날 때까지 localStorage와 관리자 내보내기
+    // 파일에 남았습니다. 정식 칸만 남긴 형태로 다시 저장합니다.
+    else if (pending && JSON.stringify(raw) !== JSON.stringify(pending))
+      storage.set('pendingActorClaim', pending);
     return pending;
   }
   // DB 마이그레이션 완료 기록은 키가 회원 UUID, 값이 완료 시각인데
@@ -1922,12 +2313,11 @@
     const allWallets = emailKeyedStore('wallets');
     allWallets[owner] = {points:0, coupons:[], rewardedReservations:[], reviewMilestones:0, rewardedReviewShows:[], reviewRewardDay:'', reviewRewardCount:0};
     storage.set('wallets', allWallets);
-    const searches = storage.get('recentSearchesByOwner', {});
-    if (searches && typeof searches === 'object') {
-      delete searches[owner];
-      delete searches[`member:${normalizedEmail}`]; // 예전 원문 키도 함께
-      storage.set('recentSearchesByOwner', searches);
-    }
+    // 남은 다른 회원의 최근 검색어도 원본 그대로 재저장하지 않고
+    // 전체를 정리한 형태로만 남깁니다(recentSearchesByOwner).
+    const searches = recentSearchesByOwner();
+    delete searches[owner];
+    storage.set('recentSearchesByOwner', searches);
     const hiddenNotifications = emailKeyedStore('hiddenNotifications');
     delete hiddenNotifications[owner];
     storage.set('hiddenNotifications', hiddenNotifications);
@@ -2014,7 +2404,8 @@
       if (String(key).trim().toLowerCase() === normalized
           || (id && accounts[key]?.id === id)) delete accounts[key];
     });
-    storage.set('accounts', accounts);
+    // 남은 다른 회원의 계정도 원본 그대로 재저장하지 않습니다.
+    storage.set('accounts', normalizeLocalAccounts(accounts));
     const byOwner = personalByOwner();
     delete byOwner[memberOwnerKey(normalized)];
     storage.set('personalByOwner', byOwner);
@@ -2022,19 +2413,31 @@
       const all = storage.get(storeKey, {});
       if (all && typeof all === 'object' && !Array.isArray(all)) {
         delete all[key];
-        storage.set(storeKey, all);
+        // 남은 다른 회원의 마이그레이션 기록도 원본 그대로 재저장하지
+        // 않고 정식 형태(UUID 키·완료 시각)만 남깁니다.
+        storage.set(storeKey, storeKey === 'dbMigrated'
+          ? normalizeDbMigratedRecords(all) : all);
       }
     };
-    dropKey('wallets', memberOwnerKey(normalized));
-    dropKey('wallets', normalized); // 예전 원문 키도 함께
-    dropKey('tastes', memberOwnerKey(normalized));
-    dropKey('tastes', normalized);
-    dropKey('recentSearchesByOwner', memberOwnerKey(normalized));
-    dropKey('recentSearchesByOwner', `member:${normalized}`); // 예전 원문 키도 함께
-    dropKey('hiddenNotifications', memberOwnerKey(normalized));
-    dropKey('hiddenNotifications', normalized);
-    dropKey('loginFails', memberOwnerKey(normalized));
-    dropKey('loginFails', normalized);
+    // 남은 다른 회원의 지갑·취향도 원본 그대로 재저장하지 않고
+    // 정규화한 형태로만 남깁니다(emailKeyedStore가 전체를 정리합니다).
+    const allWallets = emailKeyedStore('wallets');
+    delete allWallets[memberOwnerKey(normalized)];
+    storage.set('wallets', allWallets);
+    const allTastes = emailKeyedStore('tastes');
+    delete allTastes[memberOwnerKey(normalized)];
+    storage.set('tastes', allTastes);
+    // 남은 다른 회원의 최근 검색어·숨긴 알림·로그인 실패 기록도
+    // 원본 그대로 재저장하지 않고 전체를 정리한 형태로만 남깁니다.
+    const allSearches = recentSearchesByOwner();
+    delete allSearches[memberOwnerKey(normalized)];
+    storage.set('recentSearchesByOwner', allSearches);
+    const allHidden = emailKeyedStore('hiddenNotifications');
+    delete allHidden[memberOwnerKey(normalized)];
+    storage.set('hiddenNotifications', allHidden);
+    const allLoginFails = emailKeyedStore('loginFails');
+    delete allLoginFails[memberOwnerKey(normalized)];
+    storage.set('loginFails', allLoginFails);
     // 오디션 맞춤 조건(성별·나이대·지역·키워드)도 이메일별로 저장되므로
     // 탈퇴 시 함께 지웁니다. 저장 키의 대소문자가 다를 수 있어 모두 대조합니다.
     const auditionFilters = emailKeyedStore('auditionMatchFilters');
@@ -2339,6 +2742,25 @@
       reviewRewardDay: /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : '',
       reviewRewardCount: intIn(w.reviewRewardCount, 0, 5)
     };
+  }
+  // 지갑 저장소 전체 정규화: 정식 해시 키가 아닌 소유자·껍데기·
+  // 아무 기록도 없는 빈 지갑은 버리고, 나머지는 정식 칸만 남깁니다.
+  function normalizeLocalWallets(raw) {
+    const source = (raw && typeof raw === 'object' && !Array.isArray(raw))
+      ? raw : {};
+    const out = {};
+    Object.entries(source).forEach(([owner, value]) => {
+      if (!isMemberOwnerKey(owner)
+          || !value || typeof value !== 'object' || Array.isArray(value))
+        return;
+      const clean = normalizeWallet(value);
+      if (!clean.points && !clean.coupons.length
+          && !clean.rewardedReservations.length && !clean.reviewMilestones
+          && !clean.rewardedReviewShows.length && !clean.reviewRewardDay
+          && !clean.reviewRewardCount) return;
+      out[owner] = clean;
+    });
+    return out;
   }
   function getWallet(email = getUser()?.email) {
     storage.remove('points'); storage.remove('coupons'); // 과거 가입 지급분으로 보이는 전역 값 정리
@@ -3540,8 +3962,8 @@
           <select class="field" id="bookingQty">${[1,2,3,4,5,6,7,8,9,10]
             .map(n => `<option value="${n}">${n}명</option>`).join('')}</select></label>
         ${bank && unitPrice ? `<label class="form-field"><span>입금자명 <em class="req">*</em></span>
-          <input class="field" id="bookingDepositor" type="text" maxlength="30"
-            placeholder="입금할 때 쓸 이름"></label>` : ''}
+          <input class="field" id="bookingDepositor" type="text" autocomplete="name" maxlength="30"
+            placeholder="입금할 때 쓸 이름" spellcheck="false"></label>` : ''}
       </div>
       <div class="donation-summary" aria-label="예매 금액">
         <div><span>1매 가격</span><strong>${unitPrice ? money(unitPrice) : '무료'}</strong></div>
@@ -3747,6 +4169,53 @@
       marketingConsent:!!a.marketingConsent, createdAt:a.createdAt || ''};
   };
   const validEmail = email => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '').trim());
+  // 로컬 계정 저장소는 한 건씩만 정규화해 읽고 원본은 그대로 뒀습니다.
+  // 생년월일·전화번호·비밀번호 해시가 실린 저장소라, 가져오기·조작된
+  // 값의 임의 항목(다른 비밀값 등)과 초대형 값이 다른 회원의 항목까지
+  // 포함해 localStorage와 관리자 내보내기 파일에 무기한 남았고, 가입·
+  // 로그인·관리자 동기화 같은 저장 경로에서는 남은 항목이 원본 그대로
+  // 재저장됐습니다. 저장소 전체를 정식 칸만 남긴 형태로 바꿔 다시
+  // 저장합니다(normalizeLocalAccounts). 키는 소문자 이메일로 통일하고
+  // 이메일 형태가 아닌 키·껍데기 항목은 버리며, 대소문자만 다른 중복은
+  // 해시·id가 있는 쪽을 남깁니다. 구버전 평문 비밀번호는 해시가 없을
+  // 때만(로그인·시작 시 해시 교체 경로가 쓸 수 있게) 512자까지
+  // 유지하고, 해시가 있으면 평문은 지웁니다. 정상 계정은 그대로
+  // 유지됩니다.
+  function normalizeLocalAccounts(raw) {
+    const source = (raw && typeof raw === 'object' && !Array.isArray(raw))
+      ? raw : {};
+    const score = a => (a.passwordHash ? 2 : 0) + (a.id ? 1 : 0)
+      + (a.password ? 1 : 0);
+    const out = {};
+    Object.entries(source).forEach(([key, value]) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+      const email = String(value.email || key || '').trim().toLowerCase()
+        .slice(0, 254);
+      if (!validEmail(email)) return;
+      const clean = normalizeAccount({...value, email});
+      if (!clean.passwordHash && typeof value.password === 'string'
+          && value.password && value.password.length <= 512)
+        clean.password = value.password;
+      const prev = out[email];
+      if (!prev || score(clean) > score(prev)) out[email] = clean;
+    });
+    const keys = Object.keys(out);
+    if (keys.length <= 10000) return out;
+    // 조작된 값으로 항목 수가 부풀면 해시·id가 있는 계정을 우선 남깁니다.
+    const keep = new Set(keys.map((k, i) => [k, i])
+      .sort((x, y) => score(out[y[0]]) - score(out[x[0]]) || x[1] - y[1])
+      .slice(0, 10000).map(([k]) => k));
+    const capped = {};
+    keys.forEach(k => { if (keep.has(k)) capped[k] = out[k]; });
+    return capped;
+  }
+  function migrateLocalAccounts() {
+    const raw = storage.get('accounts', null);
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return;
+    const clean = normalizeLocalAccounts(raw);
+    if (JSON.stringify(raw) !== JSON.stringify(clean))
+      storage.set('accounts', clean);
+  }
   const passwordError = pw => {
     if (!pw) return '비밀번호를 입력해주세요.';
     // 상한이 없으면 붙여넣은 초대형 문자열이 서버 전송·로컬 해싱까지
@@ -3894,7 +4363,7 @@
       if (!current) continue;
       latest[email] = {...normalizeAccount(current),
         passwordHash: current.passwordHash || passwordHash};
-      storage.set('accounts', latest);
+      storage.set('accounts', normalizeLocalAccounts(latest));
     }
   }
   const formatPhone = value => {
@@ -4068,7 +4537,7 @@
         ? (claim.rejectReason || '') : '',
       memberType: claim && account.memberType === 'general' ? 'actor' : account.memberType};
     accounts[email] = next;
-    storage.set('accounts', accounts);
+    storage.set('accounts', normalizeLocalAccounts(accounts));
     const user = getUser();
     if (user && user.email && user.email.toLowerCase() === email.toLowerCase()) {
       setUser(sessionFromAccount(next), autoLoginEnabled());
@@ -4482,6 +4951,21 @@
       out.updatedAt = raw.updatedAt.slice(0, 40);
     return out;
   }
+  // 취향 저장소 전체 정규화: 정식 해시 키가 아닌 소유자·껍데기·
+  // 선택도 온보딩 완료 표시도 없는 빈 취향은 버립니다.
+  function normalizeLocalTastes(raw) {
+    const source = (raw && typeof raw === 'object' && !Array.isArray(raw))
+      ? raw : {};
+    const out = {};
+    Object.entries(source).forEach(([owner, value]) => {
+      if (!isMemberOwnerKey(owner)) return;
+      const clean = normalizeTaste(value);
+      if (!clean || (!clean.works.length && !clean.genres.length
+          && !clean.actors.length && !clean.onboarded)) return;
+      out[owner] = clean;
+    });
+    return out;
+  }
   const getTaste = (email = getUser()?.email) =>
     email ? normalizeTaste(tastesAll()[memberOwnerKey(email)]) : null;
   function saveTaste(taste, email = getUser()?.email) {
@@ -4781,11 +5265,11 @@
       <h3 class="taste-step">좋아하는 장르</h3>
       <div class="chips taste-genre-chips">${DATA.genres.map(g => `<button type="button" class="chip ${picked.genres.has(g.id) ? 'active' : ''}" data-taste-genre="${esc(g.id)}" aria-pressed="${picked.genres.has(g.id)}">${esc(g.name)}</button>`).join('')}</div>
       <h3 class="taste-step">좋아하는 작품 <span id="tasteWorkCount"></span></h3>
-      <input class="field taste-actor-search" id="tasteWorkSearch" type="search" maxlength="100" placeholder="작품 이름 검색" autocomplete="off">
+      <input class="field taste-actor-search" id="tasteWorkSearch" type="search" maxlength="100" placeholder="작품 이름 검색" autocomplete="off" enterkeyhint="search" autocapitalize="off" spellcheck="false">
       <div class="taste-work-grid" id="tasteWorkGrid"></div>
       <button class="btn btn-ghost taste-work-more" type="button" id="tasteWorkMore" hidden></button>
       <h3 class="taste-step">좋아하는 배우</h3>
-      <input class="field taste-actor-search" id="tasteActorSearch" type="search" maxlength="100" placeholder="배우 이름 검색" autocomplete="off">
+      <input class="field taste-actor-search" id="tasteActorSearch" type="search" maxlength="100" placeholder="배우 이름 검색" autocomplete="off" enterkeyhint="search" autocapitalize="off" spellcheck="false">
       <div class="taste-actor-grid" id="tasteActorGrid">${actorPickHTML(popularActors)}</div>
     </div>
     <div class="taste-actions">
@@ -5201,8 +5685,11 @@
     try {
       const pendingChat = normalizeOpenChatRecord(
         {id:senderId, name:name || chatSenderName(senderId)});
+      // 정식 기록을 만들 수 없으면 이전 상대 기록이 남아 엉뚱한
+      // 채팅이 열리지 않게 지웁니다.
       if (pendingChat) sessionStorage.setItem('sceneup:openChat',
         JSON.stringify(pendingChat));
+      else sessionStorage.removeItem('sceneup:openChat');
     } catch {}
     location.href = 'mypage.html#friendsPanel';
   }
@@ -5234,7 +5721,8 @@
         initialized:false, timer, inFlight:false, names:new Map(), nameTriedAt:new Map()};
     }
     if (unreadChatState.inFlight) return false;
-    unreadChatState.inFlight = true;
+    const chatState = unreadChatState;
+    chatState.inFlight = true;
     try {
       let openSender = null;
       try {
@@ -5258,6 +5746,10 @@
       unreadChatState.knownIds = new Set(items.map(m => m.id));
       unreadChatState.initialized = true;
       await resolveChatSenderNames(items, uid);
+      // 이름 조회 사이에 로그아웃·계정 전환이 있었으면 이전 계정의
+      // 메시지 미리보기 배너·패널을 다음 계정 화면에 띄우지 않습니다.
+      if (unreadChatState !== chatState || unreadChatState.for !== uid
+          || dbUserId() !== uid) return false;
       updateNotificationBadge();
       const panel = $('#notifPanel');
       if (panel && !panel.hidden) renderNotificationPanel();
@@ -5273,7 +5765,7 @@
       }
       return true;
     } catch { return false; }
-    finally { unreadChatState.inFlight = false; }
+    finally { chatState.inFlight = false; }
   }
   function startUnreadChatWatch() {
     if (unreadChatState.timer) return;
@@ -5301,6 +5793,18 @@
     storage.set('notifications', normalizeLocalNotifications(list, id));
     updateNotificationBadge();
     if (dbLoggedIn() && isDbId(id)) dbPush(DB.markNotificationRead(id));
+  }
+  // 배너를 예약한 계정과 띄우는 시점의 계정이 같을 때만 보여줍니다.
+  // 예약 뒤 700ms 안에 로그아웃·계정 전환이 있으면 clearAccountCaches가
+  // 이미 떠 있는 배너는 지우지만, 예약된 타이머가 이전 계정의 알림
+  // 제목·본문을 다음 계정 화면에 다시 띄울 수 있었습니다.
+  function scheduleNotificationBanner(n) {
+    const forEmail = String(getUser()?.email || '').trim().toLowerCase();
+    if (!forEmail) return;
+    setTimeout(() => {
+      const nowEmail = String(getUser()?.email || '').trim().toLowerCase();
+      if (nowEmail && nowEmail === forEmail) showNotificationBanner(n);
+    }, 700);
   }
   function showNotificationBanner(n) {
     document.querySelector('.notif-banner')?.remove();
@@ -5380,15 +5884,14 @@
     startUnreadChatWatch();
     refreshUnreadChatMessages({announce:false});
     const unread = myNotifications().filter(n => !isNotificationRead(n));
+    // 보여줄 알림이 없어도 목록은 읽어 정식 형태로 정리합니다.
+    const shown = readShownNotificationBannerIds();
     if (!unread.length) return;
-    let shown = [];
-    try { shown = normalizeHiddenNotificationIds(
-      JSON.parse(sessionStorage.getItem('sceneup:notifBannerShown') || '[]')).slice(-500); } catch {}
     const next = unread.find(n => !shown.includes(n.id));
     if (!next) return;
     try { sessionStorage.setItem('sceneup:notifBannerShown',
       JSON.stringify(normalizeHiddenNotificationIds([...shown, next.id]).slice(-500))); } catch {}
-    setTimeout(() => showNotificationBanner(next), 700);
+    scheduleNotificationBanner(next);
   }
   // 회원가입 직후 환영 알림을 보장합니다.
   // 보통은 DB 가입 트리거가 만든 알림을 동기화해 보여주고, 동기화에서 빠졌으면
@@ -5399,15 +5902,13 @@
     if (welcome) {
       updateNotificationBadge();
       if (!isNotificationRead(welcome)) {
-        let shown = [];
-        try { shown = normalizeHiddenNotificationIds(
-          JSON.parse(sessionStorage.getItem('sceneup:notifBannerShown') || '[]')).slice(-500); } catch {}
+        const shown = readShownNotificationBannerIds();
         if (!shown.includes(welcome.id)) {
           try {
             sessionStorage.setItem('sceneup:notifBannerShown',
               JSON.stringify(normalizeHiddenNotificationIds([...shown, welcome.id]).slice(-500)));
           } catch {}
-          setTimeout(() => showNotificationBanner(welcome), 700);
+          scheduleNotificationBanner(welcome);
         }
       }
       return welcome;
@@ -5868,6 +6369,8 @@
     }
     return changed;
   }
+  // 계좌 칸(은행명·예금주·계좌번호)은 자동완성 기록과 향상된 맞춤법 검사가
+  // 입력 중인 금융 정보를 브라우저 기록·외부 검사 서비스에 남기지 않게 끕니다.
   function donationAccountFormHTML(actor) {
     const account = myDonationAccountFor(actor);
     return `<form method="post" class="donation-account-form" data-donation-account-form="${esc(actor.id)}">
@@ -5878,11 +6381,11 @@
       </div>
       <div class="donation-account-grid">
         <label class="form-field"><span>은행명</span>
-          <input class="field don-bank" type="text" maxlength="30" placeholder="예: 국민은행" value="${esc(account?.bankName || '')}" required></label>
+          <input class="field don-bank" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="예: 국민은행" value="${esc(account?.bankName || '')}" required></label>
         <label class="form-field"><span>계좌번호</span>
-          <input class="field don-number" type="password" inputmode="numeric" maxlength="30" autocomplete="off" placeholder="${account ? `등록됨${account.accountNumberLast4 ? ` · 끝자리 ${esc(account.accountNumberLast4)}` : ''} · 변경 시 새 계좌번호 입력` : '숫자와 - 만 입력'}" value="" ${account ? '' : 'required'}></label>
+          <input class="field don-number" type="password" inputmode="numeric" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${account ? `등록됨${account.accountNumberLast4 ? ` · 끝자리 ${esc(account.accountNumberLast4)}` : ''} · 변경 시 새 계좌번호 입력` : '숫자와 - 만 입력'}" value="" ${account ? '' : 'required'}></label>
         <label class="form-field"><span>예금주</span>
-          <input class="field don-holder" type="text" maxlength="30" placeholder="예: 홍길동" value="${esc(account?.accountHolder || '')}" required></label>
+          <input class="field don-holder" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="예: 홍길동" value="${esc(account?.accountHolder || '')}" required></label>
       </div>
       <label class="check-row donation-consent">
         <input class="don-consent" type="checkbox" ${account?.consentPublic ? 'checked' : ''}>
@@ -6149,7 +6652,7 @@
   function showSplashIntro() {
     if (page !== 'home') return;
     try {
-      if (sessionStorage.getItem('sceneup:introShown')) return;
+      if (readSessionFlag('sceneup:introShown')) return;
       sessionStorage.setItem('sceneup:introShown', '1');
     } catch {}
     const reduced = window.matchMedia
@@ -6363,7 +6866,7 @@
     </header>
     <div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="검색">
       <div class="search-box">
-        <div class="search-input-row"><span class="s-icon">⌕</span><input id="searchInput" type="search" maxlength="100" placeholder="공연, 배우, 장르를 검색해보세요" autocomplete="off"><button class="close-btn" data-close-overlay aria-label="검색 닫기">×</button></div>
+        <div class="search-input-row"><span class="s-icon">⌕</span><input id="searchInput" type="search" maxlength="100" placeholder="공연, 배우, 장르를 검색해보세요" autocomplete="off" enterkeyhint="search" autocapitalize="off" spellcheck="false"><button class="close-btn" data-close-overlay aria-label="검색 닫기">×</button></div>
         <div class="search-cols">
           <section><h3>최근 검색어</h3><div class="keyword-list" id="recentKeywords"></div></section>
           <section><h3>인기 검색어</h3><div class="keyword-list" id="popularKeywords"></div></section>
@@ -6378,10 +6881,10 @@
         <form method="post" class="auth-form" id="authForm" novalidate>
           <div class="auth-step" id="authLoginFields">
             <label class="form-field"><span>이메일</span>
-              <input class="field" id="authEmail" type="email" placeholder="you@example.com" maxlength="254" autocomplete="email">
+              <input class="field" id="authEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" maxlength="254" autocomplete="email">
               <small class="field-error" id="err-authEmail"></small></label>
             <label class="form-field"><span>비밀번호</span>
-              <input class="field" id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password">
+              <input class="field" id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password" autocapitalize="off" spellcheck="false">
               <small class="field-error" id="err-authPassword"></small></label>
             <label class="check-row auto-login-row"><input id="rememberMe" type="checkbox"> 자동로그인 <small class="check-hint">선택하지 않으면 다시 접속할 때 로그아웃됩니다.</small></label>
             <div class="forgot-password-row">
@@ -6395,8 +6898,8 @@
               <div class="signup-otp-entry" id="passwordResetEntry" hidden>
                 <label class="form-field"><span>인증번호 <em class="req">*</em></span>
                   <span class="signup-otp-row">
-                    <input class="field signup-otp-input" id="passwordResetCode" type="text" inputmode="numeric"
-                      autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000"
+                    <input class="field signup-otp-input" id="passwordResetCode" type="text" inputmode="numeric" enterkeyhint="done"
+                      autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" autocapitalize="off" spellcheck="false"
                       aria-label="비밀번호 재설정 인증번호 6자리" disabled>
                     <button class="btn btn-purple btn-small" type="button" id="passwordResetVerifyBtn" disabled>인증 확인</button>
                   </span>
@@ -6410,10 +6913,10 @@
               <p class="signup-otp-done" id="passwordResetDone" hidden>✓ 이메일 인증이 완료됐어요. 새 비밀번호를 입력해주세요.</p>
               <div class="auth-grid" id="passwordResetPasswordFields" hidden>
                 <label class="form-field"><span>새 비밀번호 <em class="req">*</em></span>
-                  <input class="field" id="passwordResetNewPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password" disabled>
+                  <input class="field" id="passwordResetNewPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password" autocapitalize="off" spellcheck="false" disabled>
                   <small class="field-error" id="err-passwordResetNewPassword"></small></label>
                 <label class="form-field"><span>새 비밀번호 확인 <em class="req">*</em></span>
-                  <input class="field" id="passwordResetNewPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password" disabled>
+                  <input class="field" id="passwordResetNewPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password" autocapitalize="off" spellcheck="false" disabled>
                   <small class="field-error" id="err-passwordResetNewPasswordConfirm"></small></label>
               </div>
               <div class="password-reset-back">
@@ -6434,21 +6937,21 @@
             </fieldset>
             <div class="auth-grid">
               <label class="form-field"><span>이름 <em class="req">*</em></span>
-                <input class="field" id="signupName" type="text" placeholder="실명을 입력하세요" autocomplete="name" maxlength="30">
+                <input class="field" id="signupName" type="text" placeholder="실명을 입력하세요" autocomplete="name" maxlength="30" spellcheck="false">
                 <small class="field-error" id="err-signupName"></small></label>
               <label class="form-field"><span>닉네임 <em class="req">*</em></span>
-                <input class="field" id="signupNickname" type="text" placeholder="씬업에서 사용할 이름" autocomplete="nickname" maxlength="20">
+                <input class="field" id="signupNickname" type="text" placeholder="씬업에서 사용할 이름" autocomplete="nickname" maxlength="20" spellcheck="false">
                 <small class="field-error" id="err-signupNickname"></small></label>
             </div>
             <label class="form-field"><span>이메일 <em class="req">*</em></span>
-              <input class="field" id="signupEmail" type="email" placeholder="you@example.com" maxlength="254" autocomplete="email">
+              <input class="field" id="signupEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" maxlength="254" autocomplete="email">
               <small class="field-error" id="err-signupEmail"></small></label>
             <div class="auth-grid" id="signupPasswordFields">
               <label class="form-field"><span>비밀번호 <em class="req">*</em></span>
-                <input class="field" id="signupPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password">
+                <input class="field" id="signupPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password" autocapitalize="off" spellcheck="false">
                 <small class="field-error" id="err-signupPassword"></small></label>
               <label class="form-field"><span>비밀번호 확인 <em class="req">*</em></span>
-                <input class="field" id="signupPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password">
+                <input class="field" id="signupPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password" autocapitalize="off" spellcheck="false">
                 <small class="field-error" id="err-signupPasswordConfirm"></small></label>
             </div>
           </div>
@@ -6459,22 +6962,22 @@
                 <span>제작사 회원이면 직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택할 수 있어요. 배우 모집 공고도 올릴 수 있고, 제작사 전용 페이지에서 배우들과 소통할 수 있어요. 소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 대학생은 소속을 대학교로 해서 가입해주세요.</span></div>
               <div class="auth-grid">
                 <label class="form-field"><span>제작사명 <em class="req">*</em></span>
-                  <input class="field" id="signupCompanyName" type="text" placeholder="예: 씬업컴퍼니" maxlength="60" autocomplete="organization">
+                  <input class="field" id="signupCompanyName" type="text" placeholder="예: 씬업컴퍼니" maxlength="60" autocomplete="organization" spellcheck="false">
                   <small class="field-error" id="err-signupCompanyName"></small></label>
                 <label class="form-field"><span>담당자 이름 <em class="req">*</em></span>
-                  <input class="field" id="signupCompanyContactName" type="text" placeholder="담당자 이름" maxlength="30" autocomplete="name">
+                  <input class="field" id="signupCompanyContactName" type="text" placeholder="담당자 이름" maxlength="30" autocomplete="name" spellcheck="false">
                   <small class="field-error" id="err-signupCompanyContactName"></small></label>
                 <label class="form-field"><span>담당자 연락처 <em class="req">*</em></span>
-                  <input class="field" id="signupCompanyPhone" type="tel" inputmode="tel" placeholder="010-1234-5678" maxlength="13" autocomplete="tel">
+                  <input class="field" id="signupCompanyPhone" type="tel" inputmode="tel" placeholder="010-1234-5678" maxlength="13" autocomplete="tel" spellcheck="false">
                   <small class="field-error" id="err-signupCompanyPhone"></small></label>
                 <label class="form-field"><span>제작사 이메일 <small class="optional">선택</small></span>
-                  <input class="field" id="signupCompanyEmail" type="email" placeholder="company@example.com" maxlength="80" autocomplete="email">
+                  <input class="field" id="signupCompanyEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="company@example.com" maxlength="80" autocomplete="email">
                   <small class="field-error" id="err-signupCompanyEmail"></small></label>
                 <label class="form-field"><span>웹사이트 <small class="optional">선택</small></span>
-                  <input class="field" id="signupCompanyWebsite" type="url" placeholder="https://example.com" maxlength="160" autocomplete="url">
+                  <input class="field" id="signupCompanyWebsite" type="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://example.com" maxlength="160" autocomplete="url">
                   <small class="field-error" id="err-signupCompanyWebsite"></small></label>
                 <label class="form-field"><span>제작사 소개 <small class="optional">선택</small></span>
-                  <input class="field" id="signupCompanyIntro" type="text" placeholder="어떤 공연을 만드는 제작사인가요?" maxlength="120">
+                  <input class="field" id="signupCompanyIntro" type="text" placeholder="어떤 공연을 만드는 제작사인가요?" maxlength="120" autocomplete="off" spellcheck="false">
                   <small class="field-error" id="err-signupCompanyIntro"></small></label>
               </div>
             </section>
@@ -6489,7 +6992,7 @@
                   <option value="male">남성</option><option value="other">기타</option>
                 </select><small class="field-error" id="err-signupGender"></small></label>
               <label class="form-field"><span>휴대폰 번호 <small class="optional">선택</small></span>
-                <input class="field" id="signupPhone" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="tel" maxlength="13">
+                <input class="field" id="signupPhone" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="tel" maxlength="13" spellcheck="false">
                 <small class="field-error" id="err-signupPhone"></small></label>
               <label class="form-field"><span>거주 지역 <small class="optional">선택</small></span>
                 <select class="field" id="signupRegion" autocomplete="address-level1">
@@ -7268,7 +7771,7 @@
       const accounts = storage.get('accounts', {});
       const account = accountFromProfile(profile, authUser, accounts[authUser.email] || options.fallback || {});
       accounts[account.email] = {...account, passwordHash: accounts[account.email]?.passwordHash || ''};
-      storage.set('accounts', accounts);
+      storage.set('accounts', normalizeLocalAccounts(accounts));
       const remember = options.remember ?? autoLoginEnabled();
       setUser(sessionFromAccount(account), remember);
       if (await refreshSuperAdminFlag() && account.role !== 'admin') {
@@ -7276,7 +7779,7 @@
         const latest = storage.get('accounts', {});
         if (latest[account.email]) {
           latest[account.email] = {...latest[account.email], role: 'admin'};
-          storage.set('accounts', latest);
+          storage.set('accounts', normalizeLocalAccounts(latest));
         }
         setUser(sessionFromAccount(account), remember);
       }
@@ -7598,8 +8101,8 @@
         메일이 안 보이면 스팸 메일함도 확인해주세요. 시간이 지나면 번호가 만료되니, 만료됐으면 새 번호를 받아주세요.</p>
       <form method="post" id="emailVerifyForm" novalidate>
         <label class="form-field email-otp-field"><span>인증번호</span>
-          <input class="field email-otp-input" id="emailVerifyCode" type="text" inputmode="numeric"
-            autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000"
+          <input class="field email-otp-input" id="emailVerifyCode" type="text" inputmode="numeric" enterkeyhint="done"
+            autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" autocapitalize="off" spellcheck="false"
             aria-label="이메일 인증번호 6자리">
           <small class="field-error" id="err-emailVerifyCode"></small></label>
         <p class="form-error" id="emailVerifyError" role="alert"></p>
@@ -7808,7 +8311,7 @@
           $('#signupNickname')?.focus();
           return;
         }
-        const prevAutoLogin = storage.get('autoLogin', null);
+        const prevAutoLogin = readLocalAutoLoginFlag();
         applyAutoLoginChoice(false);
         setBusy(true);
         const result = await DB.signUp(step1.email, step1.password, {
@@ -7908,7 +8411,8 @@
         termsAgreedAt:now, privacyAgreedAt:now, guardianConsent:step2.guardianConsent,
         createdAt:now
       });
-      accounts[step1.email] = account; storage.set('accounts', accounts);
+      accounts[step1.email] = account;
+      storage.set('accounts', normalizeLocalAccounts(accounts));
       initializeNewMemberRecords(step1.email);
       setUser(sessionFromAccount(account), false);
       closeOverlays(); refreshDynamic();
@@ -7971,7 +8475,7 @@
       return;
     }
     if (dbAvailable()) {
-      const prevAutoLogin = storage.get('autoLogin', null);
+      const prevAutoLogin = readLocalAutoLoginFlag();
       applyAutoLoginChoice($('#rememberMe').checked);
       setBusy(true);
       const result = await DB.signIn(email, password);
@@ -8025,12 +8529,12 @@
       accounts[email] = normalizeAccount({name, nickname:name, email,
         passwordHash: await hashLocalPassword(password),
         role:'member', createdAt:new Date().toISOString()});
-      storage.set('accounts',accounts);
+      storage.set('accounts', normalizeLocalAccounts(accounts));
       initializeNewMemberRecords(email);
     } else if (account.password && !account.passwordHash) {
       accounts[email] = {...normalizeAccount(account),
         passwordHash: await hashLocalPassword(password)};
-      storage.set('accounts',accounts);
+      storage.set('accounts', normalizeLocalAccounts(accounts));
     }
     setUser(sessionFromAccount(accounts[email]), $('#rememberMe').checked);
     toast(`${withHonorific(name)}, 로그인되었습니다.`);
@@ -8062,7 +8566,55 @@
           delete accounts[key]; changed = true;
         }
       });
-      if (changed) storage.set('accounts', accounts);
+      if (changed) storage.set('accounts', normalizeLocalAccounts(accounts));
+    } catch {}
+  }
+  // 비밀번호 칸은 계좌번호 입력(후원·예매 계좌)도 같은 type을 씁니다.
+  // 페이지를 떠날 때 비워 두지 않으면 뒤로가기 캐시(bfcache)나 브라우저
+  // 세션 복원이 입력값을 그대로 되살려, 같은 기기의 다음 사람이
+  // 비밀번호·계좌번호가 채워진 화면을 볼 수 있습니다. 인증번호 칸
+  // (이메일 인증·비밀번호 재설정)은 type="text"라 이 보호에서 빠져
+  // 있었는데, 유효 시간 안에 복원되면 다음 사람이 그 번호로 인증이나
+  // 비밀번호 재설정을 마저 끝낼 수 있어 함께 비웁니다. 파일 선택 칸
+  // (프로필 사진·배우 사진·포스터·실물 티켓 사진·관리자 데이터
+  // 가져오기)도 같은 복원에서 고른 파일이 그대로 살아나, 파일 이름이
+  // 보이고 다음 사람이 이전 사람의 사진이나 가져오기 파일을 자기
+  // 계정으로 제출할 수 있어 함께 비웁니다. 1대1·그룹 채팅 초안과
+  // AI 질문도 사적인 글이라 복원되면 다음 사람이 읽거나 그대로
+  // 보낼 수 있고, 친구 추가·관리자 권한 부여 이메일 칸은 상대
+  // 주소가 남거나 엉뚱한 계정에 권한을 주는 실수로 이어질 수 있어
+  // 함께 비웁니다. 전화번호 칸과 은행명·예금주 칸(후원·예매 계좌),
+  // 문의 연락처·내용, 신고 상세 내용도 같은 복원에서 그대로 살아나
+  // 다음 사람이 개인 연락처와 계좌 명의, 사적인 문의·신고 글을 읽을
+  // 수 있어 함께 비웁니다. 생년월일(숨은 입력과 연·월·일 선택 칸)과
+  // 실명·담당자명 칸도 같은 복원에서 그대로 살아나, 가입·계정 수정·
+  // 배우 신청·문의 화면에서 다음 사람이 앞사람의 생년월일과 실명을
+  // 읽을 수 있어 함께 비웁니다. 문의 제목(내용·연락처는 이미 비움)과
+  // 관리자 반려 사유 초안(배우·공연·제작사·본인 확인), 알림 제목·내용
+  // 초안도 같은 복원에서 그대로 살아나, 다음 사람이 앞사람의 사적인
+  // 문의 제목과 신청자에 대한 반려 판단을 읽거나 알림 초안을 그대로
+  // 보낼 수 있어 함께 비웁니다. 이 칸들은 모두 빈 값이면 제출·반려·
+  // 발송이 막혀, 비워진 채 저장돼 기존 값이 조용히 지워지지 않습니다.
+  // 관람 날짜 선택 칸은 autocomplete이
+  // off라 닿지 않고, 닉네임 같은 공개 이름도 그대로 둡니다. 공개
+  // 글·댓글 같은 나머지 작성 중이던 글과 미리보기는 폼 상태로
+  // 그대로 둡니다.
+  function clearPasswordInputs() {
+    try {
+      document.querySelectorAll(
+        'input[type="password"], input[autocomplete="one-time-code"], '
+        + 'input[type="file"], #chatInput, #groupChatInput, #aiInput, '
+        + '#friendEmailInput, #adminGrantEmail, input[type="tel"], '
+        + '.don-bank, .don-holder, #upBookingBank, #upBookingHolder, '
+        + '#inqContact, #inqBody, #communityReportDetail, '
+        + 'input[autocomplete="bday"], select[autocomplete^="bday-"], '
+        + 'input[autocomplete="name"], #inqTitle, [data-reject-reason], '
+        + '[data-show-reject-reason], [data-producer-reject-reason], '
+        + '[data-claim-reject-reason], #notifTitle, #notifBody, '
+        + '[data-inquiry-answer], #signupEmail, #signupCompanyEmail, '
+        + '#upContactEmail, #signupGender, #signupRegion, '
+        + '#accountGender, #accountRegion')
+        .forEach(el => { el.value = ''; });
     } catch {}
   }
   function clearAccountCaches() {
@@ -8105,7 +8657,18 @@
       if (notifPanel) { notifPanel.innerHTML = ''; notifPanel.hidden = true; notifPanel.classList.remove('open'); }
       expandedNotificationId = '';
       lastNotificationPanelHTML = '';
-      document.querySelectorAll('input[type="password"]').forEach(el => { el.value = ''; });
+      clearPasswordInputs();
+      // 실물 티켓 사진 미리보기는 blob 주소로 원본을 들고 있습니다.
+      // 화면만 다시 그리면 주소가 회수되지 않아 사진 원문이 페이지가
+      // 닫힐 때까지 메모리에 남으므로, 계정이 바뀔 때 함께 회수합니다.
+      const ticketPreview = document.querySelector('#ticketPhotoPreview');
+      if (ticketPreview) {
+        if (ticketPreview.dataset.objectUrl)
+          URL.revokeObjectURL(ticketPreview.dataset.objectUrl);
+        delete ticketPreview.dataset.objectUrl;
+        ticketPreview.removeAttribute('src');
+        ticketPreview.hidden = true;
+      }
       const registerForm = document.querySelector('#registerForm');
       if (registerForm) {
         registerForm.reset();
@@ -8269,11 +8832,15 @@
   let renderedForHash = null;
   const markRenderedIdentity = email => { renderedForHash = renderedIdentityHash(email); };
   function setUser(user, remember) {
-    if (getUser()?.email !== user?.email) clearAccountCaches();
-    markRenderedIdentity(user?.email);
+    // 저장 경로에서도 정식 칸만 남깁니다. 이메일이 정식 형태가
+    // 아니면 로그인 기록으로 저장하지 않습니다.
+    const clean = normalizeLocalUserSession(user);
+    if (!clean) return;
+    if (getUser()?.email !== clean.email) clearAccountCaches();
+    markRenderedIdentity(clean.email);
     applyAutoLoginChoice(remember);
-    if (remember) { storage.set('user', user); try{sessionStorage.removeItem('sceneup:user');}catch{} }
-    else { storage.remove('user'); try{sessionStorage.setItem('sceneup:user', JSON.stringify(user));}catch{} }
+    if (remember) { storage.set('user', clean); try{sessionStorage.removeItem('sceneup:user');}catch{} }
+    else { storage.remove('user'); try{sessionStorage.setItem('sceneup:user', JSON.stringify(clean));}catch{} }
   }
   function logout() {
     resetAuthForm();
@@ -8502,7 +9069,7 @@
     const slides = [popularItems[popularItems.length - 1], ...popularItems, popularItems[0]];
     $('#popularKeywords').innerHTML = `<div class="popular-slider" aria-label="인기 검색어 슬라이드">
       <div class="popular-track" id="popularKeywordTrack" style="transform:translateX(-100%)">${slides.map((item, i) =>
-        `<button type="button" class="popular-slide" data-keyword="${esc(item.keyword)}" ${i === 0 || i === slides.length - 1 ? 'aria-hidden="true" tabindex="-1"' : ''}><span class="popular-rank">${item.rank}</span><span class="popular-keyword">${esc(item.keyword)}</span></button>`).join('')}
+        `<button type="button" class="popular-slide" data-keyword="${esc(item.keyword)}" ${i === 1 ? '' : 'aria-hidden="true" tabindex="-1"'}><span class="popular-rank">${item.rank}</span><span class="popular-keyword">${esc(item.keyword)}</span></button>`).join('')}
       </div>
       <span class="popular-slider-controls">
         <button type="button" id="popularPrevBtn" aria-label="이전 인기 검색어">‹</button>
@@ -8528,9 +9095,25 @@
     // 1위에서 시작해 인덱스를 늘리면 트랙이 왼쪽으로 움직이며 다음 순위가 들어옵니다.
     popularKeywordIndex = 1;
     let snapTimer = null;
+    // 보이는 슬라이드 하나만 키보드 탭과 화면 읽기 도구에 닿게 합니다.
+    // 나머지는 overflow에 가려 있어도 버튼이라, 그대로 두면 검색창에서
+    // 탭을 누를 때마다 보이지 않는 인기 검색어를 차례로 지나야 합니다.
+    // 복제 슬라이드(양 끝)에 닿은 순간에는 실제 같은 순위 슬라이드를
+    // 보이는 것으로 셉니다.
+    const slideEls = $$('.popular-slide', track);
     const place = (index, animate) => {
       track.style.transition = animate ? 'transform .55s cubic-bezier(.22,1,.36,1)' : 'none';
       track.style.transform = `translate3d(-${index * 100}%,0,0)`;
+      const visible = ((index - 1) % count + count) % count + 1;
+      slideEls.forEach((slide, i) => {
+        if (i === visible) {
+          slide.removeAttribute('aria-hidden');
+          slide.removeAttribute('tabindex');
+        } else {
+          slide.setAttribute('aria-hidden', 'true');
+          slide.setAttribute('tabindex', '-1');
+        }
+      });
     };
     place(popularKeywordIndex, false);
     const go = next => {
@@ -8596,7 +9179,12 @@
       && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
     popularKeywordTimer = setInterval(() => {
-      if (!paused && $('#searchOverlay')?.classList.contains('open')) step(1);
+      // 검색 창을 열어 둔 채 다른 탭으로 옮기면 보이지도 않는
+      // 슬라이드가 계속 넘어가, 돌아왔을 때 순위가 엉뚱한
+      // 자리에서 시작합니다. 히어로 자동 전환과 같이 숨은
+      // 탭에서는 멈추고, 돌아오면 그 자리에서 이어갑니다.
+      if (!paused && !document.hidden
+        && $('#searchOverlay')?.classList.contains('open')) step(1);
     }, 2200);
   }
   // 검색용 합본 문자열은 작품·배우마다 한 번만 만들어 둡니다.
@@ -8829,10 +9417,8 @@
   // 새로고침으로 우회되지 않게 sessionStorage에 마지막 등록을 남깁니다.
   const COMMENT_COOLDOWN_MS = 10000;
   const COMMENT_DUPLICATE_MS = 60000;
-  const commentGuard = () => {
-    try { return JSON.parse(sessionStorage.getItem('sceneup:commentGuard') || 'null'); }
-    catch { return null; }
-  };
+  const commentGuard = () => readSessionGuardRecord(
+    'sceneup:commentGuard', COMMENT_DUPLICATE_MS, 'bodyHash', 'body');
   // 후기·문의 도배 방지(댓글 가드와 같은 방식): 연속 등록 쿨다운 + 같은 내용 중복 차단.
   // 새로고침으로 우회되지 않게 sessionStorage에 마지막 등록을 남깁니다.
   // 반환값이 있으면 그 문구를 보여주고 등록을 막습니다.
@@ -8851,21 +9437,19 @@
     return `${(h2 >>> 0).toString(16)}-${(h1 >>> 0).toString(16)}-${str.length}`;
   }
   function submitGuardBlock(key, cooldownMs, duplicateMs, fingerprint, label) {
-    let guard = null;
-    try { guard = JSON.parse(sessionStorage.getItem(`sceneup:${key}Guard`) || 'null'); } catch {}
-    if (!guard || typeof guard !== 'object' || Array.isArray(guard)) return '';
+    // 읽을 때 정식 형태로 다시 저장합니다: 옛 원문 지문은 해시로
+    // 바뀌어 중복 차단은 유지되고 원문·임의 항목은 남지 않습니다.
+    const guard = readSessionGuardRecord(
+      `sceneup:${key}Guard`, duplicateMs, 'fingerprintHash', 'fingerprint');
+    if (!guard) return '';
     const elapsed = guardElapsedMs(guard.at, duplicateMs);
     if (elapsed === null) return '';
     if (elapsed < cooldownMs) {
       return `${label}은(는) ${Math.ceil((cooldownMs - elapsed) / 1000)}초 뒤에 다시 남길 수 있어요.`;
     }
-    // 옛 버전이 남긴 원문 지문도 한 번은 비교해 중복 차단을 유지합니다.
-    if (((typeof guard.fingerprintHash === 'string'
-          && guard.fingerprintHash.length <= 100
-          && guard.fingerprintHash === guardFingerprintHash(fingerprint))
-        || (typeof guard.fingerprint === 'string'
-          && guard.fingerprint.length <= 10000
-          && guard.fingerprint === fingerprint)) && elapsed < duplicateMs) {
+    if (guard.fingerprintHash
+        && guard.fingerprintHash === guardFingerprintHash(fingerprint)
+        && elapsed < duplicateMs) {
       return `같은 ${label}을(를) 연달아 남길 수 없어요.`;
     }
     return '';
@@ -9101,7 +9685,7 @@
       <p class="panel-note comments-note" data-comments-note hidden>서버 댓글을 불러오지 못해 이 브라우저에 저장된 댓글만 보여요. 댓글 테이블이 준비되면 모두에게 공개됩니다.</p>
       ${user ? `<form method="post" class="comment-form" data-comment-form>
         <label class="sr-only" for="commentInput">댓글 내용</label>
-        <textarea class="field comment-input" id="commentInput" rows="3" maxlength="${COMMENT_MAX}"
+        <textarea class="field comment-input" id="commentInput" rows="3" maxlength="${COMMENT_MAX}" autocomplete="off" spellcheck="false"
           placeholder="이 작품에 대한 생각을 남겨보세요 (최대 ${COMMENT_MAX}자)"></textarea>
         <div class="comment-form-row">
           <span class="comment-count" data-comment-count>0 / ${COMMENT_MAX}</span>
@@ -9154,7 +9738,7 @@
         return;
       }
       if (guardElapsed !== null
-          && (guard.bodyHash === guardFingerprintHash(body) || guard.body === body)
+          && guard.bodyHash === guardFingerprintHash(body)
           && guardElapsed < COMMENT_DUPLICATE_MS) {
         toast('같은 댓글을 연달아 남길 수 없어요.');
         return;
@@ -10425,9 +11009,9 @@
             <input type="color" name="accent" value="${esc(style.accent)}"></label>
         </fieldset>
         <label class="actor-customize-field">한줄 소개 강조
-          <input class="field" name="headline" maxlength="80" value="${esc(style.headline)}" placeholder="예: 무대 위에서 가장 빛나는 순간을 만듭니다"></label>
+          <input class="field" name="headline" maxlength="80" value="${esc(style.headline)}" placeholder="예: 무대 위에서 가장 빛나는 순간을 만듭니다" autocomplete="off" spellcheck="false"></label>
         <label class="actor-customize-field">배경 이미지 주소 (비우면 테마 그라디언트)
-          <input class="field" name="backgroundImage" inputmode="url" maxlength="2048" value="${esc(/^https:/.test(style.backgroundImage) ? style.backgroundImage : '')}" placeholder="https://…"></label>
+          <input class="field" name="backgroundImage" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" value="${esc(/^https:/.test(style.backgroundImage) ? style.backgroundImage : '')}" placeholder="https://…"></label>
         <div class="actor-customize-field"><span>사진 갤러리 (최대 8장)</span>
           <div class="actor-customize-gallery" data-customize-gallery></div>
           <label class="btn btn-ghost actor-customize-upload">＋ 사진 추가
@@ -10435,16 +11019,16 @@
         </div>
         <div class="actor-customize-grid">
           <label class="actor-customize-field">인스타그램
-            <input class="field" name="snsInstagram" maxlength="300" value="${esc(style.sns.instagram || '')}" placeholder="@아이디 또는 주소"></label>
+            <input class="field" name="snsInstagram" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" value="${esc(style.sns.instagram || '')}" placeholder="@아이디 또는 주소"></label>
           <label class="actor-customize-field">유튜브
-            <input class="field" name="snsYoutube" inputmode="url" maxlength="2048" value="${esc(style.sns.youtube || '')}" placeholder="https://youtube.com/@…"></label>
+            <input class="field" name="snsYoutube" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" value="${esc(style.sns.youtube || '')}" placeholder="https://youtube.com/@…"></label>
           <label class="actor-customize-field">틱톡
-            <input class="field" name="snsTiktok" inputmode="url" maxlength="2048" value="${esc(style.sns.tiktok || '')}" placeholder="https://tiktok.com/@…"></label>
+            <input class="field" name="snsTiktok" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" value="${esc(style.sns.tiktok || '')}" placeholder="https://tiktok.com/@…"></label>
           <label class="actor-customize-field">웹사이트
-            <input class="field" name="snsWebsite" inputmode="url" maxlength="2048" value="${esc(style.sns.website || '')}" placeholder="https://…"></label>
+            <input class="field" name="snsWebsite" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" value="${esc(style.sns.website || '')}" placeholder="https://…"></label>
         </div>
         <label class="actor-customize-field">대표 영상 링크 (유튜브면 페이지에서 바로 재생)
-          <input class="field" name="videoUrl" inputmode="url" maxlength="2048" value="${esc(style.videoUrl)}" placeholder="https://youtube.com/watch?v=…"></label>
+          <input class="field" name="videoUrl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" value="${esc(style.videoUrl)}" placeholder="https://youtube.com/watch?v=…"></label>
         <div class="actor-customize-actions">
           <button type="submit" class="btn btn-purple" data-customize-save>꾸미기 저장</button>
           <button type="button" class="btn btn-ghost" data-customize-reset>기본으로 되돌리기</button>
@@ -11929,9 +12513,9 @@
     const addWorkRow = (year='', title='', part='') => {
       const row = document.createElement('div');
       row.className = 'work-row';
-      row.innerHTML = `<input class="field work-year" type="number" min="1900" max="2100" placeholder="연도" value="${esc(year)}" aria-label="작품 연도">
-        <input class="field work-title" type="text" placeholder="작품명" maxlength="60" value="${esc(title)}" aria-label="작품명">
-        <input class="field work-part" type="text" placeholder="배역" maxlength="40" value="${esc(part)}" aria-label="배역">
+      row.innerHTML = `<input class="field work-year" type="number" inputmode="numeric" enterkeyhint="done" min="1900" max="2100" placeholder="연도" value="${esc(year)}" aria-label="작품 연도" autocomplete="off" spellcheck="false">
+        <input class="field work-title" type="text" placeholder="작품명" maxlength="60" value="${esc(title)}" aria-label="작품명" autocomplete="off" spellcheck="false">
+        <input class="field work-part" type="text" placeholder="배역" maxlength="40" value="${esc(part)}" aria-label="배역" autocomplete="off" spellcheck="false">
         <button class="btn btn-ghost btn-small work-remove" type="button" aria-label="작품 줄 삭제">삭제</button>`;
       row.querySelector('.work-remove').addEventListener('click', () => row.remove());
       worksRows.appendChild(row);
@@ -12359,7 +12943,7 @@
       <div class="notif-picker" data-notif-picker="${group}" ${mode === 'some' ? '' : 'hidden'}>
         <input class="field notif-picker-search" type="search" data-notif-search="${group}" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"
           value="${esc(query)}" placeholder="${isMember ? '회원 이름·이메일 검색' : '배우 이름·학교·이메일 검색'}"
-          aria-label="${isMember ? '회원' : '배우'} 검색">
+          aria-label="${isMember ? '회원' : '배우'} 검색" enterkeyhint="search">
         <div class="notif-picker-tools">
           <span data-notif-pick-count="${group}"></span>
           <span class="notif-picker-tool-btns">
@@ -12586,7 +13170,7 @@
       ${mode === 'admin' ? `<p class="inquiry-meta">${esc(x.name || '이름 없음')} · ${esc(x.contact || x.email || '연락처 없음')}${x.userId ? ' · 회원' : ' · 비회원'}</p>` : ''}
       ${x.answer ? `<div class="inquiry-answer"><strong>씬업 답변</strong><p>${esc(x.answer)}</p></div>` : ''}
       ${mode === 'admin' ? `<div class="inquiry-admin-actions">
-        <textarea class="field" rows="3" maxlength="2000" placeholder="답변을 입력하세요" data-inquiry-answer="${esc(x.id)}">${esc(x.answer || '')}</textarea>
+        <textarea class="field" rows="3" maxlength="2000" placeholder="답변을 입력하세요" autocomplete="off" spellcheck="false" data-inquiry-answer="${esc(x.id)}">${esc(x.answer || '')}</textarea>
         <div class="inquiry-admin-row">
           <select class="field" data-inquiry-status="${esc(x.id)}">
             ${Object.entries(INQUIRY_STATUS).map(([v,l]) => `<option value="${v}" ${st===v?'selected':''}>${l}</option>`).join('')}
@@ -12600,6 +13184,7 @@
     const root = $('#contactRoot'); if (!root) return;
     const user = getUser();
     const mine = myInquiries();
+    // 문의 내용·연락처와 관리자 편집 내용이 브라우저 기록·외부 맞춤법 검사 서비스에 남지 않게 해당 칸은 자동완성·맞춤법 검사를 끈다
     root.innerHTML = `
       <form method="post" id="inquiryForm" class="panel inquiry-form">
         <div class="panel-head"><h2>문의 남기기</h2></div>
@@ -12608,14 +13193,14 @@
           <label class="form-field"><span>문의 유형 <em class="req">*</em></span>
             <select class="field" id="inqCategory">${INQUIRY_CATEGORIES.map(c => `<option>${c}</option>`).join('')}</select></label>
           <label class="form-field"><span>이름 <small class="optional">선택</small></span>
-            <input class="field" id="inqName" type="text" maxlength="30" value="${esc(user?.name || '')}" placeholder="이름 또는 닉네임"></label>
+            <input class="field" id="inqName" type="text" autocomplete="name" maxlength="30" value="${esc(user?.name || '')}" placeholder="이름 또는 닉네임" spellcheck="false"></label>
         </div>
         <label class="form-field"><span>제목 <em class="req">*</em></span>
-          <input class="field" id="inqTitle" type="text" maxlength="80" placeholder="문의 제목을 입력하세요" required></label>
+          <input class="field" id="inqTitle" type="text" maxlength="80" placeholder="문의 제목을 입력하세요" autocomplete="off" spellcheck="false" required></label>
         <label class="form-field"><span>내용 <em class="req">*</em></span>
-          <textarea class="field" id="inqBody" rows="6" maxlength="3000" placeholder="궁금한 점이나 전하고 싶은 이야기를 적어주세요." required></textarea></label>
+          <textarea class="field" id="inqBody" rows="6" maxlength="3000" placeholder="궁금한 점이나 전하고 싶은 이야기를 적어주세요." autocomplete="off" spellcheck="false" required></textarea></label>
         <label class="form-field"><span>연락처 <em class="req">*</em></span>
-          <input class="field" id="inqContact" type="text" maxlength="80" value="${esc(user?.email || '')}" placeholder="답변 받을 이메일 또는 전화번호" required></label>
+          <input class="field" id="inqContact" type="text" maxlength="80" autocapitalize="off" autocomplete="off" spellcheck="false" value="${esc(user?.email || '')}" placeholder="답변 받을 이메일 또는 전화번호" required></label>
         <label class="check-row"><input id="inqConsent" type="checkbox"> 문의 답변을 위해 입력한 정보를 사용하는 데 동의합니다.</label>
         <p class="form-error" id="inqError" role="alert"></p>
         <button class="btn btn-purple inquiry-submit" type="submit" id="inqSubmitBtn">문의 보내기</button>
@@ -12667,7 +13252,7 @@
     accounts[email] = {...account, producerStatus: status,
       producerRejectReason: status === 'rejected' ? reason : '',
       producerReviewedAt: reviewedAt};
-    storage.set('accounts', accounts);
+    storage.set('accounts', normalizeLocalAccounts(accounts));
     let dbOk = !account.id;
     if (account.id && dbLoggedIn()) {
       dbOk = await DB.updateProfile(account.id, {
@@ -12700,7 +13285,7 @@
         </div>
       </div>
       <div class="admin-review-actions">
-        <input class="field" data-producer-reject-reason="${esc(a.email)}" type="text" maxlength="200"
+        <input class="field" data-producer-reject-reason="${esc(a.email)}" type="text" maxlength="200" autocomplete="off" spellcheck="false"
           placeholder="반려할 경우 사유를 입력하세요" value="${esc(a.producerRejectReason || '')}">
         <button class="btn btn-purple" type="button" data-approve-producer="${esc(a.email)}">제작사 승인</button>
         <button class="btn btn-danger" type="button" data-reject-producer="${esc(a.email)}">반려</button>
@@ -14250,8 +14835,8 @@
         <div class="community-toolbar-row">
           <form method="post" class="community-search" data-community-search>
             <label class="sr-only" for="communitySearchInput">커뮤니티 검색</label>
-            <input class="field" id="communitySearchInput" type="search" maxlength="60"
-              placeholder="제목·내용 검색" value="${esc(s.q)}">
+            <input class="field" id="communitySearchInput" type="search" autocomplete="off" maxlength="60"
+              placeholder="제목·내용 검색" value="${esc(s.q)}" enterkeyhint="search" autocapitalize="off" spellcheck="false">
             <button class="btn btn-ghost" type="submit">검색</button>
           </form>
           <div class="community-sort" role="group" aria-label="정렬">
@@ -14280,21 +14865,21 @@
       <fieldset class="community-cat-field"><legend>카테고리</legend>${catOptions}</fieldset>
       <p class="community-safety" data-community-safety role="note" ${f.category === 'together' ? '' : 'hidden'}>⚠ ${COMMUNITY_SAFETY_NOTICE}</p>
       <label class="form-field"><span>제목</span>
-        <input class="field" id="communityTitle" type="text" maxlength="80" required
+        <input class="field" id="communityTitle" type="text" maxlength="80" required autocomplete="off" spellcheck="false"
           placeholder="제목을 입력하세요 (2~80자)" value="${esc(f.title || '')}"></label>
       <label class="form-field"><span>내용</span>
-        <textarea class="field" id="communityBody" rows="9" maxlength="3000" required
+        <textarea class="field" id="communityBody" rows="9" maxlength="3000" required autocomplete="off" spellcheck="false"
           placeholder="공연 이야기, 같이 볼 사람, 배우 응원, 궁금한 점을 편하게 적어주세요. 링크는 최대 2개까지 넣을 수 있어요.">${esc(f.body || '')}</textarea></label>
       <div class="community-form-count"><span data-community-body-count>${String(f.body || '').length} / 3000</span></div>
       <div class="community-tag-picker">
         <label class="form-field"><span>작품 태그 (선택)</span>
-          <input class="field" id="communityWorkSearch" type="search" maxlength="100" autocomplete="off" placeholder="작품 이름 검색"></label>
+          <input class="field" id="communityWorkSearch" type="search" maxlength="100" autocomplete="off" placeholder="작품 이름 검색" enterkeyhint="search" autocapitalize="off" spellcheck="false"></label>
         <div class="community-tag-results" data-community-work-results></div>
         ${workChip}
       </div>
       <div class="community-tag-picker">
         <label class="form-field"><span>배우 태그 (선택)</span>
-          <input class="field" id="communityActorSearch" type="search" maxlength="100" autocomplete="off" placeholder="배우 이름 검색"></label>
+          <input class="field" id="communityActorSearch" type="search" maxlength="100" autocomplete="off" placeholder="배우 이름 검색" enterkeyhint="search" autocapitalize="off" spellcheck="false"></label>
         <div class="community-tag-results" data-community-actor-results></div>
         ${actorChip}
       </div>
@@ -14358,7 +14943,7 @@
         <h3>댓글 <span class="count">${communityState.comments.length}개</span></h3>
         ${getUser() ? `<form method="post" class="comment-form" data-community-comment-form>
           <label class="sr-only" for="communityCommentInput">댓글 내용</label>
-          <textarea class="field comment-input" id="communityCommentInput" rows="3" maxlength="500"
+          <textarea class="field comment-input" id="communityCommentInput" rows="3" maxlength="500" autocomplete="off" spellcheck="false"
             placeholder="댓글을 남겨보세요 (최대 500자)"></textarea>
           <div class="comment-form-row"><span class="comment-count" data-community-comment-count>0 / 500</span>
             <button class="btn btn-purple" type="submit" data-community-comment-submit>댓글 남기기</button></div>
@@ -14625,7 +15210,7 @@
           `<label><input type="radio" name="communityReportReason" value="${id}" ${i === 0 ? 'checked' : ''}> ${label}</label>`).join('')}
       </fieldset>
       <label class="form-field"><span>상세 내용 (선택)</span>
-        <textarea class="field" id="communityReportDetail" rows="3" maxlength="300"
+        <textarea class="field" id="communityReportDetail" rows="3" maxlength="300" autocomplete="off" spellcheck="false"
           placeholder="운영자가 참고할 내용을 적어주세요"></textarea></label>
       <div class="community-form-actions">
         <button type="button" class="btn btn-ghost" data-community-report-cancel>취소</button>
@@ -14914,7 +15499,7 @@
         <form method="post" class="social-chat-form" data-group-chat-form>
           <label class="sr-only" for="groupChatInput">메시지 내용</label>
           <input class="field" id="groupChatInput" type="text" maxlength="1000"
-            placeholder="메시지를 입력하세요" autocomplete="off" required>
+            placeholder="메시지를 입력하세요" autocomplete="off" spellcheck="false" required>
           <button class="btn btn-purple" type="submit" data-group-chat-send>보내기</button>
         </form>
       </div>
@@ -15117,6 +15702,8 @@
       </div>
       ${body}`;
   }
+  // 그룹(비공개 가능)·캐스팅 공고(배우·제작사만 공개) 입력 칸은 autocomplete·spellcheck를 꺼서
+  // 제한 공개 글이 브라우저 기록·외부 맞춤법 검사 서비스에 남지 않게 한다. 공개 커뮤니티 칸은 그대로 둔다.
   function groupFormHTML() {
     const f = groupState.form || {};
     const editing = !!f.id;
@@ -15125,10 +15712,10 @@
       <div class="community-form-head"><h2>${editing ? '그룹 수정하기' : '그룹 만들기'}</h2>
         <button type="button" class="btn btn-ghost btn-small" data-group-form-cancel>목록으로</button></div>
       <label class="form-field"><span>그룹 이름</span>
-        <input class="field" id="groupName" type="text" maxlength="40" required
+        <input class="field" id="groupName" type="text" maxlength="40" required autocomplete="off" spellcheck="false"
           placeholder="그룹 이름을 입력하세요 (2~40자)" value="${esc(f.name || '')}"></label>
       <label class="form-field"><span>소개</span>
-        <textarea class="field" id="groupDescription" rows="4" maxlength="500"
+        <textarea class="field" id="groupDescription" rows="4" maxlength="500" autocomplete="off" spellcheck="false"
           placeholder="어떤 사람들이 모이는 그룹인지 소개해주세요 (최대 500자)">${esc(f.description || '')}</textarea></label>
       <fieldset class="community-cat-field"><legend>공개 여부</legend>
         <label class="community-cat-option"><input type="radio" name="groupVisibility" value="public" ${isPublic ? 'checked' : ''}> 공개 그룹</label>
@@ -15230,10 +15817,10 @@
       <div class="community-form-head"><h2>${editing ? '글 수정하기' : '그룹에 글쓰기'}</h2>
         <button type="button" class="btn btn-ghost btn-small" data-group-post-cancel>그룹으로</button></div>
       <label class="form-field"><span>제목</span>
-        <input class="field" id="groupPostTitle" type="text" maxlength="80" required
+        <input class="field" id="groupPostTitle" type="text" maxlength="80" required autocomplete="off" spellcheck="false"
           placeholder="제목을 입력하세요 (2~80자)" value="${esc(f.title || '')}"></label>
       <label class="form-field"><span>내용</span>
-        <textarea class="field" id="groupPostBody" rows="9" maxlength="3000" required
+        <textarea class="field" id="groupPostBody" rows="9" maxlength="3000" required autocomplete="off" spellcheck="false"
           placeholder="그룹 멤버들과 나눌 이야기를 적어주세요. 링크는 최대 2개까지 넣을 수 있어요.">${esc(f.body || '')}</textarea></label>
       <div class="community-form-count"><span data-group-post-count>${String(f.body || '').length} / 3000</span></div>
       <p class="community-form-note">작성자는 닉네임으로만 표시돼요. 연락처 같은 개인정보는 적지 마세요.</p>
@@ -15289,7 +15876,7 @@
         <h3>댓글 <span class="count">${s.comments.length}개</span></h3>
         ${isMember ? `<form method="post" class="comment-form" data-group-comment-form>
           <label class="sr-only" for="groupCommentInput">댓글 내용</label>
-          <textarea class="field comment-input" id="groupCommentInput" rows="3" maxlength="500"
+          <textarea class="field comment-input" id="groupCommentInput" rows="3" maxlength="500" autocomplete="off" spellcheck="false"
             placeholder="댓글을 남겨보세요 (최대 500자)"></textarea>
           <div class="comment-form-row"><span class="comment-count" data-group-comment-count>0 / 500</span>
             <button class="btn btn-purple" type="submit" data-group-comment-submit>댓글 남기기</button></div>
@@ -16072,7 +16659,7 @@
           <div class="admin-review-main"><img referrerpolicy="no-referrer" src="${esc(a.image)}" alt="${esc(a.name)} 프로필 사진" loading="lazy" decoding="async">
             <div><h3>${esc(a.name)} ${studentBadgeHTML(a)} <span class="status-badge status-pending">검토 중</span></h3>${actorDetailHTML(a)}</div></div>
           <div class="admin-review-actions">
-            <input class="field" data-reject-reason="${esc(a.id)}" type="text" maxlength="200" placeholder="반려할 경우 사유를 입력하세요">
+            <input class="field" data-reject-reason="${esc(a.id)}" type="text" maxlength="200" autocomplete="off" spellcheck="false" placeholder="반려할 경우 사유를 입력하세요">
             <button class="btn btn-purple" data-approve-actor="${esc(a.id)}">승인하고 공개</button>
             <button class="btn btn-danger" data-reject-actor="${esc(a.id)}">반려</button>
             <button class="btn btn-ghost" data-admin-delete-actor="${esc(a.id)}">신청 삭제</button>
@@ -16108,7 +16695,7 @@
             </div>
           </div>
           <div class="admin-review-actions">
-            <input class="field" data-claim-reject-reason="${esc(c.id)}" type="text" maxlength="200"
+            <input class="field" data-claim-reject-reason="${esc(c.id)}" type="text" maxlength="200" autocomplete="off" spellcheck="false"
               placeholder="반려할 경우 사유를 입력하세요" value="${esc(c.rejectReason || '')}">
             <button class="btn btn-purple" type="button" data-approve-claim="${esc(c.id)}">본인 확인 승인</button>
             <button class="btn btn-danger" type="button" data-reject-claim="${esc(c.id)}">반려</button>
@@ -16155,7 +16742,7 @@
             <div><h3>${esc(app.title)} <span class="status-badge status-pending">검토 중</span></h3>
             ${showApplicationDetailHTML(app)}</div></div>
           <div class="admin-review-actions">
-            <input class="field" data-show-reject-reason="${esc(app.id)}" type="text" maxlength="200" placeholder="반려할 경우 사유를 입력하세요">
+            <input class="field" data-show-reject-reason="${esc(app.id)}" type="text" maxlength="200" autocomplete="off" spellcheck="false" placeholder="반려할 경우 사유를 입력하세요">
             <button class="btn btn-purple" type="button" data-approve-show="${esc(app.id)}">승인하고 공개</button>
             <button class="btn btn-danger" type="button" data-reject-show="${esc(app.id)}">반려</button>
             <button class="btn btn-ghost" type="button" data-admin-delete-show="${esc(app.id)}">신청 삭제</button>
@@ -16173,7 +16760,7 @@
       const list = [...custom, ...base].filter(a => !q || [a.name, a.role, a.agency, actorTypeLabel(a), a.school, a.department, ...(a.works || []).map(w => w[1])].join(' ').toLowerCase().includes(q));
       const editing = customActors().find(a => a.id === adminEditingActorId);
       return `<section class="panel admin-panel"><div class="panel-head"><h2>배우 관리</h2><span class="count">검색 결과 ${list.length}명</span></div>
-        <form method="post" class="admin-search" id="adminActorSearchForm"><input class="field" id="adminActorQuery" type="search" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(adminActorQuery)}" placeholder="배우 이름, 소속사, 대표작 검색"><button class="btn btn-purple" type="submit">검색</button></form>
+        <form method="post" class="admin-search" id="adminActorSearchForm"><input class="field" id="adminActorQuery" type="search" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(adminActorQuery)}" placeholder="배우 이름, 소속사, 대표작 검색" enterkeyhint="search"><button class="btn btn-purple" type="submit">검색</button></form>
         <p class="panel-note">사용자가 신청한 배우는 수정·삭제할 수 있습니다. 기본 배우 데이터는 조회만 가능하며, 데이터 파일 갱신으로 관리됩니다.</p>
         ${editing ? adminActorEditHTML(editing) : ''}
         <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>배우</th><th>구분</th><th>상태</th><th>소속사</th><th>관리</th></tr></thead>
@@ -16190,7 +16777,7 @@
         (adminWorkType === 'all' || (adminWorkType === 'movie' ? w.isMovie : !w.isMovie)) &&
         (!q || [w.title, w.venue, w.type, genreById(w.genre).name].join(' ').toLowerCase().includes(q)));
       return `<section class="panel admin-panel"><div class="panel-head"><h2>공연·영화 관리</h2><span class="count">${works.length}개 작품</span></div>
-        <form method="post" class="admin-search" id="adminWorkSearchForm"><input class="field" id="adminWorkQuery" type="search" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(adminWorkQuery)}" placeholder="작품명, 공연장, 장르 검색">
+        <form method="post" class="admin-search" id="adminWorkSearchForm"><input class="field" id="adminWorkQuery" type="search" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(adminWorkQuery)}" placeholder="작품명, 공연장, 장르 검색" enterkeyhint="search">
         <select class="field admin-type-select" id="adminWorkType"><option value="all" ${adminWorkType==='all'?'selected':''}>전체</option><option value="show" ${adminWorkType==='show'?'selected':''}>공연</option><option value="movie" ${adminWorkType==='movie'?'selected':''}>영화</option></select>
         <button class="btn btn-purple" type="submit">검색</button></form>
         <p class="panel-note">찜·예매 수는 내 계정 데이터 기준입니다. 작품 기본 정보는 데이터 파일로 관리됩니다.</p>
@@ -16243,9 +16830,9 @@
         <form method="post" id="adminNotificationForm" class="admin-notif-form">
           ${notifTargetHTML()}
           <label class="form-field"><span>제목</span>
-            <input class="field" id="notifTitle" type="text" maxlength="60" placeholder="알림 제목" required></label>
+            <input class="field" id="notifTitle" autocomplete="off" spellcheck="false" type="text" maxlength="60" placeholder="알림 제목" required></label>
           <label class="form-field"><span>내용</span>
-            <textarea class="field" id="notifBody" rows="3" maxlength="300" placeholder="알림 내용" required></textarea></label>
+            <textarea class="field" id="notifBody" autocomplete="off" spellcheck="false" rows="3" maxlength="300" placeholder="알림 내용" required></textarea></label>
           <label class="form-field"><span>바로가기 화면 (선택)</span>
             <select class="field" id="notifLink">
               <option value="">없음</option>
@@ -16407,7 +16994,7 @@
     return `<section class="panel admin-panel"><div class="panel-head"><h2>관리자 권한 관리</h2><span class="count">관리자 ${adminAccounts.length}명</span></div>
       <p class="panel-note">최종 관리자만 관리자 권한을 부여·회수할 수 있습니다. 부여받은 관리자는 검토·문의 답변 등 일반 관리 기능을 사용할 수 있지만, 데이터·설정은 최종 관리자만 사용할 수 있습니다.</p>
       <form method="post" class="admin-search" id="adminGrantForm">
-        <input class="field" id="adminGrantEmail" type="email" placeholder="회원 이메일" maxlength="254" autocomplete="off" required>
+        <input class="field" id="adminGrantEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="회원 이메일" maxlength="254" autocomplete="off" required>
         <button class="btn btn-purple" type="submit">관리자 권한 부여</button>
       </form>
       <div class="admin-role-list">${adminAccounts.length ? adminAccounts.map(a => {
@@ -16444,23 +17031,23 @@
     return `<form method="post" class="admin-edit-form" id="adminActorEditForm" data-id="${esc(a.id)}">
       <div class="panel-head"><h3>${esc(a.name)} 배우 수정</h3><button class="btn btn-small btn-ghost" type="button" id="adminEditCancel">닫기</button></div>
       <div class="admin-edit-grid">
-        <label class="form-field"><span>이름</span><input class="field" id="admName" value="${esc(a.name)}" maxlength="100" required></label>
+        <label class="form-field"><span>이름</span><input class="field" id="admName" autocomplete="off" spellcheck="false" value="${esc(a.name)}" maxlength="100" required></label>
         <label class="form-field"><span>성별</span><select class="field" id="admGender"><option value="" ${!a.gender?'selected':''}>선택 안 함</option><option value="male" ${a.gender==='male'?'selected':''}>남자 배우</option><option value="female" ${a.gender==='female'?'selected':''}>여자 배우</option></select></label>
         <label class="form-field"><span>배우 구분</span><select class="field" id="admActorType">${Object.entries(ACTOR_TYPES).map(([v,l]) => `<option value="${v}" ${actorTypeOf(a)===v?'selected':''}>${l}</option>`).join('')}</select></label>
-        <label class="form-field"><span>활동 분야</span><input class="field" id="admRole" value="${esc(a.role || '')}" maxlength="100"></label>
-        <label class="form-field adm-student-field" ${isStudentActor(a)?'':'hidden'}><span>학교명</span><input class="field" id="admSchool" value="${esc(a.school || '')}" maxlength="100"></label>
-        <label class="form-field adm-student-field" ${isStudentActor(a)?'':'hidden'}><span>학과</span><input class="field" id="admDepartment" value="${esc(a.department || '')}" maxlength="100"></label>
+        <label class="form-field"><span>활동 분야</span><input class="field" id="admRole" autocomplete="off" spellcheck="false" value="${esc(a.role || '')}" maxlength="100"></label>
+        <label class="form-field adm-student-field" ${isStudentActor(a)?'':'hidden'}><span>학교명</span><input class="field" id="admSchool" autocomplete="off" spellcheck="false" value="${esc(a.school || '')}" maxlength="100"></label>
+        <label class="form-field adm-student-field" ${isStudentActor(a)?'':'hidden'}><span>학과</span><input class="field" id="admDepartment" autocomplete="off" spellcheck="false" value="${esc(a.department || '')}" maxlength="100"></label>
         <label class="form-field adm-student-field" ${isStudentActor(a)?'':'hidden'}><span>학년</span><select class="field" id="admGrade">${['','1학년','2학년','3학년','4학년','5학년 이상','휴학 중','졸업 예정'].map(g => `<option value="${g}" ${(a.grade||'')===g?'selected':''}>${g || '선택 안 함'}</option>`).join('')}</select></label>
-        <label class="form-field"><span>소속사</span><input class="field" id="admAgency" value="${esc(a.agency || '')}" maxlength="100"></label>
-        <label class="form-field"><span>출생</span><input class="field" id="admBirth" value="${esc(a.birth || '')}" maxlength="50"></label>
-        <label class="form-field"><span>데뷔</span><input class="field" id="admDebut" value="${esc(a.debut || '')}" maxlength="200"></label>
-        <label class="form-field"><span>학력</span><input class="field" id="admEducation" value="${esc(a.education || '')}" maxlength="200"></label>
-        <label class="form-field"><span>신체</span><input class="field" id="admBody" value="${esc(a.body || '')}" maxlength="100"></label>
+        <label class="form-field"><span>소속사</span><input class="field" id="admAgency" autocomplete="off" spellcheck="false" value="${esc(a.agency || '')}" maxlength="100"></label>
+        <label class="form-field"><span>출생</span><input class="field" id="admBirth" autocomplete="off" spellcheck="false" value="${esc(a.birth || '')}" maxlength="50"></label>
+        <label class="form-field"><span>데뷔</span><input class="field" id="admDebut" autocomplete="off" spellcheck="false" value="${esc(a.debut || '')}" maxlength="200"></label>
+        <label class="form-field"><span>학력</span><input class="field" id="admEducation" autocomplete="off" spellcheck="false" value="${esc(a.education || '')}" maxlength="200"></label>
+        <label class="form-field"><span>신체</span><input class="field" id="admBody" autocomplete="off" spellcheck="false" value="${esc(a.body || '')}" maxlength="100"></label>
         <label class="form-field"><span>공개 상태</span><select class="field" id="admStatus">${[['pending','검토 중'],['approved','승인됨'],['rejected','반려됨']].map(([v,l]) => `<option value="${v}" ${actorStatus(a)===v?'selected':''}>${l}</option>`).join('')}</select></label>
-        <label class="form-field"><span>반려 사유</span><input class="field" id="admRejectionReason" value="${esc(a.rejectionReason || '')}" maxlength="500"></label>
+        <label class="form-field"><span>반려 사유</span><input class="field" id="admRejectionReason" value="${esc(a.rejectionReason || '')}" maxlength="500" autocomplete="off" spellcheck="false"></label>
       </div>
-      <label class="form-field"><span>소개글</span><textarea class="field" id="admDesc" maxlength="2000">${esc(a.desc || '')}</textarea></label>
-      <label class="form-field"><span>대표작 (한 줄에 연도 | 작품명 | 배역)</span><textarea class="field" id="admWorks" maxlength="10000">${esc(worksText)}</textarea></label>
+      <label class="form-field"><span>소개글</span><textarea class="field" id="admDesc" autocomplete="off" spellcheck="false" maxlength="2000">${esc(a.desc || '')}</textarea></label>
+      <label class="form-field"><span>대표작 (한 줄에 연도 | 작품명 | 배역)</span><textarea class="field" id="admWorks" autocomplete="off" spellcheck="false" maxlength="10000">${esc(worksText)}</textarea></label>
       <label class="form-field"><span>사진 경로 또는 데이터 URL</span><input class="field" id="admImage" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(a.image || '')}"></label>
       <div class="complete-actions"><button class="btn btn-purple" type="submit">수정 저장</button></div>
     </form>`;
@@ -16503,7 +17090,7 @@
     if (!account && !dbOk) return {ok:false, reason:'not-found'};
     if (account) {
       accounts[target] = {...account, role};
-      storage.set('accounts', accounts);
+      storage.set('accounts', normalizeLocalAccounts(accounts));
     }
     return {ok:true, dbOk, account};
   }
@@ -16611,6 +17198,12 @@
     $$('[data-inquiry-save]', root).forEach(btn => btn.addEventListener('click', async () => {
       const id = btn.dataset.inquirySave;
       const answer = $(`[data-inquiry-answer="${CSS.escape(id)}"]`, root)?.value.trim() || '';
+      // 페이지 이탈·복원 때 답변 초안은 비워지므로, 빈 칸 저장이 기존 답변을
+      // 조용히 지우지 않게 한 번 확인한다.
+      const existingInquiry = (dbInquiriesCache || []).find(x => x.id === id)
+        || localInquiries().find(x => x.id === id);
+      if (!answer && existingInquiry?.answer
+        && !confirm('답변 칸이 비어 있어요. 저장하면 기존 답변이 지워집니다. 계속할까요?')) return;
       let status = $(`[data-inquiry-status="${CSS.escape(id)}"]`, root)?.value || 'pending';
       if (answer && status === 'pending') status = 'answered';
       btn.disabled = true;
@@ -16665,7 +17258,7 @@
               passwordHash: accounts[profile.email]?.passwordHash || ''
             };
           });
-          storage.set('accounts', accounts);
+          storage.set('accounts', normalizeLocalAccounts(accounts));
         }
         if ((changed || profileRows) && page === 'admin') renderAdmin();
       }).catch(() => {});
@@ -17541,7 +18134,7 @@ ${parts}
       <p class="panel-note">친구 추가는 이메일로 해요. 상대의 가입 이메일을 입력하면 친구 요청을 보내고, 상대가 수락하면 1대1 채팅을 할 수 있어요. 이메일 주소는 상대에게 공개되지 않아요.</p>
       <form method="post" class="social-friend-form" id="friendAddForm">
         <label class="form-field"><span>친구 이메일</span>
-          <input class="field" id="friendEmailInput" type="email" placeholder="friend@example.com" autocomplete="off" maxlength="120" required></label>
+          <input class="field" id="friendEmailInput" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="friend@example.com" autocomplete="off" maxlength="120" required></label>
         <button class="btn btn-purple" type="submit">친구 요청 보내기</button>
       </form>
       <div id="friendsListArea">${friendsListHTML()}</div>
@@ -17559,6 +18152,9 @@ ${parts}
       ? socialState.messages.map(m => chatMessageHTML(m)).join('')
       : '<p class="social-chat-empty">아직 메시지가 없어요. 먼저 인사해보세요.</p>';
   }
+  // 비공개 입력 칸(채팅·AI 질문·문의·신고 상세)은 spellcheck를 꺼서, 브라우저의
+  // 향상된 맞춤법 검사가 입력 중인 글을 외부 검사 서비스로 보내지 않게 합니다.
+  // 공개 글·댓글 칸은 맞춤법 검사를 그대로 둡니다.
   function chatBoxHTML() {
     return `<div class="social-chat" id="socialChat">
       <div class="social-chat-head"><strong>${esc(withHonorific(socialState.chatName))}과의 채팅</strong>
@@ -17567,7 +18163,7 @@ ${parts}
         ${chatMessagesHTML()}
       </div>
       <form method="post" class="social-chat-form" id="chatForm">
-        <input class="field" id="chatInput" type="text" placeholder="메시지를 입력하세요" maxlength="1000" autocomplete="off" required>
+        <input class="field" id="chatInput" type="text" placeholder="메시지를 입력하세요" maxlength="1000" autocomplete="off" spellcheck="false" required>
         <button class="btn btn-purple" type="submit">보내기</button>
       </form>
     </div>`;
@@ -17759,6 +18355,11 @@ ${parts}
     try {
       const pending = normalizeOpenChatRecord(
         JSON.parse(sessionStorage.getItem('sceneup:openChat') || 'null'));
+      // 깨진 기록은 지우고, 이미 그 상대와 채팅 중이면 정식 형태로만
+      // 다시 저장해 임의 항목·초대형 이름이 탭 세션에 남지 않게 합니다.
+      if (!pending) sessionStorage.removeItem('sceneup:openChat');
+      else if (pending.id === socialState.chatWith)
+        sessionStorage.setItem('sceneup:openChat', JSON.stringify(pending));
       if (pending && pending.id !== socialState.chatWith) {
         sessionStorage.removeItem('sceneup:openChat');
         setTimeout(() => {
@@ -18047,22 +18648,22 @@ ${parts}
       <p class="panel-note">공고는 배우·제작사 회원에게만 공개돼요. 연락처·이메일은 본문에 적지 마세요. 지원한 배우와는 지원자 목록에서 메시지로 소통할 수 있어요.</p>
       <form method="post" id="castingForm">
         <label class="form-field"><span>공고 제목 <em class="req">*</em></span>
-          <input class="field" id="castingTitle" type="text" maxlength="80" required
+          <input class="field" id="castingTitle" type="text" maxlength="80" required autocomplete="off" spellcheck="false"
             placeholder="예: 뮤지컬 〈씬업〉 앙상블 배우 모집"></label>
         <div class="auth-grid">
           <label class="form-field"><span>모집 배역</span>
-            <input class="field" id="castingRole" type="text" maxlength="80" placeholder="예: 여주인공 · 앙상블"></label>
+            <input class="field" id="castingRole" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="예: 여주인공 · 앙상블"></label>
           <label class="form-field"><span>모집 인원</span>
-            <input class="field" id="castingHeadcount" type="number" min="1" max="100" placeholder="예: 3"></label>
+            <input class="field" id="castingHeadcount" type="number" inputmode="numeric" enterkeyhint="done" min="1" max="100" placeholder="예: 3" autocomplete="off" spellcheck="false"></label>
         </div>
         <div class="auth-grid">
           <label class="form-field"><span>활동 지역</span>
-            <input class="field" id="castingRegion" type="text" maxlength="40" placeholder="예: 서울 대학로"></label>
+            <input class="field" id="castingRegion" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="예: 서울 대학로"></label>
           <label class="form-field"><span>마감일</span>
-            <input class="field" id="castingDeadline" type="date"></label>
+            <input class="field" id="castingDeadline" type="date" autocomplete="off" spellcheck="false"></label>
         </div>
         <label class="form-field"><span>공고 내용 <em class="req">*</em></span>
-          <textarea class="field" id="castingBody" rows="6" maxlength="3000" required
+          <textarea class="field" id="castingBody" rows="6" maxlength="3000" required autocomplete="off" spellcheck="false"
             placeholder="공연 소개, 연습·공연 일정, 원하는 배우상, 지원 방법 등을 적어주세요."></textarea></label>
         <div class="complete-actions">
           <button class="btn btn-purple" type="submit">공고 올리기</button>
@@ -18480,8 +19081,8 @@ ${parts}
           ${option('', '전체', f.type)}${option('student', '대학생', f.type)}${option('rookie', '신인', f.type)}
         </select></label>
         <label class="form-field"><span>키워드</span>
-          <input class="field" id="auditionFilterKeyword" type="search" maxlength="30"
-            placeholder="예: 앙상블, 주인공" value="${esc(f.keyword || '')}"></label>
+          <input class="field" id="auditionFilterKeyword" type="search" autocomplete="off" maxlength="30"
+            placeholder="예: 앙상블, 주인공" value="${esc(f.keyword || '')}" enterkeyhint="search" autocapitalize="off" spellcheck="false"></label>
       </div>
       <label class="audition-filter-check">
         <input type="checkbox" id="auditionFilterUnspecified" ${f.includeUnspecified ? 'checked' : ''}>
@@ -18720,13 +19321,13 @@ ${parts}
         <section class="account-section"><h2>기본 정보</h2>
           <div class="account-grid">
             <label class="form-field"><span>이름 <em class="req">*</em></span>
-              <input class="field" id="accountName" type="text" maxlength="30" autocomplete="name" value="${esc(account.name || '')}">
+              <input class="field" id="accountName" type="text" maxlength="30" autocomplete="name" value="${esc(account.name || '')}" spellcheck="false">
               <small class="field-error" id="err-accountName"></small></label>
             <label class="form-field"><span>닉네임 <em class="req">*</em></span>
-              <input class="field" id="accountNickname" type="text" maxlength="20" autocomplete="nickname" value="${esc(account.nickname || '')}">
+              <input class="field" id="accountNickname" type="text" maxlength="20" autocomplete="nickname" value="${esc(account.nickname || '')}" spellcheck="false">
               <small class="field-error" id="err-accountNickname"></small></label>
             <label class="form-field"><span>이메일</span>
-              <input class="field" type="email" value="${esc(user.email)}" readonly>
+              <input class="field" type="email" value="${esc(user.email)}" readonly autocomplete="off" spellcheck="false">
               <small class="field-hint">이메일은 계정 식별자로 사용되어 변경할 수 없습니다.</small></label>
             <label class="form-field"><span>생년월일</span>
               ${birthdateSelectsHTML('accountBirthdate')}
@@ -18740,7 +19341,7 @@ ${parts}
                 <option value="other" ${account.gender==='other'?'selected':''}>기타</option>
               </select></label>
             <label class="form-field"><span>휴대폰 번호 <small class="optional">선택</small></span>
-              <input class="field" id="accountPhone" type="tel" inputmode="tel" maxlength="13" autocomplete="tel" placeholder="010-1234-5678" value="${esc(account.phone || '')}">
+              <input class="field" id="accountPhone" type="tel" inputmode="tel" maxlength="13" autocomplete="tel" placeholder="010-1234-5678" value="${esc(account.phone || '')}" spellcheck="false">
               <small class="field-error" id="err-accountPhone"></small></label>
             <label class="form-field"><span>거주 지역 <small class="optional">선택</small></span>
               <select class="field" id="accountRegion">
@@ -18769,9 +19370,9 @@ ${parts}
         <section class="account-section"><h2>비밀번호 변경</h2>
           <p class="panel-note">변경하지 않으려면 아래 칸을 비워두세요.</p>
           <div class="account-grid">
-            <label class="form-field"><span>현재 비밀번호</span><input class="field" id="accountCurrentPassword" type="password" autocomplete="current-password"></label>
-            <label class="form-field"><span>새 비밀번호</span><input class="field" id="accountNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8자 이상, 영문+숫자"></label>
-            <label class="form-field"><span>새 비밀번호 확인</span><input class="field" id="accountNewPasswordConfirm" type="password" autocomplete="new-password" minlength="8"></label>
+            <label class="form-field"><span>현재 비밀번호</span><input class="field" id="accountCurrentPassword" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></label>
+            <label class="form-field"><span>새 비밀번호</span><input class="field" id="accountNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8자 이상, 영문+숫자" autocapitalize="off" spellcheck="false"></label>
+            <label class="form-field"><span>새 비밀번호 확인</span><input class="field" id="accountNewPasswordConfirm" type="password" autocomplete="new-password" minlength="8" autocapitalize="off" spellcheck="false"></label>
           </div>
         </section>
         <p class="form-error" id="accountError" role="alert"></p>
@@ -18784,7 +19385,7 @@ ${parts}
           <p>탈퇴하면 계정 정보와 포인트·쿠폰, 찜, 예매, 후기, 관람 기록과 배우 등록 신청 데이터가 삭제됩니다. 되돌릴 수 없습니다.</p>
           <button class="btn btn-danger" type="button" id="deleteAccountBtn">회원 탈퇴</button>
           <div class="delete-confirm" id="deleteAccountConfirm">
-            <input class="field" id="deleteAccountPassword" type="password" placeholder="확인을 위해 현재 비밀번호를 입력하세요" autocomplete="current-password">
+            <input class="field" id="deleteAccountPassword" type="password" placeholder="확인을 위해 현재 비밀번호를 입력하세요" autocomplete="current-password" autocapitalize="off" spellcheck="false">
             <p class="form-error" id="deleteAccountError"></p>
             <div class="complete-actions" style="justify-content:flex-start">
               <button class="btn btn-ghost" type="button" id="deleteAccountCancel">취소</button>
@@ -18861,6 +19462,18 @@ ${parts}
       valid = setFieldError('accountBirthdate', birthdate ? birthdateError(birthdate) : '') && valid;
       valid = setFieldError('accountPhone', validPhone(phone) ? '' : '휴대폰 번호 형식을 확인해주세요. 예: 010-1234-5678') && valid;
       if (!valid) { err.textContent = '입력 내용을 확인해주세요.'; $('#accountForm .invalid')?.focus(); return; }
+      // 생년월일·휴대폰·성별·거주 지역은 선택 항목이라, 페이지 이탈·복원 때
+      // 비워진 칸을 그대로 저장하면 기존 정보가 조용히 지워집니다.
+      // 비어 있는데 기존 값이 있으면 저장 전에 한 번 확인합니다.
+      const existingAccount = latestForCheck[user.email] || account;
+      const clearedPersonal = [
+        !birthdate && existingAccount.birthdate ? '생년월일' : '',
+        !phone && existingAccount.phone ? '휴대폰 번호' : '',
+        !$('#accountGender').value && existingAccount.gender ? '성별' : '',
+        !$('#accountRegion').value && existingAccount.region ? '거주 지역' : ''
+      ].filter(Boolean);
+      if (clearedPersonal.length
+          && !confirm(clearedPersonal.join('·') + ' 칸이 비어 있어요. 저장하면 기존 정보가 지워집니다. 계속할까요?')) return;
       // 닉네임을 바꾼 경우 저장 전에 서버에서 중복을 확인합니다.
       if (dbLoggedIn() && nicknameKey(nickname) !== nicknameKey(account.nickname)
           && await checkNicknameAvailable(nickname) === false) {
@@ -18921,7 +19534,7 @@ ${parts}
         serverSaved = result.ok;
       }
       latestAccounts[user.email] = savedAccount;
-      storage.set('accounts', latestAccounts);
+      storage.set('accounts', normalizeLocalAccounts(latestAccounts));
       setUser(sessionFromAccount({...savedAccount, role:user.role || savedAccount.role}), autoLoginEnabled());
       updateHeaderUser();
       $('#accountSummaryName').textContent = nickname;
@@ -19792,7 +20405,7 @@ ${parts}
       <input class="field work-picker-input" id="${prefix}WorkSearch" type="search" maxlength="60"
         placeholder="작품명을 검색하세요 (예: 오페라의 유령)" autocomplete="off"
         value="${selectedWork ? esc(selectedWork.title) : ''}"
-        role="combobox" aria-expanded="false" aria-label="${esc(label)} 작품 검색">
+        role="combobox" aria-expanded="false" aria-label="${esc(label)} 작품 검색" enterkeyhint="search" autocapitalize="off" spellcheck="false">
       <input type="hidden" id="${prefix}Work" value="${selectedWork ? esc(selectedWork.id) : ''}">
       <div class="work-picker-list" role="listbox" hidden></div>
       <div class="work-picker-selected"${selectedWork ? '' : ' hidden'}>${selectedWork
@@ -19963,10 +20576,10 @@ ${parts}
         if (accounts[user.email]) {
           accounts[user.email] = {...normalizeAccount(accounts[user.email]),
             producerStatus:'pending', producerRejectReason:'', producerReviewedAt:''};
-          storage.set('accounts', accounts);
+          storage.set('accounts', normalizeLocalAccounts(accounts));
         }
         setUser({...user, producerStatus:'pending', producerRejectReason:'', producerReviewedAt:''},
-          !!storage.get('autoLogin', false));
+          autoLoginEnabled());
       }
       toast('제작사 신청을 다시 접수했어요. 관리자 검토 후 알림으로 알려드릴게요.');
       if (page === 'mypage') renderMypage();
@@ -19991,7 +20604,7 @@ ${parts}
       <small>${esc(c.actorInfo || '직접 입력한 배우')}</small></span>
       <label class="cast-role-field"><span>역할</span>
         <input class="field" type="text" maxlength="40" placeholder="예: 크리스틴 역"
-          value="${esc(c.role || '')}" data-cast-role="${i}" aria-label="${esc(c.name)} 역할"></label>
+          value="${esc(c.role || '')}" data-cast-role="${i}" aria-label="${esc(c.name)} 역할" autocomplete="off" spellcheck="false"></label>
       <button class="btn btn-small btn-danger" type="button" data-cast-remove="${i}">삭제</button>
     </div>`).join('');
   }
@@ -20034,13 +20647,13 @@ ${parts}
       .map(c => c.role ? `${c.name}:${c.role}` : c.name).join(', ');
     return `<div class="daily-casting-row">
       <label class="form-field"><span>날짜</span>
-        <input class="field" type="date" data-daily-date value="${esc(entry.date || '')}"></label>
+        <input class="field" type="date" data-daily-date value="${esc(entry.date || '')}" autocomplete="off" spellcheck="false"></label>
       <label class="form-field"><span>회차 시간 (선택)</span>
         <input class="field" type="text" maxlength="20" data-daily-time
-          value="${esc(entry.time || '')}" placeholder="예: 14:00"></label>
+          value="${esc(entry.time || '')}" placeholder="예: 14:00" autocomplete="off" spellcheck="false"></label>
       <label class="form-field daily-casting-cast"><span>그날 출연 배우</span>
         <input class="field" type="text" maxlength="500" data-daily-cast
-          value="${esc(castText)}" placeholder="예: 김배우:주인공, 이배우:친구"></label>
+          value="${esc(castText)}" placeholder="예: 김배우:주인공, 이배우:친구" autocomplete="off" spellcheck="false"></label>
       <button class="btn btn-small btn-danger" type="button" data-daily-remove>삭제</button>
     </div>`;
   }
@@ -20093,9 +20706,9 @@ ${parts}
         <h3 class="upload-section-title">공연 기본 정보</h3>
         <div class="upload-grid">
           <label class="form-field"><span>공연명 <em class="req">*</em></span>
-            <input class="field" id="upTitle" type="text" maxlength="80" required value="${esc(app.title)}" placeholder="예: 오페라의 유령"></label>
+            <input class="field" id="upTitle" type="text" maxlength="80" required value="${esc(app.title)}" placeholder="예: 오페라의 유령" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>부제</span>
-            <input class="field" id="upSubtitle" type="text" maxlength="80" value="${esc(app.subtitle)}" placeholder="영문 제목·시즌명 등"></label>
+            <input class="field" id="upSubtitle" type="text" maxlength="80" value="${esc(app.subtitle)}" placeholder="영문 제목·시즌명 등" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>공연 유형 <em class="req">*</em></span>
             <select class="field" id="upType">${['뮤지컬','연극','오페라','영화','콘서트','무용','기타']
               .map(t => `<option ${app.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
@@ -20110,22 +20723,22 @@ ${parts}
         </fieldset>
         <div class="upload-grid">
           <label class="form-field"><span>공연 시작일 <em class="req">*</em></span>
-            <input class="field" id="upStartDate" type="date" required value="${esc(app.startDate)}"></label>
+            <input class="field" id="upStartDate" type="date" required value="${esc(app.startDate)}" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>공연 종료일 <em class="req">*</em></span>
-            <input class="field" id="upEndDate" type="date" required value="${esc(app.endDate)}"></label>
+            <input class="field" id="upEndDate" type="date" required value="${esc(app.endDate)}" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>공연 일시·회차</span>
             <input class="field" id="upPerformanceTime" type="text" maxlength="160"
-              value="${esc(app.performanceTime)}" placeholder="예: 화~금 19:30, 토·일 14:00/18:30"></label>
+              value="${esc(app.performanceTime)}" placeholder="예: 화~금 19:30, 토·일 14:00/18:30" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>러닝타임</span>
-            <input class="field" id="upRuntime" type="text" maxlength="40" value="${esc(app.runtime)}" placeholder="예: 150분 (인터미션 20분)"></label>
+            <input class="field" id="upRuntime" type="text" maxlength="40" value="${esc(app.runtime)}" placeholder="예: 150분 (인터미션 20분)" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>공연 장소 <em class="req">*</em></span>
-            <input class="field" id="upVenue" type="text" maxlength="80" required value="${esc(app.venue)}" placeholder="예: 블루스퀘어 우리은행홀"></label>
+            <input class="field" id="upVenue" type="text" maxlength="80" required value="${esc(app.venue)}" placeholder="예: 블루스퀘어 우리은행홀" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>공연장 주소</span>
-            <input class="field" id="upVenueAddress" type="text" maxlength="160" value="${esc(app.venueAddress)}" placeholder="네이버지도 검색에 사용됩니다"></label>
+            <input class="field" id="upVenueAddress" type="text" maxlength="160" value="${esc(app.venueAddress)}" placeholder="네이버지도 검색에 사용됩니다" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>관람 연령</span>
-            <input class="field" id="upGrade" type="text" maxlength="40" value="${esc(app.grade)}" placeholder="예: 8세 이상 관람가능"></label>
+            <input class="field" id="upGrade" type="text" maxlength="40" value="${esc(app.grade)}" placeholder="예: 8세 이상 관람가능" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>예매 링크</span>
-            <input class="field" id="upTicketUrl" type="url" maxlength="300" value="${esc(app.ticketUrl)}" placeholder="https://..."></label>
+            <input class="field" id="upTicketUrl" type="url" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="300" value="${esc(app.ticketUrl)}" placeholder="https://..."></label>
         </div>
 
         <h3 class="upload-section-title">포스터</h3>
@@ -20136,7 +20749,7 @@ ${parts}
             <label class="btn btn-purple photo-upload-btn" for="upPosterFile">＋ 포스터 사진 업로드</label>
             <input id="upPosterFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif" hidden>
             <label class="form-field"><span>또는 포스터 이미지 주소</span>
-              <input class="field" id="upPosterUrl" type="url" maxlength="500"
+              <input class="field" id="upPosterUrl" type="url" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="500"
                 value="${/^https?:\/\//.test(app.poster || '') ? esc(app.poster) : ''}" placeholder="https://..."></label>
             <p class="field-hint">세로형 포스터가 좋아요. 사진은 자동으로 줄여서 저장됩니다.</p>
             <p class="form-error" id="upPosterError"></p>
@@ -20145,30 +20758,30 @@ ${parts}
 
         <h3 class="upload-section-title">공연 소개</h3>
         <label class="form-field"><span>한줄 소개</span>
-          <input class="field" id="upDesc" type="text" maxlength="160" value="${esc(app.desc)}" placeholder="공연을 한 줄로 소개해주세요"></label>
+          <input class="field" id="upDesc" type="text" maxlength="160" value="${esc(app.desc)}" placeholder="공연을 한 줄로 소개해주세요" autocomplete="off" spellcheck="false"></label>
         <label class="form-field"><span>줄거리·공연 소개 <em class="req">*</em></span>
           <textarea class="field upload-textarea" id="upLong" rows="6" maxlength="3000" required
-            placeholder="줄거리와 공연 소개를 적어주세요">${esc(app.long)}</textarea></label>
+            placeholder="줄거리와 공연 소개를 적어주세요" autocomplete="off" spellcheck="false">${esc(app.long)}</textarea></label>
         <div class="upload-grid">
           <label class="form-field"><span>운영·예매 안내</span>
             <textarea class="field" id="upSchedule" rows="3" maxlength="1000"
-              placeholder="예매 오픈, 운영 시간 등">${esc(app.schedule)}</textarea></label>
+              placeholder="예매 오픈, 운영 시간 등" autocomplete="off" spellcheck="false">${esc(app.schedule)}</textarea></label>
           <label class="form-field"><span>공지사항</span>
             <textarea class="field" id="upNotices" rows="3" maxlength="1000"
-              placeholder="한 줄에 하나씩 입력하세요">${esc(app.notices)}</textarea></label>
+              placeholder="한 줄에 하나씩 입력하세요" autocomplete="off" spellcheck="false">${esc(app.notices)}</textarea></label>
         </div>
 
         <h3 class="upload-section-title">출연 배우</h3>
         <p class="panel-note">동명이인이 있을 수 있어 프로필 사진과 소속·대표작을 보고 선택하세요. 선택한 배우마다 맡은 역을 입력할 수 있습니다.</p>
         <div class="cast-selected-list" id="castSelectedList">${castPickerSelectedHTML()}</div>
         <label class="form-field"><span>배우 검색</span>
-          <input class="field" id="castSearchInput" type="search" maxlength="100" placeholder="배우 이름·소속사·학교·대표작 검색" autocomplete="off"></label>
+          <input class="field" id="castSearchInput" type="search" maxlength="100" placeholder="배우 이름·소속사·학교·대표작 검색" autocomplete="off" enterkeyhint="search" autocapitalize="off" spellcheck="false"></label>
         <div class="cast-picker-list" id="castPickerList">${castPickerResultsHTML()}</div>
         <div class="cast-manual-row">
           <label class="form-field"><span>목록에 없는 배우 직접 입력</span>
-            <input class="field" id="castManualName" type="text" maxlength="30" placeholder="배우 이름"></label>
+            <input class="field" id="castManualName" type="text" maxlength="30" placeholder="배우 이름" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>역할</span>
-            <input class="field" id="castManualRole" type="text" maxlength="40" placeholder="예: 주인공 역"></label>
+            <input class="field" id="castManualRole" type="text" maxlength="40" placeholder="예: 주인공 역" autocomplete="off" spellcheck="false"></label>
           <button class="btn btn-ghost" type="button" id="castManualAddBtn">배우 추가</button>
         </div>
 
@@ -20182,29 +20795,29 @@ ${parts}
         <h3 class="upload-section-title">제작사·제작진</h3>
         <div class="upload-grid">
           <label class="form-field"><span>제작사 이름 <em class="req">*</em></span>
-            <input class="field" id="upCompanyName" type="text" maxlength="60" required value="${esc(app.companyName)}"></label>
+            <input class="field" id="upCompanyName" type="text" autocomplete="organization" maxlength="60" required value="${esc(app.companyName)}" spellcheck="false"></label>
           <label class="form-field"><span>담당자</span>
-            <input class="field" id="upContactName" type="text" maxlength="30" value="${esc(app.contactName)}"></label>
+            <input class="field" id="upContactName" type="text" autocomplete="name" maxlength="30" value="${esc(app.contactName)}" spellcheck="false"></label>
           <label class="form-field"><span>담당자 연락처</span>
-            <input class="field" id="upContactPhone" type="tel" inputmode="tel" maxlength="13" value="${esc(app.contactPhone)}"></label>
+            <input class="field" id="upContactPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" value="${esc(app.contactPhone)}" spellcheck="false"></label>
           <label class="form-field"><span>담당자 이메일</span>
-            <input class="field" id="upContactEmail" type="email" maxlength="80" value="${esc(app.contactEmail)}"></label>
+            <input class="field" id="upContactEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="email" maxlength="80" value="${esc(app.contactEmail)}"></label>
           ${CREDIT_FIELDS.map(([key,label]) => `<label class="form-field"><span>${label}</span>
             <input class="field" id="upCredit-${key}" type="text" maxlength="120"
-              value="${creditValue(key)}" placeholder="${label} 이름"></label>`).join('')}
+              value="${creditValue(key)}" placeholder="${label} 이름" autocomplete="off" spellcheck="false"></label>`).join('')}
           <label class="form-field upload-wide"><span>기타 제작진</span>
             <textarea class="field" id="upCreditEtc" rows="3" maxlength="1000"
-              placeholder="한 줄에 하나씩 예: 조연출 홍길동">${esc(app.credits?.etc || '')}</textarea></label>
+              placeholder="한 줄에 하나씩 예: 조연출 홍길동" autocomplete="off" spellcheck="false">${esc(app.credits?.etc || '')}</textarea></label>
         </div>
 
         <h3 class="upload-section-title">가격</h3>
         <div class="upload-grid">
           <label class="form-field"><span>기본 가격 (원)</span>
-            <input class="field" id="upPrice" type="number" min="0" max="100000000" step="1000" inputmode="numeric"
-              value="${app.price || ''}" placeholder="예: 90000"></label>
+            <input class="field" id="upPrice" type="number" min="0" max="100000000" step="1000" inputmode="numeric" enterkeyhint="done"
+              value="${app.price || ''}" placeholder="예: 90000" autocomplete="off" spellcheck="false"></label>
           <label class="form-field"><span>등급별 가격</span>
             <textarea class="field" id="upPrices" rows="4" maxlength="1000"
-              placeholder="한 줄에 하나씩&#10;VIP | 170000&#10;R석 | 150000">${esc((app.prices || []).map(x => `${x.grade} | ${x.price}`).join('\n'))}</textarea></label>
+              placeholder="한 줄에 하나씩&#10;VIP | 170000&#10;R석 | 150000" autocomplete="off" spellcheck="false">${esc((app.prices || []).map(x => `${x.grade} | ${x.price}`).join('\n'))}</textarea></label>
         </div>
         <h3 class="upload-section-title">씬업 예매</h3>
         <label class="choice-chip booking-toggle-chip">
@@ -20217,29 +20830,29 @@ ${parts}
         <div id="upBookingFields" ${app.bookingEnabled ? '' : 'hidden'}>
           <div class="upload-grid">
             <label class="form-field"><span>예매 가격 (1매, 원) <em class="req">*</em></span>
-              <input class="field" id="upBookingPrice" type="number" min="0" max="10000000" step="1000" inputmode="numeric"
-                value="${app.bookingPrice || app.price || ''}" placeholder="예: 30000 (무료면 0)"></label>
+              <input class="field" id="upBookingPrice" type="number" min="0" max="10000000" step="1000" inputmode="numeric" enterkeyhint="done"
+                value="${app.bookingPrice || app.price || ''}" placeholder="예: 30000 (무료면 0)" autocomplete="off" spellcheck="false"></label>
             <label class="form-field"><span>결제 방식 <em class="req">*</em></span>
               <select class="field" id="upBookingMethod">
                 <option value="bank_transfer" ${app.bookingPaymentMethod !== 'onsite' ? 'selected' : ''}>계좌이체 (제작사 계좌로 입금)</option>
                 <option value="onsite" ${app.bookingPaymentMethod === 'onsite' ? 'selected' : ''}>현장 결제 (공연 당일 결제)</option>
               </select></label>
             <label class="form-field"><span>회차 정원 (선택)</span>
-              <input class="field" id="upBookingCapacity" type="number" min="1" max="100000" step="1" inputmode="numeric"
-                value="${app.bookingCapacity || ''}" placeholder="예: 100 (비우면 제한 없음)"></label>
+              <input class="field" id="upBookingCapacity" type="number" min="1" max="100000" step="1" inputmode="numeric" enterkeyhint="done"
+                value="${app.bookingCapacity || ''}" placeholder="예: 100 (비우면 제한 없음)" autocomplete="off" spellcheck="false"></label>
             <label class="form-field"><span>예매 안내 (선택)</span>
               <input class="field" id="upBookingNote" type="text" maxlength="500"
-                value="${esc(app.bookingNote)}" placeholder="예: 입금 후 24시간 안에 확정해드려요"></label>
+                value="${esc(app.bookingNote)}" placeholder="예: 입금 후 24시간 안에 확정해드려요" autocomplete="off" spellcheck="false"></label>
           </div>
           <div class="upload-grid" id="upBookingAccountFields"
             ${app.bookingPaymentMethod === 'onsite' ? 'hidden' : ''}>
             <label class="form-field"><span>입금 은행 <em class="req">*</em></span>
-              <input class="field" id="upBookingBank" type="text" maxlength="30" placeholder="예: 국민은행"></label>
+              <input class="field" id="upBookingBank" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="예: 국민은행"></label>
             <label class="form-field"><span>입금 계좌번호 <em class="req">*</em></span>
-              <input class="field" id="upBookingAccount" type="password" maxlength="30" inputmode="numeric" autocomplete="off"
+              <input class="field" id="upBookingAccount" type="password" maxlength="30" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false"
                 placeholder="예: 123456-01-123456"></label>
             <label class="form-field"><span>예금주 <em class="req">*</em></span>
-              <input class="field" id="upBookingHolder" type="text" maxlength="30" placeholder="예: 씬업극단"></label>
+              <input class="field" id="upBookingHolder" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="예: 씬업극단"></label>
           </div>
           <p class="field-hint">입금 계좌는 공개되지 않고, 예매를 신청한 회원에게만 안내돼요.</p>
         </div>
@@ -20400,6 +21013,10 @@ ${parts}
       const contactEmail = val('#upContactEmail').toLowerCase();
       if (contactEmail && !validEmail(contactEmail)
           && fail('담당자 이메일 형식을 확인해주세요.', '#upContactEmail')) return;
+      // 담당자 이메일 칸은 페이지를 떠날 때 비워지므로, 빈 칸으로
+      // 저장하면 기존 담당자 이메일이 조용히 지워지지 않게 확인합니다.
+      if (!contactEmail && existing?.contactEmail
+          && !confirm('담당자 이메일 칸이 비어 있어요. 저장하면 기존 담당자 이메일이 지워집니다. 계속할까요?')) return;
       const bookingEnabled = !!$('#upBookingEnabled')?.checked;
       const bookingMethod = val('#upBookingMethod') || 'bank_transfer';
       const bookingPriceRaw = val('#upBookingPrice');
@@ -20623,6 +21240,8 @@ ${parts}
           <p class="panel-note">NOL 등 외부 예매처에서 예매한 기록입니다. 씬업에서 신청한 예약은 마이페이지의 씬업 예매 내역에서 확인하세요.</p>
           ${res.length?res.map(r=>{const s=workById(r.showId);return `<div class="list-item"><div class="list-main">${s?.poster?`<img referrerpolicy="no-referrer" class="thumb" loading="lazy" decoding="async" src="${esc(s.poster)}" alt="">`:''}<div><span class="badge">${esc(r.status)}</span><h3 style="margin-top:8px">${esc(s?.title||'공연')}</h3><p>${esc(r.date)} ${esc(r.time||'')} · ${esc(r.qty)}매 · ${esc(r.seat)}</p></div></div>${r.status!=='취소'?`<button class="btn btn-small btn-danger" data-cancel-res="${esc(r.id)}">예매 취소</button>`:''}</div>`}).join(''):empty('🎟','외부 예매 기록이 없습니다.','index.html','공연 둘러보기')}
         </section>`;
+    // 개인 관람 기록(공연장·좌석·한줄평)과 관리자 반려 사유 칸은 autocomplete·spellcheck를 꺼서
+    // 입력 중인 개인 기록·심사 내용이 브라우저 기록·외부 맞춤법 검사 서비스에 남지 않게 한다.
     const editingWatchedRecord = watchedRecords().find(r => r.id === editingWatchedId) || null;
     if (editingWatchedId && !editingWatchedRecord) editingWatchedId = '';
     const editingWatchedWork = editingWatchedRecord ? workById(editingWatchedRecord.workId) : null;
@@ -20644,13 +21263,13 @@ ${parts}
             <div class="watched-form-grid">
               <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록', editingWatchedWork)}</div>
               <div class="form-field"><span>관람 날짜</span>${birthdateSelectsHTML('watchedDate', 'watched')}<input id="watchedDate" type="hidden" value="${editingWatchedRecord ? esc(editingWatchedRecord.date || '') : new Date().toISOString().slice(0,10)}"></div>
-              <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" placeholder="예: 블루스퀘어 우리은행홀" value="${editingWatchedRecord ? esc(editingWatchedRecord.venue || '') : ''}"></label>
+              <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="예: 블루스퀘어 우리은행홀" value="${editingWatchedRecord ? esc(editingWatchedRecord.venue || '') : ''}"></label>
             </div>
             <div class="watched-form-grid second">
-              <label class="form-field"><span>좌석 (선택)</span><input class="field" id="watchedSeat" type="text" maxlength="40" placeholder="예: 1층 8열 12번" value="${editingWatchedRecord ? esc(editingWatchedRecord.seat || '') : ''}"></label>
+              <label class="form-field"><span>좌석 (선택)</span><input class="field" id="watchedSeat" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="예: 1층 8열 12번" value="${editingWatchedRecord ? esc(editingWatchedRecord.seat || '') : ''}"></label>
               <label class="form-field"><span>별점 (선택)</span><select class="field" id="watchedRating">
                 ${[0,5,4,3,2,1].map(v => `<option value="${v}"${Number(editingWatchedRecord?.rating || 0) === v ? ' selected' : ''}>${v ? '★'.repeat(v) + '☆'.repeat(5 - v) : '선택 안 함'}</option>`).join('')}</select></label>
-              <label class="form-field"><span>한줄평 (선택)</span><input class="field" id="watchedComment" type="text" maxlength="100" placeholder="그날의 장면을 한 줄로 남겨보세요" value="${editingWatchedRecord ? esc(editingWatchedRecord.comment || '') : ''}"></label>
+              <label class="form-field"><span>한줄평 (선택)</span><input class="field" id="watchedComment" type="text" maxlength="100" autocomplete="off" spellcheck="false" placeholder="그날의 장면을 한 줄로 남겨보세요" value="${editingWatchedRecord ? esc(editingWatchedRecord.comment || '') : ''}"></label>
               <span class="watched-form-actions"><button class="btn btn-purple" type="submit">${editingWatchedRecord ? '관람 기록 수정' : '관람 기록 등록'}</button>${editingWatchedRecord ? '<button class="btn btn-ghost" type="button" id="watchedEditCancelBtn">수정 취소</button>' : ''}</span>
             </div>
           </form>
@@ -20683,7 +21302,7 @@ ${parts}
         <section class="panel mypage-record-panel" id="myReviewsPanel"><div class="panel-head"><h2>내가 남긴 후기</h2><span class="count">${revs.length}개</span></div>
           <p class="panel-note">후기를 작성하면 100P가 적립되고, 후기 3개마다 감사 쿠폰이 지급됩니다.</p>
           <form method="post" class="review-form" id="reviewForm">${workPickerHTML('review', '후기')}
-          <textarea class="field" id="reviewText" placeholder="관람 후기를 남겨주세요" maxlength="1000" required></textarea>
+          <textarea class="field" id="reviewText" placeholder="관람 후기를 남겨주세요" maxlength="1000" required autocomplete="off" spellcheck="false"></textarea>
           <div class="form-row"><select class="field" id="reviewSort"><option value="new">최신 순</option><option value="old">오래된 순</option><option value="name">가나다 순</option></select><button class="btn btn-purple" type="submit">후기 등록</button></div></form>
           <div id="reviewList"></div>
         </section>`;
@@ -40804,6 +41423,22 @@ function aiCurrentAnswer(raw, q) {
       .filter(w => w.title.replace(/\s/g, '').length >= 3);
     const work = works.length === 1 ? works[0] : null;
     const card = work ? [aiWorkCard(work, work.venue || '')] : [];
+    // 키가 작아 안 보일까 걱정·단차 있는 극장 찾기 (배우 오인·되묻기 방지.
+    // 단차 정보는 씬업에 등록돼 있지 않으니 지어내지 않고 고르는 법을 안내)
+    if (/(키\s*(가\s*)?(작|작아|작아서)|작은\s*키)/.test(q)
+        && /(안\s*보|가리|가려|시야|걱정|어떡|괜찮)/.test(q)
+        && !/(줄거리|보여줘|배우\s*추천|캐스팅)/.test(q)) {
+      return {text: '키가 작으면 앞사람 머리에 무대가 가릴까 걱정되죠. 단차(앞줄과 뒷줄 높이 차이)가 큰 공연장일수록 덜 가리고, 중앙 블록 앞쪽이나 통로 쪽 자리가 시야가 트이는 편이에요. '
+          + '씬업에는 공연장별 단차 정보가 등록돼 있지 않아서, 예매처 좌석 배치도와 후기에서 단차·시야를 확인해줘요. 어린이 방석을 빌려주는 공연장도 있으니 입장 전에 안내 데스크에 물어봐도 좋아요.',
+        cards: card, chips: ['단차가 뭐야?', '앞사람 때문에 안 보이면 어떡해?']};
+    }
+    if (/단차/.test(q) && /(극장|공연장|있는|큰|좋은)/.test(q)
+        && /(추천|어디|찾아|알려|있어|있나)/.test(q)
+        && !/(줄거리|보여줘|배우)/.test(q)) {
+      return {text: '단차가 큰 극장만 골라드릴 정보는 씬업에 등록돼 있지 않아요. 단차는 앞줄과 뒷줄 사이의 높이 차이로, 클수록 앞사람 머리에 무대가 덜 가려요. '
+          + '보고 싶은 작품을 정하면 예매처 좌석 배치도와 후기에서 단차와 시야를 확인하는 게 가장 확실해요. 작품명을 말해주면 공연장부터 찾아드릴게요.',
+        cards: card, chips: ['단차가 뭐야?', '이번 주말 공연']};
+    }
     // 앞사람·앞자리 사람 시야 가림
     if (/(앞\s*사람|앞자리\s*사람)/.test(q)
         && /(안\s*보|가리|가려|시야|키\s*크|키가\s*커|머리|어떡|어쩌)/.test(q)
@@ -41903,16 +42538,26 @@ function aiCurrentAnswer(raw, q) {
             + '고개를 뒤로 젖히거나 코를 세게 풀면 더 오래 갈 수 있어요. 피가 잘 멈추지 않거나 자주 나면 병원에 가보는 게 좋아요.',
         cards: card, chips: ['공연 중에 나가도 돼?', '공연 보는데 기침이 나와']};
     }
-    // 렌즈 빠짐·찢어짐, 안경 김 서림·뿌옇게 보임 (시야 문제, 눈 건조와 구분)
-    if (/(렌즈(이|가)?\s*(빠졌|빠져|떨어|찢어|밀렸|돌아갔)|안경(에|이)?\s*(김|뿌옇|흐려)|김(이)?\s*서려|안경(이)?\s*(떨어졌|잃어버렸))/.test(q)
-        && seatContext
-        && !/(주인공|줄거리|소재|등장인물|눈이\s*건조)/.test(q)
+    // 렌즈 빠짐·잃어버림, 안경 김 서림·깨짐·잃어버림 (시야 문제, 눈 건조와 구분)
+    // 강화(2026-12-25): 작품명·공연 맥락 없이 "렌즈 빠졌어 어떡해"를
+    // 못 찾음 폴백으로, "콘택트렌즈 잃어버렸어"를 '잃어버린 얼굴 1895'
+    // 작품으로, "안경 깨졌어 어떡해"를 안경진 배우로 오인하던 것 수정.
+    // 안경 쓴 배우 캐스팅·작품 줄거리 기존 흐름은 유지.
+    if (/(렌즈(이|가)?\s*(빠졌|빠져|떨어|찢어|밀렸|돌아갔|잃어버렸|없어졌)|안경(에|이)?\s*(김|뿌옇|흐려|깨졌|깨져|부러졌|떨어졌|잃어버렸)|김(이)?\s*서려)/.test(q)
+        && (seatContext || /(어떡|잃어|깨졌|깨져|부러졌|빠졌|빠져)/.test(q))
+        && !/(주인공|줄거리|소재|등장인물|눈이\s*건조|배우|캐스팅)/.test(q)
         && !(findFlow && !/(렌즈|안경|김|어떡)/.test(q))) {
       const lens = /렌즈/.test(q);
-      return {text: `${work ? `'${work.title}'를 보는데 ` : ''}공연 중에 ${lens ? '렌즈가 빠지면 무대가 뿌옇게 보여서 답답하죠, 그럴 만해요. ' : '안경에 김이 서리면 무대가 뿌옇게 보여서 답답하죠, 그럴 만해요. '}`
+      const broken = /안경/.test(q) && /(깨졌|깨져|부러졌)/.test(q);
+      const lost = /(잃어버렸|없어졌)/.test(q);
+      return {text: `${work ? `'${work.title}'를 보는데 ` : ''}${seatContext ? '공연 중에 ' : ''}${lens ? (lost ? '렌즈를 잃어버리면 한쪽만 뿌옇게 보여서 답답하죠, 그럴 만해요. ' : '렌즈가 빠지면 무대가 뿌옇게 보여서 답답하죠, 그럴 만해요. ') : broken ? '안경이 깨지면 무대가 뿌옇게 보여서 답답하죠, 그럴 만해요. ' : lost ? '안경을 잃어버리면 무대가 뿌옇게 보여서 답답하죠, 그럴 만해요. ' : '안경에 김이 서리면 무대가 뿌옇게 보여서 답답하죠, 그럴 만해요. '}`
           + (lens
-            ? '어두운 객석에서 렌즈를 찾거나 다시 끼기는 어려우니, 눈을 비비지 말고 인터미션에 밝은 로비에서 확인해줘요. 여분 렌즈나 안경을 챙겼다면 그때 갈아 끼는 게 안전해요. '
-            : '안경을 벗어 부드러운 천으로 살짝 닦고, 마스크를 쓰고 있다면 코 쪽 틈을 눌러 김이 위로 올라가지 않게 해줘요. ')
+            ? '어두운 객석에서 렌즈를 찾거나 다시 끼기는 어려우니, 눈을 비비지 말고 인터미션에 밝은 로비에서 확인해줘요. 여분 렌즈나 안경을 챙겼다면 그때 갈아 끼는 게 안전해요. 바닥에 떨어진 렌즈는 오염됐을 수 있으니 다시 끼지 않는 게 좋아요. '
+            : broken
+              ? '깨진 안경은 날카로운 부분이 있을 수 있으니 무리해서 쓰지 말고 케이스나 가방에 넣어줘요. 여분 안경이 없으면 안내 데스크에 오페라글라스를 빌릴 수 있는지 물어봐요. '
+              : lost
+                ? '안경을 잃어버렸으면 인터미션이나 공연이 끝난 뒤 안내 데스크에 분실물이 들어왔는지 물어봐요. 여분 안경이 없으면 오페라글라스를 빌릴 수 있는지도 함께 확인해줘요. '
+                : '안경을 벗어 부드러운 천으로 살짝 닦고, 마스크를 쓰고 있다면 코 쪽 틈을 눌러 김이 위로 올라가지 않게 해줘요. ')
           + '계속 안 보이면 안내 직원에게 조용히 말해 로비에서 정리하고 들어와요. 나갔다가 다시 들어오는 건 제한될 수 있어요. 눈이 아프거나 충혈이 심하면 무리하지 말고 눈 상태부터 확인해줘요.',
         cards: card, chips: ['공연 보는데 눈이 건조해', '공연 중에 나가도 돼?']};
     }
@@ -44348,6 +44993,21 @@ function aiCurrentAnswer(raw, q) {
         cards: card, chips: ['티켓 양도 가능해?', '본인 확인 어떻게 해?']};
     }
 
+    // 표·티켓 넘기기 구어체 (2026-12-24 강화): "친구한테 표 넘겨도 돼?"를
+    // '친구' 작품으로, "레베카 표 친구한테 넘겨도 돼?"를 레베카 림 배우로,
+    // "표 넘겨도 돼?"·"동생한테 표 줘도 돼?"를 인기작 폴백으로 오인하던
+    // 것 수정. 양도받은 티켓 입장, 양도표 구하기 주의는 기존 흐름 유지.
+    const giving = /(표|티켓)/.test(q)
+      && /(넘겨|건네|줘도|줄\s*수|주면|넘기면)/.test(q)
+      && /(돼|가능|괜찮|되나|될까|되요|됩니까)/.test(q)
+      && !/(넘겨\s*받|양도\s*받)/.test(q);
+    if (giving && !storyGuard) {
+      return {text: `${work ? `'${work.title}' ` : ''}표나 티켓을 다른 사람에게 넘길 수 있는지는 작품과 예매처 규정마다 달라요. `
+          + '씬업에서 신청한 예매는 이름만 바꿔 넘기는 기능이 없어요. 본인 확인을 하는 공연은 예매자 이름과 다르면 입장이 거절될 수 있어서, 외부 예매처 티켓이면 그 예매처 공지의 양도·본인 확인 규정을 먼저 확인해줘요. '
+          + '돈을 주고받는 개인 거래는 사기와 입장 거절 위험이 있으니 공식 취소표나 공식 양도 제도가 더 안전해요.',
+        cards: card, chips: ['양도받은 티켓으로 입장 돼?', '본인 확인 어떻게 해?']};
+    }
+
     // 티켓 오픈 알림·찜 알림 (오픈 일정 질문, 알림 설정과 구분)
     const openAlert = (/알림/.test(q) && /(오픈|찜|예매\s*시작)/.test(q))
       || /(오픈하면|오픈될\s*때|오픈\s*때|예매\s*시작하면).{0,10}(알려|알림|통지)/.test(q);
@@ -44366,6 +45026,31 @@ function aiCurrentAnswer(raw, q) {
     return null;
   }
 
+
+  // 가방·소지품 검사 구어체 (2026-12-24 강화):
+  // "가방 검사해?"·"입장할 때 가방 검사해?"를 '검사반점' 작품으로,
+  // "가방 검사하나요"를 하나리 배우로, "소지품 검사해?"를 소지섭
+  // 배우로 오인하던 것 수정. 검사반점 줄거리, 반입 금지 물품,
+  // 물품 보관 기존 흐름은 유지.
+  function aiBagCheckAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2
+        && !/(검사|가방|소지품|짐)/.test(w.title.replace(/\s/g, '')));
+    const work = works.length === 1 ? works[0] : null;
+    const card = work ? [aiWorkCard(work, work.venue || '')] : [];
+    const storyGuard = /(추천|줄거리|소재|주인공|등장인물|검색|프로필)/.test(q);
+    if (!storyGuard
+        && /(가방|소지품|짐)/.test(q)
+        && /(검사|확인해|열어\s*봐|뒤져)/.test(q)
+        && !/(분실|잃어버렸|두고\s*왔|보관|맡기|맡길)/.test(q)) {
+      return {text: `${work ? `'${work.title}' ` : ''}입장할 때 가방이나 소지품 검사를 하는지는 공연장과 작품마다 달라서 씬업에 따로 등록돼 있지 않아요. `
+          + '검사를 하는 곳은 음식물이나 촬영 장비처럼 반입이 제한된 물품을 확인하는 경우가 많아요. 큰 짐은 객석에 들고 들어가기 어려울 수 있으니 물품 보관소 이용 가능 여부도 함께 확인해줘요. '
+          + '정확한 반입 규정은 예매처 공지나 공연장 안내를 먼저 확인해줘요.',
+        cards: card, chips: ['음식물 반입 돼?', '물품보관소 있어?']};
+    }
+    return null;
+  }
 
   // 예매 변경 변형, 영수증·결제 내역·환불 계좌 (2026-12-22 강화):
   // "좌석 업그레이드 돼?"를 그레이 배우로, "시간 변경할 수 있어?"를
@@ -44386,10 +45071,12 @@ function aiCurrentAnswer(raw, q) {
     const storyGuard = /(추천|줄거리|소재|주인공|등장인물|검색|프로필)/.test(q);
     if (storyGuard) return null;
 
-    // 좌석 업그레이드·좋은 자리로 변경 (배우 이름 오인 방지)
+    // 좌석 업그레이드·좋은 자리로 변경 (배우 이름 오인 방지,
+    // "앞자리 목 아파?"는 좌석 시야 답으로 가게 목 통증 제외)
     if ((/(좌석|자리|등급)/.test(q) && /(업그레이드|올리|높이|좋은\s*자리|앞자리)/.test(q)
         || /업그레이드/.test(q) && /(좌석|자리|티켓|예매)/.test(q))
-        && !/(앱|사이트|시스템|소프트웨어)/.test(q)) {
+        && !/(앱|사이트|시스템|소프트웨어)/.test(q)
+        && !(/목/.test(q) && /아프|아파|아플|뻐근/.test(q))) {
       return {text: `${work ? `'${work.title}' ` : ''}좌석 업그레이드는 씬업에서 직접 바꿀 수 없어요. `
           + '씬업에서 신청한 예매는 좌석을 골라 바꾸는 기능이 없어서, 더 좋은 자리로 바꾸려면 마이페이지 씬업 예매 내역에서 "예약 취소" 후 다시 신청해야 해요. '
           + '이미 입금했다면 환불은 제작사가 따로 안내하니 취소 전에 문의하기 페이지로 먼저 알려주세요. '
@@ -45707,9 +46394,11 @@ function aiCurrentAnswer(raw, q) {
         cards: [], chips: ['곧 끝나는 공연', '인기 공연 추천해줘']};
     }
 
-    // 양도표 구하기·정가 양도 (취소·환불 일반 안내로 흘리던 것 수정)
+    // 양도표 구하기·정가 양도 (취소·환불 일반 안내로 흘리던 것 수정,
+    // "양도받은 티켓으로 입장 돼?" 붙여쓰기는 입장 안내로 가게 제외)
     if (/(양도표|정가\s*양도|양도\s*(구|받|사|어디|가능|돼|되))/.test(q)
-        && !/(취소|환불)/.test(q)) {
+        && !/(취소|환불)/.test(q)
+        && !/(양도\s*받|넘겨\s*받).*(입장|본인\s*확인|이름이?\s*(달라|다르))/.test(q)) {
       return {text: '양도표를 구할 때는 사기랑 입장 거절을 제일 조심해야 해요. '
           + '가장 안전한 건 공식 예매처의 취소표나 공식 양도 제도를 이용하는 거예요. '
           + '개인 거래를 한다면 정가인지, 예매 내역과 본인 확인 방법이 확실한지 먼저 확인하고, '
@@ -46087,9 +46776,14 @@ function aiCurrentAnswer(raw, q) {
     // 눈(눈물)과 연기를 날씨 취소 질문으로 오인하던 것 수정 (2026-12-23)
     if (/(눈물|눈빛|눈웃음|울음|오열)/.test(q)) return null;
     if (/연기\s*(잘|좋|하는|배우|력)/.test(q)) return null;
-    const weather = /(비|눈|태풍|폭우|폭설|호우|우천|기상|악천후|한파|폭염|지진|장마)/.test(q);
+    // 비·눈은 단어 경계로만 봅니다: 준비·비싸·비밀·눈치의 부분 문자열을
+    // 날씨로 오인해 "오디션 준비 어떻게 해?"·"표가 비싸서 못 가겠어"에
+    // 기상 취소 안내를 하던 것 수정 (2026-12-24)
+    const weather = /(태풍|폭우|폭설|호우|우천|기상|악천후|한파|폭염|지진|장마)/.test(q)
+      || /(^|\s)(비|눈)(가|는|이|도|를|에|때문에|때문|오는|오면|와도|와서|내리|온대|온다|올)?(\s|$|[?!.])/.test(q)
+      || /(비|눈)(오는날|오는|오면|와도|와서|내리는|내리면|때문에|때문)/.test(q);
     if (!weather) return null;
-    const asksProceed = /(취소|연기|진행|공연\s*(해|하나|하는지|하겠지|하죠|돼|되나)|못\s*가|어떡|환불|미뤄)/.test(q);
+    const asksProceed = /(취소|연기|진행|공연\s*(해|하나|하는지|하겠지|하죠|돼|되나|할까|어떻게)|어떻게\s*(돼|되|해|되는)|그대로\s*(해|진행|열)|열리|열려|못\s*가|어떡|환불|미뤄)/.test(q);
     if (!asksProceed) return null;
     // 날씨 단어가 제목인 작품('태풍' 등)은 작품 지목으로 보지 않음
     const compact = q.replace(/\s/g, '');
@@ -46410,7 +47104,8 @@ function aiCurrentAnswer(raw, q) {
   // 예매 경로를 알려줍니다. 좌석 변경·업그레이드·취소·환불·티켓 오픈·
   // 추천·작품명 예매 문의는 기존 흐름 유지.
   function aiSeatRemainBookingIntentAnswer(raw, q) {
-    if (/(줄거리|주인공|등장인물|추천|배우|캐스팅|오디션|취소|환불|변경|바꾸|바꿀|업그레이드|티켓\s*오픈|수수료|양도|암표|대기|매진)/.test(q)) return null;
+    // 선물 말("친구한테 표 선물하고 싶어")은 예매 의도가 아니라 선물 안내로 보냅니다.
+    if (/(줄거리|주인공|등장인물|추천|배우|캐스팅|오디션|취소|환불|변경|바꾸|바꿀|업그레이드|티켓\s*오픈|수수료|양도|암표|대기|매진|선물)/.test(q)) return null;
     const compact = q.replace(/\s/g, '');
     const work = aiFindWorksInQuery(compact)
       .filter(w => w.title.replace(/\s/g, '').length >= 2
@@ -47006,6 +47701,2159 @@ function aiCurrentAnswer(raw, q) {
     return null;
   }
 
+  // 결제 수단 구어체, 예매 자격 구어체 (2026-12-24 강화):
+  // "가상계좌로 결제 돼?"·"가상계좌 발급 돼?"·"가서 결제해도
+  // 돼?"·"본인인증 해야 예매 돼?"·"외국인 가입 돼?"를 못 찾음
+  // 폴백으로, "토스로 송금해도 돼?"를 송해 배우로, "카카오뱅크로
+  // 보내도 돼?"를 카오퉁 타나왓 배우로, "현장에서 돈 내도 돼?"를
+  // 무료 안내로, "미성년자도 예매 돼?"를 '미성년' 작품으로,
+  // "청소년도 예매할 수 있어?"를 김소년 배우로, "외국인도 예매할
+  // 수 있어?"를 도예영 배우로, "공연 취소되면 돈 돌려줘?"를 취소
+  // 수수료 안내로 오인하던 것 수정. 씬업 예매는 가상계좌·카드·
+  // 간편결제 없이 제작사 계좌 직접 입금 또는 현장 결제만 있고,
+  // 가입은 이메일로 하며 만 14세 미만은 보호자 동의가 필요하고,
+  // 휴대폰 본인인증 단계는 따로 없습니다. 무통장입금·카드 결제·
+  // 현장결제·계좌번호 확인·미성년 줄거리·외국인 배우 추천·취소
+  // 수수료·공연 취소됐어 환불·우천 취소는 기존 흐름을 유지합니다.
+  function aiPaymentEligibilityColloquialAnswer(raw, q) {
+    if (/(줄거리|등장인물|주인공|캐스팅|추천|보여줘|찾아줘)/.test(q)) return null;
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2
+        && !/(미성년|청소년|외국인|현장|가상계좌|본인인증)/.test(w.title.replace(/\s/g, '')));
+    const work = works.length === 1 ? works[0] : null;
+
+    // 가상계좌 (무통장입금·계좌번호 확인은 기존 흐름 유지)
+    if (/가상\s*계좌/.test(q)) {
+      return {text: '씬업 예매는 가상계좌를 발급하는 방식이 아니에요. 제작사가 정한 방식대로 제작사 계좌로 직접 입금하거나 공연 당일 현장에서 결제해요. '
+          + '입금 계좌는 마이페이지 씬업 예매 내역에서 입금 대기 중인 예약에 표시돼요. 외부 예매처에서 산 티켓은 그 예매처 결제 방식을 따라요.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['무통장입금 돼?', '계좌번호 어디서 봐?']};
+    }
+
+    // 은행 앱 송금 (토스페이 같은 간편결제는 기존 흐름 유지)
+    if (!/페이/.test(q)
+        && (/(토스|카카오\s*뱅크|케이뱅크|네이버\s*통장)(로|으로)?\s*(송금|보내|이체|입금)/.test(q)
+          || /송금해도\s*(돼|되|가능)/.test(q))) {
+      return {text: '네, 어느 은행 앱으로 보내든 제작사 계좌로 입금되면 같은 계좌이체예요. 신청할 때 적은 입금자명 그대로 보내줘요. '
+          + '입금만으로 바로 확정되지는 않고, 제작사가 입금을 확인하면 예약이 확정되면서 알림이 가요.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['입금 확인 언제 돼?', '계좌번호 어디서 봐?']};
+    }
+
+    // 현장에서 결제 구어체 (현장결제·현장 구매는 기존 흐름 유지)
+    if (/(현장에서|공연장에서|가서|당일에)\s*(결제|돈\s*내|내도|지불)/.test(q)
+        && !/(구매|사도|살\s*수)/.test(q)) {
+      if (work && work.bookingEnabled) {
+        const onsite = work.bookingPaymentMethod === 'onsite';
+        return {text: onsite
+            ? `'${work.title}'은 현장 결제 공연이라 신청하면 확정되고 공연 당일 현장에서 결제해요. 현장에서 카드가 되는지는 제작사와 공연장마다 달라서, 현금을 챙겨두면 안심이에요.`
+            : `'${work.title}'은 계좌이체 공연이라 현장에서 결제하는 방식이 아니에요. 신청 후 안내되는 제작사 계좌로 입금하고 제작사가 확인하면 예약이 확정돼요.`,
+          cards: [aiWorkCard(work, onsite ? '현장 결제' : '계좌이체')],
+          chips: ['내 예약 보여줘', '입금 확인 언제 돼?']};
+      }
+      return {text: '현장 결제는 제작사가 현장 결제 방식으로 켠 공연만 돼요. 씬업 예매는 제작사가 정한 방식대로 계좌이체하거나 공연 당일 현장에서 결제해요. '
+          + '작품 상세의 예매 안내에서 그 공연의 결제 방식을 먼저 확인해줘요. 현장 결제 공연이면 카드 가능 여부가 공연장마다 달라 현금을 챙겨두면 안심이에요.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['씬업에서 예매 어떻게 해?', '무통장입금 돼?']};
+    }
+
+    // 미성년자·청소년 예매·가입 (청소년 할인·혼자 입장은 기존 흐름 유지)
+    if (/(미성년자|미성년|청소년)(도|이|가)?\s*(예매|가입|신청)/.test(q)
+        && !/(할인|혼자|배우)/.test(q)) {
+      return {text: '가입에 따로 정해진 최소 나이는 없어요. 다만 만 14세 미만은 법정대리인(보호자)의 동의가 필요해서 가입 화면에서 보호자와 함께 확인하고 동의 항목에 체크해야 해요. '
+          + '예매는 로그인하고 신청하면 되고, 입장은 작품마다 정해진 관람 등급을 충족해야 해요. 작품명을 말해주면 관람 등급을 바로 확인해드릴게요.',
+        cards: [], chips: ['초등학생 볼 수 있는 공연', '씬업에서 예매 어떻게 해?']};
+    }
+
+    // 외국인 예매·가입 (외국인 배우 추천은 기존 흐름 유지)
+    if (/외국인(도|이|가)?\s*(예매|가입|신청|볼\s*수)/.test(q)
+        && !/배우/.test(q)) {
+      return {text: '씬업은 이메일로 가입해 로그인하면 예매를 신청할 수 있어요. 다만 결제는 제작사 계좌로 직접 입금하거나 공연 당일 현장에서 결제하는 방식이라 해외카드 결제는 안 돼요. '
+          + '계좌이체가 어려우면 현장 결제 공연을 고르거나, 외부 예매처에서 산 티켓은 그 예매처의 가입·결제 방식을 확인해줘요.',
+        cards: [], chips: ['씬업에서 예매 어떻게 해?', '해외카드로 결제 돼?']};
+    }
+
+    // 본인인증·휴대폰 인증 (신분증 지참 안내는 기존 흐름 유지)
+    if (/(본인\s*인증|휴대폰\s*인증|휴대전화\s*인증|핸드폰\s*인증|실명\s*인증)/.test(q)) {
+      return {text: '씬업 가입과 예매에는 휴대폰 본인인증 같은 별도 인증 단계가 없어요. 이메일로 가입해 로그인하면 예매를 신청할 수 있어요. '
+          + '다만 학생·복지 할인처럼 자격 확인이 필요한 티켓은 현장에서 신분증이나 증빙을 확인할 수 있으니 챙겨가줘요. 외부 예매처 티켓은 그 예매처 인증 방식을 따라요.',
+        cards: [], chips: ['씬업에서 예매 어떻게 해?', '신분증 가져가야 돼?']};
+    }
+
+    // 공연 취소 시 환불 (취소됐어·우천·배우 부상·취소 수수료는 기존 흐름 유지)
+    if (/공연.{0,6}취소(되면|될|돼면)/.test(q)
+        && /(돈|환불|돌려)/.test(q)
+        && !/(취소됐|우천|아파서|부상|수수료)/.test(q)) {
+      return {text: '공연이 취소되면 보통 취소 수수료 없이 환불 절차가 안내돼요. 실제 절차는 예매한 곳의 정책을 따라요. '
+          + '씬업에서 신청한 예매는 마이페이지 씬업 예매 내역에서 예약 상태를 확인하고, 이미 입금했다면 환불은 제작사가 따로 안내해요. 외부 예매처에서 산 티켓은 그 예매처 공지와 환불 안내를 먼저 확인해줘요.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['내 예약 보여줘', '취소 수수료 얼마야?']};
+    }
+    return null;
+  }
+
+  // 예매 오픈·오픈런 구어체, 예매 취소·변경 구어체 (2026-12-24 강화):
+  // "예매 언제 열려?"·"티켓 언제 풀려?"를 못 찾음 폴백으로,
+  // "예매 언제부터 돼?"·"표 언제 나와?"를 맥락 작품 줄거리로,
+  // "레베카 표 언제 풀려?"를 레베카 림 배우로, "오픈런이야?"를
+  // 이야드 나사르 배우로, "레베카 오픈런이야?"를 티켓 오픈
+  // 일정으로, "예매한 거 취소하고 싶어"를 로그인해야 예매 내역을
+  // 셀 수 있다는 안내로, "다른 날로 바꾸고 싶어"를 '다른 곳에서'
+  // 작품으로, "인원 바꿀 수 있어?"를 못 찾음 폴백으로 오인하던 것
+  // 수정. 예매 오픈은 등록된 티켓 오픈 정보 기준으로만 답하고,
+  // 오픈런 여부는 따로 분류돼 있지 않아 공연 기간으로 안내하며,
+  // 씬업 예매 변경은 예약 취소 후 재신청 방식입니다. 선예매·티켓
+  // 오픈·오픈런 뜻풀이·오픈런 공연 추천·예매 취소 어떻게 해·날짜
+  // 바꾸고 싶어·취소 수수료는 기존 흐름을 유지합니다.
+  function aiTicketOpenCancelChangeColloquialAnswer(raw, q) {
+    if (/(줄거리|등장인물|주인공|캐스팅|추천|보여줘|찾아줘|선예매|수수료)/.test(q)) return null;
+    const compact = q.replace(/\s/g, '');
+    const works = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2
+        && !/(오픈런|예매|티켓|인원|다른날)/.test(w.title.replace(/\s/g, '')));
+    const namedWork = works.length === 1 ? works[0] : null;
+    const contextWorks = (aiContext.workIds || []).map(workById).filter(Boolean);
+    const work = namedWork || (contextWorks.length === 1 ? contextWorks[0] : null);
+
+    // 오픈런 여부 (뜻풀이·추천은 기존 흐름 유지)
+    if (/오픈런/.test(q) && !/(뭐야|뭐예요|뜻|의미)/.test(q)) {
+      if (!work) {
+        return {text: '어떤 작품인지 말해주면 공연 기간을 바로 확인해드릴게요. 오픈런은 끝나는 날짜를 정하지 않고 계속 공연하는 방식인데, 씬업에는 오픈런 여부가 따로 분류돼 있지 않아서 등록된 공연 기간으로 확인해야 해요.',
+          cards: [], chips: ['레베카 오픈런이야?', '오픈런이 뭐야']};
+      }
+      return {text: `'${work.title}'은 오픈런으로 따로 분류돼 있지 않아요. 등록된 공연 기간은 ${work.date || '정보 없음'}이에요. `
+          + '기간이 길어져도 오픈런이라고 단정할 수는 없어서, 연장 여부는 예매처 공지에서 확인해줘요.',
+        cards: [aiWorkCard(work, work.date || '')],
+        chips: [`${work.title} 언제까지 해?`, '오픈런이 뭐야']};
+    }
+
+    // 예매 오픈 구어체 (티켓 오픈·선예매 표현은 기존 흐름 유지)
+    if (!/(티켓\s*오픈|예매\s*오픈)/.test(q)
+        && (/(예매|티켓|표).{0,4}언제.{0,4}(열려|열리|풀려|풀리|나와|시작|돼|되|가능)/.test(q)
+          || /예매\s*언제부터/.test(q)
+          || /언제\s*(예매|티켓|표).{0,4}(돼|되|가능|할\s*수|살\s*수)/.test(q))) {
+      if (work) {
+        const open = (SHOW_INFO[work.id] || {}).ticketOpen;
+        return {text: open
+            ? `'${work.title}' 티켓 오픈 정보는 ${open}예요. 잔여석은 예매처에서 확인해줘요.`
+            : `'${work.title}' 예매가 언제 열리는지는 씬업에 따로 등록돼 있지 않아요.${work.date ? ` 공연 기간은 ${work.date}이고요.` : ''} 작품 상세에서 예매처 공지를 확인해줘요.`,
+          cards: [aiWorkCard(work, open ? '티켓 오픈 정보' : (work.date || ''))],
+          chips: [`${work.title} 할인 있어?`, `${work.title} 언제 해?`]};
+      }
+      const list = aiAllWorks()
+        .filter(w => workStatus(w) !== 'ended' && (SHOW_INFO[w.id] || {}).ticketOpen)
+        .sort((a, b) => (Number(a.rank) || 999) - (Number(b.rank) || 999))
+        .slice(0, 3);
+      if (list.length) {
+        return {text: '작품마다 예매가 열리는 날이 달라요. 씬업에 티켓 오픈 정보가 등록된 작품은 '
+            + `${list.map(w => `'${w.title}' ${(SHOW_INFO[w.id] || {}).ticketOpen}`).join(' · ')}예요. `
+            + '보고 싶은 작품명을 말해주면 그 작품 기준으로 바로 확인해드릴게요.',
+          cards: list.map(w => aiWorkCard(w, '티켓 오픈 정보')),
+          chips: ['레베카 표 언제 풀려?', '이번 주말 공연']};
+      }
+      return {text: '작품마다 예매가 열리는 날이 달라요. 보고 싶은 작품명을 말해주면 등록된 티켓 오픈 정보가 있는지 바로 확인해드릴게요.',
+        cards: [], chips: ['레베카 표 언제 풀려?', '이번 주말 공연']};
+    }
+
+    // 인원·다른 날 변경 구어체 (날짜 바꾸고 싶어는 기존 흐름 유지)
+    if (/(인원\s*(바꾸|바꿀|바꿔|변경|늘리|줄이)|다른\s*(날|날짜)(로|짜로)?\s*(바꾸|변경|옮기)|(\d+|한|두|세|네|다섯)\s*명에서\s*(\d+|한|두|세|네|다섯)\s*명으로)/.test(q)) {
+      return {text: '씬업 예매는 날짜·회차·인원을 직접 바꾸는 기능이 없어요. 마이페이지 씬업 예매 내역에서 "예약 취소" 후 원하는 날짜·인원으로 다시 신청해줘요. '
+          + '이미 입금했다면 환불은 제작사가 따로 안내하니, 취소 전에 문의하기 페이지로 먼저 알려주세요. 외부 예매처에서 산 티켓은 날짜·인원 변경이 그 예매처 규정을 따라요.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['내 예약 보여줘', '취소 수수료 얼마야?']};
+    }
+
+    // 예매한 거 취소 구어체 (예매 취소 어떻게 해는 기존 흐름 유지)
+    if (/(예매|예약)한\s*(거|것|티켓|표|공연)?\s*취소/.test(q)) {
+      return {text: '씬업에서 신청한 예매는 마이페이지 씬업 예매 내역의 "예약 취소"로 취소할 수 있어요. 이미 입금했다면 환불은 제작사가 따로 안내해요. '
+          + '외부 예매처에서 산 티켓은 그 예매처 마이페이지에서 취소해야 하고, 취소 시점에 따라 수수료가 붙을 수 있어요.',
+        cards: work ? [aiWorkCard(work, work.date || '')] : [],
+        chips: ['내 예약 보여줘', '취소 수수료 얼마야?']};
+    }
+    return null;
+  }
+
+  // 오디션 준비 구어체 (2026-12-24 강화): "자유연기 뭐 하면 좋아?"를
+  // 유연석 배우로, "오디션에서 뭐 불러야 해?"를 공고 찾기 안내로,
+  // "배우 프로필 어떻게 만들어?"를 '프로즌' 작품으로, "프로필 사진
+  // 어떻게 찍어?"를 사이트 사진 변경 안내로, "오디션 떨어졌어"를 공감
+  // 없이 공고 안내로만 답하던 것 수정. 공고 조건 우선 원칙은 기존
+  // aiAuditionPrepAnswer와 같고, 프로필 사진 바꾸기·배우 프로필
+  // 수정/삭제/공유·결과 통보·작품 줄거리는 기존 흐름을 유지합니다.
+  function aiAuditionPrepColloquialAnswer(raw, q) {
+    if (/(줄거리|등장인물|주인공)/.test(q)) return null;
+
+    // 오디션 탈락 공감 (결과 통보를 묻는 말은 기존 흐름 유지)
+    if (/(오디션|지원).*(떨어졌|떨어져|탈락했|불합격했|붙지\s*못)/.test(q)
+        && !/(알려|통보|연락|언제|나와)/.test(q)) {
+      return {text: '아이고, 준비한 만큼 속상했겠어요. 오늘은 자책하지 말고 일단 쉬어요. '
+          + '한 번의 결과로 실력이 정해지는 건 아니에요. 마음이 조금 가라앉으면 씬업 Audition 화면에서 다음 공고를 천천히 봐도 늦지 않아요. '
+          + '어떤 배역이었는지 말해주면 다음 준비 방향을 같이 정리해드릴게요.',
+        cards: [], chips: ['오디션 공고 뭐 있어', '독백 뭐로 준비하면 좋아?']};
+    }
+
+    // 자유연기 고르는 법·길이 (배우 이름 오인 방지)
+    if (/자유\s*연기/.test(q)) {
+      return {text: '자유연기는 공고에서 지정 연기를 줬다면 그게 최우선이고, 자유 선택이면 지원 배역과 나이대·분위기가 가까운 장면이 좋아요. '
+          + '길이는 지정이 없으면 1~2분 안에 감정이나 상황이 처음부터 드러나는 분량이 무난해요. 너무 유명한 장면만 고집하기보다 내 목소리와 감정이 잘 드러나는 장면을 골라줘요. '
+          + '어떤 배역에 지원해요? 나이대와 장르를 말해주면 고르는 기준을 더 좁혀드릴게요.',
+        cards: [], chips: ['독백은 몇 분 준비해?', '오디션 갈 때 뭐 준비해야 해?']};
+    }
+
+    // 오디션에서 부를 곡 고르는 법 (공고 찾기 안내로 새지 않게)
+    if (/오디션/.test(q)
+        && /(뭐\s*불러|뭘\s*불러|무슨\s*곡|어떤\s*곡|곡\s*(고르|골라|추천)|노래\s*(뭐|뭘|어떤|고르|골라))/.test(q)) {
+      return {text: '오디션 곡은 공고에서 지정곡·MR·무반주 중 어떤 방식인지 먼저 확인해줘요. '
+          + '자유 선택이면 지원 배역의 음역과 분위기에 맞는 곡이 좋고, 너무 어려운 곡보다 내 목소리가 안정적으로 들리는 구간이 있는 곡이 심사자에게 더 잘 닿아요. '
+          + '핵심이 드러나는 부분부터 부를 수 있게 짧은 버전도 연습해두고, MR을 쓰면 백업 파일도 챙겨줘요.',
+        cards: [], chips: ['독백 뭐로 준비하면 좋아?', '자기소개는 어떻게 해?']};
+    }
+
+    // 배우 프로필 만드는 법 (수정·삭제·공유·조회수는 기존 흐름 유지)
+    if (/배우\s*프로필/.test(q)
+        && /(만들|작성|구성|뭐\s*넣|무엇을\s*넣|어떻게\s*쓰)/.test(q)
+        && !/(수정|삭제|공유|조회수|연락처|사진\s*(바꾸|변경))/.test(q)) {
+      return {text: '배우 프로필은 지금 모습과 가까운 사진, 이름·나이대·키 같은 기본 정보, 출연작이나 학교·극단 경력, 특기를 한눈에 보이게 정리하면 돼요. '
+          + '경력이 적으면 대학 공연이나 워크숍처럼 실제로 해본 경험을 솔직하게 적는 게 좋아요. 없는 경력을 부풀리면 오디션에서 바로 드러나거든요. '
+          + '씬업에서는 배우 등록 신청으로 프로필을 만들 수 있고, 등록되면 다른 배우 프로필과 출연작도 참고할 수 있어요.',
+        cards: [], chips: ['배우 등록 어떻게 해?', '프로필 사진 규격 알려줘']};
+    }
+
+    // 프로필 사진 찍는 법 (바꾸기·올리기는 사이트 안내 기존 흐름 유지)
+    if (/프로필\s*(사진|이미지)/.test(q)
+        && /(어떻게\s*찍|찍어야|찍는\s*법|잘\s*찍)/.test(q)
+        && !/(바꾸|바꿀|변경|수정|올리|안\s*올라)/.test(q)) {
+      return {text: '배우 프로필 사진은 얼굴이 잘 보이고 지금 모습과 가까운 사진이 좋아요. 과한 필터나 보정은 실물과 달라 보일 수 있어 피해줘요. '
+          + '씬업 배우 등록 사진은 3:4 비율로 자동 크롭되고 15MB 이하만 올릴 수 있어요. '
+          + '외부 오디션은 공고마다 사진 규격과 전신 사진 요구가 달라서, 지원할 공고 안내를 먼저 확인해줘요. '
+          + '사이트에서 사진을 바꾸는 위치가 필요하면 "프로필 사진 바꾸고 싶어"라고 말해줘요.',
+        cards: [], chips: ['배우 등록 어떻게 해?', '오디션 갈 때 뭐 준비해야 해?']};
+    }
+    return null;
+  }
+
+  // 가격 부담·눈치 구어체 (2026-12-24 강화): 날씨 오인을 고친 뒤에도
+  // "표가 비싸서 못 가겠어"를 가비 배우로, "눈치 보여서 못 가겠어"를
+  // 여서정 배우로 오인하던 것 수정. 가장 비싼 작품·작품 가격 확인·
+  // 돈 없어 최저가·혼자 보기 추천은 기존 흐름을 유지합니다.
+  function aiPriceReluctantColloquialAnswer(raw, q) {
+    if (/(줄거리|등장인물|주인공|가장\s*비싼|제일\s*비싼)/.test(q)) return null;
+
+    // 표값 부담으로 망설이는 말: 최저가 작품부터
+    if (/(비싸|가격\s*부담|표값\s*부담)/.test(q)
+        && /(못\s*가|망설|부담|어쩌|어떡|포기)/.test(q)) {
+      const pool = aiAllWorks()
+        .filter(w => workStatus(w) !== 'ended' && aiMinPrice(w) > 0)
+        .sort((a, b) => aiMinPrice(a) - aiMinPrice(b));
+      if (pool.length) {
+        return {text: '표값이 부담되면 망설여지는 게 당연해요. 지금 볼 수 있는 작품 중 최저가가 낮은 순서로 골라봤어요. '
+            + '학생·청소년 할인이 붙는 작품은 더 내려갈 수 있으니, 작품 상세에서 할인 조건도 확인해줘요.',
+          cards: pool.slice(0, 3).map(w => aiWorkCard(w, `최저 ${Number(aiMinPrice(w)).toLocaleString('ko-KR')}원`)),
+          chips: ['학생 할인 있는 공연', '더 보여줘']};
+      }
+    }
+
+    // 눈치 보여서 못 가겠다는 말: 공감 먼저
+    if (/눈치/.test(q) && /(못\s*가|가기\s*싫|망설|혼자)/.test(q)) {
+      return {text: '눈치 보지 않아도 돼요. 공연은 혼자 와서 조용히 보고 가는 사람이 정말 많아요. '
+          + '처음이면 사람들이 많이 찾는 작품부터 가볍게 시작해봐요. 자리나 예매가 걱정되면 그 부분도 같이 정리해드릴게요.',
+        cards: aiPopularCards([], 3),
+        chips: ['혼자 보기 좋은 공연', '늦으면 입장할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 티켓 분실·재발권 구어체, 자리 떨어짐·자리 이동 구어체 (2026-12-24 강화):
+  // "표 잃어버렸어"를 '잃어버린 얼굴 1895' 작품으로, "표가 없어졌어"를
+  // '없어지고, 있는 것들…' 작품으로, "예매표 못 찾겠어"·"티켓 재발권
+  // 돼?"를 못 찾음 폴백으로, "친구랑 자리 떨어져 있어"를 '친구' 작품
+  // 잔여석으로, "일행이랑 떨어져 앉아야 해"를 이랑서 배우로, "옆자리랑
+  // 바꿔도 돼?"를 추천 순서 변경으로, "자리 이동 돼?"를 이동휘 배우로
+  // 오인하던 것 수정. 씬업 예매는 마이페이지 내역이 남아 있고 재발권은
+  // 예매처 규정마다 다르며, 씬업 예매는 좌석을 지정하지 않아 연석
+  // 잔여를 확인할 수 없고 빈자리로 임의 이동하면 안 된다고 안내합니다.
+  // 티켓 잃어버렸어·분실·예매번호·모바일 티켓·캡처 입장·연석 예매·
+  // 자리 바꿔 앉기·빈자리 옮기기·작품 줄거리는 기존 흐름을 유지합니다.
+  function aiTicketLostSeatApartColloquialAnswer(raw, q) {
+    if (/(줄거리|등장인물|주인공|캐스팅|추천|보여줘|찾아줘)/.test(q)) return null;
+
+    // 티켓 분실·재발권 구어체 (티켓 잃어버렸어·분실 표현은 기존 흐름과 같은 안내)
+    if (/재발권/.test(q)
+        || /(표|티켓|예매표|입장권)(이|가|을|를)?\s*.{0,4}(잃어버|없어졌|사라졌|못\s*찾|분실)/.test(q)) {
+      return {text: (/재발권/.test(q) ? '재발권이 되는지는 예매처 규정마다 달라요. ' : '표가 없어지면 당황스럽죠. ')
+          + '티켓을 잃어버렸으면 먼저 예매 내역에서 예매 번호를 확인해줘요. 씬업에서 신청한 예매는 마이페이지 씬업 예매 내역에 남아 있어요. '
+          + '외부 예매처 티켓은 예매 번호와 신분증을 들고 매표소에 문의하면 재발권이 되는지 확인해줘요. 이미 발권된 종이 티켓은 재발권이 안 되는 경우도 있어요.',
+        cards: [], chips: ['예매번호 모르겠어', '모바일 티켓 어디서 봐?']};
+    }
+
+    // 일행과 자리 떨어짐 구어체 (연석 예매 표현은 기존 흐름 유지)
+    if (/(친구|일행|동행).{0,10}(자리|좌석).{0,8}떨어/.test(q)
+        || /(자리|좌석)(이|가)?\s*.{0,4}떨어져/.test(q)
+        || /떨어져\s*앉/.test(q)) {
+      return {text: '일행이랑 떨어져 앉으면 아쉽죠. 씬업에서 신청하는 예매는 좌석을 지정하지 않아서 붙어 있는 연석이 남아 있는지는 씬업에서 확인할 수 없어요. '
+          + '외부 예매처 티켓은 좌석 선택 화면에서 연석 잔여를 확인해줘요. 이미 떨어진 자리로 예매했다면 현장에서 마음대로 옮기지 말고 안내 직원에게 먼저 물어봐요. '
+          + '취소 후 다시 예매하면 수수료가 붙을 수 있으니 취소 전에 예매처 규정을 확인해줘요.',
+        cards: [], chips: ['연석으로 예매 돼?', '자리 바꿔 앉아도 돼?']};
+    }
+
+    // 옆자리 교환·자리 이동 구어체 (빈자리 옮기기 표현은 기존 흐름과 같은 안내)
+    if (/(옆\s*자리|옆자리)(랑|과|와)?\s*.{0,4}(바꿔|바꾸|교환)/.test(q)
+        || /(자리|좌석)\s*이동/.test(q)) {
+      return {text: '빈자리가 보여도 마음대로 옮겨 앉으면 안 돼요. 늦게 입장할 사람의 자리일 수도 있고, 좌석 등급이 다른 자리일 수도 있거든요. '
+          + '옆자리와 바꾸는 것도 상대가 동의해도 등급이 다르면 문제가 될 수 있어요. 자리가 불편하면 시작 전이나 인터미션에 안내 직원에게 조용히 물어보고, 허락을 받으면 그때 옮기면 돼요.',
+        cards: [], chips: ['빈자리로 옮겨 앉아도 돼?', '좌석 어디가 제일 좋아?']};
+    }
+    return null;
+  }
+
+  // 캐스트 변경·대기 구어체, 동반인 못 옴·바꿈 구어체 (2026-12-24 강화):
+  // "캐스트 바뀌면 어떡해?"를 감스트 배우로, "출연 배우가 바뀌었대"를
+  // 못 찾음 폴백으로, "오늘 배우 교체됐어?"를 오늘 추천으로, "대기
+  // 걸어둘 수 있어?"를 못 찾음 폴백으로, "대기 순번 어떻게 확인해?"를
+  // 강인해 배우로, "친구가 못 온대"를 '친구' 작품으로, "일행이 못
+  // 오게 됐어"를 하지원 배우로, "동반인 바꿔도 돼?"·"예매한 사람 말고
+  // 다른 사람이 가도 돼?"를 정렬 변경으로, "표 한 장이 남아버렸어"를
+  // 잔여석 안내로 오인하던 것 수정. 캐스팅 변경·환불, 대기 예매·취소표,
+  // 동반인 이름 변경, 다른 사람 대신 가기, 작품 줄거리는 기존 흐름을
+  // 유지합니다.
+  function aiCastChangeCompanionColloquialAnswer(raw, q) {
+    if (/(줄거리|등장인물|주인공)/.test(q)) return null;
+
+    // 캐스트·출연 배우 변경 구어체 (캐스팅 표현은 기존 흐름 유지)
+    if (/(캐스트|출연\s*배우|오늘\s*배우|주연\s*배우)/.test(q)
+        && /(바뀌|변경|교체|대타|대역)/.test(q)
+        && !/(추천|찾아|조건|뽑|모집)/.test(q)) {
+      return {text: '캐스팅이 바뀌었다는 소식은 작품 상세와 예매처 공지를 먼저 확인해줘요. '
+          + '씬업의 캐스팅 정보는 제작사·예매처 사정으로 바뀔 수 있어서, 최종 정보는 예매처 안내가 기준이에요. '
+          + '씬업에는 실시간 캐스팅 변경 정보가 따로 등록돼 있지 않아요. '
+          + '캐스팅이 바뀌었을 때 환불·취소가 되는지는 작품과 예매처 규정마다 달라서, 예매한 곳의 취소 수수료 안내를 확인해줘요.',
+        cards: [], chips: ['캐스팅 바뀌면 환불 돼?', '오늘 캐스팅 누구야?']};
+    }
+
+    // 대기 걸기·순번 구어체 (대기 예매·취소표·매진 표현은 기존 흐름 유지)
+    if (/대기/.test(q) && /(걸|순번|순서|확인|신청)/.test(q)
+        && !/(대기\s*예매|예매\s*대기|취소표|매진)/.test(q)) {
+      return {text: '씬업에는 대기 예매를 신청하거나 취소표·빈자리가 나면 알려주는 기능이 아직 없어요. '
+          + '그래서 대기 순번도 씬업에서 확인할 수 없어요. '
+          + '외부 예매처에서 대기를 걸었다면 순번과 배정 결과는 그 예매처 마이페이지에서 확인해줘요. '
+          + '보고 싶은 작품은 찜해두고, 예매 가능한 공연은 상세 페이지의 "예매하기" 버튼이 보이는지 가끔 확인해줘요.',
+        cards: [], chips: ['취소표 대기 걸 수 있어?', '이번 주말 공연']};
+    }
+
+    // 동반인·일행이 못 오게 된 구어체, 표가 남은 구어체
+    if (/(친구|일행|동반인|동행|같이\s*가기로\s*한\s*사람|함께\s*가기로\s*한\s*사람).{0,12}(못\s*오|못\s*가|못\s*온|못\s*갈|펑크)/.test(q)
+        || /(한\s*명|한명).{0,6}펑크/.test(q)
+        || /약속.{0,8}(깨져|깨졌|취소).{0,10}(표|티켓)/.test(q)
+        || /(표|티켓)\s*한\s*장.{0,8}(남았|남아|남는)/.test(q)
+        || /(표|티켓)(이|가)?\s*.{0,4}남아버렸/.test(q)) {
+      return {text: '같이 가기로 한 사람이 못 오게 되면 표가 아까워서 속상하죠. '
+          + '씬업에서 신청한 예매는 인원 중 일부만 취소하는 부분 취소 기능이 없고, 이름만 바꿔 다른 사람에게 넘기는 기능도 없어요. '
+          + '혼자 가거나, 예약 전체를 취소한 뒤 원하는 인원으로 다시 신청하는 방법이 있어요. 이미 입금했다면 환불은 제작사가 따로 안내하니 취소 전에 문의하기 페이지로 먼저 알려주세요. '
+          + '외부 예매처 티켓은 양도와 본인 확인 규정이 예매처마다 달라서, 다른 사람이 대신 갈 수 있는지는 그 예매처 공지를 먼저 확인해줘요. 영리 목적의 양도는 금지돼 있어요.',
+        cards: [], chips: ['한 명만 부분 취소할 수 있어?', '티켓 양도 가능해?']};
+    }
+
+    // 동반인 바꾸기·예매자 아닌 사람 구어체 (동반인 이름 변경은 기존 흐름 유지)
+    if ((/동반인/.test(q) && /(바꿔|바꾸|바꿀|변경|교체)/.test(q) && !/이름/.test(q))
+        || /예매한\s*사람\s*말고/.test(q)
+        || /대신\s*갈\s*사람/.test(q)) {
+      return {text: '동반인을 다른 사람으로 바꾸거나 예매한 사람이 아닌 사람이 대신 가는 건 예매처와 작품 규정마다 달라요. '
+          + '씬업에서 신청한 예매는 동반인을 바꿔 적거나 이름만 바꿔 넘기는 기능이 없어요. '
+          + '본인 확인이 있는 공연은 예매자 이름과 다르면 입장이 거절될 수 있어서, 가기 전에 예매처 공지의 본인 확인 안내를 먼저 확인해줘요. '
+          + '영리 목적의 양도는 금지돼 있으니, 씬업 예매라면 마이페이지에서 예약 상태를 확인하고 필요하면 문의하기 페이지로 먼저 알려주세요.',
+        cards: [], chips: ['예매자 본인 확인해?', '티켓 양도 가능해?']};
+    }
+    return null;
+  }
+
+
+  // 공연장 편의시설·퇴장 구어체 (2026-12-24 강화): "에스컬레이터
+  // 있어?"를 에스쿱스 배우로, "계단으로 올라가야 해?"를 올라프손
+  // 배우로, "핸드폰 충전할 데 있어?"를 앱 안내로, "핸드폰 충전
+  // 어디서 해?"를 서해원 배우로, "충전 케이블 빌릴 수 있어?"를
+  // 케이윌 배우로, "잃어버린 물건 어디서 찾아?"·"잃어버린 지갑
+  // 어디서 찾아?"를 '잃어버린 얼굴 1895' 작품으로, "물건 두고
+  // 왔어"·"매점 있어?"·"매점에서 뭐 팔아?"·"퇴장 어떻게 해?"를
+  // 못 찾음 폴백으로, "공연 끝나고 바로 나가도 돼?"를 바로 배우로,
+  // "레베카 끝나고 바로 나가도 돼?"를 레베카 림 배우로 오인하던 것
+  // 수정. 시설 유무·분실물 보관·매점 품목은 씬업에 등록돼 있지 않아
+  // 지어내지 않고 공연장 안내로 안내합니다. 분실물·지갑 분실·
+  // 보조배터리·배터리 충전·공연장 매점 위치·커튼콜 퇴장·끝나자마자
+  // 나가기·집에 가는 길·엘리베이터·작품 줄거리는 기존 흐름 유지.
+  function aiVenueFacilityExitColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2
+        && !/(에스컬레이터|계단|충전|매점|퇴장|잃어버린|바로)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const venueText = work && work.venue
+      ? `'${work.title}' 공연장은 ${work.venue}${(SHOW_INFO[work.id] || {}).venueAddress ? `, 주소는 ${(SHOW_INFO[work.id] || {}).venueAddress}` : ''}예요. `
+      : '';
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 에스컬레이터·계단 동선 구어체 (엘리베이터·휠체어는 기존 흐름 유지)
+    if (/에스컬레이터/.test(q)
+        || (/계단/.test(q) && /(올라|가야|이용|있어|타야)/.test(q))) {
+      return {text: venueText
+          + '에스컬레이터나 계단 동선은 공연장 건물마다 달라서 씬업에 따로 등록돼 있지 않아요. '
+          + '층이 나뉜 공연장은 로비 안내판이나 안내 직원에게 객석 층으로 가는 길을 물어보는 게 가장 빨라요. '
+          + '엘리베이터가 필요한 동선이면 공연장 안내나 예매처 공지에서 층별 동선을 먼저 확인해줘요.',
+        cards: workCards, chips: ['엘리베이터 있어?', '몇 시까지 도착해야 해?']};
+    }
+
+    // 핸드폰 충전 장소·케이블 구어체 (보조배터리·배터리 충전 가능 여부는 기존 흐름)
+    if (/충전/.test(q) && !/(보조배터리|배터리\s*충전할\s*수)/.test(q)
+        && /(핸드폰|휴대폰|폰|케이블|할\s*데|어디서|빌릴)/.test(q)) {
+      return {text: '공연장에서 핸드폰을 충전할 장소나 충전 케이블을 빌릴 수 있는지는 씬업에 등록돼 있지 않아요. '
+          + '로비에 충전 시설이 있는 건물도 있지만 공연장마다 달라서, 안내 데스크에 먼저 물어봐줘요. '
+          + '공연이 길면 보조배터리를 챙기는 게 안전하고, 공연 중에는 휴대폰을 무음이나 비행기 모드로 두는 게 예절이에요.',
+        cards: [], chips: ['보조배터리 빌릴 수 있어?', '공연장 와이파이 있어?']};
+    }
+
+    // 잃어버린 물건·두고 온 물건 구어체 (분실물·지갑 분실 표현은 기존 흐름)
+    if (/(잃어버린\s*(물건|지갑|소지품|핸드폰|휴대폰|우산|가방)|물건\s*두고\s*왔|두고\s*온\s*물건)/.test(q)) {
+      return {text: '잃어버린 물건은 그 공연장 안내 데스크나 공연장 대표 번호로 먼저 문의해줘요. '
+          + '어느 좌석에 앉았는지, 몇 시 회차였는지, 물건이 어떻게 생겼는지 알려주면 찾기 쉬워요. '
+          + '분실물 보관 기간과 찾는 방법은 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 공연이 끝난 직후라면 로비 안내 직원에게 바로 말하는 게 가장 빨라요.',
+        cards: [], chips: ['분실물 어디서 찾아?', '물품 보관소 있어?']};
+    }
+
+    // 매점 유무·품목 구어체 (공연장 매점 위치 표현은 기존 흐름)
+    if (/매점/.test(q) && !/공연장.{0,6}매점.{0,6}어디/.test(q)) {
+      return {text: venueText
+          + '공연장에 매점이 있는지, 매점에서 무엇을 파는지는 공연장 건물마다 달라서 씬업에 등록돼 있지 않아요. '
+          + '큰 공연장은 로비에 카페나 매점이 있는 경우도 많고, 대학로 소극장은 근처 가게를 이용하는 경우가 많아요. '
+          + '객석 안 음료·음식 반입은 대부분 제한되니 로비에서 먹고 마시고 들어가는 게 안전해요.',
+        cards: workCards, chips: ['굿즈샵 어디야?', '커피 들고 들어가도 돼?']};
+    }
+
+    // 퇴장 방법·끝나고 바로 나가기 구어체 (커튼콜·끝나자마자는 기존 흐름)
+    if (!/(커튼콜|끝나자마자)/.test(q)
+        && (/퇴장\s*(어떻게|방법|어디로)/.test(q)
+          || /끝나고\s*바로\s*나가도\s*돼/.test(q))) {
+      return {text: venueText
+          + '공연이 끝나면 커튼콜까지 보고 안내 방송과 직원 안내를 따라 천천히 퇴장하면 돼요. '
+          + '막차 같은 사정이 있으면 끝나고 바로 나가도 되지만, 어두운 객석에서는 다른 관객 시야를 가리지 않게 조용히 이동해줘요. '
+          + '소지품을 두고 내리지 않게 자리 주변을 한 번 확인하고 나가면 분실 걱정이 줄어요.',
+        cards: workCards, chips: ['커튼콜 때 나가도 돼?', '공연 끝나고 막차 탈 수 있어?']};
+    }
+    return null;
+  }
+
+  // 주차 자리·정산·등록·할인 구어체, 공연 전후 식사 구어체
+  // (2026-12-24 강화): "차 가져가면 주차 자리 있어?"·"레베카 주차
+  // 자리 있어?"를 좌석 잔여석으로, "공연 보고 주차 정산 어디서 해?"를
+  // 제작사 매출 정산으로, "주차 등록 어떻게 해?"·"주차 몇 시간
+  // 무료야?"를 맥락 작품 주차 안내로, "공연 끝나고 밥 먹을 데
+  // 추천해줘"를 장르 되묻기로, "공연 보고 밥 먹을 데 있어?"·"공연
+  // 전에 밥 먹고 가도 돼?"를 모른다는 답으로, "레베카 끝나고 밥 먹을
+  // 데 추천해줘"를 비슷한 작품 추천으로, "레베카 보고 저녁 뭐
+  // 먹지?"를 레베카 림 배우로, "공연 보러 가기 전에 저녁 먹을 데
+  // 알려줘"를 연보라 배우로 오인하던 것 수정. 주차 요금·무료 시간·
+  // 등록·할인과 가게 정보는 씬업에 등록돼 있지 않아 지어내지 않고
+  // 공연장·주소와 지도 검색으로 안내합니다. 주차 만차·발레파킹·주차
+  // 가능 여부, 대학로 맛집·근처 맛집·오늘 뭐 먹지·작품 줄거리는
+  // 기존 흐름을 유지합니다.
+  function aiParkingMealColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2
+        && !/(주차|공연|저녁|점심|식사|밥먹|맛집|카페)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const venueText = work && work.venue
+      ? `'${work.title}' 공연장은 ${work.venue}${(SHOW_INFO[work.id] || {}).venueAddress ? `, 주소는 ${(SHOW_INFO[work.id] || {}).venueAddress}` : ''}예요. `
+      : '';
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 주차 자리·공간 구어체 (좌석 잔여석·만차는 기존 흐름 유지)
+    if (/주차/.test(q) && /(자리|공간|할\s*데|할\s*곳|넉넉)/.test(q)
+        && !/(만차|발레파킹|발렛)/.test(q)) {
+      return {text: venueText
+          + '주차 공간이 얼마나 남아 있는지는 실시간으로 씬업에 등록돼 있지 않아서 제가 바로 확인할 수 없어요. '
+          + '주차 가능 여부와 요금은 공연장마다 달라서, 가기 전에 공연장 안내나 예매처 공지에서 주차장 위치와 만차 시 가까운 공영주차장을 확인해줘요. '
+          + '주말이나 인기 공연은 주차가 빨리 차니 대중교통도 같이 봐두면 안심이에요.',
+        cards: workCards, chips: ['주차 요금 얼마야?', '지하철로 어떻게 가']};
+    }
+
+    // 주차 정산 구어체 (제작사 매출 정산은 기존 흐름 유지)
+    if (/주차(비|요금)?\s*정산/.test(q) || /주차비.{0,6}(어디서|어떻게)\s*(내|해|결제)/.test(q)) {
+      return {text: venueText
+          + '주차 정산은 보통 공연장 주차장 출구나 로비·주차 안내 데스크의 사전 정산기에서 해요. '
+          + '공연 관람객 할인이나 무료 시간이 있으면 티켓이나 예매 내역을 보여줘야 하는 경우가 많아요. '
+          + '정산 장소와 할인 방식은 공연장마다 달라서 씬업에 따로 등록돼 있지 않으니, 입장할 때 안내 직원에게 먼저 물어보면 공연 끝나고 줄을 덜 서요.',
+        cards: workCards, chips: ['주차 할인 받는 법 알려줘', '주차 요금 얼마야?']};
+    }
+
+    // 주차 등록·할인·무료 시간·요금 구어체
+    if (/주차/.test(q)
+        && /(등록|할인|무료|몇\s*시간|요금|주차비)/.test(q)
+        && !/(만차|발레파킹|발렛|단체|학생\s*할인)/.test(q)) {
+      return {text: venueText
+          + '주차 가능 여부와 요금은 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. '
+          + '관람객 주차 등록·할인이나 몇 시간 무료인지는 공연장 안내와 예매처 공지에서 확인해줘요. '
+          + '등록이 필요한 공연장은 보통 로비 안내 데스크나 주차 정산기에서 티켓·예매 내역으로 처리하니, 공연 시작 전에 해두면 끝나고 편해요.',
+        cards: workCards, chips: ['주차 정산 어디서 해?', '지하철로 어떻게 가']};
+    }
+
+    // 공연 전후 밥·저녁·카페 구어체 (맛집 자체·일상 뭐 먹지는 기존 흐름)
+    const mealAsk = /(밥|저녁|점심|식사|카페|술\s*한잔).{0,10}(먹을\s*(데|곳)|먹지|먹고|먹을까|갈\s*(데|곳|만한)|추천|있어|알려|가도\s*돼)/.test(q)
+      || /(뭐\s*먹지|먹을\s*(데|곳))/.test(q);
+    const mealContext = /(공연|끝나고|끝난|보고|보기\s*전|보러|관람\s*후)/.test(q);
+    if (mealAsk && mealContext && !/(배우|캐스팅|추천해줘\s*공연|공연\s*추천)/.test(q)) {
+      const before = /(전에|보기\s*전|보러\s*가기\s*전|시작\s*전)/.test(q);
+      return {text: venueText
+          + (before
+            ? '공연 전에 먹을 가게 정보는 씬업에 등록돼 있지 않아서, 없는 가게를 지어내서 추천할 수는 없어요. '
+            : '공연 끝나고 갈 가게·맛집 정보는 씬업에 등록돼 있지 않아서, 없는 가게를 지어내서 추천할 수는 없어요. ')
+          + (work
+            ? '공연장 이름이나 주소로 지도 앱에서 음식점·카페를 검색하면 가까운 곳과 영업시간을 바로 볼 수 있어요. '
+            : '작품명을 말해주면 공연장과 주소부터 찾아드릴게요. 그 이름으로 지도 앱에서 검색하면 가까운 가게를 볼 수 있어요. ')
+          + (before
+            ? '식사는 여유 있게 마치고 공연 시작 30분 전까지 도착하는 게 좋아요. 늦으면 지연 입장이 제한될 수 있거든요.'
+            : '늦은 시간까지 여는지는 가게마다 달라서 영업시간을 먼저 확인해줘요.'),
+        cards: workCards,
+        chips: ['대학로 공연 보여줘', '늦으면 입장할 수 있어?']};
+    }
+    return null;
+  }
+
+
+  // 옷차림·현금 결제 구어체 (2026-12-24 강화): "청바지 입고 가도
+  // 돼?"·"반바지 입고 가도 돼?"·"정장 입어야 해?"·"츄리닝 입고 가도
+  // 돼?"를 못 찾음 폴백으로, "운동화 신고 가도 돼?"를 신고하기로,
+  // "레베카 청바지 입고 가도 돼?"를 레베카 림 배우로, "현금만 돼?"·
+  // "현금으로 내도 돼?"·"카드만 돼?"를 폴백으로, "현장에서 현금 내도
+  // 돼?"를 서현우 배우로, "MD 현금으로 살 수 있어?"를 MD 판매 장소로,
+  // "굿즈 현금 결제 돼?"를 티켓 결제 안내로 오인하던 것 수정.
+  // 결제 수단은 제작사·부스마다 달라 등록돼 있지 않다고 정직하게
+  // 안내합니다. 드레스코드·뭐 입고·모자·슬리퍼·현금 결제 가능 여부·
+  // 현금영수증·카드 결제·작품 줄거리는 기존 흐름 유지.
+  function aiDressCashColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 2
+        && !/(청바지|반바지|정장|현금|카드|운동화)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 특정 옷·신발 차림 구어체 (드레스코드·뭐 입고·모자·슬리퍼는 기존 흐름)
+    if (/(청바지|반바지|츄리닝|트레이닝복|정장|운동화|구두|원피스|후드티|맨투맨)/.test(q)
+        && /(입고|신고|입어야|신어야|가도|봐도|입어도|신어도)/.test(q)
+        && !/(배우|주인공|등장인물|추천|보여줘)/.test(q)) {
+      return {text: (work ? `'${work.title}'도 ` : '')
+          + '대부분의 공연은 정해진 드레스코드가 없어서 청바지·반바지·운동화처럼 편한 차림으로 가도 돼요. 정장을 꼭 입어야 하는 공연은 드물어요. '
+          + '다만 객석은 에어컨이 강할 수 있어 얇은 겉옷을 챙기면 좋고, 모자나 큰 머리 장식은 뒤 사람 시야를 가릴 수 있어 피하는 게 예절이에요. '
+          + '바스락 소리가 큰 옷도 조용한 장면에서는 신경 쓰일 수 있어요.',
+        cards: workCards, chips: ['뭐 입고 가야 해?', '모자 쓰고 봐도 돼?']};
+    }
+
+    // MD·굿즈 현금 결제 구어체 (MD 판매 장소는 기존 흐름 유지)
+    if (/(md|굿즈|프로그램북)/i.test(q) && /현금/.test(q)
+        && !/(현금영수증|현금\s*인출)/.test(q)) {
+      return {text: 'MD·굿즈 부스에서 현금으로 살 수 있는지, 카드만 되는지는 작품과 부스마다 달라서 씬업에 따로 등록돼 있지 않아요. '
+          + '현금만 받는 부스도 있고 카드가 되는 부스도 있어서, 둘 다 준비해 가면 안심이에요. '
+          + '판매 품목과 시간은 예매처 공지의 MD 안내를 확인해줘요.',
+        cards: [], chips: ['굿즈 어디서 사?', '현금 결제 돼?']};
+    }
+
+    // 현금만·카드만·현금으로 내기·계좌이체만 구어체
+    // (현금 결제 가능 여부·현금영수증·ATM은 기존 흐름 유지)
+    if (!/(현금영수증|현금\s*인출|atm)/i.test(q)
+        && (/현금만\s*(돼|되|가능|받)/.test(q)
+          || /카드만\s*(돼|되|가능|받)/.test(q)
+          || /현금으로\s*(내도|낼|결제|사도|살)/.test(q)
+          || /현장에서\s*현금/.test(q)
+          || /계좌이체만\s*(돼|되|가능)/.test(q))) {
+      return {text: '씬업 예매는 카드·간편결제가 없어요. 제작사가 정한 방식대로 계좌이체(제작사 계좌로 직접 입금)하거나 공연 당일 현장에서 결제해요. '
+          + '현금만 되는지, 현장에서 카드가 되는지는 제작사와 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. '
+          + '현장 결제 공연이면 현금을 챙겨두면 안심이고, 외부 예매처에서 산 티켓은 그 예매처 결제 방식을 따라요.',
+        cards: [], chips: ['현금 결제 돼?', '카드 결제 돼?']};
+    }
+    return null;
+  }
+
+  // 이동·출구·소요시간 구어체, 티켓 수령·예매번호 구어체 (2026-12-24 강화):
+  // "지하철 몇 번 출구로 나가야 해?"를 지하윤 배우로, "레베카 몇 번
+  // 출구야?"를 레베카 림 배우로, "공연장까지 얼마나 걸려?"·"레베카까지
+  // 얼마나 걸려?"·"공연장 가는 데 얼마나 걸려?"를 러닝타임으로, "길
+  // 찾기 어떻게 해?"를 못 찾음 폴백으로, "표는 어디서 받아?"를
+  // '어디만큼 왔니' 작품으로, "예매번호만 있으면 돼?"·"예매번호만으로
+  // 입장 돼?"를 '번호표' 작품으로, "물 마시면서 봐도 돼?"를 마시호
+  // 배우로 오인하던 것 수정. 출구·이동 시간은 씬업에 등록돼 있지 않아
+  // 공연장·주소와 지도 길찾기로 안내하고, 수령은 예매처마다 다르며
+  // 예매번호만으로 되는 경우와 본인 확인이 필요한 경우를 나눠 안내합니다.
+  // 작품 러닝타임·지하철 노선·버스/택시 이동·표 구매·배송·예매번호
+  // 분실·현장 수령·모바일 티켓·음료 반입·작품 줄거리는 기존 흐름 유지.
+  function aiTransitPickupColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공)/.test(q) || compact.includes('김종욱찾기')) return null;
+    const work = aiFindWorksInQuery(compact)[0] || null;
+    const venueText = work && work.venue
+      ? `'${work.title}' 공연장은 ${work.venue}${(SHOW_INFO[work.id] || {}).venueAddress ? `, 주소는 ${(SHOW_INFO[work.id] || {}).venueAddress}` : ''}예요. `
+      : '';
+
+    // 지하철 출구 구어체 (작품명이 붙은 지하철 노선 질문은 기존 흐름 유지)
+    if (/(몇\s*번\s*출구|어느\s*출구|출구로\s*나가|출구\s*(어디|몇))/.test(q)) {
+      return {text: venueText
+          + '가까운 지하철역 출구 번호는 씬업에 따로 등록돼 있지 않아요. '
+          + (work ? '공연장 이름이나 주소로 지도 앱에서 길찾기 하면 출구와 도보 경로를 바로 볼 수 있어요.'
+            : '작품명을 말해주면 공연장과 주소부터 찾아드릴게요. 그 이름으로 지도 앱에서 길찾기 하면 출구와 도보 경로를 바로 볼 수 있어요.'),
+        cards: work ? [aiWorkCard(work, work.venue || '')] : [],
+        chips: ['지하철로 어떻게 가', '몇 시까지 도착해야 해?']};
+    }
+
+    // 공연장까지 이동 소요시간 구어체 (러닝타임·승인 기간·택시/버스
+    // 소요시간 표현은 기존 흐름 유지)
+    if (!/(러닝타임|승인|택시|버스|배송|환불)/.test(q)
+        && (/((공연장|극장)까지|가는\s*데).{0,8}얼마나\s*걸려/.test(q)
+          || (work && /까지\s*얼마나\s*걸려/.test(q)))) {
+      return {text: venueText
+          + '공연장까지 걸리는 시간은 출발지와 교통 상황에 따라 달라서 제가 바로 계산해드리긴 어려워요. '
+          + (work ? '공연장 이름이나 주소로 지도 앱에서 길찾기 하면 경로와 걸리는 시간을 바로 볼 수 있어요. '
+            : '작품명을 말해주면 공연장과 주소부터 찾아드릴게요. 그 이름으로 지도 앱에서 길찾기 하면 걸리는 시간을 볼 수 있어요. ')
+          + '티켓 수령과 화장실까지 생각하면 공연 시작 30분 전까지 도착하는 걸 추천해요.',
+        cards: work ? [aiWorkCard(work, work.venue || '')] : [],
+        chips: ['몇 시까지 도착해야 해?', '주차 어디에 해?']};
+    }
+
+    // 길 찾기 구어체 (김종욱 찾기 작품은 위에서 제외)
+    if (/길\s*찾기|길찾/.test(q) && /(어떻게|알려|해|돼|어디)/.test(q)) {
+      return {text: venueText
+          + (work
+            ? '공연장 이름이나 주소로 지도 앱에서 길찾기 하면 지하철·버스 경로와 걸리는 시간을 바로 볼 수 있어요. 노선과 출구는 씬업에 따로 등록돼 있지 않아요.'
+            : '작품명을 말해주면 공연장과 주소부터 찾아드릴게요. 그 이름으로 지도 앱에서 길찾기 하면 지하철·버스 경로와 걸리는 시간을 바로 볼 수 있어요.'),
+        cards: work ? [aiWorkCard(work, work.venue || '')] : [],
+        chips: ['지하철로 어떻게 가', '이번 주말 공연']};
+    }
+
+    // 표 수령 장소 구어체 (표 구매·배송 표현은 기존 흐름 유지)
+    if (!/배송/.test(q)
+        && (/((표|티켓|입장권)(은|는|을|를)?\s*어디서\s*(받|찾|수령)|어디서\s*(표|티켓).{0,4}받)/.test(q))) {
+      return {text: '표 수령 방법은 작품과 예매처마다 달라요. 현장 수령이면 보통 공연 시작 전 매표소나 키오스크에서 예매 번호로 받고, 모바일 티켓만 되는 작품도 있어요. '
+          + '씬업에서 신청한 예매는 배송이 아니라 마이페이지 씬업 예매 내역에서 예약 상태를 확인하면 돼요. '
+          + '어느 작품인지 말해주면 등록된 수령 방법이 있는지 찾아드릴게요.',
+        cards: [], chips: ['현장 수령 가능해?', '모바일 티켓으로 입장 돼?']};
+    }
+
+    // 예매번호만으로 되는지 묻는 구어체 (예매번호 분실은 기존 흐름 유지)
+    if (/예매\s*번호만/.test(q) && /(있으면|있어도|으로|돼|입장|수령)/.test(q)) {
+      return {text: '보통은 예매 번호만으로 현장에서 티켓을 수령할 수 있어요. 다만 본인 확인이 있는 공연이나 학생·복지 할인처럼 자격 확인이 필요한 티켓은 신분증이나 증빙을 함께 요구할 수 있어요. '
+          + '씬업에서 신청한 예매는 마이페이지 씬업 예매 내역에서 예약 상태를 확인하면 돼요. 예매 번호는 이 채팅에 적지 말아줘요.',
+        cards: [], chips: ['신분증 가져가야 해?', '현장 수령 가능해?']};
+    }
+
+    // 물 마시면서 보기 구어체 (음료 반입 표현은 기존 흐름과 같은 안내)
+    if (/(물|생수).{0,6}마시면서/.test(q)) {
+      return {text: '객석에는 보통 뚜껑 있는 생수만 허용되고, 다른 음료와 음식은 제한되는 경우가 많아요. '
+          + '물을 마실 때도 조용한 장면에서는 병 소리가 날 수 있으니 한 모금씩 조용히 마셔줘요. 공연장마다 기준이 달라서 입장 전 안내를 확인해줘요.',
+        cards: [], chips: ['커피 들고 들어가도 돼?', '간식 먹어도 돼?']};
+    }
+    return null;
+  }
+
+  // 화장실 다녀온 뒤 재입장 구어체, 쿠키영상·엔딩 크레딧 구어체
+  // (2026-12-24 강화): "화장실 갔다 와도 돼?"·"화장실 갔다가 다시
+  // 들어갈 수 있어?"를 화장실 위치 안내로, "쿠키영상 있어?"를 못 찾음
+  // 폴백으로 오인하던 것 수정. 쿠키영상 유무는 씬업에 등록돼 있지 않아
+  // 지어내지 않고, 무대 공연은 커튼콜로 마무리되는 경우가 많다고
+  // 안내합니다. 화장실 위치·인터미션·공연 중 화장실·작품 줄거리는
+  // 기존 흐름 유지.
+  function aiRestroomCookieColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공)/.test(q)) return null;
+
+    // 화장실 참기·쉬 마려움 구어체 (2026-12-25 강화):
+    // "화장실 참아야 해?"·"화장실 참기 힘들면?"을 화장실 위치 안내로,
+    // "쉬 마려워 어떡해"·"소변 마려워"를 마려 배우로 오인하던 것 수정.
+    // 화장실 위치·인터미션 화장실·공연 중 화장실 기존 흐름은 유지.
+    if ((/화장실/.test(q) && /(참아야|참기|참고|못\s*참)/.test(q) && !/어디/.test(q))
+        || /(쉬|소변|대변).{0,4}마려/.test(q)) {
+      return {text: '화장실을 억지로 참을 필요는 없어요. 공연 중간에 다녀오는 것 자체는 가능하지만, 한 번 나가면 재입장이 제한되거나 장면이 바뀌는 타이밍까지 로비에서 기다려야 하는 경우가 많아요. '
+          + '급하면 나가기 전에 안내 직원에게 먼저 말해줘요. 인터미션이 있는 작품이면 그때 가는 게 가장 편하고, 시작 전에 다녀오는 게 제일 안전해요.',
+        cards: [], chips: ['재입장 돼?', '화장실 어디야?']};
+    }
+
+    // 화장실 다녀온 뒤 다시 들어가는지 묻는 구어체
+    // (위치·인터미션·공연 중 표현은 기존 흐름 유지)
+    if (/화장실/.test(q) && !/(어디|인터미션|공연\s*중|중간)/.test(q)
+        && /(갔다|다녀|갔던).{0,10}(와도|오면|와서|다시|돌아|들어|입장|못\s*들어)/.test(q)) {
+      return {text: '화장실에 다녀오는 것 자체는 가능하지만, 한 번 나가면 재입장이 제한되거나 장면이 바뀌는 타이밍까지 로비에서 기다려야 하는 경우가 많아요. '
+          + '급하면 나가기 전에 안내 직원에게 먼저 말해줘요. 인터미션이 있는 작품이면 그때 가는 게 가장 편하고, 시작 전에 다녀오는 게 제일 안전해요.',
+        cards: [], chips: ['재입장 돼?', '화장실 어디야?']};
+    }
+
+    // 쿠키영상·엔딩 크레딧 구어체
+    if (/(쿠키\s*영상|쿠키\s*씬|엔딩\s*크레딧|크레딧\s*(끝나고|다\s*봐야|올라갈))/.test(q)
+        && !/(추천|보여줘|찾아줘)/.test(q)) {
+      const work = aiFindWorksInQuery(compact)[0] || null;
+      return {text: (work ? `'${work.title}'에 ` : '')
+          + '쿠키영상이 있는지는 씬업에 따로 등록돼 있지 않아서 단정해서 말하긴 어려워요. '
+          + '영화는 엔딩 크레딧 뒤에 쿠키영상이 붙는 작품이 있지만, 연극·뮤지컬 같은 무대 공연은 보통 커튼콜로 마무리되고 쿠키영상은 없어요. '
+          + '영화라면 예매처나 작품 공지에서 쿠키영상 안내를 확인해줘요.',
+        cards: work ? [aiWorkCard(work, work.venue || '')] : [],
+        chips: ['커튼콜 때 사진 찍어도 돼?', '결말 알려줘']};
+    }
+    return null;
+  }
+
+  // 휠체어 자리·목발 동반, 키 작음 시야 걱정 구어체
+  // (2026-12-24 강화): "휠체어 자리 있어?"를 실시간 잔여석 안내로,
+  // "목발 짚고 가도 돼?"를 못 찾음 폴백으로, "키 작은데 잘 보여?"를
+  // '작은 방' 작품으로 오인하던 것 수정. 휠체어석 배정·방석 대여
+  // 여부는 씬업에 등록돼 있지 않아 지어내지 않고 예매처·공연장
+  // 확인으로 안내합니다. 휠체어석·어린이 방석·앞사람 시야·작품
+  // 줄거리·키 작은 배우 캐스팅은 기존 흐름 유지.
+  function aiMobilityHeightColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공)/.test(q)) return null;
+
+    // 휠체어 자리 구어체 (휠체어석·장애인석 표현은 기존 흐름 유지)
+    if (/휠체어\s*자리/.test(q) && !/(추천|보여줘|찾아줘)/.test(q)) {
+      const work = aiFindWorksInQuery(compact)[0] || null;
+      return {text: (work ? `'${work.title}'의 ` : '')
+          + '휠체어 자리가 있는지는 작품·공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. '
+          + '장애인석·휠체어석은 온라인에서 바로 고르기 어려운 경우가 많아서, 보통 예매처나 공연장에 전화로 문의해 배정받아요. '
+          + '동반인 자리와 필요 증빙도 함께 확인해줘요.',
+        cards: work ? [aiWorkCard(work, work.venue || '')] : [],
+        chips: ['휠체어석 있어?', '장애인석 예매 어떻게 해?']};
+    }
+
+    // 목발·깁스·지팡이 동반 관람 구어체
+    if (/(목발|깁스|지팡이)/.test(q)
+        && /(가도|들어가|봐도|관람|자리|앉|입장|공연|극장)/.test(q)
+        && !/(배우|캐스팅|추천|역할)/.test(q)) {
+      const work = aiFindWorksInQuery(compact)[0] || null;
+      return {text: '목발이나 깁스, 지팡이를 하고 공연을 보는 것 자체는 보통 괜찮아요. '
+          + '다만 계단이 많은 객석은 오르내리기 힘들 수 있어서, 통로 쪽이나 출입구와 가까운 자리를 고르면 편해요. '
+          + '목발·지팡이는 옆 사람 통행을 막지 않게 좌석 아래쪽에 두거나, 입장 전에 안내 직원에게 보관할 곳이 있는지 물어봐요. '
+          + '엘리베이터와 무장애 동선은 공연장마다 달라서 씬업에 등록돼 있지 않으니, 가기 전에 공연장이나 예매처에 먼저 확인해줘요.',
+        cards: work ? [aiWorkCard(work, work.venue || '')] : [],
+        chips: ['휠체어 자리 있어?', '엘리베이터 있어?']};
+    }
+
+    // 키가 작아서 시야가 걱정되는 구어체
+    // (키 작은 배우·캐스팅, 어린이 방석 대여는 기존 흐름 유지)
+    if (/키\s*(가\s*)?(작|작은데|작아서)/.test(q)
+        && /(잘\s*보|안\s*보|보일까|시야|앞자리|방석|걱정|가려)/.test(q)
+        && !/(배우|캐스팅|역할)/.test(q)) {
+      return {text: '키가 작으면 앞사람 머리에 무대가 가릴까 걱정될 수 있어요. '
+          + '좌석 단차가 큰 공연장이나 중앙 블록을 고르면 시야가 훨씬 나아요. '
+          + '어린이 방석을 빌려주는 공연장도 있지만 대여 여부는 공연장마다 달라서 씬업에 등록돼 있지 않으니, 입장 전에 안내 데스크에 물어봐요. '
+          + '공연 중에는 몸을 크게 기울이기보다 등받이에 기대서 틈으로 보는 게 뒷사람에게도 배려예요.',
+        cards: [], chips: ['어린이 방석 빌릴 수 있어?', '앞사람 때문에 안 보이면 어떡해?']};
+    }
+    return null;
+  }
+
+  // 자전거·킥보드 보관, 사물함·코인락커 구어체
+  // (2026-12-24 강화): "자전거 보관 돼?"·"자전거 어디에 세워?"를
+  // 작품 '자전거'로, "킥보드 보관 돼?"를 못 찾음 폴백으로,
+  // "전동킥보드 맡길 수 있어?"를 전동석 배우로, "레베카 자전거
+  // 보관 돼?"를 레베카 림 배우로, "사물함 있어?"를 작품 '사물들'로
+  // 오인하던 것 수정. 거치대·보관함 유무는 씬업에 등록돼 있지 않아
+  // 지어내지 않고 공연장 확인으로 안내합니다. 자전거 줄거리·자전거
+  // 잘 타는 배우 캐스팅·물품보관함·락커 기존 흐름 유지.
+  function aiBikeLockerColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|소재|추천|배우|캐스팅|잘\s*타는|타는\s*법)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => !['자전거', '사물들', '사물함'].includes(w.title))[0] || null;
+
+    // 자전거·킥보드·오토바이 보관·주차 구어체
+    if (/(자전거|킥보드|전동\s*킥보드|오토바이)/.test(q)
+        && /(보관|세워|세울|주차|거치|맡기|맡길|놓을|들고|반입|가져가도|어디)/.test(q)) {
+      const kind = /오토바이/.test(q) ? '오토바이'
+        : /킥보드/.test(q) ? '킥보드' : '자전거';
+      return {text: (work ? `'${work.title}' 공연장도 ` : '')
+          + `${kind}를 세워둘 거치대나 보관 장소가 있는지는 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. `
+          + (kind === '킥보드'
+            ? '킥보드는 객석에 들고 들어가기 어려운 경우가 많아서, 접이식이어도 로비나 물품 보관소에서 맡아주는지 먼저 물어봐요. '
+            : '건물 밖 거치대나 인근 공영 거치대를 쓰는 공연장도 있으니, 가기 전에 공연장이나 예매처에 먼저 확인해줘요. 잠금장치는 꼭 챙겨요. ')
+          + '공연장 이름이나 주소로 지도 앱에서 거치대·주차장을 검색해보는 것도 방법이에요.',
+        cards: work ? [aiWorkCard(work, work.venue || '')] : [],
+        chips: ['사물함 있어?', '물품 보관소 있어?']};
+    }
+
+    // 사물함·코인락커·보관함 구어체
+    // (물품보관함·락커 표현은 기존 흐름 유지)
+    if (/(사물함|코인\s*락커|짐\s*보관함|보관함)/.test(q)
+        && !/물품\s*보관함/.test(q)) {
+      return {text: (work ? `'${work.title}' 공연장도 ` : '')
+          + '사물함이나 코인락커가 있는지는 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. '
+          + '있는 공연장은 보통 로비나 지하철역 근처에 있고, 큰 짐은 물품 보관소나 안내 데스크에서 맡아주는 곳도 있어요. '
+          + '짐이 크면 가기 전에 공연장 안내나 예매처 공지를 먼저 확인해줘요.',
+        cards: work ? [aiWorkCard(work, work.venue || '')] : [],
+        chips: ['물품 보관소 있어?', '자전거 보관 돼?']};
+    }
+    return null;
+  }
+
+  // 선글라스·모자 벗기, 물건·카드 잃어버림 구어체
+  // (2026-12-24 강화): "선글라스 쓰고 봐도 돼?"를 '라스트 파이브
+  // 이어스'로, "레베카 선글라스 쓰고 봐도 돼?"를 레베카 림 배우로,
+  // "모자 벗어야 해?"를 못 찾음 폴백으로, "물건 잃어버렸어"·"카드
+  // 잃어버렸는데 어떡해?"를 '잃어버린 얼굴 1895'로, "우산 두고
+  // 왔어"를 폴백으로 오인하던 것 수정. 모자 쓰고 보기·안경·지갑
+  // 분실·열쇠 분실·티켓 분실·작품 줄거리는 기존 흐름 유지.
+  function aiSunglassesLostColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|배우|캐스팅|추천|역할)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => !/(잃어버린|선글라스)/.test(w.title))[0] || null;
+
+    // 선글라스 착용 구어체 (안경 쓰고 보기는 기존 흐름 유지)
+    if (/선글라스/.test(q)
+        && /(쓰고|끼고|착용|벗|봐도|들어가|괜찮|써도|껴도)/.test(q)) {
+      return {text: (work ? `'${work.title}' 볼 때도 ` : '')
+          + '선글라스를 쓰고 보면 어두운 객석에서 무대가 더 어둡게 보여서, 보통은 벗고 보는 게 편해요. '
+          + '눈이 부시거나 의료적인 이유로 필요하면 그대로 써도 괜찮아요. '
+          + '뒤 사람 시야를 가리는 건 아니니, 본인이 잘 보이는 쪽으로 고르면 돼요.',
+        cards: work ? [aiWorkCard(work, work.venue || '')] : [],
+        chips: ['모자 쓰고 봐도 돼?', '안경 쓰고 봐도 돼?']};
+    }
+
+    // 모자 벗어야 하는지 묻는 구어체 (모자 쓰고 보기는 기존 흐름 유지)
+    if (/(모자|캡모자|야구모자)/.test(q)
+        && /(벗어야|벗고\s*(봐야|들어가야)|벗어야\s*해)/.test(q)) {
+      return {text: '모자는 뒤 사람 시야를 가릴 수 있어서 벗고 보는 게 예절이에요. '
+          + '챙이 작은 모자라도 뒷자리에서는 무대 아래쪽이 가려질 수 있거든요. '
+          + '벗은 모자는 무릎 위나 가방에 올려두면 돼요.',
+        cards: [], chips: ['모자 쓰고 봐도 돼?', '선글라스 쓰고 봐도 돼?']};
+    }
+
+    // 카드 잃어버림 구어체 (티켓·표·학생증 분실은 기존 흐름 유지)
+    if (/카드/.test(q) && /(잃어버렸|잃어버림|없어졌|두고\s*왔)/.test(q)
+        && !/(티켓|표|학생증|신분증|결제|할인)/.test(q)) {
+      return {text: '카드를 잃어버리면 당황스럽죠. 먼저 카드사 앱이나 전화로 분실신고를 해서 다른 사람이 쓰지 못하게 막아줘요. '
+          + '공연장에서 잃어버린 거면 그 공연장 안내 데스크나 대표 번호에 어느 좌석, 몇 시 회차였는지 알려주면 찾기 쉬워요. '
+          + '분실물 보관 기간은 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요.',
+        cards: [], chips: ['분실물 어디서 찾아?', '물건 잃어버렸어']};
+    }
+
+    // 물건·소지품 잃어버림, 우산 등 두고 옴 구어체
+    // (지갑·핸드폰·가방 분실과 열쇠 잃어버림은 기존 흐름 유지)
+    if (/(물건|소지품)(을|를)?\s*(잃어버렸|잃어버림|없어졌)/.test(q)
+        || /(우산|이어폰|충전기|장갑|목도리|물건|소지품)(을|를)?\s*두고\s*왔/.test(q)) {
+      return {text: '잃어버린 물건은 그 공연장 안내 데스크나 공연장 대표 번호로 먼저 문의해줘요. '
+          + '어느 좌석에 앉았는지, 몇 시 회차였는지, 물건이 어떻게 생겼는지 알려주면 찾기 쉬워요. '
+          + '분실물 보관 기간과 찾는 방법은 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. 공연이 끝난 직후라면 로비 안내 직원에게 바로 말하는 게 가장 빨라요.',
+        cards: [], chips: ['분실물 어디서 찾아?', '물품 보관소 있어?']};
+    }
+    return null;
+  }
+
+  // 배터리 부족·충전할 곳, 굿즈 구매 시간·줄 구어체
+  // (2026-12-24 강화): "핸드폰 배터리 없어"·"배터리 5% 남았어"를
+  // 배누리 배우로, "충전할 곳 있어?"를 못 찾음 폴백으로, "레베카
+  // 충전할 곳 있어?"를 레베카 림 배우로, "굿즈 사려면 몇 시에
+  // 가야 해?"를 현재 시각으로, "인터미션에 굿즈 살 수 있어?"를
+  // 인터미션 일반 안내로 오인하던 것 수정. 보조배터리 대여·휴대폰
+  // 충전·충전 케이블·콘센트·와이파이·굿즈 가격/품절/판매처와
+  // 작품 줄거리는 기존 흐름 유지.
+  function aiBatteryGoodsTimeColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => !/(배터리|충전|굿즈)/.test(w.title))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 배터리 부족 구어체 (보조배터리 대여는 기존 흐름 유지)
+    if (/(배터리|밧데리)/.test(q) && !/보조\s*배터리/.test(q)
+        && /(없어|없다|다\s*됐|다\s*돼|남았|부족|꺼질|꺼져|방전|%|퍼센트|간당|아슬|죽어)/.test(q)) {
+      return {text: (work ? `'${work.title}' 보러 가는데 ` : '')
+          + '배터리가 부족하면 불안하죠. 충전할 장소가 있는지는 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. '
+          + '로비 안내 데스크에 충전할 곳이나 보조배터리 대여가 있는지 먼저 물어봐요. '
+          + '그동안 화면 밝기를 낮추고 비행기 모드로 두면 배터리를 아낄 수 있어요. '
+          + '모바일 티켓이면 예매 번호를 따로 적어두면 폰이 꺼져도 매표소에서 확인하기 쉬워요.',
+        cards: workCards, chips: ['보조배터리 빌릴 수 있어?', '콘센트 있어?']};
+    }
+
+    // 충전할 곳 구어체 (휴대폰 충전·케이블·콘센트 표현은 기존 흐름 유지)
+    if (/충전/.test(q)
+        && /(충전할\s*곳|충전\s*장소|어디서\s*충전|충전\s*어디|충전\s*(돼|되|가능))/.test(q)
+        && !/(케이블|휴대폰|핸드폰|보조배터리|콘센트)/.test(q)) {
+      return {text: (work ? `'${work.title}' 공연장도 ` : '')
+          + '충전할 장소가 있는지는 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. '
+          + '로비에 충전 시설이 있는 건물도 있지만, 안내 데스크에 먼저 물어보는 게 빨라요. '
+          + '공연이 길면 보조배터리를 챙기는 게 안전하고, 공연 중에는 휴대폰을 무음이나 비행기 모드로 두는 게 예절이에요.',
+        cards: workCards, chips: ['보조배터리 빌릴 수 있어?', '와이파이 돼?']};
+    }
+
+    // 굿즈 구매 시간·줄·인터미션 구매 구어체
+    // (굿즈 가격·품절·판매처·부스 여는 시간은 기존 흐름 유지)
+    if (/(굿즈|MD|엠디|프로그램북)/i.test(q)
+        && /(사려면|사러|줄\s*(길|서|많)|언제\s*사|몇\s*시에\s*가|인터미션|쉬는\s*시간)/.test(q)
+        && !/(품절|얼마|가격|어디서\s*팔|부스.*열어|몇\s*시부터\s*팔)/.test(q)) {
+      const intermission = /(인터미션|쉬는\s*시간)/.test(q);
+      return {text: (work ? `'${work.title}' ` : '')
+          + '굿즈 판매 시작 시간과 줄 길이는 작품·회차마다 달라서 씬업에 따로 등록돼 있지 않아요. '
+          + (intermission
+            ? '인터미션에도 파는 공연이 있지만 쉬는 시간이 짧고 화장실 줄까지 겹칠 수 있어서, 꼭 사고 싶은 품목이면 시작 전에 사는 게 안전해요. '
+            : '인기 품목은 일찍 품절될 수 있으니, 꼭 사고 싶은 게 있으면 공연 시작 전에 여유 있게 가서 로비 MD 부스부터 확인해줘요. ')
+          + '판매 시간과 품목은 예매처 공지의 MD 안내에서 확인해줘요.',
+        cards: workCards, chips: ['굿즈 품절되면 어떡해?', '프로그램북 얼마야?']};
+    }
+    return null;
+  }
+
+
+  // 감정 추천 구어체, 내 기록 확인 구어체 (2026-12-24 강화):
+  // "웃음 터지는 거 보고 싶어"를 '보고싶습니다'로, "가슴이 먹먹해지는
+  // 거"를 '가슴에 묻지 마오'로, "눈물 펑펑 나는 거 추천해줘"를 장르
+  // 되묻기로, "티켓 어디서 봐?"를 '어디만큼 왔니'로, "찜 목록 보여줘"를
+  // 못 찾음 폴백으로, "내 예매 확인하고 싶어"·"예매한 거 어디서
+  // 확인해?"를 예매 방법·추천으로 오인하던 것 수정. 웃긴 연극·감동적인
+  // 거·예매 내역 어디서 봐·찜한 거 어디서 봐·티켓 어디서 사는지는
+  // 기존 흐름 유지.
+  function aiEmotionMyRecordColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|배우|캐스팅|역할|소재)/.test(q)) return null;
+
+    // 내 기록 확인 구어체 (예매 내역·찜한 거 위치, 티켓 구매처는 기존 흐름 유지)
+    if (/찜\s*(목록|리스트)/.test(q) && /(보여|어디|확인|봐)/.test(q)) {
+      return {text: '찜한 작품은 마이페이지의 "찜한 공연"에서 한곳에 모아 볼 수 있어요. 로그인하면 볼 수 있어요.',
+        cards: [], chips: ['예매 내역 어디서 봐?', '관람 기록 어디서 봐?']};
+    }
+    if (/외부\s*예매\s*기록/.test(q) && /(남기|등록|추가|어떻게|어디)/.test(q)) {
+      return {text: '외부 예매처에서 산 표는 그 예매처 기록이 기준이에요. 씬업에서는 마이페이지 왼쪽 메뉴 "나의 관람"의 "외부 예매 기록"에서 모아 볼 수 있고, 씬업에서 직접 신청한 예약은 마이페이지의 "씬업 예매 내역"에서 확인해요. 다 보고 나면 관람 기록으로 남기면 씬업 여권에 스탬프로도 찍혀요.',
+        cards: [], chips: ['예매 내역 어디서 봐?', '오늘 본 공연 기록하고 싶어']};
+    }
+    if (((/티켓|표/.test(q) && /(어디서\s*(봐|확인)|어디\s*있)/.test(q)
+          && !/(사|구매|예매하|팔)/.test(q))
+        || /예매한\s*거.*(어디|확인)/.test(q)
+        || /내\s*예매.*확인/.test(q))) {
+      return {text: '예매한 내역은 마이페이지에서 확인해요. 씬업에서 신청한 예약은 "씬업 예매 내역", NOL 같은 외부 예매처에서 산 표는 왼쪽 메뉴 "나의 관람"의 "외부 예매 기록"에서 볼 수 있어요. 실제 표와 취소·변경은 산 예매처 기록이 기준이에요.',
+        cards: [], chips: ['찜 목록 보여줘', '관람 기록 어디서 봐?']};
+    }
+
+    // 감정 추천 구어체 (웃긴·감동적인·슬픈 등 기존 표현은 기존 흐름 유지)
+    const laugh = /(웃음\s*터지는|웃겨\s*죽는|배꼽\s*빠지는|빵빵\s*터지는)/.test(q);
+    const cry = /(눈물\s*펑펑|펑펑\s*우는|눈물\s*쏙\s*빠지는|가슴이?\s*먹먹|먹먹해지는)/.test(q);
+    if ((laugh || cry) && !/(싫어|싫은|말고|빼고|제외|안\s*보고)/.test(q)
+        && /(추천|볼|공연|뮤지컬|연극|영화|작품|보고\s*싶|거|것)/.test(q)) {
+      const type = aiWantedType(q);
+      const seen = new Set();
+      const pool = aiAllWorks()
+        .filter(w => workStatus(w) === 'current' && aiMatchesType(w, type)
+          && (laugh ? w.genre === 'comedy' : ['drama', 'romance'].includes(w.genre)))
+        .sort((a, b) => (a.rank || 99) - (b.rank || 99))
+        .filter(w => !seen.has(w.title) && seen.add(w.title));
+      const cards = pool.slice(0, 3).map(w => aiWorkCard(w, aiReasonNote(w)));
+      if (cards.length) {
+        return {text: laugh
+            ? '실컷 웃을 수 있는 쪽으로 골라봤어요. 코미디 중에서 지금 볼 수 있는 작품들이에요.'
+            : '마음이 깊이 움직이는 쪽으로 골라봤어요. 드라마 중에서 지금 볼 수 있는 작품들이에요.',
+          cards, chips: ['더 보여줘', '이번 주말 공연']};
+      }
+    }
+    return null;
+  }
+
+  // 동반자·인원 구어체, 티켓 표시·시야 돌발 구어체 (2026-12-24 강화):
+  // "친구가 늦는데 나 먼저 들어가도 돼?"를 '친구' 작품으로, "일행이
+  // 늦게 오는데 먼저 들어가도 돼?"를 못 찾음 폴백으로, "레베카
+  // 친구가 늦는데 먼저 들어가도 돼?"를 레베카 림 배우로, "표 두 장
+  // 샀는데 한 명이 못 와"·"한 명만 예매할 수 있어?"를 한명구 배우로,
+  // "QR코드가 안 열려"를 코드쿤스트 배우로, "레베카 QR코드가 안
+  // 열려"를 레베카 림 배우로, "휴대폰 화면이 깨졌는데 티켓 어떻게
+  // 보여줘?"를 앱 안내로, "안경 두고 왔어 무대 안 보여"·"무대 안
+  // 보이는 자리야"를 안보현 배우로 오인하던 것 수정. 동행이 못 오게
+  // 된 표현·모바일 티켓 위치·QR 보여주는 곳·안경 쓴 배우·친구
+  // 줄거리·친구랑 볼 공연 추천은 기존 흐름 유지.
+  function aiCompanionTicketTroubleColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => !/(친구|일행|동행|한명)/.test(w.title))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 동반자가 늦는데 먼저 입장해도 되는지 구어체
+    if (/(친구|일행|동행|같이\s*(갈|볼|가기로)|남자친구|여자친구|엄마|아빠)/.test(q)
+        && /(늦|지각)/.test(q)
+        && /(먼저\s*(들어가|입장)|들어가도|기다려야|어디서\s*기다)/.test(q)) {
+      return {text: (work ? `'${work.title}' 보러 갈 때 ` : '')
+          + '동행이 늦으면 먼저 들어가도 돼요. 표가 각자 따로 있으면 각자 입장하면 되고, '
+          + '한 사람 이름으로 묶인 예매면 매표소에서 동행 표를 따로 받을 수 있는지, '
+          + '늦게 오는 사람 표를 맡겨둘 수 있는지 먼저 확인해줘요. '
+          + '늦은 동행은 시작 뒤 지연 입장이 제한되거나 정해진 장면에서만 들어갈 수 있으니, '
+          + '도착하면 안내 직원에게 바로 말하라고 전해줘요.',
+        cards: workCards, chips: ['늦으면 입장할 수 있어?', '표 한 장만 취소할 수 있어?']};
+    }
+
+    // 표는 샀는데 한 명이 못 오는 구어체 (동행이 못 오게 된 표현은 기존 흐름 유지)
+    if (/(표|티켓|예매)/.test(q) && /(한\s*명|한명)/.test(q)
+        && /(못\s*(와|오|가|온|갈)|안\s*온대|못\s*오게)/.test(q)
+        && !/(동행|일행|동반인)/.test(q)) {
+      return {text: '같이 가기로 한 사람이 못 오게 되면 표가 아까워서 속상하죠. '
+          + '씬업에서 신청한 예매는 인원 중 일부만 취소하는 부분 취소 기능이 없고, '
+          + '혼자 가거나 예약 전체를 취소한 뒤 원하는 인원으로 다시 신청하는 방법이 있어요. '
+          + '이미 입금했다면 환불은 제작사가 따로 안내하니 취소 전에 문의하기 페이지로 먼저 알려주세요. '
+          + '외부 예매처 티켓은 부분 취소와 양도 규정이 예매처마다 달라서 그 예매처 안내를 확인해줘요.',
+        cards: workCards, chips: ['표 한 장만 취소할 수 있어?', '친구한테 표 양도해도 돼?']};
+    }
+
+    // 한 명만 예매할 수 있는지 구어체
+    if (/(한\s*명|한명|혼자)/.test(q) && /(예매|신청|구매)/.test(q)
+        && /(만|혼자|가능|돼|되|할\s*수)/.test(q)
+        && !/(추천|볼\s*공연|어색)/.test(q)) {
+      return {text: '한 명만 예매해도 돼요. 씬업에서 신청할 때는 인원을 1명으로 골라 신청하면 되고, '
+          + '외부 예매처도 보통 1장만 골라 예매할 수 있어요. '
+          + '다만 좌석을 직접 고르는 예매처는 한 자리만 남는 선택이 제한되는 회차가 있을 수 있으니, '
+          + '예매 화면에서 좌석 선택이 되는지 확인해줘요.',
+        cards: workCards, chips: ['혼자 보러 가도 안 어색해?', '이번 주말 공연']};
+    }
+
+    // QR·모바일 티켓이 안 열리는 구어체 (QR 보여주는 곳·캡처는 기존 흐름 유지)
+    if (/(qr|큐알)/i.test(q)
+        && /(안\s*(열|떠|나와|인식|찍|보여)|오류|에러|깨져|먹통)/.test(q)
+        && !/캡처/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + 'QR이 안 열리면 입구에서 당황스럽죠. 화면 밝기를 가장 밝게 하고, '
+          + '예매처 앱이나 마이페이지를 닫았다가 다시 열어봐요. 데이터가 약하면 와이파이가 되는 곳에서 미리 열어두는 게 좋아요. '
+          + '그래도 안 되면 예매 번호와 신분증을 들고 매표소나 안내 데스크에 가면 확인받을 수 있는 경우가 많아요. '
+          + '캡처한 화면은 안 통하는 예매처도 있으니 원본 모바일 티켓을 여는 게 안전해요.',
+        cards: workCards, chips: ['모바일 티켓 캡처해서 보여줘도 돼?', '현장 수령 가능해?']};
+    }
+
+    // 화면이 깨졌거나 폰이 꺼져 티켓을 못 보여주는 구어체
+    if (/(화면|휴대폰|핸드폰|폰)/.test(q)
+        && /(깨졌|깨져|안\s*켜|꺼졌|꺼져|먹통|고장)/.test(q)
+        && /(티켓|표|입장|보여)/.test(q)) {
+      return {text: '휴대폰으로 티켓을 못 보여주면 많이 당황스럽죠. '
+          + '예매 번호와 예매자 이름, 신분증을 들고 매표소나 안내 데스크에 가면 '
+          + '예매 내역으로 확인해주는 경우가 많아요. 확인 방법은 예매처마다 달라서 시작 전에 여유 있게 가서 먼저 말해줘요. '
+          + '동행이 있으면 동행 휴대폰으로 예매 내역을 여는 방법도 있지만, 계정 정보는 조심해서 다뤄줘요.',
+        cards: workCards, chips: ['QR코드가 안 열려', '예매 내역 어디서 봐?']};
+    }
+
+    // 안경을 두고 왔거나 무대가 안 보이는 구어체 (안경 쓴 배우는 기존 흐름 유지)
+    if ((/안경/.test(q) && /(두고|잃어|없어|안\s*가져|깜빡)/.test(q))
+        || /무대.*안\s*보/.test(q)) {
+      const glasses = /안경/.test(q);
+      return {text: (glasses
+            ? '안경을 두고 오면 무대가 흐릿해서 답답하죠. 안경을 빌려주는지는 공연장마다 달라서 씬업에 등록돼 있지 않아요. '
+              + '로비 안내 데스크에 대여나 분실물로 맡겨진 안경이 있는지, 오페라글라스를 빌릴 수 있는지 먼저 물어봐요. '
+            : '무대가 잘 안 보이는 자리면 속상하죠. 시야가 가려지는 자리일 수 있는데, 빈자리로 마음대로 옮겨 앉으면 안 돼요. '
+              + '시작 전이나 인터미션에 안내 직원에게 조용히 말하면, 빈자리가 있을 때 옮겨주는 경우도 있어요. 다만 보장되는 건 아니에요. ')
+          + '오페라글라스 대여 여부도 공연장마다 달라서 안내 데스크에서 확인해줘요.',
+        cards: workCards, chips: ['오페라글라스 빌릴 수 있어?', '옆자리 비어 있는데 옮겨 앉아도 돼?']};
+    }
+    return null;
+  }
+
+
+  // 공연장·입구 찾기 구어체, 공연 중 몸이 안 좋아 나가는 구어체
+  // (2026-12-24 강화): "길 잃었어 공연장 못 찾겠어"·"입구를 못
+  // 찾겠어"를 못 찾음 폴백으로, "공연장 입구 어디야?"를 '어디만큼
+  // 왔니'로, "극장 못 찾겠어"를 '극장모독'으로, "어디로 들어가야
+  // 해?"를 가야마 유조 배우로, "공연장 근처인데 입구가 안 보여"를
+  // 장근석 배우로, "레베카 입구 못 찾겠어"를 레베카 림 배우로,
+  // "입구에서 표 보여줘야 해?"를 못 찾음 폴백으로, "속이 안 좋아
+  // 나가고 싶어"를 일상 배 아픔 공감으로, "몸이 안 좋아서 공연
+  // 중에 집에 가고 싶어"를 공연 목록으로, "어지러워 중간에 나가도
+  // 돼?"를 화장실 재입장 안내로 오인하던 것 수정. 작품 공연장
+  // 위치·늦을 것 같음·배 아픔 일상·공연 보다가 토할 것 같음·
+  // 화장실 급함은 기존 흐름 유지.
+  function aiVenueEntranceSickExitColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => !/(극장|입구|어디|근처)/.test(w.title))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 입구에서 표를 보여줘야 하는지 구어체
+    if (/입구/.test(q) && /(표|티켓)/.test(q)
+        && /(보여|확인|검사|내야|제시)/.test(q)) {
+      return {text: (work ? `'${work.title}'도 ` : '')
+          + '입구나 객석 문에서 표를 확인하는 경우가 많아요. 실물 표면 손에 들고, '
+          + '모바일 티켓이면 화면 밝기를 올려 미리 열어두면 입장이 빨라요. '
+          + '확인 방식은 공연장·예매처마다 달라서 입구 안내 직원 안내를 따라줘요.',
+        cards: workCards, chips: ['모바일 티켓 어디서 열어?', '현장 수령 가능해?']};
+    }
+
+    // 공연장·입구를 못 찾거나 길을 잃은 구어체
+    // (작품 공연장이 어디인지 묻는 표현은 기존 흐름 유지)
+    if ((/길\s*잃/.test(q) && /(공연장|극장|입구|공연|못\s*찾)/.test(q))
+        || (/(공연장|극장|입구)/.test(q)
+          && /(못\s*찾|입구.*어디|어디.*입구|안\s*보여|헤매)/.test(q))
+        || /어디로\s*들어가/.test(q)) {
+      const address = work ? ((SHOW_INFO[work.id] || {}).venueAddress || '') : '';
+      const venueInfo = work && work.venue
+        ? `'${work.title}'은 ${work.venue}에서 해요${address ? `, 주소는 ${address}예요` : ''}. `
+        : '';
+      return {text: '길을 잃으면 시작 시간까지 겹쳐서 마음이 급해지죠. '
+          + venueInfo
+          + '정확한 입구 위치는 씬업에 따로 등록돼 있지 않아요. '
+          + '지도 앱에 공연장 이름이나 주소를 검색해서 건물 입구 쪽으로 가고, '
+          + '건물 앞 공연 포스터와 안내판을 찾아봐요. 근처 상점이나 안내 직원에게 공연장 이름을 말하면 입구를 알려주는 경우가 많아요. '
+          + '늦을 것 같으면 도착하자마자 매표소나 안내 직원에게 먼저 말해줘요. 지연 입장은 제한될 수 있어요.',
+        cards: workCards, chips: ['늦으면 입장할 수 있어?', '공연장 주소 알려줘']};
+    }
+
+    // 몸이 안 좋아 공연 중에 나가거나 집에 가고 싶은 구어체
+    // (화장실·기침·일상 배 아픔·보다가 속 안 좋음은 기존 흐름 유지)
+    if (/(속이?\s*안\s*좋|몸이?\s*안\s*좋|어지러|토할\s*것\s*같|메스꺼|배\s*아파|식은땀|열이\s*나)/.test(q)
+        && /(나가|집에\s*가|퇴장)/.test(q)
+        && !/화장실/.test(q)) {
+      return {text: (work ? `'${work.title}' 보다가 ` : '')
+          + '몸이 안 좋으면 무리해서 버티지 않는 게 먼저예요. '
+          + '옆 사람에게 방해되지 않게 조용히 일어나 안내 직원에게 말하고, 로비에서 앉아 쉬면서 물을 조금씩 마셔봐요. '
+          + '나갔다가 다시 들어오는 건 제한될 수 있고, 중간에 집에 가면 표 환불은 보통 어렵지만 규정은 예매처마다 달라서 확인이 필요해요. '
+          + '계속 어지럽거나 토하고 식은땀이 심하면 안내 직원에게 도움을 청하고, 위급하면 119에 전화해줘요.',
+        cards: workCards, chips: ['중간에 나가면 다시 들어갈 수 있어?', '화장실 급해 공연 시작했어']};
+    }
+    return null;
+  }
+
+
+  // 객석 돌발 구어체(시야 가림·자리 이동·음료 들고 입장)와 작품명 오타 줄거리·캐스팅 질문.
+  // "앞자리 키 큰 사람 때문에 가려져"를 좌석 업그레이드로, "다른 자리에 앉아도 돼?"를
+  // 배우로, "커피 들고 입장 가능해?"를 입장 시간으로, "레배카 줄거리"를 배우로 오인하던 것 수정.
+  function aiSeatViewTypoWorkColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(머리|자리|좌석|커피|음료|간식|앞사람)/.test(w.title))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 작품명 오타 + 줄거리·캐스팅: 정확한 제목이 없을 때만 편집 거리 1인 작품으로 확정
+    // (추천 표현은 기존 오타 추천 흐름 유지, 배우 이름 그대로면 건드리지 않음)
+    if (/(줄거리|내용|등장인물|주인공|캐스팅|누가\s*나와|출연진)/.test(q)
+        && !/추천/.test(q) && !aiFindWorksInQuery(compact).length) {
+      const stop = /^(줄거리|내용|등장인물|주인공|캐스팅|누가|나와|출연진|알려줘|알려|뭐야|뭐예요|해줘|주세요|좀|작품|공연|뮤지컬|연극|영화|이야기|어떤|무슨)$/;
+      const tokens = q.split(' ').map(t => t.replace(/(은|는|이|가|을|를|의|도|요)$/, ''))
+        .filter(t => t.length >= 3 && !stop.test(t));
+      const token = tokens.sort((a, b) => b.length - a.length)[0] || '';
+      const isActorName = token && allActors().some(a => a.name.replace(/\s/g, '') === token);
+      if (token && !isActorName) {
+        const candidates = aiAllWorks()
+          .map(w => ({w, title: (w.title || '').replace(/[\s!?.·:：\-]/g, '')}))
+          .filter(x => x.title.length >= 3 && x.title[0] === token[0]
+            && Math.abs(x.title.length - token.length) <= 1
+            && aiEditDistance(token, x.title) <= 1)
+          .sort((a, b) => (workStatus(a.w) === 'ended') - (workStatus(b.w) === 'ended')
+            || a.title.length - b.title.length || (a.w.rank || 99) - (b.w.rank || 99));
+        const hit = candidates[0] && candidates[0].w;
+        if (hit) {
+          const extra = SHOW_INFO[hit.id] || {};
+          const synopsis = extra.synopsis || hit.long || hit.desc || '';
+          const cast = castingNames(hit);
+          const head = `혹시 '${hit.title}' 말씀하신 거죠? `;
+          if (/(캐스팅|누가\s*나와|출연진|등장인물|주인공)/.test(q) && cast.length) {
+            return {text: head + `'${hit.title}'에는 ${cast.slice(0, 6).join(', ')}${cast.length > 6 ? ` 등 ${cast.length}명` : ''}이 출연해요. 회차마다 캐스팅이 다를 수 있으니 예매처에서 날짜별 캐스팅을 확인해줘요.`,
+              cards: [aiWorkCard(hit, aiReasonNote(hit))],
+              chips: [`${hit.title} 줄거리 알려줘`, `${hit.title} 얼마야`]};
+          }
+          return {text: head + (synopsis ? `'${hit.title}'은 ${synopsis}`
+              : `'${hit.title}' 줄거리는 아직 등록돼 있지 않아요. ${genreById(hit.genre).name} ${hit.type} 작품이에요.`),
+            cards: [aiWorkCard(hit, aiReasonNote(hit))],
+            chips: [`${hit.title} 캐스팅 알려줘`, '비슷한 작품 추천해줘']};
+        }
+      }
+    }
+
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천)/.test(q)) return null;
+
+    // 음료·간식 들고 입장할 수 있는지 구어체 ("입장" 때문에 입장 시간으로 오인 방지)
+    // (캔 음료·목캔디·술·옆사람 소리는 기존 흐름 유지)
+    if (/(커피|음료수|음료|텀블러|간식|팝콘|과자|음식)/.test(q)
+        && /(들고|반입|먹으면서|마시면서|먹어도|마셔도)/.test(q)
+        && /(입장|들어가|객석|봐도|가능|돼)/.test(q)
+        && !/(옆\s*사람|캔|목캔디|사탕|술|맥주|생수)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '') + '객석 안에는 커피·음료 반입이 대부분 제한되고, '
+          + '음식 반입은 대부분 제한돼요. 팝콘·과자 같은 간식을 먹는 게 대부분 제한돼요. 뚜껑 있는 생수만 허용되는 경우가 많아요. '
+          + '로비에서 다 마시거나 보관하고 들어가는 게 안전하고, 공연장마다 다르니 입장 전 안내를 확인해줘요.',
+        cards: workCards, chips: ['공연 중에 물 마셔도 돼?', '짐 맡길 수 있어?']};
+    }
+
+    // 앞사람·키 큰 사람 때문에 시야가 가려지는 구어체
+    // (고개·몸 흔들기, 시야 방해석 뜻 질문은 기존 흐름 유지)
+    if ((/(앞사람|앞자리|앞에\s*앉은|키\s*큰\s*사람|시야)/.test(q)
+          && /(가려|안\s*보여|안\s*보이면|머리|키\s*크|키가\s*크)/.test(q))
+        && !/(흔들|뭐야|무슨\s*뜻|방해석|제한석)/.test(q)) {
+      return {text: (work ? `'${work.title}' 객석에서도 ` : '')
+          + '앞사람 때문에 무대가 가려지면 속상하죠. 키 큰 사람이 앞에 앉으면 무대가 가려져서 더 답답하고요. '
+          + '키가 작으면 앞사람 머리에 무대가 가릴까 걱정될 수 있는데, 어린이 방석을 빌려주는 공연장도 있지만 대여 여부는 공연장마다 달라서 씬업에 등록돼 있지 않으니 입장 전에 안내 데스크에 물어봐요. '
+          + '공연 중에는 몸을 크게 기울이기보다 등받이에 기대서 틈으로 보는 게 뒷사람에게도 배려예요. '
+          + '빈자리로 마음대로 옮겨 앉으면 안 되고, 시작 전이나 인터미션에 안내 직원에게 조용히 말하면 빈자리가 있을 때 옮겨주는 경우도 있어요. 다만 보장되는 건 아니에요.',
+        cards: workCards, chips: ['방석 빌릴 수 있어?', '옆자리 비었으면 옮겨 앉아도 돼?']};
+    }
+
+    // 다른 자리·빈자리에 앉거나 자리 바꿔달라는 구어체
+    // (빈자리 알림·연석·떨어져 앉기·업그레이드는 기존 흐름 유지)
+    if (/(다른\s*자리|빈자리|옆자리|자리|좌석)/.test(q)
+        && /(앉아도|옮겨|옮겨도|바꿔달|바꿔\s*줘|바꿔도|이동\s*돼)/.test(q)
+        && !/(알려줘|알림|나면|연석|떨어져|업그레이드|더\s*좋은\s*자리|붙어)/.test(q)) {
+      return {text: (work ? `'${work.title}' 객석에서도 ` : '')
+          + '빈자리가 보여도 마음대로 옮겨 앉으면 안 돼요. 늦게 입장할 사람의 자리일 수도 있고, 좌석 등급이 다른 자리일 수도 있거든요. '
+          + '자리가 불편하면 시작 전이나 인터미션에 안내 직원에게 조용히 물어봐요. 허락을 받으면 그때 옮기면 돼요. '
+          + '예매한 자리·좌석 변경은 예매처 규정을 따라요. 씬업에서 신청한 예매는 좌석을 골라 바꾸는 기능이 없어서, 바꾸고 싶으면 마이페이지 씬업 예매 내역에서 "예약 취소" 후 다시 신청해야 해요. 이미 입금했다면 환불은 제작사가 따로 안내하니 취소 전에 문의하기 페이지로 먼저 알려주세요.',
+        cards: workCards, chips: ['좌석 변경하고 싶어', '앞사람 때문에 안 보이면 어떡해?']};
+    }
+    return null;
+  }
+
+  function aiSleepyExitAfterShowColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(로비|나가|바로|졸|퇴장|커튼콜)/.test(w.title))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    if (/(줄거리|캐스팅|추천|등장인물|주인공)/.test(q)) return null;
+
+    // 공연 중에 졸렸거나 자도 되는지 구어체 ("졸렸어"를 작품 목록·배우로 오인 방지)
+    // (일상 "너무 졸려", 졸릴 때 볼 작품 추천은 기존 흐름 유지)
+    if (/(졸렸|졸려서|졸린데|잠들었|깜빡\s*졸|자도\s*돼|자도\s*되)/.test(q)
+        && /(공연|보다가|보면서|중에|객석|자도)/.test(q)
+        && !/(추천|볼만|뭐\s*볼|어떤\s*작품)/.test(q)) {
+      return {text: (work ? `'${work.title}' 보다가 졸렸으면 ` : '')
+          + '공연 중에 졸리면 어두운 객석이라 더 잠이 오죠, 그럴 만해요. '
+          + '일부러 자는 건 옆 사람에게 코 고는 소리 등으로 방해가 될 수 있으니, 졸리면 자세를 고쳐 앉고 발바닥을 바닥에 붙여봐요. '
+          + '인터미션에는 로비에서 가볍게 걷고 물을 마시면 한결 나아져요. '
+          + '너무 피곤한 날은 무리하지 말고 쉬는 것도 방법이에요.',
+        cards: workCards, chips: ['공연 중에 물 마셔도 돼?', '인터미션에 나가도 돼?']};
+    }
+
+    // 공연 끝나고 바로 나가야 하는지·로비에 머물러도 되는지 구어체
+    // ("나가야"·"바로"·"로비"를 배우 이름으로 오인 방지. 사진·퇴근길·막차·공연 전 대기는 기존 흐름 유지)
+    if (/(끝나면|끝나고|끝난\s*뒤|커튼콜.*끝)/.test(q)
+        && /(나가야|퇴장해야|바로\s*나가|로비에\s*있어도|머물러도|있어도\s*돼)/.test(q)
+        && !/(사진|배우|퇴근길|선물|사인|막차|집에\s*어떻게)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '공연이 끝나면 커튼콜까지 보고 안내에 따라 천천히 나가면 돼요. 쫓기듯 바로 나갈 필요는 없지만, '
+          + '객석은 다음 회차 준비와 정리를 위해 비워주는 게 좋아요. '
+          + '로비에 잠깐 머무는 건 공연장마다 달라서, 오래 머무르기 어렵거나 문을 닫는 곳도 있어요. '
+          + '나갈 때 소지품을 챙기고, 두고 온 게 있으면 안내 데스크에 물어봐요.',
+        cards: workCards, chips: ['공연 끝나고 배우랑 사진 찍을 수 있어?', '박수 언제 쳐야 해?']};
+    }
+    return null;
+  }
+
+  // 티켓 수령 구어체, 인터미션 동선 구어체
+  // (2026-12-24 강화): "예매번호를 까먹었어"를 '번호표' 작품으로,
+  // "일행 표 맡겨둘 수 있어?"·"예매 내역 캡처 보여줘도 돼?"를 못 찾음
+  // 폴백으로, "친구 표 내가 받아도 돼?"를 '친구' 작품으로, "티켓
+  // 출력해 가야 해?"를 가야마 유조 배우로, "인터미션에 화장실 줄
+  // 길면 어떡해"·"인터미션에 자리 비워도 돼?"를 인터미션 길이
+  // 안내로, "인터미션 때 로비 나가도 돼?"를 '로비' 작품으로, "쉬는
+  // 시간에 커피 마셔도 돼?"를 '시간에' 작품으로 오인하던 것 수정.
+  // 표 맡기기·재입장 방식은 공연장마다 달라 지어내지 않고 매표소·
+  // 안내 직원 확인으로 안내합니다. 표 분실·모바일 티켓 캡처·친구
+  // 대신 표 받기·현장 수령·인터미션 매점·쉬는 시간 몇 분·레베카
+  // 줄거리·조승우 검색은 기존 흐름 유지.
+  function aiTicketPickupIntermissionMoveColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(로비|시간|친구|번호|맡|캡처|출력|일행)/.test(w.title))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    if (/(줄거리|캐스팅|등장인물|주인공)/.test(q)) return null;
+
+    // 예매번호를 까먹었거나 어디서 보는지 묻는 구어체
+    if (/(예매\s*번호|예약\s*번호)/.test(q)
+        && /(까먹|잊어|잊었|모르|기억이\s*안|어디서|찾|알려)/.test(q)
+        && !/(수령|받아|보여주면|입력)/.test(q)) {
+      return {text: '예매번호를 까먹어도 찾을 방법이 있어요. '
+          + '씬업에서 신청한 예매는 마이페이지 씬업 예매 내역에서 확인할 수 있고, '
+          + '외부 예매처 티켓은 그 예매처 마이페이지나 예매 완료 문자·메일에서 찾을 수 있어요. '
+          + '그래도 못 찾으면 예매자 이름과 신분증을 들고 매표소에 가면 확인해주는 경우가 많아요. '
+          + '번호를 다른 사람에게 공유하면 표를 가져갈 수 있으니 조심해줘요.',
+        cards: workCards, chips: ['예매 내역 어디서 봐?', '현장 수령 가능해?']};
+    }
+
+    // 일행 표를 매표소에 맡겨두는 구어체
+    if (/(표|티켓)/.test(q) && /(맡겨|맡길|맡아\s*줘|맡아줄)/.test(q)
+        && !/(짐|캐리어|가방|외투|우산|물품)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '일행 표를 매표소에 맡겨둘 수 있는지는 공연장마다 달라서, 도착하면 매표소나 안내 데스크에 먼저 물어봐요. '
+          + '맡길 수 있으면 일행 이름과 연락처를 적어두는 경우가 많고, 일행은 신분증이나 예매자 이름으로 찾아가요. '
+          + '맡기기가 안 되면 표를 각자 따로 받거나, 일행이 도착할 때까지 로비에서 기다리는 방법이 있어요. '
+          + '늦은 일행은 시작 뒤 지연 입장이 제한될 수 있으니 도착하면 안내 직원에게 바로 말하라고 전해줘요.',
+        cards: workCards, chips: ['늦으면 입장할 수 있어?', '친구 대신 표 받아도 돼?']};
+    }
+
+    // 친구·일행 표를 내가 받는 구어체 (티켓이라는 말이 없어도)
+    if (/(친구|일행|동행|엄마|아빠|가족)/.test(q)
+        && /(표|티켓)/.test(q)
+        && /(내가|대신|받아|수령)/.test(q)
+        && !/(양도|팔|사줄|사줘)/.test(q)) {
+      return {text: '일반 예매 티켓은 보통 예매 번호나 모바일 티켓으로 수령하고, 매번 본인 확인을 하지는 않아요. '
+          + '다만 학생·복지 할인처럼 자격 확인이 필요한 할인, 일부 인기 공연은 예매자 본인 확인이나 신분증을 요구할 수 있어요. '
+          + '대리 수령 가능 여부도 예매처마다 다르니 예매처 공지를 확인해줘요.',
+        cards: workCards, chips: ['티켓 양도 가능해?', '신분증 필요해?']};
+    }
+
+    // 티켓·예매 내역을 출력해 가야 하는지, 캡처를 보여줘도 되는지 구어체
+    if (/(티켓|표|예매\s*내역|모바일\s*티켓|예약\s*내역)/.test(q)
+        && /(출력|프린트|인쇄|캡처)/.test(q)
+        && !/(프로그램북|포스터|굿즈)/.test(q)) {
+      return {text: /캡처/.test(q)
+          ? '캡처한 티켓 화면으로 입장할 수 있는지는 예매처마다 달라요. 캡처한 예매 내역도 마찬가지예요. 캡처본은 입장이 거절되는 곳도 있고, QR이 계속 바뀌는 방식이라 캡처가 안 통하는 경우도 있어요. 안전하게는 예매처 앱이나 마이페이지에서 원본 모바일 티켓을 열어 보여주는 게 좋아요. 데이터가 걱정되면 공연 전에 화면을 미리 열어둬요.'
+          : '보통 티켓을 출력해 갈 필요는 없어요. 모바일 티켓이나 예매 번호로 입장하는 경우가 많고, 씬업에서 신청한 예매는 마이페이지 씬업 예매 내역에서 예약 상태를 확인하면 돼요. 다만 작품에 따라 현장 수령만 되거나 종이 티켓을 요구하는 곳도 있으니, 예매처 공지의 수령 방법을 확인해줘요.',
+        cards: workCards, chips: ['현장 수령 가능해?', '모바일 티켓 캡처해서 보여줘도 돼?']};
+    }
+
+    // 인터미션 화장실 줄이 긴 구어체
+    if (/(인터미션|쉬는\s*시간|막간)/.test(q) && /화장실/.test(q)
+        && /(줄|길|기다|붐비|많)/.test(q)) {
+      return {text: '인터미션에는 화장실 줄이 길어지는 경우가 많아요. '
+          + '쉬는 시간이 보통 15~20분이라, 줄이 너무 길면 다른 층 화장실이 있는지 안내 직원에게 물어봐요. '
+          + '2부 시작이 가까워지면 안내 방송이 나오니, 늦지 않게 객석으로 돌아와줘요. '
+          + '시작 뒤에는 지연 입장이 제한될 수 있어서, 걱정되면 공연 시작 전에 미리 다녀오는 게 가장 편해요.',
+        cards: workCards, chips: ['화장실 어디야?', '쉬는 시간 몇 분이야']};
+    }
+
+    // 쉬는 시간에 커피·음료를 마셔도 되는지 구어체 (로비에서 마시는 맥락)
+    if (/(인터미션|쉬는\s*시간|막간)/.test(q)
+        && /(커피|음료|마셔|마실|먹어|간식)/.test(q)
+        && !/매점/.test(q)) {
+      return {text: '쉬는 시간에는 로비에서 커피나 음료를 마시고 들어오는 게 안전해요. '
+          + '객석 안에는 커피·음료와 음식 반입이 대부분 제한되고, 뚜껑 있는 생수만 허용되는 경우가 많아요. '
+          + '로비에 카페가 있는지는 공연장마다 달라서, 줄이 길면 2부 시작 시간을 놓치지 않게 조심해줘요.',
+        cards: workCards, chips: ['커피 들고 입장 가능해?', '인터미션에 매점 갈 수 있어?']};
+    }
+
+    // 인터미션에 로비로 나가거나 자리를 비워도 되는지 구어체
+    if (/(인터미션|쉬는\s*시간|막간)/.test(q)
+        && /(로비|나가도|나가|자리\s*비워|밖에|바깥)/.test(q)
+        && !/(매점|화장실|커피|몇\s*분|있어|있나)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '인터미션에는 로비로 나갔다가 다시 들어오는 게 보통 가능해요. '
+          + '나갈 때 티켓을 챙기고, 재입장 도장이나 확인 방식이 있는지 안내 직원에게 먼저 물어봐요. '
+          + '건물 밖으로 나가는 건 제한되는 공연장도 있으니, 멀리 가지 말고 2부 시작 전에 자리로 돌아와줘요. '
+          + '자리에 짐을 두고 비우는 건 분실 위험이 있어서 소지품은 챙기는 게 좋아요.',
+        cards: workCards, chips: ['재입장 돼?', '인터미션에 화장실 줄 길면 어떡해']};
+    }
+    return null;
+  }
+
+  function aiGiftLetterPhoneVibrationColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(선물|편지|꽃|벨소리|진동|전화)/.test(w.title))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    if (/(줄거리|캐스팅|등장인물|주인공|추천해|보여줘|찾아줘)/.test(q)) return null;
+
+    // 선물·편지를 맡겨둘 수 있는지 묻는 구어체 ('선물'·'편지' 작품으로 오인 방지)
+    if (/(선물|편지)/.test(q)
+        && /(맡겨|맡길|맡아|어디에\s*둬|어디다|어디에\s*놓)/.test(q)
+        && !/(짐|캐리어|가방|외투|우산|물품|표|티켓)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '선물이나 편지를 맡겨둘 수 있는지는 작품과 제작사마다 달라요. '
+          + '로비 안내 데스크에서 배우 이름과 함께 맡아주는 곳도 있고, 선물·꽃 반입 자체를 제한하는 곳도 있어요. '
+          + '씬업에는 전달 방법이 등록돼 있지 않으니 예매처·제작사 공지를 먼저 확인해줘요. '
+          + '맡길 수 있으면 배우 이름과 회차를 적어두는 게 좋고, 음식처럼 상하기 쉬운 선물은 받지 않는 경우가 많아요.',
+        cards: workCards, chips: ['꽃다발 전해줄 수 있어?', '배우 퇴근길 볼 수 있어?']};
+    }
+
+    // 휴대폰을 진동으로 해놔도 되는지 묻는 구어체
+    if (/(진동)/.test(q)
+        && /(해놔도|해놓아도|해둬도|둬도|두어도|놓아도|켜놔도|해도|모드|괜찮|돼|되나|될까)/.test(q)
+        && !/(마사지|안마|운동|게임|컨트롤러|옆\s*사람|앞사람|뒷사람)/.test(q)) {
+      return {text: '공연 중에는 진동으로 해놔도 소리가 날 수 있어요. '
+          + '진동만 해둬도 조용한 장면에서는 의자나 가방을 타고 소리가 들리고, 화면이 켜지는 불빛도 옆 사람에게 방해가 돼요. '
+          + '시작 전에 무음이나 비행기 모드로 바꿔두는 게 가장 편해요. '
+          + '급한 연락이 걱정되면 인터미션에 로비에서 확인해줘요.',
+        cards: workCards, chips: ['휴대폰 꺼야 해?', '공연 중에 전화 왔어 어떡해']};
+    }
+
+    // 벨소리·진동이 울리면 어떡하는지 묻는 구어체 (공연 맥락이 없어도 객석 기준으로 안내)
+    if (/(벨소리|휴대폰\s*진동|전화\s*진동|핸드폰\s*진동)/.test(q)
+        && /(울리면|울렸|울려|나면|났)/.test(q)
+        && !/(알람|기상|아침에|깨워|옆\s*사람|앞사람|뒷사람)/.test(q)) {
+      return {text: '공연 중에 전화가 오면 벨소리가 울려 당황스럽죠, 그럴 만해요. '
+          + '받지 말고 바로 무음으로 돌려줘요. 진동 소리도 조용한 장면에서는 잘 들리고, 화면 불빛도 옆 사람에게 방해가 돼요. '
+          + '급한 전화면 인터미션에 로비에서 확인해줘요. '
+          + '다음 공연부터는 시작 전에 휴대폰과 스마트워치를 무음이나 비행기 모드로 해두면 마음이 편해요.',
+        cards: workCards, chips: ['휴대폰 꺼야 해?', '진동으로 해놔도 돼?']};
+    }
+    return null;
+  }
+
+  // 표·예매 카드 두고 옴 구어체, 좌석 밑 떨어뜨린 물건 구어체
+  // (2026-12-25 강화): "표를 집에 두고 왔어"를 에두아르도 프랑코
+  // 배우로, "레베카 표 두고 왔어"를 레베카 림 배우로, "예매한 카드
+  // 안 가져왔어"·"카드 안 가져왔는데 표 받을 수 있어?"를 안가연
+  // 배우로, "티켓 두고 왔어"·"카드 없이 표 받을 수 있어?"를 인기작
+  // 폴백으로, "예매 카드 두고 왔어"를 카드 분실 안내로 오인하던 것
+  // 수정. 또 "물건을 좌석 밑에 떨어뜨렸어"·"떨어뜨린 물건 주워도
+  // 돼?"를 인기작 폴백으로, "좌석 밑으로 떨어졌어"를 '집으로'
+  // 작품으로, "이어폰을 좌석 밑에 떨어뜨렸어"를 이어진 배우로
+  // 오인하던 것도 수정. 표 분실·신분증/증빙 두고 옴·공연장에 물건
+  // 두고 옴·공연 중 핸드폰 떨어뜨림·일상 핸드폰 떨어뜨림·레베카
+  // 줄거리·조승우 검색은 기존 흐름 유지.
+  function aiForgotTicketDroppedItemColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(표|티켓|카드|두고|떨어|좌석|물건|이어폰|동전|집으로)/.test(w.title))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    if (/(줄거리|캐스팅|등장인물|주인공|추천해|보여줘|찾아줘)/.test(q)) return null;
+
+    // 예매한 카드를 안 가져왔거나 두고 온 구어체 (카드 분실·결제와 구분)
+    if (/카드/.test(q)
+        && /(안\s*가져왔|안\s*가져온|두고\s*왔|두고\s*온|없이|없는데)/.test(q)
+        && (/(표|티켓|수령|받을|받아)/.test(q) || /예매\s*(한\s*)?카드/.test(q))
+        && !/(잃어버렸|분실|결제|예매할|구매|살\s*수)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '예매한 카드를 안 가져왔어도 표를 받을 수 있는지는 예매처마다 달라요. '
+          + '보통은 예매번호와 신분증으로 확인해주는 경우가 많지만, 현장 수령 때 예매한 카드를 확인하는 곳도 있어요. '
+          + '씬업에서 신청한 예매는 마이페이지 씬업 예매 내역에서 예약 상태를 확인할 수 있어요. '
+          + '출발 전이면 예매처 공지의 수령 방법을 먼저 확인하고, 이미 공연장이라면 매표소에 예매자 이름과 예매번호를 말하고 물어봐요.',
+        cards: workCards, chips: ['예매번호를 까먹었어', '현장 수령 가능해?']};
+    }
+
+    // 표·티켓을 집에 두고 왔거나 안 가져온 구어체 (표 분실과 구분)
+    if (/(표|티켓)/.test(q)
+        && /(두고\s*왔|두고\s*온|안\s*가져왔|안\s*가져온|집에\s*두고|깜빡하고\s*안)/.test(q)
+        && !/(잃어버렸|분실|양도|넘겨|맡겨|공연장에)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '표를 두고 왔어도 들어갈 방법이 있을 수 있어요. '
+          + '모바일 티켓이나 예매번호가 있으면 종이 표 없이 입장·수령되는 경우가 많고, 씬업에서 신청한 예매는 마이페이지 씬업 예매 내역에서 예약 상태를 확인할 수 있어요. '
+          + '종이 표만 있는 예매면 매표소에 예매자 이름과 신분증, 예매번호를 말하고 재발권이 되는지 물어봐요. 이미 발권된 표는 재발권이 안 되는 경우도 있어서, 가능 여부는 예매처 규정을 따라요.',
+        cards: workCards, chips: ['예매번호를 까먹었어', '표를 잃어버렸어']};
+    }
+
+    // 좌석 밑에 물건을 떨어뜨린 구어체 (공연 중 핸드폰·일상 떨어뜨림과 구분)
+    const droppedSeat = /(떨어뜨렸|떨어뜨린|떨어졌|떨어진)/.test(q)
+      && /(좌석|객석|밑에|밑으로|바닥|주워|동전|이어폰|열쇠)/.test(q)
+      && !/(공연\s*중|보는데|핸드폰|휴대폰)/.test(q);
+    if (droppedSeat) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '객석에서 물건을 좌석 밑에 떨어뜨리면 당황스럽죠, 그럴 만해요. '
+          + '어두운 객석에서 화면 불빛을 켜거나 발로 더듬으면 더 멀리 밀릴 수 있으니, 떨어진 위치만 기억해두고 손이 바로 닿는 곳이면 조용히 주워줘요. '
+          + '안 닿으면 인터미션이나 공연이 끝난 뒤 안내 직원에게 말하면 불을 켜고 같이 찾아줘요. '
+          + '앞자리 밑으로 굴러갔다면 앞사람에게 조용히 양해를 구하는 게 좋아요.',
+        cards: workCards, chips: ['공연 중에 휴대폰 떨어뜨렸어', '잃어버린 물건 어디서 찾아?']};
+    }
+    return null;
+  }
+
+  // 커피차·밥차 서포트 구어체, 배우와 눈 마주침·손 흔들어줌 구어체,
+  // 시간 늦음·내 후기 지우기 구어체
+  // (2026-12-25 강화): "커피차 보내도 돼?"를 커피 음료 반입 안내로,
+  // "배우랑 눈 마주쳤어"를 인기작 폴백으로, "배우가 나한테 손
+  // 흔들었어"를 나한일 배우로, "10분 늦었어 어떡해"를 10CM 배우로,
+  // "내 후기 지울 수 있어?"를 내 기록 로그인 안내로 오인하던 것
+  // 수정. 커피 반입·서포트 신청·조공·팬레터·늦으면 입장·댓글
+  // 지우기·게시글 수정·레베카 줄거리·조승우 검색은 기존 흐름 유지.
+  function aiSupportTruckEyeContactColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(커피|밥차|간식|눈|손|후기|늦)/.test(w.title))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    if (/(줄거리|캐스팅|등장인물|주인공|추천해|보여줘|찾아줘)/.test(q)) return null;
+
+    // 커피차·밥차 같은 서포트 차량을 보낼 수 있는지 묻는 구어체
+    if (/(커피차|밥차|간식차|분식차|푸드트럭)/.test(q)
+        && /(보내|신청|어떻게|돼|되나|될까|가능|줄\s*수)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '커피차나 밥차 같은 서포트 차량을 보낼 수 있는지는 제작사와 소속사마다 달라요. '
+          + '씬업에는 신청 방법이 등록돼 있지 않으니, 먼저 제작사·소속사 공지에서 서포트를 받는지 확인해줘요. '
+          + '협의 없이 공연장으로 바로 보내면 장소와 시간 문제로 거절되거나 반송될 수 있어요. '
+          + '팬들이 모여 진행하는 경우가 많아서 팬카페나 SNS 공지를 같이 확인하면 정확해요.',
+        cards: workCards, chips: ['서포트 신청 어떻게 해?', '조공 보내도 돼?']};
+    }
+
+    // 배우와 눈이 마주쳤거나 손을 흔들어준 것 같은 경험 구어체
+    if (/(눈\s*마주|눈이\s*마주|손\s*흔들|손을\s*흔들|나\s*보고\s*웃|나한테\s*인사)/.test(q)
+        && /(배우|커튼콜|무대|공연)/.test(q)
+        && !/(장면|연기|어떻게\s*해|방법)/.test(q)) {
+      return {text: '배우랑 눈이 마주친 것 같으면 심장이 쿵 하죠, 그 설렘은 진짜예요. '
+          + '객석 조명 때문에 배우 시선이 정확히 누구에게 닿았는지는 단정하기 어렵지만, 커튼콜에서 손을 흔들거나 웃어주는 순간은 관객 전체에게 전하는 인사인 경우가 많아요. '
+          + '그 기분 그대로 후기나 관람 기록에 남겨두면 나중에 다시 봐도 그날이 떠올라요. '
+          + '응원하는 마음은 커뮤니티 배우 응원 카테고리에도 남길 수 있어요.',
+        cards: workCards, chips: ['후기 어떻게 써?', '퇴근길 볼 수 있어?']};
+    }
+
+    // 몇 분 늦었다고 말하는 구어체 (지연 입장 일반 질문과 구분)
+    if (/(\d+\s*(분|시간)\s*늦었|공연에\s*늦었|입장에\s*늦었|시작했는데\s*늦었)/.test(q)
+        && !/(약속|회사|학교|수업|회의)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '늦어서 당황스럽죠. 공연이 시작된 뒤에는 바로 입장하지 못하고, 안내원이 지정한 지연 입장 타이밍까지 기다려야 하는 경우가 많아요. '
+          + '공연장에 도착하면 먼저 안내 직원에게 표를 보여주고 들어갈 수 있는 시점을 물어봐요. '
+          + '작품에 따라 지연 입장이 아예 안 되거나, 들어간 뒤에도 원래 자리가 아닌 곳에 앉아야 할 수 있어요. '
+          + '환불이나 날짜 변경 가능 여부는 예매처 규정을 확인해줘요.',
+        cards: workCards, chips: ['늦으면 입장할 수 있어?', '표 취소 어떻게 해?']};
+    }
+
+    // 내 후기를 지우거나 고칠 수 있는지 묻는 구어체 (내 기록 조회와 구분)
+    if (/(후기|리뷰)/.test(q)
+        && /(지울|지우|삭제|수정|고칠|고치)/.test(q)
+        && !/(많은|개수|순서|댓글)/.test(q)) {
+      if (/(남의|다른\s*사람)/.test(q)) {
+        return {text: '남의 후기는 지우거나 고칠 수 없어요. '
+            + '문제가 있는 후기면 신고하기로 알려주면 확인해요. '
+            + '내 후기는 마이페이지 후기 목록에서 삭제할 수 있어요.',
+          cards: [], chips: ['내 후기 지울 수 있어?', '신고하면 어떻게 돼?']};
+      }
+      return {text: '내 후기는 마이페이지 후기 목록에서 삭제할 수 있어요. '
+          + '직접 수정하는 버튼은 아직 없어서, 내용을 고치고 싶으면 복사해둔 뒤 삭제하고 다시 작성하면 돼요. '
+          + '삭제하면 되돌릴 수 없으니 지우기 전에 한 번만 확인해줘요.',
+        cards: [], chips: ['댓글 지우는 법 알려줘', '후기 어떻게 써?']};
+    }
+    return null;
+  }
+
+
+  // 기침·코골이 구어체, 패딩·두꺼운 옷 입고 관람 구어체,
+  // 의자 차는 사람·앞사람 움직임 구어체
+  // (2026-12-25 강화): "기침 참아야 해?"를 아야세 하루카 배우로,
+  // "기침이 안 멈춰"를 이안나 배우로, "코 고는 사람 어떡해"를
+  // '사람사이' 작품으로, "코골이 소리가 너무 커"를 '소리가
+  // 사라졌다' 작품으로, "콧물이 흘러"·"기침약 먹어도 돼?"·
+  // "두꺼운 옷 입고 공연 봐도 돼?"를 인기작 폴백으로, "패딩 입고
+  // 봐도 돼?"·"패딩 벗고 봐야 해?"를 '패딩턴 더 뮤지컬'로,
+  // "레베카 패딩 입고 봐도 돼?"를 레베카 림 배우로, "의자 발로
+  // 차는 사람 어떡해"를 '의자' 작품으로, "앞사람이 자꾸 움직여"를
+  // 이자람 배우로 오인하던 것 수정. 공연 중 기침·옆사람 코골이·
+  // 재채기·옷 바스락·객석 온도·코트 맡기기·레베카 줄거리·조승우
+  // 검색은 기존 흐름 유지.
+  function aiCoughSnorePaddingColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(패딩|기침|코골|의자|옷|콧물)/.test(w.title))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    if (/(줄거리|캐스팅|등장인물|주인공|추천해|보여줘|찾아줘|소재)/.test(q)) return null;
+
+    // 패딩·두꺼운 옷을 입고 보거나 벗어야 하는지 묻는 구어체
+    // (옆사람 옷 바스락 소리·패딩턴 작품 검색과 구분)
+    if (/(패딩|두꺼운\s*옷|겨울\s*옷|점퍼)/.test(q)
+        && /(입고|벗고|벗어야|입어도|봐도|관람)/.test(q)
+        && !/(바스락|옆사람|옆\s*사람|패딩턴|소리)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '패딩이나 두꺼운 옷을 입고 봐도 되는지 정해진 규칙은 없어요. '
+          + '다만 객석은 사람이 많아 덥게 느껴질 수 있고, 두꺼운 옷은 움직일 때 바스락 소리가 나거나 옆자리까지 부피가 넘어갈 수 있어요. '
+          + '벗어서 무릎 위나 등 뒤에 두거나, 입장 전에 물품 보관소·클로크룸에 맡길 수 있는지 공연장 안내를 확인하면 편해요. '
+          + '벗기 쉬운 겉옷 차림이면 온도 변화에도 맞추기 좋아요.',
+        cards: workCards, chips: ['코트 맡길 수 있어?', '객석이 추워']};
+    }
+
+    // 기침약을 먹어도 되는지 묻는 구어체
+    if (/기침약/.test(q) && /(먹어도|먹으면|괜찮|돼|되나)/.test(q)) {
+      return {text: '기침약은 공연 시작 전에 미리 챙겨 먹는 쪽이 편해요. '
+          + '객석에서 약 봉지를 꺼내면 바스락 소리가 나고 어두워서 찾기 어려우니, 로비에서 물과 함께 먼저 먹어줘요. '
+          + '졸음이 오는 약도 있어서 복용법과 주의사항은 약사나 의사 안내를 따라줘요. '
+          + '기침이 계속되면 마스크와 목캔디, 물 한 모금이 도움이 돼요.',
+        cards: workCards, chips: ['기침 나오면 어떡해?', '목캔디 먹어도 돼?']};
+    }
+
+    // 기침을 참아야 하거나 기침이 안 멈추는 구어체
+    if (/기침/.test(q)
+        && /(참아야|참으면|참고|안\s*멈춰|멈추지\s*않|계속\s*나와|계속\s*나오)/.test(q)) {
+      return {text: '기침을 억지로 참으면 오히려 더 크게 터질 수 있어요, 그럴 만해요. '
+          + '마스크나 휴지로 입을 가리고, 물이 있으면 한 모금 마시거나 목캔디를 조용히 녹여봐요. '
+          + '기침이 안 멈추고 힘들면 안내 직원에게 조용히 말하고 로비에서 잠깐 쉬어줘요. '
+          + '다시 들어오는 재입장 규정은 공연장마다 달라서 나갈 때 먼저 확인해줘요.',
+        cards: workCards, chips: ['기침 나오면 어떡해?', '재채기 나오면 어떡해?']};
+    }
+
+    // 콧물이 흐르는 구어체 (감기 공감 일반 표현과 구분)
+    if (/콧물/.test(q) && /(흘러|줄줄|계속|멈추지)/.test(q)) {
+      return {text: '콧물이 계속 흐르면 공연에 집중하기 어렵죠, 그럴 만해요. '
+          + '휴지를 미리 손에 쥐고 있으면 어두운 객석에서도 바로 닦을 수 있어요. '
+          + '코를 풀 때는 조용한 장면을 피해서 살살 풀어주고, 마스크를 쓰면 덜 신경 쓰여요. '
+          + '심해지면 인터미션에 로비에서 정리하고 들어와도 돼요.',
+        cards: workCards, chips: ['공연 중에 코 풀어도 돼?', '기침 나오면 어떡해?']};
+    }
+
+    // 코 고는 사람·코골이 소리를 말하는 구어체
+    if (/(코\s*고는\s*사람|코골이|코\s*고는\s*소리)/.test(q)) {
+      return {text: '옆 사람이 코를 골면 신경 쓰이죠, 그럴 만해요. '
+          + '공연 중에는 직접 깨우거나 크게 말하면 주변까지 더 방해될 수 있으니, 소리가 계속 크면 한 번은 짧고 정중하게 양해를 구해봐요. '
+          + '그래도 집중이 안 되면 인터미션에 안내 직원에게 자리 위치와 함께 조용히 말해줘요. '
+          + '빈자리로 임의로 옮기는 건 안 되는 경우가 많아요.',
+        cards: workCards, chips: ['옆사람이 코 골면 어떡해?', '옆사람이 다리를 떨어서 신경 쓰여']};
+    }
+
+    // 의자를 발로 차는 사람·앞사람이 자꾸 움직이는 구어체
+    if (/(의자|좌석)[^?]*발로\s*차는|발로\s*차는\s*사람|의자\s*차는\s*사람/.test(q)) {
+      return {text: '뒷사람이 의자를 계속 차면 흔들릴 때마다 집중이 깨지죠, 그럴 만해요. '
+          + '공연 중에는 뒤돌아 따지기보다, 한 번은 짧고 정중하게 양해를 구해봐요. 아이가 발을 올린 경우처럼 본인도 모를 수 있어요. '
+          + '계속되면 인터미션에 안내 직원에게 조용히 말해줘요. '
+          + '빈자리가 있으면 자리 이동을 도와주는 경우도 있지만 임의로 옮기면 안 돼요.',
+        cards: workCards, chips: ['옆사람이 다리를 떨어서 신경 쓰여', '앞사람 키가 커서 안 보여']};
+    }
+    if (/앞사람이?\s*(자꾸|계속)\s*움직/.test(q)) {
+      return {text: '앞사람이 자꾸 움직이면 무대가 가렸다 보였다 해서 집중이 깨지죠, 그럴 만해요. '
+          + '몸을 앞으로 숙이거나 좌우로 크게 움직이는 건 뒤 사람 시야를 가리니, 한 번은 짧고 정중하게 양해를 구해봐요. '
+          + '계속되면 인터미션에 안내 직원에게 자리 위치와 함께 조용히 말해줘요. '
+          + '빈자리로 임의로 옮기는 건 안 되는 경우가 많아요.',
+        cards: workCards, chips: ['앞사람 키가 커서 안 보여', '모자 쓰고 공연 봐도 돼?']};
+    }
+    return null;
+  }
+
+  // 교통수단 잘못 탐·공연장 길 잃음, 같이 갈 사람 없어짐 구어체
+  // (2026-12-25 강화): "지하철 잘못 탔어"를 지하윤 배우로,
+  // "지하철 반대로 탔어"를 이대로 배우로, "버스 반대 방향으로 탔어"를
+  // 버스터 키튼 배우로, "공연장 길을 잃었어"를 못 찾음 폴백으로,
+  // "레베카 지하철 잘못 탔어"를 공연장 주소 안내로, "같이 갈 사람
+  // 없어졌어"·"같이 갈 사람이 못 온대"를 '사람사이' 작품으로,
+  // "레베카 같이 갈 사람 없어졌어"를 레베카 림 배우로, "혼자 가게
+  // 됐어 어떡해"를 혼자 보기 추천 목록으로 오인하던 것 수정.
+  // 차 막혀 늦을 것 같음·공연장 못 찾겠어·친구 약속 취소 표·동행이
+  // 못 오게 됨·같이 볼 사람 구하기·혼자 가도 되는지·작품 줄거리는
+  // 기존 흐름 유지.
+  function aiWrongTransitCompanionGoneColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(지하철|버스|사람사이|혼자)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 지하철·버스·기차를 잘못 타거나 반대 방향으로 탄 구어체
+    if (/(지하철|전철|버스|기차)/.test(q)
+        && /(잘못\s*(탔|타서|탄)|반대로\s*(탔|타서)|반대\s*(방향|쪽)(으로)?\s*(탔|타서|가고|가는)|거꾸로\s*(탔|타서))/.test(q)) {
+      return {text: (work ? `'${work.title}' 보러 가는 길에 ` : '')
+          + '교통수단을 잘못 타면 마음이 급해지죠, 그럴 만해요. '
+          + '다음 역이나 정류장에서 내려 반대 방향으로 갈아타고, 지도 앱으로 도착 시간을 다시 확인해줘요. '
+          + '공연이 시작된 뒤에는 지연 입장이 제한되거나 정해진 장면 전환 때만 들여보내는 경우가 많아요. '
+          + '늦을 것 같으면 도착하자마자 매표소나 안내 직원에게 먼저 말해줘요. 일행이 먼저 도착해 있으면 티켓 수령을 부탁해두는 것도 좋아요.',
+        cards: workCards, chips: ['늦으면 입장할 수 있어?', '공연장 못 찾겠어']};
+    }
+
+    // 공연장·극장 가는 길을 잃은 구어체 (못 찾겠어 표현은 기존 흐름 유지)
+    if (/(공연장|극장|공연)/.test(q) && /길(이|을)?\s*(잃었|잃어|헤매)/.test(q)
+        && !/못\s*찾겠/.test(q)) {
+      return {text: (work ? `'${work.title}' 공연장 ` : '')
+          + '길을 잃으면 시작 시간까지 겹쳐서 마음이 급해지죠. '
+          + '정확한 입구 위치는 씬업에 따로 등록돼 있지 않아요. 지도 앱에 공연장 이름이나 주소를 검색해서 건물 입구 쪽으로 가고, 건물 앞 공연 포스터와 안내판을 찾아봐요. '
+          + '근처 상점이나 안내 직원에게 공연장 이름을 말하면 입구를 알려주는 경우가 많아요. '
+          + '늦을 것 같으면 도착하자마자 매표소나 안내 직원에게 먼저 말해줘요. 지연 입장은 제한될 수 있어요.',
+        cards: workCards, chips: ['늦으면 입장할 수 있어?', '공연장 입구 어디야?']};
+    }
+
+    // 같이 갈 사람이 없어졌거나 못 온다고 하는 구어체
+    // (같이 볼 사람 구하기·표가 있는 친구 취소·동행 표현은 기존 흐름 유지)
+    if (((/같이\s*(갈|볼|가기로\s*한|보기로\s*한)\s*사람/.test(q)
+          && /(없어졌|없어져|못\s*(온대|와|오게|온다)|안\s*(온대|온다|와)|취소했|취소됐)/.test(q))
+        || /혼자\s*가게\s*(됐어|됐어요|되어버렸|됐네)/.test(q))
+        && !/(구해|구합니다|찾아요|찾습니다|표|티켓|동행|일행|추천|가도\s*돼|어색)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '같이 가기로 한 사람이 못 오게 되면 속상하고 표도 아까워지죠, 그럴 만해요. '
+          + '혼자 가도 전혀 어색하지 않고 오히려 몰입하기 좋으니, 일정이 맞으면 혼자 보는 것도 괜찮아요. '
+          + '다른 사람을 초대하거나 씬업 커뮤니티의 "같이 볼 사람"에서 동행을 구할 수도 있어요. 연락처 같은 개인정보는 글에 적지 않는 게 안전해요. '
+          + '씬업에서 신청한 예매는 인원 중 일부만 취소하는 부분 취소 기능이 없고, 이름만 바꿔 다른 사람에게 넘기는 기능도 없어요. '
+          + '이미 입금했다면 환불은 제작사가 따로 안내하니 취소 전에 문의하기 페이지로 먼저 알려주세요. 외부 예매처 티켓은 부분 취소와 양도 규정이 예매처마다 달라요.',
+        cards: workCards, chips: ['같이 볼 사람 구해요', '표 한 장만 취소할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 방귀 마려움·배 가스, 신발 불편·물집·굽 높은 신발 구어체
+  // (2026-12-25 강화): "방귀 마려워"·"공연 보는데 방귀 마려워"를
+  // 마려 배우로, "레베카 보는데 방귀 마려워"를 레베카 림 배우로,
+  // "배에 가스 찼어"를 가스파르 울리엘 배우로, "신발이 불편해"를
+  // 이불 배우로, "레베카 신발 불편해"를 레베카 림 배우로, "발에
+  // 물집 잡혔어"를 인기작 폴백으로, "발에 물집 잡혀서 아파"를
+  // 서아름 배우로, "하이힐 신고 가도 돼?"를 인사말로, "굽 높은
+  // 신발 신고 가도 돼?"·"굽 높은 거 신고 공연 봐도 돼?"를 글
+  // 신고 안내로 오인하던 것 수정. 방귀 나오면·방귀 참아야·옆사람
+  // 방귀·트림·향수·작품 줄거리는 기존 흐름 유지.
+  function aiGasShoeBlisterColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|옆\s*사람|옆\s*관객)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(방귀|가스|신발|물집|하이힐)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 방귀가 마렵거나 배에 가스가 찬 구어체
+    // (방귀 나오면·참아야 표현은 기존 흐름 유지)
+    if (((/방귀/.test(q) && /마려/.test(q))
+        || /(배에|배가|복부).{0,6}가스\s*(찼|차서|차요|차면)/.test(q)
+        || /가스\s*(찼어|차서\s*배|차서\s*아파)/.test(q))
+        && !/(나오면|참아야|트림)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + (/방귀/.test(q) ? '방귀가 마려우면 조용한 장면에서 소리가 날까 봐 더 긴장되죠, 그럴 만해요. ' : '배에 가스가 차면 속이 더부룩하고 답답하죠, 그럴 만해요. ')
+          + '너무 민망해하지 않아도 돼요. 자세를 살짝 바꾸거나 박수·큰 음악 장면까지 잠깐 참아봐요. '
+          + '배에 가스가 차서 계속 불편하면 인터미션에 로비로 나가 바람을 쐬고, 화장실에 다녀오는 것도 방법이에요. '
+          + '공연 전에 과식하거나 탄산을 많이 마시면 배가 더 불편할 수 있어요. '
+          + '배가 심하게 아프거나 토하고 열이 나면 무리하지 말고 상태부터 확인해줘요.',
+        cards: workCards, chips: ['방귀 나오면 어떡해?', '트림 나올 것 같아']};
+    }
+
+    // 굽 높은 신발·하이힐을 신고 가도 되는지 묻는 구어체
+    // (글 신고하기 표현은 기존 흐름 유지)
+    if (/(하이힐|굽\s*높은\s*(신발|거|구두)|높은\s*굽)/.test(q)
+        && /(신고|신어도|신으면)/.test(q)
+        && !/(신고하기|신고할|신고해|신고\s*버튼)/.test(q)) {
+      return {text: (work ? `'${work.title}' ` : '')
+          + '굽 높은 신발이나 하이힐을 신고 가도 되는지 정해진 규칙은 없어요. '
+          + '다만 공연장은 계단과 경사가 많고 오래 서서 기다릴 수 있어서, 발이 편한 신발이 훨씬 수월해요. '
+          + '굽 소리가 객석 바닥에서 울릴 수 있으니 이동할 때는 천천히 걸어줘요. '
+          + '발에 물집이 잡힐 것 같으면 밴드를 미리 붙이고, 인터미션에 로비에서 잠깐 쉬어줘요.',
+        cards: workCards, chips: ['신발이 불편해', '발에 물집 잡혔어']};
+    }
+
+    // 발에 물집이 잡힌 구어체
+    if (/물집/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '발에 물집이 잡히면 걸을 때마다 따갑고 아프죠, 그럴 만해요. '
+          + '물집을 터뜨리지 말고 밴드나 물집 패드로 덮어 마찰을 줄여줘요. '
+          + '객석에서는 신발 끈이나 버클을 살짝 느슨하게 하고, 인터미션에는 로비에서 앉아 발을 쉬게 해줘요. '
+          + '붓거나 진물이 나고 통증이 계속되면 무리하지 말고 발 상태부터 확인해줘요.',
+        cards: workCards, chips: ['신발이 불편해', '하이힐 신고 가도 돼?']};
+    }
+
+    // 신발이 불편한 구어체
+    if (/신발/.test(q) && /(불편|꽉\s*껴|작아서|커서\s*헐떡|헐떡)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '신발이 불편하면 발이 아파서 공연에 집중하기 어렵죠, 그럴 만해요. '
+          + '객석에서 신발을 벗으면 냄새가 옆 사람에게 신경 쓰일 수 있어서, 끈이나 버클을 살짝 느슨하게 하고 발목을 천천히 돌려줘요. '
+          + '인터미션에는 로비에서 앉아서 쉬거나 가볍게 걸으면 조금 풀려요. '
+          + '다음에는 오래 앉아 있어도 편한 신발을 신으면 훨씬 수월해요. 붓거나 통증이 계속되면 무리하지 말고 발 상태부터 확인해줘요.',
+        cards: workCards, chips: ['발에 물집 잡혔어', '하이힐 신고 가도 돼?']};
+    }
+    return null;
+  }
+
+  // 대학생 배우 캐스팅 표현, 영어 반입·휴대폰·주차 질문
+  // (2026-12-25 강화): "대학생 배우 캐스팅하고 싶어"·"대학생
+  // 남자 배우 캐스팅하고 싶어"에 조승우 등 프로 배우를, "대학생
+  // 여자 배우 캐스팅"에 성별만 맞춘 프로 배우를 보여주고,
+  // "can I bring coffee?"·"can I bring food into the theater?"·
+  // "can I use my phone during the show?"를 인기작 폴백으로,
+  // "where can I park?"를 엉뚱한 작품 주소로 답하던 것 수정.
+  // 대학생은 구분 등록이 아직 없어 소개에 대학 연극동아리·극회
+  // 활동이 적힌 배우로 정직하게 좁히고 성별·나이대를 함께
+  // 반영합니다. 공고 올리기·대학생 역할·대학생 배우 보여줘·
+  // 신인 캐스팅·한국어 반입/주차/휴대폰·영어 촬영 안내는
+  // 기존 흐름 유지.
+  function aiStudentCastingEnglishEtiquetteAnswer(raw, q) {
+    if (/(줄거리|등장인물|공고|모집|역할)/.test(q)) return null;
+    const compact = q.replace(/\s/g, '');
+    const enGeneric = new Set(['please', 'cheap', 'tickets', 'ticket', 'show', 'shows', 'musical', 'musicals', 'play', 'movie', 'movies', 'popular', 'best', 'weekend', 'recommend', 'looking', 'actors', 'actor', 'park', 'parking', 'coffee', 'water', 'food', 'phone', 'bring', 'theater', 'theatre', 'drink', 'snack', 'into', 'where', 'when', 'what', 'with', 'from', 'your', 'during', 'inside', 'allowed', 'okay', 'take', 'eat']);
+    const enWork = /[a-z]/.test(q) ? aiAllWorks().find(w => {
+      const slug = String(w.id || '').replace(/-/g, ' ');
+      const head = slug.split(' ')[0];
+      return (slug.length >= 4 && !enGeneric.has(head) && q.includes(slug))
+        || (head.length >= 4 && !enGeneric.has(head) && new RegExp(`\\b${head}\\b`).test(q));
+    }) : null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3)[0] || enWork || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 대학생 배우 캐스팅 (프로 배우 오인 방지, 재학 단정 없이 동아리 활동 기록 기준)
+    if (/대학생/.test(q) && /배우/.test(q)
+        && /(캐스팅|추천|보여|찾아|있어|누구|구하|원해|싶어)/.test(q)
+        && !/(올리|지원|신청|등록)/.test(q)) {
+      const gender = /(여자|여성|여배우)/.test(q) ? 'female'
+        : /(남자|남성|남배우)/.test(q) ? 'male' : '';
+      const decade = (q.match(/([1-6]0)대/) || [])[1];
+      const ageOk = a => {
+        if (!decade) return true;
+        const age = aiActorAge(a);
+        return age != null && age >= Number(decade) && age < Number(decade) + 10;
+      };
+      const actors = allActors();
+      const registered = actors.filter(a => isStudentActor(a)
+        && (!gender || a.gender === gender) && ageOk(a));
+      const genderLabel = gender === 'female' ? '여자 ' : gender === 'male' ? '남자 ' : '';
+      const condLabel = `${decade ? decade + '대 ' : ''}${genderLabel}`;
+      if (registered.length) return {text: `등록된 ${condLabel}대학생 배우 ${registered.length}명이에요. 성별·나이대·분야 조건을 더 말해주면 좁혀드릴게요.`,
+        cards: registered.slice(0, 3).map(a => aiActorCard(a, '대학생 배우')),
+        chips: ['신인 배우만 보여줘', '소극장 배우 추천해줘']};
+      const clubAll = actors.filter(a => /(연극\s*동아리|극예술연구회|학생\s*배우|재학생|대학교[^.]{0,30}(극회|연극반))/.test(a.desc || ''))
+        .sort((a, b) => Math.max(0, ...(b.works || []).map(w => Number(w[0]) || 0))
+          - Math.max(0, ...(a.works || []).map(w => Number(w[0]) || 0)));
+      const genderPool = clubAll.filter(a => !gender || a.gender === gender);
+      const agePool = genderPool.filter(ageOk);
+      const pool = decade && agePool.length ? agePool : genderPool;
+      const ageNote = decade && !agePool.length
+        ? ` 나이 정보가 등록된 배우가 적어 ${decade}대 조건으로는 좁히지 못했어요.` : '';
+      const poolLabel = decade && agePool.length ? condLabel : genderLabel;
+      return {text: `대학생 구분으로 등록된 배우는 아직 없어요. 대신 소개에 대학 연극동아리·극회 활동이 적힌 ${poolLabel}배우가 ${pool.length}명 있어서, 최근 활동 순으로 보여드릴게요.${ageNote} 지금 재학 중인지는 등록 정보로 단정할 수 없어요. 학교 이름을 말해주면 그 학교 출신·활동 배우도 찾아드릴게요.`,
+        cards: pool.slice(0, 3).map(a => aiActorCard(a, a.education || '대학 연극동아리·극회 활동')),
+        chips: ['신인 여자 배우 추천해줘', '소극장 배우 추천해줘']};
+    }
+
+    // 영어 주차 위치·가능 여부 (엉뚱한 작품 주소·인기작 카드 방지)
+    if (/(where\s+(can\s+i|to)\s+park|parking)/.test(q)) {
+      return {text: (work ? `Parking for '${work.title}'${work.venue ? ` at ${work.venue}` : ''} varies by theater and is not listed on scene up. ` : 'Parking availability and fees vary by theater and are not listed on scene up. ')
+          + 'Please check the theater or booking page for parking details, and consider public transit if the area is busy.',
+        cards: workCards, chips: ['shows this weekend', 'recommend a musical']};
+    }
+
+    // 영어 휴대폰 사용 (인기작 폴백 방지)
+    if (/(can\s+i|may\s+i|is\s+it\s+(okay|ok|allowed)\s+to)/.test(q)
+        && /(use|check|look\s+at)/.test(q)
+        && /(phone|cellphone|mobile)/.test(q)) {
+      return {text: (work ? `During '${work.title}', ` : 'During the show, ')
+          + 'please keep your phone on silent or airplane mode. Even vibration and screen light can disturb people nearby in quiet scenes, so check messages in the lobby during intermission.',
+        cards: workCards, chips: ['can I take photos?', 'shows this weekend']};
+    }
+
+    // 영어 음식·음료·가방 반입과 공연 중 먹기·마시기 (인기작 폴백 방지)
+    const bringAsk = /(can\s+i|may\s+i|is\s+it\s+(okay|ok|allowed)\s+to)/.test(q)
+      && /(bring|take|eat|drink)/.test(q);
+    if (bringAsk && /(bag|backpack|suitcase)/.test(q)) {
+      return {text: 'A small bag can usually stay under your seat or by your feet. Large bags and suitcases may need to go to storage, and that varies by theater, so please check the venue notice before you arrive.',
+        cards: workCards, chips: ['where can I park?', 'shows this weekend']};
+    }
+    if (bringAsk && /(water)/.test(q) && !/(coffee|food|snack|popcorn|drink\s+other)/.test(q)) {
+      return {text: (work ? `For '${work.title}', ` : '')
+          + 'bottled water with a lid is often allowed, but other drinks and food are usually restricted. Rules vary by theater, so please check the venue notice before the show.',
+        cards: workCards, chips: ['can I bring coffee?', 'shows this weekend']};
+    }
+    if (bringAsk && /(coffee|food|snack|popcorn|eat|drink)/.test(q)) {
+      return {text: (work ? `For '${work.title}', ` : '')
+          + 'coffee, other drinks and food are usually not allowed inside the auditorium. Bottled water with a lid is often the exception. Please finish it in the lobby or store it before entering, and check the venue notice since rules vary by theater.',
+        cards: workCards, chips: ['can I bring water?', 'shows this weekend']};
+    }
+    return null;
+  }
+
+
+  // 옆·앞사람이 자고 있는 상황, 설사·발목 삐임·생리통 구어체
+  // (2026-12-25 강화): "옆사람이 자고 있어"를 '옆집사람' 작품으로,
+  // "앞사람이 자고 있어"·"옆 관객이 자고 있어"를 이자람 배우로,
+  // "레베카 보는데 옆사람이 자고 있어"를 레베카 림 배우로,
+  // "설사할 것 같아"·"발목 삐었어"를 인기작 폴백으로,
+  // "공연 보는데 설사 마려워"를 마려 배우로, "생리통이 심해"를
+  // 심해인 배우로 오인하던 것 수정. 코골이·졸고 있음·잠들었음·
+  // 배탈·작품 줄거리는 기존 흐름 유지.
+  function aiNeighborSleepBodyTroubleColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(자고|설사|발목|생리통)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 옆·앞사람이 자고 있는 구어체 (코골이·졸고 있음 표현은 기존 흐름 유지)
+    if (/(옆\s*(사람|관객|분)|앞\s*(사람|관객|분)|뒷\s*(사람|관객|분))/.test(q)
+        && /(자고\s*(있|있어|있어요)|자는\s*중|잠\s*자고)/.test(q)
+        && !/(코\s*골|코골|졸고|잠들)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '옆이나 앞 사람이 자고 있으면 신경이 쓰이죠, 그럴 만해요. '
+          + '조용히 자고만 있으면 굳이 깨우지 않아도 돼요. 코를 골거나 몸이 기울어 닿으면, 공연 중에는 크게 말하기보다 한 번은 짧고 정중하게 양해를 구해봐요. '
+          + '계속 방해되면 인터미션에 안내 직원에게 자리 위치와 함께 조용히 말해줘요. 빈자리로 임의로 옮기는 건 피해줘요.',
+        cards: workCards, chips: ['옆사람 코 골아', '옆사람이 졸고 있어']};
+    }
+
+    // 설사가 마렵거나 배탈이 심한 구어체 (배탈만 말한 경우는 기존 흐름 유지)
+    if (/설사/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '설사가 마려우면 참으려고 애쓰지 말고 화장실부터 다녀와요. '
+          + '공연 중에는 조용히 일어나 안내 직원에게 먼저 말하면 동선을 알려주는 경우가 많아요. 나갔다가 다시 들어오는 건 제한될 수 있어요. '
+          + '물을 조금씩 마셔 수분을 챙기고, 열이 나거나 피가 섞이거나 어지러우면 공연보다 몸이 먼저예요. 증상이 계속되면 진료를 받아봐요.',
+        cards: workCards, chips: ['화장실 어디야?', '배탈 났어']};
+    }
+
+    // 발목을 삐거나 접질린 구어체
+    if (/발목/.test(q) && /(삐었|삐끗|접질|꺾였|다쳤|아파)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보러 가는데 ` : '')
+          + '발목을 삐면 걸을 때마다 아프고 붓기 쉬워서 무리하지 않는 게 먼저예요. '
+          + '가능하면 앉아서 쉬고, 계단과 경사는 천천히 오르내려요. 공연장에서는 안내 직원에게 말하면 자리까지 가는 동선을 도와주는 경우가 많아요. '
+          + '발을 딛기 어렵거나 붓기와 통증이 심해지면 진료를 받아봐요. 다음에는 통로 쪽 좌석이 드나들기 편해요.',
+        cards: workCards, chips: ['계단 많아?', '엘리베이터 있어?']};
+    }
+
+    // 생리통이 심한 구어체
+    if (/생리통/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '생리통이 심하면 앉아 있는 것 자체가 힘들죠, 그럴 만해요. '
+          + '몸을 따뜻하게 하고 자세를 조금씩 바꿔가며 쉬어줘요. 너무 힘들면 안내 직원에게 말하고 로비에서 잠깐 쉬는 것도 방법이에요. 재입장은 제한될 수 있어요. '
+          + '어지럽거나 토할 것 같고 통증이 평소보다 훨씬 심하면 무리하지 말고 몸부터 챙겨줘요.',
+        cards: workCards, chips: ['화장실 어디야?', '러닝타임 짧은 공연']};
+    }
+    return null;
+  }
+
+
+  // 메스꺼움·이명·눈 시림/인공눈물, 허리 통증·디스크·다리 저림 풀기 구어체
+  // (2026-12-25 강화): "속이 메스꺼워"를 인기작 폴백으로,
+  // "이명이 들려"를 이명하 배우로, "귀에서 삐 소리가 들려"·
+  // "귀에서 윙 소리가 나"를 '소리가 사라졌다' 작품으로,
+  // "눈이 너무 건조해"를 조해인 배우로, "눈이 시려"를 이시형 배우로,
+  // "인공눈물 넣어도 돼?"를 위로 작품 목록으로,
+  // "허리 통증이 심해"를 심해인 배우로, "허리 디스크가 있어"를
+  // 배우로, "레베카 허리 아파"를 카드 없는 일반 공감으로,
+  // "다리 저림 풀어줘"를 '다리에서 바라본 풍경' 작품으로 오인하던 것 수정.
+  // 공연 맥락 눈 건조·허리 통증, 다리 저려, 어지러움, 눈물, 귀 통증은
+  // 기존 흐름 유지.
+  function aiNauseaTinnitusBackPainColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(메스꺼|이명|건조|인공눈물|허리|저림)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 속이 메스껍거나 토할 것 같은 구어체
+    if (/메스꺼/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '속이 메스꺼우면 억지로 버티지 말고 일단 앉아서 쉬어요. '
+          + '공연 중이면 안내 직원에게 조용히 말하고 로비에서 쉬는 게 좋아요. 재입장은 제한될 수 있어요. '
+          + '물은 조금씩 마시고, 계속 토하거나 어지럽고 식은땀이 나면 몸이 먼저예요. 증상이 가라앉지 않으면 진료를 받아봐요.',
+        cards: workCards, chips: ['화장실 어디야?', '러닝타임 짧은 공연']};
+    }
+
+    // 이명처럼 귀에서 삐·윙 소리가 나는 구어체
+    if (/이명/.test(q) || /귀에서\s*(삐|윙|웅|소리)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '귀에서 삐 소리가 들리면 공연에 집중하기 어렵죠, 그럴 만해요. '
+          + '소리가 큰 장면에서는 음악용 귀마개를 살짝 끼거나, 인터미션에 로비에서 잠깐 쉬어줘요. '
+          + '한쪽 귀만 갑자기 잘 안 들리거나 어지러움이 함께 오면 공연보다 몸이 먼저예요. 이명이 계속되면 진료를 받아봐요.',
+        cards: workCards, chips: ['귀마개 껴도 돼?', '소리 큰 공연']};
+    }
+
+    // 눈이 시리거나 인공눈물을 묻는 구어체, 공연 맥락 없는 눈 건조
+    // (공연·작품 맥락 눈 건조는 기존 흐름 유지)
+    const dryEyeStandalone = /눈이?\s*(너무\s*)?건조/.test(q) && !work && !/(공연|보는데|볼\s*때)/.test(q);
+    if (/인공눈물/.test(q) || /눈이?\s*(시려|시림|시리고)/.test(q) || dryEyeStandalone) {
+      return {text: (work ? `'${work.title}'를 볼 때 ` : '')
+          + '눈이 건조하고 뻑뻑하면 인터미션에 눈을 감고 쉬거나 먼 곳을 바라보면서 잠깐 풀어줘요. '
+          + '인공눈물은 공연 전이나 인터미션에 로비에서 넣는 게 편하고, 객석에서 넣으면 옆 사람에게 방해될 수 있어요. '
+          + '눈이 충혈되거나 통증이 있고 시야가 흐려지면 무리하지 말고 진료를 받아봐요.',
+        cards: workCards, chips: ['눈이 뻑뻑해', '안경 끼고 봐도 돼?']};
+    }
+
+    // 허리 통증·디스크, 작품명만 붙인 허리 아픔
+    // (공연 맥락 허리 통증과 일상 "허리 아파" 공감은 기존 흐름 유지)
+    if (/허리/.test(q) && (/(통증|디스크)/.test(q)
+        || (work && /아파/.test(q) && !/(보는데|공연)/.test(q)))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '허리가 아프면 오래 앉아 있는 것 자체가 힘들죠, 그럴 만해요. '
+          + '등받이에 등을 붙이고 발바닥을 바닥에 두면 부담이 덜하고, 자리 안에서 자세를 조금씩 바꿔줘요. 인터미션에는 일어나서 가볍게 걸어줘요. '
+          + '다리까지 저리거나 힘이 빠지고 통증이 심해지면 무리하지 말고 진료를 받아봐요. 다음에는 통로 쪽 좌석이 드나들기 편해요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '계단 많아?']};
+    }
+
+    // 다리 저림을 풀어달라는 구어체
+    if (/(다리|발)\s*저림/.test(q) && /풀/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보다 ` : '')
+          + '다리가 저리면 발목을 천천히 돌리거나 발끝을 당겼다 풀면서 자세를 조금씩 바꿔줘요. '
+          + '다리를 꼬고 오래 앉으면 더 저릴 수 있으니 풀어두고, 통로에 다리를 뻗는 건 지나다니는 사람과 부딪힐 수 있어 피해줘요. '
+          + '인터미션에는 일어나서 가볍게 걸어줘요. 한쪽 다리만 계속 저리고 힘이 빠지면 진료를 받아봐요.',
+        cards: workCards, chips: ['다리에 쥐 났어', '러닝타임 짧은 공연']};
+    }
+    return null;
+  }
+
+  // 비염·코막힘, 등·가슴·옆구리 통증 구어체
+  // (2026-12-25 강화): "비염 있어"를 인기작 폴백으로,
+  // "코가 막혔어"를 지연 입장 안내로, "등이 아파"·"가슴이 아파"를
+  // 이아진 배우로, "옆구리가 아파"를 '개구리' 작품으로 오인하던 것
+  // 수정. 공연 맥락 코 막힘·휴지로 코 풀기, 식은땀 동반 가슴 통증,
+  // 가슴 답답함·먹먹함, 작품 줄거리·배우 검색·추천 요청은 기존
+  // 흐름 유지.
+  function aiRhinitisBackChestColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(비염|코막|등이|가슴|옆구리)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 비염이 있거나 코가 막힌 구어체
+    // (공연 맥락 코 막힘은 기존 흐름 유지, 휴지로 코 푸는 질문도 여기서 답함)
+    const noseBlocked = /코가?\s*(막혔|막혀|막힘|꽉\s*막)/.test(q);
+    if (/비염/.test(q)
+        || (noseBlocked && (work || !/(공연|보는데)/.test(q)))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '비염이나 코막힘으로 코가 막히면 숨쉬기도 답답하고 집중하기 어렵죠, 그럴 만해요. '
+          + '코를 세게 풀면 귀까지 먹먹해질 수 있으니, 휴지를 미리 손에 쥐어두고 조용한 장면을 피해 살살 풀어줘요. 코를 풀어도 되지만 소리는 작게 해줘요. '
+          + '마스크를 쓰면 코가 덜 마르고, 인터미션에 로비에서 물을 마시면 한결 나아요. 한쪽 코만 계속 막히거나 피가 섞이고 열이 나면 진료를 받아봐요.',
+        cards: workCards, chips: ['재채기가 계속 나와', '마스크 써도 돼?']};
+    }
+
+    // 가슴이 아프거나 가슴 통증이 있는 구어체
+    // (식은땀 동반은 기존 경고 흐름, 답답함·먹먹함은 기존 흐름 유지)
+    if (!/식은땀/.test(q)
+        && (/가슴이\s*(너무\s*)?(아파|아프|욱신|찌릿|조여|쥐어짜)/.test(q)
+          || /가슴\s*(통증|압박감)/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '가슴이 아프면 무섭고 불안하죠, 그럴 만해요. 일단 하던 걸 멈추고 앉아서 천천히 쉬어요. '
+          + '공연 중이면 안내 직원에게 바로 말하고 로비로 나가 도움을 받아줘요. 혼자 참으면서 끝까지 보려고 하지 않아도 돼요. '
+          + '가슴이 조이거나 압박감이 있고 식은땀·숨참·어지러움이 함께 오면 바로 119나 병원에 도움 청해줘요. 통증이 가라앉아도 반복되면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '화장실 어디야?']};
+    }
+
+    // 등이나 옆구리가 아픈 구어체
+    if (/등이\s*(너무\s*)?(아파|아프|결려|뻐근|욱신)/.test(q)
+        || /등\s*통증/.test(q)
+        || /옆구리(가)?\s*(너무\s*)?(아파|아프|결려|욱신|찌릿)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '등이나 옆구리가 아프면 오래 앉아 있는 것 자체가 힘들죠, 그럴 만해요. '
+          + '등받이에 등을 붙이고 자리 안에서 자세를 조금씩 바꿔줘요. 인터미션에는 일어나서 가볍게 걸으며 몸을 풀어줘요. '
+          + '숨을 쉴 때마다 아프거나 열이 나고 통증이 심해지면 무리하지 말고 진료를 받아봐요. 다음에는 통로 쪽 좌석이 드나들기 편해요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '계단 많아?']};
+    }
+    return null;
+  }
+
+  // 치통·사랑니·잇몸, 가려움·두드러기·벌레 물림·알레르기 구어체
+  // (2026-12-25 강화): "이가 아파"·"이가 너무 아파"를 이가은 배우로,
+  // "치통이 심해"를 심해인 배우로, "사랑니가 아파"를 '사랑했어요'
+  // 작품으로, "레베카 이가 아파"를 레베카 림 배우로, "몸이 가려워"를
+  // 이가은 배우로, "꽃가루 알레르기 있어"를 알레산드로 보르기 배우로,
+  // "미세먼지 심해"를 심해인 배우로, "두드러기 났어"·"벌레 물렸어"를
+  // 인기작 폴백으로 오인하던 것 수정. 작품 줄거리·배우 검색·추천
+  // 요청은 기존 흐름 유지.
+  function aiToothSkinAllergyColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(이가|치통|사랑니|잇몸|가려|두드러기|벌레|알레르기|미세먼지)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 이가 아프거나 치통·사랑니·잇몸이 불편한 구어체
+    if (/치통|사랑니|잇몸/.test(q)
+        || /이가\s*(너무\s*)?(아파|아프|시려|욱신|흔들)/.test(q)
+        || /치아(가|는)?\s*(너무\s*)?(아파|아프|시려|욱신)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '이가 아프면 장면에 집중하기 어렵죠, 그럴 만해요. '
+          + '아픈 쪽으로 씹지 말고, 너무 차갑거나 뜨거운 음식은 잠깐 피해줘요. 공연 중에는 이를 악물지 않게 턱 힘을 빼고, 너무 힘들면 인터미션에 로비에서 쉬어도 돼요. 재입장은 제한될 수 있어요. '
+          + '얼굴이 붓거나 열이 나고 입을 벌리기 어려우면 공연보다 몸이 먼저예요. 치통이 계속되면 치과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '화장실 어디야?']};
+    }
+
+    // 몸이 가렵거나 두드러기·벌레 물림이 있는 구어체
+    if (/두드러기|벌레\s*(물렸|물린|물려)|가려워|가렵|가려움/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '몸이 가려우면 긁지 않으려고 버티는 것만으로도 힘들죠, 그럴 만해요. '
+          + '손톱으로 세게 긁으면 피부가 더 상할 수 있으니, 옷 위로 가볍게 누르거나 시원한 곳에 잠깐 대줘요. 공연 중에는 옆 사람에게 닿지 않게 조용히 자세를 바꿔줘요. '
+          + '입술이나 혀가 붓고 숨이 차거나 어지러우면 바로 안내 직원에게 말하고 도움을 받아줘요. 두드러기가 넓게 퍼지거나 계속되면 진료를 받아봐요.',
+        cards: workCards, chips: ['화장실 어디야?', '러닝타임 짧은 공연']};
+    }
+
+    // 알레르기나 미세먼지를 말하는 구어체
+    if (/알레르기|미세먼지|꽃가루/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보러 갈 때 ` : '')
+          + '알레르기나 미세먼지가 심하면 눈과 코가 먼저 고생하죠, 그럴 만해요. '
+          + '공연장까지 오갈 때는 마스크를 쓰고, 들어가기 전에 손을 씻으면 한결 나아요. 재채기나 기침이 계속되면 마스크를 쓰고, 조용한 장면에서는 잠깐 로비에서 진정해도 돼요. 재입장은 제한될 수 있어요. '
+          + '숨이 차거나 쌕쌕거리는 소리가 나고 입술이 부으면 바로 안내 직원에게 말하고 도움을 받아줘요.',
+        cards: workCards, chips: ['재채기가 계속 나와', '마스크 써도 돼?']};
+    }
+    return null;
+  }
+
+  // 체함·위산 역류·명치 통증, 담 걸림·종아리 땡김·목 칼칼함/쉼 구어체
+  // (2026-12-25 강화): "밥 먹고 체한 것 같아"를 모른다고 답하고,
+  // "위산이 올라와"를 '이올라오스' 작품으로, "명치가 아파"를
+  // '아파도 미안하지 않습니다' 작품으로, "어깨에 담 걸렸어"·
+  // "목이 칼칼해"·"목이 쉬었어"를 인기작 폴백으로, "목소리가 안
+  // 나와"를 문소리 배우로, "종아리가 땡겨"를 최아리 배우로 오인하던
+  // 것 수정. 소화 안 됨·다리 쥐·재채기·목 아픔, 작품 줄거리·배우
+  // 검색·추천 요청은 기존 흐름 유지.
+  function aiIndigestionNeckVoiceColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(체한|위산|명치|담걸|목소리|칼칼|종아리)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 밥 먹고 체하거나 위산·신물이 올라오고 명치가 아픈 구어체
+    // ("소화가 안 돼"·"속이 더부룩해"만 말한 경우와 배 아픔은 기존 흐름 유지)
+    if (/체한|체해서|체했|체할\s*것\s*같/.test(q)
+        || /(위산|신물)(이|가)?\s*(올라|역류)/.test(q) || /역류성|속이\s*타는\s*듯/.test(q)
+        || /명치(가|는|를)?\s*(아파|아프|답답|쓰려|꽉)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '체하거나 위산이 올라오면 명치까지 답답해서 앉아 있기가 힘들죠, 그럴 만해요. '
+          + '허리띠나 꽉 끼는 옷을 조금 느슨하게 하고, 자세를 세워 앉아 물을 조금씩 마셔줘요. 공연 중에는 트림을 억지로 참지 말고, 너무 힘들면 인터미션에 로비에서 천천히 걸어줘요. 재입장은 제한될 수 있어요. '
+          + '가슴이 조이듯 아프거나 식은땀이 나고 숨쉬기 어려우면 바로 안내 직원에게 말하고 도움을 받아줘요. 통증이 계속되거나 토하면 공연보다 몸이 먼저예요.',
+        cards: workCards, chips: ['화장실 어디야?', '러닝타임 짧은 공연']};
+    }
+
+    // 어깨·목·등에 담이 걸리거나 종아리가 땡기는 구어체
+    if (/담\s*(걸렸|걸려|걸린|왔|든|풀어|푸는)/.test(q)
+        || /(어깨|목|등)(에|이|가)?\s*담/.test(q)
+        || /(종아리|허벅지)(가|는)?\s*(땡겨|땡기|당겨|당기|뭉쳤)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '담이 걸리거나 종아리가 땡기면 고개를 돌리거나 다리를 뻗을 때마다 찌릿하죠, 그럴 만해요. '
+          + '억지로 세게 주무르거나 갑자기 크게 돌리지 말고, 자리 안에서 자세를 조금씩 바꾸고 따뜻하게 해줘요. 인터미션에는 일어나서 천천히 걸으며 가볍게 풀어줘요. '
+          + '팔이나 다리에 힘이 빠지거나 저림이 계속되고 통증이 심해지면 무리하지 말고 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '다리 저림 풀어줘']};
+    }
+
+    // 목이 칼칼하거나 쉬어 목소리가 잘 안 나오는 구어체
+    // ("목이 아파"만 말한 경우와 재채기·기침은 기존 흐름 유지)
+    if (/목(이|은)?\s*(칼칼|쉬었|쉬어|쉰|잠겼|잠겨|따끔)/.test(q)
+        || /목소리(가|는)?\s*(안\s*나|갈라|쉬었|쉬어|잠겼|이상해)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '목이 칼칼하거나 쉬면 말할 때마다 목이 긁히는 느낌이죠, 그럴 만해요. '
+          + '물을 조금씩 자주 마시고, 속삭이거나 목에 힘줘서 말하는 건 잠깐 피해줘요. 공연 중에는 기침이 나오면 마스크나 손수건으로 가려주면 옆 사람도 편해요. '
+          + '열이 나고 침 삼키기 어려울 만큼 아프거나 목소리가 오래 안 돌아오면 진료를 받아봐요.',
+        cards: workCards, chips: ['마스크 써도 돼?', '러닝타임 짧은 공연']};
+    }
+    return null;
+  }
+
+  // 근육통·열·오한, 입안 헐음·입술 텀·혀 깨물음·눈 이물질 구어체
+  // (2026-12-25 강화): "근육통이 심해"·"열이 심해"를 심해인 배우로,
+  // "오한이 들어"를 오한결 배우로, "입안이 헐었어"를 안이서 배우로,
+  // "입술이 텄어"·"혀를 깨물었어"·"눈에 뭐 들어갔어"를 인기작
+  // 폴백으로 오인하던 것 수정. 열이 나·몸살·코피·귀 먹먹함,
+  // 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiMuscleFeverMouthEyeColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(근육통|오한|입안|입술|혀를|눈에)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 근육통이 있거나 근육이 뭉친 구어체
+    if (/근육통/.test(q) || /근육이?\s*(뭉쳤|뭉쳐|아파|아프|당겨)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '근육통이 있으면 앉아 있는 내내 몸이 뻐근하죠, 그럴 만해요. '
+          + '자리 안에서 어깨와 다리 자세를 조금씩 바꾸고, 인터미션에는 일어나서 가볍게 걸으며 풀어줘요. 무리해서 세게 주무르거나 스트레칭하지 않아도 돼요. '
+          + '물을 조금씩 마시고 따뜻하게 쉬어줘요. 한쪽만 붓고 힘이 빠지거나 통증이 심해지면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '다리 저림 풀어줘']};
+    }
+
+    // 열이 심하거나 오한이 드는 구어체
+    // ("열이 나"만 말한 경우와 몸살은 기존 흐름 유지)
+    if (/오한/.test(q) || /으슬으슬/.test(q)
+        || /열이\s*(너무\s*)?(심해|심하|높아|높고|많이\s*나)/.test(q)
+        || /고열|열감/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '열이 심하거나 오한이 들면 몸이 쉬어달라는 신호예요, 무리하지 않아도 돼요. '
+          + '공연 중이면 안내 직원에게 조용히 말하고 로비에서 쉬는 게 좋아요. 재입장은 제한될 수 있어요. 따뜻하게 하고 물을 조금씩 마셔줘요. '
+          + '숨쉬기 힘들거나 어지럽고 열이 계속 오르면 공연보다 몸이 먼저예요. 증상이 가라앉지 않으면 진료를 받아봐요.',
+        cards: workCards, chips: ['화장실 어디야?', '러닝타임 짧은 공연']};
+    }
+
+    // 입안이 헐거나 입술이 트고 혀를 깨문 구어체
+    if (/구내염/.test(q)
+        || /입안(이|에)?\s*(헐었|헐어|아파|아프|따가)/.test(q)
+        || /입술(이|은)?\s*(텄|터서|갈라졌|갈라져|아파|아프|따가)/.test(q)
+        || /혀(를|가)?\s*(깨물었|깨물어|아파|아프)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '입안이 헐거나 입술이 트면 말하고 먹을 때마다 따갑죠, 그럴 만해요. '
+          + '맵고 뜨겁고 신 음식은 잠깐 피하고, 물을 조금씩 마셔 입안이 마르지 않게 해줘요. 입술은 자꾸 핥지 말고 립밤을 가볍게 발라줘요. '
+          + '혀를 깨물어 피가 나면 깨끗한 거즈나 휴지로 살짝 눌러주고, 피가 잘 멈추지 않거나 입안이 넓게 헐어 먹기 어려우면 진료를 받아봐요.',
+        cards: workCards, chips: ['화장실 어디야?', '러닝타임 짧은 공연']};
+    }
+
+    // 눈에 뭐가 들어간 구어체
+    if (/눈에\s*(뭐|무엇|먼지|속눈썹|이물질|티끌)/.test(q)
+        || /눈\s*이물질/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '눈에 뭐가 들어가면 자꾸 깜빡이게 되고 신경 쓰이죠, 그럴 만해요. '
+          + '손으로 비비면 더 상할 수 있으니 비비지 말고, 눈을 몇 번 깜빡이거나 눈물이 나게 잠깐 기다려줘요. 렌즈를 꼈으면 인터미션에 로비에서 빼고 확인하는 게 편해요. '
+          + '통증이 계속되거나 충혈되고 시야가 흐려지면 무리하지 말고 진료를 받아봐요. 공연 중에는 안내 직원에게 말하면 로비로 나가는 동선을 도와줘요.',
+        cards: workCards, chips: ['눈이 뻑뻑해', '안경 끼고 봐도 돼?']};
+    }
+    return null;
+  }
+
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -47032,6 +49880,74 @@ function aiCurrentAnswer(raw, q) {
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const indigestionNeckVoice = aiIndigestionNeckVoiceColloquialAnswer(raw, q);
+    if (indigestionNeckVoice) return aiRecordContext(indigestionNeckVoice, raw);
+    const muscleFeverMouthEye = aiMuscleFeverMouthEyeColloquialAnswer(raw, q);
+    if (muscleFeverMouthEye) return aiRecordContext(muscleFeverMouthEye, raw);
+    const rhinitisBackChest = aiRhinitisBackChestColloquialAnswer(raw, q);
+    if (rhinitisBackChest) return aiRecordContext(rhinitisBackChest, raw);
+    const toothSkinAllergy = aiToothSkinAllergyColloquialAnswer(raw, q);
+    if (toothSkinAllergy) return aiRecordContext(toothSkinAllergy, raw);
+    const nauseaTinnitusBackPain = aiNauseaTinnitusBackPainColloquialAnswer(raw, q);
+    if (nauseaTinnitusBackPain) return aiRecordContext(nauseaTinnitusBackPain, raw);
+    const neighborSleepBodyTrouble = aiNeighborSleepBodyTroubleColloquialAnswer(raw, q);
+    if (neighborSleepBodyTrouble) return aiRecordContext(neighborSleepBodyTrouble, raw);
+    const studentCastingEnglish = aiStudentCastingEnglishEtiquetteAnswer(raw, q);
+    if (studentCastingEnglish) return aiRecordContext(studentCastingEnglish, raw);
+    const gasShoeBlister = aiGasShoeBlisterColloquialAnswer(raw, q);
+    if (gasShoeBlister) return aiRecordContext(gasShoeBlister, raw);
+    const wrongTransitCompanionGone = aiWrongTransitCompanionGoneColloquialAnswer(raw, q);
+    if (wrongTransitCompanionGone) return aiRecordContext(wrongTransitCompanionGone, raw);
+    const coughSnorePadding = aiCoughSnorePaddingColloquialAnswer(raw, q);
+    if (coughSnorePadding) return aiRecordContext(coughSnorePadding, raw);
+    const supportTruckEyeContact = aiSupportTruckEyeContactColloquialAnswer(raw, q);
+    if (supportTruckEyeContact) return aiRecordContext(supportTruckEyeContact, raw);
+    const forgotTicketDroppedItem = aiForgotTicketDroppedItemColloquialAnswer(raw, q);
+    if (forgotTicketDroppedItem) return aiRecordContext(forgotTicketDroppedItem, raw);
+    const giftLetterPhoneVibration = aiGiftLetterPhoneVibrationColloquialAnswer(raw, q);
+    if (giftLetterPhoneVibration) return aiRecordContext(giftLetterPhoneVibration, raw);
+    const ticketPickupIntermissionMove = aiTicketPickupIntermissionMoveColloquialAnswer(raw, q);
+    if (ticketPickupIntermissionMove) return aiRecordContext(ticketPickupIntermissionMove, raw);
+    const sleepyExitAfterShow = aiSleepyExitAfterShowColloquialAnswer(raw, q);
+    if (sleepyExitAfterShow) return aiRecordContext(sleepyExitAfterShow, raw);
+    const seatViewTypoWork = aiSeatViewTypoWorkColloquialAnswer(raw, q);
+    if (seatViewTypoWork) return aiRecordContext(seatViewTypoWork, raw);
+    const venueEntranceSickExit = aiVenueEntranceSickExitColloquialAnswer(raw, q);
+    if (venueEntranceSickExit) return aiRecordContext(venueEntranceSickExit, raw);
+    const companionTicketTrouble = aiCompanionTicketTroubleColloquialAnswer(raw, q);
+    if (companionTicketTrouble) return aiRecordContext(companionTicketTrouble, raw);
+    const emotionMyRecord = aiEmotionMyRecordColloquialAnswer(raw, q);
+    if (emotionMyRecord) return aiRecordContext(emotionMyRecord, raw);
+    const batteryGoodsTime = aiBatteryGoodsTimeColloquialAnswer(raw, q);
+    if (batteryGoodsTime) return aiRecordContext(batteryGoodsTime, raw);
+    const sunglassesLost = aiSunglassesLostColloquialAnswer(raw, q);
+    if (sunglassesLost) return aiRecordContext(sunglassesLost, raw);
+    const bikeLocker = aiBikeLockerColloquialAnswer(raw, q);
+    if (bikeLocker) return aiRecordContext(bikeLocker, raw);
+    const mobilityHeight = aiMobilityHeightColloquialAnswer(raw, q);
+    if (mobilityHeight) return aiRecordContext(mobilityHeight, raw);
+    const restroomCookie = aiRestroomCookieColloquialAnswer(raw, q);
+    if (restroomCookie) return aiRecordContext(restroomCookie, raw);
+    const dressCash = aiDressCashColloquialAnswer(raw, q);
+    if (dressCash) return aiRecordContext(dressCash, raw);
+    const venueFacilityExit = aiVenueFacilityExitColloquialAnswer(raw, q);
+    if (venueFacilityExit) return aiRecordContext(venueFacilityExit, raw);
+    const parkingMeal = aiParkingMealColloquialAnswer(raw, q);
+    if (parkingMeal) return aiRecordContext(parkingMeal, raw);
+    const transitPickup = aiTransitPickupColloquialAnswer(raw, q);
+    if (transitPickup) return aiRecordContext(transitPickup, raw);
+    const castChangeCompanion = aiCastChangeCompanionColloquialAnswer(raw, q);
+    if (castChangeCompanion) return aiRecordContext(castChangeCompanion, raw);
+    const auditionPrepColloquial = aiAuditionPrepColloquialAnswer(raw, q);
+    if (auditionPrepColloquial) return aiRecordContext(auditionPrepColloquial, raw);
+    const priceReluctant = aiPriceReluctantColloquialAnswer(raw, q);
+    if (priceReluctant) return aiRecordContext(priceReluctant, raw);
+    const ticketLostSeatApart = aiTicketLostSeatApartColloquialAnswer(raw, q);
+    if (ticketLostSeatApart) return aiRecordContext(ticketLostSeatApart, raw);
+    const ticketOpenCancelChange = aiTicketOpenCancelChangeColloquialAnswer(raw, q);
+    if (ticketOpenCancelChange) return aiRecordContext(ticketOpenCancelChange, raw);
+    const paymentEligibility = aiPaymentEligibilityColloquialAnswer(raw, q);
+    if (paymentEligibility) return aiRecordContext(paymentEligibility, raw);
     const workSettingContentAge = aiWorkSettingContentAgeAnswer(raw, q);
     if (workSettingContentAge) return aiRecordContext(workSettingContentAge, raw);
     const transferDiscountProof = aiTransferDiscountProofAnswer(raw, q);
@@ -47104,6 +50020,8 @@ function aiCurrentAnswer(raw, q) {
     if (bookingChangePaymentReceipt) return aiRecordContext(bookingChangePaymentReceipt, raw);
     const transferEntryOpenAlert = aiTransferEntryOpenAlertAnswer(raw, q);
     if (transferEntryOpenAlert) return aiRecordContext(transferEntryOpenAlert, raw);
+    const bagCheck = aiBagCheckAnswer(raw, q);
+    if (bagCheck) return aiRecordContext(bagCheck, raw);
     const childAdmissionActorSns = aiChildAdmissionActorSnsAnswer(raw, q);
     if (childAdmissionActorSns) return aiRecordContext(childAdmissionActorSns, raw);
     const cheapShow = aiCheapShowAnswer(raw, q);
@@ -47625,7 +50543,7 @@ function aiCurrentAnswer(raw, q) {
           <div class="ai-msg ai-msg-bot ai-msg-initial">안녕하세요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.</div>
         </div>
         <form method="post" class="ai-panel-form" id="aiForm">
-          <input id="aiInput" type="text" maxlength="500" placeholder="예: 오늘 좀 피곤한데 가볍게 볼 거 없을까?" autocomplete="off" aria-label="AI에게 질문하기">
+          <input id="aiInput" type="text" maxlength="500" placeholder="예: 오늘 좀 피곤한데 가볍게 볼 거 없을까?" autocomplete="off" spellcheck="false" aria-label="AI에게 질문하기">
           <button type="submit" aria-label="질문 보내기">↑</button>
         </form>
         <p class="ai-panel-note">씬업에 등록된 작품·배우 데이터를 바탕으로 찾아드려요.</p>
@@ -47770,7 +50688,14 @@ function aiCurrentAnswer(raw, q) {
     if (!dbLoggedIn()) return false;
     const uid = dbUserId();
     const email = getUser()?.email;
-    const migratedAll = normalizeDbMigratedRecords(storage.get('dbMigrated', {}));
+    const rawMigratedAll = storage.get('dbMigrated', {});
+    const migratedAll = normalizeDbMigratedRecords(rawMigratedAll);
+    // 이미 마이그레이션했거나 업로드가 실패하면 아래에서 다시 저장하지
+    // 않아, 가져오기·조작된 값의 임의 키·초대형 값이 localStorage와
+    // 관리자 내보내기 파일에 무기한 남았습니다. 읽을 때 정식 형태로
+    // 바꿔 저장합니다(마이그레이션 완료 여부 판정은 그대로입니다).
+    if (JSON.stringify(rawMigratedAll) !== JSON.stringify(migratedAll))
+      storage.set('dbMigrated', migratedAll);
     const alreadyMigrated = !!migratedAll[uid];
     let uploadFailed = false;
     let anySuccess = false;
@@ -47952,7 +50877,7 @@ function aiCurrentAnswer(raw, q) {
             passwordHash: accounts[profile.email]?.passwordHash || ''
           };
         });
-        storage.set('accounts', accounts);
+        storage.set('accounts', normalizeLocalAccounts(accounts));
       }
     }
     // 포인트·쿠폰
@@ -48020,7 +50945,7 @@ function aiCurrentAnswer(raw, q) {
       if (editId && form && form.querySelector('.empty-state')
           && myCustomActors().some(a => a.id === editId)) {
         try {
-          if (!sessionStorage.getItem('sceneup:editProfileReloaded')) {
+          if (!readSessionFlag('sceneup:editProfileReloaded')) {
             sessionStorage.setItem('sceneup:editProfileReloaded', '1');
             location.reload();
           }
@@ -48059,16 +50984,27 @@ function aiCurrentAnswer(raw, q) {
     // id·ai 같은 일반 쿼리는 그대로 둡니다.
     const scrubAuthUrl = () => {
       try {
+        // 옛 이메일 링크 형태(confirmation_token 등)와 오류만 돌아온
+        // 주소(error·error_description)도 토큰·계정 단서가 주소창과
+        // 방문 기록에 남지 않게 함께 지웁니다.
         const AUTH_KEYS = ['code', 'token_hash', 'access_token', 'refresh_token',
-          'provider_token', 'provider_refresh_token', 'error_code'];
+          'provider_token', 'provider_refresh_token', 'error_code',
+          'confirmation_token', 'recovery_token', 'email_change_token',
+          'invite_token'];
         const AUTH_META_KEYS = ['type', 'expires_at', 'expires_in', 'token_type',
           'error', 'error_description'];
         const params = new URLSearchParams(location.search);
         const hashBody = (location.hash || '').replace(/^#/, '');
         const hashParams = hashBody.includes('=') ? new URLSearchParams(hashBody) : null;
-        const hasAuthSearch = AUTH_KEYS.some(k => params.has(k));
+        // type=email은 이메일 확인 링크(token_hash와 함께 오는 형태)입니다.
+        const AUTH_TYPES = /^(?:signup|email_change|recovery|magiclink|invite|email)$/;
+        // error_description만 돌아온 주소도 계정 단서가 남으므로 함께 지웁니다.
+        const hasAuthSearch = AUTH_KEYS.some(k => params.has(k))
+          || params.has('error') || params.has('error_description')
+          || AUTH_TYPES.test(params.get('type') || '');
         const hasAuthHash = !!hashParams && (AUTH_KEYS.some(k => hashParams.has(k))
-          || /^(?:signup|email_change|recovery|magiclink|invite)$/.test(hashParams.get('type') || ''));
+          || hashParams.has('error') || hashParams.has('error_description')
+          || AUTH_TYPES.test(hashParams.get('type') || ''));
         if (!hasAuthSearch && !hasAuthHash) return;
         if (hasAuthSearch) [...AUTH_KEYS, ...AUTH_META_KEYS].forEach(k => params.delete(k));
         let nextHash = location.hash || '';
@@ -48196,7 +51132,9 @@ function aiCurrentAnswer(raw, q) {
       const dir = sessionStorage.getItem('sceneup:swipeNavDir');
       if (dir) {
         sessionStorage.removeItem('sceneup:swipeNavDir');
-        if (mobileTouch.matches && !reducedMotion.matches) {
+        // 정식 방향(next/prev)만 인정합니다. 그 외 값은 반대 방향
+        // 애니메이션으로 읽히지 않게 그냥 버립니다.
+        if ((dir === 'next' || dir === 'prev') && mobileTouch.matches && !reducedMotion.matches) {
           main.classList.add(dir === 'next' ? 'swipe-enter-next' : 'swipe-enter-prev');
           setTimeout(() => main.classList.remove('swipe-enter-next', 'swipe-enter-prev'), 450);
         }
@@ -48308,7 +51246,9 @@ function aiCurrentAnswer(raw, q) {
     if (initialized) return; initialized = true;
     if (checkBuildMismatch()) return;
     console.warn('[scene up] 개발자 도구에 코드를 붙여넣지 마세요. 계정과 개인정보가 탈취될 수 있습니다.');
-    migrateLocalPasswords().catch(() => {});
+    // 평문 비밀번호를 해시로 바꾼 뒤 계정 저장소 전체를 정규화합니다.
+    migrateLocalPasswords().catch(() => {})
+      .then(() => { try { migrateLocalAccounts(); } catch {} });
     try { migrateLocalDonationAccounts(); } catch {}
     // 관리자가 로그아웃 없이 브라우저를 닫았다가 비회원·일반 회원으로 다시
     // 들어온 경우에도, 이전 관리자 동기화가 남긴 전체 회원 사본을 지웁니다.
@@ -48453,8 +51393,16 @@ function aiCurrentAnswer(raw, q) {
       markRenderedIdentity(nextEmail);
       safeRender('cross-tab-identity', forceRerenderPrivatePage);
     });
+    // 다른 페이지로 이동하거나 탭을 닫을 때 비밀번호·계좌번호·인증번호·
+    // 파일 선택 칸을 비워, 뒤로가기 캐시에 입력값이 실린 채 저장되지
+    // 않게 합니다. 일반 입력(작성 중이던 글 등)은 그대로 둡니다.
+    window.addEventListener('pagehide', clearPasswordInputs);
     window.addEventListener('pageshow', e => {
       if (!e.persisted) return;
+      // 이 코드가 없던 때 저장된 캐시나 세션 복원이 되살린 입력값도
+      // 복원 직후 비웁니다. 같은 계정이라 폼을 지키는 경우에도
+      // 비밀번호·계좌번호·인증번호만은 남기지 않습니다.
+      clearPasswordInputs();
       if (checkBuildMismatch()) return;
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
@@ -48469,10 +51417,17 @@ function aiCurrentAnswer(raw, q) {
       } else if (page === 'mypage') safeRender('mypage', renderMypage);
     });
     // 스크롤 잠금 안전장치: 열린 오버레이·모달이 없으면 잠금을 푼다.
+    // 잠금이 걸려 있을 때만 열린 모달을 찾습니다. 평소(잠금 없음)와
+    // 숨은 탭에서는 2초마다 DOM 전체를 뒤지지 않고 바로 지나갑니다.
     setInterval(() => {
+      if (document.hidden) return;
+      const bodyLocked = document.body.style.overflow === 'hidden';
+      const rootLocked = document.documentElement.style.overflow === 'hidden';
+      if (!bodyLocked && !rootLocked) return;
       const locked = document.querySelector('.overlay.open, .auth-modal.open, #sceneupOnboarding, .taste-overlay.open, .modal.open');
-      if (!locked && document.body.style.overflow === 'hidden') document.body.style.overflow = '';
-      if (!locked && document.documentElement.style.overflow === 'hidden') document.documentElement.style.overflow = '';
+      if (locked) return;
+      if (bodyLocked) document.body.style.overflow = '';
+      if (rootLocked) document.documentElement.style.overflow = '';
     }, 2000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init);
