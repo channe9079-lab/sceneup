@@ -26,10 +26,10 @@
   <meta name="twitter:title" content="내 배우 프로필 수정 | 씬업 scene up">
   <meta name="twitter:description" content="씬업 내 배우 프로필을 수정하세요.">
   <meta name="twitter:image" content="https://sceneup.kro.kr/assets/og-sceneup.jpg">
-  <meta name="sceneup-build" content="202612240100">
+  <meta name="sceneup-build" content="202612251309">
   <meta name="theme-color" content="#0b0b12">
   <!-- /SEO -->
-  <link rel="stylesheet" href="css/style.css?v=202612240100">
+  <link rel="stylesheet" href="css/style.css?v=202612251309">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -71,7 +71,7 @@
               </svg>
               <span class="photo-placeholder-text">프로필 사진<small>3:4 비율로 자동 크롭됩니다</small></span>
             </span>
-            <img referrerpolicy="no-referrer" id="photoPreviewImg" alt="프로필 사진 미리보기" hidden>
+            <img referrerpolicy="no-referrer" id="photoPreviewImg" alt="프로필 사진 미리보기" decoding="async" hidden>
           </div>
           <label class="btn btn-purple photo-upload-btn" for="regPhoto">＋ 프로필 사진 업로드</label>
           <input id="regPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif" hidden>
@@ -82,7 +82,7 @@
         <div class="register-fields">
           <div class="form-row">
             <label class="form-field"><span>이름 <em class="req">*</em></span>
-              <input class="field" id="regName" type="text" placeholder="예: 홍길동" maxlength="30" required>
+              <input class="field" id="regName" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="30" required spellcheck="false">
             </label>
             <label class="form-field"><span>성별</span>
               <select class="field" id="regGender">
@@ -102,10 +102,10 @@
           <div class="student-fields" id="studentFields" hidden>
             <div class="form-row">
               <label class="form-field"><span>학교명</span>
-                <input class="field" id="regSchool" type="text" placeholder="예: 한국예술종합학교" maxlength="40">
+                <input class="field" id="regSchool" type="text" placeholder="예: 한국예술종합학교" maxlength="40" autocomplete="off" spellcheck="false">
               </label>
               <label class="form-field"><span>학과</span>
-                <input class="field" id="regDepartment" type="text" placeholder="예: 연극원 연기과" maxlength="40">
+                <input class="field" id="regDepartment" type="text" placeholder="예: 연극원 연기과" maxlength="40" autocomplete="off" spellcheck="false">
               </label>
             </div>
             <div class="form-row">
@@ -134,35 +134,35 @@
               <input id="regBirth" type="hidden" autocomplete="bday">
             </label>
             <label class="form-field"><span>소속사</span>
-              <input class="field" id="regAgency" type="text" placeholder="예: 씬업컴퍼니" maxlength="40">
+              <input class="field" id="regAgency" type="text" placeholder="예: 씬업컴퍼니" maxlength="40" autocomplete="off" spellcheck="false">
             </label>
           </div>
           <div class="form-row">
             <label class="form-field"><span>활동 분야</span>
-              <input class="field" id="regRole" type="text" placeholder="예: 뮤지컬 배우" maxlength="40">
+              <input class="field" id="regRole" type="text" placeholder="예: 뮤지컬 배우" maxlength="40" autocomplete="off" spellcheck="false">
             </label>
             <label class="form-field"><span>학력</span>
-              <input class="field" id="regEducation" type="text" placeholder="예: 한국예술종합학교 연기과" maxlength="60">
+              <input class="field" id="regEducation" type="text" placeholder="예: 한국예술종합학교 연기과" maxlength="60" autocomplete="off" spellcheck="false">
             </label>
           </div>
           <div class="form-row">
             <label class="form-field"><span>데뷔 연도</span>
-              <input class="field" id="regDebutYear" type="number" min="1900" max="2100" placeholder="예: 2020">
+              <input class="field" id="regDebutYear" type="number" inputmode="numeric" enterkeyhint="done" min="1900" max="2100" placeholder="예: 2020" autocomplete="off" spellcheck="false">
             </label>
             <label class="form-field"><span>데뷔작</span>
-              <input class="field" id="regDebutWork" type="text" placeholder="예: 뮤지컬 《레미제라블》" maxlength="60">
+              <input class="field" id="regDebutWork" type="text" placeholder="예: 뮤지컬 《레미제라블》" maxlength="60" autocomplete="off" spellcheck="false">
             </label>
           </div>
           <div class="form-row">
             <label class="form-field"><span>키 (cm)</span>
-              <input class="field" id="regHeight" type="number" min="100" max="250" placeholder="예: 175">
+              <input class="field" id="regHeight" type="number" inputmode="numeric" enterkeyhint="done" min="100" max="250" placeholder="예: 175" autocomplete="off" spellcheck="false">
             </label>
             <label class="form-field"><span>몸무게 (kg)</span>
-              <input class="field" id="regWeight" type="number" min="30" max="200" placeholder="예: 65">
+              <input class="field" id="regWeight" type="number" inputmode="numeric" enterkeyhint="done" min="30" max="200" placeholder="예: 65" autocomplete="off" spellcheck="false">
             </label>
           </div>
           <label class="form-field"><span>소개글</span>
-            <textarea class="field" id="regDesc" placeholder="배우를 소개하는 글을 적어주세요." maxlength="500"></textarea>
+            <textarea class="field" id="regDesc" placeholder="배우를 소개하는 글을 적어주세요." maxlength="500" autocomplete="off" spellcheck="false"></textarea>
           </label>
 
           <div class="works-editor">
@@ -183,7 +183,7 @@
     </form>
   </section>
 </main>
-<script src="js/data.js?v=202612240100" defer></script><script src="js/show-info.js?v=202612240100" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" defer integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script><script src="js/supabase-client.js?v=202612240100" defer></script><script src="js/app.js?v=202612240100" defer></script>
-<script src="js/pwa.js?v=202612240100" defer></script>
+<script src="js/data.js?v=202612251309" defer></script><script src="js/show-info.js?v=202612251309" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" defer integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script><script src="js/supabase-client.js?v=202612251309" defer></script><script src="js/app.js?v=202612251309" defer></script>
+<script src="js/pwa.js?v=202612251309" defer></script>
 </body>
 </html>

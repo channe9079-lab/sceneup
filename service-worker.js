@@ -20,7 +20,21 @@
 //     /api/ 응답(쿼리를 떼면 다른 배우 페이지와 키가 겹침)이나 앞으로 생길
 //     개인 데이터 엔드포인트, no-store/private 응답이 Cache Storage에
 //     남지 않게 전부 비우고 다시 시작한다.
-var CACHE = 'sceneup-v9';
+// v10: 이미지 분기는 no-store/private 검사를 건너뛰고 그대로 저장하고
+//     있었다. 서버가 저장 금지라고 한 이미지나, 다른 주소로 넘겨받아
+//     (redirect) 온 응답이 원래 경로 키로 남았을 수 있어 전부 비운다.
+// v11: 정적 파일·사전 캐시 분기도 같은 구멍이 있었다. 다른 주소로
+//     넘겨받아 온 HTML이 /genres.html 같은 원래 경로 키로 저장되면
+//     오프라인·서버 오류 때 씬업 주소에서 그 내용이 그대로 열리고,
+//     종류가 다른 응답(HTML이 app.js 키로 등)도 남을 수 있어 전부 비운다.
+// v12: 서버가 no-cache(쓰기 전 재검증)·Set-Cookie(개인화 응답)·
+//     Vary: *(재사용 금지)라고 한 응답과 206 부분 응답까지 그대로
+//     저장하고 있었다. 이미지 캐시는 재검증 없이 캐시를 먼저 보여주므로
+//     그런 응답이 공개 자산 키로 남았을 수 있어 전부 비운다.
+// v13: 문의(contact) 화면이 개인 페이지 목록에서 빠져 있어 껍데기가
+//     캐시에 남을 수 있었다. 내 문의 내역과 이름·연락처가 채워지는
+//     화면이라 다른 개인 페이지와 같이 캐시에 남기지 않고 전부 비운다.
+var CACHE = 'sceneup-v13';
 var OFFLINE_URL = '/offline.html';
 var PRECACHE = [OFFLINE_URL, '/index.html', '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png'];
 
@@ -33,7 +47,11 @@ self.addEventListener('install', function (event) {
         return Promise.all(PRECACHE.map(function (url) {
           return fetch(url, { cache: 'no-store' })
             .then(function (response) {
-              if (response && response.ok) return cache.put(url, response);
+              var expected = null;
+              try { expected = new URL(url, self.location.origin); } catch (e) {}
+              if (expected && staticResponseStorable(response, expected)) {
+                return cache.put(url, response);
+              }
             })
             .catch(function () {});
         }));
@@ -68,6 +86,72 @@ function fetchFresh(request) {
   } catch (e) {
     return fetch(request);
   }
+}
+
+// Cache Storage에 남겨도 되는 응답인지 한곳에서 판정한다.
+// 서버가 no-store/private라고 한 응답은 종류와 상관없이 저장하지 않고,
+// 이미지로 저장할 때는 넘겨받지 않은(redirect 아님) 같은 출처의
+// 실제 이미지 응답만 원래 경로 키로 남긴다. 다른 주소에서 온 내용이
+// 공개 자산 경로로 캐시되면 오프라인·다음 방문에서 그 내용이
+// 그 자산인 것처럼 열릴 수 있다.
+// no-cache(쓰기 전에 서버에 다시 확인하라)도 저장하지 않는다: 이미지
+// 캐시는 재검증 없이 캐시를 먼저 보여주고, 정적 파일 캐시도 오프라인·
+// 서버 오류 때 확인 없이 꺼내 쓰기 때문이다. Set-Cookie가 붙은 응답은
+// 그 방문자에게 맞춰진 개인화 응답일 수 있고, Vary: *는 어떤 경우에도
+// 재사용하지 말라는 뜻이라 함께 거른다. 206 부분 응답은 파일 일부만
+// 든 것이라 온전한 파일인 것처럼 남기면 안 된다. (Vary: Accept-Encoding
+// 같은 일반 변형 표시는 정적 파일이라 그대로 허용한다.)
+function responseStorable(response) {
+  if (!response || !response.ok || response.status !== 200) return false;
+  var cacheControl = '';
+  var setCookie = '';
+  var vary = '';
+  try {
+    cacheControl = response.headers.get('cache-control') || '';
+    // Set-Cookie는 브라우저가 일반 조회에서 숨기는 경우가 있어
+    // 전용 조회(getSetCookie)가 있으면 그것도 함께 본다.
+    setCookie = response.headers.get('set-cookie') || '';
+    if (!setCookie && typeof response.headers.getSetCookie === 'function') {
+      setCookie = (response.headers.getSetCookie() || []).join(', ');
+    }
+    vary = response.headers.get('vary') || '';
+  } catch (e) {}
+  if (/no-store|no-cache|private/i.test(cacheControl)) return false;
+  if (setCookie) return false;
+  if (/(^|,)\s*\*\s*(,|$)/.test(vary)) return false;
+  return true;
+}
+function imageResponseStorable(response, url) {
+  if (!responseStorable(response) || response.redirected) return false;
+  try {
+    var finalUrl = new URL(response.url || url.href);
+    if (finalUrl.origin !== url.origin || finalUrl.pathname !== url.pathname) return false;
+  } catch (e) { return false; }
+  var contentType = '';
+  try { contentType = response.headers.get('content-type') || ''; } catch (e) {}
+  return /^image\//i.test(contentType);
+}
+// 정적 파일도 이미지와 같은 기준으로 저장한다. 넘겨받지 않은
+// (redirect 아님) 같은 출처·같은 경로의 응답만 원래 경로 키로 남기고,
+// 파일 종류와 응답 종류가 맞는지도 본다. 다른 주소에서 온 HTML이
+// 공개 페이지 키로 저장되면 오프라인·서버 오류 때 씬업 주소에서
+// 그 내용이 그대로 열리고, HTML이 스크립트 키로 남으면 다음 방문의
+// 화면이 깨진다. 종류를 알 수 없으면 저장만 건너뛰고 응답은 쓴다.
+function staticResponseStorable(response, url) {
+  if (!responseStorable(response) || response.redirected) return false;
+  try {
+    var finalUrl = new URL(response.url || url.href);
+    if (finalUrl.origin !== url.origin || finalUrl.pathname !== url.pathname) return false;
+  } catch (e) { return false; }
+  var contentType = '';
+  try { contentType = response.headers.get('content-type') || ''; } catch (e) {}
+  if (/\.(?:png|jpe?g|webp|gif|svg|ico)$/i.test(url.pathname)) return /^image\//i.test(contentType);
+  if (/\.js$/i.test(url.pathname)) return /(?:java|ecma)script/i.test(contentType);
+  if (/\.css$/i.test(url.pathname)) return /^text\/css\b/i.test(contentType);
+  if (/\.webmanifest$/i.test(url.pathname)) {
+    return /^(?:application\/(?:manifest\+)?json|text\/json)\b/i.test(contentType);
+  }
+  return /^text\/html\b/i.test(contentType);
 }
 
 function delay(ms) {
@@ -110,7 +194,8 @@ self.addEventListener('fetch', function (event) {
   if (url.searchParams.has('sceneup-probe')) return;
 
   // 인증 복귀 주소(?code=, 토큰 등)는 캐시에 남기지 않는다.
-  if (/[?&#](code|access_token|refresh_token|token_hash|error_code)=/.test(url.search + url.hash)) return;
+  if (/[?&#](code|access_token|refresh_token|token_hash|error_code|provider_token|provider_refresh_token|confirmation_token|recovery_token|email_change_token|invite_token|error|error_description)=/.test(url.search + url.hash)) return;
+  if (/[?&#]type=(signup|email_change|recovery|magiclink|invite|email)(&|#|$)/.test(url.search + url.hash)) return;
 
   var isImage = request.destination === 'image' || /\.(?:png|jpe?g|webp|gif|svg|ico)$/i.test(url.pathname);
 
@@ -126,7 +211,7 @@ self.addEventListener('fetch', function (event) {
       caches.open(CACHE).then(function (cache) {
         return cache.match(imageKey).then(function (cached) {
           var network = fetch(request).then(function (response) {
-            if (response && response.ok) cache.put(imageKey, response.clone());
+            if (imageResponseStorable(response, url)) cache.put(imageKey, response.clone());
             return response;
           }).catch(function () { return cached || Response.error(); });
           return cached || network;
@@ -141,7 +226,7 @@ self.addEventListener('fetch', function (event) {
   var bypassCacheStore = url.searchParams.has('cb') || url.searchParams.has('refresh');
   // 개인·계정 페이지 껍데기는 캐시에 남기지 않는다(같은 기기 다음 사용자에게
   // 오프라인 폴백으로라도 이전 화면이 열리지 않게).
-  var isPrivatePage = /^\/(?:admin|mypage|edit-account|edit-profile|producer|audition|register|upload|community)\.html$/.test(url.pathname);
+  var isPrivatePage = /^\/(?:admin|mypage|edit-account|edit-profile|producer|audition|register|upload|community|contact)\.html$/.test(url.pathname);
   // 캐시에 남길 수 있는 것은 공개 정적 파일뿐이다. 그 밖의 같은 출처
   // 응답(스키마·문서·향후 엔드포인트 등)은 네트워크 응답을 그대로 쓰고
   // Cache Storage에는 남기지 않는다.
@@ -167,11 +252,11 @@ self.addEventListener('fetch', function (event) {
   event.respondWith(
     fetchWithRetry(request, isNavigate ? 3 : 2).then(function (response) {
       if (response && response.ok) {
-        // 서버가 no-store/private라고 한 응답은 서비스워커도 저장하지 않는다.
-        var cacheControl = '';
-        try { cacheControl = response.headers.get('cache-control') || ''; } catch (e) {}
-        var serverSaysNoStore = /no-store|private/i.test(cacheControl);
-        if (!bypassCacheStore && !isPrivatePage && isCacheableStatic && !serverSaysNoStore) {
+        // 서버가 no-store/private라고 한 응답은 서비스워커도 저장하지 않고,
+        // 다른 주소로 넘겨받아 왔거나 종류가 다른 응답도 원래 경로 키로
+        // 남기지 않는다(캐시 오염 방지).
+        if (!bypassCacheStore && !isPrivatePage && isCacheableStatic
+            && staticResponseStorable(response, url)) {
           var copy = response.clone();
           caches.open(CACHE).then(function (cache) { cache.put(cacheKey, copy); });
         }
