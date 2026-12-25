@@ -7967,3 +7967,362 @@ textarea::-webkit-scrollbar-thumb:hover,
 .casting-body,.actor-info .desc,.admin-desc,
 .complete-copy,.ticket-ocr-copy span,.genre-row-copy{
   text-wrap:pretty}
+
+/* ============================================================
+   스플래시 로고 데스크톱 블러 마감 (2026-12-24)
+   스플래시 로고의 시작 흐림은 좁은 화면에서만 5px로
+   줄여 두었고, 데스크톱에서는 최대 118px 글자 전체가
+   blur 10px에서 0으로 1초 동안 이어졌습니다. 하필 큰
+   데이터 파일을 읽고 첫 화면을 그리는 순간과 겹쳐,
+   저사양 데스크톱·태블릿에서는 로고가 또렷해지는
+   움직임이 미세하게 끊기기 쉬웠습니다. 데스크톱 시작
+   흐림을 6px로 줄이면 번지다 또렷해지는 모습은 그대로
+   두고 프레임마다의 페인트 비용만 낮춥니다. 좁은
+   화면 5px와 모션 줄이기 즉시 표시 규칙은 그대로입니다.
+   ============================================================ */
+@media (min-width:881px) and (prefers-reduced-motion:no-preference){
+  .splash-logo{filter:blur(6px)}
+}
+
+/* ============================================================
+   남은 안내 문단 줄바꿈·h4 제목 균형 마감 (2026-12-24)
+   본문 문단은 text-wrap:pretty로 마지막 줄 고아 단어를
+   피하게 했는데, 빈 상태 안내·모달 설명·문의 답변·
+   목록 설명·로그인 안내·광고 표 아래 안내처럼 짧은
+   안내 문단은 빠져 있어 좁은 화면에서 마지막 줄만
+   한 단어 떨어지는 경우가 있었습니다. 제목 균형
+   (balance)도 h1~h3까지만 걸려 있어 상세·AI 화면의
+   h4 소제목은 두 줄로 접힐 때 한쪽만 길었습니다.
+   같은 방식으로 맞추고, 지원하지 않는 브라우저에서는
+   지금 모습 그대로입니다. 긴 약관 본문은 줄바꿈 계산
+   비용을 피해 제외합니다.
+   ============================================================ */
+.empty-state p,.modal-card .muted,.inquiry-answer p,
+.list-item p,.login-gate p,.ad-notes{
+  text-wrap:pretty}
+h4{text-wrap:balance}
+
+/* ============================================================
+   남은 짧은 글 칸 자동 높이 마감 (2026-12-24)
+   댓글 입력 칸은 쓴 만큼 자라 전체가 보이는데, 신고
+   상세·그룹 소개·알림 내용·공연 일정/공지/크레딧/가격
+   안내·관람 후기·배우 소개글·관리자 소개/대표작·문의
+   답변처럼 짧게 쓰는 칸은 세네 줄 높이로 고정돼 있어,
+   길게 쓰면 작은 칸 안에서만 스크롤돼 앞부분이 보이지
+   않았습니다. 댓글 칸과 같은 방식으로 쓴 만큼 자라게
+   하고 화면 높이의 40%를 넘으면 그때부터 칸 안에서
+   스크롤합니다. 처음 높이는 기존 최소 높이가 그대로
+   잡아 주고, 긴 본문 칸(커뮤니티·그룹 글, 캐스팅,
+   공연 소개, 문의 본문)은 처음부터 넓게 여는 자리라
+   제외합니다. 지원하지 않는 브라우저는 지금 모습
+   그대로입니다.
+   ============================================================ */
+@supports (field-sizing:content){
+  #communityReportDetail,#groupDescription,#notifBody,
+  #upSchedule,#upNotices,#upCreditEtc,#upPrices,
+  #reviewText,#regDesc,#admDesc,#admWorks,
+  textarea[data-inquiry-answer]{
+    field-sizing:content;resize:none;
+    max-height:min(320px,40dvh);overflow-y:auto}
+}
+
+/* ============================================================
+   그룹 채팅 이전 메시지 스크롤 앵커 마감 (2026-12-24)
+   그룹 채팅에서 이전 메시지를 더 보면 옛 말풍선을 목록
+   앞에 붙인 뒤, 늘어난 높이만큼 스크롤 위치를 직접
+   되돌려 읽던 자리를 유지합니다. 그런데 브라우저의
+   스크롤 앵커링도 내용이 위에 끼어들면 보던 자리를
+   지키려고 스크롤을 스스로 보정하므로, 두 보정이
+   겹치는 브라우저에서는 자리가 한 번 더 밀려 읽던
+   말풍선을 놓칠 수 있었습니다. 이 목록에서는 앵커링을
+   꺼서 직접 보정 하나만 남기고, 새 메시지가 아래에
+   붙을 때의 따라가기와 맨 아래 근처 판정은 그대로
+   둡니다. 앵커링을 지원하지 않는 브라우저에서는
+   지금 모습 그대로입니다.
+   ============================================================ */
+.group-chat-messages{overflow-anchor:none}
+
+/* ============================================================
+   남은 눌림 반응 마감 2차 (2026-12-24)
+   카드·칩류는 누르는 순간 살짝 들어가는데, AI 비슷한
+   작품·배우 카드와 장르 세분 필터, 커뮤니티 탭·정렬,
+   AI 추천·후속 질문 칩, 후원 금액 칩, 라벨형 선택 칩
+   (회원 유형·관심·장르·배우 테마·커뮤니티 분류)은 호버
+   떠오름이나 선택 색 변화만 있고 눌림 반응이 없어,
+   터치에서는 화면이 바뀌기 전까지 먹통처럼 느껴졌
+   습니다. 카드와 작은 선택 버튼의 기존 눌림 감각
+   (카드 .982, 칩 .96, 빠른 전환 시간)으로 맞추고,
+   움직임 전환이 빠져 있던 칩은 실제로 바뀌는 속성에
+   움직임만 더합니다. 알림 패널 줄과 지우기 버튼은
+   호버 배경이 전환 없이 툭 바뀌어, 줄 형태 항목과
+   같은 방식으로 배경을 잇고 누르는 순간 한 단계
+   진하게 합니다. 모션 줄이기 설정에서는 눌림 축소를
+   끕니다.
+   ============================================================ */
+.ai-similar-card:active,.ai-actor-card:active{
+  transform:scale(.982);transition-duration:.14s}
+.genre-sub-filter button:active,
+.community-tabs button:active,
+.community-sort button:active,
+.ai-panel-chips button:active,
+.ai-follow-chips button:active,
+.donation-amount-chip:active,
+.choice-chip:active span,.genre-check:active span,
+.actor-theme-chip:active span,
+.community-cat-option:active{
+  transform:scale(.96);transition-duration:.12s}
+.community-sort button{
+  transition:background .25s var(--ease-soft),
+    color .25s var(--ease-soft),transform .2s var(--ease-out,ease)}
+.donation-amount-chip{
+  transition:background .25s var(--ease-soft),
+    border-color .25s var(--ease-soft),
+    color .25s var(--ease-soft),
+    opacity .25s var(--ease-soft),
+    transform .2s var(--ease-out,ease)}
+.actor-theme-chip span{
+  transition:border-color .25s var(--ease-soft,ease),
+    background .25s var(--ease-soft,ease),
+    transform .2s var(--ease-out,ease)}
+.community-cat-option{
+  transition:background .25s var(--ease-soft,ease),
+    border-color .25s var(--ease-soft,ease),
+    color .25s var(--ease-soft,ease),
+    transform .2s var(--ease-out,ease)}
+.notif-panel-open,.notif-delete-btn{
+  transition:background .2s var(--ease-soft,ease),
+    color .2s var(--ease-soft,ease)}
+.notif-panel-open:active{background:rgba(255,255,255,.11);
+  transition-duration:.1s}
+.notif-delete-btn:active{background:rgba(255,69,58,.24);
+  transition-duration:.1s}
+@media (prefers-reduced-motion:reduce){
+  .ai-similar-card:active,.ai-actor-card:active,
+  .genre-sub-filter button:active,
+  .community-tabs button:active,
+  .community-sort button:active,
+  .ai-panel-chips button:active,
+  .ai-follow-chips button:active,
+  .donation-amount-chip:active,
+  .choice-chip:active span,.genre-check:active span,
+  .actor-theme-chip:active span,
+  .community-cat-option:active{transform:none}
+}
+
+/* ============================================================
+   모든 글 입력 칸 스크롤바 자리 고정 마감 (2026-12-24)
+   댓글 입력 칸은 스크롤바 자리를 미리 비워 두어 최대
+   높이에 닿을 때 줄바꿈이 흔들리지 않는데, 나머지 글
+   입력 칸은 빠져 있었습니다. 신고 상세·그룹 소개처럼
+   쓴 만큼 자라는 칸은 화면 높이 40%를 넘으면 안에서
+   스크롤되고, 커뮤니티 글·소개글처럼 높이가 정해진
+   칸도 글이 넘치면 스크롤바가 생기는데, 그 순간 글
+   폭이 6px 좁아져 이미 쓴 줄이 다시 감기고 커서
+   자리까지 밀렸습니다. 모든 글 입력 칸에 같은 방식
+   으로 자리를 고정해, 스크롤이 생기기 전후로 줄바꿈
+   이 그대로 유지되게 합니다. 겹쳐 뜨는 모바일 스크롤
+   바에서는 변화가 없고, 인쇄에서는 되돌립니다.
+   ============================================================ */
+textarea{scrollbar-gutter:stable}
+@media print{
+  textarea{scrollbar-gutter:auto}
+}
+
+/* ============================================================
+   남은 작은 터치 영역 마감 (2026-12-24)
+   아이콘 버튼·작은 버튼·찜 버튼은 터치 기기에서 44px
+   로 넓혀 두었는데, 헤더의 마이페이지 링크는 40px,
+   배우 페이지 꾸미기 갤러리 사진 삭제 버튼은 32px로
+   남아 있었습니다. 마이페이지 링크는 옆 아이콘 버튼과
+   같은 44px로 맞추고, 삭제 버튼은 보이는 동그라미는
+   그대로 둔 채 누를 수 있는 자리만 사방 6px 넓혀
+   44px로 만듭니다. 마우스 화면은 기존 그대로입니다.
+   ============================================================ */
+@media (pointer:coarse){
+  .header-mypage{min-height:44px}
+  .actor-customize-thumb button::after{
+    content:"";position:absolute;inset:-6px;border-radius:50%}
+}
+
+/* ============================================================
+   남은 숫자 자릿수 고정 마감 (2026-12-24)
+   통계·가격·순위·날짜처럼 숫자만 모인 자리는 고정 폭
+   숫자로 맞췄는데, 캐스팅·오디션 마감일, 후원 금액,
+   보유 포인트, 좌석 등급별 가격, 작품 줄 연도, 가입
+   단계 표시(1 / 3), 배우 정보표(생년·키·몸무게)와
+   작품 상세 정보 칸(기간·러닝타임), 쿠폰, AI 점수
+   숫자는 빠져 있었습니다. 같은 작품 줄에서도 연도만
+   자릿수 폭이 달라 줄마다 오른쪽 끝이 어긋나고, 금액·
+   포인트는 값이 바뀔 때 옆 글자가 미세하게 밀렸습니다.
+   숫자 전용 자리에만 같은 고정 폭을 얹고, 본문 속
+   숫자는 기존 글꼴 결 그대로 둡니다.
+   ============================================================ */
+.casting-deadline,.donation-amount strong,
+.wallet-points strong,.price-row strong,
+.work-item-year,.signup-step-meta strong,
+.info-table dd,.detail-info div,.coupon,
+.ai-ring-center strong{
+  font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   남은 내부 스크롤 전파 마감 (2026-12-24)
+   채팅·약관·작품 고르기처럼 안쪽에서 스크롤되는 곳은
+   끝까지 밀어도 뒤 화면이 끌려가지 않게 막아 뒀는데,
+   검색 상자와 모달 카드, 글 입력 칸은 빠져 있었습니다.
+   좁은 화면에서 검색·모달은 카드 안에서 스크롤되는데
+   끝에 닿으면 그 움직임이 바깥 오버레이로 이어져 카드가
+   한 번 더 밀리고, 긴 글을 쓰는 칸도 끝에 닿으면 페이지
+   전체가 같이 움직여 쓰던 자리가 흔들렸습니다. 같은
+   방식으로 안쪽 스크롤만 멈추게 하고, 스크롤이 없는
+   칸과 넓은 화면 모습은 그대로 둡니다.
+   ============================================================ */
+.search-box,.modal-card,textarea{
+  overscroll-behavior:contain}
+
+/* ============================================================
+   남은 사진 페이드인 마감 3차 (2026-12-24)
+   큰 카드와 목록 사진은 로딩이 끝나면 부드럽게 떠오르는데,
+   회원 아바타(헤더·댓글·채팅), 홈 장르 칩의 작은 원형
+   사진, 관리자 배우 표의 얼굴 사진, AI 답변 작품 카드의
+   포스터는 빠져 있었습니다. 전부 lazy 로딩이라 목록이
+   열리거나 스크롤해 닿는 순간 빈자리 위로 툭 나타났고,
+   특히 AI 작품 포스터는 같은 카드의 배우 사진만 스며들어
+   한 카드 안에서도 결이 달랐습니다. 같은 img-loaded
+   표시를 이용해 투명도만 같은 속도로 잇고, 바탕이 없던
+   자리는 옅은 회색 자리를 미리 깔아 사진 자리임이
+   보이게 합니다. 아바타는 뒤 그라데이션이 로딩 전
+   모습이라 그대로 두고, 깨진 아바타는 깨진 그림 표시
+   없이 그라데이션만 남습니다. 프로필·업로드 미리보기
+   처럼 바로 보여야 하는 사진과 히어로·상세 대표 사진은
+   기존처럼 제외합니다. 모션 줄이기에서는 전환 없이
+   바로 보이고, 인쇄에서는 아직 안 뜬 사진도 그대로
+   찍힙니다.
+   ============================================================ */
+.avatar-img,.chip-genre img,.admin-person img,
+.ai-result-card>img{
+  opacity:0;transition:opacity .5s var(--ease-soft,ease)}
+.chip-genre img,.admin-person img,.ai-result-card>img{
+  background:rgba(255,255,255,.06)}
+.avatar-img.img-loaded,.chip-genre img.img-loaded,
+.admin-person img.img-loaded,
+.ai-result-card>img.img-loaded{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .avatar-img,.chip-genre img,.admin-person img,
+  .ai-result-card>img{transition:none}
+}
+@media print{
+  .avatar-img,.chip-genre img,.admin-person img,
+  .ai-result-card>img{opacity:1}
+}
+
+/* ============================================================
+   검색·로그인 카드 스크롤바 자리 고정 마감 (2026-12-24)
+   목록·채팅·글 입력 칸은 스크롤바 자리를 미리 비워 두어
+   스크롤이 생길 때 내용이 밀리지 않는데, 검색 카드와
+   로그인 카드는 빠져 있었습니다. 정적인 모달과 달리 두
+   카드는 열린 채로 내용이 바뀝니다. 검색은 글자를 칠수록
+   결과가 늘었다 줄며 스크롤바가 생겼다 사라져 결과 줄과
+   입력 줄 폭이 6px씩 흔들리고, 로그인은 로그인·회원가입
+   탭을 오갈 때 짧은 쪽에서는 없던 스크롤바가 긴 쪽에서
+   생겨 입력 칸 폭이 갑자기 좁아졌습니다. 같은 방식으로
+   자리를 고정해 내용이 바뀌어도 폭이 그대로이게 합니다.
+   겹쳐 뜨는 모바일 스크롤바에서는 변화가 없고, 인쇄에서는
+   되돌립니다.
+   ============================================================ */
+.search-box,.auth-card{scrollbar-gutter:stable}
+@media print{
+  .search-box,.auth-card{scrollbar-gutter:auto}
+}
+
+/* ============================================================
+   남은 모달 오버레이·카드 스크롤바 자리 고정 마감 (2026-12-25)
+   작품·배우·취향 오버레이와 검색·로그인 카드는 스크롤바
+   자리를 미리 비워 두어 내용이 바뀌어도 폭이 흔들리지
+   않는데, 예매·후원·본인 확인·신고·약관 같은 나머지
+   모달은 빠져 있었습니다. 예매는 날짜·인원을 바꾸면
+   요약과 안내가 늘었다 줄고, 신고는 상세 칸이 쓴 만큼
+   자라 카드가 화면 높이를 넘는 순간 오버레이와 카드
+   안쪽에 스크롤바가 생겨 가운데 놓인 카드와 입력 칸
+   폭이 한 번에 밀렸습니다. 같은 방식으로 오버레이와
+   모달 카드 모두 자리를 고정해, 스크롤이 생기기 전후로
+   카드 위치와 글 폭이 그대로 유지되게 합니다. 카드
+   안쪽 스크롤이 없는 넓은 화면에서는 카드 쪽 규칙이
+   아무 변화도 만들지 않고, 겹쳐 뜨는 모바일 스크롤바
+   에서도 변화가 없으며, 인쇄에서는 되돌립니다.
+   ============================================================ */
+.overlay,.modal-card{scrollbar-gutter:stable}
+@media print{
+  .overlay,.modal-card{scrollbar-gutter:auto}
+}
+
+/* ============================================================
+   상단 메뉴 스크롤 전파 마감 (2026-12-25)
+   가로로 넘겨보는 줄은 장르 행·칩 줄·마이페이지 메뉴까지
+   끝까지 밀어도 그 움직임이 바깥으로 이어지지 않게 막아
+   뒀는데, 상단 메뉴만 빠져 있었습니다. 좁은 화면에서
+   메뉴를 끝까지 밀면 남은 움직임이 브라우저 뒤로가기
+   스와이프나 페이지 가로 밀림으로 이어져, 메뉴를 보려다
+   화면이 통째로 끌려갈 수 있었습니다. 같은 방식으로
+   메뉴 안쪽 스크롤만 멈추게 합니다. 메뉴가 다 들어가는
+   넓은 화면에서는 스크롤 자체가 없어 변화가 없습니다.
+   ============================================================ */
+.nav-scroll .main-nav{overscroll-behavior-x:contain}
+
+/* ============================================================
+   버튼 그림자 전환 마감 (2026-12-25)
+   카드·타일·입력 칸은 지난 마감들에서 그림자를 전환 없이
+   바로 붙이게 했는데, 기본 버튼만 호버 때 28~30px까지
+   번지는 그림자(흰 버튼·보라 버튼)를 0.35초 동안
+   애니메이션하고 있었습니다. 그림자는 합성만으로 움직이지
+   않아, 버튼이 떠오르는 내내 그림자 면적을 프레임마다
+   다시 그렸고, 한 화면에 버튼이 여럿인 목록에서는 호버를
+   옮길 때마다 그 비용이 겹쳤습니다. 떠오름·배경·투명도
+   전환은 속도와 곡선 그대로 두고 그림자만 카드처럼 즉시
+   붙여, 보이는 깊이감은 그대로이고 페인트 비용만
+   낮춥니다. 눌림 축소와 비활성 투명도 전환도 그대로입니다.
+   ============================================================ */
+.btn{transition:transform .35s var(--ease-out),
+  background .3s var(--ease-soft),
+  opacity .3s var(--ease-soft)}
+
+/* ============================================================
+   남은 그림자 전환 마감 (2026-12-25)
+   카드·버튼·입력 칸은 지난 마감들에서 그림자를 전환 없이
+   바로 붙이게 했는데, 헤더 로고 글자와 알림 대상 선택
+   항목만 그림자가 전환 목록에 남아 있었습니다. 로고는
+   호버 때 18px까지 번지는 글자 그림자를 0.35초 동안,
+   선택 항목은 체크할 때 안쪽 테두리 그림자를 0.25초
+   동안 애니메이션해, 그림자 면적을 프레임마다 다시
+   그렸습니다. 로고 떠오름과 선택 항목 배경·테두리
+   전환은 속도와 곡선 그대로 두고 그림자만 즉시 붙여,
+   보이는 깊이감은 그대로이고 페인트 비용만 낮춥니다.
+   터치 화면에서 호버 그림자를 되돌리는 규칙도 그대로
+   적용됩니다.
+   ============================================================ */
+.logo span{transition:none}
+.notif-picker-item{
+  transition:background .25s var(--ease-soft,ease),
+    border-color .25s var(--ease-soft,ease)}
+
+/* ============================================================
+   약관 본문·마이페이지 메뉴 스크롤바 자리 고정 마감 (2026-12-25)
+   목록·채팅·모달 카드는 스크롤바 자리를 미리 비워 두어
+   내용이 바뀌어도 폭이 흔들리지 않는데, 약관 본문과
+   마이페이지 메뉴만 빠져 있었습니다. 약관은 이용약관과
+   개인정보 문서를 오갈 때 길이가 달라, 큰 화면에서는
+   짧은 문서에서 없던 스크롤바가 긴 문서에서 생겨 글 폭이
+   6px 좁아지며 줄이 다시 감겼습니다. 마이페이지 메뉴는
+   창 높이가 메뉴보다 짧아지는 순간 스크롤바가 생겨
+   메뉴 항목 폭이 함께 밀렸습니다. 같은 방식으로 자리를
+   고정해 스크롤이 생기기 전후로 글·항목 폭이 그대로
+   유지되게 합니다. 메뉴가 가로 줄이 되는 좁은 화면과
+   겹쳐 뜨는 모바일 스크롤바에서는 변화가 없고,
+   인쇄에서는 되돌립니다.
+   ============================================================ */
+.terms-body{scrollbar-gutter:stable}
+@media(min-width:881px){
+  .mypage-side-menu{scrollbar-gutter:stable}
+}
+@media print{
+  .terms-body,.mypage-side-menu{scrollbar-gutter:auto}
+}
