@@ -8326,3 +8326,110 @@ textarea{scrollbar-gutter:stable}
 @media print{
   .terms-body,.mypage-side-menu{scrollbar-gutter:auto}
 }
+
+/* ============================================================
+   가로 화면 히어로 제목 높이 단위 마감 (2026-12-25)
+   높이가 낮은 가로 화면에서는 히어로 높이를 주소창이
+   보이는 작은 화면 높이(100svh)에 맞췄는데, 제목 크기만
+   옛 vh(주소창이 가린 부분까지 포함한 큰 높이) 기준으로
+   남아 있었습니다. 주소창이 보이는 상태에서는 실제로
+   쓸 수 있는 높이보다 제목이 커져 배지부터 버튼까지
+   한 화면에 넣으려던 계산이 어긋났고, 주소창이 접히고
+   펴질 때와도 기준이 달랐습니다. 제목도 히어로와 같은
+   svh 기준으로 맞춰, 보이는 높이 안에서 크기가
+   정해지게 합니다. 세로 화면과 데스크톱은 이 규칙
+   밖이라 변화가 없습니다.
+   ============================================================ */
+@media (pointer:coarse) and (max-height:540px){
+  .hero h1{font-size:clamp(32px,11svh,46px)}
+}
+
+/* ============================================================
+   두 줄 말줄임 표준 속성 마감 (2026-12-25)
+   알림 본문·공지·티켓 후기·여권 도장 제목·커뮤니티 미리보기의
+   두 줄 말줄임은 -webkit-line-clamp 접두사 속성으로만 걸려
+   있었습니다. 지금 브라우저들은 접두사 형태를 그대로 읽지만,
+   표준 line-clamp를 같은 값으로 함께 적어 두면 접두사 지원을
+   거두는 브라우저에서도 두 줄 제한이 그대로 유지됩니다.
+   펼친 상태의 해제(unset)도 표준 속성으로 함께 맞춥니다.
+   보이는 모습은 그대로입니다.
+   ============================================================ */
+.notif-banner-body,.notif-panel-body,.notice-body,
+.ticket-comment,.passport-stamp-title,.community-excerpt{
+  line-clamp:2}
+.notif-banner.expanded .notif-banner-body,
+.notif-panel-item.expanded .notif-panel-body,
+.notice-item.expanded .notice-body{
+  line-clamp:unset}
+
+/* ============================================================
+   남은 짧은 글 칸 스크롤바 자리 고정 마감 (2026-12-25)
+   댓글 입력 칸은 스크롤바 자리를 미리 비워 두어 최대
+   높이에 닿아도 줄바꿈이 흔들리지 않는데, 같은 방식으로
+   쓴 만큼 자라는 신고 상세·그룹 소개·알림 내용·공연
+   일정/공지/크레딧/가격 안내·관람 후기·배우 소개글·
+   관리자 소개/대표작·문의 답변 칸은 빠져 있었습니다.
+   이 칸들은 화면 높이의 40%를 넘으면 그때부터 칸 안에서
+   스크롤되는데, 그 순간 스크롤바가 생기며 글 폭이 6px
+   좁아져 이미 쓴 줄이 다시 감기고 커서 자리까지
+   밀렸습니다. 같은 방식으로 자리를 고정해, 최대 높이에
+   닿기 전후로 줄바꿈이 그대로 유지되게 합니다. 겹쳐
+   뜨는 모바일 스크롤바에서는 변화가 없고, 인쇄에서는
+   되돌립니다.
+   ============================================================ */
+#communityReportDetail,#groupDescription,#notifBody,
+#upSchedule,#upNotices,#upCreditEtc,#upPrices,
+#reviewText,#regDesc,#admDesc,#admWorks,
+textarea[data-inquiry-answer]{
+  scrollbar-gutter:stable}
+@media print{
+  #communityReportDetail,#groupDescription,#notifBody,
+  #upSchedule,#upNotices,#upCreditEtc,#upPrices,
+  #reviewText,#regDesc,#admDesc,#admWorks,
+  textarea[data-inquiry-answer]{
+    scrollbar-gutter:auto}
+}
+
+/* ============================================================
+   남은 전체 전환 마감 2 (2026-12-25)
+   검색 결과 줄·출연 배우 카드·AI 결과 카드·지도 버튼·
+   장르 세부 필터·스토리 선택·커뮤니티 칩/카드/연결
+   카드/탭은 transition에 속성 이름이 없어 모든 속성이
+   전환 대상이었습니다. 호버·선택·눌림에서 실제로
+   바뀌는 것은 배경·테두리·글자색·떠오름/축소뿐인데,
+   화면을 돌리거나 창 크기가 바뀌어 여백·최소 높이가
+   달라질 때도 그 레이아웃 변화까지 0.15~0.2초 동안
+   애니메이션으로 따라가, 카드와 칩이 잠깐 늘었다
+   줄며 주변을 밀었습니다. 지난 전체 전환 마감과 같은
+   기준으로 실제로 바뀌는 속성만 사이트 곡선으로
+   좁히고, 원래 속도는 그대로 둡니다. 커뮤니티 카드
+   눌림의 빠른 transition-duration 규칙도 그대로
+   적용됩니다.
+   ============================================================ */
+.result-item,.cast-card,.venue-map-btn,
+.genre-sub-filter button,.story-pick{
+  transition:background .15s var(--ease-soft,ease),
+    border-color .15s var(--ease-soft,ease),
+    color .15s var(--ease-soft,ease),
+    transform .15s var(--ease-soft,ease)}
+.ai-result-card,.community-chip,.community-card,
+.community-linked-card,.community-tabs button{
+  transition:background .2s var(--ease-soft,ease),
+    border-color .2s var(--ease-soft,ease),
+    color .2s var(--ease-soft,ease),
+    transform .2s var(--ease-soft,ease)}
+
+/* ============================================================
+   큰 격자 강제 합성 레이어 마감 (2026-12-26)
+   추천·장르·배우 격자는 초기 부드러움 레이어에서
+   translateZ(0)로 통째로 합성 레이어에 올려 두었습니다.
+   카드가 수십에서 수백 장인 격자는 화면보다 훨씬 큰
+   레이어를 메모리에 들고 스크롤할 때마다 그 큰 면적을
+   합성해야 해서, 저사양 기기에서는 오히려 스크롤이
+   무거워지고 메모리 압박으로 사진이 다시 그려질 수
+   있습니다. 카드 떠오름·사진 확대는 각 카드의 transform
+   전환이 이미 맡고 있어 격자 자체의 레이어는 필요
+   없습니다. 격자 변환만 풀어 브라우저가 보이는 부분만
+   그리게 하고, 카드 모습과 움직임은 그대로 둡니다.
+   ============================================================ */
+.show-grid,.genre-grid,.actor-grid{transform:none}
