@@ -160,6 +160,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "42nd-street-1996": {
+  "gallery": [
+   {
+    "caption": "1980년 브로드웨이 초연 사진에서 앙상블 전원이 팔을 벌리며 피날레 포즈를 취하고 있어요.",
+    "src": "assets/gallery-42nd-street-1996-1.jpg"
+   },
+   {
+    "caption": "1980년 브로드웨이 초연 사진에서 댄서들이 원형 단상 위에서 탭댄스 동작을 펼치고 있어요.",
+    "src": "assets/gallery-42nd-street-1996-2.jpg"
+   },
+   {
+    "caption": "1980년 브로드웨이 초연 사진에서 남녀 주인공이 손을 잡고 앙상블 사이를 걸어 나오고 있어요.",
+    "src": "assets/gallery-42nd-street-1996-3.jpg"
+   }
+  ]
+ },
  "42nd-street-2014": {
   "gallery": [
    {
@@ -253,6 +269,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "관복 차림의 사람들 사이를 걸어가는 장면이에요",
     "src": "assets/gallery-a-birth-2022-3.jpg"
+   }
+  ]
+ },
+ "a-boy-and-sungreen-2019": {
+  "gallery": [
+   {
+    "caption": "교복을 입은 녹양과 보희가 대나무 잎 앞에 나란히 앉아 같은 방향을 바라보고 있어요.",
+    "src": "assets/gallery-a-boy-and-sungreen-2019-1.jpg"
+   },
+   {
+    "caption": "밝은 교실 창가에서 녹양이 책상에 앉아 무언가를 보고, 보희가 그 옆에 서서 지켜보고 있어요.",
+    "src": "assets/gallery-a-boy-and-sungreen-2019-2.jpg"
+   },
+   {
+    "caption": "밤거리에서 보희와 녹양이 자동차 보닛 너머로 몸을 숙인 채 앞을 살펴보고 있어요.",
+    "src": "assets/gallery-a-boy-and-sungreen-2019-3.jpg"
    }
   ]
  },
@@ -367,6 +399,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "영화 스틸 — 뉴욕에 도착한 밥 딜런",
     "src": "assets/gallery-a-complete-unknown-2024-3.jpg"
+   }
+  ]
+ },
+ "a-day-off-1968": {
+  "gallery": [
+   {
+    "caption": "앙상한 겨울나무 사이에서 멀찍이 떨어져 있는 허욱과 지연의 모습이에요.",
+    "src": "assets/gallery-a-day-off-1968-1.jpg"
+   },
+   {
+    "caption": "돌담 위 난간 곁에 나란히 서 있는 두 연인의 먼 모습이에요.",
+    "src": "assets/gallery-a-day-off-1968-2.jpg"
+   },
+   {
+    "caption": "눈을 감은 지연의 얼굴 곁으로 허욱이 가까이 다가선 모습이에요.",
+    "src": "assets/gallery-a-day-off-1968-3.jpg"
    }
   ]
  },
@@ -719,6 +767,38 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2020년 공연 장면",
     "src": "assets/gallery-achilles-2020-dream2-3.jpg"
+   }
+  ]
+ },
+ "adventures-of-mrs-park-1996": {
+  "gallery": [
+   {
+    "caption": "영화 스틸에서 방바닥에 앉은 남녀가 서로를 붙잡고 실랑이를 벌이고 있어요.",
+    "src": "assets/gallery-adventures-of-mrs-park-1996-1.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 짧은 곱슬머리의 여자가 놀란 표정으로 앞을 바라보고 있어요.",
+    "src": "assets/gallery-adventures-of-mrs-park-1996-2.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 야구복을 입은 남자와 흰 셔츠를 입은 남자가 의자에 나란히 앉아 있어요.",
+    "src": "assets/gallery-adventures-of-mrs-park-1996-3.jpg"
+   }
+  ]
+ },
+ "after-my-death-2018": {
+  "gallery": [
+   {
+    "caption": "영화 스틸에서 교복을 입은 학생들이 교실에 모여 한 학생을 바라보고 있어요.",
+    "src": "assets/gallery-after-my-death-2018-1.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 교복 차림의 학생들이 복도에서 서로를 끌어안고 있어요.",
+    "src": "assets/gallery-after-my-death-2018-2.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 밤의 승강장에 교복을 입은 학생 세 명이 떨어져 서 있어요.",
+    "src": "assets/gallery-after-my-death-2018-3.jpg"
    }
   ]
  },
@@ -1158,6 +1238,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "alice-in-earnestland-2015": {
+  "gallery": [
+   {
+    "caption": "빨간 코트를 입은 수남이 식탁 앞에서 작은 도구를 앞으로 내밀고 있어요.",
+    "src": "assets/gallery-alice-in-earnestland-2015-1.jpg"
+   },
+   {
+    "caption": "바람에 머리카락이 날리는 가운데 수남이 환하게 웃고 있어요.",
+    "src": "assets/gallery-alice-in-earnestland-2015-2.jpg"
+   },
+   {
+    "caption": "빨간 헬멧을 쓴 수남이 웃으며 앞을 바라보고 있어요.",
+    "src": "assets/gallery-alice-in-earnestland-2015-3.jpg"
+   }
+  ]
+ },
+ "alice-in-wonderland-1951": {
+  "gallery": [
+   {
+    "caption": "1951년 영화 《이상한 나라의 앨리스》 스틸 — 숲에서 트위들디·트위들덤 쌍둥이와 마주한 앨리스",
+    "src": "assets/gallery-alice-in-wonderland-1951-1.jpg"
+   },
+   {
+    "caption": "1951년 영화 《이상한 나라의 앨리스》 스틸 — 미친 모자장수의 찻상에 앉은 앨리스",
+    "src": "assets/gallery-alice-in-wonderland-1951-2.jpg"
+   },
+   {
+    "caption": "1951년 영화 《이상한 나라의 앨리스》 스틸 — 나팔을 부는 흰 토끼를 따라가는 앨리스",
+    "src": "assets/gallery-alice-in-wonderland-1951-3.jpg"
+   }
+  ]
+ },
  "alien-1979": {
   "gallery": [
    {
@@ -1379,6 +1491,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "무대 위 청년 주인공의 모습",
     "src": "assets/gallery-alone-anyway-2022-hongik-3.jpg"
+   }
+  ]
+ },
+ "aloners-2021": {
+  "gallery": [
+   {
+    "caption": "진아가 이어폰을 낀 채 스마트폰을 손에 들고 어딘가를 바라보는 장면이에요.",
+    "src": "assets/gallery-aloners-2021-1.jpg"
+   },
+   {
+    "caption": "진아가 길에서 다른 여성과 마주 서서 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-aloners-2021-2.jpg"
+   },
+   {
+    "caption": "진아와 아버지가 소파 양쪽 끝에 멀찍이 떨어져 앉아 있는 장면이에요.",
+    "src": "assets/gallery-aloners-2021-3.jpg"
    }
   ]
  },
@@ -2140,6 +2268,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "antique-2008": {
+  "gallery": [
+   {
+    "caption": "2008년 영화 스틸에서 카페 직원들이 테이블이 놓인 가게 안에 서 있어요.",
+    "src": "assets/gallery-antique-2008-1.jpg"
+   },
+   {
+    "caption": "2008년 영화 스틸에서 나이 든 손님이 케이크 진열대 앞에서 고개를 숙이고 직원이 뒤에서 바라보고 있어요.",
+    "src": "assets/gallery-antique-2008-2.jpg"
+   },
+   {
+    "caption": "2008년 영화 스틸에서 네 명의 직원이 카운터 뒤에 나란히 서 있어요.",
+    "src": "assets/gallery-antique-2008-3.jpg"
+   }
+  ]
+ },
  "any-room-2026-huam": {
   "gallery": [
    {
@@ -2393,6 +2537,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "춘희가 실내에서 캠코더를 두 손으로 들고 화면을 들여다보는 장면이다.",
     "src": "assets/gallery-art-museum-zoo-1998-3.jpg"
+   }
+  ]
+ },
+ "artaud-gogh-2021-uniplex": {
+  "gallery": [
+   {
+    "caption": "2021년 초연, 그림 앞에서 마주한 아르토와 고흐",
+    "src": "assets/gallery-artaud-gogh-2021-uniplex-1.jpg"
+   },
+   {
+    "caption": "흰 의자를 사이에 두고 대치하는 두 사람",
+    "src": "assets/gallery-artaud-gogh-2021-uniplex-2.jpg"
+   },
+   {
+    "caption": "캔버스에 손을 뻗는 고흐의 장면",
+    "src": "assets/gallery-artaud-gogh-2021-uniplex-3.jpg"
    }
   ]
  },
@@ -2744,6 +2904,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "bachelors-vegetable-2008": {
+  "gallery": [
+   {
+    "caption": "2016년 시즌, 야채가게 세트 앞 배우들의 커튼콜",
+    "src": "assets/gallery-bachelors-vegetable-2008-1.jpg"
+   },
+   {
+    "caption": "2015년 시즌, 총각들과 이웃들의 단체 장면",
+    "src": "assets/gallery-bachelors-vegetable-2008-2.jpg"
+   },
+   {
+    "caption": "2016년 시즌, 야채가게 앞 한 배우의 장면",
+    "src": "assets/gallery-bachelors-vegetable-2008-3.jpg"
+   }
+  ]
+ },
+ "bachelors-vegetable-2013": {
+  "gallery": [
+   {
+    "caption": "2012년 공연 사진에서 총각들이 가게 앞에서 손을 모아 몸을 숙이고 있어요.",
+    "src": "assets/gallery-bachelors-vegetable-2013-1.jpg"
+   },
+   {
+    "caption": "2014년 사진에서 출연진 여럿이 채소 상자 뒤에 모여 서 있어요.",
+    "src": "assets/gallery-bachelors-vegetable-2013-2.jpg"
+   },
+   {
+    "caption": "2016년 사진에서 청년들이 난간에 기대어 도시를 바라보고 있어요.",
+    "src": "assets/gallery-bachelors-vegetable-2013-3.jpg"
+   }
+  ]
+ },
  "back-to-the-future-1985": {
   "gallery": [
    {
@@ -3016,6 +3208,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "banggu-musical-2024": {
+  "gallery": [
+   {
+    "caption": "세 친구가 책을 함께 들여다보며 놀란 표정을 짓고 있어요.",
+    "src": "assets/gallery-banggu-musical-2024-1.jpg"
+   },
+   {
+    "caption": "파란 조명 아래 한 인물이 의자에 앉아 손을 뻗고 두 친구가 뒤에서 바라보고 있어요.",
+    "src": "assets/gallery-banggu-musical-2024-2.jpg"
+   },
+   {
+    "caption": "반짝이는 조명 앞에서 세 친구가 손을 맞잡고 웃고 있어요.",
+    "src": "assets/gallery-banggu-musical-2024-3.jpg"
+   }
+  ]
+ },
  "bangya-2026": {
   "gallery": [
    {
@@ -3064,6 +3272,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "bare-2020": {
+  "gallery": [
+   {
+    "caption": "2016년 시즌 공연에서 피터와 제이슨이 무대 위에 나란히 서 있는 장면이에요.",
+    "src": "assets/gallery-bare-2020-1.jpg"
+   },
+   {
+    "caption": "2016년 시즌 공연에서 두 학생이 사물함 앞에서 서로의 팔을 잡고 마주 선 장면이에요.",
+    "src": "assets/gallery-bare-2020-2.jpg"
+   },
+   {
+    "caption": "2016년 시즌 공연에서 교복을 입은 피터와 제이슨이 입을 맞추는 장면이에요.",
+    "src": "assets/gallery-bare-2020-3.jpg"
+   }
+  ]
+ },
  "bare-2025": {
   "gallery": [
    {
@@ -3109,6 +3333,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "식탁에서 책을 보는 윤주 부부",
     "src": "assets/gallery-barking-dogs-never-bite-2000-3.jpg"
+   }
+  ]
+ },
+ "baseball-girl-2020": {
+  "gallery": [
+   {
+    "caption": "파란 유니폼을 입은 수인이 글러브를 끼고 마운드에서 공을 던지기 직전 자세를 취하고 있어요.",
+    "src": "assets/gallery-baseball-girl-2020-1.jpg"
+   },
+   {
+    "caption": "파란 트레이닝복을 입은 수인이 야구장에서 옆을 돌아보며 서 있어요.",
+    "src": "assets/gallery-baseball-girl-2020-2.jpg"
+   },
+   {
+    "caption": "B 글자가 새겨진 파란 모자를 쓴 수인이 먼 곳을 바라보고 있어요.",
+    "src": "assets/gallery-baseball-girl-2020-3.jpg"
    }
   ]
  },
@@ -3512,6 +3752,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "beijing-banjeom-1999": {
+  "gallery": [
+   {
+    "caption": "주방에서 한 사장이 한국에게 요리법을 일러주는 장면",
+    "src": "assets/gallery-beijing-banjeom-1999-1.jpg"
+   },
+   {
+    "caption": "거리에서 나란히 걷는 미래와 한국",
+    "src": "assets/gallery-beijing-banjeom-1999-2.jpg"
+   },
+   {
+    "caption": "북경반점 식탁에서 마주 앉은 미래와 한국",
+    "src": "assets/gallery-beijing-banjeom-1999-3.jpg"
+   }
+  ]
+ },
  "believer-2-2023": {
   "gallery": [
    {
@@ -3621,6 +3877,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "짙은 파란 빛줄기 속 철제 구조물 단상 위에서 팔을 벌린 블루와, 왼쪽에서 손을 뻗는 벤자민의 실루엣 장면",
     "src": "assets/gallery-benjamin-button-2024-3.jpg"
+   }
+  ]
+ },
+ "beongeori-samryong-1964": {
+  "gallery": [
+   {
+    "caption": "흑백 장면에서 한복을 입은 여자와 남자가 마주 앉아 손에 든 것을 함께 바라보고 있어요.",
+    "src": "assets/gallery-beongeori-samryong-1964-1.jpg"
+   },
+   {
+    "caption": "흑백 장면에서 들판을 배경으로 한복 차림의 남녀와 짐을 진 남자가 마주 서 있어요.",
+    "src": "assets/gallery-beongeori-samryong-1964-2.jpg"
+   },
+   {
+    "caption": "흑백 장면에서 돌담 아래 남자와 한복 입은 여자가 바닥에 앉아 마주 보고 있어요.",
+    "src": "assets/gallery-beongeori-samryong-1964-3.jpg"
    }
   ]
  },
@@ -3992,6 +4264,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "black-mary-poppins-2023": {
+  "gallery": [
+   {
+    "caption": "2026년 시즌 공연에서 네 남매와 메리가 비틀어진 액자 같은 무대 위에 나란히 서 있는 장면이에요.",
+    "src": "assets/gallery-black-mary-poppins-2023-1.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연에서 붉게 물든 방 안에 네 인물이 떨어져 서고 앉아 있는 장면이에요.",
+    "src": "assets/gallery-black-mary-poppins-2023-2.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연에서 커튼에 메리와 아이들의 그림자가 크게 드리워진 장면이에요.",
+    "src": "assets/gallery-black-mary-poppins-2023-3.jpg"
+   }
+  ]
+ },
  "black-mary-poppins-2026": {
   "gallery": [
    {
@@ -4264,6 +4552,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "bodyguard-2016": {
+  "gallery": [
+   {
+    "caption": "2016년 공연 장면",
+    "src": "assets/gallery-bodyguard-2016-1.jpg"
+   },
+   {
+    "caption": "2016년 공연 장면",
+    "src": "assets/gallery-bodyguard-2016-2.jpg"
+   },
+   {
+    "caption": "2016년 공연 장면",
+    "src": "assets/gallery-bodyguard-2016-3.jpg"
+   }
+  ]
+ },
  "bodyguard-2019": {
   "gallery": [
    {
@@ -4277,6 +4581,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "붉은 조명 아래 금빛 의상의 레이첼이 마이크를 들고 장대를 든 댄서들과 함께 열창하는 군무 장면 (2019 시즌)",
     "src": "assets/gallery-bodyguard-2019-3.jpg"
+   }
+  ]
+ },
+ "boeing-boeing-2001": {
+  "gallery": [
+   {
+    "caption": "2019년 공연, 아파트 거실 세트의 소동 장면",
+    "src": "assets/gallery-boeing-boeing-2001-1.jpg"
+   },
+   {
+    "caption": "2018년 공연, 두 배우의 코믹한 장면",
+    "src": "assets/gallery-boeing-boeing-2001-2.jpg"
+   },
+   {
+    "caption": "2020년 공연 커튼콜, 여섯 배우의 인사",
+    "src": "assets/gallery-boeing-boeing-2001-3.jpg"
    }
   ]
  },
@@ -4341,6 +4661,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "복길잡화점 가족들이 함께 모여 웃고 있는 장면이에요. (2022년 앵콜 공연)",
     "src": "assets/gallery-bokgil-general-store-2022-3.jpg"
+   }
+  ]
+ },
+ "bolt-2008": {
+  "gallery": [
+   {
+    "caption": "2008년 영화 《볼트》 스틸 — 캠핑카 앞에서 미튼스·라이노와 마주한 볼트",
+    "src": "assets/gallery-bolt-2008-1.jpg"
+   },
+   {
+    "caption": "2008년 영화 《볼트》 스틸 — 로스앤젤레스 표지판 아래 길을 떠나는 볼트와 미튼스·라이노",
+    "src": "assets/gallery-bolt-2008-2.jpg"
+   },
+   {
+    "caption": "2008년 영화 《볼트》 스틸 — 다리 아래에서 함께 흔들리는 볼트와 미튼스·라이노",
+    "src": "assets/gallery-bolt-2008-3.jpg"
    }
   ]
  },
@@ -4552,6 +4888,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "brahms-2022-skon1": {
+  "gallery": [
+   {
+    "caption": "2026년 시즌, 피아노 위에 올라 악보를 펼친 브람스",
+    "src": "assets/gallery-brahms-2022-skon1-1.jpg"
+   },
+   {
+    "caption": "2026년 시즌, 슈만과 브람스의 장면",
+    "src": "assets/gallery-brahms-2022-skon1-2.jpg"
+   },
+   {
+    "caption": "2026년 시즌, 슈만 부부의 집 거실 장면",
+    "src": "assets/gallery-brahms-2022-skon1-3.jpg"
+   }
+  ]
+ },
+ "brave-2012": {
+  "gallery": [
+   {
+    "caption": "2012년 영화 《메리다와 마법의 숲》 스틸 — 활쏘기 대회에서 활을 당기는 메리다",
+    "src": "assets/gallery-brave-2012-1.jpg"
+   },
+   {
+    "caption": "2012년 영화 《메리다와 마법의 숲》 스틸 — 노을 지는 언덕에 앉아 있는 메리다",
+    "src": "assets/gallery-brave-2012-2.jpg"
+   },
+   {
+    "caption": "2012년 영화 《메리다와 마법의 숲》 스틸 — 숲속 바위 곁에서 곰이 된 어머니와 마주한 메리다",
+    "src": "assets/gallery-brave-2012-3.jpg"
+   }
+  ]
+ },
  "brave-citizen-2023": {
   "gallery": [
    {
@@ -4728,6 +5096,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "bronte-2022": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈브론테〉 2022년 시즌 공연 사진, 푸른 창가의 세 자매예요.",
+    "src": "assets/gallery-bronte-2022-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈브론테〉 2022년 시즌 공연 사진, 무대 위에 흩어져 선 세 자매예요.",
+    "src": "assets/gallery-bronte-2022-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈브론테〉 2022년 시즌 공연 사진, 푸른 조명 아래 마주 선 두 자매예요.",
+    "src": "assets/gallery-bronte-2022-3.jpg"
+   }
+  ]
+ },
  "bronte-2024": {
   "gallery": [
    {
@@ -4757,6 +5141,54 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2004년 브로드웨이 공연 장면",
     "src": "assets/gallery-brooklyn-2012-3.jpg"
+   }
+  ]
+ },
+ "brother-bear-2003": {
+  "gallery": [
+   {
+    "caption": "2003년 영화 《브라더 베어》 스틸 — 붉은 바위 위의 키나이와 코다",
+    "src": "assets/gallery-brother-bear-2003-1.jpg"
+   },
+   {
+    "caption": "2003년 영화 《브라더 베어》 스틸 — 어두운 숲에서 놀란 키나이와 코다",
+    "src": "assets/gallery-brother-bear-2003-2.jpg"
+   },
+   {
+    "caption": "2003년 영화 《브라더 베어》 스틸 — 설산 앞 초원에서 함께 걷는 키나이와 코다",
+    "src": "assets/gallery-brother-bear-2003-3.jpg"
+   }
+  ]
+ },
+ "brothers-karamazov-2018": {
+  "gallery": [
+   {
+    "caption": "2018년 초연 무대에서 표도르가 보랏빛 조명 아래 손을 들어 올리고 있어요.",
+    "src": "assets/gallery-brothers-karamazov-2018-1.jpg"
+   },
+   {
+    "caption": "2018년 초연 공연에서 단상 위 인물과 형제들이 어두운 방 안에 서 있어요.",
+    "src": "assets/gallery-brothers-karamazov-2018-2.jpg"
+   },
+   {
+    "caption": "2018년 초연 무대에서 두 형제가 가까이 마주 서서 팽팽하게 대치하고 있어요.",
+    "src": "assets/gallery-brothers-karamazov-2018-3.jpg"
+   }
+  ]
+ },
+ "brothers-karamazov-2021": {
+  "gallery": [
+   {
+    "caption": "2026년 시즌 공연에서 붉은 망토의 표도르가 아들과 마주 서서 손에 감긴 천을 잡아당기는 장면이에요.",
+    "src": "assets/gallery-brothers-karamazov-2021-1.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연에서 한 인물이 관 위에 앉은 다른 인물을 내려다보며 두 손을 맞잡은 장면이에요.",
+    "src": "assets/gallery-brothers-karamazov-2021-2.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연에서 촛불이 켜진 아치형 무대 한가운데 관을 둘러싸고 인물들이 서 있는 장면이에요.",
+    "src": "assets/gallery-brothers-karamazov-2021-3.jpg"
    }
   ]
  },
@@ -5584,6 +6016,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "cat-on-a-hot-tin-roof-1955": {
+  "gallery": [
+   {
+    "caption": "1955년 브로드웨이 초연 사진에서 목발을 짚은 나이 든 남자가 앉아 있는 젊은 남자의 어깨에 손을 얹고 있어요.",
+    "src": "assets/gallery-cat-on-a-hot-tin-roof-1955-1.jpg"
+   },
+   {
+    "caption": "1955년 브로드웨이 초연 사진에서 매기가 침대 끝에 앉아 접시를 들고 위를 바라보고 있어요.",
+    "src": "assets/gallery-cat-on-a-hot-tin-roof-1955-2.jpg"
+   },
+   {
+    "caption": "1955년 브로드웨이 초연 사진에서 브릭이 목발을 짚고 몸을 숙인 채 매기와 마주하고 있어요.",
+    "src": "assets/gallery-cat-on-a-hot-tin-roof-1955-3.jpg"
+   }
+  ]
+ },
  "catch-me-if-you-can-2012": {
   "gallery": [
    {
@@ -5597,6 +6045,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "기장 복장의 프랭크가 분홍 원피스를 입은 브렌다와 마주 보며 웃는 장면이에요.",
     "src": "assets/gallery-catch-me-if-you-can-2012-3.jpg"
+   }
+  ]
+ },
+ "cats-1994": {
+  "gallery": [
+   {
+    "caption": "2026년 공연 장면",
+    "src": "assets/gallery-cats-1994-1.jpg"
+   },
+   {
+    "caption": "2026년 공연 장면",
+    "src": "assets/gallery-cats-1994-2.jpg"
+   },
+   {
+    "caption": "2026년 공연 장면",
+    "src": "assets/gallery-cats-1994-3.jpg"
    }
   ]
  },
@@ -5934,6 +6398,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "chicago-2000": {
+  "gallery": [
+   {
+    "caption": "2026년 시즌 공연 장면 — 검은 의상의 출연진이 선보이는 안무",
+    "src": "assets/gallery-chicago-2000-1.jpg"
+   },
+   {
+    "caption": "2024년 시즌 공연 장면 — 금빛 커튼 앞에서 팔을 들어 올린 두 주인공",
+    "src": "assets/gallery-chicago-2000-2.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연 장면 — 중절모를 쓴 두 인물이 등을 맞댄 장면",
+    "src": "assets/gallery-chicago-2000-3.jpg"
+   }
+  ]
+ },
  "chicago-2002": {
   "gallery": [
    {
@@ -5979,6 +6459,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2018년 시즌, 출연진이 모인 공연 장면이에요.",
     "src": "assets/gallery-chicago-2017-3.jpg"
+   }
+  ]
+ },
+ "chicken-little-2005": {
+  "gallery": [
+   {
+    "caption": "2005년 영화 스틸에서 치킨 리틀이 아빠가 운전하는 차 조수석에 앉아 있어요.",
+    "src": "assets/gallery-chicken-little-2005-1.jpg"
+   },
+   {
+    "caption": "2005년 영화 스틸에서 아빠 닭이 작은 치킨 리틀을 마주 보고 서 있어요.",
+    "src": "assets/gallery-chicken-little-2005-2.jpg"
+   },
+   {
+    "caption": "2005년 영화 스틸에서 치킨 리틀이 어두운 기계 장치 사이에 서 있어요.",
+    "src": "assets/gallery-chicken-little-2005-3.jpg"
    }
   ]
  },
@@ -6285,6 +6781,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "chwiri-yeohaeng-2026": {
+  "gallery": [
+   {
+    "caption": "어두운 무대에서 흰 털코트를 입은 여자와 검은 옷의 노인을 앞줄에 두고 다섯 인물이 나란히 앉아 있어요.",
+    "src": "assets/gallery-chwiri-yeohaeng-2026-1.jpg"
+   },
+   {
+    "caption": "백발의 노인이 의자에 깊이 앉아 두 손을 움직이며 이야기하고 있어요.",
+    "src": "assets/gallery-chwiri-yeohaeng-2026-2.jpg"
+   },
+   {
+    "caption": "붉은 옷의 여자가 웃으며 자기 무릎에 엎드린 남자의 머리를 감싸고 있어요.",
+    "src": "assets/gallery-chwiri-yeohaeng-2026-3.jpg"
+   }
+  ]
+ },
  "cinderella-1950": {
   "gallery": [
    {
@@ -6474,6 +6986,22 @@ window.SCENEUP_SHOW_INFO = {
   "producer": "넷플릭스 제작 (Plan B Entertainment, Columbia Pictures)",
   "synopsis": "1977년 로스앤젤레스, 스턴트 일이 끊긴 클리프 부스는 극장 영사기사와 바텐더로 일하며 할리우드 인사들의 곤란한 일을 몰래 정리하는 해결사로 살아간다. 에이전트 캐런 크로스비를 통해 스타 배우 찰리 피터스의 의뢰를 받은 그는 베르두스코 형제가 얽힌 위험한 사건에 휘말린다. 법의 경계를 넘나드는 뒷수습이 이어지며 클리프는 할리우드의 어두운 범죄 세계와 정면으로 마주한다."
  },
+ "closer-2005": {
+  "gallery": [
+   {
+    "caption": "2016년 공연 장면 — 박소담·이동하, 대형 사진 앞 장면",
+    "src": "assets/gallery-closer-2005-1.jpg"
+   },
+   {
+    "caption": "2016년 공연 장면 — 앨리스 역 이지혜와 댄 역 이동하",
+    "src": "assets/gallery-closer-2005-2.jpg"
+   },
+   {
+    "caption": "2024년 공연 장면 — 앨리스 역 안소희와 댄 역 유현석",
+    "src": "assets/gallery-closer-2005-3.jpg"
+   }
+  ]
+ },
  "closer-2013-artone1": {
   "gallery": [
    {
@@ -6503,6 +7031,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "커튼콜, 2016년 예그린씨어터 공연",
     "src": "assets/gallery-closer-2016-3.jpg"
+   }
+  ]
+ },
+ "closer-2024": {
+  "gallery": [
+   {
+    "caption": "탁자 위에 올라선 여자가 한쪽 다리를 든 채 남자의 손을 잡고 있어요.",
+    "src": "assets/gallery-closer-2024-1.jpg"
+   },
+   {
+    "caption": "긴 탁자에 걸터앉은 여자가 입을 가리고 있고, 양쪽의 남자들이 그녀를 바라보고 있어요.",
+    "src": "assets/gallery-closer-2024-2.jpg"
+   },
+   {
+    "caption": "흰 코트를 입은 여자가 의자에 앉아 카메라를 들고 정면을 바라보고 있어요.",
+    "src": "assets/gallery-closer-2024-3.jpg"
    }
   ]
  },
@@ -6551,6 +7095,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "팔을 벌리고 함께 노래하는 두 배우 (2024 예스24스테이지 2관 커튼콜)",
     "src": "assets/gallery-club-debai-2024-3.jpg"
+   }
+  ]
+ },
+ "clumsy-people-2007-dongsung": {
+  "gallery": [
+   {
+    "caption": "2022년 시즌, 비틀스 음반을 든 두 사람의 장면",
+    "src": "assets/gallery-clumsy-people-2007-dongsung-1.jpg"
+   },
+   {
+    "caption": "2022년 시즌, 소파에 앉은 남자에게 컵을 건네는 장면",
+    "src": "assets/gallery-clumsy-people-2007-dongsung-2.jpg"
+   },
+   {
+    "caption": "2023년 시즌 막공 무대인사, 세 배우의 인사",
+    "src": "assets/gallery-clumsy-people-2007-dongsung-3.jpg"
    }
   ]
  },
@@ -6679,6 +7239,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "동굴 속 동구와 존스 박사 스틸",
     "src": "assets/gallery-collectors-2020-3.jpg"
+   }
+  ]
+ },
+ "come-and-see-me-1996": {
+  "gallery": [
+   {
+    "caption": "2016년 공연 장면 — 김형사 역 권해효 (20주년 기념공연)",
+    "src": "assets/gallery-come-and-see-me-1996-1.jpg"
+   },
+   {
+    "caption": "2016년 공연 장면 — 박형사 역 김문식의 취조 장면",
+    "src": "assets/gallery-come-and-see-me-1996-2.jpg"
+   },
+   {
+    "caption": "2016년 공연 장면 — 20주년 기념공연",
+    "src": "assets/gallery-come-and-see-me-1996-3.jpg"
    }
   ]
  },
@@ -6903,6 +7479,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "갈지자 길 무대 위 서로 다른 시간의 인물들 (2025 극장 온)",
     "src": "assets/gallery-contact-2025-3.jpg"
+   }
+  ]
+ },
+ "copenhagen-2009-doosan": {
+  "gallery": [
+   {
+    "caption": "2016년 시즌 공연 사진에서 두 남자가 의자만 놓인 어두운 무대 양쪽에 떨어져 서 있어요.",
+    "src": "assets/gallery-copenhagen-2009-doosan-1.jpg"
+   },
+   {
+    "caption": "2016년 시즌 공연 사진에서 세 인물이 의자에 앉아 마주 보며 이야기하고 있어요.",
+    "src": "assets/gallery-copenhagen-2009-doosan-2.jpg"
+   },
+   {
+    "caption": "2016년 시즌 공연 사진에서 안경을 쓴 노인이 칠판 그림 아래쪽에 앉아 있어요.",
+    "src": "assets/gallery-copenhagen-2009-doosan-3.jpg"
    }
   ]
  },
@@ -7258,6 +7850,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "daehwaui-seupdo-2026": {
+  "gallery": [
+   {
+    "caption": "낡은 거실 무대에서 두 남자가 소파에 앉아 작은 탁자를 사이에 두고 마주하고 있어요.",
+    "src": "assets/gallery-daehwaui-seupdo-2026-1.jpg"
+   },
+   {
+    "caption": "선풍기 옆에 앉은 남자가 머리를 감싸 쥐고 있고, 뒤쪽 부엌에는 다른 인물이 앉아 있어요.",
+    "src": "assets/gallery-daehwaui-seupdo-2026-2.jpg"
+   },
+   {
+    "caption": "푸른 조명이 내린 어두운 방에서 두 인물이 바닥에 나란히 누워 있어요.",
+    "src": "assets/gallery-daehwaui-seupdo-2026-3.jpg"
+   }
+  ]
+ },
  "dal-superman-2019-dream2": {
   "gallery": [
    {
@@ -7367,6 +7975,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2007년 백암아트홀 공연의 유진 (하단 사진 캡션 크롭)",
     "src": "assets/gallery-dancers-innocence-2007-3.jpg"
+   }
+  ]
+ },
+ "dances-with-wolves-1990": {
+  "gallery": [
+   {
+    "caption": "1990년 영화 스틸에서 던바 중위가 넓은 초원을 배경으로 언덕에 쪼그려 앉아 있어요.",
+    "src": "assets/gallery-dances-with-wolves-1990-1.jpg"
+   },
+   {
+    "caption": "1990년 영화 스틸에서 던바와 일행이 언덕에 엎드려 버펄로 무리를 내려다보고 있어요.",
+    "src": "assets/gallery-dances-with-wolves-1990-2.jpg"
+   },
+   {
+    "caption": "1990년 영화 스틸에서 던바가 노을 아래 늑대 곁에 앉아 있어요.",
+    "src": "assets/gallery-dances-with-wolves-1990-3.jpg"
    }
   ]
  },
@@ -8061,6 +8685,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "diaghilev-2022": {
+  "gallery": [
+   {
+    "caption": "2024년 재연 공연에서 화려한 영상이 비치는 건물 무대 한가운데 무용수가 떠오른 장면이에요.",
+    "src": "assets/gallery-diaghilev-2022-1.jpg"
+   },
+   {
+    "caption": "2024년 재연 공연에서 파리의 건물 세트 앞에 두 인물이 마주 서 있는 장면이에요.",
+    "src": "assets/gallery-diaghilev-2022-2.jpg"
+   },
+   {
+    "caption": "2024년 재연 공연에서 정장을 입은 두 인물이 나란히 서서 앞을 바라보는 장면이에요.",
+    "src": "assets/gallery-diaghilev-2022-3.jpg"
+   }
+  ]
+ },
  "diaghilev-2026": {
   "gallery": [
    {
@@ -8125,6 +8765,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "dirty-dancing-1987": {
+  "gallery": [
+   {
+    "caption": "1987년 영화 스틸에서 조니가 마지막 무대에서 베이비를 높이 들어 올리고 있어요.",
+    "src": "assets/gallery-dirty-dancing-1987-1.jpg"
+   },
+   {
+    "caption": "1987년 영화 스틸에서 조니와 베이비가 호수에서 리프트 동작을 연습하고 있어요.",
+    "src": "assets/gallery-dirty-dancing-1987-2.jpg"
+   },
+   {
+    "caption": "1987년 영화 스틸에서 조니와 베이비가 연습실 바닥에서 얼굴을 가까이 마주하고 있어요.",
+    "src": "assets/gallery-dirty-dancing-1987-3.jpg"
+   }
+  ]
+ },
  "ditto-2000": {
   "gallery": [
    {
@@ -8186,6 +8842,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "보랏빛 숲속에서 기린·코끼리·하마 등 동물들과 마주한 두리틀",
     "src": "assets/gallery-doctor-dolittle-2026-3.jpg"
+   }
+  ]
+ },
+ "doctor-zhivago-2012": {
+  "gallery": [
+   {
+    "caption": "닥터 지바고 공연 사진 (2018 시즌)",
+    "src": "assets/gallery-doctor-zhivago-2012-1.jpg"
+   },
+   {
+    "caption": "닥터 지바고 공연 사진 (2018 시즌)",
+    "src": "assets/gallery-doctor-zhivago-2012-2.jpg"
+   },
+   {
+    "caption": "닥터 지바고 공연 사진 (2018 시즌)",
+    "src": "assets/gallery-doctor-zhivago-2012-3.jpg"
    }
   ]
  },
@@ -8410,6 +9082,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "성당 앞마당에 선 플린 신부와 벤치에 앉은 멀러 부인 (2024년 뉴욕 브로드웨이 Todd Haimes Theatre 공연)",
     "src": "assets/gallery-doubt-2015-3.jpg"
+   }
+  ]
+ },
+ "dr-bong-1995": {
+  "gallery": [
+   {
+    "caption": "1995년 영화 《닥터 봉》 — 귤이 쌓인 앞에서 웃음을 터뜨리는 봉준수와 황여진",
+    "src": "assets/gallery-dr-bong-1995-1.jpg"
+   },
+   {
+    "caption": "1995년 영화 《닥터 봉》 — 놀란 표정의 봉준수와 웃음을 참는 황여진 클로즈업",
+    "src": "assets/gallery-dr-bong-1995-2.jpg"
+   },
+   {
+    "caption": "1995년 영화 《닥터 봉》 — 어깨에 기대어 나란히 선 황여진과 봉준수",
+    "src": "assets/gallery-dr-bong-1995-3.jpg"
    }
   ]
  },
@@ -8650,6 +9338,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "시장 한복판에 검을 차고 선 슬픈 눈의 모습",
     "src": "assets/gallery-duelist-2005-3.jpg"
+   }
+  ]
+ },
+ "dumbo-1941": {
+  "gallery": [
+   {
+    "caption": "1941년 영화 《덤보》 스틸 — 까마귀들 사이를 큰 귀로 날아오르는 덤보",
+    "src": "assets/gallery-dumbo-1941-1.jpg"
+   },
+   {
+    "caption": "1941년 영화 《덤보》 스틸 — 어머니 점보의 다리 곁에 숨은 덤보",
+    "src": "assets/gallery-dumbo-1941-2.jpg"
+   },
+   {
+    "caption": "1941년 영화 《덤보》 스틸 — 코끝에 앉은 티모시와 마주 보는 덤보",
+    "src": "assets/gallery-dumbo-1941-3.jpg"
    }
   ]
  },
@@ -8947,6 +9651,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "elephant-song-2021": {
+  "gallery": [
+   {
+    "caption": "그린버그가 서서 의자에 앉은 마이클을 바라보고, 소파 위에 코끼리 인형 안소니가 놓인 장면이에요.",
+    "src": "assets/gallery-elephant-song-2021-1.jpg"
+   },
+   {
+    "caption": "마이클이 안소니를 품에 안고 앉아 이야기하는 장면이에요.",
+    "src": "assets/gallery-elephant-song-2021-2.jpg"
+   },
+   {
+    "caption": "마이클이 안소니를 손에 든 채 그린버그와 마주 서서 대화하는 장면이에요.",
+    "src": "assets/gallery-elephant-song-2021-3.jpg"
+   }
+  ]
+ },
+ "elephant-song-2023": {
+  "gallery": [
+   {
+    "caption": "연극 〈엘리펀트 송〉 2021년 시즌 공연 사진, 코끼리 인형을 안고 소파에 누운 마이클이에요.",
+    "src": "assets/gallery-elephant-song-2023-1.jpg"
+   },
+   {
+    "caption": "연극 〈엘리펀트 송〉 2021년 시즌 공연 사진, 코끼리 인형을 안은 마이클과 창가에 선 그린버그예요.",
+    "src": "assets/gallery-elephant-song-2023-2.jpg"
+   },
+   {
+    "caption": "연극 〈엘리펀트 송〉 2022년 공연 사진, 소파에 앉은 마이클을 바라보는 간호사 피터슨과 그린버그예요.",
+    "src": "assets/gallery-elephant-song-2023-3.jpg"
+   }
+  ]
+ },
  "elephant-song-2025-yes24": {
   "gallery": [
    {
@@ -9152,6 +9888,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "이전 시즌 공연 장면 — 혼백이 된 명성황후(이태원)가 피날레곡 '백성이여, 일어나라'를 부르는 마지막 장면",
     "src": "assets/gallery-empress-myeongseong-2015-3.jpg"
+   }
+  ]
+ },
+ "empty-house-2004": {
+  "gallery": [
+   {
+    "caption": "영화 스틸에서 분홍 드레스를 입은 여자와 검은 조끼를 입은 남자가 아파트 복도에 나란히 서 있어요.",
+    "src": "assets/gallery-empty-house-2004-1.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 전단지를 든 남자와 분홍 드레스를 입은 여자가 한옥 담장 옆 골목길을 걷고 있어요.",
+    "src": "assets/gallery-empty-house-2004-2.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 거울 앞에 선 남녀가 거울에 비친 서로의 얼굴을 바라보고 있어요.",
+    "src": "assets/gallery-empty-house-2004-3.jpg"
    }
   ]
  },
@@ -9439,6 +10191,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "evita-2006": {
+  "gallery": [
+   {
+    "caption": "2025년 공연 장면",
+    "src": "assets/gallery-evita-2006-1.jpg"
+   },
+   {
+    "caption": "2025년 공연 장면",
+    "src": "assets/gallery-evita-2006-2.jpg"
+   },
+   {
+    "caption": "2025년 공연 장면",
+    "src": "assets/gallery-evita-2006-3.jpg"
+   }
+  ]
+ },
  "evita-2025": {
   "gallery": [
    {
@@ -9631,6 +10399,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "falsettos-1992": {
+  "gallery": [
+   {
+    "caption": "1992년 브로드웨이 초연 사진에서 가족들이 촛불이 켜진 탁자 둘레에 모여 있어요.",
+    "src": "assets/gallery-falsettos-1992-1.jpg"
+   },
+   {
+    "caption": "1992년 브로드웨이 초연 사진에서 제이슨이 야구 배트를 들고 타석 자세를 잡고 있어요.",
+    "src": "assets/gallery-falsettos-1992-2.jpg"
+   },
+   {
+    "caption": "1992년 브로드웨이 초연 사진에서 출연진 여섯 명이 팔을 펼치며 함께 포즈를 취하고 있어요.",
+    "src": "assets/gallery-falsettos-1992-3.jpg"
+   }
+  ]
+ },
  "fame-2011": {
   "gallery": [
    {
@@ -9679,6 +10463,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "fan-letter-2019": {
+  "gallery": [
+   {
+    "caption": "10주년 공연 사진에서 두 남자가 푸른 조명의 방 안에서 편지를 사이에 두고 앉아 있어요.",
+    "src": "assets/gallery-fan-letter-2019-1.jpg"
+   },
+   {
+    "caption": "10주년 공연 사진에서 중절모와 정장을 입은 남자가 격자창 앞을 걸으며 책을 들고 있어요.",
+    "src": "assets/gallery-fan-letter-2019-2.jpg"
+   },
+   {
+    "caption": "10주년 공연 사진에서 조끼를 입은 남자와 긴 치마를 입은 여자가 손을 마주 대며 서 있어요.",
+    "src": "assets/gallery-fan-letter-2019-3.jpg"
+   }
+  ]
+ },
  "fan-letter-2026": {
   "gallery": [
    {
@@ -9711,6 +10511,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "fantasia-1940": {
+  "gallery": [
+   {
+    "caption": "1940년 영화 《환타지아》 스틸 — 마법사 모자를 쓰고 두 팔을 들어 올리는 미키",
+    "src": "assets/gallery-fantasia-1940-1.jpg"
+   },
+   {
+    "caption": "1940년 영화 《환타지아》 스틸 — 계단을 내려오는 마법사 미키",
+    "src": "assets/gallery-fantasia-1940-2.jpg"
+   },
+   {
+    "caption": "1940년 영화 《환타지아》 스틸 — 물통을 든 빗자루와 마주한 미키",
+    "src": "assets/gallery-fantasia-1940-3.jpg"
+   }
+  ]
+ },
  "fantasticks-2009-eda": {
   "gallery": [
    {
@@ -9724,6 +10540,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "1960년 오프브로드웨이 오리지널 공연 장면",
     "src": "assets/gallery-fantasticks-2009-eda-3.jpg"
+   }
+  ]
+ },
+ "fantasy-fairytale-2003": {
+  "gallery": [
+   {
+    "caption": "2019–2020 시즌 공연 장면",
+    "src": "assets/gallery-fantasy-fairytale-2003-1.jpg"
+   },
+   {
+    "caption": "2019년 프레스콜 하이라이트 공연 장면",
+    "src": "assets/gallery-fantasy-fairytale-2003-2.jpg"
+   },
+   {
+    "caption": "2019년 프레스콜 하이라이트 공연 장면",
+    "src": "assets/gallery-fantasy-fairytale-2003-3.jpg"
    }
   ]
  },
@@ -9935,6 +10767,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "fight-club-1999": {
+  "gallery": [
+   {
+    "caption": "1999년 영화 스틸에서 타일러 더든이 밤거리에서 붉은 가죽 재킷을 입고 서 있어요.",
+    "src": "assets/gallery-fight-club-1999-1.jpg"
+   },
+   {
+    "caption": "1999년 영화 스틸에서 내레이터가 사무실 안에서 카메라를 바라보고 있어요.",
+    "src": "assets/gallery-fight-club-1999-2.jpg"
+   },
+   {
+    "caption": "1999년 영화 스틸에서 지하 공간에 모인 사람들이 맨손 싸움을 지켜보고 있어요.",
+    "src": "assets/gallery-fight-club-1999-3.jpg"
+   }
+  ]
+ },
  "fighters-of-joseon-2025": {
   "gallery": [
    {
@@ -9983,6 +10831,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "finding-dory-2016": {
+  "gallery": [
+   {
+    "caption": "행크가 도리를 붙잡고 사다리에 매달린 장면이에요.",
+    "src": "assets/gallery-finding-dory-2016-1.jpg"
+   },
+   {
+    "caption": "수족관 바닥에서 행크가 컵 속 도리를 들고 있는 장면이에요.",
+    "src": "assets/gallery-finding-dory-2016-2.jpg"
+   },
+   {
+    "caption": "행크가 커피포트 속 도리를 바라보는 장면이에요.",
+    "src": "assets/gallery-finding-dory-2016-3.jpg"
+   }
+  ]
+ },
  "finding-happiness-2023-tom2": {
   "gallery": [
    {
@@ -10012,6 +10876,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2010년 공연에서 택시 장면을 연기하는 세 인물의 모습이에요.",
     "src": "assets/gallery-finding-kim-jongwook-2006-artsyard1-3.jpg"
+   }
+  ]
+ },
+ "finding-kim-jongwook-2011": {
+  "gallery": [
+   {
+    "caption": "김종욱 찾기 공연 사진 (2018 시즌)",
+    "src": "assets/gallery-finding-kim-jongwook-2011-1.jpg"
+   },
+   {
+    "caption": "김종욱 찾기 공연 사진 (2012 시즌)",
+    "src": "assets/gallery-finding-kim-jongwook-2011-2.jpg"
+   },
+   {
+    "caption": "김종욱 찾기 공연 사진 (2018 함안 공연)",
+    "src": "assets/gallery-finding-kim-jongwook-2011-3.jpg"
    }
   ]
  },
@@ -10140,6 +11020,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2017년 휴스턴 스테이지스 레퍼토리 공연 장면",
     "src": "assets/gallery-five-course-love-2014-3.jpg"
+   }
+  ]
+ },
+ "five-sketches-love-2005-sogeukjang": {
+  "gallery": [
+   {
+    "caption": "2017년 시즌, 서로를 끌어안은 연인의 장면",
+    "src": "assets/gallery-five-sketches-love-2005-sogeukjang-1.jpg"
+   },
+   {
+    "caption": "2018년 시즌, 침대 세트 위 배우들의 군무 장면",
+    "src": "assets/gallery-five-sketches-love-2005-sogeukjang-2.jpg"
+   },
+   {
+    "caption": "2017년 시즌, 노부부의 코믹한 장면",
+    "src": "assets/gallery-five-sketches-love-2005-sogeukjang-3.jpg"
    }
   ]
  },
@@ -10412,6 +11308,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "덴마크 선수들을 제치고 슛을 시도하는 미숙",
     "src": "assets/gallery-forever-moment-2008-3.jpg"
+   }
+  ]
+ },
+ "forever-plaid-1990": {
+  "gallery": [
+   {
+    "caption": "2018년 미국 공연 사진에서 체크 재킷을 입은 네 남자가 마이크를 들고 나란히 노래하고 있어요.",
+    "src": "assets/gallery-forever-plaid-1990-1.jpg"
+   },
+   {
+    "caption": "2019년 해외 공연 사진에서 네 남자가 한 팔을 높이 들고 마이크를 잡고 노래하고 있어요.",
+    "src": "assets/gallery-forever-plaid-1990-2.jpg"
+   },
+   {
+    "caption": "2021년 해외 공연 사진에서 체크 재킷을 입은 네 남자가 별빛 조명 아래 넓게 떨어져 서 있어요.",
+    "src": "assets/gallery-forever-plaid-1990-3.jpg"
    }
   ]
  },
@@ -10793,6 +11705,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "frozen-2013": {
+  "gallery": [
+   {
+    "caption": "2013년 영화 《겨울왕국》 스틸 — 얼음 궁전에서 마법으로 얼음을 빚어내는 엘사",
+    "src": "assets/gallery-frozen-2013-1.jpg"
+   },
+   {
+    "caption": "2013년 영화 《겨울왕국》 스틸 — 눈 덮인 숲에서 크리스토프·스벤과 함께 있는 안나",
+    "src": "assets/gallery-frozen-2013-2.jpg"
+   },
+   {
+    "caption": "2013년 영화 《겨울왕국》 스틸 — 눈보라 속에서 서로를 끌어안는 안나와 엘사",
+    "src": "assets/gallery-frozen-2013-3.jpg"
+   }
+  ]
+ },
  "frozen-flower-2008": {
   "gallery": [
    {
@@ -10918,6 +11846,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "갯마을 (1965) 스틸",
     "src": "assets/gallery-gaetmaeul-1965-3.jpg"
+   }
+  ]
+ },
+ "gagman-1989": {
+  "gallery": [
+   {
+    "caption": "콧수염 분장을 한 종세와 곁에서 손짓하는 도석",
+    "src": "assets/gallery-gagman-1989-1.jpg"
+   },
+   {
+    "caption": "벤치에 나란히 앉은 종세와 도석, 선영",
+    "src": "assets/gallery-gagman-1989-2.jpg"
+   },
+   {
+    "caption": "골목에서 서로 총을 겨누는 종세와 도석",
+    "src": "assets/gallery-gagman-1989-3.jpg"
    }
   ]
  },
@@ -11161,6 +12105,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "getting-out-2026": {
+  "gallery": [
+   {
+    "caption": "2023년 서울시극단 공연 사진에서 이층 구조 무대 아래 침대와 부엌, 위쪽 침대에 누운 인물이 보여요.",
+    "src": "assets/gallery-getting-out-2026-1.jpg"
+   },
+   {
+    "caption": "2023년 서울시극단 공연 사진에서 주황 옷의 여자가 몸을 기울여 흰 옷 여자의 손을 잡으려 하고 있어요.",
+    "src": "assets/gallery-getting-out-2026-2.jpg"
+   },
+   {
+    "caption": "2023년 서울시극단 공연 사진에서 지붕 위에 주황 옷 인물이 엎드려 있고 아래에 흰 옷의 여자가 서 있어요.",
+    "src": "assets/gallery-getting-out-2026-3.jpg"
+   }
+  ]
+ },
  "geudaewa-yeongwonhi-2025": {
   "gallery": [
    {
@@ -11238,6 +12198,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "마주 앉아 이야기 나누는 두 여성",
     "src": "assets/gallery-geuttaedo-oneul2-kkotsin-2025-seogyeong-3.jpg"
+   }
+  ]
+ },
+ "ghost-2013": {
+  "gallery": [
+   {
+    "caption": "2013년 공연 장면",
+    "src": "assets/gallery-ghost-2013-1.jpg"
+   },
+   {
+    "caption": "2013년 공연 장면",
+    "src": "assets/gallery-ghost-2013-2.jpg"
+   },
+   {
+    "caption": "2013년 공연 장면",
+    "src": "assets/gallery-ghost-2013-3.jpg"
    }
   ]
  },
@@ -11767,6 +12743,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "goddess-is-watching-2019": {
+  "gallery": [
+   {
+    "caption": "2026년 시즌 공연이에요. 붉은 조명 아래 여신님과 병사들이 손을 잡고 춤추는 장면이에요.",
+    "src": "assets/gallery-goddess-is-watching-2019-1.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연이에요. 커다란 달 아래 무인도 무대에 여신님이 서 있는 장면이에요.",
+    "src": "assets/gallery-goddess-is-watching-2019-2.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연이에요. 푸른 밤 조명 아래 병사들이 무대 곳곳에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-goddess-is-watching-2019-3.jpg"
+   }
+  ]
+ },
+ "goddess-is-watching-2022": {
+  "gallery": [
+   {
+    "caption": "2026년 시즌 공연 사진에서 군복을 입은 두 남자가 푸른 숲 무대에서 웅크린 채 마주 보고 있어요.",
+    "src": "assets/gallery-goddess-is-watching-2022-1.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연 사진에서 흰 드레스를 입은 여자가 큰 보름달이 뜬 숲 무대 가운데 서 있어요.",
+    "src": "assets/gallery-goddess-is-watching-2022-2.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연 사진에서 고깔모자를 쓴 군인이 앞쪽에 서고 흰 드레스의 여자가 뒤쪽에 서 있어요.",
+    "src": "assets/gallery-goddess-is-watching-2022-3.jpg"
+   }
+  ]
+ },
  "goddess-is-watching-2024-uniplex1": {
   "gallery": [
    {
@@ -11892,6 +12900,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "푸른 조명 아래 흰 옷의 인물이 가운데 서고 앙상블이 양옆에 웅크려 있는 장면이에요.",
     "src": "assets/gallery-gone-tomorrow-2026-3.jpg"
+   }
+  ]
+ },
+ "gone-with-the-wind-2015": {
+  "gallery": [
+   {
+    "caption": "2015년 공연 장면",
+    "src": "assets/gallery-gone-with-the-wind-2015-1.jpg"
+   },
+   {
+    "caption": "2015년 공연 장면",
+    "src": "assets/gallery-gone-with-the-wind-2015-2.jpg"
+   },
+   {
+    "caption": "2015년 공연 장면",
+    "src": "assets/gallery-gone-with-the-wind-2015-3.jpg"
    }
   ]
  },
@@ -12100,6 +13124,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "1988년 영화 《반딧불이의 묘》 스틸 — 바닷가 모래사장에서 세츠코를 쫓으며 노는 세이타",
     "src": "assets/gallery-grave-of-the-fireflies-1988-3.jpg"
+   }
+  ]
+ },
+ "gravity-2013": {
+  "gallery": [
+   {
+    "caption": "2013년 영화 《그래비티》 스틸 — 헬멧 너머로 지구를 바라보는 라이언 스톤",
+    "src": "assets/gallery-gravity-2013-1.jpg"
+   },
+   {
+    "caption": "2013년 영화 《그래비티》 스틸 — 우주선 외벽에 매달린 라이언 스톤",
+    "src": "assets/gallery-gravity-2013-2.jpg"
+   },
+   {
+    "caption": "2013년 영화 《그래비티》 스틸 — 캡슐 안에서 긴장한 표정의 라이언 스톤",
+    "src": "assets/gallery-gravity-2013-3.jpg"
    }
   ]
  },
@@ -12423,6 +13463,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "guys-and-dolls-1983": {
+  "gallery": [
+   {
+    "caption": "2011년 시즌 미디어콜, 주요 배우들의 커튼콜",
+    "src": "assets/gallery-guys-and-dolls-1983-1.jpg"
+   },
+   {
+    "caption": "2011년 시즌 제작발표 현장의 배우들",
+    "src": "assets/gallery-guys-and-dolls-1983-2.jpg"
+   },
+   {
+    "caption": "2013년 시즌, 사랑에 빠진 두 사람의 장면",
+    "src": "assets/gallery-guys-and-dolls-1983-3.jpg"
+   }
+  ]
+ },
  "guys-and-dolls-2013": {
   "gallery": [
    {
@@ -12468,6 +13524,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2014년 시즌, 의자에 앉은 배우들이 관객을 향해 손짓하는 장면이에요.",
     "src": "assets/gallery-gwangaek-modok-2024-3.jpg"
+   }
+  ]
+ },
+ "gwanghwamun-yeonga-2011": {
+  "gallery": [
+   {
+    "caption": "2024년 공연 장면 — 기억의 전시관 무대와 배우들",
+    "src": "assets/gallery-gwanghwamun-yeonga-2011-1.jpg"
+   },
+   {
+    "caption": "2024년 공연 장면 — 앙상블 군무 장면",
+    "src": "assets/gallery-gwanghwamun-yeonga-2011-2.jpg"
+   },
+   {
+    "caption": "2024년 공연 장면 — 명우와 월하의 장면",
+    "src": "assets/gallery-gwanghwamun-yeonga-2011-3.jpg"
    }
   ]
  },
@@ -12551,6 +13623,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "gyeolhon-jeonya-2026": {
+  "gallery": [
+   {
+    "caption": "집 안 무대에서 흰 드레스의 여자를 사이에 두고 정장 차림 남녀와 가족들이 웃으며 서 있어요.",
+    "src": "assets/gallery-gyeolhon-jeonya-2026-1.jpg"
+   },
+   {
+    "caption": "분홍 한복을 입은 여자와 흰 드레스의 여자가 마주 서고 가족들이 양쪽에서 바라보고 있어요.",
+    "src": "assets/gallery-gyeolhon-jeonya-2026-2.jpg"
+   },
+   {
+    "caption": "가족들이 서로를 가리키며 소동을 벌이는 가운데 한 여자가 몸을 굽히고 있어요.",
+    "src": "assets/gallery-gyeolhon-jeonya-2026-3.jpg"
+   }
+  ]
+ },
  "gyeoltu-2023": {
   "gallery": [
    {
@@ -12580,6 +13668,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2024년 시즌 캐릭터 사진 — 사초를 앞에 두고 붓을 든 홍수찬 역 강찬",
     "src": "assets/gallery-gyeongjong-2019-3.jpg"
+   }
+  ]
+ },
+ "gyeongsook-2007-dongsung": {
+  "gallery": [
+   {
+    "caption": "2015년 공연, 장구를 멘 경숙아버지를 붙잡는 모녀",
+    "src": "assets/gallery-gyeongsook-2007-dongsung-1.jpg"
+   },
+   {
+    "caption": "2015년 공연, 두 손을 모으고 비는 경숙어매",
+    "src": "assets/gallery-gyeongsook-2007-dongsung-2.jpg"
+   },
+   {
+    "caption": "2015년 공연, 아기를 안은 경숙이를 둘러싼 가족들",
+    "src": "assets/gallery-gyeongsook-2007-dongsung-3.jpg"
    }
   ]
  },
@@ -12724,6 +13828,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "모래사장에서 어린 딸을 끌어안은 아버지 앞으로 거대한 쓰나미 파도가 덮쳐 오는 장면이에요.",
     "src": "assets/gallery-haeundae-2009-3.jpg"
+   }
+  ]
+ },
+ "hahaha-2010": {
+  "gallery": [
+   {
+    "caption": "영화 스틸에서 돌담 앞에서 보라색 옷의 여자와 분홍 셔츠의 남자가 마주 보고 있어요.",
+    "src": "assets/gallery-hahaha-2010-1.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 낮은 상을 사이에 두고 남녀가 엎드린 채 얼굴을 마주하고 있어요.",
+    "src": "assets/gallery-hahaha-2010-2.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 식탁에서 남자가 술잔을 들고 옆의 여자가 웃고 있어요.",
+    "src": "assets/gallery-hahaha-2010-3.jpg"
    }
   ]
  },
@@ -13046,6 +14166,38 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "칼을 든 햄릿과 경비병들이 어둠 속 무언가를 향해 놀란 표정으로 손을 뻗는 장면이에요.",
     "src": "assets/gallery-hamlet-2024-3.jpg"
+   }
+  ]
+ },
+ "hamlet-alive-2017": {
+  "gallery": [
+   {
+    "caption": "어두운 무대에서 햄릿이 바닥의 빛을 향해 몸을 숙인 장면이에요.",
+    "src": "assets/gallery-hamlet-alive-2017-1.jpg"
+   },
+   {
+    "caption": "갈색 코트를 입은 인물과 햄릿이 나란히 선 장면이에요.",
+    "src": "assets/gallery-hamlet-alive-2017-2.jpg"
+   },
+   {
+    "caption": "푸른 조명의 무대에서 두 여인이 손을 맞잡고 마주 선 장면이에요.",
+    "src": "assets/gallery-hamlet-alive-2017-3.jpg"
+   }
+  ]
+ },
+ "hamlet-the-play-2016": {
+  "gallery": [
+   {
+    "caption": "빨간 바지를 입은 어린 소년 앞에 광대 차림의 남자가 바닥에 앉아 두 손을 모으고 있어요.",
+    "src": "assets/gallery-hamlet-the-play-2016-1.jpg"
+   },
+   {
+    "caption": "검은 코트를 입은 남자가 흰 옷의 여자에게 권총을 겨누고 있어요.",
+    "src": "assets/gallery-hamlet-the-play-2016-2.jpg"
+   },
+   {
+    "caption": "검은 옷의 남자가 무릎을 꿇고 책을 읽고 있고, 뒤쪽에 두 청년이 서 있어요.",
+    "src": "assets/gallery-hamlet-the-play-2016-3.jpg"
    }
   ]
  },
@@ -14079,6 +15231,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "hill-of-secrets-2023": {
+  "gallery": [
+   {
+    "caption": "명은이 교실 칠판 앞에서 비밀 우체통 옆에 앉아 앞을 바라보는 장면이에요.",
+    "src": "assets/gallery-hill-of-secrets-2023-1.jpg"
+   },
+   {
+    "caption": "명은이 숲속에 쪼그려 앉아 빨간 가방을 열어 보는 장면이에요.",
+    "src": "assets/gallery-hill-of-secrets-2023-2.jpg"
+   },
+   {
+    "caption": "해 질 무렵 운동장에서 명은과 친구들이 선생님 앞에 모여 서 있는 장면이에요.",
+    "src": "assets/gallery-hill-of-secrets-2023-3.jpg"
+   }
+  ]
+ },
  "himalayas-2015": {
   "gallery": [
    {
@@ -14223,6 +15391,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "holy-innocent-2024": {
+  "gallery": [
+   {
+    "caption": "커튼에 비친 그림자 앞에서 두 인물이 마주 서서 손을 맞잡고 있어요.",
+    "src": "assets/gallery-holy-innocent-2024-1.jpg"
+   },
+   {
+    "caption": "쓰러진 인물을 두 사람이 곁에서 붙잡고 걱정스럽게 바라보고 있어요.",
+    "src": "assets/gallery-holy-innocent-2024-2.jpg"
+   },
+   {
+    "caption": "넘버 뮤직비디오 스틸에서 어두운 조명 아래 인물의 옆모습이 가까이 보여요.",
+    "src": "assets/gallery-holy-innocent-2024-3.jpg"
+   }
+  ]
+ },
  "holy-night-2025": {
   "gallery": [
    {
@@ -14252,6 +15436,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "카운터에 턱을 괴고 장난스럽게 웃는 케빈이에요.",
     "src": "assets/gallery-home-alone-1990-3.jpg"
+   }
+  ]
+ },
+ "home-on-the-range-2004": {
+  "gallery": [
+   {
+    "caption": "2004년 영화 스틸에서 세 마리 젖소와 농장 주인 할머니가 산을 배경으로 함께 서 있어요.",
+    "src": "assets/gallery-home-on-the-range-2004-1.jpg"
+   },
+   {
+    "caption": "2004년 영화 스틸에서 농장의 동물들이 마른 들판에 모여 한곳을 바라보고 있어요.",
+    "src": "assets/gallery-home-on-the-range-2004-2.jpg"
+   },
+   {
+    "caption": "2004년 영화 스틸에서 세 마리 젖소가 꽃이 핀 목장 길을 따라 걷고 있어요.",
+    "src": "assets/gallery-home-on-the-range-2004-3.jpg"
    }
   ]
  },
@@ -14383,6 +15583,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "hope-2020": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈호프〉 2020년 시즌 공연 사진, 붉은 조명 아래 코트를 여미고 선 젊은 호프예요.",
+    "src": "assets/gallery-hope-2020-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈호프〉 2020년 시즌 공연 사진, 의자에 앉은 노년의 에바 호프 앞에 무릎 꿇은 K예요.",
+    "src": "assets/gallery-hope-2020-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈호프〉 2020년 시즌 공연 사진, 보랏빛 조명 아래 나란히 선 에바 호프와 K예요.",
+    "src": "assets/gallery-hope-2020-3.jpg"
+   }
+  ]
+ },
+ "hope-2023": {
+  "gallery": [
+   {
+    "caption": "2019년 시즌 공연 사진에서 이층 난간 위에 선 인물 아래로 출연진 여럿이 무대를 오가고 있어요.",
+    "src": "assets/gallery-hope-2023-1.jpg"
+   },
+   {
+    "caption": "2020년 시즌 공연 사진에서 백발의 노인이 의자에 앉아 무릎 꿇은 인물과 손을 맞잡고 있어요.",
+    "src": "assets/gallery-hope-2023-2.jpg"
+   },
+   {
+    "caption": "2020년 시즌 공연 사진에서 남자가 여자의 어깨를 붙잡고 마주 보며 이야기하고 있어요.",
+    "src": "assets/gallery-hope-2023-3.jpg"
+   }
+  ]
+ },
  "hopeless-2023": {
   "gallery": [
    {
@@ -14476,6 +15708,38 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "볼에 거즈를 붙인 은희가 버스 창가에 앉아 밖을 바라본다.",
     "src": "assets/gallery-house-of-hummingbird-2019-3.jpg"
+   }
+  ]
+ },
+ "house-of-the-seasons-2024": {
+  "gallery": [
+   {
+    "caption": "안개 낀 들판 한가운데 큰 나무 한 그루가 서 있는 장면이에요.",
+    "src": "assets/gallery-house-of-the-seasons-2024-1.jpg"
+   },
+   {
+    "caption": "밤에 집이 불타오르고 사람들이 그 앞에 서 있는 장면이에요.",
+    "src": "assets/gallery-house-of-the-seasons-2024-2.jpg"
+   },
+   {
+    "caption": "가족들이 큰 나무 아래에 모여 함께 서 있는 장면이에요.",
+    "src": "assets/gallery-house-of-the-seasons-2024-3.jpg"
+   }
+  ]
+ },
+ "house-of-us-2019": {
+  "gallery": [
+   {
+    "caption": "노을 지는 옥상에서 세 사람이 상을 사이에 두고 마주 앉아 있어요.",
+    "src": "assets/gallery-house-of-us-2019-1.jpg"
+   },
+   {
+    "caption": "옥상에 놓인 분홍색 욕조 곁에서 아이들이 물놀이를 하고 있어요.",
+    "src": "assets/gallery-house-of-us-2019-2.jpg"
+   },
+   {
+    "caption": "이불 속에 나란히 누운 세 아이가 같은 방향을 바라보고 있어요.",
+    "src": "assets/gallery-house-of-us-2019-3.jpg"
    }
   ]
  },
@@ -14815,6 +16079,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "i-love-you-2004": {
+  "gallery": [
+   {
+    "caption": "2017년 공연 장면",
+    "src": "assets/gallery-i-love-you-2004-1.jpg"
+   },
+   {
+    "caption": "2017년 공연 장면",
+    "src": "assets/gallery-i-love-you-2004-2.jpg"
+   },
+   {
+    "caption": "2017년 공연 장면",
+    "src": "assets/gallery-i-love-you-2004-3.jpg"
+   }
+  ]
+ },
  "i-love-you-2008": {
   "gallery": [
    {
@@ -14927,6 +16207,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "ice-age-2002": {
+  "gallery": [
+   {
+    "caption": "동굴 안에서 매니와 시드, 아기 로션이 마주한 장면이에요.",
+    "src": "assets/gallery-ice-age-2002-1.jpg"
+   },
+   {
+    "caption": "디에고와 시드, 매니가 나란히 서 있는 장면이에요.",
+    "src": "assets/gallery-ice-age-2002-2.jpg"
+   },
+   {
+    "caption": "얼음 동굴 입구로 매니 일행이 걸어 나오는 장면이에요.",
+    "src": "assets/gallery-ice-age-2002-3.jpg"
+   }
+  ]
+ },
  "idol-2019": {
   "gallery": [
    {
@@ -15004,6 +16300,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "캐리어를 곁에 두고 선 주인공의 장면",
     "src": "assets/gallery-ifthen-2022-hongik-3.jpg"
+   }
+  ]
+ },
+ "ihon-gobaekseo-2026": {
+  "gallery": [
+   {
+    "caption": "푸른 조명의 무대에서 노란 옷의 여자를 중심으로 여러 인물이 둘러서서 바라보고 있어요.",
+    "src": "assets/gallery-ihon-gobaekseo-2026-1.jpg"
+   },
+   {
+    "caption": "중절모와 줄무늬 정장을 입은 남자가 무대 앞에 서고 뒤로 다른 인물들이 보여요.",
+    "src": "assets/gallery-ihon-gobaekseo-2026-2.jpg"
+   },
+   {
+    "caption": "정장과 모자를 쓴 남자들이 서 있는 가운데 한 여자가 앞에 앉아 있어요.",
+    "src": "assets/gallery-ihon-gobaekseo-2026-3.jpg"
    }
   ]
  },
@@ -15391,6 +16703,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "interview-2023": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈인터뷰〉 2017년 시즌 공연 사진, 서재에서 몸을 낮춘 싱클레어예요.",
+    "src": "assets/gallery-interview-2023-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈인터뷰〉 2017년 시즌 공연 사진, 흰 드레스의 조안과 마주 앉은 싱클레어예요.",
+    "src": "assets/gallery-interview-2023-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈인터뷰〉 2017년 시즌 공연 사진, 어두운 서재에서 마주 선 유진과 싱클레어예요.",
+    "src": "assets/gallery-interview-2023-3.jpg"
+   }
+  ]
+ },
  "intimate-strangers-2018": {
   "gallery": [
    {
@@ -15436,6 +16764,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "학도병들이 언덕에서 치열한 전투를 벌이고 있다.",
     "src": "assets/gallery-into-the-fire-2010-3.jpg"
+   }
+  ]
+ },
+ "into-the-woods-1987": {
+  "gallery": [
+   {
+    "caption": "1987년 브로드웨이 초연 사진에서 동화 속 인물들이 마녀와 함께 숲속에 모여 있어요.",
+    "src": "assets/gallery-into-the-woods-1987-1.jpg"
+   },
+   {
+    "caption": "1987년 브로드웨이 초연 사진에서 빵집 부부가 마녀와 마주 서 있어요.",
+    "src": "assets/gallery-into-the-woods-1987-2.jpg"
+   },
+   {
+    "caption": "1987년 브로드웨이 초연 사진에서 흰 드레스를 입은 마녀가 위를 올려다보고 있어요.",
+    "src": "assets/gallery-into-the-woods-1987-3.jpg"
    }
   ]
  },
@@ -15771,6 +17115,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "jack-the-ripper-2009": {
+  "gallery": [
+   {
+    "caption": "2016년 공연 장면",
+    "src": "assets/gallery-jack-the-ripper-2009-1.jpg"
+   },
+   {
+    "caption": "2016년 공연 장면",
+    "src": "assets/gallery-jack-the-ripper-2009-2.jpg"
+   },
+   {
+    "caption": "2016년 공연 장면",
+    "src": "assets/gallery-jack-the-ripper-2009-3.jpg"
+   }
+  ]
+ },
  "jack-the-ripper-2010": {
   "gallery": [
    {
@@ -15899,6 +17259,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "jane-2017": {
+  "gallery": [
+   {
+    "caption": "초록 원피스의 제인이 화장대 앞에 앉아 있는 장면이에요.",
+    "src": "assets/gallery-jane-2017-1.jpg"
+   },
+   {
+    "caption": "따뜻한 조명 아래 사람들이 방 안에 둘러앉아 있는 장면이에요.",
+    "src": "assets/gallery-jane-2017-2.jpg"
+   },
+   {
+    "caption": "두 사람이 바닷가 모래사장에 나란히 앉아 바다를 바라보는 장면이에요.",
+    "src": "assets/gallery-jane-2017-3.jpg"
+   }
+  ]
+ },
  "jane-eyre-2000-broadway": {
   "gallery": [
    {
@@ -15912,6 +17288,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2000년 브로드웨이 공연에서 손필드 저택의 제인과 아델이 함께한 장면이에요.",
     "src": "assets/gallery-jane-eyre-2000-broadway-3.jpg"
+   }
+  ]
+ },
+ "jangma-1979": {
+  "gallery": [
+   {
+    "caption": "짐 보따리를 들고 시골집으로 들어서는 피난 가족의 모습이에요.",
+    "src": "assets/gallery-jangma-1979-1.jpg"
+   },
+   {
+    "caption": "마루 기둥에 기대어 집 안을 바라보는 할머니와 가족들의 모습이에요.",
+    "src": "assets/gallery-jangma-1979-2.jpg"
+   },
+   {
+    "caption": "어둠 속에서 고개를 들어 어딘가를 바라보는 소년 동만의 얼굴이에요.",
+    "src": "assets/gallery-jangma-1979-3.jpg"
    }
   ]
  },
@@ -16460,6 +17852,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "joseph-amazing-1982": {
+  "gallery": [
+   {
+    "caption": "1982년 브로드웨이 초연 사진에서 출연진 여럿이 잔을 들고 한데 모여 위를 바라보고 있어요.",
+    "src": "assets/gallery-joseph-amazing-1982-1.jpg"
+   },
+   {
+    "caption": "1982년 브로드웨이 초연 사진에서 흰 옷을 입은 요셉이 수레 옆에 선 인물에게서 옷을 건네받고 있어요.",
+    "src": "assets/gallery-joseph-amazing-1982-2.jpg"
+   },
+   {
+    "caption": "1982년 브로드웨이 초연 사진에서 출연진 전원이 무대 위에 넓게 모이고 가운데 인물이 앞으로 나서고 있어요.",
+    "src": "assets/gallery-joseph-amazing-1982-3.jpg"
+   }
+  ]
+ },
  "joseph-amazing-2013": {
   "gallery": [
    {
@@ -16908,6 +18316,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "killing-caesar-2025": {
+  "gallery": [
+   {
+    "caption": "회색 군복 차림의 남자가 검을 든 채 양팔을 벌리고 서 있어요.",
+    "src": "assets/gallery-killing-caesar-2025-1.jpg"
+   },
+   {
+    "caption": "붉은 커튼 앞에서 긴 로브를 입은 남자가 양팔을 벌리고 서 있고, 발밑에는 한 인물이 엎드려 있어요.",
+    "src": "assets/gallery-killing-caesar-2025-2.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 흰 천을 두른 남자가 몸을 기울이며 한 손을 뻗고 있어요.",
+    "src": "assets/gallery-killing-caesar-2025-3.jpg"
+   }
+  ]
+ },
  "killing-romance-2023": {
   "gallery": [
    {
@@ -16937,6 +18361,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "분홍 소파 앞 무대에서 관객과 마주한 세 배우의 공연 모습",
     "src": "assets/gallery-killing-story-3.jpg"
+   }
+  ]
+ },
+ "killing-story-2008": {
+  "gallery": [
+   {
+    "caption": "2014년 시즌, 안락사 상담실 세트의 장면",
+    "src": "assets/gallery-killing-story-2008-1.jpg"
+   },
+   {
+    "caption": "2023년 시즌, 소파에 앉은 세 인물의 장면",
+    "src": "assets/gallery-killing-story-2008-2.jpg"
+   },
+   {
+    "caption": "2026년 시즌 커튼콜, 세 배우의 인사",
+    "src": "assets/gallery-killing-story-2008-3.jpg"
    }
   ]
  },
@@ -17087,6 +18527,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "king-of-jokgu-2014": {
+  "gallery": [
+   {
+    "caption": "벤치에 나란히 앉은 네 사람 가운데 한 청년이 몸을 숙인 채 앞을 바라보고 있어요.",
+    "src": "assets/gallery-king-of-jokgu-2014-1.jpg"
+   },
+   {
+    "caption": "파란 티셔츠를 입은 청년이 족구 경기 중 몸을 젖히며 발을 뻗고 있어요.",
+    "src": "assets/gallery-king-of-jokgu-2014-2.jpg"
+   },
+   {
+    "caption": "빨간 티셔츠를 입은 세 청년이 어깨를 맞댄 채 긴장한 표정으로 앞을 바라보고 있어요.",
+    "src": "assets/gallery-king-of-jokgu-2014-3.jpg"
+   }
+  ]
+ },
  "kingdom-of-old-boys-2025": {
   "gallery": [
    {
@@ -17212,6 +18668,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "구두공장 컨베이어벨트 위에서 롤라와 찰리가 붉은 부츠를 함께 들어 올리는 장면",
     "src": "assets/gallery-kinky-boots-2024-3.jpg"
+   }
+  ]
+ },
+ "kisaragi-mikichan-2012-yesulmadang2": {
+  "gallery": [
+   {
+    "caption": "2013년 공연, 다섯 팬의 단체 포즈 장면",
+    "src": "assets/gallery-kisaragi-mikichan-2012-yesulmadang2-1.jpg"
+   },
+   {
+    "caption": "2013년 공연, 추리를 펼치는 다섯 팬의 장면",
+    "src": "assets/gallery-kisaragi-mikichan-2012-yesulmadang2-2.jpg"
+   },
+   {
+    "caption": "2012년 공연, 응원 깃발을 든 다섯 팬의 소동 장면",
+    "src": "assets/gallery-kisaragi-mikichan-2012-yesulmadang2-3.jpg"
    }
   ]
  },
@@ -17487,6 +18959,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "lady-and-the-tramp-1955": {
+  "gallery": [
+   {
+    "caption": "1955년 영화 《레이디와 트램프》 스틸 — 스파게티 한 가닥을 나눠 먹는 레이디와 트램프",
+    "src": "assets/gallery-lady-and-the-tramp-1955-1.jpg"
+   },
+   {
+    "caption": "1955년 영화 《레이디와 트램프》 스틸 — 눈 위에 하트 자국을 남기고 마주 선 레이디와 트램프",
+    "src": "assets/gallery-lady-and-the-tramp-1955-2.jpg"
+   },
+   {
+    "caption": "1955년 영화 《레이디와 트램프》 스틸 — 새끼 강아지들과 함께 있는 레이디와 트램프 가족",
+    "src": "assets/gallery-lady-and-the-tramp-1955-3.jpg"
+   }
+  ]
+ },
  "lady-vengeance-2005": {
   "gallery": [
    {
@@ -17532,6 +19020,38 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "헤드폰을 쓰고 재판을 엿듣는 전상두",
     "src": "assets/gallery-land-of-happiness-2024-3.jpg"
+   }
+  ]
+ },
+ "last-child-2018": {
+  "gallery": [
+   {
+    "caption": "영화 스틸에서 차 안에 앉은 부부가 앞을 바라보고 있어요.",
+    "src": "assets/gallery-last-child-2018-1.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 책장이 있는 방에서 어머니가 소년을 끌어안고 있어요.",
+    "src": "assets/gallery-last-child-2018-2.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 골목 계단에 앉은 청년들이 오토바이 곁에 모여 있어요.",
+    "src": "assets/gallery-last-child-2018-3.jpg"
+   }
+  ]
+ },
+ "last-five-years-2003": {
+  "gallery": [
+   {
+    "caption": "2024년 공연 장면",
+    "src": "assets/gallery-last-five-years-2003-1.jpg"
+   },
+   {
+    "caption": "2024년 공연 장면",
+    "src": "assets/gallery-last-five-years-2003-2.jpg"
+   },
+   {
+    "caption": "2024년 공연 장면",
+    "src": "assets/gallery-last-five-years-2003-3.jpg"
    }
   ]
  },
@@ -17612,6 +19132,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "붉은 옷의 추기경이 지켜보는 가운데 분홍 드레스의 여인이 무릎 꿇고 루이 14세가 손을 내미는 장면이에요.",
     "src": "assets/gallery-le-roi-soleil-2014-3.jpg"
+   }
+  ]
+ },
+ "lee-jin-2023": {
+  "gallery": [
+   {
+    "caption": "등불이 걸린 무대 양쪽에 인물들이 마주 서 있는 장면이에요.",
+    "src": "assets/gallery-lee-jin-2023-1.jpg"
+   },
+   {
+    "caption": "어두운 무대 위 리진이 실루엣으로 서 있는 장면이에요.",
+    "src": "assets/gallery-lee-jin-2023-2.jpg"
+   },
+   {
+    "caption": "프레스콜에서 출연진이 함께 포즈를 취한 단체 사진이에요.",
+    "src": "assets/gallery-lee-jin-2023-3.jpg"
    }
   ]
  },
@@ -17943,6 +19479,38 @@ window.SCENEUP_SHOW_INFO = {
   "ticketPickup": "현장수령만 가능",
   "venueAddress": "서울특별시 종로구 종로33길 15 두산아트센터 연강홀"
  },
+ "let-me-fly-2022": {
+  "gallery": [
+   {
+    "caption": "2023년 시즌 공연에서 젊은 남원과 정분, 노인 남원과 선희가 한 무대에 함께 선 장면이에요.",
+    "src": "assets/gallery-let-me-fly-2022-1.jpg"
+   },
+   {
+    "caption": "2023년 시즌 공연에서 정분과 젊은 남원이 안테나를 들고 마주 선 장면이에요.",
+    "src": "assets/gallery-let-me-fly-2022-2.jpg"
+   },
+   {
+    "caption": "2023년 시즌 공연에서 선희와 노인 남원이 서로를 향해 몸을 기울이며 이야기하는 장면이에요.",
+    "src": "assets/gallery-let-me-fly-2022-3.jpg"
+   }
+  ]
+ },
+ "let-me-fly-2023": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈렛미플라이〉 2023년 시즌 공연 사진, 푸른 조명 아래 젊은 남원과 선희가 마주 서 있어요.",
+    "src": "assets/gallery-let-me-fly-2023-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈렛미플라이〉 2023년 시즌 공연 사진, 무대 위 네 인물이 서로를 바라보고 있어요.",
+    "src": "assets/gallery-let-me-fly-2023-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈렛미플라이〉 2023년 시즌 공연 사진, 별빛 무대 한가운데서 두 사람이 팔을 펼치고 있어요.",
+    "src": "assets/gallery-let-me-fly-2023-3.jpg"
+   }
+  ]
+ },
  "let-me-in-2016": {
   "gallery": [
    {
@@ -17988,6 +19556,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "존의 이중생활이 꼬여가는 장면 (2022년 대구 공연 사진)",
     "src": "assets/gallery-liar-1998-batangol-3.jpg"
+   }
+  ]
+ },
+ "liar-2-2017": {
+  "gallery": [
+   {
+    "caption": "2016년 공연, 경찰과 마주한 존 스미스의 소동 장면",
+    "src": "assets/gallery-liar-2-2017-1.jpg"
+   },
+   {
+    "caption": "2016년 공연, 거실 소파에 모인 인물들의 장면",
+    "src": "assets/gallery-liar-2-2017-2.jpg"
+   },
+   {
+    "caption": "2019년 공연 커튼콜, 배우들의 인사",
+    "src": "assets/gallery-liar-2-2017-3.jpg"
    }
   ]
  },
@@ -18183,6 +19767,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "lion-king-2006": {
+  "gallery": [
+   {
+    "caption": "2022년 공연 장면",
+    "src": "assets/gallery-lion-king-2006-1.jpg"
+   },
+   {
+    "caption": "2022년 공연 장면",
+    "src": "assets/gallery-lion-king-2006-2.jpg"
+   },
+   {
+    "caption": "2022년 공연 장면",
+    "src": "assets/gallery-lion-king-2006-3.jpg"
+   }
+  ]
+ },
  "lion-king-2018": {
   "gallery": [
    {
@@ -18279,6 +19879,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "little-me-1962": {
+  "gallery": [
+   {
+    "caption": "1962년 브로드웨이 초연 사진에서 모자를 든 두 남자와 여자가 나란히 서서 웃고 있어요.",
+    "src": "assets/gallery-little-me-1962-1.jpg"
+   },
+   {
+    "caption": "1962년 브로드웨이 초연 사진에서 흰 모자를 쓴 여자가 두 남자 사이에서 몸을 기울이고 있어요.",
+    "src": "assets/gallery-little-me-1962-2.jpg"
+   },
+   {
+    "caption": "1962년 브로드웨이 초연 사진에서 출연진 전원이 어두운 무대 위에 넓게 모여 서 있어요.",
+    "src": "assets/gallery-little-me-1962-3.jpg"
+   }
+  ]
+ },
  "little-prince-2023": {
   "gallery": [
    {
@@ -18359,6 +19975,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "lizzie-2020": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈리지〉 2020년 시즌 공연 사진, 보라색 조명 아래 마이크를 든 네 여성이에요.",
+    "src": "assets/gallery-lizzie-2020-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈리지〉 2020년 시즌 공연 사진, 마이크를 들고 노래하는 여성과 뒤에서 감싸 안은 여성이에요.",
+    "src": "assets/gallery-lizzie-2020-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈리지〉 2022년 시즌 공연 사진, 스포트라이트 아래 마이크를 들고 노래하는 네 여성이에요.",
+    "src": "assets/gallery-lizzie-2020-3.jpg"
+   }
+  ]
+ },
  "lizzie-2022": {
   "gallery": [
    {
@@ -18388,6 +20020,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "최 실장 앞에서 고개 숙인 창욱",
     "src": "assets/gallery-lobby-2025-3.jpg"
+   }
+  ]
+ },
+ "lonely-island-2023": {
+  "gallery": [
+   {
+    "caption": "창가 탁자를 사이에 두고 두 사람이 마주 앉아 이야기하고 있어요.",
+    "src": "assets/gallery-lonely-island-2023-1.jpg"
+   },
+   {
+    "caption": "낮은 상을 사이에 두고 스님과 두 사람이 마주 앉아 이야기하고 있어요.",
+    "src": "assets/gallery-lonely-island-2023-2.jpg"
+   },
+   {
+    "caption": "숲길에서 승복을 입은 사람과 남자가 마주 서서 이야기하고 있어요.",
+    "src": "assets/gallery-lonely-island-2023-3.jpg"
    }
   ]
  },
@@ -18720,6 +20368,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "love-me-once-again-1968": {
+  "gallery": [
+   {
+    "caption": "배가 놓인 묵호 바닷가에서 마주 서 있는 혜영과 신호의 모습이에요.",
+    "src": "assets/gallery-love-me-once-again-1968-1.jpg"
+   },
+   {
+    "caption": "신호의 팔을 붙잡은 여인과 놀란 표정의 신호가 마주 서 있어요.",
+    "src": "assets/gallery-love-me-once-again-1968-2.jpg"
+   },
+   {
+    "caption": "울먹이는 아들 영신을 올려다보는 혜영의 모습이에요.",
+    "src": "assets/gallery-love-me-once-again-1968-3.jpg"
+   }
+  ]
+ },
  "love-never-dies-2010": {
   "gallery": [
    {
@@ -18832,6 +20496,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "ludwig-2018": {
+  "gallery": [
+   {
+    "caption": "2022~2023 시즌 무대에서 루드윅이 악보를 들고 두 팔을 활짝 벌리고 있어요.",
+    "src": "assets/gallery-ludwig-2018-1.jpg"
+   },
+   {
+    "caption": "2022~2023 시즌 공연에서 피아노 곁에 선 세 인물이 서로를 마주 보고 있어요.",
+    "src": "assets/gallery-ludwig-2018-2.jpg"
+   },
+   {
+    "caption": "2022~2023 시즌 무대에서 피아노를 사이에 두고 인물들이 대화를 나누고 있어요.",
+    "src": "assets/gallery-ludwig-2018-3.jpg"
+   }
+  ]
+ },
  "ludwig-2022": {
   "gallery": [
    {
@@ -18861,6 +20541,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "마구간 안에서 검은 말이 서 있고 사람들이 그 곁에 앉아 있다.",
     "src": "assets/gallery-lump-of-sugar-2006-3.jpg"
+   }
+  ]
+ },
+ "lunatic-2005-theater1": {
+  "gallery": [
+   {
+    "caption": "2019년 공연, 환자복 차림의 환자들과 굿닥터",
+    "src": "assets/gallery-lunatic-2005-theater1-1.jpg"
+   },
+   {
+    "caption": "달빛 아래 벤치에 앉은 굿닥터의 장면",
+    "src": "assets/gallery-lunatic-2005-theater1-2.jpg"
+   },
+   {
+    "caption": "커튼콜, 환자들과 굿닥터의 인사",
+    "src": "assets/gallery-lunatic-2005-theater1-3.jpg"
    }
   ]
  },
@@ -19376,6 +21072,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "man-of-la-mancha-2005": {
+  "gallery": [
+   {
+    "caption": "2018년 시즌 공연 장면 — 창을 든 돈키호테",
+    "src": "assets/gallery-man-of-la-mancha-2005-1.jpg"
+   },
+   {
+    "caption": "2021년 시즌 공연 장면 — 황금투구를 향해 나서는 돈키호테",
+    "src": "assets/gallery-man-of-la-mancha-2005-2.jpg"
+   },
+   {
+    "caption": "2021년 시즌 공연 장면 — 갑옷 차림의 돈키호테",
+    "src": "assets/gallery-man-of-la-mancha-2005-3.jpg"
+   }
+  ]
+ },
+ "man-of-la-mancha-2012": {
+  "gallery": [
+   {
+    "caption": "맨 오브 라만차 공연 사진 (시즌 미상)",
+    "src": "assets/gallery-man-of-la-mancha-2012-1.jpg"
+   },
+   {
+    "caption": "맨 오브 라만차 공연 사진 (2018 시즌)",
+    "src": "assets/gallery-man-of-la-mancha-2012-2.jpg"
+   },
+   {
+    "caption": "맨 오브 라만차 공연 사진 (2018 시즌)",
+    "src": "assets/gallery-man-of-la-mancha-2012-3.jpg"
+   }
+  ]
+ },
  "man-of-la-mancha-2014": {
   "gallery": [
    {
@@ -19437,6 +21165,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "중앙정보부장 명패가 놓인 책상에 앉은 남자가 전화기 옆에서 생각에 잠긴 장면이에요.",
     "src": "assets/gallery-man-standing-next-2020-3.jpg"
+   }
+  ]
+ },
+ "man-through-wall-2013": {
+  "gallery": [
+   {
+    "caption": "벽을 뚫는 남자 공연 사진 (2013 시즌)",
+    "src": "assets/gallery-man-through-wall-2013-1.jpg"
+   },
+   {
+    "caption": "벽을 뚫는 남자 공연 사진 (2013 시즌)",
+    "src": "assets/gallery-man-through-wall-2013-2.jpg"
+   },
+   {
+    "caption": "벽을 뚫는 남자 공연 사진 (2013 시즌)",
+    "src": "assets/gallery-man-through-wall-2013-3.jpg"
    }
   ]
  },
@@ -19616,6 +21360,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "march-of-youth-2007": {
+  "gallery": [
+   {
+    "caption": "2018년 시즌 공연 사진에서 붉은 조명 아래 출연진 여럿이 춤추고 있어요.",
+    "src": "assets/gallery-march-of-youth-2007-1.jpg"
+   },
+   {
+    "caption": "2018년 시즌 공연 사진에서 노란 자동차 소품에 출연진이 타고 운전석 인물이 핸들을 잡고 있어요.",
+    "src": "assets/gallery-march-of-youth-2007-2.jpg"
+   },
+   {
+    "caption": "2018년 시즌 공연 사진에서 코트를 입은 남자와 셔츠를 입은 여자가 꽃잎이 흩날리는 무대에서 마주 보고 있어요.",
+    "src": "assets/gallery-march-of-youth-2007-3.jpg"
+   }
+  ]
+ },
  "march-of-youth-2013-hanjeon": {
   "gallery": [
    {
@@ -19712,6 +21472,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "marie-curie-2023": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈마리 퀴리〉 2023년 시즌 공연 사진, 실험실 책상 앞에서 손가락을 들어 설명하는 마리 퀴리 김소현이에요.",
+    "src": "assets/gallery-marie-curie-2023-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈마리 퀴리〉 2023년 시즌 공연 사진, 아치형 창이 있는 실험실 무대 가운데 앉은 마리 퀴리 이정화예요.",
+    "src": "assets/gallery-marie-curie-2023-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈마리 퀴리〉 2023년 시즌 공연 사진, 난간 위에서 마주 서서 손을 맞잡은 두 사람이에요.",
+    "src": "assets/gallery-marie-curie-2023-3.jpg"
+   }
+  ]
+ },
  "marie-curie-2025": {
   "gallery": [
    {
@@ -19725,6 +21501,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2025 사연 광림아트센터 BBCH홀, 계단 위 스포트라이트 속 두 인물",
     "src": "assets/gallery-marie-curie-2025-3.jpg"
+   }
+  ]
+ },
+ "marriage-story-1992": {
+  "gallery": [
+   {
+    "caption": "1992년 영화 《결혼 이야기》 — 가족과 함께한 결혼식 사진",
+    "src": "assets/gallery-marriage-story-1992-1.jpg"
+   },
+   {
+    "caption": "1992년 영화 《결혼 이야기》 — 침대에 나란히 누운 신혼부부",
+    "src": "assets/gallery-marriage-story-1992-2.jpg"
+   },
+   {
+    "caption": "1992년 영화 《결혼 이야기》 — 복도에서 티격태격하는 부부",
+    "src": "assets/gallery-marriage-story-1992-3.jpg"
    }
   ]
  },
@@ -19952,6 +21744,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "matilda-2018": {
+  "gallery": [
+   {
+    "caption": "2018년 공연 장면",
+    "src": "assets/gallery-matilda-2018-1.jpg"
+   },
+   {
+    "caption": "2018년 공연 장면",
+    "src": "assets/gallery-matilda-2018-2.jpg"
+   },
+   {
+    "caption": "2018년 공연 장면",
+    "src": "assets/gallery-matilda-2018-3.jpg"
+   }
+  ]
+ },
  "matilda-2022": {
   "gallery": [
    {
@@ -20061,6 +21869,38 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2025년 공연 장면",
     "src": "assets/gallery-maybe-happy-ending-2017-3.jpg"
+   }
+  ]
+ },
+ "maybe-happy-ending-2020": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈어쩌면 해피엔딩〉 2020년 시즌 공연 사진, 둥근 창 앞에서 얼굴을 마주한 클레어와 올리버예요.",
+    "src": "assets/gallery-maybe-happy-ending-2020-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈어쩌면 해피엔딩〉 2021년 시즌 공연 사진, 화분을 든 올리버와 곁에 앉은 클레어예요.",
+    "src": "assets/gallery-maybe-happy-ending-2020-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈어쩌면 해피엔딩〉 2021년 시즌 공연 사진, 작은 탁자를 사이에 두고 찻잔을 든 두 로봇이에요.",
+    "src": "assets/gallery-maybe-happy-ending-2020-3.jpg"
+   }
+  ]
+ },
+ "maybe-happy-ending-2021": {
+  "gallery": [
+   {
+    "caption": "올리버와 클레어가 작은 탁자를 사이에 두고 앉아 이야기를 나누는 장면이에요.",
+    "src": "assets/gallery-maybe-happy-ending-2021-1.jpg"
+   },
+   {
+    "caption": "별빛이 쏟아지는 밤 무대에서 올리버와 클레어가 나란히 서서 노래하는 장면이에요.",
+    "src": "assets/gallery-maybe-happy-ending-2021-2.jpg"
+   },
+   {
+    "caption": "클레어와 화분을 든 올리버가 소파에 나란히 앉아 앞을 바라보는 장면이에요.",
+    "src": "assets/gallery-maybe-happy-ending-2021-3.jpg"
    }
   ]
  },
@@ -20224,6 +22064,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "meet-the-robinsons-2007": {
+  "gallery": [
+   {
+    "caption": "2007년 영화 스틸에서 루이스와 윌버가 미래 도시 위를 비행선으로 날고 있어요.",
+    "src": "assets/gallery-meet-the-robinsons-2007-1.jpg"
+   },
+   {
+    "caption": "2007년 영화 스틸에서 루이스와 윌버가 붉은 타임머신 곁에서 마주 보고 있어요.",
+    "src": "assets/gallery-meet-the-robinsons-2007-2.jpg"
+   },
+   {
+    "caption": "2007년 영화 스틸에서 루이스와 윌버가 비행선 조종석에 함께 앉아 있어요.",
+    "src": "assets/gallery-meet-the-robinsons-2007-3.jpg"
+   }
+  ]
+ },
  "mefisto-2019": {
   "gallery": [
    {
@@ -20237,6 +22093,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2019년 광림아트센터 BBCH홀 공연 — 프레스콜에서 나란히 선 출연진",
     "src": "assets/gallery-mefisto-2019-3.jpg"
+   }
+  ]
+ },
+ "meissas-song-2021": {
+  "gallery": [
+   {
+    "caption": "군복 차림의 병사들이 헬기 영상을 배경으로 군무를 추는 장면이에요.",
+    "src": "assets/gallery-meissas-song-2021-1.jpg"
+   },
+   {
+    "caption": "아치형 무대 세트 앞에서 라만과 마을 사람들이 서 있는 장면이에요.",
+    "src": "assets/gallery-meissas-song-2021-2.jpg"
+   },
+   {
+    "caption": "붉은 조명 아래 오디션 무대에서 출연자들이 춤추는 장면이에요.",
+    "src": "assets/gallery-meissas-song-2021-3.jpg"
    }
   ]
  },
@@ -20413,6 +22285,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2020년 시즌 연습 장면",
     "src": "assets/gallery-mia-famiglia-2020-3.jpg"
+   }
+  ]
+ },
+ "mia-famiglia-2022": {
+  "gallery": [
+   {
+    "caption": "2019년 시즌 공연이에요. 모자를 쓴 남자가 총을 겨누고 두 배우가 손을 드는 아폴로니아 무대 장면이에요.",
+    "src": "assets/gallery-mia-famiglia-2022-1.jpg"
+   },
+   {
+    "caption": "2020년 시즌 연습 장면이에요. 흰 모자와 선글라스를 쓴 배우를 가운데 두고 세 배우가 노래하는 모습이에요.",
+    "src": "assets/gallery-mia-famiglia-2022-2.jpg"
+   },
+   {
+    "caption": "2020년 시즌 연습 장면이에요. 세 배우가 마주 서서 장면을 맞춰 보는 모습이에요.",
+    "src": "assets/gallery-mia-famiglia-2022-3.jpg"
    }
   ]
  },
@@ -20742,6 +22630,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "milk-and-honey-1961": {
+  "gallery": [
+   {
+    "caption": "1961년 브로드웨이 초연 사진에서 밀짚모자를 쓴 여성들이 가운데 선 주인공을 둘러싸고 나란히 서 있어요.",
+    "src": "assets/gallery-milk-and-honey-1961-1.jpg"
+   },
+   {
+    "caption": "1961년 브로드웨이 초연 사진에서 정장을 입은 남자와 흰 드레스를 입은 여자가 돌무더기 옆에 나란히 서 있어요.",
+    "src": "assets/gallery-milk-and-honey-1961-2.jpg"
+   },
+   {
+    "caption": "1961년 브로드웨이 초연 사진에서 물방울무늬 치마를 입은 여주인공이 한 팔을 뻗고 춤추듯 서 있어요.",
+    "src": "assets/gallery-milk-and-honey-1961-3.jpg"
+   }
+  ]
+ },
  "millionaires-first-love-2006": {
   "gallery": [
    {
@@ -20835,6 +22739,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "베이지색 스리피스 슈트를 입은 남자가 고개를 숙인 채 서 있고 뒤에서 다른 남자가 지켜보는 장면 (공연 사진)",
     "src": "assets/gallery-mio-fratello-2022-3.jpg"
+   }
+  ]
+ },
+ "mio-fratello-2024": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈미오 프라텔로〉 2020년 시즌 공연 사진, 총을 겨눈 채 대치하는 두 마피아예요.",
+    "src": "assets/gallery-mio-fratello-2024-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈미오 프라텔로〉 2020년 시즌 공연 사진, 노란 꽃다발을 든 남자와 곁에 선 남자예요.",
+    "src": "assets/gallery-mio-fratello-2024-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈미오 프라텔로〉 2020년 시즌 공연 사진, 베이지 슈트를 입고 고개를 숙인 남자예요.",
+    "src": "assets/gallery-mio-fratello-2024-3.jpg"
    }
   ]
  },
@@ -21318,6 +23238,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "monsters-university-2013": {
+  "gallery": [
+   {
+    "caption": "마이크가 가방을 들고 대학 캠퍼스에 도착한 장면이에요.",
+    "src": "assets/gallery-monsters-university-2013-1.jpg"
+   },
+   {
+    "caption": "설리가 동아리 집 앞 파티에 모인 괴물들 사이에 서 있는 장면이에요.",
+    "src": "assets/gallery-monsters-university-2013-2.jpg"
+   },
+   {
+    "caption": "괴물들로 가득한 캠퍼스 거리에서 겁주기 대회가 열리는 장면이에요.",
+    "src": "assets/gallery-monsters-university-2013-3.jpg"
+   }
+  ]
+ },
  "monstrum-2018": {
   "gallery": [
    {
@@ -21475,6 +23411,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "어른이 된 샤이론과 케빈이 밤의 식당에서 마주 앉아 이야기하는 영화 장면이에요.",
     "src": "assets/gallery-moonlight-2016-3.jpg"
+   }
+  ]
+ },
+ "moonlight-fairy-girl-2015": {
+  "gallery": [
+   {
+    "caption": "2019년 시즌 공연 사진에서 출연진 여럿이 알록달록한 조명 아래 춤추고 있어요.",
+    "src": "assets/gallery-moonlight-fairy-girl-2015-1.jpg"
+   },
+   {
+    "caption": "2019년 시즌 공연 사진에서 네 인물이 무대 바닥에 앉아 위를 바라보고 있어요.",
+    "src": "assets/gallery-moonlight-fairy-girl-2015-2.jpg"
+   },
+   {
+    "caption": "2019년 시즌 공연 사진에서 밴드가 따뜻한 조명 아래 악기를 연주하고 있어요.",
+    "src": "assets/gallery-moonlight-fairy-girl-2015-3.jpg"
    }
   ]
  },
@@ -21832,6 +23784,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2012년 한국 공연에서 모차르트가 여성 출연진 사이에서 노래하는 장면이에요.",
     "src": "assets/gallery-mozart-opera-rock-2012-3.jpg"
+   }
+  ]
+ },
+ "mr-park-1960": {
+  "gallery": [
+   {
+    "caption": "가족이 바구니를 가운데 두고 둘러앉아 웃으며 이야기하고 있어요.",
+    "src": "assets/gallery-mr-park-1960-1.jpg"
+   },
+   {
+    "caption": "두 여인이 박서방의 팔을 붙잡고 마주 서 있어요.",
+    "src": "assets/gallery-mr-park-1960-2.jpg"
+   },
+   {
+    "caption": "흰 두루마기를 입은 남자가 손가락으로 먼 곳을 가리키고, 곁의 두 사람이 그쪽을 바라보고 있어요.",
+    "src": "assets/gallery-mr-park-1960-3.jpg"
    }
   ]
  },
@@ -22478,6 +24446,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "nae-maeum-ui-punggeum-2008": {
+  "gallery": [
+   {
+    "caption": "2009년 공연 사진에서 주황색 옷을 입은 소녀가 우편 가방을 멘 남자와 마주 서 있어요.",
+    "src": "assets/gallery-nae-maeum-ui-punggeum-2008-1.jpg"
+   },
+   {
+    "caption": "2009년 공연 사진에서 책상에 앉은 소녀에게만 조명이 닿고 뒤쪽 출연진 여럿이 손을 들고 있어요.",
+    "src": "assets/gallery-nae-maeum-ui-punggeum-2008-2.jpg"
+   },
+   {
+    "caption": "2009년 공연 사진에서 분홍 치마를 입은 여자와 두 남자가 풍금 옆에 서서 악보를 보고 있어요.",
+    "src": "assets/gallery-nae-maeum-ui-punggeum-2008-3.jpg"
+   }
+  ]
+ },
  "naeireun-naeirege-2024-chorok": {
   "gallery": [
    {
@@ -22523,6 +24507,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2016 20주년 프레스콜 공연 장면 — 책상 위 증거물을 살피는 형사",
     "src": "assets/gallery-nal-boreowayo-2016-3.jpg"
+   }
+  ]
+ },
+ "nambugun-1990": {
+  "gallery": [
+   {
+    "caption": "1990년 영화 《남부군》 — 눈밭에서 쓰러진 동료를 감싸는 대원",
+    "src": "assets/gallery-nambugun-1990-1.jpg"
+   },
+   {
+    "caption": "1990년 영화 《남부군》 — 눈 속에서 몸을 낮춘 네 대원",
+    "src": "assets/gallery-nambugun-1990-2.jpg"
+   },
+   {
+    "caption": "1990년 영화 《남부군》 — 모닥불 둘레에 모인 대원들",
+    "src": "assets/gallery-nambugun-1990-3.jpg"
    }
   ]
  },
@@ -22731,6 +24731,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "한옥 마루에 백석이 길게 누워 자야의 무릎을 베고, 자야가 내려다보며 손을 잡아 주는 장면이에요.",
     "src": "assets/gallery-natasha-white-donkey-2016-3.jpg"
+   }
+  ]
+ },
+ "natasha-white-donkey-2017": {
+  "gallery": [
+   {
+    "caption": "2017년 공연에서 붉은 치마 한복을 입은 여인의 옷자락을 남자가 붙잡고 있어요.",
+    "src": "assets/gallery-natasha-white-donkey-2017-1.jpg"
+   },
+   {
+    "caption": "2020년 공연에서 탁자 위에 선 남자와 그 아래 앉은 한복 차림 여인이 마주 보고 있어요.",
+    "src": "assets/gallery-natasha-white-donkey-2017-2.jpg"
+   },
+   {
+    "caption": "2020년 공연에서 누운 남자의 품에 여인이 기대어 눈을 감고 있어요.",
+    "src": "assets/gallery-natasha-white-donkey-2017-3.jpg"
    }
   ]
  },
@@ -23246,6 +25262,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "normal-like-this-2023": {
+  "gallery": [
+   {
+    "caption": "2021년 시즌 공연 사진에서 보랏빛 별하늘과 창문 앞에서 두 사람이 서로를 바라보며 웃고 있어요.",
+    "src": "assets/gallery-normal-like-this-2023-1.jpg"
+   },
+   {
+    "caption": "2021년 시즌 공연 사진에서 별이 빛나는 창가 아래 두 사람이 손을 맞잡고 앉아 있어요.",
+    "src": "assets/gallery-normal-like-this-2023-2.jpg"
+   },
+   {
+    "caption": "2021년 시즌 공연 사진에서 푸른 별하늘 아래 창문 옆 벤치에 두 사람이 나란히 앉아 있어요.",
+    "src": "assets/gallery-normal-like-this-2023-3.jpg"
+   }
+  ]
+ },
  "northern-limit-line-2015": {
   "gallery": [
    {
@@ -23291,6 +25323,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "영화 〈연애 빠진 로맨스〉에서 밤거리에 홀로 서서 생각에 잠긴 자영의 장면이에요",
     "src": "assets/gallery-nothing-serious-2021-3.jpg"
+   }
+  ]
+ },
+ "notre-dame-de-paris-2005": {
+  "gallery": [
+   {
+    "caption": "2018년 시즌 공연 장면 — 붉은 조명의 성벽 무대에서 벌어지는 군무",
+    "src": "assets/gallery-notre-dame-de-paris-2005-1.jpg"
+   },
+   {
+    "caption": "2024년 한국어 버전 공연 장면 — 붉은 조명 아래 춤추는 에스메랄다와 인물들",
+    "src": "assets/gallery-notre-dame-de-paris-2005-2.jpg"
+   },
+   {
+    "caption": "2025년 한국투어 공연 장면 — 성벽 무대에 매달린 종과 댄서들",
+    "src": "assets/gallery-notre-dame-de-paris-2005-3.jpg"
    }
   ]
  },
@@ -23403,6 +25451,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "마틴이 소품이 쌓인 테이블 뒤에 서서 앞을 바라보는 장면이에요.",
     "src": "assets/gallery-numero-deux-2026-3.jpg"
+   }
+  ]
+ },
+ "nunsense-1991": {
+  "gallery": [
+   {
+    "caption": "2011년 20주년 기념 공연, 다섯 수녀의 무대",
+    "src": "assets/gallery-nunsense-1991-1.jpg"
+   },
+   {
+    "caption": "2023년 공연, 성당 세트 앞 다섯 수녀의 합창 장면",
+    "src": "assets/gallery-nunsense-1991-2.jpg"
+   },
+   {
+    "caption": "2010년 공연, 빨간 자동차 소품과 함께한 다섯 수녀",
+    "src": "assets/gallery-nunsense-1991-3.jpg"
    }
   ]
  },
@@ -23825,6 +25889,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "oksang-cowboy-2022-hyehwa": {
+  "gallery": [
+   {
+    "caption": "2022년 공연, 비닐봉지를 함께 들여다보는 두 소녀",
+    "src": "assets/gallery-oksang-cowboy-2022-hyehwa-1.jpg"
+   },
+   {
+    "caption": "2022년 공연, 옥상 위에서 마주한 두 인물",
+    "src": "assets/gallery-oksang-cowboy-2022-hyehwa-2.jpg"
+   },
+   {
+    "caption": "2022년 공연, 철망 앞에 선 교복 차림의 소녀",
+    "src": "assets/gallery-oksang-cowboy-2022-hyehwa-3.jpg"
+   }
+  ]
+ },
  "oktapbang-cat-2010": {
   "gallery": [
    {
@@ -23886,6 +25966,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "공연을 마치고 관객에게 인사하는 배우들의 커튼콜",
     "src": "assets/gallery-old-thief-story-3.jpg"
+   }
+  ]
+ },
+ "old-thieves-1989": {
+  "gallery": [
+   {
+    "caption": "2019년 정선 공연, 두 도둑과 수사관의 장면",
+    "src": "assets/gallery-old-thieves-1989-1.jpg"
+   },
+   {
+    "caption": "2025년 공연 커튼콜, 세 배우의 인사",
+    "src": "assets/gallery-old-thieves-1989-2.jpg"
+   },
+   {
+    "caption": "2025년 공연 커튼콜, 제목이 비친 무대",
+    "src": "assets/gallery-old-thieves-1989-3.jpg"
    }
   ]
  },
@@ -23982,6 +26078,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "구빈원 식당 긴 탁자 사이를 그릇 들고 걷는 올리버",
     "src": "assets/gallery-oliver-1968-3.jpg"
+   }
+  ]
+ },
+ "oliver-and-company-1988": {
+  "gallery": [
+   {
+    "caption": "영화 스틸",
+    "src": "assets/gallery-oliver-and-company-1988-1.jpg"
+   },
+   {
+    "caption": "영화 스틸",
+    "src": "assets/gallery-oliver-and-company-1988-2.jpg"
+   },
+   {
+    "caption": "영화 스틸",
+    "src": "assets/gallery-oliver-and-company-1988-3.jpg"
    }
   ]
  },
@@ -24475,6 +26587,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "orphans-2019": {
+  "gallery": [
+   {
+    "caption": "계단 앞 소파에 앉은 사람이 막대를 들어 올리며 앞에 선 사람을 바라보고 있어요.",
+    "src": "assets/gallery-orphans-2019-1.jpg"
+   },
+   {
+    "caption": "침대에 기댄 사람 곁에서 두 사람이 담배에 불을 붙이고 있어요.",
+    "src": "assets/gallery-orphans-2019-2.jpg"
+   },
+   {
+    "caption": "창틀을 사이에 두고 두 청년이 마주 서서 서로를 바라보고 있어요.",
+    "src": "assets/gallery-orphans-2019-3.jpg"
+   }
+  ]
+ },
+ "orphans-2022": {
+  "gallery": [
+   {
+    "caption": "연극 〈오펀스〉 2022년 시즌 공연 사진, 소파에 앉은 필립 최수진을 붙잡고 마주한 트릿 최유하예요.",
+    "src": "assets/gallery-orphans-2022-1.jpg"
+   },
+   {
+    "caption": "연극 〈오펀스〉 2022년 시즌 공연 사진, 창가에 앉은 필립 김주연을 안아 주는 해롤드 추상미예요.",
+    "src": "assets/gallery-orphans-2022-2.jpg"
+   },
+   {
+    "caption": "연극 〈오펀스〉 2022년 시즌 공연 사진, 소파에 나란히 앉아 이야기를 나누는 필립 김주연과 트릿 손지윤이에요.",
+    "src": "assets/gallery-orphans-2022-3.jpg"
+   }
+  ]
+ },
  "orphans-2026": {
   "gallery": [
    {
@@ -24713,6 +26857,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "깃발을 든 군사들이 빛줄기 아래 진을 이루는 전쟁 장면",
     "src": "assets/gallery-paewang-byeolhui-2023-3.jpg"
+   }
+  ]
+ },
+ "paganini-2019": {
+  "gallery": [
+   {
+    "caption": "2019년 초연 무대에서 파가니니가 보랏빛 조명 아래 바이올린을 연주하고 있어요.",
+    "src": "assets/gallery-paganini-2019-1.jpg"
+   },
+   {
+    "caption": "2024 시즌 공연에서 높은 단 위에 선 파가니니를 앙상블이 올려다보고 있어요.",
+    "src": "assets/gallery-paganini-2019-2.jpg"
+   },
+   {
+    "caption": "2024 시즌 무대의 커튼과 계단 세트 위로 한 줄기 빛이 떨어지고 있어요.",
+    "src": "assets/gallery-paganini-2019-3.jpg"
    }
   ]
  },
@@ -25004,6 +27164,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "people-in-the-slum-1982": {
+  "gallery": [
+   {
+    "caption": "한복을 입은 여인이 사람들 사이에서 울먹이며 손을 들어 올리고 있어요.",
+    "src": "assets/gallery-people-in-the-slum-1982-1.jpg"
+   },
+   {
+    "caption": "골목에 모인 사람들 앞에서 한복을 입은 여인이 두 팔을 벌리고 있어요.",
+    "src": "assets/gallery-people-in-the-slum-1982-2.jpg"
+   },
+   {
+    "caption": "해 질 무렵 빈터에 세 사람이 서 있고, 가운데 남자가 손을 들어 올리고 있어요.",
+    "src": "assets/gallery-people-in-the-slum-1982-3.jpg"
+   }
+  ]
+ },
  "peppermint-candy-2000": {
   "gallery": [
    {
@@ -25065,6 +27241,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "리유(손호영)와 타루(린지), 2016년 공연",
     "src": "assets/gallery-peste-2016-3.jpg"
+   }
+  ]
+ },
+ "peter-pan-1953": {
+  "gallery": [
+   {
+    "caption": "1953년 영화 《피터 팬》 스틸 — 달링 가의 창가에 선 피터 팬",
+    "src": "assets/gallery-peter-pan-1953-1.jpg"
+   },
+   {
+    "caption": "1953년 영화 《피터 팬》 스틸 — 빅벤 위를 날아 네버랜드로 향하는 피터 팬과 달링 남매",
+    "src": "assets/gallery-peter-pan-1953-2.jpg"
+   },
+   {
+    "caption": "1953년 영화 《피터 팬》 스틸 — 침대 위 피터 팬과 그림자를 두고 마주한 웬디",
+    "src": "assets/gallery-peter-pan-1953-3.jpg"
    }
   ]
  },
@@ -25411,6 +27603,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "pimatgol-yeonga-2011-sejong": {
+  "gallery": [
+   {
+    "caption": "피맛골 연가 공연 사진 (2011 시즌)",
+    "src": "assets/gallery-pimatgol-yeonga-2011-sejong-1.jpg"
+   },
+   {
+    "caption": "피맛골 연가 공연 사진 (2011 시즌)",
+    "src": "assets/gallery-pimatgol-yeonga-2011-sejong-2.jpg"
+   },
+   {
+    "caption": "피맛골 연가 공연 사진 (2011 시즌)",
+    "src": "assets/gallery-pimatgol-yeonga-2011-sejong-3.jpg"
+   }
+  ]
+ },
  "pink-truck-2026": {
   "gallery": [
    {
@@ -25424,6 +27632,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "보랏빛 조명 속에서 가슴에 손을 얹은 여자와 굳은 표정의 남자.",
     "src": "assets/gallery-pink-truck-2026-3.jpg"
+   }
+  ]
+ },
+ "pinocchio-1940": {
+  "gallery": [
+   {
+    "caption": "1940년 영화 《피노키오》 스틸 — 제페토의 작업실에서 금붕어 클레오를 바라보는 피노키오",
+    "src": "assets/gallery-pinocchio-1940-1.jpg"
+   },
+   {
+    "caption": "1940년 영화 《피노키오》 스틸 — 지미니 크리켓과 마주한 피노키오",
+    "src": "assets/gallery-pinocchio-1940-2.jpg"
+   },
+   {
+    "caption": "1940년 영화 《피노키오》 스틸 — 당나귀 귀가 돋아난 피노키오",
+    "src": "assets/gallery-pinocchio-1940-3.jpg"
    }
   ]
  },
@@ -25472,6 +27696,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "술통에 앉아 있는 해적 (2023 시즌 공연 사진)",
     "src": "assets/gallery-pirate-2019-dream2-3.jpg"
+   }
+  ]
+ },
+ "pirate-2021": {
+  "gallery": [
+   {
+    "caption": "2023년 시즌 공연 사진에서 화려한 조끼를 입은 인물이 긴 코트를 입은 인물에게 단검을 겨누고 있어요.",
+    "src": "assets/gallery-pirate-2021-1.jpg"
+   },
+   {
+    "caption": "2023년 시즌 공연 사진에서 긴 치마를 입은 인물이 별빛처럼 반짝이는 무대 가운데 두 팔을 벌리고 있어요.",
+    "src": "assets/gallery-pirate-2021-2.jpg"
+   },
+   {
+    "caption": "2023년 시즌 페어컷에서 안개 낀 배경 앞에 두 인물이 가까이 마주 서 있어요.",
+    "src": "assets/gallery-pirate-2021-3.jpg"
    }
   ]
  },
@@ -25683,6 +27923,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "porgy-and-bess-1935": {
+  "gallery": [
+   {
+    "caption": "1935년 브로드웨이 초연 사진에서 무릎을 꿇은 남자가 서 있는 여자의 손을 잡고 올려다보고 있어요.",
+    "src": "assets/gallery-porgy-and-bess-1935-1.jpg"
+   },
+   {
+    "caption": "1935년 브로드웨이 초연 사진에서 사람들 사이에 앉은 남자가 한 손을 높이 들고 여자가 그에게 기대고 있어요.",
+    "src": "assets/gallery-porgy-and-bess-1935-2.jpg"
+   },
+   {
+    "caption": "1935년 브로드웨이 초연 사진에서 남자가 여자를 뒤로 젖히며 춤추듯 안고 있어요.",
+    "src": "assets/gallery-porgy-and-bess-1935-3.jpg"
+   }
+  ]
+ },
  "porgy-and-bess-2012": {
   "gallery": [
    {
@@ -25792,6 +28048,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2010년 7차 공연에서 한 청년이 빨랫줄이 걸린 지붕 곁에 앉아 환하게 웃고 있다.",
     "src": "assets/gallery-ppallae-2016-dongyang1-3.jpg"
+   }
+  ]
+ },
+ "ppallae-2023": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈빨래〉 2025년 시즌 공연 사진, 동네 무대에서 커다란 천을 펼쳐 드는 배우들이에요.",
+    "src": "assets/gallery-ppallae-2023-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈빨래〉 2025년 시즌 공연 사진, 우산을 든 이웃들이 달동네 무대 곳곳에 서 있어요.",
+    "src": "assets/gallery-ppallae-2023-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈빨래〉 2025년 시즌 공연 사진, 지붕 곁 빨랫줄 아래에서 한 남자가 웃고 있어요.",
+    "src": "assets/gallery-ppallae-2023-3.jpg"
    }
   ]
  },
@@ -25971,6 +28243,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "pride-2019": {
+  "gallery": [
+   {
+    "caption": "연극 〈프라이드〉 2019년 시즌 공연 사진, 벤치에 나란히 앉아 프라이드 퍼레이드를 바라보는 올리버·실비아·필립이에요.",
+    "src": "assets/gallery-pride-2019-1.jpg"
+   },
+   {
+    "caption": "연극 〈프라이드〉 2019년 시즌 공연 사진, 퍼레이드에서 다시 만난 필립과 올리버예요.",
+    "src": "assets/gallery-pride-2019-2.jpg"
+   },
+   {
+    "caption": "연극 〈프라이드〉 2019년 시즌 공연 사진, 책상 위에 올라서서 열변을 토하는 잡지 편집장이에요.",
+    "src": "assets/gallery-pride-2019-3.jpg"
+   }
+  ]
+ },
  "pride-2025": {
   "gallery": [
    {
@@ -26035,6 +28323,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "prince-yeonsan-1961": {
+  "gallery": [
+   {
+    "caption": "화려한 궁중 의상을 입은 여인들이 기와집 마당에서 마주 서 있고, 뒤로 신하들이 지켜보고 있어요.",
+    "src": "assets/gallery-prince-yeonsan-1961-1.jpg"
+   },
+   {
+    "caption": "용 문양의 곤룡포를 입은 연산군이 두 손을 들어 올리며 괴로워하고, 곁의 여인이 그를 붙잡고 있어요.",
+    "src": "assets/gallery-prince-yeonsan-1961-2.jpg"
+   },
+   {
+    "caption": "족두리를 쓴 여인이 궁궐 안에서 굳은 표정으로 앞을 응시하고 있어요.",
+    "src": "assets/gallery-prince-yeonsan-1961-3.jpg"
+   }
+  ]
+ },
  "princess-and-matchmaker-2018": {
   "gallery": [
    {
@@ -26048,6 +28352,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "책을 펼쳐 들고 궁합을 살피는 서도윤이에요.",
     "src": "assets/gallery-princess-and-matchmaker-2018-3.jpg"
+   }
+  ]
+ },
+ "princess-and-the-frog-2009": {
+  "gallery": [
+   {
+    "caption": "2009년 영화 《공주와 개구리》 스틸 — 밤 발코니에서 개구리 나빈을 든 티아나",
+    "src": "assets/gallery-princess-and-the-frog-2009-1.jpg"
+   },
+   {
+    "caption": "2009년 영화 《공주와 개구리》 스틸 — 숲속에서 마주한 티아나와 나빈 왕자",
+    "src": "assets/gallery-princess-and-the-frog-2009-2.jpg"
+   },
+   {
+    "caption": "2009년 영화 《공주와 개구리》 스틸 — 달빛 늪가에서 개구리를 들어 올리는 티아나",
+    "src": "assets/gallery-princess-and-the-frog-2009-3.jpg"
    }
   ]
  },
@@ -26531,6 +28851,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "rach-hest-2023": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈라흐 헤스트〉 2023년 시즌 공연 사진, 무대에서 손을 맞잡은 남녀와 뒤편의 또 다른 커플이에요.",
+    "src": "assets/gallery-rach-hest-2023-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈라흐 헤스트〉 2023년 시즌 공연 사진, 달빛 같은 조명 아래 나란히 앉은 두 인물이에요.",
+    "src": "assets/gallery-rach-hest-2023-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈라흐 헤스트〉 2023년 시즌 공연 사진, 아치형 동굴 같은 무대 위에 선 배우들이에요.",
+    "src": "assets/gallery-rach-hest-2023-3.jpg"
+   }
+  ]
+ },
  "rach-hest-2025-yes24": {
   "gallery": [
    {
@@ -27001,6 +29337,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "red-book-2018": {
+  "gallery": [
+   {
+    "caption": "2023년 공연 장면",
+    "src": "assets/gallery-red-book-2018-1.jpg"
+   },
+   {
+    "caption": "2023년 공연 장면",
+    "src": "assets/gallery-red-book-2018-2.jpg"
+   },
+   {
+    "caption": "2023년 공연 장면",
+    "src": "assets/gallery-red-book-2018-3.jpg"
+   }
+  ]
+ },
+ "red-book-2021": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈레드북〉 2021년 시즌 공연 사진, 법정 장면에서 의자에 앉은 안나와 뒤편의 판사예요.",
+    "src": "assets/gallery-red-book-2021-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈레드북〉 2021년 시즌 공연 사진, 아치형 문 앞에 앉은 안나예요.",
+    "src": "assets/gallery-red-book-2021-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈레드북〉 2023년 시즌 공연 사진, 빅토리아 시대 거리 무대 위 배우들이에요.",
+    "src": "assets/gallery-red-book-2021-3.jpg"
+   }
+  ]
+ },
  "red-book-2025": {
   "gallery": [
    {
@@ -27046,6 +29414,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "꽃무늬 벽지를 배경으로 에릭이 맞은편 인물을 굳은 표정으로 바라보는 장면이에요.",
     "src": "assets/gallery-red-leaves-2025-3.jpg"
+   }
+  ]
+ },
+ "redhead-1959": {
+  "gallery": [
+   {
+    "caption": "1959년 브로드웨이 초연 사진에서 검은 옷을 입은 무용수들이 가운데 선 주인공을 둘러싸고 손짓하고 있어요.",
+    "src": "assets/gallery-redhead-1959-1.jpg"
+   },
+   {
+    "caption": "1959년 브로드웨이 초연 사진에서 모자를 쓴 주인공이 지팡이를 짚고 홀로 춤추고 있어요.",
+    "src": "assets/gallery-redhead-1959-2.jpg"
+   },
+   {
+    "caption": "1959년 브로드웨이 초연 사진에서 황금빛 드레스를 입은 여주인공이 바닥에 앉고 턱시도를 입은 남자가 무릎을 꿇고 마주 보고 있어요.",
+    "src": "assets/gallery-redhead-1959-3.jpg"
    }
   ]
  },
@@ -27321,6 +29705,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "road-to-the-racetrack-1991": {
+  "gallery": [
+   {
+    "caption": "1991년 영화 《경마장 가는 길》 — 길가에 쪼그려 앉아 이야기하는 R과 J",
+    "src": "assets/gallery-road-to-the-racetrack-1991-1.jpg"
+   },
+   {
+    "caption": "1991년 영화 《경마장 가는 길》 — 호수가 보이는 언덕에서 끌어안고 선 R과 J",
+    "src": "assets/gallery-road-to-the-racetrack-1991-2.jpg"
+   },
+   {
+    "caption": "1991년 영화 《경마장 가는 길》 — 가게 앞에서 마주 서서 이야기하는 R과 J",
+    "src": "assets/gallery-road-to-the-racetrack-1991-3.jpg"
+   }
+  ]
+ },
  "roberta-1935": {
   "gallery": [
    {
@@ -27433,6 +29833,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "rocky-1976": {
+  "gallery": [
+   {
+    "caption": "록키가 경기 전 라커룸에서 굳은 표정으로 앞을 바라보고 있어요.",
+    "src": "assets/gallery-rocky-1976-1.jpg"
+   },
+   {
+    "caption": "록키와 아폴로 크리드가 링 위에서 주먹을 맞대며 맞붙고 있어요.",
+    "src": "assets/gallery-rocky-1976-2.jpg"
+   },
+   {
+    "caption": "록키가 링 위에서 아폴로 크리드를 마주 보고 자세를 잡고 있어요.",
+    "src": "assets/gallery-rocky-1976-3.jpg"
+   }
+  ]
+ },
+ "rocky-horror-show-2001": {
+  "gallery": [
+   {
+    "caption": "2022년 해외 공연 사진에서 프랑크 엔 퍼터가 보라색 조명 아래 두 팔을 펼치고 서 있어요.",
+    "src": "assets/gallery-rocky-horror-show-2001-1.jpg"
+   },
+   {
+    "caption": "2024년 런던 공연 사진에서 출연진들이 무대 중앙에 모여 포즈를 취하고 있어요.",
+    "src": "assets/gallery-rocky-horror-show-2001-2.jpg"
+   },
+   {
+    "caption": "50주년 호주 투어 공연 사진에서 출연진 전원이 필름 모양 무대 틀 안에서 춤추고 있어요.",
+    "src": "assets/gallery-rocky-horror-show-2001-3.jpg"
+   }
+  ]
+ },
  "rocky-horror-show-2019": {
   "gallery": [
    {
@@ -27494,6 +29926,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "진실의 입 앞에서 서로를 바라보는 앤과 조.",
     "src": "assets/gallery-roman-holiday-1953-3.jpg"
+   }
+  ]
+ },
+ "romance-papa-1960": {
+  "gallery": [
+   {
+    "caption": "모자를 쓴 아버지와 교복 차림의 아들이 마루에 앉아 마주 보고 있어요.",
+    "src": "assets/gallery-romance-papa-1960-1.jpg"
+   },
+   {
+    "caption": "모자를 쓴 아버지 곁에서 아들이 몸을 기울여 이야기를 듣고 있어요.",
+    "src": "assets/gallery-romance-papa-1960-2.jpg"
+   },
+   {
+    "caption": "병풍이 놓인 방에 가족이 둘러앉아 함께 식사하고 있어요.",
+    "src": "assets/gallery-romance-papa-1960-3.jpg"
    }
   ]
  },
@@ -27936,6 +30384,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "salieri-2014": {
+  "gallery": [
+   {
+    "caption": "2016 시즌 무대에서 살리에르가 화려한 궁정 사람들 사이에서 두 팔을 벌리고 있어요.",
+    "src": "assets/gallery-salieri-2014-1.jpg"
+   },
+   {
+    "caption": "2016 시즌 공연에서 흰 의상의 인물이 피아노 뒤에서 두 손을 들어 올리고 있어요.",
+    "src": "assets/gallery-salieri-2014-2.jpg"
+   },
+   {
+    "caption": "2016 시즌 무대에서 푸른 드레스의 인물이 어둠 속에서 노래하고 있어요.",
+    "src": "assets/gallery-salieri-2014-3.jpg"
+   }
+  ]
+ },
  "salieri-2024": {
   "gallery": [
    {
@@ -27952,6 +30416,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "saljjagi-opseoye-1966": {
+  "gallery": [
+   {
+    "caption": "2013년 공연 장면 — 제주 기생들의 앙상블 장면",
+    "src": "assets/gallery-saljjagi-opseoye-1966-1.jpg"
+   },
+   {
+    "caption": "2013년 공연 장면 — 배비장 역 홍광호",
+    "src": "assets/gallery-saljjagi-opseoye-1966-2.jpg"
+   },
+   {
+    "caption": "2013년 공연 장면 — 애랑 역 김선영과 원종환의 프레스콜 하이라이트 장면",
+    "src": "assets/gallery-saljjagi-opseoye-1966-3.jpg"
+   }
+  ]
+ },
  "salome-2024": {
   "gallery": [
    {
@@ -27965,6 +30445,38 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2024년 대학로예술극장 대극장 공연 — 요한의 머리를 안고 주저앉은 살로메",
     "src": "assets/gallery-salome-2024-3.jpg"
+   }
+  ]
+ },
+ "saludos-amigos-1942": {
+  "gallery": [
+   {
+    "caption": "1942년 영화 스틸에서 도널드 덕과 호세 카리오카가 탁자에 앉아 잔을 들어 건배하고 있어요.",
+    "src": "assets/gallery-saludos-amigos-1942-1.jpg"
+   },
+   {
+    "caption": "1942년 영화 스틸에서 탐험가 모자를 쓴 도널드 덕이 하늘을 배경으로 앞을 바라보고 있어요.",
+    "src": "assets/gallery-saludos-amigos-1942-2.jpg"
+   },
+   {
+    "caption": "1942년 영화 스틸에서 도널드 덕과 호세 카리오카가 물결무늬 보도 위에서 춤추듯 움직이고 있어요.",
+    "src": "assets/gallery-saludos-amigos-1942-3.jpg"
+   }
+  ]
+ },
+ "samaritan-girl-2004": {
+  "gallery": [
+   {
+    "caption": "영화 스틸에서 교복을 입은 두 여학생이 타일 벽 앞에서 마주 보고 있어요.",
+    "src": "assets/gallery-samaritan-girl-2004-1.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 여학생을 업은 남자가 놀란 표정으로 앞을 바라보고 있어요.",
+    "src": "assets/gallery-samaritan-girl-2004-2.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 차 옆에 쪼그려 앉은 남자가 손으로 얼굴을 감싸고 있어요.",
+    "src": "assets/gallery-samaritan-girl-2004-3.jpg"
    }
   ]
  },
@@ -28240,6 +30752,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "scattered-night-2021": {
+  "gallery": [
+   {
+    "caption": "어두운 방에서 수민이 오빠 곁에 앉아 어딘가를 바라보는 장면이에요.",
+    "src": "assets/gallery-scattered-night-2021-1.jpg"
+   },
+   {
+    "caption": "수민이 책장 앞 방에서 가족들과 둘러앉아 이야기를 듣는 장면이에요.",
+    "src": "assets/gallery-scattered-night-2021-2.jpg"
+   },
+   {
+    "caption": "엄마와 수민이 식탁을 사이에 두고 마주 앉아 있는 장면이에요.",
+    "src": "assets/gallery-scattered-night-2021-3.jpg"
+   }
+  ]
+ },
  "schindlers-list-1993": {
   "gallery": [
    {
@@ -28269,6 +30797,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "듀이가 마이크 앞에서 기타를 연주하고 양옆에서 학생들이 기타와 베이스를 연주하는 장면",
     "src": "assets/gallery-school-of-rock-2019-3.jpg"
+   }
+  ]
+ },
+ "schumann-2026": {
+  "gallery": [
+   {
+    "caption": "서재 같은 거실 무대에서 붉은 드레스의 여자와 긴 코트의 남자가 떨어져 마주 서 있어요.",
+    "src": "assets/gallery-schumann-2026-1.jpg"
+   },
+   {
+    "caption": "책장이 있는 방에서 멜빵을 찬 인물이 두 손을 모으고 서 있어요.",
+    "src": "assets/gallery-schumann-2026-2.jpg"
+   },
+   {
+    "caption": "책상에 앉아 악보를 보는 청년 옆에서 남자가 손을 뻗어 가리키고 있어요.",
+    "src": "assets/gallery-schumann-2026-3.jpg"
    }
   ]
  },
@@ -28843,6 +31387,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "seoul-ui-byeol-2025": {
+  "gallery": [
+   {
+    "caption": "평상 옆에서 남자와 여자가 마주 서 있고, 여자가 남자의 얼굴 쪽으로 손을 올리고 있어요.",
+    "src": "assets/gallery-seoul-ui-byeol-2025-1.jpg"
+   },
+   {
+    "caption": "가죽 재킷을 입은 청년이 서 있고, 나이 든 남자가 평상에 앉아 있어요.",
+    "src": "assets/gallery-seoul-ui-byeol-2025-2.jpg"
+   },
+   {
+    "caption": "초록 원피스를 입은 여자가 머리를 만지며 웃고, 조끼 차림의 남자가 손을 뻗고 있어요.",
+    "src": "assets/gallery-seoul-ui-byeol-2025-3.jpg"
+   }
+  ]
+ },
  "seoul-vibe-2022": {
   "gallery": [
    {
@@ -29070,6 +31630,38 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "정장 차림의 남자가 앞을 가리키고 다른 인물들이 지켜보는 장면이에요.",
     "src": "assets/gallery-shear-madness-3.jpg"
+   }
+  ]
+ },
+ "shear-madness-2015": {
+  "gallery": [
+   {
+    "caption": "쉬어매드니스 공연 사진 (2013 시즌)",
+    "src": "assets/gallery-shear-madness-2015-1.jpg"
+   },
+   {
+    "caption": "쉬어매드니스 공연 사진 (시즌 미상)",
+    "src": "assets/gallery-shear-madness-2015-2.jpg"
+   },
+   {
+    "caption": "쉬어매드니스 공연 사진 (시즌 미상)",
+    "src": "assets/gallery-shear-madness-2015-3.jpg"
+   }
+  ]
+ },
+ "shear-madness-2024": {
+  "gallery": [
+   {
+    "caption": "2026년 공연 사진에서 미용실 세트의 노란 문 앞에 네 인물이 서서 한쪽을 가리키고 있어요.",
+    "src": "assets/gallery-shear-madness-2024-1.jpg"
+   },
+   {
+    "caption": "2026년 공연 사진에서 미용실 의자에 앉은 여자와 노란 문 앞의 두 인물이 보여요.",
+    "src": "assets/gallery-shear-madness-2024-2.jpg"
+   },
+   {
+    "caption": "2025년 공연 사진에서 미용실 세트 안에 세 인물이 서서 서로를 바라보고 있어요.",
+    "src": "assets/gallery-shear-madness-2024-3.jpg"
    }
   ]
  },
@@ -29337,6 +31929,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "1997년 브로드웨이 공연 장면",
     "src": "assets/gallery-side-show-1997-3.jpg"
+   }
+  ]
+ },
+ "sidereus-2019": {
+  "gallery": [
+   {
+    "caption": "별빛이 쏟아지는 돔형 무대 위에서 배우들이 각자 자리에 서 있어요.",
+    "src": "assets/gallery-sidereus-2019-1.jpg"
+   },
+   {
+    "caption": "커다란 지구본 영상이 뜬 무대에서 배우들이 망원경 곁에 모여 있어요.",
+    "src": "assets/gallery-sidereus-2019-2.jpg"
+   },
+   {
+    "caption": "세 배우가 나란히 서서 손짓하며 이야기를 나누고 있어요.",
+    "src": "assets/gallery-sidereus-2019-3.jpg"
    }
   ]
  },
@@ -29970,6 +32578,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "snow-white-dwarf-2001": {
+  "gallery": [
+   {
+    "caption": "2017년 공연 장면",
+    "src": "assets/gallery-snow-white-dwarf-2001-1.jpg"
+   },
+   {
+    "caption": "2011년 10주년 공연 장면",
+    "src": "assets/gallery-snow-white-dwarf-2001-2.jpg"
+   },
+   {
+    "caption": "2009년 공연 장면",
+    "src": "assets/gallery-snow-white-dwarf-2001-3.jpg"
+   }
+  ]
+ },
  "snow-white-dwarf-2014": {
   "gallery": [
    {
@@ -30143,6 +32767,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2017년 트라이아웃 시즌 공연 장면 — 악보를 든 J",
     "src": "assets/gallery-sonata-of-flame-2017-3.jpg"
+   }
+  ]
+ },
+ "sonata-of-flame-2020": {
+  "gallery": [
+   {
+    "caption": "붉은 조명 아래 한 인물이 악보를 들고 서 있고 다른 인물이 의자에 앉아 바라보고 있어요.",
+    "src": "assets/gallery-sonata-of-flame-2020-1.jpg"
+   },
+   {
+    "caption": "푸른 조명이 쏟아지는 무대 가운데 한 인물이 서 있고 양쪽에서 피아노와 책상이 보여요.",
+    "src": "assets/gallery-sonata-of-flame-2020-2.jpg"
+   },
+   {
+    "caption": "어두운 조명 아래 두 인물의 얼굴이 가까이 마주 보이며 긴장감이 느껴져요.",
+    "src": "assets/gallery-sonata-of-flame-2020-3.jpg"
    }
   ]
  },
@@ -30414,6 +33054,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "spamalot-2010": {
+  "gallery": [
+   {
+    "caption": "2013년 공연 장면",
+    "src": "assets/gallery-spamalot-2010-1.jpg"
+   },
+   {
+    "caption": "2013년 공연 장면",
+    "src": "assets/gallery-spamalot-2010-2.jpg"
+   },
+   {
+    "caption": "2013년 공연 장면",
+    "src": "assets/gallery-spamalot-2010-3.jpg"
+   }
+  ]
+ },
  "spamalot-2013": {
   "gallery": [
    {
@@ -30619,6 +33275,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2021년 시즌 무대에서 교탁 앞 학생과 교사가 마주 선 장면이에요.",
     "src": "assets/gallery-spring-awakening-2011-doosan-3.jpg"
+   }
+  ]
+ },
+ "spring-awakening-2021": {
+  "gallery": [
+   {
+    "caption": "붉은 조명 아래 교실에서 학생들이 의자를 붙잡고 격렬하게 움직이는 장면이에요.",
+    "src": "assets/gallery-spring-awakening-2021-1.jpg"
+   },
+   {
+    "caption": "푸른 조명 아래 학생들이 의자에 앉고 몸을 기울이며 춤추는 장면이에요.",
+    "src": "assets/gallery-spring-awakening-2021-2.jpg"
+   },
+   {
+    "caption": "어두운 교실 한가운데 선생님과 학생이 마주 앉고 다른 학생들이 바닥에 둘러앉은 장면이에요.",
+    "src": "assets/gallery-spring-awakening-2021-3.jpg"
    }
   ]
  },
@@ -31310,6 +33982,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "swag-age-2019": {
+  "gallery": [
+   {
+    "caption": "2023 시즌 무대에서 배우들이 흰 천을 던지며 신명 나는 군무를 펼치고 있어요.",
+    "src": "assets/gallery-swag-age-2019-1.jpg"
+   },
+   {
+    "caption": "2023 시즌 공연에서 부채를 활짝 편 인물이 무대 한가운데서 크게 외치고 있어요.",
+    "src": "assets/gallery-swag-age-2019-2.jpg"
+   },
+   {
+    "caption": "2019년 초연 무대에서 배우들이 부채를 들고 층층이 서서 한 장면을 이루고 있어요.",
+    "src": "assets/gallery-swag-age-2019-3.jpg"
+   }
+  ]
+ },
  "swag-age-2025": {
   "gallery": [
    {
@@ -31458,6 +34146,22 @@ window.SCENEUP_SHOW_INFO = {
   "ticketPickup": "현장수령만 가능",
   "venueAddress": "서울특별시 구로구 경인로 662 (신도림동, 디큐브시티) 디큐브 링크아트센터"
  },
+ "sweeney-todd-1979": {
+  "gallery": [
+   {
+    "caption": "1979년 브로드웨이 초연 사진에서 러빗 부인과 스위니 토드가 나란히 서서 노래하고 있어요.",
+    "src": "assets/gallery-sweeney-todd-1979-1.jpg"
+   },
+   {
+    "caption": "1979년 브로드웨이 초연 사진에서 선원 차림의 안소니가 두 사람 사이에서 노래하고 있어요.",
+    "src": "assets/gallery-sweeney-todd-1979-2.jpg"
+   },
+   {
+    "caption": "1979년 브로드웨이 초연 사진에서 러빗 부인이 의자에 앉은 남자의 뒤에 서 있어요.",
+    "src": "assets/gallery-sweeney-todd-1979-3.jpg"
+   }
+  ]
+ },
  "sweeney-todd-2007": {
   "gallery": [
    {
@@ -31471,6 +34175,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2022년 공연 장면",
     "src": "assets/gallery-sweeney-todd-2007-3.jpg"
+   }
+  ]
+ },
+ "sweeney-todd-2016": {
+  "gallery": [
+   {
+    "caption": "2016년 한국 공연 사진에서 출연진 여럿이 3층으로 나뉜 무대 곳곳에 서 있어요.",
+    "src": "assets/gallery-sweeney-todd-2016-1.jpg"
+   },
+   {
+    "caption": "2016년 한국 공연 사진에서 긴 코트를 입은 스위니 토드가 어두운 무대 가운데서 손을 뻗고 있어요.",
+    "src": "assets/gallery-sweeney-todd-2016-2.jpg"
+   },
+   {
+    "caption": "2016년 한국 공연 사진에서 붉은 드레스를 입은 여자가 쟁반을 들고 계단 옆에서 노래하고 있어요.",
+    "src": "assets/gallery-sweeney-todd-2016-3.jpg"
    }
   ]
  },
@@ -31825,6 +34545,22 @@ window.SCENEUP_SHOW_INFO = {
   "ticketOpen": "4차 티켓 오픈 12월 11일(금) 오후 2시 완료, 대상 공연 기간 2027년 1월 5일~1월 24일 (NOL 티켓·멜론티켓)",
   "ticketPickup": "현장수령만 가능 (매표소 건물 7층)",
   "venueAddress": "서울시 강남구 논현로163길 33 광림사회봉사관 7F BBCH홀"
+ },
+ "tale-of-two-cities-2012": {
+  "gallery": [
+   {
+    "caption": "2026년 시즌 공연 장면 — 어둠 속에서 노래하는 여인",
+    "src": "assets/gallery-tale-of-two-cities-2012-1.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연 장면 — 마주 선 남녀와 파리의 거리 세트",
+    "src": "assets/gallery-tale-of-two-cities-2012-2.jpg"
+   },
+   {
+    "caption": "2026년 시즌 공연 장면 — 술병을 든 시드니 칼튼",
+    "src": "assets/gallery-tale-of-two-cities-2012-3.jpg"
+   }
+  ]
  },
  "tale-two-sisters-2003": {
   "gallery": [
@@ -32354,6 +35090,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "the-black-cauldron-1985": {
+  "gallery": [
+   {
+    "caption": "1985년 영화 스틸에서 타란과 거기가 어두운 동굴에서 놀란 표정으로 물러서고 있어요.",
+    "src": "assets/gallery-the-black-cauldron-1985-1.jpg"
+   },
+   {
+    "caption": "1985년 영화 스틸에서 타란이 빛나는 솥 앞에 무릎 꿇고 헨 웬을 바라보고 있어요.",
+    "src": "assets/gallery-the-black-cauldron-1985-2.jpg"
+   },
+   {
+    "caption": "1985년 영화 스틸에서 아일론위가 검을 든 타란의 손을 잡고 돌벽 앞에 서 있어요.",
+    "src": "assets/gallery-the-black-cauldron-1985-3.jpg"
+   }
+  ]
+ },
  "the-boy-friend-1954": {
   "gallery": [
    {
@@ -32563,6 +35315,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "the-coast-guard-2002": {
+  "gallery": [
+   {
+    "caption": "영화 스틸에서 얼굴에 위장 크림을 바른 해병대원이 놀란 표정으로 옆 사람을 바라보고 있어요.",
+    "src": "assets/gallery-the-coast-guard-2002-1.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 진흙투성이 해병대원이 바닷가에서 두 팔을 들고 소리치고 있어요.",
+    "src": "assets/gallery-the-coast-guard-2002-2.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 밤 해안에서 해병대원 여럿이 소총을 겨눈 채 경계하고 있어요.",
+    "src": "assets/gallery-the-coast-guard-2002-3.jpg"
+   }
+  ]
+ },
  "the-color-purple-2023": {
   "gallery": [
    {
@@ -32608,6 +35376,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "무너진 건물 잔해 위에 선 배트맨이에요.",
     "src": "assets/gallery-the-dark-knight-2008-3.jpg"
+   }
+  ]
+ },
+ "the-day-he-arrives-2011": {
+  "gallery": [
+   {
+    "caption": "영화 스틸에서 술병이 놓인 바 테이블 앞에 남녀가 나란히 앉아 웃고 있어요.",
+    "src": "assets/gallery-the-day-he-arrives-2011-1.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 밤거리에서 세 사람이 마주 보며 이야기를 나누고 있어요.",
+    "src": "assets/gallery-the-day-he-arrives-2011-2.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 네 사람이 술과 음식이 놓인 상을 둘러싸고 앉아 있어요.",
+    "src": "assets/gallery-the-day-he-arrives-2011-3.jpg"
    }
   ]
  },
@@ -32803,6 +35587,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "the-dream-songs-2023": {
+  "gallery": [
+   {
+    "caption": "세미와 하은이 캠코더 화면을 함께 들여다보는 장면이에요.",
+    "src": "assets/gallery-the-dream-songs-2023-1.jpg"
+   },
+   {
+    "caption": "교실 창가에 앉은 학생이 책을 펼친 채 창밖을 바라보는 장면이에요.",
+    "src": "assets/gallery-the-dream-songs-2023-2.jpg"
+   },
+   {
+    "caption": "하얀 꽃밭 너머에서 두 학생이 서로를 향해 손짓하는 장면이에요.",
+    "src": "assets/gallery-the-dream-songs-2023-3.jpg"
+   }
+  ]
+ },
  "the-dresser-2025": {
   "gallery": [
    {
@@ -32931,6 +35731,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "the-fiction-2021": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈더 픽션〉 2021년 시즌 공연 사진, 수배 전단과 액자가 걸린 집필 공간에 선 두 사람이에요.",
+    "src": "assets/gallery-the-fiction-2021-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈더 픽션〉 2021년 시즌 공연 사진, 타자기 앞에서 두 손을 모으고 생각에 잠긴 인물이에요.",
+    "src": "assets/gallery-the-fiction-2021-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈더 픽션〉 2021년 시즌 공연 사진, 원고가 쌓인 책상을 사이에 두고 마주한 두 사람이에요.",
+    "src": "assets/gallery-the-fiction-2021-3.jpg"
+   }
+  ]
+ },
  "the-fiction-2023": {
   "gallery": [
    {
@@ -33027,6 +35843,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "the-fox-and-the-hound-1981": {
+  "gallery": [
+   {
+    "caption": "1981년 영화 《여우와 사냥개》 스틸 — 통나무 앞에서 마주 앉은 어린 토드와 코퍼",
+    "src": "assets/gallery-the-fox-and-the-hound-1981-1.jpg"
+   },
+   {
+    "caption": "1981년 영화 《여우와 사냥개》 스틸 — 숲에서 서로를 바라보는 토드와 코퍼",
+    "src": "assets/gallery-the-fox-and-the-hound-1981-2.jpg"
+   },
+   {
+    "caption": "1981년 영화 《여우와 사냥개》 스틸 — 연못에서 물장난치는 토드와 코퍼",
+    "src": "assets/gallery-the-fox-and-the-hound-1981-3.jpg"
+   }
+  ]
+ },
+ "the-generals-mustache-1968": {
+  "gallery": [
+   {
+    "caption": "술병이 놓인 탁자 앞에서 두 남자가 마주 앉아 있어요.",
+    "src": "assets/gallery-the-generals-mustache-1968-1.jpg"
+   },
+   {
+    "caption": "침대 곁에 앉은 여인이 머리를 넘기며 뒤에 있는 남자를 돌아보고 있어요.",
+    "src": "assets/gallery-the-generals-mustache-1968-2.jpg"
+   },
+   {
+    "caption": "여인이 누워 있는 남자의 곁에 앉아 그를 내려다보고 있어요.",
+    "src": "assets/gallery-the-generals-mustache-1968-3.jpg"
+   }
+  ]
+ },
  "the-godfather-1972": {
   "gallery": [
    {
@@ -33040,6 +35888,38 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "마이클 곁에 선 돈 비토 콜레오네",
     "src": "assets/gallery-the-godfather-1972-3.jpg"
+   }
+  ]
+ },
+ "the-good-dinosaur-2015": {
+  "gallery": [
+   {
+    "caption": "2015년 영화 《굿 다이노》 스틸 — 반딧불이 빛나는 밤 스팟과 마주한 알로",
+    "src": "assets/gallery-the-good-dinosaur-2015-1.jpg"
+   },
+   {
+    "caption": "2015년 영화 《굿 다이노》 스틸 — 설산을 바라보며 절벽에 선 알로와 스팟",
+    "src": "assets/gallery-the-good-dinosaur-2015-2.jpg"
+   },
+   {
+    "caption": "2015년 영화 《굿 다이노》 스틸 — 황금빛 들판에서 알로 등에 올라탄 스팟",
+    "src": "assets/gallery-the-good-dinosaur-2015-3.jpg"
+   }
+  ]
+ },
+ "the-great-mouse-detective-1986": {
+  "gallery": [
+   {
+    "caption": "1986년 영화 스틸에서 바질이 올리비아와 그녀의 아버지 앞에서 파이프를 들고 이야기하고 있어요.",
+    "src": "assets/gallery-the-great-mouse-detective-1986-1.jpg"
+   },
+   {
+    "caption": "1986년 영화 스틸에서 바질이 올리비아를 안은 채 기계 장치의 파이프를 붙잡고 있어요.",
+    "src": "assets/gallery-the-great-mouse-detective-1986-2.jpg"
+   },
+   {
+    "caption": "1986년 영화 스틸에서 올리비아와 바질이 어두운 통로에서 큰 쥐와 마주 보고 있어요.",
+    "src": "assets/gallery-the-great-mouse-detective-1986-3.jpg"
    }
   ]
  },
@@ -33395,6 +36275,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "the-last-kiss-2017": {
+  "gallery": [
+   {
+    "caption": "붉은 띠를 두른 인물이 양팔을 벌리고 무대 가운데 서 있어요.",
+    "src": "assets/gallery-the-last-kiss-2017-1.jpg"
+   },
+   {
+    "caption": "분홍 드레스와 모자를 쓴 여자가 남자의 가슴에 손을 얹고 마주 서 있어요.",
+    "src": "assets/gallery-the-last-kiss-2017-2.jpg"
+   },
+   {
+    "caption": "넘버 뮤직비디오 스틸에서 눈 내리는 숲을 배경으로 검은 코트를 입은 여자가 뒤돌아보고 있어요.",
+    "src": "assets/gallery-the-last-kiss-2017-3.jpg"
+   }
+  ]
+ },
  "the-last-man-2026": {
   "gallery": [
    {
@@ -33715,6 +36611,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "the-net-2016": {
+  "gallery": [
+   {
+    "caption": "영화 스틸에서 수염 난 어부와 젊은 남자가 어두운 곳에서 가까이 붙어 있어요.",
+    "src": "assets/gallery-the-net-2016-1.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 어두운 조사실 탁자를 사이에 두고 두 남자가 마주 앉아 있어요.",
+    "src": "assets/gallery-the-net-2016-2.jpg"
+   },
+   {
+    "caption": "영화 스틸에서 바다를 배경으로 어부가 두 팔을 벌리고 외치고 있어요.",
+    "src": "assets/gallery-the-net-2016-3.jpg"
+   }
+  ]
+ },
  "the-notebook-2004": {
   "gallery": [
    {
@@ -33952,6 +36864,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "산장 앞에 나란히 선 가족",
     "src": "assets/gallery-the-quiet-family-1998-3.jpg"
+   }
+  ]
+ },
+ "the-rescuers-down-under-1990": {
+  "gallery": [
+   {
+    "caption": "영화 스틸",
+    "src": "assets/gallery-the-rescuers-down-under-1990-1.jpg"
+   },
+   {
+    "caption": "영화 스틸",
+    "src": "assets/gallery-the-rescuers-down-under-1990-2.jpg"
+   },
+   {
+    "caption": "영화 스틸",
+    "src": "assets/gallery-the-rescuers-down-under-1990-3.jpg"
    }
   ]
  },
@@ -34307,6 +37235,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "the-uprising-1999": {
+  "gallery": [
+   {
+    "caption": "말에 오른 이재수와 그를 따르는 반군 무리",
+    "src": "assets/gallery-the-uprising-1999-1.jpg"
+   },
+   {
+    "caption": "실내에서 마주 앉아 이야기를 나누는 두 사람",
+    "src": "assets/gallery-the-uprising-1999-2.jpg"
+   },
+   {
+    "caption": "밤에 서로의 얼굴을 마주한 이재수와 일숙화",
+    "src": "assets/gallery-the-uprising-1999-3.jpg"
+   }
+  ]
+ },
  "the-villainess-2017": {
   "gallery": [
    {
@@ -34368,6 +37312,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "할머니와 상우가 초가집 앞에서 어깨를 감싸고 환하게 웃고 있어요.",
     "src": "assets/gallery-the-way-home-2002-3.jpg"
+   }
+  ]
+ },
+ "the-widow-1955": {
+  "gallery": [
+   {
+    "caption": "딸 주를 바라보며 환하게 웃는 신자의 모습이에요.",
+    "src": "assets/gallery-the-widow-1955-1.jpg"
+   },
+   {
+    "caption": "이불 속에 누운 남자의 곁에 앉아 있는 신자의 모습이에요.",
+    "src": "assets/gallery-the-widow-1955-2.jpg"
+   },
+   {
+    "caption": "담배를 든 여자와 마주 앉은 여자가 긴장한 표정으로 서로를 바라보고 있어요.",
+    "src": "assets/gallery-the-widow-1955-3.jpg"
    }
   ]
  },
@@ -34659,6 +37619,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "three-musketeers-2009": {
+  "gallery": [
+   {
+    "caption": "2023년 시즌 공연 장면 — 검을 든 네 총사",
+    "src": "assets/gallery-three-musketeers-2009-1.jpg"
+   },
+   {
+    "caption": "2023년 시즌 공연 장면 — 푸른 십자 문양 의상의 총사들",
+    "src": "assets/gallery-three-musketeers-2009-2.jpg"
+   },
+   {
+    "caption": "2022년 시즌 공연 장면 — 잔을 들어 올리며 환호하는 앙상블",
+    "src": "assets/gallery-three-musketeers-2009-3.jpg"
+   }
+  ]
+ },
  "three-musketeers-2014": {
   "gallery": [
    {
@@ -34768,6 +37744,38 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2021 시즌, 두 남자가 가까이 앉아 진지하게 이야기를 나누는 장면이에요.",
     "src": "assets/gallery-thrill-me-2014-uniplex2-3.jpg"
+   }
+  ]
+ },
+ "thrill-me-2021": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈쓰릴 미〉 2021년 시즌 공연 사진, 정장을 입고 서로를 붙잡은 채 마주 보는 두 인물이에요.",
+    "src": "assets/gallery-thrill-me-2021-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈쓰릴 미〉 2021년 시즌 공연 사진, 무릎을 맞대고 앉아 이야기하는 두 인물이에요.",
+    "src": "assets/gallery-thrill-me-2021-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈쓰릴 미〉 2022년 시즌 공연 사진, 나무 벽 앞에서 상대의 옷깃을 잡은 두 인물이에요.",
+    "src": "assets/gallery-thrill-me-2021-3.jpg"
+   }
+  ]
+ },
+ "thrill-me-2022": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈쓰릴 미〉 2022년 시즌 공연 사진, 계단에 마주 앉아 서로를 응시하는 네이슨과 리차드예요.",
+    "src": "assets/gallery-thrill-me-2022-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈쓰릴 미〉 2022년 시즌 공연 사진, 푸른 조명 아래 책을 건네며 마주한 두 사람이에요.",
+    "src": "assets/gallery-thrill-me-2022-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈쓰릴 미〉 2022년 시즌 공연 사진, 옷깃을 잡고 코앞에서 대치하는 네이슨과 리차드예요.",
+    "src": "assets/gallery-thrill-me-2022-3.jpg"
    }
   ]
  },
@@ -34963,6 +37971,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "toc-toc-2019": {
+  "gallery": [
+   {
+    "caption": "소파에 나란히 앉은 세 사람이 웃으며 이야기를 나누고 있어요.",
+    "src": "assets/gallery-toc-toc-2019-1.jpg"
+   },
+   {
+    "caption": "거실 세트에 모인 여섯 사람 가운데 두 사람이 팔을 들어 올리고 있어요.",
+    "src": "assets/gallery-toc-toc-2019-2.jpg"
+   },
+   {
+    "caption": "탁자를 둘러싼 사람들 곁에서 흰 정장을 입은 여성이 서서 바라보고 있어요.",
+    "src": "assets/gallery-toc-toc-2019-3.jpg"
+   }
+  ]
+ },
  "toc-toc-2024": {
   "gallery": [
    {
@@ -35155,6 +38179,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "trace-u-2016": {
+  "gallery": [
+   {
+    "caption": "2013년 시즌 공연 사진에서 기타 케이스를 앞에 두고 두 인물이 무대에 서고 앉아 있어요.",
+    "src": "assets/gallery-trace-u-2016-1.jpg"
+   },
+   {
+    "caption": "2021년 시즌 공연 사진에서 보랏빛 조명 아래 한 인물이 마이크 앞에 서 있어요.",
+    "src": "assets/gallery-trace-u-2016-2.jpg"
+   },
+   {
+    "caption": "2021년 시즌 공연 사진에서 기타를 든 인물과 다른 인물이 가까이 마주 서 있어요.",
+    "src": "assets/gallery-trace-u-2016-3.jpg"
+   }
+  ]
+ },
+ "trace-u-2023": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈트레이스 유〉 2023년 시즌 공연 사진, 마이크를 잡고 노래하는 본하예요.",
+    "src": "assets/gallery-trace-u-2023-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈트레이스 유〉 2023년 시즌 공연 사진, 기타를 메고 노래하는 우빈이에요.",
+    "src": "assets/gallery-trace-u-2023-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈트레이스 유〉 2013년 시즌 공연 사진, 기타 케이스 곁에 앉은 우빈과 서 있는 본하예요.",
+    "src": "assets/gallery-trace-u-2023-3.jpg"
+   }
+  ]
+ },
  "trace-u-2025": {
   "gallery": [
    {
@@ -35216,6 +38272,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2025년 시즌 공연에서 가족이 한자리에 모인 장면이에요.",
     "src": "assets/gallery-treasure-hunt-2024-3.jpg"
+   }
+  ]
+ },
+ "treasure-planet-2002": {
+  "gallery": [
+   {
+    "caption": "2002년 영화 《보물성》 스틸 — 우주선에서 실버와 함께 있는 짐 호킨스",
+    "src": "assets/gallery-treasure-planet-2002-1.jpg"
+   },
+   {
+    "caption": "2002년 영화 《보물성》 스틸 — 솔라 서퍼를 타는 짐 호킨스",
+    "src": "assets/gallery-treasure-planet-2002-2.jpg"
+   },
+   {
+    "caption": "2002년 영화 《보물성》 스틸 — 노을 아래 실버 곁에 선 짐 호킨스",
+    "src": "assets/gallery-treasure-planet-2002-3.jpg"
    }
   ]
  },
@@ -35402,6 +38474,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "창가에 서서 밖을 바라보는 연홍이에요.",
     "src": "assets/gallery-truth-beneath-2016-3.jpg"
+   }
+  ]
+ },
+ "tuesdays-with-morrie-2012-arko": {
+  "gallery": [
+   {
+    "caption": "2012년 아르코소극장 공연, 모리와 미치의 장면",
+    "src": "assets/gallery-tuesdays-with-morrie-2012-arko-1.jpg"
+   },
+   {
+    "caption": "2015년 시즌, 휠체어에 앉은 모리 교수",
+    "src": "assets/gallery-tuesdays-with-morrie-2012-arko-2.jpg"
+   },
+   {
+    "caption": "2015년 시즌, 모리와 미치의 다정한 한 장면",
+    "src": "assets/gallery-tuesdays-with-morrie-2012-arko-3.jpg"
    }
   ]
  },
@@ -35613,6 +38701,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "umukbaemi-love-1990": {
+  "gallery": [
+   {
+    "caption": "1990년 영화 《우묵배미의 사랑》 — 마을 골목에서 서로를 붙잡고 실랑이하는 일도와 공례, 새댁",
+    "src": "assets/gallery-umukbaemi-love-1990-1.jpg"
+   },
+   {
+    "caption": "1990년 영화 《우묵배미의 사랑》 — 다리 아래 들판에서 어깨를 감싸고 선 공례와 일도",
+    "src": "assets/gallery-umukbaemi-love-1990-2.jpg"
+   },
+   {
+    "caption": "1990년 영화 《우묵배미의 사랑》 — 재봉틀에 기대어 나란히 앉은 공례와 일도",
+    "src": "assets/gallery-umukbaemi-love-1990-3.jpg"
+   }
+  ]
+ },
  "unbowed-2012": {
   "gallery": [
    {
@@ -35804,6 +38908,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "소파 위에 올라선 사나이와 다방 사람들, 2018년 공연",
     "src": "assets/gallery-unexpected-man-2023-3.jpg"
+   }
+  ]
+ },
+ "university-of-laughter-2008-dongsung": {
+  "gallery": [
+   {
+    "caption": "2024년 시즌 리허설, 검열관과 작가의 대치 장면",
+    "src": "assets/gallery-university-of-laughter-2008-dongsung-1.jpg"
+   },
+   {
+    "caption": "2024년 시즌 커튼콜, 검열관 역 배우의 인사",
+    "src": "assets/gallery-university-of-laughter-2008-dongsung-2.jpg"
+   },
+   {
+    "caption": "2024년 시즌 커튼콜, 두 배우의 인사",
+    "src": "assets/gallery-university-of-laughter-2008-dongsung-3.jpg"
    }
   ]
  },
@@ -35999,6 +39119,38 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "vanishing-2017": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈배니싱〉 2023년 홍콩 오리지널 공연, 실험실 같은 무대에 세 남자가 서 있어요.",
+    "src": "assets/gallery-vanishing-2017-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈배니싱〉 2023년 홍콩 오리지널 공연, 푸른 조명 아래 무대 양쪽에 두 남자가 서 있어요.",
+    "src": "assets/gallery-vanishing-2017-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈배니싱〉 2023년 홍콩 오리지널 공연, 어두운 실험실에서 두 남자가 마주 앉아 있어요.",
+    "src": "assets/gallery-vanishing-2017-3.jpg"
+   }
+  ]
+ },
+ "vanishing-2022": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈배니싱〉 2023년 홍콩 공연 사진, 폐가 연구실에 나란히 선 케이·의신·명렬이에요.",
+    "src": "assets/gallery-vanishing-2022-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈배니싱〉 2023년 홍콩 공연 사진, 실험 기구가 가득한 연구실에서 마주한 두 사람이에요.",
+    "src": "assets/gallery-vanishing-2022-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈배니싱〉 2023년 홍콩 공연 사진, 푸른 조명과 붉은 조명이 교차하는 폐가 무대예요.",
+    "src": "assets/gallery-vanishing-2022-3.jpg"
+   }
+  ]
+ },
  "vanishing-2025": {
   "gallery": [
    {
@@ -36172,6 +39324,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "데이비 앞에서 감정을 드러내는 아니타 (2022 대학로 드림아트센터 4관 공연)",
     "src": "assets/gallery-vincent-river-2022-3.jpg"
+   }
+  ]
+ },
+ "vincent-van-gogh-2014": {
+  "gallery": [
+   {
+    "caption": "2022년 공연 장면",
+    "src": "assets/gallery-vincent-van-gogh-2014-1.jpg"
+   },
+   {
+    "caption": "2022년 공연 장면",
+    "src": "assets/gallery-vincent-van-gogh-2014-2.jpg"
+   },
+   {
+    "caption": "2022년 공연 장면",
+    "src": "assets/gallery-vincent-van-gogh-2014-3.jpg"
    }
   ]
  },
@@ -36524,6 +39692,54 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "파란 원피스를 입은 여성이 서서 말하고 세 사람이 소파에 앉아 듣는 장면이에요.",
     "src": "assets/gallery-wbb-2026-3.jpg"
+   }
+  ]
+ },
+ "we-will-rock-you-2023": {
+  "gallery": [
+   {
+    "caption": "콘셉트 사진에서 갈릴레오 역 배우가 보랏빛 조명 아래 마이크를 잡고 있어요.",
+    "src": "assets/gallery-we-will-rock-you-2023-1.jpg"
+   },
+   {
+    "caption": "콘셉트 사진에서 스카라무슈 역 배우가 기타를 메고 분홍빛 조명 앞에 서 있어요.",
+    "src": "assets/gallery-we-will-rock-you-2023-2.jpg"
+   },
+   {
+    "caption": "콘셉트 사진에서 갈릴레오 역 배우가 베이스기타를 들고 보랏빛 조명 아래 서 있어요.",
+    "src": "assets/gallery-we-will-rock-you-2023-3.jpg"
+   }
+  ]
+ },
+ "wedding-day-1956": {
+  "gallery": [
+   {
+    "caption": "꽃바구니를 든 남자와 긴 치마를 입은 여인이 구름 낀 하늘 아래 들판에서 마주 서 있어요.",
+    "src": "assets/gallery-wedding-day-1956-1.jpg"
+   },
+   {
+    "caption": "한복을 입은 두 여인이 마주 앉아 꽃을 들고 웃으며 이야기를 나누고 있어요.",
+    "src": "assets/gallery-wedding-day-1956-2.jpg"
+   },
+   {
+    "caption": "혼례복을 입은 신부가 병풍이 놓인 방 안에 서 있고, 뒤로 어린아이가 지켜보고 있어요.",
+    "src": "assets/gallery-wedding-day-1956-3.jpg"
+   }
+  ]
+ },
+ "wedding-singer-2009": {
+  "gallery": [
+   {
+    "caption": "2013년 공연 장면",
+    "src": "assets/gallery-wedding-singer-2009-1.jpg"
+   },
+   {
+    "caption": "2013년 공연 장면",
+    "src": "assets/gallery-wedding-singer-2009-2.jpg"
+   },
+   {
+    "caption": "2013년 공연 장면",
+    "src": "assets/gallery-wedding-singer-2009-3.jpg"
    }
   ]
  },
@@ -36900,6 +40116,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "whos-afraid-of-virginia-woolf-1962": {
+  "gallery": [
+   {
+    "caption": "1962년 브로드웨이 초연 사진에서 여자가 소파에 기대 잔을 들어 올리고 남자가 뒤에 서 있어요.",
+    "src": "assets/gallery-whos-afraid-of-virginia-woolf-1962-1.jpg"
+   },
+   {
+    "caption": "1962년 브로드웨이 초연 사진에서 두 남자와 여자가 책장이 있는 거실에서 마주 서서 손짓하며 대치하고 있어요.",
+    "src": "assets/gallery-whos-afraid-of-virginia-woolf-1962-2.jpg"
+   },
+   {
+    "caption": "1962년 브로드웨이 초연 사진에서 젊은 여자와 중년 여자가 소파를 사이에 두고 손을 맞잡고 마주 보고 있어요.",
+    "src": "assets/gallery-whos-afraid-of-virginia-woolf-1962-3.jpg"
+   }
+  ]
+ },
  "why-bodhidharma-east-1989": {
   "gallery": [
    {
@@ -36913,6 +40145,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "앙상한 나뭇가지 아래 스님들의 실루엣이 보이는 장면이에요.",
     "src": "assets/gallery-why-bodhidharma-east-1989-3.jpg"
+   }
+  ]
+ },
+ "wicked-2013": {
+  "gallery": [
+   {
+    "caption": "2013년 한국어 초연, 초록 마녀 엘파바와 글린다의 장면",
+    "src": "assets/gallery-wicked-2013-1.jpg"
+   },
+   {
+    "caption": "2013년 한국어 초연, 에메랄드 시티 시민들과 함께한 엘파바와 글린다",
+    "src": "assets/gallery-wicked-2013-2.jpg"
+   },
+   {
+    "caption": "2013년 한국어 초연, 노란 드레스의 글린다",
+    "src": "assets/gallery-wicked-2013-3.jpg"
    }
   ]
  },
@@ -37060,6 +40308,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "wild-gray-2021": {
+  "gallery": [
+   {
+    "caption": "뮤지컬 〈와일드 그레이〉 2021년 시즌 공연 사진, 책상 위에 앉아 마주 보는 두 인물이에요.",
+    "src": "assets/gallery-wild-gray-2021-1.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈와일드 그레이〉 2023년 공개 공연 사진, 책장 곁 책상에 앉아 책을 읽는 두 인물이에요.",
+    "src": "assets/gallery-wild-gray-2021-2.jpg"
+   },
+   {
+    "caption": "뮤지컬 〈와일드 그레이〉 2025년 공연 사진, 붉은 무대의 액자 안에서 팔을 뻗는 도리안이에요.",
+    "src": "assets/gallery-wild-gray-2021-3.jpg"
+   }
+  ]
+ },
  "wild-gray-2023": {
   "gallery": [
    {
@@ -37140,6 +40404,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "winter-wanderer-2005": {
+  "gallery": [
+   {
+    "caption": "2023년 시즌 공연 사진에서 벤치를 사이에 두고 두 남자가 마주 서 있어요.",
+    "src": "assets/gallery-winter-wanderer-2005-1.jpg"
+   },
+   {
+    "caption": "2023년 시즌 공연 사진에서 덩굴로 덮인 집 앞 무대에서 출연진 여럿이 춤추고 있어요.",
+    "src": "assets/gallery-winter-wanderer-2005-2.jpg"
+   },
+   {
+    "caption": "2023년 시즌 공연 사진에서 푸른 숲 조명 아래 한 인물이 홀로 서서 노래하고 있어요.",
+    "src": "assets/gallery-winter-wanderer-2005-3.jpg"
+   }
+  ]
+ },
  "winter-wanderer-2023": {
   "gallery": [
    {
@@ -37153,6 +40433,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "2023~2024년 한전아트센터 공연 — 간판이 걸린 거리 무대에서 마주한 청년들",
     "src": "assets/gallery-winter-wanderer-2023-3.jpg"
+   }
+  ]
+ },
+ "winter-woman-1977": {
+  "gallery": [
+   {
+    "caption": "바닷가에서 코트 차림의 남자가 여자의 어깨에 손을 얹은 채 마주 보고 있어요.",
+    "src": "assets/gallery-winter-woman-1977-1.jpg"
+   },
+   {
+    "caption": "흑백 장면에서 털모자를 쓴 남자와 목도리를 두른 여자가 이마를 맞대고 웃고 있어요.",
+    "src": "assets/gallery-winter-woman-1977-2.jpg"
+   },
+   {
+    "caption": "흑백 장면에서 여자와 코트 차림의 남자가 방 안에 나란히 서 있어요.",
+    "src": "assets/gallery-winter-woman-1977-3.jpg"
    }
   ]
  },
@@ -37727,6 +41023,22 @@ window.SCENEUP_SHOW_INFO = {
    }
   ]
  },
+ "young-werther-2000": {
+  "gallery": [
+   {
+    "caption": "2025년 공연 장면",
+    "src": "assets/gallery-young-werther-2000-1.jpg"
+   },
+   {
+    "caption": "2025년 공연 장면",
+    "src": "assets/gallery-young-werther-2000-2.jpg"
+   },
+   {
+    "caption": "2025년 공연 장면",
+    "src": "assets/gallery-young-werther-2000-3.jpg"
+   }
+  ]
+ },
  "young-werther-2012": {
   "gallery": [
    {
@@ -37768,6 +41080,10 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "편의점 세트 앞에서 배우들이 관객과 호흡하며 연기하는 무대 장면이에요.",
     "src": "assets/gallery-your-voice-2023-dotori-2.jpg"
+   },
+   {
+    "caption": "너의 목소리가 들려 공연 사진 (2023~ 도토리씨어터 오픈런 시즌, 커튼콜)",
+    "src": "assets/gallery-your-voice-2023-dotori-3.jpg"
    }
   ]
  },
@@ -37832,6 +41148,22 @@ window.SCENEUP_SHOW_INFO = {
    {
     "caption": "사랑 세포와 유미가 세포들 사이에 선 장면이에요.",
     "src": "assets/gallery-yumis-cells-2026-3.jpg"
+   }
+  ]
+ },
+ "yun-dongju-2012": {
+  "gallery": [
+   {
+    "caption": "2025 시즌 무대에서 두 청년이 무릎을 맞대고 앉아 손을 잡고 있어요.",
+    "src": "assets/gallery-yun-dongju-2012-1.jpg"
+   },
+   {
+    "caption": "2025 시즌 공연에서 피아노 앞에 앉은 인물 곁에 또 한 사람이 서 있어요.",
+    "src": "assets/gallery-yun-dongju-2012-2.jpg"
+   },
+   {
+    "caption": "2025 시즌 무대에서 빛줄기가 쏟아지는 가운데 인물들이 한 줄로 서 있어요.",
+    "src": "assets/gallery-yun-dongju-2012-3.jpg"
    }
   ]
  },

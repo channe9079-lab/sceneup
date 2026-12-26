@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612261309';
+  const SCENEUP_BUILD = '202612270509';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -1582,14 +1582,29 @@
   const isOwnSuperAdminEmail = email => isSuperAdminUser()
     && String(email || '').trim().toLowerCase()
       === String(getUser()?.email || '').trim().toLowerCase();
+  let superAdminRefreshSeq = 0;
   async function refreshSuperAdminFlag() {
+    // 판정은 시작 시점 계정 기준으로 고정합니다. 예전에는 응답이
+    // 도착한 시점의 dbUserId()를 검증된 계정으로 적어, 최종 관리자
+    // 판정이 늦게 도착하는 사이 다른 계정으로 전환하면 다음 계정이
+    // 최종 관리자로 표시되고 세션 저장소에도 그렇게 남았습니다.
+    // 반대로 일반 계정 판정이 늦으면 다음 최종 관리자의 표시를
+    // 지웠습니다. 신원이 바뀌었거나 더 새 판정이 시작됐으면
+    // 표시·저장소를 건드리지 않고 버립니다.
+    const seq = ++superAdminRefreshSeq;
+    const loadForDb = DB?.currentUserId || null;
+    const loadForLocal = getUser()?.id || null;
+    const stillMe = () => seq === superAdminRefreshSeq
+      && (DB?.currentUserId || null) === loadForDb
+      && (getUser()?.id || null) === loadForLocal;
     let verified = '';
     try {
-      if (dbLoggedIn() && DB.client) {
+      if (loadForDb && dbAvailable() && DB.client) {
         const res = await DB.client.rpc('is_super_admin');
-        if (!res.error && res.data === true) verified = dbUserId() || '';
+        if (!res.error && res.data === true) verified = loadForDb;
       }
     } catch {}
+    if (!stillMe()) return false;
     superAdminVerifiedFor = normalizeUuidRecord(verified);
     try {
       if (superAdminVerifiedFor) sessionStorage.setItem('sceneup:superAdminFor', superAdminVerifiedFor);
@@ -3549,6 +3564,12 @@
   }
   async function loadShowApplicationsFromDb(options = {}) {
     if (!dbAvailable() || !DB.client) { showApplicationsDbState = 'unavailable'; return false; }
+    // 본인·관리자 조회분에는 담당자 연락처·소유자 이메일이 섞입니다. 계정
+    // 전환 해제가 캐시를 공개 승인분만 남기고 떼어내도, 불러오기가 진행
+    // 중이면 늦게 도착한 응답이 앞사람 기준으로 캐시를 다시 채웠습니다.
+    const loadFor = dbUserId();
+    const loadAdmin = !!options.admin;
+    const stale = () => dbUserId() !== loadFor || (loadAdmin && !isAdminUser());
     try {
       const queries = [
         // 공개 공연은 담당자 연락처·소유자 이메일을 받지 않습니다(본인·관리자 조회는 아래 전체 조회).
@@ -3572,21 +3593,27 @@
         queries.push(ownShows('my_show_applications'));
       }
       let results = await Promise.all(queries);
+      if (stale()) return false;
       if (results[0]?.error) {
         // 날짜별 캐스팅 컬럼(schema-daily-casting.sql)이 아직 없으면
         // 예매 컬럼까지만으로, 예매 컬럼도 없으면 기존 컬럼만으로 다시 조회합니다.
         const noDaily = await DB.client.from('show_applications')
           .select('id,company_name,title,subtitle,show_type,genre,sub_genres,start_date,end_date,venue,venue_address,poster,description,synopsis,casting,price,prices,runtime,age_grade,ticket_url,schedule,notices,performance_time,credits,status,created_at,booking_enabled,booking_price,booking_payment_method,booking_capacity,booking_note')
           .eq('status', 'approved').order('created_at', {ascending:false}).limit(500);
+        if (stale()) return false;
         if (!noDaily.error) results = [noDaily, ...results.slice(1)];
       }
       if (results[0]?.error) {
         const legacy = await DB.client.from('show_applications')
           .select('id,company_name,title,subtitle,show_type,genre,sub_genres,start_date,end_date,venue,venue_address,poster,description,synopsis,casting,price,prices,runtime,age_grade,ticket_url,schedule,notices,performance_time,credits,status,created_at')
           .eq('status', 'approved').order('created_at', {ascending:false}).limit(500);
+        if (stale()) return false;
         if (!legacy.error) results = [legacy, ...results.slice(1)];
       }
-      if (results.some(r => r.error)) { showApplicationsDbState = 'unavailable'; return false; }
+      if (results.some(r => r.error)) {
+        if (!stale()) showApplicationsDbState = 'unavailable';
+        return false;
+      }
       const byId = new Map();
       results.forEach(r => (r.data || []).forEach(row => byId.set(row.id, showApplicationFromDb(row))));
       dbShowApplicationsCache = [...byId.values()];
@@ -3594,7 +3621,7 @@
       syncApprovedShowsToData();
       return true;
     } catch {
-      showApplicationsDbState = 'unavailable';
+      if (!stale()) showApplicationsDbState = 'unavailable';
       return false;
     }
   }
@@ -3612,6 +3639,13 @@
   }
   async function submitShowApplication(input, existing = null) {
     const user = getUser();
+    // 제출이 늦게 끝나는 사이 로그아웃·계정 전환이 있으면, 계정 전환
+    // 해제가 떼어낸 담당자 연락처·소유자 이메일이 로컬 기록으로 다시
+    // 저장되고 다음 계정 화면에 등록 완료 토스트가 남을 수 있었습니다.
+    const submitFor = dbUserId();
+    const submitEmail = user?.email || '';
+    const sameSubmitter = () => dbUserId() === submitFor
+      && (getUser()?.email || '') === submitEmail;
     const now = new Date().toISOString();
     let app = normalizeShowApplication({
       ...(existing || {}), ...input,
@@ -3647,7 +3681,7 @@
           const row = showApplicationToDb(app, {forUpdate:true});
           let res = await DB.client.from('show_applications')
             .update(row).eq('id', existing.id).select(returnCols).single();
-          if (res.error) {
+          if (res.error && sameSubmitter()) {
             res = await DB.client.from('show_applications')
               .update(stripBooking(row)).eq('id', existing.id)
               .select(returnCols.replace(/,booking_enabled.*$/, '')).single();
@@ -3657,24 +3691,29 @@
           const row = showApplicationToDb(app);
           let res = await DB.client.from('show_applications')
             .insert(row).select(returnCols).single();
-          if (res.error) {
+          if (res.error && sameSubmitter()) {
             res = await DB.client.from('show_applications')
               .insert(stripBooking(row))
               .select(returnCols.replace(/,booking_enabled.*$/, '')).single();
           }
           if (!res.error && res.data) mergeReturned(res.data);
-          else {
+          else if (sameSubmitter()) {
             const retry = await DB.client.from('show_applications').insert(stripBooking(row));
             if (!retry.error) { app.dbSubmitted = true; dbOk = true; }
           }
         }
       } catch {}
-      showApplicationsDbState = dbOk ? 'ok' : 'unavailable';
+      if (sameSubmitter()) showApplicationsDbState = dbOk ? 'ok' : 'unavailable';
     }
+    if (!sameSubmitter()) return {application: app, dbOk, saved: false, stale: true};
     const saved = persistShowApplication(app);
     return {application: app, dbOk, saved};
   }
   async function updateShowApplication(id, patch) {
+    const submitFor = dbUserId();
+    const submitEmail = getUser()?.email || '';
+    const sameSubmitter = () => dbUserId() === submitFor
+      && (getUser()?.email || '') === submitEmail;
     const current = allShowApplications().find(x => x.id === id);
     if (!current) return {ok:false, dbOk:false};
     const next = normalizeShowApplication({...current, ...patch});
@@ -3684,7 +3723,7 @@
         const row = showApplicationToDb(next, {forUpdate:true});
         let res = await DB.client.from('show_applications')
           .update(row).eq('id', id);
-        if (res.error) {
+        if (res.error && sameSubmitter()) {
           // 예매·날짜별 캐스팅 컬럼이 아직 없으면 빼고 다시 시도합니다.
           const legacy = {...row};
           ['booking_enabled','booking_price','booking_payment_method',
@@ -3693,12 +3732,15 @@
         }
         dbOk = !res.error;
       } catch { dbOk = false; }
-      showApplicationsDbState = dbOk ? 'ok' : 'unavailable';
+      if (sameSubmitter()) showApplicationsDbState = dbOk ? 'ok' : 'unavailable';
     }
+    if (!sameSubmitter()) return {ok: false, dbOk, application: next, stale: true};
     const saved = persistShowApplication(next);
     return {ok: saved, dbOk, application: next};
   }
   async function deleteShowApplication(id) {
+    const submitFor = dbUserId();
+    const submitEmail = getUser()?.email || '';
     let dbOk = !isDbId(id);
     if (isDbId(id) && dbLoggedIn() && DB.client) {
       try {
@@ -3706,6 +3748,7 @@
         dbOk = !res.error;
       } catch { dbOk = false; }
     }
+    if (dbUserId() !== submitFor || (getUser()?.email || '') !== submitEmail) return dbOk;
     if (dbShowApplicationsCache) {
       dbShowApplicationsCache = dbShowApplicationsCache.filter(x => x.id !== id);
     }
@@ -3845,33 +3888,51 @@
     if (!user || !dbLoggedIn() || !DB.client) {
       myBookingsCache = []; myBookingsUnavailable = true; return false;
     }
-    myBookingsLoadedFor = dbUserId();
+    const loadFor = dbUserId();
+    myBookingsLoadedFor = loadFor;
     try {
       // 화면에 쓰는 컬럼만 받습니다. 제작사·회원 UUID, 단가, 확정·취소
       // 시각 같은 값은 브라우저 메모리로 내려받지 않습니다.
       // 입금 계좌는 입금 대기 예매를 보여주는 데 필요해 회원 본인 조회에만 둡니다.
       const {data, error} = await DB.client.from('show_bookings')
         .select('id,show_application_id,show_title,member_name,performance_date,performance_time,quantity,total_amount,payment_method,depositor_name,bank_name,account_number,account_holder,status,created_at')
-        .eq('member_id', dbUserId())
+        .eq('member_id', loadFor)
         .order('created_at', {ascending:false}).limit(200);
+      // 응답이 늦게 도착하는 사이 로그아웃·계정 전환이 있었으면
+      // 비워 둔 캐시를 앞사람 예매(입금 계좌 포함)로 다시 채우지
+      // 않습니다. 패널의 소유자 검사가 있어도, 다음 사람 불러오기가
+      // 실패하면 소유자 표시만 다음 사람으로 바뀐 채 앞사람 목록이
+      // 그대로 그려질 수 있었습니다.
+      if (myBookingsLoadedFor !== loadFor || dbUserId() !== loadFor)
+        return false;
       if (error) { myBookingsUnavailable = true; return false; }
       myBookingsCache = (Array.isArray(data) ? data : [])
         .filter(row => row && typeof row === 'object' && !Array.isArray(row))
         .map(row => normalizeShowBooking(row, true));
       myBookingsUnavailable = false;
       return true;
-    } catch { myBookingsUnavailable = true; return false; }
+    } catch {
+      if (myBookingsLoadedFor === loadFor && dbUserId() === loadFor)
+        myBookingsUnavailable = true;
+      return false;
+    }
   }
   async function loadProducerBookings() {
     if (!dbLoggedIn() || !DB.client) { producerBookingsCache = []; return false; }
-    producerBookingsLoadedFor = dbUserId();
+    const loadFor = dbUserId();
+    producerBookingsLoadedFor = loadFor;
     try {
       // 제작사 화면은 입금 계좌 스냅샷(은행·계좌번호·예금주)을 쓰지 않으므로
       // 받지 않습니다. 계좌 전체 번호가 제작사 브라우저 메모리에 쌓이지 않게 합니다.
       const {data, error} = await DB.client.from('show_bookings')
         .select('id,show_application_id,show_title,member_name,performance_date,performance_time,quantity,total_amount,payment_method,depositor_name,status,created_at')
-        .eq('producer_id', dbUserId())
+        .eq('producer_id', loadFor)
         .order('created_at', {ascending:false}).limit(500);
+      // 내 예매와 같은 이유로, 늦게 도착한 앞 제작사 예매 목록
+      // (예매자 이름·입금자명 포함)이 계정 전환 뒤 캐시를 다시
+      // 채우지 않게 합니다.
+      if (producerBookingsLoadedFor !== loadFor || dbUserId() !== loadFor)
+        return false;
       if (error) return false;
       producerBookingsCache = (Array.isArray(data) ? data : [])
         .filter(row => row && typeof row === 'object' && !Array.isArray(row))
@@ -3940,33 +4001,47 @@
     return msg.length <= 80 && /^[가-힣0-9\s.,·:()!?~'"-]+$/.test(msg) ? msg : fallback;
   }
   function bindBookingActions(root, rerender) {
+    // 확정·취소 응답이 늦게 도착하는 사이 로그아웃·계정 전환이 있으면
+    // 완료 토스트와 예매 캐시 표시 초기화가 다음 계정 기준으로 남고,
+    // 다시 그리기가 다음 사람 화면을 건드릴 수 있어 시작 시점 신원을
+    // 고정해 응답 도착 때 다르면 버립니다(예매 신청·후원 계좌도 같음).
+    const pinSubmitter = () => {
+      const submitFor = dbUserId();
+      const submitEmail = getUser()?.email || '';
+      return () => dbUserId() === submitFor
+        && (getUser()?.email || '') === submitEmail;
+    };
     $$('[data-booking-confirm]', root).forEach(btn =>
       btn.addEventListener('click', async () => {
         if (!confirm('입금이 확인됐나요? 예약을 확정하면 회원에게 "예매가 성공적으로 완료되었어요" 알림이 가요.')) return;
+        const sameSubmitter = pinSubmitter();
         btn.disabled = true;
         try {
           const {error} = await DB.client.rpc('confirm_show_booking',
             {p_booking_id: btn.dataset.bookingConfirm});
+          if (!sameSubmitter()) return;
           if (error) { toast(bookingErrorText(error, '예약을 확정하지 못했어요. 잠시 후 다시 시도해주세요.')); btn.disabled = false; return; }
           toast('예약이 확정됐어요. 회원에게 알림을 보냈어요.');
           producerBookingsLoadedFor = ''; myBookingsLoadedFor = '';
           await loadProducerBookings();
-          rerender();
-        } catch { toast('예약을 확정하지 못했어요.'); btn.disabled = false; }
+          if (sameSubmitter()) rerender();
+        } catch { if (sameSubmitter()) { toast('예약을 확정하지 못했어요.'); btn.disabled = false; } }
       }));
     $$('[data-booking-cancel]', root).forEach(btn =>
       btn.addEventListener('click', async () => {
         if (!confirm('이 예약을 취소할까요? 상대방에게 취소 알림이 가요. 이미 입금된 건은 환불을 따로 안내해주세요.')) return;
+        const sameSubmitter = pinSubmitter();
         btn.disabled = true;
         try {
           const {error} = await DB.client.rpc('cancel_show_booking',
             {p_booking_id: btn.dataset.bookingCancel});
+          if (!sameSubmitter()) return;
           if (error) { toast(bookingErrorText(error, '예약을 취소하지 못했어요. 잠시 후 다시 시도해주세요.')); btn.disabled = false; return; }
           toast('예약이 취소됐어요.');
           producerBookingsLoadedFor = ''; myBookingsLoadedFor = '';
           await Promise.all([loadProducerBookings(), loadMyBookings()]);
-          rerender();
-        } catch { toast('예약을 취소하지 못했어요.'); btn.disabled = false; }
+          if (sameSubmitter()) rerender();
+        } catch { if (sameSubmitter()) { toast('예약을 취소하지 못했어요.'); btn.disabled = false; } }
       }));
   }
   function closeBookingModal() {
@@ -4064,6 +4139,13 @@
         $('#bookingDepositor', overlay)?.focus(); return;
       }
       form.dataset.submitting = '1';
+      // 신청 응답이 늦으면 계정 전환 해제가 비운 오버레이에 입금
+      // 계좌번호·예금주·입금자명이 실린 완료 화면이 다시 채워지고
+      // 완료 토스트가 다음 사람에게 뜰 수 있어 신원을 고정합니다.
+      const submitFor = dbUserId();
+      const submitEmail = getUser()?.email || '';
+      const sameSubmitter = () => dbUserId() === submitFor
+        && (getUser()?.email || '') === submitEmail;
       const btn = $('#bookingSubmitBtn', overlay);
       btn.disabled = true; btn.textContent = '신청 중…';
       try {
@@ -4074,6 +4156,7 @@
           p_quantity: Number($('#bookingQty', overlay).value) || 1,
           p_depositor_name: depositor
         });
+        if (!sameSubmitter()) return;
         if (error || !data) {
           err.textContent = bookingErrorText(error, '예매 신청에 실패했어요. 다시 시도해주세요.');
           btn.disabled = false; btn.textContent = '예매 신청하기';
@@ -4107,6 +4190,7 @@
         toast(confirmed ? '예매가 성공적으로 완료되었어요.'
           : '예매 신청이 완료됐어요. 제작사 계좌로 입금해주세요.');
       } catch {
+        if (!sameSubmitter()) return;
         err.textContent = '예매 신청에 실패했어요. 다시 시도해주세요.';
         btn.disabled = false; btn.textContent = '예매 신청하기';
         delete form.dataset.submitting;
@@ -4660,6 +4744,13 @@
     && cand.score >= 90 && candidates.filter(c => c.score >= 90).length === 1;
   async function submitActorClaim(cand, info = {}) {
     const user = getUser();
+    // 제출이 늦게 끝나는 사이 계정이 바뀌면 생년월일·이메일이 담긴
+    // 신청 기록이 로컬에 다시 저장되고 다음 계정에 완료 토스트가
+    // 남을 수 있었습니다.
+    const submitFor = dbUserId();
+    const submitEmail = user?.email || '';
+    const sameSubmitter = () => dbUserId() === submitFor
+      && (getUser()?.email || '') === submitEmail;
     const actor = cand.actor;
     const existing = myActorClaims().find(c => c.actorKey === actor.id
       && actorClaimStatusOf(c) !== 'rejected');
@@ -4685,7 +4776,7 @@
       try {
         const res = await DB.client.from('actor_claims').insert({
           actor_key: claim.actorKey, actor_name: claim.actorName,
-          user_id: dbUserId(), owner_email: claim.ownerEmail,
+          user_id: submitFor, owner_email: claim.ownerEmail,
           member_name: claim.memberName,
           birthdate: /^\d{4}-\d{2}-\d{2}$/.test(claim.birthdate) ? claim.birthdate : null,
           gender: claim.gender, region: claim.region,
@@ -4695,10 +4786,11 @@
         }).select('id,actor_key,actor_name,user_id,owner_email,member_name,birthdate,gender,region,match_score,match_reasons,status,reject_reason,created_at,reviewed_at').single();
         if (!res.error && res.data) {
           claim = normalizeActorClaim({...res.data, source: 'db'});
-          actorClaimsDbState = 'ok';
-        } else actorClaimsDbState = 'unavailable';
-      } catch { actorClaimsDbState = 'unavailable'; }
+          if (sameSubmitter()) actorClaimsDbState = 'ok';
+        } else if (sameSubmitter()) actorClaimsDbState = 'unavailable';
+      } catch { if (sameSubmitter()) actorClaimsDbState = 'unavailable'; }
     }
+    if (!sameSubmitter()) { claim.stale = true; return claim; }
     claim = saveLocalActorClaim(claim);
     applyClaimToAccount(claim.ownerEmail, claim);
     return claim;
@@ -4707,6 +4799,13 @@
     // actor_claims는 로그인 회원 전용(RLS)이라 비로그인/세션 만료 상태에서는
     // 호출 자체를 하지 않습니다. (anon 호출은 401/403만 남깁니다.)
     if (!dbAvailable() || !DB.client || !dbLoggedIn()) { actorClaimsDbState = 'unavailable'; return false; }
+    // 본인·관리자 조회분에는 생년월일·이메일·이름·반려 사유가 섞입니다.
+    // 계정 전환 해제가 캐시를 최소 정보만 남기고 떼어내도, 늦게 도착한
+    // 응답이 앞사람 기준으로 다시 채우고 다음 계정에 연결을 반영할 수
+    // 있었습니다.
+    const loadFor = dbUserId();
+    const loadAdmin = !!options.admin;
+    const stale = () => dbUserId() !== loadFor || (loadAdmin && !isAdminUser());
     try {
       const queries = [];
       if (options.admin) {
@@ -4714,18 +4813,19 @@
           .order('created_at', {ascending:false}).limit(500));
       } else if (dbLoggedIn()) {
         queries.push(DB.client.from('actor_claims').select('id,actor_key,actor_name,user_id,owner_email,member_name,birthdate,gender,region,match_score,match_reasons,status,reject_reason,created_at,reviewed_at')
-          .eq('user_id', dbUserId()).order('created_at', {ascending:false}).limit(100));
+          .eq('user_id', loadFor).order('created_at', {ascending:false}).limit(100));
         // 다른 회원의 생년월일·이메일·이름은 받지 않습니다. 중복 연결 확인에는
         // actor_key와 소유자 id만 있으면 됩니다. 보안 SQL 실행 후에는 최소 정보만
         // 돌려주는 RPC를 쓰고, 실행 전에는 최소 컬럼 조회로 폴백합니다.
         queries.push(DB.client.rpc('approved_actor_claim_keys').then(r => r.error
           ? DB.client.from('actor_claims').select('id,actor_key,user_id,status')
               .eq('status', 'approved').order('created_at', {ascending:false}).limit(500)
-          : {data: (r.data || []).filter(row => row.user_id !== dbUserId())
+          : {data: (r.data || []).filter(row => row.user_id !== loadFor)
               .map(row => ({id: `approved-${row.actor_key}`, actor_key: row.actor_key,
                 actor_name: '', user_id: row.user_id, status: 'approved'})), error: null}));
       } else return false;
       const results = await Promise.all(queries);
+      if (stale()) return false;
       if (results.some(r => r.error)) { actorClaimsDbState = 'unavailable'; return false; }
       const byId = new Map();
       results.forEach(r => (r.data || []).forEach(row =>
@@ -4741,9 +4841,13 @@
         applyClaimToAccount(user.email, mine);
       }
       return true;
-    } catch { actorClaimsDbState = 'unavailable'; return false; }
+    } catch { if (!stale()) actorClaimsDbState = 'unavailable'; return false; }
   }
   async function reviewActorClaim(id, status, reason = '') {
+    const submitFor = dbUserId();
+    const submitEmail = getUser()?.email || '';
+    const sameSubmitter = () => dbUserId() === submitFor
+      && (getUser()?.email || '') === submitEmail;
     const claim = allActorClaims().find(c => c.id === id);
     if (!claim) return {ok:false, dbOk:false};
     const next = normalizeActorClaim({...claim, status,
@@ -4757,8 +4861,9 @@
         }).eq('id', id);
         dbOk = !res.error;
       } catch { dbOk = false; }
-      actorClaimsDbState = dbOk ? 'ok' : 'unavailable';
+      if (sameSubmitter()) actorClaimsDbState = dbOk ? 'ok' : 'unavailable';
     }
+    if (!sameSubmitter()) return {ok: false, dbOk, claim: next, stale: true};
     saveLocalActorClaim(next);
     applyClaimToAccount(next.ownerEmail, next);
     // 관리자 기기에 그 회원 계정이 있고 서버 프로필 id를 알면 서버에도 반영합니다.
@@ -4772,6 +4877,8 @@
     return {ok:true, dbOk, claim: next};
   }
   async function deleteActorClaim(id) {
+    const submitFor = dbUserId();
+    const submitEmail = getUser()?.email || '';
     const claim = allActorClaims().find(c => c.id === id);
     let dbOk = !isDbId(id);
     if (isDbId(id) && dbLoggedIn() && DB.client) {
@@ -4780,6 +4887,7 @@
         dbOk = !res.error;
       } catch { dbOk = false; }
     }
+    if (dbUserId() !== submitFor || (getUser()?.email || '') !== submitEmail) return dbOk;
     if (dbActorClaimsCache) dbActorClaimsCache = dbActorClaimsCache.filter(c => c.id !== id);
     storage.set('actorClaims',
       normalizeLocalActorClaims(localActorClaims().filter(c => c.id !== id)));
@@ -4850,8 +4958,13 @@
     if (!user?.email || actorClaimAfterLoginRunning) return;
     if ($('#actorClaimOverlay')?.classList.contains('open')) return;
     actorClaimAfterLoginRunning = true;
+    const checkFor = dbUserId();
+    const checkEmail = user.email;
+    const sameChecker = () => dbUserId() === checkFor
+      && getUser()?.email === checkEmail;
     try {
       try { await loadActorClaimsFromDb(); } catch {}
+      if (!sameChecker()) return;
       if (myActorClaims().some(c => actorClaimStatusOf(c) !== 'rejected')) return;
       const pending = readPendingActorClaim();
       if (pending && pending.email === user.email.toLowerCase()) {
@@ -4865,6 +4978,7 @@
         storage.remove('pendingActorClaim');
         if (cand) {
           const claim = await submitActorClaim(cand, info);
+          if (!sameChecker() || claim.stale) return;
           toast(actorClaimStatusOf(claim) === 'approved'
             ? `${claim.actorName} 배우 페이지를 넘겨드렸어요. 마이페이지에서 꾸미기와 프로필 수정을 할 수 있습니다.`
             : `${claim.actorName} 배우 본인 확인을 신청했어요. 관리자 확인 후 페이지를 넘겨드립니다.`);
@@ -4962,8 +5076,12 @@
         onDone(); return;
       }
       submitBtn.disabled = true; submitBtn.textContent = '연결 중…';
+      const submitFor = dbUserId();
+      const submitEmail = getUser()?.email || '';
       try {
         const claim = await submitActorClaim(cand, info);
+        if (claim.stale || dbUserId() !== submitFor
+            || (getUser()?.email || '') !== submitEmail) return;
         close();
         toast(actorClaimStatusOf(claim) === 'approved'
           ? `${claim.actorName} 배우 페이지를 넘겨드렸어요. 마이페이지에서 꾸미기와 프로필 수정을 할 수 있습니다.`
@@ -6322,6 +6440,8 @@
   }
   async function fetchDonationAccount(actor) {
     if (!actor) return null;
+    const loadFor = dbUserId();
+    const loadEmail = getUser()?.email || '';
     if (Object.prototype.hasOwnProperty.call(donationAccountCache, actor.id)) {
       return donationAccountCache[actor.id];
     }
@@ -6334,7 +6454,10 @@
       const local = normalizeDonationAccount(localDonationAccounts()[actor.id]);
       if (local && local.isActive && local.consentPublic) account = {actorKey: actor.id, registered: true};
     }
-    donationAccountCache[actor.id] = account;
+    // 조회가 늦으면 계정 전환 해제가 비운 캐시에 앞사람 기준
+    // 등록 여부가 다시 남지 않게 같은 계정일 때만 채웁니다.
+    if (dbUserId() === loadFor && (getUser()?.email || '') === loadEmail)
+      donationAccountCache[actor.id] = account;
     return account;
   }
   function myDonationAccountFor(actor) {
@@ -6352,8 +6475,12 @@
   }
   async function loadMyDonationAccounts() {
     if (!dbLoggedIn() || !DB.listMyDonationAccounts) return myDonationAccountsCache;
-    const rows = await DB.listMyDonationAccounts(dbUserId());
-    if (rows) {
+    const loadFor = dbUserId();
+    const rows = await DB.listMyDonationAccounts(loadFor);
+    // 응답이 늦게 도착하는 사이 로그아웃·계정 전환이 있었으면
+    // 비워 둔 캐시를 앞사람 정산 계좌(은행·예금주·끝자리)로 다시
+    // 채우지 않습니다. 이 캐시는 소유자 검사 없이 그대로 그려집니다.
+    if (rows && dbUserId() === loadFor) {
       myDonationAccountsCache = rows.map(normalizeDonationAccount).filter(Boolean);
       myDonationAccountsCache.forEach(a => { donationAccountCache[a.actorKey] = a; });
     }
@@ -6391,14 +6518,23 @@
     const key = `${page}:${user.email}:${adminTab}`;
     if (donationLoadAttempted === key) return false;
     donationLoadAttempted = key;
+    const loadFor = dbUserId();
     let changed = false;
     const [accounts, sent, received, all] = await Promise.all([
-      DB.listMyDonationAccounts ? DB.listMyDonationAccounts(dbUserId()) : null,
-      DB.listSentDonations ? DB.listSentDonations(dbUserId()) : null,
-      DB.listReceivedDonations ? DB.listReceivedDonations(dbUserId()) : null,
+      DB.listMyDonationAccounts ? DB.listMyDonationAccounts(loadFor) : null,
+      DB.listSentDonations ? DB.listSentDonations(loadFor) : null,
+      DB.listReceivedDonations ? DB.listReceivedDonations(loadFor) : null,
       (page === 'admin' && isAdminUser() && DB.listAllDonations)
         ? DB.listAllDonations() : null
     ]);
+    // 응답이 늦게 도착하는 사이 로그아웃·계정 전환이 있었으면
+    // 비워 둔 후원 캐시를 앞사람 내역으로 다시 채우지 않습니다.
+    // 보낸·받은 후원과 관리자 전체 내역은 소유자 검사 없이
+    // 캐시를 그대로 그려, 다음 사람 마이페이지에 앞사람 후원
+    // 내역이 보일 수 있었습니다. 계정 전환 해제가 시도 표시를
+    // 비우므로 표시가 달라진 경우도 함께 버립니다.
+    if (donationLoadAttempted !== key || dbUserId() !== loadFor
+        || getUser()?.email !== user.email) return false;
     if (accounts) {
       myDonationAccountsCache = accounts.map(normalizeDonationAccount).filter(Boolean);
       myDonationAccountsCache.forEach(a => { donationAccountCache[a.actorKey] = a; });
@@ -6415,7 +6551,7 @@
         myIds.includes(d.actorKey) || d.actorOwnerUserId === user.id);
       changed = true;
     }
-    if (all) {
+    if (all && isAdminUser()) {
       adminDonationsCache = mergeDonations(all, () => true);
       changed = true;
     }
@@ -6478,6 +6614,13 @@
         }
         if (!consent) { err.textContent = '정산 계좌 등록·이용 동의가 필요합니다.'; return; }
         const user = getUser();
+        // 서버 저장이 늦게 끝나면 계정 전환 해제가 비운 후원 계좌
+        // 캐시·로컬 기록에 앞사람 은행·예금주·끝자리가 다시 저장되고
+        // 다음 사람 마이페이지가 다시 그려질 수 있어 신원을 고정합니다.
+        const submitFor = dbUserId();
+        const submitEmail = user?.email || '';
+        const sameSubmitter = () => dbUserId() === submitFor
+          && (getUser()?.email || '') === submitEmail;
         const existing = myDonationAccountFor(actor);
         const account = {
           id: existing?.id || `don-acct-${Date.now().toString(36)}`,
@@ -6496,7 +6639,7 @@
           const row = await DB.upsertDonationAccount({
             actor_application_id: actor.id,
             actor_key: actor.id,
-            owner_user_id: dbUserId(),
+            owner_user_id: submitFor,
             owner_email: user?.email || '',
             actor_name: actor.name,
             bank_name: bankName,
@@ -6507,6 +6650,7 @@
           });
           if (row?.id) { account.id = row.id; serverSaved = true; }
         }
+        if (!sameSubmitter()) return;
         saveLocalDonationAccount(account);
         if (myDonationAccountsCache) {
           myDonationAccountsCache = [maskDonationAccountForLocal(account),
@@ -6527,9 +6671,16 @@
         const actor = actorById(actorId) || myCustomActors().find(a => a.id === actorId);
         if (!confirm(`${actor?.name || '이 배우'} 정산 계좌를 삭제할까요? 후원금을 정산받을 수 없게 됩니다.`)) return;
         const account = actor ? myDonationAccountFor(actor) : null;
+        const submitFor = dbUserId();
+        const submitEmail = getUser()?.email || '';
+        const sameSubmitter = () => dbUserId() === submitFor
+          && (getUser()?.email || '') === submitEmail;
         if (dbLoggedIn() && account && isDbId(account.id) && DB.deleteDonationAccount) {
           await DB.deleteDonationAccount(account.id);
         }
+        // 늦은 삭제 완료가 다음 사람 계좌 캐시를 지우거나 완료
+        // 토스트·다시 그리기를 다음 계정 화면에 남기지 않게 합니다.
+        if (!sameSubmitter()) return;
         removeLocalDonationAccount(actorId);
         toast('정산 계좌를 삭제했습니다.');
         if (page === 'mypage') renderMypage();
@@ -6589,6 +6740,10 @@
   }
   async function updateDonationStatus(id, status) {
     if (status === 'cancelled' && !confirm('이 후원을 취소로 처리할까요?')) return;
+    const submitFor = dbUserId();
+    const submitEmail = getUser()?.email || '';
+    const sameSubmitter = () => dbUserId() === submitFor
+      && (getUser()?.email || '') === submitEmail;
     const patch = d => d.id === id
       ? {...d, status, completedAt: (status === 'completed' || status === 'settled') ? new Date().toISOString() : (d.completedAt || '')} : d;
     storage.set('donations', localDonations().map(normalizeDonation).filter(Boolean).map(patch));
@@ -6602,6 +6757,7 @@
         settled_at: status === 'settled' ? new Date().toISOString() : null
       });
     }
+    if (!sameSubmitter()) return;
     toast(status === 'settled' ? '배우 정산 완료로 처리했습니다.' : status === 'completed' ? '운영 계좌 입금을 확인했습니다.' : '후원을 취소로 처리했습니다.');
     if (page === 'mypage') renderMypage();
     if (page === 'upload') renderUploadPage();
@@ -6658,8 +6814,13 @@
     overlay.querySelector('[data-donation-close]')
       .addEventListener('click', closeDonationModal);
 
+    const openFor = dbUserId();
+    const openEmail = getUser()?.email || '';
     const account = await fetchDonationAccount(actor);
-    if (!overlay.classList.contains('open')) return;
+    // 조회 중 계정이 바뀌면 다음 사람 화면에 앞사람 기준으로 연
+    // 후원 창을 다시 그리지 않습니다(본인 여부 표시 포함).
+    if (!overlay.classList.contains('open') || dbUserId() !== openFor
+        || (getUser()?.email || '') !== openEmail) return;
     if (!account) {
       overlay.innerHTML = `<div class="modal-card donation-card">
         <button class="modal-close" type="button" data-donation-close aria-label="닫기">×</button>
@@ -7762,6 +7923,12 @@
   let dbSyncedFor = '';
   function afterDbLogin(authUser, options = {}) {
     if (!authUser) return Promise.resolve(null);
+    // DB 세션이 이미 다른 계정으로 넘어간 뒤 도착한 옛 로그인
+    // 이어짐은 시작하지 않습니다. 삭제 계정 정리·로그아웃 호출이
+    // 지금 계정 세션을 끊을 수 있었습니다. 모든 호출 경로는
+    // 세션이 잡힌 뒤에만 이곳에 옵니다.
+    if (dbAvailable() && DB.currentUserId !== authUser.id)
+      return Promise.resolve(null);
     if (isDeletedAccount(authUser.email, authUser.id)) {
       // 관리자가 삭제한 계정입니다. 프로필을 다시 만들지 않고 로그아웃시킵니다.
       purgeLocalMemberRecords(authUser.email, authUser.id);
@@ -7776,7 +7943,14 @@
     }
     if (dbLoginPromise && dbLoginPromise.userId === authUser.id) return dbLoginPromise.promise;
     const promise = (async () => {
+      // 프로필 조회·생성이 늦어지는 사이 로그아웃·계정 전환이
+      // 있으면, 이어짐이 앞사람 계정 미러와 로그인 세션을 다시
+      // 써서 로그아웃을 되돌리거나 다음 계정 화면을 앞사람으로
+      // 바꿀 수 있었습니다. 단계마다 DB 세션 신원을 확인합니다.
+      const stillCurrent = () => !dbAvailable()
+        || DB.currentUserId === authUser.id;
       let profile = await DB.fetchProfile(authUser.id);
+      if (!stillCurrent()) return null;
       if (!profile) {
         // 트리거가 아직 프로필을 만들지 않았으면 메타데이터로 한 번 생성 시도
         const meta = authUser.user_metadata || {};
@@ -7800,6 +7974,7 @@
           role: 'member'
         };
         profile = await DB.upsertProfile(row);
+        if (!stillCurrent()) return null;
         if (!profile) {
           // 제작사 컬럼(schema-producer.sql) 실행 전이면 기본 컬럼만으로 다시 시도합니다.
           const basicRow = {...row};
@@ -7807,8 +7982,12 @@
             'company_email','company_website','company_intro','producer_status',
             'claimed_actor_id','claimed_actor_name','actor_claim_status'].forEach(k => delete basicRow[k]);
           profile = await DB.upsertProfile(basicRow);
+          if (!stillCurrent()) return null;
         }
-        if (!profile && row.role === 'admin') profile = await DB.upsertProfile({...row, role: 'member'});
+        if (!profile && row.role === 'admin') {
+          profile = await DB.upsertProfile({...row, role: 'member'});
+          if (!stillCurrent()) return null;
+        }
       } else if (authUser.user_metadata?.member_type
           && profile.member_type !== authUser.user_metadata.member_type) {
         // 가입 트리거가 만든 프로필에 회원 유형·제작사 정보를 채웁니다.
@@ -7820,22 +7999,26 @@
           company_website: meta.company_website || '', company_intro: meta.company_intro || ''
         }));
       }
+      if (!stillCurrent()) return null;
       const accounts = storage.get('accounts', {});
       const account = accountFromProfile(profile, authUser, accounts[authUser.email] || options.fallback || {});
       accounts[account.email] = {...account, passwordHash: accounts[account.email]?.passwordHash || ''};
       storage.set('accounts', normalizeLocalAccounts(accounts));
       const remember = options.remember ?? autoLoginEnabled();
       setUser(sessionFromAccount(account), remember);
-      if (await refreshSuperAdminFlag() && account.role !== 'admin') {
+      if (await refreshSuperAdminFlag() && stillCurrent()
+          && account.role !== 'admin') {
         account.role = 'admin';
         const latest = storage.get('accounts', {});
         if (latest[account.email]) {
           latest[account.email] = {...latest[account.email], role: 'admin'};
           storage.set('accounts', normalizeLocalAccounts(latest));
         }
-        setUser(sessionFromAccount(account), remember);
+        if (stillCurrent()) setUser(sessionFromAccount(account), remember);
       }
+      if (!stillCurrent()) return null;
       await syncWithDB();
+      if (!stillCurrent()) return null;
       dbSyncedFor = authUser.id;
       return account;
     })();
@@ -8656,7 +8839,7 @@
   // off라 닿지 않고, 닉네임 같은 공개 이름도 그대로 둡니다. 공개
   // 글·댓글 같은 나머지 작성 중이던 글과 미리보기는 폼 상태로
   // 그대로 둡니다.
-  function clearPasswordInputs() {
+  function clearPasswordInputs(dropPendingAuth) {
     try {
       document.querySelectorAll(
         'input[type="password"], input[autocomplete="one-time-code"], '
@@ -8714,8 +8897,16 @@
         + '#auditionFilterField, #auditionFilterRegion, '
         + '#auditionFilterType, #auditionFilterKeyword, '
         + '#adminActorQuery, #adminWorkQuery, #notifLink, '
-        + '[data-notif-search]')
+        + '#communitySearchInput, [data-notif-search]')
         .forEach(el => { el.value = ''; });
+      // 가입 환영 온보딩은 닉네임('○○님, 환영해요!', 탑승권 PASSENGER)이
+      // 실린 전체 화면인데 해제 목록에서 빠져 있어, 열린 채 이동했다가
+      // 뒤로가기로 복원되거나 계정이 바뀌면 같은 기기의 다음 사람이
+      // 앞사람 닉네임을 그대로 읽었습니다. 닫으면서 환영 알림·문구가
+      // 나가므로, 그 문구(토스트·알림 배너)와 이어지는 동작이 여는
+      // 화면까지 아래 해제들이 마저 지우도록 맨 앞에서 닫습니다.
+      try { window.SceneUpOnboarding?.close?.(); } catch {}
+      document.querySelector('#sceneupOnboarding')?.remove();
       // 오디션 맞춤 조건은 성별·생년에서 뽑은 나이대·지역·대학생 여부와
       // 키워드가 칸과 요약 문구에 그대로 남았습니다. 계정 전환 때는
       // 메모리 조건을 비우는데 페이지 이탈·뒤로가기 복원에서는 빠져 있어,
@@ -8866,10 +9057,13 @@
       // 선택자로 비워짐), 취향 화면에는 이름과 고른 작품·장르·배우가,
       // 등록 완료 화면에는 배우 이름과 검토 상태가 들어 있어, 열린 채
       // 이동했다가 뒤로가기로 복원되거나 계정이 바뀌면 같은 기기의
-      // 다음 사람이 그대로 읽을 수 있었습니다. 네 화면 모두 다시 열면
-      // 내용을 새로 그리므로 함께 비우고 닫습니다.
+      // 다음 사람이 그대로 읽을 수 있었습니다. 로그아웃 확인·로그인
+      // 안내·약관 화면도 열린 채 복원되면 다음 사람이 앞사람의
+      // 로그아웃을 누르거나 약관 동의를 대신 체크할 수 있어 함께
+      // 닫습니다. 모두 다시 열면 내용을 새로 그리므로 비우고 닫습니다.
       ['#emailVerifyOverlay', '#communityReportOverlay',
-       '#tasteOverlay', '#registerCompleteOverlay']
+       '#tasteOverlay', '#registerCompleteOverlay',
+       '#logoutConfirmOverlay', '#authPromptOverlay', '#termsOverlay']
         .forEach(sel => {
           const el = document.querySelector(sel);
           if (el) { el.innerHTML = ''; el.classList.remove('open'); }
@@ -8877,6 +9071,16 @@
       // 회원 탈퇴 확인 칸은 마이페이지에 고정으로 그려져 내용을 비우면
       // 안 되지만, 열린 채 복원되면 비밀번호 칸(위 선택자로 비워짐)과
       // 실패 사유 문구가 그대로 드러납니다. 닫고 사유만 지웁니다.
+      // 로그인 안내에서 이어지는 동작(찜·예매 등)은 메모리에 남아,
+      // 안내를 본 사람이 이동했다가 복원된 화면에서 다음 사람이
+      // 로그인하면 앞사람이 하려던 동작이 다음 사람 계정으로 그대로
+      // 실행될 수 있었습니다. 페이지 이탈·복원 때만 버립니다.
+      // 계정 전환 해제(clearAccountCaches)에서는 버리지 않습니다.
+      // 로그인 직후 계정이 바뀌며 그 해제가 먼저 돌고, 이어지는
+      // 동작은 그 뒤에 실행되기 때문입니다.
+      if (dropPendingAuth) {
+        try { pendingAuthAction = null; } catch {}
+      }
       const deleteConfirm = document.querySelector('#deleteAccountConfirm');
       if (deleteConfirm) deleteConfirm.classList.remove('open');
       const deleteError = document.querySelector('#deleteAccountError');
@@ -9185,6 +9389,35 @@
         const photoPlaceholder = registerForm.querySelector('#photoPlaceholder');
         if (photoPlaceholder) photoPlaceholder.hidden = false;
       }
+      // 작품·배우 상세 오버레이는 이전 계정 기준으로 그려진 개인 표시가
+      // 그대로 남았습니다. 찜·최애 상태, 관람 등록 날짜·공연장·별점,
+      // 내 댓글 삭제 버튼, 배우 본인에게만 보이는 '내 페이지 꾸미기'
+      // 버튼(계정이 그 배우 본인임이 드러남)이 다른 탭 로그아웃·계정
+      // 전환 뒤에도 열린 상세에 그대로 보여, 같은 기기의 다음 사람이
+      // 앞사람의 기록과 신원을 읽을 수 있었습니다. 페이지 이탈 해제
+      // (clearPasswordInputs)는 같은 계정의 뒤로가기 복원을 위해 상세
+      // 자체를 남기므로, 계정이 바뀌는 이 경로에서만 비우고 닫습니다.
+      // 다시 열면 현재 계정 기준으로 새로 그려집니다. 열린 상세 표시
+      // (openDetailKey)도 비워, 뒤로가기 복원이 이미 열린 것으로 보고
+      // 옛 화면을 건너뛰지 않게 합니다.
+      ['#showOverlay', '#actorOverlay'].forEach(sel => {
+        const el = document.querySelector(sel);
+        if (el) { el.innerHTML = ''; el.classList.remove('open'); }
+      });
+      try {
+        openDetailKey = null;
+        detailReturnActor = null; detailReturnShow = null;
+      } catch {}
+      // 로그인·검색 창도 입력·결과는 위에서 비워지지만 열린 채 남아,
+      // 앞사람이 가입 중이었다는 상태와 빈 검색창이 다음 사람에게
+      // 그대로 보였습니다. 함께 닫습니다. 로그인 직후 이어지는 동작
+      // (pendingAuthAction)은 건드리지 않습니다. 닫기 창구
+      // (closeOneOverlayRaw)는 그 동작까지 버리므로 쓰지 않습니다.
+      ['#authOverlay', '#searchOverlay'].forEach(sel => {
+        document.querySelector(sel)?.classList.remove('open');
+      });
+      if (!document.querySelector('.overlay.open'))
+        document.body.style.overflow = '';
     } catch {}
     try {
       myBookingsCache = []; myBookingsLoadedFor = ''; myBookingsUnavailable = false;
@@ -9246,6 +9479,18 @@
         adminNotifState.memberSel.clear(); adminNotifState.actorSel.clear();
         adminNotifState.memberQuery = ''; adminNotifState.actorQuery = '';
       }
+      // 배우 목록 '최애 배우' 필터는 앞사람의 최애 목록을 그대로 보여주는
+      // 개인 화면이라, 계정이 바뀌면 전체로 되돌리고 칩 표시도 맞춥니다.
+      // 성별·대학생·신인 같은 공개 기준 필터는 그대로 둡니다. 목록 자체는
+      // forceRerenderPrivatePage·rerenderAfterSync가 다시 그립니다.
+      try {
+        if (typeof actorFilter !== 'undefined' && actorFilter === 'fav') {
+          actorFilter = 'all';
+          actorShown = 48;
+          document.querySelectorAll('#actorFilters [data-filter]')
+            .forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+        }
+      } catch {}
       // 작품 댓글 캐시의 mine 표시도 이전 계정 기준이라, 남으면 다음 계정에
       // 남의 댓글 삭제 버튼이 보입니다. 공개 댓글 본문은 두고 표시만 지웁니다.
       if (typeof dbCommentsCache !== 'undefined')
@@ -10080,18 +10325,24 @@
   }
   async function loadCommentsFromDb(workId) {
     if (!dbAvailable() || !DB.client) { commentsDbState[workId] = 'unavailable'; return false; }
+    // 계정 전환 해제가 댓글 캐시의 내 표시(mine·userId·email)를 지워도,
+    // 불러오기가 진행 중이면 늦게 도착한 응답이 앞사람 기준으로 다시
+    // 채워 다음 계정에 남의 댓글 삭제 버튼이 붙을 수 있었습니다.
+    const loadFor = dbUserId();
     try {
       // 작성자 회원 id(user_id)는 누구에게도 받지 않습니다. 내 댓글 여부는
       // 본인 것만 돌려주는 RPC(comment_my_ids)로 확인합니다.
       const {data, error} = await DB.client.from('comments')
         .select('id,work_id,author_name,body,created_at')
         .eq('work_id', workId).order('created_at', {ascending: false}).limit(200);
+      if (dbUserId() !== loadFor) return false;
       if (error) { commentsDbState[workId] = 'unavailable'; return false; }
       const rows = data || [];
-      if (dbLoggedIn() && rows.length) {
+      if (loadFor && rows.length) {
         try {
           const ids = rows.map(r => r.id).filter(Boolean);
           const mineRes = await DB.client.rpc('comment_my_ids', {p_ids: ids});
+          if (dbUserId() !== loadFor) return false;
           if (!mineRes.error) {
             const mine = new Set((mineRes.data || [])
               .map(r => r?.comment_my_ids || r?.id || r));
@@ -10100,30 +10351,36 @@
             // RPC가 아직 없는 환경(SQL 실행 전)에서는 기존 방식으로 폴백합니다.
             const legacy = await DB.client.from('comments')
               .select('id,user_id').in('id', ids);
+            if (dbUserId() !== loadFor) return false;
             if (!legacy.error) {
               const mine = new Set((legacy.data || [])
-                .filter(r => r.user_id === dbUserId()).map(r => r.id));
+                .filter(r => r.user_id === loadFor).map(r => r.id));
               rows.forEach(r => { r._mine = mine.has(r.id); });
             }
           }
         } catch { /* 내 댓글 표시만 생략하고 목록은 그대로 보여줍니다. */ }
       }
+      if (dbUserId() !== loadFor) return false;
       dbCommentsCache[workId] = rows.map(commentFromDb);
       commentsDbState[workId] = 'ok';
       return true;
-    } catch { commentsDbState[workId] = 'unavailable'; return false; }
+    } catch {
+      if (dbUserId() === loadFor) commentsDbState[workId] = 'unavailable';
+      return false;
+    }
   }
   async function submitComment(workId, body) {
     const user = getUser();
+    const submitFor = dbUserId();
     const local = normalizeWorkComment({
       id: 'cmt-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      workId, userId: dbUserId(), email: user?.email || '',
+      workId, userId: submitFor, email: user?.email || '',
       authorName: user ? displayNameOf(user) : '씬업 멤버',
       body: String(body || '').slice(0, COMMENT_MAX),
       createdAt: new Date().toISOString(), source: 'local'});
     let dbOk = false;
-    if (dbLoggedIn() && DB.client) {
-      const row = {work_id: workId, user_id: dbUserId(), author_name: local.authorName, body: local.body};
+    if (submitFor && DB.client) {
+      const row = {work_id: workId, user_id: submitFor, author_name: local.authorName, body: local.body};
       try {
         const res = await DB.client.from('comments').insert(row)
           .select('id,work_id,author_name,body,created_at').single();
@@ -10131,19 +10388,21 @@
           Object.assign(local, commentFromDb(res.data));
           // 서버 행에는 이메일이 없어 정규화가 빈 값으로 덮으므로 되돌립니다.
           local.email = user?.email || '';
-          local.userId = dbUserId(); local.mine = true; dbOk = true;
+          // 제출 중 계정이 바뀌었으면 지금 계정 id를 작성자로 덮지 않습니다.
+          // 덮으면 앞사람 댓글이 다음 사람 댓글로 저장돼 삭제 버튼까지 붙었습니다.
+          local.userId = submitFor; local.mine = true; dbOk = true;
         }
         else {
           const retry = await DB.client.from('comments').insert(row);
           if (!retry.error) { local.dbSubmitted = true; dbOk = true; }
         }
       } catch {}
-      if (!dbOk) commentsDbState[workId] = 'unavailable';
-      else commentsDbState[workId] = 'ok';
+      if (dbUserId() === submitFor)
+        commentsDbState[workId] = dbOk ? 'ok' : 'unavailable';
     }
     saveLocalComments([local, ...localComments().filter(x => x.id !== local.id)],
       local.id);
-    if (dbOk && local.source === 'db') {
+    if (dbOk && local.source === 'db' && dbUserId() === submitFor) {
       dbCommentsCache[workId] = [local, ...(dbCommentsCache[workId] || []).filter(x => x.id !== local.id)];
     }
     return {comment: local, dbOk};
@@ -10247,10 +10506,12 @@
         return;
       }
       commentSubmitting = true;
+      const submitFor = dbUserId();
       const btn = section.querySelector('[data-comment-submit]');
       if (btn) { btn.disabled = true; btn.textContent = '등록 중…'; }
       try {
         const {dbOk} = await submitComment(workId, body);
+        if (dbUserId() !== submitFor) return;
         try { sessionStorage.setItem('sceneup:commentGuard',
           JSON.stringify({at: Date.now(), bodyHash: guardFingerprintHash(body)})); } catch {}
         if (input) input.value = '';
@@ -13664,36 +13925,45 @@
     if (inquiriesLoadPromise && inquiriesLoadedFor === loadFor) return inquiriesLoadPromise;
     inquiriesLoadTried = true;
     inquiriesLoadedFor = loadFor;
-    inquiriesLoadPromise = (async () => {
+    // 문의에는 이름·연락처·이메일이 실립니다. 늦게 도착한 앞사람 응답이
+    // 비워 둔 캐시를 다시 채우지 않게 하고, 오류·예외가 다음 계정
+    // 불러오기의 시도 표시를 풀어 반복 조회로 이어지지 않게 합니다.
+    const stillMe = () => inquiriesLoadedFor === loadFor
+      && (dbUserId() || 'guest') === loadFor;
+    let loadPromise;
+    loadPromise = (async () => {
       try {
         const {data, error} = await DB.client.from('inquiries')
           .select('id,user_id,email,name,category,title,body,contact,status,answer,answered_at,created_at')
           .order('created_at', {ascending: false}).limit(500);
+        if (!stillMe()) return false;
         if (error) { inquiriesLoadTried = false; return false; }
-        if (inquiriesLoadedFor !== loadFor) return false;
         const next = (data || []).map(inquiryFromDb);
         const changed = JSON.stringify(dbInquiriesCache || []) !== JSON.stringify(next);
+        if (!stillMe()) return false;
         dbInquiriesCache = next;
         return changed;
       } catch {
-        inquiriesLoadTried = false;
+        if (stillMe()) inquiriesLoadTried = false;
         return false;
       } finally {
-        if (inquiriesLoadedFor === loadFor) inquiriesLoadPromise = null;
+        if (inquiriesLoadPromise === loadPromise) inquiriesLoadPromise = null;
       }
     })();
+    inquiriesLoadPromise = loadPromise;
     return inquiriesLoadPromise;
   }
   async function submitInquiry(input) {
     const user = getUser();
+    const submitFor = dbUserId();
     const local = normalizeInquiry({id: 'inq-' + Date.now().toString(36) + Math.random().toString(36).slice(2,7),
       category: input.category, name: input.name, title: input.title,
       body: input.body, contact: input.contact,
-      email: user?.email || input.contact || '', userId: dbUserId(),
+      email: user?.email || input.contact || '', userId: submitFor,
       status: 'pending', answer: '', createdAt: new Date().toISOString(), source: 'local'});
     let dbOk = false;
     if (dbAvailable() && DB.client) {
-      const row = {user_id: dbUserId(), email: local.email, name: input.name || '',
+      const row = {user_id: submitFor, email: local.email, name: input.name || '',
         category: input.category, title: input.title, body: input.body, contact: input.contact};
       try {
         const res = await DB.client.from('inquiries').insert(row)
@@ -13706,7 +13976,9 @@
       } catch {}
     }
     saveLocalInquiries([local, ...localInquiries().filter(x => x.id !== local.id)], local.id);
-    if (dbOk && local.source === 'db') {
+    // 제출 중 로그아웃·계정 전환이 있었으면 비워 둔 문의 캐시를
+    // 앞사람 문의(연락처 포함)로 다시 채우지 않습니다.
+    if (dbOk && local.source === 'db' && dbUserId() === submitFor) {
       dbInquiriesCache = [local, ...(dbInquiriesCache || []).filter(x => x.id !== local.id)];
     }
     return {inquiry: local, dbOk};
@@ -13800,7 +14072,9 @@
       const inqBlock = submitGuardBlock('inquiry', 30000, 600000, inqFingerprint, '문의');
       if (inqBlock) { err.textContent = inqBlock; return; }
       const btn = $('#inqSubmitBtn'); btn.disabled = true; btn.textContent = '보내는 중…';
+      const submitFor = dbUserId();
       const {dbOk} = await submitInquiry(input);
+      if (dbUserId() !== submitFor) return;
       submitGuardRecord('inquiry', inqFingerprint);
       toast(dbOk ? '문의가 접수됐습니다. 관리자페이지에서 확인해 답변드릴게요.'
         : '문의가 이 브라우저에 저장됐습니다. 서버 연결 후 관리자페이지에 표시됩니다.');
@@ -15301,11 +15575,15 @@
   const communityIsMine = row => !!(row && row._mine);
   async function communityMarkMine(kind, rows) {
     if (!dbLoggedIn() || !DB.client || !rows?.length) return;
+    const loadFor = dbUserId();
     const ids = rows.map(r => r.id).filter(Boolean);
     if (!ids.length) return;
     try {
       const {data, error} = await DB.client.rpc('community_my_ids',
         {p_kind: kind, p_ids: ids});
+      // 응답이 늦게 도착하는 사이 계정이 바뀌면, 앞사람 글에 다음
+      // 사람 기준의 '내 글' 표시(수정·삭제 버튼)를 붙이지 않습니다.
+      if (dbUserId() !== loadFor) return;
       if (!error) {
         const mine = new Set((data || []).map(r => r?.community_my_ids || r?.id || r));
         rows.forEach(r => { r._mine = mine.has(r.id); });
@@ -15314,9 +15592,10 @@
       // RPC가 아직 없는 환경(SQL 실행 전)에서는 기존 방식으로 폴백합니다.
       const table = kind === 'post' ? 'community_posts' : 'community_comments';
       const res = await DB.client.from(table).select('id,user_id').in('id', ids);
+      if (dbUserId() !== loadFor) return;
       if (!res.error) {
         const mine = new Set((res.data || [])
-          .filter(r => r.user_id === dbUserId()).map(r => r.id));
+          .filter(r => r.user_id === loadFor).map(r => r.id));
         rows.forEach(r => { r._mine = mine.has(r.id); });
       }
     } catch { /* 내 글 표시만 생략하고 목록은 그대로 보여줍니다. */ }
@@ -15341,6 +15620,9 @@
 
   async function loadCommunityPosts() {
     if (!dbAvailable() || !DB.client) { communityState.unavailable = true; return false; }
+    // 관리자 조회분에는 hidden_reason이 섞이고 내 글·좋아요 표시는
+    // 시작 시점 계정 기준이라, 계정이 바뀐 뒤 도착한 응답은 버립니다.
+    const loadFor = dbUserId();
     try {
       let query = DB.client.from('community_posts').select(communityPostCols());
       if (communityState.cat !== 'all') query = query.eq('category', communityState.cat);
@@ -15352,19 +15634,25 @@
         ? query.order('like_count', {ascending:false}).order('created_at', {ascending:false})
         : query.order('created_at', {ascending:false});
       const {data, error} = await query.limit(communityState.limit);
+      if (dbUserId() !== loadFor) return false;
       if (error) { communityState.unavailable = true; return false; }
       communityState.unavailable = false;
       communityState.posts = (data || []).map(communityCleanRow);
       await communityMarkMine('post', communityState.posts);
+      if (dbUserId() !== loadFor) return false;
       communityState.liked = new Set();
-      if (dbLoggedIn() && communityState.posts.length) {
+      if (loadFor && communityState.posts.length) {
         const likes = await DB.client.from('community_likes').select('post_id')
-          .eq('user_id', dbUserId())
+          .eq('user_id', loadFor)
           .in('post_id', communityState.posts.map(p => p.id));
+        if (dbUserId() !== loadFor) return false;
         if (!likes.error) (likes.data || []).forEach(r => communityState.liked.add(r.post_id));
       }
       return true;
-    } catch { communityState.unavailable = true; return false; }
+    } catch {
+      if (dbUserId() === loadFor) communityState.unavailable = true;
+      return false;
+    }
   }
 
   function communityTagHTML(post) {
@@ -15541,31 +15829,41 @@
       return true;
     }
     if (!dbAvailable() || !DB.client) { communityState.unavailable = true; return false; }
+    const loadFor = dbUserId();
     try {
       const postRes = await DB.client.from('community_posts')
         .select(communityPostCols()).eq('id', postId).maybeSingle();
+      // 관리자 조회분의 hidden_reason과 내 글 표시가 앞사람 기준이라,
+      // 계정이 바뀐 뒤 도착한 응답은 상태에 채우지 않고 버립니다.
+      if (dbUserId() !== loadFor) return false;
       if (postRes.error) { communityState.unavailable = true; return false; }
       communityState.unavailable = false;
       communityState.post = postRes.data ? communityCleanRow(postRes.data) : null;
       if (communityState.post) await communityMarkMine('post', [communityState.post]);
+      if (dbUserId() !== loadFor) return false;
       communityState.comments = [];
       communityState.liked = new Set();
       if (!communityState.post) return true;
       const [commentsRes, likeRes] = await Promise.all([
         DB.client.from('community_comments').select(communityCommentCols())
           .eq('post_id', postId).order('created_at', {ascending:true}).limit(300),
-        dbLoggedIn()
+        loadFor
           ? DB.client.from('community_likes').select('post_id')
-              .eq('user_id', dbUserId()).eq('post_id', postId)
+              .eq('user_id', loadFor).eq('post_id', postId)
           : Promise.resolve({data: []})
       ]);
+      if (dbUserId() !== loadFor) return false;
       if (!commentsRes.error) {
         communityState.comments = (commentsRes.data || []).map(communityCleanRow);
         await communityMarkMine('comment', communityState.comments);
+        if (dbUserId() !== loadFor) return false;
       }
       if (!likeRes.error && (likeRes.data || []).length) communityState.liked.add(postId);
       return true;
-    } catch { communityState.unavailable = true; return false; }
+    } catch {
+      if (dbUserId() === loadFor) communityState.unavailable = true;
+      return false;
+    }
   }
 
   async function renderCommunity() {
@@ -15728,6 +16026,10 @@
     if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 글을 올릴 수 있어요.'); return; }
     const btn = form.querySelector('[data-community-submit]');
     btn.disabled = true; btn.textContent = '올리는 중…';
+    // 제출이 늦게 끝나는 사이 로그아웃·계정 전환이 있으면 완료 처리가
+    // 다음 계정의 작성 상태·화면 이동·도배 방지 기록을 건드리지 않게
+    // 시작 시점 신원을 고정합니다. 작성자 id도 이 값으로 씁니다.
+    const submitFor = dbUserId();
     const workId = f.work_id && String(f.work_id).length <= 120 ? String(f.work_id) : null;
     const actorId = f.actor_id && String(f.actor_id).length <= 120 ? String(f.actor_id) : null;
     const row = {category, title, body,
@@ -15740,9 +16042,10 @@
           .eq('id', f.id).select(communityPostCols()).single();
       } else {
         result = await DB.client.from('community_posts')
-          .insert({...row, user_id: dbUserId(), author_name: displayNameOf(user)})
+          .insert({...row, user_id: submitFor, author_name: displayNameOf(user)})
           .select(communityPostCols()).single();
       }
+      if (dbUserId() !== submitFor) return;
       if (result.error) { toast(communityErrorText(result.error)); return; }
       if (!f.id) submitGuardRecord('communityPost', `${title}\n${body}`);
       communityState.form = null;
@@ -15750,7 +16053,7 @@
       toast(f.id ? '글을 수정했어요.' : '글을 올렸어요.');
       communitySetHash({post: result.data.id});
     } catch (error) {
-      toast(communityErrorText(error));
+      if (dbUserId() === submitFor) toast(communityErrorText(error));
     } finally {
       btn.disabled = false;
       btn.textContent = f.id ? '수정 완료' : '글 올리기';
@@ -15809,10 +16112,12 @@
         if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 신고할 수 있어요.'); return; }
         const submitBtn = overlay.querySelector('[type="submit"]');
         submitBtn.disabled = true;
+        const submitFor = dbUserId();
         try {
           const {error} = await DB.client.from('community_reports').insert({
-            reporter_id: dbUserId(), target_type: targetType, target_id: targetId,
+            reporter_id: submitFor, target_type: targetType, target_id: targetId,
             reason, detail: detail || null});
+          if (dbUserId() !== submitFor) return;
           if (error) {
             toast(String(error.message || '').includes('duplicate')
               ? '이미 신고한 글이에요. 운영자가 확인할게요.' : communityErrorText(error));
@@ -15860,11 +16165,15 @@
   }
   async function groupMarkMine(kind, rows) {
     if (!dbLoggedIn() || !DB.client || !rows?.length) return;
+    const loadFor = dbUserId();
     const ids = rows.map(r => r.id).filter(Boolean);
     if (!ids.length) return;
     try {
       const {data, error} = await DB.client.rpc('group_my_ids',
         {p_kind: kind, p_ids: ids});
+      // 응답이 늦게 도착하는 사이 계정이 바뀌면, 앞사람 글에 다음
+      // 사람 기준의 '내 글' 표시(수정·삭제 버튼)를 붙이지 않습니다.
+      if (dbUserId() !== loadFor) return;
       if (!error) {
         const mine = new Set((data || []).map(r => r?.group_my_ids || r?.id || r));
         rows.forEach(r => { r._mine = mine.has(r.id); });
@@ -15874,24 +16183,36 @@
   async function loadGroupMemberships() {
     groupState.memberships = {};
     if (!dbLoggedIn() || !DB.client) return true;
+    const loadFor = dbUserId();
     const {data, error} = await DB.client.rpc('group_my_memberships');
+    // 계정 전환 해제가 멤버십을 비워도, 늦게 도착한 응답이 앞사람의
+    // 비공개 그룹 역할(그룹장 포함)로 다시 채우면 다음 사람이 그
+    // 그룹의 글·채팅 화면에 멤버처럼 들어갈 수 있었습니다.
+    if (dbUserId() !== loadFor) return false;
     if (error) return false;
     (data || []).forEach(r => { groupState.memberships[r.group_id] = r.role; });
     return true;
   }
   async function loadGroups() {
     if (!dbAvailable() || !DB.client) { groupState.unavailable = true; return false; }
+    const loadFor = dbUserId();
     try {
       const [groupsRes, membershipsOk] = await Promise.all([
         DB.client.from('groups').select(groupCols)
           .order('member_count', {ascending:false})
           .order('created_at', {ascending:false}).limit(100),
         loadGroupMemberships()]);
+      // 목록에는 앞사람만 볼 수 있는 비공개 그룹이 섞여 있어, 계정이
+      // 바뀐 뒤 도착한 응답은 버립니다(준비 중 표시도 건드리지 않음).
+      if (dbUserId() !== loadFor) return false;
       if (groupsRes.error || !membershipsOk) { groupState.unavailable = true; return false; }
       groupState.unavailable = false;
       groupState.groups = (groupsRes.data || []).map(communityCleanRow);
       return true;
-    } catch { groupState.unavailable = true; return false; }
+    } catch {
+      if (dbUserId() === loadFor) groupState.unavailable = true;
+      return false;
+    }
   }
   async function loadGroupDetail(groupId) {
     groupState.group = null; groupState.members = []; groupState.posts = [];
@@ -15900,9 +16221,13 @@
       groupState.unavailable = false; groupState.notFound = true; return false;
     }
     if (!dbAvailable() || !DB.client) { groupState.unavailable = true; return false; }
+    const loadFor = dbUserId();
     try {
       const groupRes = await DB.client.from('groups').select(groupCols)
         .eq('id', groupId).maybeSingle();
+      // 비공개 그룹 정보·멤버·글이 앞사람 권한으로 조회된 응답이라,
+      // 계정이 바뀐 뒤 도착하면 상태에 채우지 않고 버립니다.
+      if (dbUserId() !== loadFor) return false;
       if (groupRes.error) { groupState.unavailable = true; return false; }
       groupState.unavailable = false;
       if (!groupRes.data) { groupState.notFound = true; return true; }
@@ -15912,12 +16237,17 @@
         DB.client.from('group_posts').select(groupPostCols)
           .eq('group_id', groupId).order('created_at', {ascending:false}).limit(50),
         loadGroupMemberships()]);
+      if (dbUserId() !== loadFor) return false;
       if (membersRes.error || postsRes.error) { groupState.unavailable = true; return false; }
       groupState.members = (membersRes.data || []).map(communityCleanRow);
       groupState.posts = (postsRes.data || []).map(communityCleanRow);
       await groupMarkMine('post', groupState.posts);
+      if (dbUserId() !== loadFor) return false;
       return true;
-    } catch { groupState.unavailable = true; return false; }
+    } catch {
+      if (dbUserId() === loadFor) groupState.unavailable = true;
+      return false;
+    }
   }
   async function loadGroupPost(groupId, postId) {
     groupState.post = null; groupState.comments = []; groupState.liked = new Set();
@@ -15927,31 +16257,41 @@
       groupState.unavailable = false; groupState.notFound = true; return false;
     }
     if (!dbAvailable() || !DB.client) { groupState.unavailable = true; return false; }
+    const loadFor = dbUserId();
     try {
       const [groupRes, postRes] = await Promise.all([
         DB.client.from('groups').select(groupCols).eq('id', groupId).maybeSingle(),
         DB.client.from('group_posts').select(groupPostCols)
           .eq('id', postId).eq('group_id', groupId).maybeSingle(),
         loadGroupMemberships()]);
+      // 비공개 그룹 글 본문이 앞사람 권한으로 조회된 응답이라, 계정이
+      // 바뀐 뒤 도착하면 상태에 채우지 않고 버립니다.
+      if (dbUserId() !== loadFor) return false;
       if (groupRes.error || postRes.error) { groupState.unavailable = true; return false; }
       groupState.unavailable = false;
       groupState.group = groupRes.data ? communityCleanRow(groupRes.data) : null;
       groupState.post = postRes.data ? communityCleanRow(postRes.data) : null;
       if (!groupState.group || !groupState.post) { groupState.notFound = true; return true; }
       await groupMarkMine('post', [groupState.post]);
+      if (dbUserId() !== loadFor) return false;
       const [commentsRes, likeRes] = await Promise.all([
         DB.client.from('group_comments').select(groupCommentCols)
           .eq('post_id', postId).order('created_at', {ascending:true}).limit(200),
         dbLoggedIn()
           ? DB.client.from('group_likes').select('post_id')
-              .eq('post_id', postId).eq('user_id', dbUserId())
+              .eq('post_id', postId).eq('user_id', loadFor)
           : Promise.resolve({data: [], error: null})]);
+      if (dbUserId() !== loadFor) return false;
       if (commentsRes.error) { groupState.unavailable = true; return false; }
       groupState.comments = (commentsRes.data || []).map(communityCleanRow);
       await groupMarkMine('comment', groupState.comments);
+      if (dbUserId() !== loadFor) return false;
       if (!likeRes.error && (likeRes.data || []).length) groupState.liked.add(postId);
       return true;
-    } catch { groupState.unavailable = true; return false; }
+    } catch {
+      if (dbUserId() === loadFor) groupState.unavailable = true;
+      return false;
+    }
   }
 
   // ----- 그룹 채팅방 (멤버 전용, schema-group-chat.sql) -----
@@ -15972,12 +16312,14 @@
       const {data, error} = await DB.client.from('group_messages')
         .select(groupChatCols).eq('group_id', groupId)
         .order('created_at', {ascending:false}).limit(100);
-      if (seq !== chat.seq || chat.groupId !== groupId) return false;
+      if (seq !== chat.seq || chat.groupId !== groupId
+          || chat.for !== dbUserId()) return false;
       if (error) { if (!options.poll) chat.unavailable = true; return false; }
       chat.unavailable = false;
       const fetched = (data || []).slice().reverse().map(communityCleanRow);
       await groupMarkMine('chat', fetched);
-      if (seq !== chat.seq || chat.groupId !== groupId) return false;
+      if (seq !== chat.seq || chat.groupId !== groupId
+          || chat.for !== dbUserId()) return false;
       // 더보기로 불러온 옛 메시지는 최신 100개 창 밖에 있어도 유지합니다.
       const fetchedIds = new Set(fetched.map(m => m.id));
       // fetched가 비어 있으면 그룹에 메시지가 하나도 없는 것이므로 비웁니다.
@@ -15999,19 +16341,25 @@
   async function loadGroupChatOlder() {
     const chat = groupState.chat;
     const groupId = chat.groupId;
+    const loadFor = dbUserId();
     const oldest = chat.messages[0];
     if (!groupId || !oldest || !dbLoggedIn() || !DB.client) return;
     const {data, error} = await DB.client.from('group_messages')
       .select(groupChatCols).eq('group_id', groupId)
       .lt('created_at', oldest.created_at)
       .order('created_at', {ascending:false}).limit(100);
-    if (error || chat.groupId !== groupId) {
-      if (error) toast(groupErrorText(error));
+    // 계정이 바뀌면 해제가 채팅 객체를 교체하므로, 옛 객체에 옛
+    // 메시지를 채우거나 다음 사람 화면에 오류를 띄우지 않습니다.
+    if (error || chat.groupId !== groupId
+        || groupState.chat !== chat || dbUserId() !== loadFor) {
+      if (error && groupState.chat === chat && dbUserId() === loadFor)
+        toast(groupErrorText(error));
       return;
     }
     const rows = (data || []).slice().reverse().map(communityCleanRow);
     await groupMarkMine('chat', rows);
-    if (chat.groupId !== groupId) return;
+    if (chat.groupId !== groupId || groupState.chat !== chat
+        || dbUserId() !== loadFor) return;
     const known = new Set(chat.messages.map(m => m.id));
     chat.messages = [...rows.filter(m => !known.has(m.id)), ...chat.messages];
     chat.hasMore = rows.length >= 100;
@@ -16099,13 +16447,22 @@
       box.addEventListener('click', async e => {
         const btn = e.target.closest?.('[data-group-chat-delete]');
         if (!btn || !box.contains(btn)) return;
+        // 계정 전환 뒤 남은 앞사람 삭제 버튼으로는 다음 계정 명의의
+        // 삭제가 나가지 않게, 지금 대화에 내 메시지로 남아 있을
+        // 때만 지우고 시작 시점 신원을 고정합니다.
+        const deleteMsgId = btn.dataset.groupChatDelete;
+        if (!groupState.chat.messages.some(m => m.id === deleteMsgId && m._mine)) return;
+        const submitFor = dbUserId();
+        const submitEmail = getUser()?.email || null;
         if (!confirm(i18nTranslateText('메시지를 삭제할까요?'))) return;
         btn.disabled = true;
         const {error} = await DB.client.from('group_messages')
-          .delete().eq('id', btn.dataset.groupChatDelete);
+          .delete().eq('id', deleteMsgId);
+        if (dbUserId() !== submitFor
+            || (getUser()?.email || null) !== submitEmail) return;
         if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
         groupState.chat.messages = groupState.chat.messages
-          .filter(m => m.id !== btn.dataset.groupChatDelete);
+          .filter(m => m.id !== deleteMsgId);
         // 그 줄만 제자리에서 빼면 스크롤 위치가 그대로 유지됩니다.
         btn.closest('.group-chat-row')?.remove();
         if (!groupState.chat.messages.length) {
@@ -16202,11 +16559,15 @@
       if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 메시지를 보낼 수 있어요.'); return; }
       const sendBtn = form.querySelector('[data-group-chat-send]');
       input.disabled = true; sendBtn.disabled = true;
+      const submitFor = dbUserId();
       try {
         const {data, error} = await DB.client.from('group_messages')
-          .insert({group_id: group.id, user_id: dbUserId(),
+          .insert({group_id: group.id, user_id: submitFor,
             author_name: displayNameOf(getUser()), body})
           .select(groupChatCols).single();
+        // 늦게 도착하면 앞사람 메시지를 다음 계정 채팅에 내 메시지로
+        // 붙이거나 다음 사람 입력칸·포커스를 건드리지 않습니다.
+        if (dbUserId() !== submitFor) return;
         if (error) { toast(groupErrorText(error)); return; }
         input.value = '';
         if (data && !groupState.chat.messages.some(m => m.id === data.id)) {
@@ -16214,10 +16575,10 @@
         }
         paintGroupChat('bottom');
       } catch (error) {
-        toast(groupErrorText(error));
+        if (dbUserId() === submitFor) toast(groupErrorText(error));
       } finally {
         input.disabled = false; sendBtn.disabled = false;
-        input.focus();
+        if (dbUserId() === submitFor) input.focus();
       }
     });
   }
@@ -16513,20 +16874,22 @@
     if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 그룹을 만들 수 있어요.'); return; }
     const btn = form.querySelector('[data-group-submit]');
     btn.disabled = true; btn.textContent = '저장 중…';
+    const submitFor = dbUserId();
     try {
       const row = {name, description, is_public: isPublic};
       const result = f.id
         ? await DB.client.from('groups').update(row).eq('id', f.id).select(groupCols).single()
         : await DB.client.from('groups')
-            .insert({...row, owner_id: dbUserId(), owner_name: displayNameOf(user)})
+            .insert({...row, owner_id: submitFor, owner_name: displayNameOf(user)})
             .select(groupCols).single();
+      if (dbUserId() !== submitFor) return;
       if (result.error) { toast(groupErrorText(result.error)); return; }
       groupState.form = null;
       communityState.view = 'group';
       toast(f.id ? '그룹을 수정했어요.' : '그룹을 만들었어요. 첫 이야기를 남겨보세요.');
       communitySetHash({group: result.data.id});
     } catch (error) {
-      toast(groupErrorText(error));
+      if (dbUserId() === submitFor) toast(groupErrorText(error));
     } finally {
       btn.disabled = false;
       btn.textContent = f.id ? '수정 완료' : '그룹 만들기';
@@ -16552,14 +16915,16 @@
     if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 글을 올릴 수 있어요.'); return; }
     const btn = form.querySelector('[data-group-post-submit]');
     btn.disabled = true; btn.textContent = '올리는 중…';
+    const submitFor = dbUserId();
     try {
       const result = f.id
         ? await DB.client.from('group_posts').update({title, body})
             .eq('id', f.id).select(groupPostCols).single()
         : await DB.client.from('group_posts')
-            .insert({group_id: group.id, user_id: dbUserId(),
+            .insert({group_id: group.id, user_id: submitFor,
               author_name: displayNameOf(user), title, body})
             .select(groupPostCols).single();
+      if (dbUserId() !== submitFor) return;
       if (result.error) { toast(groupErrorText(result.error)); return; }
       if (!f.id) submitGuardRecord('groupPost', `${title}\n${body}`);
       groupState.postForm = null;
@@ -16567,7 +16932,7 @@
       toast(f.id ? '글을 수정했어요.' : '글을 올렸어요.');
       communitySetHash({group: group.id, gpost: result.data.id});
     } catch (error) {
-      toast(groupErrorText(error));
+      if (dbUserId() === submitFor) toast(groupErrorText(error));
     } finally {
       btn.disabled = false;
       btn.textContent = f.id ? '수정 완료' : '글 올리기';
@@ -16636,9 +17001,11 @@
       const id = kind === 'group'
         ? btn.dataset.groupCommentDelete : btn.dataset.communityCommentDelete;
       btn.disabled = true;
+      const submitFor = dbUserId();
       const {error} = await DB.client
         .from(kind === 'group' ? 'group_comments' : 'community_comments')
         .delete().eq('id', id);
+      if (dbUserId() !== submitFor) return;
       if (error) {
         toast(kind === 'group' ? groupErrorText(error) : communityErrorText(error));
         btn.disabled = false;
@@ -16656,6 +17023,13 @@
   }
 
   function bindGroups(root) {
+    // 버튼이 그려진 시점의 신원을 고정합니다. 계정 전환 뒤 남은
+    // 앞사람 버튼(가입·탈퇴·그룹 삭제·내보내기·글 삭제)으로 다음
+    // 계정 명의의 동작이 나가거나, 늦은 응답이 다음 사람 화면에
+    // 토스트·이동·다시 그리기를 남기지 않게 합니다.
+    const boundFor = dbUserId(), boundEmail = getUser()?.email || null;
+    const sameGroupActor = () => dbUserId() === boundFor
+      && (getUser()?.email || null) === boundEmail;
     $$('[data-group-tab]', root).forEach(btn => btn.addEventListener('click', () => {
       if (!groupState.group) return;
       communitySetHash({group: groupState.group.id,
@@ -16698,6 +17072,7 @@
     const groupForm = $('[data-group-form]', root);
     groupForm?.addEventListener('submit', e => { e.preventDefault(); groupSubmitForm(groupForm); });
     $$('[data-group-join]', root).forEach(joinBtn => joinBtn.addEventListener('click', async e => {
+      if (!sameGroupActor()) return;
       if (!getUser()) {
         requireAuth('그룹에 가입하려면 회원가입이 필요해요.', () => renderCommunity());
         return;
@@ -16705,21 +17080,24 @@
       if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 가입할 수 있어요.'); return; }
       e.currentTarget.disabled = true;
       const {error} = await DB.client.from('group_members').insert({
-        group_id: groupState.group.id, user_id: dbUserId(),
+        group_id: groupState.group.id, user_id: boundFor,
         nickname: displayNameOf(getUser()), role: 'member'});
+      if (!sameGroupActor()) return;
       if (error) { toast(groupErrorText(error)); e.currentTarget.disabled = false; return; }
       toast('그룹에 가입했어요. 반가워요!');
       renderCommunity();
     }));
     $$('[data-group-leave]', root).forEach(btn => btn.addEventListener('click', async e => {
       e.stopPropagation();
+      if (!sameGroupActor()) return;
       const groupId = btn.dataset.groupLeave || groupState.group?.id;
       const groupName = btn.dataset.groupName || groupState.group?.name || '이 그룹';
       if (!groupId || !dbLoggedIn() || !DB.client) { toast('서버 연결 후 탈퇴할 수 있어요.'); return; }
       if (!confirm(i18nTranslateText(`'${groupName}' 그룹에서 탈퇴할까요? 남긴 글과 댓글은 그대로 남아요.`))) return;
       btn.disabled = true;
       const {error} = await DB.client.from('group_members').delete()
-        .eq('group_id', groupId).eq('user_id', dbUserId());
+        .eq('group_id', groupId).eq('user_id', boundFor);
+      if (!sameGroupActor()) return;
       if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
       toast('그룹에서 탈퇴했어요.');
       communityState.view = 'list';
@@ -16729,6 +17107,7 @@
     $('[data-group-edit]', root)?.addEventListener('click', () => groupOpenForm(groupState.group));
     $$('[data-group-delete]', root).forEach(btn => btn.addEventListener('click', async e => {
       e.stopPropagation();
+      if (!sameGroupActor()) return;
       const groupId = btn.dataset.groupDelete || groupState.group?.id;
       const groupName = btn.dataset.groupName || groupState.group?.name || '이 그룹';
       if (!groupId || !dbLoggedIn() || !DB.client) { toast('서버 연결 후 삭제할 수 있어요.'); return; }
@@ -16740,6 +17119,7 @@
       btn.disabled = true;
       const {data, error} = await DB.client.from('groups').delete()
         .eq('id', groupId).select('id');
+      if (!sameGroupActor()) return;
       if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
       if (!data?.length) {
         toast('그룹을 삭제할 권한이 없어요. 그룹장만 삭제할 수 있어요.');
@@ -16751,10 +17131,14 @@
       renderCommunity();
     }));
     $$('[data-group-kick]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameGroupActor()) return;
+      const kickGroupId = groupState.group?.id;
+      if (!kickGroupId) return;
       if (!confirm(i18nTranslateText(`${btn.dataset.groupKickName || '이 멤버'}님을 그룹에서 내보낼까요?`))) return;
       btn.disabled = true;
       const {error} = await DB.client.from('group_members').delete()
-        .eq('group_id', groupState.group.id).eq('user_id', btn.dataset.groupKick);
+        .eq('group_id', kickGroupId).eq('user_id', btn.dataset.groupKick);
+      if (!sameGroupActor()) return;
       if (error) { toast(groupErrorText(error)); btn.disabled = false; return; }
       toast('멤버를 내보냈어요.');
       renderCommunity();
@@ -16793,13 +17177,18 @@
     $('[data-group-post-edit]', root)?.addEventListener('click', () =>
       groupOpenPostForm(groupState.post));
     $('[data-group-post-delete]', root)?.addEventListener('click', async e => {
+      if (!sameGroupActor()) return;
+      const deletePostId = groupState.post?.id;
+      const deleteGroupId = groupState.group?.id;
+      if (!deletePostId || !deleteGroupId) return;
       if (!confirm('이 글을 삭제할까요? 댓글과 좋아요도 함께 사라져요.')) return;
       e.currentTarget.disabled = true;
-      const {error} = await DB.client.from('group_posts').delete().eq('id', groupState.post.id);
+      const {error} = await DB.client.from('group_posts').delete().eq('id', deletePostId);
+      if (!sameGroupActor()) return;
       if (error) { toast(groupErrorText(error)); e.currentTarget.disabled = false; return; }
       toast('글을 삭제했어요.');
       communityState.view = 'group';
-      communitySetHash({group: groupState.group.id});
+      communitySetHash({group: deleteGroupId});
     });
     $('[data-group-like]', root)?.addEventListener('click', async e => {
       const post = groupState.post;
@@ -16811,12 +17200,14 @@
       const btn = e.currentTarget;
       btn.disabled = true;
       const liked = groupState.liked.has(post.id);
+      const submitFor = dbUserId();
       try {
         const {error} = liked
           ? await DB.client.from('group_likes').delete()
-              .eq('post_id', post.id).eq('user_id', dbUserId())
+              .eq('post_id', post.id).eq('user_id', submitFor)
           : await DB.client.from('group_likes')
-              .insert({post_id: post.id, user_id: dbUserId()});
+              .insert({post_id: post.id, user_id: submitFor});
+        if (dbUserId() !== submitFor) return;
         if (error) { toast(groupErrorText(error)); return; }
         if (liked) { groupState.liked.delete(post.id); post.like_count = Math.max(0, (post.like_count || 0) - 1); }
         else { groupState.liked.add(post.id); post.like_count = (post.like_count || 0) + 1; }
@@ -16842,11 +17233,14 @@
         if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 댓글을 남길 수 있어요.'); return; }
         const btn = root.querySelector('[data-group-comment-submit]');
         btn.disabled = true; btn.textContent = '등록 중…';
+        const submitFor = dbUserId();
+        const submitPostId = groupState.post.id;
         try {
           const {data, error} = await DB.client.from('group_comments').insert({
-            post_id: groupState.post.id, group_id: groupState.group.id,
-            user_id: dbUserId(), author_name: displayNameOf(getUser()), body})
+            post_id: submitPostId, group_id: groupState.group.id,
+            user_id: submitFor, author_name: displayNameOf(getUser()), body})
             .select(groupCommentCols).single();
+          if (dbUserId() !== submitFor || groupState.post?.id !== submitPostId) return;
           if (error) { toast(groupErrorText(error)); return; }
           submitGuardRecord('groupComment', body);
           toast('댓글을 남겼어요.');
@@ -16962,8 +17356,10 @@
     $('[data-community-delete]', root)?.addEventListener('click', async e => {
       if (!confirm('이 글을 삭제할까요? 댓글과 좋아요도 함께 사라져요.')) return;
       e.currentTarget.disabled = true;
+      const submitFor = dbUserId();
       const {error} = await DB.client.from('community_posts')
         .delete().eq('id', communityState.post.id);
+      if (dbUserId() !== submitFor) return;
       if (error) { toast(communityErrorText(error)); e.currentTarget.disabled = false; return; }
       toast('글을 삭제했어요.');
       communityState.view = 'list';
@@ -16979,12 +17375,14 @@
       const btn = e.currentTarget;
       btn.disabled = true;
       const liked = communityState.liked.has(post.id);
+      const submitFor = dbUserId();
       try {
         const {error} = liked
           ? await DB.client.from('community_likes').delete()
-              .eq('post_id', post.id).eq('user_id', dbUserId())
+              .eq('post_id', post.id).eq('user_id', submitFor)
           : await DB.client.from('community_likes')
-              .insert({post_id: post.id, user_id: dbUserId()});
+              .insert({post_id: post.id, user_id: submitFor});
+        if (dbUserId() !== submitFor) return;
         if (error) { toast(communityErrorText(error)); return; }
         if (liked) { communityState.liked.delete(post.id); post.like_count = Math.max(0, (post.like_count || 0) - 1); }
         else { communityState.liked.add(post.id); post.like_count = (post.like_count || 0) + 1; }
@@ -17014,11 +17412,16 @@
         if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 댓글을 남길 수 있어요.'); return; }
         const btn = root.querySelector('[data-community-comment-submit]');
         btn.disabled = true; btn.textContent = '등록 중…';
+        const submitFor = dbUserId();
+        const submitPostId = communityState.post.id;
         try {
           const {data, error} = await DB.client.from('community_comments').insert({
-            post_id: communityState.post.id, user_id: dbUserId(),
+            post_id: submitPostId, user_id: submitFor,
             author_name: displayNameOf(getUser()), body})
             .select(communityCommentCols()).single();
+          // 늦게 도착하면 앞사람 댓글을 다음 계정 화면에 내 댓글(_mine,
+          // 삭제 버튼 포함)로 붙이거나 다음 사람 초안을 지우지 않습니다.
+          if (dbUserId() !== submitFor || communityState.post?.id !== submitPostId) return;
           if (error) { toast(communityErrorText(error)); return; }
           submitGuardRecord('communityComment', body);
           toast('댓글을 남겼어요.');
@@ -17051,10 +17454,14 @@
       communityReportsCache = 'unavailable';
       return false;
     }
+    // 신고자 id·신고 상세·숨김 사유는 관리자 조회분이라, 로그아웃·
+    // 계정 전환 뒤 늦게 도착한 응답으로 캐시를 다시 채우지 않습니다.
+    const loadFor = dbUserId();
     try {
       const {data, error} = await DB.client.from('community_reports')
         .select('id,reporter_id,target_type,target_id,reason,detail,status,created_at,resolved_at')
         .order('created_at', {ascending:false}).limit(100);
+      if (dbUserId() !== loadFor || !isAdminUser()) return false;
       if (error) { communityReportsCache = 'unavailable'; return false; }
       // 신고 상세(detail)도 대상 글과 같은 마스킹·길이 상한을 거칩니다.
       // 신고자가 적은 연락처 등이 관리자 화면에 원문으로 뜨지 않게 합니다.
@@ -17066,17 +17473,24 @@
         const res = await DB.client.from('community_posts')
           .select('id,author_name,category,title,body,status,hidden_reason,created_at')
           .in('id', postIds);
+        if (dbUserId() !== loadFor || !isAdminUser()) return false;
         (res.data || []).forEach(p => { targets[`post:${p.id}`] = communityCleanRow(p); });
       }
       if (commentIds.length) {
         const res = await DB.client.from('community_comments')
           .select('id,post_id,author_name,body,status,hidden_reason,created_at')
           .in('id', commentIds);
+        if (dbUserId() !== loadFor || !isAdminUser()) return false;
         (res.data || []).forEach(c => { targets[`comment:${c.id}`] = communityCleanRow(c); });
       }
+      if (dbUserId() !== loadFor || !isAdminUser()) return false;
       communityReportsCache = {reports, targets};
       return true;
-    } catch { communityReportsCache = 'unavailable'; return false; }
+    } catch {
+      if (dbUserId() === loadFor && isAdminUser())
+        communityReportsCache = 'unavailable';
+      return false;
+    }
   }
   const communityPendingReports = () =>
     (communityReportsCache && communityReportsCache !== 'unavailable')
@@ -17809,7 +18223,8 @@
     }
     $$('[data-approve-claim]', root).forEach(btn => btn.addEventListener('click', async () => {
       btn.disabled = true;
-      const {dbOk, claim} = await reviewActorClaim(btn.dataset.approveClaim, 'approved');
+      const {dbOk, claim, stale} = await reviewActorClaim(btn.dataset.approveClaim, 'approved');
+      if (stale) return;
       toast(dbOk ? `${claim?.actorName || '배우'} 페이지를 회원에게 넘겨줬습니다.`
         : '이 브라우저에는 승인했지만 서버 저장에 실패했습니다.');
       renderAdmin();
@@ -17819,13 +18234,16 @@
       const reason = $(`[data-claim-reject-reason="${CSS.escape(id)}"]`, root)?.value.trim();
       if (!reason) { toast('반려 사유를 입력해주세요.'); return; }
       btn.disabled = true;
-      const {dbOk} = await reviewActorClaim(id, 'rejected', reason);
+      const {dbOk, stale} = await reviewActorClaim(id, 'rejected', reason);
+      if (stale) return;
       toast(dbOk ? '배우 본인 확인을 반려했습니다.' : '이 브라우저에는 저장했지만 서버 저장에 실패했습니다.');
       renderAdmin();
     }));
     $$('[data-delete-claim]', root).forEach(btn => btn.addEventListener('click', async () => {
       if (!confirm('이 본인 확인 신청을 삭제할까요?')) return;
+      const submitFor = dbUserId(), submitEmail = getUser()?.email || '';
       await deleteActorClaim(btn.dataset.deleteClaim);
+      if (dbUserId() !== submitFor || (getUser()?.email || '') !== submitEmail) return;
       toast('본인 확인 신청을 삭제했습니다.'); renderAdmin();
     }));
     if ((adminTab === 'producers' || adminTab === 'show-reviews')
@@ -17866,9 +18284,10 @@
     }));
     $$('[data-approve-show]', root).forEach(btn => btn.addEventListener('click', async () => {
       btn.disabled = true;
-      const {ok, dbOk} = await updateShowApplication(btn.dataset.approveShow, {
+      const {ok, dbOk, stale} = await updateShowApplication(btn.dataset.approveShow, {
         status:'approved', rejectionReason:'', reviewedAt:new Date().toISOString()
       });
+      if (stale) return;
       toast(ok && dbOk ? '공연을 승인했습니다. 공개 목록에 반영됐습니다.'
         : '이 브라우저에는 승인했지만 서버 저장에 실패했습니다.');
       renderAdmin();
@@ -17878,16 +18297,19 @@
       const reason = $(`[data-show-reject-reason="${CSS.escape(id)}"]`, root)?.value.trim();
       if (!reason) { toast('반려 사유를 입력해주세요.'); return; }
       btn.disabled = true;
-      const {dbOk} = await updateShowApplication(id, {
+      const {dbOk, stale} = await updateShowApplication(id, {
         status:'rejected', rejectionReason:reason, reviewedAt:new Date().toISOString()
       });
+      if (stale) return;
       toast(dbOk ? '공연 등록 신청을 반려했습니다.' : '이 브라우저에는 저장했지만 서버 저장에 실패했습니다.');
       renderAdmin();
     }));
     $$('[data-admin-delete-show]', root).forEach(btn => btn.addEventListener('click', async () => {
       const app = allShowApplications().find(x => x.id === btn.dataset.adminDeleteShow);
       if (!confirm(`${app?.title || '이 공연'} 등록 신청을 삭제할까요?`)) return;
+      const submitFor = dbUserId(), submitEmail = getUser()?.email || '';
       await deleteShowApplication(btn.dataset.adminDeleteShow);
+      if (dbUserId() !== submitFor || (getUser()?.email || '') !== submitEmail) return;
       toast('공연 등록 신청을 삭제했습니다.'); renderAdmin();
     }));
     bindShowCards(root);
@@ -18680,9 +19102,15 @@ ${parts}
   // ----- 친구 -----
   async function loadFriends() {
     if (!dbLoggedIn() || !DB.client) { socialState.friendsUnavailable = true; return false; }
-    socialState.friendsFor = dbUserId();
+    // 계정 전환 해제가 친구 목록을 비워도 불러오기가 진행 중이면 늦은
+    // 응답이 앞사람 목록으로 다시 채웠고, 다음 사람 조회가 먼저 시작돼
+    // friendsFor가 다음 사람으로 바뀐 뒤 도착하면 앞사람 친구·받은 요청이
+    // 다음 사람 목록으로 그려졌습니다. 시작 시점 신원과 다르면 버립니다.
+    const loadFor = dbUserId();
+    socialState.friendsFor = loadFor;
     try {
       const {data, error} = await DB.client.rpc('my_friends');
+      if (dbUserId() !== loadFor) return false;
       if (error) { socialState.friendsUnavailable = true; return false; }
       socialState.friendsUnavailable = false;
       socialState.friendsLoaded = true;
@@ -18695,7 +19123,10 @@ ${parts}
           member_type:String(r.member_type ?? '').slice(0, 30),
           nickname:socialDisplayName(r.nickname)}));
       return true;
-    } catch { socialState.friendsUnavailable = true; return false; }
+    } catch {
+      if (dbUserId() === loadFor) socialState.friendsUnavailable = true;
+      return false;
+    }
   }
   // 친구 목록의 현재 모습 서명. 8초 폴링이 마이페이지 전체를 다시
   // 그리지 않고 목록만 제자리에서 바꾸는 데 씁니다(전체 다시 그리기는
@@ -18789,8 +19220,11 @@ ${parts}
         .or(`and(sender_id.eq.${me},recipient_id.eq.${other}),and(sender_id.eq.${other},recipient_id.eq.${me})`)
         .order('created_at', {ascending:false}).limit(200);
       if (error) return false;
-      // 채팅방을 빠르게 바꿨을 때 늦게 도착한 이전 방 메시지가 섞이지 않게 합니다.
-      if (seq !== socialState.chatSeq || socialState.chatWith !== other) return false;
+      // 채팅방을 빠르게 바꿨을 때 늦게 도착한 이전 방 메시지가 섞이지 않게 하고,
+      // 계정이 바뀐 뒤 도착한 앞사람 대화가 다음 사람 화면에 채워지거나
+      // 앞사람 메시지가 읽음 처리되지 않게 신원까지 확인합니다.
+      if (seq !== socialState.chatSeq || socialState.chatWith !== other
+          || dbUserId() !== me || socialState.chatFor !== me) return false;
       socialState.messages = (Array.isArray(data) ? data : [])
         .filter(m => m && typeof m === 'object').slice().reverse()
         .map(m => ({id:String(m.id ?? '').slice(0, 100),
@@ -18816,6 +19250,7 @@ ${parts}
     else box.scrollTop = box.scrollHeight;
   }
   function paintChat(scrollMode = 'auto') {
+    if (socialState.chatWith && socialState.chatFor !== dbUserId()) return;
     const area = $('#chatArea') || $('#producerChatArea');
     if (!area) return;
     const box = $('#chatMessages', area);
@@ -18871,15 +19306,23 @@ ${parts}
     if (socialState.chatTimer) { clearInterval(socialState.chatTimer); socialState.chatTimer = null; }
   }
   async function openChat(friendId, name) {
-    socialState.chatFor = dbUserId();
+    const loadFor = dbUserId();
+    socialState.chatFor = loadFor;
     socialState.chatWith = friendId;
     socialState.chatName = socialDisplayName(name);
     socialState.messages = [];
     paintChat();
     await loadMessages();
+    // 불러오는 동안 계정이 바뀌었으면 다음 사람 화면을 다시 그리거나
+    // 폴링 타이머·입력 포커스를 남기지 않습니다.
+    if (dbUserId() !== loadFor || socialState.chatFor !== loadFor
+        || socialState.chatWith !== friendId) return;
     paintChat('jump');
     stopChatPolling();
     socialState.chatTimer = setInterval(async () => {
+      if (dbUserId() !== loadFor || socialState.chatFor !== loadFor) {
+        stopChatPolling(); return;
+      }
       if (!socialState.chatWith || document.hidden) return;
       const before = socialState.messages.length;
       if (await loadMessages() && socialState.messages.length !== before) paintChat();
@@ -18897,39 +19340,63 @@ ${parts}
       const input = $('#chatInput', root);
       const body = input.value.trim().slice(0, 1000);
       if (!body || !socialState.chatWith) return;
+      // 계정 전환 뒤 화면에 남은 앞사람 채팅 폼에서 다음 계정 명의로
+      // 앞사람 상대에게 메시지가 나가지 않게 합니다.
+      if (socialState.chatFor !== dbUserId()) return;
+      const sendFor = dbUserId(), sendEmail = getUser()?.email || '';
+      const sendTo = socialState.chatWith;
+      const sameSender = () => dbUserId() === sendFor
+        && (getUser()?.email || '') === sendEmail
+        && socialState.chatFor === sendFor && socialState.chatWith === sendTo;
       input.disabled = true;
       try {
         const {error} = await DB.client.from('messages')
-          .insert({sender_id:dbUserId(), recipient_id:socialState.chatWith, body});
+          .insert({sender_id:sendFor, recipient_id:sendTo, body});
+        // 전송 중 계정이 바뀌었으면 다음 사람 입력 칸·화면·포커스를 건드리지 않습니다.
+        if (!sameSender()) return;
         if (error) { toast(socialErrorText(error)); input.disabled = false; input.focus(); return; }
         input.value = '';
         await loadMessages();
+        if (!sameSender()) return;
         paintChat('bottom');
         input.disabled = false;
         input.focus();
-      } catch { toast('메시지를 보내지 못했어요.'); input.disabled = false; input.focus(); }
+      } catch {
+        if (sameSender()) { toast('메시지를 보내지 못했어요.'); input.disabled = false; input.focus(); }
+      }
     });
   }
   function bindFriendListButtons(root) {
+    // 버튼이 그려진 계정을 고정합니다. 계정 전환 뒤 남은 앞사람 버튼을
+    // 눌러도 다음 계정 명의로 앞사람 친구 행을 건드리지 않고, 늦은
+    // 응답이 다음 사람 화면에 토스트·다시 그리기를 남기지 않습니다.
+    const boundFor = dbUserId(), boundEmail = getUser()?.email || '';
+    const sameFriendActor = () => dbUserId() === boundFor
+      && (getUser()?.email || '') === boundEmail;
     const refresh = async () => {
       await loadFriends();
+      if (!sameFriendActor()) return;
       if (page === 'mypage' && !refreshFriendsPanel(true)) renderMypage();
     };
     const respond = async (id, status) => {
+      if (!sameFriendActor()) return;
       try {
         const {error} = await DB.client.from('friends').update({status}).eq('id', id);
+        if (!sameFriendActor()) return;
         if (error) { toast(socialErrorText(error)); return; }
         toast(status === 'accepted' ? '친구가 됐어요. 채팅을 시작해보세요.' : '친구 요청을 거절했어요.');
         await refresh();
-      } catch { toast('요청을 처리하지 못했어요.'); }
+      } catch { if (sameFriendActor()) toast('요청을 처리하지 못했어요.'); }
     };
     const removeRow = async (id, message) => {
-      if (!confirm(message)) return;
+      if (!sameFriendActor() || !confirm(message)) return;
+      if (!sameFriendActor()) return;
       try {
         const {error} = await DB.client.from('friends').delete().eq('id', id);
+        if (!sameFriendActor()) return;
         if (error) { toast(socialErrorText(error)); return; }
         await refresh();
-      } catch { toast('요청을 처리하지 못했어요.'); }
+      } catch { if (sameFriendActor()) toast('요청을 처리하지 못했어요.'); }
     };
     $$('[data-friend-accept]', root).forEach(btn =>
       btn.addEventListener('click', () => respond(btn.dataset.friendAccept, 'accepted')));
@@ -18995,8 +19462,12 @@ ${parts}
         if (await loadFriends() || !socialState.friendsLoaded) refreshFriendsPanel();
       }, 8000);
     }
+    const friendFormFor = dbUserId(), friendFormEmail = getUser()?.email || '';
+    const sameFriendForm = () => dbUserId() === friendFormFor
+      && (getUser()?.email || '') === friendFormEmail;
     $('#friendAddForm', root)?.addEventListener('submit', async e => {
       e.preventDefault();
+      if (!sameFriendForm()) return;
       const input = $('#friendEmailInput', root);
       const email = input.value.trim().toLowerCase();
       if (!email) return;
@@ -19004,6 +19475,7 @@ ${parts}
       if (btn) btn.disabled = true;
       try {
         const {data, error} = await DB.client.rpc('send_friend_request', {p_email:email});
+        if (!sameFriendForm()) return;
         if (error) { toast(socialErrorText(error)); return; }
         const code = typeof data === 'string' ? data : '';
         if (code === 'sent') { toast('친구 요청을 보냈어요. 상대가 수락하면 채팅할 수 있어요.'); input.value = ''; }
@@ -19016,9 +19488,10 @@ ${parts}
         else if (code === 'declined_recently') toast('최근에 거절된 요청이에요. 하루 뒤에 다시 보낼 수 있어요.');
         else toast('친구 요청을 처리했어요.');
         await loadFriends();
+        if (!sameFriendForm()) return;
         if (page === 'mypage' && !refreshFriendsPanel(true)) renderMypage();
-      } catch { toast('친구 요청을 보내지 못했어요.'); }
-      finally { if (btn) btn.disabled = false; }
+      } catch { if (sameFriendForm()) toast('친구 요청을 보내지 못했어요.'); }
+      finally { if (btn && sameFriendForm()) btn.disabled = false; }
     });
     bindFriendListButtons(root);
     if (socialState.chatWith && socialState.chatFor === dbUserId()) bindChatBox(root);
@@ -19035,26 +19508,36 @@ ${parts}
     }
     // 로컬 세션만 있고 Supabase 세션이 없으면 anon 호출이 되어 401/403이 납니다.
     if (!dbAvailable() || !DB.client || !dbLoggedIn()) { socialState.castingUnavailable = true; return false; }
+    // 계정 전환 해제가 공고·내 지원 표시를 비워도 늦은 응답이 배우·제작사
+    // 전용 공고와 앞사람 지원 내역을 다시 채웠습니다. 두 조회가 모두
+    // 끝난 뒤 시작 시점 신원과 열람 권한을 다시 확인하고 한 번에 채웁니다.
+    const loadFor = dbUserId();
+    const stale = () => dbUserId() !== loadFor || !canViewCasting();
     try {
       const {data, error} = await DB.client.from('casting_posts').select(castingCols())
         .order('created_at', {ascending:false}).limit(100);
+      if (stale()) return false;
       if (error) { socialState.castingUnavailable = true; return false; }
-      socialState.castingUnavailable = false;
-      socialState.castingLoaded = true;
       // 캐스팅 공고도 서버 마스킹이 아직 좁은 패턴이라, 이미 저장된
       // 공고의 괄호·국제 표기 연락처 등이 화면에 남지 않게 커뮤니티와
       // 같은 표시 단계 마스킹을 거칩니다(1:1 메시지는 그대로 둡니다).
-      socialState.casting = (Array.isArray(data) ? data : [])
+      const rows = (Array.isArray(data) ? data : [])
         .filter(r => r && typeof r === 'object').map(normalizeCastingPost);
-      socialState.myApplications = new Set();
-      if (dbLoggedIn()) {
-        const mine = await DB.client.from('casting_applications')
-          .select('post_id').eq('applicant_id', dbUserId()).limit(1000);
-        if (!mine.error) (Array.isArray(mine.data) ? mine.data : [])
-          .forEach(r => { if (r?.post_id) socialState.myApplications.add(String(r.post_id).slice(0, 100)); });
-      }
+      const mine = await DB.client.from('casting_applications')
+        .select('post_id').eq('applicant_id', loadFor).limit(1000);
+      if (stale()) return false;
+      const applied = new Set();
+      if (!mine.error) (Array.isArray(mine.data) ? mine.data : [])
+        .forEach(r => { if (r?.post_id) applied.add(String(r.post_id).slice(0, 100)); });
+      socialState.castingUnavailable = false;
+      socialState.castingLoaded = true;
+      socialState.casting = rows;
+      socialState.myApplications = applied;
       return true;
-    } catch { socialState.castingUnavailable = true; return false; }
+    } catch {
+      if (!stale()) socialState.castingUnavailable = true;
+      return false;
+    }
   }
   const castingIsMine = post => !!post && (post.producer_id === dbUserId() || isAdminUser());
   const castingDeadlineLabel = post => {
@@ -19168,11 +19651,15 @@ ${parts}
       <div class="casting-list">${rest.map(x => castingPostHTML(x.post, x.match)).join('')}</div>` : ''}`;
   }
   async function loadApplicants(postId, area) {
+    const loadFor = dbUserId();
     area.innerHTML = '<p class="panel-note">지원자를 불러오는 중이에요…</p>';
     try {
       const {data, error} = await DB.client.from('casting_applications')
         .select('id,post_id,applicant_id,applicant_name,message,created_at')
         .eq('post_id', postId).order('created_at', {ascending:true}).limit(500);
+      // 지원자 이름·지원 메시지는 공고 주인만 보는 정보라, 계정이 바뀐 뒤
+      // 늦게 도착한 응답이 다음 사람 화면에 그려지지 않게 버립니다.
+      if (dbUserId() !== loadFor) return;
       if (error) { area.innerHTML = socialUnavailableHTML('지원자'); return; }
       const rows = (Array.isArray(data) ? data : [])
         .filter(r => r && typeof r === 'object').map(normalizeCastingApplicant);
@@ -19189,10 +19676,19 @@ ${parts}
         : '<p class="panel-note">아직 지원자가 없어요.</p>';
       $$('[data-chat-open]', area).forEach(btn =>
         btn.addEventListener('click', () => openChat(btn.dataset.chatOpen, btn.dataset.chatName)));
-    } catch { area.innerHTML = socialUnavailableHTML('지원자'); }
+    } catch {
+      if (dbUserId() === loadFor) area.innerHTML = socialUnavailableHTML('지원자');
+    }
   }
   function bindCasting(root, rerender) {
+    // 공고 버튼이 그려진 계정을 고정합니다. 계정 전환 뒤 남은 앞사람
+    // 버튼으로 다음 계정 명의 지원·마감·삭제가 나가지 않고, 늦은
+    // 응답이 다음 사람 화면에 토스트·다시 그리기를 남기지 않습니다.
+    const boundFor = dbUserId(), boundEmail = getUser()?.email || '';
+    const sameCastingActor = () => dbUserId() === boundFor
+      && (getUser()?.email || '') === boundEmail;
     $$('[data-casting-apply]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameCastingActor()) return;
       if (!getUser()) {
         requireAuth('공고에 지원하려면 배우 회원가입이 필요해요.', () => rerender());
         return;
@@ -19202,43 +19698,48 @@ ${parts}
         return;
       }
       const message = prompt('제작사에게 전할 한마디를 적어주세요. (선택, 1000자 이내)', '');
-      if (message === null) return;
+      if (message === null || !sameCastingActor()) return;
       btn.disabled = true;
       try {
         const {error} = await DB.client.from('casting_applications').insert({
-          post_id:btn.dataset.castingApply, applicant_id:dbUserId(),
+          post_id:btn.dataset.castingApply, applicant_id:boundFor,
           message:message.trim().slice(0, 1000) || null});
+        if (!sameCastingActor()) return;
         if (error) { toast(socialErrorText(error)); btn.disabled = false; return; }
         toast('지원이 완료됐어요. 제작사가 지원자 목록에서 확인할 수 있어요.');
         await loadCastingPosts();
-        rerender();
-      } catch { toast('지원하지 못했어요.'); btn.disabled = false; }
+        if (sameCastingActor()) rerender();
+      } catch { if (sameCastingActor()) { toast('지원하지 못했어요.'); btn.disabled = false; } }
     }));
     $$('[data-casting-applicants]', root).forEach(btn => btn.addEventListener('click', () => {
       const area = document.getElementById(`applicants-${btn.dataset.castingApplicants}`);
       if (area) loadApplicants(btn.dataset.castingApplicants, area);
     }));
     $$('[data-casting-close]', root).forEach(btn => btn.addEventListener('click', async () => {
-      if (!confirm('이 공고의 모집을 마감할까요?')) return;
+      if (!sameCastingActor() || !confirm('이 공고의 모집을 마감할까요?')) return;
+      if (!sameCastingActor()) return;
       try {
         const {error} = await DB.client.from('casting_posts')
           .update({status:'closed'}).eq('id', btn.dataset.castingClose);
+        if (!sameCastingActor()) return;
         if (error) { toast(socialErrorText(error)); return; }
         toast('모집을 마감했어요.');
         await loadCastingPosts();
-        rerender();
-      } catch { toast('마감하지 못했어요.'); }
+        if (sameCastingActor()) rerender();
+      } catch { if (sameCastingActor()) toast('마감하지 못했어요.'); }
     }));
     $$('[data-casting-delete]', root).forEach(btn => btn.addEventListener('click', async () => {
-      if (!confirm('이 공고를 삭제할까요? 지원 내역도 함께 사라져요.')) return;
+      if (!sameCastingActor() || !confirm('이 공고를 삭제할까요? 지원 내역도 함께 사라져요.')) return;
+      if (!sameCastingActor()) return;
       try {
         const {error} = await DB.client.from('casting_posts')
           .delete().eq('id', btn.dataset.castingDelete);
+        if (!sameCastingActor()) return;
         if (error) { toast(socialErrorText(error)); return; }
         toast('공고를 삭제했어요.');
         await loadCastingPosts();
-        rerender();
-      } catch { toast('삭제하지 못했어요.'); }
+        if (sameCastingActor()) rerender();
+      } catch { if (sameCastingActor()) toast('삭제하지 못했어요.'); }
     }));
     $$('[data-chat-open]', root).forEach(btn =>
       btn.addEventListener('click', () => openChat(btn.dataset.chatOpen, btn.dataset.chatName)));
@@ -19367,8 +19868,12 @@ ${parts}
     $('#castingFormCancelBtn', root)?.addEventListener('click', () => {
       socialState.showCastingForm = false; renderProducerPage();
     });
+    const castingFormFor = dbUserId(), castingFormEmail = user.email;
+    const sameCastingForm = () => dbUserId() === castingFormFor
+      && (getUser()?.email || '') === castingFormEmail;
     $('#castingForm', root)?.addEventListener('submit', async e => {
       e.preventDefault();
+      if (!sameCastingForm()) return;
       const title = $('#castingTitle').value.trim();
       const body = $('#castingBody').value.trim();
       if (title.length < 2 || !body) { toast('제목과 공고 내용을 입력해주세요.'); return; }
@@ -19384,17 +19889,18 @@ ${parts}
       if (btn) btn.disabled = true;
       try {
         const {error} = await DB.client.from('casting_posts').insert({
-          producer_id:dbUserId(), title, body,
+          producer_id:castingFormFor, title, body,
           role_wanted:$('#castingRole').value.trim() || null,
           headcount: headcount && headcount >= 1 && headcount <= 100 ? headcount : null,
           region:$('#castingRegion').value.trim() || null,
           deadline});
+        if (!sameCastingForm()) return;
         if (error) { toast(socialErrorText(error)); if (btn) btn.disabled = false; return; }
         toast('배우 모집 공고가 올라갔어요.');
         socialState.showCastingForm = false;
         await loadCastingPosts();
-        renderProducerPage();
-      } catch { toast('공고를 올리지 못했어요.'); if (btn) btn.disabled = false; }
+        if (sameCastingForm()) renderProducerPage();
+      } catch { if (sameCastingForm()) { toast('공고를 올리지 못했어요.'); if (btn) btn.disabled = false; } }
     });
     const area = $('#castingListArea', root);
     if (area) bindCasting(area, renderProducerPage);
@@ -20011,6 +20517,11 @@ ${parts}
       </form>
     </div>`;
     $('#accountAvatarInput').addEventListener('change', e => {
+      // 사진 읽기가 늦게 끝나면 계정 전환 뒤 다음 사람 화면에 앞사람
+      // 사진 미리보기가 그려지지 않게 시작 시점 신원을 고정합니다.
+      const photoFor = dbUserId(), photoEmail = user.email;
+      const sameEditor = () => dbUserId() === photoFor
+        && (getUser()?.email || '') === photoEmail;
       const file = e.target.files && e.target.files[0];
       const err = $('#accountPhotoError'); err.textContent = '';
       if (!file) return;
@@ -20018,8 +20529,10 @@ ${parts}
       if (file.size > 15 * 1024 * 1024) { err.textContent = '사진 용량이 너무 큽니다. 15MB 이하 사진을 올려주세요.'; return; }
       const reader = new FileReader();
       reader.onload = () => {
+        if (!sameEditor()) return;
         const img = new Image();
         img.onload = () => {
+          if (!sameEditor()) return;
           if (!imageDimensionsOk(img)) { err.textContent = '사진 해상도가 너무 큽니다. 더 작은 사진을 올려주세요.'; return; }
           const size = Math.min(img.naturalWidth, img.naturalHeight);
           const sx = (img.naturalWidth - size) / 2;
@@ -20030,7 +20543,7 @@ ${parts}
           avatarDataUrl = canvas.toDataURL('image/jpeg', 0.82);
           $('#accountAvatarPreview').innerHTML = `<img referrerpolicy="no-referrer" src="${esc(avatarDataUrl)}" alt="프로필 이미지" decoding="async">`;
         };
-        img.onerror = () => { err.textContent = '사진을 불러오지 못했습니다.'; };
+        img.onerror = () => { if (sameEditor()) err.textContent = '사진을 불러오지 못했습니다.'; };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
@@ -20049,13 +20562,22 @@ ${parts}
         setFieldError('accountNickname', NICKNAME_RESERVED_MESSAGE);
         return;
       }
+      const blurFor = dbUserId(), blurEmail = user.email;
       if (await checkNicknameAvailable(nickname) === false
+          && dbUserId() === blurFor && (getUser()?.email || '') === blurEmail
           && cleanNickname(e.target.value) === nickname) {
         setFieldError('accountNickname', NICKNAME_TAKEN_MESSAGE);
       }
     });
     $('#accountForm').addEventListener('submit', async e => {
       e.preventDefault();
+      // 계정 전환 뒤 남은 앞사람 폼이 다음 계정 명의로 저장되지 않게 하고,
+      // 확인·저장이 늦게 끝나도 다음 계정 비밀번호·프로필(생년월일·휴대폰)을
+      // 건드리지 않게 시작 시점 신원(DB id+이메일)을 고정합니다.
+      const submitFor = dbUserId(), submitEmail = user.email;
+      const sameSubmitter = () => dbUserId() === submitFor
+        && (getUser()?.email || '') === submitEmail;
+      if (!sameSubmitter()) return;
       const err = $('#accountError'); err.textContent = '';
       const name = cleanNickname($('#accountName').value);
       const nickname = cleanNickname($('#accountNickname').value);
@@ -20103,12 +20625,15 @@ ${parts}
       if (clearedPersonal.length
           && !confirm(clearedPersonal.join('·') + ' 칸이 비어 있어요. 저장하면 기존 정보가 지워집니다. 계속할까요?')) return;
       // 닉네임을 바꾼 경우 저장 전에 서버에서 중복을 확인합니다.
-      if (dbLoggedIn() && nicknameKey(nickname) !== nicknameKey(account.nickname)
-          && await checkNicknameAvailable(nickname) === false) {
-        setFieldError('accountNickname', NICKNAME_TAKEN_MESSAGE);
-        err.textContent = '입력 내용을 확인해주세요.';
-        $('#accountNickname')?.focus();
-        return;
+      if (dbLoggedIn() && nicknameKey(nickname) !== nicknameKey(account.nickname)) {
+        const nicknameAvailable = await checkNicknameAvailable(nickname);
+        if (!sameSubmitter()) return;
+        if (nicknameAvailable === false) {
+          setFieldError('accountNickname', NICKNAME_TAKEN_MESSAGE);
+          err.textContent = '입력 내용을 확인해주세요.';
+          $('#accountNickname')?.focus();
+          return;
+        }
       }
       const currentPassword = $('#accountCurrentPassword').value;
       const newPassword = $('#accountNewPassword').value;
@@ -20120,9 +20645,14 @@ ${parts}
         if (pwErr) { err.textContent = pwErr; return; }
         if (newPassword !== confirmPassword) { err.textContent = '새 비밀번호 확인이 일치하지 않습니다.'; return; }
         const verified = await verifyCurrentPassword(user.email, latestAccount, currentPassword);
+        if (!sameSubmitter()) return;
         if (!verified.ok) { err.textContent = verified.message; return; }
-        if (dbLoggedIn() && !await DB.updatePassword(newPassword)) {
-          err.textContent = '비밀번호 변경에 실패했습니다. 잠시 후 다시 시도해주세요.'; return;
+        if (dbLoggedIn()) {
+          const passwordUpdated = await DB.updatePassword(newPassword);
+          if (!sameSubmitter()) return;
+          if (!passwordUpdated) {
+            err.textContent = '비밀번호 변경에 실패했습니다. 잠시 후 다시 시도해주세요.'; return;
+          }
         }
       }
       const nextInterests = $$('input[name="interestGenre"]:checked', root).map(input => input.value);
@@ -20141,6 +20671,7 @@ ${parts}
         ...(newPassword && !dbLoggedIn()
           ? {passwordHash: await hashLocalPassword(newPassword)} : {})
       });
+      if (!sameSubmitter()) return;
       // 서버 저장을 먼저 확인합니다. 닉네임이 중복이면 로컬에도 저장하지 않습니다.
       let serverSaved = true;
       if (dbLoggedIn()) {
@@ -20151,8 +20682,9 @@ ${parts}
           marketing_agree: nextNotifications.marketing
         };
         const result = DB.updateProfileResult
-          ? await DB.updateProfileResult(dbUserId(), patch)
-          : {ok: await DB.updateProfile(dbUserId(), patch), duplicate: false};
+          ? await DB.updateProfileResult(submitFor, patch)
+          : {ok: await DB.updateProfile(submitFor, patch), duplicate: false};
+        if (!sameSubmitter()) return;
         if (result.duplicate) {
           setFieldError('accountNickname', NICKNAME_TAKEN_MESSAGE);
           err.textContent = '입력 내용을 확인해주세요.';
@@ -20176,24 +20708,39 @@ ${parts}
     });
     $('#deleteAccountCancel').addEventListener('click', () => $('#deleteAccountConfirm').classList.remove('open'));
     $('#deleteAccountConfirmBtn').addEventListener('click', async () => {
+      // 계정 전환 뒤 남은 앞사람 탈퇴 확인이 다음 계정을 지우지 않게
+      // 시작 시점 신원(DB id+이메일)을 고정하고 각 단계마다 검사합니다.
+      const deleteFor = dbUserId(), deleteEmail = user.email;
+      const sameDeleter = () => dbUserId() === deleteFor
+        && (getUser()?.email || '') === deleteEmail;
+      if (!sameDeleter()) return;
       const latestAccounts = storage.get('accounts', {});
       const latestAccount = latestAccounts[user.email] || account;
       const verified = await verifyCurrentPassword(user.email, latestAccount, $('#deleteAccountPassword').value);
+      if (!sameDeleter()) return;
       if (!verified.ok) { $('#deleteAccountError').textContent = verified.message; return; }
       if (!confirm('정말 회원 탈퇴할까요? 회원 데이터가 삭제됩니다.')) return;
-      const myDbId = dbUserId() || user.id || '';
+      if (!sameDeleter()) return;
+      const myDbId = deleteFor || user.id || '';
       if (dbLoggedIn()) {
         // 프로필 행만 지우면 로그인 계정이 남아 재로그인 시 되살아나므로,
         // 서버 계정까지 지우는 delete_my_account RPC를 먼저 씁니다.
         // (RPC 미실행 환경에서는 기존 프로필 삭제로 폴백합니다.)
         const deleted = DB.deleteMyAccount ? await DB.deleteMyAccount() : false;
-        if (!deleted) await DB.deleteProfile(dbUserId());
+        if (!sameDeleter()) {
+          if (deleted) purgeLocalMemberRecords(user.email, myDbId);
+          return;
+        }
+        if (!deleted) await DB.deleteProfile(myDbId);
+        if (!sameDeleter()) { purgeLocalMemberRecords(user.email, myDbId); return; }
         await DB.signOut();
+        if (!sameDeleter()) { purgeLocalMemberRecords(user.email, myDbId); return; }
         dbSyncedFor = '';
       } else if (DB) {
         // CDN 실패·오프라인이라 서버 삭제를 못 해도, 저장된 세션 토큰이
         // 남아 다음 접속 때 탈퇴한 계정으로 되살아나지 않게 지웁니다.
         try { await DB.signOut(); } catch {}
+        if (!sameDeleter()) { purgeLocalMemberRecords(user.email, myDbId); return; }
         dbSyncedFor = '';
       }
       // 계정·지갑·개인 기록·취향·검색뿐 아니라 배우 확인 신청(생년월일)·문의·
@@ -21239,7 +21786,9 @@ ${parts}
         const app = allShowApplications().find(x => x.id === btn.dataset.deleteShowApplication);
         if (!confirm(`${app?.title || '이 공연'} 등록 신청을 삭제할까요?`)) return;
         btn.disabled = true;
+        const submitFor = dbUserId(), submitEmail = getUser()?.email || '';
         const dbOk = await deleteShowApplication(btn.dataset.deleteShowApplication);
+        if (dbUserId() !== submitFor || (getUser()?.email || '') !== submitEmail) return;
         toast(dbOk ? '공연 등록 신청을 삭제했습니다.' : '이 브라우저에서는 삭제했지만 서버 삭제에 실패했습니다.');
         if (page === 'mypage') renderMypage();
         if (page === 'upload') renderUploadPage();
@@ -21774,8 +22323,11 @@ ${parts}
           && !confirm('공연 소개·공지 같은 공개 칸에 전화번호·이메일·계좌로 보이는 내용이 있어요. 공개 화면에서는 자동으로 가려져서 올라갑니다. 담당자 연락처는 공개되지 않는 칸에 적어주세요. 그래도 등록할까요?')) return;
       form.dataset.submitting = '1';
       const btn = $('#upSubmitBtn'); btn.disabled = true; btn.textContent = '등록 중…';
+      const submitFor = dbUserId(), submitEmail = getUser()?.email || '';
+      const sameSubmitter = () => dbUserId() === submitFor
+        && (getUser()?.email || '') === submitEmail;
       try {
-        const {dbOk, saved, application} = await submitShowApplication({
+        const {dbOk, saved, application, stale} = await submitShowApplication({
           title, subtitle: val('#upSubtitle'), type: val('#upType'), genre: val('#upGenre'),
           subGenre: $$('input[name="upSubGenre"]:checked', form).map(x => x.value),
           startDate, endDate, performanceTime: val('#upPerformanceTime'),
@@ -21794,6 +22346,7 @@ ${parts}
           bookingNote: bookingEnabled ? val('#upBookingNote') : '',
           dailyCasting
         }, existing);
+        if (stale || !sameSubmitter()) return;
         let bookingAccountOk = true;
         if (bookingEnabled && bookingMethod === 'bank_transfer'
             && Number(bookingPriceRaw) > 0) {
@@ -21809,6 +22362,7 @@ ${parts}
             } catch { bookingAccountOk = false; }
           } else bookingAccountOk = false;
         }
+        if (!sameSubmitter()) return;
         if (!saved) { err.textContent = '저장 공간이 부족합니다. 포스터를 더 작은 파일로 바꿔주세요.'; return; }
         toast(!bookingAccountOk
           ? '공연은 등록됐지만 입금 계좌를 저장하지 못했어요. 공연 수정에서 계좌를 다시 등록해주세요.'
@@ -21823,7 +22377,7 @@ ${parts}
       } finally {
         delete form.dataset.submitting;
         const nextBtn = $('#upSubmitBtn');
-        if (nextBtn) nextBtn.disabled = false;
+        if (nextBtn && sameSubmitter()) nextBtn.disabled = false;
       }
     });
   }
@@ -43244,7 +43798,7 @@ function aiCurrentAnswer(raw, q) {
     // 작품으로, "안경 깨졌어 어떡해"를 안경진 배우로 오인하던 것 수정.
     // 안경 쓴 배우 캐스팅·작품 줄거리 기존 흐름은 유지.
     if (/(렌즈(이|가)?\s*(빠졌|빠져|떨어|찢어|밀렸|돌아갔|잃어버렸|없어졌)|안경(에|이)?\s*(김|뿌옇|흐려|깨졌|깨져|부러졌|떨어졌|잃어버렸)|김(이)?\s*서려)/.test(q)
-        && (seatContext || /(어떡|잃어|깨졌|깨져|부러졌|빠졌|빠져)/.test(q))
+        && (seatContext || /(어떡|잃어|깨졌|깨져|부러졌|빠졌|빠져|서렸|서려|서리|뿌옇|흐려|돌아갔|밀렸|찢어)/.test(q))
         && !/(주인공|줄거리|소재|등장인물|눈이\s*건조|배우|캐스팅)/.test(q)
         && !(findFlow && !/(렌즈|안경|김|어떡)/.test(q))) {
       const lens = /렌즈/.test(q);
@@ -51530,6 +52084,674 @@ function aiCurrentAnswer(raw, q) {
     return null;
   }
 
+  // 카드 안 읽힘·결제 안 됨·승인 거절, 향수·쿠션·파우더 떨어짐·
+  // 깨짐·두고 옴 구어체 (2026-12-27 강화): "카드가 안 읽혀"·
+  // "결제가 안 돼"·"카드 승인이 거절됐어"·"쿠션이 떨어졌어"를
+  // 인기작 폴백으로, "향수가 떨어졌어"를 향수 작품으로,
+  // "파우더가 떨어졌어"를 파우스트로, 작품명을 함께 말하면
+  // 배우로 오인하던 것 수정. 카드 결제 취소·환불, 향수 뿌리기
+  // 예절, 향수·쿠션 추천, 작품 줄거리·배우 검색은 기존 흐름 유지.
+  function aiCardPaymentPerfumeCushionColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우|보관|뿌리|취소|환불)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(카드|결제|승인|향수|쿠션|파우더|떨어|깨졌|두고|잃어|쏟았)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 카드가 안 읽히거나 결제가 안 되고, 승인이 거절된 구어체
+    // ("카드 결제 취소하고 싶어"·"카드 추천해줘"는 기존 흐름 유지)
+    if (/(신용카드|체크카드|카드)(이|가|은|는)?\s*(안\s*읽혀|안읽혀|안\s*읽히|읽히지\s*않|인식이\s*안|인식\s*안)/
+          .test(q)
+        || /(카드\s*)?결제(이|가|은|는)?\s*(안\s*돼|안돼|안\s*되|실패했|실패|오류|막혔|막혀|거절)/.test(q)
+        || /결제\s*(오류|실패)(가|이)?\s*(났|나|떴|떠)?/.test(q)
+        || /(카드\s*)?승인(이|가|은|는)?\s*(거절됐|거절돼|거절|안\s*돼|안돼|실패)/.test(q)
+        || /결제창(이|가|에서)?\s*(안\s*열려|안열려|멈췄|멈춰|오류)/.test(q)) {
+      return {text: (work ? `'${work.title}' 예매하는데 ` : '')
+          + '결제가 안 되면 자리가 날아갈까 봐 마음이 급해지죠, 그럴 만해요. '
+          + '먼저 카드 승인 문자나 카드사 앱, 예매 내역을 확인해 이미 결제됐는지 봐줘요. 확인 전에는 결제 버튼을 여러 번 누르지 않는 편이 좋아요. 그다음 카드 잔액·한도와 온라인 결제 차단 여부, 입력한 정보가 맞는지 천천히 확인하고, 다른 카드나 결제수단으로도 한 번 시도해봐요. '
+          + '승인은 됐는데 예매 내역이 없거나 계속 거절되면 예매처에 결제 시각과 금액을 알려 문의해줘요. 카드번호 전체나 비밀번호는 누구에게도 보내지 말아줘요.',
+        cards: workCards, chips: ['예매 취소는 어떻게 해?', '러닝타임 짧은 공연']};
+    }
+
+    // 향수·향수병이 떨어지거나 깨지고, 쏟거나 두고 온 구어체
+    // ("향수 뿌리고 공연 봐도 돼?"·"향수 추천해줘"는 기존 흐름 유지)
+    if (/(향수병|향수)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|새어|새고|굴러갔|굴러가)/.test(q)
+        || /(향수병|향수)\s*(떨어진|깨진)\s*거/.test(q)
+        || /(향수병|향수)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '향수병이 깨지거나 향수가 떨어지면 냄새까지 퍼질까 봐 더 당황스럽죠, 그럴 만해요. '
+          + '깨진 유리 조각은 손으로 줍지 말고 안내 직원에게 말해줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. 옷이나 피부에 많이 묻었으면 마른 휴지로 가볍게 눌러 닦고, 냄새가 너무 강하면 직원에게 환기나 자리 이동이 가능한지 물어봐요. '
+          + '피부가 가렵거나 붉어지고 눈이 따가우면 물로 씻어내고, 심하면 진료를 받아봐요. 끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '향수 뿌리고 공연 봐도 돼?']};
+    }
+
+    // 쿠션·파우더·파운데이션이 떨어지거나 깨지고, 쏟거나 두고 온 구어체
+    // ("쿠션 추천해줘"는 기존 흐름 유지)
+    if (/(쿠션|파우더|파운데이션)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|굴러갔|굴러가)/.test(q)
+        || /(쿠션|파우더|파운데이션)\s*(떨어진|깨진)\s*거/.test(q)
+        || /(쿠션|파우더|파운데이션)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '쿠션이나 파우더가 떨어지면 가루가 날리고 퍼프까지 더러워질까 신경 쓰이죠, 그럴 만해요. '
+          + '바닥에 닿은 퍼프는 그대로 얼굴에 쓰지 말고 교체하거나 씻어줘요. 파우더가 많이 쏟아졌으면 입으로 불지 말고 안내 직원에게 말해줘요. 거울이 깨졌으면 유리 조각을 손으로 줍지 말아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 카드 떨어짐·시계 멈춤, 립밤·립스틱·손거울 떨어짐·깨짐·두고 옴
+  // 구어체 (2026-12-27 강화): "카드가 떨어졌어"·"시계가 멈췄어"를
+  // 인기작 폴백으로, "립밤이 떨어졌어"를 밤이 없는 여름 작품으로,
+  // "손거울이 깨졌어"를 거울공주 평강이야기로, 작품명을 함께 말하면
+  // 배우로 오인하던 것 수정. 카드 분실신고, 스마트워치 알림 예절,
+  // 카드·립스틱 추천, 작품 줄거리·배우 검색은 기존 흐름 유지.
+  function aiCardWatchLipbalmColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우|보관)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(카드|시계|립밤|립스틱|손거울|떨어|멈췄|깨졌|두고|잃어)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 카드가 떨어지거나 지갑에서 빠진 구어체
+    // ("신용카드 잃어버렸어" 분실신고 안내는 기존 흐름 유지)
+    if (/(신용카드|체크카드|교통카드|카드)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|굴러갔|굴러가|빠졌|빠져)/.test(q)
+        || /(신용카드|체크카드|교통카드|카드)\s*(떨어진|빠진)\s*거/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '카드가 떨어지면 누가 주워 쓸까 봐 마음이 급해지죠, 그럴 만해요. '
+          + '차도나 계단 쪽으로 떨어졌으면 무리해서 뛰어가지 말고, 안전한 곳에서만 주워 지갑 안쪽 칸에 넣어줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 카드사 앱이나 전화로 분실신고를 해서 다른 사람이 쓰지 못하게 막고, 공연장 안내 데스크에 좌석 위치와 시간을 알려 분실물도 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '러닝타임 짧은 공연']};
+    }
+
+    // 시계나 시계 바늘이 멈추고, 시계가 안 가는 구어체
+    // ("시계 추천해줘"·"스마트워치가 꺼졌어"는 기존 흐름 유지)
+    if (/(손목시계|시계)(이|가|은|는)?\s*(바늘(이|가)?\s*)?(너무\s*)?(멈췄|멈춰|멈춘|안\s*가|안가|고장났|고장나)/.test(q)
+        || /시계\s*바늘(이|가)?\s*(멈췄|멈춰|멈춘|안\s*움직)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '시계가 멈추면 지금이 몇 시인지 자꾸 확인하게 되죠, 그럴 만해요. '
+          + '공연 중에는 어두운 객석에서 시계 용두를 만지작거리지 말고, 휴대폰 시간을 조용히 확인하거나 인터미션에 밝은 곳에서 봐줘요. '
+          + '배터리가 다 됐을 수 있으니 공연 뒤에 충전하거나 배터리를 갈아보고, 그래도 자꾸 멈추면 수리를 맡겨봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 립밤·립스틱·손거울이 떨어지거나 깨지고, 두고 온 구어체
+    // ("립스틱 추천해줘"·"손거울 추천해줘"는 기존 흐름 유지)
+    if (/(립밤|립스틱|손거울)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|부러졌|부러져|굴러갔|굴러가)/.test(q)
+        || /(립밤|립스틱|손거울)\s*(떨어진|깨진)\s*거/.test(q)
+        || /(립밤|립스틱|손거울)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '립밤이나 손거울이 떨어지면 작아서 어디로 굴러갔는지 더 찾기 어렵죠, 그럴 만해요. '
+          + '뚜껑이 열린 채 바닥에 닿은 립밤은 그 부분을 닦아내거나 새것을 쓰는 편이 좋아요. 손거울이 깨졌으면 유리 조각을 손으로 줍지 말고 안내 직원에게 말해줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 반지 떨어짐·안 빠짐·두고 옴, 시계·시계줄·머리핀·머리끈
+  // 떨어짐·끊어짐 구어체 (2026-12-27 강화): "반지가 떨어졌어"·
+  // "반지가 안 빠져"를 반지의 제왕 작품으로, "시계가 떨어졌어"를
+  // 인기작 폴백으로, "머리핀이 떨어졌어"·"머리끈이 끊어졌어"를
+  // 머리 작품으로, 작품명을 함께 말하면 배우로 오인하던 것 수정.
+  // 반지의 제왕 줄거리, 반지·시계 추천, 머리핀 쓴 배우 캐스팅,
+  // 귀걸이 떨어짐, 작품 줄거리·배우 검색은 기존 흐름 유지.
+  function aiRingWatchHairpinColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우|보관)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(반지|시계|머리핀|머리끈|헤어핀|떨어|끊어|빠져|두고|잃어)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 반지가 손가락에서 안 빠지거나 꽉 끼는 구어체
+    // ("반지의 제왕 줄거리 알려줘"·"반지 추천해줘"는 기존 흐름 유지)
+    if (/반지(이|가|은|는)?\s*(너무\s*)?(안\s*빠져|안빠져|안\s*빠짐|안\s*빠지|꽉\s*껴|꽉\s*끼|끼었|끼어|끼어서)/.test(q)
+        || /손가락에\s*반지(이|가)?\s*(끼었|끼어|안\s*빠져|안빠져)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '반지가 안 빠지면 손가락이 더 부을까 봐 자꾸 힘을 주게 되죠, 그럴 만해요. '
+          + '억지로 비틀어 빼지 말고, 손을 심장보다 위로 올려 잠깐 식힌 뒤 비눗물이나 로션을 발라 천천히 돌리면서 빼줘요. 객석에서는 무리하지 말고 인터미션에 밝은 곳에서 해줘요. '
+          + '손가락이 심하게 붓거나 색이 변하고, 저리거나 아프면 더 빼려고 하지 말고 바로 진료를 받아봐요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '러닝타임 짧은 공연']};
+    }
+
+    // 반지가 떨어지거나 두고 오고, 잃어버린 구어체
+    if (/반지(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|빠졌|빠져|굴러갔|굴러가)/.test(q)
+        || /반지\s*(떨어진|빠진)\s*거/.test(q)
+        || /반지(를|을)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '반지가 떨어지거나 두고 오면 작아서 더 찾기 어렵고 자꾸 손이 가죠, 그럴 만해요. '
+          + '객석 바닥에 떨어졌으면 공연 중에 몸을 숙여 더듬거나 발로 밀지 말고, 떨어진 자리만 기억해뒀다가 인터미션에 안내 직원에게 말해줘요. 찾으면 바로 케이스나 가방 작은 칸에 넣어줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 시계·시계줄, 머리핀·머리끈이 떨어지거나 끊어지고, 두고 온 구어체
+    // ("시계 추천해줘"·"머리핀 쓴 배우"는 기존 흐름 유지)
+    if (/(시계줄|시계|머리핀|헤어핀|머리끈)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|끊어졌|끊어져|끊어진|풀렸|풀려|벗겨졌|벗겨져|부러졌|부러져)/.test(q)
+        || /(시계줄|시계|머리핀|헤어핀|머리끈)\s*(떨어진|끊어진|풀린)\s*거/.test(q)
+        || /(시계|머리핀|헤어핀|머리끈)(를|을)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '시계줄이 끊어지거나 머리핀이 떨어지면 작은 것 하나 때문에 계속 신경 쓰이죠, 그럴 만해요. '
+          + '끊어진 줄이나 핀 조각까지 챙겨 케이스나 가방 작은 칸에 넣어줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. 머리핀 끝이 뾰족하면 억지로 다시 꽂지 말아줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 귀걸이·목걸이·팔찌 떨어짐·끊어짐·두고 옴, 장갑 떨어짐·한쪽
+  // 잃어버림 구어체 (2026-12-27 강화): "귀걸이가 떨어졌어"·
+  // "목걸이가 끊어졌어"를 박걸이 배우로, "장갑이 떨어졌어"·
+  // "팔찌가 끊어졌어"를 인기작 폴백으로, 작품명을 함께 말하면
+  // 배우로 오인하던 것 수정. 귀걸이·장갑 추천, 목걸이 쓴 배우
+  // 캐스팅, 장갑 보관, 작품 줄거리·배우 검색은 기존 흐름 유지.
+  function aiEarringNecklaceGloveColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우|보관)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(귀걸이|목걸이|팔찌|장갑|떨어|끊어|잃어|두고)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 귀걸이·목걸이·팔찌가 떨어지거나 끊어지고, 두고 오거나 잃어버린 구어체
+    // ("귀걸이 추천해줘"·"목걸이 쓴 배우"는 기존 흐름 유지)
+    if (/(귀걸이|목걸이|팔찌)(이|가|은|는)?\s*(한쪽(이|가)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|끊어졌|끊어져|끊어진|부러졌|부러져|풀렸|풀려|빠졌|빠져)/.test(q)
+        || /(귀걸이|목걸이|팔찌)\s*(떨어진|끊어진)\s*거/.test(q)
+        || /(귀걸이|목걸이|팔찌)(를|을)?\s*(한쪽\s*)?(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '귀걸이나 목걸이가 떨어지거나 끊어지면 작은 장식까지 잃어버릴까 자꾸 만지게 되죠, 그럴 만해요. '
+          + '끊어진 줄이나 잠금장치, 떨어진 알까지 챙겨 케이스나 가방 작은 칸에 넣어줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '귀에 상처가 나 피가 나거나 붓고 아프면 억지로 다시 끼우지 말고 진료를 받아봐요. 끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 장갑이 떨어지거나 벗겨지고, 한쪽을 잃어버리거나 두고 온 구어체
+    // ("장갑 추천해줘"·"장갑 보관할 수 있어?"는 기존 흐름 유지)
+    if (/장갑(이|가|은|는)?\s*(한쪽(이|가)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|벗겨졌|벗겨져|날아갔|날아가)/.test(q)
+        || /장갑\s*(떨어진|날아간)\s*거/.test(q)
+        || /장갑(을|를)?\s*(한쪽\s*)?(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '장갑이 떨어지거나 한쪽을 잃어버리면 손이 시린 것보다 짝이 안 맞는 게 더 신경 쓰이죠, 그럴 만해요. '
+          + '차도나 계단 쪽으로 떨어졌으면 무리해서 뛰어가지 말고, 안전한 곳에서만 주워줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 찾지 말고 인터미션에 안내 직원에게 말해줘요. 남은 한쪽은 가방에 넣어 더 잃어버리지 않게 해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 스카프·목도리 날아감·풀림·떨어짐·두고 옴, 모자·스카프·목도리·
+  // 장갑 보관·맡기기 구어체 (2026-12-27 강화): "스카프가 날아갔어"를
+  // 스카팽 작품으로, "목도리가 풀렸어"·"목도리가 떨어졌어"를 목규리
+  // 배우로, "모자 보관할 수 있어?"를 인기작 폴백으로, 작품명을 함께
+  // 말하면 배우로 오인하던 것 수정. 스카프 작품 추천·목도리 쓴 배우
+  // 캐스팅·코트/짐 보관·물품보관소·모자 날아감, 작품 줄거리·배우
+  // 검색·추천 요청은 기존 흐름 유지.
+  function aiScarfMufflerStorageColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(스카프|목도리|모자|장갑|날아|풀렸|풀린|떨어|보관|맡길)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 스카프나 목도리가 바람에 날아가거나 풀리고, 떨어지거나 두고 온 구어체
+    // ("스카프 추천해줘" 작품·"목도리 쓴 배우" 캐스팅은 기존 흐름 유지)
+    if (/(스카프|목도리)(이|가|은|는)?\s*(바람에\s*)?(너무\s*)?(날아갔|날아가|날아간|풀렸|풀려|풀린|떨어졌|떨어져|떨어진|벗겨졌|벗겨져)/.test(q)
+        || /(스카프|목도리)\s*(날아간|풀린|떨어진)\s*거/.test(q)
+        || /바람에\s*(스카프|목도리)/.test(q) && /(날아|떨어|풀려|벗겨)/.test(q)
+        || /(스카프|목도리)(를|을)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '스카프나 목도리가 날아가거나 풀리면 목이 허전하고 자꾸 뒤돌아보게 되죠, 그럴 만해요. '
+          + '차도나 계단 쪽으로 날아갔으면 무리해서 뛰어가지 말고, 바람이 잦아든 뒤 안전한 곳에서만 주워줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 찾지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 모자·스카프·목도리·장갑 같은 작은 소품을 보관하거나 맡기는 구어체
+    // ("코트 보관할 수 있어?"·"물품보관소 있어?"는 기존 흐름 유지)
+    if (/(모자|스카프|목도리|장갑)/.test(q)
+        && /(보관|맡길|맡겨|맡아)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '모자나 스카프 같은 작은 소품은 맡길 수 있는지가 공연장마다 달라서 씬업에 따로 등록돼 있지 않아요. '
+          + '물품 보관소나 클로크룸이 있는 공연장에서는 코트와 함께 맡길 수 있는 경우가 많고, 안내 데스크에서만 맡아주는 곳도 있어요. 작은 소품은 가방에 넣어 객석에 들고 가는 편이 잃어버릴 걱정이 적어요. '
+          + '맡길 때는 공연이 끝난 뒤 찾는 곳과 시간을 먼저 확인해줘요.',
+        cards: workCards, chips: ['물품보관소 있어?', '코트 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 안경테·안경다리 부러짐·나사 빠짐, 모자 날아감·떨어짐·두고 옴 구어체
+  // (2026-12-26 강화): "안경테가 부러졌어"·"안경 나사가 빠졌어"를
+  // 안경진 배우로, "모자가 날아갔어"·"모자가 떨어졌어"를 다른 배우로,
+  // "모자 날아간 거 어떡해"를 작품으로, "모자를 두고 왔어"를 인기작
+  // 폴백으로, 작품명을 함께 말하면 배우로 오인하던 것 수정.
+  // 안경 깨짐·김 서림, 안경·모자 쓴 배우 캐스팅, 모자 보관, 작품
+  // 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiGlassesFrameHatColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우|보관)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(안경|모자|부러졌|부러진|날아갔|날아간|떨어졌|나사)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 안경테나 안경다리가 부러지고, 나사·코받침이 빠진 구어체
+    // ("안경이 부러졌어" 깨짐·"안경에 김이 서렸어"는 기존 흐름 유지)
+    if (/(안경\s*테|안경\s*다리|코받침)(이|가|은|는)?\s*(너무\s*)?(부러졌|부러져|부러진|휘었|휘어|빠졌|빠져|떨어졌|떨어져)/.test(q)
+        || /(안경\s*테|안경\s*다리)\s*(부러진|빠진)\s*거/.test(q)
+        || /안경\s*나사(이|가|은|는)?\s*(너무\s*)?(빠졌|빠져|풀렸|풀려|떨어졌|떨어져)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '안경테가 부러지거나 나사가 빠지면 무대가 뿌옇게 보여서 답답하죠, 그럴 만해요. '
+          + '부러진 끝은 뾰족할 수 있으니 억지로 끼워 쓰지 말고, 빠진 나사나 코받침까지 챙겨 케이스나 가방에 넣어줘요. 여분 안경이 없으면 안내 데스크에 오페라글라스를 빌릴 수 있는지 물어보고, 공연 뒤에는 안경점에서 테와 나사를 확인해줘요. '
+          + '깨진 렌즈 조각이 눈에 들어갔거나 눈이 아프고 시야가 흐려지면 비비지 말고 안내 직원에게 말해 도움을 받아줘요.',
+        cards: workCards, chips: ['안경에 김이 서렸어', '러닝타임 짧은 공연']};
+    }
+
+    // 모자가 바람에 날아가거나 떨어지고, 두고 오거나 잃어버린 구어체
+    // ("모자 쓴 배우" 캐스팅·"모자 보관할 수 있어?"는 기존 흐름 유지)
+    if (/모자(이|가|은|는)?\s*(바람에\s*)?(너무\s*)?(날아갔|날아가|날아간|떨어졌|떨어져|떨어진|벗겨졌|벗겨져)/.test(q)
+        || /모자\s*(날아간|떨어진)\s*거/.test(q)
+        || /바람에\s*모자/.test(q) && /(날아|떨어|벗겨)/.test(q)
+        || /모자(를|을)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '모자가 날아가거나 떨어지면 뒤돌아보게 되고, 두고 온 것까지 겹치면 더 신경 쓰이죠, 그럴 만해요. '
+          + '차도나 계단 쪽으로 날아갔으면 무리해서 뛰어가지 말고, 바람이 잦아든 뒤 안전한 곳에서만 주워줘요. 모자가 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 찾지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '비 오는 날 공연 추천해줘']};
+    }
+    return null;
+  }
+
+  // 우산 뒤집힘·부러짐·안 펴짐, 가방 끈·손잡이 끊어짐·떨어짐 구어체
+  // (2026-12-26 강화): "우산이 뒤집혔어"·"우산이 부러졌어"를 산이
+  // 배우로, "우산 뒤집힌 거 어떡해"를 인기작 폴백으로, "가방 끈이
+  // 끊어졌어"를 작품으로, "가방 손잡이가 떨어졌어"를 배우로,
+  // 작품명을 함께 말하면 배우로 오인하던 것 수정. 우산 보관·두고
+  // 옴, 가방 지퍼, 비 오는 날 추천, 작품 줄거리·배우 검색·추천
+  // 요청은 기존 흐름 유지.
+  function aiUmbrellaBagStrapColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우|보관|두고\s*왔|잃어버|지퍼)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(우산|가방|뒤집|부러졌|끊어졌|손잡이|날아갔)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 우산이 뒤집히거나 부러지고, 안 펴지거나 안 접히는 구어체
+    // ("우산 보관할 수 있어?"·"우산을 두고 왔어"는 기존 흐름 유지)
+    if (/(우산살|우산)(이|가|은|는)?\s*(너무\s*)?(뒤집혔|뒤집혀|뒤집힌|부러졌|부러져|부러진|망가졌|망가져|고장|날아갔|날아가)/.test(q)
+        || /우산\s*(뒤집힌|부러진)\s*거/.test(q)
+        || /우산(이|가|은|는)?\s*(안\s*펴|안펴|안\s*접|안접|펴지지\s*않|접히지\s*않)/.test(q)
+        || /바람에\s*우산/.test(q) && /(뒤집|날아|부러)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '우산이 뒤집히거나 부러지면 비바람에 그대로 맞을까 당황스럽죠, 그럴 만해요. '
+          + '사람이 많은 곳에서는 우산을 억지로 펴려고 흔들지 말고, 바람이 부는 쪽을 등지고 천천히 접어줘요. 부러진 우산살 끝은 뾰족할 수 있으니 손으로 잡지 말고, 공연장에 들어가면 젖은 우산을 비닐에 넣거나 로비 우산꽂이에 둬줘요. '
+          + '우산살에 찔리거나 바람에 넘어져 다쳤으면 무리해서 걷지 말고 안내 직원에게 말해 도움을 받아줘요.',
+        cards: workCards, chips: ['우산 보관할 수 있어?', '비 오는 날 공연 추천해줘']};
+    }
+
+    // 가방 끈이나 손잡이가 끊어지거나 떨어진 구어체
+    // ("가방 지퍼가 안 닫혀"는 기존 흐름 유지)
+    if (/가방\s*(끈|손잡이)(이|가|은|는)?\s*(너무\s*)?(끊어졌|끊어져|끊어진|떨어졌|떨어져|떨어진|빠졌|빠져|풀렸|풀려|찢어졌|찢어져)/.test(q)
+        || /가방\s*(끈|손잡이)\s*(끊어진|떨어진)\s*거/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '가방 끈이나 손잡이가 끊어지면 내용물이 쏟아질까 자꾸 붙잡게 되죠, 그럴 만해요. '
+          + '계단이나 객석 통로에서는 먼저 벽 쪽에 잠깐 멈춰 가방을 양손으로 안아 들고, 끊어진 끈은 임시로 매듭을 지어줘요. 무거운 물건은 다른 가방으로 옮기거나 공연 뒤 수선집에서 끈을 다시 박는 편이 안전해요. '
+          + '지갑이나 휴대폰 같은 물건이 객석 바닥에 떨어져 찾기 어려우면 인터미션에 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 신발끈 풀림·끊어짐·신발 벗겨짐, 단추 떨어짐·풀림 구어체
+  // (2026-12-26 강화): "신발끈이 풀렸어"·"단추가 떨어졌어"를 인기작
+  // 폴백으로, 작품명을 함께 말하면 배우로 오인하던 것 수정.
+  // 지퍼 고장·작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiShoelaceButtonColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(신발끈|신발|단추|풀렸|풀린|떨어졌|벗겨졌|끊어졌)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 신발끈이 풀리거나 끊어지고, 신발이 벗겨진 구어체
+    if (/(신발\s*끈|운동화\s*끈)(이|가|은|는)?\s*(너무\s*)?(풀렸|풀려|풀린|끊어졌|끊어져|끊긴|헐거워졌|헐거워져|느슨해졌|느슨해져)/.test(q)
+        || /(신발\s*끈|운동화\s*끈)\s*(풀린|끊어진)\s*거/.test(q)
+        || /신발(이|가|은|는)?\s*(너무\s*)?(벗겨졌|벗겨져|벗겨진|헐거워졌|헐거워져|커서\s*벗겨)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '신발끈이 풀리거나 신발이 벗겨지면 걸을 때마다 밟을까 신경 쓰이죠, 그럴 만해요. '
+          + '계단이나 어두운 객석 통로에서는 억지로 걸으면서 묶지 말고, 벽이나 의자를 잡고 잠깐 멈춰서 단단히 다시 묶어줘요. 끈이 끊어졌으면 남은 끈을 구멍 몇 개만 건너뛰어 묶거나, 공연 뒤에 새 끈으로 바꾸는 편이 안전해요. '
+          + '넘어져서 발목을 접질렸거나 붓고 아프면 무리해서 걷지 말고 안내 직원에게 말해 도움을 받아줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 옷 단추가 떨어지거나 풀리고 헐거워진 구어체
+    // ("지퍼가 고장났어"는 기존 흐름 유지)
+    if (!/지퍼/.test(q)
+        && (/단추(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|풀렸|풀려|풀린|헐거워졌|헐거워져|빠졌|빠져)/.test(q)
+          || /단추\s*(떨어진|풀린)\s*거/.test(q)
+          || /(셔츠|코트|옷|블라우스|재킷|가디건)\s*단추/.test(q) && /(떨어|풀렸|풀려|헐거|빠졌)/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '단추가 떨어지거나 풀리면 옷이 벌어질까 자꾸 신경 쓰이죠, 그럴 만해요. '
+          + '떨어진 단추는 잃어버리지 않게 주머니나 가방 작은 칸에 넣어두고, 공연 중에는 겉옷이나 가방으로 가볍게 가려줘요. 집에서는 남은 실밥을 정리하고 단추를 다시 달거나, 급하면 수선집에서 금방 달아줘요. '
+          + '바늘이나 단추가 객석 바닥에 떨어져 찾기 어려우면 인터미션에 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+    return null;
+  }
+
+  // 쌍꺼풀 풀림·한쪽만 생김·부음 구어체
+  // (2026-12-26 강화): "쌍꺼풀이 풀렸어"·"한쪽 쌍꺼풀만 생겼어"를
+  // 인기작 폴백으로, "쌍꺼풀이 부었어"를 배우로, 작품명을 함께
+  // 말하면 배우로 오인하던 것 수정. 쌍꺼풀 있는 배우 캐스팅·
+  // 눈꺼풀 부음·작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiDoubleEyelidColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(쌍꺼풀|풀렸|풀린|부었|짝짝이)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 쌍꺼풀이 풀리거나 없어지고, 한쪽만 생겨 짝짝이가 된 구어체
+    // ("쌍꺼풀 있는 배우" 캐스팅은 기존 흐름 유지)
+    if (/쌍꺼풀/.test(q)
+        && /(풀렸|풀려|풀린|없어졌|없어져|사라졌|사라져|한쪽만|짝짝이|생겼|생겨)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '쌍꺼풀이 풀리거나 한쪽만 생기면 거울 볼 때마다 짝이 안 맞아 신경 쓰이죠, 그럴 만해요. '
+          + '피곤하거나 눈이 부으면 라인이 달라질 수 있으니, 눈을 세게 비비거나 억지로 라인을 만들려고 누르지 않아줘요. 공연 중에는 잠깐 눈을 감고 쉬어주고, 인터미션에 거울로 확인해봐요. '
+          + '한쪽만 계속 붓거나 붉어지고 아프며, 시야가 흐려지면 안과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 쌍꺼풀 쪽이 부은 구어체 ("눈꺼풀이 부었어"는 기존 흐름 유지)
+    if (/쌍꺼풀(이|가|은|는)?\s*(너무\s*)?(부었|부어|붓|두툼해졌|두툼해져)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '쌍꺼풀 쪽이 부으면 눈을 뜰 때마다 무겁고 자꾸 신경 쓰이죠, 그럴 만해요. '
+          + '손으로 비비거나 억지로 누르지 말고, 공연 중에는 눈에 손을 대지 않아줘요. 렌즈를 꼈으면 인터미션에 빼고 안경으로 바꾸는 편이 편해요. '
+          + '붓기가 빠르게 커지거나 눈을 뜨기 어렵고, 붉어지며 아프거나 시야가 흐려지면 안과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 속눈썹·눈썹 빠짐, 코털 삐져나옴·뽑음 구어체
+  // (2026-12-26 강화): "속눈썹이 빠졌어"·"눈썹이 빠졌어"·
+  // "코털이 삐져나왔어"·"코털 뽑았어"를 인기작 폴백으로,
+  // "콧털이 나왔어"를 배우로, 작품명을 함께 말하면 배우로
+  // 오인하던 것 수정. 속눈썹이 눈에 들어감·눈썹 통증·가려움·
+  // 코피·코 가려움, 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiEyelashLossNoseHairColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(속눈썹|눈썹|코털|콧털|빠졌|삐져)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 속눈썹이나 눈썹이 빠지거나 숱이 줄어든 구어체
+    // ("속눈썹이 눈에 들어갔어"·"눈썹이 가려워"는 기존 흐름 유지)
+    if (!/눈에\s*(들어|빠졌|들어갔)/.test(q)
+        && (/(속눈썹|눈썹)(이|가|은|는)?\s*(너무\s*)?(많이\s*)?(빠졌|빠져|빠지|빠진|줄었|줄어|듬성|짧아졌|짧아져)/.test(q)
+          || /(속눈썹|눈썹)\s*(빠지는|빠진)\s*거/.test(q)
+          || /(속눈썹|눈썹)\s*숱(이|가)?\s*(줄었|줄어|없어졌|듬성)/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '속눈썹이나 눈썹이 빠지면 거울 볼 때마다 빈 데가 보여 신경 쓰이죠, 그럴 만해요. '
+          + '한두 개 빠지는 건 흔할 수 있으니, 공연 중에는 눈을 비비거나 남은 속눈썹을 잡아당기지 않아줘요. 눈 화장을 지울 때도 세게 문지르지 않는 편이 자극이 적어요. '
+          + '한쪽만 듬성하게 빠지거나 눈꺼풀이 붉게 붓고 가렵고 각질이 생기며, 시야가 흐려지면 안과나 피부과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 코털이 삐져나오거나 뽑은 구어체
+    // ("코피가 나"·"코가 가려워"는 기존 흐름 유지)
+    if (!/(코피|코가\s*가려|코막힘|콧물)/.test(q)
+        && (/(코털|콧털)(이|가|은|는)?\s*(너무\s*)?(삐져나왔|삐져나와|삐져|나왔|나와|보여|보인|길어졌|길어져|길어)/.test(q)
+          || /(코털|콧털)\s*(삐져나온|나온)\s*거/.test(q)
+          || /(코털|콧털)(을|를)?\s*(뽑았|뽑아|뽑으면|정리|자르|깎)/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '코털이 삐져나오면 괜히 더 크게 느껴지고 자꾸 손이 가죠, 그럴 만해요. '
+          + '객석에서 뽑거나 손으로 밀어 넣지 말고, 집에서 깨끗한 코털 가위나 정리기로 밖으로 나온 부분만 살살 다듬어줘요. 코털을 뽑으면 코 안이 상해 염증이 생길 수 있어요. '
+          + '이미 뽑은 뒤 코 안이 붉게 붓고 아프거나 열이 나며, 붓기가 얼굴 쪽으로 번지면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+    return null;
+  }
+
+  // 머리카락 엉킴·떡짐·정전기, 손톱 부러짐·찢어짐 구어체
+  // (2026-12-26 강화): "머리카락이 엉켰어"·"머리카락이 떡졌어"를
+  // 작품 '머리'로, "머리카락에 정전기가 나"·"옷에 정전기가 나"를
+  // 공연장 정전 안내로, "손톱이 부러졌어"를 배우로, "손톱이
+  // 찢어졌어"·"손톱이 들렸어"를 인기작 폴백으로, 작품명을 함께
+  // 말하면 배우로 오인하던 것 수정. 손톱 깨짐·갈라짐, 공연장 정전,
+  // 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiHairTangleStaticNailBreakColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(머리카락|엉켰|엉킨|떡졌|정전기|손톱|부러졌|부러진|찢어졌|들렸)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 머리카락이 엉키거나 떡진 구어체
+    // ("머리카락이 건조해"·"머리카락이 많이 빠져"는 기존 흐름 유지)
+    if (/(머리카락|머리)(이|가|은|는)?\s*(너무\s*)?(엉켰|엉켜|엉키|엉킨|떡졌|떡져|떡이\s*졌|떡이\s*져)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '머리카락이 엉키거나 떡지면 자꾸 손이 가고, 풀려다 더 엉킬까 신경 쓰이죠, 그럴 만해요. '
+          + '객석에서는 억지로 당겨 풀지 말고, 인터미션에 끝부분부터 조금씩 나눠 살살 풀어줘요. 집에서는 젖은 머리를 세게 비비지 말고 끝부터 빗어 올라가는 편이 덜 끊겨요. '
+          + '두피가 붉게 붓거나 진물·피가 나고, 가려움이 오래가거나 머리카락이 갑자기 많이 빠지면 피부과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 머리카락이나 옷에 정전기가 나는 구어체
+    // ("정전 되면 어떡해" 공연장 정전 안내는 기존 흐름 유지)
+    if (/정전기/.test(q)
+        && /(머리카락|머리|옷|스웨터|니트|치마|바지)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '머리카락이나 옷에 정전기가 나면 머리가 붕 뜨고 옷이 달라붙어 신경 쓰이죠, 그럴 만해요. '
+          + '객석에서는 머리를 자꾸 만지기보다 손에 물을 살짝 묻혀 가볍게 눌러줘요. 건조한 날에는 집에서 보습을 챙기고, 옷은 천연 섬유 쪽이 정전기가 덜해요. '
+          + '피부가 붉게 붓거나 진물이 나고 가려움이 오래가면 피부과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 손톱이 부러지거나 찢어지고 들린 구어체
+    // ("손톱이 깨졌어"·"손톱이 갈라졌어"·"발톱이 부러졌어"는 기존 흐름 유지)
+    if (!/발톱/.test(q)
+        && /손톱(이|가|은|는)?\s*(너무\s*)?(부러졌|부러져|부러진|찢어졌|찢어져|찢어진|들렸|들려|들린)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '손톱이 부러지거나 찢어지면 걸리는 데마다 따갑고 자꾸 신경 쓰이죠, 그럴 만해요. '
+          + '부러진 부분을 억지로 뜯지 말고, 날카롭게 걸리는 부분만 조심해서 다듬은 뒤 밴드로 덮어 보호해줘요. '
+          + '피가 나거나 붉게 붓고 진물이 나며, 손톱이 들려 아프거나 오래 낫지 않으면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+    return null;
+  }
+
+  // 발등이 트고 갈라짐, 머리카락·머릿결 건조·푸석함 구어체
+  // (2026-12-26 강화): "발등이 텄어"를 인기작 폴백으로, "발등이
+  // 갈라졌어"·"머리카락이 건조해"를 작품으로, "발등이 건조해"·
+  // "머릿결이 건조해"를 배우로, 작품명을 함께 말하면 배우로 오인하던
+  // 것 수정. 발등 통증·손등 텄음·두피 건조·머리카락 빠짐, 작품
+  // 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiFootTopHairDryColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(발등|머리카락|머릿결|텄|갈라졌|건조|푸석|상했)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 발등이 트거나 갈라지고 건조해진 구어체
+    // ("발등이 아파" 통증·"손등이 텄어"는 기존 흐름 유지)
+    if (/발등(이|가|은|는)?\s*(너무\s*)?(텄|터서|갈라졌|갈라져|건조해|건조하|거칠어졌|거칠어져|헐었|헐어)/.test(q)
+        || /(겨울|찬\s*바람).*발등(이|가)?\s*(건조|텄|갈라)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '발등이 트거나 갈라지면 신발 끈이나 스트랩이 닿을 때마다 따갑죠, 그럴 만해요. '
+          + '갈라진 데를 뜯지 말고, 신발 끈을 조금 느슨하게 하고 양말로 덮어 마찰을 줄여줘요. 상처가 없을 때는 씻은 뒤 보습제를 얇게 발라주는 편이 좋아요. '
+          + '깊게 갈라져 피가 나거나 붉게 붓고 진물이 나며, 걷기 어렵거나 상처가 오래 낫지 않으면 진료를 받아봐요. 당뇨가 있으면 발 상처는 더 빨리 진료를 받는 편이 좋아요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 머리카락·머릿결이 건조하고 푸석하거나 끝이 갈라진 구어체
+    // ("두피가 건조해"·"머리카락이 많이 빠져"는 기존 흐름 유지)
+    if (!/(두피|빠져|빠지|빠졌)/.test(q)
+        && (/(머리카락|머릿결)(이|가|은|는)?\s*(너무\s*)?(건조해|건조하|푸석해|푸석하|푸석거려|푸석거리고|상했|상해|거칠어졌|거칠어져|갈라졌|갈라져|끊어졌|끊어져)/.test(q)
+          || /머리카락\s*끝(이|가|은|는)?\s*(너무\s*)?(갈라졌|갈라져|상했|상해|건조해|건조하)/.test(q)
+          || /(겨울|찬\s*바람).*(머리카락|머릿결)(이|가)?\s*(건조|푸석)/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '머리카락이 건조하고 푸석하면 자꾸 손이 가고 끝이 갈라질까 신경 쓰이죠, 그럴 만해요. '
+          + '객석에서는 갈라진 끝을 뜯거나 억지로 빗지 말고, 집에서는 뜨거운 바람과 고데기 사용을 줄이고 젖은 머리를 세게 비비지 않아줘요. 끝이 많이 갈라졌으면 상한 부분만 다듬는 편이 나아요. '
+          + '두피에 붉은 기가 번지거나 진물·피가 나고, 가려움이 오래가거나 머리카락이 갑자기 많이 빠지면 피부과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 발톱·발가락이 갈라지고 틈, 입가 텄음·두피 건조 구어체
+  // (2026-12-26 강화): "발톱이 갈라졌어"·"발가락이 텄어"를 작품으로,
+  // "입가가 텄어"·"두피가 건조해"를 배우로, "발톱이 깨졌어"를 인기작
+  // 폴백으로, 작품명을 함께 말하면 배우로 오인하던 것 수정. 손톱
+  // 갈라짐·입술 텄음·입꼬리 갈라짐·두피 통증·비듬·발가락 통증,
+  // 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiToenailToeMouthScalpDryColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(발톱|발가락|입가|입꼬리|두피|텄|갈라졌|건조|각질)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 발톱이 갈라지거나 깨지고, 발가락·발가락 사이가 트거나 갈라진 구어체
+    // ("손톱이 갈라졌어"·"발가락이 아파"는 기존 흐름 유지)
+    if (!/손톱/.test(q)
+        && (/발톱(이|가|은|는)?\s*(너무\s*)?(갈라졌|갈라져|깨졌|깨져|부러졌|부러져|찢어졌|찢어져|들렸|들려)/.test(q)
+          || /(발가락\s*사이|발가락)(이|가|은|는)?\s*(너무\s*)?(텄|터서|갈라졌|갈라져|건조해|건조하|거칠어졌|거칠어져|헐었|헐어|짓물)/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '발톱이 갈라지거나 발가락 사이가 트면 걸을 때마다 신발 앞쪽이 닿아 따갑죠, 그럴 만해요. '
+          + '갈라진 발톱을 억지로 뜯거나 깊이 자르지 말고, 날카롭게 걸리는 부분만 조심해서 다듬어줘요. 발가락 사이는 씻은 뒤 물기를 잘 말리고, 양말로 마찰을 줄여줘요. '
+          + '피가 나거나 붉게 붓고 진물이 나며, 발톱이 들려 걷기 어렵거나 가려움과 짓무름이 오래가면 진료를 받아봐요. 당뇨가 있으면 발 상처는 더 빨리 진료를 받는 편이 좋아요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 입가가 트거나 갈라지고, 입꼬리가 튼 구어체
+    // ("입술이 텄어"·"입꼬리가 갈라졌어"는 기존 흐름 유지)
+    if (!/입술/.test(q)
+        && (/입가(가|는|이)?\s*(너무\s*)?(텄|터서|갈라졌|갈라져|헐었|헐어|따가|건조해|건조하)/.test(q)
+          || /입꼬리(가|는)?\s*(너무\s*)?(텄|터서)/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '입가가 트거나 갈라지면 말하고 먹을 때마다 따갑고 자꾸 신경 쓰이죠, 그럴 만해요. '
+          + '입가를 자꾸 핥거나 각질을 뜯지 말고, 립밤이나 보습제를 얇게 발라줘요. 맵고 신 음식은 따가울 때 잠깐 피하는 편이 좋아요. '
+          + '물집이 생기거나 피가 나고, 붓기가 커지며 입을 벌리기 어렵거나 오래 낫지 않으면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 두피가 건조하거나 각질이 일어나는 구어체
+    // ("두피가 아파"·"비듬이 많아"는 기존 흐름 유지)
+    if (/두피(가|는|에)?\s*(너무\s*)?(건조해|건조하|각질|거칠어졌|거칠어져)/.test(q)
+        || /두피에\s*각질/.test(q)
+        || /(겨울|찬\s*바람).*(두피)(가|는)?\s*(건조|각질)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '두피가 건조하고 각질이 일어나면 옷에 떨어질까 신경 쓰이고 자꾸 머리에 손이 가죠, 그럴 만해요. '
+          + '손톱으로 세게 긁거나 각질을 뜯지 말고, 집에서는 뜨거운 물로 오래 감는 것을 줄이고 샴푸를 충분히 헹궈줘요. '
+          + '붉은 기가 번지거나 진물·피가 나고, 가려움이 오래가거나 머리카락이 갑자기 많이 빠지면 피부과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 손바닥·발뒤꿈치가 트고 갈라짐, 피부 건조·각질 구어체
+  // (2026-12-26 강화): "손바닥이 텄어"·"발뒤꿈치가 갈라졌어"·
+  // "피부가 건조해"·"각질이 일어나"에 전용 답이 없어 작품·배우
+  // 검색이나 인기작 폴백으로 흘리던 것 수정. 눈·입안 건조, 입술
+  // 텄음, 손톱 갈라짐, 손바닥·뒤꿈치 통증, 두드러기, 작품 줄거리·
+  // 배우 검색·추천 요청은 기존 흐름 유지.
+  function aiPalmHeelDrySkinColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    if (/(눈이|눈은|입안|입술|손톱|두드러기)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(손바닥|발바닥|뒤꿈치|피부|각질|텄|갈라졌|건조)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 손바닥·발바닥·발뒤꿈치가 트거나 갈라지고 거칠어진 구어체
+    // ("손바닥이 아파"·"뒤꿈치가 아파" 통증은 기존 흐름 유지)
+    if (/(손바닥|발바닥|발\s*뒤꿈치|뒤꿈치|발)(이|가|은|는)?\s*(텄|터서|갈라졌|갈라져|거칠어졌|거칠어져|건조해|건조하)/.test(q)
+        || /(겨울|찬\s*바람).*(손바닥|발바닥|뒤꿈치)(이|가)?\s*(건조|텄|갈라)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '손바닥이나 발뒤꿈치가 트고 갈라지면 닿을 때마다 따갑고, 걸을 때도 자꾸 신경 쓰이죠, 그럴 만해요. '
+          + '객석에서는 갈라진 데를 뜯지 말고, 인터미션에 손을 씻은 뒤 보습제를 얇게 발라줘요. 발이면 양말로 덮어 마찰을 줄이고, 집에서는 씻은 뒤 바로 보습해주는 편이 좋아요. '
+          + '깊게 갈라져 피가 나거나 붉게 붓고 진물이 나며, 걷기 어렵거나 상처가 오래 낫지 않으면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 피부가 건조하거나 각질이 일어나는 구어체
+    // ("몸이 가려워"·"귀가 가려워"만 말한 경우는 기존 흐름 유지)
+    if (/(피부|팔꿈치|정강이|무릎|다리|팔|얼굴)(가|는|이|은)?\s*(너무\s*)?(건조해|건조하|거칠어졌|거칠어져|텄|갈라졌|갈라져)/.test(q)
+        || /(겨울|찬\s*바람).*(피부)(가|는)?\s*(건조|거칠|갈라)/.test(q)
+        || /각질(이|은|가)?\s*(일어나|일어났|많아|생겼|떨어져|벗겨져)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '피부가 건조하고 각질이 일어나면 옷이 스칠 때마다 가렵고 신경 쓰이죠, 그럴 만해요. '
+          + '객석에서는 긁거나 각질을 뜯지 말고, 인터미션에 보습제를 얇게 발라줘요. 집에서는 뜨거운 물로 오래 씻는 것을 줄이고, 씻은 뒤 바로 보습해주는 편이 자극이 적어요. '
+          + '붉은 기가 번지거나 진물·열이 나고, 가려움이 오래가거나 잠을 방해하면 피부과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+    return null;
+  }
+
+  // 딱지·상처에서 피가 남, 손이 트고 갈라짐 구어체
+  // (2026-12-26 강화): "딱지가 생겼어"·"상처에서 피가 나"·"손이 텄어"를
+  // 인기작 폴백으로, "피가 안 멈춰"·"손등이 갈라졌어"를 작품으로,
+  // 작품명을 함께 말하면 배우로 오인하던 것 수정. 코피·잇몸 피·입술
+  // 텄음·손 베임·손톱 갈라짐, 작품 줄거리·배우 검색·추천 요청은
+  // 기존 흐름 유지. 피가 안 멈추면 지혈과 진료·119를 먼저 안내합니다.
+  function aiScabBleedingDryHandsColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    if (/(코피|잇몸|입술|혀를\s*깨물|입안|손톱)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(딱지|피가|텄|갈라졌|거칠|건조)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 상처에서 피가 나거나 잘 멈추지 않는 구어체 (지혈 먼저)
+    // ("손에서 피가 나"·"손을 베었어"는 기존 흐름 유지)
+    if (!/(손에서|손가락에서|손을\s*베|손가락을\s*베)/.test(q)
+        && (/피가\s*(안\s*멈춰|안\s*멈추|멈추지\s*않|계속\s*나|많이\s*나|줄줄)/.test(q)
+          || /(상처|다친\s*데|까진\s*데)(에서|에)?\s*피가\s*(나|흐르|새)/.test(q)
+          || /^피가\s*(나|흐르)/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '상처에서 피가 나면 먼저 놀라서 어떻게 해야 할지 막막하죠, 그럴 만해요. '
+          + '깨끗한 거즈나 천으로 상처를 꾹 눌러 지혈하고, 공연장이면 안내 직원에게 바로 말해줘요. 피가 멎은 뒤에야 흐르는 물로 씻고 밴드로 덮어줘요. '
+          + '눌러도 피가 안 멈추거나 양이 많고, 어지럽거나 얼굴이 창백해지면 바로 진료를 받고 필요하면 119에 전화해줘요. 공연보다 몸이 먼저예요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 딱지가 생기거나 뜯긴 구어체
+    if (/딱지/.test(q)) {
+      const picked = /(뜯었|뜯어|떼어|떼었|떨어졌|떨어져)/.test(q);
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '딱지가 생기면 자꾸 만지고 싶고, 뜯으면 또 따가워서 신경 쓰이죠, 그럴 만해요. '
+          + (picked ? '이미 뜯어졌다면 손을 씻고, 피가 나면 깨끗한 거즈로 눌러 지혈한 뒤 밴드로 덮어줘요. ' : '억지로 뜯거나 긁지 말고, 옷이 스치면 밴드로 덮어 보호해줘요. ')
+          + '붉게 붓고 열이 나거나 진물이 나며, 통증이 심해지면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 손·손등이 트거나 갈라지고 거칠어진 구어체
+    // ("입술이 텄어"·"손톱이 갈라졌어"는 기존 흐름 유지)
+    if (/(손|손등|손가락)(이|가|은|는)?\s*(텄|터서|갈라졌|갈라져|거칠어졌|거칠어져|건조해|건조하)/.test(q)
+        || /(겨울|찬\s*바람).*(손|손등)(이|가)?\s*(건조|텄|갈라)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '손이 트거나 갈라지면 물만 닿아도 따갑고 자꾸 신경 쓰이죠, 그럴 만해요. '
+          + '객석에서는 갈라진 데를 뜯지 말고, 인터미션에 손을 씻은 뒤 핸드크림이나 보습제를 얇게 발라줘요. 집에서는 뜨거운 물로 오래 씻는 것을 줄이고, 설거지할 때 장갑을 끼면 자극이 적어요. '
+          + '깊게 갈라져 피가 나거나 붉게 붓고 진물이 나며, 가려움이 오래가면 피부과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+    return null;
+  }
+
   // 귀지, 무릎·팔꿈치 등이 까진 상처 구어체
   // (2026-12-26 강화): "귀지가 많아"·"무릎이 까졌어"를 인기작
   // 폴백으로, "귀지가 막혔어"를 길 막힘으로, "팔꿈치가 까졌어"를
@@ -51695,6 +52917,36 @@ function aiCurrentAnswer(raw, q) {
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const cardPaymentPerfumeCushion = aiCardPaymentPerfumeCushionColloquialAnswer(raw, q);
+    if (cardPaymentPerfumeCushion) return aiRecordContext(cardPaymentPerfumeCushion, raw);
+    const cardWatchLipbalm = aiCardWatchLipbalmColloquialAnswer(raw, q);
+    if (cardWatchLipbalm) return aiRecordContext(cardWatchLipbalm, raw);
+    const ringWatchHairpin = aiRingWatchHairpinColloquialAnswer(raw, q);
+    if (ringWatchHairpin) return aiRecordContext(ringWatchHairpin, raw);
+    const earringNecklaceGlove = aiEarringNecklaceGloveColloquialAnswer(raw, q);
+    if (earringNecklaceGlove) return aiRecordContext(earringNecklaceGlove, raw);
+    const scarfMufflerStorage = aiScarfMufflerStorageColloquialAnswer(raw, q);
+    if (scarfMufflerStorage) return aiRecordContext(scarfMufflerStorage, raw);
+    const glassesFrameHat = aiGlassesFrameHatColloquialAnswer(raw, q);
+    if (glassesFrameHat) return aiRecordContext(glassesFrameHat, raw);
+    const umbrellaBagStrap = aiUmbrellaBagStrapColloquialAnswer(raw, q);
+    if (umbrellaBagStrap) return aiRecordContext(umbrellaBagStrap, raw);
+    const shoelaceButton = aiShoelaceButtonColloquialAnswer(raw, q);
+    if (shoelaceButton) return aiRecordContext(shoelaceButton, raw);
+    const doubleEyelid = aiDoubleEyelidColloquialAnswer(raw, q);
+    if (doubleEyelid) return aiRecordContext(doubleEyelid, raw);
+    const eyelashLossNoseHair = aiEyelashLossNoseHairColloquialAnswer(raw, q);
+    if (eyelashLossNoseHair) return aiRecordContext(eyelashLossNoseHair, raw);
+    const hairTangleStaticNailBreak = aiHairTangleStaticNailBreakColloquialAnswer(raw, q);
+    if (hairTangleStaticNailBreak) return aiRecordContext(hairTangleStaticNailBreak, raw);
+    const footTopHairDry = aiFootTopHairDryColloquialAnswer(raw, q);
+    if (footTopHairDry) return aiRecordContext(footTopHairDry, raw);
+    const toenailToeMouthScalpDry = aiToenailToeMouthScalpDryColloquialAnswer(raw, q);
+    if (toenailToeMouthScalpDry) return aiRecordContext(toenailToeMouthScalpDry, raw);
+    const palmHeelDrySkin = aiPalmHeelDrySkinColloquialAnswer(raw, q);
+    if (palmHeelDrySkin) return aiRecordContext(palmHeelDrySkin, raw);
+    const scabBleedingDryHands = aiScabBleedingDryHandsColloquialAnswer(raw, q);
+    if (scabBleedingDryHands) return aiRecordContext(scabBleedingDryHands, raw);
     const earwaxScrapedSkin = aiEarwaxScrapedSkinColloquialAnswer(raw, q);
     if (earwaxScrapedSkin) return aiRecordContext(earwaxScrapedSkin, raw);
     const pimpleSunburnBurn = aiPimpleSunburnBurnColloquialAnswer(raw, q);
@@ -52563,6 +53815,11 @@ function aiCurrentAnswer(raw, q) {
     let uploadFailed = false;
     let anySuccess = false;
     const admin = isAdminUser();
+    // personalSet·알림·계정 미러는 쓸 때의 현재 계정 기준으로 저장됩니다.
+    // 동기화가 진행되는 사이 로그아웃·계정 전환이 있으면 늦게 도착한
+    // 앞사람의 찜·예매·후기·관람 기록이 다음 계정 칸에 쓰이고, 관리자
+    // 조회분(전체 신청·회원 목록)이 캐시·미러를 다시 채웠습니다.
+    const stillMe = () => dbUserId() === uid;
 
     const [favRows, resRows, revRows, watchedRows, tasteRow, notifRows,
       myAppRows, approvedRows, allAppRows, profileRows] = await Promise.all([
@@ -52572,6 +53829,7 @@ function aiCurrentAnswer(raw, q) {
       admin ? DB.listAllApplications() : Promise.resolve(null),
       admin ? DB.listProfiles() : Promise.resolve(null)
     ]);
+    if (!stillMe()) return false;
 
     // 찜 / 최애
     if (favRows) {
@@ -52588,21 +53846,23 @@ function aiCurrentAnswer(raw, q) {
           ...localFavActors.map(id => DB.addFavorite(uid, 'actor', id))
         ]);
         if (results.some(ok => !ok)) uploadFailed = true;
-      } else {
+      } else if (stillMe()) {
         personalSet('favorites', dbWorks);
         personalSet('favoriteActors', dbActors);
       }
     }
+    if (!stillMe()) return false;
     // 예매
     if (resRows) {
       anySuccess = true;
       if (!resRows.length && !alreadyMigrated && reservations().length) {
         const local = reservations();
         for (const r of local) {
+          if (!stillMe()) return false;
           const row = await DB.insertReservation(reservationToDb(r));
           if (row?.id) r.dbId = row.id; else uploadFailed = true;
         }
-        personalSet('reservations', local);
+        if (stillMe()) personalSet('reservations', local);
       } else {
         personalSet('reservations', [...resRows].reverse().map(row => ({
           id: row.id, dbId: row.id, showId: row.work_id, title: row.work_title || '',
@@ -52612,16 +53872,18 @@ function aiCurrentAnswer(raw, q) {
         })));
       }
     }
+    if (!stillMe()) return false;
     // 후기
     if (revRows) {
       anySuccess = true;
       if (!revRows.length && !alreadyMigrated && reviews().length) {
         const local = reviews();
         for (const r of local) {
+          if (!stillMe()) return false;
           const row = await DB.insertReview(reviewToDb(r));
           if (row?.id) r.dbId = row.id; else uploadFailed = true;
         }
-        personalSet('reviews', local);
+        if (stillMe()) personalSet('reviews', local);
       } else {
         personalSet('reviews', [...revRows].reverse().map(row => ({
           id: row.id, dbId: row.id, showId: row.work_id, title: row.work_title || '',
@@ -52630,16 +53892,18 @@ function aiCurrentAnswer(raw, q) {
         })));
       }
     }
+    if (!stillMe()) return false;
     // 관람 기록
     if (watchedRows) {
       anySuccess = true;
       if (!watchedRows.length && !alreadyMigrated && watchedRecords().length) {
         const local = watchedRecords();
         for (const r of local) {
+          if (!stillMe()) return false;
           const row = await DB.insertWatched(watchedToDb(r));
           if (row?.id) r.dbId = row.id; else uploadFailed = true;
         }
-        personalSet('watchedRecords', local);
+        if (stillMe()) personalSet('watchedRecords', local);
       } else {
         personalSet('watchedRecords', [...watchedRows].reverse().map(row => ({
           id: row.id, dbId: row.id, workId: row.work_id, title: row.work_title || '',
@@ -52648,6 +53912,7 @@ function aiCurrentAnswer(raw, q) {
         })));
       }
     }
+    if (!stillMe()) return false;
     // 취향
     if (tasteRow) {
       anySuccess = true;
@@ -52661,6 +53926,7 @@ function aiCurrentAnswer(raw, q) {
       if (!await DB.saveTaste(uid, getTaste(email))) uploadFailed = true;
       else anySuccess = true;
     }
+    if (!stillMe()) return false;
     // 배우 신청: 승인 공개 목록 + 내 신청 (+ 관리자면 전체)
     if (approvedRows || myAppRows || allAppRows) {
       anySuccess = true;
@@ -52673,6 +53939,7 @@ function aiCurrentAnswer(raw, q) {
         const localMine = myCustomActors().filter(a => !isDbId(a.id));
         let uploadedActiveApp = false;
         for (const actor of localMine) {
+          if (!stillMe()) return false;
           // 회원당 활성 신청 1개 제한: 로컬에 여러 건이 있어도 활성 신청은 1건만 올립니다.
           const isActiveApp = ['pending', 'approved'].includes(actorStatus(actor));
           if (isActiveApp && uploadedActiveApp) continue;
@@ -52689,24 +53956,26 @@ function aiCurrentAnswer(raw, q) {
           } else uploadFailed = true;
         }
       }
-      try { storage.set('customActors',
+      if (stillMe()) try { storage.set('customActors',
         normalizeLocalCustomActors(customActors())); } catch {}
     }
+    if (!stillMe()) return false;
     // 제작사 공연: 승인 공개 + 내 신청 (+ 관리자면 전체)
     if (await loadShowApplicationsFromDb({admin})) anySuccess = true;
     // 배우 본인 확인 연결 상태
     if (await loadActorClaimsFromDb({admin})) anySuccess = true;
+    if (!stillMe()) return false;
     // 알림: DB + 로컬 전용 알림 병합 (제목·내용 중복 제거)
     if (DB.client) {
       try {
         const hideRes = await DB.client.from('notification_hides')
           .select('notification_id').eq('user_id', uid);
-        if (!hideRes.error && Array.isArray(hideRes.data)) {
+        if (stillMe() && !hideRes.error && Array.isArray(hideRes.data)) {
           hideRes.data.forEach(row => hideNotificationForMe(row.notification_id));
         }
       } catch {}
     }
-    if (notifRows) {
+    if (notifRows && stillMe()) {
       anySuccess = true;
       const hasMyActor = myCustomActors().length > 0;
       const fromDb = notifRows.map(notificationFromDb)
@@ -52720,9 +53989,9 @@ function aiCurrentAnswer(raw, q) {
         normalizeLocalNotifications([...fromDb, ...localOnly]));
     }
     // 관리자: 전체 알림(보낸 알림) + 회원 목록
-    if (admin) {
+    if (admin && stillMe() && isAdminUser()) {
       const allNotifs = await DB.listAllNotifications();
-      if (allNotifs) {
+      if (allNotifs && stillMe() && isAdminUser()) {
         const fromDb = allNotifs.map(notificationFromDb);
         const seen = new Set(fromDb.map(n => `${n.title}|${n.body}`));
         const localOnly = notifications().filter(n =>
@@ -52730,7 +53999,7 @@ function aiCurrentAnswer(raw, q) {
         storage.set('notifications',
           normalizeLocalNotifications([...fromDb, ...localOnly]));
       }
-      if (profileRows) {
+      if (profileRows && stillMe() && isAdminUser()) {
         anySuccess = true;
         const accounts = storage.get('accounts', {});
         profileRows.forEach(profile => {
@@ -52744,8 +54013,9 @@ function aiCurrentAnswer(raw, q) {
       }
     }
     // 포인트·쿠폰
+    if (!stillMe()) return false;
     const profile = await DB.fetchProfile(uid);
-    if (profile) {
+    if (profile && stillMe()) {
       anySuccess = true;
       const wallet = getWallet(email);
       const dbWallet = normalizeWallet({points: profile.points, coupons: profile.coupons});
@@ -52761,6 +54031,7 @@ function aiCurrentAnswer(raw, q) {
       }
     }
 
+    if (!stillMe()) return false;
     if (anySuccess && !uploadFailed && !alreadyMigrated) {
       migratedAll[uid] = new Date().toISOString();
       storage.set('dbMigrated', migratedAll);
@@ -52772,10 +54043,13 @@ function aiCurrentAnswer(raw, q) {
   // 비로그인: 승인된 배우만 공개 목록에 병합
   async function loadPublicActors() {
     if (!dbAvailable()) return false;
+    // 비회원 공개 조회가 늦게 도착하는 사이 로그인이 끝나면, 승인분만으로
+    // 배우 캐시와 로컬 미러를 덮어 본인·관리자 조회분을 지웠습니다.
+    const loadFor = dbUserId();
     const [rows] = await Promise.all([
       DB.listApprovedActors(), loadShowApplicationsFromDb()
     ]);
-    if (!rows) return false;
+    if (!rows || dbUserId() !== loadFor) return false;
     dbActorsCache = rows.map(actorFromDb);
     try { storage.set('customActors',
       normalizeLocalCustomActors(customActors())); } catch {}
@@ -52835,6 +54109,15 @@ function aiCurrentAnswer(raw, q) {
         communityState.view = 'list';
       renderCommunity();
     }
+    // 홈·장르·배우 목록도 이전 계정 기준으로 그려져 있습니다. 홈 추천
+    // 이유(최애 배우 출연 등)와 찜 하트, 배우 목록의 최애 표시가 다른
+    // 탭 로그아웃·계정 전환이나 뒤로가기 복원 뒤에도 그대로 남아,
+    // 같은 기기의 다음 사람이 앞사람 취향을 읽을 수 있었습니다.
+    // 같은 탭 로그인·로그아웃은 rerenderAfterSync가 이미 다시 그리므로,
+    // 이 경로는 다른 탭·복원처럼 그 호출이 없는 경우를 맡습니다.
+    else if (page === 'home') renderHome();
+    else if (page === 'genres') renderGenreShows(currentGenre);
+    else if (page === 'actors') renderActors();
     // edit-profile은 clearAccountCaches가 폼 입력·사진·작품 줄을 비웁니다.
   }
 
@@ -53259,13 +54542,13 @@ function aiCurrentAnswer(raw, q) {
     // 다른 페이지로 이동하거나 탭을 닫을 때 비밀번호·계좌번호·인증번호·
     // 파일 선택 칸을 비워, 뒤로가기 캐시에 입력값이 실린 채 저장되지
     // 않게 합니다. 일반 입력(작성 중이던 글 등)은 그대로 둡니다.
-    window.addEventListener('pagehide', clearPasswordInputs);
+    window.addEventListener('pagehide', () => clearPasswordInputs(true));
     window.addEventListener('pageshow', e => {
       if (!e.persisted) return;
       // 이 코드가 없던 때 저장된 캐시나 세션 복원이 되살린 입력값도
       // 복원 직후 비웁니다. 같은 계정이라 폼을 지키는 경우에도
       // 비밀번호·계좌번호·인증번호만은 남기지 않습니다.
-      clearPasswordInputs();
+      clearPasswordInputs(true);
       if (checkBuildMismatch()) return;
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';

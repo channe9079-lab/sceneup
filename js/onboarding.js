@@ -252,6 +252,7 @@
   }
 
   var openState = null;
+  var currentFinish = null;
 
   function open(onDone, email, nickname, memberType) {
     var done = typeof onDone === 'function' ? onDone : function () {};
@@ -609,6 +610,8 @@
 
     var index = 0;
     var finished = false;
+    var doneCalled = false;
+    var fadeTimer = null;
     var introTimers = [];
 
     function paint() {
@@ -729,8 +732,18 @@
       }
     }
 
-    function finish() {
-      if (finished) return;
+    function finish(immediate) {
+      if (finished) {
+        // 페이드아웃 중에 페이지 이탈·계정 전환으로 즉시 닫으면 남은
+        // 타이머를 끊고 지금 지웁니다. 타이머가 뒤로가기 캐시에 실리면
+        // 복원된 화면에서 닉네임이 든 환영 문구가 뒤늦게 뜹니다.
+        if (immediate) {
+          if (fadeTimer) { clearTimeout(fadeTimer); fadeTimer = null; }
+          overlay.remove();
+          if (!doneCalled) { doneCalled = true; done(); }
+        }
+        return;
+      }
       finished = true;
       introTimers.forEach(function (t) { clearTimeout(t); });
       introTimers = [];
@@ -738,12 +751,18 @@
       document.documentElement.style.overflow = prevOverflow;
       if (document.body) document.body.style.overflow = prevBodyOverflow;
       openState = null;
-      if (reduced) {
+      if (reduced || immediate) {
         overlay.remove();
+        doneCalled = true;
         done();
       } else {
         overlay.style.opacity = '0';
-        setTimeout(function () { overlay.remove(); done(); }, 320);
+        fadeTimer = setTimeout(function () {
+          fadeTimer = null;
+          overlay.remove();
+          doneCalled = true;
+          done();
+        }, 320);
       }
     }
 
@@ -800,6 +819,7 @@
     window.addEventListener('mouseup', function () { if (drag) dragEnd(); });
 
     openState = { finish: finish };
+    currentFinish = finish;
     paint();
     requestAnimationFrame(function () { overlay.style.opacity = '1'; });
     if (reduced) {
@@ -930,5 +950,16 @@
     markSeen(accountEmail);
   }
 
-  window.SceneUpOnboarding = { open: open, hasSeen: hasSeen };
+  // 페이지 이탈·뒤로가기 복원·계정 전환 때 app.js가 부릅니다. 환영
+  // 화면에는 닉네임('○○님, 환영해요!', 탑승권 PASSENGER)이 실려 있어,
+  // 열린 채 캐시에 남으면 같은 기기의 다음 사람이 그대로 읽습니다.
+  // 본 것으로 이미 기록된 뒤라 다시 열리지 않으므로, 닫으면서 마저
+  // 끝내 환영 알림·문구가 한 번은 나가게 합니다.
+  function close() {
+    if (currentFinish) currentFinish(true);
+    var stray = document.getElementById('sceneupOnboarding');
+    if (stray) stray.remove();
+  }
+
+  window.SceneUpOnboarding = { open: open, hasSeen: hasSeen, close: close };
 })();
