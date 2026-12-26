@@ -652938,6 +652938,7663 @@ window.SCENEUP_DATA = {
      "김성태"
     ]
    ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청주대학교 연극학과 학생 배우로, 2026년 제367회 정기공연 〈산불〉에서 최씨 역을 맡았다.",
+   "education": "청주대학교 연극학과",
+   "gender": "female",
+   "id": "an-chaehyeon",
+   "image": "assets/actor-an-chaehyeon.jpg",
+   "name": "안채현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "산불",
+     "최씨"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청주대학교 연극학과 학생 배우로, 2026년 제365회 정기공연 〈보존과학자〉에서 A캐스트 아버지·B캐스트 둘째 역을 맡았다.",
+   "education": "청주대학교 연극학과",
+   "gender": "male",
+   "id": "oh-jongmin",
+   "image": "assets/actor-oh-jongmin.jpg",
+   "name": "오종민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "보존과학자",
+     "아버지·둘째"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청주대학교 연극학과 학생 배우로, 2026년 제364회 정기공연 〈과학하는 마음 - 숲의 심연〉에서 랑가 역을 맡았다.",
+   "education": "청주대학교 연극학과",
+   "gender": "male",
+   "id": "park-daehwi",
+   "image": "assets/actor-park-daehwi.jpg",
+   "name": "박대휘",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "과학하는 마음 - 숲의 심연",
+     "랑가"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "씨아트리컴퍼니 연극 〈기억의 홀씨〉에서 박영철 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "park-dongho",
+   "image": "assets/actor-park-dongho.jpg",
+   "name": "박동호",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "기억의 홀씨",
+     "박영철"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "씨아트리컴퍼니 연극 〈기억의 홀씨〉에서 이명자 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "kwon-seyeon",
+   "image": "assets/actor-kwon-seyeon.jpg",
+   "name": "권세연",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "기억의 홀씨",
+     "이명자"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "씨아트리컴퍼니 연극 〈기억의 홀씨〉에서 이명자 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "min-isu",
+   "image": "assets/actor-min-isu.jpg",
+   "name": "민이수",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "기억의 홀씨",
+     "이명자"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "씨아트리컴퍼니 연극 〈기억의 홀씨〉에서 강만식 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "oh-changhu",
+   "image": "assets/actor-oh-changhu.jpg",
+   "name": "오창후",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "기억의 홀씨",
+     "강만식"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "부산 극단 415 연극 〈우리 노래방 가서 얘기 좀 할까?〉(2026.11.18~21 부산 공간소극장)에서 노래방 주인 역을 맡은 한국 연극 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "yang-minwoo",
+   "image": "assets/actor-yang-minwoo.jpg",
+   "name": "양민우",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "우리 노래방 가서 얘기 좀 할까?",
+     "노래방 주인"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "부산 극단 415 연극 〈우리 노래방 가서 얘기 좀 할까?〉(2026.11.18~21 부산 공간소극장)에서 민재 역을 맡은 한국 연극 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "go-eunryeol",
+   "image": "assets/actor-go-eunryeol.jpg",
+   "name": "고은렬",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "우리 노래방 가서 얘기 좀 할까?",
+     "민재"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "부산 극단 415 연극 〈우리 노래방 가서 얘기 좀 할까?〉(2026.11.18~21 부산 공간소극장)에서 보경 역을 맡은 한국 연극 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "kang-sohyeon",
+   "image": "assets/actor-kang-sohyeon.jpg",
+   "name": "강소현",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "우리 노래방 가서 얘기 좀 할까?",
+     "보경"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "부산 극단 415 연극 〈우리 노래방 가서 얘기 좀 할까?〉(2026.11.18~21 부산 공간소극장)에서 희준 역을 맡은 한국 연극 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "park-changju",
+   "image": "assets/actor-park-changju.jpg",
+   "name": "박창주",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "우리 노래방 가서 얘기 좀 할까?",
+     "희준"
+    ]
+   ]
+  },
+  {
+   "agency": "유본컴퍼니",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "유본컴퍼니 소속 신인 배우. tvN 드라마 〈내일도 출근!〉(2026)에서 재인의 전 애인 호민 역으로 출연했다.",
+   "education": "",
+   "gender": "여",
+   "id": "kang-taein",
+   "image": "assets/actor-kang-taein.jpg",
+   "name": "강태인",
+   "role": "호민",
+   "works": [
+    [
+     2026,
+     "내일도 출근!",
+     "호민"
+    ]
+   ]
+  },
+  {
+   "agency": "유본컴퍼니",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "유본컴퍼니 소속 신인 배우. tvN 드라마 〈내일도 출근!〉(2026)에서 세움전자 기획 1팀 신입사원 조상원 역으로 출연했다.",
+   "education": "",
+   "gender": "남",
+   "id": "cho-chanbin",
+   "image": "assets/actor-cho-chanbin.jpg",
+   "name": "조찬빈",
+   "role": "조상원",
+   "works": [
+    [
+     2026,
+     "내일도 출근!",
+     "조상원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "인천글로벌캠퍼스 연극동아리 MATE 소속 배우로, 2026년 연극 〈미라클 컴퍼니〉에서 윤수 역을 맡았다.",
+   "education": "인천글로벌캠퍼스",
+   "gender": "male",
+   "id": "yoo-junhyeong",
+   "image": "assets/actor-yoo-junhyeong.jpg",
+   "name": "유준형",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "미라클 컴퍼니",
+     "윤수"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "인천글로벌캠퍼스 연극동아리 MATE 소속 배우로, 2026년 연극 〈미라클 컴퍼니〉에서 민영 역을 맡았다.",
+   "education": "인천글로벌캠퍼스",
+   "gender": "female",
+   "id": "hong-chaehyeon",
+   "image": "assets/actor-hong-chaehyeon.jpg",
+   "name": "홍채현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "미라클 컴퍼니",
+     "민영"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "인천글로벌캠퍼스 연극동아리 MATE 소속 배우로, 2026년 연극 〈미라클 컴퍼니〉에서 재필 역을 맡았다.",
+   "education": "인천글로벌캠퍼스",
+   "gender": "male",
+   "id": "won-hoyeong",
+   "image": "assets/actor-won-hoyeong.jpg",
+   "name": "원호영",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "미라클 컴퍼니",
+     "재필"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "인천글로벌캠퍼스 연극동아리 MATE 소속 배우로, 2026년 연극 〈부동산 오브 슈퍼맨〉에서 슈퍼맨 역을 맡았다.",
+   "education": "인천글로벌캠퍼스",
+   "gender": "male",
+   "id": "shin-hamin",
+   "image": "assets/actor-shin-hamin.jpg",
+   "name": "신하민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "부동산 오브 슈퍼맨",
+     "슈퍼맨"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "인천글로벌캠퍼스 연극동아리 MATE 소속 배우로, 2026년 연극 〈부동산 오브 슈퍼맨〉에서 원더우먼 외 5역을 맡았다.",
+   "education": "인천글로벌캠퍼스",
+   "gender": "female",
+   "id": "kim-yerang",
+   "image": "assets/actor-kim-yerang.jpg",
+   "name": "김예랑",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "부동산 오브 슈퍼맨",
+     "원더우먼 외 5역"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "호원대학교 공연미디어학부 연기전공 학생 배우로, 2026년 3학년 2학기 공연제작실습 〈한여름밤의 꿈〉에서 드미트리어스 역을 맡았다.",
+   "education": "호원대학교 공연미디어학부 연기전공",
+   "gender": "male",
+   "id": "yoon-jiho",
+   "image": "assets/actor-yoon-jiho.jpg",
+   "name": "윤지호",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "한여름밤의 꿈",
+     "드미트리어스"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "호원대학교 공연미디어학부 연기전공 학생 배우로, 2026년 3학년 2학기 공연제작실습 〈한여름밤의 꿈〉에서 헬레나 역을 맡았다.",
+   "education": "호원대학교 공연미디어학부 연기전공",
+   "gender": "female",
+   "id": "kim-sowoon",
+   "image": "assets/actor-kim-sowoon.jpg",
+   "name": "김소운",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "한여름밤의 꿈",
+     "헬레나"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "호원대학교 공연미디어학부 연기전공 학생 배우로, 2026년 3학년 2학기 공연제작실습 〈한여름밤의 꿈〉에서 테세우스·오베론 역을 맡았다.",
+   "education": "호원대학교 공연미디어학부 연기전공",
+   "gender": "male",
+   "id": "jeon-changhyeon",
+   "image": "assets/actor-jeon-changhyeon.jpg",
+   "name": "전창현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "한여름밤의 꿈",
+     "테세우스·오베론"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "호원대학교 공연미디어학부 연기전공 학생 배우로, 2026년 3학년 2학기 공연제작실습 〈한여름밤의 꿈〉에서 퍽 역을 맡았다.",
+   "education": "호원대학교 공연미디어학부 연기전공",
+   "gender": "female",
+   "id": "kang-hyena",
+   "image": "assets/actor-kang-hyena.jpg",
+   "name": "강혜나",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "한여름밤의 꿈",
+     "퍽"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "호원대학교 공연미디어학부 연기전공 학생 배우로, 2026년 3학년 2학기 공연제작실습 〈한여름밤의 꿈〉에서 피터 퀸스·요정4 역을 맡았다.",
+   "education": "호원대학교 공연미디어학부 연기전공",
+   "gender": "female",
+   "id": "gong-namhee",
+   "image": "assets/actor-gong-namhee.jpg",
+   "name": "공남희",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "한여름밤의 꿈",
+     "피터 퀸스·요정4"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대구 극단 에테르의꿈 로드무비연극 〈12만KM〉(2026.12.23~27 대구 꿈꾸는 씨어터)에서 페냐 역을 맡은 한국 연극 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "jeong-seongtae",
+   "image": "assets/actor-jeong-seongtae.jpg",
+   "name": "정성태",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "12만KM",
+     "페냐"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대구 극단 에테르의꿈 로드무비연극 〈12만KM〉(2026.12.23~27 대구 꿈꾸는 씨어터)에서 치치 역을 맡은 한국 연극 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "byeon-junseong",
+   "image": "assets/actor-byeon-junseong.jpg",
+   "name": "변준성",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "12만KM",
+     "치치"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대구 극단 에테르의꿈 로드무비연극 〈12만KM〉(2026.12.23~27 대구 꿈꾸는 씨어터)에서 파블로 역을 맡은 한국 연극 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "nam-junwoo",
+   "image": "assets/actor-nam-junwoo.jpg",
+   "name": "남준우",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "12만KM",
+     "파블로"
+    ]
+   ]
+  },
+  {
+   "agency": "에프앤에프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "에프앤에프엔터테인먼트 소속 배우. 영화·드라마 단역과 2026년 MBC every1·고대병원 〈바이탈 사인〉 환자 역으로 활동했다.",
+   "education": "",
+   "gender": "male",
+   "id": "park-geonryul",
+   "image": "assets/actor-park-geonryul.jpg",
+   "name": "박건률",
+   "role": "배우",
+   "works": [
+    [
+     "2016",
+     "W",
+     ""
+    ],
+    [
+     "2017",
+     "더 킹",
+     "두일부하 3"
+    ],
+    [
+     "2017",
+     "하루",
+     "경찰 4"
+    ],
+    [
+     "2017",
+     "브이아이피",
+     "국정원 요원들"
+    ],
+    [
+     "2018",
+     "신과함께-인과 연",
+     "귀왕대"
+    ],
+    [
+     "2020",
+     "제인의 썸머",
+     "항공기 승객들"
+    ],
+    [
+     "2021",
+     "오징어 게임",
+     "화장실 가면남"
+    ],
+    [
+     "2026",
+     "바이탈 사인",
+     "환자"
+    ]
+   ]
+  },
+  {
+   "agency": "에프앤에프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "에프앤에프엔터테인먼트 소속 배우. 공식 계정 생일 프로필 게시물로 확인되며, 공개 출연작은 확인되지 않았다.",
+   "education": "",
+   "gender": "female",
+   "id": "han-gyuri",
+   "image": "assets/actor-han-gyuri.jpg",
+   "name": "한규리",
+   "role": "배우",
+   "works": []
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2026년 연극 〈결혼식 일주일 전〉에서 기환 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "male",
+   "id": "lee-namgyu",
+   "image": "assets/actor-lee-namgyu.jpg",
+   "name": "이남규",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "결혼식 일주일 전",
+     "기환"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2026년 연극 〈가장 가까운 타인들〉에서 석호 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "male",
+   "id": "bae-jun",
+   "image": "assets/actor-bae-jun.jpg",
+   "name": "배준",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "가장 가까운 타인들",
+     "석호"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2025년 연극 〈사랑에 관한 네 가지 소묘〉에서 여자 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "female",
+   "id": "song-gahyeon",
+   "image": "assets/actor-song-gahyeon.jpg",
+   "name": "송가현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "사랑에 관한 네 가지 소묘",
+     "여자"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2025년 연극 〈사랑에 관한 네 가지 소묘〉에서 남자·현태·영석 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "male",
+   "id": "seol-yongjae",
+   "image": "assets/actor-seol-yongjae.jpg",
+   "name": "설용재",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "사랑에 관한 네 가지 소묘",
+     "남자·현태·영석"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2025년 연극 〈FROSTY MONKSWELL〉에서 안토니오 가우디 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "male",
+   "id": "seo-hajin",
+   "image": "assets/actor-seo-hajin.jpg",
+   "name": "서하진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "FROSTY MONKSWELL",
+     "안토니오 가우디"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "순천향대학교 공연영상학과 학생 배우로, 2026년 하계워크숍 연극 〈TOUCH〉에서 태구 역, 정기공연 뮤지컬 〈라비보엠〉에서 로저 역을 맡았다.",
+   "education": "순천향대학교 공연영상학과",
+   "gender": "male",
+   "id": "gyeong-chansol",
+   "image": "assets/actor-gyeong-chansol.jpg",
+   "name": "경찬솔",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "TOUCH",
+     "태구"
+    ],
+    [
+     "2026",
+     "라비보엠",
+     "로저"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "순천향대학교 공연영상학과 학생 배우로, 2026년 하계워크숍 연극 〈TOUCH〉에서 은성 역을 맡았다.",
+   "education": "순천향대학교 공연영상학과",
+   "gender": "male",
+   "id": "won-seongyeon",
+   "image": "assets/actor-won-seongyeon.jpg",
+   "name": "원성연",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "TOUCH",
+     "은성"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "순천향대학교 공연영상학과 학생 배우로, 2026년 하계워크숍 연극 〈TOUCH〉에서 갈량 역을 맡았다.",
+   "education": "순천향대학교 공연영상학과",
+   "gender": "male",
+   "id": "chae-jungi",
+   "image": "assets/actor-chae-jungi.jpg",
+   "name": "채준기",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "TOUCH",
+     "갈량"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 송곳 연극 〈너희가 힙합을 아느냐〉(2023)에서 의리 역을 맡은 배우.",
+   "education": "",
+   "gender": "남",
+   "id": "choi-kyungsik",
+   "image": "assets/actor-choi-kyungsik.jpg",
+   "name": "최경식",
+   "role": "연극배우",
+   "works": [
+    [
+     2023,
+     "너희가 힙합을 아느냐",
+     "의리"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대구 극단 하람 소속 배우로, 2025년 연극 〈살인자 K〉에서 살인자J 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "seo-dongyoung",
+   "image": "assets/actor-seo-dongyoung.jpg",
+   "name": "서동영",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "살인자 K",
+     "살인자J"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "광주 극단 밝은밤 소속 배우로, 2026년 연극 〈intersex: error 이진법 - 성별을 정의할 수 없습니다〉에서 나현진 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "park-jihyeong",
+   "image": "assets/actor-park-jihyeong.jpg",
+   "name": "박지형",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "intersex: error 이진법 - 성별을 정의할 수 없습니다",
+     "나현진"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "광주 극단 밝은밤 소속 배우로, 2026년 연극 〈intersex: error 이진법 - 성별을 정의할 수 없습니다〉에서 이동원 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "lee-yenam",
+   "image": "assets/actor-lee-yenam.jpg",
+   "name": "이예남",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "intersex: error 이진법 - 성별을 정의할 수 없습니다",
+     "이동원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2026년 연극 〈결혼식 일주일 전〉에서 광호 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "male",
+   "id": "jegal-seungwoo",
+   "image": "assets/actor-jegal-seungwoo.jpg",
+   "name": "제갈승우",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "결혼식 일주일 전",
+     "광호"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2026년 연극 〈가장 가까운 타인들〉에서 예진 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "female",
+   "id": "kim-hwajin",
+   "image": "assets/actor-kim-hwajin.jpg",
+   "name": "김화진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "가장 가까운 타인들",
+     "예진"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2026년 연극 〈가장 가까운 타인들〉에서 수현 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "female",
+   "id": "seon-sehyeon",
+   "image": "assets/actor-seon-sehyeon.jpg",
+   "name": "선세현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "가장 가까운 타인들",
+     "수현"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2026년 연극 〈가장 가까운 타인들〉에서 준모 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "male",
+   "id": "chae-woori",
+   "image": "assets/actor-chae-woori.jpg",
+   "name": "채우리",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "가장 가까운 타인들",
+     "준모"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2026년 연극 〈가장 가까운 타인들〉에서 영배 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "male",
+   "id": "moon-suhoon",
+   "image": "assets/actor-moon-suhoon.jpg",
+   "name": "문수훈",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "가장 가까운 타인들",
+     "영배"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "계명대학교 연극뮤지컬과 학생 배우로, 2026년 제44회 정기공연 연극 〈12인의 성난 사람들〉에서 9번 배심원 역을 맡았다.",
+   "education": "계명대학교 연극뮤지컬과",
+   "gender": "female",
+   "id": "bae-chaewon",
+   "image": "assets/actor-bae-chaewon.jpg",
+   "name": "배채원",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "12인의 성난 사람들",
+     "9번 배심원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "계명대학교 연극뮤지컬과 학생 배우로, 2026년 제44회 정기공연 연극 〈12인의 성난 사람들〉에서 3번 배심원 역을 맡았다.",
+   "education": "계명대학교 연극뮤지컬과",
+   "gender": "male",
+   "id": "lee-taegeon",
+   "image": "assets/actor-lee-taegeon.jpg",
+   "name": "이태건",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "12인의 성난 사람들",
+     "3번 배심원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "계명대학교 연극뮤지컬과 학생 배우로, 2026년 제44회 정기공연 연극 〈12인의 성난 사람들〉에서 8번 배심원 역을 맡았다.",
+   "education": "계명대학교 연극뮤지컬과",
+   "gender": "female",
+   "id": "yeom-hyeonchae",
+   "image": "assets/actor-yeom-hyeonchae.jpg",
+   "name": "염현채",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "12인의 성난 사람들",
+     "8번 배심원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "씨아트리컴퍼니 연극 〈기억의 홀씨〉에서 김민수 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "park-suho",
+   "image": "assets/actor-park-suho.jpg",
+   "name": "박수호",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "기억의 홀씨",
+     "김민수"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "씨아트리컴퍼니 연극 〈기억의 홀씨〉에서 영철 모 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "hwang-seoha",
+   "image": "assets/actor-hwang-seoha.jpg",
+   "name": "황서하",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "기억의 홀씨",
+     "영철 모"
+    ]
+   ]
+  },
+  {
+   "agency": "아우터유니버스",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "아우터유니버스 소속 배우. 디즈니+·Nippon TV 드라마 〈메리 베리 러브〉 한시아 역과 숏드라마 〈악마와 계약 결혼〉 윤소희 역으로 활동했다.",
+   "education": "",
+   "gender": "female",
+   "id": "lee-hyoin",
+   "image": "assets/actor-lee-hyoin.jpg",
+   "name": "이효인",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "악마와 계약 결혼",
+     "윤소희"
+    ],
+    [
+     "2026",
+     "메리 베리 러브",
+     "한시아"
+    ]
+   ]
+  },
+  {
+   "agency": "아우터유니버스",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "아우터유니버스 소속 배우. 공식 계정 생일 프로필 게시물로 확인되며, 공개 출연작은 확인되지 않았다.",
+   "education": "",
+   "gender": "male",
+   "id": "kang-hwi",
+   "image": "assets/actor-kang-hwi.jpg",
+   "name": "강휘",
+   "role": "배우",
+   "works": []
+  },
+  {
+   "agency": "아우터유니버스",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "아우터유니버스 소속 배우. 공식 계정 생일 프로필 게시물로 확인되며, 공개 출연작은 확인되지 않았다.",
+   "education": "",
+   "gender": "male",
+   "id": "cha-sihyun",
+   "image": "assets/actor-cha-sihyun.jpg",
+   "name": "차시현",
+   "role": "배우",
+   "works": []
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "국민대학교 중앙연극동아리 판갈이 소속 배우로, 2026년 연극 〈가장 가까운 타인들〉에서 소영 역을 맡았다.",
+   "education": "국민대학교",
+   "gender": "female",
+   "id": "ju-hyeryeong",
+   "image": "assets/actor-ju-hyeryeong.jpg",
+   "name": "주혜령",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "가장 가까운 타인들",
+     "소영"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "아주대학교 극예술연구회 아몽 소속 배우로, 2026년 연극 〈도덕적 도둑〉에서 안젤로 역을 맡았다.",
+   "education": "아주대학교",
+   "gender": "male",
+   "id": "han-jaeyeon",
+   "image": "assets/actor-han-jaeyeon.jpg",
+   "name": "한재연",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "도덕적 도둑",
+     "안젤로"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "아주대학교 극예술연구회 아몽 소속 배우로, 2026년 연극 〈도덕적 도둑〉에서 프리초시 역을 맡았다.",
+   "education": "아주대학교",
+   "gender": "male",
+   "id": "hong-chanho",
+   "image": "assets/actor-hong-chanho.jpg",
+   "name": "홍찬호",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "도덕적 도둑",
+     "프리초시"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "아주대학교 극예술연구회 아몽 소속 배우로, 2026년 연극 〈도덕적 도둑〉에서 줄리아 역을 맡았다.",
+   "education": "아주대학교",
+   "gender": "female",
+   "id": "moon-jeongin",
+   "image": "assets/actor-moon-jeongin.jpg",
+   "name": "문정인",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "도덕적 도둑",
+     "줄리아"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "아주대학교 극예술연구회 아몽 소속 배우로, 2026년 연극 〈도덕적 도둑〉에서 안나 역을 맡았다.",
+   "education": "아주대학교",
+   "gender": "female",
+   "id": "kim-cha-eun",
+   "image": "assets/actor-kim-cha-eun.jpg",
+   "name": "김차은",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "도덕적 도둑",
+     "안나"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "동서대학교 임권택영화예술대학 연기과 학생 배우로, 2026년 3학년 2학기 정기 워크숍 연극 〈헤다 가블러〉에서 헤다·율리아네 테스만 역을 맡았다.",
+   "education": "동서대학교 임권택영화예술대학 연기과",
+   "gender": "female",
+   "id": "im-namhee",
+   "image": "assets/actor-im-namhee.jpg",
+   "name": "임남희",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "헤다 가블러",
+     "헤다·율리아네 테스만"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "동서대학교 임권택영화예술대학 연기과 학생 배우로, 2026년 3학년 2학기 정기 워크숍 연극 〈헤다 가블러〉에서 헤다·율리아네 테스만 역을 맡았다.",
+   "education": "동서대학교 임권택영화예술대학 연기과",
+   "gender": "female",
+   "id": "lee-seohyeong",
+   "image": "assets/actor-lee-seohyeong.jpg",
+   "name": "이서형",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "헤다 가블러",
+     "헤다·율리아네 테스만"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "동서대학교 임권택영화예술대학 연기과 학생 배우로, 2026년 3학년 2학기 정기 워크숍 연극 〈헤다 가블러〉에서 브라크 역을 맡았다.",
+   "education": "동서대학교 임권택영화예술대학 연기과",
+   "gender": "male",
+   "id": "lee-gwangmin",
+   "image": "assets/actor-lee-gwangmin.jpg",
+   "name": "이광민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "헤다 가블러",
+     "브라크"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "동서대학교 임권택영화예술대학 연기과 학생 배우로, 2026년 3학년 2학기 정기 워크숍 연극 〈헤다 가블러〉에서 테아 엘브스테드·베르테 역을 맡았다.",
+   "education": "동서대학교 임권택영화예술대학 연기과",
+   "gender": "female",
+   "id": "im-yujeong",
+   "image": "assets/actor-im-yujeong.jpg",
+   "name": "임유정",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "헤다 가블러",
+     "테아 엘브스테드·베르테"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 무언 연극 〈그래도 지금〉에서 주찬 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "jo-hyeonseok",
+   "image": "assets/actor-jo-hyeonseok.jpg",
+   "name": "조현석",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "그래도 지금",
+     "주찬"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 무언 연극 〈그래도 지금〉에서 지영 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "choi-suyeon",
+   "image": "assets/actor-choi-suyeon.jpg",
+   "name": "최수연",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "그래도 지금",
+     "지영"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 무언 연극 〈그래도 지금〉에서 찬희 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "seo-sangmin",
+   "image": "assets/actor-seo-sangmin.jpg",
+   "name": "서상민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "그래도 지금",
+     "찬희"
+    ]
+   ]
+  },
+  {
+   "agency": "담액터스ENT",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "담액터스ENT 소속 배우. 웹드라마 〈타이밍〉 지원 역 캐스팅이 공식 계정으로 공개됐다.",
+   "education": "",
+   "gender": "female",
+   "id": "cheon-gaeul",
+   "image": "assets/actor-cheon-gaeul.jpg",
+   "name": "천가을",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "타이밍",
+     "지원"
+    ]
+   ]
+  },
+  {
+   "agency": "매니지먼트 낭만",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "매니지먼트 낭만 소속 배우. 제31회 부산국제영화제 단편영화경쟁 선정작 〈개〉에 출연했다.",
+   "education": "",
+   "gender": "male",
+   "id": "ma-woongkyu",
+   "image": "assets/actor-ma-woongkyu.jpg",
+   "name": "마웅규",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "개",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "안양대학교 공연예술학과 소속 배우로, 2026년 뮤지컬 〈사의 찬미〉에서 김우진 역을 맡았다.",
+   "education": "안양대학교 공연예술학과",
+   "gender": "male",
+   "id": "jin-seongwon",
+   "image": "assets/actor-jin-seongwon.jpg",
+   "name": "진성원",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "사의 찬미",
+     "김우진"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "안양대학교 공연예술학과 소속 배우로, 2026년 뮤지컬 〈사의 찬미〉에서 윤심덕 역을 맡았다.",
+   "education": "안양대학교 공연예술학과",
+   "gender": "female",
+   "id": "jang-seoha",
+   "image": "assets/actor-jang-seoha.jpg",
+   "name": "장서하",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "사의 찬미",
+     "윤심덕"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "호원대학교 공연미디어학부 연기전공 학생 배우로, 2026년 3학년 2학기 공연제작실습 연극 〈한여름밤의 꿈〉에서 프랜시스 플루트·요정3 역을 맡았다.",
+   "education": "호원대학교 공연미디어학부 연기전공",
+   "gender": "female",
+   "id": "kang-gyeongmin",
+   "image": "assets/actor-kang-gyeongmin.jpg",
+   "name": "강경민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "한여름밤의 꿈",
+     "프랜시스 플루트·요정3"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "호원대학교 공연미디어학부 연기전공 학생 배우로, 2026년 3학년 2학기 공연제작실습 연극 〈한여름밤의 꿈〉에서 로빈 스타블링·요정1 역을 맡았다.",
+   "education": "호원대학교 공연미디어학부 연기전공",
+   "gender": "female",
+   "id": "mun-seohyeon",
+   "image": "assets/actor-mun-seohyeon.jpg",
+   "name": "문서현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "한여름밤의 꿈",
+     "로빈 스타블링·요정1"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "계명대학교 연극뮤지컬과 학생 배우로, 2026년 제21회 졸업공연 연극 〈헤다 가블러〉에서 헤다 가블러 역을 맡았다.",
+   "education": "계명대학교 연극뮤지컬과",
+   "gender": "female",
+   "id": "park-mingyeong",
+   "image": "assets/actor-park-mingyeong.jpg",
+   "name": "박민경",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "헤다 가블러",
+     "헤다 가블러"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "계명대학교 연극뮤지컬과 학생 배우로, 2026년 제21회 졸업공연 연극 〈헤다 가블러〉에서 브라크 역을 맡았다.",
+   "education": "계명대학교 연극뮤지컬과",
+   "gender": "male",
+   "id": "im-hyeonjin",
+   "image": "assets/actor-im-hyeonjin.jpg",
+   "name": "임현진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "헤다 가블러",
+     "브라크"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "공연제작사 서른 연극 〈사막에도 가끔 비가 내립니다〉에서 모래 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "oh-mingyeong",
+   "image": "assets/actor-oh-mingyeong.jpg",
+   "name": "오민경",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "사막에도 가끔 비가 내립니다",
+     "모래"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "부산 극단 415 연극 〈우리 노래방 가서 얘기 좀 할까?〉(2026.11.18~21 부산 공간소극장)에서 민정 역을 맡은 한국 연극 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "oh-eunse",
+   "image": "assets/actor-oh-eunse.jpg",
+   "name": "오은세",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "우리 노래방 가서 얘기 좀 할까?",
+     "민정"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "부산 극단 415 연극 〈우리 노래방 가서 얘기 좀 할까?〉(2026.11.18~21 부산 공간소극장)에서 은혜·유정 역을 맡은 한국 연극 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "oh-gagyeong",
+   "image": "assets/actor-oh-gagyeong.jpg",
+   "name": "오가경",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "우리 노래방 가서 얘기 좀 할까?",
+     "은혜, 유정"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "강동문화재단·한국예술종합학교 공동기획 연극 〈타이터스〉에서 타이터스 외 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "kim-gibung",
+   "image": "assets/actor-kim-gibung.jpg",
+   "name": "김기붕",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "타이터스",
+     "타이터스 외"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "강동문화재단·한국예술종합학교 공동기획 연극 〈타이터스〉에서 태모라 외 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "kim-yeoeun",
+   "image": "assets/actor-kim-yeoeun.jpg",
+   "name": "김여은",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "타이터스",
+     "태모라 외"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "성신여자대학교 미디어커뮤니케이션학과 연극학회 오락실 소속 배우로, 2026년 연극 〈행복읍: 웃음치료 프로젝트〉에서 박신우 역, 2025년 연극 〈빛은 하루에도 네 개의 얼굴을 한다〉에서 신수현 역을 맡았다.",
+   "education": "성신여자대학교 미디어커뮤니케이션학과",
+   "gender": "female",
+   "id": "jang-eunji",
+   "image": "assets/actor-jang-eunji.jpg",
+   "name": "장은지",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "행복읍: 웃음치료 프로젝트",
+     "박신우"
+    ],
+    [
+     "2025",
+     "빛은 하루에도 네 개의 얼굴을 한다",
+     "신수현"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "성신여자대학교 미디어커뮤니케이션학과 연극학회 오락실 소속 배우로, 2026년 연극 〈행복읍: 웃음치료 프로젝트〉에서 성소율 역을 맡았다.",
+   "education": "성신여자대학교 미디어커뮤니케이션학과",
+   "gender": "female",
+   "id": "choi-minha",
+   "image": "assets/actor-choi-minha.jpg",
+   "name": "최민하",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "행복읍: 웃음치료 프로젝트",
+     "성소율"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "성신여자대학교 미디어커뮤니케이션학과 연극학회 오락실 소속 배우로, 2026년 연극 〈행복읍: 웃음치료 프로젝트〉에서 양춘희 역을 맡았다.",
+   "education": "성신여자대학교 미디어커뮤니케이션학과",
+   "gender": "female",
+   "id": "choo-hyoyoung",
+   "image": "assets/actor-choo-hyoyoung.jpg",
+   "name": "추효영",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "행복읍: 웃음치료 프로젝트",
+     "양춘희"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "성신여자대학교 미디어커뮤니케이션학과 연극학회 오락실 소속 배우로, 2025년 연극 〈빛은 하루에도 네 개의 얼굴을 한다〉에서 이영 역을 맡았다.",
+   "education": "성신여자대학교 미디어커뮤니케이션학과",
+   "gender": "female",
+   "id": "choo-seoyeon",
+   "image": "assets/actor-choo-seoyeon.jpg",
+   "name": "추서연",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "빛은 하루에도 네 개의 얼굴을 한다",
+     "이영"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한세대학교 공연예술학과 소속 배우로, 2026년 정기공연 뮤지컬 〈타오르는 어둠 속에서〉에서 후아나 역을 맡았다.",
+   "education": "한세대학교 공연예술학과",
+   "gender": "female",
+   "id": "park-seongeun",
+   "image": "assets/actor-park-seongeun.jpg",
+   "name": "박성은",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "타오르는 어둠 속에서",
+     "후아나"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한세대학교 공연예술학과 소속 배우로, 2026년 정기공연 뮤지컬 〈타오르는 어둠 속에서〉에서 후아나 역을 맡았다.",
+   "education": "한세대학교 공연예술학과",
+   "gender": "female",
+   "id": "seo-yewon",
+   "image": "assets/actor-seo-yewon.jpg",
+   "name": "서예원",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "타오르는 어둠 속에서",
+     "후아나"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한세대학교 공연예술학과 소속 배우로, 2026년 정기공연 뮤지컬 〈타오르는 어둠 속에서〉에서 이그나시오 역을 맡았다.",
+   "education": "한세대학교 공연예술학과",
+   "gender": "male",
+   "id": "yun-chanwoo",
+   "image": "assets/actor-yun-chanwoo.jpg",
+   "name": "윤찬우",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "타오르는 어둠 속에서",
+     "이그나시오"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한세대학교 공연예술학과 소속 배우로, 2026년 정기공연 뮤지컬 〈타오르는 어둠 속에서〉에서 미겔린 역을 맡았다.",
+   "education": "한세대학교 공연예술학과",
+   "gender": "male",
+   "id": "park-suhwan",
+   "image": "assets/actor-park-suhwan.jpg",
+   "name": "박수환",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "타오르는 어둠 속에서",
+     "미겔린"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한세대학교 공연예술학과 소속 배우로, 2026년 정기공연 뮤지컬 〈타오르는 어둠 속에서〉에서 엘리사 역을 맡았다.",
+   "education": "한세대학교 공연예술학과",
+   "gender": "female",
+   "id": "jeong-haeseul",
+   "image": "assets/actor-jeong-haeseul.jpg",
+   "name": "정해슬",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "타오르는 어둠 속에서",
+     "엘리사"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "윤컴퍼니 연극 〈시그널〉에서 장석구 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "eom-hyeonho",
+   "image": "assets/actor-eom-hyeonho.jpg",
+   "name": "엄현호",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "시그널",
+     "장석구"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "윤컴퍼니 연극 〈시그널〉에서 장석구 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "cha-jongmin",
+   "image": "assets/actor-cha-jongmin.jpg",
+   "name": "차종민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "시그널",
+     "장석구"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "제주 해녀의부엌 종달점 공연 〈춘옥에게〉에서 어른 춘옥 역을 맡은 한국 연극 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "shin-irang",
+   "image": "assets/actor-shin-irang.jpg",
+   "name": "신이랑",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "춘옥에게",
+     "어른 춘옥"
+    ]
+   ]
+  },
+  {
+   "agency": "젤리피쉬엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "2018년 모델 데뷔",
+   "desc": "젤리피쉬엔터테인먼트 소속 신인 배우로, 레진스낵 숏드라마 〈체크메이트〉에서 정은성 역을 맡았다. 2018년 모델로 데뷔해 패션쇼·광고·뮤직비디오를 거쳐 연기 활동을 넓히고 있다.",
+   "education": "",
+   "gender": "male",
+   "id": "lee-seongsin",
+   "image": "assets/actor-lee-seongsin.jpg",
+   "name": "이성신",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "체크메이트",
+     "정은성"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "동국대학교 미디어커뮤니케이션학과 연극소모임 가면의 유희 소속 배우로, 2026년 제43회 정기 연극 〈포인트 니모〉에서 피원진 역을 맡았다.",
+   "education": "동국대학교 미디어커뮤니케이션학과",
+   "gender": "male",
+   "id": "ahn-jeonguk",
+   "image": "assets/actor-ahn-jeonguk.jpg",
+   "name": "안정욱",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "포인트 니모",
+     "피원진"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "동국대학교 미디어커뮤니케이션학과 연극소모임 가면의 유희 소속 배우로, 2026년 제43회 정기 연극 〈포인트 니모〉에서 강유정 역을 맡았다.",
+   "education": "동국대학교 미디어커뮤니케이션학과",
+   "gender": "male",
+   "id": "won-jiun",
+   "image": "assets/actor-won-jiun.jpg",
+   "name": "원지운",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "포인트 니모",
+     "강유정"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "동국대학교 미디어커뮤니케이션학과 연극소모임 가면의 유희 소속 배우로, 2026년 제43회 정기 연극 〈포인트 니모〉에서 이서우 역을 맡았다.",
+   "education": "동국대학교 미디어커뮤니케이션학과",
+   "gender": "female",
+   "id": "shin-gayun",
+   "image": "assets/actor-shin-gayun.jpg",
+   "name": "신가윤",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "포인트 니모",
+     "이서우"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "동국대학교 미디어커뮤니케이션학과 연극소모임 가면의 유희 소속 배우로, 2026년 제43회 정기 연극 〈포인트 니모〉에서 신지원 역을 맡았다.",
+   "education": "동국대학교 미디어커뮤니케이션학과",
+   "gender": "male",
+   "id": "yun-sangmin",
+   "image": "assets/actor-yun-sangmin.jpg",
+   "name": "윤상민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "포인트 니모",
+     "신지원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한세대학교 공연예술학과 소속 배우로, 2026년 정기공연 뮤지컬 〈타오르는 어둠 속에서〉에서 이그나시오 역을 맡았다.",
+   "education": "한세대학교 공연예술학과",
+   "gender": "male",
+   "id": "choi-yunseon",
+   "image": "assets/actor-choi-yunseon.jpg",
+   "name": "최윤선",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "타오르는 어둠 속에서",
+     "이그나시오"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한세대학교 공연예술학과 소속 배우로, 2026년 정기공연 뮤지컬 〈타오르는 어둠 속에서〉에서 미겔린 역을 맡았다.",
+   "education": "한세대학교 공연예술학과",
+   "gender": "male",
+   "id": "seo-jaemin",
+   "image": "assets/actor-seo-jaemin.jpg",
+   "name": "서재민",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "타오르는 어둠 속에서",
+     "미겔린"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한세대학교 공연예술학과 소속 배우로, 2026년 정기공연 뮤지컬 〈타오르는 어둠 속에서〉에서 엘리사 역을 맡았다.",
+   "education": "한세대학교 공연예술학과",
+   "gender": "female",
+   "id": "lee-hyeonchae",
+   "image": "assets/actor-lee-hyeonchae.jpg",
+   "name": "이현채",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "타오르는 어둠 속에서",
+     "엘리사"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한세대학교 공연예술학과 소속 배우로, 2026년 정기공연 뮤지컬 〈타오르는 어둠 속에서〉에서 로리따 역을 맡았다.",
+   "education": "한세대학교 공연예술학과",
+   "gender": "female",
+   "id": "jo-seoyul",
+   "image": "assets/actor-jo-seoyul.jpg",
+   "name": "조서율",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "타오르는 어둠 속에서",
+     "로리따"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학로 연극 〈사내연애보고서〉에서 김희동 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "hong-daegwon",
+   "image": "assets/actor-hong-daegwon.jpg",
+   "name": "홍대권",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "사내연애보고서",
+     "김희동"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학로 연극 〈사내연애보고서〉에서 여멀티 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "heo-yeseul",
+   "image": "assets/actor-heo-yeseul.jpg",
+   "name": "허예슬",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "사내연애보고서",
+     "여멀티"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학로 연극 〈사내연애보고서〉에서 남멀티 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "park-gyeonghun",
+   "image": "assets/actor-park-gyeonghun.jpg",
+   "name": "박경훈",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "사내연애보고서",
+     "남멀티"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연극 〈사랑을 이루어드립니다〉 진성 역 (2026, 부산 가온아트홀 1관)",
+   "education": "",
+   "gender": "남",
+   "id": "park-changhak",
+   "image": "assets/actor-park-changhak.jpg",
+   "name": "박창학",
+   "role": "배우",
+   "works": [
+    [
+     2026,
+     "사랑을 이루어드립니다",
+     "진성"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연극 〈사랑을 이루어드립니다〉 장미 역 (2026, 부산 가온아트홀 1관)",
+   "education": "",
+   "gender": "여",
+   "id": "lee-mingyeong",
+   "image": "assets/actor-lee-mingyeong.jpg",
+   "name": "이민경",
+   "role": "배우",
+   "works": [
+    [
+     2026,
+     "사랑을 이루어드립니다",
+     "장미"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연극 〈사랑을 이루어드립니다〉 장미 역 (2026, 부산 가온아트홀 1관)",
+   "education": "",
+   "gender": "여",
+   "id": "song-dayeong",
+   "image": "assets/actor-song-dayeong.jpg",
+   "name": "송다영",
+   "role": "배우",
+   "works": [
+    [
+     2026,
+     "사랑을 이루어드립니다",
+     "장미"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연극 〈사랑을 이루어드립니다〉 진희 역 (2026, 부산 가온아트홀 1관)",
+   "education": "",
+   "gender": "여",
+   "id": "park-gain",
+   "image": "assets/actor-park-gain.jpg",
+   "name": "박가인",
+   "role": "배우",
+   "works": [
+    [
+     2026,
+     "사랑을 이루어드립니다",
+     "진희"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "명지대학교 자연캠퍼스 중앙연극동아리 극예술연구회 CEMO 소속 배우로, 2026년 2학기 정기공연 〈그리고 아무도 없었다〉에서 롬바드 역을 맡았다.",
+   "education": "명지대학교 자연캠퍼스",
+   "gender": "male",
+   "id": "gang-seojin",
+   "image": "assets/actor-gang-seojin.jpg",
+   "name": "강서진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "그리고 아무도 없었다",
+     "롬바드"
+    ],
+    [
+     "2026",
+     "만나러 갈게, 비는 오지만",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "명지대학교 자연캠퍼스 중앙연극동아리 극예술연구회 CEMO 소속 배우로, 2026년 2학기 정기공연 〈그리고 아무도 없었다〉에서 로저스 부인 역을 맡았다.",
+   "education": "명지대학교 자연캠퍼스",
+   "gender": "female",
+   "id": "kim-joeun",
+   "image": "assets/actor-kim-joeun.jpg",
+   "name": "김조은",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "그리고 아무도 없었다",
+     "로저스 부인"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "명지대학교 자연캠퍼스 중앙연극동아리 극예술연구회 CEMO 소속 배우로, 2026년 2학기 정기공연 〈그리고 아무도 없었다〉에서 암스트롱 역을 맡았다.",
+   "education": "명지대학교 자연캠퍼스",
+   "gender": "female",
+   "id": "park-dahyeon",
+   "image": "assets/actor-park-dahyeon.jpg",
+   "name": "박다현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "그리고 아무도 없었다",
+     "암스트롱"
+    ],
+    [
+     "2026",
+     "만나러 갈게, 비는 오지만",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "명지대학교 자연캠퍼스 중앙연극동아리 극예술연구회 CEMO 소속 배우로, 2026년 2학기 정기공연 〈그리고 아무도 없었다〉에서 워그레이브 역을 맡았다.",
+   "education": "명지대학교 자연캠퍼스",
+   "gender": "male",
+   "id": "yu-junseon",
+   "image": "assets/actor-yu-junseon.jpg",
+   "name": "유준선",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "그리고 아무도 없었다",
+     "워그레이브"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "영산대학교 연기공연미디어학부 연기공연예술전공 소속 배우로, 2026년 졸업공연 판타지 뮤지컬 〈스파클링 개구리〉에서 각하오 역을 맡았다.",
+   "education": "영산대학교 연기공연미디어학부 연기공연예술전공",
+   "gender": "male",
+   "id": "choi-ganghwi",
+   "image": "assets/actor-choi-ganghwi.jpg",
+   "name": "최강휘",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "스파클링 개구리",
+     "각하오"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "영산대학교 연기공연미디어학부 연기공연예술전공 소속 배우로, 2026년 졸업공연 판타지 뮤지컬 〈스파클링 개구리〉에서 별벌레 역을 맡았다.",
+   "education": "영산대학교 연기공연미디어학부 연기공연예술전공",
+   "gender": "male",
+   "id": "nam-donghoon",
+   "image": "assets/actor-nam-donghoon.jpg",
+   "name": "남동훈",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "스파클링 개구리",
+     "별벌레"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "영산대학교 연기공연미디어학부 연기공연예술전공 소속 배우로, 2026년 졸업공연 판타지 뮤지컬 〈스파클링 개구리〉에서 거품대합·쥐며늘 역을 맡았다.",
+   "education": "영산대학교 연기공연미디어학부 연기공연예술전공",
+   "gender": "male",
+   "id": "oh-gyeongtaek",
+   "image": "assets/actor-oh-gyeongtaek.jpg",
+   "name": "오경택",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "스파클링 개구리",
+     "거품대합·쥐며늘"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "영산대학교 연기공연미디어학부 연기공연예술전공 소속 배우로, 2026년 졸업공연 판타지 뮤지컬 〈스파클링 개구리〉에서 까막 역을 맡았다.",
+   "education": "영산대학교 연기공연미디어학부 연기공연예술전공",
+   "gender": "female",
+   "id": "kim-nanhyeon",
+   "image": "assets/actor-kim-nanhyeon.jpg",
+   "name": "김난현",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "스파클링 개구리",
+     "까막"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "액트모스피어 연극 〈에넥도트 블랙〉에서 엘라 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "park-eunjin",
+   "image": "assets/actor-park-eunjin.jpg",
+   "name": "박은진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "에넥도트 블랙",
+     "엘라"
+    ],
+    [
+     "2025",
+     "시간이시여, 이곳은 세상의 끝입니다",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "액트모스피어 연극 〈에넥도트 블랙〉에서 마야 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "jwa-yuran",
+   "image": "assets/actor-jwa-yuran.jpg",
+   "name": "좌유란",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "에넥도트 블랙",
+     "마야"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "창작집단1771 연극 〈평범한 가족〉에서 하린 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "park-aerim",
+   "image": "assets/actor-park-aerim.jpg",
+   "name": "박애림",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "평범한 가족",
+     "하린"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "창작집단1771 연극 〈평범한 가족〉에서 정태 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "seon-huitae",
+   "image": "assets/actor-seon-huitae.jpg",
+   "name": "선희태",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "소년 간첩",
+     ""
+    ],
+    [
+     "2026",
+     "평범한 가족",
+     "정태"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "성균관대학교 독어독문학과 원어연극 소속 배우로, 제24회 원어연극 〈Der Besuch der alten Dame : 노부인의 방문〉에서 시민1·체조단원 역을 맡았다.",
+   "education": "성균관대학교 인문과학계열",
+   "gender": "male",
+   "id": "im-jin",
+   "image": "assets/actor-im-jin.jpg",
+   "name": "임진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "노부인의 방문",
+     "시민1, 체조단원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "성균관대학교 독어독문학과 원어연극 소속 배우로, 제24회 원어연극 〈Der Besuch der alten Dame : 노부인의 방문〉에서 마틸데 일 역을 맡았다.",
+   "education": "성균관대학교 독어독문학과",
+   "gender": "female",
+   "id": "kim-jaein",
+   "image": "assets/actor-kim-jaein.jpg",
+   "name": "김재인",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "노부인의 방문",
+     "마틸데 일"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "성균관대학교 독어독문학과 원어연극 소속 배우로, 제24회 원어연극 〈Der Besuch der alten Dame : 노부인의 방문〉에서 교장 역을 맡았다.",
+   "education": "성균관대학교 독어독문학과",
+   "gender": "female",
+   "id": "jo-daae",
+   "image": "assets/actor-jo-daae.jpg",
+   "name": "조다애",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "노부인의 방문",
+     "교장"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "조선대학교 K-컬처공연·기획학과 졸업공연 뮤지컬 〈사랑허멍〉에서 곽지숙 역을 맡았다.",
+   "education": "조선대학교 K-컬처공연·기획학과",
+   "gender": "female",
+   "id": "kwak-jiwon",
+   "image": "assets/actor-kwak-jiwon.jpg",
+   "name": "곽지원",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "사랑허멍",
+     "곽지숙"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "조선대학교 K-컬처공연·기획학과 졸업공연 뮤지컬 〈사랑허멍〉에서 윤민수 역을 맡았다.",
+   "education": "조선대학교 K-컬처공연·기획학과",
+   "gender": "male",
+   "id": "yoon-inseop",
+   "image": "assets/actor-yoon-inseop.jpg",
+   "name": "윤인섭",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "사랑허멍",
+     "윤민수"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "조선대학교 K-컬처공연·기획학과 졸업공연 뮤지컬 〈사랑허멍〉에서 서준식 역을 맡았다.",
+   "education": "조선대학교 K-컬처공연·기획학과",
+   "gender": "male",
+   "id": "seo-junhyeok",
+   "image": "assets/actor-seo-junhyeok.jpg",
+   "name": "서준혁",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "사랑허멍",
+     "서준식"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "노네임아트컴퍼니 연극 〈범인의 조건〉에서 창식 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "lee-daeun",
+   "image": "assets/actor-lee-daeun.jpg",
+   "name": "이대은",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "범인의 조건",
+     "창식"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "노네임아트컴퍼니 연극 〈범인의 조건〉에서 세란 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "yong-a",
+   "image": "assets/actor-yong-a.jpg",
+   "name": "용아",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "범인의 조건",
+     "세란"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "노네임아트컴퍼니 연극 〈터치〉에서 태구 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "wonseon",
+   "image": "assets/actor-wonseon.jpg",
+   "name": "원선",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "터치",
+     "태구"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "노네임아트컴퍼니 연극 〈터치〉에서 은성 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "lee-seokjin",
+   "image": "assets/actor-lee-seokjin.jpg",
+   "name": "이석진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "터치",
+     "은성"
+    ]
+   ]
+  },
+  {
+   "agency": "우드엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "우드엔터테인먼트 소속 배우. 웹드라마와 드라마를 오가며 활동해 왔다.",
+   "education": "",
+   "gender": "female",
+   "id": "cha-haerin",
+   "image": "assets/actor-cha-haerin.jpg",
+   "name": "차해린",
+   "role": "배우",
+   "works": [
+    [
+     "2019",
+     "리얼:타임:러브",
+     "송지효"
+    ],
+    [
+     "2021",
+     "술꾼도시여자들",
+     "박세진"
+    ],
+    [
+     "2022",
+     "나를 사랑하지 않는 X에게",
+     "서희수"
+    ]
+   ]
+  },
+  {
+   "agency": "블루드래곤엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "블루드래곤엔터테인먼트 소속 배우. 영화 〈녀피〉와 드라마 〈러브포비아〉에 출연했다.",
+   "education": "",
+   "gender": "female",
+   "id": "hwang-hajeong",
+   "image": "assets/actor-hwang-hajeong.jpg",
+   "name": "황하정",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "러브포비아",
+     "홍주연"
+    ],
+    [
+     "2026",
+     "녀피",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "뮤지컬 〈탐정케이: 수인마을 전설〉에서 샤론 역을 맡았고, 2025년 뮤지컬 〈황색바람〉 캐스팅에 이름을 올린 배우다.",
+   "education": "",
+   "gender": "female",
+   "id": "kim-angela",
+   "image": "assets/actor-kim-angela.jpg",
+   "name": "김안젤라",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2025",
+     "탐정케이: 수인마을 전설",
+     "샤론"
+    ],
+    [
+     "2025",
+     "황색바람",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한국예술종합학교 연극원 연기과 전문사 과정의 배우로, 연극 〈시간이시여, 이곳은 세상의 끝입니다〉에서 평설 역을 맡았다.",
+   "education": "한국예술종합학교 연극원 연기과 전문사, 상명대학교 영화영상학과 연기전공",
+   "gender": "male",
+   "id": "gang-gyubin",
+   "image": "assets/actor-gang-gyubin.jpg",
+   "name": "강규빈",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "시간이시여, 이곳은 세상의 끝입니다",
+     "평설"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "이화여자대학교 불어불문학과 원어공연학회 앙상블 소속 배우로, 2026년 뮤지컬 〈록키호러쇼〉에서 프랑큰 퍼터 역을 맡았다.",
+   "education": "이화여자대학교 불어불문학과",
+   "gender": "female",
+   "id": "choi-ayeong",
+   "image": "assets/actor-choi-ayeong.jpg",
+   "name": "최아영",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "록키호러쇼",
+     "프랑큰 퍼터"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "이화여자대학교 불어불문학과 원어공연학회 앙상블 소속 배우로, 2026년 뮤지컬 〈록키호러쇼〉에서 리프라프 역을 맡았다.",
+   "education": "이화여자대학교 불어불문학과",
+   "gender": "female",
+   "id": "son-gaeun",
+   "image": "assets/actor-son-gaeun.jpg",
+   "name": "손가은",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "록키호러쇼",
+     "리프라프"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "이화여자대학교 불어불문학과 원어공연학회 앙상블 소속 배우로, 2026년 뮤지컬 〈록키호러쇼〉에서 콜롬비아 역을 맡았다.",
+   "education": "이화여자대학교 불어불문학과",
+   "gender": "female",
+   "id": "ko-minyeong",
+   "image": "assets/actor-ko-minyeong.jpg",
+   "name": "고민영",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2025",
+     "지저스 크라이스트 슈퍼스타",
+     "베드로"
+    ],
+    [
+     "2026",
+     "록키호러쇼",
+     "콜롬비아"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "이화여자대학교 불어불문학과 원어공연학회 앙상블 소속 배우로, 2026년 뮤지컬 〈록키호러쇼〉에서 에디 역을 맡았다.",
+   "education": "이화여자대학교 불어불문학과",
+   "gender": "female",
+   "id": "jung-hyeon",
+   "image": "assets/actor-jung-hyeon.jpg",
+   "name": "정현",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "록키호러쇼",
+     "에디, 스콧"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "이화여자대학교 불어불문학과 원어공연학회 앙상블 소속 배우로, 2026년 뮤지컬 〈록키호러쇼〉에서 브래드 역을 맡았다.",
+   "education": "이화여자대학교 불어불문학과",
+   "gender": "female",
+   "id": "lim-jiwoo",
+   "image": "assets/actor-lim-jiwoo.jpg",
+   "name": "임지우",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "록키호러쇼",
+     "브래드"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "상명대학교 천안캠퍼스 예술대학 영화영상전공 연기공연실습 연극 〈시차〉에서 박정현·조문객 역을 맡았다.",
+   "education": "상명대학교 예술대학 영화영상전공",
+   "gender": "female",
+   "id": "yoon-jin",
+   "image": "assets/actor-yoon-jin.jpg",
+   "name": "윤진",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "시차",
+     "박정현·조문객"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "상명대학교 천안캠퍼스 예술대학 영화영상전공 연기공연실습 연극 〈시차〉에서 사장 형·윤지수 역을 맡았다.",
+   "education": "상명대학교 예술대학 영화영상전공",
+   "gender": "male",
+   "id": "park-jeyong",
+   "image": "assets/actor-park-jeyong.jpg",
+   "name": "박제용",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "시차",
+     "사장 형·윤지수"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "상명대학교 천안캠퍼스 예술대학 영화영상전공 연기공연실습 연극 〈시차〉에서 최세민 역을 맡았다.",
+   "education": "상명대학교 예술대학 영화영상전공",
+   "gender": "female",
+   "id": "jeong-jimin",
+   "image": "assets/actor-jeong-jimin.jpg",
+   "name": "정지민",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "시차",
+     "최세민"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "상명대학교 천안캠퍼스 예술대학 영화영상전공 연기공연실습 연극 〈시차〉에서 최희영·김선아 역을 맡았다.",
+   "education": "상명대학교 예술대학 영화영상전공",
+   "gender": "female",
+   "id": "nam-jeongyeon",
+   "image": "assets/actor-nam-jeongyeon.jpg",
+   "name": "남정연",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "시차",
+     "최희영·김선아"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "상명대학교 천안캠퍼스 예술대학 영화영상전공 연기공연실습 연극 〈시차〉에서 최윤재 역을 맡았다.",
+   "education": "상명대학교 예술대학 영화영상전공",
+   "gender": "male",
+   "id": "im-taehun",
+   "image": "assets/actor-im-taehun.jpg",
+   "name": "임태훈",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "시차",
+     "최윤재"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 하다 소속 배우로, 2026년 연극 〈이오카스테〉에서 메로페 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "kim-riha",
+   "image": "assets/actor-kim-riha.jpg",
+   "name": "김리하",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "이오카스테",
+     "메로페"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "스테이지반달 낭독극 3부작 〈타임어택!〉에서 미키 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "na-eunchae",
+   "image": "assets/actor-na-eunchae.jpg",
+   "name": "나은채",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "타임어택!",
+     "미키"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "스테이지반달 낭독극 3부작 〈뜬_소문〉에서 나래 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "kang-jiin",
+   "image": "assets/actor-kang-jiin.jpg",
+   "name": "강지인",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "뜬_소문",
+     "나래"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "스테이지반달 낭독극 3부작 〈뜬_소문〉에서 동연 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "kang-daegi",
+   "image": "assets/actor-kang-daegi.jpg",
+   "name": "강대기",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "뜬_소문",
+     "동연"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연극 〈달빛마을 사람들〉 이현우 역 (2025, 하남 한홀소극장, 극단 바오)",
+   "education": "",
+   "gender": "남",
+   "id": "baek-hyeongyeol",
+   "image": "assets/actor-baek-hyeongyeol.jpg",
+   "name": "백형열",
+   "role": "배우",
+   "works": [
+    [
+     2025,
+     "달빛마을 사람들",
+     "이현우"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연극 〈달빛마을 사람들〉 최유진 역 (2025, 하남 한홀소극장, 극단 바오)",
+   "education": "",
+   "gender": "여",
+   "id": "jeong-yesol",
+   "image": "assets/actor-jeong-yesol.jpg",
+   "name": "정예솔",
+   "role": "배우",
+   "works": [
+    [
+     2025,
+     "달빛마을 사람들",
+     "최유진"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연극 〈달빛마을 사람들〉 박철수 역 (2025, 하남 한홀소극장, 극단 바오)",
+   "education": "",
+   "gender": "남",
+   "id": "hwang-soonyeong",
+   "image": "assets/actor-hwang-soonyeong.jpg",
+   "name": "황순영",
+   "role": "배우",
+   "works": [
+    [
+     2025,
+     "달빛마을 사람들",
+     "박철수"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연극 〈달빛마을 사람들〉 이준호 역 (2025, 하남 한홀소극장, 극단 바오)",
+   "education": "",
+   "gender": "남",
+   "id": "jeong-minhyeok",
+   "image": "assets/actor-jeong-minhyeok.jpg",
+   "name": "정민혁",
+   "role": "배우",
+   "works": [
+    [
+     2025,
+     "달빛마을 사람들",
+     "이준호"
+    ]
+   ]
+  },
+  {
+   "agency": "케네스컴퍼니",
+   "birth": "1995년 9월 16일",
+   "body": "182cm, 68kg",
+   "debut": "2021년 넷플릭스 〈D.P.〉",
+   "desc": "케네스컴퍼니 소속 배우. 넷플릭스 〈D.P.〉로 데뷔해 〈웨딩임파서블〉 정대현, 〈탄금〉 모인 역을 맡았고, 영화 〈1만킬로미터〉 최진혁 역에 캐스팅됐다.",
+   "education": "중앙대학교 연극학과 연기전공",
+   "gender": "male",
+   "id": "shin-yongbeom",
+   "image": "assets/actor-shin-yongbeom.jpg",
+   "name": "신용범",
+   "role": "배우",
+   "works": [
+    [
+     "2021",
+     "D.P.",
+     ""
+    ],
+    [
+     "2024",
+     "웨딩임파서블",
+     "정대현"
+    ],
+    [
+     "2025",
+     "탄금",
+     "모인"
+    ],
+    [
+     "2025",
+     "1만킬로미터",
+     "최진혁"
+    ]
+   ]
+  },
+  {
+   "agency": "네스트매니지먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "네스트매니지먼트 소속 배우. 드라마 〈공감세포〉에서 김실장 역으로 출연했다.",
+   "education": "",
+   "gender": "male",
+   "id": "ok-yunjung",
+   "image": "assets/actor-ok-yunjung.jpg",
+   "name": "옥윤중",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "공감세포",
+     "김실장"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 생존자프로젝트 연극 〈면목동: 기억에 관한 다큐멘터리〉에서 배두경 역을 맡은 배우다.",
+   "education": "",
+   "gender": "female",
+   "id": "kim-hanbyeoli",
+   "image": "assets/actor-kim-hanbyeoli.jpg",
+   "name": "김한별이",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2022",
+     "면목동: 기억에 관한 다큐멘터리",
+     "배두경"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 생존자프로젝트 연극 〈면목동: 기억에 관한 다큐멘터리〉에서 나지운 역을 맡은 배우다.",
+   "education": "",
+   "gender": "female",
+   "id": "yeo-gahwi",
+   "image": "assets/actor-yeo-gahwi.jpg",
+   "name": "여가휘",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2022",
+     "면목동: 기억에 관한 다큐멘터리",
+     "나지운"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "가천대학교 연기예술학과 배우로, 2026년 연극 〈갈매기〉에서 니나 역을 맡았다.",
+   "education": "가천대학교 연기예술학과",
+   "gender": "female",
+   "id": "lee-wanseo",
+   "image": "assets/actor-lee-wanseo.jpg",
+   "name": "이완서",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "니나"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "가천대학교 연기예술학과 배우로, 2026년 연극 〈갈매기〉에서 마샤 역을 맡았다.",
+   "education": "가천대학교 연기예술학과",
+   "gender": "female",
+   "id": "moon-youngjin",
+   "image": "assets/actor-moon-youngjin.jpg",
+   "name": "문영진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "마샤"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "가천대학교 연기예술학과 배우로, 2026년 연극 〈갈매기〉에서 메드베젠꼬 역을 맡았다.",
+   "education": "가천대학교 연기예술학과",
+   "gender": "male",
+   "id": "jo-seongtaek",
+   "image": "assets/actor-jo-seongtaek.jpg",
+   "name": "조성택",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "메드베젠꼬"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "가천대학교 연기예술학과 배우로, 2026년 연극 〈갈매기〉에서 쏘린 역을 맡았다.",
+   "education": "가천대학교 연기예술학과",
+   "gender": "male",
+   "id": "kim-hohyeon",
+   "image": "assets/actor-kim-hohyeon.jpg",
+   "name": "김호현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "쏘린"
+    ]
+   ]
+  },
+  {
+   "agency": "극단 수",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 수 소속 연극배우로, 2016년 〈황색여관〉과 2018년 〈내가 기다린 여자〉 하하 역으로 활동했다.",
+   "education": "",
+   "gender": "남",
+   "id": "jo-ikhyeon",
+   "image": "assets/actor-jo-ikhyeon.jpg",
+   "name": "조익현",
+   "role": "연극배우",
+   "works": [
+    [
+     2016,
+     "황색여관",
+     ""
+    ],
+    [
+     2018,
+     "내가 기다린 여자",
+     "하하"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경희대학교 국제캠퍼스 중앙뮤지컬동아리 께뮤 제57회 정기공연 뮤지컬 〈썸데이〉에서 연수 역을 맡은 배우.",
+   "education": "경희대학교",
+   "gender": "female",
+   "id": "jeong-seo-yeong",
+   "image": "assets/actor-jeong-seo-yeong.jpg",
+   "name": "정서영",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "썸데이",
+     "연수"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경희대학교 국제캠퍼스 중앙뮤지컬동아리 께뮤 제57회 정기공연 뮤지컬 〈썸데이〉에서 지해 역을 맡은 배우.",
+   "education": "경희대학교",
+   "gender": "female",
+   "id": "park-han-gyeol",
+   "image": "assets/actor-park-han-gyeol.jpg",
+   "name": "박한결",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "썸데이",
+     "지해"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경희대학교 국제캠퍼스 중앙뮤지컬동아리 께뮤 제57회 정기공연 뮤지컬 〈썸데이〉에서 연희 역을 맡은 배우.",
+   "education": "경희대학교",
+   "gender": "male",
+   "id": "shin-ye-seong",
+   "image": "assets/actor-shin-ye-seong.jpg",
+   "name": "신예성",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "썸데이",
+     "연희"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경희대학교 국제캠퍼스 중앙뮤지컬동아리 께뮤 제57회 정기공연 뮤지컬 〈썸데이〉에서 이암 역을 맡은 배우.",
+   "education": "경희대학교",
+   "gender": "male",
+   "id": "song-jun-hyeok",
+   "image": "assets/actor-song-jun-hyeok.jpg",
+   "name": "송준혁",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "썸데이",
+     "이암"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "가천대학교 연기예술학과 배우로, 2026년 연극 〈갈매기〉에서 뜨례플레프·야꼬프 역을 맡았다.",
+   "education": "가천대학교 연기예술학과",
+   "gender": "male",
+   "id": "lee-minjun",
+   "image": "assets/actor-lee-minjun.jpg",
+   "name": "이민준",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "뜨례플레프·야꼬프"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "가천대학교 연기예술학과 배우로, 2026년 연극 〈갈매기〉에서 샤므라예프 역을 맡았다.",
+   "education": "가천대학교 연기예술학과",
+   "gender": "male",
+   "id": "so-junwoo",
+   "image": "assets/actor-so-junwoo.jpg",
+   "name": "소준우",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "샤므라예프"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "가천대학교 연기예술학과 배우로, 2026년 연극 〈갈매기〉에서 도른 역을 맡았다.",
+   "education": "가천대학교 연기예술학과",
+   "gender": "male",
+   "id": "choi-juyoung",
+   "image": "assets/actor-choi-juyoung.jpg",
+   "name": "최주영",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "도른"
+    ]
+   ]
+  },
+  {
+   "agency": "극단민예",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단민예 소속 연극배우로, 2026년 늘푸른연극제 〈작은할머니_그 여자의 소설〉에 출연했다.",
+   "education": "",
+   "gender": "female",
+   "id": "park-ina",
+   "image": "assets/actor-park-ina.jpg",
+   "name": "박인아",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "작은할머니_그 여자의 소설",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "극단민예",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단민예 소속 연극배우로, 2026년 대한민국연극제 서울대회 참가작 〈눈부신 그날에〉에 출연했다.",
+   "education": "",
+   "gender": "female",
+   "id": "song-jeongah",
+   "image": "assets/actor-song-jeongah.jpg",
+   "name": "송정아",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "눈부신 그날에",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "극단민예",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단민예 소속 연극배우로, 2026년 늘푸른연극제 〈작은할머니_그 여자의 소설〉에 출연했다.",
+   "education": "",
+   "gender": "male",
+   "id": "choi-seungil",
+   "image": "assets/actor-choi-seungil.jpg",
+   "name": "최승일",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "작은할머니_그 여자의 소설",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "극단민예",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단민예 소속 연극배우로, 〈오레스테스는 유감이다〉 등에 출연했다.",
+   "education": "",
+   "gender": "female",
+   "id": "kang-cheonjeong",
+   "image": "assets/actor-kang-cheonjeong.jpg",
+   "name": "강천정",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "오레스테스는 유감이다",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "9아토엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "9아토엔터테인먼트 소속 신인 배우로, 웹드라마 '손가락만 까딱하면'에서 차수빈 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "jeon-geonhu",
+   "image": "assets/actor-jeon-geonhu.jpg",
+   "name": "전건후",
+   "role": "드라마 배우",
+   "works": [
+    [
+     "2023",
+     "손가락만 까딱하면",
+     "차수빈"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 배우로, 2026년 뮤지컬 〈작은 아씨들〉에서 베스 역을 맡았다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "female",
+   "id": "cha-ryunseon",
+   "image": "assets/actor-cha-ryunseon.jpg",
+   "name": "차륜선",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "작은 아씨들",
+     "베스"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 배우로, 2026년 뮤지컬 〈작은 아씨들〉에서 베스 역을 맡았다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "female",
+   "id": "song-jisu",
+   "image": "assets/actor-song-jisu.jpg",
+   "name": "송지수",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "작은 아씨들",
+     "베스"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 배우로, 2026년 뮤지컬 〈작은 아씨들〉에서 에이미 역을 맡았다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "female",
+   "id": "park-ibin",
+   "image": "assets/actor-park-ibin.jpg",
+   "name": "박이빈",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "작은 아씨들",
+     "에이미"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 배우로, 2026년 뮤지컬 〈작은 아씨들〉에서 마미 역을 맡았다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "female",
+   "id": "lee-dasol",
+   "image": "assets/actor-lee-dasol.jpg",
+   "name": "이다솔",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "작은 아씨들",
+     "마미"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연극 연합 동아리 극단 아무튼 제4회 정기공연 〈인코그니토〉에서 헨리 메이슨 외 역, 제3회 정기공연 〈블루테〉에서 면접관 역을 맡은 배우.",
+   "education": "",
+   "gender": "여",
+   "id": "eom-seoyeon",
+   "image": "assets/actor-eom-seoyeon.jpg",
+   "name": "엄서연",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "인코그니토",
+     "헨리 메이슨 외"
+    ],
+    [
+     2025,
+     "블루테",
+     "면접관"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연극 연합 동아리 극단 아무튼 제4회 정기공연 〈인코그니토〉에서 토마스 하비 외 역, 제3회 정기공연 〈블루테〉에서 클로에 역을 맡은 배우.",
+   "education": "",
+   "gender": "여",
+   "id": "choi-inseo",
+   "image": "assets/actor-choi-inseo.jpg",
+   "name": "최인서",
+   "role": "연극 배우",
+   "works": [
+    [
+     2026,
+     "인코그니토",
+     "토마스 하비 외"
+    ],
+    [
+     2025,
+     "블루테",
+     "클로에"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 배우로, 2026년 뮤지컬 〈작은 아씨들〉에서 바에르 역을 맡았다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "male",
+   "id": "jang-yejun",
+   "image": "assets/actor-jang-yejun.jpg",
+   "name": "장예준",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "작은 아씨들",
+     "바에르"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 배우로, 2026년 뮤지컬 〈작은 아씨들〉에서 로리 역을 맡았다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "male",
+   "id": "minhyuk",
+   "image": "assets/actor-minhyuk.jpg",
+   "name": "민혁",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "작은 아씨들",
+     "로리"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 배우로, 2026년 뮤지컬 〈작은 아씨들〉에서 로렌스 역을 맡았다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "male",
+   "id": "lee-junseung",
+   "image": "assets/actor-lee-junseung.jpg",
+   "name": "이준승",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "작은 아씨들",
+     "로렌스"
+    ]
+   ]
+  },
+  {
+   "agency": "태원아트미디어",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "태원아트미디어 소속 배우. 영화 〈그 하룻밤〉(2023)에 출연했고, 단편영화 〈인스턴트〉에서는 주인공을 맡아 제1회 대전국제꿈씨영화제 단편부문 신인연기상을 수상했다.",
+   "education": "",
+   "gender": "여",
+   "id": "im-ayoung",
+   "image": "assets/actor-im-ayoung.jpg",
+   "name": "임아영",
+   "role": "",
+   "works": [
+    [
+     2023,
+     "그 하룻밤",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학생 연합 창작 뮤지컬 동아리 루케테 제22회 정기공연 뮤지컬 〈혜(暳)〉에서 혜리 역을 맡은 배우. 과거 프로필에서는 혜원 역으로 소개됐다.",
+   "education": "",
+   "gender": "female",
+   "id": "an-yumin",
+   "image": "assets/actor-an-yumin.jpg",
+   "name": "안유민",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "혜(暳)",
+     "혜리"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학생 연합 창작 뮤지컬 동아리 루케테 제22회 정기공연 뮤지컬 〈혜(暳)〉에서 혜원 역을 맡은 배우. 과거 프로필에서는 혜리 역으로 소개됐다.",
+   "education": "",
+   "gender": "female",
+   "id": "jeong-hanhui",
+   "image": "assets/actor-jeong-hanhui.jpg",
+   "name": "정한희",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "혜(暳)",
+     "혜원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학생 연합 창작 뮤지컬 동아리 루케테 제22회 정기공연 뮤지컬 〈혜(暳)〉에서 이설 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "hyeon-dongwoo",
+   "image": "assets/actor-hyeon-dongwoo.jpg",
+   "name": "현동우",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "혜(暳)",
+     "이설"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학생 연합 창작 뮤지컬 동아리 루케테 제22회 정기공연 뮤지컬 〈혜(暳)〉에서 혜원 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "kim-doyang",
+   "image": "assets/actor-kim-doyang.jpg",
+   "name": "김도양",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "혜(暳)",
+     "혜원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "백석대학교 연기예술전공 배우로, 2026년 졸업공연 연극 〈메두사의 뗏목〉에서 앨런 역을 맡았다.",
+   "education": "백석대학교 연기예술전공",
+   "gender": "male",
+   "id": "mun-junseok",
+   "image": "assets/actor-mun-junseok.jpg",
+   "name": "문준석",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "메두사의 뗏목",
+     "앨런"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "백석대학교 연기예술전공 배우로, 2026년 졸업공연 연극 〈메두사의 뗏목〉에서 토비 역을 맡았다.",
+   "education": "백석대학교 연기예술전공",
+   "gender": "female",
+   "id": "shin-seongji",
+   "image": "assets/actor-shin-seongji.jpg",
+   "name": "신성지",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "메두사의 뗏목",
+     "토비"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "백석대학교 연기예술전공 배우로, 2026년 졸업공연 연극 〈메두사의 뗏목〉에서 줄리언 역을 맡았다.",
+   "education": "백석대학교 연기예술전공",
+   "gender": "male",
+   "id": "an-jeongmin",
+   "image": "assets/actor-an-jeongmin.jpg",
+   "name": "안정민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "메두사의 뗏목",
+     "줄리언"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "백석대학교 연기예술전공 배우로, 2026년 졸업공연 연극 〈메두사의 뗏목〉에서 발렌티나 역을 맡았다.",
+   "education": "백석대학교 연기예술전공",
+   "gender": "female",
+   "id": "oh-jehee",
+   "image": "assets/actor-oh-jehee.jpg",
+   "name": "오제희",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "메두사의 뗏목",
+     "발렌티나"
+    ]
+   ]
+  },
+  {
+   "agency": "S27M엔터테인먼트",
+   "birth": "2003-01-28",
+   "body": "",
+   "debut": "2016년 드라마 〈레전드히어로 삼국전〉",
+   "desc": "S27M엔터테인먼트 소속 배우. 아역 배우 출신으로 본명 남우현으로 활동하다 2020년 11월부터 신이안이라는 활동명을 사용한다. 드라마 〈슈룹〉 영민군 역으로 알려졌다.",
+   "education": "",
+   "gender": "male",
+   "id": "shin-ian",
+   "image": "assets/actor-shin-ian.jpg",
+   "name": "신이안",
+   "role": "배우",
+   "works": [
+    [
+     "2016",
+     "레전드히어로 삼국전",
+     "손권"
+    ],
+    [
+     "2019",
+     "60일, 지정생존자",
+     "박시완"
+    ],
+    [
+     "2020",
+     "낮과 밤",
+     "오경민"
+    ],
+    [
+     "2021",
+     "선배, 그 립스틱 바르지 마요",
+     "이재운"
+    ],
+    [
+     "2022",
+     "슈룹",
+     "영민군"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "이화여자대학교 사회과학대학 연극동아리 투명한사람들 제30회 정기공연 〈수레바퀴 아래서: 미완의 회고록〉에서 어린 한스 역으로 공식 캐릭터 포스터에 소개된 배우. 공연은 이후 취소 공지가 있었다.",
+   "education": "이화여자대학교 사회과학대학",
+   "gender": "female",
+   "id": "chu-daeun",
+   "image": "assets/actor-chu-daeun.jpg",
+   "name": "추다은",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "수레바퀴 아래서: 미완의 회고록",
+     "어린 한스"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "이화여자대학교 사회과학대학 연극동아리 투명한사람들 제30회 정기공연 〈수레바퀴 아래서: 미완의 회고록〉에서 하일러 역으로 공식 캐릭터 포스터에 소개된 배우. 공연은 이후 취소 공지가 있었다.",
+   "education": "이화여자대학교 사회과학대학",
+   "gender": "female",
+   "id": "yu-solji",
+   "image": "assets/actor-yu-solji.jpg",
+   "name": "유솔지",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "수레바퀴 아래서: 미완의 회고록",
+     "하일러"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "이화여자대학교 사회과학대학 연극동아리 투명한사람들 제30회 정기공연 〈수레바퀴 아래서: 미완의 회고록〉에서 힌딩거 외 역으로 공식 캐릭터 포스터에 소개된 배우. 공연은 이후 취소 공지가 있었다.",
+   "education": "이화여자대학교 사회과학대학",
+   "gender": "female",
+   "id": "jeon-hajun",
+   "image": "assets/actor-jeon-hajun.jpg",
+   "name": "전하준",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "수레바퀴 아래서: 미완의 회고록",
+     "힌딩거 외"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "백석대학교 연기예술전공 배우로, 2026년 졸업공연 연극 〈메두사의 뗏목〉에서 어거스트 역을 맡았다.",
+   "education": "백석대학교 연기예술전공",
+   "gender": "male",
+   "id": "an-hyeonjun",
+   "image": "assets/actor-an-hyeonjun.jpg",
+   "name": "안현준",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "메두사의 뗏목",
+     "어거스트"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "백석대학교 연기예술전공 배우로, 2026년 졸업공연 연극 〈메두사의 뗏목〉에서 에이프릴 역을 맡았다.",
+   "education": "백석대학교 연기예술전공",
+   "gender": "female",
+   "id": "jeon-soeun",
+   "image": "assets/actor-jeon-soeun.jpg",
+   "name": "전소은",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "메두사의 뗏목",
+     "에이프릴"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "백석대학교 연기예술전공 배우로, 2026년 졸업공연 연극 〈메두사의 뗏목〉에서 메이슨 역을 맡았다.",
+   "education": "백석대학교 연기예술전공",
+   "gender": "male",
+   "id": "jo-seongju",
+   "image": "assets/actor-jo-seongju.jpg",
+   "name": "조성주",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "메두사의 뗏목",
+     "메이슨"
+    ]
+   ]
+  },
+  {
+   "agency": "애닉이엔티",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "애닉이엔티 소속 배우. 넷플릭스 시리즈 〈캐셔로〉에 목소리로 출연했다.",
+   "education": "",
+   "gender": "male",
+   "id": "kwon-gise",
+   "image": "assets/actor-kwon-gise.jpg",
+   "name": "권기세",
+   "role": "배우",
+   "works": [
+    [
+     "2025",
+     "캐셔로",
+     "목소리출연"
+    ]
+   ]
+  },
+  {
+   "agency": "애닉이엔티",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "애닉이엔티 소속 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "kim-bobae",
+   "image": "assets/actor-kim-bobae.jpg",
+   "name": "김보배",
+   "role": "배우",
+   "works": []
+  },
+  {
+   "agency": "애닉이엔티",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "애닉이엔티 소속 배우. JTBC 드라마 〈정숙한 세일즈〉에서 어린 오금희 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "jung-yuin",
+   "image": "assets/actor-jung-yuin.jpg",
+   "name": "정유인",
+   "role": "배우",
+   "works": [
+    [
+     "2024",
+     "정숙한 세일즈",
+     "어린 오금희"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "백석대학교 연기예술전공 배우로, 2026년 졸업공연 연극 〈메두사의 뗏목〉에서 언더스터디를 맡았다.",
+   "education": "백석대학교 연기예술전공",
+   "gender": "male",
+   "id": "lim-changhee",
+   "image": "assets/actor-lim-changhee.jpg",
+   "name": "임창희",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "메두사의 뗏목",
+     "언더스터디"
+    ]
+   ]
+  },
+  {
+   "agency": "디퍼런트컴퍼니",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "디퍼런트컴퍼니 소속 배우로, TV조선 드라마 〈시고르 아모르〉에서 이정식 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "park-ijun",
+   "image": "assets/actor-park-ijun.jpg",
+   "name": "박이준",
+   "role": "배우",
+   "works": [
+    [
+     "2027",
+     "시고르 아모르",
+     "이정식"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한양대학교 ERICA 창작극 동아리 살판 제31회 정기공연 〈1944 개정판〉에서 체육교육과 대학생 최지민 역으로 공식 배우 프로필에 소개된 배우.",
+   "education": "한양대학교 ERICA",
+   "gender": "female",
+   "id": "oh-suyeon",
+   "image": "assets/actor-oh-suyeon.jpg",
+   "name": "오수연",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "1944 개정판",
+     "체육교육과 대학생 최지민"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한양대학교 ERICA 창작극 동아리 살판 제31회 정기공연 〈1944 개정판〉에서 생명과학과 대학생 배시원 역으로 공식 배우 프로필에 소개된 배우.",
+   "education": "한양대학교 ERICA",
+   "gender": "female",
+   "id": "shin-chaeyeong",
+   "image": "assets/actor-shin-chaeyeong.jpg",
+   "name": "신채영",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "1944 개정판",
+     "생명과학과 대학생 배시원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경기대학교 연기학과 배우로, 2025년 4학년 워크샵 연극 〈갈매기〉에서 니나를 맡았다.",
+   "education": "경기대학교 연기학과",
+   "gender": "female",
+   "id": "park-youngshin",
+   "image": "assets/actor-park-youngshin.jpg",
+   "name": "박영신",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "갈매기",
+     "니나"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경기대학교 연기학과 배우로, 2025년 4학년 워크샵 연극 〈갈매기〉에서 마샤를 맡았다.",
+   "education": "경기대학교 연기학과",
+   "gender": "female",
+   "id": "yoon-sumin",
+   "image": "assets/actor-yoon-sumin.jpg",
+   "name": "윤수민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "갈매기",
+     "마샤"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경기대학교 연기학과 배우로, 2025년 4학년 워크샵 연극 〈갈매기〉에서 메드베젠코를 맡았다.",
+   "education": "경기대학교 연기학과",
+   "gender": "male",
+   "id": "park-woojoo",
+   "image": "assets/actor-park-woojoo.jpg",
+   "name": "박우주",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2025",
+     "갈매기",
+     "메드베젠코"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 도어 연극 〈얼리버드〉(2026, 소극장 도어)에서 성우 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "yang-jiuk",
+   "image": "assets/actor-yang-jiuk.jpg",
+   "name": "양지욱",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "얼리버드",
+     "성우"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 도어 연극 〈얼리버드〉(2026, 소극장 도어)에서 지안 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "an-jiyu",
+   "image": "assets/actor-an-jiyu.jpg",
+   "name": "안지유",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "얼리버드",
+     "지안"
+    ],
+    [
+     "2026",
+     "도와주라",
+     "여자"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 도어 연극 〈얼리버드〉(2026, 소극장 도어)에서 지안 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "kim-saeun",
+   "image": "assets/actor-kim-saeun.jpg",
+   "name": "김새은",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "얼리버드",
+     "지안"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 도어 연극 〈얼리버드〉(2026, 소극장 도어)에서 세리 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "seo-gaeun",
+   "image": "assets/actor-seo-gaeun.jpg",
+   "name": "서가은",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "얼리버드",
+     "세리"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "광주과학기술원(GIST) 연극동아리 지대로 제23회 정기공연 〈가스등〉에서 벨라 역으로 공식 개인 캐스트 프로필에 소개된 배우.",
+   "education": "광주과학기술원(GIST)",
+   "gender": "female",
+   "id": "yoo-hyewon",
+   "image": "assets/actor-yoo-hyewon.jpg",
+   "name": "유혜원",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "가스등",
+     "벨라"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "광주과학기술원(GIST) 연극동아리 지대로 제23회 정기공연 〈가스등〉에서 매닝엄 역으로 공식 개인 캐스트 프로필에 소개된 배우.",
+   "education": "광주과학기술원(GIST)",
+   "gender": "male",
+   "id": "son-janghyeon",
+   "image": "assets/actor-son-janghyeon.jpg",
+   "name": "손장현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "가스등",
+     "매닝엄"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "광주과학기술원(GIST) 연극동아리 지대로 제23회 정기공연 〈가스등〉에서 낸시 역으로 공식 개인 캐스트 프로필에 소개된 배우.",
+   "education": "광주과학기술원(GIST)",
+   "gender": "female",
+   "id": "lee-yoorim",
+   "image": "assets/actor-lee-yoorim.jpg",
+   "name": "이유림",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "가스등",
+     "낸시"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학 4학년 연극 〈모두가 나의 아들〉에서 조 켈러 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "kim-baekjin",
+   "image": "assets/actor-kim-baekjin.jpg",
+   "name": "김백진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "모두가 나의 아들",
+     "조 켈러"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학 4학년 연극 〈모두가 나의 아들〉에서 케이트 켈러 A 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "kwak-dayoung",
+   "image": "assets/actor-kwak-dayoung.jpg",
+   "name": "곽다영",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "모두가 나의 아들",
+     "케이트 켈러 A"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학 4학년 연극 〈모두가 나의 아들〉에서 케이트 켈러 B 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "han-chaehyeon",
+   "image": "assets/actor-han-chaehyeon.jpg",
+   "name": "한채현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "모두가 나의 아들",
+     "케이트 켈러 B"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학 4학년 연극 〈모두가 나의 아들〉에서 조지 디버 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "kwak-hoeun",
+   "image": "assets/actor-kwak-hoeun.jpg",
+   "name": "곽호은",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "모두가 나의 아들",
+     "조지 디버"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학 4학년 연극 〈모두가 나의 아들〉에서 짐 베일리스 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "baek-seungdeok",
+   "image": "assets/actor-baek-seungdeok.jpg",
+   "name": "백승덕",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "모두가 나의 아들",
+     "짐 베일리스"
+    ]
+   ]
+  },
+  {
+   "agency": "로프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "로프엔터테인먼트 소속 배우로, 비글루 숏폼 드라마 〈국가권력급 상속자가 돌아왔다〉에 이미지 단역으로 출연했다.",
+   "education": "",
+   "gender": "male",
+   "id": "an-geonyoung",
+   "image": "assets/actor-an-geonyoung.jpg",
+   "name": "안건영",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "국가권력급 상속자가 돌아왔다",
+     "이미지 단역"
+    ]
+   ]
+  },
+  {
+   "agency": "로프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "로프엔터테인먼트 소속 배우로, 웹드라마 〈새댁을 스토킹하는 미친 여자의 비밀〉에 주연으로 출연했다.",
+   "education": "",
+   "gender": "female",
+   "id": "chae-seorin",
+   "image": "assets/actor-chae-seorin.jpg",
+   "name": "채서린",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "새댁을 스토킹하는 미친 여자의 비밀",
+     "주연"
+    ]
+   ]
+  },
+  {
+   "agency": "로프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "로프엔터테인먼트 소속 배우로, 채널A 드라마 〈너에게 다이브〉에서 방송 작가 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "ha-seeun",
+   "image": "assets/actor-ha-seeun.jpg",
+   "name": "하세은",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "너에게 다이브",
+     "방송 작가"
+    ]
+   ]
+  },
+  {
+   "agency": "로프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "로프엔터테인먼트 소속 배우로, SBS 드라마 〈김부장〉에서 양아치 무리 역으로 출연했다.",
+   "education": "",
+   "gender": "male",
+   "id": "shin-jonghyeop",
+   "image": "assets/actor-shin-jonghyeop.jpg",
+   "name": "신종협",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "김부장",
+     "양아치 무리"
+    ]
+   ]
+  },
+  {
+   "agency": "로프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "로프엔터테인먼트 소속 배우로, MBC 드라마 〈가족관계증명서〉에서 카페 손님 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "cha-yeongmin",
+   "image": "assets/actor-cha-yeongmin.jpg",
+   "name": "차영민",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "가족관계증명서",
+     "카페 손님"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "중앙대학교 미디어커뮤니케이션학부 연극학회 또아리 제82회 정기공연 연극 '나사와 시계추'에서 기계세공인과 마틸다 모 역을 맡은 배우이다.",
+   "education": "중앙대학교 미디어커뮤니케이션학부",
+   "gender": "female",
+   "id": "jeon-yerin",
+   "image": "assets/actor-jeon-yerin.jpg",
+   "name": "전예린",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "나사와 시계추",
+     "기계세공인·마틸다 모"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "중앙대학교 미디어커뮤니케이션학부 연극학회 또아리 제82회 정기공연 연극 '나사와 시계추'에서 칸타렌탄과 마틸다 부 역을 맡은 배우이다.",
+   "education": "중앙대학교 미디어커뮤니케이션학부",
+   "gender": "male",
+   "id": "kim-boseok",
+   "image": "assets/actor-kim-boseok.jpg",
+   "name": "김보석",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "나사와 시계추",
+     "칸타렌탄·마틸다 부"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "중앙대학교 미디어커뮤니케이션학부 연극학회 또아리 제82회 정기공연 연극 '나사와 시계추'에서 클레오 역을 맡은 배우이다.",
+   "education": "중앙대학교 미디어커뮤니케이션학부",
+   "gender": "female",
+   "id": "choi-seohee",
+   "image": "assets/actor-choi-seohee.jpg",
+   "name": "최서희",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "나사와 시계추",
+     "클레오"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "중앙대학교 미디어커뮤니케이션학부 연극학회 또아리 제82회 정기공연 연극 '나사와 시계추'에서 마틸다 역을 맡은 배우이다.",
+   "education": "중앙대학교 미디어커뮤니케이션학부",
+   "gender": "female",
+   "id": "lee-chaeryeong",
+   "image": "assets/actor-lee-chaeryeong.jpg",
+   "name": "이채령",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "나사와 시계추",
+     "마틸다"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학 4학년 연극 〈모두가 나의 아들〉에서 프랭크 루비 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "lee-yongcheol",
+   "image": "assets/actor-lee-yongcheol.jpg",
+   "name": "이용철",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "모두가 나의 아들",
+     "프랭크 루비"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학 4학년 연극 〈모두가 나의 아들〉에서 리디아 루비 B 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "hwang-sihyeon",
+   "image": "assets/actor-hwang-sihyeon.jpg",
+   "name": "황시현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "모두가 나의 아들",
+     "리디아 루비 B"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학 4학년 연극 〈모두가 나의 아들〉에서 버트 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "chu-jeonghyeon",
+   "image": "assets/actor-chu-jeonghyeon.jpg",
+   "name": "추정현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "모두가 나의 아들",
+     "버트"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "에이티 컴퍼니 음악극 〈나도 네가 되겠다〉(2026, 대학로 브이씨어터 리딩 쇼케이스)에서 용재 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "seo-yeonung",
+   "image": "assets/actor-seo-yeonung.jpg",
+   "name": "서연웅",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "나도 네가 되겠다",
+     "용재"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "에이티 컴퍼니 음악극 〈나도 네가 되겠다〉(2026, 대학로 브이씨어터 리딩 쇼케이스)에서 희연 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "lee-inyeong",
+   "image": "assets/actor-lee-inyeong.jpg",
+   "name": "이인영",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "나도 네가 되겠다",
+     "희연"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "에이티 컴퍼니 음악극 〈나도 네가 되겠다〉(2026, 대학로 브이씨어터 리딩 쇼케이스)에서 주환 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "jang-suhui",
+   "image": "assets/actor-jang-suhui.jpg",
+   "name": "장수희",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "나도 네가 되겠다",
+     "주환"
+    ]
+   ]
+  },
+  {
+   "agency": "로프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "로프엔터테인먼트 소속 배우로, MBC 드라마 〈가족관계증명서〉에 이미지 단역으로 캐스팅되어 총 3회차 촬영에 참여했다.",
+   "education": "",
+   "gender": "female",
+   "id": "park-yedam",
+   "image": "assets/actor-park-yedam.jpg",
+   "name": "박예담",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "가족관계증명서",
+     "이미지 단역"
+    ]
+   ]
+  },
+  {
+   "agency": "로프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "로프엔터테인먼트 소속 배우로, MBC 드라마 〈가족관계증명서〉에서 환자 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "kim-jeongeon",
+   "image": "assets/actor-kim-jeongeon.jpg",
+   "name": "김정언",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "가족관계증명서",
+     "환자"
+    ]
+   ]
+  },
+  {
+   "agency": "로프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "로프엔터테인먼트 소속 배우로, 채널A 드라마 〈너에게 다이브〉에 캐스팅됐다.",
+   "education": "",
+   "gender": "female",
+   "id": "yu-seunghee",
+   "image": "assets/actor-yu-seunghee.jpg",
+   "name": "유승희",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "너에게 다이브",
+     "출연"
+    ],
+    [
+     "2026",
+     "서초동",
+     "운동장씬 출연"
+    ]
+   ]
+  },
+  {
+   "agency": "로프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "로프엔터테인먼트 소속 배우로, tvN 드라마 〈서초동〉 7화에 출연했고 〈필라테스 아카이브〉 광고에도 함께했다.",
+   "education": "",
+   "gender": "female",
+   "id": "na-hyeonji",
+   "image": "assets/actor-na-hyeonji.jpg",
+   "name": "나현지",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "서초동",
+     "출연"
+    ]
+   ]
+  },
+  {
+   "agency": "로프엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "로프엔터테인먼트 소속 배우로, 주연 캐스팅 확정 소식이 전해졌다.",
+   "education": "",
+   "gender": "male",
+   "id": "pyo-seongmin",
+   "image": "assets/actor-pyo-seongmin.jpg",
+   "name": "표성민",
+   "role": "배우",
+   "works": []
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "제3회 보편적이지만은 않은 극적무대 참가작 연극 〈해피엔딩〉에서 수미 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "jo-minryeong",
+   "image": "assets/actor-jo-minryeong.jpg",
+   "name": "조민령",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2024",
+     "해피엔딩",
+     "수미"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "제3회 보편적이지만은 않은 극적무대 참가작 연극 〈맥베스처럼...〉에서 남자2 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "jin-seongjun",
+   "image": "assets/actor-jin-seongjun.jpg",
+   "name": "진성준",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2024",
+     "맥베스처럼...",
+     "남자2"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "숙명여자대학교 중앙연극동아리 반극회 제113회 정기공연 연극 '정의롭게 정의를 정의하는 법'에서 군인 역을 맡은 배우이다.",
+   "education": "숙명여자대학교",
+   "gender": "female",
+   "id": "son-seeun",
+   "image": "assets/actor-son-seeun.jpg",
+   "name": "손세은",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "정의롭게 정의를 정의하는 법",
+     "군인"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "숙명여자대학교 중앙연극동아리 반극회 제113회 정기공연 연극 '정의롭게 정의를 정의하는 법'에서 교사 역을 맡은 배우이다.",
+   "education": "숙명여자대학교",
+   "gender": "female",
+   "id": "kim-ihyo",
+   "image": "assets/actor-kim-ihyo.jpg",
+   "name": "김이효",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "정의롭게 정의를 정의하는 법",
+     "교사"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "숙명여자대학교 중앙연극동아리 반극회 제113회 정기공연 연극 '정의롭게 정의를 정의하는 법'에서 학생 역을 맡은 배우이다.",
+   "education": "숙명여자대학교",
+   "gender": "female",
+   "id": "choi-dayeon",
+   "image": "assets/actor-choi-dayeon.jpg",
+   "name": "최다연",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "정의롭게 정의를 정의하는 법",
+     "학생"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "숙명여자대학교 중앙연극동아리 반극회 제113회 정기공연 연극 '정의롭게 정의를 정의하는 법'에서 의사 역을 맡은 배우이다.",
+   "education": "숙명여자대학교",
+   "gender": "female",
+   "id": "shin-dasol",
+   "image": "assets/actor-shin-dasol.jpg",
+   "name": "신다솔",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "정의롭게 정의를 정의하는 법",
+     "의사"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "숙명여자대학교 중앙연극동아리 반극회 제113회 정기공연 연극 '정의롭게 정의를 정의하는 법'에서 마술사 역을 맡은 배우이다.",
+   "education": "숙명여자대학교",
+   "gender": "female",
+   "id": "bae-seoyoung",
+   "image": "assets/actor-bae-seoyoung.jpg",
+   "name": "배서영",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "정의롭게 정의를 정의하는 법",
+     "마술사"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "홍익대학교 공연예술대학원 졸업공연 창작뮤지컬 《Vera》에서 베라 역을 맡았다.",
+   "education": "홍익대학교 공연예술대학원",
+   "gender": "female",
+   "id": "kim-gyeongbin",
+   "image": "assets/actor-kim-gyeongbin.jpg",
+   "name": "김경빈",
+   "role": "베라",
+   "works": [
+    [
+     "2026",
+     "Vera",
+     "베라"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 마크 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "kim-eunhyeok",
+   "image": "assets/actor-kim-eunhyeok.jpg",
+   "name": "김은혁",
+   "role": "마크",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "마크"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 미미 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "kim-yeseo",
+   "image": "assets/actor-kim-yeseo.jpg",
+   "name": "김예서",
+   "role": "미미",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "미미"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 베니 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "oh-yuchan",
+   "image": "assets/actor-oh-yuchan.jpg",
+   "name": "오유찬",
+   "role": "베니",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "베니"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 모린 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "jeong-rijae",
+   "image": "assets/actor-jeong-rijae.jpg",
+   "name": "정리재",
+   "role": "모린",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "모린"
+    ]
+   ]
+  },
+  {
+   "agency": "골든문엔터테인먼트",
+   "birth": "1993-09-19",
+   "body": "182cm",
+   "debut": "2022년 웹드라마 〈뉴 연애플레이리스트〉",
+   "desc": "골든문엔터테인먼트 소속 배우로, 웹드라마 〈뉴 연애플레이리스트〉로 데뷔해 드라마 〈아너: 그녀들의 법정〉의 천재 해커 안동제와 〈취사병 전설이 되다〉의 표지용 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "kim-mungi",
+   "image": "assets/actor-kim-mungi.jpg",
+   "name": "김문기",
+   "role": "배우",
+   "works": [
+    [
+     "2022",
+     "뉴 연애플레이리스트",
+     "출연"
+    ],
+    [
+     "2026",
+     "아너: 그녀들의 법정",
+     "안동제"
+    ],
+    [
+     "2026",
+     "취사병 전설이 되다",
+     "표지용"
+    ]
+   ]
+  },
+  {
+   "agency": "골든문엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "2025년 숏폼 드라마 〈쏘니의 경쟁〉",
+   "desc": "걸그룹 페이버릿 출신으로 골든문엔터테인먼트와 전속계약 후 배우로 전향해, 숏폼 드라마 〈쏘니의 경쟁〉에서 한수아 역으로 첫 연기에 도전했다.",
+   "education": "",
+   "gender": "female",
+   "id": "go-dami",
+   "image": "assets/actor-go-dami.jpg",
+   "name": "고담이",
+   "role": "배우",
+   "works": [
+    [
+     "2025",
+     "쏘니의 경쟁",
+     "한수아"
+    ],
+    [
+     "2026",
+     "러브 와이파이 궁",
+     "성나인"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "1995-01-29",
+   "body": "188cm, 78kg",
+   "debut": "2022년 티빙 오리지널 〈내과 박원장〉",
+   "desc": "티빙 오리지널 〈내과 박원장〉에서 박민구 역으로 데뷔한 배우로, 브라이트엔터테인먼트와 전속계약을 체결하며 활동을 이어갔다.",
+   "education": "",
+   "gender": "male",
+   "id": "ju-wooyeon",
+   "image": "assets/actor-ju-wooyeon.jpg",
+   "name": "주우연",
+   "role": "배우",
+   "works": [
+    [
+     "2022",
+     "내과 박원장",
+     "박민구"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울과학기술대학교 중앙연극동아리 어의실험극회 제94회 정기공연 〈가족오락관〉(2026.09.02~05, 서울과학기술대학교 어의소극장) 주정 역",
+   "education": "서울과학기술대학교",
+   "gender": "female",
+   "id": "yoon-nara",
+   "image": "assets/actor-yoon-nara.jpg",
+   "name": "윤나라",
+   "role": "주정",
+   "works": [
+    [
+     "2026",
+     "가족오락관",
+     "주정"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 마크 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "woo-junseo",
+   "image": "assets/actor-woo-junseo.jpg",
+   "name": "우준서",
+   "role": "마크",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "마크"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 모린 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "hwang-yugyeong",
+   "image": "assets/actor-hwang-yugyeong.jpg",
+   "name": "황유경",
+   "role": "모린",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "모린"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 베니 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "hwang-jeonghyeon",
+   "image": "assets/actor-hwang-jeonghyeon.jpg",
+   "name": "황정현",
+   "role": "베니",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "베니"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 앙상블 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "go-byeongyong",
+   "image": "assets/actor-go-byeongyong.jpg",
+   "name": "고병용",
+   "role": "앙상블",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 앙상블 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "kim-giseong",
+   "image": "assets/actor-kim-giseong.jpg",
+   "name": "김기성",
+   "role": "앙상블",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "2026 대형뮤지컬 낭독공연 지원사업 선정작 뮤지컬 보더랜드: 만주 1919 낭독공연에서 앙상블로 출연한 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "min-byeongjae",
+   "image": "assets/actor-min-byeongjae.jpg",
+   "name": "민병재",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "보더랜드: 만주 1919",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "2026 대형뮤지컬 낭독공연 지원사업 선정작 뮤지컬 보더랜드: 만주 1919 낭독공연에서 앙상블로 출연한 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "lee-junryeol",
+   "image": "assets/actor-lee-junryeol.jpg",
+   "name": "이준렬",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "보더랜드: 만주 1919",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "2026 대형뮤지컬 낭독공연 지원사업 선정작 뮤지컬 보더랜드: 만주 1919 낭독공연에서 앙상블로 출연한 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "yu-giung",
+   "image": "assets/actor-yu-giung.jpg",
+   "name": "유기웅",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "보더랜드: 만주 1919",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "2026 대형뮤지컬 낭독공연 지원사업 선정작 뮤지컬 보더랜드: 만주 1919 낭독공연에서 앙상블로 출연한 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "choi-gyuin",
+   "image": "assets/actor-choi-gyuin.jpg",
+   "name": "최규인",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "보더랜드: 만주 1919",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "2026 대형뮤지컬 낭독공연 지원사업 선정작 뮤지컬 보더랜드: 만주 1919 낭독공연에서 앙상블로 출연한 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "kang-eunji",
+   "image": "assets/actor-kang-eunji.jpg",
+   "name": "강은지",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "보더랜드: 만주 1919",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 앙상블 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "park-eunseo",
+   "image": "assets/actor-park-eunseo.jpg",
+   "name": "박은서",
+   "role": "앙상블",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 앙상블 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "park-jiyong",
+   "image": "assets/actor-park-jiyong.jpg",
+   "name": "박지용",
+   "role": "앙상블",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 앙상블 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "park-chanil",
+   "image": "assets/actor-park-chanil.jpg",
+   "name": "박찬일",
+   "role": "앙상블",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 앙상블 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "yoon-miso",
+   "image": "assets/actor-yoon-miso.jpg",
+   "name": "윤미소",
+   "role": "앙상블",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 앙상블 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "lim-hyojae",
+   "image": "assets/actor-lim-hyojae.jpg",
+   "name": "임효재",
+   "role": "앙상블",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "1990년 2월 8일 · 부산광역시",
+   "body": "",
+   "debut": "2013년 크로스진",
+   "desc": "크로스진 메인보컬 세영으로 활동하다 코이블렌으로 예명을 바꾼 가수 겸 뮤지컬 배우. 뮤지컬 〈총각네 야채가게〉에서 손지환 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "coiblen",
+   "image": "assets/actor-coiblen.jpg",
+   "name": "코이블렌",
+   "role": "뮤지컬 배우 · 가수",
+   "works": [
+    [
+     "2014",
+     "총각네 야채가게",
+     "손지환"
+    ],
+    [
+     "2015",
+     "僕らのイケメン青果店〜チョンガンネ",
+     "손지환"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습 뮤지컬 〈렌트〉에서 앙상블 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "choi-myunghee",
+   "image": "assets/actor-choi-myunghee.jpg",
+   "name": "최명희",
+   "role": "앙상블",
+   "works": [
+    [
+     "2026",
+     "렌트",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈달 너머 여행기〉에서 시라노 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "baek-eunyeol",
+   "image": "assets/actor-baek-eunyeol.jpg",
+   "name": "백은열",
+   "role": "시라노",
+   "works": [
+    [
+     "2026",
+     "달 너머 여행기",
+     "시라노"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈달 너머 여행기〉에서 크리스티앙 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "lee-wongyu",
+   "image": "assets/actor-lee-wongyu.jpg",
+   "name": "이원규",
+   "role": "크리스티앙",
+   "works": [
+    [
+     "2026",
+     "달 너머 여행기",
+     "크리스티앙"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈달 너머 여행기〉에서 록산 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "kim-heejun",
+   "image": "assets/actor-kim-heejun.jpg",
+   "name": "김희준",
+   "role": "록산",
+   "works": [
+    [
+     "2026",
+     "달 너머 여행기",
+     "록산"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈달 너머 여행기〉에서 드기슈 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "jeon-jinho",
+   "image": "assets/actor-jeon-jinho.jpg",
+   "name": "전진호",
+   "role": "드기슈",
+   "works": [
+    [
+     "2026",
+     "달 너머 여행기",
+     "드기슈"
+    ]
+   ]
+  },
+  {
+   "agency": "엘줄라이엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "천만 구독자 크리에이터로 알려졌으나 고등학교 시절부터 배우를 꿈꿔 모델 연습생과 연기 수업을 거쳐 단편영화와 드라마·영화에 꾸준히 출연해 온 배우다. 2026년 엘줄라이엔터테인먼트와 전속계약을 맺고 tvN '은퇴요원+관리팀'에서 불량배 무리의 우두머리를 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "heo-jinwoo",
+   "image": "assets/actor-heo-jinwoo.jpg",
+   "name": "허진우",
+   "role": "배우",
+   "works": [
+    [
+     "2023",
+     "반짝이는 워터멜론",
+     ""
+    ],
+    [
+     "2024",
+     "강남 비-사이드",
+     ""
+    ],
+    [
+     "2024",
+     "대도시의 사랑법",
+     ""
+    ],
+    [
+     "2025",
+     "소주전쟁",
+     ""
+    ],
+    [
+     "2027",
+     "은퇴요원+관리팀",
+     "불량배 무리 우두머리"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학생 연합 창작뮤지컬 동아리 제로(ZERO) 7기 정기공연 뮤지컬 〈바다로부터〉에서 한여운 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "jeong-yunchae",
+   "image": "assets/actor-jeong-yunchae.jpg",
+   "name": "정윤채",
+   "role": "한여운",
+   "works": [
+    [
+     "2027",
+     "바다로부터",
+     "한여운"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학생 연합 창작뮤지컬 동아리 제로(ZERO) 7기 정기공연 뮤지컬 〈바다로부터〉에서 한여운 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "park-geoni",
+   "image": "assets/actor-park-geoni.jpg",
+   "name": "박건이",
+   "role": "한여운",
+   "works": [
+    [
+     "2027",
+     "바다로부터",
+     "한여운"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학생 연합 창작뮤지컬 동아리 제로(ZERO) 7기 정기공연 뮤지컬 〈바다로부터〉에서 주하린 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "jeon-sohye",
+   "image": "assets/actor-jeon-sohye.jpg",
+   "name": "전소혜",
+   "role": "주하린",
+   "works": [
+    [
+     "2027",
+     "바다로부터",
+     "주하린"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학생 연합 창작뮤지컬 동아리 제로(ZERO) 7기 정기공연 뮤지컬 〈바다로부터〉에서 서지우 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "park-siyeon-theater",
+   "image": "assets/actor-park-siyeon-theater.jpg",
+   "name": "박시연",
+   "role": "서지우",
+   "works": [
+    [
+     "2027",
+     "바다로부터",
+     "서지우"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학생 연합 창작뮤지컬 동아리 제로(ZERO) 7기 정기공연 뮤지컬 〈바다로부터〉에서 서지우 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "kim-taeyeon-theater",
+   "image": "assets/actor-kim-taeyeon-theater.jpg",
+   "name": "김태연",
+   "role": "서지우",
+   "works": [
+    [
+     "2027",
+     "바다로부터",
+     "서지우"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈달 너머 여행기〉에서 책갈피2 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "hwang-jei",
+   "image": "assets/actor-hwang-jei.jpg",
+   "name": "황제이",
+   "role": "책갈피2",
+   "works": [
+    [
+     "2026",
+     "달 너머 여행기",
+     "책갈피2"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈달 너머 여행기〉에서 책갈피3 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "kim-yeonseung",
+   "image": "assets/actor-kim-yeonseung.jpg",
+   "name": "김연승",
+   "role": "책갈피3",
+   "works": [
+    [
+     "2026",
+     "달 너머 여행기",
+     "책갈피3"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈시라노 드 베르주라크〉에서 록산 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "han-serin",
+   "image": "assets/actor-han-serin.jpg",
+   "name": "한세린",
+   "role": "록산",
+   "works": [
+    [
+     "2026",
+     "시라노 드 베르주라크",
+     "록산"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈한여름 밤의 꿈〉에서 허미어 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "jo-ian",
+   "image": "assets/actor-jo-ian.jpg",
+   "name": "조이안",
+   "role": "허미어",
+   "works": [
+    [
+     "2026",
+     "한여름 밤의 꿈",
+     "허미어"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈한여름 밤의 꿈〉에서 거미줄 요정 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "na-hyeran",
+   "image": "assets/actor-na-hyeran.jpg",
+   "name": "나혜란",
+   "role": "거미줄 요정",
+   "works": [
+    [
+     "2026",
+     "한여름 밤의 꿈",
+     "거미줄 요정"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "대학생 연합 창작뮤지컬 동아리 제로(ZERO) 7기 정기공연 뮤지컬 〈바다로부터〉에서 주하린 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "lee-juhee-zero-theater",
+   "image": "assets/actor-lee-juhee-zero-theater.jpg",
+   "name": "이주희",
+   "role": "주하린",
+   "works": [
+    [
+     "2027",
+     "바다로부터",
+     "주하린"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈한여름 밤의 꿈〉에서 닉 보틈 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "ju-jeongdo",
+   "image": "assets/actor-ju-jeongdo.jpg",
+   "name": "주정도",
+   "role": "닉 보틈",
+   "works": [
+    [
+     "2026",
+     "한여름 밤의 꿈",
+     "닉 보틈"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 장면제작 연극 〈한여름 밤의 꿈〉에서 티타니아 역을 맡았다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "bae-nari",
+   "image": "assets/actor-bae-nari.jpg",
+   "name": "배나리",
+   "role": "티타니아",
+   "works": [
+    [
+     "2026",
+     "한여름 밤의 꿈",
+     "티타니아"
+    ]
+   ]
+  },
+  {
+   "agency": "YH엔터테인먼트",
+   "birth": "2000-11-26",
+   "body": "",
+   "debut": "",
+   "desc": "YH엔터테인먼트 소속 배우로, JTBC '나쁜 엄마'에서 차대리 역으로 얼굴을 알렸다. 2026년 JTBC '신입사원 강회장'에서 강재경을 보좌하는 여비서 역을 맡아 차분하고 꼼꼼한 '일잘러' 비서로 주목받았다.",
+   "education": "",
+   "gender": "male",
+   "id": "park-cheon",
+   "image": "assets/actor-park-cheon.jpg",
+   "name": "박천",
+   "role": "배우",
+   "works": [
+    [
+     "2023",
+     "나쁜 엄마",
+     "차승언(차대리)"
+    ],
+    [
+     "2026",
+     "신입사원 강회장",
+     "여비서"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한동대학교 연극 동아리 꾼들 2026년 2학기 정기공연 연극 〈파노라마: Love One Another〉에서 김준수 역을 맡은 연극 배우이다.",
+   "education": "한동대학교",
+   "gender": "male",
+   "id": "kim-siyeol",
+   "image": "assets/actor-kim-siyeol.jpg",
+   "name": "김시열",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "파노라마: Love One Another",
+     "김준수"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한동대학교 연극 동아리 꾼들 2026년 2학기 정기공연 연극 〈파노라마: Love One Another〉에서 꽃순 역을 맡은 연극 배우이다.",
+   "education": "한동대학교",
+   "gender": "female",
+   "id": "im-jimin",
+   "image": "assets/actor-im-jimin.jpg",
+   "name": "임지민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "파노라마: Love One Another",
+     "꽃순"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한동대학교 연극 동아리 꾼들 2026년 2학기 정기공연 연극 〈파노라마: Love One Another〉에서 실루엣 역을 맡은 연극 배우이다.",
+   "education": "한동대학교",
+   "gender": "male",
+   "id": "jeon-taewoo",
+   "image": "assets/actor-jeon-taewoo.jpg",
+   "name": "전태우",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "파노라마: Love One Another",
+     "실루엣"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한동대학교 연극 동아리 꾼들 2026년 2학기 정기공연 연극 〈파노라마: Love One Another〉에서 혜성 역을 맡은 연극 배우이다.",
+   "education": "한동대학교",
+   "gender": "female",
+   "id": "hwang-eun",
+   "image": "assets/actor-hwang-eun.jpg",
+   "name": "황은",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "파노라마: Love One Another",
+     "혜성"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한동대학교 연극 동아리 꾼들 2026년 2학기 정기공연 연극 〈파노라마: Love One Another〉에서 작가 역을 맡은 연극 배우이다.",
+   "education": "한동대학교",
+   "gender": "male",
+   "id": "im-taehwan",
+   "image": "assets/actor-im-taehwan.jpg",
+   "name": "임태환",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "파노라마: Love One Another",
+     "작가"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경성대학교 연극영화학부 연극전공 4-1 워크샵 연극 〈변신〉에서 앙상블 역을 맡았다.",
+   "education": "경성대학교 연극영화학부 연극전공",
+   "gender": "male",
+   "id": "jang-hobin",
+   "image": "assets/actor-jang-hobin.jpg",
+   "name": "장호빈",
+   "role": "앙상블",
+   "works": [
+    [
+     "2026",
+     "변신",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경성대학교 연극영화학부 연극전공 4-1 워크샵 연극 〈변신〉에서 앙상블(아들) 역을 맡았다.",
+   "education": "경성대학교 연극영화학부 연극전공",
+   "gender": "male",
+   "id": "lee-mireu",
+   "image": "assets/actor-lee-mireu.jpg",
+   "name": "이미르",
+   "role": "앙상블(아들)",
+   "works": [
+    [
+     "2026",
+     "변신",
+     "앙상블(아들)"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경성대학교 연극영화학부 연극전공 4-1 워크샵 연극 〈변신〉에서 앙상블(교복2) 역을 맡았다.",
+   "education": "경성대학교 연극영화학부 연극전공",
+   "gender": "male",
+   "id": "kim-wonseo",
+   "image": "assets/actor-kim-wonseo.jpg",
+   "name": "김원서",
+   "role": "앙상블(교복2)",
+   "works": [
+    [
+     "2026",
+     "변신",
+     "앙상블(교복2)"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경성대학교 연극영화학부 연극전공 4-1 워크샵 연극 〈변신〉에서 앙상블(젊은여인/전당포주인) 역을 맡았다.",
+   "education": "경성대학교 연극영화학부 연극전공",
+   "gender": "male",
+   "id": "mun-seongjun",
+   "image": "assets/actor-mun-seongjun.jpg",
+   "name": "문성준",
+   "role": "앙상블(젊은여인/전당포주인)",
+   "works": [
+    [
+     "2026",
+     "변신",
+     "앙상블(젊은여인/전당포주인)"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경성대학교 연극영화학부 연극전공 4-1 워크샵 연극 〈변신〉에서 변신남 역을 맡았다.",
+   "education": "경성대학교 연극영화학부 연극전공",
+   "gender": "male",
+   "id": "pyeon-woobin",
+   "image": "assets/actor-pyeon-woobin.jpg",
+   "name": "편우빈",
+   "role": "변신남",
+   "works": [
+    [
+     "2026",
+     "변신",
+     "변신남"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "또막 프로젝트 연극 〈관저의 100시간〉에서 후미에 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "yoo-surim",
+   "image": "assets/actor-yoo-surim.jpg",
+   "name": "유수림",
+   "role": "연극배우",
+   "works": [
+    [
+     "2027",
+     "관저의 100시간",
+     "후미에"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "또막 프로젝트 연극 〈관저의 100시간〉에서 야마다 쇼 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "lee-ingu",
+   "image": "assets/actor-lee-ingu.jpg",
+   "name": "이인구",
+   "role": "연극배우",
+   "works": [
+    [
+     "2027",
+     "관저의 100시간",
+     "야마다 쇼"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "또막 프로젝트 연극 〈관저의 100시간〉에서 아오키 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "jang-seonggyun",
+   "image": "assets/actor-jang-seonggyun.jpg",
+   "name": "장성균",
+   "role": "연극배우",
+   "works": [
+    [
+     "2027",
+     "관저의 100시간",
+     "아오키"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한동대학교 연극 동아리 꾼들 2026년 2학기 정기공연 연극 〈파노라마: Love One Another〉에서 실루엣 역을 맡은 연극 배우이다.",
+   "education": "한동대학교",
+   "gender": "male",
+   "id": "choi-hangyeol",
+   "image": "assets/actor-choi-hangyeol.jpg",
+   "name": "최한결",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "파노라마: Love One Another",
+     "실루엣"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한동대학교 연극 동아리 꾼들 2026년 2학기 정기공연 연극 〈파노라마: Love One Another〉에서 앙헬 역을 맡은 연극 배우이다.",
+   "education": "한동대학교",
+   "gender": "female",
+   "id": "gang-jimin",
+   "image": "assets/actor-gang-jimin.jpg",
+   "name": "강지민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "파노라마: Love One Another",
+     "앙헬"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "인덕대학교 연기예술학과 3학년 연극워크숍 연극 〈지상낙원〉에서 진주 역을 맡은 연극 배우이다.",
+   "education": "인덕대학교 연기예술학과",
+   "gender": "female",
+   "id": "won-ga-yeon",
+   "image": "assets/actor-won-ga-yeon.jpg",
+   "name": "원가연",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "지상낙원",
+     "진주"
+    ],
+    [
+     "2025",
+     "파란나라",
+     "강지연"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "안양대학교 공연예술학과 2학년 제작실습 연극 〈어니스트〉에서 잭 역을 맡은 연극 배우이다.",
+   "education": "안양대학교 공연예술학과",
+   "gender": "male",
+   "id": "kim-dong-a",
+   "image": "assets/actor-kim-dong-a.jpg",
+   "name": "김동아",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "어니스트",
+     "잭"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "안양대학교 공연예술학과 2학년 제작실습 연극 〈어니스트〉에서 잭 역을 맡은 연극 배우이다.",
+   "education": "안양대학교 공연예술학과",
+   "gender": "male",
+   "id": "shin-jeong-ho",
+   "image": "assets/actor-shin-jeong-ho.jpg",
+   "name": "신정호",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "어니스트",
+     "잭"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "제주 청년극단 난장 정기공연 〈바당소리〉에서 경수 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "kim-hyeongchan",
+   "image": "assets/actor-kim-hyeongchan.jpg",
+   "name": "김형찬",
+   "role": "연극배우",
+   "works": [
+    [
+     "2026",
+     "바당소리",
+     "경수"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "제주 청년극단 난장 정기공연 〈바당소리〉에서 금복 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "song-yena",
+   "image": "assets/actor-song-yena.jpg",
+   "name": "송예나",
+   "role": "연극배우",
+   "works": [
+    [
+     "2026",
+     "바당소리",
+     "금복"
+    ]
+   ]
+  },
+  {
+   "agency": "피앤비엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "2016년 연극 〈오백에 삼십〉",
+   "desc": "연극 〈오백에 삼십〉으로 데뷔해 드라마와 OTT 시리즈를 오가며 개성 있는 캐릭터를 소화하는 배우. 넷플릭스 〈천천히 강렬하게〉 고데기 역으로 출연한다.",
+   "education": "",
+   "gender": "female",
+   "id": "oh-hajo",
+   "image": "assets/actor-oh-hajo.jpg",
+   "name": "오하조",
+   "role": "배우",
+   "works": [
+    [
+     "2016",
+     "오백에 삼십",
+     ""
+    ],
+    [
+     "2025",
+     "트라이: 우리는 기적이 된다",
+     "심소은"
+    ],
+    [
+     "2025",
+     "메이드 인 코리아",
+     "이순이"
+    ],
+    [
+     "2026",
+     "천천히 강렬하게",
+     "고데기"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습(A) 연극 〈갈매기〉에서 야코프 역을 맡은 연극 배우이다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "shin-woo-hyeon",
+   "image": "assets/actor-shin-woo-hyeon.jpg",
+   "name": "신우현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "야코프"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습(A) 연극 〈갈매기〉에서 소린 역을 맡은 연극 배우이다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "son-seung-woo",
+   "image": "assets/actor-son-seung-woo.jpg",
+   "name": "손승우",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "소린"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습(A) 연극 〈갈매기〉에서 니나 역을 맡은 연극 배우이다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "kang-i-rang",
+   "image": "assets/actor-kang-i-rang.jpg",
+   "name": "강이랑",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "니나"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습(A) 연극 〈갈매기〉에서 트레플료프 역을 맡은 연극 배우이다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "kang-shin-hyeon",
+   "image": "assets/actor-kang-shin-hyeon.jpg",
+   "name": "강신현",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "트레플료프"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습(A) 연극 〈갈매기〉에서 샤므라예프 역을 맡은 연극 배우이다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "park-cheol-hong",
+   "image": "assets/actor-park-cheol-hong.jpg",
+   "name": "박철홍",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "갈매기",
+     "샤므라예프"
+    ]
+   ]
+  },
+  {
+   "agency": "해와달엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "해와달엔터테인먼트 소속 배우. 영화 〈더 러버〉로 제30회 부천국제판타스틱영화제에 참석했다.",
+   "education": "",
+   "gender": "female",
+   "id": "shin-jei",
+   "image": "assets/actor-shin-jei.jpg",
+   "name": "신제이",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "더 러버",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "조선대학교 극예술연구회 제129회 정기공연 연극 〈0과 1의 로맨스〉에서 멀티 역을 맡은 연극 배우이다.",
+   "education": "조선대학교",
+   "gender": "female",
+   "id": "kim-hyeonha",
+   "image": "assets/actor-kim-hyeonha.jpg",
+   "name": "김현하",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "0과 1의 로맨스",
+     "멀티"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "조선대학교 극예술연구회 제129회 정기공연 연극 〈0과 1의 로맨스〉에서 다영 역을 맡은 연극 배우이다.",
+   "education": "조선대학교",
+   "gender": "female",
+   "id": "hwang-hyeona",
+   "image": "assets/actor-hwang-hyeona.jpg",
+   "name": "황현아",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "0과 1의 로맨스",
+     "다영"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "조선대학교 극예술연구회 제129회 정기공연 연극 〈0과 1의 로맨스〉에서 남수 역을 맡은 연극 배우이다.",
+   "education": "조선대학교",
+   "gender": "male",
+   "id": "jang-minjae",
+   "image": "assets/actor-jang-minjae.jpg",
+   "name": "장민재",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "0과 1의 로맨스",
+     "남수"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "전남대학교 극문화연구회 전대극회 연극 〈아카시아 꽃잎은 떨어지고〉에서 미자 역을 맡은 연극 배우이다.",
+   "education": "전남대학교",
+   "gender": "female",
+   "id": "lee-songa",
+   "image": "assets/actor-lee-songa.jpg",
+   "name": "이송아",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "아카시아 꽃잎은 떨어지고",
+     "미자"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습II/IV(A) 연극 〈밑바닥에서〉에서 배우 역을 맡은 연극 배우이다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "jo-hojin",
+   "image": "assets/actor-jo-hojin.jpg",
+   "name": "조호진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "밑바닥에서",
+     "배우"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습II/IV(A) 연극 〈밑바닥에서〉에서 고우탁 역을 맡은 연극 배우이다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "seo-donggeon",
+   "image": "assets/actor-seo-donggeon.jpg",
+   "name": "서동건",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "밑바닥에서",
+     "고우탁"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습II/IV(A) 연극 〈밑바닥에서〉에서 부명진 역을 맡은 연극 배우이다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "bae-dongjin",
+   "image": "assets/actor-bae-dongjin.jpg",
+   "name": "배동진",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "밑바닥에서",
+     "부명진"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습II/IV(A) 연극 〈밑바닥에서〉에서 남작 역을 맡은 연극 배우이다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "male",
+   "id": "han-minjae",
+   "image": "assets/actor-han-minjae.jpg",
+   "name": "한민재",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "밑바닥에서",
+     "남작"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 공연학부 연극제작실습II/IV(A) 연극 〈밑바닥에서〉에서 안미선 역을 맡은 연극 배우이다.",
+   "education": "서울예술대학교 공연학부",
+   "gender": "female",
+   "id": "jo-songeun",
+   "image": "assets/actor-jo-songeun.jpg",
+   "name": "조송은",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "밑바닥에서",
+     "안미선"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "프로젝트123 창작뮤지컬 〈12:26〉(2027, 대학로 보라아트홀)에서 한시우 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "seong-hojin",
+   "image": "assets/actor-seong-hojin.jpg",
+   "name": "성호진",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2027",
+     "12:26",
+     "한시우"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "프로젝트123 창작뮤지컬 〈12:26〉(2027, 대학로 보라아트홀)에서 윤가을 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "park-yujun",
+   "image": "assets/actor-park-yujun.jpg",
+   "name": "박유준",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2027",
+     "12:26",
+     "윤가을"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "프로젝트123 창작뮤지컬 〈12:26〉(2027, 대학로 보라아트홀)에서 윤여름 역을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "cha-harin",
+   "image": "assets/actor-cha-harin.jpg",
+   "name": "차하린",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2027",
+     "12:26",
+     "윤여름"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한국예술종합학교 연극원 레퍼토리 연극 〈WIFE〉에서 수잔나 역을 맡은 연극 배우이다.",
+   "education": "한국예술종합학교 연극원",
+   "gender": "female",
+   "id": "kim-gyeongeun",
+   "image": "assets/actor-kim-gyeongeun.jpg",
+   "name": "김경은",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "WIFE",
+     "수잔나"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한국예술종합학교 연극원 레퍼토리 연극 〈WIFE〉에서 데이지, 클레어 역을 맡은 연극 배우이다.",
+   "education": "한국예술종합학교 연극원",
+   "gender": "female",
+   "id": "park-chaei",
+   "image": "assets/actor-park-chaei.jpg",
+   "name": "박채이",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "WIFE",
+     "데이지, 클레어"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한국예술종합학교 연극원 레퍼토리 연극 〈WIFE〉에서 피터, 술집주인, 67세 아이바 역을 맡은 연극 배우이다.",
+   "education": "한국예술종합학교 연극원",
+   "gender": "male",
+   "id": "sim-hyeonwoo",
+   "image": "assets/actor-sim-hyeonwoo.jpg",
+   "name": "심현우",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "WIFE",
+     "피터, 술집주인, 67세 아이바"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한국예술종합학교 연극원 레퍼토리 연극 〈WIFE〉에서 데이지, 클레어 역을 맡은 연극 배우이다.",
+   "education": "한국예술종합학교 연극원",
+   "gender": "female",
+   "id": "jeong-hyobin",
+   "image": "assets/actor-jeong-hyobin.jpg",
+   "name": "정효빈",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "WIFE",
+     "데이지, 클레어"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한국예술종합학교 연극원 레퍼토리 연극 〈WIFE〉에서 수잔나 역을 맡은 연극 배우이다.",
+   "education": "한국예술종합학교 연극원",
+   "gender": "female",
+   "id": "choi-ram",
+   "image": "assets/actor-choi-ram.jpg",
+   "name": "최람",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "WIFE",
+     "수잔나"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "성공회대학교 극예술연구회 꾼 2026학년도 2학기 정기공연 연극 〈바냐 아저씨〉에서 바냐 역을 맡은 연극 배우이다.",
+   "education": "성공회대학교",
+   "gender": "female",
+   "id": "song-jaun",
+   "image": "assets/actor-song-jaun.jpg",
+   "name": "송자운",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "바냐 아저씨",
+     "바냐"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "성공회대학교 극예술연구회 꾼 2026학년도 2학기 정기공연 연극 〈바냐 아저씨〉에서 소냐 역을 맡은 연극 배우이다.",
+   "education": "성공회대학교",
+   "gender": "female",
+   "id": "yoon-seonhong",
+   "image": "assets/actor-yoon-seonhong.jpg",
+   "name": "윤선홍",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "바냐 아저씨",
+     "소냐"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "한국예술종합학교 연극원 레퍼토리 연극 〈WIFE〉에서 에릭, 카스 역을 맡은 연극 배우이다.",
+   "education": "한국예술종합학교 연극원",
+   "gender": "male",
+   "id": "kim-jaeryong",
+   "image": "assets/actor-kim-jaeryong.jpg",
+   "name": "김재룡",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "WIFE",
+     "에릭, 카스"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경성대학교 연극영화학부 뮤지컬전공 정기워크샵 〈Best Kept Secret〉에서 제이슨 역을 맡은 뮤지컬 배우이다.",
+   "education": "경성대학교 연극영화학부 뮤지컬전공",
+   "gender": "male",
+   "id": "ban-hyeonmu",
+   "image": "assets/actor-ban-hyeonmu.jpg",
+   "name": "반현무",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2025",
+     "Best Kept Secret",
+     "제이슨"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경성대학교 연극영화학부 뮤지컬전공 정기워크샵 〈Best Kept Secret〉에서 아이비 역을 맡은 뮤지컬 배우이다.",
+   "education": "경성대학교 연극영화학부 뮤지컬전공",
+   "gender": "female",
+   "id": "yu-eunseo",
+   "image": "assets/actor-yu-eunseo.jpg",
+   "name": "유은서",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2025",
+     "Best Kept Secret",
+     "아이비"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경성대학교 연극영화학부 뮤지컬전공 정기워크샵 〈Best Kept Secret〉에서 매트 역을 맡은 뮤지컬 배우이다.",
+   "education": "경성대학교 연극영화학부 뮤지컬전공",
+   "gender": "male",
+   "id": "ju-taehyeon",
+   "image": "assets/actor-ju-taehyeon.jpg",
+   "name": "주태현",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2025",
+     "Best Kept Secret",
+     "매트"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경성대학교 연극영화학부 뮤지컬전공 정기워크샵 〈Best Kept Secret〉에서 나디아 역을 맡은 뮤지컬 배우이다.",
+   "education": "경성대학교 연극영화학부 뮤지컬전공",
+   "gender": "female",
+   "id": "kim-seojin",
+   "image": "assets/actor-kim-seojin.jpg",
+   "name": "김서진",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2025",
+     "Best Kept Secret",
+     "나디아"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "경성대학교 연극영화학부 뮤지컬전공 정기워크샵 〈Best Kept Secret〉에서 루카스 역을 맡은 뮤지컬 배우이다.",
+   "education": "경성대학교 연극영화학부 뮤지컬전공",
+   "gender": "male",
+   "id": "jeong-hyeondo",
+   "image": "assets/actor-jeong-hyeondo.jpg",
+   "name": "정현도",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2025",
+     "Best Kept Secret",
+     "루카스"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "계명대학교 연극뮤지컬과 졸업공연 연극 〈헤다 가블러〉에서 브라크 역을 맡은 연극 배우이다.",
+   "education": "계명대학교 연극뮤지컬과",
+   "gender": "male",
+   "id": "gang-huijun",
+   "image": "assets/actor-gang-huijun.jpg",
+   "name": "강희준",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "헤다 가블러",
+     "브라크"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "계명대학교 연극뮤지컬과 졸업공연 연극 〈헤다 가블러〉에서 율리아네 테스만 역을 맡은 연극 배우이다.",
+   "education": "계명대학교 연극뮤지컬과",
+   "gender": "female",
+   "id": "jang-sumin",
+   "image": "assets/actor-jang-sumin.jpg",
+   "name": "장수민",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "헤다 가블러",
+     "율리아네 테스만"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "계명대학교 연극뮤지컬과 졸업공연 연극 〈헤다 가블러〉에서 미스 디아나 역을 맡은 연극 배우이다.",
+   "education": "계명대학교 연극뮤지컬과",
+   "gender": "female",
+   "id": "i-yakrim",
+   "image": "assets/actor-i-yakrim.jpg",
+   "name": "이약림",
+   "role": "연극 배우",
+   "works": [
+    [
+     "2026",
+     "헤다 가블러",
+     "미스 디아나"
+    ]
+   ]
+  },
+  {
+   "agency": "와이낫미디어",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "와이낫미디어 소속 배우. 〈피타는 연애〉, 〈사냥의 시간〉, 〈코리안드림〉 등에 출연했으며 영어와 프랑스어를 구사한다.",
+   "education": "",
+   "gender": "female",
+   "id": "oum-chaeha",
+   "image": "assets/actor-oum-chaeha.jpg",
+   "name": "엄채하",
+   "role": "배우",
+   "works": []
+  },
+  {
+   "agency": "와이낫미디어",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "와이낫미디어 소속 배우. 웨이브 〈되어줄래? 나의 매니저〉에 출연했으며 뮤직비디오와 드라마·영화에서 활동하고 있다.",
+   "education": "",
+   "gender": "female",
+   "id": "ryu-yeeun",
+   "image": "assets/actor-ryu-yeeun.jpg",
+   "name": "류예은",
+   "role": "배우",
+   "works": [
+    [
+     "2025",
+     "되어줄래? 나의 매니저",
+     ""
+    ]
+   ]
+  },
+  {
+   "agency": "BIRD COMPANY",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "극단 〈고리〉에서 연극을 시작해 연극 〈쉬어매드니스〉 한보현 역을 맡았고, 드라마 〈펜트하우스〉·〈VIP〉·〈빙의〉·〈금수저〉·〈행복배틀〉·〈초콜릿〉과 영화에 출연해 온 배우이다. 단편 〈주문진에서 주윤발을 만난다면〉의 각본·연출·주연도 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "lee-sea-yun",
+   "image": "assets/actor-lee-sea-yun.jpg",
+   "name": "이새윤",
+   "role": "연극 · 드라마 · 영화 배우",
+   "works": [
+    [
+     "2013",
+     "괜찮냐, 천국을 차다",
+     ""
+    ],
+    [
+     "2015",
+     "불의 얼굴",
+     "올가"
+    ],
+    [
+     "2015",
+     "쉬어매드니스",
+     "한보현"
+    ],
+    [
+     "2019",
+     "VIP",
+     "마케팅팀 부장"
+    ],
+    [
+     "2019",
+     "빙의",
+     "카페 여주인"
+    ],
+    [
+     "2019",
+     "우아한가",
+     ""
+    ],
+    [
+     "2019",
+     "초콜릿",
+     "윤성은"
+    ],
+    [
+     "2021",
+     "펜트하우스",
+     "학부모"
+    ],
+    [
+     "2021",
+     "특수요원",
+     "정책실장"
+    ],
+    [
+     "2021",
+     "주차를 못하는 남자",
+     "전도사"
+    ],
+    [
+     "2022",
+     "어게인 마이 라이프",
+     ""
+    ],
+    [
+     "2022",
+     "파이터",
+     "윤서 친구"
+    ],
+    [
+     "2022",
+     "매미소리",
+     "캐스터"
+    ],
+    [
+     "2023",
+     "금수저",
+     "미용실 원장"
+    ],
+    [
+     "2023",
+     "행복배틀",
+     "이은진 맘"
+    ],
+    [
+     "2023",
+     "독친",
+     "엔터실장"
+    ],
+    [
+     "2023",
+     "주문진에서 주윤발을 만난다면",
+     "주연"
+    ],
+    [
+     "2026",
+     "뜨거운 안녕",
+     "약사"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연우무대 50주년 기념공연 뮤지컬 〈클래식〉에서 앙상블로 출연하는 뮤지컬 배우이다.",
+   "education": "",
+   "gender": "male",
+   "id": "kim-youngwoo",
+   "image": "assets/actor-kim-youngwoo.jpg",
+   "name": "김영우",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2027",
+     "클래식",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연우무대 50주년 기념공연 뮤지컬 〈클래식〉에서 앙상블로 출연하는 뮤지컬 배우이다.",
+   "education": "",
+   "gender": "male",
+   "id": "jung-jonghwan",
+   "image": "assets/actor-jung-jonghwan.jpg",
+   "name": "정종환",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2027",
+     "클래식",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "연우무대 50주년 기념공연 뮤지컬 〈클래식〉에서 앙상블로 출연하는 뮤지컬 배우이다.",
+   "education": "",
+   "gender": "male",
+   "id": "jung-minyong",
+   "image": "assets/actor-jung-minyong.jpg",
+   "name": "정민용",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2027",
+     "클래식",
+     "앙상블"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 뮤지컬 〈필로우맨〉에서 투폴스키 역을 맡은 뮤지컬 배우이다.",
+   "education": "서울예술대학교",
+   "gender": "male",
+   "id": "i-sejung",
+   "image": "assets/actor-i-sejung.jpg",
+   "name": "이세중",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "필로우맨",
+     "투폴스키"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "서울예술대학교 뮤지컬 〈필로우맨〉에서 이야기2 역을 맡은 뮤지컬 배우이다.",
+   "education": "서울예술대학교",
+   "gender": "female",
+   "id": "nam-dahyeon",
+   "image": "assets/actor-nam-dahyeon.jpg",
+   "name": "남다현",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "필로우맨",
+     "이야기2"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 뮤지컬 〈RENT〉에서 로저 데이비스 역을 맡은 뮤지컬 배우이다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "male",
+   "id": "hong-hyeoktae",
+   "image": "assets/actor-hong-hyeoktae.jpg",
+   "name": "홍혁태",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "RENT",
+     "로저 데이비스"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 뮤지컬 〈RENT〉에서 미미 마르퀘즈 역을 맡은 뮤지컬 배우이다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "female",
+   "id": "jang-soyeong",
+   "image": "assets/actor-jang-soyeong.jpg",
+   "name": "장소영",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "RENT",
+     "미미 마르퀘즈"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 뮤지컬 〈RENT〉에서 조앤 제퍼슨 역을 맡은 뮤지컬 배우이다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "female",
+   "id": "choe-jihyo",
+   "image": "assets/actor-choe-jihyo.jpg",
+   "name": "최지효",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "RENT",
+     "조앤 제퍼슨"
+    ]
+   ]
+  },
+  {
+   "agency": "엔앤엔웍스",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "엔앤엔웍스 소속 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "son-woohee",
+   "image": "assets/actor-son-woohee.jpg",
+   "name": "손우희",
+   "role": "배우",
+   "works": []
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 뮤지컬 〈RENT〉에서 베니 역을 맡은 뮤지컬 배우이다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "male",
+   "id": "gang-byeongchan",
+   "image": "assets/actor-gang-byeongchan.jpg",
+   "name": "강병찬",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "RENT",
+     "베니"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 뮤지컬 〈RENT〉에서 고든 역을 맡은 뮤지컬 배우이다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "male",
+   "id": "bak-jeyeong",
+   "image": "assets/actor-bak-jeyeong.jpg",
+   "name": "박제영",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "RENT",
+     "고든"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 뮤지컬 〈RENT〉에서 알렉시 달링 역을 맡은 뮤지컬 배우이다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "female",
+   "id": "jo-minseo",
+   "image": "assets/actor-jo-minseo.jpg",
+   "name": "조민서",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "RENT",
+     "알렉시 달링"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 뮤지컬 〈RENT〉에서 스티브 역을 맡은 뮤지컬 배우이다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "male",
+   "id": "bak-chanseo",
+   "image": "assets/actor-bak-chanseo.jpg",
+   "name": "박찬서",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "RENT",
+     "스티브"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청강문화산업대학교 공연예술스쿨 뮤지컬 〈RENT〉에서 팸 역을 맡은 뮤지컬 배우이다.",
+   "education": "청강문화산업대학교 공연예술스쿨",
+   "gender": "female",
+   "id": "jo-minju",
+   "image": "assets/actor-jo-minju.jpg",
+   "name": "조민주",
+   "role": "뮤지컬 배우",
+   "works": [
+    [
+     "2026",
+     "RENT",
+     "팸"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청년예술단 나래 창작뮤지컬 〈오냐, 나간다!〉에서 이상재 역을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "ahn-cheoljun",
+   "image": "assets/actor-ahn-cheoljun.jpg",
+   "name": "안철준",
+   "role": "뮤지컬배우",
+   "works": [
+    [
+     "2026",
+     "오냐, 나간다!",
+     "이상재"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청년예술단 나래 창작뮤지컬 〈오냐, 나간다!〉에서 지원 역(소프라노)을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "ahn-hayeong",
+   "image": "assets/actor-ahn-hayeong.jpg",
+   "name": "안하영",
+   "role": "뮤지컬배우",
+   "works": [
+    [
+     "2026",
+     "오냐, 나간다!",
+     "지원"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청년예술단 나래 창작뮤지컬 〈오냐, 나간다!〉에서 청년 역(테너)을 맡은 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "jang-seonho",
+   "image": "assets/actor-jang-seonho.jpg",
+   "name": "장선호",
+   "role": "뮤지컬배우",
+   "works": [
+    [
+     "2026",
+     "오냐, 나간다!",
+     "청년"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청년예술단 나래 창작뮤지컬 〈오냐, 나간다!〉에서 아낙 역(알토)을 맡은 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "gil-jeongseon",
+   "image": "assets/actor-gil-jeongseon.jpg",
+   "name": "길정선",
+   "role": "뮤지컬배우",
+   "works": [
+    [
+     "2026",
+     "오냐, 나간다!",
+     "아낙"
+    ]
+   ]
+  },
+  {
+   "agency": "",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "청년예술단 나래 창작뮤지컬 〈오냐, 나간다!〉에 연기자로 출연한 배우.",
+   "education": "",
+   "gender": "male",
+   "id": "kwon-jeongil",
+   "image": "assets/actor-kwon-jeongil.jpg",
+   "name": "권정일",
+   "role": "뮤지컬배우",
+   "works": [
+    [
+     "2026",
+     "오냐, 나간다!",
+     "연기자"
+    ]
+   ]
+  },
+  {
+   "agency": "범엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "범엔터테인먼트 소속 배우. tvN 드라마 〈100일의 거짓말〉에서 송전 역을 맡았다.",
+   "education": "",
+   "gender": "male",
+   "id": "jeon-yungbeob",
+   "image": "assets/actor-jeon-yungbeob.jpg",
+   "name": "전융법",
+   "role": "배우",
+   "works": [
+    [
+     "2026",
+     "100일의 거짓말",
+     "송전"
+    ]
+   ]
+  },
+  {
+   "agency": "범엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "범엔터테인먼트 소속 배우. SF연극 〈개구리〉에서 수빈 역을 맡았다.",
+   "education": "",
+   "gender": "female",
+   "id": "cho-kyungah",
+   "image": "assets/actor-cho-kyungah.jpg",
+   "name": "조경아",
+   "role": "배우",
+   "works": [
+    [
+     "2025",
+     "개구리",
+     "수빈"
+    ]
+   ]
+  },
+  {
+   "agency": "범엔터테인먼트",
+   "birth": "",
+   "body": "",
+   "debut": "",
+   "desc": "범엔터테인먼트 소속 배우.",
+   "education": "",
+   "gender": "female",
+   "id": "lee-rok",
+   "image": "assets/actor-lee-rok.jpg",
+   "name": "이록",
+   "role": "배우",
+   "works": []
   }
  ],
  "genres": [
@@ -673283,6 +680940,2231 @@ window.SCENEUP_DATA = {
    "title": "치티 치티 뱅 뱅",
    "type": "영화",
    "year": 1968
+  },
+  {
+   "cast": [
+    "줄리 앤드루스",
+    "메리 타일러 무어",
+    "캐럴 채닝",
+    "제임스 폭스",
+    "존 게빈",
+    "비어트리스 릴리"
+   ],
+   "desc": "1922년 뉴욕에 온 밀리 딜마운트가 부유한 사장과 결혼하겠다는 '모던한' 계획을 세우고 비서로 취직하면서 벌어지는 소동을 그린 뮤지컬 코미디 영화다.",
+   "director": "조지 로이 힐",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "G",
+   "id": "thoroughly-modern-millie-1967",
+   "long": "조지 로이 힐 감독, 리처드 모리스 각본의 1967년 미국 뮤지컬 로맨틱 코미디 영화로, 1956년 영국 뮤지컬 '크리샌서멈'을 바탕으로 했다. 1922년 뉴욕에 온 밀리 딜마운트(줄리 앤드루스)는 부유한 사업가의 비서가 되어 그와 결혼하겠다는 계획을 세우고, 호텔 룸메이트 도로시 브라운(메리 타일러 무어), 클립 외판원 지미 스미스(제임스 폭스), 부유한 과부 머지 밴 호스미어(캐럴 채닝) 등과 얽히며 소동에 휘말린다. 호텔 여주인 미세스 미어스(비어트리스 릴리)가 가족 없는 투숙객들을 납치해 팔아넘기는 음모도 이야기의 한 축을 이룬다. 엘머 번스타인이 음악을 맡아 아카데미 오리지널 스코어상을 받았고, 영화는 아카데미상 7개 부문 후보에 올랐다. 캐럴 채닝은 골든 글로브 여우조연상을 수상했다. 1967년 3월 21일 뉴욕에서 처음 공개됐으며, 이후 2002년 같은 이름의 브로드웨이 뮤지컬로도 만들어졌다.",
+   "poster": "assets/movie-thoroughly-modern-millie-1967.jpg",
+   "rating": null,
+   "releaseDate": "1967.03.21",
+   "runtime": "138분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Thoroughly Modern Millie",
+   "title": "모던 밀리",
+   "type": "영화",
+   "year": 1967
+  },
+  {
+   "cast": [
+    "주디 갈런드",
+    "제임스 메이슨",
+    "잭 카슨",
+    "찰스 빅포드",
+    "토미 누넌"
+   ],
+   "desc": "무명 가수 에스더 블로젯이 쇠락해가는 영화배우 노먼 메인의 도움으로 스타 비키 레스터로 떠오르지만, 두 사람의 운명은 엇갈려 가는 뮤지컬 드라마 영화다.",
+   "director": "조지 큐커",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "PG",
+   "id": "a-star-is-born-1954",
+   "long": "조지 큐커 감독, 모스 하트 각본의 1954년 미국 뮤지컬 드라마 영화로, 1937년 동명 영화를 리메이크했다. 밴드 가수 에스더 블로젯(주디 갈런드)은 알코올 문제로 쇠락해가는 영화배우 노먼 메인(제임스 메이슨)의 도움으로 영화계에 진출해 '비키 레스터'라는 이름으로 스타가 되고 두 사람은 결혼한다. 그러나 노먼의 중독이 심해지며 관계는 무너져 간다. 해럴드 알런이 작곡하고 아이라 거슈윈이 작사한 노래들이 쓰였으며, 대표곡으로 'The Man That Got Away'가 꼽힌다. MGM을 떠난 뒤 주디 갈런드의 복귀작으로 주목받았고, 갈런드와 메이슨은 각각 아카데미 여우주연상과 남우주연상 후보에 올랐으며 두 사람 모두 골든 글로브상을 받았다. 1954년 9월 29일 할리우드 팬티지스 시어터에서 처음 공개됐고, 2000년 미국 국립영화등기부에 등재됐다.",
+   "poster": "assets/movie-a-star-is-born-1954.jpg",
+   "rating": null,
+   "releaseDate": "1954.09.29",
+   "runtime": "154분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "A Star Is Born",
+   "title": "스타 탄생",
+   "type": "영화",
+   "year": 1954
+  },
+  {
+   "cast": [
+    "진 켈리",
+    "댄 데일리",
+    "시드 채리스",
+    "돌로레스 그레이",
+    "마이클 키드",
+    "데이비드 번스"
+   ],
+   "desc": "제2차 세계대전에서 함께 싸운 세 전우가 10년 뒤 뉴욕에서 다시 만나지만, 각자의 삶이 달라져 우정도 예전 같지 않음을 깨닫는 뮤지컬 코미디 영화다.",
+   "director": "진 켈리·스탠리 도넌",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "its-always-fair-weather-1955",
+   "long": "진 켈리와 스탠리 도넌이 공동 연출한 1955년 MGM 뮤지컬 코미디 영화로, 베티 콤든과 아돌프 그린이 각본과 작사를 맡고 앙드레 프레빈이 음악을 담당했다. 제2차 세계대전에서 함께 복무한 테드 라일리(진 켈리), 더그 핼러턴(댄 데일리), 앤지 밸런타인(마이클 키드)은 뉴욕의 술집에서 10년 뒤 다시 만나기로 약속한다. 약속한 날 재회한 세 사람은 각자 기대와 다른 삶을 살고 있어 서먹해지지만, TV 프로그램 진행자 재키 레이턴(시드 채리스)이 이 재회를 방송 소재로 삼으면서 소동이 벌어지고, 테드를 노리는 갱단까지 얽힌다. 원래 1949년 영화 '춤추는 뉴욕'의 속편으로 구상됐으며, 켈리와 도넌이 MGM에서 함께 연출한 마지막 작품이다. 1955년 9월 2일 미국에서 공개됐고, 진 켈리가 롤러스케이트를 타고 뉴욕 거리를 누비는 장면이 대표 장면으로 꼽힌다.",
+   "poster": "assets/movie-its-always-fair-weather-1955.jpg",
+   "rating": null,
+   "releaseDate": "1955.09.02",
+   "runtime": "102분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "It's Always Fair Weather",
+   "title": "언제나 맑음",
+   "type": "영화",
+   "year": 1955
+  },
+  {
+   "cast": [
+    "토미 스틸",
+    "줄리아 포스터",
+    "시릴 리처드",
+    "페넬로피 호너",
+    "그로버 데일",
+    "일레인 테일러",
+    "파멜라 브라운"
+   ],
+   "desc": "포목점 점원 아서 킵스가 갑자기 거액의 유산을 물려받아 상류사회에 발을 들이지만, 돈으로 살 수 없는 것이 있음을 깨닫는 뮤지컬 영화다.",
+   "director": "조지 시드니",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "half-a-sixpence-1967",
+   "long": "조지 시드니 감독의 1967년 영국 뮤지컬 영화로, 데이비드 헤네커의 음악과 베벌리 크로스의 대본으로 만든 1963년 무대 뮤지컬을 영화화했다. 원작은 H. G. 웰스의 1905년 소설 '킵스'다. 고아 출신 포목점 점원 아서 킵스(토미 스틸)는 어린 시절 연인 앤(줄리아 포스터)과 6펜스 동전을 반으로 나눠 간직한 채 살아가다, 배우 겸 극작가 해리 치털로(시릴 리처드)를 통해 거액의 유산을 물려받게 됐음을 알게 된다. 상류사회에 입성한 킵스는 헬렌(페넬로피 호너)과 약혼까지 하지만 그 세계에 어울리지 못하는 자신을 깨닫고, 결국 앤에게 돌아간다. 무대판에 이어 토미 스틸이 주인공을 다시 맡았고, 질리언 린이 안무를 담당했다. 1967년 12월 21일 공개됐다.",
+   "poster": "assets/movie-half-a-sixpence-1967.jpg",
+   "rating": null,
+   "releaseDate": "1967.12.21",
+   "runtime": "143분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Half a Sixpence",
+   "title": "하프 어 식스펜스",
+   "type": "영화",
+   "year": 1967
+  },
+  {
+   "cast": [
+    "도로시 댄드리지",
+    "해리 벨라폰테",
+    "펄 베일리",
+    "올가 제임스",
+    "조 애덤스",
+    "브록 피터스",
+    "다이앤 캐럴"
+   ],
+   "desc": "제2차 세계대전기 낙하산 공장에서 일하는 카르멘 존스가 자신을 호송하던 병사 조를 유혹하면서 두 사람이 파국으로 치닫는 뮤지컬 영화다.",
+   "director": "오토 프레민저",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "carmen-jones-1954",
+   "long": "오토 프레민저가 제작과 연출을 맡은 1954년 미국 뮤지컬 영화로, 비제의 오페라 '카르멘'의 음악에 오스카 해머스타인 2세가 새 가사와 대본을 입힌 1943년 브로드웨이 뮤지컬을 영화화했다. 무대는 제2차 세계대전기의 미국 남부로 옮겨졌고, 전원 아프리카계 미국인 배우가 출연했다. 노스캐롤라이나 낙하산 공장에서 일하는 카르멘 존스(도로시 댄드리지)는 싸움으로 체포돼 병사 조(해리 벨라폰테)의 호송을 받던 중 그를 유혹하고, 약혼녀 신디 루(올가 제임스)를 둔 조는 결국 카르멘과 도망쳐 파국으로 치닫는다. 두 주연 배우의 노래는 오페라 가수 매릴린 혼과 러번 허치슨이 대신 불렀다. 1954년 10월 28일 뉴욕에서 공개됐으며, 도로시 댄드리지는 아프리카계 미국인 배우 최초로 아카데미 여우주연상 후보에 올랐다. 1992년 미국 국립영화등기부에 등재됐다.",
+   "poster": "assets/movie-carmen-jones-1954.jpg",
+   "rating": null,
+   "releaseDate": "1954.10.28",
+   "runtime": "105분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Carmen Jones",
+   "title": "카르멘 존스",
+   "type": "영화",
+   "year": 1954
+  },
+  {
+   "cast": [
+    "다이애나 로스",
+    "마이클 잭슨",
+    "닙시 러셀",
+    "테드 로스",
+    "리처드 프라이어",
+    "레나 혼",
+    "메이블 킹",
+    "델마 카펜터",
+    "테리사 메릿"
+   ],
+   "desc": "할렘의 교사 도로시가 뉴욕을 닮은 환상의 나라 오즈로 날아가 허수아비, 양철 인간, 겁쟁이 사자와 함께 마법사 위즈를 찾아가는 뮤지컬 영화다.",
+   "director": "시드니 루멧",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-wiz-1978",
+   "long": "시드니 루멧 감독의 1978년 미국 뮤지컬 판타지 영화로, L. 프랭크 바움의 '오즈의 마법사'를 아프리카계 미국인 출연진으로 다시 만든 1975년 브로드웨이 뮤지컬을 영화화했다. 조엘 슈매커가 각본을 쓰고, 찰리 스몰스와 루서 밴드로스의 곡을 퀸시 존스가 음악 감독으로 다듬었으며 새 곡도 더해졌다. 할렘에 사는 스물네 살 교사 도로시 게일(다이애나 로스)은 눈보라에 휩쓸려 뉴욕을 닮은 오즈의 나라에 떨어지고, 뇌를 원하는 허수아비(마이클 잭슨), 심장을 원하는 양철 인간(닙시 러셀), 용기를 원하는 겁쟁이 사자(테드 로스)와 함께 집으로 돌아갈 방법을 아는 마법사 위즈(리처드 프라이어)를 찾아 에메랄드 시티로 향한다. 마이클 잭슨의 유일한 극영화 출연작이다. 1978년 10월 24일 공개됐을 때는 흥행과 비평 모두에서 실패했지만, 이후 컬트 영화로 재평가받고 있다. 대표곡으로 'Ease On Down the Road'와 'Home'이 꼽힌다.",
+   "poster": "assets/movie-the-wiz-1978.jpg",
+   "rating": null,
+   "releaseDate": "1978.10.24",
+   "runtime": "133분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Wiz",
+   "title": "마법사",
+   "type": "영화",
+   "year": 1978
+  },
+  {
+   "cast": [
+    "로버트 프레스턴",
+    "셜리 존스",
+    "버디 해킷",
+    "허미오니 깅골드",
+    "폴 포드",
+    "퍼트 켈튼",
+    "론 하워드",
+    "수전 러키",
+    "티미 에버렛"
+   ],
+   "desc": "1912년 아이오와의 작은 마을에 온 사기꾼 해럴드 힐이 소년 악단을 만들어 주겠다며 마을 사람들을 속이다 사서 매리언과 사랑에 빠지는 뮤지컬 영화다.",
+   "director": "모턴 다코스타",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-music-man-1962",
+   "long": "모턴 다코스타가 제작과 연출을 맡은 1962년 미국 뮤지컬 영화로, 메러디스 윌슨의 1957년 브로드웨이 뮤지컬을 영화화했다. 무대판을 연출했던 다코스타가 영화도 맡아 원작에 충실하게 만들었으며, 로버트 프레스턴이 무대에서 맡았던 해럴드 힐 역을 그대로 이어받았다. 1912년 여름, 사기꾼 해럴드 힐(로버트 프레스턴)은 아이오와의 가상의 마을 리버시티에 도착해, 새로 생긴 당구장이 소년들을 타락시킨다고 부모들을 겁준 뒤 소년 행진 악단을 만들면 막을 수 있다고 설득한다. 악기와 유니폼 값을 받아 달아날 계획이었지만, 그를 의심하는 사서 겸 피아노 교사 매리언 파루(셜리 존스)와 사랑에 빠지고, 말문이 닫혀 있던 매리언의 동생 윈스롭(론 하워드)까지 악단에 마음을 열면서 계획이 흔들린다. 결국 정체가 폭로돼 마을 사람들에게 붙잡히지만, 서툴게나마 연주하는 소년 악단의 모습을 본 마을 사람들이 그를 받아들인다. 1962년 6월 19일 윌슨의 고향인 아이오와 메이슨시티에서 프리미어를 열었으며, 그해 큰 흥행을 거뒀다. 아카데미상 작품상을 포함해 여섯 개 부문 후보에 올라 음악상을 받았고, 골든글로브 뮤지컬·코미디 작품상을 수상했다. 2005년 미국 국립영화등기부에 등재됐다. 대표곡으로 'Seventy-Six Trombones', 'Till There Was You', 'Ya Got Trouble'이 꼽힌다.",
+   "poster": "assets/movie-the-music-man-1962.jpg",
+   "rating": null,
+   "releaseDate": "1962.06.19",
+   "runtime": "151분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Music Man",
+   "title": "뮤직 맨",
+   "type": "영화",
+   "year": 1962
+  },
+  {
+   "cast": [
+    "마크 레스터",
+    "론 무디",
+    "잭 와일드",
+    "올리버 리드",
+    "셰이니 월리스",
+    "해리 시컴",
+    "조지프 오코너",
+    "휴 그리피스",
+    "페기 마운트"
+   ],
+   "desc": "구빈원에서 도망친 고아 올리버가 런던 소매치기 소년단과 페이긴, 악당 빌 사이크스를 거쳐 자신의 출생의 비밀을 찾아가는 뮤지컬 영화다.",
+   "director": "캐럴 리드",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "oliver-1968",
+   "long": "캐럴 리드 감독의 1968년 영국 뮤지컬 드라마 영화로, 라이오넬 바트의 1960년 무대 뮤지컬과 그 원작인 찰스 디킨스의 소설 '올리버 트위스트'를 영화화했다. 버넌 해리스가 각본을 쓰고 존 울프가 제작했으며, 셰퍼턴 스튜디오에서 촬영했다. 구빈원에서 죽을 더 달라고 했다가 쫓겨나듯 팔려 간 고아 올리버(마크 레스터)는 런던으로 도망쳐 소매치기 소년 아트풀 다저(잭 와일드)를 만나 페이긴(론 무디)이 이끄는 소년단에 들어간다. 부유한 브라운로 씨의 지갑을 훔친 범인으로 몰렸다가 무죄가 밝혀져 그의 집에 머물게 되지만, 비밀을 지킬까 두려워한 강도 빌 사이크스(올리버 리드)가 연인 낸시(셰이니 월리스)를 시켜 올리버를 다시 납치한다. 낸시는 올리버를 구하려다 사이크스에게 살해당하고, 사이크스도 경찰의 총에 쓰러지며, 올리버는 브라운로 씨의 조카딸의 아들임이 밝혀져 그에게 입양된다. 1968년 9월 26일 공개됐으며, 아카데미상 열한 개 부문 후보에 올라 작품상과 감독상을 포함해 여섯 개 부문에서 수상했다. 대표곡으로 'Food, Glorious Food', 'Consider Yourself', 'As Long as He Needs Me', 'Where Is Love?'가 꼽힌다.",
+   "poster": "assets/movie-oliver-1968.jpg",
+   "rating": null,
+   "releaseDate": "1968.09.26",
+   "runtime": "153분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Oliver!",
+   "title": "올리버!",
+   "type": "영화",
+   "year": 1968
+  },
+  {
+   "cast": [
+    "진 켈리",
+    "밴 존슨",
+    "시드 셔리스",
+    "일레인 스튜어트",
+    "배리 존스",
+    "휴 레잉",
+    "앨버트 샤프",
+    "버지니아 보슬러",
+    "에디 퀼런",
+    "지미 톰프슨"
+   ],
+   "desc": "스코틀랜드에서 길을 잃은 두 미국인이 100년에 하루만 나타나는 마법의 마을 브리가둔에 들어가, 마을 처녀 피오나와 사랑에 빠지는 뮤지컬 판타지 영화다.",
+   "director": "빈센트 미넬리",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "brigadoon-1954",
+   "long": "빈센트 미넬리 감독의 1954년 미국 로맨틱 뮤지컬 판타지 영화로, 앨런 제이 러너와 프레더릭 로의 1947년 브로드웨이 뮤지컬을 영화화했다. 러너가 각본을 쓰고 아서 프리드가 제작한 MGM 작품으로, 시네마스코프로 촬영됐다. 스코틀랜드로 사냥 여행을 온 미국인 토미 올브라이트(진 켈리)와 제프 더글러스(밴 존슨)는 숲에서 길을 잃고, 바깥세상의 변화로부터 마을을 지키기 위해 100년에 하루만 안개 속에서 나타나는 브리가둔에 들어간다. 토미는 마을 처녀 피오나 캠벨(시드 셔리스)과 사랑에 빠지지만, 마을 사람이 떠나면 마법이 풀리고 외부인이 머물려면 모든 것을 버릴 만큼 사랑해야 한다는 규칙을 알게 된다. 결혼식 소동 끝에 토미는 결국 뉴욕으로 돌아가지만 피오나를 잊지 못하고, 다시 스코틀랜드를 찾은 그에게 사랑의 힘으로 브리가둔이 다시 나타난다. 1954년 9월 8일 로스앤젤레스에서 개봉했으며 러닝타임은 108분이다. 아카데미상 미술상·의상상·음향상 세 개 부문 후보에 올랐고, 골든글로브 촬영상(컬러)을 수상했다. 대표곡으로 'Almost Like Being in Love', 'The Heather on the Hill', 'Waitin' for My Dearie', 'I'll Go Home with Bonnie Jean'이 꼽힌다.",
+   "poster": "assets/movie-brigadoon-1954.jpg",
+   "rating": null,
+   "releaseDate": "1954.09.08",
+   "runtime": "108분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Brigadoon",
+   "title": "브리가둔",
+   "type": "영화",
+   "year": 1954
+  },
+  {
+   "cast": [
+    "하임 토폴",
+    "노마 크레인",
+    "로잘린드 해리스",
+    "미셸 마쉬",
+    "니바 스몰",
+    "몰리 피콘",
+    "폴 만",
+    "레너드 프레이",
+    "폴 마이클 글레이저",
+    "레이먼드 러브록"
+   ],
+   "desc": "1905년 우크라이나의 유대인 마을 아나테프카에서 우유장수 테비에가 전통과 딸들의 사랑 사이에서 흔들리는 뮤지컬 영화다.",
+   "director": "노먼 주이슨",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "fiddler-on-the-roof-1971",
+   "long": "노먼 주이슨이 제작과 연출을 맡은 1971년 미국 뮤지컬 드라마 영화로, 조지프 스타인·제리 복·셸던 하닉의 1964년 브로드웨이 뮤지컬과 그 원작인 숄렘 알레이헴의 '테비에와 딸들'을 영화화했다. 스타인이 각본을 쓰고, 존 윌리엄스가 음악을 편곡·지휘했으며, 영국 파인우드 스튜디오와 크로아티아 현지에서 촬영했다. 1905년 러시아 제국 우크라이나의 유대인 마을 아나테프카에서 우유장수 테비에(하임 토폴)는 아내 골데(노마 크레인)와 다섯 딸을 두고 전통을 지키며 살아간다. 맏딸 차에텔은 중매로 정해진 부유한 정육업자 라자르 볼프 대신 가난한 재단사 모텔을 택하고, 둘째 호델은 혁명가 학생 페르칙을 따라 시베리아로 떠나며, 셋째 차바는 유대인이 아닌 청년 표트카와 결혼해 아버지에게 외면받는다. 마침내 마을 전체가 사흘 안에 떠나라는 명령을 받고, 테비에 가족은 지붕 위 바이올린 연주자를 뒤에 두고 아나테프카를 떠난다. 1971년 11월 3일 개봉해 그해 최고 흥행작이 됐으며 러닝타임은 181분이다. 아카데미상 작품상·감독상을 포함해 여덟 개 부문 후보에 올라 음악상·촬영상·음향상 세 개 부문에서 수상했고, 골든글로브 뮤지컬·코미디 작품상과 남우주연상(토폴)을 받았다. 대표곡으로 'Tradition', 'If I Were a Rich Man', 'Matchmaker, Matchmaker', 'Sunrise, Sunset'이 꼽힌다.",
+   "poster": "assets/movie-fiddler-on-the-roof-1971.jpg",
+   "rating": null,
+   "releaseDate": "1971.11.03",
+   "runtime": "181분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Fiddler on the Roof",
+   "title": "지붕 위의 바이올린",
+   "type": "영화",
+   "year": 1971
+  },
+  {
+   "cast": [
+    "데버러 카",
+    "율 브리너",
+    "리타 모레노",
+    "테리 손더스",
+    "마틴 벤슨",
+    "렉스 톰프슨",
+    "패트릭 아디아르테",
+    "앨런 모브레이",
+    "제프리 툰",
+    "카를로스 리바스"
+   ],
+   "desc": "1862년 시암(태국)에 도착한 영국인 가정교사 애나가 몽꿋 왕의 자녀들을 가르치며 왕과 부딪히고 이해해가는 뮤지컬 영화다.",
+   "director": "월터 랭",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-king-and-i-1956",
+   "long": "월터 랭 감독의 1956년 미국 뮤지컬 영화로, 로저스와 해머스타인의 1951년 브로드웨이 뮤지컬과 그 원작인 마거릿 랜던의 소설 '애나와 시암 왕'을 영화화했다. 어니스트 레먼이 각본을 쓰고 찰스 브래킷과 대릴 F. 재넉이 제작한 20세기 폭스 작품으로, 시네마스코프 55로 촬영됐다. 1862년 과부 교사 애나 리어노언스(데버러 카)는 아들 루이와 함께 시암의 수도 방콕에 도착해 몽꿋 왕(율 브리너)의 자녀들을 가르친다. 약속받은 별채를 두고 왕과 부딪히면서도 애나는 왕이 야만인으로 비치지 않도록 영국 사절단을 유럽식으로 맞이하는 연회를 돕고, 벌을 받으려는 첩 뚭띰(리타 모레노)을 감싸다 왕과 크게 다툰다. 떠나려는 날 왕이 위독하다는 소식을 들은 애나는 결국 방콕에 남고, 왕은 아들 출라롱꼰에게 왕위를 넘긴 뒤 세상을 떠난다. 데버러 카의 노래는 마니 닉슨이 대신 불렀다. 1956년 6월 28일 개봉했으며 러닝타임은 133분이다. 아카데미상 아홉 개 부문 후보에 올라 남우주연상(브리너)을 비롯해 음악상·미술상·의상상·음향상 다섯 개 부문에서 수상했고, 골든글로브 뮤지컬·코미디 작품상을 받았다. 대표곡으로 'I Whistle a Happy Tune', 'Hello, Young Lovers', 'Getting to Know You', 'Something Wonderful', 'Shall We Dance?'가 꼽힌다.",
+   "poster": "assets/movie-the-king-and-i-1956.jpg",
+   "rating": null,
+   "releaseDate": "1956.06.28",
+   "runtime": "133분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The King and I",
+   "title": "왕과 나",
+   "type": "영화",
+   "year": 1956
+  },
+  {
+   "cast": [
+    "오드리 헵번",
+    "렉스 해리슨",
+    "스탠리 할로웨이",
+    "윌프리드 하이드화이트",
+    "글래디스 쿠퍼",
+    "제러미 브렛",
+    "시어도어 비켈",
+    "모나 워시본",
+    "이저벨 엘섬",
+    "존 홀랜드"
+   ],
+   "desc": "런던의 꽃 파는 처녀 일라이자가 음성학 교수 히긴스에게 상류층 말투를 배우며 레이디로 변해가는 뮤지컬 영화다.",
+   "director": "조지 큐커",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "my-fair-lady-1964",
+   "long": "조지 큐커 감독의 1964년 미국 뮤지컬 코미디 영화로, 앨런 제이 러너와 프레더릭 로의 1956년 브로드웨이 뮤지컬과 그 원작인 조지 버나드 쇼의 연극 '피그말리온'을 영화화했다. 러너가 각본을 쓰고 잭 L. 워너가 제작한 워너 브라더스 작품이다. 에드워드 시대 런던에서 음성학 교수 헨리 히긴스(렉스 해리슨)는 코크니 사투리를 쓰는 꽃 파는 처녀 일라이자 둘리틀(오드리 헵번)을 공작부인으로 통할 만큼 가르칠 수 있다고 장담하고, 피커링 대령과 내기를 한다. 혹독한 훈련 끝에 일라이자는 애스콧 경마장과 대사관 무도회를 무사히 치르지만, 공을 독차지하는 히긴스에게 반발해 집을 나간다. 히긴스는 뒤늦게 그녀가 자신에게 소중한 존재가 됐음을 깨닫고, 일라이자는 다시 그의 집으로 돌아온다. 무대판 일라이자였던 줄리 앤드루스 대신 오드리 헵번이 캐스팅됐고, 헵번의 노래는 대부분 마니 닉슨이 대신 불렀다. 1964년 10월 21일 뉴욕에서 개봉해 그해 두 번째로 높은 흥행 수입을 올렸으며 러닝타임은 173분이다. 아카데미상 열두 개 부문 후보에 올라 작품상·감독상·남우주연상(해리슨)을 비롯해 여덟 개 부문에서 수상했다. 대표곡으로 'Wouldn't It Be Loverly?', 'The Rain in Spain', 'I Could Have Danced All Night', 'On the Street Where You Live', 'Get Me to the Church on Time', 'I've Grown Accustomed to Her Face'가 꼽힌다.",
+   "poster": "assets/movie-my-fair-lady-1964.jpg",
+   "rating": null,
+   "releaseDate": "1964.10.21",
+   "runtime": "173분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "My Fair Lady",
+   "title": "마이 페어 레이디",
+   "type": "영화",
+   "year": 1964
+  },
+  {
+   "cast": [
+    "바브라 스트라이샌드",
+    "월터 매사우",
+    "마이클 크로퍼드",
+    "매리앤 맥앤드루",
+    "E. J. 피커",
+    "대니 로킨",
+    "토미 튠",
+    "루이 암스트롱"
+   ],
+   "desc": "중매쟁이 돌리 레비가 구두쇠 호러스 밴더겔더의 신붓감을 구해주면서 정작 자신이 그와 결혼하려 드는 뮤지컬 영화다.",
+   "director": "진 켈리",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "hello-dolly-1969",
+   "long": "진 켈리 감독의 1969년 미국 뮤지컬 코미디 영화로, 제리 허먼의 음악과 마이클 스튜어트의 대본으로 만든 1964년 브로드웨이 뮤지컬을 영화화했고 어니스트 레먼이 각본과 제작을 맡았다. 1890년 뉴욕을 배경으로 과부 중매쟁이 돌리 레비(바브라 스트라이샌드)가 욘커스의 구두쇠 호러스 밴더겔더(월터 매사우)에게 신붓감을 소개하면서 실제로는 자신이 그와 결혼할 계획을 세운다. 호러스의 점원 코넬리우스(마이클 크로퍼드)와 바너비는 몰래 뉴욕으로 놀러 나가 아이린 몰로이(매리앤 맥앤드루) 등을 만나고, 하모니아 가든스 레스토랑에서 모두가 얽히는 소동 끝에 돌리와 호러스가 맺어진다. 타이틀곡을 1964년 차트 1위에 올렸던 루이 암스트롱이 오케스트라 리더로 출연해 돌리와 함께 노래한다. 1969년 12월 16일 뉴욕에서 개봉했으며 러닝타임은 146분이다. 아카데미상 작품상을 비롯한 일곱 개 부문 후보에 올라 미술상·음악상·음향상 세 개 부문에서 수상했다.",
+   "poster": "assets/movie-hello-dolly-1969.jpg",
+   "rating": null,
+   "releaseDate": "1969.12.16",
+   "runtime": "146분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Hello, Dolly!",
+   "title": "헬로, 돌리!",
+   "type": "영화",
+   "year": 1969
+  },
+  {
+   "cast": [
+    "존 트라볼타",
+    "올리비아 뉴턴존",
+    "스토커드 채닝",
+    "제프 코너웨이",
+    "디디 콘",
+    "이브 아든",
+    "프랭키 아발론",
+    "조앤 블런델"
+   ],
+   "desc": "1950년대 말 라이델 고등학교에서 여름 연인 사이였던 대니와 샌디가 새 학기에 다시 만나며 벌어지는 뮤지컬 영화다.",
+   "director": "랜덜 클라이저",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "grease-1978",
+   "long": "랜덜 클라이저 감독의 장편 데뷔작인 1978년 미국 뮤지컬 로맨틱 코미디 영화로, 짐 제이컵스와 워런 케이시의 1971년 무대 뮤지컬을 원작으로 브론테 우다드가 각본을 쓰고 앨런 카가 각색과 제작에 참여했다. 1958년 라이델 고등학교를 배경으로, 여름방학 동안 연인이 된 불량소년 대니 주코(존 트라볼타)와 호주에서 전학 온 샌디 올슨(올리비아 뉴턴존)이 새 학기에 다시 만나지만 대니는 친구들 앞에서 체면을 차리느라 샌디를 차갑게 대한다. 리조(스토커드 채닝)와 케니키(제프 코너웨이) 등 친구들의 이야기가 얽히며 학교 댄스파티와 자동차 경주가 이어지고, 마지막에 샌디가 이미지를 바꿔 나타나 두 사람이 다시 맺어진다. 'Summer Nights', 'Grease', 'Hopelessly Devoted to You', 'You're the One That I Want' 같은 곡이 큰 인기를 끌었다. 1978년 6월 16일 미국에서 개봉해 그해 최고 흥행작이자 당시 역대 최고 흥행 뮤지컬 영화가 됐으며, 러닝타임은 110분이다.",
+   "poster": "assets/movie-grease-1978.jpg",
+   "rating": null,
+   "releaseDate": "1978.06.16",
+   "runtime": "110분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Grease",
+   "title": "그리스",
+   "type": "영화",
+   "year": 1978
+  },
+  {
+   "cast": [
+    "테드 닐리",
+    "칼 앤더슨",
+    "이본 엘리먼",
+    "배리 데넌",
+    "밥 빙엄",
+    "래리 마셜",
+    "조시 모스텔",
+    "커트 야기안"
+   ],
+   "desc": "예수의 십자가 처형 전 일주일을 유다와의 갈등을 중심으로 록 오페라로 풀어낸 뮤지컬 영화다.",
+   "director": "노먼 주이슨",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "jesus-christ-superstar-1973",
+   "long": "노먼 주이슨 감독의 1973년 미국 뮤지컬 영화로, 앤드루 로이드 웨버와 팀 라이스의 1970년 콘셉트 앨범에서 출발해 1971년 무대 뮤지컬로 이어진 록 오페라를 영화화했고, 주이슨과 멜빈 브래그가 각본을 썼다. 극단이 버스를 타고 네게브 사막으로 가서 수난극을 공연한다는 틀 안에서, 예수의 십자가 처형 전 일주일 동안 유다와 예수의 갈등과 주변 인물들의 감정을 노래로만 이어 간다. 테드 닐리가 예수, 칼 앤더슨이 유다, 이본 엘리먼이 막달라 마리아, 배리 데넌이 본디오 빌라도를 맡았고, 출연진 대부분이 브로드웨이 무대 출신이었다. 1973년 6월 26일 워싱턴 D.C. 업타운 극장에서 처음 공개돼 같은 해 8월 15일 미국에서 개봉했으며 러닝타임은 106분이다. 닐리·앤더슨·엘리먼이 1974년 골든글로브 연기상 후보에 올랐고, 작품상(뮤지컬·코미디)과 아카데미 음악상 후보에도 올랐다.",
+   "poster": "assets/movie-jesus-christ-superstar-1973.jpg",
+   "rating": null,
+   "releaseDate": "1973.08.15",
+   "runtime": "106분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Jesus Christ Superstar",
+   "title": "지저스 크라이스트 슈퍼스타",
+   "type": "영화",
+   "year": 1973
+  },
+  {
+   "cast": [
+    "팀 커리",
+    "수전 서랜던",
+    "배리 보스트윅",
+    "리처드 오브라이언",
+    "퍼트리샤 퀸",
+    "넬 캠벨",
+    "조너선 애덤스",
+    "피터 힌우드",
+    "미트 로프",
+    "찰스 그레이"
+   ],
+   "desc": "비 오는 밤 성에 들른 약혼 커플 브래드와 재닛이 괴짜 과학자 프랭크 박사의 기괴한 파티에 휘말리는 뮤지컬 영화다.",
+   "director": "짐 샤먼",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-rocky-horror-picture-show-1975",
+   "long": "짐 샤먼 감독의 1975년 뮤지컬 코미디 호러 영화로, 리처드 오브라이언이 쓰고 샤먼이 연출한 1973년 런던 무대 뮤지컬 '록키 호러 쇼'를 영화화했고 두 사람이 함께 각본을 썼다. 1930년대부터 1960년대 초까지의 SF·호러 B급 영화에 대한 오마주 성격의 작품이다. 약혼한 브래드(배리 보스트윅)와 재닛(수전 서랜던)이 비 오는 밤 차가 고장 나 찾아간 성에서, 인조인간 로키를 만들어 낸 프랭크 박사(팀 커리, 영화 데뷔작)와 그 일행의 파티에 휘말린다. 오브라이언이 리프 래프, 퍼트리샤 퀸이 마젠타, 넬 캠벨이 컬럼비아, 미트 로프가 에디를 맡았고 찰스 그레이가 해설자 역으로 등장한다. 'The Time Warp', 'Sweet Transvestite' 같은 곡이 유명하다. 1975년 8월 14일 영국에서, 같은 해 9월 26일 미국에서 개봉했으며 러닝타임은 100분이다. 개봉 당시에는 주목받지 못했으나 1976년 뉴욕 웨이벌리 극장의 심야 상영에서 관객 참여 문화가 생기며 컬트 영화가 됐고, 지금도 제한 상영이 이어져 영화 사상 최장기 상영 기록을 갖고 있다. 2005년 미국 국립영화등기부에 등재됐다.",
+   "poster": "assets/movie-the-rocky-horror-picture-show-1975.jpg",
+   "rating": null,
+   "releaseDate": "1975.08.14",
+   "runtime": "100분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Rocky Horror Picture Show",
+   "title": "록키 호러 픽처 쇼",
+   "type": "영화",
+   "year": 1975
+  },
+  {
+   "cast": [
+    "고든 맥레이",
+    "셜리 존스",
+    "로드 스타이거",
+    "글로리아 그레이엄",
+    "진 넬슨",
+    "샬럿 그린우드",
+    "에디 앨버트",
+    "제임스 휘트모어"
+   ],
+   "desc": "오클라호마 준주의 농장 아가씨 로리를 두고 카우보이 컬리와 농장 일꾼 저드가 겨루는 로저스·해머스타인 뮤지컬 영화다.",
+   "director": "프레드 진네만",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "oklahoma-1955",
+   "long": "프레드 진네만 감독의 1955년 미국 뮤지컬 영화로, 리처드 로저스와 오스카 해머스타인 2세의 1943년 무대 뮤지컬을 영화화했고 소냐 레비엔과 윌리엄 러드윅이 각본을 썼다. 20세기 초 오클라호마 준주를 배경으로 농장 아가씨 로리(셜리 존스, 영화 데뷔작)를 두고 카우보이 컬리(고든 맥레이)와 위협적인 농장 일꾼 저드(로드 스타이거)가 겨루고, 아도 애니(글로리아 그레이엄)와 윌 파커(진 넬슨)의 연애 이야기가 곁들여진다. 토드-AO 70mm 와이드스크린으로 촬영된 첫 장편 영화로, 시네마스코프 35mm 버전도 동시에 촬영됐다. 'Oh, What a Beautiful Mornin'', 'People Will Say We're in Love', 'Oklahoma!' 같은 곡이 담겼다. 1955년 10월 11일 뉴욕 리볼리 극장에서 공개됐으며 토드-AO 로드쇼 버전 러닝타임은 148분이다. 아카데미 음악상과 음향상을 수상했고 2007년 미국 국립영화등기부에 등재됐다.",
+   "poster": "assets/movie-oklahoma-1955.jpg",
+   "rating": null,
+   "releaseDate": "1955.10.11",
+   "runtime": "148분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Oklahoma!",
+   "title": "오클라호마!",
+   "type": "영화",
+   "year": 1955
+  },
+  {
+   "cast": [
+    "말론 브랜도",
+    "진 시먼스",
+    "프랭크 시나트라",
+    "비비언 블레인",
+    "스터비 케이",
+    "조니 실버",
+    "로버트 키스",
+    "B.S. 펄리"
+   ],
+   "desc": "도박꾼 네이선 디트로이트가 스카이 매스터슨에게 선교단 아가씨 세라 브라운을 하바나 저녁 식사에 데려가라는 내기를 거는 뮤지컬 영화다.",
+   "director": "조지프 L. 맨키위츠",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "guys-and-dolls-1955",
+   "long": "조지프 L. 맨키위츠가 각본·연출한 1955년 미국 뮤지컬 영화로, 프랭크 로서가 작곡·작사하고 조 스월링과 에이브 버로스가 대본을 쓴 1950년 브로드웨이 뮤지컬을 영화화했으며 원작은 데이먼 러니언의 단편들이다. 불법 주사위 도박판을 열 돈이 필요한 네이선 디트로이트(프랭크 시나트라)가 도박꾼 스카이 매스터슨(말론 브랜도)에게 선교단 세라 브라운(진 시먼스)을 하바나 저녁 식사에 데려가라는 내기를 걸고, 14년 약혼한 애들레이드(비비언 블레인)와의 결혼 이야기가 함께 얽힌다. 비비언 블레인·스터비 케이·B.S. 펄리·조니 실버는 브로드웨이에서 맡았던 역할을 그대로 이어받았고, 마이클 키드가 안무를 맡았다. 'Luck Be a Lady', 'Adelaide's Lament', 'Sit Down, You're Rockin' the Boat' 같은 곡이 유명하며 로서는 영화를 위해 세 곡을 새로 썼다. 새뮤얼 골드윈이 제작해 MGM이 배급했고, 1955년 11월 3일 뉴욕 캐피톨 극장에서 개봉했다. 러닝타임은 150분이다.",
+   "poster": "assets/movie-guys-and-dolls-1955.jpg",
+   "rating": null,
+   "releaseDate": "1955.11.03",
+   "runtime": "150분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Guys and Dolls",
+   "title": "아가씨와 건달들",
+   "type": "영화",
+   "year": 1955
+  },
+  {
+   "cast": [
+    "캐서린 그레이슨",
+    "에바 가드너",
+    "하워드 킬",
+    "조 E. 브라운",
+    "마지 챔피언",
+    "가워 챔피언",
+    "아그네스 무어헤드",
+    "윌리엄 워필드"
+   ],
+   "desc": "미시시피강을 오가는 공연선 쇼보트를 배경으로 매그놀리아와 갬블러 게일로드의 사랑을 그린 뮤지컬 영화예요.",
+   "director": "조지 시드니",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "show-boat-1951",
+   "long": "제롬 컨의 음악과 오스카 해머스타인 2세의 대본·가사로 유명한 1927년 무대 뮤지컬과 에드나 퍼버의 1926년 소설을 원작으로 한 MGM 뮤지컬 영화예요. 조지 시드니가 연출하고 아서 프리드가 제작했으며, 캐서린 그레이슨, 에바 가드너, 하워드 킬이 주연했어요. 테크니컬러로 촬영된 세 번째 영화화 작품으로, 1951년 개봉해 그해 최고 흥행작 중 하나가 됐어요. 'Ol' Man River'와 'Make Believe' 같은 대표곡이 수록돼 있어요.",
+   "poster": "assets/movie-show-boat-1951.jpg",
+   "rating": null,
+   "releaseDate": "1951.07.17",
+   "runtime": "107분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Show Boat",
+   "title": "쇼 보트",
+   "type": "영화",
+   "year": 1951
+  },
+  {
+   "cast": [
+    "진 켈리",
+    "프랭크 시나트라",
+    "베티 개릿",
+    "앤 밀러",
+    "줄스 먼신",
+    "베라-엘렌"
+   ],
+   "desc": "24시간 휴가를 받은 세 명의 해군이 뉴욕에서 사랑을 찾아 헤매는 뮤지컬 영화예요.",
+   "director": "진 켈리, 스탠리 도넌",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "on-the-town-1949",
+   "long": "레너드 번스타인의 음악으로 유명한 1944년 브로드웨이 뮤지컬을 원작으로 한 MGM 테크니컬러 뮤지컬 영화예요. 진 켈리와 스탠리 도넌이 공동 연출 데뷔작으로 만들었고, 켈리와 프랭크 시나트라, 베티 개릿, 앤 밀러 등이 출연했어요. 뉴욕 현지 촬영을 본격적으로 도입한 초기 할리우드 뮤지컬로 꼽히며, 아카데미 음악상을 수상했어요. 'New York, New York' 넘버로 잘 알려져 있어요.",
+   "poster": "assets/movie-on-the-town-1949.jpg",
+   "rating": null,
+   "releaseDate": "1949.12.08",
+   "runtime": "98분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "On the Town",
+   "title": "온 더 타운",
+   "type": "영화",
+   "year": 1949
+  },
+  {
+   "cast": [
+    "리타 헤이워스",
+    "프랭크 시나트라",
+    "킴 노백",
+    "바버라 니컬스",
+    "보비 셔우드",
+    "행크 헨리",
+    "엘리자베스 패터슨"
+   ],
+   "desc": "나이트클럽 가수 조이가 부유한 미망인과 순진한 코러스걸 사이에서 성공을 노리는 뮤지컬 영화예요.",
+   "director": "조지 시드니",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "pal-joey-1957",
+   "long": "리처드 로저스와 로렌츠 하트의 1940년 브로드웨이 뮤지컬을 바탕으로 조지 시드니가 연출한 컬럼비아 픽처스의 테크니컬러 뮤지컬 영화예요. 프랭크 시나트라가 가수 조이 에번스, 리타 헤이워스가 부유한 미망인 베라, 킴 노백이 코러스걸 린다를 연기했어요. 'The Lady Is a Tramp'와 'My Funny Valentine' 같은 로저스·하트 명곡이 수록돼 있어요. 시나트라는 이 작품으로 골든글로브 뮤지컬·코미디 부문 남우주연상을 받았고, 아카데미상 4개 부문에 후보로 올랐어요.",
+   "poster": "assets/movie-pal-joey-1957.jpg",
+   "rating": null,
+   "releaseDate": "1957.10.25",
+   "runtime": "109분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Pal Joey",
+   "title": "팰 조이",
+   "type": "영화",
+   "year": 1957
+  },
+  {
+   "cast": [
+    "리처드 해리스",
+    "버네사 레드그레이브",
+    "프랑코 네로",
+    "데이비드 헤밍스",
+    "라이오넬 제프리스",
+    "로런스 네이스미스",
+    "피에르 올라프",
+    "에스텔 윈우드"
+   ],
+   "desc": "아서왕과 기네비어, 랜슬롯의 사랑이 원탁의 이상을 흔드는 뮤지컬 영화예요.",
+   "director": "조슈아 로건",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "camelot-1967",
+   "long": "앨런 제이 러너와 프레더릭 로의 1960년 브로드웨이 뮤지컬과 T. H. 화이트의 소설 '영원한 왕'을 바탕으로 조슈아 로건이 연출한 워너브러더스 뮤지컬 영화예요. 리처드 해리스가 아서왕, 버네사 레드그레이브가 기네비어, 프랑코 네로가 랜슬롯, 데이비드 헤밍스가 모드레드를 연기했어요. 스페인 현지와 워너 스튜디오에서 촬영된 대형 로드쇼 뮤지컬로, 1967년 개봉해 그해 흥행 상위권에 들었어요. 아카데미상 미술상과 의상상, 음악상을 수상했어요.",
+   "poster": "assets/movie-camelot-1967.jpg",
+   "rating": null,
+   "releaseDate": "1967.10.25",
+   "runtime": "180분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Camelot",
+   "title": "카멜롯",
+   "type": "영화",
+   "year": 1967
+  },
+  {
+   "cast": [
+    "셜리 매클레인",
+    "존 맥마틴",
+    "치타 리베라",
+    "폴라 켈리",
+    "스터비 케이",
+    "리카르도 몬탈반",
+    "새미 데이비스 주니어",
+    "바버라 부셰"
+   ],
+   "desc": "댄스홀에서 일하는 채리티가 진짜 사랑을 찾아 헤매는 뮤지컬 영화예요.",
+   "director": "밥 포시",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "sweet-charity-1969",
+   "long": "1966년 브로드웨이 뮤지컬을 바탕으로 밥 포시가 연출과 안무를 맡은 그의 장편영화 감독 데뷔작이에요. 원작 뮤지컬은 페데리코 펠리니의 1957년 영화 '카비리아의 밤'을 바탕으로 했어요. 셜리 매클레인이 채리티, 존 맥마틴이 오스카, 치타 리베라가 니키, 폴라 켈리가 헬렌을 연기했고 사이 콜먼과 도로시 필즈의 노래가 수록돼 있어요. 매클레인은 골든글로브 뮤지컬·코미디 부문 여우주연상 후보에 올랐어요.",
+   "poster": "assets/movie-sweet-charity-1969.jpg",
+   "rating": null,
+   "releaseDate": "1969.04.01",
+   "runtime": "149분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Sweet Charity",
+   "title": "스위트 채리티",
+   "type": "영화",
+   "year": 1969
+  },
+  {
+   "cast": [
+    "릭 모라니스",
+    "엘런 그린",
+    "빈센트 가데니아",
+    "스티브 마틴",
+    "레비 스텁스",
+    "티샤 캠벨",
+    "티치나 아널드",
+    "미셸 위크스",
+    "빌 머리",
+    "존 캔디"
+   ],
+   "desc": "꽃집 직원 시모어가 사람 피를 먹는 말하는 식물을 키우며 벌어지는 뮤지컬 영화예요.",
+   "director": "프랭크 오즈",
+   "genre": "musical",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "little-shop-of-horrors-1986",
+   "long": "하워드 애슈먼과 앨런 멩컨의 1982년 오프브로드웨이 뮤지컬을 바탕으로 프랭크 오즈가 연출한 호러 코미디 뮤지컬 영화예요. 무대 뮤지컬은 로저 코먼의 1960년 영화를 바탕으로 했어요. 릭 모라니스가 시모어, 엘런 그린이 오드리, 빈센트 가데니아가 머슈닉, 스티브 마틴이 치과의사 오린을 연기했고 레비 스텁스가 식인식물 오드리 2세의 목소리를 맡았어요. 1986년 12월 19일 개봉했어요.",
+   "poster": "assets/movie-little-shop-of-horrors-1986.jpg",
+   "rating": null,
+   "releaseDate": "1986.12.19",
+   "runtime": "94분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Little Shop of Horrors",
+   "title": "리틀 샵 오브 호러스",
+   "type": "영화",
+   "year": 1986
+  },
+  {
+   "cast": [
+    "톰 헐스",
+    "데미 무어",
+    "토니 제이",
+    "케빈 클라인",
+    "폴 캔델",
+    "제이슨 알렉산더",
+    "찰스 킴브로",
+    "메리 윅스",
+    "데이비드 오그든 스티어스"
+   ],
+   "date": "1996.06.21",
+   "desc": "노트르담 대성당 종탑에 갇혀 지내던 콰지모도가 바깥세상으로 나가 에스메랄다를 만나며 벌어지는 디즈니 뮤지컬 애니메이션이에요.",
+   "director": "게리 트루스데일, 커크 와이즈",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "the-hunchback-of-notre-dame-1996",
+   "long": "빅토르 위고의 1831년 소설을 바탕으로 월트 디즈니 피처 애니메이션이 만든 뮤지컬 드라마 애니메이션이에요. 게리 트루스데일과 커크 와이즈가 연출하고 앨런 멩컨이 음악을, 스티븐 슈워츠가 노랫말을 맡았어요. 종지기 콰지모도는 자신을 가둔 프롤로 판사의 뜻을 거슬러 바깥세상을 꿈꾸고, 박해받는 에스메랄다를 지키려 해요. 톰 헐스가 콰지모도, 데미 무어가 에스메랄다, 토니 제이가 프롤로, 케빈 클라인이 피보스 대장의 목소리를 맡았고, 1996년 6월 21일 미국에서 개봉했어요.",
+   "poster": "assets/movie-the-hunchback-of-notre-dame-1996.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 피처 애니메이션",
+   "rating": null,
+   "releaseDate": "1996.06.21",
+   "runtime": "91분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Hunchback of Notre Dame",
+   "title": "노틀담의 꼽추",
+   "type": "영화",
+   "venue": "",
+   "year": 1996
+  },
+  {
+   "cast": [
+    "아이린 베다드",
+    "주디 쿤",
+    "멜 깁슨",
+    "데이비드 오그든 스티어스",
+    "러셀 민스",
+    "크리스찬 베일",
+    "린다 헌트",
+    "빌리 코널리",
+    "미셸 세인트 존"
+   ],
+   "date": "1995.06.23",
+   "desc": "신대륙에 도착한 영국인 존 스미스와 포우하탄 족장의 딸 포카혼타스가 만나 서로의 세계를 이해해 가는 디즈니 뮤지컬 애니메이션이에요.",
+   "director": "마이크 게이브리얼, 에릭 골드버그",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "pocahontas-1995",
+   "long": "포우하탄 여성 포카혼타스의 삶과 영국 정착민들의 도착을 느슨하게 바탕으로 월트 디즈니 피처 애니메이션이 만든 뮤지컬 역사 드라마 애니메이션이에요. 마이크 게이브리얼과 에릭 골드버그가 연출하고 앨런 멩컨이 음악을, 스티븐 슈워츠가 노랫말을 맡았어요. 금을 노리는 랫클리프 총독의 욕심으로 두 집단이 충돌 위기에 놓이자, 포카혼타스와 존 스미스의 만남이 화해의 실마리가 돼요. 아이린 베다드가 포카혼타스의 대사, 주디 쿤이 노래 목소리를 맡고 멜 깁슨이 존 스미스를 연기했으며, 1995년 6월 23일 미국에서 일반 개봉했어요. 'Colors of the Wind'로 아카데미 주제가상을 받았어요.",
+   "poster": "assets/movie-pocahontas-1995.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 피처 애니메이션",
+   "rating": null,
+   "releaseDate": "1995.06.23",
+   "runtime": "81분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Pocahontas",
+   "title": "포카혼타스",
+   "type": "영화",
+   "venue": "",
+   "year": 1995
+  },
+  {
+   "cast": [
+    "테이트 도너번",
+    "수전 이건",
+    "대니 드비토",
+    "제임스 우즈",
+    "립 톤",
+    "서맨사 에가",
+    "밥캣 골드스웨이트",
+    "맷 프루어",
+    "핼 홀브룩",
+    "바버라 배리"
+   ],
+   "date": "1997.06.27",
+   "desc": "인간으로 자란 반신 헤라클레스가 진짜 영웅이 되어 올림포스로 돌아가려 애쓰는 디즈니 뮤지컬 애니메이션이에요.",
+   "director": "존 머스커, 론 클레먼츠",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "hercules-1997",
+   "long": "그리스 신화의 영웅 헤라클레스를 느슨하게 바탕으로 월트 디즈니 피처 애니메이션이 만든 뮤지컬 판타지 코미디 애니메이션이에요. 존 머스커와 론 클레먼츠가 연출하고 앨런 멩컨이 음악을, 데이비드 지펠이 노랫말을 맡았어요. 하데스의 계략으로 신의 지위를 잃고 인간으로 자란 헤라클레스는 진짜 영웅이 되어야 올림포스로 돌아갈 수 있다는 말을 듣고, 훈련 교관 필과 메가라를 만나며 성장해요. 테이트 도너번이 헤라클레스, 수전 이건이 메가라, 대니 드비토가 필, 제임스 우즈가 하데스의 목소리를 맡았고, 1997년 6월 27일 미국에서 일반 개봉했어요.",
+   "poster": "assets/movie-hercules-1997.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 피처 애니메이션",
+   "rating": null,
+   "releaseDate": "1997.06.27",
+   "runtime": "93분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Hercules",
+   "title": "헤라클레스",
+   "type": "영화",
+   "venue": "",
+   "year": 1997
+  },
+  {
+   "cast": [
+    "토니 골드윈",
+    "미니 드라이버",
+    "글렌 클로스",
+    "알렉스 D. 린츠",
+    "로지 오도널",
+    "브라이언 블레스드",
+    "나이절 호손",
+    "랜스 헨릭슨",
+    "웨인 나이트"
+   ],
+   "date": "1999.06.18",
+   "desc": "고릴라 가족에게 길러진 타잔이 인간 탐험대를 만나, 두 세계 사이에서 자신의 자리를 고민하는 디즈니 애니메이션이에요.",
+   "director": "케빈 리마, 크리스 벅",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "tarzan-1999",
+   "long": "에드거 라이스 버로스의 1912년 소설을 바탕으로 월트 디즈니 피처 애니메이션이 만든 애니메이션 어드벤처예요. 케빈 리마와 크리스 벅이 연출하고 마크 맨시나가 음악을, 필 콜린스가 노래를 맡았어요. 부모를 잃고 고릴라 칼라에게 길러진 타잔은 어른이 되어 인간 탐험대와 제인을 만나고, 인간 세계로 떠날지 정글 가족 곁에 남을지 선택해야 해요. 토니 골드윈이 타잔, 미니 드라이버가 제인, 글렌 클로스가 칼라, 브라이언 블레스드가 클레이턴의 목소리를 맡았고, 1999년 6월 18일 미국에서 개봉했어요. 필 콜린스의 'You'll Be in My Heart'로 아카데미 주제가상을 받았어요.",
+   "poster": "assets/movie-tarzan-1999.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 피처 애니메이션",
+   "rating": null,
+   "releaseDate": "1999.06.18",
+   "runtime": "88분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Tarzan",
+   "title": "타잔",
+   "type": "영화",
+   "venue": "",
+   "year": 1999
+  },
+  {
+   "cast": [
+    "멕 라이언",
+    "존 쿠삭",
+    "켈시 그래머",
+    "크리스토퍼 로이드",
+    "행크 아자리아",
+    "버나뎃 피터스",
+    "커스틴 던스트",
+    "앤절라 랜즈버리"
+   ],
+   "date": "1997.11.21",
+   "desc": "기억을 잃은 아냐가 자신이 러시아 황녀 아나스타샤인지 확인하려 파리로 떠나는 뮤지컬 애니메이션이에요.",
+   "director": "돈 블루스, 게리 골드먼",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "anastasia-1997",
+   "long": "돈 블루스와 게리 골드먼이 연출하고 폭스 패밀리 필름스와 폭스 애니메이션 스튜디오가 만든 뮤지컬 판타지 애니메이션이에요. 스티븐 플래허티가 음악을, 린 에런스가 노랫말을 쓰고 데이비드 뉴먼이 스코어를 맡았어요. 로마노프 왕조의 몰락 뒤 기억을 잃은 아냐는 사기꾼 디미트리와 블라디미르와 함께 파리로 향해 자신이 황녀 아나스타샤인지 확인하려 하고, 부활한 라스푸틴이 이를 막으려 해요. 멕 라이언이 아냐, 존 쿠삭이 디미트리, 켈시 그래머가 블라디미르, 크리스토퍼 로이드가 라스푸틴의 목소리를 맡았고 아냐의 노래는 리즈 캘러웨이가 불렀으며, 1997년 11월 21일 미국에서 개봉했어요. 'Journey to the Past'로 아카데미 주제가상 후보에 올랐어요.",
+   "poster": "assets/movie-anastasia-1997.jpg",
+   "price": 0,
+   "producer": "폭스 패밀리 필름스, 폭스 애니메이션 스튜디오",
+   "rating": null,
+   "releaseDate": "1997.11.21",
+   "runtime": "94분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Anastasia",
+   "title": "아나스타샤",
+   "type": "영화",
+   "venue": "",
+   "year": 1997
+  },
+  {
+   "cast": [
+    "밸 킬머",
+    "레이프 파인스",
+    "미셸 파이퍼",
+    "샌드라 불럭",
+    "제프 골드블럼",
+    "대니 글로버",
+    "패트릭 스튜어트",
+    "헬렌 미렌",
+    "스티브 마틴",
+    "마틴 쇼트"
+   ],
+   "date": "1998.12.18",
+   "desc": "이집트 왕자로 자란 모세가 자신의 뿌리를 알고 히브리인들을 이끌고 이집트를 떠나는 뮤지컬 애니메이션이에요.",
+   "director": "브렌다 채프먼, 스티브 히크너, 사이먼 웰스",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "the-prince-of-egypt-1998",
+   "long": "성경 출애굽기를 바탕으로 브렌다 채프먼, 스티브 히크너, 사이먼 웰스가 연출하고 드림웍스 픽처스와 드림웍스 애니메이션이 만든 뮤지컬 드라마 애니메이션이에요. 스티븐 슈워츠가 노래를, 한스 치머가 스코어를 맡았어요. 이집트 왕자로 자란 모세는 자신이 히브리인임을 알고 궁을 떠나고, 불타는 떨기나무의 부름을 받아 형이자 파라오인 람세스에게 맞서 히브리인들을 이집트 밖으로 이끌어요. 밸 킬머가 모세, 레이프 파인스가 람세스, 미셸 파이퍼가 십보라, 샌드라 불럭이 미리암의 목소리를 맡았고, 1998년 12월 18일 미국에서 개봉했어요. 'When You Believe'로 아카데미 주제가상을 받았어요.",
+   "poster": "assets/movie-the-prince-of-egypt-1998.jpg",
+   "price": 0,
+   "producer": "드림웍스 픽처스, 드림웍스 애니메이션",
+   "rating": null,
+   "releaseDate": "1998.12.18",
+   "runtime": "99분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Prince of Egypt",
+   "title": "이집트 왕자",
+   "type": "영화",
+   "venue": "",
+   "year": 1998
+  },
+  {
+   "cast": [
+    "나라 유리아",
+    "도이 히로키",
+    "야마구치 토모코",
+    "나가시마 가즈시게",
+    "아마미 유키",
+    "도코로 조지"
+   ],
+   "date": "2008.12.18",
+   "desc": "물고기 소녀 포뇨가 소년 소스케를 만나 인간이 되고 싶어 하는 애니메이션 영화예요. 미야자키 하야오 감독의 스튜디오 지브리 작품이에요.",
+   "director": "미야자키 하야오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "ponyo-2008",
+   "long": "바다 생활에 싫증을 느낀 물고기 소녀 포뇨는 아빠 몰래 육지로 가출해요. 유리병에 갇힐 뻔한 포뇨는 해변가의 소년 소스케에게 구출되고, 두 사람은 짧지만 즐거운 시간을 보내요. 아빠 후지모토에게 바다로 돌아간 포뇨는 소녀의 모습으로 변해 거대한 파도와 함께 다시 소스케에게 향했어요. 미야자키 하야오가 원작·각본·감독을 맡고 스튜디오 지브리가 제작했어요. 2008년 7월 19일 일본에서 개봉했고 한국에서는 같은 해 12월 18일에 개봉했어요.",
+   "poster": "assets/movie-ponyo-2008.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "2008.12.18",
+   "runtime": "100분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "崖の上のポニョ",
+   "title": "벼랑 위의 포뇨",
+   "type": "영화",
+   "venue": "",
+   "year": 2008
+  },
+  {
+   "cast": [
+    "타카야마 미나미",
+    "토다 케이코"
+   ],
+   "date": "1989.07.29",
+   "desc": "열세 살 마녀 키키가 항구 도시에 정착해 배달 일을 하며 자립해 가는 애니메이션 영화예요. 카도노 에이코의 소설이 원작이에요.",
+   "director": "미야자키 하야오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "kiki-delivery-service-1989",
+   "long": "마녀 견습생 키키는 열세 살이 되자 관습대로 집을 떠나 새로운 도시에서 1년을 보내기로 해요. 검은 고양이 지지와 함께 항구 도시 코리코에 정착한 키키는 빵집 주인 오소노의 도움으로 배달 일을 시작해요. 일과 만남 속에서 키키는 자신감을 잃기도 하지만 조금씩 자기 삶을 꾸려 가요. 카도노 에이코의 동명 소설을 미야자키 하야오가 각본·감독하고 히사이시 조가 음악을 맡았어요. 1989년 7월 29일 일본에서 개봉했고 한국에서는 2007년 11월 22일에 개봉했어요.",
+   "poster": "assets/movie-kiki-delivery-service-1989.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "1989.07.29",
+   "runtime": "102분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "魔女の宅急便",
+   "title": "마녀 배달부 키키",
+   "type": "영화",
+   "venue": "",
+   "year": 1989
+  },
+  {
+   "cast": [
+    "마츠다 요지",
+    "이시다 유리코",
+    "다나카 유코",
+    "고바야시 가오루",
+    "미와 아키히로"
+   ],
+   "date": "1997.07.12",
+   "desc": "저주를 받은 소년 아시타카가 숲의 신들과 인간의 싸움에 휘말리는 애니메이션 영화예요. 미야자키 하야오 감독의 스튜디오 지브리 작품이에요.",
+   "director": "미야자키 하야오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "princess-mononoke-1997",
+   "long": "에미시족 소년 아시타카는 마을을 습격한 재앙신을 막다 오른팔에 저주를 받아요. 저주를 풀 길을 찾아 서쪽으로 떠난 그는 철을 캐는 타타라 마을과 숲의 신들이 맞서는 현장을 만나요. 늑대신에게 키워진 소녀 산은 인간을 적으로 여기며 숲을 지키려 싸워요. 아시타카는 양쪽의 상처를 보며 충돌을 막으려 하지만 누구도 쉽게 물러서지 않아요. 미야자키 하야오가 각본과 감독을 맡고 히사이시 조가 음악을 맡았어요. 1997년 7월 12일 일본에서 개봉했고 한국에서는 2003년 4월 25일 원령공주라는 제목으로 개봉했어요.",
+   "poster": "assets/movie-princess-mononoke-1997.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "1997.07.12",
+   "runtime": "133분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "もののけ姫",
+   "title": "모노노케 히메",
+   "type": "영화",
+   "venue": "",
+   "year": 1997
+  },
+  {
+   "cast": [
+    "타나카 마유미",
+    "요코자와 게이코",
+    "하쓰이 고토에",
+    "데라다 미노리"
+   ],
+   "date": "1986.08.02",
+   "desc": "하늘에서 떨어진 소녀 시타와 소년 파즈가 전설의 공중 도시 라퓨타를 찾아 떠나는 애니메이션 영화예요. 스튜디오 지브리의 첫 번째 작품이에요.",
+   "director": "미야자키 하야오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "castle-in-the-sky-1986",
+   "long": "정부 특무기관에 붙잡혀 비행선에 실려 가던 소녀 시타는 공중해적 도라 일가의 습격을 틈타 탈출하다 하늘에서 떨어져요. 신비한 비행석의 힘으로 천천히 내려온 시타는 광산 소년 파즈에게 발견돼요. 두 사람은 시타의 목걸이와 라퓨타의 비밀을 노리는 무스카와 해적들을 피해 전설의 공중 도시 라퓨타를 찾아 떠나요. 미야자키 하야오가 각본과 감독을 맡고 다카하타 이사오가 제작했어요. 스튜디오 지브리의 첫 작품으로 1986년 8월 2일 일본에서 개봉했고 한국에서는 2004년 4월 30일에 개봉했어요.",
+   "poster": "assets/movie-castle-in-the-sky-1986.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "1986.08.02",
+   "runtime": "124분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "天空の城ラピュタ",
+   "title": "천공의 성 라퓨타",
+   "type": "영화",
+   "venue": "",
+   "year": 1986
+  },
+  {
+   "cast": [
+    "모리야마 슈이치로",
+    "가토 도키코",
+    "오카무라 아케미",
+    "오오츠카 아키오"
+   ],
+   "date": "1992.07.18",
+   "desc": "돼지의 얼굴을 한 비행사 포르코가 아드리아해의 공적을 소탕하는 애니메이션 영화예요. 미야자키 하야오 감독의 스튜디오 지브리 작품이에요.",
+   "director": "미야자키 하야오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "porco-rosso-1992",
+   "long": "제1차 세계대전 당시 공군 조종사로 참전했던 마르코 파곳은 전쟁에 회의를 느끼고 스스로 돼지가 됐어요. 그는 포르코 로소라 불리며 비행정을 조종해 아드리아해 일대의 공적을 소탕하는 현상금 사냥꾼으로 살아가요. 고장난 비행정을 수리하러 밀라노로 향하던 중 미국인 커티스의 공격으로 비행정이 파손되고, 피콜로사의 손녀 피오를 만나요. 공적 연합과 커티스의 내기 대결 끝에 포르코는 승리를 거두고 이탈리아 공군을 유인하러 떠나요. 미야자키 하야오가 각본과 감독을 맡고 히사이시 조가 음악을 맡았어요. 1992년 7월 18일 일본에서 개봉했어요.",
+   "poster": "assets/movie-porco-rosso-1992.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "1992.07.18",
+   "runtime": "94분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "紅の豚",
+   "title": "붉은 돼지",
+   "type": "영화",
+   "venue": "",
+   "year": 1992
+  },
+  {
+   "cast": [
+    "혼나 요코",
+    "다카하시 잇세이",
+    "다치바나 다카시",
+    "무로이 시게루",
+    "쓰유구치 시게루",
+    "고바야시 게이주"
+   ],
+   "date": "1995.07.15",
+   "desc": "책을 좋아하는 중학생 시즈쿠가 바이올린 제작자를 꿈꾸는 세이지와 만나며 성장하는 애니메이션 영화예요. 곤도 요시후미 감독의 유일한 장편이에요.",
+   "director": "곤도 요시후미",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "whisper-of-the-heart-1995",
+   "long": "도쿄에 사는 중학생 시즈쿠는 도서관 책의 대출 카드마다 먼저 읽은 사람으로 적힌 아마사와 세이지라는 이름을 발견해요. 전철을 탄 고양이를 따라가다 골동품 가게 지구옥과 고양이 인형 바론을 만나고, 그곳에서 바이올린 제작자를 꿈꾸는 세이지와 가까워져요. 세이지가 이탈리아 크레모나로 유학을 떠나자 시즈쿠도 바론을 주인공으로 한 소설 쓰기에 몰두하며 자신의 길을 고민해요. 히이라기 아오이의 만화를 원작으로 미야자키 하야오가 각본을 쓰고 곤도 요시후미가 감독했어요. 1995년 7월 15일 일본에서 개봉했어요.",
+   "poster": "assets/movie-whisper-of-the-heart-1995.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "1995.07.15",
+   "runtime": "111분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "耳をすませば",
+   "title": "귀를 기울이면",
+   "type": "영화",
+   "venue": "",
+   "year": 1995
+  },
+  {
+   "cast": [
+    "이마이 미키",
+    "혼나 요코",
+    "야나기바 토시로",
+    "야마시타 요리에",
+    "미노와 유키",
+    "테라다 미치에"
+   ],
+   "date": "1991.07.20",
+   "desc": "27세 회사원 타에코가 시골 여행길에 초등학교 5학년 시절의 자신을 떠올리는 애니메이션 영화예요. 다카하타 이사오 감독의 스튜디오 지브리 작품이에요.",
+   "director": "다카하타 이사오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "only-yesterday-1991",
+   "long": "도쿄에서 태어나 자란 27세 회사원 오카지마 타에코는 농촌에 대한 동경을 품고 여름 휴가를 내 야마가타현의 시골로 여행을 떠나요. 기차를 타고 가는 동안 초등학교 5학년 시절의 기억들이 방울방울 떠오르고, 시골에서 만난 청년 토시오에게 자신의 옛 추억을 이야기하며 지금의 삶을 돌아봐요. 오카모토 호타루와 도네 유코의 만화를 원작으로 다카하타 이사오가 각본과 감독을 맡고 호시 카츠가 음악을 맡았어요. 스튜디오 지브리 제작으로 1991년 7월 20일 일본에서 개봉했고, 한국에서는 2006년 6월 8일에 개봉했어요.",
+   "poster": "assets/movie-only-yesterday-1991.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "1991.07.20",
+   "runtime": "119분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "おもひでぽろぽろ",
+   "title": "추억은 방울방울",
+   "type": "영화",
+   "venue": "",
+   "year": 1991
+  },
+  {
+   "cast": [
+    "이케와키 치즈루",
+    "하카마다 요시히코",
+    "와타나베 테츠",
+    "사이토 요스케",
+    "탄바 테츠로",
+    "야마다 타카유키",
+    "마에다 아키"
+   ],
+   "date": "2002.07.20",
+   "desc": "고양이 왕자를 구한 여고생 하루가 고양이 왕국으로 초대받는 애니메이션 영화예요. 귀를 기울이면의 스핀오프 작품이에요.",
+   "director": "모리타 히로유키",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "the-cat-returns-2002",
+   "long": "여고생 요시오카 하루는 하굣길에 트럭에 치일 뻔한 고양이를 구해줘요. 그 고양이가 고양이 왕국의 룬 왕자였던 탓에 하루는 답례로 왕국에 초대받고, 왕비로 삼겠다는 고양이 왕의 제안을 얼떨결에 받아들인 것으로 오해받아요. 고양이 사무소의 바론 남작과 무타의 도움을 받아 왕국을 탈출하려는 하루의 모험이 펼쳐져요. 히이라기 아오이의 만화를 원작으로 요시다 레이코가 각본을 쓰고 모리타 히로유키가 감독했으며 노미 유지가 음악을 맡았어요. 스튜디오 지브리 제작으로 2002년 7월 20일 일본에서 개봉했고, 한국에서는 2003년 8월 8일에 개봉했어요.",
+   "poster": "assets/movie-the-cat-returns-2002.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "2002.07.20",
+   "runtime": "75분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "猫の恩返し",
+   "title": "고양이의 보은",
+   "type": "영화",
+   "venue": "",
+   "year": 2002
+  },
+  {
+   "cast": [
+    "신초우 코콘데이",
+    "노노무라 마코토",
+    "이시다 유리코",
+    "미키 노리헤이",
+    "이즈미야 시게루",
+    "카츠라 베이초우"
+   ],
+   "date": "1994.07.16",
+   "desc": "개발로 숲을 잃어가는 너구리들이 요술을 부려 인간에 대항하는 애니메이션 영화예요. 다카하타 이사오 감독의 스튜디오 지브리 작품이에요.",
+   "director": "다카하타 이사오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "pom-poko-1994",
+   "long": "개발이 진행되는 다마 신도시 주변에 사는 너구리들이 요술을 부려 인간에 대항한다는 이야기예요. 스튜디오 지브리 극장용 애니메이션으로 처음 CG기술을 사용한 작품으로 소개돼요. 원작과 감독, 각본은 다카하타 이사오가 맡고 신초우 코콘데이, 노노무라 마코토, 이시다 유리코 등이 목소리로 출연했어요. 스튜디오 지브리 제작으로 1994년 7월 16일 일본에서 개봉했고, 한국에서는 2005년 4월 28일에 개봉했어요.",
+   "poster": "assets/movie-pom-poko-1994.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "1994.07.16",
+   "runtime": "119분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "平成狸合戦ぽんぽこ",
+   "title": "폼포코 너구리 대작전",
+   "type": "영화",
+   "venue": "",
+   "year": 1994
+  },
+  {
+   "cast": [
+    "마수오카 토루",
+    "아사오카 유키지",
+    "이소바타 하야토",
+    "우노 나오미",
+    "아라키 마사코",
+    "야나기야 코산지",
+    "미야코 쵸쵸"
+   ],
+   "date": "1999.07.17",
+   "desc": "야마다 가족의 일상을 짧은 에피소드들로 그린 애니메이션 영화예요. 다카하타 이사오 감독의 스튜디오 지브리 작품이에요.",
+   "director": "다카하타 이사오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "my-neighbors-the-yamadas-1999",
+   "long": "아버지 타카시와 어머니 마츠코, 할머니 시게, 아들 노보루와 딸 노노코, 강아지 포치로 이뤄진 야마다 가족의 일상을 짧은 에피소드들로 그린 작품이에요. 이시이 히사이치의 네컷 만화 노노짱을 원작으로 다카하타 이사오가 각본과 감독을 맡고 야노 아키코가 음악을 맡았어요. 수채화 같은 만화풍 그림체가 특징이며 스튜디오 지브리에서 셀화를 쓰지 않는 디지털 제작이 시작된 작품이에요. 스튜디오 지브리 제작으로 1999년 7월 17일 일본에서 개봉했고, 한국에서는 2006년 6월 8일에 개봉했어요.",
+   "poster": "assets/movie-my-neighbors-the-yamadas-1999.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "1999.07.17",
+   "runtime": "104분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "ホーホケキョとなりの山田くん",
+   "title": "이웃집 야마다군",
+   "type": "영화",
+   "venue": "",
+   "year": 1999
+  },
+  {
+   "cast": [
+    "스가와라 분타",
+    "오카다 준이치",
+    "테시마 아오이",
+    "다나카 유코",
+    "후부키 준",
+    "카가와 테루유키"
+   ],
+   "date": "2006.07.29",
+   "desc": "균형이 무너지는 어스시 세계에서 대현자 게드와 왕자 아렌이 그 원인을 찾아 나서는 애니메이션 영화예요. 미야자키 고로 감독의 첫 감독 작품이자 스튜디오 지브리 작품이에요.",
+   "director": "미야자키 고로",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "tales-from-earthsea-2006",
+   "long": "어슐러 K. 르 귄의 어스시 시리즈와 미야자키 하야오의 슈나의 여행을 바탕으로 한 작품이에요. 세계의 균형이 무너지는 가운데 대현자 게드는 그 원인을 찾으려 하고, 아버지를 죽이고 성을 떠난 왕자 아렌과 만나 함께 여행해요. 미야자키 고로가 감독과 각본을 맡고 스가와라 분타, 오카다 준이치, 테시마 아오이, 다나카 유코 등이 목소리로 출연했어요. 스튜디오 지브리 제작으로 2006년 7월 29일 일본에서 개봉했고, 한국에서는 2006년 8월 10일에 개봉했어요.",
+   "poster": "assets/movie-tales-from-earthsea-2006.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "2006.07.29",
+   "runtime": "115분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "ゲド戦記",
+   "title": "게드전기: 어스시의 전설",
+   "type": "영화",
+   "venue": "",
+   "year": 2006
+  },
+  {
+   "cast": [
+    "시다 미라이",
+    "카미키 류노스케",
+    "오타케 시노부",
+    "타케시타 케이코",
+    "후지와라 타츠야",
+    "미우라 토모카즈",
+    "키키 키린"
+   ],
+   "date": "2010.07.17",
+   "desc": "사람의 집 마루 밑에 사는 소인족 소녀 아리에티와 인간 소년 쇼의 만남을 그린 애니메이션 영화예요. 요네바야시 히로마사 감독의 스튜디오 지브리 작품이에요.",
+   "director": "요네바야시 히로마사",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체관람가",
+   "id": "arrietty-2010",
+   "long": "멸종 위기에 처한 소인족 아리에티 가족은 사람이 사는 집의 마루 밑에서 사람들의 음식을 몰래 빌려가며 생활해요. 어느 날 집에 머물게 된 소년 쇼에게 아리에티의 존재가 알려지면서 두 사람의 만남이 시작돼요. 메리 노튼의 소설을 원작으로 미야자키 하야오가 기획과 각본에 참여하고 요네바야시 히로마사가 감독을 맡았어요. 시다 미라이, 카미키 류노스케, 오타케 시노부, 키키 키린 등이 목소리로 출연했고 스튜디오 지브리 제작으로 2010년 7월 17일 일본에서, 같은 해 9월 9일 한국에서 개봉했어요.",
+   "poster": "assets/movie-arrietty-2010.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "2010.07.17",
+   "runtime": "94분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "借りぐらしのアリエッティ",
+   "title": "마루 밑 아리에티",
+   "type": "영화",
+   "venue": "",
+   "year": 2010
+  },
+  {
+   "cast": [
+    "나가사와 마사미",
+    "오카다 준이치",
+    "다케시타 게이코",
+    "히이라기 루미",
+    "이시다 유리코",
+    "후부키 준"
+   ],
+   "date": "2011.07.16",
+   "desc": "1963년 요코하마를 배경으로 하숙집을 운영하는 소녀 우미와 소년 슌의 만남을 그린 애니메이션 영화예요. 미야자키 고로 감독의 스튜디오 지브리 작품이에요.",
+   "director": "미야자키 고로",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "12세 이상 관람가",
+   "id": "from-up-on-poppy-hill-2011",
+   "long": "항구가 보이는 언덕에서 코쿠리코 하숙집을 운영하는 열여섯 소녀 우미는 바다에서 돌아가신 아버지를 생각하며 매일 아침 안전한 항해를 기원하는 깃발을 올려요. 동아리 건물 철거를 둘러싼 소동을 계기로 소년 슌과 가까워지면서 두 사람의 이야기가 시작돼요. 미야자키 고로가 감독을 맡고 미야자키 하야오가 기획과 각본에 참여했어요. 나가사와 마사미, 오카다 준이치, 다케시타 게이코 등이 목소리로 출연했고 스튜디오 지브리 제작으로 2011년 7월 16일 일본에서, 같은 해 9월 29일 한국에서 개봉했어요.",
+   "poster": "assets/movie-from-up-on-poppy-hill-2011.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "2011.07.16",
+   "runtime": "91분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "コクリコ坂から",
+   "title": "코쿠리코 언덕에서",
+   "type": "영화",
+   "venue": "",
+   "year": 2011
+  },
+  {
+   "cast": [
+    "안노 히데아키",
+    "타키모토 미오리",
+    "니시지마 히데토시",
+    "니시무라 마사히코",
+    "카자마 모리오",
+    "타케시타 케이코",
+    "시다 미라이",
+    "쿠니무라 준",
+    "오타케 시노부",
+    "노무라 만사이"
+   ],
+   "date": "2013.07.20",
+   "desc": "항공기 설계자 호리코시 지로의 삶을 바탕으로 아름다운 비행기를 만들고 싶었던 한 기술자의 꿈과 사랑을 그린 애니메이션 영화예요. 미야자키 하야오 감독의 스튜디오 지브리 작품이에요.",
+   "director": "미야자키 하야오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-wind-rises-2013",
+   "long": "비행기 설계를 꿈꾸는 청년 지로는 이탈리아의 항공기 설계자 카프로니를 동경하며 엔지니어의 길을 걸어요. 지진 속에서 만난 나오코와의 사랑과 시대의 소용돌이 속에서 자신의 꿈을 향해 나아가는 이야기가 펼쳐져요. 미야자키 하야오가 원작 만화를 바탕으로 각본과 감독을 맡았어요. 안노 히데아키, 타키모토 미오리, 니시지마 히데토시 등이 목소리로 출연했고 스튜디오 지브리 제작으로 2013년 7월 20일 일본에서, 같은 해 9월 5일 한국에서 개봉했어요.",
+   "poster": "assets/movie-the-wind-rises-2013.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "2013.07.20",
+   "runtime": "126분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "風立ちぬ",
+   "title": "바람이 분다",
+   "type": "영화",
+   "venue": "",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "타카츠키 사라",
+    "아리무라 카스미",
+    "마츠시마 나나코",
+    "테라지마 스스무",
+    "네기시 토시에",
+    "모리야마 료코",
+    "요시유키 카즈코",
+    "쿠로키 히토미"
+   ],
+   "date": "2014.07.19",
+   "desc": "마음의 문을 닫고 사는 소녀 안나가 바닷가 마을에서 비밀스러운 금발 소녀 마니와 만나며 겪는 이야기를 그린 애니메이션 영화예요. 요네바야시 히로마사 감독의 스튜디오 지브리 작품이에요.",
+   "director": "요네바야시 히로마사",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체 관람가",
+   "id": "when-marnie-was-there-2014",
+   "long": "열두 살 안나는 요양차 찾아간 바닷가 마을에서 낡은 저택에 사는 소녀 마니와 친구가 돼요. 여름이 깊어질수록 두 소녀의 비밀과 안나의 상처가 조금씩 드러나요. 영국 아동문학 When Marnie Was There를 원작으로 요네바야시 히로마사가 감독을 맡았어요. 타카츠키 사라, 아리무라 카스미, 마츠시마 나나코 등이 목소리로 출연했고 스튜디오 지브리 제작으로 2014년 7월 19일 일본에서, 2015년 3월 19일 한국에서 개봉했어요.",
+   "poster": "assets/movie-when-marnie-was-there-2014.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "2014.07.19",
+   "runtime": "103분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "思い出のマーニー",
+   "title": "추억의 마니",
+   "type": "영화",
+   "venue": "",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "아사쿠라 아키",
+    "코라 켄고",
+    "치이 타케오",
+    "미야모토 노부코",
+    "다카하타 아츠코",
+    "타바타 토모코",
+    "카미카와 타카야",
+    "나카다이 타츠야"
+   ],
+   "date": "2013.11.23",
+   "desc": "대나무 속에서 발견된 소녀 가구야 공주가 귀족과 황제의 청혼을 받으면서도 첫사랑을 잊지 못하는 이야기를 그린 애니메이션 영화예요. 다카하타 이사오 감독의 스튜디오 지브리 작품이에요.",
+   "director": "다카하타 이사오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체 관람가",
+   "id": "the-tale-of-the-princess-kaguya-2013",
+   "long": "빛나는 대나무에서 태어난 아기는 순식간에 자라 가구야 공주가 되고, 다섯 귀족과 황제까지 청혼자로 나서요. 산과 들에서 뛰놀던 시절을 그리워하던 공주는 결국 달로 돌아갈 운명과 마주해요. 일본 고전 다케토리 이야기를 원작으로 다카하타 이사오가 원안·각본·감독을 맡았어요. 아사쿠라 아키, 코라 켄고, 치이 타케오, 미야모토 노부코 등이 목소리로 출연했고 스튜디오 지브리 제작으로 2013년 11월 23일 일본에서, 2014년 6월 4일 한국에서 개봉했어요.",
+   "poster": "assets/movie-the-tale-of-the-princess-kaguya-2013.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "2013.11.23",
+   "runtime": "137분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "かぐや姫の物語",
+   "title": "가구야 공주 이야기",
+   "type": "영화",
+   "venue": "",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "시마모토 스미",
+    "나야 고로",
+    "마츠다 요지",
+    "사카키바라 요시코",
+    "카유미 이에마사"
+   ],
+   "date": "1984.03.11",
+   "desc": "오염된 세계에서 바람계곡의 공주 나우시카가 거대한 곤충과 숲, 전쟁을 벌이는 인간들 사이에서 공존의 길을 찾는 애니메이션 영화예요. 미야자키 하야오 감독의 동명 만화를 원작으로 했어요.",
+   "director": "미야자키 하야오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "nausicaa-1984",
+   "long": "산업문명이 무너진 뒤 독성 포자를 뿜는 부해가 퍼진 세계에서, 바람계곡의 나우시카는 오무와 숲의 비밀을 이해하려 해요. 토르메키아의 침공으로 전쟁에 휘말린 나우시카는 인간과 자연이 함께 살 길을 찾아 나서요. 시마모토 스미, 나야 고로, 마츠다 요지, 사카키바라 요시코 등이 목소리로 출연했고 히사이시 조가 음악을 맡았어요. 스튜디오 지브리 설립 전에 만들어졌지만 지브리의 시작으로 여겨지며 1984년 3월 11일 일본에서 개봉했어요.",
+   "poster": "assets/movie-nausicaa-1984.jpg",
+   "price": 0,
+   "producer": "탑크래프트",
+   "rating": null,
+   "releaseDate": "1984.03.11",
+   "runtime": "117분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "風の谷のナウシカ",
+   "title": "바람계곡의 나우시카",
+   "type": "영화",
+   "venue": "",
+   "year": 1984
+  },
+  {
+   "cast": [
+    "히이라기 루미",
+    "이리노 미유",
+    "나츠키 마리",
+    "나이토 다케시",
+    "사와구치 야스코",
+    "카미키 류노스케",
+    "스가와라 분타"
+   ],
+   "date": "2001.07.20",
+   "desc": "신들의 세계에 들어간 소녀 치히로가 이름을 빼앗긴 채 온천장에서 일하며 부모를 구하려 애쓰는 애니메이션 영화예요. 미야자키 하야오 감독의 스튜디오 지브리 작품이에요.",
+   "director": "미야자키 하야오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "전체 관람가",
+   "id": "spirited-away-2001",
+   "long": "이사하던 길에 낯선 터널을 지난 치히로는 부모가 돼지로 변하고 자신은 신들의 온천장에 갇히는 일을 겪어요. 유바바에게 이름을 빼앗겨 센이 된 치히로는 하쿠의 도움으로 온천장에서 일하며 원래 세계로 돌아갈 방법을 찾아요. 히이라기 루미, 이리노 미유, 나츠키 마리 등이 목소리로 출연했고 히사이시 조가 음악을 맡았어요. 스튜디오 지브리 제작으로 2001년 7월 20일 일본에서, 2002년 6월 28일 한국에서 개봉했어요.",
+   "poster": "assets/movie-spirited-away-2001.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "2001.07.20",
+   "runtime": "124분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "千と千尋の神隠し",
+   "title": "센과 치히로의 행방불명",
+   "type": "영화",
+   "venue": "",
+   "year": 2001
+  },
+  {
+   "cast": [
+    "타츠미 츠토무",
+    "시라이시 아야노",
+    "시노하라 요시코",
+    "야마구치 아케미"
+   ],
+   "date": "1988.04.16",
+   "desc": "전쟁 말기 고베에서 어머니를 잃은 오누이 세이타와 세츠코가 살아남으려 애쓰는 애니메이션 영화예요. 다카하타 이사오 감독의 스튜디오 지브리 작품이에요.",
+   "director": "다카하타 이사오",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "grave-of-the-fireflies-1988",
+   "long": "1945년 고베 대공습으로 어머니를 잃은 14세 세이타와 4세 세츠코는 친척 집을 나와 방공호에서 둘만의 생활을 시작해요. 반딧불이 빛 아래에서 잠시 행복을 느끼지만 식량은 점점 바닥나고 전쟁의 그림자는 깊어져요. 타츠미 츠토무, 시라이시 아야노, 시노하라 요시코, 야마구치 아케미가 목소리로 출연했어요. 노사카 아키유키의 자전적 소설을 원작으로 스튜디오 지브리가 제작했고, 1988년 4월 16일 일본에서 이웃집 토토로와 동시 개봉했어요.",
+   "poster": "assets/movie-grave-of-the-fireflies-1988.jpg",
+   "price": 0,
+   "producer": "스튜디오 지브리",
+   "rating": null,
+   "releaseDate": "1988.04.16",
+   "runtime": "89분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "火垂るの墓",
+   "title": "반딧불이의 묘",
+   "type": "영화",
+   "venue": "",
+   "year": 1988
+  },
+  {
+   "cast": [
+    "이리노 미유",
+    "하나자와 카나"
+   ],
+   "date": "2013.05.31",
+   "desc": "비 오는 아침 정원에서 만나는 구두 디자이너 지망생 타카오와 수수께끼의 여성 유키노의 이야기를 그린 애니메이션 영화예요. 신카이 마코토 감독의 46분 중편이에요.",
+   "director": "신카이 마코토",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "garden-of-words-2013",
+   "long": "구두 디자이너를 꿈꾸는 15세 타카오는 비 오는 날이면 학교를 빼먹고 신주쿠교엔 정원에서 스케치를 해요. 그곳에서 맥주와 초콜릿을 즐기는 27세 여성 유키노를 만나 비 오는 날마다 만남을 이어 가요. 이리노 미유와 하나자와 카나가 목소리로 출연했고 카시와 다이스케가 음악을 맡았어요. 코믹스 웨이브 필름 제작으로 2013년 5월 31일 일본에서, 같은 해 8월 14일 한국에서 개봉했어요.",
+   "poster": "assets/movie-garden-of-words-2013.jpg",
+   "price": 0,
+   "producer": "코믹스 웨이브 필름",
+   "rating": null,
+   "releaseDate": "2013.05.31",
+   "runtime": "46분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "言の葉の庭",
+   "title": "언어의 정원",
+   "type": "영화",
+   "venue": "",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "스콧 와인거",
+    "로빈 윌리엄스",
+    "린다 라킨",
+    "조나단 프리먼",
+    "프랭크 웰커",
+    "길버트 갓프리드",
+    "더글라스 실"
+   ],
+   "date": "1992.11.25",
+   "desc": "요술 램프의 지니를 얻은 거리의 청년 알라딘이 자스민 공주의 마음을 얻으려 왕자로 변신하는 디즈니 애니메이션 영화예요. 론 클레먼츠와 존 머스커가 감독했어요.",
+   "director": "론 클레먼츠·존 머스커",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "aladdin-1992",
+   "long": "아그라바의 거리의 청년 알라딘은 동굴에서 요술 램프를 찾아 지니의 도움으로 왕자 알리로 변신해 자스민 공주에게 다가가요. 한편 악한 재상 자파는 램프를 빼앗아 술탄의 자리를 노려요. 스콧 와인거, 로빈 윌리엄스, 린다 라킨, 조나단 프리먼 등이 목소리로 출연했어요. 앨런 멩컨이 음악을 맡았고 'A Whole New World'가 아카데미 주제가상을 받았어요. 월트 디즈니 애니메이션 스튜디오 제작으로 1992년 11월 25일 미국에서, 1993년 7월 3일 한국에서 개봉했어요.",
+   "poster": "assets/movie-aladdin-1992.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 애니메이션 스튜디오",
+   "rating": null,
+   "releaseDate": "1992.11.25",
+   "runtime": "90분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Aladdin",
+   "title": "알라딘",
+   "type": "영화",
+   "venue": "",
+   "year": 1992
+  },
+  {
+   "cast": [
+    "매슈 브로더릭",
+    "제임스 얼 존스",
+    "제러미 아이언스",
+    "조너선 테일러 토머스",
+    "모이라 켈리",
+    "네이선 레인",
+    "어니 사벨라",
+    "로버트 기욤"
+   ],
+   "date": "1994.06.24",
+   "desc": "아버지 무파사를 잃고 왕국을 떠난 사자 왕자 심바가 성장해 돌아오는 디즈니 애니메이션 영화예요. 로저 알러스와 롭 민코프가 감독했어요.",
+   "director": "로저 알러스·롭 민코프",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "lion-king-1994",
+   "long": "프라이드 랜드의 왕자 심바는 삼촌 스카의 음모로 아버지 무파사를 잃고 왕국을 떠나 티몬과 품바와 함께 자라요. 어른이 된 심바는 날라와 재회하고, 자신의 자리를 되찾기 위해 고향으로 돌아가요. 매슈 브로더릭, 제임스 얼 존스, 제러미 아이언스 등이 목소리로 출연했어요. 엘튼 존과 팀 라이스의 노래, 한스 치머의 음악이 아카데미상을 받았어요. 월트 디즈니 애니메이션 스튜디오 제작으로 1994년 6월 24일 미국에서, 같은 해 7월 2일 한국에서 개봉했어요.",
+   "poster": "assets/movie-lion-king-1994.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 애니메이션 스튜디오",
+   "rating": null,
+   "releaseDate": "1994.06.24",
+   "runtime": "88분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Lion King",
+   "title": "라이온 킹",
+   "type": "영화",
+   "venue": "",
+   "year": 1994
+  },
+  {
+   "cast": [
+    "애드리애나 케이슬로티",
+    "루실 라 베른",
+    "해리 스톡웰",
+    "로이 애트웰",
+    "핀토 콜빅",
+    "오티스 할런",
+    "스코티 매트로",
+    "빌리 길버트",
+    "에디 콜린스"
+   ],
+   "date": "1937.12.21",
+   "desc": "왕비의 질투를 피해 일곱 난쟁이의 오두막에 숨은 백설공주의 이야기예요. 디즈니의 첫 장편 애니메이션 영화예요.",
+   "director": "데이비드 핸드",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "snow-white-1937",
+   "long": "백설공주는 거울이 자신을 가장 아름다운 사람으로 꼽자 질투에 사로잡힌 왕비를 피해 숲으로 도망쳐요. 일곱 난쟁이와 함께 살게 되지만, 노파로 변장한 왕비가 건넨 독사과를 먹고 깊은 잠에 빠져요. 그림 형제의 동화를 바탕으로 데이비드 핸드가 총감독을 맡았어요. 애드리애나 케이슬로티, 루실 라 베른, 해리 스톡웰 등이 목소리로 출연했어요. 월트 디즈니 프로덕션스 제작으로 1937년 12월 21일 미국에서 처음 공개됐어요.",
+   "poster": "assets/movie-snow-white-1937.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1937.12.21",
+   "runtime": "83분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Snow White and the Seven Dwarfs",
+   "title": "백설공주와 일곱 난쟁이",
+   "type": "영화",
+   "venue": "",
+   "year": 1937
+  },
+  {
+   "cast": [
+    "디키 존스",
+    "클리프 에드워즈",
+    "크리스천 럽",
+    "이블린 베너블",
+    "월터 캐틀릿",
+    "찰스 주델스",
+    "프랭키 대로"
+   ],
+   "date": "1940.02.07",
+   "desc": "나무 인형 피노키오가 진짜 소년이 되기 위해 겪는 모험을 그린 디즈니 애니메이션 영화예요. 거짓말을 하면 코가 길어지는 장면으로 유명해요.",
+   "director": "벤 샤프스틴·해밀턴 러스크",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "pinocchio-1940",
+   "long": "목수 제페토가 만든 나무 인형 피노키오는 푸른 요정의 마법으로 생명을 얻고, 양심 지미니 크리켓과 함께 학교로 향하지만 유혹에 빠져 여러 위기를 겪어요. 거짓말을 할 때마다 코가 길어지는 피노키오는 제페토를 구하기 위해 고래 뱃속까지 들어가요. 카를로 콜로디의 동화를 바탕으로 벤 샤프스틴과 해밀턴 러스크가 총감독을 맡았어요. 디키 존스, 클리프 에드워즈, 크리스천 럽 등이 목소리로 출연했어요. 월트 디즈니 프로덕션스 제작으로 1940년 2월 7일 미국에서 처음 공개됐어요.",
+   "poster": "assets/movie-pinocchio-1940.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1940.02.07",
+   "runtime": "88분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Pinocchio",
+   "title": "피노키오",
+   "type": "영화",
+   "venue": "",
+   "year": 1940
+  },
+  {
+   "cast": [
+    "에드워드 브로피",
+    "허먼 빙",
+    "마거릿 라이트",
+    "스털링 홀로웨이",
+    "버나 펠턴",
+    "클리프 에드워즈"
+   ],
+   "date": "1941.10.23",
+   "desc": "큰 귀 때문에 놀림받던 아기 코끼리 덤보가 하늘을 나는 서커스 스타가 되는 디즈니 애니메이션 영화예요. 64분으로 디즈니 장편 중 짧은 편에 속해요.",
+   "director": "벤 샤프스틴",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "dumbo-1941",
+   "long": "서커스 코끼리 점보 부인의 아기 덤보는 지나치게 큰 귀 때문에 놀림을 받고, 어머니와도 떨어져 지내요. 생쥐 티모시의 도움으로 덤보는 큰 귀를 날개처럼 써서 하늘을 날 수 있다는 걸 알게 돼요. 헬렌 애버슨과 해럴드 펄의 이야기를 바탕으로 벤 샤프스틴이 총감독을 맡았어요. 에드워드 브로피, 허먼 빙, 스털링 홀로웨이, 버나 펠턴 등이 목소리로 출연했어요. 월트 디즈니 프로덕션스 제작으로 1941년 10월 23일 미국 뉴욕에서 처음 공개됐어요.",
+   "poster": "assets/movie-dumbo-1941.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1941.10.23",
+   "runtime": "64분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Dumbo",
+   "title": "덤보",
+   "type": "영화",
+   "venue": "",
+   "year": 1941
+  },
+  {
+   "cast": [
+    "도니 더너건",
+    "폴라 윈슬로",
+    "피터 벤",
+    "스탠 알렉산더",
+    "윌 라이트",
+    "캐미 킹",
+    "프레드 실즈"
+   ],
+   "date": "1942.08.13",
+   "desc": "아기 사슴 밤비가 숲속 친구들과 함께 자라며 이별과 성장을 겪는 디즈니 애니메이션 영화예요. 펠릭스 잘텐의 소설을 바탕으로 했어요.",
+   "director": "데이비드 핸드",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "bambi-1942",
+   "long": "숲의 왕자로 태어난 아기 사슴 밤비는 토끼 쿵쿵이와 스컹크 꽃과 어울리며 숲의 사계절을 배워 가요. 사냥꾼의 총에 어머니를 잃은 밤비는 아버지인 숲의 대왕의 곁에서 어른 사슴으로 성장해요. 펠릭스 잘텐의 소설을 바탕으로 데이비드 핸드가 총감독을 맡았어요. 도니 더너건, 폴라 윈슬로, 피터 벤, 스탠 알렉산더 등이 목소리로 출연했어요. 월트 디즈니 프로덕션스 제작으로 1942년 8월 13일 미국에서 공개됐어요.",
+   "poster": "assets/movie-bambi-1942.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1942.08.13",
+   "runtime": "70분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Bambi",
+   "title": "밤비",
+   "type": "영화",
+   "venue": "",
+   "year": 1942
+  },
+  {
+   "cast": [
+    "레오폴드 스토코프스키",
+    "딤스 테일러",
+    "월트 디즈니"
+   ],
+   "date": "1940.11.13",
+   "desc": "클래식 음악 여덟 곡에 맞춘 애니메이션 단편들을 모은 디즈니 장편 영화예요. 마법사 제자가 된 미키마우스의 장면으로 유명해요.",
+   "director": "새뮤얼 암스트롱, 제임스 앨가, 빌 로버츠 외",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "fantasia-1940",
+   "long": "지휘자 레오폴드 스토코프스키와 필라델피아 오케스트라의 연주에 맞춰 여덟 편의 애니메이션 단편이 이어져요. 바흐의 토카타와 푸가부터 스트라빈스키의 봄의 제전, 뒤카스의 마법사의 제자까지 음악마다 다른 세계가 펼쳐져요. 조 그랜트와 딕 휴머가 이야기 방향을 맡고 새뮤얼 암스트롱, 제임스 앨가, 빌 로버츠 등 여러 감독이 각 단편을 연출했어요. 음악 평론가 딤스 테일러가 진행을 맡고 월트 디즈니가 미키마우스의 목소리를 냈어요. 월트 디즈니 프로덕션스 제작으로 1940년 11월 13일 미국 뉴욕에서 처음 공개됐어요.",
+   "poster": "assets/movie-fantasia-1940.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1940.11.13",
+   "runtime": "126분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Fantasia",
+   "title": "환타지아",
+   "type": "영화",
+   "venue": "",
+   "year": 1940
+  },
+  {
+   "cast": [
+    "클라렌스 내시",
+    "핀토 콜비그",
+    "호세 올리베이라",
+    "프레드 실즈",
+    "월트 디즈니"
+   ],
+   "date": "1942.08.24",
+   "desc": "도널드 덕과 구피가 남아메리카를 여행하는 네 편의 단편을 모은 디즈니 애니메이션 영화예요. 브라질 앵무새 호제 카리오카가 처음 등장해요.",
+   "director": "노먼 퍼거슨",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "saludos-amigos-1942",
+   "long": "도널드 덕은 티티카카 호수와 브라질 리우를 여행하고, 구피는 아르헨티나의 가우초가 되는 법을 배워요. 작은 비행기 페드로의 안데스 산맥 횡단 모험까지 네 편의 단편이 실사 여행 장면과 이어져요. 노먼 퍼거슨이 총감독을 맡고 윌프레드 잭슨, 잭 키니, 해밀턴 러스크, 빌 로버츠가 각 단편을 연출했어요. 클라렌스 내시가 도널드 덕, 핀토 콜비그가 구피, 호세 올리베이라가 호제 카리오카의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1942년 8월 24일 브라질 리우데자네이루에서 처음 공개됐어요.",
+   "poster": "assets/movie-saludos-amigos-1942.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1942.08.24",
+   "runtime": "42분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Saludos Amigos",
+   "title": "살루도스 아미고스",
+   "type": "영화",
+   "venue": "",
+   "year": 1942
+  },
+  {
+   "cast": [
+    "일린 우즈",
+    "엘리너 오들리",
+    "버나 펠턴",
+    "로다 윌리엄스",
+    "루실 블리스",
+    "윌리엄 핍스"
+   ],
+   "date": "1950.02.15",
+   "desc": "계모와 언니들에게 구박받던 신데렐라가 요정 대모의 마법으로 무도회에 가는 디즈니 애니메이션 영화예요. 샤를 페로의 동화를 원작으로 해요.",
+   "director": "윌프레드 잭슨, 해밀턴 러스크, 클라이드 제로니미",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "cinderella-1950",
+   "long": "신데렐라는 계모와 두 언니의 구박 속에서도 꿈을 잃지 않고 살아가요. 왕궁 무도회 날, 요정 대모의 마법으로 드레스를 입고 무도회에 간 신데렐라는 왕자와 춤을 추지만 자정이 되자 유리 구두 한 짝만 남기고 돌아와요. 윌프레드 잭슨과 해밀턴 러스크와 클라이드 제로니미가 감독을 맡았어요. 일린 우즈가 신데렐라, 엘리너 오들리가 계모, 버나 펠턴이 요정 대모의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1950년 2월 15일 미국 보스턴에서 처음 공개됐어요.",
+   "poster": "assets/movie-cinderella-1950.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1950.02.15",
+   "runtime": "74분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Cinderella",
+   "title": "신데렐라",
+   "type": "영화",
+   "venue": "",
+   "year": 1950
+  },
+  {
+   "cast": [
+    "캐서린 보몬트",
+    "에드 윈",
+    "리처드 헤이든",
+    "스털링 홀러웨이",
+    "제리 콜로나",
+    "버나 펠턴"
+   ],
+   "date": "1951.07.26",
+   "desc": "토끼굴에 빠진 앨리스가 이상한 나라에서 모자 장수와 체셔 고양이, 하트 여왕을 만나는 디즈니 애니메이션 영화예요. 루이스 캐럴의 소설을 원작으로 해요.",
+   "director": "클라이드 제로니미, 윌프레드 잭슨, 해밀턴 러스크",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "alice-in-wonderland-1951",
+   "long": "언니와 함께 책을 읽던 앨리스는 시계를 든 흰 토끼를 쫓다가 토끼굴에 빠져 이상한 나라에 도착해요. 몸이 커졌다 작아졌다 하는 앨리스는 모자 장수의 다과회와 체셔 고양이, 하트 여왕의 크로케 경기를 차례로 겪어요. 클라이드 제로니미와 윌프레드 잭슨과 해밀턴 러스크가 감독을 맡았어요. 캐서린 보몬트가 앨리스, 에드 윈이 모자 장수, 스털링 홀러웨이가 체셔 고양이의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1951년 7월 26일 영국 런던에서 처음 공개됐어요.",
+   "poster": "assets/movie-alice-in-wonderland-1951.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1951.07.26",
+   "runtime": "75분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Alice in Wonderland",
+   "title": "이상한 나라의 앨리스",
+   "type": "영화",
+   "venue": "",
+   "year": 1951
+  },
+  {
+   "cast": [
+    "바비 드리스콜",
+    "캐서린 보몬트",
+    "한스 콘리드",
+    "빌 톰프슨",
+    "헤더 에인절",
+    "폴 콜린스",
+    "토미 러스크"
+   ],
+   "date": "1953.02.05",
+   "desc": "어른이 되지 않는 소년 피터 팬이 웬디와 동생들을 네버랜드로 데려가 후크 선장과 맞서는 디즈니 애니메이션 영화예요. 제임스 배리의 희곡을 원작으로 해요.",
+   "director": "해밀턴 러스크, 클라이드 제로니미, 윌프레드 잭슨",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "peter-pan-1953",
+   "long": "웬디와 존과 마이클은 그림자를 찾으러 온 피터 팬을 만나 요정 가루를 뿌리고 네버랜드로 날아가요. 그곳에서 잃어버린 아이들과 인어와 인디언을 만나고, 피터 팬을 쫓는 후크 선장 일당과 맞서 싸워요. 해밀턴 러스크와 클라이드 제로니미와 윌프레드 잭슨이 감독을 맡았어요. 바비 드리스콜이 피터 팬, 캐서린 보몬트가 웬디, 한스 콘리드가 후크 선장의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1953년 2월 5일 개봉했어요.",
+   "poster": "assets/movie-peter-pan-1953.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1953.02.05",
+   "runtime": "77분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Peter Pan",
+   "title": "피터 팬",
+   "type": "영화",
+   "venue": "",
+   "year": 1953
+  },
+  {
+   "cast": [
+    "바버라 러디",
+    "래리 로버츠",
+    "페기 리",
+    "빌 톰프슨",
+    "빌 바우컴",
+    "버나 펠턴"
+   ],
+   "date": "1955.06.22",
+   "desc": "귀하게 자란 코커 스패니얼 레이디와 자유로운 떠돌이 개 트램프의 사랑을 그린 디즈니 애니메이션 영화예요. 워드 그린의 이야기를 원작으로 해요.",
+   "director": "해밀턴 러스크, 클라이드 제로니미, 윌프레드 잭슨",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "lady-and-the-tramp-1955",
+   "long": "레이디는 주인 부부의 아기가 태어난 뒤 집안에서 소외감을 느끼고, 떠돌이 개 트램프를 만나 바깥세상의 자유를 알게 돼요. 두 개는 함께 거리를 누비며 가까워지고, 레이디가 위기에 처했을 때 트램프가 그녀를 지켜요. 해밀턴 러스크와 클라이드 제로니미와 윌프레드 잭슨이 감독을 맡았어요. 바버라 러디가 레이디, 래리 로버츠가 트램프, 페기 리가 달링과 페그의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1955년 6월 22일 개봉했어요.",
+   "poster": "assets/movie-lady-and-the-tramp-1955.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1955.06.22",
+   "runtime": "76분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Lady and the Tramp",
+   "title": "레이디와 트램프",
+   "type": "영화",
+   "venue": "",
+   "year": 1955
+  },
+  {
+   "cast": [
+    "메리 코스타",
+    "빌 셜리",
+    "엘리너 오들리",
+    "버나 펠턴",
+    "바버라 러디",
+    "바버라 조 앨런",
+    "테일러 홈스",
+    "빌 톰프슨"
+   ],
+   "date": "1959.01.29",
+   "desc": "마녀 말레피센트의 저주로 잠에 빠진 오로라 공주를 필립 왕자가 구하는 디즈니 애니메이션 영화예요. 샤를 페로의 동화를 원작으로 해요.",
+   "director": "클라이드 제로니미, 에릭 라슨, 볼프강 라이더먼, 레스 클라크",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "sleeping-beauty-1959",
+   "long": "오로라 공주는 세 요정의 축복을 받지만 말레피센트의 저주로 열여섯 살 생일에 물레 바늘에 찔려 깊은 잠에 빠져요. 요정들은 왕국 전체를 잠들게 하고, 필립 왕자는 말레피센트와 맞서 공주를 깨우러 가요. 클라이드 제로니미가 총감독을 맡고 에릭 라슨과 볼프강 라이더먼과 레스 클라크가 연출했어요. 메리 코스타가 오로라 공주, 빌 셜리가 필립 왕자, 엘리너 오들리가 말레피센트의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1959년 1월 29일 개봉했어요.",
+   "poster": "assets/movie-sleeping-beauty-1959.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1959.01.29",
+   "runtime": "75분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Sleeping Beauty",
+   "title": "잠자는 숲속의 공주",
+   "type": "영화",
+   "venue": "",
+   "year": 1959
+  },
+  {
+   "cast": [
+    "브루스 라이더먼",
+    "필 해리스",
+    "세바스천 캐벗",
+    "루이스 프리마",
+    "조지 샌더스",
+    "스털링 할로웨이"
+   ],
+   "date": "1967.10.18",
+   "desc": "늑대에게 자란 소년 모글리가 곰 발루와 흑표범 바기라와 함께 정글을 누비는 디즈니 애니메이션 영화예요. 러디어드 키플링의 이야기를 원작으로 해요.",
+   "director": "볼프강 라이더먼",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-jungle-book-1967",
+   "long": "모글리는 인간을 미워하는 호랑이 시어칸이 돌아오자 정글을 떠나야 하는 처지에 놓여요. 바기라는 그를 인간 마을로 데려가려 하고, 발루는 정글에 남으라고 부추기며 두 친구의 뜻이 엇갈려요. 볼프강 라이더먼이 감독을 맡았어요. 브루스 라이더먼이 모글리, 필 해리스가 발루, 세바스천 캐벗이 바기라, 조지 샌더스가 시어칸의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1967년 10월 18일 개봉했어요.",
+   "poster": "assets/movie-the-jungle-book-1967.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1967.10.18",
+   "runtime": "78분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Jungle Book",
+   "title": "정글북",
+   "type": "영화",
+   "venue": "",
+   "year": 1967
+  },
+  {
+   "cast": [
+    "필 해리스",
+    "에바 가보르",
+    "게리 듀빈",
+    "리즈 잉글리시",
+    "딘 클라크",
+    "스털링 홀로웨이",
+    "스캣맨 크로더스",
+    "허미오니 배들리"
+   ],
+   "date": "1970.12.24",
+   "desc": "파리의 고양이 가족이 유산을 노린 집사에게 버려졌다가 길고양이 토마스 오말리의 도움으로 집으로 돌아오는 디즈니 애니메이션 영화예요.",
+   "director": "볼프강 라이더만",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-aristocats-1970",
+   "long": "1910년 파리, 마담 본파미유는 유산을 고양이 더체스와 새끼 세 마리에게 먼저 남기기로 해요. 이를 엿들은 집사 에드거는 고양이들을 시골에 버리고, 길고양이 토마스 오말리가 파리로 돌아가는 길을 도와줘요. 볼프강 라이더만이 감독을 맡았어요. 필 해리스가 토마스 오말리, 에바 가보르가 더체스, 스털링 홀로웨이가 로크포르의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1970년 12월 24일 개봉했어요.",
+   "poster": "assets/movie-the-aristocats-1970.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1970.12.24",
+   "runtime": "79분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Aristocats",
+   "title": "아리스토캣",
+   "type": "영화",
+   "venue": "",
+   "year": 1970
+  },
+  {
+   "cast": [
+    "브라이언 베드퍼드",
+    "모니카 에반스",
+    "필 해리스",
+    "로저 밀러",
+    "피터 유스티노프",
+    "테리-토머스",
+    "앤디 디바인",
+    "팻 버트럼"
+   ],
+   "date": "1973.11.08",
+   "desc": "여우 로빈 훗이 과도한 세금으로 주민을 괴롭히는 존 왕자에 맞서 부자에게서 빼앗아 가난한 이들에게 나눠 주는 디즈니 애니메이션 영화예요.",
+   "director": "볼프강 라이더만",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "robin-hood-1973",
+   "long": "음유시인 수탉 앨런-어-데일이 동물들의 세계에서 펼쳐지는 로빈 훗 이야기를 들려줘요. 리처드 왕이 십자군 전쟁에 나간 사이 동생 존 왕자가 노팅엄 주민에게 과도한 세금을 거두고, 여우 로빈 훗과 곰 리틀 존이 이에 맞서요. 볼프강 라이더만이 감독을 맡았어요. 브라이언 베드퍼드가 로빈 훗, 모니카 에반스가 메이드 매리언, 필 해리스가 리틀 존, 피터 유스티노프가 존 왕자의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1973년 11월 8일 개봉했어요.",
+   "poster": "assets/movie-robin-hood-1973.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1973.11.08",
+   "runtime": "83분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Robin Hood",
+   "title": "로빈 훗",
+   "type": "영화",
+   "venue": "",
+   "year": 1973
+  },
+  {
+   "cast": [
+    "스털링 홀로웨이",
+    "존 피들러",
+    "폴 윈첼",
+    "주니어스 매슈스",
+    "랄프 라이트",
+    "바바라 러디",
+    "할 스미스",
+    "하워드 모리스",
+    "세바스천 캐벗"
+   ],
+   "date": "1977.03.11",
+   "desc": "꿀을 좋아하는 곰돌이 푸와 백 에이커 숲 친구들의 모험을 묶은 디즈니 애니메이션 영화예요.",
+   "director": "볼프강 라이더만, 존 라운즈버리",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "many-adventures-of-winnie-the-pooh-1977",
+   "long": "곰돌이 푸는 꿀을 찾아 토끼의 집에 끼이고, 비바람이 몰아치는 날에는 피글렛을 구하러 나서요. 티거가 등장하는 이야기까지 세 편의 단편이 책 속 이야기처럼 이어져요. 볼프강 라이더만과 존 라운즈버리가 감독을 맡았어요. 스털링 홀로웨이가 푸, 존 피들러가 피글렛, 폴 윈첼이 티거의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1977년 3월 11일 개봉했어요.",
+   "poster": "assets/movie-many-adventures-of-winnie-the-pooh-1977.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1977.03.11",
+   "runtime": "74분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Many Adventures of Winnie the Pooh",
+   "title": "곰돌이 푸 대모험",
+   "type": "영화",
+   "venue": "",
+   "year": 1977
+  },
+  {
+   "cast": [
+    "미키 루니",
+    "커트 러셀",
+    "펄 베일리",
+    "잭 앨버트슨",
+    "샌디 덩컨",
+    "지네트 놀런",
+    "팻 버트럼",
+    "존 피들러"
+   ],
+   "date": "1981.07.10",
+   "desc": "어릴 적 친구가 된 여우 토드와 사냥개 코퍼가 자라면서 적으로 마주하게 되는 디즈니 애니메이션 영화예요.",
+   "director": "테드 버먼, 리처드 리치, 아트 스티븐스",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-fox-and-the-hound-1981",
+   "long": "고아가 된 새끼 여우 토드는 트위드 부인에게 거둬지고, 이웃 사냥꾼의 강아지 코퍼와 친구가 돼요. 하지만 코퍼가 사냥개로 자라면서 두 친구는 본능과 우정 사이에서 갈등해요. 테드 버먼과 리처드 리치와 아트 스티븐스가 감독을 맡았어요. 미키 루니가 토드, 커트 러셀이 코퍼, 펄 베일리가 빅 마마의 목소리를 맡았어요. 월트 디즈니 프로덕션스 제작으로 1981년 7월 10일 개봉했어요.",
+   "poster": "assets/movie-the-fox-and-the-hound-1981.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 프로덕션스",
+   "rating": null,
+   "releaseDate": "1981.07.10",
+   "runtime": "83분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Fox and the Hound",
+   "title": "여우와 사냥개",
+   "type": "영화",
+   "venue": "",
+   "year": 1981
+  },
+  {
+   "cast": [
+    "그랜트 바즐리",
+    "수전 셰리든",
+    "프레디 존스",
+    "나이젤 호손",
+    "존 바이너",
+    "존 허트"
+   ],
+   "date": "1985.07.24",
+   "desc": "돼지치기 소년 타란이 죽은 자를 되살리는 검은 가마솥을 노리는 뿔 달린 왕에 맞서는 디즈니 애니메이션 영화예요.",
+   "director": "테드 버먼, 리처드 리치",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-black-cauldron-1985",
+   "long": "돼지치기 소년 타란은 예언의 힘을 가진 돼지 헨웬을 지키려다 공주 아일론위와 음유시인 플루더를 만나 모험을 떠나요. 일행은 죽은 자를 되살리는 검은 가마솥을 차지하려는 뿔 달린 왕보다 먼저 가마솥을 찾아야 해요. 테드 버먼과 리처드 리치가 감독을 맡았어요. 그랜트 바즐리가 타란, 수전 셰리든이 아일론위, 존 허트가 뿔 달린 왕의 목소리를 맡았어요. 월트 디즈니 피처 애니메이션 제작으로 1985년 7월 24일 개봉했어요.",
+   "poster": "assets/movie-the-black-cauldron-1985.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 피처 애니메이션",
+   "rating": null,
+   "releaseDate": "1985.07.24",
+   "runtime": "80분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Black Cauldron",
+   "title": "타란의 대모험",
+   "type": "영화",
+   "venue": "",
+   "year": 1985
+  },
+  {
+   "cast": [
+    "빈센트 프라이스",
+    "배리 잉엄",
+    "밸 베틴",
+    "수잔 폴라첵",
+    "캔디 칸디도",
+    "다이애나 체스니",
+    "이브 브레너",
+    "앨런 영"
+   ],
+   "date": "1986.07.02",
+   "desc": "생쥐 탐정 바실이 납치된 장난감 장인을 구하기 위해 범죄의 대가 래티건 교수와 맞서는 디즈니 애니메이션 영화예요.",
+   "director": "론 클레멘츠, 버니 매틴슨, 데이브 미치너, 존 머스커",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-great-mouse-detective-1986",
+   "long": "런던 베이커가의 생쥐 탐정 바실은 아빠를 납치당한 올리비아의 부탁으로 사건을 맡아요. 단서를 쫓던 바실은 숙적 래티건 교수가 꾸민 음모와 마주하게 돼요. 론 클레멘츠와 버니 매틴슨, 데이브 미치너, 존 머스커가 감독을 맡았어요. 배리 잉엄이 바실, 빈센트 프라이스가 래티건 교수, 밸 베틴이 도슨 박사의 목소리를 맡았어요. 월트 디즈니 피처 애니메이션 제작으로 1986년 7월 2일 개봉했어요.",
+   "poster": "assets/movie-the-great-mouse-detective-1986.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 피처 애니메이션",
+   "rating": null,
+   "releaseDate": "1986.07.02",
+   "runtime": "74분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Great Mouse Detective",
+   "title": "위대한 명탐정 바실",
+   "type": "영화",
+   "venue": "",
+   "year": 1986
+  },
+  {
+   "cast": [
+    "조이 로렌스",
+    "빌리 조엘",
+    "칙 마린",
+    "리처드 멀리건",
+    "로스코 리 브라운",
+    "셰릴 리 랄프",
+    "돔 드루이즈",
+    "로버트 로자",
+    "베트 미들러",
+    "내털리 그레고리"
+   ],
+   "date": "1988.11.18",
+   "desc": "뉴욕 거리에서 소매치기 개 무리와 함께하게 된 아기 고양이 올리버의 모험을 그린 디즈니 애니메이션 영화예요.",
+   "director": "조지 스크리브너",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "oliver-and-company-1988",
+   "long": "버려진 아기 고양이 올리버는 뉴욕 거리에서 도저를 비롯한 소매치기 개 무리와 함께 살게 돼요. 부잣집 소녀 제니에게 입양된 올리버를 둘러싸고 무리의 주인 페이긴과 악당 사이크스가 얽히며 소동이 벌어져요. 찰스 디킨스의 '올리버 트위스트'를 현대 뉴욕으로 옮긴 작품으로 조지 스크리브너가 감독을 맡았어요. 조이 로렌스가 올리버, 빌리 조엘이 도저, 베트 미들러가 조젯의 목소리를 맡았어요. 월트 디즈니 피처 애니메이션 제작으로 1988년 11월 18일 개봉했어요.",
+   "poster": "assets/movie-oliver-and-company-1988.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 피처 애니메이션",
+   "rating": null,
+   "releaseDate": "1988.11.18",
+   "runtime": "74분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "Oliver & Company",
+   "title": "올리버와 친구들",
+   "type": "영화",
+   "venue": "",
+   "year": 1988
+  },
+  {
+   "cast": [
+    "밥 뉴하트",
+    "에바 가보",
+    "존 캔디",
+    "트리스턴 로저스",
+    "애덤 라이언",
+    "조지 C. 스콧",
+    "웨인 롭슨"
+   ],
+   "date": "1990.11.16",
+   "desc": "호주에서 밀렵꾼에게 납치된 소년 코디를 구하기 위해 생쥐 요원 버나드와 비앙카가 떠나는 디즈니 애니메이션 영화예요.",
+   "director": "헨델 부토이, 마이크 게이브리얼",
+   "genre": "movie",
+   "genreLabel": "영화",
+   "grade": "",
+   "id": "the-rescuers-down-under-1990",
+   "long": "호주 아웃백의 소년 코디는 멸종위기 황금독수리 마라후테와 친구가 되지만, 독수리를 노리는 밀렵꾼 맥리치에게 납치돼요. 생쥐 구조대의 버나드와 비앙카는 알바트로스 윌버를 타고 호주로 날아가 캥거루쥐 제이크와 함께 코디를 구하러 나서요. 헨델 부토이와 마이크 게이브리얼이 감독을 맡았어요. 밥 뉴하트가 버나드, 에바 가보가 비앙카, 존 캔디가 윌버의 목소리를 맡았어요. 월트 디즈니 피처 애니메이션 제작으로 1990년 11월 16일 개봉했어요.",
+   "poster": "assets/movie-the-rescuers-down-under-1990.jpg",
+   "price": 0,
+   "producer": "월트 디즈니 피처 애니메이션",
+   "rating": null,
+   "releaseDate": "1990.11.16",
+   "runtime": "77분",
+   "status": "종영",
+   "subGenre": [],
+   "subtitle": "The Rescuers Down Under",
+   "title": "코디와 생쥐 구조대",
+   "type": "영화",
+   "venue": "",
+   "year": 1990
   }
  ],
  "notices": [
@@ -762422,6 +772304,6034 @@ window.SCENEUP_DATA = {
    "type": "musical",
    "venue": "매제스틱 시어터 (브로드웨이)",
    "year": 1964
+  },
+  {
+   "cast": [],
+   "date": "2024.03.15 ~ 2024.03.16",
+   "desc": "현직 성우들이 모여 백석·푸시킨·헤세의 시를 낭독하며 그 속에서 자신들의 이야기를 발견하는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "sasroun-iyagi-2024",
+   "long": "연기예술연구회의 연극으로, 현직 성우들이 마이크 앞을 넘어 무대 위와 카메라 앞에서 연기하기 위해 모였어요. 백석의 '흰 바람벽이 있어', 푸시킨의 '삶이 그대를 속일지라도', 헤르만 헤세의 '나는 별이다' 같은 오래된 걸작 시들을 외우고 낭독하며, 거대해 보이는 시어 속에서 자신들의 사사로운 이야기를 발견해요. 2024년 3월 15일부터 16일까지 신촌 극장 PLOT에서 공연됐어요.",
+   "poster": "assets/poster-sasroun-iyagi-2024.jpg",
+   "price": null,
+   "producer": "연기예술연구회",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "사사로운 이야기",
+   "type": "play",
+   "venue": "극장 PLOT",
+   "year": 2024
+  },
+  {
+   "cast": [
+    "고윤호",
+    "김재아",
+    "박시하",
+    "박지은",
+    "신호수",
+    "윤상민",
+    "주유진",
+    "한승효",
+    "황예슬"
+   ],
+   "date": "2026.09.09 ~ 2026.09.10",
+   "desc": "고전 <흥부와 놀부>를 2026년의 시선으로 다시 읽는 극단 광대의 퓨전 마당극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "naneun-seoninida-2026",
+   "long": "극단 광대의 퓨전 마당극으로, 고전 <흥부와 놀부>를 현대의 시선으로 새롭게 재해석했어요. '2026년에 흥부와 놀부가 살아간다면 어떤 모습일까'라는 질문에서 출발해 선과 악의 단순한 구도를 넘어 서로 다른 삶의 방식과 가치관을 유쾌하게 들여다봐요. 전통 마당극의 해학과 관객 참여 형식에 피지컬 시어터의 신체 언어, 라이브 퍼커션 연주, 소리꾼의 창을 결합했어요. 각색과 연출은 김남우가 맡았고, 2026년 9월 9일부터 10일까지 극장 PLOT에서 공연됐어요.",
+   "poster": "assets/poster-naneun-seoninida-2026.jpg",
+   "price": null,
+   "producer": "극단 광대",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "나는 선인이다",
+   "type": "play",
+   "venue": "극장 PLOT",
+   "year": 2026
+  },
+  {
+   "cast": [],
+   "date": "2026.09.12 ~ 2026.09.13",
+   "desc": "작가 지망생 '은'과 우주 난민 '지'의 우연한 만남에서 시작되는 극단 주의의 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "geuripgo-areumdaun-nae-byeolnara-2026",
+   "long": "극단 주의의 연극으로, 신춘문예라는 현실의 벽에 부딪힌 작가 지망생 '은'과 백만송이 장미를 심어야만 고향으로 돌아갈 수 있는 우주 난민 '지'의 우연한 교차에서 시작돼요. 익숙한 대중가요를 SF적 상상력으로 유쾌하게 변주하던 무대에, 서로의 주파수가 맞닿는 순간 타자를 향한 경계와 침공이라는 균열이 나타나요. 저마다 다르게 흐르는 시간 속에서 다른 세계를 가진 타자와 공격 없이 공존할 수 있는지를 묻는 작품으로, 2026년 9월 12일부터 13일까지 극장 PLOT에서 공연됐어요.",
+   "poster": "assets/poster-geuripgo-areumdaun-nae-byeolnara-2026.jpg",
+   "price": null,
+   "producer": "극단 주의",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "그립고 아름다운 내 별나라로 갈 수 있...을 걸?!",
+   "type": "play",
+   "venue": "극장 PLOT",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "고혜진",
+    "김성민",
+    "김연우",
+    "김지수",
+    "석서현"
+   ],
+   "date": "2026.10.03 ~ 2026.10.04",
+   "desc": "청년 고독사 정책 연구를 떠맡은 대학원 연구실 사람들이 고독과 고립을 두고 부딪히는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "hyeondae-sahoe-cheongnyeon-godoksa-2026",
+   "long": "프로젝트520의 연극으로, 도시과학대학원 연구실에 모인 서현·연우·지수·혜진·성민이 '청년 고독사 예방 및 관리 지원을 위한 정책 연구'를 떠맡으면서 이야기가 시작돼요. 처음엔 그저 떠맡은 업무였지만 통계와 인터뷰 자료를 훑어가며 고독과 고립, 빈곤과 관계의 선을 두고 부딪히기 시작해요. 논쟁은 어느새 서로의 삶을 향한 질문으로 번지고, 연구가 깊어질수록 잔잔했던 일상의 균열이 흔들려요. 2026년 10월 3일부터 4일까지 극장 PLOT에서 공연됐어요.",
+   "poster": "assets/poster-hyeondae-sahoe-cheongnyeon-godoksa-2026.jpg",
+   "price": null,
+   "producer": "프로젝트520",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "현대사회 청년 고독사에 관한 원인 분석: 고독사는 존재하지 않는다.",
+   "type": "play",
+   "venue": "극장 PLOT",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "다이앤 캐럴",
+    "리처드 카일리",
+    "노엘 아담",
+    "돈 채스테인",
+    "앨빈 엡스타인",
+    "미첼 그레그",
+    "버니스 마시",
+    "폴리 롤스"
+   ],
+   "date": "1962.03.15 ~ 1963.08.03",
+   "desc": "파리에 사는 아프리카계 미국인 패션모델 바버라와 미국인 소설가 데이비드의 사랑을 그린 뮤지컬이다. 당시로서는 드물게 인종 간 로맨스를 담담하게 그려 화제가 됐다.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "no-strings-1962",
+   "long": "리처드 로저스가 작곡과 작사를 모두 맡은 유일한 브로드웨이 뮤지컬로, 오랜 협업자 오스카 해머스타인 2세가 세상을 떠난 뒤 처음 내놓은 작품이다. 대본은 새뮤얼 테일러가 썼고, 연출과 안무는 조 레이턴이 맡았다. 파리에서 성공한 패션모델 바버라 우드러프(다이앤 캐럴)와, 글쓰기를 멈춘 채 파리 생활을 즐기는 미국인 소설가 데이비드 조던(리처드 카일리)이 사랑에 빠지지만, 바버라의 설득으로 데이비드가 영감을 찾아 미국으로 돌아가면서 두 사람은 헤어진다. 제목처럼 현악기를 빼고 관악기와 타악기 중심의 악단이 무대 위에서 연주하는 편성이 특징이었다. 1962년 3월 15일 브로드웨이 54th 스트리트 시어터에서 개막해 이후 브로드허스트 시어터로 옮겨 총 580회 공연했고, 1963년 8월 3일 폐막했다. 토니상에서 다이앤 캐럴이 뮤지컬 여우주연상, 리처드 로저스가 작곡상과 특별상을 받았고, 오리지널 캐스트 앨범은 그래미 최우수 오리지널 캐스트 쇼 앨범상을 수상했다.",
+   "poster": "assets/poster-no-strings-1962.jpg",
+   "price": null,
+   "producer": "리처드 로저스",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "No Strings",
+   "title": "노 스트링스",
+   "type": "musical",
+   "venue": "54th 스트리트 시어터 (브로드웨이)",
+   "year": 1962
+  },
+  {
+   "cast": [
+    "바바라 해리스",
+    "존 컬럼",
+    "윌리엄 대니얼스",
+    "클리퍼드 데이비드",
+    "티토스 반디스"
+   ],
+   "date": "1965.10.17 ~ 1966.06.11",
+   "desc": "금연을 위해 정신과 의사를 찾은 데이지 갬블이 최면 속에서 18세기 영국 여성 멜린다로 살았던 전생을 드러내는 뮤지컬이다. 의사는 점차 데이지가 아닌 전생의 멜린다에게 빠져든다.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "on-a-clear-day-1965",
+   "long": "버튼 레인이 작곡하고 앨런 제이 러너가 대본과 작사를 맡은 뮤지컬로, 존 L. 볼더스턴의 1926년 희곡 '버클리 스퀘어'에서 느슨하게 영감을 받았다. 초능력을 지닌 데이지 갬블(바바라 해리스)이 금연을 위해 정신과 의사 마크 브루크너(존 컬럼)를 찾고, 최면 상태에서 18세기 영국의 멜린다 웰스로 살았던 전생을 이야기한다. 마크는 데이지보다 전생의 멜린다에게 사랑을 느끼게 되고, 그 사실을 알게 된 데이지는 반발한다. 로버트 루이스가 연출하고 허버트 로스가 안무를 맡았으며, 윌리엄 대니얼스, 클리퍼드 데이비드, 티토스 반디스가 함께 출연했다. 1965년 10월 17일 브로드웨이 마크 헬링어 시어터에서 개막해 280회 공연한 뒤 1966년 6월 11일 폐막했다. 토니상 남우주연상(존 컬럼), 여우주연상(바바라 해리스), 오리지널 스코어상 후보에 올랐고, 존 컬럼은 시어터 월드상을 받았다. 1970년 바브라 스트라이샌드 주연의 영화로도 만들어졌다.",
+   "poster": "assets/poster-on-a-clear-day-1965.jpg",
+   "price": null,
+   "producer": "앨런 제이 러너",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "On a Clear Day You Can See Forever",
+   "title": "온 어 클리어 데이 유 캔 씨 포에버",
+   "type": "musical",
+   "venue": "마크 헬링어 시어터 (브로드웨이)",
+   "year": 1965
+  },
+  {
+   "cast": [
+    "윤효원",
+    "장지수",
+    "선민희",
+    "주예원"
+   ],
+   "date": "2026.11.19 ~ 2026.11.22",
+   "desc": "2009년 신춘문예 당선작으로, 불황의 시대가 만들어낸 아픔 속에서 두 자매의 이야기를 그리는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 12세 이상",
+   "id": "seryemyeong-chlamydia-2026",
+   "long": "이주영 극작, 김동훈 연출의 연극으로, 2009년 조선일보 신춘문예 당선작이에요. 불황의 시대가 만들어낸 아픔을 두 자매의 이야기를 통해 비추며, 그 시절의 이야기가 지금 우리에게 무엇을 보게 하는지 묻는 작품이에요. 윤효원·장지수·선민희·주예원이 출연했고, 2026년 11월 19일부터 22일까지 삼일로창고극장에서 공연됐어요.",
+   "poster": "assets/poster-seryemyeong-chlamydia-2026.jpg",
+   "price": 25000,
+   "producer": "",
+   "runtime": "70분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "세례명 클라미디아",
+   "type": "play",
+   "venue": "삼일로창고극장",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "김미주",
+    "문규민",
+    "백현석",
+    "이승채",
+    "정힘찬"
+   ],
+   "date": "2026.10.01 ~ 2026.10.04",
+   "desc": "안톤 체호프의 단편을 무대에 올린 연극으로, 스스로를 상자 안에 가두는 사나이의 모습을 그려요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "sangja-sok-sanai-2026",
+   "long": "안톤 체호프의 단편 '상자 속 사나이(The Man in a Case)'를 각색한 연극이에요. 포스터는 상자를 두고 '태어난 것, 네모가 아닐 수 있다'는 문구로 작품의 질문을 던져요. 김미주·문규민·백현석·이승채·정힘찬이 출연하고 강선우가 목소리로 참여했으며, 2026년 10월 1일부터 4일까지 삼일로창고극장에서 공연됐어요.",
+   "poster": "assets/poster-sangja-sok-sanai-2026.jpg",
+   "price": 30000,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "상자 속 사나이",
+   "type": "play",
+   "venue": "삼일로창고극장",
+   "year": 2026
+  },
+  {
+   "cast": [],
+   "date": "2026.11.12 ~ 2026.11.14",
+   "desc": "2026 신촌문화발전소 청년예술지원사업 선정작으로, 양동이 밟고 서기가 주관한 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "na-jigeum-manbaliya-2026",
+   "long": "2026 신촌문화발전소 청년예술지원사업 선정작으로, 신촌문화발전소가 주최하고 양동이 밟고 서기(Stand On Bucket)가 주관한 연극이에요. 러닝타임은 70분이며, 2026년 11월 12일부터 14일까지 신촌문화발전소 소극장에서 공연됐어요.",
+   "poster": "assets/poster-na-jigeum-manbaliya-2026.jpg",
+   "price": 30000,
+   "producer": "양동이 밟고 서기",
+   "runtime": "70분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "나 지금 맨발이야",
+   "type": "play",
+   "venue": "신촌문화발전소 소극장",
+   "year": 2026
+  },
+  {
+   "cast": [],
+   "date": "2026.11.03 ~ 2026.11.07",
+   "desc": "식물이 인간의 몸을 토양 삼아 자라나는 세계에서, 매순간 다른 속도로 도착하는 삶의 시간을 함께 겪는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "sik-ingan-in-sikmul-2026",
+   "long": "24시간이 1440분이고 86400초인 시간, 식물이 인간의 몸을 토양 삼아 자라나는 세계에서 매순간 다른 속도로 도착하는 삶의 시간을 함께 겪는 연극이에요. 우리에게 돌아갈 원래가 있기는 할지, 아직 오지 않았지만 도착할 시간을 연극의 시간 안에서 함께 예행연습해 보려 해요. 2026 신촌문화발전소 청년예술 지원사업 선정작으로, 2026년 11월 3일부터 7일까지 신촌문화발전소 소극장에서 공연됐어요.",
+   "poster": "assets/poster-sik-ingan-in-sikmul-2026.jpg",
+   "price": 25000,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "식인간인식물",
+   "type": "play",
+   "venue": "신촌문화발전소 소극장",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "라이자 미넬리",
+    "밥 디시",
+    "캐스린 데이먼",
+    "메리 루이스 윌슨",
+    "로버트 케이",
+    "제임스 크레슨",
+    "도르타 덕워스",
+    "조 E. 마크스",
+    "루이스 거스"
+   ],
+   "date": "1965.05.11 ~ 1965.07.24",
+   "desc": "대공황기 뉴욕에서 패션 일러스트레이터를 꿈꾸는 플로라가 공산당원 예술가 해리를 만나 사랑과 일자리, 신념 사이에서 흔들리는 뮤지컬이다.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "flora-the-red-menace-1965",
+   "long": "존 캔더가 작곡하고 프레드 엡이 작사한 뮤지컬로, 두 사람이 브로드웨이에서 처음 함께한 작품이다. 대본은 조지 애벗과 로버트 러셀이 레스터 애트웰의 소설 '러브 이즈 저스트 어라운드 더 코너'를 바탕으로 썼고, 연출은 조지 애벗, 안무는 리 시어도어가 맡았다. 1935년 대공황기의 뉴욕, 패션 디자이너를 꿈꾸는 플로라 메저로스(라이자 미넬리)는 백화점에 취직하는 한편 공산당원 예술가 해리 투카리안(밥 디시)과 사랑에 빠져 당에 가입한다. 그러나 당 활동과 직장이 충돌하고, 해리를 노리는 동지 샬럿(캐스린 데이먼)의 방해까지 겹치면서 플로라는 사랑과 신념, 일자리 사이에서 선택을 강요받는다. 해럴드 프린스가 제작한 오리지널 프로덕션은 1965년 5월 11일 브로드웨이 앨빈 시어터에서 개막해 87회 공연한 뒤 같은 해 7월 24일 폐막했다. 브로드웨이 데뷔작이었던 라이자 미넬리는 열아홉 살에 토니상 뮤지컬 여우주연상을 받았다. 대표곡으로 'A Quiet Thing'과 'Sing Happy'가 꼽힌다.",
+   "poster": "assets/poster-flora-the-red-menace-1965.jpg",
+   "price": null,
+   "producer": "해럴드 프린스",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Flora the Red Menace",
+   "title": "플로라 더 레드 메니스",
+   "type": "musical",
+   "venue": "앨빈 시어터 (브로드웨이)",
+   "year": 1965
+  },
+  {
+   "cast": [
+    "바바라 해리스",
+    "앨런 알다",
+    "래리 블라이든"
+   ],
+   "date": "1966.10.18 ~ 1967.11.25",
+   "desc": "마크 트웨인, 프랭크 R. 스톡턴, 쥘 파이퍼의 이야기를 각색한 세 편의 단막 뮤지컬을 한 무대에 묶은 작품으로, 유혹과 사랑을 둘러싼 소동을 그린다.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "the-apple-tree-1966",
+   "long": "제리 복이 작곡하고 셸던 하닉이 작사했으며, 대본은 두 사람이 제롬 쿠퍼스미스의 추가 대본을 더해 쓴 뮤지컬이다. 마크 트웨인의 '아담과 이브의 일기', 프랭크 R. 스톡턴의 '여인인가 호랑이인가?', 쥘 파이퍼의 '패셔넬라'를 각각 단막으로 각색해 한 저녁 공연으로 묶은 구성이 특징이다. 바바라 해리스는 이브, 바르바라 공주, 엘라와 패셔넬라를, 앨런 알다는 아담, 산자르 대위, 플립 왕자를, 래리 블라이든은 뱀, 발라드 가수, 해설자를 맡아 세 이야기 모두에 출연했다. 마이크 니컬스가 연출하고 리 시어도어가 안무를 맡았으며 스튜어트 오스트로가 제작했다. 1966년 10월 18일 브로드웨이 슈버트 시어터에서 개막해 463회 공연한 뒤 1967년 11월 25일 폐막했다. 토니상 작품상 등 일곱 개 부문 후보에 올랐고, 바바라 해리스가 뮤지컬 여우주연상을 수상했다.",
+   "poster": "assets/poster-the-apple-tree-1966.jpg",
+   "price": null,
+   "producer": "스튜어트 오스트로",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "The Apple Tree",
+   "title": "디 애플 트리",
+   "type": "musical",
+   "venue": "슈버트 시어터 (브로드웨이)",
+   "year": 1966
+  },
+  {
+   "cast": [
+    "김태성",
+    "한제이"
+   ],
+   "date": "2026.09.16 ~ 2026.09.19",
+   "desc": "프로젝트 소동의 오리지널 플롯으로, '우린 지구를 바꿀 수 있을 거야'라는 문구와 함께 소개된 2인극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "je-2-jigu-2026",
+   "long": "프로젝트 소동의 여섯 번째 프로젝트로 선보인 오리지널 플롯 연극이에요. 2025년 제25회 월드 2인극 페스티벌 대학부문에서 금상과 최우수연기상을 받은 작품으로, 김태성과 한제이가 출연했어요. 러닝타임은 70분이며, 2026년 9월 16일부터 19일까지 삼일로창고극장에서 공연됐어요.",
+   "poster": "assets/poster-je-2-jigu-2026.jpg",
+   "price": 20000,
+   "producer": "프로젝트 소동",
+   "runtime": "70분",
+   "subGenre": [],
+   "subtitle": "THE SECOND EARTH",
+   "title": "제 2지구",
+   "type": "play",
+   "venue": "삼일로창고극장",
+   "year": 2026
+  },
+  {
+   "cast": [],
+   "date": "2026.11.20 ~ 2026.11.21",
+   "desc": "통제와 편집의 공간인 스튜디오를 연극의 무대이자 장치로 삼아, 라이브와 연극의 경계를 묻는 작품이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "studio-yeongeuk-2026",
+   "long": "'라이브'와 대비되는 통제와 편집의 공간인 스튜디오를 연극의 무대이자 장치로 삼은 작품이에요. 극장은 레코딩룸이 되고 로비는 컨트롤룸이 되며, 관객과 퍼포머, 사운드 엔지니어는 마이크와 헤드셋, 스피커를 거치며 대화를 나눠요. 매끈한 결과물이 아닌 울퉁불퉁한 대화와 연극을 발생시키려는 시도로, 2026년 11월 20일부터 21일까지 신촌문화발전소 소극장에서 공연됐어요.",
+   "poster": "assets/poster-studio-yeongeuk-2026.jpg",
+   "price": 20000,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Studio Performance",
+   "title": "스튜디오 연극",
+   "type": "play",
+   "venue": "신촌문화발전소 소극장",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "김영미",
+    "문채윤",
+    "박지민",
+    "우서연",
+    "장민준",
+    "조이재",
+    "조현재",
+    "최민정"
+   ],
+   "date": "2026.09.15 ~ 2026.09.17",
+   "desc": "최초의 여성 퓰리처상 작가 이디스 워튼의 단편 〈에이프릴 샤워〉와 〈징구〉를 단막극으로 각색한 낭독쇼케이스예요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "wharton-2026",
+   "long": "2026 PLOT STAGE 낭독쇼케이스로, 송지연이 번역·각색·연출을 맡아 이디스 워튼의 두 단편을 무대에 올렸어요. 〈에이프릴 샤워〉는 작가를 꿈꾸는 소녀 테오도라가 대형 출판사에 소설을 보내며 겪는 사건을, 〈징구〉는 19세기 상류층 부인들의 독서 토론 모임에서 벌어지는 권력 구도와 심리전을 다뤄요. 김영미·문채윤·박지민·우서연·장민준·조이재·조현재·최민정이 출연했고, 2026년 9월 15일부터 17일까지 극장 PLOT에서 공연됐어요.",
+   "poster": "assets/poster-wharton-2026.jpg",
+   "price": 25000,
+   "producer": "극단 시차",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "Wharton",
+   "type": "play",
+   "venue": "극장 PLOT",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "김슬기",
+    "김연",
+    "성지원",
+    "이유라",
+    "이창현"
+   ],
+   "date": "2026.08.20 ~ 2026.08.29",
+   "desc": "다세계극장 연작으로, 오성민 작·조서연 연출의 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "guknae-doseogwan-tonggye-2026",
+   "long": "다세계극장 연작의 한 편으로, 오성민이 쓰고 조서연이 연출한 연극이에요. 김슬기·김연·성지원·이유라·이창현이 출연했고, 상상만발극장2가 주최·주관했어요. 2026년 8월 20일부터 29일까지 신촌문화발전소 소극장에서 공연됐어요.",
+   "poster": "assets/poster-guknae-doseogwan-tonggye-2026.jpg",
+   "price": 35000,
+   "producer": "상상만발극장2",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "다세계극장 연작",
+   "title": "국내 도서관 사용자 이용통계 시스템",
+   "type": "play",
+   "venue": "신촌문화발전소 소극장",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "로버트 위드",
+    "미미 벤젤",
+    "몰리 피콘",
+    "라나 손더스",
+    "토미 랄",
+    "유키 아킨",
+    "엘런 매디슨"
+   ],
+   "date": "1961.10.10 ~ 1963.01.26",
+   "desc": "남편감을 찾으려는 미국 과부 단체 관광객이 건국 초기 이스라엘을 여행하며 새 사랑과 삶의 활력을 찾아가는 뮤지컬이다.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "milk-and-honey-1961",
+   "long": "제리 허먼이 작곡과 작사를, 돈 애펠이 대본을 쓴 뮤지컬로, 허먼이 브로드웨이에서 처음 선보인 북 뮤지컬이다. 제작자 제라드 외스트라이허가 이스라엘을 배경으로 한 작품을 구상해 허먼과 애펠을 현지로 보냈고, 두 사람은 그곳에서 만난 미국인 노년 여성 관광객들에게서 소재를 얻었다. 결혼한 딸을 만나러 이스라엘에 온 미국인 필 아킨(로버트 위드)은 과부 단체 관광객 중 한 명인 루스 스타인(미미 벤젤)과 사랑에 빠지지만, 오랫동안 떨어져 살았을 뿐 아직 아내와 법적으로 결혼한 상태라 갈등한다. 한편 클라라 와이스(몰리 피콘)를 비롯한 과부들은 새 남편을 찾겠다는 희망을 품고 여행을 이어간다. 앨버트 마르가 연출하고 도널드 새들러가 안무를 맡은 오리지널 프로덕션은 1961년 10월 10일 브로드웨이 마틴 벡 시어터에서 개막해 543회 공연한 뒤 1963년 1월 26일 폐막했다. 1962년 토니상 작품상·작곡상 등 다섯 개 부문 후보에 올랐으며, 대표곡으로 'Shalom'과 타이틀곡 'Milk and Honey'가 꼽힌다.",
+   "poster": "assets/poster-milk-and-honey-1961.jpg",
+   "price": null,
+   "producer": "제라드 외스트라이허",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Milk and Honey",
+   "title": "밀크 앤 허니",
+   "type": "musical",
+   "venue": "마틴 벡 시어터 (브로드웨이)",
+   "year": 1961
+  },
+  {
+   "cast": [
+    "앤젤라 랜즈베리",
+    "리 레믹",
+    "해리 가디노",
+    "게이브리얼 델",
+    "아널드 소볼로프",
+    "제임스 프롤리",
+    "페그 머리",
+    "돈 도허티"
+   ],
+   "date": "1964.04.04 ~ 1964.04.11",
+   "desc": "파산한 마을의 부패한 여성 시장이 관광객을 끌어모으려고 가짜 기적을 꾸미고, 이를 파헤치려는 간호사와 정체 모를 의사가 얽히는 풍자 뮤지컬이다.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "anyone-can-whistle-1964",
+   "long": "스티븐 손드하임이 작곡과 작사를, 아서 로런츠가 대본과 연출을 맡은 뮤지컬로, 순응주의와 이른바 정상인들의 광기를 풍자한 작품이다. 파산한 가상의 미국 마을에서 부패한 시장 코라 후버 후퍼(앤젤라 랜즈베리)와 측근들은 관광객을 끌어모으려고 바위에서 치유의 물이 솟는다는 가짜 기적을 꾸민다. 정신병원의 이상주의자 간호사 페이 애플(리 레믹)이 환자들을 데리고 나타나 사기를 폭로하려 하고, 정체를 숨긴 의사 J. 보든 해프굿(해리 가디노)이 마을 사람들을 두 무리로 나누며 누가 정상인지 혼란에 빠뜨린다. 허버트 로스가 안무를 맡았고, 커밋 블룸가든과 다이애나 크래스니가 제작했다. 1964년 4월 4일 브로드웨이 매제스틱 시어터에서 개막했으나 혹평을 이기지 못하고 프리뷰 12회와 본공연 9회 만에 같은 달 11일 폐막했다. 앤젤라 랜즈베리와 리 레믹 모두 이 작품으로 브로드웨이 뮤지컬에 데뷔했으며, 짧은 공연 기간에도 오리지널 캐스트 앨범이 남아 컬트적인 사랑을 받고 있다. 대표곡으로 타이틀곡 'Anyone Can Whistle', 'Everybody Says Don't', 'Me and My Town'이 꼽힌다.",
+   "poster": "assets/poster-anyone-can-whistle-1964.jpg",
+   "price": null,
+   "producer": "커밋 블룸가든·다이애나 크래스니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Anyone Can Whistle",
+   "title": "애니원 캔 휘슬",
+   "type": "musical",
+   "venue": "매제스틱 시어터 (브로드웨이)",
+   "year": 1964
+  },
+  {
+   "cast": [
+    "김경헌",
+    "김도윤",
+    "김동민",
+    "김용빈",
+    "김은한",
+    "김중엽",
+    "박세은",
+    "이소여",
+    "전혜인",
+    "하영미",
+    "허윤경"
+   ],
+   "date": "2026.01.15 ~ 2026.01.17",
+   "desc": "창작집단 음이온이 '우리는 왜 극장에 모이는가'라는 질문에서 출발해, 개기일식을 기다리는 시간 속 우연한 몸짓들을 바라보는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "7세 이상",
+   "id": "gaegiilsik-gidarigi-2026",
+   "long": "두산아트랩 공연 2026으로 선보인 창작집단 음이온의 연극이에요. 60분 후에 일어날 개기일식을 기다리는 시간에 우연히 만나는 몸짓들에서 느슨하고 일시적인 공동체를 보는 작품으로, 열린 객석으로 운영돼 관객이 극장 바닥에 앉거나 눕거나 서서 돌아다닐 수 있었어요. 구성·연출은 김상훈이며, 2026년 1월 15일부터 17일까지 두산아트센터 Space111에서 공연됐어요.",
+   "poster": "assets/poster-gaegiilsik-gidarigi-2026.jpg",
+   "price": 10000,
+   "producer": "음이온",
+   "runtime": "62분",
+   "subGenre": [],
+   "subtitle": "두산아트랩 공연 2026",
+   "title": "개기일식 기다리기",
+   "type": "play",
+   "venue": "두산아트센터 Space111",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "권슬아",
+    "김현준",
+    "도준영",
+    "민경석",
+    "신소연",
+    "이상은",
+    "이예준",
+    "이예진",
+    "장찬호",
+    "진초록"
+   ],
+   "date": "2026.07.25 ~ 2026.08.09",
+   "desc": "1930년대 경성, 화려한 결혼식 한가운데서 울린 총성을 따라 관객이 먹고 마시며 인물과 공간을 옮겨 다니는 이머시브 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "gyeongseong-godokhan-misikgadeul-2026",
+   "long": "박혜림 작, 김태형 연출의 이머시브 연극이에요. 1930년대 경성을 배경으로, 하객으로 앉은 관객 앞에서 벌어지는 결혼식 도중 총성이 울리고, 도쿄 유학에서 돌아온 모던보이 정해운의 시선을 따라 관객이 여러 인물과 공간을 옮겨 다니며 달콤한 디저트와 쓴 커피, 막걸리와 작은 안주 사이에 숨은 진실에 다가가는 작품이에요. 2026년 7월 25일부터 8월 9일까지 두산아트센터 Space111에서 공연됐어요.",
+   "poster": "assets/poster-gyeongseong-godokhan-misikgadeul-2026.jpg",
+   "price": 40000,
+   "producer": "두산아트센터",
+   "runtime": "약 180분",
+   "subGenre": [],
+   "subtitle": "달콤한 푸딩 한 입, 서늘한 총성 세 발",
+   "title": "경성의 고독한 미식가들",
+   "type": "play",
+   "venue": "두산아트센터 Space111",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "김혁종",
+    "윤신주",
+    "최운하",
+    "이윤규"
+   ],
+   "date": "2026.07.11 ~ 2026.07.11",
+   "desc": "제6회 2026 대한민국 치유예술제 예술인부 참가작으로, 극단 각인각색이 삼일로창고극장에서 선보인 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "bi-odeon-nal-yulmucha-2026",
+   "long": "이미정 작, 이정하 연출로 극단 각인각색이 선보인 연극이에요. 제6회 2026 대한민국 치유예술제 예술인부 참가작으로, 김혁종·윤신주·최운하·이윤규가 출연했어요. 원제는 〈다원의 길목에서〉이며, 2026년 7월 11일 오후 3시와 7시 두 차례 삼일로창고극장에서 공연됐어요.",
+   "poster": "assets/poster-bi-odeon-nal-yulmucha-2026.jpg",
+   "price": 20000,
+   "producer": "극단 각인각색",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "제6회 2026 대한민국 치유예술제",
+   "title": "비오던 날 율무차는 따뜻했었나",
+   "type": "play",
+   "venue": "삼일로창고극장",
+   "year": 2026
+  },
+  {
+   "cast": [],
+   "date": "2026.09.19 ~ 2026.09.20",
+   "desc": "바닥에 떨어진 음식을 향해 스테이지 다이브처럼 뛰어드는 세균들의 상상력에서 출발한 창작 뮤지컬 낭독쇼케이스예요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "steak-dive-2026",
+   "long": "누구나 한 번쯤 들어본 '3초 룰'에서 출발한 창작 뮤지컬이에요. 바닥에 떨어진 음식을 향해 록 콘서트의 스테이지 다이브처럼 뛰어드는 세균들의 상상력에서 탄생한 작품으로, 꿈을 향해 나아가고 싶지만 두려움과 현실 앞에서 망설이는 세균 '헬리코'의 여정을 통해 자신만의 리듬을 찾는 순간 누구나 세상을 향해 도약할 수 있다는 메시지를 전해요. 120분 내외의 중극장 창작뮤지컬 개발을 목표로 한 약 60분 분량의 리딩 쇼케이스로, 2026년 9월 19일부터 20일까지 극장 PLOT에서 선보였어요.",
+   "poster": "assets/poster-steak-dive-2026.jpg",
+   "price": 30000,
+   "producer": "Atchi",
+   "runtime": "약 60분",
+   "subGenre": [],
+   "subtitle": "낭독쇼케이스",
+   "title": "STEAK-DIVE!",
+   "type": "musical",
+   "venue": "극장 PLOT",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "줄리 앤드루스",
+    "에릭 베리",
+    "존 휴어",
+    "제프리 히버트",
+    "딜리스 레이",
+    "밥 셰러",
+    "스텔라 클레어",
+    "앤 웨이크필드",
+    "밀리센트 마틴",
+    "모이나 맥길"
+   ],
+   "date": "1954.09.30 ~ 1955.11.26",
+   "desc": "1920년대 프랑스 리비에라의 여학교를 배경으로, 남자친구가 있는 척하던 폴리가 심부름꾼 토니와 사랑에 빠지는 뮤지컬 코미디다.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "the-boy-friend-1954",
+   "long": "샌디 윌슨이 대본·작곡·작사를 모두 맡은 뮤지컬로, 1920년대 뮤지컬, 특히 초기 로저스 앤 하트 작품을 패러디한 코미디다. 1953년 런던 플레이어스 시어터 클럽에서 처음 공연된 뒤 확장판을 거쳐 1954년 1월 14일 웨스트엔드 윈덤스 시어터에서 개막했고, 런던 공연은 5년 넘게 이어졌다. 같은 해 9월 30일 브로드웨이 로열 시어터에서 개막한 미국 공연에서는 열아홉 살 줄리 앤드루스가 폴리 역으로 브로드웨이 데뷔를 했으며, 이 공연을 본 제작자들에게 발탁돼 '마이 페어 레이디' 주연으로 이어졌다. 이야기는 1920년대 프랑스 리비에라의 여학교를 배경으로 한다. 백만장자의 딸 폴리 브라운은 친구들 사이에서 혼자 남자친구가 없다는 이유로 파리에서 남자친구가 온다고 거짓말을 하지만, 카니발 무도회 의상을 배달하러 온 심부름꾼 토니와 만나 사랑에 빠진다. 토니는 사실 브록허스트 경의 아들로 집을 나와 스스로 살아가려던 참이었고, 무도회에서 두 사람의 신분이 모두 밝혀지며 해피엔딩을 맞는다. 사이 포이어와 어니스트 마틴이 제작한 브로드웨이 공연은 485회 공연한 뒤 1955년 11월 26일 폐막했다. 대표곡으로 타이틀곡 'The Boy Friend', 'I Could Be Happy with You', 'A Room in Bloomsbury', 'Won't You Charleston with Me?'가 꼽힌다.",
+   "poster": "assets/poster-the-boy-friend-1954.jpg",
+   "price": null,
+   "producer": "사이 포이어·어니스트 마틴",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "The Boy Friend",
+   "title": "더 보이 프렌드",
+   "type": "musical",
+   "venue": "로열 시어터 (브로드웨이)",
+   "year": 1954
+  },
+  {
+   "cast": [
+    "앤디 그리피스",
+    "돌로레스 그레이",
+    "스콧 브래디",
+    "잭 프린스",
+    "리비 스테이거",
+    "엘리자베스 와츠",
+    "마크 브로",
+    "스웬 스웬슨",
+    "조지 리더",
+    "돈 맥헨리",
+    "로제타 르누아르"
+   ],
+   "date": "1959.04.23 ~ 1960.06.18",
+   "desc": "총을 싫어하는 보안관 대리 데스트리가 부패한 서부 마을 보틀넥에 부임해, 술집 가수 프렌치와 얽히며 악당 켄트 일당을 몰아내는 서부 뮤지컬이다.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "destry-rides-again-1959",
+   "long": "해럴드 롬이 작곡과 작사를, 레너드 거시가 대본을 쓴 뮤지컬 코미디로, 맥스 브랜드의 이야기와 이를 바탕으로 한 1939년 동명 영화를 무대로 옮겼다. 데이비드 메릭이 제작하고 마이클 키드가 연출과 안무를 맡았다. 서부 마을 보틀넥에서는 악당 켄트(스콧 브래디) 일당이 속임수 포커로 목장을 빼앗고 보안관까지 살해하지만, 살롱 가수 프렌치(돌로레스 그레이)의 도움으로 사건을 감춘다. 새로 부임한 보안관 워시는 전설적인 총잡이의 아들 톰 데스트리(앤디 그리피스)를 부보안관으로 불러들이지만, 데스트리는 총 한 자루 없이 양산과 카나리아 새장을 들고 나타나 마을 사람들을 실망시킨다. 총 없이 법과 질서를 세우겠다는 데스트리는 프렌치와 사랑에 빠지는 한편 전임 보안관 살해의 증거를 찾아 켄트 일당을 궁지로 몰고, 마지막 대결 끝에 마을에 평화를 되찾는다. 1959년 4월 23일 브로드웨이 임페리얼 시어터에서 개막해 472회 공연한 뒤 1960년 6월 18일 폐막했다. 마이클 키드가 토니상 안무상을 받았고, 앤디 그리피스와 돌로레스 그레이가 각각 남녀주연상 후보에 올랐다. 대표곡으로 'Anyone Would Love You', 'Once Knew a Fella', 'I Know Your Kind', 'Fair Warning'이 꼽힌다.",
+   "poster": "assets/poster-destry-rides-again-1959.jpg",
+   "price": null,
+   "producer": "데이비드 메릭",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Destry Rides Again",
+   "title": "데스트리 라이즈 어게인",
+   "type": "musical",
+   "venue": "임페리얼 시어터 (브로드웨이)",
+   "year": 1959
+  },
+  {
+   "cast": [
+    "이주호",
+    "장다경"
+   ],
+   "date": "2026.02.12 ~ 2026.02.15",
+   "desc": "2074년 우주거주구의 기억조정상담실에서 8년 만에 깨어난 아사기와 스스로를 귀신이라 부르는 상담사 유희가 나누는 하드 SF 2인극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "14세 이상",
+   "id": "hwaseong-noeul-2026",
+   "long": "핀들 스튜디오(FINNDL STUDIO)의 오리지널 세계관 '므네모시네의 딸들' 첫 번째 에피소드 Thalia로, 연극과 전시를 함께 선보인 복합예술프로젝트의 연극 작품이에요. 최대용 작·연출, 박새라 협력연출로, 2074년 10월 우주거주구 NYX의 기억조정상담실에서 8년 만에 깨어난 '아사기'가 낯선 몸과 기억을 마주하고, 스스로를 귀신이라 부르는 상담사 '유희'와 존재의 진실성과 독립적 자아의 성립 가능성을 탐구하는 대화를 나눠요. 장다경이 유희, 이주호가 아사기를 맡았고, 2026년 2월 12일부터 15일까지 삼일로창고극장에서 공연됐어요.",
+   "poster": "assets/poster-hwaseong-noeul-2026.jpg",
+   "price": 40000,
+   "producer": "FINNDL STUDIO",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "므네모시네의 딸들 #1 Thalia",
+   "title": "화성의 노을은 푸른색이다",
+   "type": "play",
+   "venue": "삼일로창고극장",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "공지수",
+    "김용준",
+    "마두영",
+    "이윤재",
+    "이주영",
+    "이진경"
+   ],
+   "date": "2026.04.29 ~ 2026.05.17",
+   "desc": "사고로 세상을 떠난 브리짓이 50년 뒤 인공 신체로 되살아나며, 인간을 인간으로 규정하는 경계와 인격의 동일성을 묻는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "13세 이상",
+   "id": "more-life-2026",
+   "long": "두산인문극장 2026 '신분류학'으로 선보인 연극으로, 로런 무니와 제임스 예이트먼이 쓰고 김수아가 번역했으며 민새롬이 연출했어요. 2026년 자율주행차 사고로 사망한 브리짓이 50여 년 뒤 다른 몸으로 다시 깨어나, 숨 쉬지도 먹지도 자지도 않는 인공 신체 안에서 이전 삶의 감각과 기억을 간직한 채 자신이 여전히 브리짓인지 질문해요. 공지수·김용준·마두영·이윤재·이주영·이진경이 출연했고, 2026년 4월 29일부터 5월 17일까지 두산아트센터 Space111에서 공연됐어요.",
+   "poster": "assets/poster-more-life-2026.jpg",
+   "price": 40000,
+   "producer": "두산아트센터",
+   "runtime": "165분",
+   "subGenre": [],
+   "subtitle": "두산인문극장 2026 신분류학",
+   "title": "모어 라이프",
+   "type": "play",
+   "venue": "두산아트센터 Space111",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "최사랑",
+    "원태주"
+   ],
+   "date": "2026.09.03 ~ 2026.09.06",
+   "desc": "수년 전 끝난 연극들로부터 떨어져 나와 빈 극장에 남은 두 캐릭터 A와 B가, 관객을 만나기 위해 둘만의 연극을 만들어 내려는 작품이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "noease-jabeum-2026",
+   "long": "홍선호 작·연출의 연극으로, 수년 전 끝난 연극들로부터 떨어져 나와 아직까지 극장에 남게 된 A와 B가 예정된 공연이 없는 빈 극장에서 둘만의 연극을 만들어 내려 해요. 가을의 초입에 오류처럼 찾아온 관객들이 극장에 끼이게 되면서 둘은 준비한 연극을 시작하려 하지만, 출처 모를 극장 권력에 얽매여 번번이 실패해요. 최사랑과 원태주가 출연했고, 2026년 9월 3일부터 6일까지 삼일로창고극장에서 공연됐어요.",
+   "poster": "assets/poster-noease-jabeum-2026.jpg",
+   "price": 25000,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "잡음으로 살아내기",
+   "title": "노이즈",
+   "type": "play",
+   "venue": "삼일로창고극장",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "박세인",
+    "정다함",
+    "김빛나",
+    "신윤지",
+    "박용우",
+    "우미화"
+   ],
+   "date": "2026.10.28 ~ 2026.11.15",
+   "desc": "친구 예지의 죽음 이후 침묵하는 주은과 남겨진 사람들이 애도와 책임의 모순을 마주하는, 이경헌 작가의 자살 사별 3부작 마지막 작품이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "binjari-eopseum-2026",
+   "long": "DAC Artist 이경헌 작가의 신작으로, 〈서재 결혼시키기〉와 〈감정 연습〉에 이어 자살 사별자와 그 주변인들의 이야기를 다룬 3부작의 마지막 작품이에요. 신명민이 연출했고, 사립고등학교를 배경으로 친구 예지의 죽음 이유를 캐내려는 주은이 새 학기 담임을 자청한 이이림 선생님과 수학 보충수업을 이어 가며 복수심과 용서의 충동 사이에서 흔들리는 과정을 그려요. 박세인·정다함·김빛나·신윤지·박용우·우미화가 출연했고, 2026년 10월 28일부터 11월 15일까지 두산아트센터 Space111에서 공연됐어요.",
+   "poster": "assets/poster-binjari-eopseum-2026.jpg",
+   "price": 40000,
+   "producer": "두산아트센터",
+   "runtime": "약 180분",
+   "subGenre": [],
+   "subtitle": "DAC Artist 이경헌 신작",
+   "title": "빈자리 없음",
+   "type": "play",
+   "venue": "두산아트센터 Space111",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "플로렌스 헨더슨",
+    "에치오 핀차",
+    "윌리엄 탭버트",
+    "월터 슬레잭",
+    "에드나 프레스턴",
+    "앨런 카니",
+    "제럴드 프라이스",
+    "네즐라 아테시",
+    "로이드 리스",
+    "돈 맥헨리"
+   ],
+   "date": "1954.11.04 ~ 1956.12.16",
+   "desc": "프랑스 마르세유의 옛 항구를 배경으로, 바다로 떠난 연인 마리우스의 아이를 임신한 패니가 나이 많은 파니스와 결혼하며 벌어지는 사랑과 비밀의 이야기예요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "fanny-1954",
+   "long": "S. N. 베어먼과 조슈아 로건이 대본을 쓰고 해럴드 롬이 작곡과 작사를 맡은 뮤지컬로, 마르셀 파뇰의 마르세유 3부작 '마리우스', '패니', '세자르'를 원작으로 했다. 데이비드 메릭과 조슈아 로건이 제작하고 로건이 연출, 헬렌 타미리스가 안무를 맡았다. 프랑스 마르세유의 옛 항구에서 술집 주인 세자르(에치오 핀차)의 아들 마리우스(윌리엄 탭버트)는 연인 패니(플로렌스 헨더슨)를 두고 5년간 배를 타러 떠나고, 패니는 임신 사실을 알게 된 뒤 어머니의 압박으로 나이 많은 돛 제조업자 파니스(월터 슬레잭)와 결혼한다. 파니스는 후계자가 생긴 기쁨에 아이의 출생 비밀을 지키고, 아들 첫돌에 돌아온 마리우스는 세자르에게 거절당한다. 세월이 흘러 열세 살이 된 아들이 아버지를 따라 바다로 가려 하자, 병든 파니스는 죽기 전 마리우스와 패니가 함께하기를 바라며 두 사람을 이어준다. 1954년 11월 4일 브로드웨이 마제스틱 극장에서 개막해 1956년 12월 4일 벨라스코 극장으로 옮겼고, 총 888회 공연한 뒤 같은 해 12월 16일 폐막했다. 월터 슬레잭이 토니상 뮤지컬 남우주연상을 받았다. 대표곡으로 타이틀곡 'Fanny', 'Restless Heart', 'Never Too Late for Love', 'I Have to Tell You'가 꼽힌다.",
+   "poster": "assets/poster-fanny-1954.jpg",
+   "price": null,
+   "producer": "데이비드 메릭·조슈아 로건",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Fanny",
+   "title": "패니",
+   "type": "musical",
+   "venue": "마제스틱 극장 (브로드웨이)",
+   "year": 1954
+  },
+  {
+   "cast": [
+    "그웬 버던",
+    "리처드 카일리",
+    "레너드 스톤",
+    "도리스 리치",
+    "신시아 레이섬",
+    "윌리엄 러머시너",
+    "랠프 섬프터",
+    "패트릭 호건",
+    "버즈 밀러",
+    "팻 페리어",
+    "조이 니컬스"
+   ],
+   "date": "1959.02.05 ~ 1960.03.19",
+   "desc": "1880년대 런던 밀랍인형 박물관을 배경으로, 살인 사건의 목격자를 자처한 에시가 괴력남 톰과 얽히는 뮤지컬 살인 미스터리예요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "redhead-1959",
+   "long": "앨버트 헤이그가 작곡하고 도로시 필즈가 작사했으며, 대본은 도로시·허버트 필즈 남매와 시드니 셸던, 데이비드 쇼가 함께 쓴 뮤지컬이다. 잭 더 리퍼가 활개 치던 1880년대 런던의 밀랍인형 박물관을 배경으로 한 살인 미스터리로, 원래 비어트리스 릴리를 위해 쓰였다가 그웬 버던을 위해 다시 쓰였다. 버던은 밥 포시가 안무뿐 아니라 연출까지 맡는 조건으로 출연했고, 이 작품은 포시의 연출 데뷔작이 됐다. 두 이모가 운영하는 심프슨 자매 밀랍인형 박물관에서 일하는 평범한 에시 윔플(그웬 버던)은 박물관에 전시된 코러스걸 살인 사건을 둘러싸고, 괴력남 톰 백스터(리처드 카일리)의 관심을 끌려고 범인을 안다고 거짓말을 하며 살해 위협까지 꾸며낸다. 톰의 쇼에 숨은 에시는 붉은 머리의 '레드헤드'로 변신한다. 로버트 프라이어와 로런스 카가 제작한 브로드웨이 공연은 1959년 2월 5일 46번가 극장에서 개막해 452회 공연한 뒤 1960년 3월 19일 폐막했다. 토니상 작품상을 비롯해 남녀주연상(버던·카일리), 남우조연상, 안무상, 의상상까지 여섯 개 부문을 수상했고, 오리지널 캐스트 앨범은 그래미상 브로드웨이 쇼 앨범상을 공동 수상했다. 대표곡으로 'Merely Marvelous', 'Look Who's in Love', 'The Uncle Sam Rag', 'Erbie Fitch's Twitch'가 꼽힌다.",
+   "poster": "assets/poster-redhead-1959.jpg",
+   "price": null,
+   "producer": "로버트 프라이어·로런스 카",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Redhead",
+   "title": "레드헤드",
+   "type": "musical",
+   "venue": "46번가 극장 (브로드웨이)",
+   "year": 1959
+  },
+  {
+   "cast": [
+    "이승우"
+   ],
+   "date": "2025.04.24 ~ 2025.04.27",
+   "desc": "대사 없이 몸짓과 소리로 노동하는 사람들의 고독한 공간을 불러내는 무언극으로, 집의 의미를 묻는 모노드라마예요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "12세 이상",
+   "id": "go-home-sori-eopsi-2025",
+   "long": "극단적인승우의 작품으로, 제2회 서울 모노드라마 페스티벌에서 선보였어요. 이승우가 작·연출·출연을 맡았고, 판자촌과 고시원 등 노동의 공간에 깃든 고독함을 대사 없는 몸짓과 소리, 춤과 노래로 불러내는 무언극이에요. 자궁 속 아이부터 판자촌의 할머니, 특수 청소 업체까지 여섯 장으로 집을 얻기 위한 여정을 따라가며, 2025년 4월 24일부터 27일까지 삼일로창고극장에서 공연됐어요.",
+   "poster": "assets/poster-go-home-sori-eopsi-2025.jpg",
+   "price": 30000,
+   "producer": "극단적인승우",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "제2회 서울 모노드라마 페스티벌",
+   "title": "Go home(소리 없이)",
+   "type": "play",
+   "venue": "삼일로창고극장",
+   "year": 2025
+  },
+  {
+   "cast": [
+    "김용배",
+    "박소정",
+    "이민구",
+    "편다솜"
+   ],
+   "date": "2025.08.21 ~ 2025.08.24",
+   "desc": "욕망이 덕목처럼 여겨지는 사회에서 맥베스의 욕망을 작은 테이블 위에 올려놓고 다시 읽는 오브제 3인극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "tabletop-macbeth-2025",
+   "long": "제트와이 사이42 프로젝트의 '프로젝트 사이: 테이블 탑 맥베스'로, 프로젝트 사이의 고전 다시 읽기 작품이에요. 욕망에 솔직한 것이 덕목처럼 여겨지는 사회에서 감당할 수 없는 욕망에 휘둘리는 인간들을, 작은 테이블 위에 설 만큼 보잘것없고 위태로운 맥베스의 욕망에 빗대어 오브제와 함께 펼쳐요. 김용배·박소정·이민구·편다솜이 출연했고, 2025년 8월 21일부터 24일까지 삼일로창고극장에서 공연됐어요.",
+   "poster": "assets/poster-tabletop-macbeth-2025.jpg",
+   "price": 20000,
+   "producer": "프로젝트 사이",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "제트와이 사이42 프로젝트",
+   "title": "테이블 탑 맥베스",
+   "type": "play",
+   "venue": "삼일로창고극장",
+   "year": 2025
+  },
+  {
+   "cast": [
+    "이택기",
+    "이한울"
+   ],
+   "date": "2025.10.25 ~ 2025.10.26",
+   "desc": "실직과 사회적 낙인 속에서 점점 '퇴출'된 존재가 되어 가는 주인공 획의 내면을 탐구하는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "12세 이상",
+   "id": "hoek-ui-gangeuk-2025",
+   "long": "(주)옐로우클립과 극장 PLOT이 후원하는 예술작품 공모전 PLOT STAGE 선정작으로, 임주영(이반림)이 극작·연출했어요. 주인공 '획'이 자신의 원룸을 소개하며 과거를 회상하지만 점차 현실과 단절되고, 실직과 사회적 낙인을 겪으며 '퇴출'된 존재로 변화해 가는 과정을 통해 경제적 불안과 인간관계 속에서 소멸해 가는 개인의 내면을 탐구해요. 이택기와 이한울이 출연했고, 창작집단 H8E가 제작해 2025년 10월 25일부터 26일까지 극장 PLOT에서 공연됐어요.",
+   "poster": "assets/poster-hoek-ui-gangeuk-2025.jpg",
+   "price": 30000,
+   "producer": "창작집단 H8E",
+   "runtime": "60분",
+   "subGenre": [],
+   "subtitle": "PLOT STAGE 선정작",
+   "title": "획의 간극",
+   "type": "play",
+   "venue": "극장 PLOT",
+   "year": 2025
+  },
+  {
+   "cast": [
+    "공찬영",
+    "김미식",
+    "김영서",
+    "박애림",
+    "선희태",
+    "안재준",
+    "유형욱",
+    "윤범",
+    "이건우",
+    "정희원",
+    "한나라",
+    "한여경",
+    "한제학",
+    "홍한빈",
+    "황윤하"
+   ],
+   "date": "2026.10.21 ~ 2026.11.01",
+   "desc": "이민규 작가의 희곡 〈평범한 가족〉을 중심으로 연습실 기반 이중 구조의 현재성을 연구하는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "pyeongbeomhan-gajok-2026",
+   "long": "창작집단1771이 기획·제작한 연극으로, 이민규 작가가 쓰고 각색·연출했어요. 2018 국립극단 희곡 우체통 낭독회 선정작인 희곡 〈평범한 가족〉을 중심으로 연습실 기반 이중 구조의 현재성을 연구하는 작품이에요. 공찬영·김미식·김영서·박애림·선희태·안재준·유형욱·윤범·이건우·정희원·한나라·한여경·한제학·홍한빈·황윤하가 출연했고, 2026년 10월 21일부터 11월 1일까지 삼일로창고극장에서 공연됐어요.",
+   "poster": "assets/poster-pyeongbeomhan-gajok-2026.jpg",
+   "price": 40000,
+   "producer": "창작집단1771",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "연습실 기반 이중 구조의 현재성 연구",
+   "title": "평범한 가족",
+   "type": "play",
+   "venue": "삼일로창고극장",
+   "year": 2026
+  },
+  {
+   "cast": [
+    "리나 혼",
+    "리카르도 몬탈반",
+    "오시 데이비스",
+    "에릭 로즈",
+    "애들레이드 홀",
+    "조지핀 프레미스",
+    "조 애덤스",
+    "오거스틴 리오스",
+    "앨빈 에일리",
+    "휴 딜워스"
+   ],
+   "date": "1957.10.31 ~ 1959.04.11",
+   "desc": "자메이카 앞바다의 작은 섬에서 뉴욕의 현대적인 삶을 꿈꾸는 사바나가, 진주잡이 사업가와 가난한 어부 콜리 사이에서 선택을 마주하는 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "jamaica-1957",
+   "long": "E. Y. 하버그와 프레드 세이디가 대본을 쓰고 하버그가 작사, 해럴드 알렌이 작곡한 뮤지컬로, 원래 해리 벨라폰테를 위해 쓰였다가 그가 병으로 하차하면서 리나 혼의 재능에 맞춰 다듬어졌다. 1950년대에 유행한 칼립소를 패러디한 음악 위에, 미국식 상업주의에 휩쓸리지 않으려는 작은 섬 공동체의 이야기가 얹힌다. 자메이카 앞바다 비둘기섬의 처녀 사바나(리나 혼)는 뉴욕의 현대적인 생활을 꿈꾸며 섬을 방문한 사업가의 청혼에 흔들리지만, 가난한 어부 콜리(리카르도 몬탈반)가 허리케인 속에서 동생의 목숨을 구한 뒤 그와 섬에 남기로 한다. 진주잡이 사업을 벌이려는 조 내슈아를 둘러싼 소동과 함께, 진화·핵에너지·소비주의를 비꼬는 노래들이 이어진다. 데이비드 메릭이 제작하고 로버트 루이스가 연출, 잭 콜이 안무를 맡은 브로드웨이 공연은 1957년 10월 31일 임피리얼 극장에서 개막해 558회 공연한 뒤 1959년 4월 11일 폐막했다. 토니상 작품상을 비롯해 남녀주연상(몬탈반·혼), 남녀조연상, 무대미술상, 의상상까지 일곱 개 부문 후보에 올랐으나 수상은 없었다. 대표곡으로 'Push the Button', 'Cocoanut Sweet', 'Take It Slow, Joe', 'Ain't It the Truth', 'Leave the Atom Alone'이 꼽힌다.",
+   "poster": "assets/poster-jamaica-1957.jpg",
+   "price": null,
+   "producer": "데이비드 메릭",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Jamaica",
+   "title": "자메이카",
+   "type": "musical",
+   "venue": "임피리얼 극장 (브로드웨이)",
+   "year": 1957
+  },
+  {
+   "cast": [
+    "잉가 스웬슨",
+    "로버트 호턴",
+    "스티븐 더글러스",
+    "윌 기어",
+    "레슬리 앤 워런",
+    "스티브 롤런드",
+    "스쿠터 티그",
+    "조지 처치",
+    "다이앤 디어링",
+    "그레천 크라이어"
+   ],
+   "date": "1963.10.24 ~ 1964.08.08",
+   "desc": "가뭄에 시달리는 서부 마을에서, 비를 내리게 해주겠다는 사기꾼 스타벅과 노처녀 리지가 만나며 벌어지는 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "110-in-the-shade-1963",
+   "long": "N. 리처드 내시가 대본을 쓰고 하비 슈미트가 작곡, 톰 존스가 작사한 뮤지컬로, 내시의 1954년 연극 '레인메이커'를 원작으로 했다. '판타스틱스'의 슈미트와 존스 콤비가 브로드웨이에 본격 진출한 작품이다. 제목은 그늘에서도 화씨 110도에 이르는 더위를 뜻한다. 가뭄에 시달리는 서부 마을에서 커리 집안의 딸 리지(잉가 스웬슨)는 혼기를 넘겼다는 압박 속에 살아가고, 가족은 보안관 파일(스티븐 더글러스)을 짝으로 맺어주려 한다. 그때 비를 내리게 해주겠다며 나타난 자칭 레인메이커 빌 스타벅(로버트 호턴)은 리지에게 꿈과 자신감을 불어넣고, 리지는 스타벅과 파일 사이에서 흔들리다 결국 파일 곁에 남기로 하며, 마침내 비가 내린다. 데이비드 메릭이 제작하고 조지프 앤서니가 연출, 아그네스 드밀이 안무를 맡은 브로드웨이 공연은 1963년 10월 24일 브로드허스트 극장에서 개막해 330회 공연한 뒤 1964년 8월 8일 폐막했다. 토니상 작곡·작사상, 여우주연상(스웬슨), 남우조연상(윌 기어), 연출상 네 개 부문 후보에 올랐으나 수상은 없었다. 대표곡으로 'Love, Don't Turn Away', 'The Rain Song', 'Raunchy', 'Old Maid', 'Is It Really Me?', 'Wonderful Music'이 꼽힌다.",
+   "poster": "assets/poster-110-in-the-shade-1963.jpg",
+   "price": null,
+   "producer": "데이비드 메릭",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "110 in the Shade",
+   "title": "110 인 더 셰이드",
+   "type": "musical",
+   "venue": "브로드허스트 극장 (브로드웨이)",
+   "year": 1963
+  },
+  {
+   "cast": [
+    "최용민",
+    "이란희",
+    "문태수",
+    "서삼석",
+    "차현석",
+    "민지혁",
+    "조윤정",
+    "김병수",
+    "배효미",
+    "강해랑",
+    "민아람",
+    "박서연",
+    "안정웅",
+    "서현서",
+    "현종식",
+    "오늘"
+   ],
+   "date": "2025.09.17 ~ 2025.09.21",
+   "desc": "1990년대 일본 칸사이를 배경으로, 귀국을 앞둔 남자가 성수대교 붕괴로 발이 묶이며 재일 조선인의 삶과 마주하는 코미디 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "kansai-jumeok-2025",
+   "long": "극단 후암이 제8회 1번출구 연극제 공식 초청작으로 올린 작품으로, 차현석이 쓰고 연출했어요. 1990년대 일본 칸사이에서 귀국을 앞둔 강북두는 성수대교 붕괴 사고로 비행기가 연착되면서 뜻밖의 사건에 휘말려요. 웃음을 앞세운 코미디의 외피 안에서 한국 근현대사와 재일 조선인의 삶, 정체성에 대한 질문을 함께 던지는 작품이에요. 2016년 구미아시아연극제와 광주아시아평화연극제, 2018년 일본 도쿄·교토·마츠모토 초청 공연을 거친 작품을 2025년 공간아울 무대에 다시 올렸어요.",
+   "poster": "assets/poster-kansai-jumeok-2025.jpg",
+   "price": 30000,
+   "producer": "극단 후암",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "제8회 1번출구 연극제 공식 초청작",
+   "title": "칸사이 주먹",
+   "type": "play",
+   "venue": "공간아울",
+   "year": 2025
+  },
+  {
+   "cast": [
+    "오경주",
+    "권도균",
+    "정단비",
+    "최선우",
+    "박강원",
+    "김학준",
+    "강은빈",
+    "김기태",
+    "허용손",
+    "지민제",
+    "최이레",
+    "박상준"
+   ],
+   "date": "2024.10.03 ~ 2024.10.13",
+   "desc": "억울한 누명을 쓰고 15년을 감옥에서 보낸 고요한이 석방 뒤 딸의 흔적을 좇는 창작 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "12세 이상",
+   "id": "goyohan-mihaeng-2024",
+   "long": "안은애가 쓰고 홍단비가 각색과 연출을 맡은 창작극으로, 극단 DOT와 콘텐츠합이 기획·제작했어요. 스무 살에 감옥에 들어가 15년을 보낸 고요한은 서른다섯에 석방돼 보육원에 맡겼던 딸 미리의 흔적을 찾기 시작해요. 딸의 친구 새봄과 함께 딸의 행방을 좇는 여정을 유쾌한 리듬으로 풀어낸 작품이에요. 2024년 10월 소극장 산울림에서 초연됐어요.",
+   "poster": "assets/poster-goyohan-mihaeng-2024.jpg",
+   "price": 0,
+   "producer": "극단 DOT, 콘텐츠합",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "고요한, 미행",
+   "type": "play",
+   "venue": "산울림소극장",
+   "year": 2024
+  },
+  {
+   "cast": [
+    "김한별이",
+    "현채아",
+    "여가휘"
+   ],
+   "date": "2022.03.16 ~ 2022.03.20",
+   "desc": "재개발로 사라질 유년 시절 동네 면목동을 기록하려는 다큐멘터리 감독과 두 친구의 기억을 인터뷰 형식으로 그린 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "myeonmokdong-2022",
+   "long": "생존자프로젝트가 기획·제작하고 홍주아가 쓰고 연출한 작품이에요. 다큐멘터리 감독 성민은 재개발로 사라지기 전 유년 시절을 보낸 면목동을 기록하려고 찾아가, 어린 시절 친구 두경과 지운을 인터뷰해요. 30대 여성 세 인물이 공통의 장소를 경유해 각자의 기억 속으로 들어가는 이야기가 연극 장면과 다큐멘터리 영상의 교차로 펼쳐져요. 2022년 3월 연우소극장에서 공연됐어요.",
+   "poster": "assets/poster-myeonmokdong-2022.jpg",
+   "price": 0,
+   "producer": "생존자프로젝트",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "면목동: 기억에 관한 다큐멘터리",
+   "type": "play",
+   "venue": "연우소극장",
+   "year": 2022
+  },
+  {
+   "cast": [],
+   "date": "2024.01.24 ~ 2024.01.28",
+   "desc": "기생 명주를 사랑하는 명렬과 거짓 답장을 들고 온 친구 정유의 이야기가 비극으로 치닫는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "saengui-banryeo-hu-2024",
+   "long": "제7회 소설시장페스티벌의 한 작품으로 소극장 혜화당 무대에 올랐어요. 명렬이 부탁한 편지는 소식이 없고, 기생집에서 퇴짜맞기 일쑤인 정유는 지친 끝에 거짓으로 쓴 답장을 들고 와요. 명렬은 그 편지가 사랑하는 기생 명주에게서 온 답장인 줄 알고 기뻐하지만, 기생을 사랑하는 그를 향한 수군거림이 극에 달해요. 끝내 명주를 찾아가 마무리를 짓겠다며 칼 꾸러미를 챙겨 기생집으로 향하는 명렬의 이야기가 펼쳐져요.",
+   "poster": "assets/poster-saengui-banryeo-hu-2024.jpg",
+   "price": 30000,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "제7회 소설시장페스티벌",
+   "title": "생의 반려: 後",
+   "type": "play",
+   "venue": "소극장 혜화당",
+   "year": 2024
+  },
+  {
+   "cast": [
+    "딘 존스",
+    "일레인 스트리치",
+    "도나 매케크니",
+    "바버라 배리",
+    "찰스 킴브로",
+    "베스 하울런드",
+    "수전 브라우닝",
+    "퍼멀라 마이어스",
+    "조지 코",
+    "멀 루이스"
+   ],
+   "date": "1970.04.26 ~ 1972.01.01",
+   "desc": "서른다섯 살 독신남 바비가 결혼한 친구 부부들과 어울리며 결혼의 기쁨과 두려움을 마주하는 손드하임의 콘셉트 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "company-1970",
+   "long": "스티븐 손드하임이 작사·작곡하고 조지 퍼스가 대본을 쓴 뮤지컬로, 해럴드 프린스가 제작과 연출을 맡고 마이클 베넷이 뮤지컬 스테이징을 담당했다. 직선적인 줄거리 대신 뉴욕의 독신남 로버트(바비)가 다섯 쌍의 결혼한 친구 부부와 세 명의 여자친구를 만나는 장면들이 비연대순으로 이어지며, 연애·결혼·이혼을 정면으로 다룬 초기 북 뮤지컬로 꼽힌다. 1970년 4월 26일 브로드웨이 앨빈 극장에서 개막해 프리뷰 12회를 거쳐 705회 공연한 뒤 1972년 1월 1일 막을 내렸고, 개막 캐스트의 딘 존스는 한 달여 만에 하차해 언더스터디 래리 커트가 바비를 이어받았다. 일레인 스트리치가 조앤 역으로 'The Ladies Who Lunch'를 불렀고, 'Being Alive', 'Another Hundred People', 'Getting Married Today' 같은 곡이 남았다. 토니상 14개 부문 후보에 올라 당시 기록을 세웠고 작품상·대본상·악보상·작사상·연출상·무대디자인상 등 여섯 개 부문에서 수상했다.",
+   "poster": "assets/poster-company-1970.jpg",
+   "price": 0,
+   "producer": "해럴드 프린스",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Company",
+   "title": "컴퍼니",
+   "type": "musical",
+   "venue": "브로드웨이 앨빈 극장",
+   "year": 1970
+  },
+  {
+   "cast": [
+    "그웬 버던",
+    "치타 리베라",
+    "제리 오바크",
+    "바니 마틴",
+    "메리 매카티"
+   ],
+   "date": "1975.06.03 ~ 1977.08.27",
+   "desc": "재즈 시대 시카고에서 살인 혐의를 받은 록시 하트와 벨마 켈리가 유명세를 이용해 무죄를 노리는 보드빌식 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "chicago-1975",
+   "long": "존 캔더가 작곡하고 프레드 엡이 작사했으며 엡과 밥 포시가 대본을 쓴 뮤지컬로, 모린 댈러스 왓킨스가 1924년 시카고의 실제 재판을 취재해 쓴 1926년 연극 '시카고'를 원작으로 한다. 포시가 연출과 안무를 맡아 재즈 시대의 보드빌 형식으로 사법 제도의 부패와 범죄의 유명세화를 풍자했고, 'All That Jazz', 'Cell Block Tango', 'Roxie', 'Mister Cellophane', 'Razzle Dazzle' 같은 곡이 이어진다. 그웬 버던이 록시 하트, 치타 리베라가 벨마 켈리, 제리 오바크가 변호사 빌리 플린, 바니 마틴이 에이모스 하트를 맡았다. 1975년 6월 3일 브로드웨이 46번가 극장에서 개막해 936회 공연한 뒤 1977년 8월 27일 폐막했으며, 버던의 성대 수술로 비운 자리에는 라이자 미넬리가 한 달여간 록시로 대신 출연했다. 토니상 작품상을 비롯한 다수 부문 후보에 올랐으나 같은 시즌 '코러스 라인'에 밀려 수상은 없었고, 1996년 리바이벌이 이후 브로드웨이 최장기 공연 미국 뮤지컬이 됐다.",
+   "poster": "assets/poster-chicago-1975.jpg",
+   "price": 0,
+   "producer": "로버트 프라이어, 제임스 크레슨",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Chicago",
+   "title": "시카고",
+   "type": "musical",
+   "venue": "브로드웨이 46번가 극장",
+   "year": 1975
+  },
+  {
+   "cast": [
+    "최우성",
+    "김무호",
+    "김선용",
+    "강하",
+    "김안젤라",
+    "손설빈",
+    "이경민"
+   ],
+   "date": "2025.07.18 ~ 2025.07.27",
+   "desc": "개성공단 북한 노동자들의 삶과 일터를 다큐멘터리적 사실감과 안무, 창작 음악으로 그린 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "hwangsaek-baram-2025",
+   "long": "비영리단체 아시안프렌즈가 제작하고 홍정민이 작·작사·연출, 김종균이 작곡한 작품이에요. 경제적 기회와 이념적 압박 사이에 놓인 개성공단 노동자들의 경험을 다큐멘터리적 사실감과 표현적인 안무, 창작 음악으로 풀어내요. 남북한 노동자들의 삶과 일터를 보여주며 회복과 상실, 화해에 대한 성찰로 마무리되는 작품이에요. 2025년 7월 대학로 씨어터쿰에서 무료 공연으로 관객을 만났어요.",
+   "poster": "assets/poster-hwangsaek-baram-2025.jpg",
+   "price": 0,
+   "producer": "아시안프렌즈",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "북한에 불어 오는 자본주의 물결",
+   "title": "황색바람",
+   "type": "musical",
+   "venue": "씨어터쿰",
+   "year": 2025
+  },
+  {
+   "cast": [
+    "김성은",
+    "박혜령",
+    "서민균",
+    "서진",
+    "원인진",
+    "임지성"
+   ],
+   "date": "2025.12.12 ~ 2025.12.21",
+   "desc": "롤란트 쉼멜페니히의 「황금용」을 안산 다문화거리의 식당을 배경으로 윤색해, 이주민 노동자들의 팍팍한 삶을 그린 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "ansan-hwanggeumyong-2025",
+   "long": "창작집단 상상두목이 제작하고 최치언이 윤색·연출한 작품으로, 2025년 서울문화재단 예술창작활동지원 선정 프로젝트예요. 독일 극작가 롤란트 쉼멜페니히의 「황금용」을 안산 다문화거리의 타이-차이나-베트남 식당 '황금용'을 배경으로 옮겨 왔어요. 미등록 이주노동자 청년 꼬마는 치통을 앓으면서도 병원에 가지 못하고, 동료 요리사들이 스패너로 충치를 뽑아주지만 과다출혈로 죽어요. 7개의 에피소드를 48개의 장으로 나눈 포스트 서사극 형식으로, 여섯 명의 배우가 요리사와 승무원, 노인부터 개미와 베짱이까지 17개 역을 교차해 연기해요. 2025년 12월 대학로 씨어터쿰에서 공연됐어요.",
+   "poster": "assets/poster-ansan-hwanggeumyong-2025.jpg",
+   "price": 45000,
+   "producer": "창작집단 상상두목",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "안산, 황금용",
+   "type": "play",
+   "venue": "씨어터쿰",
+   "year": 2025
+  },
+  {
+   "cast": [],
+   "date": "2026.11.26 ~ 2026.11.27",
+   "desc": "강원 지역 전통 잠수부 머구리의 삶과 사라져가는 노동의 역사를, 아버지의 흔적을 좇는 아들의 이야기로 그린 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "bulkgo-gipeun-parang-meoguri-2026",
+   "long": "최치언이 쓰고 연출한 작품으로, 강원문화재단 2026년도 강원다운작품개발지원 선정작이에요. 잠수복과 공기 공급 호스를 착용하고 깊은 바닷속에서 해산물을 채취하던 전통 잠수부 머구리의 노동을, 2024년부터 진행한 해양생태계 전문가와 강원 고성 지역 머구리업 종사자들의 심층 인터뷰를 바탕으로 무대에 담았어요. 공기줄이 끊어져 바닷속에서 생을 마감한 아버지와, 생전 아버지의 삶을 외면했던 아들 이혁이 동해바다에서 아버지의 시간을 마주하는 이야기가 중심이에요. 해녀의 형상을 한 세 명의 코러스 '바다의 여자들'이 관객에게 직접 말을 걸며 이야기를 안내해요. 2026년 11월 서울 CKL스테이지에서 공연됐어요.",
+   "poster": "assets/poster-bulkgo-gipeun-parang-meoguri-2026.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "붉고, 깊은 파랑 ― 머구리",
+   "type": "play",
+   "venue": "CKL스테이지",
+   "year": 2026
+  },
+  {
+   "cast": [],
+   "date": "2024.10.09 ~ 2024.10.13",
+   "desc": "사막을 건너는 상인과 길잡이, 짐꾼 쿨리의 이야기를 관객이 배심원이 되어 투표하는 재판극 형식으로 풀어낸 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "exception-and-the-rule-2024",
+   "long": "연극집단 반이 브레히트의 희곡을 원작으로 올린 작품으로, 김지은이 연출했어요. 반드시 석유 사업권을 따내야 하는 상인 카알 랑그만은 길잡이와 짐꾼 쿨리와 함께 사막 여행을 떠나고, 자신보다 쿨리를 챙기는 길잡이를 불안해하다 해고해요. 물이 떨어지자 상인은 물을 주려고 다가오는 쿨리를 죽이고, 살해 혐의로 재판을 받게 돼요. 관객이 배심원이 되어 투표하는 관객 참여형 재판극 형식으로 호평받았고, 제33회 거창국제연극제와 제19회 광대연극제에 이어 제7회 1번출구 연극제 작품상까지 수상했어요. 2024년 10월 제7회 1번출구 연극제 폐막작으로 세명대학교 민송아트홀 2관에서 공연됐어요.",
+   "poster": "assets/poster-exception-and-the-rule-2024.jpg",
+   "price": 0,
+   "producer": "연극집단 반",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "제7회 1번출구 연극제 폐막작·작품상",
+   "title": "예외와 관습",
+   "type": "play",
+   "venue": "세명대학교 민송아트홀 2관",
+   "year": 2024
+  },
+  {
+   "cast": [
+    "래리 커트",
+    "캐럴 로런스",
+    "치타 리베라",
+    "마이클 캘런",
+    "켄 르 로이",
+    "데이비드 윈터스",
+    "토니 모르덴테",
+    "마틴 차닌",
+    "제이미 산체스",
+    "아트 스미스"
+   ],
+   "date": "1957.09.26 ~ 1959.06.27",
+   "desc": "뉴욕의 두 청소년 갱단 제츠와 샤크스의 대립 속에서 토니와 마리아가 사랑에 빠지는, '로미오와 줄리엣'을 옮겨 온 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "west-side-story-1957",
+   "long": "제롬 로빈스가 구상하고 레너드 번스타인이 작곡, 스티븐 손드하임이 작사, 아서 로런츠가 대본을 쓴 뮤지컬로, 셰익스피어의 '로미오와 줄리엣'을 1950년대 뉴욕 어퍼웨스트사이드로 옮겼다. 백인 청소년 갱단 제츠와 푸에르토리코에서 온 샤크스가 구역을 놓고 다투는 가운데, 제츠 출신 토니가 샤크스 리더 베르나르도의 여동생 마리아와 사랑에 빠진다. 로빈스가 연출과 안무를 맡았고 로버트 E. 그리피스와 해럴드 프린스가 제작했으며, 손드하임의 브로드웨이 데뷔작이기도 하다. 래리 커트가 토니, 캐럴 로런스가 마리아, 치타 리베라가 아니타, 마이클 캘런이 리프를 맡았다. 1957년 9월 26일 브로드웨이 윈터 가든 극장에서 개막해 732회 공연한 뒤 1959년 6월 27일 막을 내렸고, 이후 투어를 거쳐 1960년 같은 극장에서 다시 공연됐다. 'Tonight', 'Maria', 'America', 'I Feel Pretty' 같은 곡이 남았으며, 토니상 여섯 개 부문 후보에 올라 안무상(로빈스)과 무대디자인상(올리버 스미스)을 수상했다. 작품상은 같은 시즌 '뮤직 맨'에 돌아갔다.",
+   "poster": "assets/poster-west-side-story-1957.jpg",
+   "price": 0,
+   "producer": "로버트 E. 그리피스, 해럴드 프린스",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "West Side Story",
+   "title": "웨스트 사이드 스토리",
+   "type": "musical",
+   "venue": "브로드웨이 윈터 가든 극장",
+   "year": 1957
+  },
+  {
+   "cast": [
+    "제로 모스텔",
+    "마리아 카르닐로바",
+    "베아트리스 아서",
+    "오스틴 펜들턴",
+    "버트 콘비",
+    "조애나 멀린",
+    "줄리아 미헤네스",
+    "지노 콘포르티"
+   ],
+   "date": "1964.09.22 ~ 1972.07.02",
+   "desc": "러시아 제국의 유대인 마을 아나테프카에서 우유장수 테비에가 다섯 딸의 결혼과 전통의 변화를 마주하는 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "fiddler-on-the-roof-1964",
+   "long": "제리 복이 작곡하고 셸던 하닉이 작사, 조지프 스타인이 대본을 쓴 뮤지컬로, 숄렘 알레이헴의 테비에 이야기를 원작으로 한다. 1905년 무렵 러시아 제국의 유대인 정착지 안 마을 아나테프카에서 우유장수 테비에가 전통을 지키려 애쓰는 가운데, 큰딸 셋이 차례로 사랑하는 사람과 결혼하려 하고 결국 황제의 칙령으로 마을 사람들이 쫓겨나게 된다. 해럴드 프린스가 제작하고 제롬 로빈스가 연출과 안무를 맡았으며, 로빈스의 마지막 브로드웨이 오리지널 연출작이었다. 제로 모스텔이 테비에, 마리아 카르닐로바가 아내 골데, 베아트리스 아서가 중매쟁이 옌테, 오스틴 펜들턴이 모텔, 버트 콘비가 페르치크를 맡았다. 1964년 9월 22일 브로드웨이 임페리얼 극장에서 개막해 마제스틱 극장과 브로드웨이 극장을 거치며 3,242회 공연한 뒤 1972년 7월 2일 폐막했고, 뮤지컬 사상 처음으로 3,000회 공연을 넘긴 작품이 됐다. 'Tradition', 'If I Were a Rich Man', 'Sunrise, Sunset', 'Matchmaker, Matchmaker' 같은 곡이 남았다. 토니상 열 개 부문 후보에 올라 작품상·악보상·대본상·연출상·안무상·남우주연상(모스텔) 등 아홉 개 부문에서 수상했다.",
+   "poster": "assets/poster-fiddler-on-the-roof-1964.jpg",
+   "price": 0,
+   "producer": "해럴드 프린스",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Fiddler on the Roof",
+   "title": "지붕 위의 바이올린",
+   "type": "musical",
+   "venue": "브로드웨이 임페리얼 극장",
+   "year": 1964
+  },
+  {
+   "cast": [
+    "정영신",
+    "김은경",
+    "박정연",
+    "박은선",
+    "임소현",
+    "정지인",
+    "남승화",
+    "오준호",
+    "조경현",
+    "김기령",
+    "양인혁",
+    "공성신"
+   ],
+   "date": "2023.06.07 ~ 2023.06.18",
+   "desc": "바다에 나간 여덟 남자를 잇달아 잃은 한 가정과, 그 상실 속에서도 삶을 이어가는 어머니의 이야기를 그린 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 7세 이상",
+   "id": "bada-ro-ganeun-gisadeul-2023",
+   "long": "아일랜드 극작가 존 밀링턴 싱의 1904년 단막 비극을 극단 명장이 윤현식 연출로 올린 작품이에요. 거친 바다와 운명을 거스르는 숨소리, 남자들의 잇따른 죽음과 한 가정의 말할 수 없는 비극이 절제와 간결함으로 그려져요. 한 집 안의 여덟 남자들이 바다에 나가 잇달아 죽음을 맞는 가족사를 통해, 일상적인 삶을 강인하고 끈질기게 지속해 나가는 어머니의 모습을 제시해요. 2023년 후플러스의 민간 극장 최초 상주예술단체 레퍼토리 프로젝트 첫 작품으로 대학로 후암스테이지에서 공연됐어요.",
+   "poster": "assets/poster-bada-ro-ganeun-gisadeul-2023.jpg",
+   "price": 30000,
+   "producer": "극단 명장",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "바다로 가는 기사들",
+   "type": "play",
+   "venue": "후암스테이지",
+   "year": 2023
+  },
+  {
+   "cast": [
+    "김담희",
+    "권남희",
+    "맹봉학",
+    "손정욱",
+    "박선옥",
+    "김미준",
+    "노윤정",
+    "권재환",
+    "조주경",
+    "공재민",
+    "박원진",
+    "채수옥",
+    "윤지석"
+   ],
+   "date": "2018.11.09 ~ 2018.12.02",
+   "desc": "망각과 기억 사이, 불가능한 용서에 대해 묻는 지공연협동조합의 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "gohyang-maeul-2018",
+   "long": "지공연협동조합의 두 번째 공연으로, 제1회 지공연 창작희곡공모 당선작이에요. 신성우가 쓰고 최철이 연출했으며, 소외된 할머니의 이야기를 중심에 두고 망각과 기억 사이에서 불가능한 용서가 가능한지를 물어요. 2017년 창립한 지공연협동조합이 중견 배우들과 함께 만든 정기공연으로, 김담희·권남희·맹봉학 등 열세 명의 배우가 출연했어요. 2018년 11월 대학로 소극장 공유에서 공연됐어요.",
+   "poster": "assets/poster-gohyang-maeul-2018.jpg",
+   "price": 0,
+   "producer": "지공연협동조합",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "망각과 기억 사이, 불가능한 용서에 대해…",
+   "title": "고향마을",
+   "type": "play",
+   "venue": "소극장 공유",
+   "year": 2018
+  },
+  {
+   "cast": [
+    "윤정로",
+    "정지인",
+    "노기용",
+    "김성대",
+    "김은지"
+   ],
+   "date": "2024.09.21 ~ 2024.09.25",
+   "desc": "산책하는 길의 풍경과 소리를 섬세하게 듣는 김종우 작·연출의 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "dul-set-sanchaek-2024",
+   "long": "김종우가 쓰고 연출한 작품으로, 2022년 신촌극장 공연을 거쳐 2024년 아르코예술극장 소극장에서 다시 올랐어요. 산책하는 길의 풍경을 찍는 연기처럼 일상의 걷기와 바라봄을 무대 위에 올려놓고, 사운드 디자이너 목소의 소리 작업이 빈 무대를 섬세하게 채워요. 윤정로·정지인·노기용·김성대·김은지가 출연했어요. 2024년 예술창작활동지원사업 선정 프로젝트로, 아르코·대학로예술극장이 공동기획했어요.",
+   "poster": "assets/poster-dul-set-sanchaek-2024.jpg",
+   "price": 0,
+   "producer": "김종우",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "둘, 셋, 산책",
+   "type": "play",
+   "venue": "아르코예술극장 소극장",
+   "year": 2024
+  },
+  {
+   "cast": [
+    "벤 베린",
+    "존 루빈스타인",
+    "에릭 베리",
+    "릴런드 파머",
+    "크리스토퍼 채드먼",
+    "아이린 라이언",
+    "질 클레이버그",
+    "셰인 니커슨"
+   ],
+   "date": "1972.10.23 ~ 1977.06.12",
+   "desc": "샤를마뉴 대제의 아들 피핀이 유랑극단의 안내를 따라 전쟁·사랑·혁명을 겪으며 삶의 의미를 찾는 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "pippin-1972",
+   "long": "스티븐 슈워츠가 작곡·작사하고 로저 O. 허슨이 대본을 쓴 뮤지컬로, 밥 포시가 오리지널 브로드웨이 프로덕션을 연출·안무하며 대본에도 기여했다. 리딩 플레이어가 이끄는 유랑극단이 프랑크 왕 샤를마뉴의 아들 피핀의 이야기를 공연한다는 틀 안에서, 피핀은 전쟁과 쾌락, 아버지에 대한 혁명까지 시도하며 삶의 목적을 찾는다. 벤 베린이 리딩 플레이어, 존 루빈스타인이 피핀, 에릭 베리가 샤를마뉴, 질 클레이버그가 캐서린, 아이린 라이언이 할머니 베르테를 맡았다. 'Magic to Do', 'Corner of the Sky', 'No Time at All' 같은 곡이 유명하다. 1972년 10월 23일 브로드웨이 임페리얼 극장에서 개막해 1,944회 공연 후 1977년 6월 12일 막을 내렸다. 1973년 토니상에서 11개 부문 후보에 올라 연출·안무상(포시)과 남우주연상(베린) 등 5개 부문을 수상했다.",
+   "poster": "assets/poster-pippin-1972.jpg",
+   "price": 0,
+   "producer": "스튜어트 오스트로",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Pippin",
+   "title": "피핀",
+   "type": "musical",
+   "venue": "브로드웨이 임페리얼 극장",
+   "year": 1972
+  },
+  {
+   "cast": [
+    "스테퍼니 밀스",
+    "힌턴 배틀",
+    "타이거 헤인스",
+    "테드 로스",
+    "디디 브리지워터",
+    "앙드레 드 실즈",
+    "메이블 킹",
+    "클래리스 테일러"
+   ],
+   "date": "1975.01.05 ~ 1979.01.28",
+   "desc": "라이먼 프랭크 바움의 '오즈의 마법사'를 소울·펑크·가스펠 음악과 흑인 출연진으로 다시 풀어낸 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "the-wiz-1975",
+   "long": "찰리 스몰스가 작곡·작사하고 윌리엄 F. 브라운이 대본을 쓴 뮤지컬로, 라이먼 프랭크 바움의 동화 '오즈의 마법사'를 동시대 아프리카계 미국 문화의 맥락으로 다시 이야기한다. 캔자스의 도로시가 토네이도에 실려 오즈에 도착해 허수아비·양철 나무꾼·겁쟁이 사자와 함께 에메랄드 시티의 마법사 위즈를 찾아 노란 벽돌길을 걷는다. 스테퍼니 밀스가 도로시, 힌턴 배틀이 허수아비, 타이거 헤인스가 양철 나무꾼, 테드 로스가 사자, 앙드레 드 실즈가 위즈, 디디 브리지워터가 글린다를 맡았다. 제프리 홀더가 연출과 의상을, 조지 페이슨이 안무를 맡았고 'Ease On Down the Road'가 대표곡으로 알려졌다. 1975년 1월 5일 브로드웨이 매제스틱 극장에서 개막해 1977년 브로드웨이 극장으로 옮겼고, 1,672회 공연 후 1979년 1월 28일 막을 내렸다. 1975년 토니상 8개 부문 후보에 올라 작품상을 포함해 7개 부문을 수상했다.",
+   "poster": "assets/poster-the-wiz-1975.jpg",
+   "price": 0,
+   "producer": "켄 하퍼",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "The Wiz",
+   "title": "더 위즈",
+   "type": "musical",
+   "venue": "브로드웨이 매제스틱 극장",
+   "year": 1975
+  },
+  {
+   "cast": [
+    "고인배",
+    "도영희",
+    "민준호",
+    "위명우",
+    "전지혜",
+    "권세봉",
+    "태준호",
+    "김서년",
+    "김인묵",
+    "마정덕",
+    "원대섭",
+    "유승철",
+    "김다희",
+    "신영은",
+    "임우섭"
+   ],
+   "date": "2015.11.27 ~ 2015.12.06",
+   "desc": "베트남에서 시집 온 아내 하이옌을 찾으려는 남편의 이야기를 통해 다문화 가정을 향한 시선을 돌아보는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 12세 이상",
+   "id": "haiyen-2015",
+   "long": "베트남에서 시집 온 아내 하이옌이 신종플루 의심환자로 격리됐다가 병원을 나선 뒤 집을 찾지 못하고 거리를 헤매는 이야기예요. 남편은 경찰의 도움을 얻어 아내를 찾지만, 경찰이 데려온 여자는 하이옌이 아니었고 실수를 감추려는 경찰은 남편에게 아내라고 강요해요. 2013년 거창국제연극제 대상 수상작으로, 한윤섭이 연출하고 극단 에이치프로젝트가 제작했어요. 다문화 가정에 대한 차별과 이해 부족을 적나라하게 보여주며, 서로를 이용하는 세태 속에서 진정한 사랑과 이해가 가능한지 묻는 작품이에요.",
+   "poster": "assets/poster-haiyen-2015.jpg",
+   "price": 30000,
+   "producer": "극단 에이치프로젝트",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "하이옌",
+   "type": "연극",
+   "venue": "대학로예술극장 소극장",
+   "year": 2015
+  },
+  {
+   "cast": [
+    "오일룡",
+    "김대흥",
+    "이경훈",
+    "조강우",
+    "지유",
+    "성욱",
+    "장준현",
+    "김세윤",
+    "차수린",
+    "김별하나",
+    "이건무",
+    "김윤미"
+   ],
+   "date": "2015.10.23 ~ 2015.11.29",
+   "desc": "여배우들이 실제 복싱 경기를 펼치며 꿈과 희망을 지켜내는 실화 바탕의 창작 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 12세 이상",
+   "id": "fighter-2015",
+   "long": "2015년 링 위에서 펼쳐진 창작 초연작으로, 여배우들이 복싱을 하며 지켜내고 싶은 꿈과 희망을 치열하게 그려내요. 실제 결투 장면을 위해 출연 배우 모두 석 달이 넘는 기간 동안 혹독한 복싱 트레이닝을 받았어요. 복싱 경기의 쇼와 두 중심인물의 감정 변화를 영화적인 빠른 전개와 반복으로 구성해 과거와 현재가 공존하게 만들었어요. 이주용이 연출하고 마루컴퍼니가 제작했으며, 용기 있는 도전과 가족의 사랑을 일깨워주는 감동 실화극이에요.",
+   "poster": "assets/poster-fighter-2015.jpg",
+   "price": 30000,
+   "producer": "마루컴퍼니",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "파이터",
+   "type": "연극",
+   "venue": "대학로예술극장 3관",
+   "year": 2015
+  },
+  {
+   "cast": [
+    "채희재",
+    "김동훈",
+    "고윤미",
+    "김형중",
+    "양진영"
+   ],
+   "date": "2015.11.26 ~ 2015.12.06",
+   "desc": "이기호의 이효석문학상 수상 소설을 무대에 올린, 명품극단 현대문학 3부작의 첫 번째 작품이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "14세 이상",
+   "id": "milsurok-dasi-2015",
+   "long": "동시대를 살아가는 현대 한국문학의 연극화 프로젝트인 명품극단 현대문학 3부작의 첫 번째 작품이에요. 원작은 제11회 이효석문학상 수상작인 이기호의 소설로, 절제되고 정제된 표현과 이야기하기에 충실한 작품으로 평가받았어요. 서은정이 연출을 맡아 밀도 높은 이야기와 배우의 에너지를 무대에서 결합했어요. 문학과 연극의 만남을 연구해 온 명품극단이 관객과 문학, 연극의 삼각관계를 만들고자 한 공연이에요.",
+   "poster": "assets/poster-milsurok-dasi-2015.jpg",
+   "price": 25000,
+   "producer": "명품극단",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "밀수록 다시 가까워지는",
+   "type": "연극",
+   "venue": "동숭아트센터 동숭소극장",
+   "year": 2015
+  },
+  {
+   "cast": [
+    "김동균",
+    "김민기",
+    "김홍근",
+    "김민경",
+    "박미선"
+   ],
+   "date": "2015.11.27 ~ 2016.01.03",
+   "desc": "한 아이의 아빠를 자처하는 두 남자와 예전 사랑했던 여자의 방문을 그린 청춘 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상",
+   "id": "alpacino-cappuccino-2015",
+   "long": "두 남자가 한 아이의 아빠를 자처하며 살아가다가 예전 사랑했던 여자의 방문을 마주하는 황당한 상황설정의 작품이에요. 취업에 실패하고 오디션에 떨어지는 등 실패와 기회 부족에 익숙한 젊은 세대의 아픔을 녹여냈어요. 전진오의 작품으로 2010년 국립극장 별오름극장 초연 당시 한국문화예술위원회 공연예술창작기금에 선정됐어요. 공연예술제작소 비상이 제작했고, 불투명한 미래 속에서도 자신들만의 행복을 찾아 나아가는 두 남자를 통해 공감과 희망을 전해요.",
+   "poster": "assets/poster-alpacino-cappuccino-2015.jpg",
+   "price": 35000,
+   "producer": "공연예술제작소 비상",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "알파치노 카푸치노",
+   "type": "연극",
+   "venue": "대학로 아트원씨어터 3관",
+   "year": 2015
+  },
+  {
+   "cast": [
+    "릴리안 몬테베키",
+    "데이비드 캐럴",
+    "마이클 지터",
+    "제인 크라코프스키",
+    "캐런 에이커스",
+    "티모시 제롬",
+    "존 와일리",
+    "밥 스틸먼"
+   ],
+   "date": "1989.11.12 ~ 1992.04.25",
+   "desc": "1928년 베를린의 고급 호텔에서 하룻밤 사이 엇갈리는 투숙객들의 사랑과 몰락을 그린 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "grand-hotel-1989",
+   "long": "비키 바움의 1929년 소설과 연극을 원작으로, 루터 데이비스가 대본을 쓰고 로버트 라이트와 조지 포레스트가 음악과 가사를 맡았으며 모리 예스턴이 추가 곡을 보탰어요. 토미 튠이 연출과 안무를 맡아 1989년 브로드웨이 마틴 벡 극장에서 개막했고, 이후 거슈윈 극장으로 옮겨 총 1,017회 공연됐어요. 토니상 12개 부문에 후보로 올라 연출상과 안무상을 포함해 5개 부문을 수상했어요. 초연 캐스트에는 릴리안 몬테베키, 데이비드 캐럴, 마이클 지터, 제인 크라코프스키 등이 출연했어요.",
+   "poster": "assets/poster-grand-hotel-1989.jpg",
+   "price": 0,
+   "producer": "Martin Richards, Mary Lea Johnson, Sam Crothers, Sander Jacobs, Kenneth D. Greenblatt, Paramount Pictures, Jujamcyn Theatres",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Grand Hotel",
+   "title": "그랜드 호텔",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 마틴 벡 극장",
+   "year": 1989
+  },
+  {
+   "cast": [
+    "도나 머피",
+    "제리 셰이",
+    "마린 마지",
+    "그레그 에들먼",
+    "톰 올드리지"
+   ],
+   "date": "1994.05.09 ~ 1995.01.07",
+   "desc": "병약한 여인 포스카의 집요한 사랑이 젊은 장교 조르조의 마음을 바꿔 놓는 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "passion-1994",
+   "long": "스티븐 손드하임이 음악과 가사를, 제임스 라파인이 대본과 연출을 맡은 1막 뮤지컬로, 에토레 스콜라의 1981년 영화 '파시오네 다모레'와 그 원작 소설 '포스카'를 바탕으로 했어요. 1994년 브로드웨이 플리머스 극장에서 개막해 280회 공연됐고, 도나 머피가 포스카, 제리 셰이가 조르조, 마린 마지가 클라라를 연기했어요. 토니상 작품상과 극본상, 음악상, 여우주연상을 수상했어요. 작품상 수상작 가운데 가장 짧게 공연된 작품으로 알려져 있어요.",
+   "poster": "assets/poster-passion-1994.jpg",
+   "price": 0,
+   "producer": "The Shubert Organization, Capital Cities/ABC, Roger Berlind, Scott Rudin",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Passion",
+   "title": "패션",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 플리머스 극장",
+   "year": 1994
+  },
+  {
+   "cast": [
+    "이호재",
+    "김정호",
+    "강진휘",
+    "김성미",
+    "이서림",
+    "김승철",
+    "김기범"
+   ],
+   "date": "2016.02.04 ~ 2016.02.21",
+   "desc": "오랜 시간 미국에서 살던 둘째 아들이 7~8년 만에 집을 방문하면서 어긋난 가족의 소통을 돌아보는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "8세 이상",
+   "id": "bangmun-2016",
+   "long": "한동안 소통 없이 지내다가 오랜만에 다 같이 만나는 어느 하루를 그린 작품이에요. 오랜 시간 미국에서 살던 둘째 아들이 7~8년 만에 가족을 만나고, 이웃들의 방문으로 안부를 묻는 과정에서 서로 알지 못했던 것들이 드러나요. 고영범이 극본을 쓰고 박정희가 연출했으며, 극단 풍경이 제작했어요. 2015 연극 창작산실 우수작품전에 선정된 작품으로, '집'이라는 공간과 대화 속에서 서로를 이해하는 과정을 그려요.",
+   "poster": "assets/poster-bangmun-2016.jpg",
+   "price": 30000,
+   "producer": "극단 풍경",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "방문",
+   "type": "연극",
+   "venue": "아르코예술극장 소극장",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "승의열",
+    "임후성",
+    "김동곤",
+    "김현중",
+    "한소정",
+    "차은재",
+    "장우현"
+   ],
+   "date": "2016.02.19 ~ 2016.03.06",
+   "desc": "변두리 룸살롱 반주자로 살아가는 옛 연극배우와 아내의 하루하루를 그린 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 15세 이상",
+   "id": "uju-mulbangul-2016",
+   "long": "과거 연극배우였던 고일봉은 변두리 룸살롱 반주자로 어렵게 살아가지만, 아내 화수와 오순도순 지내며 하루하루를 열심히 살아요. 두 사람에게는 스스로 세상을 떠난 아들 동수의 추억이 있고, 화수는 죽은 아들을 그리워해요. 일봉과 화수는 누에를 키우며, 누에가 고치를 짓느라 제 몸을 축내며 실을 잣는 모습에 감동해요. 김성민이 극본을 쓰고 임후성이 연출했으며, 극단 피오르가 제작한 2015 연극 창작산실 우수작품전 선정작이에요.",
+   "poster": "assets/poster-uju-mulbangul-2016.jpg",
+   "price": 30000,
+   "producer": "극단 피오르",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "우주의 물방울",
+   "type": "연극",
+   "venue": "대학로예술극장 소극장",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "조덕현",
+    "홍희원",
+    "박정원",
+    "김윤호",
+    "백형훈",
+    "손범준",
+    "최성원",
+    "장태성",
+    "박선희"
+   ],
+   "date": "2016.06.07 ~ 2016.07.24",
+   "desc": "15년째 수감 중인 무기수 아버지가 단 하루의 귀휴로 아들을 만나는 이야기를 그린 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 10세 이상",
+   "id": "adeul-2016",
+   "long": "장진 감독의 영화 '아들'을 원작으로 한 연극이에요. 15년째 감옥살이를 하고 있는 무기수 아버지 강식과 얼굴조차 기억나지 않는 아버지를 만나게 되는 아들 준석의 단 하루의 특별했던 이야기를 그려요. 정태영이 연출하고 (주)티앤비컴퍼니가 제작했으며, 한정림이 참여해 피아노 반주 음악과 준석의 노래를 만들었어요. 영화에서 볼 수 없었던 노래를 삽입해 말로 표현하기 힘든 부자 간의 애틋한 감정과 심리를 섬세하게 묘사해요.",
+   "poster": "assets/poster-adeul-2016.jpg",
+   "price": 45000,
+   "producer": "(주)티앤비컴퍼니",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "아들",
+   "type": "연극",
+   "venue": "대학로 아트원씨어터 1관",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "최연동",
+    "최영우",
+    "홍희원",
+    "남보라",
+    "조지승"
+   ],
+   "date": "2016.01.05 ~ 2016.01.17",
+   "desc": "70대 동창생 세 사람이 '존엄하게 죽는 방법'을 찾아 자살여행에 나서는 창작뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "well-dying-2016",
+   "long": "'존엄하게 죽는 방법'을 소재로 다룬 소극장 창작뮤지컬이에요. 주인공 신대방, 구파발, 남태령은 모두 70대 노인으로서 초등학교 동창생들이고, 가족 문제로 저마다 삶에서 소외되어 집을 나와 '자살여행'에 동참해요. 그러나 자살은 뜻대로 이루어지지 않고 번번이 방해되며, 시간이 갈수록 생에 대한 의지로 불타는 모순적 상황을 희극적으로 드러내요. 스페셜원컴퍼니가 제작했으며, 2015 창작뮤지컬 신작릴레이 다섯 편 중 가장 먼저 무대에 오른 작품이에요.",
+   "poster": "assets/poster-well-dying-2016.jpg",
+   "price": 0,
+   "producer": "스페셜원컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "웰다잉",
+   "type": "뮤지컬",
+   "venue": "아트원씨어터 1관",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "키스 캐러딘",
+    "디 호티",
+    "딕 라테사",
+    "케이디 허프먼",
+    "빈스 브루스",
+    "폴 유케나 주니어",
+    "릭 파우뇨",
+    "태미 마이노프"
+   ],
+   "date": "1991.05.01 ~ 1993.09.05",
+   "desc": "유머리스트 윌 로저스의 일생을 지그펠드 폴리스식 대형 레뷔 넘버로 풀어낸 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "the-will-rogers-follies-1991",
+   "long": "피터 스톤이 대본을 쓰고 사이 콜먼이 음악을, 베티 콤든과 아돌프 그린이 가사를 맡았으며 토미 튠이 연출과 안무를 맡았어요. 1991년 브로드웨이 팰리스 극장에서 개막해 981회 공연됐고, 키스 캐러딘이 윌 로저스, 디 호티가 아내 베티, 케이디 허프먼이 지그펠드의 총아 역을 연기했으며 지그펠드의 목소리는 그레고리 펙이 녹음했어요. 토니상 작품상과 음악상, 연출상, 안무상을 포함해 6개 부문을 수상했어요. 오리지널 캐스트 앨범도 그래미상 뮤지컬 앨범상을 받았어요.",
+   "poster": "assets/poster-the-will-rogers-follies-1991.jpg",
+   "price": 0,
+   "producer": "Pierre Cossette, Martin Richards, Sam Crothers, James M. Nederlander, Stewart F. Lane, Max Weitzenhoffer",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "The Will Rogers Follies",
+   "title": "윌 로저스 폴리스",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 팰리스 극장",
+   "year": 1991
+  },
+  {
+   "cast": [
+    "그레고리 하인스",
+    "세이비언 글로버",
+    "키스 데이비드",
+    "토냐 핑킨스",
+    "앤 듀케스네이",
+    "스탠리 웨인 매디스",
+    "메리 본드 데이비스",
+    "루벤 산티아고허드슨"
+   ],
+   "date": "1992.04.26 ~ 1993.09.05",
+   "desc": "재즈의 창시자를 자처한 젤리 롤 모턴이 죽은 뒤 자기 삶을 되돌아보는 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "jellys-last-jam-1992",
+   "long": "조지 C. 울프가 대본과 연출을 맡고 젤리 롤 모턴의 음악에 루서 헨더슨이 추가 음악을, 수전 버큰헤드가 가사를 붙였어요. 1991년 로스앤젤레스 초연을 거쳐 1992년 브로드웨이 버지니아 극장에서 개막해 569회 공연됐어요. 그레고리 하인스와 세이비언 글로버가 나이 든 모턴과 젊은 모턴을, 키스 데이비드가 침니 맨, 토냐 핑킨스가 아니타를 연기했어요. 토니상 11개 부문에 후보로 올라 남우주연상과 여우조연상, 조명상을 수상했어요.",
+   "poster": "assets/poster-jellys-last-jam-1992.jpg",
+   "price": 0,
+   "producer": "Margo Lion, Pamela Koslow, Herb Alpert, Hal Luftig, Roger Hess, Jujamcyn Theaters, TV Asahi, PolyGram Diversified Entertainment, 126 Second Avenue Corp",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Jelly's Last Jam",
+   "title": "젤리스 라스트 잼",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 버지니아 극장",
+   "year": 1992
+  },
+  {
+   "cast": [
+    "이상희",
+    "김정아",
+    "이훈희",
+    "김하진",
+    "고종승",
+    "최재형",
+    "신은경"
+   ],
+   "date": "2018.10.11 ~ 2018.10.14",
+   "desc": "옆집 고양이 울음에 밤새 잠을 설치던 709호 남자가 실수로 109호 택배를 가져오면서 벌어지는 이야기예요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 12세 이상",
+   "id": "spray-2018",
+   "long": "김경욱의 단편소설 〈스프레이〉를 원작으로 박정의가 연출하고 극단 초인이 제작한 작품이에요. 옆집 고양이 울음소리에 밤새 잠을 설치는 709호 남자가 실수로 109호 택배를 가져오면서 이야기가 시작돼요. 강박과 불안, 분노와 관음, 도벽 같은 욕망이 이웃에게로 번져 가는 모습을 배우들의 움직임과 3D 영상, 사각프레임과 내레이션으로 풀어냈어요. 2018 서울국제공연예술제(SPAF) 참가작으로 아르코예술극장 소극장에서 공연됐어요.",
+   "poster": "assets/poster-spray-2018.jpg",
+   "price": 30000,
+   "producer": "극단 초인",
+   "runtime": "80분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "스프레이",
+   "type": "연극",
+   "venue": "아르코예술극장 소극장",
+   "year": 2018
+  },
+  {
+   "cast": [
+    "김두봉",
+    "남승혜",
+    "전운종",
+    "이은",
+    "허진"
+   ],
+   "date": "2016.01.14 ~ 2016.01.31",
+   "desc": "대학을 나와 일이 줄어들고 게임에 빠져 전 여자친구 집에 얹혀사는 남자와 그를 둘러싼 사람들의 하루하루를 그린 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 12세 이상",
+   "id": "great-life-adventure-2016",
+   "long": "일본 극작가 마에다 시로의 희곡을 고주영이 번역하고 김현회가 연출했으며, 극단 위대한 모험이 제작했어요. 정규교육을 마치고 대학을 나왔지만 일하는 시간이 줄어들고 게임에 몰두하게 된 남자는 집세 낼 돈이 없을 때면 헤어진 전 여자친구 집에 가서 얹혀살아요. 그런 남자를 차마 쫓아내지 못하는 여자와 남자의 여동생, 다나베와 여친까지, 살아 움직이기에 상처받고 또 위로받는 사람들의 모습을 담았어요. '그것뿐이라도 괜찮다'는 말처럼 하루하루를 살아내는 것 자체가 위대한 모험이라는 조용한 위로를 건네는 작품이에요.",
+   "poster": "assets/poster-great-life-adventure-2016.jpg",
+   "price": 30000,
+   "producer": "극단 위대한 모험",
+   "runtime": "80분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "위대한 생활의 모험",
+   "type": "연극",
+   "venue": "키작은소나무극장",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "김현회",
+    "김민지",
+    "이해인"
+   ],
+   "date": "2016.07.13 ~ 2016.07.24",
+   "desc": "작고 어두운 방에서 잠들지 못하는 '1'이 끝없이 말을 걸고, 자고 싶은 '2'가 그 곁에서 밤을 보내는 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 12세 이상",
+   "id": "jajima-2016",
+   "long": "마에다 시로의 희곡을 이홍이가 번역하고 김현회가 연출했으며, 극단 위대한 모험이 제작했어요. 이불이 깔려 있는 작고 어두운 방에 '1'과 '2'가 있고, 책상 위 어항 속에는 소라가 들어 있어요. 생각이 많아 잠을 이루지 못하는 '1'은 수많은 궁금증과 이야기로 '2'에게 계속 말을 걸고, 어항 속 소라에게도 말을 걸어요. 잠들고 싶은 '2'는 '1'이 잠들 수 있는 방법을 제안하지만, 알 수 없는 물음들은 결국 '2'까지 잠들지 못하게 해요. 특정 사건 없이 잠들기 전 침대 위에서 누구나 한 번쯤 해봤을 법한 질문들로 외로움과 불안을 다루는 작품이에요.",
+   "poster": "assets/poster-jajima-2016.jpg",
+   "price": 30000,
+   "producer": "극단 위대한 모험",
+   "runtime": "60분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "자지마",
+   "type": "연극",
+   "venue": "키작은소나무극장",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "서병천",
+    "정연주",
+    "김진영",
+    "장기석",
+    "안상완",
+    "정명군",
+    "유희제"
+   ],
+   "date": "2017.09.01 ~ 2017.09.10",
+   "desc": "어린 시절의 상처를 안고 살아가는 남매 혜진과 정현이 냉혹한 사회구조 속에서 발붙일 땅을 찾지 못하는 이야기예요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 16세 이상",
+   "id": "nakhwa-2017",
+   "long": "변영진이 쓰고 연출했으며 극단 불의전차가 제작한 작품이에요. 어린 시절 아버지에게 성폭행을 당한 혜진과 그 모습을 지켜볼 수밖에 없었던 동생 정현의 이야기를 그려요. 혜진은 실어증에 걸린 가녀린 여성으로, 정현은 소년원 수감 생활을 거치며 자신들 앞에 놓인 사회를 경험해요. 신체적·경제적·사회적 약자로 낙오된 이들에게 냉혹하고 잔인한 사회구조는 기회조차 앗아 가고, 두 사람에게는 하늘 아래 발붙이고 설 땅이 없어요. 적막한 바다 속에서 고래가 될 기회를 꿈꾸지만 송사리일 수밖에 없는 이들의 비극을 담았어요.",
+   "poster": "assets/poster-nakhwa-2017.jpg",
+   "price": 30000,
+   "producer": "극단 불의전차",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "낙화",
+   "type": "연극",
+   "venue": "대학로예술극장 소극장",
+   "year": 2017
+  },
+  {
+   "cast": [
+    "치타 리베라",
+    "브렌트 카버",
+    "앤서니 크리벨로",
+    "커스티 카나핸",
+    "헌던 래키",
+    "멀 루이스",
+    "필립 에르난데스",
+    "마이클 매코믹"
+   ],
+   "date": "1993.05.03 ~ 1995.07.01",
+   "desc": "감옥에 갇힌 두 남자가 영화 속 여인의 환상을 통해 현실을 견디는 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "kiss-of-the-spider-woman-1993",
+   "long": "마누엘 푸익의 소설을 바탕으로 테런스 맥낼리가 대본을 쓰고 존 캔더가 음악을, 프레드 엡이 가사를 맡았으며 해럴드 프린스가 연출했어요. 1992년 토론토와 웨스트엔드를 거쳐 1993년 브로드웨이 브로드허스트 극장에서 개막해 904회 공연됐어요. 치타 리베라가 거미여인·아우로라, 브렌트 카버가 몰리나, 앤서니 크리벨로가 발렌틴을 연기했어요. 토니상 11개 부문에 후보로 올라 작품상과 대본상, 음악상을 포함해 7개 부문을 수상했어요.",
+   "poster": "assets/poster-kiss-of-the-spider-woman-1993.jpg",
+   "price": 0,
+   "producer": "Livent",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Kiss of the Spider Woman",
+   "title": "거미여인의 키스",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 브로드허스트 극장",
+   "year": 1993
+  },
+  {
+   "cast": [
+    "라샨즈",
+    "제리 딕슨",
+    "앤드리아 프라이어슨",
+    "실라 깁스",
+    "케시아 루이스",
+    "제리 매킨타이어",
+    "밀턴 크레이그 닐리",
+    "에릭 라일리",
+    "엘리스 E. 윌리엄스",
+    "아피 매클렌던"
+   ],
+   "date": "1990.10.18 ~ 1991.12.01",
+   "desc": "카리브해 섬의 가난한 소녀 티 문이 신들의 내기 속에 부유한 청년을 사랑하게 되는 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "once-on-this-island-1990",
+   "long": "로사 가이의 소설 '마이 러브, 마이 러브'를 바탕으로 린 아렌스가 대본과 가사를, 스티븐 플래허티가 음악을 맡았고 그라시엘라 다니엘이 연출과 안무를 맡았어요. 1990년 오프브로드웨이 플레이라이츠 호라이즌스 초연을 거쳐 같은 해 브로드웨이 부스 극장으로 옮겨 469회 공연됐어요. 라샨즈가 티 문, 제리 딕슨이 다니엘, 케시아 루이스가 아사카를 연기했어요. 토니상 작품상과 대본상, 음악상을 포함해 8개 부문에 후보로 올랐어요.",
+   "poster": "assets/poster-once-on-this-island-1990.jpg",
+   "price": 0,
+   "producer": "The Shubert Organization, Capital Cities / ABC Inc., Suntory International Corporation, James Walsh",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Once on This Island",
+   "title": "원스 온 디스 아일랜드",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 부스 극장",
+   "year": 1990
+  },
+  {
+   "cast": [
+    "홍원기",
+    "정재은",
+    "김수현",
+    "김주완",
+    "이봉련"
+   ],
+   "date": "2016.11.05 ~ 2016.11.13",
+   "desc": "디트로이트 미술관에서 피카소 작품이 도난당하자, 천재 짝퉁 화가에서 변호사가 된 아들과 예술가 가족이 한자리에 모이는 코미디예요. 서로 다른 예술 신념으로 부딪히는 가족의 이해와 화해를 그려요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "stealing-picasso-2016",
+   "long": "미국 디트로이트 인근 낡고 오래된 예술가의 집을 배경으로, 변호사가 된 아들 조니가 4년 만에 집으로 돌아오면서 이야기가 시작돼요. 거리예술가인 쌍둥이 누나 캐시, 30년째 무명 예술가로 살아온 화가 아버지 오토, 엄마 벨이 모인 가운데 오토가 제1회 오노요코기념상 추상미술상을 받게 돼요. 그런데 디트로이트 미술관 관장 워커가 찾아와 피카소의 '책 읽는 여자'가 도난당했다며 캐시를 의심해요. 극단 사개탐사의 신작으로 박혜선이 연출했고, 예술의 가치가 돈으로 환산되는 오늘날 예술의 존재 이유를 묻는 작품이에요.",
+   "poster": "assets/poster-stealing-picasso-2016.jpg",
+   "price": 0,
+   "producer": "극단 사개탐사",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "피카소 훔치기",
+   "type": "연극",
+   "venue": "대학로예술극장 소극장",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "박경주",
+    "이정수"
+   ],
+   "date": "2017.10.11 ~ 2017.10.15",
+   "desc": "괴테의 『파우스트』를 BJ의 라이브 개인 방송 형식으로 재해석한 1인극이에요. 배우가 SNS 생중계로 시청자 댓글을 읽으며 관객과 소통해요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "on-air-bj-faust-2017",
+   "long": "제7회 서울미래연극제 참가작으로, 극단 시지프가 괴테의 『파우스트』를 오늘의 언어로 다시 쓴 작품이에요. 배우 박경주가 파우스트와 메피스토펠레스를 1인 2역으로 연기하며, 무대 배경 영상으로 페이스북 생중계를 보여주고 시청자 댓글을 읽어 소통해요. 파우스트가 진정으로 원했던 결말이 '신에 의한 구원'이었는지를 묻고, 대사에 오늘날의 사회상을 담았어요. 네모 모양의 틀과 판만으로 공간을 바꾸는 연출이 특징이에요.",
+   "poster": "assets/poster-on-air-bj-faust-2017.jpg",
+   "price": 0,
+   "producer": "극단 시지프",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "[On-Air] BJ 파우스트",
+   "type": "연극",
+   "venue": "드림아트센터 4관",
+   "year": 2017
+  },
+  {
+   "cast": [
+    "이영숙",
+    "이선관",
+    "정한별",
+    "허지나",
+    "정인태",
+    "임재훈",
+    "신지연",
+    "김유진",
+    "조수인"
+   ],
+   "date": "2017.10.18 ~ 2017.10.22",
+   "desc": "소포클레스의 『안티고네』를 재구성해 인간 본질을 탐구한 작품이에요. 공연장 입구부터 이어지는 사회자의 안내와 기묘한 소리·냄새가 관객을 솔직한 자신과 마주하게 해요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "requiem-for-antigone-2017",
+   "long": "제7회 서울미래연극제 참가작으로, 극단 가치가가 그리스 신화 속 테바이 왕 오이디푸스의 딸 안티고네라는 고전적 인물과 사건에 주목한 작품이에요. 한승수가 재구성·연출을 맡았고, 공연장 입구부터 객석까지 인도하는 사회자와 기묘한 소리·냄새가 독특한 분위기를 만들어요. 누군가에 대한 섣부른 판단과 자신을 위한 변명·합리화에 가려졌던 솔직한 자신과 마주서도록 이끄는 공연이에요. 서울미래연극제에서 Best 3 작품상을 받았고 이후 루마니아 바벨 페스티벌에 초청됐어요.",
+   "poster": "assets/poster-requiem-for-antigone-2017.jpg",
+   "price": 0,
+   "producer": "극단 가치가",
+   "runtime": "70분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "레퀴엠 포 안티고네",
+   "type": "연극",
+   "venue": "드림아트센터 4관",
+   "year": 2017
+  },
+  {
+   "cast": [
+    "밥 마틴",
+    "서튼 포스터",
+    "베스 리벨",
+    "대니 버스타인",
+    "조지아 엥겔",
+    "에드워드 히버트",
+    "트로이 브리튼 존슨",
+    "에디 코비치",
+    "제니퍼 스미스",
+    "레니 울프",
+    "케시아 루이스",
+    "제이슨 크래비츠"
+   ],
+   "date": "2006.05.01 ~ 2007.12.30",
+   "desc": "뮤지컬 애호가가 좋아하는 1928년 가상의 뮤지컬 음반을 틀자, 그 작품이 눈앞에서 살아나는 메타 뮤지컬 코미디예요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "the-drowsy-chaperone-2006",
+   "long": "리사 램버트와 그레그 모리슨이 작사·작곡하고 밥 마틴과 돈 매켈러가 대본을 쓴 캐나다 뮤지컬이에요. 우울한 뮤지컬 애호가 '의자 속 남자'가 1928년 가상의 뮤지컬 음반을 틀면, 석유 재벌 로버트와 브로드웨이 스타 재닛의 결혼을 둘러싼 소동이 그의 아파트에서 펼쳐져요. 케이시 니컬로가 연출과 안무를 맡은 브로드웨이 프로덕션은 2006년 5월 1일 마퀴스 극장에서 개막해 프리뷰 32회와 본공연 674회를 거쳐 2007년 12월 30일 막을 내렸어요. 밥 마틴이 의자 속 남자, 서튼 포스터가 재닛, 베스 리벨이 샤프롱을 연기했고, 토니상 13개 부문 후보에 올라 작품상 후보를 비롯해 대본상과 악보상 등 5개 부문을 수상했어요.",
+   "poster": "assets/poster-the-drowsy-chaperone-2006.jpg",
+   "price": 0,
+   "producer": "케빈 맥컬럼, 로이 밀러, 보엣 오스타, 스테퍼니 맥클렐런드, 바버라 프라이탁, 질 퍼먼",
+   "runtime": "105분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "드라우지 샤프롱",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 마퀴스 극장",
+   "year": 2006
+  },
+  {
+   "cast": [
+    "댄 포글러",
+    "실리아 키넌볼저",
+    "제시 타일러 퍼거슨",
+    "데버라 S. 크레이그",
+    "호세 야나",
+    "세라 솔츠버그",
+    "리사 하워드",
+    "제이 라이스",
+    "데릭 배스킨"
+   ],
+   "date": "2005.05.02 ~ 2008.01.20",
+   "desc": "개성 강한 여섯 청소년이 카운티 철자 대회에서 우승을 놓고 겨루는 뮤지컬 코미디예요. 관객 네 명도 무대에 올라 함께 대회에 참가해요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "putnam-county-spelling-bee-2005",
+   "long": "윌리엄 핀이 작사·작곡하고 레이철 샤인킨이 대본을 썼으며, 레베카 펠드먼이 구상한 작품이에요. 퍼트넘 밸리 중학교에서 열리는 제25회 철자 대회에 모인 여섯 청소년과 세 명의 어른 진행자가 각자의 사연을 드러내며 우승을 다퉈요. 제임스 라핀이 연출한 브로드웨이 프로덕션은 오프브로드웨이를 거쳐 2005년 5월 2일 서클 인 더 스퀘어 극장에서 개막해 프리뷰 21회와 본공연 1,136회를 거쳐 2008년 1월 20일 막을 내렸어요. 댄 포글러가 윌리엄 바피, 실리아 키넌볼저가 올리브 오스트로브스키, 제시 타일러 퍼거슨이 리프 코니베어를 연기했고, 토니상 6개 부문 후보에 올라 대본상과 남우조연상 등 2개 부문을 수상했어요.",
+   "poster": "assets/poster-putnam-county-spelling-bee-2005.jpg",
+   "price": 0,
+   "producer": "데이비드 스톤, 제임스 L. 네덜랜더, 바버라 휘트먼, 패트릭 카툴로, 배링턴 스테이지 컴퍼니, 세컨드 스테이지 시어터",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "제25회 퍼트넘 카운티 스펠링 비",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 서클 인 더 스퀘어 극장",
+   "year": 2005
+  },
+  {
+   "cast": [
+    "옥자연",
+    "김훈만"
+   ],
+   "date": "2015.10.02 ~ 2015.10.05",
+   "desc": "놀이기구를 찾아 나선 소녀와 청년이 거대한 원전 사고 현장과 마주치는 연극이에요. 사고 수습 노동자와 기자, 이별을 앞둔 연인의 이야기가 겹치며 보이지 않는 재난과 믿음을 물어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "origin-of-belief-2-2015",
+   "long": "정체 모를 소녀와 청년이 놀이기구를 찾아 헤매다 거대한 원전 사고 현장을 마주하면서 이야기가 시작돼요. 사고를 수습하는 노동자들과 그들을 취재하는 기자, 아픈 과거를 공유하며 이별을 앞둔 연인의 이야기가 서로 교차해요. 여기에 한 철학자의 수상 소감이 겹쳐지며 재난과 무한, 영원에 대한 질문이 넓어져요. 박해성 작·연출, 상상만발극장의 작품으로 2015 서울국제공연예술제에서 공연됐고 그해 올해의 연극 베스트 3에 뽑혔어요.",
+   "poster": "assets/poster-origin-of-belief-2-2015.jpg",
+   "price": 0,
+   "producer": "상상만발극장",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "믿음의 기원 2: 후쿠시마의 바람",
+   "type": "연극",
+   "venue": "아르코예술극장 소극장",
+   "year": 2015
+  },
+  {
+   "cast": [
+    "문숙경",
+    "이수현",
+    "서상권",
+    "남미정",
+    "권제인",
+    "조선주",
+    "임세운",
+    "조병욱",
+    "염용균",
+    "안소정"
+   ],
+   "date": "2016.12.03 ~ 2016.12.29",
+   "desc": "전쟁을 피해 할머니 집에 맡겨진 쌍둥이가 살아남기 위해 스스로를 훈련시키는 연극이에요. 아고타 크리스토프의 소설을 극단 하땅세 특유의 놀이와 오브제로 풀어냈어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "the-great-play-2016",
+   "long": "2차 대전 중 폭격을 피해 국경 지대 외딴 마을의 할머니 집을 찾아온 쌍둥이의 이야기예요. 더 이상 학교에 다닐 수 없게 된 아이들은 매일의 일상을 기록하며 스스로 학습하고, 아프지 않기 위해 고통과 욕설에 익숙해지는 훈련을 반복해요. 쌍둥이는 흉내와 반복의 놀이를 통해 세상을 배워가고, 그 놀이가 어느 순간 진실과 마주해요. 아고타 크리스토프의 소설 『존재의 세 가지 거짓말』 1부 「비밀노트」를 윤조병이 각색하고 윤시중이 연출한 극단 하땅세의 작품이에요. 대한민국연극대상 대상과 한국연극평론가협회 올해의 연극 베스트 3 등에 뽑혔어요.",
+   "poster": "assets/poster-the-great-play-2016.jpg",
+   "price": 0,
+   "producer": "극단 하땅세",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "위대한 놀이",
+   "type": "연극",
+   "venue": "두산아트센터 Space111",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "이주희",
+    "김희연"
+   ],
+   "date": "2017.05.18 ~ 2017.05.28",
+   "desc": "한 가족의 이야기를 두 개의 시선으로 반복해서 보여주는 연극이에요. 음울한 가정 비극 속에서도 날카로운 유머로 덮어두고 싶은 순간을 끝내 마주하게 해요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "son-2017",
+   "long": "‘가족’이라는 보편적인 주제를 담아 한 가족의 이야기를 두 개의 시선으로 반복해서 보여주는 독특한 구성의 연극이에요. 자칫 음울한 가정 비극으로 끝날 수 있는 이야기 속에 시종일관 날카로운 유머가 터져요. 모른 척 덮어두고 싶은 순간을 끝내 마주하게 하며 그 속의 희망을 보여줘요. 이와이 히데토의 희곡을 이홍이가 번역하고 한송희가 번안, 이기쁨이 연출한 창작집단 LAS의 작품이에요. 2015년 대학로 초연에 이어 2017년 제38회 서울연극제 공식선정작으로 드림아트센터 4관에서 공연됐어요.",
+   "poster": "assets/poster-son-2017.jpg",
+   "price": 0,
+   "producer": "창작집단 LAS",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "손",
+   "type": "연극",
+   "venue": "드림아트센터 4관",
+   "year": 2017
+  },
+  {
+   "cast": [
+    "백석광",
+    "서상원",
+    "강말금"
+   ],
+   "date": "2018.10.05 ~ 2018.10.27",
+   "desc": "체호프의 『바냐 아저씨』를 2018년 서울의 계간지 편집부로 옮겨온 연극이에요. 폐간을 앞둔 잡지사에서 일과 사랑, 늙어감과 견딤을 이야기해요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "lonely-tired-sad-2018",
+   "long": "윤성호 작가가 체호프의 『바냐 아저씨』를 모티브로 2018년 서울에 다시 쓴 연극이에요. 오랜 역사를 지닌 계간지 《시대비평》이 사실상 폐간을 앞둔 가운데, 오랫동안 잡지사에서 일해온 김남건과 젊은 기자 장샘이, 과학철학자 박용우의 이야기가 펼쳐져요. 소통의 부재와 개인의 결핍, 일과 사랑, 늙어감 속에서도 견디며 살아가는 사람들의 모습을 그려요. 두산아트센터 DAC Artist 윤성호의 작품으로 한국연극평론가협회 올해의 연극 베스트 3에 뽑혔어요.",
+   "poster": "assets/poster-lonely-tired-sad-2018.jpg",
+   "price": 0,
+   "producer": "두산아트센터",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "외로운 사람, 힘든 사람, 슬픈 사람",
+   "type": "연극",
+   "venue": "두산아트센터 Space111",
+   "year": 2018
+  },
+  {
+   "cast": [
+    "데이지 이건",
+    "맨디 파틴킨",
+    "레베카 루커",
+    "앨리슨 프레이저",
+    "로버트 웨스텐버그",
+    "존 캐머런 미첼",
+    "바버라 로즌블랫",
+    "톰 토너",
+    "존 배브콕"
+   ],
+   "date": "1991.04.25 ~ 1993.01.03",
+   "desc": "부모를 잃은 소녀 메리가 요크셔 저택의 잠긴 정원을 되살리며, 상처 입은 가족까지 함께 치유해 가는 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "the-secret-garden-1991",
+   "long": "프랜시스 호지슨 버넷의 1911년 소설을 바탕으로 루시 사이먼이 음악을, 마샤 노먼이 대본과 노랫말을 쓴 뮤지컬이에요. 인도에서 부모를 잃은 열 살 메리 레녹스는 영국 요크셔의 음울한 삼촌 아치볼드 크레이븐의 저택으로 보내지고, 죽은 숙모 릴리의 잠긴 정원을 발견해 다시 꽃피우며 사촌 콜린과 가족의 마음까지 되살려요. 수전 H. 슐먼이 연출한 브로드웨이 프로덕션은 1991년 4월 25일 세인트 제임스 극장에서 개막해 프리뷰 23회와 본공연 709회를 거쳐 1993년 1월 3일 막을 내렸어요. 데이지 이건이 메리, 맨디 파틴킨이 아치볼드, 레베카 루커가 릴리, 존 캐머런 미첼이 디컨을 연기했고, 토니상 대본상과 여우조연상, 무대디자인상을 받았어요.",
+   "poster": "assets/poster-the-secret-garden-1991.jpg",
+   "price": 0,
+   "producer": "하이디 랜즈먼, 릭 스타이너, 프레더릭 H. 메이어슨, 엘리자베스 윌리엄스, 주잼신 시어터스, TV 아사히, 도저 프로덕션스",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "비밀의 화원",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 세인트 제임스 극장",
+   "year": 1991
+  },
+  {
+   "cast": [
+    "케빈 체임벌린",
+    "데이비드 샤이너",
+    "앤서니 블레어 홀",
+    "저닌 라마나",
+    "미셸 포크",
+    "스튜어트 재그닛",
+    "앨리스 플레이턴",
+    "샤론 윌킨스",
+    "에릭 디바인"
+   ],
+   "date": "2000.11.30 ~ 2001.05.20",
+   "desc": "닥터 수스의 동화 속 인물들이 한 무대에 모여, 코끼리 호턴이 먼지 한 톨 위의 후빌 마을을 지키는 가족 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "seussical-2000",
+   "long": "닥터 수스의 작품들을 바탕으로 스티븐 플래허티가 음악을, 린 에런스가 노랫말을 쓰고 두 사람이 함께 대본을 썼으며 에릭 아이들이 공동 구상에 참여한 뮤지컬이에요. 모자 쓴 고양이의 안내로 소년 조조가 수스의 세계에 들어가고, 코끼리 호턴은 먼지 한 톨 위에 사는 후빌 마을 사람들을 지키려 하며 게르트루드 맥퍼즈와 마음을 나눠요. 프랭크 갈라티가 연출로 표기된 브로드웨이 프로덕션은 2000년 11월 30일 리처드 로저스 극장에서 개막해 프리뷰 34회와 본공연 198회를 거쳐 2001년 5월 20일 막을 내렸어요. 케빈 체임벌린이 호턴, 데이비드 샤이너가 모자 쓴 고양이, 저닌 라마나가 게르트루드를 연기했고, 체임벌린은 토니상 남우주연상 후보에 올랐어요.",
+   "poster": "assets/poster-seussical-2000.jpg",
+   "price": 0,
+   "producer": "SFX 시어트리컬 그룹, 배리 & 프랜 와이슬러, 유니버설 스튜디오",
+   "runtime": "150분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "수스컬",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 리처드 로저스 극장",
+   "year": 2000
+  },
+  {
+   "cast": [
+    "오현경",
+    "허현호",
+    "이옥이"
+   ],
+   "date": "1991.08.31 ~ 1991.09.12",
+   "desc": "47년 만에 다시 만난 노년의 두 동창생이 갈등과 화해를 겪는 연극이에요. 이근삼 작가의 노년 희곡으로, 만년의 쓸쓸함과 우정을 따뜻하게 그려요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "makcha-tan-donggidongchang-1991",
+   "long": "서로 살아온 이력이 다른 노후의 두 동창생이 47년 만에 만나면서 이야기가 시작돼요. 만년의 쓸쓸함을 외딴 산골집에서 독서로 소일하며 살아가는 김대부에게 어느 날 초등학교 동창생 오달이 느닷없이 찾아와요. 두 사람은 살아온 세월만큼 다른 가치관으로 부딪히면서도 조금씩 서로를 이해해 가요. 이근삼 작, 문고헌 연출의 극단 춘추 제59회 공연으로 제15회 서울연극제 공식참가작이었어요. 1991년 문예회관 소극장에서 공연됐어요.",
+   "poster": "assets/poster-makcha-tan-donggidongchang-1991.jpg",
+   "price": 0,
+   "producer": "극단 춘추",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "막차 탄 동기동창",
+   "type": "연극",
+   "venue": "문예회관 소극장",
+   "year": 1991
+  },
+  {
+   "cast": [
+    "박완규",
+    "우정원",
+    "김병건",
+    "이현직",
+    "심재현",
+    "신사랑",
+    "나영범",
+    "남선우"
+   ],
+   "date": "2016.02.12 ~ 2016.02.28",
+   "desc": "버려진 노인들의 이야기를 다룬 연극이에요. 이미경 작가가 노인 문제와 소외를 정면으로 바라보며, 택배라는 일상적인 소재로 풀어냈어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "taekbae-wasseoyo-2016",
+   "long": "이미경 작가가 버려진 노인들을 소재로 쓴 연극이에요. 가족과 사회에서 밀려난 노인들의 삶과 그들을 둘러싼 사람들의 이야기가 무대 위에 펼쳐져요. 노인 문제와 노동, 사회제도를 다뤄온 극단 파수꾼의 작품으로 이은준이 연출했어요. 2013년 봄작가 겨울무대에서 처음 공연된 뒤 2016년 노을소극장에서 다시 무대에 올랐어요. 박완규, 우정원, 신사랑 등이 출연했어요.",
+   "poster": "assets/poster-taekbae-wasseoyo-2016.jpg",
+   "price": 0,
+   "producer": "극단 파수꾼",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "택배 왔어요",
+   "type": "연극",
+   "venue": "노을소극장",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "정영숙",
+    "하성광"
+   ],
+   "date": "2016.11.22 ~ 2016.12.11",
+   "desc": "30년 만에 임종을 앞둔 고모를 찾아간 조카와, 말 한마디 하지 않는 고모의 2인극이에요. 고독과 죽음을 따뜻한 블랙코미디로 풀어냈어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "gomoreul-chajseumnida-2016",
+   "long": "가족도 친구도 없이 쓸쓸히 살아가던 중년의 은행원 켐프에게 30년간 연락이 없던 고모 그레이스로부터 곧 세상을 뜰 것 같다는 편지가 와요. 유산을 받기 위해 회사를 그만두고 고모를 찾아간 켐프는 한마디 말도 하지 않는 고모를 돌보며 예상보다 긴 시간을 함께 보내요. 소통의 부재 속에 방치됐던 두 사람은 조금씩 서로를 보듬으며 위로해요. 캐나다 작가 모리스 패니치의 대표작을 구태환이 연출한 예술의전당 제작 공연으로 국내 초연이었어요. 정영숙이 연기인생 48년 만에 처음으로 2인극에 도전해 그레이스 역을, 하성광이 켐프 역을 맡았어요.",
+   "poster": "assets/poster-gomoreul-chajseumnida-2016.jpg",
+   "price": 0,
+   "producer": "예술의전당",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "고모를 찾습니다",
+   "type": "연극",
+   "venue": "예술의전당 자유소극장",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "김혜정",
+    "강성만",
+    "민경록",
+    "김희열",
+    "박영",
+    "신제도",
+    "유정숙",
+    "장영익"
+   ],
+   "date": "2014.11.07 ~ 2014.11.09",
+   "desc": "검시실에 들어온 여섯 구의 시신과 검시관이 이야기를 나누는 연극이에요. 장진 작가의 희곡으로, 여성들의 삶과 죽음을 유쾌하면서도 날카롭게 그려요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "areumdaun-sain-2014",
+   "long": "어느 날 검시실에 여섯 구의 여성 시신이 들어오고, 사인은 모두 자살로 밝혀져요. 검시관은 시신들과 대화를 나누며 그들이 죽을 수밖에 없었던 이유를 하나씩 들어요. 과장된 대사와 노래, 춤이 어우러지며 남성 중심 사회 구조에 대한 비판이 드러나요. 장진 작, 정재호 연출의 작품으로 서울예술대학 연극과 84학번 동문들이 입학 30주년을 기념해 다시 무대에 올랐어요. 2014년 대학로예술극장 3관에서 전 회차 매진으로 공연됐어요.",
+   "poster": "assets/poster-areumdaun-sain-2014.jpg",
+   "price": 0,
+   "producer": "극단 오렌지컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "아름다운 사인",
+   "type": "연극",
+   "venue": "대학로예술극장 3관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "에밀리 스키너",
+    "앨리스 리플리",
+    "제프 매카시",
+    "휴 패나로",
+    "놈 루이스",
+    "켄 제닝스"
+   ],
+   "date": "1997.10.16 ~ 1998.01.03",
+   "desc": "1930년대 보드빌 스타가 된 결합 쌍둥이 힐턴 자매가 사이드쇼를 떠나 명성과 사랑을 좇는 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "side-show-1997",
+   "long": "헨리 크리거가 음악을, 빌 러셀이 대본과 노랫말을 쓴 뮤지컬로, 1930년대 무대 공연자로 유명해진 결합 쌍둥이 데이지와 바이올렛 힐턴의 삶을 바탕으로 해요. 명성을 원하는 데이지와 남편과 가정을 바라는 바이올렛은 사이드쇼의 전시물로 살다가, 재능 발굴자 테리 코너와 음악가 버디 포스터를 만나 보드빌 무대에 서게 되고, 사랑과 결혼을 둘러싼 선택 앞에 놓여요. 로버트 롱바텀이 연출과 안무를 맡은 브로드웨이 오리지널 프로덕션은 1997년 10월 16일 리처드 로저스 극장에서 개막해 프리뷰 31회와 본공연 91회를 거쳐 1998년 1월 3일 막을 내렸어요. 에밀리 스키너가 데이지, 앨리스 리플리가 바이올렛, 제프 매카시가 테리, 휴 패나로가 버디, 놈 루이스가 제이크를 연기했고, 작품은 토니상 4개 부문 후보에 올랐으며 스키너와 리플리는 여우주연상 공동 후보가 됐어요.",
+   "poster": "assets/poster-side-show-1997.jpg",
+   "price": 0,
+   "producer": "이매뉴얼 아젠버그, 조지프 네덜랜더, 허셸 왁스먼, 재니스 매케나, 스콧 네덜랜더",
+   "runtime": "160분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "사이드 쇼",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 리처드 로저스 극장",
+   "year": 1997
+  },
+  {
+   "cast": [
+    "사르 응가우자",
+    "케빈 맘보",
+    "릴리어스 화이트",
+    "세이콘 생블로",
+    "이스마엘 쿠야테",
+    "아데솔라 오사칼루미"
+   ],
+   "date": "2009.11.23 ~ 2011.01.02",
+   "desc": "아프로비트 창시자 펠라 쿠티의 음악과 삶, 나이지리아 군사 정권에 맞선 저항을 그린 주크박스 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "fela-2009",
+   "long": "빌 T. 존스와 짐 루이스가 대본을 쓰고, 나이지리아 가수 펠라 쿠티의 음악과 노랫말을 바탕으로 에런 존슨과 조던 맥클린이 추가 음악을 보탠 주크박스 뮤지컬이에요. 1970년대 말 라고스의 나이트클럽 아프리카 슈라인을 배경으로, 아프로비트를 만든 작곡가이자 활동가인 펠라가 어머니 푼밀라요의 가르침과 명성 사이에서 흔들리며 군사 정권에 공개적으로 맞서고, 'Zombie' 발표 뒤 군의 습격을 받는 과정까지를 그려요. 빌 T. 존스가 구상·연출·안무를 맡은 브로드웨이 프로덕션은 2009년 11월 23일 유진 오닐 극장에서 개막해 프리뷰 34회와 본공연 463회를 거쳐 2011년 1월 2일 막을 내렸어요. 사르 응가우자와 케빈 맘보가 펠라를 번갈아 연기하고 릴리어스 화이트가 푼밀라요, 세이콘 생블로가 산드라를 맡았으며, 토니상 11개 부문 후보에 올라 안무상·의상상·음향디자인상을 받았어요.",
+   "poster": "assets/poster-fela-2009.jpg",
+   "price": 0,
+   "producer": "숀 '제이-지' 카터, 윌 & 제이다 핑킷 스미스, 루스 & 스티븐 헨델, 로이 가바이, 소니 픽처스 엔터테인먼트, 에드워드 타일러 나헴, 슬라바 스몰로콥스키, 켄 그리너 & 칩 메이렐스, 더글러스 G. 스미스, 스티브 셈리츠/캐시 글레이저, 대릴 로스/트루 러브 프로덕션스, 수전 디츠/모트 스윈스키, 니팅 팩토리 엔터테인먼트",
+   "runtime": "150분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "펠라!",
+   "type": "뮤지컬",
+   "venue": "브로드웨이 유진 오닐 극장",
+   "year": 2009
+  },
+  {
+   "cast": [
+    "하경화",
+    "박정호",
+    "한형민",
+    "김관규",
+    "나수아",
+    "한동준",
+    "이재성",
+    "이동환",
+    "김지민",
+    "조진수"
+   ],
+   "date": "2014.04.02 ~ 2014.04.06",
+   "desc": "아버지가 돌아가신 날 밤 동네 공터에서 개와 함께 죽은 병수의 죽음을 친구들이 추리하는 연극이에요. 얽힌 관계가 드러나며 실마리가 풀려요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상 관람가",
+   "id": "dalgwa-gae-2014",
+   "long": "병수의 아버지가 돌아가시던 그날 밤, 병수는 동네 공터에서 개와 함께 죽은 채 발견돼요. 친구 경만과 진호, 제비는 그 공터에서 병수가 왜, 어떻게 죽었는지를 추리해요. 단서는 쉽게 떠오르지 않지만 바우와 수정, 병수에게 얽힌 관계를 되짚으면서 이야기의 실마리가 풀리기 시작해요. 채승훈이 쓰고 연출한 극단창파의 공연이에요. 2014년 4월 2일부터 6일까지 예술공간 서울에서 공연됐어요.",
+   "poster": "assets/poster-dalgwa-gae-2014.jpg",
+   "price": 0,
+   "producer": "극단창파",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "달과개",
+   "type": "연극",
+   "venue": "예술공간 서울",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "엄옥란",
+    "미경",
+    "박정림",
+    "이동욱",
+    "박병우"
+   ],
+   "date": "2014.04.23 ~ 2014.04.27",
+   "desc": "빚을 지고 집으로 돌아온 미경과 가족이 국내 최초 패밀리돌 데뷔에 도전하는 가족 판타지 연극이에요. 가족의 의미와 각자의 꿈을 다시 생각하게 해요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 10세 이상 관람가",
+   "id": "peach-2014",
+   "long": "미경은 새언니 곽여사에게 빌린 2천만 원을 날리고 1년 만에 빈손으로 집으로 돌아와요. 쓰던 방은 이미 세를 내줬고, 큰조카 방에는 곽여사의 엄마 미쓰리가 살고 있어요. 미경 방에 세들어 사는 1인 연예기획사 사장은 이들에게 국내 최초 패밀리돌 데뷔를 제안해요. 얽힌 채무관계 때문에 미경과 곽여사, 미쓰리와 준영까지 네 식구가 데뷔를 위한 특급훈련을 시작해요. 제작 락버스의 창작극으로 2014년 4월 23일부터 27일까지 대학로 마당세실극장에서 공연됐어요.",
+   "poster": "assets/poster-peach-2014.jpg",
+   "price": 0,
+   "producer": "락버스",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "pitch",
+   "title": "피치",
+   "type": "연극",
+   "venue": "대학로 마당세실극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "홍광호",
+    "고은성",
+    "양준모",
+    "임현수",
+    "김선영",
+    "문혜원",
+    "정재은",
+    "최용민",
+    "황범식",
+    "김보강"
+   ],
+   "date": "2017.11.23 ~ 2018.01.28",
+   "desc": "셰익스피어의 햄릿을 가상의 도시 엘시노어로 옮긴 창작 뮤지컬이에요. 죽음이 아닌 삶에 초점을 맞춰 진실을 말할 용기를 좇는 햄릿을 그려요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "hamlet-alive-2017",
+   "long": "선왕을 잃은 왕자 햄릿은 삼촌 클로디어스가 왕이 되고 어머니 거트루드와 결혼한 현실 앞에서 괴로워해요. 연인 오필리어와 유일한 조력자 호레이쇼 사이에서 햄릿은 기만과 거짓의 세상에서 진실을 말할 용기를 찾아요. 아드리안 오스몬드가 연출하고 성종완이 각색·작사, 김경육이 작곡한 CJ E&M의 창작 뮤지컬이에요. 홍광호와 고은성이 햄릿 역을 나눠 맡았어요. 2017년 11월 23일부터 2018년 1월 28일까지 예술의전당 CJ토월극장에서 공연됐어요.",
+   "poster": "assets/poster-hamlet-alive-2017.jpg",
+   "price": 0,
+   "producer": "CJ E&M",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Hamlet: Alive",
+   "title": "햄릿: 얼라이브",
+   "type": "뮤지컬",
+   "venue": "예술의전당 CJ토월극장",
+   "year": 2017
+  },
+  {
+   "cast": [
+    "김승욱",
+    "이대연",
+    "김중기",
+    "이성민",
+    "정석용",
+    "김용현",
+    "송재룡",
+    "박해준",
+    "이종욱",
+    "송유현",
+    "한상우",
+    "최형선",
+    "황성현",
+    "추민기",
+    "신현용",
+    "이수련",
+    "송정현",
+    "김의건",
+    "옥자연",
+    "박지인",
+    "권진란"
+   ],
+   "date": "2014.06.13 ~ 2014.06.15",
+   "desc": "애국가 저작권료를 받으러 한국을 찾는 스페인 마피아들의 황당한 사기극을 그린 연극이에요. 이강백 작가의 코믹한 우화예요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "14세 이상 관람가",
+   "id": "mareugo-daltorok-2014",
+   "long": "1965년 안익태가 스페인에서 세상을 떠난 뒤, 스페인 마피아들이 한국 정부에 애국가 저작권료를 받으러 온다는 기발한 발상에서 이야기가 시작돼요. 정부가 바뀔 때마다 한국 땅을 밟는 이들의 사기극은 웃음 속에 나라의 정체성을 묻는 우화로 번져요. 이강백이 쓰고 이상우와 민복기가 공동 연출한 극단 차이무의 작품이에요. 이성민, 박해준, 옥자연 등이 출연했어요. 2014년 6월 13일부터 15일까지 대전예술의전당 앙상블홀에서 공연됐어요.",
+   "poster": "assets/poster-mareugo-daltorok-2014.jpg",
+   "price": 0,
+   "producer": "극단 차이무",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "마르고 닳도록",
+   "type": "연극",
+   "venue": "대전예술의전당 앙상블홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "박윤배",
+    "장보규",
+    "조한희",
+    "조문경",
+    "박정미",
+    "김재훈",
+    "원종철",
+    "김선영"
+   ],
+   "date": "2014.03.28 ~ 2014.05.18",
+   "desc": "독신자 아파트에서 독립생활을 즐기는 아들들과 고지식한 아버지가 부딪히는 코미디 가족극이에요. 대학로 예그린씨어터에서 공연됐어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 10세 이상 관람가",
+   "id": "chonggak-party-2014",
+   "long": "아버지의 간섭에서 벗어나 독신자 아파트에서 젊음을 즐기는 아들들을 아버지는 못마땅해해요. 전원일기의 응삼이 역으로 사랑받은 박윤배가 아버지 역을 맡고 장보규가 더블 캐스트로 함께했어요. 바람둥이 큰아들 역에는 김재훈이 출연해 실제 가족이 한 무대에 오르는 이색적인 구성이 화제가 됐어요. 극단 단홍의 공연으로 예그린씨어터 개관 기념작이었어요. 2014년 3월 28일부터 5월 18일까지 대학로 예그린씨어터에서 공연됐어요.",
+   "poster": "assets/poster-chonggak-party-2014.jpg",
+   "price": 0,
+   "producer": "극단 단홍",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "총각파티",
+   "type": "연극",
+   "venue": "대학로 예그린씨어터",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김성일",
+    "한보람",
+    "서왕석",
+    "김준태",
+    "김민태"
+   ],
+   "date": "2014.04.24 ~ 2014.05.18",
+   "desc": "철거를 앞둔 단칸방 평상 위에서 상류층 생활을 흉내 내는 사람들의 웃기고 슬픈 이야기예요. 창작공동체 아르케의 연극이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "15세 이상 관람가",
+   "id": "pyeongsang-2014",
+   "long": "사회 밑바닥에서 살아가는 이들은 누추한 한 칸 방마저 타의에 의해 사라지는 현실 앞에 서 있어요. 그들은 고통스러운 현실을 잊은 채 한 번쯤 누려 보고 싶었던 상류층 생활을 코스프레하며 행복을 꿈꿔요. 철거촌 단칸방 평상 위에서 벌이는 부자 흉내는 웃기면서도 슬픈 몸부림으로 이어져요. 윤미현이 쓰고 김승철이 연출한 창작공동체 아르케의 작품이에요. 2014년 4월 24일부터 5월 18일까지 대학로 선돌극장에서 공연됐어요.",
+   "poster": "assets/poster-pyeongsang-2014.jpg",
+   "price": 0,
+   "producer": "창작공동체 아르케",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "평상",
+   "type": "연극",
+   "venue": "대학로 선돌극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김정호",
+    "이서림",
+    "박유밀",
+    "전유경",
+    "김훈만",
+    "최성민",
+    "김예은",
+    "안지윤"
+   ],
+   "date": "2014.04.10 ~ 2014.04.20",
+   "desc": "영국 극작가 데니스 켈리의 희곡을 한국 초연한 연극이에요. 돈에 눌려 사랑이 파멸해 가는 사람들의 이야기를 그려요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상 관람가",
+   "id": "love-money-2014",
+   "long": "물질만능주의 사회에서 돈에 눌리고 물질에 구속된 사람들의 이야기예요. 사람의 죽음 앞에서 돈에 대한 계산이 떠오르고, 가방이나 차 같은 물건으로 자신의 가치와 존재감을 확인하는 이들이 등장해요. 작품은 사랑이 어떻게 돈에 의해 파멸되어 가는지를 묻고, 진정한 행복의 의미를 다시 되새기게 해요. 영국 극작가 데니스 켈리의 작품을 성수정이 번역하고 박정희가 연출했어요. 극단 풍경이 제작해 2014년 4월 10일부터 20일까지 대학로 선돌극장에서 공연됐어요.",
+   "poster": "assets/poster-love-money-2014.jpg",
+   "price": 0,
+   "producer": "극단 풍경",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "Love & Money",
+   "title": "Love_Money",
+   "type": "연극",
+   "venue": "대학로 선돌극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "강선호",
+    "이경민",
+    "김운현",
+    "김정훈",
+    "한경수",
+    "정승욱"
+   ],
+   "date": "2014.04.11 ~ 2014.04.30",
+   "desc": "소년교도소 아이들로 밴드를 결성해 휴먼다큐를 찍는 PD의 소동을 그린 뮤지컬이에요. 거칠고 반항적인 아이들과 베테랑 PD의 쇼가 펼쳐져요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "10세 이상 관람가",
+   "id": "jjikhinnomdeul-2014",
+   "long": "잘나가던 시사다큐 PD에서 휴먼다큐팀의 애물단지로 전락한 김대주는 방송국에서 잘릴 위기에 처해요. 그는 교도소 폭력사태로 이슈가 된 소년범들을 이용해 시청자가 원하는 휴먼다큐를 만들기로 결심해요. 궁지에 몰린 소년교도소장 황서식도 사태를 무마해 주겠다는 제안을 거절하지 못해요. 살인·절도·방화·폭력 등의 죄명을 가진 아이들로 교도소 밴드가 결성되고, 그 준비 과정이 다큐로 만들어져요. 극단 내여페의 창작 뮤지컬로 2014년 4월 11일부터 30일까지 대학로 내여페THE STAGE에서 공연됐어요.",
+   "poster": "assets/poster-jjikhinnomdeul-2014.jpg",
+   "price": 0,
+   "producer": "극단 내여페",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "찍힌놈들",
+   "type": "뮤지컬",
+   "venue": "대학로 내여페THE STAGE",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "신현종",
+    "김결"
+   ],
+   "date": "2014.04.10 ~ 2014.04.27",
+   "desc": "리어왕 원작의 무대 밖에서 벌어진 이야기를 그린 연극이에요. 믿음이 무너진 리어가 추락과 배신 속에서 무너져 내려요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 12세 이상 관람가",
+   "id": "nomad-lear-2014",
+   "long": "원작에서 이야기가 이루어지는 공간 밖에서 일어난 일이 극의 내용을 이뤄요. 왕으로서, 아버지로서 존경과 사랑을 영원히 받을 거라는 리어의 믿음이 무너지면서 그는 추락과 배신의 소용돌이에 빠져요. 분노와 자괴감, 허무에 갇혀 자아를 상실하며 점점 무너져 내리는 리어의 심리를 따라가요. 신현종이 리어 역을, 김결이 광대 역을 맡았어요. 극단 유목민의 공연으로 2014년 4월 10일부터 27일까지 대학로 설치극장 정미소에서 공연됐어요.",
+   "poster": "assets/poster-nomad-lear-2014.jpg",
+   "price": 0,
+   "producer": "극단 유목민",
+   "runtime": "70분",
+   "subGenre": [],
+   "subtitle": "리어 길을 잃다",
+   "title": "유목민 리어",
+   "type": "연극",
+   "venue": "대학로 설치극장 정미소",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김주완",
+    "최규하",
+    "김범석",
+    "이초롱",
+    "정현구",
+    "강현근",
+    "최진혁",
+    "차성만",
+    "최은선",
+    "곽유평"
+   ],
+   "date": "2014.05.08 ~ 2014.05.23",
+   "desc": "앞이 보이지 않는 아내와 다정한 남편, 그리고 낯선 남자의 만남을 그린 연극이에요. 부부는 낯선 남자에게 지난 시절의 이야기를 들려줘요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "중학생 이상 관람 가능",
+   "id": "hwiparam-2014",
+   "long": "아내는 장님이라 앞이 보이지 않아요. 다정한 남편은 아내에게 아름다웠던 지난 시절을 이야기하며 서로 추억에 빠져요. 어느 날 남루한 낯선 남자가 그들의 집으로 들어오고, 부부는 그를 따뜻하게 맞아줘요. 그리고 그 낯선 남자에게 이야기를 들려주기 시작해요. 신진 단체 해적단체의 창립공연으로 호평을 받은 작품이에요. 2014년 5월 8일부터 23일까지 소극장 봄에서 공연됐어요.",
+   "poster": "assets/poster-hwiparam-2014.jpg",
+   "price": 0,
+   "producer": "해적단체",
+   "runtime": "70분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "휘파람을 부세요",
+   "type": "연극",
+   "venue": "소극장 봄",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "한명구",
+    "손봉숙"
+   ],
+   "date": "2014.05.08 ~ 2014.06.08",
+   "desc": "심벌즈 연주자의 인생과 예술을 그린 이강백 작가의 신작 연극이에요. 임영웅 연출과 심재찬 공동 연출이 함께했어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상 관람가",
+   "id": "chaeng-2014",
+   "long": "어느 교향악단의 심벌즈 연주자 이야기를 다룬 연극이에요. 극작가 이강백이 쓴 신작으로, 우화적인 표현으로 현대 사회의 모순을 날카롭게 비판해 온 작가의 시선이 담겼어요. 극단 산울림의 임영웅 연출이 심재찬 공동 연출과 함께 무대를 만들었어요. 한명구와 손봉숙이 출연했어요. 2014년 5월 8일부터 6월 8일까지 소극장 산울림에서 공연됐어요.",
+   "poster": "assets/poster-chaeng-2014.jpg",
+   "price": 0,
+   "producer": "극단 산울림",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "챙!",
+   "type": "연극",
+   "venue": "소극장 산울림",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "전수영",
+    "전지원",
+    "장슬기",
+    "이채연",
+    "이지선"
+   ],
+   "date": "2014.05.23 ~ 2014.06.08",
+   "desc": "신의 아그네스를 소재로 연극을 준비하는 여배우들의 이야기를 그린 연극이에요. 배우로서의 정체성을 찾아가는 과정을 담았어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "14세 이상 관람가",
+   "id": "a-agnes-2014",
+   "long": "원작 신의 아그네스의 종교와 과학의 대립을 그대로 보여주는 작품은 아니에요. 원작을 소재로만 사용하고 각색해, 연극을 준비하는 여배우들의 배우로서의 리얼리티와 극 중 배역으로서의 리얼리티를 살렸어요. 연극 같은 인생을 살고 있는 사람들에게 인생이 연극이고 연극이 인생이라는 메시지를 전해요. 극단 마고의 공연으로 전수영·전지원·장슬기·이채연·이지선이 출연했어요. 2014년 5월 23일부터 6월 8일까지 예술공간서울에서 공연됐어요.",
+   "poster": "assets/poster-a-agnes-2014.jpg",
+   "price": 0,
+   "producer": "극단 마고",
+   "runtime": "80분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "아! 그네스",
+   "type": "연극",
+   "venue": "예술공간서울",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "오슬아",
+    "황지은",
+    "오은혜",
+    "송형원"
+   ],
+   "date": "2014.06.03 ~ 2014.06.08",
+   "desc": "2014년을 살아가는 20대 청춘들의 꿈과 희망을 그린 연극이에요. 취업과 결혼, 성공의 굴레에 사로잡힌 청춘들이 진정한 꿈을 돌아봐요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 15세 이상 관람가",
+   "id": "bravo-my-life-2014",
+   "long": "2014년의 동시대를 살아가는 20대 청춘들의 꿈과 희망에 관련된 이야기를 가장 자연스럽고 일상적인 측면에서 접근해요. 취업, 결혼, 성공의 굴레에 사로잡혀 진정 내가 원하는 것이 무언인지도 모르고 살아가는 청춘들이 등장해요. 작품은 이들이 자신의 진정한 꿈에 대해 다시 한 번 돌이켜볼 수 있는 시간이 되기를 바라며 만들어졌어요. 박성민이 연출을 맡았어요. 극단 락성의 공연으로 2014년 6월 3일부터 8일까지 대학로 청운예술극장에서 공연됐어요.",
+   "poster": "assets/poster-bravo-my-life-2014.jpg",
+   "price": 0,
+   "producer": "극단 락성",
+   "runtime": "70분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "BRAVO MY LIFE",
+   "type": "연극",
+   "venue": "대학로 청운예술극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이동준",
+    "이흔지",
+    "황유진",
+    "김아영",
+    "배준일",
+    "박재원",
+    "김신혜",
+    "서지훈"
+   ],
+   "date": "2014.05.22 ~ 2014.06.10",
+   "desc": "멕베스의 구성을 따르면서도 철저하게 해체하는 창작 초연 연극이에요. 평범한 샐러리맨에서 파병군인, 무기력한 가장으로 변하는 멕베스를 그려요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "15세 이상 관람가",
+   "id": "macbeth-lost-evening-2014",
+   "long": "창작 초연인 이번 작업은 멕베스의 구성을 따르면서도 철저하게 해체해요. 평범한 샐러리맨에서 파병군인, 보험살인 사기꾼에서 무기력한 가장으로, 여장남자로 그리고 몇 번이나 살인을 행하는 멕베스로 다양한 층위가 한 인물 한 작업 안에서 자연스럽게 펼쳐져요. 작업은 멕베스를 증명하지 않고서도 아이러니하게 멕베스를 충실히 재현하며 2014년 서울 하늘 아래 시대의 멕베스를 재탄생시켜요. 연희단 거리패의 공연으로 2014년 5월 22일부터 6월 10일까지 게릴라극장에서 공연됐어요.",
+   "poster": "assets/poster-macbeth-lost-evening-2014.jpg",
+   "price": 0,
+   "producer": "연희단 거리패",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "길 잃어 헤메던 어느 저녁에 멕베스",
+   "type": "연극",
+   "venue": "게릴라극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "신준영",
+    "남기봉",
+    "김도윤",
+    "박현수",
+    "윤선미"
+   ],
+   "date": "2014.04.30 ~ 2014.05.31",
+   "desc": "연령무제한, 폭소무제한, 감동무제한을 내세운 코믹 연극이에요. 타이트한 극의 구성과 빠른 전개로 관객을 사로잡아요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 7세 이상 관람가",
+   "id": "bappeuda-bappeo-2014",
+   "long": "연령무제한, 폭소무제한, 감동무제한을 내세운 연극이에요. 타이트한 극의 구성과 빠른 전개로 관객에게 시종일관 웃음을 선사해요. 신준영, 남기봉, 김도윤, 박현수, 윤선미 등이 출연했어요. 극단 해오름의 공연으로 2014년 4월 30일부터 5월 31일까지 대학로 해오름예술극장에서 공연됐어요.",
+   "poster": "assets/poster-bappeuda-bappeo-2014.jpg",
+   "price": 0,
+   "producer": "극단 해오름",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "바쁘다 바뻐",
+   "type": "연극",
+   "venue": "대학로 해오름예술극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이이림",
+    "서동진",
+    "이현주",
+    "유현선",
+    "황선화",
+    "류지훈",
+    "장용",
+    "김보현",
+    "김윤희",
+    "황형순",
+    "김주일"
+   ],
+   "date": "2014.05.02 ~ 2014.08.31",
+   "desc": "귀신을 보는 여자와 호러 마술을 하는 남자의 로맨스를 그린 연극이에요. 동명의 영화 이야기를 대학로 무대로 옮긴 작품이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상 관람가",
+   "id": "ossakhan-yeonae-2014",
+   "long": "귀신을 보는 능력을 가진 여자와 호러 마술쇼를 하는 남자가 만나 벌어지는 오싹한 로맨스를 그려요. 손예진과 이민기가 출연한 동명의 영화를 바탕으로 대학로 연극으로 각색됐어요. ㈜악어컴퍼니의 창작연극으로 이이림, 서동진, 이현주, 유현선, 황선화 등이 출연했어요. 2014년 5월 2일부터 8월 31일까지 대학로 AN아트홀에서 공연됐어요.",
+   "poster": "assets/poster-ossakhan-yeonae-2014.jpg",
+   "price": 0,
+   "producer": "㈜악어컴퍼니",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "오싹한 연애",
+   "type": "연극",
+   "venue": "대학로 AN아트홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이승헌",
+    "황혜림",
+    "이원희"
+   ],
+   "date": "2014.06.20 ~ 2014.06.28",
+   "desc": "3명의 배우가 37편의 셰익스피어 극을 100분 안에 연기하는 코미디 연극이에요. 런던 웨스트엔드 인기 코미디를 한국 무대에 올렸어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "15세 이상 관람가",
+   "id": "complete-works-shakespeare-2014",
+   "long": "3명의 배우가 37편의 셰익스피어 극을 100분 안에 연기해요. 런던 웨스트엔드 인기 코미디 연극으로 37개의 셰익스피어 작품을 단 한 편으로 엮어낸 새로운 형태의 정교한 코믹극이에요. 셰익스피어 탄생 450주년 기념 제2회 셰익스피어 문화축제의 첫 번째 해외교류작으로, 연희단거리패와 작업해 온 독일의 알렉시스 부크가 연출을 맡았어요. 이승헌, 황혜림, 이원희가 출연했어요. 2014년 6월 20일부터 28일까지 충무아트홀 중극장 블랙에서 공연됐어요.",
+   "poster": "assets/poster-complete-works-shakespeare-2014.jpg",
+   "price": 0,
+   "producer": "연희단 거리패",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "The Complete Works of William Shakespeare",
+   "title": "셰익스피어의 모든 것",
+   "type": "연극",
+   "venue": "충무아트홀 중극장 블랙",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이선주",
+    "김수현",
+    "강일",
+    "오민석",
+    "김지원",
+    "이소영",
+    "이태린",
+    "강현우",
+    "이현균",
+    "리아"
+   ],
+   "date": "2014.06.06 ~ 2014.06.21",
+   "desc": "런던의 한국 식당 아리랑을 배경으로 오랜 외국 생활을 하는 10명의 이야기를 담은 연극이에요. 고국과 한국 음식을 향한 애증이 그려져요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상 관람가",
+   "id": "wells-road-12-2014",
+   "long": "작가 쓰시다 히데오와 연출가 박혜선이 <억울한 여자>에 이어 선보인 두 번째 작품이에요. 각각의 사연을 가지고 오랜 외국 생활을 하고 있는 10명의 이야기를 담고 있어요. 아리랑 여사장 마리, 애국자 주방장 사달수, 아르바이트생 나영미, 배낭 여행자 정민석 등에게 고국과 한국 음식은 애증의 대상이에요. 한국을 향한 외국인의 따가운 시선만큼은 이들을 하나로 만들어요. 극단 사개탐사가 제작해 2014년 6월 6일부터 21일까지 정보소극장에서 공연됐어요.",
+   "poster": "assets/poster-wells-road-12-2014.jpg",
+   "price": 0,
+   "producer": "극단 사개탐사",
+   "runtime": "120분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "웰즈로드 12번지",
+   "type": "연극",
+   "venue": "정보소극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "정의갑",
+    "신혜정",
+    "권혜영",
+    "박주연",
+    "공민규",
+    "황태호",
+    "박설희",
+    "황미선",
+    "최부건",
+    "오초혜",
+    "정희태",
+    "장호섭"
+   ],
+   "date": "2014.07.03 ~ 2014.08.03",
+   "desc": "여자들의 수다가 겉잡을 수 없이 커져 소문으로 번지는 과정을 유쾌하게 풀어낸 코믹 연극이에요. 2012년 일본 삿포로연극제와 2013년 중국 연변대학 초청 공연에서 전석 매진을 기록했어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 15세 이상 관람가",
+   "id": "somun-2014",
+   "long": "'여자가 셋 모이면 사발도 말을 한다'는 속담처럼 여자들의 수다가 겉잡을 수 없이 커져 소문으로 번지는 과정을 유쾌하고 코믹하게 풀어낸 코믹극이에요. 2012년 일본 삿포로연극제 공식 초청 공연과 2013년 중국 연변대학 초청 공연에서 전석 매진을 기록했어요. 정의갑, 신혜정, 권혜영, 박주연, 공민규, 황태호 등이 출연했어요. 극단 십년후의 공연으로 2014년 7월 3일부터 8월 3일까지 대학로 스타시티 예술공간 SM에서 공연됐어요.",
+   "poster": "assets/poster-somun-2014.jpg",
+   "price": 0,
+   "producer": "극단 십년후",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "rumor",
+   "title": "소문",
+   "type": "연극",
+   "venue": "대학로 스타시티 예술공간 SM",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이재원",
+    "임우영"
+   ],
+   "date": "2014.06.14 ~ 2014.07.10",
+   "desc": "붕괴된 건물 속 칠흑 같은 어둠에서 살아남은 청년과 여고생의 대화를 담은 암전 실험극이에요. 시각을 배제한 상황 속에서 관객과 호흡하는 연극을 실험해요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 15세 이상 관람가",
+   "id": "in-the-darkness-2014",
+   "long": "건물이 붕괴된 지 십여 일이 지난 칠흑 같은 어둠 속, 마지막 생존자 세 명 중 한 명은 더 이상 대답이 없어요. 남은 것은 삶에 의욕이 없는 청년 준현과 아직 해보고 싶은 게 많은 여고생 유하예요. 구조를 기다리는지 죽음을 기다리는지 모를 둘의 평범한 대화를, 시각을 배제한 상황 속에서 관객이 직접 재난 상황의 심리 상태로 겪으며 듣게 되는 암전 실험극이에요. 박진신이 극작과 연출을 맡고 이재원, 임우영이 출연했어요. 극단 푸른달의 공연으로 2014년 6월 14일부터 7월 10일까지 대학로 푸른달 극장에서 공연됐어요.",
+   "poster": "assets/poster-in-the-darkness-2014.jpg",
+   "price": 0,
+   "producer": "극단 푸른달",
+   "runtime": "70분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "어둠 속에서",
+   "type": "연극",
+   "venue": "대학로 푸른달 극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김명진",
+    "유지은",
+    "박찬진",
+    "이은지",
+    "하태훤",
+    "강순건",
+    "양심규",
+    "임재현",
+    "김연정"
+   ],
+   "date": "2014.06.23 ~ 2014.06.29",
+   "desc": "에밀 졸라의 자연주의 소설을 무대에 올린 연극이에요. 인물을 육체와 신경 같은 물리적 요소로 바라보며 사회를 냉철하게 응시하게 해요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 15세 이상 관람가",
+   "id": "therese-raquin-2014",
+   "long": "프랑스 작가 에밀 졸라가 1867년에 쓴 첫 번째 자연주의 소설을 무대에 올린 작품이에요. 불륜과 살인이라는 소재로 출간 당시 큰 논란을 일으켰던 원작처럼, 인물들을 양심을 지닌 존재가 아니라 육체와 피, 신경 같은 물리적 요소의 조직으로 바라봐요. 관객이 시험관 속 화학 반응을 살피는 과학자처럼 냉철한 태도로 사회를 바라보게 하는 작품이에요. 김명진, 유지은, 박찬진, 이은지, 하태훤 등이 출연했어요. 극단 혼의 공연으로 2014년 6월 23일부터 29일까지 대학로 스타시티 예술공간 SM에서 공연됐어요.",
+   "poster": "assets/poster-therese-raquin-2014.jpg",
+   "price": 0,
+   "producer": "극단 혼",
+   "runtime": "120분",
+   "subGenre": [],
+   "subtitle": "Therese Raquin",
+   "title": "테레즈라캥",
+   "type": "연극",
+   "venue": "대학로 스타시티 예술공간 SM",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김준희",
+    "윤계열",
+    "류경환",
+    "이준영",
+    "김원정",
+    "권용식",
+    "홍인아",
+    "김장호",
+    "정성원",
+    "차용환",
+    "홍유리",
+    "정연주",
+    "주하나"
+   ],
+   "date": "2014.06.14 ~ 2014.07.27",
+   "desc": "보험금을 둘러싼 거짓말이 꼬리에 꼬리를 무는 힐링 코믹 연극이에요. 영국에서 인기를 얻은 작품을 대학로 무대에 올렸고 극단 등대의 창단 공연이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 7세 이상 관람가",
+   "id": "secret-second-floor-2014",
+   "long": "영국에서도 큰 웃음을 얻었던 작품을 대학로 무대에 올린 힐링 코믹 연극이에요. 엎치락뒤치락 어디로 튈지 모르는 전개와 복잡하게 꼬여가는 상황, 절묘한 타이밍으로 보험금을 둘러싼 상상 초월의 거짓말 퍼레이드가 펼쳐져요. 극단 등대의 창단 공연으로 김준희, 윤계열, 류경환, 이준영, 김원정 등이 출연했어요. 극단 등대가 제작해 2014년 6월 14일부터 7월 27일까지 한성아트홀 1관에서 공연됐어요.",
+   "poster": "assets/poster-secret-second-floor-2014.jpg",
+   "price": 0,
+   "producer": "극단 등대",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "이층의 비밀",
+   "type": "연극",
+   "venue": "한성아트홀 1관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이서준",
+    "남태웅",
+    "장지희",
+    "김보림",
+    "권신혜",
+    "이미지",
+    "김세중",
+    "임동렬"
+   ],
+   "date": "2014.06.05 ~ 2014.06.29",
+   "desc": "재수 없기로 소문난 주인공 현규에게 인생 역전의 기회가 찾아오는 코믹 연극이에요. 억울한 일이 겹치던 일상에 갑작스러운 반전이 벌어져요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "8세 이상 관람가",
+   "id": "cheer-up-mr-jin-2014",
+   "long": "어려서부터 재수가 없기로 자타가 공인한 주인공 현규는 여자친구의 이별 통보와 함께 억울한 누명을 쓰고 직장에서 해고당해요. 실의에 빠진 그에게 예기치 못한 억울한 일들이 겹치며 상황은 점점 악화돼요. 그렇게 의미 없는 날들이 지나던 어느 날 갑작스레 인생 역전의 기회가 찾아오고, 과연 현규의 인생이 달라질 수 있을지 묻는 코믹 연극이에요. 이서준, 남태웅, 장지희, 김보림, 권신혜 등이 출연했어요. ㈜이수엔터테인먼트의 공연으로 2014년 6월 5일부터 29일까지 대학로 이수아트홀에서 홀수 날에만 공연됐어요.",
+   "poster": "assets/poster-cheer-up-mr-jin-2014.jpg",
+   "price": 0,
+   "producer": "㈜이수엔터테인먼트",
+   "runtime": "85분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "힘을내요!미스터진",
+   "type": "연극",
+   "venue": "대학로 이수아트홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "엘레나 까사누에바",
+    "시몬 라모스",
+    "마리아 루이사 토마스"
+   ],
+   "date": "2014.07.01 ~ 2014.08.03",
+   "desc": "떠나고 싶지만 떠나지 못하는 파블로의 하루를 신체 움직임으로 그린 신체연극이에요. 스페인 극단 MU TEATRO가 한국에서 선보인 작품이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 8세 이상 관람가",
+   "id": "when-he-swallowed-dream-2014",
+   "long": "파블로는 작은 어항에 물고기 파블로를 키우며 혼자 살아요. 그의 꿈은 배를 타고 자신이 사는 곳을 떠나는 것이라 아침마다 가방을 챙기지만 항상 떠나지 못해요. 생일날 회사에서 해고당하고 친구 프란과 연인 로사마저 곁을 떠나자, 그는 모든 것을 버리고 떠나기로 결심하고 요양원의 어머니에게 작별 인사를 하러 가요. 스페인 말라가의 극단 MU TEATRO가 연극과 신체 움직임을 결합해 만든 신체연극으로, 엘레나 까사누에바, 시몬 라모스, 마리아 루이사 토마스가 출연했어요. 2014년 7월 1일부터 8월 3일까지 소극장 씨어터 송에서 공연됐어요.",
+   "poster": "assets/poster-when-he-swallowed-dream-2014.jpg",
+   "price": 0,
+   "producer": "MU TEATRO(무 떼아뜨로)",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "Cuando el verde se tragó un sueño",
+   "title": "꿈을 삼켰을 때",
+   "type": "연극",
+   "venue": "소극장 씨어터 송",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이승민",
+    "이종환",
+    "이미정",
+    "김달님",
+    "박유진",
+    "김수연",
+    "임우현",
+    "이정현",
+    "김수진",
+    "오수지"
+   ],
+   "date": "2014.07.08 ~ 2014.07.31",
+   "desc": "연극 웨딩 브레이커가 더 풍성하게 돌아온 타임슬립 명랑 코미디예요. 결혼을 앞둔 커플 앞에 미래의 딸이 나타난다는 설정으로 웃음과 감동을 전해요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상 관람가",
+   "id": "operation-erase-imi-2014",
+   "long": "연극 웨딩 브레이커가 조금 더 풍성하게 돌아온 작품으로, 타임슬립 명랑 코미디로 새롭게 꾸며졌어요. 포스터에는 결혼을 앞둔 커플 앞에 미래의 딸이 나타난다는 설정이 소개돼 있어요. 이승민, 이종환, 이미정, 김달님, 박유진, 김수연 등이 출연했어요. 익스트림플레이의 공연으로 2014년 7월 8일부터 31일까지 대학로 익스트림씨어터 3관에서 공연됐어요.",
+   "poster": "assets/poster-operation-erase-imi-2014.jpg",
+   "price": 0,
+   "producer": "익스트림플레이",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "작전! 임이랑 지우기",
+   "type": "연극",
+   "venue": "대학로 익스트림씨어터 3관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김동수",
+    "김병순",
+    "한경미",
+    "박상현",
+    "박상협",
+    "문의영",
+    "김용하",
+    "김동우",
+    "이다솜"
+   ],
+   "date": "2014.07.17 ~ 2014.08.07",
+   "desc": "작가 위화가 말하는 인생을 배우 김동수가 무대에 올린 연극이에요. 젊은 날을 허랑방탕하게 보낸 귀복이 가족을 차례로 잃고 홀로 늙은 소와 남는 이야기예요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 11세 이상 관람가",
+   "id": "life-attachment-2014",
+   "long": "젊은 날을 허랑방탕하게 보내다 도박으로 재산을 다 날린 귀복은 시골로 낙향해요. 국공내전에 휩싸였다 돌아온 뒤에도 어머니와 아들, 딸을 차례로 잃는 비극이 이어져요. 결국 홀홀단신 홀로 된 노인 귀복은 늙은 소와 함께 세월을 낚아요. 포스터에는 작가 위화가 말하는 인생을 배우 김동수가 말한다는 소개와 극단 김동수컴퍼니 창단 20주년 기념 공연이라는 표기가 있어요. 극단 김동수컴퍼니의 공연으로 2014년 7월 17일부터 8월 7일까지 김동수플레이하우스에서 공연됐어요.",
+   "poster": "assets/poster-life-attachment-2014.jpg",
+   "price": 0,
+   "producer": "극단 김동수컴퍼니",
+   "runtime": "80분",
+   "subGenre": [],
+   "subtitle": "活着",
+   "title": "인생;활착",
+   "type": "연극",
+   "venue": "김동수플레이하우스",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "박종상",
+    "이성경",
+    "유안",
+    "이호원",
+    "김현우",
+    "반은세",
+    "김남희",
+    "최보희"
+   ],
+   "date": "2014.07.04 ~ 2014.09.06",
+   "desc": "공포연극 오래된 아이의 두 번째 이야기로, 첫 번째 작품과 기발하게 연결되는 공포스릴러예요. 여자가 주인공인 버전과 남자가 주인공인 버전, 두 가지로 공연됐어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 11세 이상 관람가",
+   "id": "old-child-2-2014",
+   "long": "공포연극의 흥행작으로 소개된 오래된 아이 1과 기발하게 연결되는 두 번째 이야기예요. 오늘은 여자가 주인공, 내일은 남자가 주인공인 두 개의 버전으로 공연되는 점이 특징이에요. 여름 시즌에만 공연하고 앵콜이나 연장을 하지 않는 마루컴퍼니와 오승수 사단의 공포스릴러로 소개됐어요. 박종상, 이성경, 유안, 이호원, 김현우, 반은세 등이 출연했어요. 프로젝트 옆집누나와 마루컴퍼니의 공연으로 2014년 7월 4일부터 9월 6일까지 대학로 한성아트홀 2관에서 공연됐어요.",
+   "poster": "assets/poster-old-child-2-2014.jpg",
+   "price": 0,
+   "producer": "프로젝트 옆집누나, 마루컴퍼니",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "오래된 아이 두 번째 이야기-혼자 하는 합주",
+   "type": "연극",
+   "venue": "대학로 한성아트홀 2관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "정동근",
+    "이홍재",
+    "문혜준",
+    "김명섭",
+    "지혜연",
+    "박나연",
+    "지우"
+   ],
+   "date": "2014.06.27 ~ 2014.08.31",
+   "desc": "타임슬립워치를 산 세 사람이 과거와 미래를 바꾸려 하는 타임슬립 뮤지컬이에요. 이별을 통보받은 지수, 시한부 선고를 받은 명운, 수술비가 필요한 현실의 이야기가 얽혀요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "8세 이상 관람가",
+   "id": "time-musical-2014",
+   "long": "헤어지자는 말을 밥 먹듯이 하던 지수는 2주년 날 시현에게 이별을 통보받아요. 우유부단하고 착한 명운에게는 갑자기 시한부 삶이 선고되고, 현실은 그토록 찾던 엄마를 찾았으나 수술비조차 없어요. 이들은 우연히 같은 시간 공연에서 타임슬립워치 판매원에게 시계를 구입해 각자가 원하는 대로 과거와 미래를 바꾸려 해요. 정동근, 이홍재, 문혜준, 김명섭, 지혜연, 박나연, 지우가 출연했어요. 뮤지컬스토리의 공연으로 2014년 6월 27일부터 8월 31일까지 대학로 SH아트홀에서 공연됐어요.",
+   "poster": "assets/poster-time-musical-2014.jpg",
+   "price": 0,
+   "producer": "뮤지컬스토리",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "시간에",
+   "type": "뮤지컬",
+   "venue": "대학로 SH아트홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김홍근",
+    "박두수",
+    "한수호",
+    "박광일",
+    "김양희",
+    "유정윤",
+    "방미라",
+    "장원영",
+    "윤미경",
+    "강영석",
+    "최준호",
+    "박민우",
+    "두경민",
+    "김민호",
+    "유유진",
+    "임수현",
+    "정소리",
+    "도창선",
+    "조시현",
+    "한인수",
+    "김기일",
+    "윤정욱",
+    "김호준",
+    "신선한",
+    "한재용",
+    "조민기",
+    "한지연",
+    "조윤정",
+    "김자영",
+    "정진영",
+    "나혜인",
+    "강정후",
+    "김성모",
+    "서혜숙",
+    "신동길",
+    "신동일",
+    "임윤진",
+    "강현우",
+    "이태린",
+    "김석기",
+    "최명고",
+    "김경헌"
+   ],
+   "date": "2014.07.03 ~ 2014.07.13",
+   "desc": "사춘기를 벗어나지 못한 어른들의 청소년극이라는 부제의 연극이에요. A팀과 B팀이 각각 단편 세 편과 두 편을 나눠 공연했어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "초등학생 이상 관람가",
+   "id": "b-seongnyeon-2014",
+   "long": "사춘기를 벗어나지 못한 어른들의 청소년극이라는 부제를 단 작품이에요. A팀은 방과 후 앨리스, 복도에서, 한번만 좀 때려볼 수 있다면을 공연했어요. B팀은 개천의 용간지와 미성년으로 간다를 공연했어요. 김홍근, 박두수, 한수호, 신선한, 한재용, 조민기 등 A팀과 B팀 배우들이 출연했어요. 2014년 7월 3일부터 13일까지 연극실험실 혜화동1번지에서 공연됐어요.",
+   "poster": "assets/poster-b-seongnyeon-2014.jpg",
+   "price": 0,
+   "producer": "극단 해인",
+   "runtime": "120분",
+   "subGenre": [],
+   "subtitle": "사춘기를 벗어나지 못한 어른들의 청소년극",
+   "title": "B성년",
+   "type": "연극",
+   "venue": "연극실험실 혜화동1번지",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "성건제",
+    "주보비",
+    "이수빈",
+    "곽은진"
+   ],
+   "date": "2014.07.29 ~ 2014.08.09",
+   "desc": "제12회 대산대학문학상 희곡 부문 수상작을 무대에 올린 연극이에요. 부모로부터 큰 상처를 받은 시에나가 기억 속으로 여행을 떠나는 이야기예요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 12세 이상 관람가",
+   "id": "siena-goodbye-siena-2014",
+   "long": "제12회 대산대학문학상 희곡 부문 수상작으로, 극적 공간이 시에나의 기억 속이라는 독특한 형식이 돋보이는 작품이에요. 과거에 부모로부터 커다란 상처를 받은 시에나는 삶의 한계에 다다라 이를 극복하기 위해 기억 속으로 여행을 떠나요. 장마철 어느 밤 낯선 손님 시에나가 한 가정을 방문하면서 이야기가 시작돼요. 성건제, 주보비, 이수빈, 곽은진이 출연했어요. 창작집단 빛과 돌의 공연으로 2014년 7월 29일부터 8월 9일까지 홍익대 대학로 아트센터 소극장에서 공연됐어요.",
+   "poster": "assets/poster-siena-goodbye-siena-2014.jpg",
+   "price": 0,
+   "producer": "창작집단 빛과 돌",
+   "runtime": "80분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "시에나, 안녕 시에나",
+   "type": "연극",
+   "venue": "홍익대 대학로 아트센터 소극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "조원희",
+    "최경희",
+    "배기범",
+    "석호진",
+    "유지수",
+    "김승현",
+    "안성환",
+    "임솔지"
+   ],
+   "date": "2014.08.14 ~ 2014.09.07",
+   "desc": "주어진 시간을 마지막 순간처럼 새롭게 받아들이며 살아가는 삶의 의미를 묻는 연극이에요. 경쾌하고 위트 있는 재미와 감동을 지향한 작품이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 5세 이상 관람가",
+   "id": "date-line-2014",
+   "long": "연출의도는 경쾌하고 위트가 풍부한 재미와 감동이 있는 연극 만들기예요. 주어진 시간을 이 세상에서의 마지막 순간처럼 늘 새롭게 받아들이며 살아갈 때 시간의 참 의미가 드러난다는 극의 테마를 담았어요. 조원희, 최경희, 배기범, 석호진, 유지수, 김승현 등이 출연했어요. 극단 집현과 KOTTI의 공연으로 2014년 8월 14일부터 9월 7일까지 대학로예술극장 3관에서 공연됐어요.",
+   "poster": "assets/poster-date-line-2014.jpg",
+   "price": 0,
+   "producer": "극단 집현, KOTTI",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "날짜변경선",
+   "type": "연극",
+   "venue": "대학로예술극장 3관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김왕근",
+    "배소현",
+    "명인호"
+   ],
+   "date": "2014.09.16 ~ 2014.09.21",
+   "desc": "인간을 관찰하는 신, 함께 사는 바퀴벌레, 경쟁하는 외계인이라는 세 가지 시선으로 인간을 바라보는 연극이에요. 인간이 아닌 다른 종의 관점에서 인간을 이야기해요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 9세 이상 관람가",
+   "id": "look-at-humans-2014",
+   "long": "안내자가 등장해 인간을 바라보는 세 가지 시선을 보여줄 것임을 밝히며 시작해요. 인간을 관찰하는 신들, 인간과 함께 생존하는 바퀴벌레들, 지구 밖에서 인간과 경쟁하는 외계인들이 인간의 종교와 운명, 문명과 역사, 전쟁과 환경을 두고 토론해요. 김왕근과 배소현이 각각 1인 3역을 맡고 명인호가 안내자로 출연했어요. 2014년 9월 16일부터 21일까지 스튜디오76극장에서 공연됐어요.",
+   "poster": "assets/poster-look-at-humans-2014.jpg",
+   "price": 0,
+   "producer": "엠버스어스",
+   "runtime": "80분",
+   "subGenre": [],
+   "subtitle": "인간을 바라보는 세 가지 시선",
+   "title": "인간을 보라",
+   "type": "연극",
+   "venue": "스튜디오76극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "유일한",
+    "박새롬",
+    "임한나",
+    "강아름",
+    "김다솜",
+    "김해웅",
+    "전다정",
+    "조민주",
+    "황세건",
+    "김동원",
+    "나민재"
+   ],
+   "date": "2014.08.01 ~ 2014.08.24",
+   "desc": "몰리에르의 고전 희극을 우리 정서에 맞게 각색한 극단 노을 제32회 정기공연이에요. 귀족 신분을 동경하는 주르댕을 통해 인간의 위선과 허영을 풍자해요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 11세 이상 관람가",
+   "id": "bbeongjja-gwijok-2014",
+   "long": "프랑스를 대표하는 희극작가 몰리에르가 루이 14세의 청탁을 받아 이틀 만에 써낸 작품을 각색했어요. 평민 출신 벼락부자 주르댕은 귀족 신분을 동경해 여러 과목의 과외수업을 받지만, 선생들은 아첨하며 돈을 뜯어내기에 바빠요. 주르댕은 모두의 조롱 대상이 되면서도 본인만 그 사실을 알지 못한 채 이야기가 진행돼요. 유일한, 박새롬, 임한나, 강아름 등이 출연했고 극단 노을의 공연으로 2014년 8월 1일부터 24일까지 대학로 노을소극장에서 공연됐어요.",
+   "poster": "assets/poster-bbeongjja-gwijok-2014.jpg",
+   "price": 0,
+   "producer": "극단 노을",
+   "runtime": "80분",
+   "subGenre": [],
+   "subtitle": "프랑스판 양반전",
+   "title": "뻥짜귀족",
+   "type": "연극",
+   "venue": "대학로 노을소극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이인철",
+    "이호성",
+    "강일",
+    "유병훈",
+    "박완규",
+    "박혁민",
+    "전수지"
+   ],
+   "date": "2014.08.26 ~ 2014.09.21",
+   "desc": "이강백 작가가 쓰고 이성열이 연출한 연극으로, 이야기가 상품이 되는 시대에 그 이야기가 누구의 것인지 묻는 작품이에요. 호숫가 펜션 마을을 배경으로 복희와 주변 사람들의 이야기가 얽혀요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상 관람가",
+   "id": "joyful-bokhee-2014",
+   "long": "커다란 호수를 둘러싼 펜션 마을에서 퇴역장군이 죽고, 유언장에는 하나뿐인 딸 복희를 부탁하는 내용이 적혀 있어요. 복희가 매일 아버지의 묘소를 찾는 모습이 화제가 되며 펜션에는 많은 사람들이 찾아와요. 인간은 이야기를 만들고 이야기는 인간을 만든다는 화두 아래 나의 이야기가 타인과의 관계 속에서 만들어지는 과정을 보여줘요. 이인철, 이호성, 강일, 유병훈 등이 출연했고 극단 백수광부 공동제작으로 2014년 8월 26일부터 9월 21일까지 남산예술센터 드라마센터에서 공연됐어요.",
+   "poster": "assets/poster-joyful-bokhee-2014.jpg",
+   "price": 0,
+   "producer": "극단 백수광부",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "즐거운 복희",
+   "type": "연극",
+   "venue": "남산예술센터 드라마센터",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "박진성",
+    "박종환",
+    "천정우",
+    "김봉조",
+    "전재형",
+    "태항호",
+    "문진식",
+    "김기현",
+    "이태욱",
+    "심소영",
+    "최유리",
+    "허윤",
+    "남상지",
+    "한정화",
+    "김소민",
+    "윤진하",
+    "이유현",
+    "정현호"
+   ],
+   "date": "2014.07.12 ~ 2014.09.28",
+   "desc": "1970년대 후반을 배경으로 열혈청년 장호와 친구들의 사랑과 우정, 꿈과 젊음을 그린 연극이에요. 다방레지 경아의 아픈 과거를 통해 조금씩 성장해 가는 이야기예요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상 관람가",
+   "id": "cheongchun-ilbaljangjeon-2014",
+   "long": "때는 1970년대 후반, 불의를 참지 못하는 열혈청년 장호와 예술가이고 싶은 종만, 책벌레 봉필, 영 다방의 마스코트 수지와 로맨틱 가이 민이 등장해요. 어느 날 나타난 다방레지 경아의 아픈 과거를 통해 이들은 조금씩 성장해 나가요. 사랑과 우정, 꿈과 젊음을 지키기 위해 외치는 청춘들의 이야기예요. 박진성, 박종환, 천정우, 김봉조, 전재형, 태항호 등이 출연했고 2014년 7월 12일부터 9월 28일까지 대학로 스타시티 극장 TM스테이지에서 공연됐어요.",
+   "poster": "assets/poster-cheongchun-ilbaljangjeon-2014.jpg",
+   "price": 0,
+   "producer": "극단 배우다방",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "청춘일발장전",
+   "type": "연극",
+   "venue": "대학로 스타시티 극장 TM스테이지",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "오화연",
+    "이재원",
+    "조윤빈",
+    "임우영"
+   ],
+   "date": "2014.07.19 ~ 2014.08.31",
+   "desc": "삼국유사의 손순 이야기를 현실에 옮겨 재해석한 연극이에요. 치매에 걸린 어머니와 병든 아들 사이에서 손순이 아들을 묻기로 결심하는 가족 드라마예요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상 관람가",
+   "id": "sonsun-2014",
+   "long": "과일장수 손순은 부인 지희, 아들 유하, 늙은 어머니와 근근이 살아가요. 어머니는 치매에 걸려 지희를 괴롭히고, 아들 유하는 병으로 많은 보살핌을 필요로 해요. 어느 날 손순은 아들을 외딴곳에 묻기로 결심해요. 극단 푸른달의 다섯 번째 레파토리로 사랑과 효의 본질을 묻는 작품이며, 오화연, 이재원, 조윤빈, 임우영이 출연해 2014년 7월 19일부터 8월 31일까지 대학로 푸른달 극장에서 공연됐어요.",
+   "poster": "assets/poster-sonsun-2014.jpg",
+   "price": 0,
+   "producer": "극단 푸른달",
+   "runtime": "80분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "손순-아이를 묻다",
+   "type": "연극",
+   "venue": "대학로 푸른달 극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김지휘",
+    "홍희원",
+    "양예승",
+    "공다임",
+    "장희정"
+   ],
+   "date": "2014.10.03 ~ 2014.12.31",
+   "desc": "셰익스피어의 희극 십이야를 성별을 뒤바꾼 캐스팅으로 새롭게 각색한 연극이에요. 셰익스피어 탄생 450주년을 맞아 10년 만에 대학로에서 다시 공연됐어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "trans-twelfth-night-2014",
+   "long": "셰익스피어의 대표 희극 십이야를 각색해 남녀 배우가 성별을 바꿔 연기하는 방식으로 다시 만든 작품이에요. 2003년 초연 당시 화제를 모았던 공연이 셰익스피어 탄생 450주년인 2014년에 돌아왔어요. 김지휘, 홍희원, 양예승, 공다임, 장희정 등이 출연했어요. 스페셜원컴퍼니의 공연으로 2014년 10월 3일부터 12월 31일까지 대학로 아트센터K 세모극장에서 공연됐어요.",
+   "poster": "assets/poster-trans-twelfth-night-2014.jpg",
+   "price": 0,
+   "producer": "스페셜원컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Trans the Twelfth Night",
+   "title": "트랜스 십이야",
+   "type": "연극",
+   "venue": "대학로 아트센터K 세모극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이순재",
+    "고두심",
+    "송영창",
+    "정재성"
+   ],
+   "date": "2014.05.02 ~ 2014.08.03",
+   "desc": "연극열전 다섯 번째 시즌의 첫 작품으로, 평생을 함께한 노부부의 사랑과 회한을 그린 연극이에요. 시골 장터를 배경으로 다양한 인물들의 삶이 정과 한으로 얽혀요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "sarang-byeolgok-2014",
+   "long": "나물을 팔며 남편과 자식을 위해 평생 애써 온 순자는 죽음을 앞두고 첫사랑을 잊지 못해요. 부인의 속을 무던히도 썩이지만 결국 용서를 비는 박씨와 순자 부부의 이야기가 시골 장터의 여러 인물들과 함께 펼쳐져요. 이순재와 송영창이 박씨 역을 나눠 맡고 고두심이 순자 역으로 출연했어요. 연극열전5의 첫 번째 작품으로 2014년 5월 2일부터 8월 3일까지 동숭아트센터 동숭홀에서 공연됐어요.",
+   "poster": "assets/poster-sarang-byeolgok-2014.jpg",
+   "price": 0,
+   "producer": "연극열전",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "연극열전5 첫 번째 작품",
+   "title": "사랑별곡",
+   "type": "연극",
+   "venue": "동숭아트센터 동숭홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "박호산",
+    "김도현",
+    "윤경호",
+    "김재범",
+    "전성우",
+    "윤소호",
+    "오미란",
+    "이수진"
+   ],
+   "date": "2014.07.09 ~ 2014.09.21",
+   "desc": "아이라 레빈의 브로드웨이 코미디 스릴러로, 완벽한 희곡 데스트랩을 차지하려는 두 작가의 심리전을 그린 연극이에요. 김수로 프로젝트 9탄으로 국내에 처음 소개됐어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "deathtrap-2014",
+   "long": "1978년 미국 코네티컷 웨스트포트의 저택을 배경으로, 한때 유명한 극작가였던 시드니 브륄에게 제자 클리포드 앤더슨이 희곡 데스트랩을 보내면서 이야기가 시작돼요. 희곡을 차지하기 위한 두 사람의 고도의 심리게임이 반전에 반전을 거듭해요. 박호산, 김도현, 윤경호가 시드니 역을, 김재범, 전성우, 윤소호가 클리포드 역을 나눠 맡았어요. 아시아브릿지컨텐츠 제작으로 2014년 7월 9일부터 9월 21일까지 대학로 DCF대명문화공장 2관 라이프웨이홀에서 공연됐어요.",
+   "poster": "assets/poster-deathtrap-2014.jpg",
+   "price": 0,
+   "producer": "아시아브릿지컨텐츠",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "DEATHTRAP",
+   "title": "데스트랩",
+   "type": "연극",
+   "venue": "대학로 DCF대명문화공장 2관 라이프웨이홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "박은석",
+    "김준원",
+    "손지윤",
+    "선종남"
+   ],
+   "date": "2014.07.11 ~ 2014.08.03",
+   "desc": "마이크 바틀렛의 희곡을 국내 초연한 연극으로, 오랜 동성 연인과 새로 만난 이성 연인 사이에서 흔들리는 존의 선택을 그려요. 정체성과 주체성에 대한 질문을 던지는 작품이에요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "fight-of-roosters-2014",
+   "long": "존은 오랜 연인이었던 남자 M과의 관계를 정리한 뒤 우연히 만난 여자 W와 하룻밤을 보내요. M을 완전히 잊지 못한 존이 이를 고백하면서 세 사람의 불편한 저녁 식사가 열리고, M의 아버지 F까지 들이닥쳐요. 각각 자신을 선택하라고 종용하는 이들 사이에서 존은 쉽게 결정을 내리지 못해요. 박은석, 김준원, 손지윤, 선종남이 출연했고 노네임씨어터컴퍼니 제작으로 2014년 7월 11일부터 8월 3일까지 두산아트센터 Space111에서 공연됐어요.",
+   "poster": "assets/poster-fight-of-roosters-2014.jpg",
+   "price": 0,
+   "producer": "노네임씨어터컴퍼니",
+   "runtime": "110분",
+   "subGenre": [],
+   "subtitle": "COCK",
+   "title": "수탉들의 싸움",
+   "type": "연극",
+   "venue": "두산아트센터 Space111",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김승욱",
+    "오용",
+    "진선규",
+    "이희준",
+    "홍우진",
+    "오의식",
+    "정선아",
+    "손지윤",
+    "양경원",
+    "이석"
+   ],
+   "date": "2014.02.07 ~ 2014.04.20",
+   "desc": "극작가 손자가 할아버지의 옛사랑을 찾아 나서며 할아버지를 이해하게 되는 수필극 형식의 연극이에요. 민준호 작가가 실제 할아버지와의 이야기를 바탕으로 썼어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "me-and-grandpa-2014",
+   "long": "멜로드라마를 쓰고 싶은 극작가 준희는 할아버지의 옛사랑을 찾아 나서면서 할아버지를 더 이해하게 되고 진짜 삶을 발견해 가요. 준희의 미래 모습인 작가 화자가 등장해 수필의 배경을 들려주는 형식이 특징이에요. 김승욱, 오용, 진선규, 이희준, 홍우진, 정선아, 손지윤 등이 출연했어요. 공연배달서비스 간다의 공연으로 2014년 2월 7일부터 4월 20일까지 대학로 아트원씨어터 3관에서 공연됐어요.",
+   "poster": "assets/poster-me-and-grandpa-2014.jpg",
+   "price": 0,
+   "producer": "공연배달서비스 간다",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "나와 할아버지",
+   "type": "연극",
+   "venue": "대학로 아트원씨어터 3관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "배해선",
+    "양소민",
+    "김수용",
+    "진선규",
+    "박인배",
+    "박한근",
+    "김지휘",
+    "윤나무",
+    "황성현",
+    "홍우진",
+    "오의식",
+    "추정화",
+    "한세라"
+   ],
+   "date": "2014.03.01 ~ 2014.04.27",
+   "desc": "아가사 크리스티가 1926년 겨울 11일간 실종됐던 실제 사건을 재구성한 미스터리 창작 뮤지컬이에요. 김수로 프로젝트 8탄으로 DCF대명문화공장 2관의 개관작으로 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "agatha-2014",
+   "long": "추리소설의 여왕 아가사 크리스티의 실종 사건을 실존인물들과 가상의 사건으로 연결해 재구성한 작품이에요. 추리 형식을 빌렸지만 범인을 밝히는 것보다 창작의 고뇌와 여성으로서 감내해야 했던 고통을 극복해 나가는 과정에 집중해요. 배해선과 양소민이 아가사 역을, 김수용, 진선규, 박인배가 로이 역을 나눠 맡았어요. 2013년 12월 31일부터 동국대학교 이해랑예술극장에서 공연한 뒤 2014년 3월 1일부터 4월 27일까지 대학로 DCF대명문화공장 2관 라이프웨이홀에서 연장 공연됐어요.",
+   "poster": "assets/poster-agatha-2014.jpg",
+   "price": 0,
+   "producer": "아시아브릿지컨텐츠, 이데일리",
+   "runtime": "135분",
+   "subGenre": [],
+   "subtitle": "Agatha",
+   "title": "아가사",
+   "type": "뮤지컬",
+   "venue": "대학로 DCF대명문화공장 2관 라이프웨이홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김수용",
+    "박한근",
+    "임병근",
+    "배두훈",
+    "서경수",
+    "강연정",
+    "윤나무",
+    "홍륜희"
+   ],
+   "date": "2014.06.10 ~ 2014.08.31",
+   "desc": "1926년 독일, 대저택 화재에서 살아남은 네 남매와 사라진 보모 메리 슈미트를 둘러싼 심리 스릴러 뮤지컬이에요. 서윤미 작·작곡·연출의 창작 뮤지컬로 2012년 초연 이후 꾸준히 다시 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "black-mary-poppins-2014",
+   "long": "저명한 심리학자 그라첸 박사의 대저택에서 일어난 화재 사건으로 네 명의 입양아와 보모 메리 슈미트의 이야기가 시작돼요. 12년이 지나 다시 만난 한스, 헤르만, 안나, 요나스는 지워진 기억 속 진실을 향해 나아가요. 김수용, 박한근, 임병근, 배두훈, 서경수, 강연정, 윤나무, 홍륜희 등이 출연했어요. 2014년 6월 10일부터 8월 31일까지 대학로 아트원씨어터 1관에서 공연됐고, 같은 해 일본 라이선스 공연도 열렸어요.",
+   "poster": "assets/poster-black-mary-poppins-2014.jpg",
+   "price": 0,
+   "producer": "아시아브릿지컨텐츠",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Black Mary Poppins",
+   "title": "블랙메리포핀스",
+   "type": "뮤지컬",
+   "venue": "대학로 아트원씨어터 1관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김종구",
+    "정문성",
+    "조형균",
+    "이재균",
+    "신성민",
+    "려욱",
+    "전성우",
+    "진선규",
+    "최대훈",
+    "윤석현",
+    "백형훈",
+    "안재영",
+    "정순원",
+    "주민진",
+    "문성일",
+    "이지숙",
+    "손미영"
+   ],
+   "date": "2014.04.26 ~ 2014.07.27",
+   "desc": "한국전쟁 중 무인도에 표류한 남북한 병사 여섯 명이 가상의 여신을 만들어내며 벌어지는 창작 뮤지컬이에요. 2013년 초연 이후 대학로 대표 스테디셀러로 자리 잡은 작품이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "goddess-is-watching-2014",
+   "long": "1952년, 수송선 고장으로 무인도에 고립된 남한 장교 한영범과 북한 포로들은 배를 고칠 수 있는 류순호를 달래기 위해 여신이 지켜보고 있다는 이야기를 만들어요. 거짓말로 시작된 여신님은 병사들에게 점점 진짜 믿음이 되어 가요. 김종구, 정문성, 조형균, 려욱, 전성우, 진선규, 이지숙, 손미영 등이 출연했어요. 연우무대 제작으로 2014년 4월 26일부터 7월 27일까지 두산아트센터 연강홀에서 세 번째 시즌이 공연됐어요.",
+   "poster": "assets/poster-goddess-is-watching-2014.jpg",
+   "price": 0,
+   "producer": "연우무대",
+   "runtime": "110분",
+   "subGenre": [],
+   "subtitle": "The Goddess Is Watching",
+   "title": "여신님이 보고 계셔",
+   "type": "뮤지컬",
+   "venue": "두산아트센터 연강홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "민우혁"
+   ],
+   "date": "2014.01.14 ~ 2014.06.29",
+   "desc": "첫사랑 김종욱을 잊지 못하는 여자가 첫사랑 찾기 주식회사를 찾아가며 벌어지는 로맨틱 코미디 뮤지컬이에요. 장유정 작·연출, 김혜성 작곡의 대표 창작 뮤지컬이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "finding-kim-jongwook-2014",
+   "long": "인도 여행에서 만난 첫사랑 김종욱을 7년 넘게 잊지 못하는 여자는 고객의 첫사랑을 찾아 주는 남자와 함께 김종욱 찾기에 나서요. 세 명의 배우가 무대를 채우고 멀티맨이 스무 개가 넘는 역할을 오가며 웃음을 만들어요. 2014년 시즌에는 민우혁이 그 남자·김종욱 역으로 출연한 것이 확인돼요. 2014년 1월 14일부터 6월 29일까지 대학로 컬처스페이스 엔유에서 공연됐어요.",
+   "poster": "assets/poster-finding-kim-jongwook-2014.jpg",
+   "price": 0,
+   "producer": "CJ E&M",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "Finding Mr. Destiny",
+   "title": "김종욱 찾기",
+   "type": "뮤지컬",
+   "venue": "대학로 컬처스페이스 엔유",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "정가희",
+    "김주호",
+    "정동근"
+   ],
+   "date": "2014.05.03 ~ 2015.03.29",
+   "desc": "송창식의 노래 담배가게 아가씨를 모티브로 만든 대학로 소극장 창작 뮤지컬이에요. 담배가게를 운영하는 유나와 그를 짝사랑하는 현우의 사랑 이야기를 그렸어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "dambae-gage-agassi-2014",
+   "long": "아버지와 함께 달동네로 이사 온 유나는 작은 담배가판대를 운영해요. 평생 연애 한 번 못한 현우를 비롯해 동네 남자들이 모두 유나에게 반하면서 소동이 벌어져요. 정가희가 유나 역, 김주호가 유나 아버지 역, 정동근이 영민 역으로 출연한 것이 확인돼요. 극단 담씨 제작으로 2014년 5월 3일부터 대학로 소리아트홀 3관에서 오픈런으로 공연됐어요.",
+   "poster": "assets/poster-dambae-gage-agassi-2014.jpg",
+   "price": 0,
+   "producer": "극단 담씨",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "담배가게 아가씨",
+   "type": "뮤지컬",
+   "venue": "대학로 소리아트홀 3관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "유준상",
+    "이건명",
+    "최재웅",
+    "강태을",
+    "김승대",
+    "오종혁",
+    "지창욱",
+    "규현",
+    "김지현",
+    "신다은",
+    "서현철",
+    "이정열",
+    "최지호",
+    "김산호",
+    "박정표",
+    "정순원",
+    "김소진",
+    "이진희",
+    "송상은",
+    "이다연"
+   ],
+   "date": "2014.10.21 ~ 2015.01.18",
+   "desc": "고 김광석의 노래들로 만든 주크박스 창작 뮤지컬이에요. 청와대 경호실을 배경으로 1992년과 2012년, 두 시대의 사건이 교차해요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "the-days-2014",
+   "long": "한중 수교 20주년 행사 당일 벌어진 사건을 쫓던 경호관 정학은 20년 전 사라진 동료 무영과 한 여자를 둘러싼 진실과 마주해요. 김광석의 명곡들이 장유정 작·연출의 이야기에 새롭게 편곡돼 실렸어요. 유준상, 이건명, 최재웅, 강태을, 김승대, 오종혁, 지창욱, 규현, 김지현, 신다은 등이 출연했어요. 인사이트엔터테인먼트 제작으로 2014년 10월 21일부터 2015년 1월 18일까지 대학로 뮤지컬센터 대극장에서 공연됐어요.",
+   "poster": "assets/poster-the-days-2014.jpg",
+   "price": 0,
+   "producer": "인사이트엔터테인먼트",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "The Days",
+   "title": "그날들",
+   "type": "뮤지컬",
+   "venue": "대학로 뮤지컬센터 대극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "임현수",
+    "김태훈",
+    "임도규",
+    "민우혁",
+    "윤석현",
+    "강민수",
+    "나인우",
+    "세영",
+    "최원명",
+    "육현욱",
+    "김민건",
+    "백기범",
+    "이후림",
+    "리키",
+    "록현",
+    "양미경",
+    "이명화",
+    "허은미",
+    "김정현"
+   ],
+   "date": "2014.11.21 ~ 2015.01.01",
+   "desc": "야채가게를 운영하는 젊은 총각들의 꿈과 열정을 담은 창작 뮤지컬이에요. 실제 총각네 야채가게 창업자 이영석의 이야기를 바탕으로 만들었어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "chonggakne-yachaegage-2014",
+   "long": "광고회사를 그만둔 이태성은 트럭 한 대로 시작해 총각네 야채가게를 열고, 민석, 지환, 윤민, 철진과 함께 가게를 키워 가요. 대기업의 유혹과 각자의 사연 속에서 총각들은 자기만의 꿈이 아닌 모두의 꿈을 이루려 해요. 임현수, 김태훈, 민우혁, 나인우, 리키, 록현 등이 출연했어요. 2014년 11월 21일부터 2015년 1월 1일까지 KT&G 상상마당 대치아트홀에서 공연됐어요.",
+   "poster": "assets/poster-chonggakne-yachaegage-2014.jpg",
+   "price": 0,
+   "producer": "라이브",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "총각네 야채가게",
+   "type": "뮤지컬",
+   "venue": "KT&G 상상마당 대치아트홀",
+   "year": 2014
+  },
+  {
+   "cast": [],
+   "date": "2010.04.06 ~ 오픈런 (2014년 공연)",
+   "desc": "서울 옥탑방에 동시에 이사 온 정은과 경민이 룸메이트로 지내며 사랑에 빠지는 로맨틱 코미디 연극이에요. 2010년 초연 이후 대학로 오픈런 대표작으로 오래 공연됐어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "만 13세 이상",
+   "id": "rooftop-cat-2014",
+   "long": "작가의 꿈을 안고 서울로 상경한 정은과 정체를 알 수 없는 서울 남자 경민이 같은 옥탑방에 살게 되면서 이야기가 시작돼요. 두 마리 고양이 겨양이와 뭉치가 멀티 역할로 등장해 웃음을 더해요. 김유리의 동명 인터넷 소설과 드라마를 원작으로 2010년 4월 6일 대학로 틴틴홀에서 처음 공연됐어요. 2014년에도 같은 극장에서 오픈런으로 공연되며 그해 대학로 연극 관객 수 1위를 차지한 것으로 보도됐어요.",
+   "poster": "assets/poster-rooftop-cat-2014.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "Cat on the Rooftop",
+   "title": "옥탑방 고양이",
+   "type": "연극",
+   "venue": "대학로 틴틴홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "공찬호",
+    "김연철",
+    "박중근",
+    "김현정",
+    "노은경",
+    "문정희",
+    "배영해",
+    "이미래",
+    "유수인"
+   ],
+   "date": "2013.11.15 ~ 2014.02.28",
+   "desc": "두 아내와 이중생활을 하는 택시기사 존 스미스의 거짓말이 꼬리에 꼬리를 무는 코미디 연극이에요. 레이 쿠니의 대표 희곡으로 국내에서는 1998년 초연 이후 장기 공연됐어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "liar-2014",
+   "long": "택시기사 존 스미스는 메리와 바바라, 두 아내를 두고 철저한 이중생활을 해요. 우연한 사건으로 이중생활이 발각될 위기에 처하자 거짓말에 거짓말을 더하며 소동이 커져요. 2014년 공연에서는 공찬호, 김연철, 박중근이 존 스미스 역에, 김현정, 노은경, 문정희, 배영해, 이미래, 유수인 등이 메리와 바바라 역에 캐스팅된 것으로 확인돼요. 파파프로덕션 제작으로 대학로에서 오픈런 장기 공연 중이었고, 2013년 11월 15일부터 2014년 2월 28일까지 대학로극장 공연이 확인돼요.",
+   "poster": "assets/poster-liar-2014.jpg",
+   "price": 0,
+   "producer": "파파프로덕션",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Run for Your Wife",
+   "title": "라이어",
+   "type": "연극",
+   "venue": "대학로극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "양은진",
+    "이정환"
+   ],
+   "date": "2012.06 ~ 오픈런 (2014년 공연)",
+   "desc": "작업 고수인 두 남녀의 밀당 승부를 그린 로맨틱 코미디 연극이에요. 동명의 영화를 무대화한 작품으로 2012년 오픈 이후 대학로 대표 로맨틱 코미디로 자리 잡았어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "dating-manual-2014",
+   "long": "자체발광 작업남 서민준과 도도한 작업녀 한지원, 연애에 자신만만한 두 선수가 만나 서로의 마음을 떠봐요. 연애 고수의 눈으로 바라보는 이성의 심리를 코믹하면서도 현실감 있게 그렸어요. 2014년 공연에서는 양은진과 이정환이 출연 중인 것으로 확인돼요. 네오프러덕션 제작으로 서울 대학로 올래홀에서 오픈런으로 공연됐어요.",
+   "poster": "assets/poster-dating-manual-2014.jpg",
+   "price": 0,
+   "producer": "네오프러덕션",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "작업의 정석",
+   "type": "연극",
+   "venue": "대학로 올래홀",
+   "year": 2014
+  },
+  {
+   "cast": [],
+   "date": "2013.07 ~ 2014.03",
+   "desc": "서울 변두리 동네에서 살아가는 서민과 이주노동자의 삶을 그린 창작 뮤지컬이에요. 2005년 초연 이후 대학로 스테디셀러로 꾸준히 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "ppallae-2014",
+   "long": "서점 직원 나영과 몽골에서 온 솔롱고를 중심으로 옥탑방과 반지하방에 사는 이웃들의 이야기가 펼쳐져요. 주인할매와 희정엄마 등 동네 사람들이 서로의 삶을 보듬으며 희망을 노래해요. 추민주 작·연출, 민찬홍 작곡의 창작 뮤지컬로 씨에이치수박이 제작했어요. 학전그린 소극장 철거 이후 2013년 7월부터 아트원씨어터 2관을 거쳐 2014년 3월까지 아트센터K 네모극장에서 공연됐어요.",
+   "poster": "assets/poster-ppallae-2014.jpg",
+   "price": 0,
+   "producer": "씨에이치수박",
+   "runtime": "110분",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "빨래",
+   "type": "뮤지컬",
+   "venue": "아트센터K 네모극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "엄기준",
+    "에녹",
+    "키",
+    "박형식",
+    "장현승",
+    "가희",
+    "오소연",
+    "서영주",
+    "김범래",
+    "박성환",
+    "손준호"
+   ],
+   "date": "2014.04.15 ~ 2014.06.29",
+   "desc": "미국 대공황 당시 실존했던 남녀 2인조 강도 보니와 클라이드의 사랑과 범죄를 그린 뮤지컬이에요. 프랭크 와일드혼이 작곡을 맡았어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "bonnie-and-clyde-2014",
+   "long": "웨이트리스 보니와 악명 높은 영웅이 되고 싶은 클라이드는 서로에게 빠져들며 강도 행각을 이어 가요. 1930년대 미국의 분위기를 카ントリー와 블루스, 재즈 음악으로 재현했어요. 엄기준, 에녹, 키, 박형식, 장현승이 클라이드 역에, 가희와 오소연이 보니 역에 캐스팅됐어요. 2013년 초연에 이어 2014년 4월 15일부터 6월 29일까지 BBC아트센터 BBC홀에서 공연됐어요.",
+   "poster": "assets/poster-bonnie-and-clyde-2014.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Bonnie & Clyde",
+   "title": "보니 앤 클라이드",
+   "type": "뮤지컬",
+   "venue": "BBC아트센터 BBC홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "옥주현",
+    "김소현",
+    "윤공주",
+    "차지연",
+    "윤형렬",
+    "카이",
+    "전동석",
+    "민영기",
+    "김준현"
+   ],
+   "date": "2014.11.01 ~ 2015.02.01",
+   "desc": "프랑스 왕비 마리 앙투아네트와 하류계급 여인 마그리드 아르노의 엇갈린 운명을 그린 뮤지컬이에요. 미하엘 쿤체와 실베스터 르베이의 작품으로 2014년 국내 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "marie-antoinette-2014",
+   "long": "호화로운 궁중 생활을 누리는 왕비 마리 앙투아네트와 가난 속에서 혁명의 선두에 서는 마그리드 아르노의 삶이 교차해요. 엔도 슈사쿠의 소설을 원안으로 한국 공연을 위해 대본과 넘버가 새롭게 다듬어졌어요. 옥주현과 김소현이 마리 앙투아네트 역에, 윤공주와 차지연이 마그리드 아르노 역에 캐스팅됐어요. EMK뮤지컬컴퍼니 제작으로 2014년 11월 1일부터 2015년 2월 1일까지 샤롯데씨어터에서 국내 초연됐어요.",
+   "poster": "assets/poster-marie-antoinette-2014.jpg",
+   "price": 0,
+   "producer": "EMK뮤지컬컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Marie Antoinette",
+   "title": "마리 앙투아네트",
+   "type": "뮤지컬",
+   "venue": "샤롯데씨어터",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "유준상",
+    "류정한",
+    "이건명",
+    "박은태",
+    "한지상",
+    "리사",
+    "안시하",
+    "서지영",
+    "안유진",
+    "이희정",
+    "김대종",
+    "신재희"
+   ],
+   "date": "2014.03.18 ~ 2014.05.18",
+   "desc": "생명을 창조하려 한 빅터 프랑켄슈타인과 그가 만든 괴물의 비극을 그린 창작 뮤지컬이에요. 메리 셸리의 동명 소설을 원작으로 2014년 충무아트홀에서 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "frankenstein-2014",
+   "long": "빅터 프랑켄슈타인은 죽은 생명을 되살리는 연구에 몰두하고, 친구 앙리 뒤프레의 희생으로 괴물을 탄생시켜요. 괴물은 자신을 만든 빅터에게 복수하며 두 사람의 운명이 비극으로 치달아요. 왕용범 극본·연출, 이성준 작곡의 창작 뮤지컬로 충무아트홀 개관 10주년 기념작으로 제작됐어요. 유준상, 류정한, 이건명이 빅터 역에, 박은태와 한지상이 앙리·괴물 역에 캐스팅됐고 주연 배우들이 1인 2역을 맡았어요. 2014년 3월 11일 프리뷰를 시작해 5월 18일까지 충무아트홀 대극장에서 초연됐어요.",
+   "poster": "assets/poster-frankenstein-2014.jpg",
+   "price": 0,
+   "producer": "충무아트홀",
+   "runtime": "180분",
+   "subGenre": [],
+   "subtitle": "Frankenstein",
+   "title": "프랑켄슈타인",
+   "type": "뮤지컬",
+   "venue": "충무아트홀 대극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "류정한",
+    "김준수",
+    "박은석",
+    "조정은",
+    "정선아",
+    "양준모",
+    "카이",
+    "조성윤",
+    "이지혜",
+    "문태유"
+   ],
+   "date": "2014.07.17 ~ 2014.09.05",
+   "desc": "400년을 살아온 뱀파이어 드라큘라와 옛 연인의 환생인 미나의 운명적인 사랑을 그린 뮤지컬이에요. 프랭크 와일드혼의 음악으로 2014년 국내 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "dracula-2014",
+   "long": "드라큘라는 400년 전 잃은 연인 엘리자벳의 환생인 미나를 만나 사랑을 고백하고, 미나는 약혼자 조나단과 드라큘라 사이에서 흔들려요. 브램 스토커의 동명 소설을 원작으로 프랭크 와일드혼이 작곡하고 데이비드 스완이 연출했어요. 류정한, 김준수, 박은석이 드라큘라 역에, 조정은과 정선아가 미나 역에 캐스팅됐어요. 신춘수 프로듀서의 오디뮤지컬컴퍼니 제작으로 2014년 7월 17일부터 9월 5일까지 예술의전당 오페라극장에서 국내 초연됐어요.",
+   "poster": "assets/poster-dracula-2014.jpg",
+   "price": 0,
+   "producer": "오디뮤지컬컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Dracula",
+   "title": "드라큘라",
+   "type": "뮤지컬",
+   "venue": "예술의전당 오페라극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "승의열"
+   ],
+   "date": "2014.12.16 ~ 오픈런",
+   "desc": "30년째 한자리를 지킨 세탁소 주인 강태국과 동네 이웃들의 이야기를 그린 연극이에요. 2003년 초연작의 두 번째 이야기로 2014년 대학로에서 오픈런을 시작했어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "oasis-laundry-2-2014",
+   "long": "재개발과 경기 침체로 힘들어진 오아시스세탁소 식구들의 이야기가 펼쳐져요. 옷 수선을 하던 아내는 빌딩 청소에 나서고 딸아이는 공부방이 없어 독서실로 향하는 가운데, 세탁을 맡긴 옷 속 지갑이 사라졌다는 손님이 찾아와요. 양심과 돈 사이에서 갈등하는 가장 강태국 역에 승의열이 출연했어요. 전작은 2003년 초연 후 2011년까지 4,396회 공연에 33만 관객을 동원했어요. 2014년 12월 16일부터 대학로 미마지아트센터 풀빛극장에서 오픈런으로 공연됐어요.",
+   "poster": "assets/poster-oasis-laundry-2-2014.jpg",
+   "price": 30000,
+   "producer": "쇼앤라이프",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "오아시스세탁소습격사건 2",
+   "type": "연극",
+   "venue": "대학로 미마지아트센터 풀빛극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "김무열",
+    "지현우",
+    "윤소호",
+    "오만석",
+    "강홍석",
+    "정선아",
+    "최유하",
+    "고창석",
+    "심재현",
+    "이예은"
+   ],
+   "date": "2014.12.02 ~ 2015.02.22",
+   "desc": "망해 가는 구두공장을 물려받은 찰리가 드래그 퀸 롤라와 함께 킹키부츠를 만들며 공장을 살리는 뮤지컬이에요. 신디 로퍼의 음악으로 2014년 국내 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "kinky-boots-2014",
+   "long": "아버지의 갑작스러운 죽음으로 구두공장 사장이 된 찰리는 공장을 살리기 위해 드래그 퀸 롤라를 디자이너로 영입해요. 두 사람은 서로의 다름을 이해하며 새로운 부츠를 만들어 가요. 신디 로퍼가 작곡하고 제리 미첼이 연출·안무를 맡았으며, 브로드웨이 공연에 공동 프로듀서로 투자한 CJ E&M이 국내 공연을 제작했어요. 김무열, 지현우, 윤소호가 찰리 역에, 오만석과 강홍석이 롤라 역에 캐스팅됐어요. 비영어권 최초 라이선스 공연으로 2014년 12월 2일부터 2015년 2월 22일까지 충무아트홀 대극장에서 공연됐어요.",
+   "poster": "assets/poster-kinky-boots-2014.jpg",
+   "price": 0,
+   "producer": "CJ E&M",
+   "runtime": "150분",
+   "subGenre": [],
+   "subtitle": "Kinky Boots",
+   "title": "킹키부츠",
+   "type": "뮤지컬",
+   "venue": "충무아트홀 대극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "임태경",
+    "박은태",
+    "박효신",
+    "김소향",
+    "임정희",
+    "정재은",
+    "민영기",
+    "차지연",
+    "배해선",
+    "임강희"
+   ],
+   "date": "2014.06.11 ~ 2014.08.03",
+   "desc": "천재 작곡가 볼프강 모차르트의 자유와 좌절을 그린 뮤지컬이에요. 2014년 공연은 의상과 무대, 넘버를 대폭 바꾼 All New 버전으로 올랐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "mozart-2014",
+   "long": "잘츠부르크의 천재 모차르트는 아버지와 대주교의 억압에서 벗어나 자유로운 음악을 꿈꾸지만 빈에서의 삶은 순탄하지 않아요. 미하엘 쿤체와 실베스터 르베이의 작품으로 EMK뮤지컬컴퍼니가 제작했어요. 2014년 공연은 아드리안 오스몬드가 새로 연출을 맡아 의상과 무대, 넘버를 대폭 다듬은 All New 버전으로 선보였어요. 임태경, 박은태, 박효신이 모차르트 역에 트리플 캐스팅됐어요. 2014년 6월 11일부터 8월 3일까지 세종문화회관 대극장에서 공연됐어요.",
+   "poster": "assets/poster-mozart-2014.jpg",
+   "price": 0,
+   "producer": "EMK뮤지컬컴퍼니",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "Mozart!",
+   "title": "모차르트!",
+   "type": "뮤지컬",
+   "venue": "세종문화회관 대극장",
+   "year": 2014
+  },
+  {
+   "cast": [],
+   "date": "2014 ~ 오픈런 (2014년 공연)",
+   "desc": "죽은 자의 소원을 들어주는 흥신소의 두 번째 이야기로, 1탄의 흥행에 힘입어 제작된 대학로 코미디 연극이에요. 2탄에서는 산 자의 소소한 일상이 중심이 돼요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "suspicious-agency-2-2014",
+   "long": "수상한 흥신소는 영혼이 보이는 주인공이 죽은 자의 마지막 소원을 들어주는 대학로 대표 코미디 연극이에요. 2탄은 1탄과 달리 죽은 자가 아닌 산 자가 중심이 되며, 주인공 지연의 버킷리스트처럼 소소한 일상의 소원을 다뤄요. 관객 참여 요소와 멀티맨·멀티걸의 변신이 웃음을 더해요. 대학로 익스트림씨어터 2관에서 오픈런으로 공연됐어요.",
+   "poster": "assets/poster-suspicious-agency-2-2014.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "",
+   "title": "수상한 흥신소 2탄",
+   "type": "연극",
+   "venue": "대학로 익스트림씨어터 2관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "임혜영",
+    "오소연",
+    "민영기",
+    "엄기준",
+    "오만석",
+    "옥주현",
+    "신영숙",
+    "리사",
+    "조휘",
+    "박인배",
+    "김희원",
+    "최나래",
+    "이정화"
+   ],
+   "date": "2014.09.06 ~ 2014.11.09",
+   "desc": "죽은 전처 레베카의 그림자가 드리운 맨덜리 저택에서 새 신부와 댄버스 부인이 맞서는 스릴러 뮤지컬이에요. 2014년 블루스퀘어 삼성전자홀에서 재연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "rebecca-2014",
+   "long": "몬테카를로에서 막심 드 윈터와 결혼한 '나'는 맨덜리 저택에 도착해 죽은 전처 레베카를 숭배하는 집사 댄버스 부인과 마주해요. 저택 곳곳에 남은 레베카의 흔적은 새 신부를 위축시키고, 막심의 비밀은 서서히 드러나요. 대프니 듀모리에의 소설을 원작으로 미하엘 쿤체가 대본과 가사를, 실베스터 르베이가 음악을 맡았어요. 임혜영과 오소연이 '나' 역에, 민영기·엄기준·오만석이 막심 역에, 옥주현·신영숙·리사가 댄버스 부인 역에 캐스팅됐어요. EMK뮤지컬컴퍼니 제작으로 2014년 9월 6일부터 11월 9일까지 블루스퀘어 삼성전자홀에서 재연됐어요.",
+   "poster": "assets/poster-rebecca-2014.jpg",
+   "price": 0,
+   "producer": "EMK뮤지컬컴퍼니",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "Rebecca",
+   "title": "레베카",
+   "type": "뮤지컬",
+   "venue": "블루스퀘어 삼성전자홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "류정한",
+    "조승우",
+    "박은태",
+    "조성윤",
+    "소냐",
+    "리사",
+    "린아",
+    "조정은",
+    "이지혜",
+    "김봉환",
+    "이희정"
+   ],
+   "date": "2014.11.21 ~ 2015.04.05",
+   "desc": "인간의 선과 악을 분리하려 한 지킬 박사와 그가 만들어 낸 하이드의 비극을 그린 뮤지컬이에요. 한국 초연 10주년 기념공연으로 2014년 블루스퀘어에서 개막했어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "jekyll-and-hyde-2014",
+   "long": "의사 헨리 지킬은 인간의 선과 악을 분리하는 실험을 스스로에게 감행하고, 악의 인격 에드워드 하이드가 밤마다 런던을 공포에 빠뜨려요. 지킬의 약혼녀 엠마와 클럽 가수 루시는 두 인격 사이에서 운명을 함께해요. 로버트 루이스 스티븐슨의 소설을 원작으로 프랭크 와일드혼이 작곡했어요. 류정한·조승우·박은태·조성윤이 지킬/하이드 역에, 소냐·리사·린아가 루시 역에, 조정은과 이지혜가 엠마 역에 캐스팅됐어요. 오디뮤지컬컴퍼니 제작의 한국 초연 10주년 기념공연으로 2014년 11월 21일부터 2015년 4월 5일까지 블루스퀘어 삼성전자홀에서 공연됐어요.",
+   "poster": "assets/poster-jekyll-and-hyde-2014.jpg",
+   "price": 0,
+   "producer": "오디뮤지컬컴퍼니",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "Jekyll & Hyde",
+   "title": "지킬앤하이드",
+   "type": "뮤지컬",
+   "venue": "블루스퀘어 삼성전자홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "송용진",
+    "박건형",
+    "김다현",
+    "최재웅",
+    "조승우",
+    "손승원",
+    "김동완",
+    "이영미",
+    "서문탁",
+    "전혜선",
+    "최우리"
+   ],
+   "date": "2014.05.13 ~ 2014.10.19",
+   "desc": "동독 출신 록 가수 헤드윅이 밴드 앵그리 인치와 함께 자신의 삶을 노래로 들려주는 록 뮤지컬이에요. 한국 초연 10주년을 맞아 2014년 백암아트홀에서 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "hedwig-2014",
+   "long": "헤드윅은 토미의 투어 공연장 옆에서 작은 공연을 열며 동독에서의 어린 시절부터 미국으로 건너온 뒤의 삶을 독백과 노래로 풀어내요. 남편 이츠학과 밴드 앵그리 인치가 그 곁을 지켜요. 존 카메론 미첼이 대본을, 스티븐 트래스크가 음악과 가사를 맡은 록 뮤지컬이에요. 송용진·박건형·김다현·최재웅·조승우·손승원·김동완이 헤드윅 역에, 이영미·서문탁·전혜선·최우리가 이츠학 역에 캐스팅됐어요. 쇼노트 제작으로 2014년 5월 13일부터 10월 19일까지 백암아트홀에서 한국 초연 10주년 공연으로 올랐어요.",
+   "poster": "assets/poster-hedwig-2014.jpg",
+   "price": 0,
+   "producer": "쇼노트",
+   "runtime": "135분",
+   "subGenre": [],
+   "subtitle": "Hedwig and the Angry Inch",
+   "title": "헤드윅",
+   "type": "뮤지컬",
+   "venue": "백암아트홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "장은아"
+   ],
+   "date": "2014.05.03 ~ 2014.06.29",
+   "desc": "옛 연인 탐과 남편 마이클 사이에서 흔들리는 세라의 치정극을 노래로만 이끌어 가는 성스루 뮤지컬이에요. 2014년 대학로 DCF대명문화공장 1관에서 초연 앵콜 공연이 열렸어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "murder-ballad-2014",
+   "long": "세라는 뜨겁게 사랑했던 탐과 헤어진 뒤 다정한 마이클과 결혼하지만, 반복되는 가정생활에 지쳐 옛 연인 탐의 바를 다시 찾아가요. 탐의 집착과 세라의 후회가 깊어지며 이야기는 비극으로 치달아요. 줄리아 조던이 극본과 가사를, 줄리아나 내시가 작곡을 맡았고 네 명의 주인공이 대사 없이 노래로만 극을 이끌어요. 바 형식의 객석에서 배우들이 관객 사이를 오가며 연기하는 무대예요. 아시아브릿지컨텐츠와 쇼플레이 제작으로 2014년 5월 3일부터 6월 29일까지 대학로 DCF대명문화공장 1관 비발디파크홀에서 초연 앵콜 공연이 열렸어요.",
+   "poster": "assets/poster-murder-ballad-2014.jpg",
+   "price": 0,
+   "producer": "아시아브릿지컨텐츠·쇼플레이",
+   "runtime": "90분",
+   "subGenre": [],
+   "subtitle": "Murder Ballad",
+   "title": "머더발라드",
+   "type": "뮤지컬",
+   "venue": "대학로 DCF대명문화공장 1관 비발디파크홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이자람",
+    "차지연",
+    "장은아",
+    "마이클리",
+    "송용진",
+    "지오",
+    "서범석",
+    "양준모",
+    "김윤지"
+   ],
+   "date": "2014.03.20 ~ 2014.05.11",
+   "desc": "소리꾼 가족의 한과 소리 찾기를 판소리와 현대 음악으로 엮은 창작 뮤지컬이에요. 2014년 유니버설아트센터에서 세 번째 시즌으로 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "seopyeonje-2014",
+   "long": "아버지 유봉은 딸 송화와 의붓아들 동호를 데리고 소리꾼으로 유랑하지만, 동호는 록 음악을 찾아 떠나고 송화는 아버지의 소리를 이어 가요. 세월이 흘러 록 가수가 된 동호는 자취를 감춘 누이 송화를 찾아 나서요. 이청준의 동명 소설을 원작으로 조광화가 각색하고 이지나가 연출했으며 윤일상이 작곡했어요. 이자람·차지연·장은아가 송화 역에, 마이클리·송용진·지오가 동호 역에, 서범석과 양준모가 유봉 역에 캐스팅됐어요. 오넬컴퍼니 제작으로 2014년 3월 20일부터 5월 11일까지 유니버설아트센터에서 공연됐어요.",
+   "poster": "assets/poster-seopyeonje-2014.jpg",
+   "price": 0,
+   "producer": "오넬컴퍼니",
+   "runtime": "155분",
+   "subGenre": [],
+   "subtitle": "Seopyeonje",
+   "title": "서편제",
+   "type": "뮤지컬",
+   "venue": "유니버설아트센터",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "고은성",
+    "양희인",
+    "손승현",
+    "공민섭",
+    "문지수",
+    "최서연",
+    "김금나",
+    "손지애"
+   ],
+   "date": "2014.04.22 ~ 2014.10.19",
+   "desc": "1950년대 미국 고등학교를 배경으로 대니와 샌디, 친구들의 청춘을 로큰롤로 그린 뮤지컬이에요. 2014년 대학로 유니플렉스 1관에서 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "grease-2014",
+   "long": "여름방학에 바닷가에서 만나 사랑에 빠진 대니와 샌디는 샌디가 대니의 라이델 고등학교로 전학 오면서 뜻밖에 재회해요. 학교에서는 허세를 부리는 대니의 태도에 샌디가 상처받지만, 두 사람은 서로를 위해 변화를 선택해요. 짐 제이콥스와 워렌 케이시가 만든 작품으로 'Summer Nights' 같은 넘버가 유명해요. 고은성과 양희인이 대니 역에, 최서연과 김금나가 샌디 역에 캐스팅됐어요. 오디뮤지컬컴퍼니 제작으로 2014년 4월 22일부터 10월 19일까지 대학로 유니플렉스 1관에서 공연됐어요.",
+   "poster": "assets/poster-grease-2014.jpg",
+   "price": 0,
+   "producer": "오디뮤지컬컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Grease",
+   "title": "그리스",
+   "type": "뮤지컬",
+   "venue": "대학로 유니플렉스 1관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "정성화",
+    "조승우",
+    "김선영",
+    "이영미",
+    "정상훈",
+    "이훈진",
+    "서영주"
+   ],
+   "date": "2013.11.19 ~ 2014.02.09",
+   "desc": "종교재판을 앞둔 세르반테스가 감옥에서 죄수들과 함께 돈키호테의 모험을 연기하는 뮤지컬이에요. 2013년 말 충무아트홀에서 개막해 2014년 2월까지 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "man-of-la-mancha-2014",
+   "long": "신성모독죄로 지하 감옥에 갇힌 세르반테스는 죄수들의 재판을 피하기 위해 자신이 쓴 이야기를 극으로 펼쳐 보여요. 극 속에서 그는 스스로를 기사 돈키호테라 믿는 노인 알론조가 되어 시종 산초와 함께 여관 여종업원 알돈자를 둘시네아라 부르며 모험을 이어 가요. 세르반테스의 소설을 바탕으로 데일 워서먼이 극본을, 미치 리가 음악을, 조 대리언이 가사를 맡았어요. 정성화와 조승우가 세르반테스/돈키호테 역에, 김선영과 이영미가 알돈자 역에, 정상훈과 이훈진이 산초 역에 캐스팅됐어요. 2013년 11월 19일부터 2014년 2월 9일까지 충무아트홀 대극장에서 공연됐어요.",
+   "poster": "assets/poster-man-of-la-mancha-2014.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "Man of La Mancha",
+   "title": "맨 오브 라만차",
+   "type": "뮤지컬",
+   "venue": "충무아트홀 대극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "옥주현",
+    "박혜나",
+    "김선영",
+    "정선아",
+    "김보경",
+    "김소현",
+    "이지훈",
+    "조상웅",
+    "남경주",
+    "이상준",
+    "김영주"
+   ],
+   "date": "2013.11.22 ~ 2014.10.05",
+   "desc": "오즈의 두 마녀 엘파바와 글린다의 우정과 엇갈린 운명을 그린 뮤지컬이에요. 한국어 초연이 샤롯데씨어터에서 2014년 10월까지 이어졌어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "wicked-2014",
+   "long": "초록 피부를 타고난 엘파바는 마법 학교에서 인기 많은 글린다와 룸메이트가 되어 우정을 쌓지만, 오즈의 마법사의 실체를 알게 되며 두 사람의 길은 갈라져요. 그레고리 매과이어의 소설을 바탕으로 위니 홀츠먼이 극본을, 스티븐 슈워츠가 음악과 가사를 맡았어요. 옥주현·박혜나·김선영이 엘파바 역에, 정선아·김보경·김소현이 글린다 역에, 이지훈과 조상웅이 피에로 역에 캐스팅됐어요. 설앤컴퍼니 제작의 한국어 초연으로 2013년 11월 22일부터 2014년 10월 5일까지 샤롯데씨어터에서 공연됐어요.",
+   "poster": "assets/poster-wicked-2014.jpg",
+   "price": 0,
+   "producer": "설앤컴퍼니",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "Wicked",
+   "title": "위키드",
+   "type": "뮤지컬",
+   "venue": "샤롯데씨어터",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "JK김동욱",
+    "김승대",
+    "강태을",
+    "이해리",
+    "오진영",
+    "김도형",
+    "이희정",
+    "황만익",
+    "박송권",
+    "김영철",
+    "나성호",
+    "이하나",
+    "이수빈"
+   ],
+   "date": "2014.01.07 ~ 2014.02.16",
+   "desc": "안중근 의사의 마지막 1년과 하얼빈 의거를 그린 창작 뮤지컬이에요. 2014년 초 예술의전당 오페라극장에서 네 번째 시즌이 열렸어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "hero-2014",
+   "long": "안중근은 단지동맹을 맺은 동지들과 함께 이토 히로부미를 처단할 계획을 세우고, 명성황후의 마지막 궁녀 설희는 게이샤로 위장해 독립군을 도와요. 의거 뒤 체포된 안중근은 법정과 감옥에서도 뜻을 굽히지 않아요. 한아름이 극본을, 오상준이 음악을 맡고 윤호진이 연출한 창작 뮤지컬이에요. JK김동욱·김승대·강태을이 안중근 역에, 이해리와 오진영이 설희 역에, 김도형과 이희정이 이토 히로부미 역에 캐스팅됐어요. 2014년 1월 7일부터 2월 16일까지 예술의전당 오페라극장에서 공연됐어요.",
+   "poster": "assets/poster-hero-2014.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Hero",
+   "title": "영웅",
+   "type": "뮤지컬",
+   "venue": "예술의전당 오페라극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "사라 포이저",
+    "빅토리아 세라",
+    "바트 에드워즈",
+    "리처드 스탠딩"
+   ],
+   "date": "2013.11.26 ~ 2014.03.23",
+   "desc": "아바의 히트곡으로 엮은 주크박스 뮤지컬의 영국 오리지널 팀 첫 내한공연이에요. 한국 공연 10주년을 맞아 블루스퀘어에서 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "mamma-mia-2014",
+   "long": "그리스 섬에서 결혼을 앞둔 소피는 아버지가 누구인지 알고 싶어 어머니 도나의 옛 연인 세 사람을 결혼식에 몰래 초대해요. 도나와 친구들, 세 남자가 한자리에 모이며 오해와 추억이 뒤섞여요. 캐서린 존슨이 극본을 맡고 아바의 노래 22곡으로 구성한 주크박스 뮤지컬이에요. 사라 포이저가 도나 역에, 빅토리아 세라가 소피 역에, 바트 에드워즈가 스카이 역에, 리처드 스탠딩이 샘 역에 출연했어요. 신시컴퍼니가 기획한 오리지널 팀 내한공연으로 2013년 11월 26일부터 2014년 3월 23일까지 블루스퀘어 삼성전자홀에서 공연됐어요.",
+   "poster": "assets/poster-mamma-mia-2014.jpg",
+   "price": 0,
+   "producer": "신시컴퍼니",
+   "runtime": "150분",
+   "subGenre": [],
+   "subtitle": "Mamma Mia!",
+   "title": "맘마미아!",
+   "type": "뮤지컬",
+   "venue": "블루스퀘어 삼성전자홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "박형식",
+    "Jun.K",
+    "성민",
+    "엄기준",
+    "Key",
+    "박진우",
+    "송승현",
+    "이건명",
+    "신성우",
+    "유준상",
+    "민영기",
+    "김민종",
+    "손준호",
+    "김법래",
+    "조순창",
+    "홍경수",
+    "박성환",
+    "소냐",
+    "서지영",
+    "김아선"
+   ],
+   "date": "2014.03.14 ~ 2014.03.30",
+   "desc": "총사가 되려는 청년 달타냥과 아토스·포르토스·아라미스 삼총사의 모험을 그린 뮤지컬이에요. 2014년 도쿄 공연과 함께 세종문화회관에서 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "three-musketeers-2014",
+   "long": "가스코뉴 출신 청년 달타냥은 왕실 총사가 되기 위해 파리로 향하다 아토스·포르토스·아라미스와 얽히며 우정을 쌓아요. 네 사람은 리슐리외 추기경과 밀라디의 음모에 맞서 왕비의 명예를 지키려 해요. 알렉상드르 뒤마의 소설을 원작으로 한 작품이에요. 박형식·Jun.K·성민·엄기준·Key·박진우·송승현이 달타냥 역에, 이건명·신성우·유준상이 아토스 역에, 민영기·김민종·손준호가 아라미스 역에 캐스팅됐어요. 엠뮤지컬아트 제작으로 도쿄 국제포럼 공연과 함께 2014년 3월 14일부터 30일까지 세종문화회관 대극장에서 공연됐어요.",
+   "poster": "assets/poster-three-musketeers-2014.jpg",
+   "price": 0,
+   "producer": "엠뮤지컬아트",
+   "runtime": "140분",
+   "subGenre": [],
+   "subtitle": "The Three Musketeers",
+   "title": "삼총사",
+   "type": "뮤지컬",
+   "venue": "세종문화회관 대극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "허규",
+    "장승조",
+    "김종구",
+    "정원영"
+   ],
+   "date": "2014.09.17 ~ 2014.12.07",
+   "desc": "신인 작곡가 버드와 작가 더그가 자신들이 쓴 뮤지컬을 제작자에게 선보이는 2인극 뮤지컬이에요. 2014년 대학로 수현재씨어터에서 재연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "gutenberg-2014",
+   "long": "브로드웨이 진출을 꿈꾸는 작곡가 버드와 작가 더그는 활판 인쇄술을 발명한 구텐버그를 주인공으로 쓴 뮤지컬을 제작자들에게 선보여요. 배우를 구할 돈이 없어 두 사람이 모자를 바꿔 쓰며 20여 개 역할을 모두 연기하고, 피아니스트 한 명이 반주를 맡아요. 스콧 브라운과 앤서니 킹이 쓰고 작곡한 작품으로 김동연이 연출했어요. 허규와 장승조가 버드 역에, 김종구와 정원영이 더그 역에 캐스팅됐어요. 2014년 9월 17일부터 12월 7일까지 대학로 수현재씨어터에서 재연됐어요.",
+   "poster": "assets/poster-gutenberg-2014.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "Gutenberg! The Musical!",
+   "title": "구텐버그",
+   "type": "뮤지컬",
+   "venue": "대학로 수현재씨어터",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "최정원",
+    "아이비",
+    "성기윤",
+    "이종혁",
+    "전수경",
+    "김경선",
+    "류창우",
+    "김태우"
+   ],
+   "date": "2014.08.02 ~ 2014.09.28",
+   "desc": "1920년대 시카고, 살인 혐의로 수감된 벨마 켈리와 록시 하트가 명성을 놓고 벌이는 재즈 뮤지컬이에요. 2014년 시즌은 디큐브아트센터에서 최정원과 아이비의 원캐스팅으로 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "chicago-2014",
+   "long": "남편과 여동생을 살해한 벨마 켈리와 불륜 상대를 살해한 코러스 걸 록시 하트는 쿡 카운티 교도소에서 만나 언론의 관심을 놓고 경쟁해요. 변호사 빌리 플린의 화려한 변론과 간수장 마마 모튼의 거래 속에서 두 사람의 재판은 쇼처럼 흘러가요. 존 캔더가 음악을, 프레드 엡이 가사를 맡고 밥 포시와 프레드 엡이 극본을 쓴 작품이에요. 최정원이 벨마 켈리 역에, 아이비가 록시 하트 역에 원캐스팅됐고 성기윤과 이종혁이 빌리 플린 역에, 전수경과 김경선이 마마 모튼 역에 캐스팅됐어요. 신시컴퍼니 제작으로 2014년 8월 2일부터 9월 28일까지 디큐브아트센터에서 공연됐어요.",
+   "poster": "assets/poster-chicago-2014.jpg",
+   "price": 0,
+   "producer": "신시컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Chicago",
+   "title": "시카고",
+   "type": "뮤지컬",
+   "venue": "디큐브아트센터",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "홍광호",
+    "윤형렬",
+    "바다",
+    "윤공주",
+    "문혜원",
+    "마이클 리",
+    "정동하",
+    "전동석",
+    "민영기",
+    "최민철",
+    "김성민",
+    "박은석",
+    "문종원",
+    "조휘",
+    "이정화",
+    "안솔지"
+   ],
+   "date": "2014.02.03 ~ 2014.02.11",
+   "desc": "노트르담 대성당의 종지기 콰지모도와 집시 여인 에스메랄다의 비극적인 사랑을 그린 프랑스 뮤지컬이에요. 2013년 블루스퀘어 공연에 이어 2014년 2월 세종문화회관에서 앙코르 공연이 열렸어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "notre-dame-de-paris-2014",
+   "long": "15세기 파리, 노트르담 대성당의 종지기 콰지모도는 집시 여인 에스메랄다를 사랑하지만 프롤로 신부와 경비대장 페뷔스도 그녀를 탐해요. 음유시인 그랭구아르의 노래를 따라 사랑과 욕망이 비극으로 치달아요. 빅토르 위고의 소설을 바탕으로 리카르도 코치안테가 음악을, 뤽 플라몽동이 작사와 극본을 맡았어요. 홍광호와 윤형렬이 콰지모도 역에, 바다와 윤공주와 문혜원이 에스메랄다 역에, 마이클 리와 정동하와 전동석이 그랭구아르 역에 캐스팅됐어요. 마스트엔터테인먼트 제작으로 2013년 9월 27일부터 11월 17일까지 블루스퀘어 삼성전자홀에서 공연됐고, 2014년 2월 3일부터 11일까지 세종문화회관 대극장에서 앙코르 공연이 이어졌어요.",
+   "poster": "assets/poster-notre-dame-de-paris-2014.jpg",
+   "price": 0,
+   "producer": "마스트엔터테인먼트",
+   "runtime": "150분",
+   "subGenre": [],
+   "subtitle": "Notre Dame de Paris",
+   "title": "노트르담 드 파리",
+   "type": "뮤지컬",
+   "venue": "세종문화회관 대극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "주원",
+    "김준현",
+    "김우형",
+    "아이비",
+    "박지연",
+    "이창희",
+    "최정원"
+   ],
+   "date": "2013.11.24 ~ 2014.06.29",
+   "desc": "살해당한 뒤 영혼이 되어 연인 몰리를 지키려는 샘의 이야기를 그린 뮤지컬이에요. 영화 '사랑과 영혼'을 무대화한 작품의 한국 초연이 디큐브아트센터에서 열렸어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "ghost-2014",
+   "long": "은행원 샘 위트는 강도에게 살해당한 뒤 영혼 상태로 연인 몰리 젠슨 곁에 머물며 자신의 죽음에 얽힌 음모를 알게 돼요. 영매 오다 메 브라운의 도움을 받아 몰리에게 위험을 알리려 애써요. 브루스 조엘 루빈이 극본을, 데이브 스튜어트와 글렌 발라드가 음악을 맡았어요. 주원과 김준현과 김우형이 샘 역에, 아이비와 박지연이 몰리 역에, 이창희가 칼 역에, 최정원이 오다 메 역에 캐스팅됐어요. 신시컴퍼니 제작의 한국 초연으로 2013년 11월 24일부터 2014년 6월 29일까지 디큐브아트센터에서 공연됐어요.",
+   "poster": "assets/poster-ghost-2014.jpg",
+   "price": 0,
+   "producer": "신시컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Ghost",
+   "title": "고스트",
+   "type": "뮤지컬",
+   "venue": "디큐브아트센터",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "남경주",
+    "김영호",
+    "박해미",
+    "홍지민",
+    "전재홍",
+    "이충주",
+    "최우리",
+    "전예지",
+    "임진아"
+   ],
+   "date": "2014.07.08 ~ 2014.08.31",
+   "desc": "브로드웨이 코러스 걸 페기 소여가 주연으로 발탁되는 과정을 그린 쇼 뮤지컬이에요. 2014년 앙코르 공연이 예술의전당 CJ토월극장에서 열렸어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "42nd-street-2014",
+   "long": "대공황기 브로드웨이, 연출가 줄리안 마쉬는 새 뮤지컬 '프리티 레이디'를 준비하며 한물간 스타 도로시 브록을 주인공으로 캐스팅해요. 신인 코러스 걸 페기 소여는 오디션에서 재능을 인정받고, 도로시의 부상 뒤 주인공 자리를 맡게 돼요. 해리 워런의 음악과 알 더빈의 가사, 화려한 탭댄스 군무로 유명한 작품이에요. 남경주와 김영호가 줄리안 마쉬 역에, 박해미와 홍지민이 도로시 브록 역에, 최우리와 전예지가 페기 소여 역에, 전재홍과 이충주가 빌리 로러 역에 캐스팅됐어요. 2014년 7월 8일부터 8월 31일까지 예술의전당 CJ토월극장에서 공연됐어요.",
+   "poster": "assets/poster-42nd-street-2014.jpg",
+   "price": 0,
+   "producer": "CJ E&M",
+   "runtime": "160분",
+   "subGenre": [],
+   "subtitle": "42nd Street",
+   "title": "브로드웨이 42번가",
+   "type": "뮤지컬",
+   "venue": "예술의전당 CJ토월극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "이시형"
+   ],
+   "date": "2014.09.26 ~ 오픈런",
+   "desc": "옛 애인의 결혼식에서 만난 정훈과 시후의 황당한 하룻밤에서 시작되는 로맨틱 코미디 연극이에요. 대학로 바탕골소극장에서 오픈런으로 공연됐어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "dramatic-night-2014",
+   "long": "정훈과 시후는 각자의 옛 애인이 결혼하는 결혼식장에서 마주쳐 다투다가 하룻밤을 함께 보내요. 두 사람은 열 번의 만남을 약속하는 계약 연애를 시작하지만, 만남이 거듭될수록 감정이 흔들려요. 황윤정이 쓰고 이중옥이 연출한 대학로 로맨틱 코미디예요. 이시형이 정훈 역으로 출연했어요. 2014년 9월 26일부터 대학로 바탕골소극장에서 오픈런으로 공연됐어요.",
+   "poster": "assets/poster-dramatic-night-2014.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "80분",
+   "subGenre": [],
+   "subtitle": "A Dramatic Night",
+   "title": "극적인 하룻밤",
+   "type": "연극",
+   "venue": "바탕골소극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "맹상열",
+    "박철민",
+    "박훈"
+   ],
+   "date": "2014.11.21 ~ 2015.03.29",
+   "desc": "대통령 취임 특사로 풀려난 두 늙은 도둑의 마지막 한탕을 그린 시사 풍자 코미디 연극이에요. 2014년 시즌은 대학로 소리아트홀 1관에서 열렸어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "old-thieves-2014",
+   "long": "교도소를 들락거리며 살아온 두 늙은 도둑은 대통령 취임 특사로 풀려난 뒤 노후 대책을 위한 마지막 한탕을 꿈꿔요. 하필 '그분'의 미술관에 잠입한 두 사람은 수사관과 맞닥뜨리며 시대 풍자와 만담이 이어져요. 이상우가 쓰고 연출한 작품으로 1989년 초연 이후 대학로를 대표하는 장수 연극이에요. 맹상열이 더 늘근도둑 역에, 박철민이 덜 늘근도둑 역에, 박훈이 수사관 역에 캐스팅됐어요. 이다엔터테인먼트 제작으로 2014년 11월 21일부터 2015년 3월 29일까지 대학로 소리아트홀 1관에서 공연됐어요.",
+   "poster": "assets/poster-old-thieves-2014.jpg",
+   "price": 0,
+   "producer": "이다엔터테인먼트",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Old Thieves",
+   "title": "늘근도둑 이야기",
+   "type": "연극",
+   "venue": "대학로 소리아트홀 1관",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "옥주현",
+    "김소현",
+    "김준수",
+    "박효신",
+    "전동석",
+    "이지훈",
+    "박은태",
+    "민영기",
+    "이광용",
+    "이정화",
+    "김이삭",
+    "노지훈"
+   ],
+   "date": "2013.07.26 ~ 2013.09.07",
+   "desc": "오스트리아 황후 엘리자벳의 일생을 의인화된 '죽음'과의 관계로 풀어낸 뮤지컬이에요. 2012년 초연에 이어 2013년 예술의전당 오페라극장에서 재연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "elisabeth-2013",
+   "long": "자유를 갈망하던 바이에른 공주 엘리자벳은 황제 프란츠 요제프와 결혼해 황후가 되지만 궁정의 규율과 시어머니 소피 대공비의 간섭에 숨이 막혀요. 암살자 루케니의 해설을 따라 엘리자벳은 평생 '죽음'의 유혹과 맞서며 자기만의 삶을 찾으려 해요. 미하엘 쿤체가 극본과 가사를, 실베스터 르베이가 음악을 맡았고 한국 공연은 로버트 요한슨이 연출했어요. 옥주현과 김소현이 엘리자벳 역에, 김준수와 박효신과 전동석이 죽음 역에, 이지훈과 박은태가 루케니 역에 캐스팅됐어요. EMK뮤지컬컴퍼니 제작으로 2013년 7월 26일부터 9월 7일까지 예술의전당 오페라극장에서 공연됐어요.",
+   "poster": "assets/poster-elisabeth-2013.jpg",
+   "price": 0,
+   "producer": "EMK뮤지컬컴퍼니",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "Elisabeth",
+   "title": "엘리자벳",
+   "type": "뮤지컬",
+   "venue": "예술의전당 오페라극장",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "유준상",
+    "류정한",
+    "오만석",
+    "옥주현",
+    "신영숙",
+    "김보경",
+    "임혜영",
+    "최민철",
+    "에녹"
+   ],
+   "date": "2013.01.12 ~ 2013.03.31",
+   "desc": "죽은 전 부인 레베카의 그림자가 드리운 맨덜리 저택을 배경으로 한 미스터리 뮤지컬이에요. 2013년 LG아트센터에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "rebecca-2013",
+   "long": "젊은 '나'는 부유한 막심 드 윈터와 결혼해 맨덜리 저택에 들어오지만, 집사 댄버스 부인을 비롯한 모두가 죽은 전 부인 레베카를 그리워해요. 레베카의 죽음을 둘러싼 비밀이 드러나면서 '나'는 저택의 그림자와 정면으로 맞서게 돼요. 대프니 뒤 모리에의 소설을 바탕으로 미하엘 쿤체가 극본과 가사를, 실베스터 르베이가 음악을 맡았고 한국 공연은 로버트 요한슨이 연출했어요. 유준상과 류정한과 오만석이 막심 역에, 옥주현과 신영숙이 댄버스 부인 역에, 김보경과 임혜영이 '나' 역에 캐스팅됐어요. EMK뮤지컬컴퍼니 제작의 한국 초연으로 2013년 1월 12일부터 3월 31일까지 LG아트센터에서 공연됐어요.",
+   "poster": "assets/poster-rebecca-2013.jpg",
+   "price": 0,
+   "producer": "EMK뮤지컬컴퍼니",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "Rebecca",
+   "title": "레베카",
+   "type": "뮤지컬",
+   "venue": "LG아트센터",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "류정한",
+    "엄기준",
+    "임태경",
+    "김승대",
+    "윤공주",
+    "정재은",
+    "최민철",
+    "조휘",
+    "조원희",
+    "박철호"
+   ],
+   "date": "2013.06.07 ~ 2013.08.04",
+   "desc": "누명을 쓰고 감옥에 갇혔던 선원 에드몬드 단테스가 몬테크리스토 백작으로 돌아와 벌이는 복수극이에요. 2013년 충무아트홀 대극장에서 세 번째 시즌이 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "montecristo-2013",
+   "long": "촉망받는 선원 에드몬드 단테스는 친구 몬데고의 음모로 약혼녀 메르세데스를 빼앗기고 지하 감옥에 갇혀요. 파리아 신부의 도움으로 탈출한 그는 몬테크리스토 백작이 되어 자신을 파멸시킨 이들에게 복수를 시작해요. 알렉상드르 뒤마의 소설을 바탕으로 프랭크 와일드혼이 음악을, 잭 머피가 극본과 가사를 맡았어요. 류정한과 엄기준과 임태경과 김승대가 에드몬드 역에, 윤공주와 정재은이 메르세데스 역에, 최민철과 조휘가 몬데고 역에 캐스팅됐어요. EMK뮤지컬컴퍼니 제작으로 2013년 6월 7일부터 8월 4일까지 충무아트홀 대극장에서 공연됐어요.",
+   "poster": "assets/poster-montecristo-2013.jpg",
+   "price": 0,
+   "producer": "EMK뮤지컬컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Monte Cristo",
+   "title": "몬테크리스토",
+   "type": "뮤지컬",
+   "venue": "충무아트홀 대극장",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "소냐",
+    "차지연",
+    "김준현",
+    "최수형",
+    "정선아",
+    "안시하",
+    "성기윤",
+    "이정열",
+    "박철완",
+    "지새롬"
+   ],
+   "date": "2012.11.27 ~ 2013.04.28",
+   "desc": "누비아 공주 아이다와 이집트 장군 라다메스의 이루어질 수 없는 사랑을 그린 뮤지컬이에요. 2012년 말부터 2013년 4월까지 디큐브아트센터에서 세 번째 시즌이 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "aida-2013",
+   "long": "이집트에 포로로 끌려온 누비아 공주 아이다는 신분을 숨긴 채 암네리스 공주의 시녀가 돼요. 암네리스의 약혼자이자 이집트 장군인 라다메스와 사랑에 빠진 아이다는 조국과 사랑 사이에서 선택을 강요받아요. 베르디의 오페라를 바탕으로 엘튼 존이 음악을, 팀 라이스가 가사를 맡았어요. 소냐와 차지연이 아이다 역에, 김준현과 최수형이 라다메스 역에, 정선아와 안시하가 암네리스 역에 캐스팅됐어요. 신시컴퍼니 제작으로 2012년 11월 27일부터 2013년 4월 28일까지 디큐브아트센터에서 공연됐어요.",
+   "poster": "assets/poster-aida-2013.jpg",
+   "price": 0,
+   "producer": "신시컴퍼니",
+   "runtime": "160분",
+   "subGenre": [],
+   "subtitle": "Aida",
+   "title": "아이다",
+   "type": "뮤지컬",
+   "venue": "디큐브아트센터",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "김경수",
+    "임병근",
+    "정문성",
+    "안유진",
+    "곽선영",
+    "임강희",
+    "정민",
+    "이규형",
+    "신성민"
+   ],
+   "date": "2014.02.28 ~ 2014.04.27",
+   "desc": "1926년 현해탄에서 사라진 극작가 김우진과 소프라노 윤심덕, 그리고 정체불명의 사내를 그린 창작 뮤지컬이에요. 이후 '사의찬미'로 제목이 바뀌기 전인 2014년 재연 시즌이에요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "gloomy-day-2014",
+   "long": "관부연락선에 오른 김우진과 윤심덕 곁에 정체를 알 수 없는 사내가 나타나 두 사람의 사랑과 죽음을 부추겨요. 1921년 도쿄에서의 만남과 1926년 배 위의 마지막 밤이 교차하며 세 사람의 심리전이 펼쳐져요. 성종완이 대본과 연출을, 김은영이 음악을 맡았고 피아노·바이올린·첼로 라이브 연주로 진행됐어요. 김경수와 임병근과 정문성이 김우진 역에, 안유진과 곽선영과 임강희가 윤심덕 역에, 정민과 이규형과 신성민이 사내 역에 캐스팅됐어요. 네오프로덕션 제작으로 2014년 2월 28일부터 4월 27일까지 대학로 DCF 대명문화공장 1관 비발디파크홀에서 공연됐어요.",
+   "poster": "assets/poster-gloomy-day-2014.jpg",
+   "price": 0,
+   "producer": "네오프로덕션",
+   "runtime": "105분",
+   "subGenre": [],
+   "subtitle": "Gloomy Day",
+   "title": "글루미데이",
+   "type": "뮤지컬",
+   "venue": "DCF 대명문화공장 1관 비발디파크홀",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "박유덕",
+    "이규형",
+    "주민진",
+    "이지호",
+    "김태경",
+    "배두훈"
+   ],
+   "date": "2014.11.13 ~ 2015.01.03",
+   "desc": "양아치 소년 강구와 시한부 소년 해기가 버킷리스트를 함께 수행하는 2인극 창작 뮤지컬이에요. 2014년 홍익대 대학로 아트센터 소극장에서 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "my-bucket-list-2014",
+   "long": "소년원에서 나온 로커 강구는 병원에서 시한부 선고를 받은 동갑내기 해기를 만나요. 해기가 제안한 버킷리스트 수행 프로젝트에 동행하면서 두 소년은 가족의 상처와 삶의 소중함을 마주하게 돼요. 김혜성이 작곡과 음악감독을 맡은 창작 뮤지컬이에요. 박유덕과 이규형과 주민진이 강구 역에, 이지호와 김태경과 배두훈이 해기 역에 캐스팅됐어요. 라이브 제작의 초연으로 2014년 11월 13일부터 2015년 1월 3일까지 홍익대 대학로 아트센터 소극장에서 공연됐어요.",
+   "poster": "assets/poster-my-bucket-list-2014.jpg",
+   "price": 0,
+   "producer": "라이브",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "My Bucket List",
+   "title": "마이 버킷리스트",
+   "type": "뮤지컬",
+   "venue": "홍익대 대학로 아트센터 소극장",
+   "year": 2014
+  },
+  {
+   "cast": [
+    "조승우",
+    "홍광호",
+    "김지우",
+    "전미도",
+    "최현주",
+    "강필석",
+    "서영주",
+    "김봉환",
+    "임선애"
+   ],
+   "date": "2012.01.27 ~ 2012.06.03",
+   "desc": "러시아 혁명의 격동 속에서 의사이자 시인인 유리 지바고와 라라의 운명적인 사랑을 그린 뮤지컬이에요. 2011년 호주 초연에 이어 2012년 샤롯데씨어터에서 한국 공연이 열렸어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "doctor-zhivago-2012",
+   "long": "유리 지바고는 아내 토냐와 가정을 이루고 살아가지만, 혁명의 소용돌이 속에서 운명처럼 라라를 다시 만나 사랑에 빠져요. 전쟁과 혁명으로 삶이 흔들리는 가운데 두 사람은 서로를 향한 마음을 지키려 애써요. 보리스 파스테르나크의 소설을 원작으로 마이클 웰러가 각본을, 루시 사이몬이 음악을, 마이클 코리와 에이미 포워스가 가사를 맡았고 한국 공연은 데스 맥아너프가 연출했어요. 조승우와 홍광호가 유리 지바고 역에, 김지우와 전미도가 라라 역에, 최현주가 토냐 역에, 강필석이 파샤 역에 캐스팅됐어요. OD뮤지컬컴퍼니와 CJ E&M, 롯데엔터테인먼트 제작으로 2012년 1월 27일부터 6월 3일까지 샤롯데씨어터에서 공연됐어요.",
+   "poster": "assets/poster-doctor-zhivago-2012.jpg",
+   "price": 0,
+   "producer": "OD뮤지컬컴퍼니, CJ E&M, 롯데엔터테인먼트",
+   "runtime": "160분",
+   "subGenre": [],
+   "subtitle": "Doctor Zhivago",
+   "title": "닥터 지바고",
+   "type": "뮤지컬",
+   "venue": "샤롯데씨어터",
+   "year": 2012
+  },
+  {
+   "cast": [
+    "류정한",
+    "윤형렬",
+    "카이",
+    "전동석",
+    "최현주",
+    "임혜영",
+    "이정화",
+    "신영숙"
+   ],
+   "date": "2012.08.28 ~ 2012.10.07",
+   "desc": "프랑스 혁명기 런던과 파리를 배경으로, 변호사 시드니 칼튼의 희생적인 사랑을 그린 뮤지컬이에요. 2012년 충무아트홀 대극장에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "tale-of-two-cities-2012",
+   "long": "방탕한 삶을 살던 런던의 변호사 시드니 칼튼은 루시 마네트를 사랑하게 되지만, 루시는 프랑스 귀족 출신 찰스 다네이와 결혼해요. 혁명의 광기 속에서 다네이가 단두대에 오를 위기에 처하자 칼튼은 사랑하는 사람을 위해 자신을 희생하기로 결심해요. 찰스 디킨스의 소설을 원작으로 질 산토리엘로가 극본과 작사, 작곡을 맡았고 한국 공연은 이재준이 연출했어요. 류정한과 윤형렬이 시드니 칼튼 역에, 카이와 전동석이 찰스 다네이 역에, 최현주와 임혜영이 루시 마네트 역에, 이정화와 신영숙이 마담 드파르주 역에 캐스팅됐어요. 비오엠코리아 제작으로 2012년 8월 28일부터 10월 7일까지 충무아트홀 대극장에서 공연됐어요.",
+   "poster": "assets/poster-tale-of-two-cities-2012.jpg",
+   "price": 0,
+   "producer": "비오엠코리아",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "A Tale of Two Cities",
+   "title": "두 도시 이야기",
+   "type": "뮤지컬",
+   "venue": "충무아트홀 대극장",
+   "year": 2012
+  },
+  {
+   "cast": [
+    "황정민",
+    "서범석",
+    "홍광호",
+    "이혜경",
+    "조정은",
+    "이훈진",
+    "이창용",
+    "서영주",
+    "박인배"
+   ],
+   "date": "2012.06.22 ~ 2012.10.07",
+   "desc": "감옥에 갇힌 작가 세르반테스가 죄수들과 함께 돈키호테 이야기를 연기하는 극중극 뮤지컬이에요. 2012년 샤롯데씨어터에서 황정민, 서범석, 홍광호가 돈키호테로 무대에 올랐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "man-of-la-mancha-2012",
+   "long": "신성모독죄로 감옥에 갇힌 작가 세르반테스는 죄수들의 재판을 피하기 위해 자신이 쓴 돈키호테 이야기를 즉흥극으로 들려줘요. 스스로를 기사라 믿는 노인 알론조와 시종 산초, 그리고 알돈자의 이야기가 감옥 안에서 펼쳐져요. 세르반테스의 소설 돈키호테를 데일 와써맨이 각색하고 미치 리가 음악을, 조 대리온이 가사를 맡았어요. 황정민과 서범석과 홍광호가 세르반테스와 돈키호테 역에, 이혜경과 조정은이 알돈자 역에, 이훈진과 이창용이 산초 역에 캐스팅됐어요. 오디컴퍼니 제작으로 2012년 6월 22일부터 10월 7일까지 샤롯데씨어터에서 공연됐어요.",
+   "poster": "assets/poster-man-of-la-mancha-2012.jpg",
+   "price": 0,
+   "producer": "오디컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Man of La Mancha",
+   "title": "맨 오브 라만차",
+   "type": "뮤지컬",
+   "venue": "샤롯데씨어터",
+   "year": 2012
+  },
+  {
+   "cast": [
+    "유준상",
+    "오만석",
+    "강태을",
+    "최재웅",
+    "지창욱",
+    "오종혁",
+    "방진의",
+    "김정화",
+    "서현철",
+    "이정열"
+   ],
+   "date": "2013.04.04 ~ 2013.06.30",
+   "desc": "고 김광석의 노래들로 만든 주크박스 뮤지컬로, 청와대 경호실을 배경으로 1992년과 2012년의 이야기가 교차해요. 2013년 대학로 뮤지컬센터 대극장 개관작으로 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "the-days-2013",
+   "long": "2012년, 청와대 경호원 정학은 한중 수교 20주년 행사 날 사라진 대통령 딸 하나와 경호원 대식의 행방을 쫓아요. 그 과정에서 20년 전 동료 무영과 함께 겪었던 사건의 진실이 조금씩 드러나요. 장유정이 극본과 연출을 맡고 장소영이 음악감독으로 참여해 김광석의 노래들을 극에 맞게 편곡했어요. 유준상과 오만석과 강태을이 정학 역에, 최재웅과 지창욱과 오종혁이 무영 역에, 방진의와 김정화가 그녀 역에 캐스팅됐어요. 인사이트엔터테인먼트 제작으로 2013년 4월 4일부터 6월 30일까지 대학로 뮤지컬센터 대극장에서 공연됐어요.",
+   "poster": "assets/poster-the-days-2013.jpg",
+   "price": 0,
+   "producer": "인사이트엔터테인먼트",
+   "runtime": "165분",
+   "subGenre": [],
+   "subtitle": "The Days",
+   "title": "그날들",
+   "type": "뮤지컬",
+   "venue": "대학로 뮤지컬센터 대극장",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "이종혁",
+    "마이클 리",
+    "김동완",
+    "고창석",
+    "최수진"
+   ],
+   "date": "2013.11.13 ~ 2014.01.26",
+   "desc": "벽을 자유자재로 통과하는 능력을 얻은 평범한 우체국 직원 듀티율의 이야기를 그린 프랑스 뮤지컬이에요. 대사 없이 노래로 이어지는 송스루 형식으로, 2013년 홍익대 대학로 아트센터 대극장에서 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "man-through-wall-2013",
+   "long": "1940년대 파리 몽마르트, 소심한 우체국 직원 듀티율은 어느 날 벽을 통과할 수 있는 능력을 갖게 돼요. 처음에는 능력을 숨기려 하지만 점차 사람들을 돕는 영웅 뚜네뚜네로 알려지고, 이사벨과의 사랑도 시작돼요. 마르셀 에메의 동명 소설을 원작으로 미셸 르그랑이 음악을 맡았고 1996년 프랑스에서 초연됐어요. 이종혁과 마이클 리와 김동완이 듀티율 역에, 고창석이 듀블 역에, 최수진이 이사벨 역에 캐스팅됐어요. 쇼노트 제작으로 2013년 11월 13일부터 2014년 1월 26일까지 홍익대 대학로 아트센터 대극장에서 공연됐어요.",
+   "poster": "assets/poster-man-through-wall-2013.jpg",
+   "price": 0,
+   "producer": "쇼노트",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Le Passe-Muraille",
+   "title": "벽을 뚫는 남자",
+   "type": "뮤지컬",
+   "venue": "홍익대 대학로 아트센터 대극장",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "송용진",
+    "김재범",
+    "김종구",
+    "김대현",
+    "박정표",
+    "이규형"
+   ],
+   "date": "2013.12.06 ~ 2014.03.02",
+   "desc": "스코틀랜드 해안 마을을 배경으로 네 친구의 9살, 19살, 29살을 오가며 기억과 상처를 그리는 연극이에요. 2013년 12월부터 대학로 아트원씨어터 1관에서 오연이 공연됐어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "bad-magnet-2013",
+   "long": "아홉 살에 만난 프레이저와 폴, 앨런, 고든은 열아홉에 밴드를 결성하며 찬란한 청춘을 보내요. 하지만 고든이 사라진 뒤 친구들은 서로를 밀어내는 나쁜 자석처럼 멀어져요. 스코틀랜드 작가 더글라스 맥스웰의 희곡을 추민주가 연출과 각색을 맡아 한국 무대에 올렸어요. 송용진과 김재범이 고든 역에, 김종구와 김대현과 박정표와 이규형이 친구들 역에 캐스팅됐어요. 악어컴퍼니 제작으로 2013년 12월 6일부터 2014년 3월 2일까지 대학로 아트원씨어터 1관에서 공연됐어요.",
+   "poster": "assets/poster-bad-magnet-2013.jpg",
+   "price": 0,
+   "producer": "악어컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Our Bad Magnet",
+   "title": "나쁜자석",
+   "type": "연극",
+   "venue": "대학로 아트원씨어터 1관",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "조성모",
+    "윤도현",
+    "이율",
+    "서인국",
+    "리사",
+    "정선아",
+    "최재웅",
+    "박호산",
+    "김성규"
+   ],
+   "date": "2012.02.07 ~ 2012.03.11",
+   "desc": "고 이영훈 작곡가의 노래들로 만든 주크박스 뮤지컬로, 1980년대 서울을 배경으로 세 남녀의 사랑과 우정을 그려요. 2011년 초연에 이어 2012년 LG아트센터에서 재공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "gwanghwamun-yeonga-2012",
+   "long": "작곡가 상훈은 오랜 친구 지용과 함께 젊은 시절의 기억을 되짚으며, 1980년대 라이브 카페 블루아지트에서 만난 여주와 현우와의 인연을 떠올려요. 학생운동의 격동 속에서 세 사람의 사랑과 우정은 엇갈리고, 이영훈 작곡가의 명곡들이 그 시절의 감정을 불러내요. 이지나가 연출을 맡고 김문정이 음악감독으로 참여했어요. 조성모와 윤도현과 이율과 서인국과 리사와 정선아와 최재웅과 박호산과 김성규가 출연했어요. 2012년 2월 7일부터 3월 11일까지 LG아트센터에서 공연됐어요.",
+   "poster": "assets/poster-gwanghwamun-yeonga-2012.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Gwanghwamun Love Song",
+   "title": "광화문연가",
+   "type": "뮤지컬",
+   "venue": "LG아트센터",
+   "year": 2012
+  },
+  {
+   "cast": [
+    "조승우",
+    "송창의",
+    "손승원",
+    "구민진",
+    "조진아"
+   ],
+   "date": "2013.06.08 ~ 2013.09.08",
+   "desc": "동독 출신 록 가수 헤드윅이 밴드 앵그리인치와 함께 자신의 삶과 사랑을 노래로 들려주는 록 뮤지컬이에요. 2013년 백암아트홀에서 여덟 번째 시즌이 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "hedwig-2013",
+   "long": "헤드윅은 작은 공연장에서 남편 이츠학과 밴드 앵그리인치와 함께 무대에 올라, 한셀에서 헤드윅이 되기까지의 삶과 토미와의 사랑을 노래와 이야기로 풀어내요. 존 카메론 미첼이 극본을, 스티븐 트래스크가 작곡과 작사를 맡았고 한국 공연은 이지나가 연출과 번역을 맡았어요. 조승우와 송창의와 손승원이 헤드윅 역에, 구민진과 조진아가 이츠학 역에 캐스팅됐어요. 쇼노트 제작으로 2013년 6월 8일부터 9월 8일까지 백암아트홀에서 공연됐어요.",
+   "poster": "assets/poster-hedwig-2013.jpg",
+   "price": 0,
+   "producer": "쇼노트",
+   "runtime": "135분",
+   "subGenre": [],
+   "subtitle": "Hedwig and the Angry Inch",
+   "title": "헤드윅",
+   "type": "뮤지컬",
+   "venue": "백암아트홀",
+   "year": 2013
+  },
+  {
+   "cast": [
+    "윤석화",
+    "홍경인"
+   ],
+   "date": "1995.12.30 ~ 1996.01.14",
+   "desc": "조선의 국모 명성황후의 삶과 을미사변을 그린 국내 창작 뮤지컬이에요. 1995년 예술의전당 오페라극장에서 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "empress-myeongseong-1995",
+   "long": "명성황후는 기울어가는 조선의 운명 속에서 나라를 지키려 애쓰지만, 대원군과의 갈등과 일본의 침략이 깊어지며 비극을 향해 나아가요. 이문열의 소설 여우사냥을 원작으로 김광림이 극본을, 김희갑이 작곡을, 양인자가 작사를 맡았고 윤호진이 연출했어요. 초연에서는 윤석화가 명성황후 역을 맡았고 홍경인이 출연했어요. 에이콤 제작으로 1995년 12월 30일부터 1996년 1월 14일까지 예술의전당 오페라극장에서 공연됐어요.",
+   "poster": "assets/poster-empress-myeongseong-1995.jpg",
+   "price": 0,
+   "producer": "에이콤",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "The Last Empress",
+   "title": "명성황후",
+   "type": "뮤지컬",
+   "venue": "예술의전당 오페라극장",
+   "year": 1995
+  },
+  {
+   "cast": [
+    "류정한",
+    "정성화",
+    "이희정",
+    "조승룡",
+    "김선영",
+    "이상은",
+    "소냐",
+    "전미도"
+   ],
+   "date": "2009.10.26 ~ 2009.12.31",
+   "desc": "안중근 의사의 마지막 1년을 다룬 국내 창작 뮤지컬이에요. 의거 100주년인 2009년 LG아트센터에서 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "hero-2009",
+   "long": "안중근은 단지동맹을 맺고 조국 독립을 위해 하얼빈으로 향하며, 이토 히로부미를 암살하기까지의 마지막 1년을 살아내요. 명성황후의 마지막 궁녀 설희와 안중근을 짝사랑하는 링링 같은 가상 인물이 이야기에 감정을 더해요. 한아름이 극본을, 오상준이 작곡을 맡았고 윤호진이 연출했어요. 류정한과 정성화가 안중근 역에, 이희정과 조승룡이 이토 히로부미 역에, 김선영과 이상은이 설희 역에, 소냐와 전미도가 링링 역에 캐스팅됐어요. 에이콤 제작으로 2009년 10월 26일부터 12월 31일까지 LG아트센터에서 공연됐어요.",
+   "poster": "assets/poster-hero-2009.jpg",
+   "price": 0,
+   "producer": "에이콤",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Hero",
+   "title": "영웅",
+   "type": "뮤지컬",
+   "venue": "LG아트센터",
+   "year": 2009
+  },
+  {
+   "cast": [
+    "강필석",
+    "최재웅",
+    "송원근",
+    "노윤",
+    "김재범",
+    "신성민",
+    "이해준",
+    "윤소호",
+    "고영빈",
+    "박영수",
+    "김준수"
+   ],
+   "date": "2021.12.04 ~ 2022.02.27",
+   "desc": "갑신정변 뒤 일본으로 망명한 김옥균과 그를 암살하라는 명을 받은 한정훈, 그리고 고종의 이야기를 그린 뮤지컬이에요. 2021년 홍익대 대학로 아트센터 대극장에서 재공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "gone-tomorrow-2021",
+   "long": "김옥균은 갑신정변 실패 뒤 일본에 망명해 지내고, 고종은 한정훈에게 홍종우라는 이름으로 김옥균에게 접근해 암살하라고 명해요. 바둑을 두며 가까워진 두 사람은 서로의 신념과 상처를 마주하고, 고종은 실패한 혁명의 책임 앞에서 흔들려요. 이지나의 원작을 장혜정이 각색하고 최종윤이 작곡을 맡았으며 이수인이 연출했어요. 강필석과 최재웅과 송원근과 노윤이 김옥균 역에, 김재범과 신성민과 이해준과 윤소호가 한정훈 역에, 고영빈과 박영수와 김준수가 고종 역에 캐스팅됐어요. PAGE1 제작으로 2021년 12월 4일부터 2022년 2월 27일까지 홍익대 대학로 아트센터 대극장에서 공연됐어요.",
+   "poster": "assets/poster-gone-tomorrow-2021.jpg",
+   "price": 0,
+   "producer": "PAGE1",
+   "runtime": "150분",
+   "subGenre": [],
+   "subtitle": "Gone Tomorrow",
+   "title": "곤 투모로우",
+   "type": "뮤지컬",
+   "venue": "홍익대 대학로 아트센터 대극장",
+   "year": 2021
+  },
+  {
+   "cast": [
+    "임태경",
+    "박건형",
+    "박은태",
+    "김준수",
+    "정선아",
+    "민영기",
+    "윤형렬",
+    "서범석",
+    "신영숙"
+   ],
+   "date": "2010.01.20 ~ 2010.02.21",
+   "desc": "천재 작곡가 볼프강 모차르트가 아버지와 대주교의 억압에서 벗어나 자유를 찾아가는 오스트리아 뮤지컬이에요. 2010년 세종문화회관 대극장에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "mozart-2010",
+   "long": "볼프강은 잘츠부르크에서 아버지 레오폴트와 콜로레도 대주교의 통제 아래 살며 자신의 음악을 인정받지 못해요. 빈으로 떠난 그는 콘스탄체와 사랑에 빠지고 명성을 얻지만, 자유를 향한 갈망과 현실의 벽 사이에서 흔들려요. 미하엘 쿤체가 극본과 작사를, 실베스터 르베이가 작곡을 맡았고 유희성이 연출했어요. 임태경과 박건형과 박은태와 김준수가 볼프강 역에, 정선아가 콘스탄체 역에, 민영기와 윤형렬이 콜로레도 대주교 역에 캐스팅됐어요. EMK뮤지컬컴퍼니 제작으로 2010년 1월 20일부터 2월 21일까지 세종문화회관 대극장에서 공연됐어요.",
+   "poster": "assets/poster-mozart-2010.jpg",
+   "price": 0,
+   "producer": "EMK뮤지컬컴퍼니",
+   "runtime": "165분",
+   "subGenre": [],
+   "subtitle": "Mozart!",
+   "title": "모차르트!",
+   "type": "뮤지컬",
+   "venue": "세종문화회관 대극장",
+   "year": 2010
+  },
+  {
+   "cast": [
+    "김선영",
+    "옥주현",
+    "류정한",
+    "송창의",
+    "김준수",
+    "김수용",
+    "최민철",
+    "박은태",
+    "윤영석",
+    "민영기",
+    "이정화",
+    "이태원",
+    "김승대",
+    "전동석",
+    "이승현"
+   ],
+   "date": "2012.02.08 ~ 2012.05.13",
+   "desc": "오스트리아 황후 엘리자벳이 황실의 규율에 맞서 자유를 갈망하는 삶을 죽음이 지켜보는 뮤지컬이에요. 2012년 블루스퀘어 삼성전자홀에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "elisabeth-2012",
+   "long": "엘리자벳은 프란츠 요제프 황제와 결혼해 황후가 되지만, 대공비 조피의 간섭과 황실의 규율 속에서 점점 숨이 막혀 가요. 그녀 곁에는 늘 죽음이 머물며 자유를 속삭이고, 암살자 루케니가 그 삶을 관객에게 들려줘요. 미하엘 쿤체가 극본과 작사를, 실베스터 르베이가 작곡을 맡았고 로버트 요한슨이 연출했어요. 김선영과 옥주현이 엘리자벳 역에, 류정한과 송창의와 김준수가 죽음 역에, 김수용과 최민철과 박은태가 루케니 역에 캐스팅됐어요. EMK뮤지컬컴퍼니 제작으로 2012년 2월 8일부터 5월 13일까지 블루스퀘어 삼성전자홀에서 공연됐어요.",
+   "poster": "assets/poster-elisabeth-2012.jpg",
+   "price": 0,
+   "producer": "EMK뮤지컬컴퍼니",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "Elisabeth",
+   "title": "엘리자벳",
+   "type": "뮤지컬",
+   "venue": "블루스퀘어 삼성전자홀",
+   "year": 2012
+  },
+  {
+   "cast": [
+    "엄기준",
+    "박건형",
+    "신성우",
+    "유준상",
+    "김법래",
+    "민영기",
+    "이정열",
+    "손광업",
+    "배해선",
+    "백민정",
+    "김소현",
+    "김상현"
+   ],
+   "date": "2009.05.12 ~ 2009.06.21",
+   "desc": "총사가 되겠다며 파리로 온 달타냥이 아토스와 포르토스와 아라미스와 함께 리슐리외 추기경의 음모에 맞서는 뮤지컬이에요. 2009년 충무아트홀 대극장에서 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "three-musketeers-2009",
+   "long": "달타냥은 총사가 되기 위해 파리로 왔다가 아토스와 포르토스와 아라미스에게 동시에 결투를 신청해요. 결투 장소에서 리슐리외 추기경의 근위대와 맞선 네 사람은 힘을 합쳐 그들을 물리치고, 철가면을 쓴 채 감옥에 갇힌 왕을 구하러 나서요. 알렉상드르 뒤마의 소설을 원작으로 한 체코 뮤지컬의 한국 라이선스 공연이에요. 엄기준과 박건형이 달타냥 역에, 신성우와 유준상이 아토스 역에, 김법래가 포르토스 역에, 민영기가 아라미스 역에 캐스팅됐어요. 엠뮤지컬컴퍼니 제작으로 2009년 5월 12일부터 6월 21일까지 충무아트홀 대극장에서 공연됐어요.",
+   "poster": "assets/poster-three-musketeers-2009.jpg",
+   "price": 0,
+   "producer": "엠뮤지컬컴퍼니",
+   "runtime": "135분",
+   "subGenre": [],
+   "subtitle": "The Three Musketeers",
+   "title": "삼총사",
+   "type": "뮤지컬",
+   "venue": "충무아트홀 대극장",
+   "year": 2009
+  },
+  {
+   "cast": [
+    "김수용",
+    "김종구",
+    "문성일",
+    "문태유",
+    "손승원",
+    "김히어라",
+    "소정화",
+    "조지승",
+    "박정표",
+    "정민",
+    "양승리",
+    "손유동",
+    "이승현"
+   ],
+   "date": "2017.11.10 ~ 2018.02.04",
+   "desc": "1930년대 경성, 소설가 지망생 세훈이 동경하는 천재 소설가 해진에게 편지를 쓰기 위해 가상의 여류 소설가 히카루를 만들어내는 뮤지컬이에요. 2017년 동숭아트센터 동숭홀에서 재연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "fan-letter-2017",
+   "long": "세훈은 해진과 소통하기 위해 히카루라는 가상의 여류 소설가를 만들어 편지를 주고받아요. 히카루는 점점 스스로의 의지대로 움직이며 세훈과 해진 모두를 잠식해 가고, 두 사람은 글과 사랑과 진실 사이에서 흔들려요. 김유정과 이상 등 1930년대 문인들에게서 영감을 받은 창작 뮤지컬로 김태형이 연출했어요. 김수용과 김종구가 김해진 역에, 문성일과 문태유와 손승원이 정세훈 역에, 김히어라와 소정화와 조지승이 히카루 역에 캐스팅됐어요. 라이브 제작으로 2017년 11월 10일부터 2018년 2월 4일까지 동숭아트센터 동숭홀에서 공연됐어요.",
+   "poster": "assets/poster-fan-letter-2017.jpg",
+   "price": 0,
+   "producer": "라이브",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Fan Letter",
+   "title": "팬레터",
+   "type": "뮤지컬",
+   "venue": "동숭아트센터 동숭홀",
+   "year": 2017
+  },
+  {
+   "cast": [
+    "서현철",
+    "최진석",
+    "김진수",
+    "김대종",
+    "정수영",
+    "정선아",
+    "김아영",
+    "이진희",
+    "손지윤",
+    "김지휘",
+    "김지철"
+   ],
+   "date": "2016.10.27 ~ 2017.01.30",
+   "desc": "서로 다른 강박증을 가진 환자 여섯 명이 정신과 대기실에 모여 벌이는 프랑스 원작 코미디 연극이에요. 2016년 대학로 TOM 2관에서 아시아 초연됐어요.",
+   "genre": "comedy",
+   "genreLabel": "코미디",
+   "grade": "",
+   "id": "toc-toc-2016",
+   "long": "투렛 증후군 프레드와 계산벽 벵상과 질병공포증 블랑슈와 확인강박증 마리와 동어반복증 릴리와 대칭집착증 밥이 강박증 치료 권위자 스텐 박사를 기다리며 대기실에 모여요. 비행기 문제로 박사가 늦어지자 환자들은 게임을 시작하고, 서로를 알아가며 스스로 그룹치료를 시작해요. 로랑 바피의 희곡을 오세혁이 각색하고 이해제가 연출했어요. 서현철과 최진석이 프레드 역에, 김진수와 김대종이 벵상 역에, 정수영이 블랑슈 역에 캐스팅됐어요. 연극열전 제작으로 2016년 10월 27일부터 2017년 1월 30일까지 대학로 TOM 2관에서 공연됐어요.",
+   "poster": "assets/poster-toc-toc-2016.jpg",
+   "price": 0,
+   "producer": "연극열전",
+   "runtime": "110분",
+   "subGenre": [],
+   "subtitle": "Toc Toc",
+   "title": "톡톡",
+   "type": "연극",
+   "venue": "대학로 TOM 2관",
+   "year": 2016
+  },
+  {
+   "cast": [
+    "김재범",
+    "정문성",
+    "정욱진",
+    "전미도",
+    "최수진",
+    "성종완",
+    "고훈정"
+   ],
+   "date": "2017.10.23 ~ 2017.11.12",
+   "desc": "가까운 미래의 서울, 버림받은 헬퍼봇 올리버와 클레어가 서로에게 마음을 열어가는 창작 뮤지컬이에요. 2017년 DCF대명문화공장에서 앵콜 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "maybe-happy-ending-2017",
+   "long": "올리버는 주인 제임스가 돌아오기를 기다리며 혼자 살고, 클레어는 충전기가 고장 나 올리버의 문을 두드려요. 두 헬퍼봇은 반딧불이를 보러 함께 길을 떠나며 사랑이라는 감정을 배워 가요. 박천휴가 극본과 작사를, 윌 애런슨이 작곡을 맡았고 김동연이 연출했어요. 김재범과 정문성과 정욱진이 올리버 역에, 전미도와 최수진이 클레어 역에, 성종완과 고훈정이 제임스 역에 캐스팅됐어요. 대명문화공장 제작으로 2017년 10월 23일부터 11월 12일까지 DCF대명문화공장 2관 라이프웨이홀에서 앵콜 공연됐어요.",
+   "poster": "assets/poster-maybe-happy-ending-2017.jpg",
+   "price": 0,
+   "producer": "대명문화공장",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Maybe Happy Ending",
+   "title": "어쩌면 해피엔딩",
+   "type": "뮤지컬",
+   "venue": "DCF대명문화공장 2관 라이프웨이홀",
+   "year": 2017
+  },
+  {
+   "cast": [
+    "류정한",
+    "조승우",
+    "최정원",
+    "소냐",
+    "김소현",
+    "김아선",
+    "김종민",
+    "이석"
+   ],
+   "date": "2004.07.24 ~ 2004.08.21",
+   "desc": "선과 악을 분리하려는 지킬 박사가 약물 실험으로 또 다른 자아 하이드와 마주하는 뮤지컬이에요. 2004년 코엑스 오디토리움에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "jekyll-and-hyde-2004",
+   "long": "지킬 박사는 인간의 선과 악을 분리할 수 있다고 믿고 자기 몸에 약물을 실험해요. 실험 뒤 흉포한 하이드가 나타나 런던을 공포에 빠뜨리고, 약혼녀 엠마와 거리의 여자 루시는 서로 다른 방식으로 지킬을 사랑해요. 레슬리 브리커스가 극본과 작사를, 프랭크 와일드혼이 작곡을 맡았어요. 류정한과 조승우가 지킬과 하이드 역에, 최정원과 소냐가 루시 역에, 김소현과 김아선이 엠마 역에 캐스팅됐어요. 오디컴퍼니 제작으로 2004년 7월 24일부터 8월 21일까지 코엑스 오디토리움에서 한국 초연됐어요.",
+   "poster": "assets/poster-jekyll-and-hyde-2004.jpg",
+   "price": 0,
+   "producer": "오디컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Jekyll & Hyde",
+   "title": "지킬앤하이드",
+   "type": "뮤지컬",
+   "venue": "코엑스 오디토리움",
+   "year": 2004
+  },
+  {
+   "cast": [
+    "윤영석",
+    "김장섭",
+    "이혜경",
+    "김소현",
+    "류정한",
+    "윤이나"
+   ],
+   "date": "2001.12.02 ~ 2002.06.30",
+   "desc": "파리 오페라하우스 지하에 사는 가면의 유령이 가수 크리스틴을 사랑하며 벌어지는 뮤지컬이에요. 2001년 LG아트센터에서 라이선스 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "phantom-of-the-opera-2001",
+   "long": "오페라하우스 지하에 숨어 사는 유령은 신인 가수 크리스틴의 목소리에 매료되어 그녀를 프리마돈나로 만들려 해요. 크리스틴의 옛 연인 라울이 나타나면서 유령의 집착은 극장을 뒤흔드는 사건으로 번져요. 앤드루 로이드 웨버가 작곡했어요. 윤영석과 김장섭이 팬텀 역에, 이혜경과 김소현이 크리스틴 역에, 류정한이 라울 역에 캐스팅됐어요. 제미로 제작으로 2001년 12월 2일부터 2002년 6월 30일까지 LG아트센터에서 라이선스 초연됐어요.",
+   "poster": "assets/poster-phantom-of-the-opera-2001.jpg",
+   "price": 0,
+   "producer": "제미로",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "The Phantom of the Opera",
+   "title": "오페라의 유령",
+   "type": "뮤지컬",
+   "venue": "LG아트센터",
+   "year": 2001
+  },
+  {
+   "cast": [
+    "옥주현",
+    "문혜영",
+    "배해선",
+    "이석준",
+    "이건명",
+    "성기윤",
+    "김호영",
+    "김보경"
+   ],
+   "date": "2005.08.27 ~ 2006.04.20",
+   "desc": "고대 이집트와 누비아의 전쟁 속에서 아이다와 라다메스가 사랑에 빠지는 엘튼 존의 뮤지컬이에요. 2005년 LG아트센터에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "aida-2005",
+   "long": "누비아 공주 아이다는 이집트군에 붙잡혀 공주 암네리스의 시녀가 되고, 이집트 장군 라다메스와 사랑에 빠져요. 암네리스와 약혼한 라다메스와 조국을 되찾아야 하는 아이다의 사랑은 전쟁의 운명과 맞부딪혀요. 엘튼 존이 작곡하고 팀 라이스가 작사했어요. 옥주현과 문혜영이 아이다 역에, 배해선이 암네리스 역에, 이석준과 이건명이 라다메스 역에 캐스팅됐어요. 신시컴퍼니 제작으로 2005년 8월 27일부터 2006년 4월 20일까지 LG아트센터에서 한국 초연됐어요.",
+   "poster": "assets/poster-aida-2005.jpg",
+   "price": 0,
+   "producer": "신시컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Aida",
+   "title": "아이다",
+   "type": "뮤지컬",
+   "venue": "LG아트센터",
+   "year": 2005
+  },
+  {
+   "cast": [
+    "김아선",
+    "김보경",
+    "마이클 리",
+    "홍광호",
+    "김도형",
+    "류창우",
+    "이건명",
+    "김선영"
+   ],
+   "date": "2006.07.07 ~ 2006.10.01",
+   "desc": "베트남전쟁 말기 사이공에서 미군 크리스와 베트남 여성 킴이 만나고 헤어지는 뮤지컬이에요. 2006년 성남아트센터에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "miss-saigon-2006",
+   "long": "사이공의 바에서 일하던 킴은 미군 크리스와 사랑에 빠져 결혼을 약속하지만, 사이공 함락과 함께 두 사람은 헤어져요. 미국으로 돌아간 크리스와 아들을 키우며 그를 기다리는 킴의 이야기가 엔지니어의 아메리칸 드림과 얽혀 전개돼요. 클로드미셸 쇤베르크가 작곡했어요. 김아선과 김보경이 킴 역에, 마이클 리와 홍광호가 크리스 역에, 김도형과 류창우가 엔지니어 역에 캐스팅됐어요. 2006년 7월 7일부터 8월 20일까지 성남아트센터에서, 이어 세종문화회관 대극장에서 10월 1일까지 한국 초연됐어요.",
+   "poster": "assets/poster-miss-saigon-2006.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "160분",
+   "subGenre": [],
+   "subtitle": "Miss Saigon",
+   "title": "미스 사이공",
+   "type": "뮤지컬",
+   "venue": "성남아트센터 오페라하우스, 세종문화회관 대극장",
+   "year": 2006
+  },
+  {
+   "cast": [
+    "조성동",
+    "황성현",
+    "이주하",
+    "허혜리",
+    "김용현",
+    "문주희",
+    "이새윤",
+    "한서희",
+    "김태범",
+    "임준식",
+    "강대준",
+    "강성화"
+   ],
+   "date": "2015.11.12 ~ 2016.03.13",
+   "desc": "미용실 위층에서 벌어진 살인 사건의 범인을 관객이 함께 추리하는 참여형 연극이에요. 2015년 대학로 콘텐츠박스에서 오픈런 1차 시즌이 공연됐어요.",
+   "genre": "play",
+   "genreLabel": "연극",
+   "grade": "",
+   "id": "shear-madness-2015",
+   "long": "미용실 쉬어매드니스 위층에서 피아니스트가 살해되고, 원장 조호진과 미용사 장미숙, 골동품 판매상 오준수, 단골 사모님 한보현이 용의자로 지목돼요. 형사들은 관객의 증언과 투표를 받아 범인을 가려내서 공연마다 결말이 달라져요. 파울 푀르트너의 작품을 바탕으로 해요. 조성동과 황성현이 조호진 역에, 이주하와 허혜리가 장미숙 역에 캐스팅됐어요. 콘텐츠플래닝 제작으로 2015년 11월 12일부터 2016년 3월 13일까지 대학로 콘텐츠박스에서 1차 시즌이 공연됐어요.",
+   "poster": "assets/poster-shear-madness-2015.jpg",
+   "price": 0,
+   "producer": "콘텐츠플래닝",
+   "runtime": "110분",
+   "subGenre": [],
+   "subtitle": "Shear Madness",
+   "title": "쉬어매드니스",
+   "type": "연극",
+   "venue": "대학로 콘텐츠박스",
+   "year": 2015
+  },
+  {
+   "cast": [
+    "김지현",
+    "백은혜",
+    "홍지희",
+    "김재범",
+    "임기홍",
+    "김민곤",
+    "이주훈"
+   ],
+   "date": "2011.06.14 ~ 2012.01.15",
+   "desc": "첫사랑 김종욱을 잊지 못하는 여자가 첫사랑 찾기 회사를 찾아가며 벌어지는 로맨틱 코미디 뮤지컬이에요. 2011년 대학로에서 시즌 5가 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "finding-kim-jongwook-2011",
+   "long": "인도 여행에서 만난 첫사랑 김종욱을 7년 넘게 잊지 못하는 여자는 첫사랑 찾기 회사를 찾아가요. 회사를 운영하는 남자와 함께 김종욱을 찾아다니는 동안 두 사람은 조금씩 가까워지고, 멀티맨이 수많은 인물을 오가며 이야기를 이끌어요. 장유정이 극본과 작사와 연출을, 김혜성이 작곡을 맡았어요. 김지현과 백은혜와 홍지희가 여자 역에, 김재범이 그 남자 역에, 임기홍과 김민곤과 이주훈이 멀티맨 역에 캐스팅됐어요. 2011년 6월 14일부터 2012년 1월 15일까지 대학로 JTN아트홀 1관에서 시즌 5가 공연됐어요.",
+   "poster": "assets/poster-finding-kim-jongwook-2011.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "100분",
+   "subGenre": [],
+   "subtitle": "Finding Kim Jong-wook",
+   "title": "김종욱 찾기",
+   "type": "뮤지컬",
+   "venue": "대학로 JTN아트홀 1관",
+   "year": 2011
+  },
+  {
+   "cast": [],
+   "date": "2005",
+   "desc": "서울 변두리 동네에서 서점 직원 나영과 몽골 청년 솔롱고가 옥상 빨래를 계기로 가까워지는 창작 뮤지컬이에요. 2005년 국립극장 별오름극장에서 정식 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "ppallae-2005",
+   "long": "강원도에서 올라와 서점에서 일하는 나영과 몽골에서 온 이주 노동자 솔롱고는 옥상에 빨래를 널다 만나 조금씩 가까워져요. 주인할매와 희정엄마, 구씨 등 이웃들의 사연이 함께 얽히며 서울살이의 고단함과 정을 그려요. 추민주가 극본과 연출을, 민찬홍이 작곡을 맡았어요. 한국예술종합학교 졸업작품에서 발전해 2005년 국립극장 별오름극장에서 상업 작품으로 정식 초연됐고, 이후 대학로 소극장들을 거치며 롱런했어요.",
+   "poster": "assets/poster-ppallae-2005.jpg",
+   "price": 0,
+   "producer": "명랑씨어터 수박",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Laundry",
+   "title": "빨래",
+   "type": "뮤지컬",
+   "venue": "국립극장 별오름극장",
+   "year": 2005
+  },
+  {
+   "cast": [
+    "박칼린",
+    "김지현",
+    "남경주",
+    "이정열",
+    "한지상",
+    "최재림",
+    "오소연",
+    "이상민",
+    "최수형"
+   ],
+   "date": "2011.11.18 ~ 2012.02.12",
+   "desc": "조울증을 겪는 엄마 다이애나와 가족이 상처와 화해를 마주하는 록 뮤지컬이에요. 2011년 두산아트센터 연강홀에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "next-to-normal-2011",
+   "long": "겉보기엔 평범한 굿맨 가족은 엄마 다이애나의 조울증과 오래된 상실로 흔들리고 있어요. 남편 댄과 딸 나탈리, 아들 게이브는 각자의 방식으로 가족을 지키려 하지만 진실과 마주하며 조금씩 달라져요. 브라이언 요키가 극본과 작사를, 톰 킷이 작곡을 맡았어요. 박칼린과 김지현이 다이애나 역에, 남경주와 이정열이 댄 역에, 한지상과 최재림이 게이브 역에 캐스팅됐어요. 뮤지컬해븐 제작으로 2011년 11월 18일부터 2012년 2월 12일까지 두산아트센터 연강홀에서 한국 초연됐어요.",
+   "poster": "assets/poster-next-to-normal-2011.jpg",
+   "price": 0,
+   "producer": "뮤지컬해븐",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Next to Normal",
+   "title": "넥스트 투 노멀",
+   "type": "뮤지컬",
+   "venue": "두산아트센터 연강홀",
+   "year": 2011
+  },
+  {
+   "cast": [
+    "홍광호",
+    "김준수",
+    "정선아",
+    "박혜나",
+    "강홍석",
+    "이종문",
+    "이수빈"
+   ],
+   "date": "2015.06.20 ~ 2015.08.15",
+   "desc": "이름을 쓰면 사람이 죽는 노트를 주운 라이토와 천재 탐정 엘의 두뇌 대결을 그린 뮤지컬이에요. 2015년 성남아트센터 오페라하우스에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "death-note-2015",
+   "long": "우등생 야가미 라이토는 사신 류크가 떨어뜨린 데스노트로 범죄자들을 처단하며 키라로 불려요. 정체를 숨긴 천재 탐정 엘은 사건의 배후를 좁혀 가고, 미사와 렘까지 얽히며 두 사람의 대결은 극으로 치달아요. 프랭크 와일드혼이 작곡하고 쿠리야마 타미야가 연출했어요. 홍광호가 라이토 역에, 김준수가 엘 역에, 정선아가 미사 역에, 박혜나와 강홍석이 렘과 류크 역에 캐스팅됐어요. 씨제스컬쳐 제작으로 2015년 6월 20일부터 8월 15일까지 성남아트센터 오페라하우스에서 한국 초연됐어요.",
+   "poster": "assets/poster-death-note-2015.jpg",
+   "price": 0,
+   "producer": "씨제스컬쳐",
+   "runtime": "175분",
+   "subGenre": [],
+   "subtitle": "Death Note: The Musical",
+   "title": "데스노트",
+   "type": "뮤지컬",
+   "venue": "성남아트센터 오페라하우스",
+   "year": 2015
+  },
+  {
+   "cast": [
+    "이자람",
+    "차지연",
+    "민은경",
+    "임태경",
+    "김태훈",
+    "서범석",
+    "JK 김동욱",
+    "홍경수",
+    "이영미",
+    "채유리",
+    "조영경"
+   ],
+   "date": "2010.08.14 ~ 2010.11.07",
+   "desc": "소리꾼 가족이 각자의 소리를 찾아 떠나는 여정을 판소리와 뮤지컬 넘버로 그린 창작 뮤지컬이에요. 2010년 두산아트센터 연강홀에서 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "seopyeonje-2010",
+   "long": "소리를 인정받지 못한 아버지 유봉은 딸 송화와 아들 동호를 데리고 유랑하며 소리의 길을 강요해요. 송화는 아픔을 소리로 승화시키고, 동호는 아버지에 대한 원망을 안고 다른 음악의 길을 찾아요. 조광화가 극본을, 윤일상과 이자람이 작곡과 작창을, 이지나가 연출을 맡았어요. 이자람과 차지연과 민은경이 송화 역에, 임태경과 김태훈이 동호 역에, 서범석과 JK 김동욱과 홍경수가 유봉 역에 캐스팅됐어요. 피앤피컴퍼니와 청심 공동제작으로 2010년 8월 14일부터 11월 7일까지 두산아트센터 연강홀에서 초연됐어요.",
+   "poster": "assets/poster-seopyeonje-2010.jpg",
+   "price": 0,
+   "producer": "피앤피컴퍼니·청심",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Seopyeonje",
+   "title": "서편제",
+   "type": "뮤지컬",
+   "venue": "두산아트센터 연강홀",
+   "year": 2010
+  },
+  {
+   "cast": [
+    "류정한",
+    "엄기준",
+    "신성록",
+    "옥주현",
+    "차지연",
+    "최민철",
+    "조휘",
+    "장대웅",
+    "조원희",
+    "이용근",
+    "김승대",
+    "전동석"
+   ],
+   "date": "2010.04.21 ~ 2010.06.13",
+   "desc": "억울하게 감옥에 갇힌 선원 에드몬드가 몬테크리스토 백작으로 돌아와 복수와 용서를 마주하는 뮤지컬이에요. 2010년 유니버설아트센터에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "montecristo-2010",
+   "long": "선원 에드몬드 당테스는 약혼녀 메르세데스와의 결혼을 앞두고 모함에 빠져 샤토 디프 감옥에 갇혀요. 파리아 신부를 만나 탈출한 그는 보물을 찾아 몬테크리스토 백작이 되어 자신을 배신한 이들에게 복수를 시작해요. 프랭크 와일드혼이 작곡하고 잭 머피가 극본과 작사를 맡았어요. 류정한과 엄기준과 신성록이 에드몬드 역에, 옥주현과 차지연이 메르세데스 역에 캐스팅됐어요. EMK뮤지컬컴퍼니 제작으로 2010년 4월 21일부터 6월 13일까지 유니버설아트센터에서 한국 초연됐어요.",
+   "poster": "assets/poster-montecristo-2010.jpg",
+   "price": 0,
+   "producer": "EMK뮤지컬컴퍼니",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "The Count of Monte Cristo",
+   "title": "몬테크리스토",
+   "type": "뮤지컬",
+   "venue": "유니버설아트센터",
+   "year": 2010
+  },
+  {
+   "cast": [
+    "류정한",
+    "양준모",
+    "박해미",
+    "홍지민",
+    "김봉환",
+    "임태경",
+    "이동명",
+    "홍광호",
+    "한지상",
+    "유에스더"
+   ],
+   "date": "2007.09.15 ~ 2007.10.18",
+   "desc": "억울하게 추방됐던 이발사 스위니 토드가 런던으로 돌아와 복수를 시작하는 스티븐 손드하임의 뮤지컬이에요. 2007년 LG아트센터에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "sweeney-todd-2007",
+   "long": "판사 터핀에게 아내와 딸을 빼앗긴 이발사 벤저민 바커는 스위니 토드라는 이름으로 런던에 돌아와 복수를 꿈꿔요. 파이 가게 주인 러빗 부인과 손을 잡으면서 그의 복수는 점점 잔혹한 방향으로 번져 가요. 스티븐 손드하임이 작사·작곡을, 휴 휠러가 대본을 맡았어요. 류정한과 양준모가 스위니 토드 역에, 박해미와 홍지민이 러빗 부인 역에, 임태경이 안소니 역에 캐스팅됐어요. 뮤지컬해븐과 CJ엔터테인먼트, 크레디아 제작으로 2007년 9월 15일부터 10월 18일까지 LG아트센터에서 한국 초연됐어요.",
+   "poster": "assets/poster-sweeney-todd-2007.jpg",
+   "price": 0,
+   "producer": "뮤지컬해븐·CJ엔터테인먼트·크레디아",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "Sweeney Todd",
+   "title": "스위니 토드",
+   "type": "뮤지컬",
+   "venue": "LG아트센터",
+   "year": 2007
+  },
+  {
+   "cast": [
+    "남경주",
+    "이건명",
+    "최정원",
+    "주원성",
+    "황현정",
+    "김선영",
+    "김영주",
+    "전수경",
+    "성기윤",
+    "이희정",
+    "이동근"
+   ],
+   "date": "2000.07.05 ~ 2000.08.06",
+   "desc": "뉴욕 이스트빌리지에서 가난하지만 꿈을 놓지 않는 젊은 예술가들의 1년을 그린 록 뮤지컬이에요. 2000년 예술의전당 오페라극장에서 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "rent-2000",
+   "long": "음악가 로저와 댄서 미미, 영상작가 마크를 비롯한 젊은 예술가들은 집세를 낼 돈도 없지만 사랑과 우정으로 하루하루를 버텨요. 에이즈와 마약 같은 무거운 현실 속에서도 이들은 '오늘'을 노래하며 서로를 붙잡아요. 조너선 라슨이 극본과 작사·작곡을 맡았어요. 남경주가 로저 역에, 이건명이 마크 역에, 최정원이 미미 역에 캐스팅됐어요. 신시컴퍼니 제작으로 2000년 7월 5일부터 8월 6일까지 예술의전당 오페라극장에서 한국 초연됐어요.",
+   "poster": "assets/poster-rent-2000.jpg",
+   "price": 0,
+   "producer": "신시컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Rent",
+   "title": "렌트",
+   "type": "뮤지컬",
+   "venue": "예술의전당 오페라극장",
+   "year": 2000
+  },
+  {
+   "cast": [
+    "나윤선",
+    "방은진",
+    "설경구"
+   ],
+   "date": "1994",
+   "desc": "연변 처녀 선녀의 눈으로 지하철 1호선 안 소시민들의 삶을 비추는 김민기의 록 뮤지컬이에요. 1994년 대학로 학전소극장에서 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "subway-line-1-1994",
+   "long": "서울에 온 연변 처녀 선녀는 지하철 1호선을 오가며 실직 가장과 가출 소녀, 잡상인 등 우리 이웃들의 삶을 마주해요. 배우들이 1인 다역을 맡고 5인조 라이브 밴드가 무대에서 연주하는 형식으로 한국 뮤지컬에 새 바람을 일으켰어요. 독일 그립스 극단의 원작을 김민기가 번안·연출했어요. 초연에는 나윤선이 선녀 역에, 방은진이 걸레 역에, 설경구가 안경 역에 출연했어요. 극단 학전 제작으로 1994년 5월 14일 대학로 학전소극장에서 초연돼 두 달 반 동안 공연됐어요.",
+   "poster": "assets/poster-subway-line-1-1994.jpg",
+   "price": 0,
+   "producer": "극단 학전",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Linie 1",
+   "title": "지하철 1호선",
+   "type": "뮤지컬",
+   "venue": "학전소극장",
+   "year": 1994
+  },
+  {
+   "cast": [
+    "남경읍",
+    "남경주",
+    "최정원"
+   ],
+   "date": "1995",
+   "desc": "7년 만에 돌아온 동생과 형, 그리고 갑자기 나타난 웨딩센터 직원이 서로를 위로하는 창작 뮤지컬이에요. 1995년 초연돼 '사비타'라는 애칭으로 오래 사랑받았어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "love-in-the-rain-1995",
+   "long": "부모를 여의고 동생들을 뒷바라지하느라 꿈을 접은 형 정동욱 앞에, 선원으로 떠돌다 7년 만에 돌아온 막내 동생 정동현이 나타나 형제는 갈등해요. 여기에 푼수끼 넘치는 웨딩센터 직원 유미리가 뛰어들며 세 사람은 조금씩 마음을 열어요. 오은희가 극본을, 최귀섭이 작곡을 맡았어요. 초연에는 친형제인 남경읍과 남경주가 형제 역에, 당시 신인이던 최정원이 미리 역에 출연했어요. 1995년 초연 이후 4,000회 넘게 공연되며 신인 배우들의 등용문으로 자리 잡았어요.",
+   "poster": "assets/poster-love-in-the-rain-1995.jpg",
+   "price": 0,
+   "producer": "",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "SABITA Since 1995",
+   "title": "사랑은 비를 타고",
+   "type": "뮤지컬",
+   "venue": "",
+   "year": 1995
+  },
+  {
+   "cast": [
+    "이선균",
+    "홍록기",
+    "이영미",
+    "송용진"
+   ],
+   "date": "2003.08.08 ~ 2003.11.16",
+   "desc": "1950년대 미국 고등학교를 배경으로 대니와 샌디의 풋풋한 사랑을 록앤롤로 풀어낸 뮤지컬이에요. 2003년 한국 초연 뒤 대학로 동숭아트센터에서 공연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "grease-2003",
+   "long": "여름 방학에 만난 대니와 샌디는 새 학기 라이델 고등학교에서 다시 만나지만, 대니는 친구들 앞에서 허세를 부리느라 샌디를 외면해요. 티버드파와 핑크레이디파 친구들의 이야기가 신나는 록앤롤 넘버와 함께 펼쳐져요. 짐 제이콥스와 워렌 케이시가 극본과 음악을 맡았어요. 2003년 공연에는 이선균이 대니 역에, 홍록기가 케니키 역에, 이영미가 리조 역에 출연했어요. 오디뮤지컬컴퍼니 제작으로 2003년 6월 예술의전당 토월극장 초연에 이어 8월 8일부터 11월 16일까지 대학로 동숭아트센터 동숭홀에서 공연됐어요.",
+   "poster": "assets/poster-grease-2003.jpg",
+   "price": 0,
+   "producer": "오디뮤지컬컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Grease",
+   "title": "그리스",
+   "type": "뮤지컬",
+   "venue": "동숭아트센터 동숭홀",
+   "year": 2003
+  },
+  {
+   "cast": [
+    "조승우",
+    "박건형",
+    "김준현",
+    "조정은",
+    "구원영",
+    "김선영",
+    "이영미",
+    "문종원",
+    "최재웅",
+    "김봉환"
+   ],
+   "date": "2011.11.04 ~ 2012.01.15",
+   "desc": "가면을 쓴 영웅 조로가 주민들을 착취하는 라몬에 맞서는 모험 뮤지컬이에요. 2011년 블루스퀘어 개관작으로 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "7세 이상",
+   "id": "zorro-2011",
+   "long": "귀족 청년 디에고는 가면을 쓴 조로가 되어 아버지를 감금하고 마을을 장악한 옛 친구 라몬에 맞서요. 플라멩코 춤과 검술 액션, 와이어 액션이 어우러진 무대가 볼거리예요. 집시킹스와 존 캐머런의 음악에 데이비드 스완이 연출을 맡았어요. 조승우와 박건형, 김준현이 조로 역에, 조정은이 루이사 역에, 김선영과 이영미가 이네즈 역에 캐스팅됐어요. 쇼팩 제작으로 2011년 11월 4일부터 2012년 1월 15일까지 블루스퀘어 삼성전자홀 개관작으로 한국 초연됐어요.",
+   "poster": "assets/poster-zorro-2011.jpg",
+   "price": 0,
+   "producer": "쇼팩",
+   "runtime": "170분",
+   "subGenre": [],
+   "subtitle": "Zorro The Musical",
+   "title": "조로",
+   "type": "뮤지컬",
+   "venue": "블루스퀘어 삼성전자홀",
+   "year": 2011
+  },
+  {
+   "cast": [
+    "류정한"
+   ],
+   "date": "2005",
+   "desc": "신성모독죄로 감옥에 갇힌 작가 세르반테스가 죄수들에게 돈키호테 이야기를 즉흥극으로 들려주는 뮤지컬이에요. 2005년 국립극장에서 '돈키호테'라는 제목으로 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "man-of-la-mancha-2005",
+   "long": "작가 세르반테스는 감옥 죄수들의 심판을 피하기 위해 자신이 쓴 돈키호테 이야기를 극 중 극으로 펼쳐 보여요. 스스로를 기사라고 믿는 노인 알론조와 시종 산초, 그리고 알돈자의 이야기가 절망 속에서도 꿈을 놓지 않는 마음을 전해요. 데일 와써맨이 대본을, 미치 리가 작곡을, 조 대리언이 작사를 맡았어요. 한국 초연에서는 류정한이 세르반테스이자 돈키호테 역을 맡았어요. 오디뮤지컬컴퍼니 제작으로 2005년 국립극장에서 '돈키호테'라는 제목으로 국내 초연됐고, 2007년 재연부터 '맨 오브 라만차'라는 제목으로 공연되고 있어요.",
+   "poster": "assets/poster-man-of-la-mancha-2005.jpg",
+   "price": 0,
+   "producer": "오디뮤지컬컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Man of La Mancha",
+   "title": "맨 오브 라만차",
+   "type": "뮤지컬",
+   "venue": "국립극장",
+   "year": 2005
+  },
+  {
+   "cast": [
+    "서영주",
+    "이혜경",
+    "김법래",
+    "최오식",
+    "최나래"
+   ],
+   "date": "2000.11.10 ~ 2000.12.03",
+   "desc": "약혼자가 있는 롯데를 사랑하게 된 베르테르의 이루어질 수 없는 사랑을 그린 창작 뮤지컬이에요. 2000년 두산아트센터 연강홀에서 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "young-werther-2000",
+   "long": "청년 베르테르는 발하임 마을에서 만난 롯데에게 첫눈에 반하지만, 롯데에게는 약혼자 알베르트가 있어요. 닿을 수 없는 사랑에 깊이 빠져든 베르테르는 결국 비극적인 선택을 향해 치달아요. 괴테의 동명 소설을 원작으로 고선웅이 극본을, 정민선이 작곡을 맡았고 초연 연출은 김광보가 맡았어요. 초연에는 서영주가 베르테르 역에, 이혜경이 롯데 역에, 김법래와 최오식이 알베르트 역에 출연했어요. 극단 갖가지 제작으로 2000년 11월 10일부터 12월 3일까지 두산아트센터 연강홀에서 초연됐어요.",
+   "poster": "assets/poster-young-werther-2000.jpg",
+   "price": 0,
+   "producer": "극단 갖가지",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Werther",
+   "title": "젊은 베르테르의 슬픔",
+   "type": "뮤지컬",
+   "venue": "두산아트센터 연강홀",
+   "year": 2000
+  },
+  {
+   "cast": [
+    "맷 로랑",
+    "나디아 벨",
+    "미셸 파스칼",
+    "로랑 방",
+    "리샤르 샤레스트",
+    "키아라 디 바리",
+    "제롬 콜레"
+   ],
+   "date": "2005.02.25 ~ 2005.03.20",
+   "desc": "집시 여인 에스메랄다를 사랑하는 콰지모도와 프롤로, 페뷔스 세 남자의 이야기를 노래로만 풀어낸 프랑스 뮤지컬이에요. 2005년 프랑스 오리지널 팀 내한으로 처음 한국에 소개됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "notre-dame-de-paris-2005",
+   "long": "1482년 파리, 노트르담 대성당의 종지기 콰지모도와 부주교 프롤로, 근위대장 페뷔스는 모두 집시 여인 에스메랄다에게 마음을 빼앗겨요. 대사 없이 이어지는 노래와 아크로바틱한 군무가 세 남자의 엇갈린 사랑과 욕망을 그려내요. 빅토르 위고의 소설을 원작으로 뤽 플라몽동이 작사를, 리카르도 코치안테가 작곡을 맡았어요. 첫 내한 공연에는 맷 로랑이 콰지모도 역에, 나디아 벨이 에스메랄다 역에, 리샤르 샤레스트가 그랭구아르 역에 출연했어요. 2005년 2월 25일부터 3월 20일까지 세종문화회관 대극장에서 프랑스 오리지널 팀 내한 공연으로 국내에 처음 소개됐어요.",
+   "poster": "assets/poster-notre-dame-de-paris-2005.jpg",
+   "price": 0,
+   "producer": "SBS·아트인모션",
+   "runtime": "150분",
+   "subGenre": [],
+   "subtitle": "Notre-Dame de Paris",
+   "title": "노트르담 드 파리",
+   "type": "뮤지컬",
+   "venue": "세종문화회관 대극장",
+   "year": 2005
+  },
+  {
+   "cast": [
+    "이경수",
+    "이정혜",
+    "유창민",
+    "김승락",
+    "차지연",
+    "박준혁",
+    "김일권",
+    "이무현",
+    "강민지",
+    "박은태",
+    "강태을"
+   ],
+   "date": "2006.10.28 ~ 2007.10.28",
+   "desc": "아버지를 잃고 왕국을 떠난 아기 사자 심바가 성장해 제자리로 돌아오는 디즈니 뮤지컬이에요. 2006년 샤롯데씨어터 개관작으로 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "lion-king-2006",
+   "long": "프라이드 랜드의 왕자 심바는 삼촌 스카의 음모로 아버지 무파사를 잃고 왕국을 떠나 방황해요. 티몬과 품바를 만나 자란 심바는 옛 친구 날라와 재회하며 자신이 돌아가야 할 자리를 깨달아요. 엘튼 존과 팀 라이스의 음악에 줄리 테이머가 연출을 맡았고, 가면과 인형으로 동물을 표현하는 무대가 특징이에요. 한국 초연에는 이경수가 심바 역에, 차지연이 라피키 역에 출연했고 박은태와 강태을도 앙상블로 함께했어요. 극단 시키와 디즈니 시어트리컬 프로덕션스 제작으로 2006년 10월 28일부터 2007년 10월 28일까지 국내 최초 뮤지컬 전용극장 샤롯데씨어터의 개관작으로 공연됐어요.",
+   "poster": "assets/poster-lion-king-2006.jpg",
+   "price": 0,
+   "producer": "극단 시키·디즈니 시어트리컬 프로덕션스",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "The Lion King",
+   "title": "라이온 킹",
+   "type": "뮤지컬",
+   "venue": "샤롯데씨어터",
+   "year": 2006
+  },
+  {
+   "cast": [
+    "인순이",
+    "최정원"
+   ],
+   "date": "2000",
+   "desc": "1920년대 시카고, 살인 혐의로 감옥에 갇힌 벨마와 록시가 스타가 되기 위해 벌이는 경쟁을 그린 재즈 뮤지컬이에요. 2000년 12월 8일 한국 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "chicago-2000",
+   "long": "보더빌 스타 벨마 켈리와 스타를 꿈꾸는 록시 하트는 각자 살인 혐의로 쿡 카운티 감옥에 갇혀요. 두 사람은 교도소장 마마 모튼과 변호사 빌리 플린의 힘을 빌려 언론의 주목을 받으며 무죄와 명성을 노려요. 존 캔더가 작곡을, 프레드 엡이 작사를 맡았어요. 한국 초연에는 가수 인순이가 벨마 켈리 역으로 뮤지컬에 처음 출연했고, 최정원이 록시 하트 역을 맡았어요. 신시컴퍼니 제작으로 2000년 12월 8일 국내에 처음 소개됐어요.",
+   "poster": "assets/poster-chicago-2000.jpg",
+   "price": 0,
+   "producer": "신시컴퍼니",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "Chicago",
+   "title": "시카고",
+   "type": "뮤지컬",
+   "venue": "",
+   "year": 2000
+  },
+  {
+   "cast": [
+    "정선아",
+    "양파",
+    "손승연",
+    "박성웅",
+    "이종혁",
+    "최현선",
+    "이율",
+    "김대령",
+    "임기홍",
+    "한동규",
+    "전재현"
+   ],
+   "date": "2016.12.15 ~ 2017.03.05",
+   "desc": "스토커에게 위협받는 톱스타 레이첼과 그녀를 지키는 보디가드 프랭크의 사랑을 휘트니 휴스턴의 히트곡으로 풀어낸 뮤지컬이에요. 2016년 아시아 최초로 한국에서 초연됐어요.",
+   "genre": "musical",
+   "genreLabel": "뮤지컬",
+   "grade": "",
+   "id": "bodyguard-2016",
+   "long": "슈퍼스타 레이첼 마론은 정체 모를 스토커의 위협에 시달리고, 전직 경호원 프랭크 파머가 그녀의 보디가드로 고용돼요. 처음에는 부딪히던 두 사람은 위험한 사건을 함께 겪으며 조금씩 마음을 열어요. 휘트니 휴스턴 주연 영화 '보디가드'를 원작으로, 'I Will Always Love You'를 비롯한 그녀의 히트곡들이 무대를 채워요. 정선아와 양파, 손승연이 레이첼 역에, 박성웅과 이종혁이 프랭크 역에 캐스팅됐어요. CJ E&M 제작으로 2016년 12월 15일부터 2017년 3월 5일까지 LG아트센터에서 아시아 초연으로 공연됐어요.",
+   "poster": "assets/poster-bodyguard-2016.jpg",
+   "price": 0,
+   "producer": "CJ E&M",
+   "runtime": "",
+   "subGenre": [],
+   "subtitle": "The Bodyguard",
+   "title": "보디가드",
+   "type": "뮤지컬",
+   "venue": "LG아트센터",
+   "year": 2016
   }
  ],
  "subGenres": [

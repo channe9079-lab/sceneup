@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612251309';
+  const SCENEUP_BUILD = '202612261309';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -2121,7 +2121,40 @@
     });
     return out;
   }
+  // 개인 기록 읽기는 찜·최애·예매·후기·관람·열람을 부를 때마다
+  // 이 함수를 거치는데, 홈·마이페이지 한 번 그릴 때만도 수십 번
+  // 불립니다. 그때마다 저장소 전체를 복제하고 모든 회원의 여섯
+  // 종류를 다시 정규화한 뒤 원본과 비교하려고 전체를 두 번
+  // 문자열로 만들면, 기록이 쌓인 회원일수록 화면 전환과 하트
+  // 누르기가 한 박자 늦어집니다. 저장된 원문이 그대로이고
+  // 지금 회원(정리 때 남길 소유자)도 같으며 예전 전역 키가
+  // 없을 때만 지난 정규화 결과를 복제해 돌려줍니다. 다른 탭이
+  // 바꾸거나 예전 키가 생기면 원문이 달라져 다시 정규화하므로
+  // 정리·보안 동작은 그대로입니다. 복제본을 주므로 호출한
+  // 쪽이 고쳐도 캐시는 오염되지 않습니다.
+  let personalByOwnerCache = null;
   function personalByOwner() {
+    const keepKey = currentOwnerKeepKeys().join(',');
+    let rawBefore = null;
+    try { rawBefore = localStorage.getItem('sceneup:personalByOwner'); }
+    catch {}
+    if (personalByOwnerCache && rawBefore !== null
+        && personalByOwnerCache.raw === rawBefore
+        && personalByOwnerCache.keep === keepKey
+        && PERSONAL_KEYS.every(key => {
+          try { return localStorage.getItem(`sceneup:${key}`) === null; }
+          catch { return false; }
+        })) {
+      return cloneStored(personalByOwnerCache.value);
+    }
+    const remember = value => {
+      let raw = null;
+      try { raw = localStorage.getItem('sceneup:personalByOwner'); }
+      catch {}
+      personalByOwnerCache = raw === null ? null
+        : {raw, keep: keepKey, value: cloneStored(value)};
+      return value;
+    };
     let byOwner = storage.get('personalByOwner', null);
     if (byOwner && typeof byOwner === 'object' && !Array.isArray(byOwner)) {
       let changed = false;
@@ -2161,7 +2194,7 @@
       const clean = normalizeLocalPersonalByOwner(byOwner);
       if (changed || JSON.stringify(byOwner) !== JSON.stringify(clean))
         storage.set('personalByOwner', clean);
-      return clean;
+      return remember(clean);
     }
     byOwner = {};
     // 예전 전역 기록은 소유자를 확실히 알 때만 옮깁니다.
@@ -2180,7 +2213,7 @@
     byOwner = normalizeLocalPersonalByOwner(byOwner);
     storage.set('personalByOwner', byOwner);
     PERSONAL_KEYS.forEach(key => storage.remove(key));
-    return byOwner;
+    return remember(byOwner);
   }
   function personalGet(key, fallback) {
     const owner = personalOwnerKey();
@@ -3036,16 +3069,35 @@
     }
     return actorNameIndexCache.get(name);
   };
-  const listedActors = () => allActors().filter(a => !a.hiddenFromList);
+  // 공개 목록도 전체 목록과 같은 기준으로 캐시합니다. 홈 배우 줄·취향
+  // 창·AI 답변은 앞쪽 몇 명만 쓰는데도 부를 때마다 배우 1만 8천여
+  // 명을 다시 거르고 있었습니다. 전체 목록 참조가 바뀔 때만 다시
+  // 거르고, 돌려받은 배열은 제자리에서 정렬·수정하지 않습니다.
+  let listedActorsCacheList = null, listedActorsCache = null;
+  const listedActors = () => {
+    const list = allActors();
+    if (listedActorsCacheList !== list) {
+      listedActorsCacheList = list;
+      listedActorsCache = list.filter(a => !a.hiddenFromList);
+    }
+    return listedActorsCache;
+  };
   const statusLabel = status => ({pending:'검토 중', approved:'승인됨', rejected:'반려됨'}[status] || '검토 중');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // ---------- 배우·작품별 SEO ----------
   // 기본 배우는 정적 프로필 페이지(actors/<id>.html)가 검색엔진에 색인되고,
   // 상세 화면을 열면 제목·설명·구조화 데이터도 그 배우/작품 기준으로 바꿉니다.
   const SITE_ORIGIN = 'https://sceneup.kro.kr';
-  const actorProfileUrl = actor => DATA.actors.some(a => a.id === actor?.id)
-    ? `${SITE_ORIGIN}/actors/${encodeURIComponent(actor.id)}.html`
-    : `${SITE_ORIGIN}/actors.html#${encodeURIComponent(actor?.id || '')}`;
+  // 기본 배우 id 집합은 페이지가 사는 동안 바뀌지 않으므로 한 번만
+  // 만들어 두고, 상세·SEO 주소를 만들 때마다 1만 8천여 명을
+  // 처음부터 훑지 않습니다.
+  let dataActorIds = null;
+  const actorProfileUrl = actor => {
+    if (!dataActorIds) dataActorIds = new Set(DATA.actors.map(a => a.id));
+    return dataActorIds.has(actor?.id)
+      ? `${SITE_ORIGIN}/actors/${encodeURIComponent(actor.id)}.html`
+      : `${SITE_ORIGIN}/actors.html#${encodeURIComponent(actor?.id || '')}`;
+  };
   // 공유 미리보기·구조화 데이터 이미지 주소: 제작사·회원 입력 포스터가
   // 섞이므로 화면 이미지와 같은 기준으로 검증합니다. data URL(업로드
   // 사진·자리표시 그림)은 og:image로 쓸 수 없고, 원문 그대로 넣으면
@@ -8593,7 +8645,12 @@
   // 관리자 반려 사유 초안(배우·공연·제작사·본인 확인), 알림 제목·내용
   // 초안도 같은 복원에서 그대로 살아나, 다음 사람이 앞사람의 사적인
   // 문의 제목과 신청자에 대한 반려 판단을 읽거나 알림 초안을 그대로
-  // 보낼 수 있어 함께 비웁니다. 이 칸들은 모두 빈 값이면 제출·반려·
+  // 보낼 수 있어 함께 비웁니다. 배우 신청·프로필 수정의 성별·학교·
+  // 학과·학년·키·몸무게도 같은 복원에서 그대로 살아나, 검토 중·반려된
+  // 신청자의 개인정보를 다음 사람이 읽을 수 있어 함께 비웁니다.
+  // 관리자 배우 수정 폼의 성별 칸도 같은 복원에서 그대로 살아나,
+  // 검토 중·반려된 신청자의 성별을 다음 사람이 읽을 수 있어 함께 비웁니다.
+  // 이 칸들은 모두 빈 값이면 제출·반려·
   // 발송이 막혀, 비워진 채 저장돼 기존 값이 조용히 지워지지 않습니다.
   // 관람 날짜 선택 칸은 autocomplete이
   // off라 닿지 않고, 닉네임 같은 공개 이름도 그대로 둡니다. 공개
@@ -8608,13 +8665,459 @@
         + '.don-bank, .don-holder, #upBookingBank, #upBookingHolder, '
         + '#inqContact, #inqBody, #communityReportDetail, '
         + 'input[autocomplete="bday"], select[autocomplete^="bday-"], '
-        + 'input[autocomplete="name"], #inqTitle, [data-reject-reason], '
+        + 'input[autocomplete="name"], input[autocomplete="nickname"], '
+        + '#inqTitle, [data-reject-reason], '
         + '[data-show-reject-reason], [data-producer-reject-reason], '
         + '[data-claim-reject-reason], #notifTitle, #notifBody, '
         + '[data-inquiry-answer], #signupEmail, #signupCompanyEmail, '
         + '#upContactEmail, #signupGender, #signupRegion, '
-        + '#accountGender, #accountRegion')
+        + '#accountGender, #accountRegion, #admBirth, #admSchool, '
+        + '#admDepartment, #admGrade, #admBody, #admRejectionReason, '
+        + '#regGender, #regSchool, #regDepartment, #regGrade, '
+        + '#regHeight, #regWeight, #regAgency, #regRole, '
+        + '#regEducation, #regDebutYear, #regDebutWork, #regDesc, '
+        + '.work-year, .work-title, .work-part, '
+        + '#watchedDate, #watchedDateYear, '
+        + '#watchedDateMonth, #watchedDateDay, #watchedVenue, '
+        + '#watchedSeat, #watchedRating, #watchedComment, #admGender, '
+        + '#admName, #admRole, #admAgency, #admDebut, #admEducation, '
+        + '#admDesc, #admWorks, #admImage, '
+        + '#signupCompanyName, #signupCompanyWebsite, '
+        + '#signupCompanyIntro, #watchedDetailDate, '
+        + '#watchedDetailDateYear, #watchedDetailDateMonth, '
+        + '#watchedDetailDateDay, #watchedDetailRating, '
+        + '#groupName, #groupDescription, #groupPostTitle, '
+        + '#groupPostBody, #groupCommentInput, #castingTitle, '
+        + '#castingRole, #castingHeadcount, #castingRegion, '
+        + '#castingDeadline, #castingBody, '
+        + '#upTitle, #upSubtitle, #upType, #upGenre, '
+        + '#upStartDate, #upEndDate, #upPerformanceTime, #upRuntime, '
+        + '#upVenue, #upVenueAddress, #upGrade, #upTicketUrl, '
+        + '#upPosterUrl, #upDesc, #upLong, #upSchedule, #upNotices, '
+        + '#castManualName, #castManualRole, [data-daily-date], '
+        + '[data-daily-time], [data-daily-cast], input[data-cast-role], '
+        + '#upCompanyName, [id^="upCredit-"], #upCreditEtc, '
+        + '#upPrice, #upPrices, #upBookingPrice, #upBookingMethod, '
+        + '#upBookingCapacity, #upBookingNote, #bookingDate, '
+        + '#bookingTime, #authEmail, #communityTitle, #communityBody, '
+        + '#communityCommentInput, #commentInput, #reviewText, '
+        + '#watchedWorkSearch, #watchedWork, #reviewWorkSearch, '
+        + '#reviewWork, #communityWorkSearch, #communityActorSearch, '
+        + '#actorCustomizePanel input[name="headline"], '
+        + '#actorCustomizePanel input[name="backgroundImage"], '
+        + '#actorCustomizePanel input[name="snsInstagram"], '
+        + '#actorCustomizePanel input[name="snsYoutube"], '
+        + '#actorCustomizePanel input[name="snsTiktok"], '
+        + '#actorCustomizePanel input[name="snsWebsite"], '
+        + '#actorCustomizePanel input[name="videoUrl"], '
+        + '#auditionFilterGender, #auditionFilterAge, '
+        + '#auditionFilterField, #auditionFilterRegion, '
+        + '#auditionFilterType, #auditionFilterKeyword, '
+        + '#adminActorQuery, #adminWorkQuery, #notifLink, '
+        + '[data-notif-search]')
         .forEach(el => { el.value = ''; });
+      // 오디션 맞춤 조건은 성별·생년에서 뽑은 나이대·지역·대학생 여부와
+      // 키워드가 칸과 요약 문구에 그대로 남았습니다. 계정 전환 때는
+      // 메모리 조건을 비우는데 페이지 이탈·뒤로가기 복원에서는 빠져 있어,
+      // 같은 기기의 다음 사람이 앞사람의 조건을 그대로 읽을 수 있었습니다.
+      // 위 값 칸들과 함께 비우고 요약도 기본 문구로 되돌립니다. 계정별로
+      // 저장된 조건 자체는 건드리지 않아 다시 들어오면 그대로 그려집니다.
+      // 관리자 배우·작품 검색어와 알림 바로가기 선택도 알림 제목·내용은
+      // 비워지는데 빠져 있어 함께 비우고, 작품 구분은 기본값인 전체로
+      // 되돌립니다.
+      const auditionSummary = document.querySelector('#auditionFilterSummary');
+      if (auditionSummary) auditionSummary.textContent =
+        '내 정보를 넣고 찾으면, 조건에 맞는 공고만 씬업 공고와 외부 공고에서 추려드려요.';
+      const adminWorkType = document.querySelector('#adminWorkType');
+      if (adminWorkType) adminWorkType.value = 'all';
+      // 로그인 이메일 칸과 커뮤니티 글·댓글, 작품 댓글, 관람 후기 초안은
+      // 위 목록에서 빠져 있었습니다. 가입 이메일은 비워지는데 로그인
+      // 이메일만 남아 뒤로가기 복원 시 앞사람 계정이 그대로 드러났고,
+      // 비공개 그룹 글·문의 초안은 비워지는데 공개 커뮤니티·후기
+      // 초안만 남아 같은 기기의 다음 사람이 읽거나 자기 이름으로
+      // 그대로 올릴 수 있었습니다. 함께 비웁니다. 커뮤니티 글 분류도
+      // 기본값인 공연 이야기로 되돌립니다. 제목·내용 필수 검증이
+      // 비워진 채 저장을 막아 기존 글이 조용히 지워지지 않습니다.
+      document.querySelectorAll('input[name="communityCategory"]')
+        .forEach(el => { el.checked = el.value === 'talk'; });
+      // 동의 체크는 값 비우기로 풀리지 않습니다. 같은 기기에서 뒤로가기로
+      // 복원되거나 계정이 바뀌면 앞사람의 약관·개인정보·마케팅 수신 동의가
+      // 그대로 체크된 채 다음 사람 가입·문의에 쓰일 수 있어 함께 해제합니다.
+      // 후원 정산 계좌 보관·이용 동의(.don-consent, id가 없어 지난 배치에서
+      // 빠졌음)와 가입 관심분야 선택도 같은 복원에서 그대로 살아나,
+      // 앞사람의 동의·취향이 다음 사람 가입·계좌 등록에 쓰일 수 있어
+      // 함께 해제합니다. 동의 없이는 계좌 등록이 막히고 관심분야는
+      // 선택 항목이라, 해제해도 기존 값이 조용히 지워지지 않습니다.
+      // 계정 수정 화면에 미리 채워지는 관심 분야·관심 장르·알림 설정
+      // (마케팅 정보 수신 동의 포함)도 빠져 있어, 같은 기기에서
+      // 뒤로가기로 복원되면 앞사람의 취향과 마케팅 동의 여부가 그대로
+      // 드러났습니다. 함께 해제하고, 비워진 채 저장하면 기존 설정이
+      // 지워지는 것은 계정 저장 쪽 확인 창구가 막습니다.
+      document.querySelectorAll(
+        '#consentAll, #consentTerms, #consentPrivacy, '
+        + '#consentMarketing, #consentGuardian, #inqConsent, '
+        + '.don-consent, input[name="signupInterestType"], '
+        + 'input[name="interestType"], input[name="interestGenre"], '
+        + '#notify-shows, #notify-actors, #notify-marketing, '
+        + '#rememberMe, #auditionFilterUnspecified')
+        .forEach(el => { el.checked = false; el.indeterminate = false; });
+      // 자동로그인 체크도 빠져 있어, 앞사람이 켜 둔 채 이동했다가
+      // 복원되면 같은 기기의 다음 사람 로그인까지 자동로그인으로
+      // 남아 세션이 길게 유지될 수 있었습니다. 오디션 조건의
+      // '조건 없는 공고 포함' 체크와 함께 해제합니다. 둘 다 기본값이
+      // 꺼짐이라 해제해도 기존 설정이 조용히 바뀌지 않습니다.
+      // 가입 회원유형(배우·제작사) 선택도 같은 복원에서 살아나 앞사람의
+      // 유형이 드러나고 다음 사람이 그대로 가입할 수 있어, 기본값인
+      // 일반 회원으로 되돌리고 제작사 전용 칸 표시도 함께 맞춥니다.
+      document.querySelectorAll('input[name="signupMemberType"]')
+        .forEach(el => { el.checked = el.value === 'general'; });
+      try { syncSignupMemberType(); } catch {}
+      // 배우 등록·프로필 수정 화면에 기존 신청 값으로 미리 채워지는
+      // 소속사·역할·학력·데뷔·소개글·대표작 줄과 배우 유형(대학생
+      // 여부)도 빠져 있어, 같은 기기에서 뒤로가기로 복원되면 앞사람의
+      // 프로필 내용이 그대로 드러났습니다. 위 값 칸들과 함께 비우고
+      // 유형은 기본값인 프로 배우로 되돌리며 대학생 전용 칸도 숨깁니다.
+      // 비워진 채 저장하면 기존 신청이 지워지는 것은 등록 저장 쪽
+      // 확인 창구(clearedReg)가 막습니다.
+      document.querySelectorAll('input[name="regActorType"]')
+        .forEach(el => { el.checked = el.value === 'pro'; });
+      const studentFields = document.querySelector('#studentFields');
+      if (studentFields) studentFields.hidden = true;
+      // 관리자 배우 수정 폼에 신청 값으로 미리 채워지는 이름·역할·
+      // 소속사·데뷔·학력·소개글·대표작·사진 경로(데이터 URL일 수
+      // 있음)와 배우 구분·공개 상태도 빠져 있어, 같은 기기에서
+      // 뒤로가기로 복원되면 신청자 프로필이 그대로 드러났습니다.
+      // 위 값 칸들과 함께 비우고 구분은 프로 배우, 공개 상태는
+      // 검토 중으로 되돌리며 대학생 전용 칸도 숨깁니다. 비워진 채
+      // 저장하면 기존 신청이 지워지는 것은 관리자 저장 쪽 확인
+      // 창구(clearedActor)가 막습니다.
+      const admActorType = document.querySelector('#admActorType');
+      if (admActorType) admActorType.value = 'pro';
+      document.querySelectorAll('.adm-student-field')
+        .forEach(el => { el.hidden = true; });
+      const admStatus = document.querySelector('#admStatus');
+      if (admStatus) admStatus.value = 'pending';
+      // 제작사 가입 칸 중 담당자 이름·전화·이메일은 위 선택자로 비워지지만
+      // 제작사명·웹사이트·소개는 빠져 있어, 같은 기기에서 뒤로가기로
+      // 복원되면 앞사람이 적어 둔 제작사 정보가 그대로 드러났습니다.
+      // 위 값 칸들과 함께 비웁니다. 회원유형이 일반 회원으로 되돌아가고
+      // 제작사로 다시 고르면 제작사명 필수 검증이 막으므로, 비워진 채
+      // 조용히 가입되지 않습니다. 문의 분류도 제목·내용·연락처는
+      // 비워지는데 선택만 남아 앞사람의 문의 종류(계정·로그인, 후원 등)가
+      // 드러나, 기본값인 첫 항목으로 되돌립니다.
+      const inqCategory = document.querySelector('#inqCategory');
+      if (inqCategory) inqCategory.selectedIndex = 0;
+      // 종료된 작품 상세에서 관람 기록으로 고른 날짜·별점도 빠져 있어,
+      // 마이페이지 관람 칸은 비워지는데 상세 칸은 같은 기기에서
+      // 뒤로가기로 복원되면 앞사람이 본 날짜와 별점이 그대로
+      // 드러났습니다. 위 값 칸들과 함께 비웁니다. 기존 기록이 있으면
+      // 등록 자체가 막히고, 비워진 채 등록해도 빈 날짜·별점의 새
+      // 기록만 생겨 기존 기록이 조용히 지워지지 않습니다.
+      // 비공개 가능 그룹(이름·소개·글·댓글)과 배우·제작사만 보는
+      // 캐스팅 공고 입력 칸도 빠져 있어, 제한 공개로 적어 둔 내용이
+      // 같은 기기에서 뒤로가기로 복원되면 그대로 드러났습니다. 위 값
+      // 칸들과 함께 비우고 공개 여부는 기본값인 공개 그룹으로
+      // 되돌립니다. 그룹 글·캐스팅 공고는 제목·내용 필수 검증이
+      // 비워진 채 저장을 막고, 그룹 수정에서 소개가 비거나 공개
+      // 여부가 바뀌면 저장 쪽 확인 창구(clearedGroup)가 막습니다.
+      document.querySelectorAll('input[name="groupVisibility"]')
+        .forEach(el => { el.checked = el.value === 'public'; });
+      // 제작사 공연 업로드·수정 폼도 담당자 연락처와 입금 계좌만
+      // 비워지고 미공개 공연 정보(제목·일정·가격·예매 정원·안내),
+      // 출연 배우·날짜별 캐스팅, 제작진, 포스터 미리보기는 남아,
+      // 같은 기기에서 뒤로가기로 복원되면 공개 전 공연 내용이 그대로
+      // 드러났습니다. 위 값 칸들과 함께 비우고 세부 장르·씬업 예매
+      // 켜짐도 해제하며 선택한 배우 목록과 포스터 원본도 버립니다.
+      // 필수 칸(공연명·기간·장소·소개·제작사명)은 비워진 채 저장이
+      // 막히고, 선택 칸이 비거나 예매가 꺼진 채 기존 공연을 저장하면
+      // 저장 쪽 확인 창구(clearedUpload)가 막습니다.
+      document.querySelectorAll(
+        'input[name="upSubGenre"], #upBookingEnabled')
+        .forEach(el => { el.checked = false; });
+      const upBookingFields = document.querySelector('#upBookingFields');
+      if (upBookingFields) upBookingFields.hidden = true;
+      ['#castSelectedList', '#dailyCastingRows'].forEach(sel => {
+        const el = document.querySelector(sel);
+        if (el) el.innerHTML = '';
+      });
+      const upPosterPreview = document.querySelector('#upPosterPreview');
+      if (upPosterPreview) upPosterPreview.src = placeholderImage('');
+      try { uploadSelectedCast = []; uploadPosterDataUrl = ''; } catch {}
+      // 예매·배우 본인 확인·후원 오버레이는 닫아도 내용이 DOM에 그대로
+      // 남았습니다. 예매 완료 화면에는 제작사 입금 계좌번호·예금주와
+      // 입금자명, 티켓 내역이, 본인 확인 화면에는 후보별 일치 사유가
+      // 들어 있어, 열린 채 다른 페이지로 갔다가 뒤로가기로 복원되거나
+      // 계정이 바뀌면 같은 기기의 다음 사람이 그대로 읽을 수 있었습니다.
+      // 위 값 칸들과 함께 오버레이 내용을 비우고 닫습니다. 다시 열면
+      // 각 화면이 내용을 새로 그리므로 이용에는 영향이 없습니다.
+      // 예매 날짜·회차 시간은 위 선택자로 비우고, 인원은 기본값인
+      // 1명으로 되돌립니다. 날짜는 필수 칸이라 비워진 채 예매 신청이
+      // 막혀 엉뚱한 날짜로 신청되지 않습니다.
+      const bookingQty = document.querySelector('#bookingQty');
+      if (bookingQty) bookingQty.value = '1';
+      ['#bookingOverlay', '#actorClaimOverlay', '#donationOverlay']
+        .forEach(sel => {
+          const el = document.querySelector(sel);
+          if (el) { el.innerHTML = ''; el.classList.remove('open'); }
+        });
+      // 이메일 인증·신고·취향 선택·배우 등록 완료 오버레이도 같은 방식으로
+      // 내용이 DOM에 남았습니다. 인증 화면에는 인증번호를 보낸 이메일
+      // 주소가 글자로, 신고 화면에는 고른 신고 사유가(상세 내용은 위
+      // 선택자로 비워짐), 취향 화면에는 이름과 고른 작품·장르·배우가,
+      // 등록 완료 화면에는 배우 이름과 검토 상태가 들어 있어, 열린 채
+      // 이동했다가 뒤로가기로 복원되거나 계정이 바뀌면 같은 기기의
+      // 다음 사람이 그대로 읽을 수 있었습니다. 네 화면 모두 다시 열면
+      // 내용을 새로 그리므로 함께 비우고 닫습니다.
+      ['#emailVerifyOverlay', '#communityReportOverlay',
+       '#tasteOverlay', '#registerCompleteOverlay']
+        .forEach(sel => {
+          const el = document.querySelector(sel);
+          if (el) { el.innerHTML = ''; el.classList.remove('open'); }
+        });
+      // 회원 탈퇴 확인 칸은 마이페이지에 고정으로 그려져 내용을 비우면
+      // 안 되지만, 열린 채 복원되면 비밀번호 칸(위 선택자로 비워짐)과
+      // 실패 사유 문구가 그대로 드러납니다. 닫고 사유만 지웁니다.
+      const deleteConfirm = document.querySelector('#deleteAccountConfirm');
+      if (deleteConfirm) deleteConfirm.classList.remove('open');
+      const deleteError = document.querySelector('#deleteAccountError');
+      if (deleteError) deleteError.textContent = '';
+      // 관람 기록·후기의 작품 고르기 칸과 커뮤니티 글의 작품·배우
+      // 태그 검색 칸은 제목·내용·후기 글은 비워지는데 빠져 있어,
+      // 고른 작품명과 태그 칩이 같은 기기에서 뒤로가기로 복원되면
+      // 앞사람이 본 작품과 붙이려던 태그가 그대로 드러나고, 태그는
+      // 메모리 상태에도 남아 다음 사람이 쓴 글에 그대로 붙을 수
+      // 있었습니다. 위 값 칸들과 함께 고른 작품 표시·검색 결과·
+      // 태그 칩을 비우고 메모리 태그도 지웁니다. 작품을 다시
+      // 고르지 않으면 관람 기록·후기 저장이 막혀 기존 기록이
+      // 조용히 바뀌지 않습니다.
+      document.querySelectorAll('.work-picker-selected, .work-picker-list')
+        .forEach(el => { el.innerHTML = ''; el.hidden = true; });
+      document.querySelectorAll(
+        '[data-community-work-results], [data-community-actor-results]')
+        .forEach(el => { el.innerHTML = ''; });
+      document.querySelectorAll('.community-selected-tag')
+        .forEach(el => el.remove());
+      try {
+        if (communityState.form) {
+          communityState.form.work_id = null;
+          communityState.form.work_title = null;
+          communityState.form.actor_id = null;
+          communityState.form.actor_name = null;
+        }
+      } catch {}
+      // 내 배우 페이지 꾸미기 칸(한줄 소개·배경·SNS·대표 영상)도
+      // 기존 값으로 미리 채워지는데 빠져 있어, 저장 전 초안까지
+      // 같은 기기에서 뒤로가기로 복원되면 그대로 드러났습니다.
+      // 위 값 칸들과 함께 비우고 테마·포인트 색상은 기본값으로,
+      // 갤러리 미리보기와 패널은 닫힌 상태로 되돌립니다. 비워진
+      // 채 저장하면 기존 꾸미기가 지워지는 것은 저장 쪽 확인
+      // 창구(clearedCustomize)가 막습니다.
+      document.querySelectorAll('input[name="actorTheme"]')
+        .forEach(el => { el.checked = el.value === 'purple'; });
+      const customizeAccent = document.querySelector(
+        '#actorCustomizePanel input[name="accent"]');
+      if (customizeAccent) customizeAccent.value = '#a259e6';
+      const customizeGallery = document.querySelector(
+        '[data-customize-gallery]');
+      if (customizeGallery) customizeGallery.innerHTML = '';
+      const customizePanel = document.querySelector('#actorCustomizePanel');
+      if (customizePanel) customizePanel.hidden = true;
+      // 관리자 알림 받는 사람 고르기는 제목·내용·바로가기는 비워지는데
+      // 회원 이름·이메일과 배우 소유자 이메일이 줄줄이 그려진 목록,
+      // 검색어, 고른 사람 체크와 요약 이름이 해제 목록에서 빠져 있어,
+      // 열린 채 이동했다가 뒤로가기로 복원되거나 계정이 바뀌면 같은
+      // 기기의 다음 사람이 회원 이메일 목록과 앞 관리자가 고른 대상을
+      // 그대로 읽을 수 있었습니다. 위 검색 칸과 함께 목록·요약·개수를
+      // 비우고 체크를 풀며 고르기 영역을 닫고, 대상 방식도 보내지
+      // 않기로 되돌립니다. 메모리 선택도 함께 비워, 복원된 화면에서
+      // 제목만 다시 적어 앞 대상에게 그대로 보내는 일을 막습니다.
+      // 관리자 화면을 다시 그리면 목록은 그때 새로 만들어집니다.
+      document.querySelectorAll('[data-notif-list]')
+        .forEach(el => { el.innerHTML = ''; });
+      document.querySelectorAll('[data-notif-pick]')
+        .forEach(el => { el.checked = false; });
+      document.querySelectorAll(
+        '[data-notif-pick-count], [data-notif-group-count]')
+        .forEach(el => { el.textContent = ''; });
+      document.querySelectorAll('[data-notif-picker]')
+        .forEach(el => { el.hidden = true; });
+      document.querySelectorAll('[data-notif-mode]')
+        .forEach(el => {
+          const active = String(el.dataset.notifMode || '')
+            .endsWith(':none');
+          el.classList.toggle('active', active);
+          el.setAttribute('aria-pressed', String(active));
+        });
+      const notifSummary = document.querySelector('#notifTargetSummary');
+      if (notifSummary) notifSummary.innerHTML = '';
+      try {
+        if (typeof adminNotifState !== 'undefined') {
+          adminNotifState.memberMode = 'none';
+          adminNotifState.actorMode = 'none';
+          adminNotifState.memberSel.clear();
+          adminNotifState.actorSel.clear();
+          adminNotifState.memberQuery = '';
+          adminNotifState.actorQuery = '';
+        }
+      } catch {}
+      // 비밀번호 재설정은 인증번호 칸과 새 비밀번호 칸 값만 비워지고
+      // '인증 완료' 상태와 대상 계정은 메모리에 그대로 남았습니다.
+      // 인증을 마친 뒤 다른 페이지로 갔다가 뒤로가기로 복원되거나
+      // 계정이 바뀌면, 같은 기기의 다음 사람이 인증번호 없이 새
+      // 비밀번호를 정해 앞사람 계정을 넘겨받을 수 있었습니다.
+      // 인증 완료 상태일 때만 재설정 흐름 자체를 처음 상태로 되돌려
+      // 새 비밀번호 칸을 다시 잠그고 제출 버튼도 로그인으로 맞춥니다.
+      // 인증번호를 보낸 단계는 그대로 둬, 메일로 받은 번호를 다시
+      // 입력해 이어갈 수 있게 합니다.
+      try {
+        if (passwordResetState.verified) resetPasswordReset();
+      } catch {}
+      // 1:1·그룹 채팅, AI 대화, 알림 패널·배너, 검색 흔적은 입력 칸만
+      // 비워지고 대화 본문·상대 이름·질문 원문·알림 미리보기(채팅
+      // 미리보기 포함)·검색어와 최근 검색어가 DOM에 그대로 남았습니다.
+      // 열린 채 다른 페이지로 갔다가 뒤로가기로 복원되거나 계정이
+      // 바뀌면 같은 기기의 다음 사람이 그대로 읽을 수 있어, 위 칸들과
+      // 함께 비우고 패널·검색창도 닫습니다. 채팅은 같은 계정으로
+      // 복원될 때만 메모리 대화로 다시 그리고(아래 pageshow), 계정이
+      // 다르면 메모리 캐시까지 비워 다시 그리지 않습니다. AI 대화는
+      // 처음 인사말로 되돌리고, 알림·최근 검색어는 다시 열 때 새로
+      // 그리므로 이용에는 영향이 없습니다.
+      ['#chatArea', '#producerChatArea', '#groupChatMessages']
+        .forEach(sel => {
+          const el = document.querySelector(sel);
+          if (el) el.innerHTML = '';
+        });
+      const aiMessages = document.querySelector('#aiMessages');
+      if (aiMessages) aiMessages.innerHTML =
+        '<div class="ai-msg ai-msg-bot ai-msg-initial">안녕하세요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.</div>';
+      const aiPanel = document.querySelector('#aiPanel');
+      if (aiPanel) {
+        aiPanel.classList.remove('open');
+        aiPanel.setAttribute('aria-hidden', 'true');
+      }
+      const notifPanel = document.querySelector('#notifPanel');
+      if (notifPanel) {
+        notifPanel.innerHTML = '';
+        notifPanel.hidden = true;
+        notifPanel.classList.remove('open');
+      }
+      document.querySelector('.notif-banner')?.remove();
+      try {
+        expandedNotificationId = '';
+        lastNotificationPanelHTML = '';
+      } catch {}
+      const searchInput = document.querySelector('#searchInput');
+      if (searchInput) searchInput.value = '';
+      ['#searchResults', '#recentKeywords'].forEach(sel => {
+        const el = document.querySelector(sel);
+        if (el) el.innerHTML = '';
+      });
+      const searchOverlay = document.querySelector('#searchOverlay');
+      if (searchOverlay) searchOverlay.classList.remove('open');
+      // 토스트는 사라진 뒤에도 문구가 DOM에 남습니다. 로그인·환영
+      // 토스트에는 이름이 들어가, 열린 채 이동했다가 뒤로가기로
+      // 복원되거나 계정이 바뀌면 같은 기기의 다음 사람이 앞사람
+      // 이름을 그대로 읽을 수 있어 함께 비우고 닫습니다.
+      document.querySelectorAll('.toast').forEach(el => {
+        clearTimeout(el._timer);
+        el.textContent = '';
+        el.classList.remove('show');
+      });
+      // 실물 티켓 사진 미리보기(blob 주소)와 인식 상태 문구는 계정
+      // 전환 때만 지워지고 페이지 이탈·뒤로가기 복원에서는 빠져
+      // 있어, 티켓 사진(날짜·좌석이 찍힌 원본)이 복원된 화면에
+      // 그대로 보였습니다. 배우 신청 사진 미리보기와 반려 사유가
+      // 들어간 상태 상자, 신청자 이름이 들어갈 수 있는 오류 문구도
+      // 같은 복원에서 그대로 살아나 함께 비웁니다. 신청 사진은
+      // 미리보기만 지우면 메모리 값이 제출에 그대로 쓰일 수 있어
+      // 폼 쪽 해제 창구로 메모리까지 비우고, 기존 신청 수정에서
+      // 사진이 비면 저장 쪽 확인 창구(clearedReg)가 막습니다.
+      const ticketPreview = document.querySelector('#ticketPhotoPreview');
+      if (ticketPreview) {
+        if (ticketPreview.dataset.objectUrl)
+          URL.revokeObjectURL(ticketPreview.dataset.objectUrl);
+        delete ticketPreview.dataset.objectUrl;
+        ticketPreview.removeAttribute('src');
+        ticketPreview.hidden = true;
+      }
+      const ticketOcrStatus = document.querySelector('#ticketOcrStatus');
+      if (ticketOcrStatus) {
+        ticketOcrStatus.textContent = '';
+        ticketOcrStatus.hidden = true;
+      }
+      const photoPreviewImg = document.querySelector('#photoPreviewImg');
+      if (photoPreviewImg) {
+        photoPreviewImg.removeAttribute('src');
+        photoPreviewImg.hidden = true;
+      }
+      const photoPlaceholder = document.querySelector('#photoPlaceholder');
+      if (photoPlaceholder) photoPlaceholder.hidden = false;
+      try {
+        document.querySelector('#registerForm')?._sceneupClearPhoto?.();
+      } catch {}
+      const editStatusBox = document.querySelector('#editStatusBox');
+      if (editStatusBox) editStatusBox.innerHTML = '';
+      document.querySelectorAll('.field-error, .form-error')
+        .forEach(el => { el.textContent = ''; });
+      document.querySelectorAll('#authForm .invalid')
+        .forEach(el => {
+          el.classList.remove('invalid');
+          el.removeAttribute('aria-invalid');
+        });
+      // 사진 크게 보기(라이트박스)는 닫아도 사진 주소·캡션이 DOM과
+      // 메모리에 남고, 열린 채 이동하면 복원된 화면에 그대로
+      // 보였습니다. 꾸미기 갤러리 사진은 공개 전 업로드본일 수 있어
+      // 사진·캡션·순서를 비우고 즉시 숨깁니다(페이드 타이머를
+      // 기다리면 뒤로가기 캐시에 열린 사진이 실립니다). 다시 열면
+      // renderLightbox가 새로 그리므로 이용에는 영향이 없습니다.
+      const lightbox = document.querySelector('#sceneupLightbox');
+      if (lightbox) {
+        const lightboxImg = lightbox.querySelector('.lightbox-img');
+        if (lightboxImg) {
+          lightboxImg.removeAttribute('src');
+          lightboxImg.alt = '';
+        }
+        const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+        if (lightboxCaption) lightboxCaption.innerHTML = '';
+        const lightboxCounter = lightbox.querySelector('.lightbox-counter');
+        if (lightboxCounter) lightboxCounter.textContent = '';
+        lightbox.classList.remove('open');
+        lightbox.hidden = true;
+      }
+      try {
+        clearTimeout(lightboxCloseTimer);
+        lightboxState = null;
+      } catch {}
+      // 가입 생년월일은 위 선택자로 비워지지만, 만 14세 미만일 때만
+      // 나타나는 보호자 동의 상자는 열린 채 남아 앞사람이 만 14세
+      // 미만이라는 사실이 복원된 화면에 그대로 드러났습니다. 함께
+      // 숨깁니다. 생년월일을 다시 넣으면 syncGuardianBox가 나이로
+      // 다시 판단하므로 가입 흐름에는 영향이 없습니다.
+      const guardianBox = document.querySelector('#guardianConsentBox');
+      if (guardianBox) guardianBox.hidden = true;
+      // 배우 목록·캐스팅 배우 검색어는 전역 검색창만 비워지고 빠져
+      // 있어, 복원된 화면에 앞사람이 찾던 배우·소속사·학교가 그대로
+      // 남고 목록도 그 검색어로 걸러진 채 보였습니다. 입력 칸과
+      // 메모리 검색어를 함께 비우고, 걸러져 있던 목록은 기본
+      // 목록으로 되돌립니다.
+      const actorSearch = document.querySelector('#actorSearchInput');
+      if (actorSearch && actorSearch.value) {
+        actorSearch.value = '';
+        try {
+          actorQuery = '';
+          actorShown = 48;
+          renderActors();
+        } catch {}
+      }
+      const castSearch = document.querySelector('#castSearchInput');
+      if (castSearch && castSearch.value) {
+        castSearch.value = '';
+        const castPicker = document.querySelector('#castPickerList');
+        if (castPicker) {
+          try { castPicker.innerHTML = castPickerResultsHTML(''); }
+          catch { castPicker.innerHTML = ''; }
+        }
+      }
     } catch {}
   }
   function clearAccountCaches() {
@@ -10745,12 +11248,24 @@
       box.querySelector('.lightbox-next').addEventListener('click', () => stepLightbox(1));
       box.addEventListener('click', e => { if (e.target === box) closeLightbox(); });
       let startX = null;
+      // 스와이프로 넘긴 뒤 따라오는 클릭은 한 번 막습니다. 빈
+      // 배경에서 밀면 넘긴 직후 클릭이 배경 클릭으로 읽혀
+      // 사진이 바뀌자마자 닫히고, 화살표 위에서 밀면 클릭이
+      // 한 번 더 눌려 두 장이 넘어갔습니다.
+      let suppressClickUntil = 0;
+      box.addEventListener('click', e => {
+        if (Date.now() >= suppressClickUntil) return;
+        e.preventDefault(); e.stopPropagation();
+      }, true);
       box.addEventListener('pointerdown', e => { startX = e.clientX; });
       box.addEventListener('pointercancel', () => { startX = null; });
       box.addEventListener('pointerup', e => {
         if (startX === null) return;
         const dx = e.clientX - startX; startX = null;
-        if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+        if (Math.abs(dx) > 48) {
+          suppressClickUntil = Date.now() + 400;
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
       });
     }
     lightboxState = {items, index};
@@ -10773,21 +11288,30 @@
     box.querySelector('.lightbox-counter').textContent = `${index + 1} / ${items.length}`;
     box.querySelector('.lightbox-prev').style.visibility = items.length > 1 ? '' : 'hidden';
     box.querySelector('.lightbox-next').style.visibility = items.length > 1 ? '' : 'hidden';
-    // 양옆 사진은 지금 사진이 뜬 뒤 낮은 우선순위로 미리 받아 둡니다.
-    // 넘기는 순간에야 받기 시작하면 캡션·순서만 먼저 바뀌고 사진 자리는
-    // 한동안 비어, 빠른 넘김에서 끊겨 보였습니다. 참조를 붙잡아 두지
-    // 않으면 브라우저가 받다 만 요청을 버릴 수 있어 상태에 보관합니다.
-    if (items.length > 1) {
-      lightboxState.preloaded = [1, -1].map(dir => {
-        const near = items[((index + dir) % items.length + items.length) % items.length];
-        const pre = new Image();
-        pre.referrerPolicy = 'no-referrer';
-        pre.decoding = 'async';
-        pre.fetchPriority = 'low';
-        pre.src = near.src;
-        return pre;
-      });
-    }
+    // 양옆 사진은 낮은 우선순위로 미리 받아 둡니다. 넘기는 순간에야
+    // 받기 시작하면 캡션·순서만 먼저 바뀌고 사진 자리는 한동안 비어,
+    // 빠른 넘김에서 끊겨 보였습니다. 참조를 붙잡아 두지 않으면
+    // 브라우저가 받다 만 요청을 버릴 수 있어 상태에 보관합니다.
+    // 사진이 두 장뿐이면 양옆이 같은 사진이라 한 번만 받고, 지금
+    // 사진과 주소가 같은 항목도 이미 받는 중이라 건너뜁니다.
+    // 데이터 절약 모드(또는 2g급 느린 연결)에서는 히어로 뒷슬라이드와
+    // 같은 기준으로 미리받기를 하지 않고, 넘길 때 그 사진만 받습니다.
+    const conn = navigator.connection;
+    const saveData = !!(conn && (conn.saveData
+      || /^(slow-)?2g$/.test(conn.effectiveType || '')));
+    const nearSrcs = items.length > 1 && !saveData
+      ? [...new Set([1, -1].map(dir =>
+          items[((index + dir) % items.length + items.length)
+            % items.length].src))].filter(src => src !== item.src)
+      : [];
+    lightboxState.preloaded = nearSrcs.map(src => {
+      const pre = new Image();
+      pre.referrerPolicy = 'no-referrer';
+      pre.decoding = 'async';
+      pre.fetchPriority = 'low';
+      pre.src = src;
+      return pre;
+    });
   }
   function stepLightbox(dir) {
     if (!lightboxState) return;
@@ -11085,6 +11609,22 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const val = name => (form.elements[name]?.value || '').trim();
+      // 페이지 이탈·뒤로가기 복원 때 꾸미기 칸이 비워지므로, 기존
+      // 값이 있는데 칸만 비어 있으면 저장 전에 확인합니다.
+      const existingStyle = actorStyleFor(actor.id);
+      const clearedCustomize = existingStyle ? [
+        ['한줄 소개', existingStyle.headline, val('headline')],
+        ['배경 이미지', /^https:/.test(existingStyle.backgroundImage || '')
+          ? existingStyle.backgroundImage : '', val('backgroundImage')],
+        ['인스타그램', existingStyle.sns.instagram, val('snsInstagram')],
+        ['유튜브', existingStyle.sns.youtube, val('snsYoutube')],
+        ['틱톡', existingStyle.sns.tiktok, val('snsTiktok')],
+        ['웹사이트', existingStyle.sns.website, val('snsWebsite')],
+        ['대표 영상', existingStyle.videoUrl, val('videoUrl')]
+      ].filter(([, before, now]) => before && !now).map(([label]) => label) : [];
+      if (clearedCustomize.length
+          && !confirm(clearedCustomize.join('·')
+            + ' 칸이 비어 있어요. 저장하면 기존 꾸미기가 지워집니다. 계속할까요?')) return;
       if (communityHasPersonalPattern(val('headline'))
           && !confirm('한줄 소개에 전화번호·이메일·계좌로 보이는 내용이 있어요. 공개 프로필에서는 자동으로 가려져서 올라갑니다. 그래도 저장할까요?')) return;
       const saveBtn = panel.querySelector('[data-customize-save]');
@@ -12407,11 +12947,20 @@
         actorQuery = input.value.trim().toLowerCase(); actorShown = 48; renderActors();
       }, 110);
     });
-    input.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const list=visibleActors(); if(list.length) selectActor(list[0].id,true); else toast('찾으시는 배우가 없습니다.'); }});
-    $('#actorSearchBtn').addEventListener('click',()=>{
-      const list=visibleActors();
-      if(list.length) selectActor(list[0].id,true); else toast('찾으시는 배우가 없습니다.');
+    // 입력은 110ms 모아 거르므로, 그 안에 엔터·검색 버튼을 누르면
+    // 아직 반영 안 된 이전 검색어로 첫 배우를 열었습니다. 누른 순간
+    // 입력값을 먼저 반영하고 예약된 다시 그리기도 취소합니다.
+    const searchFirstActor = () => {
+      clearTimeout(actorSearchTimer);
+      actorQuery = input.value.trim().toLowerCase(); actorShown = 48;
+      const list = visibleActors();
+      if (list.length) selectActor(list[0].id, true);
+      else { renderActors(); toast('찾으시는 배우가 없습니다.'); }
+    };
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); searchFirstActor(); }
     });
+    $('#actorSearchBtn').addEventListener('click', searchFirstActor);
     $$('#actorFilters [data-filter]').forEach(btn=>btn.addEventListener('click',()=>{
       actorFilter = btn.dataset.filter; actorShown = 48;
       $$('#actorFilters [data-filter]').forEach(b=>b.classList.toggle('active',b===btn));
@@ -12503,6 +13052,13 @@
       : null;
     let photoDataUrl = existing?.image || '';
     let photoChanged = false;
+    // 페이지 이탈·복원·계정 전환 때 미리보기와 함께 메모리 사진도
+    // 비웁니다. 미리보기만 지우면 앞사람 사진이 다음 사람 신청에
+    // 그대로 제출될 수 있습니다.
+    form._sceneupClearPhoto = () => {
+      if (photoDataUrl) photoChanged = true;
+      photoDataUrl = '';
+    };
     const worksRows = $('#worksRows');
     const syncStudentFields = () => {
       const type = form.querySelector('input[name="regActorType"]:checked')?.value || 'pro';
@@ -12629,6 +13185,27 @@
       }
       const actorType = form.querySelector('input[name="regActorType"]:checked')?.value || 'pro';
       const height = val('#regHeight'), weight = val('#regWeight');
+      // 페이지 이탈·복원 때 비워진 칸을 그대로 저장하면 기존 신청의
+      // 성별·학교·신체 정보가 조용히 지워지므로 확인을 거칩니다.
+      const clearedReg = existing ? [
+        !val('#regGender') && existing.gender ? '성별' : '',
+        actorTypeOf(existing) !== actorType ? '배우 유형' : '',
+        actorType === 'student' && !val('#regSchool') && existing.school ? '학교명' : '',
+        actorType === 'student' && !val('#regDepartment') && existing.department ? '학과' : '',
+        actorType === 'student' && !val('#regGrade') && existing.grade ? '학년' : '',
+        !height && String(existing.body || '').includes('cm') ? '키' : '',
+        !weight && String(existing.body || '').includes('kg') ? '몸무게' : '',
+        !val('#regAgency') && existing.agency ? '소속사' : '',
+        !val('#regRole') && existing.role && existing.role !== '뮤지컬 배우' ? '역할' : '',
+        !val('#regEducation') && existing.education ? '학력' : '',
+        !debutYear && !debutWork && existing.debut ? '데뷔 정보' : '',
+        !val('#regDesc') && existing.desc ? '소개글' : '',
+        !photoDataUrl && existing.image ? '프로필 사진' : '',
+        (existing.works || []).length
+          && $$('.work-title', worksRows).every(el => !el.value.trim()) ? '대표작' : ''
+      ].filter(Boolean) : [];
+      if (clearedReg.length
+        && !confirm(clearedReg.join('·') + ' 칸이 비어 있어요. 저장하면 기존 정보가 지워집니다. 계속할까요?')) return;
       const body = [height ? `${height}cm` : '', weight ? `${weight}kg` : ''].filter(Boolean).join(', ');
       const works = $$('.work-row', worksRows).map(row => [
         row.querySelector('.work-year').value.trim(),
@@ -15499,7 +16076,7 @@
         <form method="post" class="social-chat-form" data-group-chat-form>
           <label class="sr-only" for="groupChatInput">메시지 내용</label>
           <input class="field" id="groupChatInput" type="text" maxlength="1000"
-            placeholder="메시지를 입력하세요" autocomplete="off" spellcheck="false" required>
+            placeholder="메시지를 입력하세요" autocomplete="off" spellcheck="false" enterkeyhint="send" required>
           <button class="btn btn-purple" type="submit" data-group-chat-send>보내기</button>
         </form>
       </div>
@@ -15923,6 +16500,14 @@
     if (name.length < 2 || name.length > 40) { toast('그룹 이름은 2~40자로 입력해주세요.'); return; }
     if (description.length > 500) { toast('소개는 500자까지 입력할 수 있어요.'); return; }
     if (communityLinkCount(`${name} ${description}`) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
+    // 페이지 이탈·복원 때 비워진 칸을 그대로 저장하면 기존 소개가
+    // 지워지거나 비공개 그룹이 공개로 바뀌므로 확인을 거칩니다.
+    const clearedGroup = f.id ? [
+      !description && f.description ? '소개' : '',
+      isPublic !== (f.is_public !== false) ? '공개 여부' : ''
+    ].filter(Boolean) : [];
+    if (clearedGroup.length
+      && !confirm(clearedGroup.join('·') + ' 칸이 비어 있거나 바뀌었어요. 저장하면 기존 그룹 정보가 달라집니다. 계속할까요?')) return;
     if (communityHasPersonalPattern(`${name} ${description}`)
         && !confirm('전화번호·이메일·계좌로 보이는 내용이 있어요. 자동으로 가려져서 올라갑니다. 그래도 만들까요?')) return;
     if (!dbLoggedIn() || !DB.client) { toast('서버 연결 후 그룹을 만들 수 있어요.'); return; }
@@ -17456,6 +18041,30 @@ ${parts}
         .filter(parts => parts[1]).map(parts => [esc(parts[0] || ''), esc(parts[1]), esc(parts[2] || '')]);
       const status = val('#admStatus');
       const actorType = ACTOR_TYPES[val('#admActorType')] ? val('#admActorType') : 'pro';
+      // 페이지 이탈·복원 때 비워진 칸을 그대로 저장하면 신청자의 기존
+      // 성별·출생·학교·신체 정보와 반려 사유가 조용히 지워지므로 확인을 거칩니다.
+      const existingActor = customActors().find(a => a.id === id) || {};
+      const clearedActor = [
+        !val('#admGender') && existingActor.gender ? '성별' : '',
+        !val('#admBirth') && existingActor.birth ? '출생' : '',
+        actorType === 'student' && !val('#admSchool') && existingActor.school ? '학교명' : '',
+        actorType === 'student' && !val('#admDepartment') && existingActor.department ? '학과' : '',
+        actorType === 'student' && !val('#admGrade') && existingActor.grade ? '학년' : '',
+        !val('#admBody') && existingActor.body ? '신체' : '',
+        !val('#admName') && existingActor.name ? '이름' : '',
+        !val('#admRole') && existingActor.role ? '역할' : '',
+        !val('#admAgency') && existingActor.agency ? '소속사' : '',
+        !val('#admDebut') && existingActor.debut ? '데뷔' : '',
+        !val('#admEducation') && existingActor.education ? '학력' : '',
+        !val('#admDesc') && existingActor.desc ? '소개글' : '',
+        !val('#admWorks') && (existingActor.works || []).length ? '대표작' : '',
+        !val('#admImage') && existingActor.image ? '사진' : '',
+        actorType === 'pro' && actorTypeOf(existingActor) !== 'pro' ? '배우 구분' : '',
+        status === 'pending' && actorStatus(existingActor) !== 'pending' ? '공개 상태' : '',
+        status === 'rejected' && !val('#admRejectionReason') && existingActor.rejectionReason ? '반려 사유' : ''
+      ].filter(Boolean);
+      if (clearedActor.length
+        && !confirm(clearedActor.join('·') + ' 칸이 비어 있어요. 저장하면 기존 정보가 지워집니다. 계속할까요?')) return;
       const ok = updateCustomActor(id, {
         actorType,
         school: actorType === 'student' ? esc(val('#admSchool')) : '',
@@ -18163,7 +18772,7 @@ ${parts}
         ${chatMessagesHTML()}
       </div>
       <form method="post" class="social-chat-form" id="chatForm">
-        <input class="field" id="chatInput" type="text" placeholder="메시지를 입력하세요" maxlength="1000" autocomplete="off" spellcheck="false" required>
+        <input class="field" id="chatInput" type="text" placeholder="메시지를 입력하세요" maxlength="1000" autocomplete="off" spellcheck="false" enterkeyhint="send" required>
         <button class="btn btn-purple" type="submit">보내기</button>
       </form>
     </div>`;
@@ -19126,21 +19735,27 @@ ${parts}
       };
       saveAuditionMatchFilter();
     };
-    form.addEventListener('submit', e => { e.preventDefault(); read(); refreshAuditionList(root); });
-    $$('select, input', form).forEach(el => el.addEventListener('change', () => {
-      read(); refreshAuditionList(root);
-    }));
     let keywordTimer = null;
+    // 키워드 모아 그리기가 남아 있으면 전체보기·초기화를 누른 뒤에도
+    // 예약이 필터를 다시 켰습니다. 직접 반영하는 길에서는 취소합니다.
+    form.addEventListener('submit', e => {
+      e.preventDefault(); clearTimeout(keywordTimer); read(); refreshAuditionList(root);
+    });
+    $$('select, input', form).forEach(el => el.addEventListener('change', () => {
+      clearTimeout(keywordTimer); read(); refreshAuditionList(root);
+    }));
     $('#auditionFilterKeyword', root)?.addEventListener('input', () => {
       clearTimeout(keywordTimer);
       keywordTimer = setTimeout(() => { read(); refreshAuditionList(root); }, 250);
     });
     $('#auditionFilterAllBtn', root)?.addEventListener('click', () => {
+      clearTimeout(keywordTimer);
       auditionMatchFilter.active = false;
       saveAuditionMatchFilter();
       refreshAuditionList(root);
     });
     $('#auditionFilterResetBtn', root)?.addEventListener('click', () => {
+      clearTimeout(keywordTimer);
       auditionMatchFilter = auditionFilterBlank();
       saveAuditionMatchFilter();
       renderAuditionPage();
@@ -19465,12 +20080,25 @@ ${parts}
       // 생년월일·휴대폰·성별·거주 지역은 선택 항목이라, 페이지 이탈·복원 때
       // 비워진 칸을 그대로 저장하면 기존 정보가 조용히 지워집니다.
       // 비어 있는데 기존 값이 있으면 저장 전에 한 번 확인합니다.
+      // 관심 분야·관심 장르·알림 설정(마케팅 수신 동의 포함)도 같은
+      // 복원에서 함께 해제되므로, 전부 꺼져 있는데 기존 설정이 있으면
+      // 같은 확인에 넣습니다.
       const existingAccount = latestForCheck[user.email] || account;
+      const existingNotifications = existingAccount.notifications || {};
       const clearedPersonal = [
         !birthdate && existingAccount.birthdate ? '생년월일' : '',
         !phone && existingAccount.phone ? '휴대폰 번호' : '',
         !$('#accountGender').value && existingAccount.gender ? '성별' : '',
-        !$('#accountRegion').value && existingAccount.region ? '거주 지역' : ''
+        !$('#accountRegion').value && existingAccount.region ? '거주 지역' : '',
+        !$$('input[name="interestType"]:checked', root).length
+          && (existingAccount.interestTypes || []).length ? '관심 분야' : '',
+        !$$('input[name="interestGenre"]:checked', root).length
+          && (existingAccount.interests || []).length ? '관심 장르' : '',
+        !$('#notify-shows').checked && !$('#notify-actors').checked
+          && !$('#notify-marketing').checked
+          && (existingNotifications.shows || existingNotifications.actors
+            || existingNotifications.marketing || existingAccount.marketingConsent)
+          ? '알림 설정' : ''
       ].filter(Boolean);
       if (clearedPersonal.length
           && !confirm(clearedPersonal.join('·') + ' 칸이 비어 있어요. 저장하면 기존 정보가 지워집니다. 계속할까요?')) return;
@@ -20425,7 +21053,13 @@ ${parts}
       input.focus();
     });
     let activeIndex = -1;
-    const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); activeIndex = -1; };
+    let workSearchTimer = null;
+    // 타이핑을 모아 그리는 예약이 남아 있으면, Esc·바깥 클릭·선택으로
+    // 닫은 뒤에도 목록이 다시 열렸습니다. 닫을 때 예약도 함께 취소합니다.
+    const close = () => {
+      clearTimeout(workSearchTimer); workSearchTimer = null;
+      list.hidden = true; input.setAttribute('aria-expanded', 'false'); activeIndex = -1;
+    };
     const choose = work => {
       hidden.value = work.id;
       input.value = work.title;
@@ -20441,6 +21075,7 @@ ${parts}
       if (onSelect) onSelect(work);
     };
     const renderList = () => {
+      workSearchTimer = null;
       const rows = searchWorks(input.value);
       list.innerHTML = rows.length ? rows.map(work => `
         <button type="button" class="work-picker-item" role="option" data-work-pick="${esc(work.id)}">
@@ -20459,7 +21094,6 @@ ${parts}
         if (work) choose(work);
       }));
     };
-    let workSearchTimer = null;
     input.addEventListener('input', () => {
       // 직접 타이핑하면 기존 선택은 해제됩니다. 목록에서 골라야 선택이 확정됩니다.
       if (hidden.value && workById(hidden.value)?.title !== input.value) {
@@ -20471,8 +21105,13 @@ ${parts}
     });
     input.addEventListener('focus', renderList);
     input.addEventListener('keydown', e => {
-      const items = $$('[data-work-pick]', list);
       if (e.key === 'Escape') { close(); return; }
+      // 모아 그리기 전에 방향키·엔터를 누르면 이전 검색어 목록에서
+      // 골랐습니다. 최신 입력으로 먼저 다시 그리고 나서 고릅니다.
+      if (workSearchTimer && ['ArrowDown','ArrowUp','Enter'].includes(e.key)) {
+        clearTimeout(workSearchTimer); renderList();
+      }
+      const items = $$('[data-work-pick]', list);
       if (!items.length) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
@@ -20486,7 +21125,18 @@ ${parts}
         if (work) choose(work);
       }
     });
-    document.addEventListener('click', e => { if (!box.contains(e.target)) close(); });
+    // 바깥 클릭으로 닫는 리스너는 마이페이지를 다시 그릴 때마다
+    // 새로 붙는데, 옛 화면의 고르기 상자는 이미 버려진 DOM이라
+    // 리스너가 그 상자를 붙잡은 채 문서에 계속 쌓였습니다.
+    // 상자가 화면에서 사라진 것을 확인하면 스스로 정리합니다.
+    const onDocumentClick = e => {
+      if (!document.contains(box)) {
+        document.removeEventListener('click', onDocumentClick);
+        return;
+      }
+      if (!box.contains(e.target)) close();
+    };
+    document.addEventListener('click', onDocumentClick);
   }
 
   // ---------- 제작사 Upload (공연 업로드) ----------
@@ -20924,7 +21574,7 @@ ${parts}
     $('#castSearchInput')?.addEventListener('input', e => {
       clearTimeout(castSearchTimer);
       const value = e.target.value;
-      const run = () => { $('#castPickerList').innerHTML = castPickerResultsHTML(value); };
+      const run = () => { const el = $('#castPickerList'); if (el) el.innerHTML = castPickerResultsHTML(value); };
       if (!value.trim()) run();
       else castSearchTimer = setTimeout(run, 90);
     });
@@ -21075,6 +21725,41 @@ ${parts}
         actorId: c.actorId || '', name: c.name, role: (c.role || '').trim(),
         image: c.image || '', actorInfo: c.actorInfo || ''
       })).filter(c => c.name);
+      // 페이지를 떠날 때 비워진 업로드 칸을 그대로 저장하면 기존
+      // 공연의 선택 정보·캐스팅·예매 설정이 조용히 지워지므로
+      // 확인을 거칩니다. 담당자 이름·연락처도 같은 이유로 함께 봅니다.
+      const clearedUpload = existing ? [
+        !val('#upSubtitle') && existing.subtitle ? '부제' : '',
+        !val('#upType') && existing.type !== '뮤지컬' ? '공연 유형' : '',
+        !val('#upGenre') && existing.genre !== 'drama' ? '장르' : '',
+        !$$('input[name="upSubGenre"]:checked', form).length
+          && (existing.subGenre || []).length ? '세부 장르' : '',
+        !val('#upPerformanceTime') && existing.performanceTime ? '공연 일시·회차' : '',
+        !val('#upRuntime') && existing.runtime ? '러닝타임' : '',
+        !val('#upVenueAddress') && existing.venueAddress ? '공연장 주소' : '',
+        !val('#upGrade') && existing.grade ? '관람 연령' : '',
+        !val('#upTicketUrl') && existing.ticketUrl ? '예매 링크' : '',
+        !uploadPosterDataUrl && !posterUrl && existing.poster ? '포스터' : '',
+        !val('#upDesc') && existing.desc ? '한줄 소개' : '',
+        !val('#upSchedule') && existing.schedule ? '운영·예매 안내' : '',
+        !val('#upNotices') && existing.notices ? '공지사항' : '',
+        !cast.length && (existing.cast || []).length ? '출연 배우' : '',
+        !dailyCasting.length && (existing.dailyCasting || []).length ? '날짜별 캐스팅' : '',
+        !val('#upContactName') && existing.contactName ? '담당자' : '',
+        !val('#upContactPhone') && existing.contactPhone ? '담당자 연락처' : '',
+        !Object.keys(credits).some(k => k !== 'producer')
+          && Object.keys(existing.credits || {}).some(k => k !== 'producer') ? '제작진' : '',
+        !priceRaw && existing.price ? '기본 가격' : '',
+        !prices.length && (existing.prices || []).length ? '등급별 가격' : '',
+        !bookingEnabled && existing.bookingEnabled ? '씬업 예매' : '',
+        bookingEnabled && !val('#upBookingMethod')
+          && existing.bookingPaymentMethod === 'onsite' ? '결제 방식' : '',
+        bookingEnabled && !val('#upBookingCapacity')
+          && existing.bookingCapacity ? '회차 정원' : '',
+        bookingEnabled && !val('#upBookingNote') && existing.bookingNote ? '예매 안내' : ''
+      ].filter(Boolean) : [];
+      if (clearedUpload.length
+        && !confirm(clearedUpload.join('·') + ' 칸이 비어 있거나 꺼져 있어요. 저장하면 기존 공연 정보가 지워집니다. 계속할까요?')) return;
       // 공개 칸에 전화번호·이메일·계좌로 보이는 내용이 있으면, 공개
       // 화면에서는 자동으로 가려진다는 것을 등록 전에 알려줍니다.
       // 담당자 연락처 칸은 공개되지 않으므로 검사에서 제외합니다.
@@ -21482,6 +22167,21 @@ ${parts}
         watchedDateParts.find(sel => !sel?.value)?.focus();
         return;
       }
+      // 페이지 이탈·복원 때 비워진 칸을 그대로 저장하면 기존 관람 기록의
+      // 날짜·공연장·좌석·별점·한줄평이 조용히 지워지므로 확인을 거칩니다.
+      // 공연장은 비우면 작품 기본 공연장으로 바뀌므로, 기존 값이 그 기본값과
+      // 다를 때만 지워지는 것으로 봅니다.
+      const watchedVenueFallback = work.isMovie ? '극장' : work.venue || '';
+      const clearedWatched = editingWatchedRecord ? [
+        !$('#watchedDate').value && editingWatchedRecord.date ? '관람 날짜' : '',
+        !$('#watchedVenue').value.trim() && editingWatchedRecord.venue
+          && editingWatchedRecord.venue !== watchedVenueFallback ? '공연장' : '',
+        !$('#watchedSeat').value.trim() && editingWatchedRecord.seat ? '좌석' : '',
+        !Number($('#watchedRating').value) && Number(editingWatchedRecord.rating) ? '별점' : '',
+        !$('#watchedComment').value.trim() && editingWatchedRecord.comment ? '한줄평' : ''
+      ].filter(Boolean) : [];
+      if (clearedWatched.length
+        && !confirm(clearedWatched.join('·') + ' 칸이 비어 있어요. 저장하면 기존 정보가 지워집니다. 계속할까요?')) return;
       e.target.dataset.submitting = '1';
       const list = watchedRecords();
       if (editingWatchedId) {
@@ -49743,6 +50443,44 @@ function aiCurrentAnswer(raw, q) {
     return null;
   }
 
+  // 손발 차가움·수족냉증, 얼굴 화끈거림·빨개짐·안면홍조 구어체
+  // (2026-12-25 강화): "손발이 차가워"·"수족냉증 있어"·"안면홍조
+  // 있어"를 못 찾음 폴백으로, "얼굴이 화끈거려"·"얼굴이 빨개졌어"를
+  // '얼굴' 작품으로, "뺨이 화끈거려"를 이화정 배우로, 작품명을 함께
+  // 말하면 레베카 림 배우로 오인하던 것 수정. 손발 시림·손 떨림·땀,
+  // 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiColdHandsFaceFlushColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(손발|수족|얼굴|화끈|뺨|홍조|차가)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 손발이 차갑거나 수족냉증이 있는 구어체
+    // ("손발이 시려"·"발이 시려"만 말한 경우와 오한은 기존 흐름 유지)
+    if (/수족냉증/.test(q)
+        || /(손발|손|발)(이|은|도)?\s*(너무\s*)?(차가워|차갑|차고|차서|차요)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '손발이 차가우면 몸 전체가 으슬으슬하고 집중도 흐트러지죠, 그럴 만해요. '
+          + '손은 주머니나 무릎 위에 올려 따뜻하게 감싸고, 발은 자리 안에서 발목을 천천히 돌려줘요. 객석은 에어컨 때문에 생각보다 쌀쌀할 수 있으니 겉옷을 덮어주면 편해요. 인터미션에는 따뜻한 음료를 마시고 천천히 걸어줘요. '
+          + '한쪽만 유난히 차갑고 색이 변하거나 저림·통증이 계속되면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '화장실 어디야?']};
+    }
+
+    // 얼굴·뺨이 화끈거리거나 빨개지고 안면홍조가 있는 구어체
+    if (/안면홍조/.test(q)
+        || /(얼굴|뺨|볼)(이|은|가)?\s*(너무\s*)?(화끈|빨개|빨갛|달아오|뜨거워|뜨겁)/.test(q)
+        || /얼굴에\s*열이\s*(나|올라)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '얼굴이 화끈거리면 괜히 신경 쓰이고 덥게 느껴지죠, 그럴 만해요. '
+          + '겉옷을 한 겹 벗고 시원한 물을 조금씩 마셔줘요. 인터미션에는 로비에서 바람을 쐬며 천천히 식혀줘요. 술이나 매운 음식을 먹은 뒤라면 시간이 지나며 가라앉는 경우가 많아요. '
+          + '두근거림이나 숨참, 입술·혀 붓기가 함께 오면 바로 안내 직원에게 말하고 도움을 받아줘요. 자주 반복되거나 오래가면 진료를 받아봐요.',
+        cards: workCards, chips: ['화장실 어디야?', '러닝타임 짧은 공연']};
+    }
+    return null;
+  }
+
   // 체함·위산 역류·명치 통증, 담 걸림·종아리 땡김·목 칼칼함/쉼 구어체
   // (2026-12-25 강화): "밥 먹고 체한 것 같아"를 모른다고 답하고,
   // "위산이 올라와"를 '이올라오스' 작품으로, "명치가 아파"를
@@ -49854,6 +50592,1083 @@ function aiCurrentAnswer(raw, q) {
     return null;
   }
 
+  // 목 뻣뻣함·고개 안 돌아감, 위 통증·머리 지끈거림 구어체
+  // (2026-12-25 강화): "목이 뻣뻣해"를 인기작 폴백으로, "위가
+  // 아파"를 '아파도 미안하지 않습니다' 작품으로, "머리가
+  // 지끈거려"를 '머리' 작품으로 오인하던 것 수정. 담 걸림·명치
+  // 통증·목 쉼·편두통·작품 줄거리·배우 검색·추천 요청은 기존
+  // 흐름 유지.
+  function aiStiffNeckStomachHeadColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(뻣뻣|위가|머리|지끈)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 목이 뻣뻣하거나 고개가 잘 안 돌아가는 구어체
+    // ("어깨에 담 걸렸어"·"어깨가 결려"는 기존 흐름 유지)
+    if (/(목|어깨|등)(이|은|가)?\s*(너무\s*)?(뻣뻣|굳었|굳어)/.test(q)
+        || /(고개|목)(가|이)?\s*(잘\s*)?안\s*(돌아가|돌아|움직여)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '목이 뻣뻣하면 고개를 돌릴 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '억지로 크게 돌리거나 세게 주무르지 말고, 자리 안에서 어깨 힘을 빼고 자세를 조금씩 바꿔줘요. 인터미션에는 일어나서 천천히 걸으며 가볍게 풀어줘요. '
+          + '팔에 힘이 빠지거나 저림이 계속되고 열이 나면서 목이 굳으면 무리하지 말고 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '다리 저림 풀어줘']};
+    }
+
+    // 위가 아프거나 위 통증이 있는 구어체
+    // ("명치가 아파"·"속이 쓰려"·배 아픔은 기존 흐름 유지)
+    if (/위(가|는|를)?\s*(너무\s*)?(아파|아프|쓰려|꽉|답답)/.test(q)
+        || /위\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '위가 아프면 앉아 있는 내내 속이 신경 쓰이죠, 그럴 만해요. '
+          + '꽉 끼는 옷을 조금 느슨하게 하고 자세를 세워 앉아, 물은 조금씩만 마셔줘요. 맵고 기름진 음식과 커피는 잠깐 피해줘요. 너무 힘들면 안내 직원에게 조용히 말하고 로비에서 쉬어요. 재입장은 제한될 수 있어요. '
+          + '가슴이 조이듯 아프거나 식은땀이 나고 토하거나 피가 섞이면 공연보다 몸이 먼저예요. 바로 도움을 받아줘요.',
+        cards: workCards, chips: ['화장실 어디야?', '러닝타임 짧은 공연']};
+    }
+
+    // 머리가 지끈거리거나 욱신거리는 구어체
+    // ("머리 아파"·"편두통이 있어"는 기존 흐름 유지)
+    if (/머리(가|는)?\s*(너무\s*)?(지끈|욱신)/.test(q)
+        || /(지끈거리|욱신거리)/.test(q) && /머리/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '머리가 지끈거리면 무대 빛과 소리까지 더 크게 느껴지죠, 그럴 만해요. '
+          + '눈을 잠깐 감고 어깨 힘을 빼고, 물을 조금씩 마셔줘요. 너무 힘들면 인터미션에 로비에서 조용히 쉬어요. 재입장은 제한될 수 있어요. '
+          + '갑자기 심하게 아프거나 말이 어눌해지고 한쪽 힘이 빠지면 바로 안내 직원에게 말하고 도움을 받아줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '화장실 어디야?']};
+    }
+    return null;
+  }
+
+  // 눈 충혈·눈꺼풀 떨림, 턱 통증·손 베인 상처 구어체
+  // (2026-12-25 강화): "눈이 충혈됐어"를 이충주 배우로, "눈이
+  // 빨개졌어"·"손 베었어"·"칼에 베었어"를 인기작 폴백으로,
+  // "눈꺼풀이 떨려"·"눈 밑이 떨려"를 긴장·심장 두근거림으로,
+  // "턱이 아파"·"턱관절이 아파"를 이아진 배우로, "턱이 너무
+  // 아파"를 '너무 시끄러운 고독' 작품으로, "손가락 베었어 피 나"를
+  // 손가은 배우로, 작품명을 함께 말하면 레베카 림 배우로 오인하던
+  // 것 수정. 눈 건조·시림, 손 떨림, 코피, 작품 줄거리·배우 검색·
+  // 추천 요청은 기존 흐름 유지.
+  function aiEyeJawCutColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(충혈|눈꺼풀|턱|베었|상처)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 눈이 충혈되거나 빨개진 구어체
+    // ("눈이 건조해"·"눈이 시려"만 말한 경우는 기존 흐름 유지)
+    if (/충혈/.test(q)
+        || /눈(이|은|가)?\s*(너무\s*)?(빨개|빨갛|붉어|핏발)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '눈이 충혈되거나 빨개지면 무대 조명까지 더 눈부시게 느껴지죠, 그럴 만해요. '
+          + '손으로 비비지 말고, 인터미션에 로비에서 눈을 감고 잠깐 쉬어줘요. 렌즈를 꼈으면 빼고 안경으로 바꾸는 게 편하고, 인공눈물은 로비에서 넣어줘요. '
+          + '통증이 있거나 시야가 흐려지고 빛이 유난히 눈부시면 무리하지 말고 진료를 받아봐요. 한쪽 눈만 심하게 빨개져도 확인해줘요.',
+        cards: workCards, chips: ['눈이 뻑뻑해', '안경 끼고 봐도 돼?']};
+    }
+
+    // 눈꺼풀이나 눈 밑이 떨리는 구어체
+    // ("손이 떨려"·긴장 두근거림은 기존 흐름 유지)
+    if (/(눈꺼풀|눈\s*밑|눈가)(이|은|가)?\s*(파르르\s*)?(떨려|떨리|떨림|실룩)/.test(q)
+        || /눈(이|은)?\s*(파르르\s*)?떨려/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '눈꺼풀이 떨리면 자꾸 신경 쓰여서 장면에 집중하기 어렵죠, 그럴 만해요. '
+          + '피곤하거나 커피를 많이 마신 날 더 떨릴 수 있으니, 인터미션에 눈을 감고 잠깐 쉬고 물을 마셔줘요. 눈을 세게 비비거나 억지로 멈추려고 힘주지 않아도 돼요. '
+          + '며칠씩 계속되거나 얼굴 다른 곳까지 떨리고 눈이 감기면 진료를 받아봐요.',
+        cards: workCards, chips: ['눈이 뻑뻑해', '러닝타임 짧은 공연']};
+    }
+
+    // 턱이나 턱관절이 아픈 구어체
+    if (/턱관절/.test(q)
+        || /턱(이|은|가)?\s*(너무\s*)?(아파|아프|뻐근|욱신|딱딱|결려)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '턱이 아프면 입을 벌리고 다물 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '이를 꽉 물지 않게 턱 힘을 빼고, 질기거나 딱딱한 음식은 잠깐 피해줘요. 공연 중에는 하품할 때 입을 크게 벌리지 않게 손으로 턱을 가볍게 받쳐줘요. '
+          + '입이 잘 안 벌어지거나 턱이 걸린 느낌이 들고 통증이 계속되면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '화장실 어디야?']};
+    }
+
+    // 손이나 손가락을 베어 상처가 나고 피가 나는 구어체
+    // (코피는 기존 흐름 유지)
+    if (/(손가락|손|팔|다리)(을|이|가|에)?\s*(칼에\s*)?베(었|어|인|었어)/.test(q)
+        || /칼에\s*베/.test(q) || /상처(가|는)?\s*(났|나서|아파)/.test(q)
+        || /(손가락|손)(에서|에)?\s*피(가)?\s*(나|흘러)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '손을 베이면 피가 보여서 먼저 놀라죠, 그럴 만해요. '
+          + '깨끗한 거즈나 휴지로 상처를 꾹 눌러 지혈하고, 피가 멎으면 흐르는 물에 씻고 밴드를 붙여줘요. 공연장이면 안내 직원에게 말하면 구급용품이 있는지 확인해줄 수 있어요. '
+          + '상처가 깊거나 피가 잘 멈추지 않고 손가락 감각이 둔하면 바로 진료를 받아봐요. 공연보다 몸이 먼저예요.',
+        cards: workCards, chips: ['화장실 어디야?', '러닝타임 짧은 공연']};
+    }
+    return null;
+  }
+
+  // 꼬리뼈·엉덩이 통증, 갈비뼈·멍·발톱 통증 구어체
+  // (2026-12-25 강화): "꼬리뼈가 아파"를 '꼬리솜 이야기' 작품으로,
+  // "엉덩이가 아파"를 치통으로, "갈비뼈가 아파"를 '아파도 미안하지
+  // 않습니다' 작품으로, "발톱이 아파"를 이아진 배우로, "멍이 들었어"를
+  // 인기작 폴백으로, 작품명을 함께 말하면 레베카 림 배우로 오인하던
+  // 것 수정. 치통·손 베임·목 뻣뻣함·작품 줄거리·배우 검색·추천
+  // 요청은 기존 흐름 유지.
+  function aiTailboneRibBruiseColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(꼬리|엉덩이|갈비뼈|멍|발톱)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 꼬리뼈나 엉덩이가 아프거나 배기는 구어체
+    // ("이가 아파" 치통은 기존 흐름 유지)
+    if (/(꼬리뼈|엉덩이)(가|는|이)?\s*(너무\s*)?(아파|아프|욱신|배겨|배기|저려|결려)/.test(q)
+        || /꼬리뼈\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '꼬리뼈나 엉덩이가 아프면 오래 앉아 있는 것 자체가 힘들죠, 그럴 만해요. '
+          + '등을 등받이에 기대고 엉덩이를 뒤로 붙여 앉으면 눌리는 느낌이 조금 덜해요. 다리를 꼬지 말고, 인터미션에는 일어나서 천천히 걸어줘요. 얇은 겉옷을 접어 깔면 배김이 덜할 수 있어요. '
+          + '넘어진 뒤 아프거나 다리가 저리고 힘이 빠지며 대소변 감각이 이상하면 무리하지 말고 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 갈비뼈가 아프거나 숨 쉴 때 결리는 구어체
+    if (/갈비뼈(가|는|이)?\s*(너무\s*)?(아파|아프|욱신|결려|찌릿)/.test(q)
+        || /갈비뼈\s*통증/.test(q)
+        || /숨\s*(쉴|쉬면|들이쉴)\s*때\s*(옆구리|갈비|가슴)(가|이)?\s*(아파|결려)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '갈비뼈가 아프면 숨을 쉴 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '아픈 쪽을 세게 누르거나 몸을 크게 비틀지 말고, 자세를 곧게 하고 천천히 숨 쉬어줘요. 부딪힌 곳이면 공연 중에는 무리해서 움직이지 않는 게 좋아요. '
+          + '숨이 차거나 가슴이 조이듯 아프고 식은땀이 나면 공연보다 몸이 먼저예요. 바로 안내 직원에게 말하고 도움을 받아줘요. 통증이 계속되거나 붓고 멍이 커져도 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '화장실 어디야?']};
+    }
+
+    // 멍이 들거나 생긴 구어체 ("멍청해" 같은 말은 제외)
+    if (/멍(이|은|가)?\s*(들었|들어서|들고|생겼|생겨|났)/.test(q)
+        || /멍들/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '멍이 들면 부딪힌 곳이 자꾸 신경 쓰이죠, 그럴 만해요. '
+          + '처음에는 차갑게 식혀주면 붓기가 덜할 수 있고, 세게 문지르지는 말아줘요. 공연 중이면 아픈 곳이 좌석 팔걸이에 눌리지 않게 자세를 조금 바꿔줘요. '
+          + '멍이 빠르게 커지거나 심하게 붓고 통증이 계속되며 머리를 부딪힌 뒤 어지럽거나 토하면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '화장실 어디야?']};
+    }
+
+    // 발톱이 아프거나 파고드는 구어체
+    if (/(내성\s*)?발톱(이|은|가)?\s*(너무\s*)?(아파|아프|파고|욱신|붓)/.test(q)
+        || /내성\s*발톱/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '발톱이 아프면 걸을 때마다 발끝이 신경 쓰이죠, 그럴 만해요. '
+          + '발끝을 누르는 신발은 피하고, 공연 중에는 발가락에 힘을 빼고 신발 끈을 조금 느슨하게 해줘요. 파고든 발톱을 억지로 파내거나 깊이 자르지는 말아줘요. '
+          + '붉게 붓고 고름이 나거나 통증이 계속되면 진료를 받아봐요. 발 감각이 둔한 편이면 더 조심해줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 발바닥·뒤꿈치 통증, 정강이·허벅지 통증 구어체
+  // (2026-12-25 강화): "발바닥이 아파"를 이아진 배우로, "뒤꿈치가
+  // 아파"를 '아파도 미안하지 않습니다' 작품으로, "정강이가 아파"를
+  // 치통으로, "허벅지가 아파"를 허영지 배우로, 작품명을 함께 말하면
+  // 레베카 림 배우로 오인하던 것 수정. 발목 삐임·종아리 쥐·발톱
+  // 통증·작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiFootSoleShinThighColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(발바닥|뒤꿈치|정강이|허벅지)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 발바닥이나 뒤꿈치가 아프거나 찌릿한 구어체
+    if (/(발바닥|발\s*뒤꿈치|뒤꿈치)(가|는|이)?\s*(너무\s*)?(아파|아프|욱신|찌릿|쑤셔|당겨)/.test(q)
+        || /(발바닥|뒤꿈치)\s*통증/.test(q)
+        || /족저\s*근막염/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '발바닥이나 뒤꿈치가 아프면 서 있거나 걸을 때마다 발밑이 신경 쓰이죠, 그럴 만해요. '
+          + '공연 중에는 발에 힘을 빼고 신발 끈을 조금 느슨하게 해줘요. 인터미션에는 앉아서 발목을 천천히 돌리고, 딱딱한 바닥에 오래 서 있지 않는 게 좋아요. 쿠션이 있는 신발이 발밑 부담을 덜어줘요. '
+          + '아침 첫발부터 찌릿하게 아프거나 붓고 통증이 계속되면 무리하지 말고 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 정강이나 허벅지가 아프거나 당기는 구어체
+    // ("이가 아파" 치통은 기존 흐름 유지)
+    if (/(정강이|허벅지)(가|는|이)?\s*(너무\s*)?(아파|아프|욱신|당겨|당기|뻐근|쑤셔|결려)/.test(q)
+        || /(정강이|허벅지)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '정강이나 허벅지가 아프면 앉아 있어도 다리가 자꾸 신경 쓰이죠, 그럴 만해요. '
+          + '다리를 꼬지 말고 발바닥을 바닥에 두고, 자리 안에서 발목을 천천히 움직여줘요. 인터미션에는 일어나서 천천히 걸으면 뻐근함이 조금 풀릴 수 있어요. 아픈 곳을 세게 주무르지는 말아줘요. '
+          + '한쪽 다리만 붓거나 저림과 힘 빠짐이 있고 통증이 계속되면 무리하지 말고 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 손목·손가락 통증, 발가락 통증 구어체
+  // (2026-12-25 강화): "손가락이 아파"·"손목이 아파"를 일반 통증으로,
+  // "손가락 마디가 아파"를 손가은 배우로, "손목이 시큰거려"를 이시형
+  // 배우로, "발가락이 아파"를 '발가락 육상천재' 작품으로, 작품명을
+  // 함께 말하면 레베카 림 배우로 오인하던 것 수정. 손 베임·발톱
+  // 통증·작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiWristFingerToeColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(손목|손가락|발가락)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 손목이나 손가락이 아프거나 저리고 시큰한 구어체
+    // ("손가락 베었어" 손 베임은 기존 흐름 유지)
+    if (/(손목|손가락)(\s*마디)?(이|가|은|는)?\s*(너무\s*)?(아파|아프|저려|저리|시큰|욱신|붓|부었|부어|뻐근|결려|둔해)/.test(q)
+        || /(손목|손가락)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '손목이나 손가락이 아프면 휴대폰을 쥐거나 가방을 드는 것까지 신경 쓰이죠, 그럴 만해요. '
+          + '공연 중에는 손을 무릎 위에 편하게 두고 손가락을 천천히 폈다 오므려줘요. 가방 끈이 손목을 누르고 있으면 반대쪽으로 바꿔 들고, 아픈 마디를 억지로 꺾거나 세게 주무르지는 말아줘요. '
+          + '붓기가 계속되거나 손가락 색이 변하고 감각이 둔하며 힘이 빠지면 진료를 받아봐요. 한쪽 팔까지 힘이 빠지거나 말이 어눌해지면 바로 안내 직원에게 말하고 도움을 받아줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 발가락이 아프거나 붓는 구어체
+    // ("발톱이 아파" 발톱 통증은 기존 흐름 유지)
+    if (/발가락(이|가|은|는)?\s*(너무\s*)?(아파|아프|붓|부었|부어|욱신|저려|찌릿|쑤셔)/.test(q)
+        || /발가락\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '발가락이 아프면 걸을 때마다 신발 앞쪽이 자꾸 신경 쓰이죠, 그럴 만해요. '
+          + '공연 중에는 발가락에 힘을 빼고 신발 끈을 조금 느슨하게 해줘요. 발끝을 누르는 신발은 피하고, 인터미션에는 앉아서 쉬는 게 좋아요. 부딪힌 발가락을 억지로 구부리거나 세게 주무르지는 말아줘요. '
+          + '붓고 멍이 커지거나 발가락 색이 변하고 감각이 둔하며 통증이 계속되면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 팔꿈치·팔뚝 통증, 손등·발등 통증 구어체
+  // (2026-12-25 강화): "팔뚝이 아파"를 이아진 배우로, "팔꿈치가
+  // 시큰거려"를 인기작 폴백으로, "손등이 아파"·"발등이 아파"를
+  // 등·옆구리 통증으로 오인하던 것 수정. 옆사람 팔꿈치 닿음·
+  // 등 통증·손목·발가락·작품 줄거리·배우 검색·추천 요청은
+  // 기존 흐름 유지.
+  function aiElbowForearmHandFootTopColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(팔꿈치|팔뚝|손등|발등)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 팔꿈치나 팔뚝이 아프거나 시큰하고 저린 구어체
+    // ("옆사람 팔꿈치가 닿아" 옆 관객 상황은 기존 흐름 유지)
+    if (!/(옆사람|옆\s*사람|옆자리)/.test(q)
+        && (/(팔꿈치|팔뚝)(이|가|은|는)?\s*(너무\s*)?(아파|아프|시큰|저려|저리|욱신|뻐근|결려|붓|부었|부어|당겨|당기)/.test(q)
+        || /(팔꿈치|팔뚝)\s*통증/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '팔꿈치나 팔뚝이 아프면 팔을 굽히거나 가방을 드는 것까지 신경 쓰이죠, 그럴 만해요. '
+          + '공연 중에는 팔걸이에 팔꿈치를 오래 기대지 말고 팔을 무릎 위에 편하게 얹어줘요. 가방 끈이 팔뚝을 누르고 있으면 반대쪽으로 바꿔 들고, 아픈 곳을 억지로 펴거나 세게 주무르지는 말아줘요. '
+          + '붓기가 계속되거나 손까지 저리고 감각이 둔하며 힘이 빠지면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 손등이나 발등이 아프거나 붓는 구어체
+    // ("등이 아파" 등·옆구리 통증은 기존 흐름 유지)
+    if (/(손등|발등)(이|가|은|는)?\s*(너무\s*)?(아파|아프|붓|부었|부어|욱신|저려|찌릿|쑤셔|뻐근)/.test(q)
+        || /(손등|발등)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '손등이나 발등이 아프면 가방 끈이나 신발이 닿을 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '손등이 아프면 가방 끈이나 시계가 누르는 곳을 옮겨주고, 발등이 아프면 신발 끈을 조금 느슨하게 해줘요. 공연 중에는 아픈 곳에 힘을 빼고, 인터미션에는 앉아서 쉬는 게 좋아요. 부딪힌 곳을 억지로 누르거나 세게 주무르지는 말아줘요. '
+          + '붓고 멍이 커지거나 색이 변하고 감각이 둔하며 걷기 어려울 만큼 아프면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 종아리·아랫배 통증, 이마·뒤통수·광대 통증 구어체
+  // (2026-12-25 강화): "종아리가 아파"를 최아리 배우로,
+  // "아랫배가 아파"를 '아랫것들의 위' 작품으로, "이마가 아파"를
+  // 이마다 미오 배우로, "뒤통수가 아파"·"광대가 아파"를 작품으로
+  // 오인하던 것 수정. 다리 쥐·생리통·설사·두통·작품 줄거리·
+  // 배우 검색·추천 요청은 기존 흐름 유지.
+  function aiCalfLowerBellyFaceHeadColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(종아리|아랫배|이마|뒤통수|광대)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 종아리가 아프거나 당기고 뭉치는 구어체
+    // ("다리에 쥐 났어" 쥐 상황은 기존 흐름 유지)
+    if (!/쥐/.test(q)
+        && (/(종아리)(이|가|은|는)?\s*(너무\s*)?(아파|아프|당겨|당기|뻐근|저려|저리|욱신|붓|부었|부어|뭉쳤|뭉쳐|결려)/.test(q)
+        || /종아리\s*통증/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '종아리가 아프면 오래 앉아 있을수록 더 뻐근하게 느껴지죠, 그럴 만해요. '
+          + '공연 중에는 발끝을 몸 쪽으로 천천히 당겼다 놓거나 발목을 가볍게 돌려줘요. 인터미션에는 일어나서 조금 걷고 물을 마시는 게 좋아요. 뭉친 곳을 세게 주무르거나 억지로 늘리지는 말아줘요. '
+          + '한쪽 종아리만 붓고 열이 나거나 통증이 계속 심해지면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 아랫배가 아프거나 쑤시는 구어체
+    // (생리통·설사를 함께 말하면 기존 흐름 유지)
+    if (!/(생리|설사)/.test(q)
+        && (/(아랫배)(가|는|은)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|당겨|당기|결려|콕콕)/.test(q)
+        || /아랫배\s*통증/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '아랫배가 아프면 앉아 있는 것 자체가 힘들죠, 그럴 만해요. '
+          + '허리띠나 꽉 끼는 옷을 조금 느슨하게 하고, 손으로 배를 따뜻하게 감싸줘요. 화장실이 마려우면 참지 말고 안내 직원에게 말하고 다녀오는 게 좋아요. '
+          + '통증이 점점 심해지거나 열이 나고 토하거나 출혈이 있으면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 이마나 뒤통수, 광대가 아프거나 욱신거리는 구어체
+    // ("머리가 아파" 두통은 기존 흐름 유지)
+    if (/(이마|뒤통수|광대뼈|광대)(가|는|은)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|뻐근|붓|부었|부어|찌릿)/.test(q)
+        || /(이마|뒤통수|광대뼈|광대)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '이마나 뒤통수, 광대가 아프면 장면에 집중하기 어렵죠, 그럴 만해요. '
+          + '목과 어깨 힘을 빼고 자세를 바로 앉아줘요. 부딪힌 곳이 있으면 붓기가 커지는지 살펴보고, 공연 중에는 화면 밝기를 낮추는 것도 도움이 돼요. '
+          + '갑자기 심하게 아프거나 토하고 시야가 이상하며 말이 어눌해지면 바로 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 사타구니·목덜미 통증, 쇄골·승모근·날개뼈 통증 구어체
+  // (2026-12-25 강화): "사타구니가 아파"·"목덜미가 아파"·
+  // "어깨뼈가 아파"를 '아파도 미안하지 않습니다' 작품으로,
+  // "쇄골이 아파"·"승모근이 아파"를 배우로, "날개뼈가 아파"를
+  // '날개' 작품으로, 작품명을 함께 말하면 레베카 림 배우로
+  // 오인하던 것 수정. 목·어깨 결림, 옆구리·갈비뼈 통증,
+  // 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiGroinNapeCollarboneTrapeziusColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(사타구니|목덜미|쇄골|승모근|날개뼈|어깨뼈)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 사타구니나 목덜미(목 뒤)가 아프거나 당기는 구어체
+    // ("목이 아파" 일반 통증·어깨 결림은 기존 흐름 유지)
+    if (/(사타구니|목덜미|목\s*(뒷부분|뒤쪽|뒤))(이|가|은|는)?\s*(너무\s*)?(아파|아프|뻐근|욱신|쑤셔|당겨|당기|결려|저려|붓|부었|부어|찌릿)/.test(q)
+        || /(사타구니|목덜미|목\s*(뒷부분|뒤쪽|뒤))\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '사타구니나 목덜미가 아프면 앉아 있거나 고개를 돌릴 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '다리를 꼬지 말고 발바닥을 바닥에 편하게 두고, 목은 세게 꺾거나 주무르지 말고 어깨 힘을 빼줘요. 인터미션에는 일어나서 천천히 걸어줘요. '
+          + '붓거나 멍울이 만져지고 열이 나며 다리가 저리고 힘이 빠지거나, 갑자기 심하게 아프면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 쇄골이나 승모근, 날개뼈·어깨뼈가 아프거나 붓는 구어체
+    // (옆구리·갈비뼈 통증은 기존 흐름 유지)
+    if (/(쇄골|승모근|날개뼈|어깨뼈)(이|가|은|는)?\s*(너무\s*)?(아파|아프|뻐근|욱신|쑤셔|결려|붓|부었|부어|찌릿|당겨|당기)/.test(q)
+        || /(쇄골|승모근|날개뼈|어깨뼈)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '쇄골이나 승모근, 날개뼈가 아프면 가방을 메거나 팔을 움직일 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '가방 끈이 닿는 쪽을 바꾸고 어깨 힘을 빼고 앉아줘요. 아픈 곳을 세게 누르거나 팔을 억지로 크게 돌리지 말고, 인터미션에는 가볍게 어깨를 풀어줘요. '
+          + '붓기가 커지거나 멍이 들고 팔을 들기 어려우며 숨쉬기 어려우면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 골반·무릎 뒤 통증, 귀 뒤·턱밑 통증 구어체
+  // (2026-12-25 강화): "골반이 아파"·"턱밑이 아파"를 이아진
+  // 배우로, "무릎 뒤가 아파"·"귀 뒤가 아파"를 '아파도 미안하지
+  // 않습니다' 작품으로, 작품명을 함께 말하면 레베카 림 배우로
+  // 오인하던 것 수정. 무릎·귀·턱 통증, 작품 줄거리·배우
+  // 검색·추천 요청은 기존 흐름 유지.
+  function aiPelvisKneeBackEarJawUnderColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(골반|무릎|귀뒤|턱밑)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 골반이나 무릎 뒤가 아프거나 당기는 구어체
+    // ("무릎이 아파" 일반 통증·다리 쥐는 기존 흐름 유지)
+    if (!/쥐/.test(q)
+        && (/(골반)(이|가|은|는)?\s*(너무\s*)?(아파|아프|뻐근|욱신|쑤셔|당겨|당기|결려|저려)/.test(q)
+        || /골반\s*통증/.test(q)
+        || /무릎\s*(뒤쪽|뒤)(이|가|은|는)?\s*(너무\s*)?(아파|아프|뻐근|욱신|쑤셔|당겨|당기|붓|부었|부어|결려)/.test(q)
+        || /무릎\s*(뒤쪽|뒤)\s*통증/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '골반이나 무릎 뒤가 아프면 오래 앉아 있을수록 더 신경 쓰이죠, 그럴 만해요. '
+          + '다리를 꼬지 말고 발바닥을 바닥에 편하게 두고 앉아줘요. 공연 중에는 무릎을 억지로 펴거나 골반을 세게 비틀지 말고, 인터미션에는 일어나서 천천히 걸어줘요. '
+          + '한쪽만 붓고 열이 나거나 다리가 저리고 힘이 빠지며 걷기 어려울 만큼 아프면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 귀 뒤나 턱밑이 아프거나 붓는 구어체
+    // ("귀가 아파"·"턱이 아파"·이명은 기존 흐름 유지)
+    if (!/(이명|소리\s*나|삐\s*소리)/.test(q)
+        && (/(귀\s*(뒷부분|뒤쪽|뒤)|턱\s*(밑|아래))(이|가|은|는)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|붓|부었|부어|찌릿|결려|뻐근)/.test(q)
+        || /(귀\s*(뒷부분|뒤쪽|뒤)|턱\s*(밑|아래))\s*통증/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '귀 뒤나 턱밑이 아프면 고개를 돌리거나 입을 움직일 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '부은 곳이나 만져지는 멍울을 억지로 누르거나 세게 주무르지 말고, 마스크 끈이나 목걸이가 닿으면 위치를 조금 바꿔줘요. 공연 중에는 목과 턱 힘을 빼고 편하게 앉아줘요. '
+          + '붓기가 커지거나 열이 나고 고름이 생기며 입을 벌리기 어렵거나 숨쉬기 어려우면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 손바닥·손톱 통증, 코·겨드랑이 통증 구어체
+  // (2026-12-25 강화): "손바닥이 아파"·"손톱이 아파"를 이아진
+  // 배우로, "코가 아파"를 '아파도 미안하지 않습니다' 작품으로,
+  // "겨드랑이가 아파"를 치통으로, 작품명을 함께 말하면 레베카 림
+  // 배우로 오인하던 것 수정. 손톱 물어뜯기·코피·코막힘·땀·작품
+  // 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiPalmNailNoseArmpitColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(손바닥|손톱|겨드랑이)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 손바닥이나 손톱이 아프거나 저리고 깨지는 구어체
+    // ("손톱 물어뜯어" 습관·옆 관객 상황은 기존 흐름 유지)
+    if (!/(물어|뜯|깨물|습관|옆사람|옆\s*사람)/.test(q)
+        && (/(손바닥|손톱)(이|가|은|는)?\s*(너무\s*)?(아파|아프|저려|저리|욱신|붓|부었|부어|깨졌|깨져|갈라졌|찌릿|쑤셔)/.test(q)
+        || /(손바닥|손톱)\s*통증/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '손바닥이나 손톱이 아프면 휴대폰을 쥐거나 가방 손잡이를 잡는 것까지 신경 쓰이죠, 그럴 만해요. '
+          + '공연 중에는 손에 힘을 빼고 무릎 위에 편하게 얹어줘요. 깨진 손톱은 억지로 뜯거나 깊게 깎지 말고, 날카로운 부분이 옷에 걸리지 않게 조심해줘요. 인터미션에는 손을 씻고 밴드가 필요하면 안내 직원에게 구급용품을 확인해봐요. '
+          + '붓고 색이 변하거나 고름이 생기고 피가 멈추지 않으면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 코나 겨드랑이가 아프거나 붓는 구어체
+    // (코피·코막힘·콧물·코골이·땀을 함께 말하면 기존 흐름 유지)
+    if (!/(코피|콧물|코\s*막|비염|코골|재채기|땀)/.test(q)
+        && (/(코|겨드랑이)(가|는|은)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|붓|부었|부어|찌릿|결려)/.test(q)
+        || /(코|겨드랑이)\s*통증/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '코나 겨드랑이가 아프면 숨 쉬거나 팔을 움직일 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '코가 아프면 세게 풀거나 자꾸 만지지 말고, 마스크가 누르고 있으면 위치를 조금 바꿔줘요. 겨드랑이가 아프면 가방 끈이 닿는 쪽을 바꾸고 팔을 몸에 세게 붙이지 않는 게 좋아요. '
+          + '붓기가 커지거나 열이 나고 고름이 생기며, 코피가 오래 멈추지 않거나 숨쉬기 어려우면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 정수리·관자놀이 통증, 아킬레스건·햄스트링 통증 구어체
+  // (2026-12-26 강화): "정수리가 아파"를 정애리 배우로,
+  // "관자놀이가 아파"를 치통으로, "아킬레스건이 아파"를
+  // '아킬레스' 작품으로, "햄스트링이 당겨"를 작품으로,
+  // 작품명을 함께 말하면 레베카 림 배우로 오인하던 것 수정.
+  // 머리·발목 통증, 작품 줄거리·배우 검색·추천 요청은
+  // 기존 흐름 유지.
+  function aiCrownTempleAchillesHamstringColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(정수리|관자놀이|아킬레스|햄스트링)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 정수리나 관자놀이가 아프거나 욱신거리는 구어체
+    // ("머리가 아파" 두통·이가 아픈 치통은 기존 흐름 유지)
+    if (/(정수리|관자놀이)(가|는|이)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|뻐근|찌릿|지끈)/.test(q)
+        || /(정수리|관자놀이)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '정수리나 관자놀이가 아프면 조명과 소리까지 더 예민하게 느껴지죠, 그럴 만해요. '
+          + '공연 중에는 이를 악물지 않게 턱 힘을 빼고, 잠깐 눈을 감아 쉬어도 돼요. 물을 조금씩 마시고, 인터미션에는 밝은 곳에서 무리하지 말고 앉아서 쉬어줘요. '
+          + '갑자기 심하게 아프거나 시야가 흐려지고 말이 어눌해지며 한쪽에 힘이 빠지면 바로 안내 직원에게 말하고 도움을 받아줘요. 통증이 계속돼도 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 아킬레스건이나 햄스트링이 아프거나 당기는 구어체
+    // ("발목이 아파"·종아리 통증은 기존 흐름 유지)
+    if (/(아킬레스건|아킬레스\s*건|햄스트링|허벅지\s*뒤쪽?)(이|가|은|는)?\s*(너무\s*)?(아파|아프|당겨|당기|욱신|쑤셔|뻐근|붓|부었|부어|결려|저려)/.test(q)
+        || /(아킬레스건|햄스트링)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '아킬레스건이나 햄스트링이 아프면 걷거나 계단을 오를 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '공연 중에는 다리를 꼬지 말고 발바닥을 편하게 두고, 인터미션에는 무리해서 스트레칭하지 말고 천천히 걸어줘요. 굽이 높은 신발이면 앉아 있는 동안 발에 힘을 빼는 게 좋아요. '
+          + '뚝 소리와 함께 심하게 아프거나 붓고 멍이 들며 발을 딛기 어렵고, 다리에 힘이 빠지면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 오금·엉덩이뼈 통증, 콧등·목젖 통증 구어체
+  // (2026-12-26 강화): "오금이 아파"·"목젖이 아파"를 배우로,
+  // "엉덩이뼈가 아파"를 '아파도 미안하지 않습니다' 작품으로,
+  // "콧등이 아파"를 등 통증으로, 작품명을 함께 말하면 레베카 림
+  // 배우로 오인하던 것 수정. 무릎 뒤·엉덩이·등·코·목 통증,
+  // 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiPoplitealHipboneNoseBridgeUvulaColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(오금|엉덩이뼈|엉덩뼈|콧등|목젖)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 오금이나 엉덩이뼈가 아프거나 당기는 구어체
+    // ("무릎 뒤가 아파"·"엉덩이가 아파"는 기존 흐름 유지)
+    if (/(오금|엉덩이뼈|엉덩뼈)(이|가|은|는)?\s*(너무\s*)?(아파|아프|당겨|당기|뻐근|욱신|쑤셔|붓|부었|부어|결려|저려)/.test(q)
+        || /(오금|엉덩이뼈|엉덩뼈)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '오금이나 엉덩이뼈가 아프면 오래 앉아 있다 일어날 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '공연 중에는 다리를 꼬지 말고 발바닥을 편하게 두며, 엉덩이를 의자 뒤쪽에 붙여 앉아줘요. 인터미션에는 무리해서 늘리지 말고 일어나 천천히 걸어줘요. '
+          + '한쪽 종아리까지 붓고 열감이 있거나 숨이 차면 바로 안내 직원에게 말하고 도움을 받아줘요. 넘어진 뒤 아프거나 다리가 저리고 힘이 빠지며 통증이 계속돼도 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 콧등이나 목젖이 아프거나 붓는 구어체
+    // ("등이 아파"·"코가 아파"·"목이 아파"는 기존 흐름 유지)
+    if (/(콧등|목젖)(이|가|은|는)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|뻐근|붓|부었|부어|찌릿|따가|칼칼)/.test(q)
+        || /(콧등|목젖)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '콧등이나 목젖이 아프면 숨 쉬거나 침을 삼킬 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '콧등은 자꾸 만지거나 세게 풀지 말고 안경이나 마스크가 누르는 위치를 조금 바꿔줘요. 목젖이 아프면 물을 조금씩 마시고, 억지로 기침하거나 목을 세게 가다듬지 않는 게 좋아요. '
+          + '부딪힌 뒤 코피가 오래 나거나 눈 주위에 멍이 들고 코 모양이 달라 보이면 진료를 받아봐요. 숨쉬기 어렵거나 침을 삼키기 힘들고 목소리가 달라지면 바로 안내 직원에게 말하고 도움을 받아줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 귓볼·미간·콧구멍·인중 통증, 복숭아뼈·무릎뼈 통증 구어체
+  // (2026-12-26 강화): "귓볼이 아파"·"미간이 아파"·"콧구멍이
+  // 아파"·"인중이 아파"를 배우로, "복숭아뼈가 아파"·"무릎뼈가
+  // 아파"를 '아파도 미안하지 않습니다' 작품으로, 작품명을 함께
+  // 말하면 레베카 림 배우로 오인하던 것 수정. 귀·코·이마·발목·
+  // 무릎 뒤 통증, 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiFaceSmallPartsAnkleKneeboneColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(귓볼|미간|콧구멍|인중|복숭아뼈|무릎뼈)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 귓볼·미간·콧구멍·인중이 아프거나 붓는 구어체
+    // ("귀가 아파"·"코가 아파"·"이마가 아파"는 기존 흐름 유지)
+    if (/(귓볼|미간|콧구멍|인중)(이|가|은|는)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|붓|부었|부어|찌릿|뻐근|따가|가려)/.test(q)
+        || /(귓볼|미간|콧구멍|인중)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '귓볼이나 미간, 콧구멍, 인중이 아프면 얼굴을 움직이거나 숨을 쉴 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '부은 곳을 억지로 누르거나 짜지 말고, 귀걸이나 마스크·안경이 닿으면 위치를 조금 바꿔줘요. 공연 중에는 미간에 힘을 주지 않게 눈과 턱 힘을 빼고 편하게 앉아줘요. '
+          + '붓기가 커지거나 열이 나고 고름이 생기며, 코피가 오래 멈추지 않거나 시야가 흐려지면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 복숭아뼈나 무릎뼈가 아프거나 붓는 구어체
+    // ("발목이 아파"·"무릎 뒤가 아파"는 기존 흐름 유지)
+    if (/(복숭아뼈|무릎뼈)(가|는|이)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|붓|부었|부어|뻐근|결려|저려)/.test(q)
+        || /(복숭아뼈|무릎뼈)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '복숭아뼈나 무릎뼈가 아프면 걷거나 계단을 오를 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '공연 중에는 다리를 꼬지 말고 발바닥을 편하게 두며, 신발 끈이 복숭아뼈를 누르면 조금 느슨하게 해줘요. 인터미션에는 무리해서 구부리거나 늘리지 말고 앉아서 쉬어줘요. '
+          + '넘어진 뒤 붓고 멍이 커지거나 발을 딛기 어렵고, 무릎이 잠기듯 안 펴지며 다리에 힘이 빠지면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 눈썹·속눈썹 통증/이물감, 볼·얼굴 붓기·침 마름 구어체
+  // (2026-12-26 강화): "눈썹이 아파"·"속눈썹이 눈에 들어갔어"·
+  // "볼이 아파"·"침이 안 나와"를 배우로, "얼굴이 붓는 것 같아"를
+  // '얼굴' 작품으로, 작품명을 함께 말하면 배우로 오인하던 것 수정.
+  // 광대·눈꺼풀·입 마름, 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiBrowLashCheekFaceColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(눈썹|속눈썹|얼굴)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 눈썹이나 속눈썹이 아프거나, 속눈썹이 눈에 들어간 구어체
+    // ("눈꺼풀이 떨려"는 기존 흐름 유지)
+    if (/(눈썹|속눈썹)(이|가|은|는)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|붓|부었|부어|찌릿|따가|가려|찔)/.test(q)
+        || /(눈썹|속눈썹)\s*통증/.test(q)
+        || /속눈썹(이|가)?\s*(눈에\s*(들어|빠졌)|빠져서|찔려)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '눈썹이나 속눈썹이 아프고 눈에 뭐가 들어간 느낌이면 자꾸 깜빡이게 되죠, 그럴 만해요. '
+          + '손으로 눈을 비비거나 속눈썹을 억지로 빼려고 하지 말고, 공연 중에는 눈을 가볍게 깜빡이며 잠깐 쉬어줘요. 인터미션에는 손을 씻고 거울로 확인해봐요. '
+          + '충혈이 심해지거나 시야가 흐려지고, 눈을 뜨기 어려울 만큼 아프면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 침이 마르거나 안 나오는 구어체 ("입이 말라"는 기존 흐름 유지)
+    if (/침이\s*(안\s*나와|안나와|마르|말라|부족)/.test(q)
+        || /입안(이|은)?\s*(너무\s*)?(마르|말라|건조)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '침이 마르고 입안이 건조하면 말하거나 삼킬 때마다 불편하죠, 그럴 만해요. '
+          + '뚜껑 있는 생수가 있으면 조용한 장면을 피해 한 모금씩 마시고, 입술은 자꾸 핥지 않게 해줘요. 인터미션에는 로비에서 물을 마시고 잠깐 쉬어줘요. '
+          + '입안이 헐어 먹기 어렵거나 침샘 쪽이 붓고 열이 나며, 이런 건조함이 오래 계속되면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 볼이나 얼굴이 아프거나 붓는 구어체 ("광대가 아파"는 기존 흐름 유지)
+    if (/(?<!귓)(볼|얼굴)(이|가|은|는)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|붓|부었|부어|붓는|뻐근|저려)/.test(q)
+        || /(?<!귓)(볼|얼굴)\s*(통증|붓기)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '볼이나 얼굴이 아프고 붓는 느낌이면 표정을 짓거나 씹을 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '부은 쪽을 세게 누르거나 문지르지 말고, 턱과 목 힘을 빼고 편하게 앉아줘요. 인터미션에는 거울로 붓기가 커지는지 살펴봐요. '
+          + '한쪽만 갑자기 많이 붓거나 열이 나고 입을 벌리기 어려우며, 입술이나 혀까지 붓고 숨쉬기 어려우면 바로 도움을 요청해줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 입술 부르틈·입꼬리·혀 데임, 목구멍·편도 통증 구어체
+  // (2026-12-26 강화): "입술이 부르텄어"를 부르빌 배우로,
+  // "입꼬리가 아파"·"편도가 아파"를 작품으로, "목구멍이 아파"·
+  // "입이 아파"를 배우로, "혀를 데었어"를 인기작 폴백으로 오인하던
+  // 것 수정. 입술 텀·혀 깨물음·입 마름·목 칼칼함·목 통증,
+  // 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiLipCornerTongueTonsilColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(입술|입꼬리|입천장|목구멍|편도)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 입술이 부르트거나 입꼬리·혀·입천장이 아프거나 데인 구어체
+    // ("입술이 텄어"·"혀를 깨물었어"·"입이 말라"는 기존 흐름 유지)
+    if (/입술(이|은)?\s*(너무\s*)?(부르텄|부르터|부르트)/.test(q)
+        || /입꼬리(가|는)?\s*(너무\s*)?(아파|아프|찢어|갈라|헐|따가|붓|부었)/.test(q)
+        || /(혀|입천장)(를|가|은)?\s*(너무\s*)?(데었|데어|화상)/.test(q)
+        || /입천장(이|은)?\s*(너무\s*)?(아파|아프|까졌|까져)/.test(q)
+        || /(^|\s)입이\s*(너무\s*)?(아파|아프|따가|헐었|헐어)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '입술이 부르트거나 입꼬리, 혀가 아프면 말하고 먹을 때마다 따갑죠, 그럴 만해요. '
+          + '입술을 자꾸 핥거나 뜯지 말고 립밤을 가볍게 발라줘요. 혀나 입천장을 데었으면 뜨겁고 맵고 신 음식은 잠깐 피하고, 물을 조금씩 마셔 식혀줘요. '
+          + '물집이 커지거나 피가 나고, 입을 벌리기 어려울 만큼 붓거나 열이 나면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 목구멍이나 편도가 아프거나 붓는 구어체
+    // ("목이 칼칼해"·"목이 아파"는 기존 흐름 유지)
+    if (/(목구멍|편도)(이|가|은|는)?\s*(너무\s*)?(아파|아프|붓|부었|부어|따가|칼칼|욱신)/.test(q)
+        || /(목구멍|편도)\s*통증/.test(q)
+        || /침\s*(을)?\s*삼킬\s*때\s*(너무\s*)?(아파|아프)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '목구멍이나 편도가 아프고 부으면 침을 삼킬 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '물을 조금씩 자주 마시고, 속삭이거나 목에 힘줘서 말하는 건 잠깐 피해줘요. 기침이 나오면 마스크나 손수건으로 가려주면 옆 사람도 편해요. '
+          + '열이 나고 침을 삼키기 어려우며, 숨쉬기 힘들거나 한쪽만 많이 부으면 바로 안내 직원에게 말하고 도움을 받아줘요.',
+        cards: workCards, chips: ['마스크 써도 돼?', '러닝타임 짧은 공연']};
+    }
+    return null;
+  }
+
+  // 두피·비듬·머리카락 빠짐, 배꼽·코끝·눈두덩·귓바퀴 통증 구어체
+  // (2026-12-26 강화): "두피가 아파"·"머리카락이 많이 빠져"를
+  // 작품으로, "배꼽이 아파"·"코끝이 아파"·"눈두덩이 부었어"를
+  // 배우로, "비듬이 많아"를 인기작 폴백으로 오인하던 것 수정.
+  // 두통·코·귀·배 통증, 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiScalpHairNavelSmallPartsColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(두피|머리카락|배꼽|코끝|눈두덩|귓바퀴)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 두피가 아프거나 가렵고, 비듬이 많거나 머리카락이 빠지는 구어체
+    // ("머리가 아파"는 기존 두통 흐름 유지)
+    if (/두피(가|는)?\s*(너무\s*)?(아파|아프|가려|따가|붓|부었|뾰루지)/.test(q)
+        || /두피\s*통증/.test(q)
+        || /비듬(이|은)?\s*(너무\s*)?(많|심해|떨어)/.test(q)
+        || /머리카락(이|은)?\s*(너무\s*)?(많이\s*)?(빠져|빠지|빠졌)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '두피가 아프거나 가렵고 비듬이 많으면 자꾸 머리에 손이 가죠, 그럴 만해요. '
+          + '손톱으로 세게 긁으면 두피가 더 상할 수 있으니, 공연 중에는 손끝으로 가볍게 누르거나 잠깐 쉬어줘요. 머리카락이 빠지는 게 걱정되면 억지로 당기거나 빗지 말아줘요. '
+          + '두피에 진물이나 피가 나고 붉은 부위가 넓어지거나, 머리카락이 갑자기 많이 빠지면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 배꼽이나 코끝, 눈두덩, 귓바퀴가 아프거나 붓는 구어체
+    // ("배가 아파"·"코가 아파"·"귀가 아파"는 기존 흐름 유지)
+    if (/(배꼽|코끝|눈두덩|귓바퀴)(이|가|은|는)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|붓|부었|부어|따가|가려|빨개)/.test(q)
+        || /(배꼽|코끝|눈두덩|귓바퀴)\s*(통증|붓기)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '배꼽이나 코끝, 눈두덩, 귓바퀴가 아프고 부으면 작은 부위인데도 계속 신경 쓰이죠, 그럴 만해요. '
+          + '세게 누르거나 문지르지 말고, 옷이나 마스크가 닿아 아프면 닿는 부분을 조금 느슨하게 해줘요. 공연 중에는 손을 대지 않고 편하게 앉아줘요. '
+          + '붓기가 빠르게 커지거나 열이 나고 진물이 나며, 눈을 뜨기 어렵거나 시야가 흐려지면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 고관절·흉골·늑골·윗배·등뼈 통증, 사레·목 걸림·가래·귀에 물 구어체
+  // (2026-12-26 강화): "고관절이 아파"·"흉골이 아파"·"늑골이 아파"를
+  // 배우로, "윗배가 아파"·"등뼈가 아파"를 작품으로, "사레 들렸어"·
+  // "물 마시다 사레 들렸어"를 배우로, "음식이 목에 걸렸어"를 음식 반입
+  // 안내로, "목에 가래가 껴"·"귀에 물이 들어갔어"를 인기작 폴백으로
+  // 오인하던 것 수정. 갈비뼈·딸꾹질·콧물·눈에 먼지, 작품 줄거리·
+  // 배우 검색·추천 요청은 기존 흐름 유지.
+  function aiHipSternumRibChokingPhlegmColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(고관절|흉골|늑골|윗배|등뼈|사레|가래)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 사레가 들리거나 음식이 목에 걸린 구어체 (숨쉬기 어려우면 도움 먼저)
+    if (/사레(가|는)?\s*(들렸|들려|들림|들었)/.test(q)
+        || /(음식|떡|고기|밥|알약)(이|가)?\s*목에\s*(걸렸|걸려|걸린)/.test(q)
+        || /목에\s*(뭐가|무언가|음식이)?\s*(걸린|걸렸|걸려)\s*(것\s*같|느낌)?/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '사레가 들리거나 음식이 목에 걸리면 갑자기 놀라서 기침이 멈추지 않죠, 그럴 만해요. '
+          + '기침이 나오고 있으면 억지로 물을 마시지 말고, 몸을 조금 앞으로 기울여 기침으로 빠져나오게 해줘요. 기침이 가라앉은 뒤에야 물을 한 모금씩 천천히 마셔줘요. '
+          + '말하기나 숨쉬기가 어렵거나 기침 소리가 약해지면 바로 주변 사람과 안내 직원에게 도움을 요청하고, 필요하면 119에 전화해줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 목에 가래가 끼거나 귀에 물이 들어간 구어체
+    // ("콧물이 계속 흘러"·"눈에 먼지가 들어갔어"는 기존 흐름 유지)
+    if (/목에\s*가래(가)?\s*(껴|끼|많|끓)?/.test(q)
+        || /가래(가|는)?\s*(너무\s*)?(많아|많이|껴|끼어|끓어|나와)/.test(q)
+        || /귀에\s*물(이)?\s*(들어갔|들어|찼|찬)/.test(q)
+        || /귀에서\s*물소리(가)?\s*(나|들려)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '목에 가래가 끼거나 귀에 물이 들어간 느낌이면 계속 신경 쓰이죠, 그럴 만해요. '
+          + '가래를 억지로 뱉으려고 목에 세게 힘주지 말고, 물을 조금씩 마셔 목을 적셔줘요. 귀는 면봉을 깊이 넣지 말고 고개를 아픈 쪽으로 기울여 물이 자연스럽게 빠지게 해줘요. '
+          + '가래에 피가 섞이거나 숨쉬기 어렵고, 귀 통증과 열이 나거나 잘 안 들리는 느낌이 계속되면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 고관절·흉골·늑골·윗배·등뼈가 아픈 구어체
+    // ("갈비뼈가 아파"·"배가 아파"·"등이 아파"는 기존 흐름 유지)
+    if (/(고관절|흉골|늑골|윗배|등뼈)(이|가|은|는)?\s*(너무\s*)?(아파|아프|욱신|쑤셔|결려|찌릿|뻐근|붓|부었)/.test(q)
+        || /(고관절|흉골|늑골|윗배|등뼈)\s*통증/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '고관절이나 흉골, 늑골, 윗배, 등뼈가 아프면 앉아 있는 자세를 바꿀 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '아픈 곳을 세게 누르거나 억지로 비틀지 말고, 등받이에 기대어 다리와 어깨 힘을 빼줘요. 인터미션에는 일어나서 천천히 걸으며 몸을 풀어줘요. '
+          + '가슴이 조이듯 아프고 숨쉬기 어렵거나 식은땀이 나면 바로 도움을 요청해줘요. 걷기 어려울 만큼 아프거나 다리에 저림과 힘 빠짐이 있고, 윗배 통증과 구토·열이 함께 있으면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 숙취·어제 술 많이 마심, 변비·배 꾸르륵 소리·혀 백태 구어체
+  // (2026-12-26 강화): "숙취가 심해"·"변비가 심해"를 심해인 배우로,
+  // "어제 술 많이 마셨어"·"변이 안 나와"를 배우로,
+  // "배에서 꾸르륵 소리가 나"를 작품으로,
+  // "혀에 백태가 꼈어"를 인기작 폴백으로 오인하던 것 수정.
+  // 술 취함·배 더부룩함·방귀·트림, 작품 줄거리·배우 검색·추천 요청은
+  // 기존 흐름 유지.
+  function aiHangoverConstipationTongueCoatingColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(숙취|변비|백태|꾸르륵)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 숙취가 심하거나 어제 술을 많이 마신 구어체
+    // ("술 취했어"·"술 마시고 속이 안 좋아"는 기존 흐름 유지)
+    if (/숙취/.test(q)
+        || /(어제|지난밤|밤새).{0,12}술.{0,12}(많이\s*)?(마셨|마셔서|먹었)/.test(q)
+        || /술을?\s*많이\s*마셔서.{0,12}(머리|속|몸)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '숙취가 심하면 머리도 속도 무겁고 앉아 있는 것 자체가 힘들죠, 그럴 만해요. '
+          + '물을 조금씩 자주 마시고, 자극적이거나 기름진 음식은 잠깐 피해줘요. 운전은 하지 말고, 공연 중 너무 힘들면 인터미션에 로비에서 쉬어줘요. '
+          + '계속 토하거나 의식이 흐리고, 숨이 느리거나 경련이 있으면 바로 안내 직원에게 말하고 119에 전화해줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 변비가 심하거나 변이 안 나오는 구어체
+    // ("배가 더부룩해"·"설사가 나"는 기존 흐름 유지)
+    if (/변비/.test(q)
+        || /(변|똥|대변)(이|은)?\s*(너무\s*)?(안\s*나와|안\s*나오|못\s*봐|막혔)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '변비가 심하면 배가 더부룩하고 앉아 있어도 계속 신경 쓰이죠, 그럴 만해요. '
+          + '억지로 힘을 주기보다 물을 조금씩 마시고, 인터미션에는 로비에서 천천히 걸어줘요. 화장실에 가고 싶어지면 참지 말고 안내 직원에게 먼저 말해줘요. '
+          + '심한 복통이나 구토, 열이 있거나 변에 피가 섞이고 며칠째 전혀 나오지 않으면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 배에서 꾸르륵 소리가 나는 구어체
+    // ("방귀가 계속 나와"·"트림이 계속 나와"는 기존 흐름 유지)
+    if (/배(에서|가|는)?\s*(꾸르륵|꼬르륵|우르륵)/.test(q)
+        || /배에서\s*소리(가)?\s*(나|들려|계속)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '배에서 꾸르륵 소리가 나면 조용한 장면에서 괜히 더 민망하죠, 그럴 만해요. '
+          + '자세를 살짝 바꾸고 배에 힘을 빼줘요. 배가 아프거나 화장실 신호까지 함께 오면 참지 말고 안내 직원에게 말해줘요. '
+          + '심한 복통이나 구토, 열이 있거나 설사에 피가 섞이면 공연보다 몸이 먼저예요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 혀에 백태가 끼거나 혀가 하얘진 구어체
+    // ("입냄새가 나"·"입안이 텁텁해"는 기존 흐름 유지)
+    if (/백태/.test(q)
+        || /혀(가|는|에)?\s*(너무\s*)?(하얘졌|하얗게|하얘|하얀\s*게\s*꼈|하얀\s*게\s*껴)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '혀에 백태가 끼거나 혀가 하얘 보이면 입안이 텁텁하고 신경 쓰이죠, 그럴 만해요. '
+          + '혀를 세게 긁어내지 말고, 양치할 때 혀를 가볍게 닦고 물을 조금씩 마셔 입안을 적셔줘요. '
+          + '혀가 아프거나 헐고 피가 나며, 삼키기 어렵거나 하얀 부분이 오래가면 진료를 받아봐요.',
+        cards: workCards, chips: ['마스크 써도 돼?', '객석에서 물 마셔도 돼?']};
+    }
+    return null;
+  }
+
+  // 눈곱·다래끼·눈꺼풀 붓기, 가슴 두근거림·심장 빨리 뜀 구어체
+  // (2026-12-26 강화): "눈곱이 많아"를 인기작 폴백으로,
+  // "눈에 다래끼가 났어"를 배우로, "가슴이 두근거려"·
+  // "심장이 너무 빨리 뛰어"를 배우로 오인하던 것 수정.
+  // 눈 충혈·눈에 먼지·숨이 차, 작품 줄거리·배우 검색·추천 요청은
+  // 기존 흐름 유지. 기대돼서 두근거리는 경우는 설렘으로 답합니다.
+  function aiEyeDischargeStyeHeartbeatColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(눈곱|다래끼|눈꺼풀|두근|심장)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 기대되고 설레서 가슴이 두근거리는 구어체 (몸 이상이 아니라 설렘)
+    if (/(기대|설레|설렘|좋아서|신나서)/.test(q)
+        && /(가슴|심장)(이|은)?\s*(너무\s*)?(두근거려|두근두근|뛰어)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '기대돼서 가슴이 두근거리는 거죠, 그 설렘 알 것 같아요. '
+          + '시작 전에 물을 한 모금 마시고 천천히 숨을 고르면 더 편하게 즐길 수 있어요. '
+          + '설렘이 아니라 숨이 차고 어지러운 느낌까지 함께 오면 안내 직원에게 말하고 도움을 받아줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 가슴이 두근거리거나 심장이 빨리 뛰는 구어체
+    // ("숨이 차"는 기존 흐름 유지)
+    if (/(가슴|심장)(이|은)?\s*(너무\s*)?(두근거려|두근거림|두근두근|쿵쾅|벌렁|빨리\s*뛰|뛰어)/.test(q)
+        || /두근거림(이|은)?\s*(너무\s*)?(심해|계속|안\s*멈춰)/.test(q)
+        || /심장\s*(박동|뛰는\s*소리)(이|가)?\s*(너무\s*)?(빨라|빠르|크게\s*들려)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '가슴이 두근거리거나 심장이 빨리 뛰면 앉아 있어도 불안하죠, 그럴 만해요. '
+          + '무리해서 버티지 말고 자리에 앉은 채 천천히 숨을 쉬어줘요. 커피나 에너지음료를 많이 마셨으면 물을 조금씩 마시고, 힘들면 인터미션에 로비에서 쉬어줘요. '
+          + '가슴 통증이나 숨참, 어지러움, 식은땀이 함께 오거나 두근거림이 가라앉지 않으면 바로 안내 직원에게 말하고, 필요하면 119에 전화해줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 눈곱이 많거나 다래끼가 나고 눈꺼풀이 붓는 구어체
+    // ("눈이 충혈됐어"·"눈에 먼지가 들어갔어"는 기존 흐름 유지)
+    if (/눈곱(이|은)?\s*(너무\s*)?(많|심해|꼈|껴|붙었|생겼)/.test(q)
+        || /다래끼(가|는)?\s*(났|생겼|아파|아프|붓|부었|커졌)?/.test(q)
+        || /눈꺼풀(이|은)?\s*(너무\s*)?(붓|부었|부어|아파|아프|가려|빨개)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '눈곱이 많거나 다래끼가 나면 눈을 뜰 때마다 거슬리고 신경 쓰이죠, 그럴 만해요. '
+          + '손으로 비비거나 다래끼를 억지로 짜지 말고, 공연 중에는 손을 눈에 대지 않아줘요. 렌즈를 꼈으면 인터미션에 빼고 안경으로 바꾸는 편이 편해요. '
+          + '붓기가 빠르게 커지거나 눈을 뜨기 어렵고, 시야가 흐려지거나 열이 나면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 입냄새·땀냄새·겨드랑이 땀·얼굴 붉어짐, 과장 통증 표현 구어체
+  // (2026-12-26 강화): "입냄새가 심해"를 심해인 배우로,
+  // "얼굴이 붉어졌어"·"머리가 깨질 것 같아"·"다리가 부러질 것 같아"를
+  // 작품으로, "입에서 냄새가 나"·"땀냄새가 나"·"겨드랑이 땀이 많아"·
+  // "허리가 끊어질 것 같아"를 인기작 폴백으로 오인하던 것 수정.
+  // 발 냄새·얼굴 화끈거림·땀이 너무 나·허리가 아파, 작품 줄거리·
+  // 배우 검색·추천 요청은 기존 흐름 유지.
+  function aiSmellBlushExaggeratedPainColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(입냄새|땀냄새|겨드랑이|붉어|끊어질|깨질|찢어질|부러질)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 웃겨서 배가 찢어질 것 같다는 구어체 (통증이 아니라 웃음)
+    if (/(웃겨서|웃어서|웃느라|너무\s*웃겨)/.test(q)
+        && /배(가|는)?\s*(찢어질|터질)\s*것\s*같/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '배가 찢어질 것 같을 만큼 웃겼다는 거죠, 그럴 만해요. '
+          + '숨이 찰 만큼 웃었으면 물을 한 모금 마시고 천천히 숨을 골라줘요. 옆 사람에게 닿지 않게 몸을 조금만 안쪽으로 모아주면 서로 편해요. '
+          + '웃음이 가라앉아도 배가 계속 아프거나 숨쉬기 어려우면 안내 직원에게 말하고 도움을 받아줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 허리·머리·배·다리 등이 끊어질/깨질 것 같다는 과장 통증 구어체
+    // ("허리가 아파"·"머리가 아파"는 기존 흐름 유지)
+    if (/(허리|머리|배|다리|목|눈|어깨|등|팔|무릎)(가|이|은|는)?\s*(끊어질|깨질|터질|찢어질|부러질|빠질|떨어질|무너질)\s*것\s*같/.test(q)) {
+      const hurt = /(넘어졌|넘어져서|다쳤|다쳐서|부딪혔|부딪혀서|접질렀|삐었)/.test(q);
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '그 말이 절로 나올 만큼 아프면 앉아 있는 것 자체가 힘들죠, 그럴 만해요. '
+          + (hurt
+            ? '넘어지거나 다친 뒤라면 억지로 움직이지 말고, 바로 주변 사람과 안내 직원에게 말해 도움을 받아줘요. '
+            : '자세를 조금씩 바꿔보고, 무리해서 버티기보다 인터미션에 로비에서 잠깐 쉬어줘요. ')
+          + '갑자기 심해진 통증과 함께 팔다리에 힘이 빠지거나 말이 어눌해지고, 시야가 흐려지거나 토할 것 같으면 바로 안내 직원에게 말하고 필요하면 119에 전화해줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 입냄새가 나거나 입안이 텁텁한 구어체
+    if (/입\s*냄새/.test(q)
+        || /입에서\s*냄새(가)?\s*(나|심해|많이)?/.test(q)
+        || /입안(이|은)?\s*(너무\s*)?(텁텁|건조)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '입냄새가 신경 쓰이면 옆 사람과 말할 때도 괜히 조심스러워지죠, 그럴 만해요. '
+          + '물을 조금씩 마셔 입안을 적셔주고, 공연 전후에는 양치할 때 혀도 가볍게 닦아줘요. 객석에서는 포장 소리가 나는 사탕보다 마스크를 쓰는 편이 서로 편해요. '
+          + '양치를 해도 냄새가 계속 심하거나 잇몸에서 피가 나고 이가 아프면 치과 진료를 받아봐요.',
+        cards: workCards, chips: ['마스크 써도 돼?', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 땀냄새가 나거나 겨드랑이 땀이 많은 구어체
+    // ("땀이 너무 나"·"발 냄새가 심해"는 기존 흐름 유지)
+    if (/땀\s*냄새/.test(q)
+        || /겨드랑이(에|가|는)?\s*(땀이?\s*)?(너무\s*)?(많|심해|젖었|젖어)/.test(q)
+        || /겨드랑이\s*땀/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '땀냄새나 겨드랑이 땀이 신경 쓰이면 팔을 내리는 것까지 조심스러워지죠, 그럴 만해요. '
+          + '겉옷을 한 겹 벗고 물을 조금씩 마셔 몸을 식혀줘요. 객석에서 향수를 세게 뿌리면 옆 사람이 더 힘들 수 있으니, 인터미션에 로비에서 옷을 가볍게 말리는 편이 좋아요. '
+          + '피부가 짓무르거나 가렵고 붉어지며, 땀과 함께 어지럽고 열이 나면 무리하지 말고 몸부터 챙겨줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 얼굴이나 볼, 뺨이 붉어지는 구어체
+    // ("얼굴이 화끈거려"·"얼굴이 빨개졌어"는 기존 흐름 유지)
+    if (/(얼굴|볼|뺨)(이|가|은|는)?\s*(너무\s*)?(붉어졌|붉어져|붉어지|붉어|빨갛게\s*달아올랐|빨갛게\s*달아올라)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '얼굴이나 볼이 붉어지면 괜히 더 덥고 신경 쓰이죠, 그럴 만해요. '
+          + '겉옷을 한 겹 벗고 시원한 물을 조금씩 마셔줘요. 인터미션에는 로비에서 바람을 쐬며 천천히 식혀줘요. '
+          + '두근거림이나 숨참, 입술·혀 붓기가 함께 오면 바로 안내 직원에게 말하고 도움을 받아줘요. 자주 반복되거나 오래가면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+    return null;
+  }
+
+  // 귀지, 무릎·팔꿈치 등이 까진 상처 구어체
+  // (2026-12-26 강화): "귀지가 많아"·"무릎이 까졌어"를 인기작
+  // 폴백으로, "귀지가 막혔어"를 길 막힘으로, "팔꿈치가 까졌어"를
+  // 작품으로 오인하던 것 수정. 귀가 먹먹함·귀 가려움·무릎 통증,
+  // 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  function aiEarwaxScrapedSkinColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(귀지|까졌|까진|찰과상)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 넘어져서 무릎·팔꿈치 등이 까지거나 찰과상이 생긴 구어체
+    // ("무릎이 아파"·"상처가 났어"는 기존 흐름 유지)
+    if (/(무릎|팔꿈치|손바닥|발목|정강이|턱|이마|손|다리|팔|피부)(이|가|을|를|은|는)?\s*(까졌|까져|까진|까짐)/.test(q)
+        || /찰과상/.test(q)
+        || /^까졌(어|는데|어요)/.test(q)) {
+      const fell = /(넘어졌|넘어져서|자빠졌|미끄러졌)/.test(q);
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '피부가 까지면 옷이 스칠 때마다 따갑고, 피까지 보이면 더 놀라죠, 그럴 만해요. '
+          + (fell ? '넘어진 뒤라면 먼저 다른 데가 크게 아프지 않은지 확인하고, ' : '')
+          + '피가 나면 깨끗한 거즈나 휴지로 꾹 눌러 지혈한 뒤, 흐르는 물로 흙이나 모래를 씻어내고 밴드로 덮어줘요. 공연장이면 안내 직원에게 말하면 구급용품이 있는지 확인해줄 수 있어요. '
+          + '상처가 깊거나 흙이 남아 있고, 붓기가 심해 움직이기 어렵거나 진물·열이 나면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 귀지가 많거나 막힌 구어체
+    // ("귀가 먹먹해"·"귀가 가려워"는 기존 흐름 유지)
+    if (/귀지/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '귀지가 많거나 막힌 느낌이 들면 소리도 답답하게 들리고 계속 신경 쓰이죠, 그럴 만해요. '
+          + '객석에서 면봉이나 손가락으로 깊이 파내지 말고, 겉에 나온 것만 가볍게 닦아줘요. 깊이 넣으면 귀지가 더 밀려 들어가거나 귀 안이 상할 수 있어요. '
+          + '잘 안 들리거나 먹먹함이 계속되고, 귀가 아프거나 진물이 나며 어지러우면 이비인후과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 뾰루지·여드름, 햇볕에 탐·뜨거운 것에 데임 구어체
+  // (2026-12-26 강화): "뾰루지가 났어"·"햇볕에 탔어"를 인기작 폴백으로,
+  // "여드름이 심해"를 여름 배우로, "얼굴에 뾰루지가 올라왔어"·
+  // "뜨거운 물에 데였어"를 작품으로 오인하던 것 수정. 얼굴 붉어짐·
+  // 두드러기·물집, 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  // 데임은 넓은 화상·큰 물집이면 진료·119를 먼저 안내합니다.
+  function aiPimpleSunburnBurnColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(뾰루지|여드름|햇볕|데였|화상)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 뜨거운 물·불 등에 데이거나 화상을 입은 구어체 (넓으면 도움 먼저)
+    if (/(뜨거운\s*(물|커피|국|음료|수증기)|불|냄비|프라이팬|고데기|다리미|스팀)에\s*(데였|데어|데인|데였어)/.test(q)
+        || /화상(을|이)?\s*(입었|났|생겼)/.test(q)
+        || /(손|팔|다리|얼굴)(을|를|이|가)?\s*(데였|데인)/.test(q)
+        || /^데였(어|는데|어요)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '뜨거운 것에 데이면 그 자리가 화끈거리고 옷만 닿아도 따갑죠, 그럴 만해요. '
+          + '공연 중이면 안내 직원에게 먼저 말하고, 흐르는 시원한 물로 데인 데를 충분히 식혀줘요. 얼음을 직접 대거나 물집을 터뜨리지 말고, 붙은 옷은 억지로 떼지 마요. '
+          + '데인 범위가 넓거나 얼굴·손·관절에 큰 물집이 잡히고, 피부가 하얗거나 까맣게 변하면 바로 진료를 받고 필요하면 119에 전화해줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 햇볕에 타서 피부가 따갑거나 빨개진 구어체
+    // ("얼굴이 붉어졌어"는 기존 흐름 유지)
+    if (/(햇볕|햇빛|자외선)에\s*(탔|타서|탄|타고|타)/.test(q)
+        || /(피부|등|어깨|팔)(가|는|이)?\s*(햇볕에\s*)?(타서|탔|빨갛게\s*탔)/.test(q)
+        || /(선번|일광\s*화상)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '햇볕에 타면 피부가 따갑고 옷이 스칠 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '시원한 물수건으로 가볍게 식히고 보습제를 얇게 발라줘요. 객석에서는 헐렁한 옷으로 덮고, 물집이 잡혔으면 터뜨리지 마요. 물도 조금씩 마셔줘요. '
+          + '물집이 넓게 잡히거나 열·오한이 나고, 어지럽거나 토할 것 같으면 무리하지 말고 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '객석에서 물 마셔도 돼?']};
+    }
+
+    // 뾰루지나 여드름이 올라온 구어체
+    if (/(뾰루지|여드름)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '뾰루지나 여드름이 올라오면 자꾸 만지고 싶고 거울 볼 때마다 신경 쓰이죠, 그럴 만해요. '
+          + '객석에서는 손으로 짜거나 긁지 말고, 인터미션에 손을 씻은 뒤에야 가볍게 확인해줘요. 집에서는 순하게 씻고 보습만 해주는 편이 자극이 적어요. '
+          + '크게 붓고 아프거나 열이 나며, 진물이 나고 붉은 기가 번지면 피부과 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
+  // 가시 박힘·뾰족한 것에 찔림, 모기 물림·벌 쏘임 구어체
+  // (2026-12-26 강화): "손톱 밑에 가시가 박혔어"·"발바닥에 가시가
+  // 박혔어"·"모기에 물렸어"·"벌에 쏘였어"에 전용 답이 없어 작품·배우
+  // 검색이나 인기작 폴백으로 흘리던 것 수정. 두드러기·벌레 물림·
+  // 가려움·물집, 작품 줄거리·배우 검색·추천 요청은 기존 흐름 유지.
+  // 벌 쏘임은 숨쉬기 어려움·입술·혀 붓기 시 119를 먼저 안내합니다.
+  function aiSplinterMosquitoBeeColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(가시|모기|찔렸|물렸|쏘였|벌침)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 벌에 쏘이거나 벌침이 박힌 구어체 (알레르기 반응이면 도움 먼저)
+    if (/벌(에|한테)?\s*(쏘였|쏘여|쏘인|쏘임|쏘였어)/.test(q)
+        || /벌침(이|은)?\s*(박혔|박혀|남았|보여)?/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '벌에 쏘이면 쏘인 데가 붓고 따끔거려서 계속 신경 쓰이죠, 그럴 만해요. '
+          + '벌침이 보이면 손으로 짜지 말고 카드 같은 단단한 것으로 살살 긁어 빼고, 비누와 물로 씻은 뒤 차가운 것을 대줘요. 공연 중이면 안내 직원에게 먼저 말해줘요. '
+          + '숨쉬기 어렵거나 입술·혀가 붓고, 어지럽거나 온몸에 두드러기가 퍼지면 바로 안내 직원에게 말하고 119에 전화해줘요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 모기에 물린 구어체
+    // ("두드러기가 났어"·"벌레 물렸어"·"가려워"는 기존 흐름 유지)
+    if (/모기(에|한테)?\s*(물렸|물려|물린)/.test(q)
+        || /모기\s*물린\s*(데|곳|자국)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '모기에 물리면 가려워서 긁지 않으려고 버티는 것만으로도 힘들죠, 그럴 만해요. '
+          + '손톱으로 세게 긁거나 십자로 누르지 말고, 시원한 물수건이나 차가운 것을 잠깐 대줘요. 객석에서는 옷 위로 가볍게 누르는 정도로만 해줘요. '
+          + '물린 데가 크게 붓고 열이 나거나 진물이 나며, 입술·혀 붓기와 숨참이 함께 오면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+
+    // 가시가 박히거나 바늘·못 같은 뾰족한 것에 찔린 구어체
+    // ("마음이 찔렸어" 같은 비유 표현은 제외)
+    if (!/(마음|양심|죄책감)/.test(q)
+        && (/가시(가|는)?\s*(박혔|박혀|박힌|찔렸|들어갔)/.test(q)
+          || /(바늘|못|압정|유리\s*조각|뾰족한\s*(거|것|데))에\s*(찔렸|찔려|찔린)/.test(q)
+          || /(손|발|손가락|발가락|발바닥|손바닥|다리|팔)(을|를|이|가)?\s*(찔렸|찔려서|찔린)/.test(q)
+          || /^찔렸(어|는데|어요)/.test(q))) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '가시가 박히거나 뾰족한 것에 찔리면 작은 상처인데도 닿을 때마다 따끔하죠, 그럴 만해요. '
+          + '객석에서 더러운 바늘이나 손톱으로 파내지 말고, 인터미션에 손을 씻고 밝은 곳에서 확인해줘요. 끝이 보여 쉽게 빠질 때만 깨끗한 족집게로 살살 빼고, 안 빠지면 밴드로 덮어 보호해줘요. '
+          + '깊이 찔렸거나 못·유리 조각에 찔리고, 붉게 붓거나 진물·열이 나면 진료를 받아봐요.',
+        cards: workCards, chips: ['러닝타임 짧은 공연', '통로석이 좋아?']};
+    }
+    return null;
+  }
+
   function aiAnswerInner(query) {
     const raw = String(query || '').trim();
     const q = aiNorm(raw);
@@ -49880,6 +51695,54 @@ function aiCurrentAnswer(raw, q) {
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const earwaxScrapedSkin = aiEarwaxScrapedSkinColloquialAnswer(raw, q);
+    if (earwaxScrapedSkin) return aiRecordContext(earwaxScrapedSkin, raw);
+    const pimpleSunburnBurn = aiPimpleSunburnBurnColloquialAnswer(raw, q);
+    if (pimpleSunburnBurn) return aiRecordContext(pimpleSunburnBurn, raw);
+    const splinterMosquitoBee = aiSplinterMosquitoBeeColloquialAnswer(raw, q);
+    if (splinterMosquitoBee) return aiRecordContext(splinterMosquitoBee, raw);
+    const hangoverConstipationTongueCoating = aiHangoverConstipationTongueCoatingColloquialAnswer(raw, q);
+    if (hangoverConstipationTongueCoating) return aiRecordContext(hangoverConstipationTongueCoating, raw);
+    const eyeDischargeStyeHeartbeat = aiEyeDischargeStyeHeartbeatColloquialAnswer(raw, q);
+    if (eyeDischargeStyeHeartbeat) return aiRecordContext(eyeDischargeStyeHeartbeat, raw);
+    const smellBlushExaggeratedPain = aiSmellBlushExaggeratedPainColloquialAnswer(raw, q);
+    if (smellBlushExaggeratedPain) return aiRecordContext(smellBlushExaggeratedPain, raw);
+    const hipSternumRibChokingPhlegm = aiHipSternumRibChokingPhlegmColloquialAnswer(raw, q);
+    if (hipSternumRibChokingPhlegm) return aiRecordContext(hipSternumRibChokingPhlegm, raw);
+    const scalpHairNavelSmallParts = aiScalpHairNavelSmallPartsColloquialAnswer(raw, q);
+    if (scalpHairNavelSmallParts) return aiRecordContext(scalpHairNavelSmallParts, raw);
+    const lipCornerTongueTonsil = aiLipCornerTongueTonsilColloquialAnswer(raw, q);
+    if (lipCornerTongueTonsil) return aiRecordContext(lipCornerTongueTonsil, raw);
+    const browLashCheekFace = aiBrowLashCheekFaceColloquialAnswer(raw, q);
+    if (browLashCheekFace) return aiRecordContext(browLashCheekFace, raw);
+    const faceSmallPartsAnkleKneebone = aiFaceSmallPartsAnkleKneeboneColloquialAnswer(raw, q);
+    if (faceSmallPartsAnkleKneebone) return aiRecordContext(faceSmallPartsAnkleKneebone, raw);
+    const poplitealHipboneNoseBridgeUvula = aiPoplitealHipboneNoseBridgeUvulaColloquialAnswer(raw, q);
+    if (poplitealHipboneNoseBridgeUvula) return aiRecordContext(poplitealHipboneNoseBridgeUvula, raw);
+    const crownTempleAchillesHamstring = aiCrownTempleAchillesHamstringColloquialAnswer(raw, q);
+    if (crownTempleAchillesHamstring) return aiRecordContext(crownTempleAchillesHamstring, raw);
+    const groinNapeCollarboneTrapezius = aiGroinNapeCollarboneTrapeziusColloquialAnswer(raw, q);
+    if (groinNapeCollarboneTrapezius) return aiRecordContext(groinNapeCollarboneTrapezius, raw);
+    const pelvisKneeBackEarJawUnder = aiPelvisKneeBackEarJawUnderColloquialAnswer(raw, q);
+    if (pelvisKneeBackEarJawUnder) return aiRecordContext(pelvisKneeBackEarJawUnder, raw);
+    const palmNailNoseArmpit = aiPalmNailNoseArmpitColloquialAnswer(raw, q);
+    if (palmNailNoseArmpit) return aiRecordContext(palmNailNoseArmpit, raw);
+    const calfLowerBellyFaceHead = aiCalfLowerBellyFaceHeadColloquialAnswer(raw, q);
+    if (calfLowerBellyFaceHead) return aiRecordContext(calfLowerBellyFaceHead, raw);
+    const elbowForearmHandFootTop = aiElbowForearmHandFootTopColloquialAnswer(raw, q);
+    if (elbowForearmHandFootTop) return aiRecordContext(elbowForearmHandFootTop, raw);
+    const wristFingerToe = aiWristFingerToeColloquialAnswer(raw, q);
+    if (wristFingerToe) return aiRecordContext(wristFingerToe, raw);
+    const footSoleShinThigh = aiFootSoleShinThighColloquialAnswer(raw, q);
+    if (footSoleShinThigh) return aiRecordContext(footSoleShinThigh, raw);
+    const tailboneRibBruise = aiTailboneRibBruiseColloquialAnswer(raw, q);
+    if (tailboneRibBruise) return aiRecordContext(tailboneRibBruise, raw);
+    const stiffNeckStomachHead = aiStiffNeckStomachHeadColloquialAnswer(raw, q);
+    if (stiffNeckStomachHead) return aiRecordContext(stiffNeckStomachHead, raw);
+    const eyeJawCut = aiEyeJawCutColloquialAnswer(raw, q);
+    if (eyeJawCut) return aiRecordContext(eyeJawCut, raw);
+    const coldHandsFaceFlush = aiColdHandsFaceFlushColloquialAnswer(raw, q);
+    if (coldHandsFaceFlush) return aiRecordContext(coldHandsFaceFlush, raw);
     const indigestionNeckVoice = aiIndigestionNeckVoiceColloquialAnswer(raw, q);
     if (indigestionNeckVoice) return aiRecordContext(indigestionNeckVoice, raw);
     const muscleFeverMouthEye = aiMuscleFeverMouthEyeColloquialAnswer(raw, q);
@@ -50543,7 +52406,7 @@ function aiCurrentAnswer(raw, q) {
           <div class="ai-msg ai-msg-bot ai-msg-initial">안녕하세요. 오늘은 어떤 공연이 끌리세요? 기분이나 날짜만 편하게 말해줘도 같이 골라볼게요.</div>
         </div>
         <form method="post" class="ai-panel-form" id="aiForm">
-          <input id="aiInput" type="text" maxlength="500" placeholder="예: 오늘 좀 피곤한데 가볍게 볼 거 없을까?" autocomplete="off" spellcheck="false" aria-label="AI에게 질문하기">
+          <input id="aiInput" type="text" maxlength="500" placeholder="예: 오늘 좀 피곤한데 가볍게 볼 거 없을까?" autocomplete="off" spellcheck="false" enterkeyhint="send" aria-label="AI에게 질문하기">
           <button type="submit" aria-label="질문 보내기">↑</button>
         </form>
         <p class="ai-panel-note">씬업에 등록된 작품·배우 데이터를 바탕으로 찾아드려요.</p>
@@ -51414,7 +53277,14 @@ function aiCurrentAnswer(raw, q) {
         clearAccountCaches();
         markRenderedIdentity(getUser()?.email);
         safeRender('bfcache-identity', forceRerenderPrivatePage);
-      } else if (page === 'mypage') safeRender('mypage', renderMypage);
+      } else {
+        if (page === 'mypage') safeRender('mypage', renderMypage);
+        // 채팅 본문은 이탈 때 DOM에서 비웠으므로, 같은 계정으로
+        // 복원된 경우에만 메모리 대화로 다시 그립니다. 계정이
+        // 다르면 위에서 캐시까지 비워 다시 그리지 않습니다.
+        try { paintChat(); } catch {}
+        try { paintGroupChat('jump'); } catch {}
+      }
     });
     // 스크롤 잠금 안전장치: 열린 오버레이·모달이 없으면 잠금을 푼다.
     // 잠금이 걸려 있을 때만 열린 모달을 찾습니다. 평소(잠금 없음)와
