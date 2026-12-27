@@ -34,7 +34,10 @@
 // v13: 문의(contact) 화면이 개인 페이지 목록에서 빠져 있어 껍데기가
 //     캐시에 남을 수 있었다. 내 문의 내역과 이름·연락처가 채워지는
 //     화면이라 다른 개인 페이지와 같이 캐시에 남기지 않고 전부 비운다.
-var CACHE = 'sceneup-v13';
+// v14: 캐시에 남길 수 있는 페이지를 이름 패턴(아무 .html이나)이 아니라
+//     공개 페이지 허용 목록으로 좁힌다. 앞으로 개인 화면이 새로 생겨도
+//     목록에 넣기 전에는 껍데기가 캐시에 남지 않게 전부 비우고 시작한다.
+var CACHE = 'sceneup-v14';
 var OFFLINE_URL = '/offline.html';
 var PRECACHE = [OFFLINE_URL, '/index.html', '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png'];
 
@@ -230,12 +233,13 @@ self.addEventListener('fetch', function (event) {
   // 캐시에 남길 수 있는 것은 공개 정적 파일뿐이다. 그 밖의 같은 출처
   // 응답(스키마·문서·향후 엔드포인트 등)은 네트워크 응답을 그대로 쓰고
   // Cache Storage에는 남기지 않는다.
+  // 공개 페이지 이름만 허용 목록으로 적습니다. 패턴으로 열어 두면
+  // 나중에 생기는 개인 화면이 목록에 추가되기 전까지 캐시에 남습니다.
   var isCacheableStatic = url.pathname === '/'
-    || /^\/[a-z0-9-]+\.html$/.test(url.pathname)
+    || /^\/(?:index|genres|actors|about|privacy|404|offline)\.html$/.test(url.pathname)
     || /^\/actors\/[a-z0-9-]+\.html$/.test(url.pathname)
     || /^\/(?:js|css)\/[a-z0-9._-]+$/i.test(url.pathname)
-    || url.pathname === '/manifest.webmanifest'
-    || url.pathname === '/offline.html';
+    || url.pathname === '/manifest.webmanifest';
   // 모든 요청은 쿼리(검색어 등 개인 입력이 섞일 수 있음)를 떼고 경로만
   // 캐시 키로 쓴다. 주소 원문이 Cache Storage에 남지 않게 하기 위함이다.
   // 온라인에서는 항상 네트워크 최신 응답이 먼저이므로, 쿼리 변형이
