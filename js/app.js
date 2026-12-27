@@ -7,7 +7,7 @@
   const page = document.body.dataset.page || 'home';
   // 배포 빌드 버전: HTML의 sceneup-build 메타와 모든 자산 ?v= 값과 같아야 합니다.
   // 캐시 때문에 옛 app.js와 새 HTML(또는 반대)이 섞이면 한 번만 새로고침해 맞춥니다.
-  const SCENEUP_BUILD = '202612270509';
+  const SCENEUP_BUILD = '202612271709';
   function checkBuildMismatch() {
     try {
       const meta = document.querySelector('meta[name="sceneup-build"]')?.content || '';
@@ -4111,6 +4111,13 @@
     </form>`;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
+    // 예매 창을 연 계정을 고정합니다. 계정 전환 해제가 창 내용을
+    // 비워도 제출 핸들러 자체는 남을 수 있어, 앞사람이 적어 둔
+    // 입금자명·날짜가 다음 계정 명의로 신청되지 않게 합니다.
+    const bookingBoundFor = dbUserId();
+    const bookingBoundEmail = getUser()?.email || '';
+    const sameBookingActor = () => dbUserId() === bookingBoundFor
+      && (getUser()?.email || '') === bookingBoundEmail;
     $$('[data-booking-close]', overlay).forEach(btn =>
       btn.addEventListener('click', closeBookingModal));
     $('#bookingQty', overlay)?.addEventListener('change', e => {
@@ -4119,6 +4126,7 @@
     });
     $('#bookingForm', overlay)?.addEventListener('submit', async e => {
       e.preventDefault();
+      if (!sameBookingActor()) return;
       const form = e.target;
       if (form.dataset.submitting) return;
       const err = $('#bookingError', overlay); err.textContent = '';
@@ -4142,10 +4150,7 @@
       // 신청 응답이 늦으면 계정 전환 해제가 비운 오버레이에 입금
       // 계좌번호·예금주·입금자명이 실린 완료 화면이 다시 채워지고
       // 완료 토스트가 다음 사람에게 뜰 수 있어 신원을 고정합니다.
-      const submitFor = dbUserId();
-      const submitEmail = getUser()?.email || '';
-      const sameSubmitter = () => dbUserId() === submitFor
-        && (getUser()?.email || '') === submitEmail;
+      const sameSubmitter = sameBookingActor;
       const btn = $('#bookingSubmitBtn', overlay);
       btn.disabled = true; btn.textContent = '신청 중…';
       try {
@@ -5047,6 +5052,15 @@
     </div>`;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
+    // 선택 창을 연 시점 신원을 고정합니다. 가입 전 선택은 아직
+    // 로그인하지 않은 상태(info.email)까지가 기준이라, 그 사이 다른
+    // 계정이 로그인하면 앞사람 후보 선택이 다음 계정으로 넘어가거나
+    // 가입 흐름이 다음 사람 화면에서 이어지지 않게 합니다.
+    const claimBoundFor = dbUserId();
+    const claimBoundEmail = getUser()?.email || '';
+    const sameClaimActor = () => dbUserId() === claimBoundFor
+      && (getUser()?.email || '') === claimBoundEmail
+      && (!options.preSignup || !getUser());
     const submitBtn = $('#actorClaimSubmitBtn', overlay);
     $$('input[name="actorClaimPick"]', overlay).forEach(radio =>
       radio.addEventListener('change', () => { submitBtn.disabled = false; }));
@@ -5054,8 +5068,11 @@
       overlay.classList.remove('open');
       if (!$$('.overlay.open').length) document.body.style.overflow = '';
     };
-    $('#actorClaimLaterBtn', overlay).addEventListener('click', () => { close(); onDone(); });
+    $('#actorClaimLaterBtn', overlay).addEventListener('click', () => {
+      close(); if (sameClaimActor()) onDone();
+    });
     submitBtn.addEventListener('click', async () => {
+      if (!sameClaimActor()) { close(); return; }
       const picked = overlay.querySelector('input[name="actorClaimPick"]:checked');
       if (!picked) { $('#actorClaimError', overlay).textContent = '배우를 선택하거나 해당 없음을 골라주세요.'; return; }
       if (!picked.value) {
@@ -5076,12 +5093,9 @@
         onDone(); return;
       }
       submitBtn.disabled = true; submitBtn.textContent = '연결 중…';
-      const submitFor = dbUserId();
-      const submitEmail = getUser()?.email || '';
       try {
         const claim = await submitActorClaim(cand, info);
-        if (claim.stale || dbUserId() !== submitFor
-            || (getUser()?.email || '') !== submitEmail) return;
+        if (claim.stale || !sameClaimActor()) return;
         close();
         toast(actorClaimStatusOf(claim) === 'approved'
           ? `${claim.actorName} 배우 페이지를 넘겨드렸어요. 마이페이지에서 꾸미기와 프로필 수정을 할 수 있습니다.`
@@ -5089,6 +5103,7 @@
         refreshDynamic();
         onDone();
       } catch {
+        if (!sameClaimActor()) return;
         submitBtn.disabled = false; submitBtn.textContent = '선택 완료';
         $('#actorClaimError', overlay).textContent = '연결에 실패했습니다. 잠시 후 다시 시도해주세요.';
       }
@@ -5405,6 +5420,14 @@
   function openTastePicker(options = {}) {
     const user = getUser();
     if (!user) { openAuth('signup'); return; }
+    // 취향 창을 연 계정을 고정합니다. 계정 전환 해제가 창 내용을
+    // 비워도 완료 콜백(_finish·배경 클릭)은 남을 수 있어, 앞사람이
+    // 고른 작품·장르·배우가 다음 계정 취향으로 저장되거나 가입
+    // 환영 흐름이 다음 사람 화면에서 이어지지 않게 합니다.
+    const tasteBoundFor = dbUserId();
+    const tasteBoundEmail = user.email || '';
+    const sameTasteActor = () => dbUserId() === tasteBoundFor
+      && (getUser()?.email || '') === tasteBoundEmail;
     let overlay = $('#tasteOverlay');
     if (!overlay) {
       overlay = document.createElement('div');
@@ -5559,6 +5582,11 @@
       else tasteActorSearchTimer = setTimeout(run, 110);
     });
     const finish = save => {
+      if (!sameTasteActor()) {
+        overlay.classList.remove('open');
+        if (!$$('.overlay.open').length) document.body.style.overflow = '';
+        return;
+      }
       if (save) {
         saveTaste({ works: [...picked.works], genres: [...picked.genres], actors: [...picked.actors], onboarded: true });
         // 가입 흐름에서는 뒤이어 환영 슬라이드와 환영 문구가 나오므로 여기서 토스트를 띄우지 않습니다.
@@ -5998,8 +6026,13 @@
     requestAnimationFrame(() => el.classList.add('show'));
     const dismiss = () => { el.classList.remove('show'); setTimeout(() => el.remove(), 450); };
     let timer = setTimeout(dismiss, 5000);
+    const bannerFor = dbUserId();
+    const bannerEmail = getUser()?.email || null;
+    const sameBannerActor = () => dbUserId() === bannerFor
+      && (getUser()?.email || null) === bannerEmail;
     const openBtn = el.querySelector('.notif-banner-open');
     openBtn.addEventListener('click', () => {
+      if (!sameBannerActor()) { dismiss(); return; }
       // 새 메시지 배너를 누르면 해당 1대1 채팅으로 바로 이동합니다.
       if (n.chatWith) { clearTimeout(timer); dismiss(); goToChat(n.chatWith, n.chatName); return; }
       // 눌러도 다른 페이지로 가지 않고, 이 자리에서 내용을 펼쳐 보여줍니다.
@@ -6013,7 +6046,7 @@
     el.querySelector('.notif-banner-close').addEventListener('click', () => {
       clearTimeout(timer);
       // 메시지 배너를 닫아도 읽음 처리하지 않습니다. 종 배지에 그대로 남습니다.
-      if (!n.chatWith) markNotificationRead(n.id);
+      if (!n.chatWith && sameBannerActor()) markNotificationRead(n.id);
       dismiss();
     });
   }
@@ -6157,12 +6190,18 @@
     const nextList = $('.notif-panel-list', panel);
     if (nextList && prevScroll) nextList.scrollTop = prevScroll;
     $('#notifLoginBtn', panel)?.addEventListener('click', () => { closeNotificationPanel(); openAuth('login'); });
+    const panelFor = dbUserId();
+    const panelEmail = user?.email || null;
+    const samePanelActor = () => dbUserId() === panelFor
+      && (getUser()?.email || null) === panelEmail;
     $('#notifReadAll', panel)?.addEventListener('click', () => {
+      if (!samePanelActor()) return;
       myNotifications().forEach(n => markNotificationRead(n.id));
       renderNotificationPanel();
       if (page === 'mypage') renderMypage();
     });
     $('#notifDeleteAll', panel)?.addEventListener('click', () => {
+      if (!samePanelActor()) return;
       if (!confirm('받은 알림을 모두 지울까요?')) return;
       deleteAllMyNotifications();
       renderNotificationPanel();
@@ -6170,11 +6209,13 @@
       toast('알림을 모두 지웠습니다.');
     });
     $$('[data-notif-delete]', panel).forEach(btn => btn.addEventListener('click', () => {
+      if (!samePanelActor()) return;
       deleteMyNotification(btn.dataset.notifDelete);
       renderNotificationPanel();
       if (page === 'mypage') renderMypage();
     }));
     $$('[data-notif-panel-item]', panel).forEach(btn => btn.addEventListener('click', () => {
+      if (!samePanelActor()) return;
       const n = myNotifications().find(x => x.id === btn.dataset.notifPanelItem);
       if (!n) return;
       // 어느 페이지에 있든 이동하지 않고 패널 안에서 내용을 펼칩니다.
@@ -6184,6 +6225,7 @@
       renderNotificationPanel();
     }));
     $$('[data-chat-notif]', panel).forEach(btn => btn.addEventListener('click', () => {
+      if (!samePanelActor()) return;
       goToChat(btn.dataset.chatNotif, btn.dataset.chatNotifName);
     }));
   }
@@ -6591,8 +6633,16 @@
     $$('[data-donation-account-form]', root).forEach(form => {
       if (form.dataset.bound) return;
       form.dataset.bound = '1';
+      // 폼을 묶은 계정을 고정합니다. 은행명·예금주가 앞사람 값으로
+      // 채워진 폼이 계정 전환 뒤에 남아, 다음 계정 명의로 앞사람
+      // 정산 계좌가 저장되지 않게 합니다.
+      const donBoundFor = dbUserId();
+      const donBoundEmail = getUser()?.email || '';
+      const sameDonationActor = () => dbUserId() === donBoundFor
+        && (getUser()?.email || '') === donBoundEmail;
       form.addEventListener('submit', async e => {
         e.preventDefault();
+        if (!sameDonationActor()) return;
         const actor = actorById(form.dataset.donationAccountForm)
           || myCustomActors().find(a => a.id === form.dataset.donationAccountForm);
         const err = form.querySelector('.don-error');
@@ -6614,13 +6664,9 @@
         }
         if (!consent) { err.textContent = '정산 계좌 등록·이용 동의가 필요합니다.'; return; }
         const user = getUser();
-        // 서버 저장이 늦게 끝나면 계정 전환 해제가 비운 후원 계좌
-        // 캐시·로컬 기록에 앞사람 은행·예금주·끝자리가 다시 저장되고
-        // 다음 사람 마이페이지가 다시 그려질 수 있어 신원을 고정합니다.
-        const submitFor = dbUserId();
-        const submitEmail = user?.email || '';
-        const sameSubmitter = () => dbUserId() === submitFor
-          && (getUser()?.email || '') === submitEmail;
+        // 늦은 응답 확인도 폼을 묶은 시점 기준으로 통일합니다.
+        const submitFor = donBoundFor;
+        const sameSubmitter = sameDonationActor;
         const existing = myDonationAccountFor(actor);
         const account = {
           id: existing?.id || `don-acct-${Date.now().toString(36)}`,
@@ -6666,15 +6712,17 @@
     $$('[data-donation-account-delete]', root).forEach(btn => {
       if (btn.dataset.bound) return;
       btn.dataset.bound = '1';
+      const donDelBoundFor = dbUserId();
+      const donDelBoundEmail = getUser()?.email || '';
+      const sameDonationDeleteActor = () => dbUserId() === donDelBoundFor
+        && (getUser()?.email || '') === donDelBoundEmail;
       btn.addEventListener('click', async () => {
+        if (!sameDonationDeleteActor()) return;
         const actorId = btn.dataset.donationAccountDelete;
         const actor = actorById(actorId) || myCustomActors().find(a => a.id === actorId);
         if (!confirm(`${actor?.name || '이 배우'} 정산 계좌를 삭제할까요? 후원금을 정산받을 수 없게 됩니다.`)) return;
         const account = actor ? myDonationAccountFor(actor) : null;
-        const submitFor = dbUserId();
-        const submitEmail = getUser()?.email || '';
-        const sameSubmitter = () => dbUserId() === submitFor
-          && (getUser()?.email || '') === submitEmail;
+        const sameSubmitter = sameDonationDeleteActor;
         if (dbLoggedIn() && account && isDbId(account.id) && DB.deleteDonationAccount) {
           await DB.deleteDonationAccount(account.id);
         }
@@ -6735,15 +6783,25 @@
     $$('[data-donation-status]', root).forEach(btn => {
       if (btn.dataset.bound) return;
       btn.dataset.bound = '1';
-      btn.addEventListener('click', () => updateDonationStatus(btn.dataset.donationId, btn.dataset.donationStatus));
+      const donStatusBoundFor = dbUserId();
+      const donStatusBoundEmail = getUser()?.email || '';
+      const sameDonationStatusActor = () => dbUserId() === donStatusBoundFor
+        && (getUser()?.email || '') === donStatusBoundEmail;
+      btn.addEventListener('click', () => {
+        if (!sameDonationStatusActor()) return;
+        updateDonationStatus(btn.dataset.donationId, btn.dataset.donationStatus,
+          sameDonationStatusActor);
+      });
     });
   }
-  async function updateDonationStatus(id, status) {
+  async function updateDonationStatus(id, status, sameBoundActor) {
+    if (sameBoundActor && !sameBoundActor()) return;
     if (status === 'cancelled' && !confirm('이 후원을 취소로 처리할까요?')) return;
+    if (sameBoundActor && !sameBoundActor()) return;
     const submitFor = dbUserId();
     const submitEmail = getUser()?.email || '';
-    const sameSubmitter = () => dbUserId() === submitFor
-      && (getUser()?.email || '') === submitEmail;
+    const sameSubmitter = sameBoundActor || (() => dbUserId() === submitFor
+      && (getUser()?.email || '') === submitEmail);
     const patch = d => d.id === id
       ? {...d, status, completedAt: (status === 'completed' || status === 'settled') ? new Date().toISOString() : (d.completedAt || '')} : d;
     storage.set('donations', localDonations().map(normalizeDonation).filter(Boolean).map(patch));
@@ -7094,10 +7152,10 @@
         <form method="post" class="auth-form" id="authForm" novalidate>
           <div class="auth-step" id="authLoginFields">
             <label class="form-field"><span>이메일</span>
-              <input class="field" id="authEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" maxlength="254" autocomplete="email">
+              <input class="field" id="authEmail" type="email" inputmode="email" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="you@example.com" maxlength="254" autocomplete="email">
               <small class="field-error" id="err-authEmail"></small></label>
             <label class="form-field"><span>비밀번호</span>
-              <input class="field" id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+              <input class="field" id="authPassword" type="password" enterkeyhint="go" placeholder="비밀번호" autocomplete="current-password" autocapitalize="off" spellcheck="false">
               <small class="field-error" id="err-authPassword"></small></label>
             <label class="check-row auto-login-row"><input id="rememberMe" type="checkbox"> 자동로그인 <small class="check-hint">선택하지 않으면 다시 접속할 때 로그아웃됩니다.</small></label>
             <div class="forgot-password-row">
@@ -7126,10 +7184,10 @@
               <p class="signup-otp-done" id="passwordResetDone" hidden>✓ 이메일 인증이 완료됐어요. 새 비밀번호를 입력해주세요.</p>
               <div class="auth-grid" id="passwordResetPasswordFields" hidden>
                 <label class="form-field"><span>새 비밀번호 <em class="req">*</em></span>
-                  <input class="field" id="passwordResetNewPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password" autocapitalize="off" spellcheck="false" disabled>
+                  <input class="field" id="passwordResetNewPassword" enterkeyhint="done" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password" autocapitalize="off" spellcheck="false" disabled>
                   <small class="field-error" id="err-passwordResetNewPassword"></small></label>
                 <label class="form-field"><span>새 비밀번호 확인 <em class="req">*</em></span>
-                  <input class="field" id="passwordResetNewPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password" autocapitalize="off" spellcheck="false" disabled>
+                  <input class="field" id="passwordResetNewPasswordConfirm" enterkeyhint="done" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password" autocapitalize="off" spellcheck="false" disabled>
                   <small class="field-error" id="err-passwordResetNewPasswordConfirm"></small></label>
               </div>
               <div class="password-reset-back">
@@ -7150,21 +7208,21 @@
             </fieldset>
             <div class="auth-grid">
               <label class="form-field"><span>이름 <em class="req">*</em></span>
-                <input class="field" id="signupName" type="text" placeholder="실명을 입력하세요" autocomplete="name" maxlength="30" spellcheck="false">
+                <input class="field" id="signupName" type="text" enterkeyhint="next" placeholder="실명을 입력하세요" autocomplete="name" maxlength="30" spellcheck="false">
                 <small class="field-error" id="err-signupName"></small></label>
               <label class="form-field"><span>닉네임 <em class="req">*</em></span>
-                <input class="field" id="signupNickname" type="text" placeholder="씬업에서 사용할 이름" autocomplete="nickname" maxlength="20" spellcheck="false">
+                <input class="field" id="signupNickname" type="text" enterkeyhint="next" placeholder="씬업에서 사용할 이름" autocomplete="nickname" maxlength="20" spellcheck="false">
                 <small class="field-error" id="err-signupNickname"></small></label>
             </div>
             <label class="form-field"><span>이메일 <em class="req">*</em></span>
-              <input class="field" id="signupEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" maxlength="254" autocomplete="email">
+              <input class="field" id="signupEmail" type="email" inputmode="email" enterkeyhint="next" autocapitalize="off" spellcheck="false" placeholder="you@example.com" maxlength="254" autocomplete="email">
               <small class="field-error" id="err-signupEmail"></small></label>
             <div class="auth-grid" id="signupPasswordFields">
               <label class="form-field"><span>비밀번호 <em class="req">*</em></span>
-                <input class="field" id="signupPassword" type="password" placeholder="8자 이상, 영문+숫자" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+                <input class="field" id="signupPassword" type="password" enterkeyhint="next" placeholder="8자 이상, 영문+숫자" autocomplete="new-password" autocapitalize="off" spellcheck="false">
                 <small class="field-error" id="err-signupPassword"></small></label>
               <label class="form-field"><span>비밀번호 확인 <em class="req">*</em></span>
-                <input class="field" id="signupPasswordConfirm" type="password" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+                <input class="field" id="signupPasswordConfirm" type="password" enterkeyhint="next" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password" autocapitalize="off" spellcheck="false">
                 <small class="field-error" id="err-signupPasswordConfirm"></small></label>
             </div>
           </div>
@@ -7175,22 +7233,22 @@
                 <span>제작사 회원이면 직접 공연을 올리고, 함께 여정을 만들 배우를 찾아서 컨택할 수 있어요. 배우 모집 공고도 올릴 수 있고, 제작사 전용 페이지에서 배우들과 소통할 수 있어요. 소속 제작사를 밝히고 가입하면 관리자 승인 후 제작사로 표시됩니다. 대학생은 소속을 대학교로 해서 가입해주세요.</span></div>
               <div class="auth-grid">
                 <label class="form-field"><span>제작사명 <em class="req">*</em></span>
-                  <input class="field" id="signupCompanyName" type="text" placeholder="예: 씬업컴퍼니" maxlength="60" autocomplete="organization" spellcheck="false">
+                  <input class="field" id="signupCompanyName" enterkeyhint="done" type="text" placeholder="예: 씬업컴퍼니" maxlength="60" autocomplete="organization" spellcheck="false">
                   <small class="field-error" id="err-signupCompanyName"></small></label>
                 <label class="form-field"><span>담당자 이름 <em class="req">*</em></span>
-                  <input class="field" id="signupCompanyContactName" type="text" placeholder="담당자 이름" maxlength="30" autocomplete="name" spellcheck="false">
+                  <input class="field" id="signupCompanyContactName" enterkeyhint="done" type="text" placeholder="담당자 이름" maxlength="30" autocomplete="name" spellcheck="false">
                   <small class="field-error" id="err-signupCompanyContactName"></small></label>
                 <label class="form-field"><span>담당자 연락처 <em class="req">*</em></span>
-                  <input class="field" id="signupCompanyPhone" type="tel" inputmode="tel" placeholder="010-1234-5678" maxlength="13" autocomplete="tel" spellcheck="false">
+                  <input class="field" id="signupCompanyPhone" enterkeyhint="done" type="tel" inputmode="tel" placeholder="010-1234-5678" maxlength="13" autocomplete="tel" spellcheck="false">
                   <small class="field-error" id="err-signupCompanyPhone"></small></label>
                 <label class="form-field"><span>제작사 이메일 <small class="optional">선택</small></span>
-                  <input class="field" id="signupCompanyEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="company@example.com" maxlength="80" autocomplete="email">
+                  <input class="field" id="signupCompanyEmail" enterkeyhint="done" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="company@example.com" maxlength="80" autocomplete="email">
                   <small class="field-error" id="err-signupCompanyEmail"></small></label>
                 <label class="form-field"><span>웹사이트 <small class="optional">선택</small></span>
-                  <input class="field" id="signupCompanyWebsite" type="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://example.com" maxlength="160" autocomplete="url">
+                  <input class="field" id="signupCompanyWebsite" enterkeyhint="done" type="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://example.com" maxlength="160" autocomplete="url">
                   <small class="field-error" id="err-signupCompanyWebsite"></small></label>
                 <label class="form-field"><span>제작사 소개 <small class="optional">선택</small></span>
-                  <input class="field" id="signupCompanyIntro" type="text" placeholder="어떤 공연을 만드는 제작사인가요?" maxlength="120" autocomplete="off" spellcheck="false">
+                  <input class="field" id="signupCompanyIntro" enterkeyhint="done" type="text" placeholder="어떤 공연을 만드는 제작사인가요?" maxlength="120" autocomplete="off" spellcheck="false">
                   <small class="field-error" id="err-signupCompanyIntro"></small></label>
               </div>
             </section>
@@ -7205,7 +7263,7 @@
                   <option value="male">남성</option><option value="other">기타</option>
                 </select><small class="field-error" id="err-signupGender"></small></label>
               <label class="form-field"><span>휴대폰 번호 <small class="optional">선택</small></span>
-                <input class="field" id="signupPhone" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="tel" maxlength="13" spellcheck="false">
+                <input class="field" id="signupPhone" enterkeyhint="done" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="tel" maxlength="13" spellcheck="false">
                 <small class="field-error" id="err-signupPhone"></small></label>
               <label class="form-field"><span>거주 지역 <small class="optional">선택</small></span>
                 <select class="field" id="signupRegion" autocomplete="address-level1">
@@ -8171,14 +8229,15 @@
     if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = '인증번호 보내기'; }
     syncPasswordResetBox();
   }
-  function tickPasswordResetResend() {
+  function tickPasswordResetResend(flow = passwordResetState) {
     const btn = $('#passwordResetResendBtn');
-    if (!btn || !passwordResetState.sent || passwordResetState.verified) return;
+    if (!btn || passwordResetState !== flow
+        || !flow.sent || flow.verified) return;
     const left = Math.ceil((passwordResetCooldownUntil - Date.now()) / 1000);
     if (left > 0) {
       btn.disabled = true;
       btn.textContent = `인증번호 다시 받기 (${left}초 후)`;
-      setTimeout(tickPasswordResetResend, 1000);
+      setTimeout(() => tickPasswordResetResend(flow), 1000);
     } else {
       btn.disabled = false;
       btn.textContent = '인증번호 다시 받기';
@@ -8199,31 +8258,39 @@
       return;
     }
     const btn = isResend ? $('#passwordResetResendBtn') : $('#passwordResetSendBtn');
-    passwordResetState.busy = true;
+    // 전송 중 창을 닫거나 다른 계정으로 바꾸면 상태 객체가 교체됩니다.
+    // 늦은 응답이 새 흐름에 앞사람 이메일·인증 단계를 다시 심지 않게
+    // 시작한 흐름 자체를 고정합니다.
+    const flow = passwordResetState;
+    flow.busy = true;
     if (btn) { btn.disabled = true; btn.textContent = '보내는 중…'; }
     const result = await DB.sendPasswordReset(email, emailRedirectUrl());
-    passwordResetState.busy = false;
+    flow.busy = false;
+    if (passwordResetState !== flow
+        || !$('#authOverlay')?.classList.contains('open')) return;
     if (btn) { btn.disabled = false; btn.textContent = isResend ? '인증번호 다시 받기' : '인증번호 보내기'; }
     if (!result.ok) {
       if (result.offline) toast('서버 연결이 불안정해 인증번호를 보내지 못했습니다. 잠시 후 다시 시도해주세요.');
       else if (/rate|too many|seconds/i.test(result.message || '')) toast('잠시 후 다시 시도해주세요. 인증번호는 짧은 시간에 여러 번 보낼 수 없어요.');
       else toast('인증번호 발송에 실패했습니다. 잠시 후 다시 시도해주세요.');
-      if (isResend) { passwordResetCooldownUntil = Date.now() + 10 * 1000; tickPasswordResetResend(); }
+      if (isResend) { passwordResetCooldownUntil = Date.now() + 10 * 1000; tickPasswordResetResend(flow); }
       return;
     }
     // 가입 여부와 관계없이 같은 안내를 보여줘 이메일 존재 여부가 드러나지 않게 합니다.
-    passwordResetState.email = email;
-    passwordResetState.sent = true;
-    passwordResetState.verified = false;
-    passwordResetState.attempts = 0;
+    flow.email = email;
+    flow.sent = true;
+    flow.verified = false;
+    flow.attempts = 0;
     passwordResetCooldownUntil = Date.now() + 60 * 1000;
     const code = $('#passwordResetCode');
     if (code) code.value = '';
     setFieldError('passwordResetCode', '');
     syncPasswordResetBox();
     $('#passwordResetStatus').textContent = '가입된 이메일이면 인증번호를 보냈어요. 메일함을 확인해주세요. 메일이 안 보이면 스팸 메일함도 확인해주세요.';
-    tickPasswordResetResend();
-    setTimeout(() => $('#passwordResetCode')?.focus(), 50);
+    tickPasswordResetResend(flow);
+    setTimeout(() => {
+      if (passwordResetState === flow) $('#passwordResetCode')?.focus();
+    }, 50);
   }
   async function verifyPasswordResetCode() {
     if (passwordResetState.busy || !passwordResetState.sent || passwordResetState.verified) return;
@@ -8235,22 +8302,30 @@
       return;
     }
     const verifyBtn = $('#passwordResetVerifyBtn');
-    passwordResetState.busy = true;
+    const flow = passwordResetState;
+    flow.busy = true;
     verifyBtn.disabled = true; verifyBtn.textContent = '확인 중…';
     const result = DB.verifyRecoveryOtp
-      ? await DB.verifyRecoveryOtp(passwordResetState.email, code)
+      ? await DB.verifyRecoveryOtp(flow.email, code)
       : {user: null, session: null, error: new Error('verify unavailable'), offline: false};
-    passwordResetState.busy = false;
+    flow.busy = false;
+    // 확인 중 흐름을 닫았거나 계정이 바뀌었으면 늦은 성공으로 새
+    // 비밀번호 칸을 열거나 다음 사람 화면에 토스트·포커스를 남기지
+    // 않습니다. 실패 횟수도 새 흐름에 얹지 않습니다.
+    if (passwordResetState !== flow
+        || !$('#authOverlay')?.classList.contains('open')) return;
     if (!result.error && result.user && result.session) {
-      passwordResetState.verified = true;
-      passwordResetState.user = result.user;
+      flow.verified = true;
+      flow.user = result.user;
       setFieldError('passwordResetCode', '');
       syncPasswordResetBox();
       toast('이메일 인증이 완료됐어요.');
-      setTimeout(() => $('#passwordResetNewPassword')?.focus(), 50);
+      setTimeout(() => {
+        if (passwordResetState === flow) $('#passwordResetNewPassword')?.focus();
+      }, 50);
       return;
     }
-    passwordResetState.attempts += 1;
+    flow.attempts += 1;
     verifyBtn.textContent = '인증 확인';
     const msg = String(result.error?.message || '');
     if (result.offline) {
@@ -8259,13 +8334,13 @@
     } else if (/rate|too many/i.test(msg)) {
       $('#passwordResetStatus').textContent = '인증 시도가 많아 잠시 막혔어요. 조금 기다렸다가 다시 시도해주세요.';
       verifyBtn.disabled = false;
-    } else if (passwordResetState.attempts >= 5) {
+    } else if (flow.attempts >= 5) {
       setFieldError('passwordResetCode', '인증번호가 맞지 않거나 만료됐어요.');
       $('#passwordResetStatus').textContent = '시도가 많아 이 번호로는 더 확인할 수 없어요. 인증번호를 다시 받아주세요.';
       verifyBtn.disabled = true;
     } else {
       setFieldError('passwordResetCode',
-        `인증번호가 맞지 않거나 만료됐어요. 메일의 숫자를 다시 확인해주세요. (${passwordResetState.attempts}/5회)`);
+        `인증번호가 맞지 않거나 만료됐어요. 메일의 숫자를 다시 확인해주세요. (${flow.attempts}/5회)`);
       verifyBtn.disabled = false;
       codeInput.select();
     }
@@ -8301,6 +8376,7 @@
   }
   // 메일의 재설정 링크로 돌아온 경우: 이미 인증된 상태로 새 비밀번호 칸을 엽니다.
   function openPasswordResetVerified(email, user) {
+    if (user?.id && dbAvailable() && DB.currentUserId !== user.id) return;
     openAuth('login');
     const emailEl = $('#authEmail');
     if (emailEl) emailEl.value = email || '';
@@ -8355,6 +8431,13 @@
     const submitBtn = $('#emailVerifySubmitBtn', overlay);
     const resendBtn = $('#emailVerifyResendBtn', overlay);
     const errBox = $('#emailVerifyError', overlay);
+    const verifyForm = $('#emailVerifyForm', overlay);
+    // 창을 닫았거나 다른 이메일로 다시 열면 이 폼은 더 이상 현재
+    // 흐름이 아닙니다. 늦은 재발송·확인 응답이 새 창을 닫거나
+    // 앞사람 가입 완료·로그인 토스트를 다음 사람 화면에 남기지
+    // 않게 폼 자체로 흐름을 고정합니다.
+    const isCurrentVerify = () => overlay.classList.contains('open')
+      && overlay.contains(verifyForm);
     let attempts = 0;
     let verifying = false;
     const close = () => {
@@ -8367,7 +8450,7 @@
       const input = $('#authEmail'); if (input) input.value = email;
     });
     const tickCooldown = () => {
-      if (!overlay.classList.contains('open')) return;
+      if (!isCurrentVerify()) return;
       const left = Math.ceil((resendCooldownUntil - Date.now()) / 1000);
       if (left > 0) {
         resendBtn.disabled = true;
@@ -8383,6 +8466,7 @@
       if (Date.now() < resendCooldownUntil) return;
       resendBtn.disabled = true; resendBtn.textContent = '보내는 중…';
       const result = await resendVerificationEmail(email);
+      if (!isCurrentVerify()) return;
       if (result.ok) {
         errBox.textContent = '';
         setFieldError('emailVerifyCode', '');
@@ -8415,12 +8499,14 @@
         ? await DB.verifySignupOtp(email, code)
         : {user: null, session: null, error: new Error('verify unavailable'), offline: false};
       verifying = false;
+      if (!isCurrentVerify()) return;
       if (!result.error && result.user && result.session) {
         close();
         toast('이메일 인증이 완료됐어요.');
         if (typeof options.onVerified === 'function') await options.onVerified(result.user);
         else {
           const account = await afterDbLogin(result.user, {remember: false});
+          if (dbAvailable() && DB.currentUserId !== result.user.id) return;
           toast(`${withHonorific(displayNameOf(account || {email}))}, 로그인되었습니다.`);
           refreshDynamic(); rerenderAfterSync();
           checkUnreadNotificationBanner();
@@ -8449,7 +8535,7 @@
         codeInput.select();
       }
     };
-    $('#emailVerifyForm', overlay).addEventListener('submit', e => { e.preventDefault(); verify(); });
+    verifyForm.addEventListener('submit', e => { e.preventDefault(); verify(); });
     codeInput.addEventListener('input', () => {
       codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
       setFieldError('emailVerifyCode', '');
@@ -8471,6 +8557,7 @@
   // DB 가입 완료 후 다음 단계: 프로필 미러링 → 취향 선택 → 환영 온보딩 슬라이드.
   // 가입 직후 세션이 생긴 경우에 씁니다(이메일 인증 없음).
   async function completeDbSignup(step1, step2, authUser, options = {}) {
+    if (authUser?.id && dbAvailable() && DB.currentUserId !== authUser.id) return;
     initializeNewMemberRecords(step1.email);
     const account = await afterDbLogin(authUser, {
       remember: false,
@@ -8484,6 +8571,7 @@
         companyIntro: step2.companyIntro, producerStatus: step2.producerStatus,
         marketingConsent: step2.marketingConsent}
     });
+    if (authUser?.id && dbAvailable() && DB.currentUserId !== authUser.id) return;
     closeOverlays(); refreshDynamic(); rerenderAfterSync();
     const signupAction = pendingAuthAction; pendingAuthAction = null;
     maybeOpenActorClaimPicker(
@@ -8667,6 +8755,19 @@
       return;
     }
     if (passwordResetState.open && passwordResetState.verified) {
+      const resetFlow = passwordResetState;
+      const resetUser = resetFlow.user;
+      if (resetFlow.busy) return;
+      // updatePassword는 대상 id 없이 지금 세션 계정의 비밀번호를
+      // 바꿉니다. 인증 뒤 다른 탭에서 계정이 바뀌었으면 남은 창
+      // 제출로 다음 계정 비밀번호가 바뀌지 않게 세션 신원을
+      // 직접 대조하고, 어긋나면 인증 흐름을 버립니다.
+      if (!resetUser?.id || !dbAvailable()
+          || DB.currentUserId !== resetUser.id) {
+        resetPasswordReset();
+        toast('인증이 만료됐어요. 비밀번호 찾기를 다시 시작해주세요.');
+        return;
+      }
       const newPassword = $('#passwordResetNewPassword').value;
       const confirmPassword = $('#passwordResetNewPasswordConfirm').value;
       let resetOk = true;
@@ -8675,20 +8776,24 @@
         !confirmPassword ? '비밀번호 확인을 입력해주세요.'
         : confirmPassword !== newPassword ? '비밀번호가 일치하지 않습니다.' : '') && resetOk;
       if (!resetOk) return;
+      resetFlow.busy = true;
       setBusy(true);
       const saved = DB.updatePassword ? await DB.updatePassword(newPassword) : false;
+      resetFlow.busy = false;
+      if (passwordResetState !== resetFlow
+          || DB.currentUserId !== resetUser.id) return;
       setBusy(false);
       if (!saved) {
         setFieldError('passwordResetNewPassword', '비밀번호 설정에 실패했어요. 잠시 후 다시 시도해주세요.');
         $('#passwordResetNewPassword')?.focus();
         return;
       }
-      clearLoginFails(passwordResetState.email);
-      const resetUser = passwordResetState.user;
+      clearLoginFails(resetFlow.email);
       resetPasswordReset();
       toast('새 비밀번호가 설정됐어요.');
       closeOverlays();
-      if (resetUser) await afterDbLogin(resetUser, {remember: false});
+      await afterDbLogin(resetUser, {remember: false});
+      if (DB.currentUserId !== resetUser.id) return;
       refreshDynamic(); rerenderAfterSync();
       checkUnreadNotificationBanner();
       const resetAction = pendingAuthAction; pendingAuthAction = null;
@@ -10473,6 +10578,11 @@
   function bindComments(workId) {
     const section = $('#detailComments');
     if (!section || section.dataset.commentsWork !== workId) return;
+    // 댓글 폼·삭제 버튼은 그려진 시점 신원을 고정합니다. 계정 전환 뒤
+    // 남은 앞사람 초안·삭제 버튼이 다음 계정 명의로 나가지 않게 합니다.
+    const boundFor = dbUserId(), boundEmail = getUser()?.email || null;
+    const sameCommentActor = () => !boundEmail
+      || (dbUserId() === boundFor && (getUser()?.email || null) === boundEmail);
     renderCommentList(section, workId);
     loadCommentsFromDb(workId).then(() => {
       const current = $('#detailComments');
@@ -10486,6 +10596,7 @@
     });
     form?.addEventListener('submit', async e => {
       e.preventDefault();
+      if (!sameCommentActor()) return;
       if (commentSubmitting) return;
       const body = (input?.value || '').trim().slice(0, COMMENT_MAX);
       if (!body) { toast('댓글 내용을 입력해주세요.'); input?.focus(); return; }
@@ -10530,9 +10641,11 @@
     section.addEventListener('click', async e => {
       const del = e.target.closest('[data-comment-delete]');
       if (!del) return;
+      if (!sameCommentActor()) return;
       if (!confirm('이 댓글을 삭제할까요?')) return;
       del.disabled = true;
       await deleteComment(workId, del.dataset.commentDelete);
+      if (!sameCommentActor()) return;
       renderCommentList(section, workId);
       toast('댓글을 삭제했습니다.');
     });
@@ -11822,6 +11935,11 @@
     </section>`;
   }
   function bindActorCustomize(actor) {
+    // 꾸미기 패널은 본인 계정으로 그려진 시점 신원을 고정합니다. 계정
+    // 전환 뒤 남은 앞사람 패널로 다음 계정 명의 저장이 나가지 않게 합니다.
+    const boundFor = dbUserId(), boundEmail = getUser()?.email || null;
+    const sameCustomizeActor = () => !!boundEmail
+      && dbUserId() === boundFor && (getUser()?.email || null) === boundEmail;
     const openBtns = $$('[data-customize-actor]', $('#actorOverlay'));
     const panel = $('#actorCustomizePanel');
     if (!panel || !openBtns.length) return;
@@ -11832,22 +11950,26 @@
         `<span class="actor-customize-thumb"><img referrerpolicy="no-referrer" src="${esc(safeImageSrc(src))}" alt="갤러리 사진 ${i + 1}" loading="lazy" decoding="async"><button type="button" data-customize-remove="${i}" aria-label="사진 ${i + 1} 삭제">×</button></span>`).join('')
         : '<p class="panel-note">아직 추가한 사진이 없어요.</p>';
       $$('[data-customize-remove]', galleryBox).forEach(btn => btn.addEventListener('click', () => {
+        if (!sameCustomizeActor()) return;
         gallery.splice(Number(btn.dataset.customizeRemove), 1); renderGallery();
       }));
     };
     renderGallery();
     openBtns.forEach(btn => btn.addEventListener('click', () => {
+      if (!sameCustomizeActor()) return;
       panel.hidden = !panel.hidden;
       if (!panel.hidden) panel.scrollIntoView({behavior:smoothBehavior(), block: 'start'});
     }));
     panel.querySelector('[data-customize-close]').addEventListener('click', () => { panel.hidden = true; });
     panel.querySelector('[data-customize-photos]').addEventListener('change', e => {
+      if (!sameCustomizeActor()) { e.target.value = ''; return; }
       [...(e.target.files || [])].slice(0, 8 - gallery.length).forEach(file => {
         if (!isUploadableImage(file) || file.size > 15 * 1024 * 1024) return;
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
+            if (!sameCustomizeActor()) return;
             if (!imageDimensionsOk(img)) return;
             const canvas = document.createElement('canvas');
             const scale = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
@@ -11869,6 +11991,7 @@
     }));
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (!sameCustomizeActor()) return;
       const val = name => (form.elements[name]?.value || '').trim();
       // 페이지 이탈·뒤로가기 복원 때 꾸미기 칸이 비워지므로, 기존
       // 값이 있는데 칸만 비어 있으면 저장 전에 확인합니다.
@@ -11900,6 +12023,7 @@
             tiktok: val('snsTiktok'), website: val('snsWebsite')},
           videoUrl: val('videoUrl')
         });
+        if (!sameCustomizeActor()) return;
         applyActorStyleToDetail(actor);
         const note = panel.querySelector('[data-customize-note]');
         if (note) note.hidden = dbOk || !dbLoggedIn();
@@ -11908,8 +12032,10 @@
       } finally { saveBtn.disabled = false; saveBtn.textContent = '꾸미기 저장'; }
     });
     panel.querySelector('[data-customize-reset]').addEventListener('click', async () => {
+      if (!sameCustomizeActor()) return;
       gallery = []; renderGallery();
       await saveActorStyle(actor, {});
+      if (!sameCustomizeActor()) return;
       applyActorStyleToDetail(actor);
       toast('기본 디자인으로 되돌렸습니다.');
     });
@@ -12216,7 +12342,11 @@
       const nowFav = favorites().includes(id);
       $$('[data-detail-fav]', $('#showOverlay')).forEach(b=>b.textContent = nowFav?'♥ 찜 취소':'♡ 찜하기');
     }));
+    const detailBoundFor = dbUserId(), detailBoundEmail = getUser()?.email || null;
+    const sameDetailActor = () => !detailBoundEmail
+      || (dbUserId() === detailBoundFor && (getUser()?.email || null) === detailBoundEmail);
     $('#watchedDetailBtn')?.addEventListener('click',()=>{
+      if (!sameDetailActor()) return;
       const dateParts = ['watchedDetailDateYear','watchedDetailDateMonth','watchedDetailDateDay']
         .map(partId => document.getElementById(partId));
       if (dateParts.some(sel => sel?.value) && dateParts.some(sel => !sel?.value)) {
@@ -12238,6 +12368,8 @@
         if (heroBtn) heroBtn.textContent = '이미 등록되었어요';
       };
       const saveWatched = () => {
+        const watchedFor = dbUserId();
+        const watchedEmail = getUser()?.email || null;
         const existing = watchedRecords().filter(r => r.workId === id);
         if (existing.length) {
           showRegisteredState(existing);
@@ -12256,7 +12388,7 @@
         });
         personalSet('watchedRecords', list);
         if (dbLoggedIn()) dbPush(DB.insertWatched(watchedToDb(list[0])).then(row => {
-          if (row?.id) { list[0].dbId = row.id; personalSet('watchedRecords', list); }
+          if (row?.id && dbUserId() === watchedFor && (getUser()?.email || null) === watchedEmail) { list[0].dbId = row.id; personalSet('watchedRecords', list); }
         }));
         showRegisteredState([list[0]]);
         toast('관람 기록이 등록되었습니다. 마이페이지에서 확인할 수 있어요.');
@@ -13304,6 +13436,15 @@
     if (page === 'register' && !getUser()) return;
     if (form.dataset.boundRegisterForm) return;
     form.dataset.boundRegisterForm = '1';
+    // 폼을 묶은 계정을 고정합니다. 수정 대상(existing)과 사진이
+    // 앞사람 것으로 잡힌 채 계정 전환 뒤에 남으면, 다음 계정이
+    // 앞사람 신청을 수정하거나 앞사람 정보로 신청할 수 있습니다.
+    // 비로그인으로 묶은 폼은 로그인 뒤 제출 흐름을 그대로 허용합니다.
+    const regBoundFor = dbUserId();
+    const regBoundEmail = getUser()?.email || '';
+    const sameRegisterActor = () => !regBoundEmail
+      || (dbUserId() === regBoundFor
+        && (getUser()?.email || '') === regBoundEmail);
     bindBirthdateSelects(form);
     const isEdit = page === 'edit-profile';
     const editId = isEdit ? new URLSearchParams(location.search).get('id') : '';
@@ -13382,8 +13523,10 @@
       if (file.size > 15 * 1024 * 1024) { err.textContent = '사진 용량이 너무 큽니다. 15MB 이하 사진을 올려주세요.'; return; }
       const reader = new FileReader();
       reader.onload = () => {
+        if (!sameRegisterActor()) return;
         const img = new Image();
         img.onload = () => {
+          if (!sameRegisterActor()) return;
           if (!imageDimensionsOk(img)) { err.textContent = '사진 해상도가 너무 큽니다. 더 작은 사진을 올려주세요.'; return; }
           // 얼굴 중심 3:4 크롭(위쪽 기준) 후 최대 600x800 JPEG로 축소 저장
           const targetRatio = 3 / 4;
@@ -13417,6 +13560,7 @@
     }
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (!sameRegisterActor()) return;
       const err = $('#registerError'); err.textContent = '';
       // 회원당 활성 신청 1개 제한: 새 신청이거나, 넘겨받은 페이지 수정으로
       // 새 신청 행이 생기는 경우 다른 활성 신청이 이미 있으면 막습니다.
@@ -13485,6 +13629,7 @@
         ...works.flat()].join(' ');
       if (communityHasPersonalPattern(publicActorText)
           && !confirm('소개·소속사 같은 공개 칸에 전화번호·이메일·계좌로 보이는 내용이 있어요. 승인 후 공개 프로필에서는 자동으로 가려져서 올라갑니다. 그래도 신청할까요?')) return;
+      if (!sameRegisterActor()) return;
       const now = new Date().toISOString();
       const previousStatus = existing ? actorStatus(existing) : 'pending';
       const coreChanged = !!existing && (esc(name) !== existing.name || photoChanged);
@@ -13527,7 +13672,8 @@
         } else {
           saved = await DB.insertApplication(actorToDb(actor));
         }
-        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtn && sameRegisterActor()) submitBtn.disabled = false;
+        if (!sameRegisterActor()) return;
         if (saved?.id) {
           const prevActorId = actor.id;
           actor.id = saved.id;
@@ -14032,6 +14178,11 @@
   function renderContact() {
     const root = $('#contactRoot'); if (!root) return;
     const user = getUser();
+    // 문의 폼은 그려진 시점 신원을 고정합니다. 이름·연락처가 앞사람
+    // 값으로 채워진 폼이 계정 전환 뒤 다음 계정 명의로 나가지 않게 합니다.
+    const boundFor = dbUserId(), boundEmail = user?.email || null;
+    const sameInquiryActor = () => !boundEmail
+      || (dbUserId() === boundFor && (getUser()?.email || null) === boundEmail);
     const mine = myInquiries();
     // 문의 내용·연락처와 관리자 편집 내용이 브라우저 기록·외부 맞춤법 검사 서비스에 남지 않게 해당 칸은 자동완성·맞춤법 검사를 끈다
     root.innerHTML = `
@@ -14042,14 +14193,14 @@
           <label class="form-field"><span>문의 유형 <em class="req">*</em></span>
             <select class="field" id="inqCategory">${INQUIRY_CATEGORIES.map(c => `<option>${c}</option>`).join('')}</select></label>
           <label class="form-field"><span>이름 <small class="optional">선택</small></span>
-            <input class="field" id="inqName" type="text" autocomplete="name" maxlength="30" value="${esc(user?.name || '')}" placeholder="이름 또는 닉네임" spellcheck="false"></label>
+            <input class="field" id="inqName" type="text" enterkeyhint="next" autocomplete="name" maxlength="30" value="${esc(user?.name || '')}" placeholder="이름 또는 닉네임" spellcheck="false"></label>
         </div>
         <label class="form-field"><span>제목 <em class="req">*</em></span>
-          <input class="field" id="inqTitle" type="text" maxlength="80" placeholder="문의 제목을 입력하세요" autocomplete="off" spellcheck="false" required></label>
+          <input class="field" id="inqTitle" type="text" enterkeyhint="next" maxlength="80" placeholder="문의 제목을 입력하세요" autocomplete="off" spellcheck="false" required></label>
         <label class="form-field"><span>내용 <em class="req">*</em></span>
           <textarea class="field" id="inqBody" rows="6" maxlength="3000" placeholder="궁금한 점이나 전하고 싶은 이야기를 적어주세요." autocomplete="off" spellcheck="false" required></textarea></label>
         <label class="form-field"><span>연락처 <em class="req">*</em></span>
-          <input class="field" id="inqContact" type="text" maxlength="80" autocapitalize="off" autocomplete="off" spellcheck="false" value="${esc(user?.email || '')}" placeholder="답변 받을 이메일 또는 전화번호" required></label>
+          <input class="field" id="inqContact" type="text" enterkeyhint="send" maxlength="80" autocapitalize="off" autocomplete="off" spellcheck="false" value="${esc(user?.email || '')}" placeholder="답변 받을 이메일 또는 전화번호" required></label>
         <label class="check-row"><input id="inqConsent" type="checkbox"> 문의 답변을 위해 입력한 정보를 사용하는 데 동의합니다.</label>
         <p class="form-error" id="inqError" role="alert"></p>
         <button class="btn btn-purple inquiry-submit" type="submit" id="inqSubmitBtn">문의 보내기</button>
@@ -14062,6 +14213,7 @@
       </section>`;
     $('#inquiryForm').addEventListener('submit', async e => {
       e.preventDefault();
+      if (!sameInquiryActor()) return;
       const err = $('#inqError');
       const input = {category: $('#inqCategory').value, name: $('#inqName').value.trim(),
         title: $('#inqTitle').value.trim(), body: $('#inqBody').value.trim(),
@@ -15730,7 +15882,7 @@
       <fieldset class="community-cat-field"><legend>카테고리</legend>${catOptions}</fieldset>
       <p class="community-safety" data-community-safety role="note" ${f.category === 'together' ? '' : 'hidden'}>⚠ ${COMMUNITY_SAFETY_NOTICE}</p>
       <label class="form-field"><span>제목</span>
-        <input class="field" id="communityTitle" type="text" maxlength="80" required autocomplete="off" spellcheck="false"
+        <input class="field" id="communityTitle" type="text" enterkeyhint="next" maxlength="80" required autocomplete="off" spellcheck="false"
           placeholder="제목을 입력하세요 (2~80자)" value="${esc(f.title || '')}"></label>
       <label class="form-field"><span>내용</span>
         <textarea class="field" id="communityBody" rows="9" maxlength="3000" required autocomplete="off" spellcheck="false"
@@ -16097,6 +16249,10 @@
         <button type="submit" class="btn btn-purple">신고 접수</button>
       </div>
     </form>`;
+    const reportFor = dbUserId();
+    const reportEmail = getUser()?.email || null;
+    const sameReportActor = () => dbUserId() === reportFor
+      && (getUser()?.email || null) === reportEmail;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     applyLanguage(overlay);
@@ -16105,6 +16261,7 @@
     overlay.querySelector('[data-community-report-form]')
       .addEventListener('submit', async e => {
         e.preventDefault();
+        if (!sameReportActor()) { closeOneOverlay(overlay); return; }
         const reason = overlay.querySelector('input[name="communityReportReason"]:checked')?.value || 'other';
         const detail = $('#communityReportDetail', overlay).value.trim();
         const blocked = submitGuardBlock('communityReport', 30000, 30000, target, '신고');
@@ -16540,9 +16697,14 @@
       stopGroupChatPolling();
       return;
     }
+    const chatFor = dbUserId();
+    const chatEmail = getUser()?.email || null;
+    const sameChatActor = () => dbUserId() === chatFor
+      && (getUser()?.email || null) === chatEmail;
     paintGroupChat('jump');
     startGroupChatPolling(group.id);
     $('[data-group-chat-more]', root)?.addEventListener('click', async e => {
+      if (!sameChatActor()) return;
       e.currentTarget.disabled = true;
       await loadGroupChatOlder();
       e.currentTarget.disabled = false;
@@ -16550,6 +16712,7 @@
     const form = $('[data-group-chat-form]', root);
     form?.addEventListener('submit', async e => {
       e.preventDefault();
+      if (!sameChatActor()) return;
       const input = $('#groupChatInput', form);
       const body = input.value.trim().slice(0, 1000);
       if (!body) return;
@@ -16650,7 +16813,7 @@
       <div class="community-form-head"><h2>${editing ? '그룹 수정하기' : '그룹 만들기'}</h2>
         <button type="button" class="btn btn-ghost btn-small" data-group-form-cancel>목록으로</button></div>
       <label class="form-field"><span>그룹 이름</span>
-        <input class="field" id="groupName" type="text" maxlength="40" required autocomplete="off" spellcheck="false"
+        <input class="field" id="groupName" type="text" enterkeyhint="next" maxlength="40" required autocomplete="off" spellcheck="false"
           placeholder="그룹 이름을 입력하세요 (2~40자)" value="${esc(f.name || '')}"></label>
       <label class="form-field"><span>소개</span>
         <textarea class="field" id="groupDescription" rows="4" maxlength="500" autocomplete="off" spellcheck="false"
@@ -16755,7 +16918,7 @@
       <div class="community-form-head"><h2>${editing ? '글 수정하기' : '그룹에 글쓰기'}</h2>
         <button type="button" class="btn btn-ghost btn-small" data-group-post-cancel>그룹으로</button></div>
       <label class="form-field"><span>제목</span>
-        <input class="field" id="groupPostTitle" type="text" maxlength="80" required autocomplete="off" spellcheck="false"
+        <input class="field" id="groupPostTitle" type="text" enterkeyhint="next" maxlength="80" required autocomplete="off" spellcheck="false"
           placeholder="제목을 입력하세요 (2~80자)" value="${esc(f.title || '')}"></label>
       <label class="form-field"><span>내용</span>
         <textarea class="field" id="groupPostBody" rows="9" maxlength="3000" required autocomplete="off" spellcheck="false"
@@ -16996,7 +17159,11 @@
   function bindCommentDeleteButton(root, btn, kind) {
     if (!btn || btn.dataset.boundCommentDelete) return;
     btn.dataset.boundCommentDelete = '1';
+    const boundFor = dbUserId();
+    const boundEmail = getUser()?.email || null;
     btn.addEventListener('click', async () => {
+      if (dbUserId() !== boundFor
+          || (getUser()?.email || null) !== boundEmail) return;
       if (!confirm('이 댓글을 삭제할까요?')) return;
       const id = kind === 'group'
         ? btn.dataset.groupCommentDelete : btn.dataset.communityCommentDelete;
@@ -17063,6 +17230,7 @@
       communitySetHash({tab: 'groups'});
     });
     $$('[data-group-form-cancel]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameGroupActor()) return;
       const editingId = groupState.form?.id;
       groupState.form = null;
       communityState.view = 'list';
@@ -17070,7 +17238,9 @@
       else communitySetHash({tab: 'groups'});
     }));
     const groupForm = $('[data-group-form]', root);
-    groupForm?.addEventListener('submit', e => { e.preventDefault(); groupSubmitForm(groupForm); });
+    groupForm?.addEventListener('submit', e => {
+      e.preventDefault(); if (!sameGroupActor()) return; groupSubmitForm(groupForm);
+    });
     $$('[data-group-join]', root).forEach(joinBtn => joinBtn.addEventListener('click', async e => {
       if (!sameGroupActor()) return;
       if (!getUser()) {
@@ -17104,7 +17274,9 @@
       communitySetHash({tab: 'groups'});
       renderCommunity();
     }));
-    $('[data-group-edit]', root)?.addEventListener('click', () => groupOpenForm(groupState.group));
+    $('[data-group-edit]', root)?.addEventListener('click', () => {
+      if (!sameGroupActor()) return; groupOpenForm(groupState.group);
+    });
     $$('[data-group-delete]', root).forEach(btn => btn.addEventListener('click', async e => {
       e.stopPropagation();
       if (!sameGroupActor()) return;
@@ -17155,6 +17327,7 @@
       communitySetHash({group: groupState.group.id});
     }));
     $$('[data-group-post-cancel]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameGroupActor()) return;
       const editingId = groupState.postForm?.id;
       groupState.postForm = null;
       if (editingId) {
@@ -17167,15 +17340,18 @@
     }));
     const postForm = $('[data-group-post-form]', root);
     if (postForm) {
-      postForm.addEventListener('submit', e => { e.preventDefault(); groupSubmitPostForm(postForm); });
+      postForm.addEventListener('submit', e => {
+        e.preventDefault(); if (!sameGroupActor()) return; groupSubmitPostForm(postForm);
+      });
       const bodyInput = $('#groupPostBody', postForm);
       bodyInput?.addEventListener('input', () => {
         const count = postForm.querySelector('[data-group-post-count]');
         if (count) count.textContent = `${bodyInput.value.length} / 3000`;
       });
     }
-    $('[data-group-post-edit]', root)?.addEventListener('click', () =>
-      groupOpenPostForm(groupState.post));
+    $('[data-group-post-edit]', root)?.addEventListener('click', () => {
+      if (!sameGroupActor()) return; groupOpenPostForm(groupState.post);
+    });
     $('[data-group-post-delete]', root)?.addEventListener('click', async e => {
       if (!sameGroupActor()) return;
       const deletePostId = groupState.post?.id;
@@ -17191,6 +17367,7 @@
       communitySetHash({group: deleteGroupId});
     });
     $('[data-group-like]', root)?.addEventListener('click', async e => {
+      if (!sameGroupActor()) return;
       const post = groupState.post;
       if (!getUser()) {
         requireAuth('좋아요를 누르려면 회원가입이 필요해요.', () => renderCommunity());
@@ -17223,6 +17400,7 @@
       });
       commentForm.addEventListener('submit', async e => {
         e.preventDefault();
+        if (!sameGroupActor()) return;
         const body = input.value.trim();
         if (!body) { toast('댓글 내용을 입력해주세요.'); return; }
         if (communityLinkCount(body) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
@@ -17264,6 +17442,10 @@
   }
 
   function bindCommunity(root) {
+    const boundFor = dbUserId();
+    const boundEmail = getUser()?.email || null;
+    const sameCommunityActor = () => dbUserId() === boundFor
+      && (getUser()?.email || null) === boundEmail;
     $$('[data-community-cat]', root).forEach(btn => btn.addEventListener('click', () => {
       communityState.limit = 20;
       communitySetHash({cat: btn.dataset.communityCat, sort: communityState.sort, q: communityState.q});
@@ -17303,6 +17485,7 @@
       communitySetHash({cat: communityState.cat, sort: communityState.sort, q: communityState.q});
     });
     $$('[data-community-cancel]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameCommunityActor()) return;
       const editingId = communityState.form?.id;
       communityState.form = null;
       communityState.view = editingId ? 'detail' : 'list';
@@ -17311,7 +17494,9 @@
     }));
     const form = $('[data-community-form]', root);
     if (form) {
-      form.addEventListener('submit', e => { e.preventDefault(); communitySubmitPost(form); });
+      form.addEventListener('submit', e => {
+        e.preventDefault(); if (!sameCommunityActor()) return; communitySubmitPost(form);
+      });
       $$('input[name="communityCategory"]', form).forEach(radio =>
         radio.addEventListener('change', () => {
           communityState.form.category = radio.value;
@@ -17339,21 +17524,25 @@
       bindTagSearch(workSearch, '[data-community-work-results]', 'work');
       bindTagSearch(actorSearch, '[data-community-actor-results]', 'actor');
       $('[data-community-clear-work]', form)?.addEventListener('click', () => {
+        if (!sameCommunityActor()) return;
         communityState.form.work_id = null; communityState.form.work_title = null;
         communityState.form.title = $('#communityTitle', form).value;
         communityState.form.body = $('#communityBody', form).value;
         renderCommunity();
       });
       $('[data-community-clear-actor]', form)?.addEventListener('click', () => {
+        if (!sameCommunityActor()) return;
         communityState.form.actor_id = null; communityState.form.actor_name = null;
         communityState.form.title = $('#communityTitle', form).value;
         communityState.form.body = $('#communityBody', form).value;
         renderCommunity();
       });
     }
-    $('[data-community-edit]', root)?.addEventListener('click', () =>
-      communityOpenForm(communityState.post));
+    $('[data-community-edit]', root)?.addEventListener('click', () => {
+      if (!sameCommunityActor()) return; communityOpenForm(communityState.post);
+    });
     $('[data-community-delete]', root)?.addEventListener('click', async e => {
+      if (!sameCommunityActor()) return;
       if (!confirm('이 글을 삭제할까요? 댓글과 좋아요도 함께 사라져요.')) return;
       e.currentTarget.disabled = true;
       const submitFor = dbUserId();
@@ -17366,6 +17555,7 @@
       communitySetHash({cat: communityState.cat, sort: communityState.sort, q: communityState.q});
     });
     $('[data-community-like]', root)?.addEventListener('click', async e => {
+      if (!sameCommunityActor()) return;
       const post = communityState.post;
       if (!getUser()) {
         requireAuth('좋아요를 누르려면 회원가입이 필요해요.', () => renderCommunity());
@@ -17389,8 +17579,10 @@
         syncLikeButton(btn, post, !liked);
       } finally { btn.disabled = false; }
     });
-    $$('[data-community-report]', root).forEach(btn => btn.addEventListener('click', () =>
-      communityOpenReport(btn.dataset.communityReport)));
+    $$('[data-community-report]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameCommunityActor()) return;
+      communityOpenReport(btn.dataset.communityReport);
+    }));
     $('[data-community-login]', root)?.addEventListener('click', () =>
       requireAuth('댓글을 남기려면 회원가입이 필요해요.', () => renderCommunity()));
     const commentForm = $('[data-community-comment-form]', root);
@@ -17402,6 +17594,7 @@
       });
       commentForm.addEventListener('submit', async e => {
         e.preventDefault();
+        if (!sameCommunityActor()) return;
         const body = input.value.trim();
         if (!body) { toast('댓글 내용을 입력해주세요.'); return; }
         if (communityLinkCount(body) > 2) { toast('링크는 최대 2개까지 넣을 수 있어요.'); return; }
@@ -17548,7 +17741,12 @@
     </section>`;
   }
 
-  async function communityAdminAction(action, target) {
+  async function communityAdminAction(action, target, submitFor, submitEmail) {
+    // 버튼이 그려진 관리자 계정으로만 실행합니다. 계정 전환 뒤 남은
+    // 앞사람 버튼으로는 다음 계정 명의로 숨김·복원·삭제가 나가지 않고,
+    // 늦은 응답이 다음 사람 화면에 토스트·다시 그리기를 남기지 않습니다.
+    const sameAdmin = () => dbUserId() === submitFor && (getUser()?.email || null) === submitEmail;
+    if (!sameAdmin() || (!isAdminUser() && !isSuperAdminUser())) return;
     const [targetType, targetId] = String(target || '').split(':');
     const table = targetType === 'post' ? 'community_posts' : 'community_comments';
     let result;
@@ -17561,15 +17759,19 @@
     } else if (action === 'delete') {
       result = await DB.client.from(table).delete().eq('id', targetId);
     }
+    if (!sameAdmin()) return;
     if (result?.error) { toast(communityErrorText(result.error)); return; }
     toast({hide:'숨김 처리했어요.', restore:'복원했어요.', delete:'삭제했어요.'}[action]);
     communityReportsCache = null;
     communityReportsLoadTried = false;
     renderAdmin();
   }
-  async function communityAdminReportStatus(id, status) {
+  async function communityAdminReportStatus(id, status, submitFor, submitEmail) {
+    const sameAdmin = () => dbUserId() === submitFor && (getUser()?.email || null) === submitEmail;
+    if (!sameAdmin() || (!isAdminUser() && !isSuperAdminUser())) return;
     const {error} = await DB.client.from('community_reports')
       .update({status, resolved_at: new Date().toISOString()}).eq('id', id);
+    if (!sameAdmin()) return;
     if (error) { toast(communityErrorText(error)); return; }
     toast(status === 'resolved' ? '신고를 처리 완료로 닫았어요.' : '신고를 기각했어요.');
     communityReportsCache = null;
@@ -17578,6 +17780,8 @@
   }
   function bindCommunityAdmin(root) {
     if (adminTab !== 'community') return;
+    const boundFor = dbUserId(), boundEmail = getUser()?.email || null;
+    const sameAdminActor = () => dbUserId() === boundFor && (getUser()?.email || null) === boundEmail;
     if (!communityReportsCache && !communityReportsLoadTried) {
       communityReportsLoadTried = true;
       loadCommunityReports().then(() => {
@@ -17585,20 +17789,25 @@
       }).catch(() => {});
     }
     $$('[data-community-admin-hide]', root).forEach(btn => btn.addEventListener('click', () => {
-      btn.disabled = true; communityAdminAction('hide', btn.dataset.communityAdminHide);
+      if (!sameAdminActor()) return;
+      btn.disabled = true; communityAdminAction('hide', btn.dataset.communityAdminHide, boundFor, boundEmail);
     }));
     $$('[data-community-admin-restore]', root).forEach(btn => btn.addEventListener('click', () => {
-      btn.disabled = true; communityAdminAction('restore', btn.dataset.communityAdminRestore);
+      if (!sameAdminActor()) return;
+      btn.disabled = true; communityAdminAction('restore', btn.dataset.communityAdminRestore, boundFor, boundEmail);
     }));
     $$('[data-community-admin-delete]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       if (!confirm('대상 글·댓글을 삭제할까요?')) return;
-      btn.disabled = true; communityAdminAction('delete', btn.dataset.communityAdminDelete);
+      btn.disabled = true; communityAdminAction('delete', btn.dataset.communityAdminDelete, boundFor, boundEmail);
     }));
     $$('[data-community-admin-resolve]', root).forEach(btn => btn.addEventListener('click', () => {
-      btn.disabled = true; communityAdminReportStatus(btn.dataset.communityAdminResolve, 'resolved');
+      if (!sameAdminActor()) return;
+      btn.disabled = true; communityAdminReportStatus(btn.dataset.communityAdminResolve, 'resolved', boundFor, boundEmail);
     }));
     $$('[data-community-admin-dismiss]', root).forEach(btn => btn.addEventListener('click', () => {
-      btn.disabled = true; communityAdminReportStatus(btn.dataset.communityAdminDismiss, 'dismissed');
+      if (!sameAdminActor()) return;
+      btn.disabled = true; communityAdminReportStatus(btn.dataset.communityAdminDismiss, 'dismissed', boundFor, boundEmail);
     }));
   }
 
@@ -18153,6 +18362,13 @@
   }
   function bindAdminContent() {
     const root = $('#adminContent'); if (!root) return;
+    // 관리자 화면이 그려진 시점 신원을 고정합니다. 계정 전환 뒤 남은
+    // 앞사람 폼·버튼(문의·본인확인·제작사·공연·배우 승인/반려/삭제,
+    // 알림 발송·삭제, 예매·후기·관람 삭제, 권한 부여 이메일, 회수·
+    // 계정 삭제, 내보내기·가져오기·초기화)으로는 다음 계정 명의로
+    // 실행되지 않습니다. 비동기 동작은 응답 뒤에도 다시 확인합니다.
+    const boundFor = dbUserId(), boundEmail = getUser()?.email || null;
+    const sameAdminActor = () => dbUserId() === boundFor && (getUser()?.email || null) === boundEmail;
     bindDonationActions(root);
     bindCommunityAdmin(root);
     if (adminTab === 'analytics' && isSuperAdminUser()) {
@@ -18195,6 +18411,7 @@
       }).catch(() => {});
     }
     $$('[data-inquiry-save]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       const id = btn.dataset.inquirySave;
       const answer = $(`[data-inquiry-answer="${CSS.escape(id)}"]`, root)?.value.trim() || '';
       // 페이지 이탈·복원 때 답변 초안은 비워지므로, 빈 칸 저장이 기존 답변을
@@ -18207,12 +18424,15 @@
       if (answer && status === 'pending') status = 'answered';
       btn.disabled = true;
       const ok = await updateInquiry(id, {answer, status});
+      if (!sameAdminActor()) return;
       toast(ok ? '문의 답변과 상태를 저장했습니다.' : '이 브라우저에는 저장했지만 서버 저장에 실패했습니다.');
       renderAdmin();
     }));
     $$('[data-inquiry-delete]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       if (!confirm('이 문의를 삭제할까요?')) return;
       await deleteInquiry(btn.dataset.inquiryDelete);
+      if (!sameAdminActor()) return;
       toast('문의를 삭제했습니다.'); renderAdmin();
     }));
     if (adminTab === 'actor-claims' && actorClaimsLoadTriedFor !== 'admin-page') {
@@ -18222,24 +18442,27 @@
       }).catch(() => {});
     }
     $$('[data-approve-claim]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       btn.disabled = true;
       const {dbOk, claim, stale} = await reviewActorClaim(btn.dataset.approveClaim, 'approved');
-      if (stale) return;
+      if (stale || !sameAdminActor()) return;
       toast(dbOk ? `${claim?.actorName || '배우'} 페이지를 회원에게 넘겨줬습니다.`
         : '이 브라우저에는 승인했지만 서버 저장에 실패했습니다.');
       renderAdmin();
     }));
     $$('[data-reject-claim]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       const id = btn.dataset.rejectClaim;
       const reason = $(`[data-claim-reject-reason="${CSS.escape(id)}"]`, root)?.value.trim();
       if (!reason) { toast('반려 사유를 입력해주세요.'); return; }
       btn.disabled = true;
       const {dbOk, stale} = await reviewActorClaim(id, 'rejected', reason);
-      if (stale) return;
+      if (stale || !sameAdminActor()) return;
       toast(dbOk ? '배우 본인 확인을 반려했습니다.' : '이 브라우저에는 저장했지만 서버 저장에 실패했습니다.');
       renderAdmin();
     }));
     $$('[data-delete-claim]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       if (!confirm('이 본인 확인 신청을 삭제할까요?')) return;
       const submitFor = dbUserId(), submitEmail = getUser()?.email || '';
       await deleteActorClaim(btn.dataset.deleteClaim);
@@ -18267,32 +18490,38 @@
       }).catch(() => {});
     }
     $$('[data-approve-producer]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       btn.disabled = true;
       const {dbOk} = await updateProducerApproval(btn.dataset.approveProducer, 'approved');
+      if (!sameAdminActor()) return;
       toast(dbOk ? '제작사를 승인했습니다.'
         : '이 브라우저에는 승인했지만 서버 저장에 실패했습니다.');
       renderAdmin();
     }));
     $$('[data-reject-producer]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       const email = btn.dataset.rejectProducer;
       const reason = $(`[data-producer-reject-reason="${CSS.escape(email)}"]`, root)?.value.trim();
       if (!reason) { toast('반려 사유를 입력해주세요.'); return; }
       btn.disabled = true;
       const {dbOk} = await updateProducerApproval(email, 'rejected', reason);
+      if (!sameAdminActor()) return;
       toast(dbOk ? '제작사 가입을 반려했습니다.' : '이 브라우저에는 저장했지만 서버 저장에 실패했습니다.');
       renderAdmin();
     }));
     $$('[data-approve-show]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       btn.disabled = true;
       const {ok, dbOk, stale} = await updateShowApplication(btn.dataset.approveShow, {
         status:'approved', rejectionReason:'', reviewedAt:new Date().toISOString()
       });
-      if (stale) return;
+      if (stale || !sameAdminActor()) return;
       toast(ok && dbOk ? '공연을 승인했습니다. 공개 목록에 반영됐습니다.'
         : '이 브라우저에는 승인했지만 서버 저장에 실패했습니다.');
       renderAdmin();
     }));
     $$('[data-reject-show]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       const id = btn.dataset.rejectShow;
       const reason = $(`[data-show-reject-reason="${CSS.escape(id)}"]`, root)?.value.trim();
       if (!reason) { toast('반려 사유를 입력해주세요.'); return; }
@@ -18300,11 +18529,12 @@
       const {dbOk, stale} = await updateShowApplication(id, {
         status:'rejected', rejectionReason:reason, reviewedAt:new Date().toISOString()
       });
-      if (stale) return;
+      if (stale || !sameAdminActor()) return;
       toast(dbOk ? '공연 등록 신청을 반려했습니다.' : '이 브라우저에는 저장했지만 서버 저장에 실패했습니다.');
       renderAdmin();
     }));
     $$('[data-admin-delete-show]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       const app = allShowApplications().find(x => x.id === btn.dataset.adminDeleteShow);
       if (!confirm(`${app?.title || '이 공연'} 등록 신청을 삭제할까요?`)) return;
       const submitFor = dbUserId(), submitEmail = getUser()?.email || '';
@@ -18399,6 +18629,7 @@
     }
     notifForm?.addEventListener('submit', e => {
       e.preventDefault();
+      if (!sameAdminActor()) return;
       const plan = notifTargetPlan();
       if (!plan.total || !plan.sends.length) { toast('받는 사람을 선택해주세요.'); return; }
       const title = $('#notifTitle', root).value.trim();
@@ -18415,17 +18646,20 @@ ${parts}
       renderAdmin();
     });
     $$('[data-admin-delete-notification]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       if (dbLoggedIn() && isDbId(btn.dataset.adminDeleteNotification)) dbPush(DB.deleteNotification(btn.dataset.adminDeleteNotification));
       storage.set('notifications', normalizeLocalNotifications(
         notifications().filter(n => n.id !== btn.dataset.adminDeleteNotification)));
       updateNotificationBadge(); renderAdmin();
     }));
     $$('[data-approve-actor]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       if (updateCustomActor(btn.dataset.approveActor, {status:'approved', reviewedAt:new Date().toISOString(), rejectionReason:''})) {
         toast('배우 등록을 승인했습니다. 공개 목록에 반영됐습니다.'); renderAdmin();
       }
     }));
     $$('[data-reject-actor]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       const id = btn.dataset.rejectActor;
       const reason = $(`[data-reject-reason="${CSS.escape(id)}"]`, root)?.value.trim();
       if (!reason) { toast('반려 사유를 입력해주세요.'); $(`[data-reject-reason="${CSS.escape(id)}"]`, root)?.focus(); return; }
@@ -18434,6 +18668,7 @@ ${parts}
       }
     }));
     $$('[data-admin-delete-actor]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       const actor = customActors().find(a => a.id === btn.dataset.adminDeleteActor);
       if (!confirm(`${actor?.name || '이 배우'} 등록 신청을 삭제할까요?`)) return;
       dropActorPageStyles([btn.dataset.adminDeleteActor]);
@@ -18457,6 +18692,7 @@ ${parts}
     });
     $('#adminActorEditForm')?.addEventListener('submit', e => {
       e.preventDefault();
+      if (!sameAdminActor()) return;
       const id = e.currentTarget.dataset.id;
       const val = sel => ($(sel, root)?.value || '').trim();
       const works = val('#admWorks').split('\n').map(line => line.split('|').map(x => x.trim()))
@@ -18503,6 +18739,7 @@ ${parts}
     });
     $$('[data-admin-open-work]', root).forEach(btn => btn.addEventListener('click', () => openShow(btn.dataset.adminOpenWork)));
     $$('[data-reservation-status]', root).forEach(sel => sel.addEventListener('change', () => {
+      if (!sameAdminActor()) return;
       const target = reservations().find(r => r.id === sel.dataset.reservationStatus);
       const list = reservations().map(r => r.id === sel.dataset.reservationStatus ? {...r, status:sel.value} : r);
       personalSet('reservations', list);
@@ -18511,6 +18748,7 @@ ${parts}
       toast('예매 상태를 변경했습니다.'); renderAdmin();
     }));
     $$('[data-admin-delete-reservation]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       if (!confirm('이 예매 내역을 삭제할까요?')) return;
       const target = reservations().find(r => r.id === btn.dataset.adminDeleteReservation);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
@@ -18519,6 +18757,7 @@ ${parts}
       toast('예매 내역을 삭제했습니다.'); renderAdmin();
     }));
     $$('[data-admin-delete-review]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       if (!confirm('이 후기를 삭제할까요?')) return;
       const target = reviews().find(r => r.id === btn.dataset.adminDeleteReview);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
@@ -18527,6 +18766,7 @@ ${parts}
       toast('후기를 삭제했습니다.'); renderAdmin();
     }));
     $$('[data-admin-delete-watched]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       if (!confirm('이 관람 기록을 삭제할까요?')) return;
       const target = watchedRecords().find(r => r.id === btn.dataset.adminDeleteWatched);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
@@ -18536,9 +18776,11 @@ ${parts}
     }));
     $('#adminGrantForm')?.addEventListener('submit', async e => {
       e.preventDefault();
+      if (!sameAdminActor()) return;
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       const email = $('#adminGrantEmail')?.value.trim().toLowerCase() || '';
       const result = await setAdminRoleByEmail(email, 'admin');
+      if (!sameAdminActor()) return;
       if (!result.ok) {
         toast(result.reason === 'super' ? '최종 관리자 권한은 변경할 수 없습니다.'
           : result.reason === 'not-found' ? '가입된 회원을 찾을 수 없습니다. 이메일을 확인해주세요.'
@@ -18550,15 +18792,18 @@ ${parts}
       renderAdmin();
     });
     $$('[data-revoke-admin]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       const email = btn.dataset.revokeAdmin;
       if (!confirm(`${email} 님의 관리자 권한을 회수할까요?`)) return;
       btn.disabled = true;
       const result = await setAdminRoleByEmail(email, 'member');
+      if (!sameAdminActor()) return;
       toast(result.ok ? `${email} 님의 관리자 권한을 회수했습니다.` : '권한을 회수하지 못했습니다.');
       renderAdmin();
     }));
     $$('[data-admin-delete-account]', root).forEach(btn => btn.addEventListener('click', async () => {
+      if (!sameAdminActor()) return;
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       const email = String(btn.dataset.adminDeleteAccount || '').trim().toLowerCase();
       if (!email) return;
@@ -18567,6 +18812,7 @@ ${parts}
       btn.disabled = true;
       btn.textContent = '삭제 중…';
       const result = await deleteMemberAccount(email);
+      if (!sameAdminActor()) return;
       if (result.ok) {
         toast(result.server === 'auth'
           ? `${email} 계정을 서버에서 완전히 삭제했습니다.`
@@ -18579,6 +18825,7 @@ ${parts}
       renderAdmin();
     }));
     $('#adminExportBtn')?.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       // 필드 이름이 정확히 일치할 때만 지우면 booking_account_number·
       // newPassword·access-token 같은 변형 이름으로 비밀이 새어 나갑니다.
@@ -18779,6 +19026,7 @@ ${parts}
       toast('로그인 상태·비밀번호·계좌번호를 제외하고 씬업 데이터를 내보냈습니다.');
     });
     $('#adminImportFile')?.addEventListener('change', e => {
+      if (!sameAdminActor()) return;
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       const file = e.target.files && e.target.files[0]; if (!file) return;
       if (file.size > 10 * 1024 * 1024) {
@@ -18787,6 +19035,9 @@ ${parts}
       }
       const reader = new FileReader();
       reader.onload = () => {
+        // 파일 읽는 동안 계정이 바뀌면 앞사람이 고른 파일을 다음
+        // 계정 화면에 가져오지 않습니다.
+        if (!sameAdminActor() || !isSuperAdminUser()) return;
         try {
           const parsed = JSON.parse(reader.result);
           const entries = parsed.entries || parsed;
@@ -19012,12 +19263,14 @@ ${parts}
       adminEditingActorId = ''; renderAdmin();
     };
     $('#adminResetUserBtn')?.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       if (confirm('배우 신청·찜·예매·후기·계정 데이터를 모두 초기화할까요?')) {
         resetData(); toast('사용자 데이터를 초기화했습니다.');
       }
     });
     $('#adminResetAllBtn')?.addEventListener('click', () => {
+      if (!sameAdminActor()) return;
       if (!isSuperAdminUser()) { toast('데이터·설정은 최종 관리자만 사용할 수 있습니다.'); return; }
       if (confirm('모든 씬업 데이터를 초기화할까요?')) {
         resetData(); toast('전체 데이터를 초기화했습니다.');
@@ -19174,7 +19427,7 @@ ${parts}
       <p class="panel-note">친구 추가는 이메일로 해요. 상대의 가입 이메일을 입력하면 친구 요청을 보내고, 상대가 수락하면 1대1 채팅을 할 수 있어요. 이메일 주소는 상대에게 공개되지 않아요.</p>
       <form method="post" class="social-friend-form" id="friendAddForm">
         <label class="form-field"><span>친구 이메일</span>
-          <input class="field" id="friendEmailInput" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="friend@example.com" autocomplete="off" maxlength="120" required></label>
+          <input class="field" id="friendEmailInput" type="email" inputmode="email" enterkeyhint="send" autocapitalize="off" spellcheck="false" placeholder="friend@example.com" autocomplete="off" maxlength="120" required></label>
         <button class="btn btn-purple" type="submit">친구 요청 보내기</button>
       </form>
       <div id="friendsListArea">${friendsListHTML()}</div>
@@ -19758,17 +20011,17 @@ ${parts}
       <p class="panel-note">공고는 배우·제작사 회원에게만 공개돼요. 연락처·이메일은 본문에 적지 마세요. 지원한 배우와는 지원자 목록에서 메시지로 소통할 수 있어요.</p>
       <form method="post" id="castingForm">
         <label class="form-field"><span>공고 제목 <em class="req">*</em></span>
-          <input class="field" id="castingTitle" type="text" maxlength="80" required autocomplete="off" spellcheck="false"
+          <input class="field" id="castingTitle" type="text" enterkeyhint="next" maxlength="80" required autocomplete="off" spellcheck="false"
             placeholder="예: 뮤지컬 〈씬업〉 앙상블 배우 모집"></label>
         <div class="auth-grid">
           <label class="form-field"><span>모집 배역</span>
-            <input class="field" id="castingRole" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="예: 여주인공 · 앙상블"></label>
+            <input class="field" id="castingRole" type="text" enterkeyhint="next" maxlength="80" autocomplete="off" spellcheck="false" placeholder="예: 여주인공 · 앙상블"></label>
           <label class="form-field"><span>모집 인원</span>
             <input class="field" id="castingHeadcount" type="number" inputmode="numeric" enterkeyhint="done" min="1" max="100" placeholder="예: 3" autocomplete="off" spellcheck="false"></label>
         </div>
         <div class="auth-grid">
           <label class="form-field"><span>활동 지역</span>
-            <input class="field" id="castingRegion" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="예: 서울 대학로"></label>
+            <input class="field" id="castingRegion" type="text" enterkeyhint="next" maxlength="40" autocomplete="off" spellcheck="false" placeholder="예: 서울 대학로"></label>
           <label class="form-field"><span>마감일</span>
             <input class="field" id="castingDeadline" type="date" autocomplete="off" spellcheck="false"></label>
         </div>
@@ -20442,10 +20695,10 @@ ${parts}
         <section class="account-section"><h2>기본 정보</h2>
           <div class="account-grid">
             <label class="form-field"><span>이름 <em class="req">*</em></span>
-              <input class="field" id="accountName" type="text" maxlength="30" autocomplete="name" value="${esc(account.name || '')}" spellcheck="false">
+              <input class="field" id="accountName" type="text" maxlength="30" autocomplete="name" enterkeyhint="next" value="${esc(account.name || '')}" spellcheck="false">
               <small class="field-error" id="err-accountName"></small></label>
             <label class="form-field"><span>닉네임 <em class="req">*</em></span>
-              <input class="field" id="accountNickname" type="text" maxlength="20" autocomplete="nickname" value="${esc(account.nickname || '')}" spellcheck="false">
+              <input class="field" id="accountNickname" type="text" maxlength="20" autocomplete="nickname" enterkeyhint="next" value="${esc(account.nickname || '')}" spellcheck="false">
               <small class="field-error" id="err-accountNickname"></small></label>
             <label class="form-field"><span>이메일</span>
               <input class="field" type="email" value="${esc(user.email)}" readonly autocomplete="off" spellcheck="false">
@@ -20462,7 +20715,7 @@ ${parts}
                 <option value="other" ${account.gender==='other'?'selected':''}>기타</option>
               </select></label>
             <label class="form-field"><span>휴대폰 번호 <small class="optional">선택</small></span>
-              <input class="field" id="accountPhone" type="tel" inputmode="tel" maxlength="13" autocomplete="tel" placeholder="010-1234-5678" value="${esc(account.phone || '')}" spellcheck="false">
+              <input class="field" id="accountPhone" type="tel" inputmode="tel" maxlength="13" autocomplete="tel" enterkeyhint="next" placeholder="010-1234-5678" value="${esc(account.phone || '')}" spellcheck="false">
               <small class="field-error" id="err-accountPhone"></small></label>
             <label class="form-field"><span>거주 지역 <small class="optional">선택</small></span>
               <select class="field" id="accountRegion">
@@ -20491,9 +20744,9 @@ ${parts}
         <section class="account-section"><h2>비밀번호 변경</h2>
           <p class="panel-note">변경하지 않으려면 아래 칸을 비워두세요.</p>
           <div class="account-grid">
-            <label class="form-field"><span>현재 비밀번호</span><input class="field" id="accountCurrentPassword" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></label>
-            <label class="form-field"><span>새 비밀번호</span><input class="field" id="accountNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8자 이상, 영문+숫자" autocapitalize="off" spellcheck="false"></label>
-            <label class="form-field"><span>새 비밀번호 확인</span><input class="field" id="accountNewPasswordConfirm" type="password" autocomplete="new-password" minlength="8" autocapitalize="off" spellcheck="false"></label>
+            <label class="form-field"><span>현재 비밀번호</span><input class="field" id="accountCurrentPassword" type="password" autocomplete="current-password" enterkeyhint="next" autocapitalize="off" spellcheck="false"></label>
+            <label class="form-field"><span>새 비밀번호</span><input class="field" id="accountNewPassword" type="password" autocomplete="new-password" enterkeyhint="next" minlength="8" placeholder="8자 이상, 영문+숫자" autocapitalize="off" spellcheck="false"></label>
+            <label class="form-field"><span>새 비밀번호 확인</span><input class="field" id="accountNewPasswordConfirm" type="password" autocomplete="new-password" enterkeyhint="done" minlength="8" autocapitalize="off" spellcheck="false"></label>
           </div>
         </section>
         <p class="form-error" id="accountError" role="alert"></p>
@@ -22075,6 +22328,14 @@ ${parts}
   }
   function bindUploadForm(existing) {
     const form = $('#showUploadForm'); if (!form) return;
+    // 폼을 그린 계정을 고정합니다. 수정 대상(existing)과 담당자
+    // 연락처가 앞사람 값으로 채워진 폼이 계정 전환 뒤에 남으면,
+    // 다음 계정이 앞사람 공연을 수정하거나 앞사람 연락처로
+    // 등록할 수 있습니다.
+    const upBoundFor = dbUserId();
+    const upBoundEmail = getUser()?.email || '';
+    const sameUploadActor = () => dbUserId() === upBoundFor
+      && (getUser()?.email || '') === upBoundEmail;
     const syncBookingFields = () => {
       const on = $('#upBookingEnabled')?.checked;
       const fields = $('#upBookingFields'); if (fields) fields.hidden = !on;
@@ -22097,7 +22358,7 @@ ${parts}
         .select('bank_name,account_number,account_holder')
         .eq('show_application_id', existing.id).maybeSingle()
         .then(({data}) => {
-          if (!data) return;
+          if (!data || !sameUploadActor() || !document.contains(form)) return;
           if ($('#upBookingBank') && !$('#upBookingBank').value) $('#upBookingBank').value = data.bank_name || '';
           if ($('#upBookingAccount') && !$('#upBookingAccount').value) $('#upBookingAccount').value = data.account_number || '';
           if ($('#upBookingHolder') && !$('#upBookingHolder').value) $('#upBookingHolder').value = data.account_holder || '';
@@ -22166,8 +22427,10 @@ ${parts}
       if (file.size > 15 * 1024 * 1024) { err.textContent = '포스터 용량이 너무 큽니다. 15MB 이하로 올려주세요.'; return; }
       const reader = new FileReader();
       reader.onload = () => {
+        if (!sameUploadActor()) return;
         const img = new Image();
         img.onload = () => {
+          if (!sameUploadActor()) return;
           if (!imageDimensionsOk(img)) { err.textContent = '포스터 해상도가 너무 큽니다. 더 작은 사진을 올려주세요.'; return; }
           const scale = Math.min(1, 700 / img.naturalWidth, 1000 / img.naturalHeight);
           const canvas = document.createElement('canvas');
@@ -22189,6 +22452,7 @@ ${parts}
     });
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (!sameUploadActor()) return;
       if (form.dataset.submitting) return;
       const err = $('#upError'); err.textContent = '';
       const val = id => ($(id)?.value || '').trim();
@@ -22323,9 +22587,7 @@ ${parts}
           && !confirm('공연 소개·공지 같은 공개 칸에 전화번호·이메일·계좌로 보이는 내용이 있어요. 공개 화면에서는 자동으로 가려져서 올라갑니다. 담당자 연락처는 공개되지 않는 칸에 적어주세요. 그래도 등록할까요?')) return;
       form.dataset.submitting = '1';
       const btn = $('#upSubmitBtn'); btn.disabled = true; btn.textContent = '등록 중…';
-      const submitFor = dbUserId(), submitEmail = getUser()?.email || '';
-      const sameSubmitter = () => dbUserId() === submitFor
-        && (getUser()?.email || '') === submitEmail;
+      const sameSubmitter = sameUploadActor;
       try {
         const {dbOk, saved, application, stale} = await submitShowApplication({
           title, subtitle: val('#upSubtitle'), type: val('#upType'), genre: val('#upGenre'),
@@ -22462,6 +22724,13 @@ ${parts}
       root.innerHTML = `<div class="panel login-gate"><span class="gate-icon">🎭</span><p class="eyebrow">Mypage</p><h2>로그인 후 마이페이지를 확인하세요</h2><p>찜한 공연, 최애 배우, 예매 내역, 쿠폰과 후기를 한곳에서 관리할 수 있습니다.</p><div class="gate-perks"><span>♥ 찜한 공연</span><span>★ 최애 배우</span><span>🎟 예매 내역</span><span>활동 포인트</span></div><button class="btn btn-purple" id="mypageLoginBtn">로그인하기</button></div>`;
       $('#mypageLoginBtn').addEventListener('click',()=>openAuth('login')); return;
     }
+    // 마이페이지가 그려진 시점의 신원을 고정합니다. 다른 탭에서 로그아웃·
+    // 계정 전환이 있어도 남은 앞사람 폼·버튼으로 관람 기록·후기·예매·
+    // 쿠폰·배우 신청·티켓 이미지를 다음 계정 명의로 바꾸거나 지우거나
+    // 내려받지 못하게 합니다.
+    const boundFor = dbUserId();
+    const boundEmail = user.email || null;
+    const sameMypageActor = () => dbUserId() === boundFor && (getUser()?.email || null) === boundEmail;
     const favShows = favorites().map(workById).filter(Boolean);
     const favActors = favoriteActors().map(actorById).filter(Boolean);
     const res = reservations(); const revs = reviews();
@@ -22502,13 +22771,13 @@ ${parts}
             <div class="watched-form-grid">
               <div class="form-field"><span>작품 검색</span>${workPickerHTML('watched', '관람 기록', editingWatchedWork)}</div>
               <div class="form-field"><span>관람 날짜</span>${birthdateSelectsHTML('watchedDate', 'watched')}<input id="watchedDate" type="hidden" value="${editingWatchedRecord ? esc(editingWatchedRecord.date || '') : new Date().toISOString().slice(0,10)}"></div>
-              <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="예: 블루스퀘어 우리은행홀" value="${editingWatchedRecord ? esc(editingWatchedRecord.venue || '') : ''}"></label>
+              <label class="form-field"><span>공연장 / 극장</span><input class="field" id="watchedVenue" type="text" maxlength="60" enterkeyhint="next" autocomplete="off" spellcheck="false" placeholder="예: 블루스퀘어 우리은행홀" value="${editingWatchedRecord ? esc(editingWatchedRecord.venue || '') : ''}"></label>
             </div>
             <div class="watched-form-grid second">
-              <label class="form-field"><span>좌석 (선택)</span><input class="field" id="watchedSeat" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="예: 1층 8열 12번" value="${editingWatchedRecord ? esc(editingWatchedRecord.seat || '') : ''}"></label>
+              <label class="form-field"><span>좌석 (선택)</span><input class="field" id="watchedSeat" type="text" maxlength="40" enterkeyhint="next" autocomplete="off" spellcheck="false" placeholder="예: 1층 8열 12번" value="${editingWatchedRecord ? esc(editingWatchedRecord.seat || '') : ''}"></label>
               <label class="form-field"><span>별점 (선택)</span><select class="field" id="watchedRating">
                 ${[0,5,4,3,2,1].map(v => `<option value="${v}"${Number(editingWatchedRecord?.rating || 0) === v ? ' selected' : ''}>${v ? '★'.repeat(v) + '☆'.repeat(5 - v) : '선택 안 함'}</option>`).join('')}</select></label>
-              <label class="form-field"><span>한줄평 (선택)</span><input class="field" id="watchedComment" type="text" maxlength="100" autocomplete="off" spellcheck="false" placeholder="그날의 장면을 한 줄로 남겨보세요" value="${editingWatchedRecord ? esc(editingWatchedRecord.comment || '') : ''}"></label>
+              <label class="form-field"><span>한줄평 (선택)</span><input class="field" id="watchedComment" type="text" maxlength="100" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="그날의 장면을 한 줄로 남겨보세요" value="${editingWatchedRecord ? esc(editingWatchedRecord.comment || '') : ''}"></label>
               <span class="watched-form-actions"><button class="btn btn-purple" type="submit">${editingWatchedRecord ? '관람 기록 수정' : '관람 기록 등록'}</button>${editingWatchedRecord ? '<button class="btn btn-ghost" type="button" id="watchedEditCancelBtn">수정 취소</button>' : ''}</span>
             </div>
           </form>
@@ -22681,17 +22950,21 @@ ${parts}
     bindDonationActions(root);
     loadDonationsForPage().then(changed => { if (changed && page === 'mypage') renderMypage(); }).catch(() => {});
     $$('[data-notification]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameMypageActor()) return;
       markNotificationRead(btn.dataset.notification);
       expandedNotificationId = expandedNotificationId === btn.dataset.notification ? '' : btn.dataset.notification;
       renderMypage();
     }));
     $$('[data-notification-delete]', root).forEach(btn => btn.addEventListener('click', () => {
+      if (!sameMypageActor()) return;
       deleteMyNotification(btn.dataset.notificationDelete); renderMypage();
     }));
     $('#readAllNotificationsBtn')?.addEventListener('click', () => {
+      if (!sameMypageActor()) return;
       myNotifications().forEach(n => markNotificationRead(n.id)); renderMypage();
     });
     $('#deleteAllNotificationsBtn')?.addEventListener('click', () => {
+      if (!sameMypageActor()) return;
       if (!confirm('받은 알림을 모두 지울까요?')) return;
       deleteAllMyNotifications(); renderMypage();
       toast('알림을 모두 지웠습니다.');
@@ -22709,6 +22982,7 @@ ${parts}
     bindTicketOcr(root);
     $('#watchedForm')?.addEventListener('submit', e => {
       e.preventDefault();
+      if (!sameMypageActor()) return;
       if (e.target.dataset.submitting) return;
       const work = workById($('#watchedWork').value);
       if (!work) { toast('작품을 검색해서 목록에서 선택해주세요.'); $('#watchedWorkSearch')?.focus(); return; }
@@ -22763,7 +23037,7 @@ ${parts}
           dbPush(DB.updateWatched(dbId, patch));
         } else if (dbLoggedIn() && !dbId) {
           dbPush(DB.insertWatched(watchedToDb(list[index])).then(row => {
-            if (row?.id) { list[index].dbId = row.id; personalSet('watchedRecords', list); }
+            if (row?.id && sameMypageActor()) { list[index].dbId = row.id; personalSet('watchedRecords', list); }
           }));
         }
         editingWatchedId = '';
@@ -22783,13 +23057,14 @@ ${parts}
       });
       personalSet('watchedRecords', list);
       if (dbLoggedIn()) dbPush(DB.insertWatched(watchedToDb(list[0])).then(row => {
-        if (row?.id) { list[0].dbId = row.id; personalSet('watchedRecords', list); }
+        if (row?.id && sameMypageActor()) { list[0].dbId = row.id; personalSet('watchedRecords', list); }
       }));
       toast('관람 기록이 탑승권으로 등록되었습니다.');
       renderMypage();
     });
     $$('[data-edit-watched]',root).forEach(btn=>btn.addEventListener('click',e=>{
       e.stopPropagation();
+      if (!sameMypageActor()) return;
       editingWatchedId = btn.dataset.editWatched;
       renderMypage();
       $('#watchedForm')?.scrollIntoView({behavior:smoothBehavior(), block:'center'});
@@ -22801,6 +23076,7 @@ ${parts}
     });
     $$('[data-delete-watched]',root).forEach(btn=>btn.addEventListener('click',e=>{
       e.stopPropagation();
+      if (!sameMypageActor()) return;
       if (!confirm('이 관람 기록을 삭제할까요?')) return;
       if (editingWatchedId === btn.dataset.deleteWatched) editingWatchedId = '';
       const target = watchedRecords().find(r=>r.id===btn.dataset.deleteWatched);
@@ -22811,6 +23087,7 @@ ${parts}
     }));
     $$('[data-story-pick]',root).forEach(btn=>btn.addEventListener('click',e=>{
       e.stopPropagation();
+      if (!sameMypageActor()) return;
       selectedStoryRecordId = btn.dataset.storyPick;
       $$('[data-story-pick]',root).forEach(b => {
         const on = b.dataset.storyPick === selectedStoryRecordId;
@@ -22820,6 +23097,7 @@ ${parts}
       });
     }));
     const runStory = mode => {
+      if (!sameMypageActor()) return;
       const record = storyRecordById(selectedStoryRecordId)
         || storyRecordById($('[data-story-pick]',root)?.dataset.storyPick);
       if (!record) { toast('먼저 티켓을 선택해주세요.'); return; }
@@ -22842,8 +23120,9 @@ ${parts}
     });
     $('#logoutBtn').addEventListener('click',confirmLogout);
     $('#mypageTasteBtn')?.addEventListener('click',()=>openTastePicker());
-    $$('[data-delete-actor]',root).forEach(btn=>btn.addEventListener('click',()=>deleteCustomActor(btn.dataset.deleteActor)));
+    $$('[data-delete-actor]',root).forEach(btn=>btn.addEventListener('click',()=>{ if (!sameMypageActor()) return; deleteCustomActor(btn.dataset.deleteActor); }));
     $$('[data-coupon-id]',root).forEach(btn=>btn.addEventListener('click',()=>{
+      if (!sameMypageActor()) return;
       const currentWallet = getWallet(user.email);
       const coupon = currentWallet.coupons.find(c => c.id === btn.dataset.couponId && !c.used);
       if (!coupon) return;
@@ -22851,6 +23130,7 @@ ${parts}
       toast('쿠폰을 사용했습니다.'); renderMypage();
     }));
     $$('[data-cancel-res]',root).forEach(btn=>btn.addEventListener('click',()=>{
+      if (!sameMypageActor()) return;
       const target = reservations().find(r=>r.id===btn.dataset.cancelRes);
       const dbId = target?.dbId || (isDbId(target?.id) ? target.id : '');
       if (dbLoggedIn() && dbId) dbPush(DB.deleteReservation(dbId));
@@ -22861,10 +23141,10 @@ ${parts}
       if(sort==='old') list.reverse();
       if(sort==='name') list.sort((a,b)=>(workById(a.showId)?.title||'').localeCompare(workById(b.showId)?.title||'','ko'));
       $('#reviewList').innerHTML = list.length ? list.map(r=>`<div class="list-item"><div><h3>${esc(workById(r.showId)?.title||'공연')}</h3><p>${esc(r.text)}</p><p>${esc(r.date)}</p></div><button class="btn btn-small btn-danger" data-delete-review="${esc(r.id)}">삭제</button></div>`).join('') : '<div class="empty-state"><span class="e-icon">✎</span><p>작성한 후기가 없습니다.</p></div>';
-      $$('[data-delete-review]').forEach(btn=>btn.addEventListener('click',()=>{const target=reviews().find(r=>r.id===btn.dataset.deleteReview);const dbId=target?.dbId||(isDbId(target?.id)?target.id:'');if(dbLoggedIn()&&dbId)dbPush(DB.deleteReview(dbId));personalSet('reviews',reviews().filter(r=>r.id!==btn.dataset.deleteReview));renderReviews();toast('후기를 삭제했습니다.');}));
+      $$('[data-delete-review]').forEach(btn=>btn.addEventListener('click',()=>{if (!sameMypageActor()) return;const target=reviews().find(r=>r.id===btn.dataset.deleteReview);const dbId=target?.dbId||(isDbId(target?.id)?target.id:'');if(dbLoggedIn()&&dbId)dbPush(DB.deleteReview(dbId));personalSet('reviews',reviews().filter(r=>r.id!==btn.dataset.deleteReview));renderReviews();toast('후기를 삭제했습니다.');}));
     };
     renderReviews(); $('#reviewSort').addEventListener('change',renderReviews);
-    $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.submitting)return;const reviewWork=workById($('#reviewWork').value);if(!reviewWork){toast('후기를 남길 작품을 검색해서 목록에서 선택해주세요.');$('#reviewWorkSearch')?.focus();return;}const reviewText=$('#reviewText').value.trim().slice(0,1000);if(!reviewText){toast('후기 내용을 입력해주세요.');return;}const reviewFingerprint=`${reviewWork.id}\n${reviewText}`;const reviewBlock=submitGuardBlock('review',15000,600000,reviewFingerprint,'후기');if(reviewBlock){toast(reviewBlock);return;}e.target.dataset.submitting='1';const list=reviews();const review={id:`rev-${Date.now()}`,showId:reviewWork.id,text:reviewText,date:new Date().toISOString().slice(0,10)};list.unshift(review);personalSet('reviews',list);submitGuardRecord('review',reviewFingerprint);if(dbLoggedIn())dbPush(DB.insertReview(reviewToDb(review)).then(row=>{if(row?.id){const current=reviews();const target=current.find(r=>r.id===review.id);if(target){target.dbId=row.id;personalSet('reviews',current);}}}));const rewardText=rewardReview(reviewWork.id);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
+    $('#reviewForm').addEventListener('submit',e=>{e.preventDefault();if (!sameMypageActor()) return;if(e.target.dataset.submitting)return;const reviewWork=workById($('#reviewWork').value);if(!reviewWork){toast('후기를 남길 작품을 검색해서 목록에서 선택해주세요.');$('#reviewWorkSearch')?.focus();return;}const reviewText=$('#reviewText').value.trim().slice(0,1000);if(!reviewText){toast('후기 내용을 입력해주세요.');return;}const reviewFingerprint=`${reviewWork.id}\n${reviewText}`;const reviewBlock=submitGuardBlock('review',15000,600000,reviewFingerprint,'후기');if(reviewBlock){toast(reviewBlock);return;}e.target.dataset.submitting='1';const list=reviews();const review={id:`rev-${Date.now()}`,showId:reviewWork.id,text:reviewText,date:new Date().toISOString().slice(0,10)};list.unshift(review);personalSet('reviews',list);submitGuardRecord('review',reviewFingerprint);if(dbLoggedIn())dbPush(DB.insertReview(reviewToDb(review)).then(row=>{if(row?.id && sameMypageActor()){const current=reviews();const target=current.find(r=>r.id===review.id);if(target){target.dbId=row.id;personalSet('reviews',current);}}}));const rewardText=rewardReview(reviewWork.id);renderMypage();toast(`후기가 등록되었습니다.${rewardText}`);});
   }
 
   // ---------- 씬업 AI 검색 패널 (데이터 기반 매칭) ----------
@@ -52084,6 +52364,784 @@ function aiCurrentAnswer(raw, q) {
     return null;
   }
 
+  // 헬스바이크·실내자전거 떨어짐·깨짐·두고 옴·안 켜짐,
+  // 로잉머신·스텝퍼·일립티컬 떨어짐·깨짐·두고 옴·안 켜짐 구어체
+  // (2026-12-27 강화): "헬스바이크 떨어졌어·안 켜져·두고 왔어"를
+  // 바이루 배우로, "실내자전거 떨어졌어·안 켜져·두고 왔어"를
+  // 자전거 작품으로, "로잉머신 안 켜져"를 신안진 배우로,
+  // 로잉머신·스텝퍼·일립티컬 떨어짐·두고 옴을 인기작 폴백으로,
+  // 작품명을 함께 말하면 배우로 오인하던 것 수정. 헬스바이크·
+  // 실내자전거·로잉머신·스텝퍼 추천, 런닝머신 기존 흐름, 작품
+  // 줄거리·배우 검색은 기존 흐름 유지.
+  function aiHealthBikeRowingColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    // 기기 이름 안에 든 배우·작품명(헬스바이크 속 바이, 실내자전거
+    // 속 자전거 등)이 작품으로 잡히지 않게 기기 이름을 지운 뒤
+    // 작품명을 찾습니다.
+    const compactForWork = compact.replace(/(헬스바이크|실내자전거|고정자전거|스핀바이크|로잉머신|스텝퍼|일립티컬|천국의계단|스테어클라이머|떨어졌어|떨어져|떨어진|깨졌어|깨져|두고왔어|두고온|잃어버렸어|잃어버려|안켜져|꺼졌어|물새요|물새|물샜어)/g, '');
+    const work = aiFindWorksInQuery(compactForWork)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(헬스바이크|실내자전거|고정자전거|스핀바이크|로잉머신|스텝퍼|일립티컬|천국의계단|떨어|두고|잃어|방전|깨졌|쏟았|젖었)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 헬스바이크·실내자전거가 안 켜지거나 꺼지는 구어체
+    // ("헬스바이크 추천해줘"는 기존 흐름 유지)
+    if (/(헬스\s*바이크|실내\s*자전거|고정\s*자전거|스핀\s*바이크)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '헬스바이크나 실내자전거가 안 켜지면 운동 기록이 끊길까 봐 아쉽죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지, 계기판 배터리가 다 된 건 아닌지 확인해줘요. 페달이나 체인·벨트에 옷이나 신발끈이 끼었으면 무리하게 돌리지 말고 페달을 멈춘 뒤에 빼줘요. 물이 닿았으면 전원을 끄고 완전히 말리기 전에는 켜지 말아줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 헬스바이크·실내자전거가 떨어지거나 깨지고, 두고 오거나
+    // 잃어버린 구어체. 기기에서 사람이 떨어진 경우도 함께 챙깁니다.
+    if (/(헬스\s*바이크|실내\s*자전거|고정\s*자전거|스핀\s*바이크)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가|넘어졌|넘어져)/.test(q)
+        || /(헬스\s*바이크|실내\s*자전거|고정\s*자전거|스핀\s*바이크)(에서|에)?\s*(떨어졌|떨어져|넘어졌|넘어져)/.test(q)
+        || /(헬스\s*바이크|실내\s*자전거|고정\s*자전거|스핀\s*바이크)\s*(떨어진|깨진|젖은|넘어진)\s*거/.test(q)
+        || /(헬스\s*바이크|실내\s*자전거|고정\s*자전거|스핀\s*바이크)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '헬스바이크가 떨어지면 깨졌을까, 실내자전거에서 떨어지면 다쳤을까 걱정되죠, 그럴 만해요. '
+          + '기기에서 떨어졌으면 페달부터 멈추고, 어지럽거나 다친 데가 아프면 바로 앉아서 쉬어줘요. 무거운 기기는 넘어졌으면 혼자 세우려다 허리나 발을 다칠 수 있으니 도움을 받고, 페달이나 체인에 발이 끼었으면 무리하게 빼지 말고 도움을 받아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 로잉머신·스텝퍼·일립티컬이 안 켜지거나 꺼지는 구어체
+    // ("로잉머신 추천해줘"는 기존 흐름 유지)
+    if (/(로잉\s*머신|스텝퍼|일립티컬|천국의\s*계단|스테어\s*클라이머)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '로잉머신이나 스텝퍼가 안 켜지면 운동이 끊길까 봐 아쉽죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지, 계기판 배터리가 다 된 건 아닌지 확인해줘요. 로잉머신 레일이나 일립티컬 페달, 천국의계단 계단에 옷이나 신발끈이 끼었으면 무리하게 움직이지 말고 전원을 끈 뒤에 빼줘요. 물이 닿았으면 전원을 끄고 완전히 말리기 전에는 켜지 말아줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 로잉머신·스텝퍼·일립티컬이 떨어지거나 깨지고, 두고 오거나
+    // 잃어버린 구어체. 기기에서 사람이 떨어진 경우도 함께 챙깁니다.
+    if (/(로잉\s*머신|스텝퍼|일립티컬|천국의\s*계단|스테어\s*클라이머)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가|넘어졌|넘어져)/.test(q)
+        || /(로잉\s*머신|스텝퍼|일립티컬|천국의\s*계단|스테어\s*클라이머)(에서|에)?\s*(떨어졌|떨어져|넘어졌|넘어져)/.test(q)
+        || /(로잉\s*머신|스텝퍼|일립티컬|천국의\s*계단|스테어\s*클라이머)\s*(떨어진|깨진|젖은|넘어진)\s*거/.test(q)
+        || /(로잉\s*머신|스텝퍼|일립티컬|천국의\s*계단|스테어\s*클라이머)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '로잉머신이 떨어지면 깨졌을까, 스텝퍼에서 떨어지면 다쳤을까 걱정되죠, 그럴 만해요. '
+          + '기기에서 떨어졌으면 발판이나 계단부터 멈추고 손잡이를 잡은 채, 어지럽거나 다친 데가 아프면 바로 앉아서 쉬어줘요. 무거운 기기는 넘어졌으면 혼자 세우려다 허리를 다칠 수 있으니 도움을 받고, 로잉머신 레일이나 페달에 발이 끼었으면 무리하게 빼지 말고 도움을 받아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 의류관리기·스타일러 떨어짐·깨짐·두고 옴·물 샘·안 켜짐,
+  // 안마의자·런닝머신 떨어짐·깨짐·두고 옴·안 켜짐 구어체
+  // (2026-12-27 강화): "의류관리기 떨어졌어"를 인기작 폴백으로,
+  // "스타일러 안 켜져"를 타일러 라쉬 배우로, "안마의자 떨어졌어"를
+  // 의자 작품으로, "런닝머신 안 켜져"를 신안진 배우로, 작품명을
+  // 함께 말하면 배우로 오인하던 것 수정. 의류관리기·스타일러·
+  // 안마의자·런닝머신 추천, 서큘레이터·에어프라이어 기존 흐름,
+  // 작품 줄거리·배우 검색은 기존 흐름 유지.
+  function aiClothingCareMassageTreadmillColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    // 기기 이름 안에 든 배우·작품명(스타일러 속 타일러, 안마의자 속
+    // 의자 등)이 작품으로 잡히지 않게 기기 이름을 지운 뒤 작품명을
+    // 찾습니다.
+    const compactForWork = compact.replace(/(의류관리기|스타일러|안마의자|런닝머신|러닝머신|트레드밀|떨어졌어|떨어져|떨어진|깨졌어|깨져|두고왔어|두고온|잃어버렸어|잃어버려|안켜져|꺼졌어|물새요|물새|물샜어)/g, '');
+    const work = aiFindWorksInQuery(compactForWork)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(의류관리기|스타일러|안마의자|런닝머신|러닝머신|트레드밀|떨어|두고|잃어|방전|깨졌|쏟았|젖었)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 의류관리기·스타일러가 안 켜지거나 꺼지는 구어체
+    // ("스타일러 추천해줘"는 기존 흐름 유지)
+    if (/(의류\s*관리기|스타일러)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '의류관리기나 스타일러가 안 켜지면 옷이 그대로일까 봐 마음이 급해지죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지, 문이 제대로 닫혔는지, 물통이 비었거나 가득 차서 멈춘 건 아닌지 확인해줘요. 스팀이 나오는 중이면 문을 바로 열지 말고 식을 때까지 기다려줘요. 물이 새거나 기기에 물이 닿았으면 전원을 끄고 완전히 말리기 전에는 켜지 말아줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 의류관리기·스타일러가 떨어지거나 깨지고, 물이 새거나 두고
+    // 오거나 잃어버린 구어체
+    if (/(의류\s*관리기|스타일러)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가|넘어졌|넘어져|새요|새|샜)/.test(q)
+        || /(의류\s*관리기|스타일러)\s*(떨어진|깨진|젖은|넘어진)\s*거/.test(q)
+        || /(의류\s*관리기|스타일러)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '의류관리기가 떨어지면 문이 깨졌을까, 스타일러에서 물이 새면 바닥이 젖을까 걱정되죠, 그럴 만해요. '
+          + '무거운 기기라 넘어졌으면 혼자 세우려다 허리나 발을 다칠 수 있으니 도움을 받아줘요. 깨진 문 조각은 손으로 더듬어 찾지 말고, 물통 물이 쏟아졌으면 전원을 끄고 젖은 바닥은 미끄러우니 밟지 말고 안내 직원에게 말해줘요. 스팀이 뜨거우면 식기 전에는 맨손으로 만지지 말아줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 안마의자·런닝머신이 안 켜지거나 꺼지는 구어체
+    // ("안마의자 추천해줘"는 기존 흐름 유지)
+    if (/(안마\s*의자|런닝\s*머신|러닝\s*머신|트레드밀)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '안마의자나 런닝머신이 안 켜지면 운동이나 휴식이 끊길까 봐 아쉽죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지, 런닝머신 안전키가 제대로 꽂혔는지, 안마의자 리모컨 배터리가 다 된 건 아닌지 확인해줘요. 벨트나 안마 롤러에 옷이나 머리카락이 끼었으면 무리하게 돌리지 말고 전원을 끈 뒤에 빼줘요. 물이 닿았으면 전원을 끄고 완전히 말리기 전에는 켜지 말아줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 안마의자·런닝머신이 떨어지거나 깨지고, 두고 오거나
+    // 잃어버린 구어체. 런닝머신에서 사람이 떨어진 경우도 함께 챙깁니다.
+    if (/(안마\s*의자|런닝\s*머신|러닝\s*머신|트레드밀)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가|넘어졌|넘어져)/.test(q)
+        || /(안마\s*의자|런닝\s*머신|러닝\s*머신|트레드밀)(에서|에)?\s*(떨어졌|떨어져|넘어졌|넘어져)/.test(q)
+        || /(안마\s*의자|런닝\s*머신|러닝\s*머신|트레드밀)\s*(떨어진|깨진|젖은|넘어진)\s*거/.test(q)
+        || /(안마\s*의자|런닝\s*머신|러닝\s*머신|트레드밀)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '안마의자가 떨어지면 깨졌을까, 런닝머신에서 떨어지면 다쳤을까 걱정되죠, 그럴 만해요. '
+          + '런닝머신에서 떨어졌으면 벨트부터 멈추고, 어지럽거나 다친 데가 아프면 바로 앉아서 쉬어줘요. 무거운 안마의자는 넘어졌으면 혼자 들려다 허리를 다칠 수 있으니 도움을 받고, 깨진 조각은 손으로 더듬어 찾지 말아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 서큘레이터·와플메이커·토스터기 떨어짐·깨짐·두고 옴·안 켜짐,
+  // 제빙기·음식물처리기 떨어짐·깨짐·두고 옴·물 샘·안 켜짐 구어체
+  // (2026-12-27 강화): "서큘레이터 떨어졌어·안 켜져·두고 왔어"를
+  // 레이나 배우로, "와플메이커 떨어졌어·안 켜져·두고 왔어"를
+  // 메이지 윌리엄스 배우로, "제빙기 안 켜져"·"토스터기 안 켜져"를
+  // 기안84 배우로, 제빙기 떨어짐·물 샘을 인기작 폴백으로,
+  // 음식물처리기 떨어짐·안 켜짐·두고 옴을 객석 음식 반입 안내로,
+  // 작품명을 함께 말하면 배우로 오인하던 것 수정. 서큘레이터·
+  // 와플메이커·제빙기·음식물처리기 추천, 선풍기·토스터·믹서기
+  // 기존 흐름, 작품 줄거리·배우 검색은 기존 흐름 유지.
+  function aiCirculatorIceMakerColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    // 기기 이름 안에 든 작품명이 작품으로 잡히지 않게 기기 이름을
+    // 지운 뒤 작품명을 찾습니다.
+    const compactForWork = compact.replace(/(서큘레이터|와플메이커|와플기|토스터기|제빙기|음식물처리기|음식물분쇄기|떨어졌어|떨어져|떨어진|깨졌어|깨져|두고왔어|두고온|잃어버렸어|잃어버려|안켜져|꺼졌어|물새요|물새|물샜어)/g, '');
+    const work = aiFindWorksInQuery(compactForWork)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(서큘레이터|와플메이커|와플기|토스터기|제빙기|음식물처리기|떨어|두고|잃어|방전|깨졌|쏟았|젖었)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 서큘레이터·와플메이커·토스터기가 안 켜지거나 꺼지는 구어체
+    // ("서큘레이터 추천해줘"는 기존 흐름 유지)
+    if (/(서큘레이터|와플\s*메이커|와플기|토스터기)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '서큘레이터나 와플메이커가 안 켜지면 바람이나 간식이 아쉬워 마음이 급해지죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지 먼저 확인해줘요. 와플메이커·토스터기 열판이 뜨거우면 식기 전에는 맨손으로 만지지 말고, 빵 조각을 금속 포크로 꺼내지 말아줘요. 기기에 물이 닿았으면 전원을 끄고 완전히 말리기 전에는 켜지 말아줘요. 타는 냄새나 연기가 나면 바로 끄고 플러그를 뽑은 뒤 창문을 열어 환기해줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 서큘레이터·와플메이커·토스터기가 떨어지거나 깨지고, 두고
+    // 오거나 잃어버린 구어체
+    if (/(서큘레이터|와플\s*메이커|와플기|토스터기)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가|넘어졌|넘어져)/.test(q)
+        || /(서큘레이터|와플\s*메이커|와플기|토스터기)\s*(떨어진|깨진|젖은|넘어진)\s*거/.test(q)
+        || /(서큘레이터|와플\s*메이커|와플기|토스터기)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '서큘레이터가 떨어지면 날개가 깨졌을까, 와플메이커를 두고 오면 누가 가져갈까 걱정되죠, 그럴 만해요. '
+          + '서큘레이터 날개 안쪽이나 깨진 조각은 손으로 더듬어 찾지 말고 전원을 꺼줘요. 뜨거운 와플메이커·토스터기는 전원을 끄고 식힌 뒤 장갑을 끼고 들어줘요. 물이 쏟아졌으면 젖은 바닥은 미끄러우니 밟지 말고 안내 직원에게 말해줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 제빙기·음식물처리기가 안 켜지거나 꺼지는 구어체
+    // ("제빙기 추천해줘"는 기존 흐름 유지)
+    if (/(제빙기|음식물\s*처리기|음식물\s*분쇄기)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '제빙기나 음식물처리기가 안 켜지면 얼음이 녹을까, 음식물이 쌓일까 걱정되죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지, 제빙기 물통이 비었거나 얼음이 가득 차 멈춘 건 아닌지 확인해줘요. 음식물처리기가 막혔으면 무리하게 돌리지 말고 전원을 끈 뒤에도 분쇄부 안쪽에 손을 넣지 말아줘요. 물이 새거나 기기에 물이 닿았으면 수도꼭지를 잠그고 전원을 끈 뒤, 완전히 말리기 전에는 켜지 말아줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 제빙기·음식물처리기가 떨어지거나 깨지고, 물이 새거나 두고
+    // 오거나 잃어버린 구어체
+    if (/(제빙기|음식물\s*처리기|음식물\s*분쇄기)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가|넘어졌|넘어져|새요|새|샜)/.test(q)
+        || /(제빙기|음식물\s*처리기|음식물\s*분쇄기)\s*(떨어진|깨진|젖은|넘어진)\s*거/.test(q)
+        || /(제빙기|음식물\s*처리기|음식물\s*분쇄기)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '제빙기가 떨어지면 얼음과 물이 쏟아질까, 음식물처리기에서 물이 새면 바닥이 젖을까 걱정되죠, 그럴 만해요. '
+          + '물이 새면 수도꼭지를 잠그고 전원을 끈 뒤, 쏟아진 얼음과 젖은 바닥은 미끄러우니 밟지 말고 안내 직원에게 말해줘요. 음식물처리기 분쇄부 안쪽이나 깨진 조각은 손으로 더듬어 찾지 말아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 에어프라이어·식기세척기·커피머신 떨어짐·깨짐·두고 옴·안 켜짐,
+  // 공기청정기·제습기·정수기 떨어짐·깨짐·두고 옴·안 켜짐 구어체
+  // (2026-12-27 강화): "에어프라이어 떨어졌어"를 라이어 작품으로,
+  // "식기세척기 떨어졌어"를 기세중 배우로, "공기청정기 떨어졌어"를
+  // 정기용 배우로, "공기청정기·제습기 안 켜져"를 기안84 배우로,
+  // 제습기·커피머신 떨어짐을 인기작 폴백으로, 정수기 떨어짐·안 켜짐·
+  // 물 샘을 공연장 정수기 안내로 흘리던 것, 작품명을 함께 말하면
+  // 배우로 오인하던 것 수정. 에어프라이어·공기청정기·정수기 추천,
+  // 정수기 있는지 묻는 말, 에어컨 안 켜짐(객석 온도 안내), 작품
+  // 줄거리·배우 검색은 기존 흐름 유지.
+  function aiAirFryerPurifierColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    // 기기 이름 안에 든 작품명(에어프라이어 속 라이어 등)이 작품으로
+    // 잡히지 않게 기기 이름을 지운 뒤 작품명을 찾습니다.
+    const compactForWork = compact.replace(/(에어프라이어|식기세척기|커피머신|에스프레소머신|공기청정기|제습기|정수기|떨어졌어|떨어져|떨어진|깨졌어|깨져|두고왔어|두고온|잃어버렸어|잃어버려|안켜져|꺼졌어|물새요|물새|물샜어)/g, '');
+    const work = aiFindWorksInQuery(compactForWork)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(에어프라이어|식기세척기|커피머신|공기청정기|제습기|정수기|떨어|두고|잃어|방전|깨졌|쏟았|젖었)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 에어프라이어·식기세척기·커피머신이 안 켜지거나 꺼지는 구어체
+    // ("에어프라이어 추천해줘"는 기존 흐름 유지)
+    if (/(에어\s*프라이어|식기\s*세척기|커피\s*머신|에스프레소\s*머신)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|안\s*켜져|꺼졌)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '에어프라이어나 커피머신이 안 켜지면 밥이나 커피를 못 할까 봐 마음이 급해지죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지 먼저 확인해줘요. 식기세척기에서 물이 새거나 기기에 물이 닿았으면 전원을 끄고 완전히 말리기 전에는 켜지 말아줘요. 타는 냄새나 연기가 나면 바로 끄고 플러그를 뽑은 뒤 창문을 열어 환기해줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 에어프라이어·식기세척기·커피머신이 떨어지거나 깨지고,
+    // 두고 오거나 잃어버린 구어체
+    if (/(에어\s*프라이어|식기\s*세척기|커피\s*머신|에스프레소\s*머신)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가|새요|새|샜)/.test(q)
+        || /(에어\s*프라이어|식기\s*세척기|커피\s*머신|에스프레소\s*머신)\s*(떨어진|깨진|젖은)\s*거/.test(q)
+        || /(에어\s*프라이어|식기\s*세척기|커피\s*머신|에스프레소\s*머신)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '에어프라이어나 커피머신이 떨어지면 깨졌을까, 식기세척기에서 물이 새면 바닥이 젖을까 걱정되죠, 그럴 만해요. '
+          + '뜨거운 에어프라이어 바스켓이나 커피머신은 증기와 열에 데일 수 있으니 전원을 끄고 식힌 뒤 장갑을 끼고 들어줘요. 식기세척기에서 물이 새면 수도꼭지를 잠그고 전원을 끈 뒤, 젖은 바닥은 미끄러우니 밟지 말고 안내 직원에게 말해줘요. 깨진 그릇이나 조각은 손으로 더듬어 찾지 말아줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 공기청정기·제습기·정수기가 안 켜지거나 꺼지는 구어체
+    // ("공기청정기 추천해줘"·정수기 있는지 묻는 말은 기존 흐름 유지)
+    if (/(공기\s*청정기|제습기|정수기)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '공기청정기나 제습기가 안 켜지면 공기가 답답하거나 습할까 걱정되죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지, 제습기 물통이 가득 차서 멈춘 건 아닌지 확인해줘요. 정수기에서 물이 새거나 기기에 물이 닿았으면 전원을 끄고 완전히 말리기 전에는 켜지 말아줘요. 타는 냄새나 연기가 나면 바로 끄고 플러그를 뽑은 뒤 창문을 열어 환기해줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 공기청정기·제습기·정수기가 떨어지거나 깨지고, 두고 오거나
+    // 잃어버린 구어체
+    if (/(공기\s*청정기|제습기|정수기)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가|넘어졌|넘어져|새요|새|샜)/.test(q)
+        || /(공기\s*청정기|제습기|정수기)\s*(떨어진|깨진|젖은|넘어진)\s*거/.test(q)
+        || /(공기\s*청정기|제습기|정수기)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '공기청정기나 제습기가 떨어지면 깨졌을까, 정수기에서 물이 새면 바닥이 젖을까 걱정되죠, 그럴 만해요. '
+          + '제습기 물통이나 정수기 물이 쏟아졌으면 전원을 끄고, 젖은 바닥은 미끄러우니 밟지 말고 안내 직원에게 말해줘요. 정수기 온수 쪽은 뜨거운 물에 데일 수 있으니 바로 손으로 잡지 말아줘요. 공기청정기 날개 안쪽이나 깨진 조각은 손으로 더듬어 찾지 말아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 전기레인지·쿡탑·전기그릴 떨어짐·깨짐·두고 옴·안 켜짐,
+  // 히터·온풍기·난로·온열기 떨어짐·깨짐·두고 옴·안 켜짐 구어체
+  // (2026-12-27 강화): "전기레인지 떨어졌어"·"전기히터 떨어졌어"를
+  // 실화·인물 추천으로, 히터·온풍기·난로 떨어짐을 인기작 폴백으로,
+  // "온풍기 안 켜져"를 기안84 배우로, 작품명을 함께 말하면 배우로
+  // 오인하던 것 수정. 전기레인지·히터 추천, 에어컨 안 켜짐(객석
+  // 온도 안내), 작품 줄거리·배우 검색은 기존 흐름 유지.
+  function aiElectricRangeHeaterColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(전기레인지|쿡탑|전기그릴|히터|온풍기|난로|온열기|떨어|두고|잃어|방전|깨졌|쏟았|젖었)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 전기레인지·쿡탑·전기그릴이 안 켜지거나 꺼지는 구어체
+    // ("전기레인지 추천해줘"는 기존 흐름 유지)
+    if (/(전기\s*레인지|하이라이트\s*레인지|쿡탑|전기\s*그릴)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|안\s*켜져|꺼졌)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '전기레인지나 쿡탑이 안 켜지면 밥을 못 할까 봐 마음이 급해지죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지 먼저 확인해줘요. 상판이 젖었으면 전원을 끄고 완전히 말린 뒤에 켜고, 상판에 금이 가거나 깨졌으면 쓰지 말아줘요. 뜨거운 상판은 식기 전에는 맨손으로 만지지 말아줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 전기레인지·쿡탑·전기그릴이 떨어지거나 깨지고, 두고 오거나
+    // 잃어버린 구어체
+    if (/(전기\s*레인지|하이라이트\s*레인지|쿡탑|전기\s*그릴)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가)/.test(q)
+        || /(전기\s*레인지|하이라이트\s*레인지|쿡탑|전기\s*그릴)\s*(떨어진|깨진|젖은)\s*거/.test(q)
+        || /(전기\s*레인지|하이라이트\s*레인지|쿡탑|전기\s*그릴)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '전기레인지나 전기그릴이 떨어지면 상판이 깨졌을까, 두고 오면 누가 가져갈까 걱정되죠, 그럴 만해요. '
+          + '뜨거운 상판은 바로 손으로 잡지 말고 전원을 끄고 식힌 뒤에 들어줘요. 깨진 상판 조각은 손으로 더듬어 찾지 말고, 물이 쏟아졌으면 전원을 끄고 완전히 말리기 전에는 켜지 말아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 히터·온풍기·난로·온열기가 안 켜지거나 꺼지는 구어체
+    // ("히터 추천해줘"·"에어컨 안 켜져" 객석 온도 안내는 기존 흐름 유지)
+    if (/(전기\s*히터|히터|온풍기|전기\s*난로|난로|전기\s*온열기|온열기)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '히터나 온풍기가 안 켜지면 추울까 봐 걱정이 먼저 들죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지, 바람 나오는 곳이 옷이나 커튼으로 막히지 않았는지 확인해줘요. 타는 냄새나 연기가 나면 바로 끄고 플러그를 뽑은 뒤 창문을 열어 환기해줘요. 물에 닿은 기기는 전원을 끄고 완전히 말리기 전에는 켜지 말아줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 히터·온풍기·난로·온열기가 떨어지거나 깨지고, 두고 오거나
+    // 잃어버린 구어체
+    if (/(전기\s*히터|히터|온풍기|전기\s*난로|난로|전기\s*온열기|온열기)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가|넘어졌|넘어져)/.test(q)
+        || /(전기\s*히터|히터|온풍기|전기\s*난로|난로|전기\s*온열기|온열기)\s*(떨어진|깨진|젖은|넘어진)\s*거/.test(q)
+        || /(전기\s*히터|히터|온풍기|전기\s*난로|난로|전기\s*온열기|온열기)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '히터나 온풍기가 떨어지면 깨졌을까, 난로를 두고 오면 누가 가져갈까 걱정되죠, 그럴 만해요. '
+          + '뜨거운 히터는 바로 손으로 잡지 말고 전원을 끄고 식힌 뒤에 들어줘요. 히터가 넘어졌으면 주변 천이나 종이를 먼저 치우고, 깨진 조각이나 날개 안쪽은 손으로 더듬지 말아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 전자레인지·인덕션·가스레인지·보일러·에어컨 떨어짐·깨짐·안 켜짐,
+  // 냉장고·세탁기·밥솥·오븐 떨어짐·깨짐·두고 옴·안 켜짐 구어체
+  // (2026-12-27 강화): "전자레인지 떨어졌어"를 자레드 레토 배우로,
+  // "에어컨 떨어졌어"를 에어포트 베이비 작품으로, "보일러 떨어졌어"를
+  // 테일러 작품으로, "인덕션 떨어졌어"를 인셉션 작품으로,
+  // "가스레인지 떨어졌어"를 가스파르 울리엘 배우로, 냉장고·세탁기·
+  // 밥솥·오븐 떨어짐을 인기작 폴백으로, "세탁기 안 켜져"를 기안84
+  // 배우로, 작품명을 함께 말하면 배우로 오인하던 것 수정.
+  // 전자레인지·냉장고 추천, 에어컨 안 켜짐(객석 온도 안내), 작품
+  // 줄거리·배우 검색은 기존 흐름 유지.
+  function aiMicrowaveFridgeColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(전자레인지|인덕션|가스레인지|보일러|에어컨|냉장고|세탁기|건조기|밥솥|오븐|떨어|두고|잃어|방전|깨졌|쏟았|젖었)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 전자레인지·인덕션·가스레인지·보일러가 안 켜지거나 꺼지는 구어체
+    // ("전자레인지 추천해줘"·"에어컨 안 켜져" 객석 온도 안내는 기존 흐름 유지)
+    if (/(전자\s*레인지|인덕션|가스\s*레인지|보일러)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|안\s*켜져|꺼졌|불이\s*안\s*붙)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '전자레인지나 보일러가 안 켜지면 밥이나 난방이 걱정되죠, 그럴 만해요. '
+          + '가스 냄새가 나면 불을 켜거나 전기 스위치를 만지지 말고, 가스 밸브를 잠그고 창문을 열어 환기한 뒤 밖에서 119나 가스 공급사에 전화해줘요. 냄새가 없을 때만 콘센트와 차단기가 내려갔는지 확인해줘요. 전자레인지 문이 깨졌거나 잘 안 닫히면 쓰지 말고, 안에 금속 그릇이나 포일을 넣지 말아줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 전자레인지·인덕션·가스레인지·보일러·에어컨이 떨어지거나
+    // 깨지고, 물이 새는 구어체
+    if (/(전자\s*레인지|인덕션|가스\s*레인지|보일러|에어컨)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|새요|새|샜)/.test(q)
+        || /(전자\s*레인지|인덕션|가스\s*레인지|보일러|에어컨)\s*(떨어진|깨진|젖은)\s*거/.test(q)
+        || /(전자\s*레인지)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '전자레인지나 에어컨이 떨어지면 다칠까, 보일러에서 물이 새면 집이 젖을까 걱정되죠, 그럴 만해요. '
+          + '떨어질 것 같은 에어컨 아래에는 서 있지 말고 바로 안내 직원에게 말해줘요. 뜨거운 인덕션이나 가스레인지는 식기 전에는 맨손으로 만지지 말고, 깨진 조각은 손으로 더듬어 찾지 말아줘요. 보일러에서 물이 새거나 가스 냄새가 나면 밸브를 잠그고 환기한 뒤 밖에서 119나 가스 공급사에 전화해줘요. '
+          + '객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 냉장고·세탁기·밥솥·오븐이 안 켜지거나 꺼지는 구어체
+    // ("냉장고 추천해줘"는 기존 흐름 유지)
+    if (/(김치\s*냉장고|냉장고|세탁기|건조기|전기\s*밥솥|밥솥|오븐)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|안\s*켜져|꺼졌)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '냉장고나 세탁기가 안 켜지면 음식이 상하거나 빨래가 밀릴까 걱정되죠, 그럴 만해요. '
+          + '콘센트와 차단기가 내려갔는지 먼저 확인해줘요. 냉장고는 문을 자주 열지 않으면 안에 찬 기운이 한동안 남아요. 세탁기에서 물이 새면 수도꼭지를 잠그고 전원을 끈 뒤 물을 닦아줘요. 밥솥이나 오븐이 뜨겁고 냄새가 나면 사용을 멈추고 식혀줘요. '
+          + '공연장 기기라면 직접 만지지 말고 안내 직원에게 말해줘요.',
+        cards: workCards, chips: ['객석에서 물 마셔도 돼?', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 냉장고·세탁기·밥솥·오븐이 떨어지거나 깨지고, 두고 오거나
+    // 잃어버린 구어체
+    if (/(김치\s*냉장고|냉장고|세탁기|건조기|전기\s*밥솥|밥솥|오븐)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가|새요|새|샜)/.test(q)
+        || /(김치\s*냉장고|냉장고|세탁기|건조기|전기\s*밥솥|밥솥|오븐)\s*(떨어진|깨진|젖은)\s*거/.test(q)
+        || /(김치\s*냉장고|냉장고|세탁기|건조기|전기\s*밥솥|밥솥|오븐)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '냉장고나 밥솥이 떨어지면 깨졌을까, 세탁기에서 물이 새면 바닥이 젖을까 걱정되죠, 그럴 만해요. '
+          + '뜨거운 밥솥이나 오븐은 증기와 열에 데일 수 있으니 식힌 뒤 장갑을 끼고 들어줘요. 세탁기에서 물이 새면 수도꼭지를 잠그고 전원을 끈 뒤, 젖은 바닥은 미끄러우니 밟지 말고 안내 직원에게 말해줘요. 깨진 조각은 손으로 더듬어 찾지 말아줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 다리미·청소기·빗자루·쓰레받기 떨어짐·두고 옴·방전,
+  // 전기포트·전기장판·토스터·믹서기 떨어짐·두고 옴·안 켜짐 구어체
+  // (2026-12-27 강화): "다리미 떨어졌어"를 다미 배우로, 청소기·
+  // 빗자루·쓰레받기 떨어짐을 인기작 폴백으로, 전기포트·전기장판
+  // 떨어짐을 실화·인물 추천으로, "토스터 떨어졌어"를 마스터 작품으로,
+  // "믹서기 떨어졌어"를 서기 배우로, 작품명을 함께 말하면 배우로
+  // 오인하던 것 수정. 다리미·청소기·전기포트·토스터 추천, 작품
+  // 줄거리·배우 검색은 기존 흐름 유지.
+  function aiIronVacuumKettleColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(다리미|청소기|빗자루|쓰레받기|전기포트|커피포트|주전자|전기장판|온수매트|토스터|믹서기|블렌더|떨어|두고|잃어|방전|깨졌|쏟았|젖었)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 다리미·청소기가 방전되거나 안 켜지고, 충전이 안 되는 구어체
+    // ("다리미 추천해줘"는 기존 흐름 유지)
+    if (/(스팀\s*다리미|다리미|무선\s*청소기|로봇\s*청소기|청소기)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '다리미가 안 켜지거나 청소기가 방전되면 옷이나 방을 못 끝낼까 봐 마음이 급해지죠, 그럴 만해요. '
+          + '케이블이 단자에 끝까지 꽂혔는지, 다른 콘센트에서도 안 켜지는지 확인해줘요. 기기가 부풀어 오르거나 뜨겁고 냄새가 나면 바로 사용을 멈추고 안내 직원에게 말해줘요. 물통이 있는 스팀다리미는 물이 새면 전원을 끄고 물부터 닦아줘요. '
+          + '충전할 곳이 있는지는 공연장마다 달라서 로비 안내 데스크에 물어봐줘요.',
+        cards: workCards, chips: ['휴대폰 배터리가 없어', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 다리미·청소기·빗자루·쓰레받기가 떨어지거나 깨지고,
+    // 두고 오거나 잃어버린 구어체
+    if (/(스팀\s*다리미|다리미|무선\s*청소기|로봇\s*청소기|청소기|빗자루|쓰레받기)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|굴러갔|굴러가)/.test(q)
+        || /(스팀\s*다리미|다리미|무선\s*청소기|로봇\s*청소기|청소기|빗자루|쓰레받기)\s*(떨어진|깨진)\s*거/.test(q)
+        || /(스팀\s*다리미|다리미|무선\s*청소기|로봇\s*청소기|청소기|빗자루|쓰레받기)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '다리미가 떨어지면 깨졌을까, 청소기나 빗자루를 두고 오면 누가 가져갈까 걱정되죠, 그럴 만해요. '
+          + '뜨거운 다리미는 바닥면을 바로 손으로 잡지 말고 전원을 끄고 식힌 뒤 손잡이로 들어줘요. 청소기 먼지통이 열려 먼지가 쏟아졌으면 밟고 지나다니지 말고 안내 직원에게 말해줘요. 깨진 조각은 손으로 더듬어 찾지 말아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 전기포트·전기장판·토스터·믹서기가 안 켜지거나 꺼지는 구어체
+    // ("전기포트 추천해줘"·"토스터 추천해줘"는 기존 흐름 유지)
+    if (/(전기\s*포트|커피\s*포트|주전자|전기\s*장판|전기요|온수\s*매트|토스터|믹서기|블렌더)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '전기포트나 전기장판이 안 켜지면 따뜻한 물이나 잠자리가 걱정되죠, 그럴 만해요. '
+          + '케이블이 단자에 끝까지 꽂혔는지, 다른 콘센트에서도 안 켜지는지 확인해줘요. 물 없이 전기포트를 켜거나 전기장판을 접은 채 켜면 과열될 수 있으니 바로 끄고 펴서 식혀줘요. 기기가 뜨겁고 냄새가 나면 사용을 멈추고 안내 직원에게 말해줘요. 믹서기는 날이 멈춘 뒤에만 뚜껑을 열어줘요. '
+          + '충전할 곳이 있는지는 공연장마다 달라서 로비 안내 데스크에 물어봐줘요.',
+        cards: workCards, chips: ['휴대폰 배터리가 없어', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 전기포트·전기장판·토스터·믹서기가 떨어지거나 깨지고,
+    // 두고 오거나 잃어버린 구어체
+    if (/(전기\s*포트|커피\s*포트|주전자|전기\s*장판|전기요|온수\s*매트|토스터|믹서기|블렌더)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가)/.test(q)
+        || /(전기\s*포트|커피\s*포트|주전자|전기\s*장판|전기요|온수\s*매트|토스터|믹서기|블렌더)\s*(떨어진|깨진|젖은)\s*거/.test(q)
+        || /(전기\s*포트|커피\s*포트|주전자|전기\s*장판|전기요|온수\s*매트|토스터|믹서기|블렌더)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '전기포트나 믹서기가 떨어지면 깨졌을까, 토스터를 두고 오면 누가 가져갈까 걱정되죠, 그럴 만해요. '
+          + '뜨거운 물이 든 전기포트는 바로 손으로 잡지 말고 전원을 끄고 식힌 뒤 들어줘요. 믹서기 날이나 깨진 조각은 손으로 더듬어 찾지 말고, 물에 닿은 기기는 완전히 말리기 전에는 켜지 말아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 드라이기·고데기·면도기 떨어짐·깨짐·두고 옴·방전,
+  // 리모컨·가습기·선풍기·옷걸이·빨래 떨어짐·쏟음·두고 옴·방전 구어체
+  // (2026-12-27 강화): "드라이기 떨어졌어"를 드라이 플라워 작품으로,
+  // "고데기 떨어졌어"를 고거기 배우로, "면도기 떨어졌어"를 도기석
+  // 배우로, 리모컨·가습기·옷걸이 떨어짐을 인기작 폴백으로,
+  // "선풍기 떨어졌어"를 선긋기 작품으로, "빨래 떨어졌어"를 빨래
+  // 작품으로, 작품명을 함께 말하면 배우로 오인하던 것 수정.
+  // 드라이기·선풍기·빨래 추천, 작품 줄거리·배우 검색은 기존 흐름 유지.
+  function aiHairDryerLaundryColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(드라이|고데기|매직기|면도기|리모컨|가습기|선풍기|옷걸이|빨래|떨어|두고|잃어|방전|깨졌|쏟았|젖었)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 드라이기·고데기·면도기가 방전되거나 안 켜지고, 충전이 안 되는 구어체
+    // ("드라이기 추천해줘"는 기존 흐름 유지)
+    if (/(드라이기|헤어\s*드라이어|고데기|매직기|전기\s*면도기|면도기)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '드라이기나 고데기, 면도기가 방전되면 머리나 면도를 못 끝낼까 봐 마음이 급해지죠, 그럴 만해요. '
+          + '케이블이 단자에 끝까지 꽂혔는지, 다른 케이블이나 콘센트로도 충전되는지 확인해줘요. 기기가 부풀어 오르거나 뜨겁고 냄새가 나면 바로 사용을 멈추고 안내 직원에게 말해줘요. 물에 닿은 기기는 전원을 끄고 완전히 말리기 전에는 다시 켜지 말아줘요. '
+          + '충전할 곳이 있는지는 공연장마다 달라서 로비 안내 데스크에 물어봐줘요.',
+        cards: workCards, chips: ['휴대폰 배터리가 없어', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 드라이기·헤어드라이어·고데기·매직기·전기면도기·면도기가
+    // 떨어지거나 깨지고, 두고 오거나 잃어버린 구어체
+    if (/(드라이기|헤어\s*드라이어|고데기|매직기|전기\s*면도기|면도기)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|굴러갔|굴러가)/.test(q)
+        || /(드라이기|헤어\s*드라이어|고데기|매직기|전기\s*면도기|면도기)\s*(떨어진|깨진)\s*거/.test(q)
+        || /(드라이기|헤어\s*드라이어|고데기|매직기|전기\s*면도기|면도기)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '드라이기나 고데기, 면도기가 떨어지면 깨졌을까, 두고 오면 누가 가져갈까 걱정되죠, 그럴 만해요. '
+          + '뜨거운 고데기나 드라이기는 바로 손으로 잡지 말고 전원을 끄고 식힌 뒤에 들어줘요. 면도날이나 깨진 조각은 손으로 더듬어 찾지 말고, 물에 닿은 기기는 완전히 말리기 전에는 켜지 말아줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 리모컨·선풍기·가습기가 방전되거나 안 켜지고, 건전지가 없는 구어체
+    // ("선풍기 추천해줘"는 기존 흐름 유지)
+    if (/(리모컨|선풍기|가습기)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|건전지가\s*없|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '리모컨이나 선풍기가 방전되면 당장 못 쓸까 봐 답답하죠, 그럴 만해요. '
+          + '건전지 방향이 맞는지, 충전 케이블이 단자에 끝까지 꽂혔는지 확인해줘요. 기기가 부풀어 오르거나 뜨겁고 냄새가 나면 바로 사용을 멈추고 안내 직원에게 말해줘요. 가습기 물통이 비었거나 물이 새면 전원을 끄고 물부터 닦아줘요. '
+          + '충전할 곳이 있는지는 공연장마다 달라서 로비 안내 데스크에 물어봐줘요.',
+        cards: workCards, chips: ['휴대폰 배터리가 없어', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 리모컨·가습기·선풍기·옷걸이·빨랫감·빨래가 떨어지거나
+    // 쏟아지고, 두고 오거나 잃어버린 구어체
+    // ("빨래 추천해줘"는 기존 흐름 유지)
+    if (/(리모컨|가습기|선풍기|옷걸이|빨랫감|빨래)(이|가|은|는)?\s*(물(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|젖었|젖어|굴러갔|굴러가)/.test(q)
+        || /(리모컨|가습기|선풍기|옷걸이|빨랫감|빨래)\s*(떨어진|깨진|젖은)\s*거/.test(q)
+        || /(리모컨|가습기|선풍기|옷걸이|빨랫감|빨래)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '리모컨이나 가습기, 빨래가 떨어지면 깨지거나 물이 쏟아질까 신경 쓰이죠, 그럴 만해요. '
+          + '가습기 물이 바닥에 쏟아졌으면 미끄러울 수 있으니 밟지 말고 전원을 끈 뒤 안내 직원에게 말해줘요. 선풍기 망이나 날개가 깨졌으면 손을 넣지 말고 전원을 꺼줘요. 바닥에 닿은 빨래는 그대로 입지 말고 다시 세탁하고, 젖은 빨래는 가방에 오래 넣어두면 냄새가 나니 집에 가면 바로 말려줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 노트북·카메라·게임기·마우스·키보드·USB·외장하드 떨어짐·깨짐·
+  // 두고 옴·방전, 수건·손수건·양말·속옷·잠옷·베개·이불·담요·행주
+  // 떨어짐·두고 옴·젖음 구어체
+  // (2026-12-27 강화): "노트북 떨어졌어"·"노트북 방전됐어"를
+  // 노트북 작품으로, "카메라 떨어졌어"를 카메론 디아즈 배우로,
+  // "게임기 떨어졌어"를 임기홍 배우로, "수건 떨어졌어"를 인기작
+  // 폴백으로, "양말 떨어졌어"를 양말복 배우로, "이불 떨어졌어"를
+  // 이불 배우로, 작품명을 함께 말하면 배우로 오인하던 것 수정.
+  // 노트북·카메라·게임기·수건 추천, 작품 줄거리·배우 검색은
+  // 기존 흐름 유지.
+  function aiLaptopTowelColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(노트북|맥북|카메라|게임기|닌텐도|마우스|키보드|외장하드|수건|양말|속옷|잠옷|베개|이불|담요|행주|떨어|두고|잃어|방전|깨졌|젖었)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 노트북·카메라·게임기가 방전되거나 안 켜지고, 충전이 안 되는 구어체
+    // ("노트북 추천해줘"는 기존 흐름 유지)
+    if (/(노트북|맥북|카메라|게임기|닌텐도|플레이스테이션|플스)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '노트북이나 카메라, 게임기가 방전되면 안에 든 사진이나 작업이 걱정되죠, 그럴 만해요. '
+          + '어댑터와 케이블이 끝까지 꽂혔는지, 다른 콘센트나 케이블로도 충전되는지 확인해줘요. 기기가 부풀어 오르거나 뜨겁고 냄새가 나면 바로 사용을 멈추고 안내 직원에게 말해줘요. 충전할 곳이나 대여가 있는지는 공연장마다 달라서 로비 안내 데스크에 물어봐줘요. '
+          + '모바일 티켓을 그 기기로 보여줘야 한다면 예매 번호를 따로 적어두면 매표소에서 확인하기 쉬워요.',
+        cards: workCards, chips: ['휴대폰 배터리가 없어', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 노트북·맥북·카메라·게임기·닌텐도·마우스·키보드·USB·외장하드가
+    // 떨어지거나 깨지고, 두고 오거나 잃어버린 구어체
+    // ("카메라 추천해줘"·"게임기 추천해줘"는 기존 흐름 유지)
+    if (/(노트북|맥북|카메라|게임기|닌텐도|플레이스테이션|플스|마우스|키보드|usb|유에스비|외장\s*하드|메모리\s*카드)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|굴러갔|굴러가)/.test(q)
+        || /(노트북|맥북|카메라|게임기|닌텐도|플레이스테이션|플스|마우스|키보드|usb|유에스비|외장\s*하드|메모리\s*카드)\s*(떨어진|깨진)\s*거/.test(q)
+        || /(노트북|맥북|카메라|게임기|닌텐도|플레이스테이션|플스|마우스|키보드|usb|유에스비|외장\s*하드|메모리\s*카드)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '노트북이나 카메라, 게임기가 떨어지면 화면이나 렌즈가 깨졌을까, 두고 오면 안에 든 사진까지 걱정되죠, 그럴 만해요. '
+          + '화면이 깨졌으면 유리 조각을 손으로 만지지 말고 전원을 끈 채 케이스나 가방에 넣어줘요. 기기가 부풀거나 뜨거워지면 쓰지 말고 안내 직원에게 말해줘요. 위치 찾기 기능이 있는 기기라면 공연 뒤에 다른 기기에서 위치를 확인하고, 필요하면 원격으로 잠가줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '휴대폰 배터리가 없어']};
+    }
+
+    // 수건·손수건·양말·속옷·잠옷·베개·이불·담요·행주가 떨어지거나
+    // 젖고, 두고 오거나 한쪽을 잃어버린 구어체
+    // ("수건 추천해줘"는 기존 흐름 유지)
+    if (/(손수건|수건|양말|속옷|잠옷|베개|이불|담요|행주)(이|가|은|는)?\s*(한쪽(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|젖었|젖어|굴러갔|굴러가)/.test(q)
+        || /(손수건|수건|양말|속옷|잠옷|베개|이불|담요|행주)\s*(떨어진|젖은)\s*거/.test(q)
+        || /(손수건|수건|양말|속옷|잠옷|베개|이불|담요|행주)(을|를)?\s*(한쪽\s*)?(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)
+        || /양말\s*한쪽(이|을|를)?\s*(없어졌|없어져|사라졌|사라져|안\s*보여)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '수건이나 양말이 떨어지면 바닥 먼지가 묻었을까, 두고 오면 찾기 민망할까 신경 쓰이죠, 그럴 만해요. '
+          + '바닥에 닿은 수건·손수건·행주는 얼굴이나 입에 바로 쓰지 말고 세탁한 뒤에 써줘요. 젖은 수건은 가방에 오래 넣어두면 냄새가 나니 집에 가면 바로 말려줘요. 양말 한쪽이 없어졌으면 남은 한쪽은 가방 안쪽에 넣어두고, 객석 바닥을 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 로션·토너·세럼·클렌징폼·샴푸·치약·칫솔 떨어짐·쏟음·두고 옴,
+  // 태블릿·스마트워치 떨어짐·깨짐·두고 옴·방전 구어체
+  // (2026-12-27 강화): 로션·토너·세럼·클렌징폼·샴푸·치약·칫솔·
+  // 태블릿 떨어짐을 인기작 폴백으로, "스마트워치 떨어졌어"·
+  // "스마트워치 잃어버렸어"·"스마트워치 방전됐어"를 알림 예절로,
+  // 작품명을 함께 말하면 배우로 오인하던 것 수정. 로션·태블릿
+  // 추천, 스마트워치 알림 예절, 작품 줄거리·배우 검색은 기존
+  // 흐름 유지.
+  function aiLotionTabletColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(로션|토너|세럼|에센스|클렌징|샴푸|린스|컨디셔너|바디워시|치약|칫솔|태블릿|아이패드|스마트워치|애플워치|갤럭시워치|떨어|두고|잃어|쏟았|방전|깨졌)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 로션·토너·세럼·에센스·클렌징폼·샴푸·린스·바디워시·치약·
+    // 칫솔이 떨어지거나 쏟아지고, 두고 오거나 잃어버린 구어체
+    // ("로션 추천해줘"는 기존 흐름 유지)
+    if (/(로션|토너|세럼|에센스|클렌징\s*폼|클렌징\s*오일|샴푸|린스|컨디셔너|바디\s*워시|치약|칫솔)(이|가|은|는)?\s*(다\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|쏟았|쏟아|굴러갔|굴러가|새어|새고|바닥났|바닥나)/.test(q)
+        || /(로션|토너|세럼|에센스|클렌징\s*폼|클렌징\s*오일|샴푸|린스|컨디셔너|바디\s*워시|치약|칫솔)\s*(떨어진|깨진)\s*거/.test(q)
+        || /(로션|토너|세럼|에센스|클렌징\s*폼|클렌징\s*오일|샴푸|린스|컨디셔너|바디\s*워시|치약|칫솔)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '로션이나 샴푸가 떨어지면 뚜껑이 열려 쏟아질까 신경 쓰이죠, 그럴 만해요. '
+          + '바닥에 닿은 칫솔은 그대로 입에 쓰지 말고 새것으로 바꿔줘요. 로션·샴푸·치약이 바닥에 쏟아졌으면 미끄러울 수 있으니 밟지 말고 안내 직원에게 말해줘요. 눈에 들어갔으면 비비지 말고 깨끗한 물로 씻어내고, 따가움이 계속되면 진료를 받아봐요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 태블릿·스마트워치가 방전되거나 안 켜지고, 충전이 안 되는 구어체
+    // ("스마트워치 알림 꺼도 돼?"는 기존 흐름 유지)
+    if (/(태블릿|아이패드|스마트\s*워치|애플\s*워치|갤럭시\s*워치)(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌|배터리가\s*없)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '태블릿이나 스마트워치가 방전되면 티켓이나 알림을 못 볼까 봐 불안하죠, 그럴 만해요. '
+          + '케이블이 단자에 끝까지 꽂혔는지, 다른 케이블이나 충전기로도 충전되는지 확인해줘요. 기기가 부풀어 오르거나 뜨겁고 냄새가 나면 바로 사용을 멈추고 안내 직원에게 말해줘요. 충전할 곳이나 대여가 있는지는 공연장마다 달라서 로비 안내 데스크에 물어봐줘요. '
+          + '모바일 티켓을 태블릿으로 보여줘야 한다면 예매 번호를 따로 적어두면 매표소에서 확인하기 쉬워요.',
+        cards: workCards, chips: ['휴대폰 배터리가 없어', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 태블릿·아이패드·스마트워치·애플워치·갤럭시워치가 떨어지거나
+    // 깨지고, 두고 오거나 잃어버린 구어체
+    // ("태블릿 추천해줘"는 기존 흐름 유지)
+    if (/(태블릿|아이패드|스마트\s*워치|애플\s*워치|갤럭시\s*워치)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|굴러갔|굴러가)/.test(q)
+        || /(태블릿|아이패드|스마트\s*워치|애플\s*워치|갤럭시\s*워치)\s*(떨어진|깨진)\s*거/.test(q)
+        || /(태블릿|아이패드|스마트\s*워치|애플\s*워치|갤럭시\s*워치)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '태블릿이나 스마트워치가 떨어지면 화면이 깨졌을까, 두고 오면 누가 가져갈까 걱정되죠, 그럴 만해요. '
+          + '화면이 깨졌으면 유리 조각을 손으로 만지지 말고 케이스나 천으로 감싸줘요. 기기가 부풀거나 뜨거워지면 쓰지 말고 안내 직원에게 말해줘요. 위치 찾기 기능이 있는 기기라면 공연 뒤에 다른 기기에서 위치를 확인하고, 필요하면 원격으로 잠가줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '휴대폰 배터리가 없어']};
+    }
+    return null;
+  }
+
+  // 선크림·핸드크림·물티슈·집게핀·빗·면봉·퍼프·스펀지·화장솜
+  // 떨어짐·쏟음·두고 옴, 보조배터리·무선 이어폰·에어팟·버즈·
+  // 이어폰·헤드폰 떨어짐·한쪽 잃어버림·방전 구어체
+  // (2026-12-27 강화): "선크림 떨어졌어"를 선유림 배우로,
+  // "화장솜 떨어졌어"를 화장을 고치고 작품으로, 핸드크림·물티슈·
+  // 집게핀·빗·면봉·퍼프·스펀지 떨어짐을 인기작 폴백으로,
+  // "이어폰 한쪽 잃어버렸어"를 이어진 배우로, "보조배터리
+  // 떨어졌어"를 인기작 폴백으로, 작품명을 함께 말하면 배우로
+  // 오인하던 것 수정. 선크림 추천, 휴대폰 배터리 없음, 충전기
+  // 두고 옴, 작품 줄거리·배우 검색은 기존 흐름 유지.
+  function aiSunscreenEarbudsColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(선크림|선블록|자외선|핸드크림|물티슈|집게핀|면봉|퍼프|스펀지|화장솜|보조배터리|이어폰|에어팟|버즈|헤드폰|떨어|두고|잃어|쏟았|방전)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 선크림·핸드크림·물티슈·집게핀·빗·면봉·퍼프·스펀지·화장솜이
+    // 떨어지거나 쏟아지고, 두고 오거나 잃어버린 구어체
+    // ("선크림 추천해줘"는 기존 흐름 유지)
+    if (/(선크림|선블록|자외선\s*차단제|핸드크림|물티슈|집게핀|빗|면봉|퍼프|스펀지|화장솜)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|부러졌|부러져|부러진|쏟았|쏟아|굴러갔|굴러가|새어|새고)/.test(q)
+        || /(선크림|선블록|자외선\s*차단제|핸드크림|물티슈|집게핀|빗|면봉|퍼프|스펀지|화장솜)\s*(떨어진|깨진|부러진)\s*거/.test(q)
+        || /(선크림|선블록|자외선\s*차단제|핸드크림|물티슈|집게핀|빗|면봉|퍼프|스펀지|화장솜)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '선크림이나 핸드크림이 떨어지면 뚜껑이 열려 쏟아질까 신경 쓰이죠, 그럴 만해요. '
+          + '바닥에 닿은 면봉·퍼프·스펀지·화장솜은 그대로 얼굴이나 귀에 쓰지 말고 새것으로 바꿔줘요. 빗이나 집게핀은 씻어서 말린 뒤에 써줘요. 크림이 바닥에 쏟아졌으면 미끄러울 수 있으니 밟지 말고 안내 직원에게 말해줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+
+    // 보조배터리 충전이 다 되거나 방전되고, 충전이 안 되는 구어체
+    // ("휴대폰 배터리가 없어"는 기존 흐름 유지)
+    if (/보조\s*배터리(이|가|은|는)?\s*(방전됐|방전돼|방전|다\s*됐|다\s*돼|충전이\s*안\s*돼|충전\s*안\s*돼|안\s*켜져|꺼졌)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '보조배터리까지 방전되면 휴대폰이 꺼질까 봐 불안하죠, 그럴 만해요. '
+          + '케이블이 단자에 끝까지 꽂혔는지, 다른 케이블이나 포트로도 충전되는지 확인해줘요. 보조배터리가 부풀어 오르거나 뜨겁고 냄새가 나면 바로 사용을 멈추고 안내 직원에게 말해줘요. 충전할 곳이나 대여가 있는지는 공연장마다 달라서 로비 안내 데스크에 물어봐줘요. '
+          + '모바일 티켓이면 휴대폰이 꺼지기 전에 예매 번호를 따로 적어두면 매표소에서 확인하기 쉬워요.',
+        cards: workCards, chips: ['휴대폰 배터리가 없어', '잃어버린 물건은 어떡해?']};
+    }
+
+    // 보조배터리·무선 이어폰·에어팟·버즈·이어폰·헤드폰·충전 케이블이
+    // 떨어지거나 한쪽을 잃어버리고, 두고 온 구어체
+    // ("충전기 두고 왔어" 분실 안내는 기존 흐름 유지)
+    if (/(보조\s*배터리|무선\s*이어폰|에어팟|버즈|이어폰|헤드폰|충전\s*케이블)(이|가|은|는)?\s*(한쪽(이|을|를)?\s*)?(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|굴러갔|굴러가)/.test(q)
+        || /(보조\s*배터리|무선\s*이어폰|에어팟|버즈|이어폰|헤드폰|충전\s*케이블)\s*(떨어진|깨진)\s*거/.test(q)
+        || /(보조\s*배터리|무선\s*이어폰|에어팟|버즈|이어폰|헤드폰|충전\s*케이블)(을|를)?\s*(한쪽\s*)?(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)
+        || /이어폰\s*한쪽(이|을|를)?\s*(없어졌|없어져|사라졌|사라져|안\s*보여)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '이어폰 한쪽이나 보조배터리가 떨어지면 작아서 어디로 굴러갔는지 더 찾기 어렵죠, 그럴 만해요. '
+          + '남은 한쪽과 케이스는 먼저 가방 안쪽에 넣어 잃어버리지 않게 해줘요. 위치 찾기 기능이 있는 기기라면 공연 뒤에 밝은 곳에서 확인해봐요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 안내 직원에게 말해줘요. 보조배터리가 떨어진 뒤 부풀거나 뜨거워지면 쓰지 말고 직원에게 말해줘요. '
+          + '끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '휴대폰 배터리가 없어']};
+    }
+    return null;
+  }
+
+  // 인증번호 틀림·만료·문자 인증 안 됨, 틴트·뷰러·눈썹칼·
+  // 메이크업 브러시 떨어짐·부러짐·두고 옴 구어체
+  // (2026-12-27 강화): "인증번호 틀렸어"를 번호표 작품으로,
+  // "인증번호가 만료됐어"·"문자 인증이 안 돼"를 배우로,
+  // "틴트 떨어졌어"·"뷰러 떨어졌어"·"눈썹칼 떨어졌어"를
+  // 인기작 폴백으로, "메이크업 브러시 떨어졌어"를 배우로,
+  // 작품명을 함께 말하면 배우로 오인하던 것 수정.
+  // 인증번호 안 옴, 본인인증 안내, 틴트 추천, 작품 줄거리·
+  // 배우 검색은 기존 흐름 유지.
+  function aiAuthCodeTintToolColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(인증|번호|틴트|뷰러|눈썹|브러시|떨어|부러졌|두고|잃어|만료|틀렸)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 인증번호를 틀리거나 만료되고, 문자 인증이 안 되는 구어체
+    // ("인증번호가 안 와"·"본인인증이 안 돼"는 기존 흐름 유지)
+    if (!/본인인증/.test(q)
+        && (/(인증번호|인증\s*코드|확인\s*코드)(이|가|은|는)?\s*(계속\s*)?(틀렸|틀려|안\s*맞|맞지\s*않|만료됐|만료돼|만료|시간이\s*지났|오류)/.test(q)
+          || /(문자|이메일|메일)\s*인증(이|가|은|는)?\s*(안\s*돼|안돼|안\s*되|실패했|실패|오류|막혔|막혀)/.test(q)
+          || /인증번호(를|을)?\s*(알려줘|뭐야|보내줘)/.test(q))) {
+      return {text: (work ? `'${work.title}' 예매하는데 ` : '')
+          + '인증번호가 틀리거나 만료됐다고 나오면 자리나 계정이 막힐까 봐 마음이 급해지죠, 그럴 만해요. '
+          + '번호를 여러 번 받았다면 가장 최근에 온 번호만 공백 없이 그대로 입력해줘요. 시간이 지나 만료됐으면 옛 번호를 계속 넣지 말고 화면에서 새 번호를 다시 받아줘요. 씬업 비밀번호 찾기 인증번호는 가입한 이메일로 가니 스팸 메일함도 확인해줘요. '
+          + '카드·결제 문자 인증이라면 카드사나 결제 서비스 공식 앱·공식 고객센터에서 확인해줘요. 인증번호는 저를 포함해 누구에게도 알려주거나 보내지 말아줘요.',
+        cards: workCards, chips: ['인증번호가 안 와요', '비밀번호 잊어버렸어']};
+    }
+
+    // 틴트·뷰러·눈썹칼·메이크업 브러시가 떨어지거나 부러지고,
+    // 두고 오거나 잃어버린 구어체 ("틴트 추천해줘"는 기존 흐름 유지)
+    if (/(틴트|뷰러|눈썹칼|메이크업\s*브러시|화장\s*브러시)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|부러졌|부러져|부러진|쏟았|쏟아|굴러갔|굴러가|새어|새고)/.test(q)
+        || /(틴트|뷰러|눈썹칼|메이크업\s*브러시|화장\s*브러시)\s*(떨어진|깨진|부러진)\s*거/.test(q)
+        || /(틴트|뷰러|눈썹칼|메이크업\s*브러시|화장\s*브러시)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '틴트나 뷰러가 떨어지면 입술·눈 화장이 번질까 신경 쓰이죠, 그럴 만해요. '
+          + '바닥에 닿은 틴트 팁이나 브러시는 그대로 입술·얼굴에 쓰지 말고 씻거나 교체해줘요. 눈썹칼처럼 날이 있는 도구는 손으로 더듬어 찾지 말고 안내 직원에게 말해줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '눈이 따갑거나 붉어지면 비비지 말고 물로 씻어내고, 심하면 진료를 받아봐요. 끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
+  // 카드·결제 비밀번호 틀림·잊음·잠김, 아이섀도·마스카라·
+  // 아이라이너·블러셔·컨실러 떨어짐·깨짐·부러짐·두고 옴 구어체
+  // (2026-12-27 강화): "카드 비밀번호 틀렸어"·"결제 비밀번호
+  // 틀렸어"·"카드 비밀번호 잠겼어"를 씬업 로그인 비밀번호로,
+  // "아이섀도 깨졌어"·"아이라이너 부러졌어"를 아이비 배우로,
+  // "마스카라 떨어졌어"를 카라타 에리카 배우로, "블러셔
+  // 떨어졌어"를 블러드 브라더스 작품으로, "컨실러 두고 왔어"를
+  // 인기작 폴백으로, 작품명을 함께 말하면 배우로 오인하던 것 수정.
+  // 로그인 비밀번호 틀림·바꾸기, 아이섀도·마스카라 추천,
+  // 결제 안 됨, 작품 줄거리·배우 검색은 기존 흐름 유지.
+  function aiCardPinMakeupColloquialAnswer(raw, q) {
+    const compact = q.replace(/\s/g, '');
+    if (/(줄거리|등장인물|주인공|캐스팅|역할|추천해|보여줘|찾아줘|소재|배우)/.test(q)) return null;
+    const work = aiFindWorksInQuery(compact)
+      .filter(w => w.title.replace(/\s/g, '').length >= 3
+        && !/(카드|비밀번호|결제|아이섀도|마스카라|아이라이너|블러셔|컨실러|떨어|깨졌|부러졌|두고|잃어)/.test(w.title.replace(/\s/g, '')))[0] || null;
+    const workCards = work ? [aiWorkCard(work, work.venue || '')] : [];
+
+    // 카드·간편결제 비밀번호를 틀리거나 잊어버리고, 잠긴 구어체
+    // ("비밀번호 틀렸어"·"로그인 비밀번호 틀렸어"는 기존 흐름 유지)
+    if (!/로그인/.test(q)
+        && (/(신용카드|체크카드|카드|간편결제|결제)\s*(비밀번호|비번)(을|를|이|가|은|는)?\s*(세\s*번|3번|여러\s*번|계속)?\s*(틀렸|틀려|틀림|잊어버렸|잊어버려|기억이\s*안|기억\s*안|모르겠|잠겼|잠겨|막혔|막혀|오류|안\s*돼|안돼)/.test(q)
+          || /(카드|결제)/.test(q) && /(비밀번호|비번)(을|를)?\s*(세\s*번|3번|여러\s*번)\s*(틀렸|틀려)/.test(q)
+          || /(신용카드|체크카드|카드|간편결제|결제)\s*(비밀번호|비번)(을|를)?\s*(바꾸고\s*싶|바꿀|변경|재설정)/.test(q))) {
+      return {text: (work ? `'${work.title}' 예매하는데 ` : '')
+          + '카드나 결제 비밀번호가 틀리면 자리가 날아갈까 봐 마음이 급해지죠, 그럴 만해요. 이건 씬업 로그인 비밀번호와는 다른 비밀번호예요. '
+          + '기억이 확실하지 않으면 추측해서 계속 누르지 말아줘요. 반복해서 틀리면 카드사나 결제 서비스 정책에 따라 결제가 제한될 수 있어요. 카드사·결제 서비스 공식 앱이나 공식 고객센터에서 본인인증을 거쳐 잠금을 풀거나 비밀번호를 다시 정해줘요. '
+          + '예매가 급하면 다른 카드나 결제수단으로 먼저 시도하고, 이미 승인됐는지 카드 승인 문자나 예매 내역도 확인해 중복 결제를 피해줘요. 카드 비밀번호는 누구에게도 보내거나 알려주지 말아줘요.',
+        cards: workCards, chips: ['결제가 안 돼', '예매 취소는 어떻게 해?']};
+    }
+
+    // 아이섀도·마스카라·아이라이너·블러셔·컨실러가 떨어지거나
+    // 깨지고 부러지고, 두고 오거나 잃어버린 구어체
+    // ("아이섀도 추천해줘"·"마스카라 추천해줘"는 기존 흐름 유지)
+    if (/(아이섀도|마스카라|아이라이너|블러셔|컨실러)(이|가|은|는)?\s*(너무\s*)?(떨어졌|떨어져|떨어진|깨졌|깨져|깨진|부러졌|부러져|부러진|쏟았|쏟아|굴러갔|굴러가|새어|새고)/.test(q)
+        || /(아이섀도|마스카라|아이라이너|블러셔|컨실러)\s*(떨어진|깨진|부러진)\s*거/.test(q)
+        || /(아이섀도|마스카라|아이라이너|블러셔|컨실러)(을|를)?\s*(두고\s*왔|두고\s*온|잃어버렸|잃어버려|분실했|분실)/.test(q)) {
+      return {text: (work ? `'${work.title}'를 보는데 ` : '')
+          + '아이섀도나 마스카라가 떨어지거나 깨지면 가루가 날리고 눈 화장까지 번질까 신경 쓰이죠, 그럴 만해요. '
+          + '마스카라 솔이나 아이라이너 심이 바닥에 닿았으면 그대로 눈에 쓰지 말고, 깨진 아이섀도·블러셔 가루는 입으로 불지 말아줘요. 거울이나 케이스 조각이 깨졌으면 손으로 줍지 말고 안내 직원에게 말해줘요. 객석 바닥에 떨어져 찾기 어려우면 공연 중에 몸을 숙여 더듬지 말고 인터미션에 말해줘요. '
+          + '눈이 따갑거나 붉어지면 비비지 말고 물로 씻어내고, 심하면 진료를 받아봐요. 끝내 못 찾으면 공연장 안내 데스크에 좌석 위치와 두고 온 시간을 알려 분실물을 확인해줘요.',
+        cards: workCards, chips: ['잃어버린 물건은 어떡해?', '모자 보관할 수 있어?']};
+    }
+    return null;
+  }
+
   // 카드 안 읽힘·결제 안 됨·승인 거절, 향수·쿠션·파우더 떨어짐·
   // 깨짐·두고 옴 구어체 (2026-12-27 강화): "카드가 안 읽혀"·
   // "결제가 안 돼"·"카드 승인이 거절됐어"·"쿠션이 떨어졌어"를
@@ -52917,6 +53975,32 @@ function aiCurrentAnswer(raw, q) {
         + '당장 위험한 상황이면 119에 전화해줘요. 저는 여기 있을게요. 천천히 말해도 돼요.', []);
     }
 
+    const healthBikeRowing = aiHealthBikeRowingColloquialAnswer(raw, q);
+    if (healthBikeRowing) return aiRecordContext(healthBikeRowing, raw);
+    const clothingCareMassageTreadmill = aiClothingCareMassageTreadmillColloquialAnswer(raw, q);
+    if (clothingCareMassageTreadmill) return aiRecordContext(clothingCareMassageTreadmill, raw);
+    const circulatorIceMaker = aiCirculatorIceMakerColloquialAnswer(raw, q);
+    if (circulatorIceMaker) return aiRecordContext(circulatorIceMaker, raw);
+    const airFryerPurifier = aiAirFryerPurifierColloquialAnswer(raw, q);
+    if (airFryerPurifier) return aiRecordContext(airFryerPurifier, raw);
+    const electricRangeHeater = aiElectricRangeHeaterColloquialAnswer(raw, q);
+    if (electricRangeHeater) return aiRecordContext(electricRangeHeater, raw);
+    const microwaveFridge = aiMicrowaveFridgeColloquialAnswer(raw, q);
+    if (microwaveFridge) return aiRecordContext(microwaveFridge, raw);
+    const ironVacuumKettle = aiIronVacuumKettleColloquialAnswer(raw, q);
+    if (ironVacuumKettle) return aiRecordContext(ironVacuumKettle, raw);
+    const hairDryerLaundry = aiHairDryerLaundryColloquialAnswer(raw, q);
+    if (hairDryerLaundry) return aiRecordContext(hairDryerLaundry, raw);
+    const laptopTowel = aiLaptopTowelColloquialAnswer(raw, q);
+    if (laptopTowel) return aiRecordContext(laptopTowel, raw);
+    const lotionTablet = aiLotionTabletColloquialAnswer(raw, q);
+    if (lotionTablet) return aiRecordContext(lotionTablet, raw);
+    const sunscreenEarbuds = aiSunscreenEarbudsColloquialAnswer(raw, q);
+    if (sunscreenEarbuds) return aiRecordContext(sunscreenEarbuds, raw);
+    const authCodeTintTool = aiAuthCodeTintToolColloquialAnswer(raw, q);
+    if (authCodeTintTool) return aiRecordContext(authCodeTintTool, raw);
+    const cardPinMakeup = aiCardPinMakeupColloquialAnswer(raw, q);
+    if (cardPinMakeup) return aiRecordContext(cardPinMakeup, raw);
     const cardPaymentPerfumeCushion = aiCardPaymentPerfumeCushionColloquialAnswer(raw, q);
     if (cardPaymentPerfumeCushion) return aiRecordContext(cardPaymentPerfumeCushion, raw);
     const cardWatchLipbalm = aiCardWatchLipbalmColloquialAnswer(raw, q);
